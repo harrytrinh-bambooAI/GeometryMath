@@ -131,7 +131,11 @@ public class AnthropicAiProvider implements AiProvider {
     msg.put("role", "user");
     ArrayNode content = msg.putArray("content");
     String prompt = call.prompt() == null ? "" : call.prompt();
-    Matcher m = "ocr".equals(call.task()) ? IMAGE.matcher(prompt) : null;
+    Matcher m =
+        "ocr".equals(call.task())
+                || "draft_ocr".equals(call.task()) // UAT-02: ảnh đề gửi khối image
+            ? IMAGE.matcher(prompt)
+            : null;
     if (m != null && m.find()) {
       String b64 = m.group(1).replaceAll("\\s", "");
       ObjectNode img = content.addObject();
