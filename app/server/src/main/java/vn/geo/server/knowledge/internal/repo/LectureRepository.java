@@ -22,12 +22,19 @@ public class LectureRepository {
       String body,
       String sourceKind,
       String sourceRef,
-      boolean humanReviewed) {}
+      boolean humanReviewed,
+      // T-261128-79 (UAT-13): trạng thái soát tại hộp bài giảng
+      String reviewStatus,
+      UUID reviewedBy,
+      UUID reviewedOrg,
+      java.time.Instant reviewedAt,
+      String returnReason) {}
 
   public record KeywordRow(String term, String slug) {}
 
   private static final String COLS =
-      "l.id, l.slug, l.title, l.body, l.source_kind::text, l.source_ref, l.human_reviewed";
+      "l.id, l.slug, l.title, l.body, l.source_kind::text, l.source_ref, l.human_reviewed,"
+          + " l.review_status, l.reviewed_by, l.reviewed_org, l.reviewed_at, l.return_reason";
 
   private final JdbcClient jdbc;
 
@@ -147,6 +154,34 @@ public class LectureRepository {
         rs.getString(4),
         rs.getString(5),
         rs.getString(6),
-        rs.getBoolean(7));
+        rs.getBoolean(7),
+        rs.getString(8),
+        rs.getObject(9, UUID.class),
+        rs.getObject(10, UUID.class),
+        rs.getObject(11, java.time.OffsetDateTime.class) == null
+            ? null
+            : rs.getObject(11, java.time.OffsetDateTime.class).toInstant(),
+        rs.getString(12));
+  }
+
+  /**
+   * T-261128-79 (UAT-13): giáo viên duyệt / trả lại bài giảng qua hàm cổng (nội dung nền tảng,
+   * geo_app chỉ đọc bảng). 1 = đã ghi, 0 = không phải giáo viên đang hoạt động / không thấy bài.
+   */
+  public int review(
+      UUID org, UUID user, String slug, String action, String reason, String body, UUID logId) {
+    Integer n =
+        jdbc.sql(
+                "SELECT fn_lecture_review(:org, :user, :slug, :action, :reason, :body, :log, now())")
+            .param("org", org)
+            .param("user", user)
+            .param("slug", slug)
+            .param("action", action)
+            .param("reason", reason)
+            .param("body", body)
+            .param("log", logId)
+            .query(Integer.class)
+            .single();
+    return n == null ? 0 : n;
   }
 }

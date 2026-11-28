@@ -1,0 +1,61 @@
+/* T-261128-79 · UAT-04/14/15: thẻ đề 2–3 dòng, trình soạn lời giải, Đề của tôi mở xem được. Màu qua token theme. */
+.s2e6-cut::after {
+  content: "…";
+}
+.s2e6-card-preview {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.s2e6-author-why {
+  margin: 6px 0 10px;
+  padding-left: 1.2em;
+}
+.s2e6-editor-steps {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0;
+  padding-left: 0;
+  list-style: none;
+}
+.s2e6-editor-steps > li {
+  display: grid;
+  gap: 4px;
+}
+.s2e6-editor-steps textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+.s2e6-editor-preview {
+  padding: 6px 8px;
+  border-left: 3px solid var(--pri-line);
+  background: var(--pri-s);
+}
+.s2e6-editor-tools {
+  display: flex;
+  gap: 4px;
+}
+.s2e6-mine-card {
+  cursor: pointer;
+}
+.s2e6-mine-card:focus-visible {
+  outline: 2px solid var(--pri-line);
+  outline-offset: 2px;
+}
+.s2e6-draft-viewer {
+  height: min(52vh, 460px);
+  min-height: 280px;
+}
+.s2e6-draft-steps {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 8px;
+}

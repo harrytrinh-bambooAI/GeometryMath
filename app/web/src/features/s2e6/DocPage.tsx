@@ -8,7 +8,9 @@ import { libraryApi, type DocDetail } from './api.ts';
 import { CardLabels } from './CardLabels.tsx';
 import { useFetch } from './useFetch.ts';
 import './s2e6.css';
+import './uat79.css';
 import { MathText } from '../../shared/math/MathText.tsx';
+import { SolutionAuthor } from './SolutionAuthor.tsx';
 
 /**
  * Một đề "Của tôi" (C2-01 › đề): nhãn, trạng thái kho, lịch sử gửi soát (BR-S2E6-06), "Đề xuất vào Kho chung"
@@ -25,6 +27,8 @@ export function DocPage() {
   if (fetched.state === 'error') return <ErrorNotice error={fetched.error} onRetry={reload} testId="s2e6-doc-error" />;
   if (fetched.state === 'loading') return <p className="muted" data-testid="s2e6-doc-loading">Đang tải đề…</p>;
   const doc = fetched.data;
+  // T-261128-79 (UAT-15): máy chủ cũ không gửi hasSolution -> coi như có lời giải (giữ hành vi trước).
+  const noSolution = doc.owner && doc.hasSolution === false;
 
   const submit = async () => {
     setBusy(true);
@@ -50,9 +54,9 @@ export function DocPage() {
       </div>
       <div className="card s2e6-detail">
         <CardLabels card={doc} testPrefix="s2e6-doc" />
-        <p className="s2e6-statement" data-math data-testid="s2e6-doc-statement">
-          <MathText text={doc.statement} />
-        </p>
+        <div className="s2e6-statement" data-math data-testid="s2e6-doc-statement">
+          <MathText text={doc.statement} as="div" />
+        </div>
         {doc.reason ? (
           <p className="s2e6-reason" data-testid="s2e6-doc-reason">
             <Icon name="info" />
@@ -74,13 +78,27 @@ export function DocPage() {
             </button>
             {doc.submitBlockedReason ? (
               <span id="s2e6-submit-why" className="s2e6-help" data-testid="s2e6-submit-why">
-                {doc.submitBlockedReason}
+                {noSolution ? 'Chưa có lời giải: tạo bằng AI hoặc tự viết bên dưới, rồi duyệt ở "Soát lời giải".' : doc.submitBlockedReason}
               </span>
             ) : null}
-            <Link className="btn ghost" to={`/gv/soat-loi-giai/${doc.id}`} data-testid="s2e6-open-review">
-              <Icon name="pencil" />
-              Soát lời giải
-            </Link>
+            {noSolution ? (
+              <button
+                type="button"
+                className="btn ghost"
+                data-testid="s2e6-open-review"
+                disabled
+                title="Chưa có lời giải để soát"
+                aria-describedby="s2e6-submit-why"
+              >
+                <Icon name="pencil" />
+                Soát lời giải
+              </button>
+            ) : (
+              <Link className="btn ghost" to={`/gv/soat-loi-giai/${doc.id}`} data-testid="s2e6-open-review">
+                <Icon name="pencil" />
+                Soát lời giải
+              </Link>
+            )}
             <button
               type="button"
               className="btn ghost"
@@ -97,6 +115,7 @@ export function DocPage() {
         ) : null}
         {actionError ? <ErrorNotice error={actionError} testId="s2e6-submit-error" /> : null}
       </div>
+      {noSolution ? <SolutionAuthor doc={doc} onDone={() => reload()} /> : null}
       {doc.owner && doc.history.length > 0 ? (
         <div className="card s2e6-detail">
           <h2 className="s2e6-sub">Lịch sử gửi soát</h2>

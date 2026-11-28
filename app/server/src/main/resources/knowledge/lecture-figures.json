@@ -1,0 +1,916 @@
+{
+ "_doc": "Phiên bản: v1.0 · 2026-11-28 · T-261128-79 (UAT-12). SINH TỰ ĐỘNG bởi app/db/tools/gen-lecture-figures.py: không sửa tay. Hình tĩnh của 10 bài giảng (phủ 100 % từ khóa).",
+ "figures": {
+  "duong-thang-vuong-goc-voi-mat-phang": {
+   "caption": "d ⊥ a và d ⊥ b, với a, b cắt nhau tại O trong (P) ⇒ d ⊥ (P).",
+   "points": {
+    "P1": [
+     -3,
+     -2,
+     0
+    ],
+    "P2": [
+     3,
+     -2,
+     0
+    ],
+    "P3": [
+     3,
+     2,
+     0
+    ],
+    "P4": [
+     -3,
+     2,
+     0
+    ],
+    "O": [
+     0,
+     0,
+     0
+    ],
+    "D": [
+     0,
+     0,
+     3
+    ],
+    "A1": [
+     -2.4,
+     0,
+     0
+    ],
+    "A2": [
+     2.4,
+     0,
+     0
+    ],
+    "B1": [
+     -1.2,
+     -1.8,
+     0
+    ],
+    "B2": [
+     1.2,
+     1.8,
+     0
+    ]
+   },
+   "faces": [
+    {
+     "pts": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ],
+     "label": "(P)",
+     "labelAt": "P2"
+    }
+   ],
+   "segments": [
+    {
+     "a": "O",
+     "b": "D",
+     "hl": true,
+     "label": "d"
+    },
+    {
+     "a": "A1",
+     "b": "A2",
+     "label": "a"
+    },
+    {
+     "a": "B1",
+     "b": "B2",
+     "label": "b"
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "O",
+     "a": "D",
+     "b": "A2"
+    },
+    {
+     "at": "O",
+     "a": "D",
+     "b": "B2"
+    }
+   ],
+   "labels": [
+    "O"
+   ],
+   "legend": "Tô đỏ: đường thẳng d vuông góc với mặt phẳng (P)."
+  },
+  "hinh-chieu-vuong-goc": {
+   "caption": "H là hình chiếu vuông góc của M trên (P): MH ⊥ (P), H ∈ (P).",
+   "points": {
+    "P1": [
+     -3,
+     -2,
+     0
+    ],
+    "P2": [
+     3,
+     -2,
+     0
+    ],
+    "P3": [
+     3,
+     2,
+     0
+    ],
+    "P4": [
+     -3,
+     2,
+     0
+    ],
+    "M": [
+     0.5,
+     0.3,
+     2.6
+    ],
+    "H": [
+     0.5,
+     0.3,
+     0
+    ],
+    "A": [
+     -1.8,
+     -0.6,
+     0
+    ]
+   },
+   "faces": [
+    {
+     "pts": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ],
+     "label": "(P)",
+     "labelAt": "P2"
+    }
+   ],
+   "segments": [
+    {
+     "a": "M",
+     "b": "H",
+     "hl": true
+    },
+    {
+     "a": "M",
+     "b": "A"
+    },
+    {
+     "a": "A",
+     "b": "H",
+     "hl2": true
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "H",
+     "a": "M",
+     "b": "A"
+    }
+   ],
+   "labels": [
+    "M",
+    "H",
+    "A"
+   ],
+   "legend": "Tô đỏ: đoạn MH vuông góc với (P); tô xanh: AH là hình chiếu của AM."
+  },
+  "goc-giua-duong-thang-va-mat-phang": {
+   "caption": "Góc giữa SA và (P) là góc SAH, với H là hình chiếu của S trên (P).",
+   "points": {
+    "P1": [
+     -3.5,
+     -2,
+     0
+    ],
+    "P2": [
+     3,
+     -2,
+     0
+    ],
+    "P3": [
+     3,
+     2,
+     0
+    ],
+    "P4": [
+     -3.5,
+     2,
+     0
+    ],
+    "S": [
+     1.2,
+     0.4,
+     2.6
+    ],
+    "H": [
+     1.2,
+     0.4,
+     0
+    ],
+    "A": [
+     -2,
+     -0.6,
+     0
+    ]
+   },
+   "faces": [
+    {
+     "pts": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ],
+     "label": "(P)",
+     "labelAt": "P2"
+    }
+   ],
+   "segments": [
+    {
+     "a": "S",
+     "b": "A",
+     "hl": true
+    },
+    {
+     "a": "A",
+     "b": "H",
+     "hl": true
+    },
+    {
+     "a": "S",
+     "b": "H",
+     "dash": true
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "H",
+     "a": "S",
+     "b": "A"
+    }
+   ],
+   "angles": [
+    {
+     "at": "A",
+     "a": "S",
+     "b": "H",
+     "label": "φ",
+     "hl": true
+    }
+   ],
+   "labels": [
+    "S",
+    "A",
+    "H"
+   ],
+   "legend": "Tô đỏ: SA, hình chiếu AH và góc φ = SAH."
+  },
+  "khoang-cach-giua-hai-mat-phang-song-song": {
+   "caption": "(P) ∥ (Q): khoảng cách bằng MH, với M ∈ (P) và H là hình chiếu của M trên (Q).",
+   "points": {
+    "P1": [
+     -3,
+     -2,
+     2.4
+    ],
+    "P2": [
+     3,
+     -2,
+     2.4
+    ],
+    "P3": [
+     3,
+     2,
+     2.4
+    ],
+    "P4": [
+     -3,
+     2,
+     2.4
+    ],
+    "Q1": [
+     -3,
+     -2,
+     0
+    ],
+    "Q2": [
+     3,
+     -2,
+     0
+    ],
+    "Q3": [
+     3,
+     2,
+     0
+    ],
+    "Q4": [
+     -3,
+     2,
+     0
+    ],
+    "M": [
+     0,
+     0,
+     2.4
+    ],
+    "H": [
+     0,
+     0,
+     0
+    ],
+    "K": [
+     1.8,
+     0,
+     0
+    ]
+   },
+   "faces": [
+    {
+     "pts": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ],
+     "label": "(P)",
+     "labelAt": "P2"
+    },
+    {
+     "pts": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "label": "(Q)",
+     "labelAt": "Q2"
+    }
+   ],
+   "segments": [
+    {
+     "a": "M",
+     "b": "H",
+     "hl": true,
+     "label": "d"
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "H",
+     "a": "M",
+     "b": "K"
+    }
+   ],
+   "labels": [
+    "M",
+    "H"
+   ],
+   "legend": "Tô đỏ: đoạn vuông góc MH giữa hai mặt phẳng song song."
+  },
+  "the-tich-khoi-lang-tru": {
+   "caption": "V = S_đáy · h: diện tích đáy ABC nhân chiều cao h = AA'.",
+   "points": {
+    "A": [
+     0,
+     0,
+     0
+    ],
+    "B": [
+     3,
+     0,
+     0
+    ],
+    "C": [
+     1,
+     2.2,
+     0
+    ],
+    "A'": [
+     0,
+     0,
+     2.6
+    ],
+    "B'": [
+     3,
+     0,
+     2.6
+    ],
+    "C'": [
+     1,
+     2.2,
+     2.6
+    ]
+   },
+   "faces": [
+    {
+     "pts": [
+      "A",
+      "B",
+      "C"
+     ],
+     "hl": true
+    }
+   ],
+   "segments": [
+    {
+     "a": "A",
+     "b": "B"
+    },
+    {
+     "a": "B",
+     "b": "C",
+     "dash": true
+    },
+    {
+     "a": "C",
+     "b": "A",
+     "dash": true
+    },
+    {
+     "a": "A'",
+     "b": "B'"
+    },
+    {
+     "a": "B'",
+     "b": "C'"
+    },
+    {
+     "a": "C'",
+     "b": "A'"
+    },
+    {
+     "a": "A",
+     "b": "A'",
+     "hl": true,
+     "label": "h"
+    },
+    {
+     "a": "B",
+     "b": "B'"
+    },
+    {
+     "a": "C",
+     "b": "C'",
+     "dash": true
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "A",
+     "a": "A'",
+     "b": "B"
+    }
+   ],
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "A'",
+    "B'",
+    "C'"
+   ],
+   "legend": "Tô đỏ: đáy ABC và chiều cao h = AA'."
+  },
+  "dien-tich-xung-quanh-hinh-non": {
+   "caption": "S_xq = π·r·l, với r là bán kính đáy và l = SA là đường sinh.",
+   "points": {
+    "S": [
+     0,
+     0,
+     3.2
+    ],
+    "O": [
+     0,
+     0,
+     0
+    ],
+    "A": [
+     2,
+     0,
+     0
+    ],
+    "A2": [
+     -2,
+     0,
+     0
+    ]
+   },
+   "circles": [
+    {
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "r": 2,
+     "backDash": true
+    }
+   ],
+   "segments": [
+    {
+     "a": "S",
+     "b": "A",
+     "hl": true,
+     "label": "l"
+    },
+    {
+     "a": "S",
+     "b": "A2"
+    },
+    {
+     "a": "O",
+     "b": "A",
+     "hl2": true,
+     "label": "r"
+    },
+    {
+     "a": "S",
+     "b": "O",
+     "dash": true,
+     "label": "h"
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "O",
+     "a": "S",
+     "b": "A"
+    }
+   ],
+   "labels": [
+    "S",
+    "O",
+    "A"
+   ],
+   "legend": "Tô đỏ: đường sinh l = SA; tô xanh: bán kính đáy r."
+  },
+  "dien-tich-toan-phan-hinh-tru": {
+   "caption": "S_tp = 2πrh + 2πr²: diện tích xung quanh cộng hai đáy.",
+   "points": {
+    "O": [
+     0,
+     0,
+     0
+    ],
+    "O'": [
+     0,
+     0,
+     2.8
+    ],
+    "A": [
+     2,
+     0,
+     0
+    ],
+    "A'": [
+     2,
+     0,
+     2.8
+    ],
+    "B": [
+     -2,
+     0,
+     0
+    ],
+    "B'": [
+     -2,
+     0,
+     2.8
+    ]
+   },
+   "circles": [
+    {
+     "c": [
+      0,
+      0,
+      0
+     ],
+     "r": 2,
+     "backDash": true,
+     "hl": true
+    },
+    {
+     "c": [
+      0,
+      0,
+      2.8
+     ],
+     "r": 2,
+     "hl": true
+    }
+   ],
+   "segments": [
+    {
+     "a": "A",
+     "b": "A'",
+     "hl2": true,
+     "label": "h"
+    },
+    {
+     "a": "B",
+     "b": "B'"
+    },
+    {
+     "a": "O",
+     "b": "A",
+     "label": "r"
+    },
+    {
+     "a": "O",
+     "b": "O'",
+     "dash": true
+    }
+   ],
+   "labels": [
+    "O",
+    "O'",
+    "A",
+    "A'"
+   ],
+   "legend": "Tô đỏ: hai đường tròn đáy bán kính r; tô xanh: chiều cao h = AA'."
+  },
+  "ti-so-luong-giac-trong-tam-giac-vuong": {
+   "caption": "Tam giác ABC vuông tại A: sin B = AC/BC, cos B = AB/BC, tan B = AC/AB.",
+   "flat": true,
+   "points": {
+    "A": [
+     0,
+     0,
+     0
+    ],
+    "B": [
+     4,
+     0,
+     0
+    ],
+    "C": [
+     0,
+     3,
+     0
+    ]
+   },
+   "segments": [
+    {
+     "a": "A",
+     "b": "B",
+     "label": "cạnh kề"
+    },
+    {
+     "a": "A",
+     "b": "C",
+     "label": "cạnh đối"
+    },
+    {
+     "a": "B",
+     "b": "C",
+     "hl": true,
+     "label": "cạnh huyền"
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "A",
+     "a": "B",
+     "b": "C"
+    }
+   ],
+   "angles": [
+    {
+     "at": "B",
+     "a": "A",
+     "b": "C",
+     "label": "B",
+     "hl": true
+    }
+   ],
+   "labels": [
+    "A",
+    "B",
+    "C"
+   ],
+   "legend": "Tô đỏ: cạnh huyền BC và góc B."
+  },
+  "hai-duong-thang-cheo-nhau": {
+   "caption": "AB và CC' chéo nhau (không cùng nằm trong một mặt phẳng); BC là đoạn vuông góc chung.",
+   "points": {
+    "A": [
+     0,
+     0,
+     0
+    ],
+    "B": [
+     2.6,
+     0,
+     0
+    ],
+    "C": [
+     2.6,
+     2.6,
+     0
+    ],
+    "D": [
+     0,
+     2.6,
+     0
+    ],
+    "A'": [
+     0,
+     0,
+     2.6
+    ],
+    "B'": [
+     2.6,
+     0,
+     2.6
+    ],
+    "C'": [
+     2.6,
+     2.6,
+     2.6
+    ],
+    "D'": [
+     0,
+     2.6,
+     2.6
+    ]
+   },
+   "segments": [
+    {
+     "a": "A",
+     "b": "B",
+     "hl": true
+    },
+    {
+     "a": "C",
+     "b": "C'",
+     "hl": true
+    },
+    {
+     "a": "B",
+     "b": "C",
+     "hl2": true,
+     "label": "d"
+    },
+    {
+     "a": "C",
+     "b": "D",
+     "dash": true
+    },
+    {
+     "a": "D",
+     "b": "A",
+     "dash": true
+    },
+    {
+     "a": "A'",
+     "b": "B'"
+    },
+    {
+     "a": "B'",
+     "b": "C'"
+    },
+    {
+     "a": "C'",
+     "b": "D'"
+    },
+    {
+     "a": "D'",
+     "b": "A'"
+    },
+    {
+     "a": "A",
+     "b": "A'"
+    },
+    {
+     "a": "B",
+     "b": "B'"
+    },
+    {
+     "a": "D",
+     "b": "D'",
+     "dash": true
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "B",
+     "a": "A",
+     "b": "C"
+    },
+    {
+     "at": "C",
+     "a": "B",
+     "b": "C'"
+    }
+   ],
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "A'",
+    "B'",
+    "C'",
+    "D'"
+   ],
+   "legend": "Tô đỏ: hai đường thẳng chéo nhau AB, CC'; tô xanh: đoạn vuông góc chung BC."
+  },
+  "mat-cau-ngoai-tiep": {
+   "caption": "SA ⊥ (ABC), AB ⊥ BC ⇒ tâm I là trung điểm SC và IS = IA = IB = IC = R.",
+   "points": {
+    "A": [
+     0,
+     0,
+     0
+    ],
+    "B": [
+     2.4,
+     0,
+     0
+    ],
+    "C": [
+     2.4,
+     2.4,
+     0
+    ],
+    "S": [
+     0,
+     0,
+     2.4
+    ],
+    "I": [
+     1.2,
+     1.2,
+     1.2
+    ]
+   },
+   "sphere": {
+    "c": "I",
+    "r": 2.0785
+   },
+   "segments": [
+    {
+     "a": "S",
+     "b": "A"
+    },
+    {
+     "a": "S",
+     "b": "B"
+    },
+    {
+     "a": "S",
+     "b": "C",
+     "hl": true
+    },
+    {
+     "a": "A",
+     "b": "B"
+    },
+    {
+     "a": "B",
+     "b": "C"
+    },
+    {
+     "a": "A",
+     "b": "C",
+     "dash": true
+    },
+    {
+     "a": "I",
+     "b": "B",
+     "hl2": true,
+     "label": "R"
+    }
+   ],
+   "rightAngles": [
+    {
+     "at": "A",
+     "a": "S",
+     "b": "B"
+    },
+    {
+     "at": "B",
+     "a": "A",
+     "b": "C"
+    }
+   ],
+   "labels": [
+    "S",
+    "A",
+    "B",
+    "C",
+    "I"
+   ],
+   "legend": "Tô đỏ: đường kính SC; tô xanh: bán kính R = IB."
+  }
+ }
+}

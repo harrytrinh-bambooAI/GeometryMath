@@ -1,5 +1,7 @@
 import type { FeatureModule } from '../types.ts';
 import { DocPage } from './DocPage.tsx';
+import { DraftDetailPage } from './DraftDetailPage.tsx';
+import { MyDraftsPage } from './MyDraftsPage.tsx';
 import { LibraryPage } from './LibraryPage.tsx';
 import { QueuePage } from './QueuePage.tsx';
 import { SharedPage } from './SharedPage.tsx';
@@ -20,6 +22,9 @@ export const feature: FeatureModule = {
     { path: 'kho-de-cua-toi/de/:id', element: <DocPage /> },
     { path: 'kho-de-cua-toi/kho-chung/:id', element: <SharedPage /> },
     { path: 'kho-de-cua-toi/hang-doi-soat', element: <QueuePage /> },
+    // T-261128-79 (UAT-04): thay /gv/de-cua-toi của S2-E3 (route cùng đường dẫn: epic sau thay epic trước) + trang chi tiết
+    { path: 'de-cua-toi', element: <MyDraftsPage /> },
+    { path: 'de-cua-toi/:id', element: <DraftDetailPage /> },
   ],
   studentRoutes: [],
   teacherNav: [{ to: 'kho-de-cua-toi', label: 'Kho của tôi', testId: 's2e6-nav-kho', icon: 'layers' }],

@@ -1,0 +1,49 @@
+/* T-261128-79 · UAT-16: Hỏi đáp AI có ô nhập; khung hình "Chưa có hình". Màu qua token theme. */
+.s2e7-ask {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.s2e7-ask input {
+  flex: 1 1 280px;
+  min-height: var(--touch);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.s2e7-answers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-height: 32vh;
+  overflow: auto;
+}
+.s2e7-answers > li {
+  padding: 8px 10px;
+  border-left: 3px solid var(--pri-line);
+  background: var(--pri-s);
+}
+.s2e7-answers p {
+  margin: 0 0 4px;
+}
+.s2e7-answer-text {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+[data-testid='s2e7-figure-none'] {
+  gap: 10px;
+  align-content: center;
+}

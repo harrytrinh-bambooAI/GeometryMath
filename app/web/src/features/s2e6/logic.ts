@@ -39,3 +39,10 @@ export function chipTone(label: string): string {
       return '';
   }
 }
+
+/** T-261128-79 (UAT-14): tiêu đề là đoạn đầu bị cắt của đề (máy chủ lấy dòng đầu) -> hiện thêm "…" sau tiêu đề. */
+export function cutTitle(title: string, preview?: string | null): boolean {
+  const t = title.trim();
+  const p = (preview ?? '').trim();
+  return t.length > 0 && p.length > t.length && p.startsWith(t.replace(/…$/, ''));
+}
