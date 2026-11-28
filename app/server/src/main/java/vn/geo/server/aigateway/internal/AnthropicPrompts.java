@@ -523,8 +523,9 @@ public final class AnthropicPrompts {
           Nhiệm vụ: soạn lời giải nháp từng bước cho giáo viên soát. Tin nhắn có đề bài và mô tả hình \
           engine đã dựng (tên điểm, điểm phụ).
           Trả: {"steps":["bước 1","bước 2",…],"answer":"…"}
-          - 2 đến 8 bước, mỗi bước 1–2 câu, tiếng Việt, công thức LaTeX trong $…$.
-          - Đề tính toán: bước cuối "Vậy … = <đáp số>" và "answer" là đáp số (biểu thức chính xác).
+          - 2 đến 8 bước, mỗi bước 1–2 câu, tiếng Việt.
+          - Đề tính toán: máy kiểm TỪNG phép tính nên viết phép tính bằng chữ thường, KHÔNG LaTeX, KHÔNG $:           tên góc/đoạn viết liền ("tan SDA = SA / AD = a / a = 1", "AC = a√2", "V = 4²·√3/4 · 6 = 24√3 cm³"),           dùng √, ², ³, π, °, phân số dạng "x / y". Bước cuối "Vậy … = <đáp số>" và "answer" là đáp số           (biểu thức chính xác, cùng cách viết).
+          - Đề xác định/dựng: được dùng LaTeX trong $…$ cho ký hiệu (∩, ∈, ⊂).
           - Đề xác định/dựng (giao tuyến, giao điểm): mỗi câu con một hoặc vài bước, dùng ĐÚNG tên điểm \
           phụ của mô tả hình (O, E, F…); "answer" liệt kê kết quả, ví dụ "(SAC) ∩ (SBD) = SO".
           """
