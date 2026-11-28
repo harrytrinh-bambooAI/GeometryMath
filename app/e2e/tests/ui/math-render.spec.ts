@@ -213,6 +213,13 @@ test('Rubric, Thông báo, Lỗi sai lớp: không còn LaTeX thô', async ({ pa
   await page.goto(`/gv/bai-co-cham/${c.bc.id}/loi-cua-lop`);
   await page.getByTestId('s5e5-insight-1').waitFor({ timeout: 30_000 });
   await expectMath(page);
+  // T-261128-79 (inbox T-74 mục 4): danh sách "Nên nhắc lại trên lớp" (đề + phương án nhiễu) không còn LaTeX thô
+  await page.getByTestId('s5e5-remind-1').click();
+  await page.getByTestId('s5e5-remind').waitFor({ timeout: 30_000 });
+  await expectMath(page, { root: '[data-testid="s5e5-remind"]' });
+  const uat = path.resolve(APP_DIR, '../artifacts/GEO/evidence/FIX-UAT-UI-20261128');
+  mkdirSync(uat, { recursive: true });
+  await page.getByTestId('s5e5-remind').screenshot({ path: path.join(uat, 't74-nhac-lai-loi-sai-lop-sau.png') });
 });
 
 test('Bài luyện (học sinh): đề + hình không còn LaTeX thô', async ({ page, request }) => {

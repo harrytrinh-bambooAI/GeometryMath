@@ -106,7 +106,7 @@ export function ClassErrorsPage() {
         <ol className="s5e5-errors-insights" data-testid="s5e5-errors-insights">
           {data.insights.map((i) => (
             <li key={i.n} data-testid={`s5e5-insight-${i.n}`}>
-              <p><MathText text={i.text} /></p>
+              <MathText text={i.text} as="div" />
               <p className="s5e5-muted">
                 {i.criterion ? `Tiêu chí ${i.criterion}` : ''}
                 {i.label ? ` · ${labelName(i.label)}` : ''} · AI soạn, giáo viên xem lại
@@ -145,8 +145,13 @@ export function ClassErrorsPage() {
                     checked={picked.includes(s.problemVersionId)}
                     onChange={() => setPicked(toggle(picked, s.problemVersionId))}
                   />{' '}
-                  {s.code} · <MathText text={s.statement} />
-                  {s.distractorMatch && s.distractor ? ` (nhiễu: ${s.distractor})` : ''}
+                  {s.code} · <MathText text={s.statement} inline />
+                  {/* T-261128-79 (inbox T-74 mục 4): phương án nhiễu là biểu thức LaTeX -> KaTeX, không hiện chuỗi thô */}
+                  {s.distractorMatch && s.distractor ? (
+                    <span data-testid={`s5e5-distractor-${s.code}`}>
+                      {' '}(nhiễu: <MathText text={s.distractor} inline />)
+                    </span>
+                  ) : null}
                 </label>
               </li>
             ))}
@@ -155,7 +160,7 @@ export function ClassErrorsPage() {
             <ul data-testid="s5e5-remind-docs">
               {sug.docs.map((d) => (
                 <li key={d.id}>
-                  Tài liệu {d.code} · {d.title} (v{d.version})
+                  Tài liệu {d.code} · <MathText text={d.title} inline /> (v{d.version})
                 </li>
               ))}
             </ul>

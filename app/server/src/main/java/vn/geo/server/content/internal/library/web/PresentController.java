@@ -15,9 +15,28 @@ import vn.geo.server.content.internal.library.service.PresentService;
 public class PresentController {
 
   private final PresentService service;
+  private final vn.geo.server.content.internal.library.service.LibrarySolutionService solutions;
 
-  public PresentController(PresentService service) {
+  public PresentController(
+      PresentService service,
+      vn.geo.server.content.internal.library.service.LibrarySolutionService solutions) {
     this.service = service;
+    this.solutions = solutions;
+  }
+
+  /** T-261128-79 (UAT-16): câu hỏi Hỏi đáp AI; {@code hidden} = đang Che lời giải. */
+  public record AskBody(String question, Boolean hidden) {}
+
+  @org.springframework.web.bind.annotation.PostMapping("/api/v1/teacher/present/{docId}/ask")
+  public vn.geo.server.content.internal.library.service.LibraryViews.PresentAnswer ask(
+      @PathVariable UUID docId,
+      @org.springframework.web.bind.annotation.RequestBody(required = false) AskBody body) {
+    java.util.List<String> steps = service.load(docId).steps();
+    return solutions.ask(
+        docId,
+        body == null ? null : body.question(),
+        body == null || body.hidden() == null || body.hidden(),
+        steps);
   }
 
   @GetMapping("/api/v1/teacher/present/{docId}/preflight")

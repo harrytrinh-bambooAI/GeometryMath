@@ -32,9 +32,29 @@ import vn.geo.server.content.internal.library.service.LibraryViews.StudentLibrar
 public class LibraryController {
 
   private final LibraryService service;
+  private final vn.geo.server.content.internal.library.service.LibrarySolutionService solutions;
 
-  public LibraryController(LibraryService service) {
+  public LibraryController(
+      LibraryService service,
+      vn.geo.server.content.internal.library.service.LibrarySolutionService solutions) {
     this.service = service;
+    this.solutions = solutions;
+  }
+
+  /** T-261128-79 (UAT-15): bước lời giải giáo viên tự viết. */
+  public record StepsBody(java.util.List<String> steps) {}
+
+  /** T-261128-79 (UAT-15): "Tạo lời giải bằng AI" cho đề chưa có lời giải. */
+  @PostMapping("/api/v1/teacher/library/problems/{id}/solution/ai")
+  public DocDetail generateSolution(@PathVariable UUID id) {
+    return solutions.generate(id);
+  }
+
+  /** T-261128-79 (UAT-15): "Tự viết lời giải" (phiên bản 1, nhãn "Đang sửa"). */
+  @PostMapping("/api/v1/teacher/library/problems/{id}/solution")
+  public DocDetail writeSolution(
+      @PathVariable UUID id, @RequestBody(required = false) StepsBody body) {
+    return solutions.write(id, body == null ? null : body.steps());
   }
 
   public record CreateBody(String title, String statement) {}

@@ -470,6 +470,48 @@ public class LibraryRepository {
         .update();
   }
 
+  /**
+   * T-261128-79 (UAT-15): lời giải ĐẦU TIÊN của đề chưa có lời giải (AI soạn hoặc giáo viên tự
+   * viết). Chỉ ghi khi {@code latest_version = 0} (khóa dòng đề); đã có lời giải thì trả false
+   * (CONFLICT ở tầng dịch vụ).
+   */
+  @org.springframework.transaction.annotation.Transactional
+  public boolean insertAuthoredFirstVersion(
+      UUID id,
+      UUID doc,
+      String stepsJson,
+      boolean aiAuthored,
+      UUID author,
+      String note,
+      Instant at) {
+    int n =
+        jdbc.sql(
+                "UPDATE solution_doc SET latest_version = 1 WHERE org_id = :orgId AND id = :doc"
+                    + " AND latest_version = 0")
+            .param("doc", doc)
+            .update();
+    if (n != 1) {
+      return false;
+    }
+    jdbc.sql(
+            """
+            INSERT INTO solution_version (id, org_id, doc_id, version, steps, ai_authored, author_user_id, note,
+                                          human_status, created_at)
+            VALUES (:id, :orgId, :doc, 1, CAST(:steps AS jsonb), :ai, :author, :note,
+                    CAST(:human AS solution_human_status), :at)
+            """)
+        .param("id", id)
+        .param("doc", doc)
+        .param("steps", stepsJson)
+        .param("ai", aiAuthored)
+        .param("author", aiAuthored ? null : author)
+        .param("note", note)
+        .param("human", aiAuthored ? "ai_drafted" : "editing")
+        .param("at", odt(at))
+        .update();
+    return true;
+  }
+
   // ---------------------------------------------------------------- Trình chiếu (S2-E7)
 
   /**

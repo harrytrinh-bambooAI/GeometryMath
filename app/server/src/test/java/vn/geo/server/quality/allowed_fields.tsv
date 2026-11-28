@@ -1844,3 +1844,26 @@ db	grade_review_open	org_id	Giờ mở màn chấm lần đầu cho KPI (g) (BR-
 db	grade_review_open	submission_id	Giờ mở màn chấm lần đầu cho KPI (g) (BR-S5E6-15, V847)	PO-64
 db	grade_review_open	teacher_id	Giờ mở màn chấm lần đầu cho KPI (g) (BR-S5E6-15, V847)	PO-64
 db	grade_review_open	opened_at	Giờ mở màn chấm lần đầu cho KPI (g) (BR-S5E6-15, V847)	PO-64
+# --- T-261128-79 ---
+api	api	canReview	Khóa JSON của API: hộp bài giảng, giáo viên được soát (UAT-13, LectureController)	PO-65
+api	api	figure	Khóa JSON của API: hộp bài giảng, hình minh hoạ tĩnh (UAT-12, LectureController)	PO-65
+api	api	hidden	Khóa JSON của API: Trình chiếu, đang che lời giải khi hỏi AI (UAT-16, PresentController#ask)	PO-65
+api	api	preview	Khóa JSON của API: thẻ đề, đoạn đầu của đề (UAT-14, LibraryController)	PO-65
+api	api	returnReason	Khóa JSON của API: hộp bài giảng, lý do trả lại, chỉ giáo viên (UAT-13)	PO-65
+api	api	reviewStatus	Khóa JSON của API: hộp bài giảng, trạng thái soát (UAT-13)	PO-65
+api	api	reviewStatusLabel	Khóa JSON của API: hộp bài giảng, nhãn trạng thái soát (UAT-13)	PO-65
+api	api	reviewedAt	Khóa JSON của API: hộp bài giảng, giờ duyệt (UAT-13)	PO-65
+api	api	reviewedByMe	Khóa JSON của API: hộp bài giảng, người xem là người duyệt (UAT-13; không lộ mã người duyệt)	PO-65
+db	lecture	review_status	Bài giảng: soát tại hộp bài giảng (UAT-13, V865)	PO-65
+db	lecture	reviewed_by	Bài giảng: soát tại hộp bài giảng (UAT-13, V865)	PO-65
+db	lecture	reviewed_org	Bài giảng: soát tại hộp bài giảng (UAT-13, V865)	PO-65
+db	lecture	reviewed_at	Bài giảng: soát tại hộp bài giảng (UAT-13, V865)	PO-65
+db	lecture	return_reason	Bài giảng: soát tại hộp bài giảng (UAT-13, V865)	PO-65
+db	lecture_review_log	id	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
+db	lecture_review_log	org_id	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
+db	lecture_review_log	lecture_id	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
+db	lecture_review_log	user_id	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
+db	lecture_review_log	action	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
+db	lecture_review_log	reason	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
+db	lecture_review_log	body_edited	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
+db	lecture_review_log	at	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65

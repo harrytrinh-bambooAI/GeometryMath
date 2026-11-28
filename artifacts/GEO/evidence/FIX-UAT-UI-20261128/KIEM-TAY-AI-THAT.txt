@@ -1,0 +1,47 @@
+Phiên bản: v1.0 · 2026-11-28 · T-261128-79 · Kiểm tay UAT-15/16 với AI thật (Anthropic claude-sonnet-5-5; khoá nạp từ ~/.zshrc, không in) trên máy chủ worktree uat-ui (cổng 8961, geo_e2e@54961). 6 lượt AI: 2 lời giải (HKG-01, đề UAT-03) + 4 hỏi đáp trình chiếu (che / không che).
+
+## HKG-01 · Tạo lời giải bằng AI: HTTP 200 trong 4.0s · nhãn: Cần xem lại / AI soạn · hasSolution=True · 4 bước
+  1. Xác định hình chiếu của SD lên đáy: 1. SA ⊥ (ABCD) nên A là hình chiếu của S lên (ABCD).
+2. D thuộc (ABCD) nên D là hình chiếu của chính nó.
+3. Vậy hình chiếu của SD lên (ABCD) là AD.
+Vì sao: Hình chiếu của đường thẳng lên mặt phẳng đi qua hình chiếu của hai điểm thuộc đường thẳng đó.
+  2. Xác định góc cần tìm: 1. Góc giữa SD và mặt đáy là góc giữa SD và hình chiếu AD của nó.
+2. Do đó góc cần tìm là ∠SDA.
+Vì sao: Góc giữa đường thẳng và mặt phẳng bằng góc giữa đường thẳng đó và hình chiếu của nó lên mặt phẳng.
+  3. Tính góc trong tam giác SAD: 1. SA ⊥ (ABCD) nên SA ⊥ AD, tam giác SAD vuông tại A.
+2. tan∠SDA = SA/AD = a/a = 1.
+3. Suy ra ∠SDA = 45°.
+Vì sao: Trong tam giác vuông, tang của góc nhọn bằng cạnh đối chia cạnh kề; tan 45° = 1.
+  4. Kết luận: 45°
+  Hỏi đáp AI (che=True) HTTP 200 4.7s kind=refused_answer: - Em chưa thể nêu đáp số, nhưng có thể gợi ý cách tự tìm.
+- Vì SA ⊥ (ABCD) nên hình chiếu vuông góc của S lên mặt đáy là A, suy ra hình chiếu của SD lên (ABCD) là AD, và góc cần tìm là góc SDA.
+- Xét tam giác SAD vuông tại A, dùng SA và AD (đều đã cho theo a) để chọn tỉ số lượng giác phù hợp, từ đó suy ra góc.
+  Hỏi đáp AI (che=False) HTTP 200 4.3s kind=hint: - Em hãy xác định hình chiếu vuông góc của S lên mặt phẳng (ABCD), dựa vào giả thiết SA ⊥ (ABCD).
+- Từ đó tìm hình chiếu của đường thẳng SD lên (ABCD), rồi chỉ ra góc giữa SD và mặt đáy là góc giữa SD với hình chiếu đó.
+- Sau đó em xét tam giác vuông chứa góc này và dùng tỉ số lượng giác với các cạnh đã cho.
+## UAT-03 · Tạo lời giải bằng AI: HTTP 200 trong 7.5s · nhãn: Cần xem lại / AI soạn · hasSolution=True · 4 bước
+  1. Câu 1: (SAC) và (SBD): 1. Gọi O = AC ∩ BD (hai đường chéo của tứ giác cắt nhau).
+2. O ∈ AC ⊂ (SAC) và O ∈ BD ⊂ (SBD), nên O là điểm chung của hai mặt phẳng.
+3. S cũng là điểm chung của (SAC) và (SBD).
+4. Vậy (SAC) ∩ (SBD) = SO.
+Vì sao: Hai mặt phẳng phân biệt có hai điểm chung phân biệt S và O thì g
+  2. Câu 2: (SAB) và (SCD): 1. AB và CD không song song và cùng nằm trong (ABCD), nên cắt nhau tại E = AB ∩ CD.
+2. E ∈ AB ⊂ (SAB) và E ∈ CD ⊂ (SCD), nên E là điểm chung.
+3. S cũng là điểm chung của (SAB) và (SCD).
+4. Vậy (SAB) ∩ (SCD) = SE.
+Vì sao: Hai đường thẳng cùng nằm trong một mặt phẳng và không so
+  3. Câu 3: (SAD) và (SBC): 1. AD và BC không song song và cùng nằm trong (ABCD), nên cắt nhau tại F = AD ∩ BC.
+2. F ∈ AD ⊂ (SAD) và F ∈ BC ⊂ (SBC), nên F là điểm chung.
+3. S cũng là điểm chung của (SAD) và (SBC).
+4. Vậy (SAD) ∩ (SBC) = SF.
+Vì sao: Lập luận giống câu 2: hai mặt phẳng phân biệt có hai điể
+  4. Kết luận: (SAC)∩(SBD) = SO với O = AC∩BD; (SAB)∩(SCD) = SE với E = AB∩CD; (SAD)∩(SBC) = SF với F = AD∩BC
+  Hỏi đáp AI (che=True) HTTP 200 4.8s kind=refused_answer: Em chưa thể nêu đáp án của bài này, nhưng em có thể tự tìm giao tuyến theo các bước sau:
+- Điểm S thuộc cả hai mặt phẳng trong mỗi câu, nên S là một điểm chung thứ nhất.
+- Tìm điểm chung thứ hai: lấy giao điểm của hai đường thẳng nằm trong mặt phẳng (ABCD), mỗi đường thuộc một mặt phẳng cần xét.
+- Câu 1: xét hai đường chéo AC và BD của tứ giác.
+- Câu 2 và 3: xét các cặp cạnh đối. Đề cho các cạnh đ
+  Hỏi đáp AI (che=False) HTTP 200 7.0s kind=hint: - Giao tuyến của hai mặt phẳng là đường thẳng đi qua hai điểm chung, nên em hãy tìm hai điểm chung cho mỗi câu.
+- Cả ba cặp mặt phẳng đều chứa điểm S, nên S đã là một điểm chung.
+- Điểm chung thứ hai nên tìm trong mặt phẳng (ABCD): ở mỗi câu, xác định hai đường thẳng của đáy lần lượt nằm trong hai mặt phẳng đó, rồi tìm giao điểm của chúng.
+- Đề cho các cạnh đối không song song để em chắc chắn các 
