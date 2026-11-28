@@ -539,3 +539,9 @@ Mỗi lỗi: UAT-NN · Mục tiêu / Nguồn (màn, bước, ảnh) / Xong khi /
 - Ngoài phạm vi: chế độ chiếu nhiều màn hình; ghi âm/ghi hình buổi chiếu.
 - Phụ thuộc: UAT-03, UAT-07, UAT-10, UAT-15.
 
+
+### Sau T-78 (gộp 83b179d) — việc nhỏ còn
+- UAT-17 · Hình dựng từ AI quá nhỏ/dồn góc khi có điểm phụ ở xa (đề owner: F = AD∩BC nằm xa → cả khối thu nhỏ) · ảnh `artifacts/GEO/evidence/FIX-UAT-AI-20261128/uat03-owner-sau.png` · Xong khi: khung hình tự chọn tỉ lệ/khung nhìn để khối chính chiếm ≥ 50 % khung, điểm phụ xa vẫn thấy (hoặc thu gọn đoạn kéo dài).
+- UAT-18 · Ký hiệu "∦" (không song song) hiện ô vuông do font thiếu glyph · cùng ảnh · Xong khi: font dự phòng có glyph hoặc render qua KaTeX (`\nparallel`).
+- T-78 rủi ro: chỉ HKG-01 ra "Đã kiểm chứng" (HKG-02/04/06 chạy trước khi sửa prompt, chưa chạy lại; HKG-03 StepCheck đọc sai "cm³"); khoá mới `GEO_DRAFT_STAGE_LIMIT_MS` (đặt 60000–90000 khi AI thật); nháp trống/trùng chỉ ẩn (không có quyền DELETE); ô ảnh tự học HS (features/e2) chưa có dán ảnh.
+- Sự cố T-78: lần bật đầu máy chủ của agent nối nhầm cổng 54329 (env.sh không nạp trong zsh) → Flyway tạo schema trong DB geo_e2e rỗng ở cụm 54329; không request/AI nào chạy; bản owner 54359 không bị đụng. Chưa dọn (54329 = cổng cấm của worktree) — owner quyết có drop không.
