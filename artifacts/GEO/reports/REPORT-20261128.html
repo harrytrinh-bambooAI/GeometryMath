@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Báo cáo tiến độ GEO</title>
+<style>
+@page{size:A4;margin:14mm 14mm 16mm}
+:root{--g1:#0f3d2e;--g2:#1d5a43;--lime:#c8dc32;--ink:#1b2a24;--mut:#5b6b63;--line:#d9e3dd;--soft:#f2f7f4}
+*{box-sizing:border-box}
+body{font-family:'Be Vietnam Pro','Inter',-apple-system,'Segoe UI',sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.5;margin:0;background:#fff}
+.cover{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:14px;padding:26px 28px;margin-bottom:18px}
+.tag{color:var(--lime);letter-spacing:.28em;font-weight:700;font-size:9pt}
+h1{font-size:22pt;margin:6px 0 4px;line-height:1.2}
+.sub{opacity:.85;font-size:10pt}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:17pt;color:var(--lime)}
+.kpi span{font-size:8.5pt;opacity:.9}
+h2{font-size:13pt;color:var(--g1);border-left:4px solid var(--lime);padding-left:8px;margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:4px 0 6px}
+th{background:var(--g1);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;background:#e6efe9;border-top:2px solid var(--g1)}
+ul{margin:4px 0 6px 18px;padding:0}
+li{margin:2px 0}
+.note{font-size:8.5pt;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;break-inside:avoid}
+.card h3{margin:0 0 4px;font-size:10.5pt;color:var(--g2)}
+.ok{color:#1d7a4a;font-weight:700}
+.warn{color:#a15c00;font-weight:700}
+.foot{margin-top:18px;font-size:8.5pt;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+table,.card,.cover{break-inside:avoid}
+h2{break-after:avoid}
+</style></head><body>
+
+<div class="cover">
+  <div class="tag">PRESENTED BY BAMBOOAI</div>
+  <h1>Hình Học Không Gian Cùng AI<br>Báo cáo kết quả và thời gian thực hiện</h1>
+  <div class="sub">Dự án GEO · chặng 1 (MVP), 2, 3, 5 · 22/11/2026 – 28/11/2026 · Phiên bản v1.0 · 28/11/2026</div>
+  <div class="kpis">
+    <div class="kpi"><b>≈ 45 giờ</b><span>tổng thời gian agent<br>(mọi loại việc)</span></div>
+    <div class="kpi"><b>≈ 33 giờ</b><span>thời gian agent viết code<br>(Dev + sửa lỗi)</span></div>
+    <div class="kpi"><b>2059 / 2063</b><span>test hồi quy trọn bộ đạt<br>(4 bỏ qua, 0 trượt)</span></div>
+    <div class="kpi"><b>490</b><span>commit trong 7 ngày<br>(22–28/11)</span></div>
+  </div>
+</div>
+
+<section>
+<h2>1. Tóm tắt</h2>
+<ul>
+  <li>Đã xong code và kiểm thử tự động cho <b>4 chặng</b>: chặng 1 (MVP), chặng 2, chặng 3, chặng 5. Hồi quy trọn bộ trên bản gộp cuối: <b>2059/2063 test đạt</b>, 0 trượt, phủ <b>1158/1158 mã test case</b>.</li>
+  <li>Đã sửa toàn bộ lỗi hiển thị công thức toán (KaTeX dùng chung, khoảng 110 chỗ) và lỗi mất hình khi quay demo.</li>
+  <li>Đã có <b>video giới thiệu tiếng Việt</b> style BambooAI (11:34) và <b>17 video hướng dẫn sử dụng</b> (12 giáo viên, 5 học sinh).</li>
+  <li>Còn chờ owner: nghiệm thu phát hành chặng 5, bench chấm AI thật, một số ca kiểm tay (ảnh HEIC iPhone, 7 ca chặng 3).</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Thời gian agent chạy</h2>
+<table>
+<tr><th>Chặng</th><th>Phạm vi code</th><th class="n">Giờ agent</th></tr>
+<tr><td><b>1 · MVP</b></td><td>Khung máy chủ + web, AI, kho 40 đề, điện thoại</td><td class="n">≈ 5–7</td></tr>
+<tr><td><b>2</b></td><td>8 nhóm tính năng S2-E1 → E9</td><td class="n">9,5</td></tr>
+<tr><td><b>3</b></td><td>5 nhóm tính năng S3-E1 → E6 + dữ liệu mẫu</td><td class="n">5,1</td></tr>
+<tr><td>2 + 3 dùng chung</td><td>Kiến trúc, khung chung, hệ theme, ổn định e2e, hồi quy</td><td class="n">4,5</td></tr>
+<tr><td><b>5</b></td><td>15 task S5-E1 → E6 + 4 lần sửa lỗi + công cụ E2E</td><td class="n">8,1</td></tr>
+<tr class="tot"><td colspan="2">Tổng thời gian viết code</td><td class="n">≈ 32–34</td></tr>
+</table>
+<table>
+<tr><th>Loại việc (mọi chặng)</th><th class="n">Giờ agent</th></tr>
+<tr><td>Code (Dev + sửa lỗi, gồm sửa lỗi lẻ chưa gán chặng)</td><td class="n">32,7</td></tr>
+<tr><td>Nội dung, prompt, dữ liệu mẫu (đề, lời giải, giáo án)</td><td class="n">4,4</td></tr>
+<tr><td>Video demo (tiếng Anh T-73 + tiếng Việt + hướng dẫn)</td><td class="n">2,4</td></tr>
+<tr><td>Soát độc lập / review</td><td class="n">2,2</td></tr>
+<tr><td>Spec, thiết kế, kế hoạch</td><td class="n">2,2</td></tr>
+<tr><td>Chạy test E2E (phần có log)</td><td class="n">0,7</td></tr>
+<tr class="tot"><td>Tổng</td><td class="n">≈ 44,6</td></tr>
+</table>
+<p class="note">Cách đo: lấy từ log tiến độ của từng agent (dòng log đầu → dòng log cuối, bỏ khoảng nghỉ trên 4 giờ). Đây là số tối thiểu, chưa tính lúc agent đọc brief trước dòng log đầu. Chặng 1 chưa có log này nên ước lượng từ giờ commit (khoảng cách giữa 2 commit ≤ 60 phút). Đây là giờ agent: nhiều agent chạy song song nên giờ đồng hồ thực tế ngắn hơn. Đối chiếu với các agent chạy hôm nay: giờ đo theo log lệch giờ thật không quá 1 phút.</p>
+</section>
+
+<section>
+<h2>3. Tính năng đã làm được</h2>
+<div class="two">
+  <div class="card"><h3>Chặng 1 · MVP: học hình không gian</h3><ul>
+    <li>Kho đề có lọc, nhãn "Đã kiểm chứng"; dữ liệu thật HKG-01..06</li>
+    <li>Hình 3D xoay, vẽ thêm điểm/đoạn, đo độ dài và góc trên hình</li>
+    <li>Gợi ý từng bậc; lời giải từng bước mở theo giờ giáo viên đặt</li>
+    <li>Giáo viên giao bài, theo dõi lớp theo thời gian thực</li>
+    <li>Đáp số kiểm chứng bằng engine tính toán</li></ul></div>
+  <div class="card"><h3>Chặng 2 · AI đồng hành</h3><ul>
+    <li>Gõ đề → AI đọc đề, dựng hình 3D, giải, kiểm chứng (4 bước)</li>
+    <li>Lời giải có câu "vì sao"; trình chiếu từng bước trên lớp</li>
+    <li>Bài luyện chấm tự động, bàn phím toán</li>
+    <li>Soạn đề nháp, câu chưa kiểm chứng xếp cuối</li></ul></div>
+  <div class="card"><h3>Chặng 3 · Lớp học</h3><ul>
+    <li>Lớp học thật, học sinh xin vào, giáo viên duyệt</li>
+    <li>Bảng kết quả lớp × bài; Tổng quan giáo viên</li>
+    <li>Hệ 4 theme (Giấy kẻ ô, Bảng điều khiển gọn, Lớp học sáng, Bảng đen tối)</li></ul></div>
+  <div class="card"><h3>Chặng 5 · Trợ lý giáo viên</h3><ul>
+    <li>Soạn giáo án theo PPCT; ra đề theo ma trận, nhiều mã đề</li>
+    <li>Soạn đề nháp từ tài liệu; kho tri thức + hỏi đáp có nguồn</li>
+    <li>Rubric; học sinh chụp nộp bài viết tay; hàng chờ chấm tay</li>
+    <li>AI đề xuất điểm từng tiêu chí, giáo viên nhận/sửa; báo cáo khớp AI–GV</li>
+    <li>Thông báo do trợ lý soạn; công tắc AI theo lớp; tổng hợp lỗi sai lớp</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4. Kết quả kiểm thử</h2>
+<table>
+<tr><th>Đợt</th><th>Kết quả</th><th>Trạng thái</th></tr>
+<tr><td>E2E chặng 2 + 3</td><td>Giao diện 678/678 · API 285/285 · 1 lỗi nhỏ đã sửa</td><td class="ok">Đạt</td></tr>
+<tr><td>Đặc tả chặng 5 (v1.1)</td><td>6 epic · 37 user story · 219 tiêu chí chấp nhận · 219 test case</td><td class="ok">Xong</td></tr>
+<tr><td>Tester chặng 5</td><td>219/219 test case (giao diện 26/26 chromium + webkit, API 193/193), 0 lỗi</td><td class="ok">Đạt</td></tr>
+<tr><td>Hồi quy trọn bộ (lần 2)</td><td>2059/2063 đạt, 4 bỏ qua, 0 trượt · 1158/1158 mã test case · truy vết --strict đạt</td><td class="ok">Đạt</td></tr>
+<tr><td>Sửa hiển thị toán (28/11)</td><td>Build đạt · test mới 8/8 · test giao diện bị ảnh hưởng 541/541</td><td class="ok">Đạt</td></tr>
+</table>
+</section>
+
+<section>
+<h2>5. Video giới thiệu và hướng dẫn (28/11)</h2>
+<ul>
+  <li><b>Video giới thiệu tiếng Việt</b> 11:34, 1080p, 35 cảnh, phụ đề tiếng Việt in sẵn trên hình, style BambooAI. Ba khoảnh khắc nổi bật: gõ đề → hình 3D; hỏi đáp có nguồn; đọc bài viết tay → AI đề xuất điểm.</li>
+  <li><b>17 video hướng dẫn sử dụng</b> (31–67 giây/video) kèm mục lục <code>GUIDE.md</code> cho trang trợ giúp.</li>
+  <li>Dữ liệu thật: đề lấy từ ngân hàng bài tập, giáo án theo chủ đề lớp 11A1. Giọng đọc tạm (macOS), thay giọng Google được bằng cách thả tệp cùng tên rồi dựng lại bằng một lệnh.</li>
+</ul>
+</section>
+
+<section>
+<h2>6. Còn lại</h2>
+<table>
+<tr><th>Việc</th><th>Ai</th><th>Vì sao</th></tr>
+<tr><td>Nghiệm thu phát hành chặng 5 (gate T-67)</td><td>Owner</td><td>Quyết định phát hành</td></tr>
+<tr><td>Bench chấm AI chữ viết tay (QS5-27, ≈ $32)</td><td>Owner</td><td>Cần duyệt chi phí + khoá AI thật</td></tr>
+<tr><td>Câu chặn QS5-01 (PO-64 thu ảnh), QS5-18 (lưu trữ ảnh)</td><td>Owner / PO</td><td>Quyết định chính sách dữ liệu</td></tr>
+<tr><td>Ca kiểm tay: ảnh HEIC iPhone thật, 7 ca chặng 3</td><td>Owner</td><td>Cần thiết bị thật</td></tr>
+<tr><td>Danh sách "Nhắc lại" ở màn Lỗi sai lớp còn LaTeX thô</td><td>Jarvis</td><td>Lỗi nhỏ, đã ghi inbox</td></tr>
+<tr><td>Thay giọng đọc Google cho video</td><td>Owner</td><td>Owner tự gen giọng</td></tr>
+</table>
+</section>
+
+<div class="foot">Nguồn số liệu: PROGRESS.md · .claude/progress/runner-*.md · .claude/queue.md · git log nhánh worktree-mvp-wave0 · artifacts/GEO/evidence/ (E2E-S23, E2E-S5, FIX-MATH, DEMO-VI). Báo cáo do Jarvis (delivery lead) lập ngày 28/11/2026.<br>
+Lịch sử: v1.0 · 28/11/2026 · bản đầu · Jarvis.</div>
+</body></html>
