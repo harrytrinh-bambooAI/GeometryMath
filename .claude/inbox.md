@@ -545,3 +545,12 @@ Mỗi lỗi: UAT-NN · Mục tiêu / Nguồn (màn, bước, ảnh) / Xong khi /
 - UAT-18 · Ký hiệu "∦" (không song song) hiện ô vuông do font thiếu glyph · cùng ảnh · Xong khi: font dự phòng có glyph hoặc render qua KaTeX (`\nparallel`).
 - T-78 rủi ro: chỉ HKG-01 ra "Đã kiểm chứng" (HKG-02/04/06 chạy trước khi sửa prompt, chưa chạy lại; HKG-03 StepCheck đọc sai "cm³"); khoá mới `GEO_DRAFT_STAGE_LIMIT_MS` (đặt 60000–90000 khi AI thật); nháp trống/trùng chỉ ẩn (không có quyền DELETE); ô ảnh tự học HS (features/e2) chưa có dán ảnh.
 - Sự cố T-78: lần bật đầu máy chủ của agent nối nhầm cổng 54329 (env.sh không nạp trong zsh) → Flyway tạo schema trong DB geo_e2e rỗng ở cụm 54329; không request/AI nào chạy; bản owner 54359 không bị đụng. Chưa dọn (54329 = cổng cấm của worktree) — owner quyết có drop không.
+
+### Kết quả lô sửa UAT (28/11 ~00:00)
+- XONG (T-78, gộp 83b179d): UAT-01, 02, 03, 05, 06, 11, N-1, N-2, N-3 · UAT-08 phương án `artifacts/GEO/work/uat/PLAN-AI.md` chờ owner duyệt.
+- XONG (T-79, gộp f4c7b12): UAT-04, 07, 12, 13, 14, 15, 16 + LaTeX "Nhắc lại" Lỗi sai lớp.
+- UAT-09, UAT-10: hết lỗi từ lần test lại (AI thật).
+- Kiểm của phiên chính trên bản gộp T-78+T-79: e2e trọn bộ L2 1212/1212, math-render 8/8; deploy lại local (AI thật, V865 áp vào geo_dev).
+- UAT-19 · `scripts/env.sh` không nạp `.env.ports` khi chạy trong zsh → máy chủ rơi về cổng mặc định 8080/54329 (gây 2 lần agent T-78, T-79 nối nhầm geo_e2e@54329). Xong khi: env.sh chạy đúng trong bash và zsh (test: `zsh -c 'source scripts/env.sh; echo $GEO_PG_PORT'` = cổng của .env.ports).
+- UAT-20 · Hộp bài giảng phía HS (`features/e4/Lecture.tsx`) chưa dùng `shared/lecture` nên chưa có hình (ngoài phạm vi T-79, sửa 1 import).
+- Còn mở từ T-79: route `/gv/de-cua-toi` đã chuyển sang trang mới ở s2e6 (thay trang cũ s2e3); hình bài giảng vẽ từ `lecture-figures.json` (toạ độ cố định), không gọi engine.
