@@ -615,9 +615,31 @@ Ghi chú chung (task code): cổng riêng trong `app/.env.ports`, khoảng số 
 - Phụ thuộc: T-261128-76
 
 
+## T-261128-78 · FIX-UAT · Màn Thêm đề + AI/engine: UAT-01, 02, 03, 05, 06, 11, N-1, N-2, N-3 + phương án UAT-08 · wt uat-ai · 4h/6M [todo]
+- Mục tiêu: Sửa các lỗi owner báo khi UAT local 28/11 thuộc màn GV Thêm đề (`/gv/them-de`) và luồng AI/engine phía sau, theo đúng "Mục tiêu / Xong khi" của từng mục trong `.claude/inbox.md` §"Lô UAT local 28/11": UAT-01 (ô đề sửa được sau Dựng hình hoặc có nút "Sửa đề"), UAT-02 (tải ảnh → AI vision trả chữ đề, hiện vào ô để sửa), UAT-03 (AI trả dữ liệu dựng hình theo schema engine; engine dựng + kiểm; sửa phân loại để đề KHÔNG GIAN không vào PlaneEngine — log hiện `plane.unsupported`; hỗ trợ dạng bài dựng hình/xác định giao tuyến như đề owner), UAT-05 (không tạo thẻ trùng khi dựng lại cùng đề; đã hết "(đề trống)" khi rời màn), UAT-06 (nhãn đúng trạng thái: dựng lỗi → "Chưa có hình", nút giao tắt kèm lý do), UAT-11 (dán ảnh Ctrl/Cmd+V + kéo-thả ở mọi ô tải ảnh), N-1 (AI trả lời không phải JSON → không 500; bắt lỗi, thử lại có ràng buộc định dạng, báo rõ trên UI), N-2 (tải ảnh lỗi không tạo nháp "(đề trống)"), N-3 ("Thêm đề khác" mở tab Dán chữ mặc định). UAT-08: viết `artifacts/GEO/work/uat/PLAN-AI.md` (bảng điểm xử lý × hiện trạng × cách tích hợp AI × kiểm chứng × chi phí ước tính/lượt × rủi ro) — tài liệu trình owner, phần đã làm trong task này đánh dấu "đã làm".
+- Nguồn: `.claude/inbox.md` §Lô UAT local 28/11 (owner 28/11 21:30–21:50); kết quả test lại `artifacts/GEO/evidence/UAT-RETEST-20261128/RETEST.md` + ảnh; ảnh gốc `artifacts/GEO/evidence/UAT-20261128/`; log `app/.data/deploy-local/server.log` (mvp-wave0); DECISIONS 28/11 (AI Anthropic `claude-sonnet-5-5`, mock chỉ cho test tự động); code `aigateway` (AnthropicPrompts, MockAiProvider, MockAuthoringReplies), engine dựng hình, features web s2e3/s2e4.
+- Xong khi: mỗi mục có test tự động (API/UI, AI giả lập với đáp mẫu theo đúng schema mới) đạt; `make web-build` + test affected đạt; kiểm tay bằng AI thật (khoá từ `~/.zshrc`, `GEO_AI_PROVIDER=anthropic`, `GEO_AI_TIMEOUT=60s`) với đề UAT-03 + ≥ 4 đề HKG → dựng hình đúng, ảnh trước/sau ở `artifacts/GEO/evidence/FIX-UAT-AI-20261128/`; `PLAN-AI.md` tồn tại.
+- Kiểm: `cd app && make web-build && make e2e-affected && test -s ../artifacts/GEO/work/uat/PLAN-AI.md && test $(ls ../artifacts/GEO/evidence/FIX-UAT-AI-20261128/*.png | wc -l) -ge 8`
+- Ngoài phạm vi: các màn của T-261128-79 (Đề của tôi, Kho đề, bài giảng từ khoá, Trình chiếu, lời giải); thay engine hình học; AI tự quyết đáp số / tự lưu / tự giao bài; profile prod; cổng 5432/6379/54329; đọc/in/ghi khoá API; dữ liệu học sinh thật; gửi ra ngoài (ngoài lời gọi AI của chính hệ thống).
+- Model: opus · Ngân sách: 4 giờ · AI thật khi kiểm tay: tối đa 40 lượt
+- Phạm vi tệp: ^(app/server/|app/web/src/(features/s2e3|features/s2e4|features/s5e4|shared)/|app/web/package|app/e2e/tests/|app/db/|artifacts/GEO/evidence/FIX-UAT-AI-20261128/|artifacts/GEO/work/uat/|app/\.env\.ports)
+- Cổng: 54951
+
+## T-261128-79 · FIX-UAT · Các màn khác: UAT-04, 07, 12, 13, 14, 15, 16 · wt uat-ui · 4h/6M [todo]
+- Mục tiêu: Sửa các lỗi owner báo khi UAT local 28/11 ngoài màn Thêm đề, theo đúng "Mục tiêu / Xong khi" từng mục trong `.claude/inbox.md` §"Lô UAT local 28/11": UAT-04 (thẻ "Đề của tôi" mở xem/sửa được), UAT-07 (soát MỌI màn: nội dung nhiều ý thành danh sách gạch đầu dòng/đánh số — component dùng chung kết hợp MathText/KaTeX, prompt AI yêu cầu trả dạng danh sách; bảng màn × loại nội dung + ảnh trước/sau), UAT-12 (bài giảng mở từ từ khoá có HÌNH TĨNH SVG/PNG vẽ từ engine, tô sáng đối tượng chính, nhãn + chú thích; bảng phủ 100 % từ khoá), UAT-13 (nút "Soát ngay" cho giáo viên ở nhãn "Nội dung đang chờ giáo viên soát"; HS không thấy, API duyệt từ HS → 403), UAT-14 (thẻ đề 2–3 dòng + "…" + tooltip toàn văn ở mọi danh sách đề), UAT-15 (đề chưa có lời giải: "Tạo lời giải bằng AI" (engine kiểm; vào hàng Soát) + "Tự viết lời giải" (trình soạn từng bước)), UAT-16 (Trình chiếu: đề dạng danh sách; đề Không gian không hiện placeholder "Hình phẳng của đề"; Hỏi đáp AI có ô nhập + trả lời thật, không nêu đáp số khi đang Che lời giải; nút che/hiện bước tắt kèm lý do khi chưa có lời giải). Ngoài ra sửa lỗi LaTeX thô còn ở danh sách "Nhắc lại" màn Lỗi sai lớp (inbox T-74 mục 4).
+- Nguồn: `.claude/inbox.md` §Lô UAT local 28/11 + mục T-74 còn; `artifacts/GEO/evidence/UAT-RETEST-20261128/RETEST.md` + ảnh; ảnh gốc `artifacts/GEO/evidence/UAT-20261128/`; DECISIONS 28/11 (AI Anthropic `claude-sonnet-5-5`); features web s2e5, s2e6, s2e7, e5, s5e3, s5e5 và component chung `shared/math`.
+- Xong khi: mỗi mục có test tự động (UI/API, AI giả lập) đạt; `make web-build` + test affected đạt; math-render.spec vẫn đạt; ảnh trước/sau ở `artifacts/GEO/evidence/FIX-UAT-UI-20261128/` (≥ 1 cặp/mục); kiểm tay UAT-15/16 với AI thật (khoá từ `~/.zshrc`) trên một đề HKG.
+- Kiểm: `cd app && make web-build && make e2e-affected && npx playwright test e2e/tests/ui/math-render.spec.ts && test $(ls ../artifacts/GEO/evidence/FIX-UAT-UI-20261128/*.png | wc -l) -ge 14`
+- Ngoài phạm vi: màn Thêm đề + luồng đọc ảnh/dựng hình (T-261128-78); đổi quy tắc duyệt/giao đề của PO; viết lại nội dung bài giảng; profile prod; cổng 5432/6379/54329; đọc/in/ghi khoá API; dữ liệu học sinh thật; gửi ra ngoài.
+- Model: opus · Ngân sách: 4 giờ · AI thật khi kiểm tay: tối đa 20 lượt
+- Phạm vi tệp: ^(app/server/|app/web/src/(features/(e5|s2e5|s2e6|s2e7|s3e6|s5e3|s5e5)|shared)/|app/e2e/tests/|app/db/|artifacts/GEO/evidence/FIX-UAT-UI-20261128/|app/\.env\.ports)
+- Cổng: 54961
+
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v0.7 | 2026-11-28 | Thêm T-261128-78 (Thêm đề + AI/engine) và 79 (các màn khác) — lô sửa UAT local owner | Jarvis |
 | v0.6 | 2026-11-28 | T-76: bỏ trần thời lượng, hướng "hứng thú"; thêm T-77 bộ video hướng dẫn sử dụng (owner) | Jarvis |
 | v0.5 | 2026-11-28 | Thêm T-261128-74 (fix KaTeX + hình 3D), 75 (chuẩn bị video VI BambooAI), 76 (quay + dựng bản cuối) theo yêu cầu owner 17:14 | Jarvis |
 | v0.4 | 2026-11-28 | Thêm 17 khối chặng 5 theo PLAN_code-s5 v1.0: T-261128-51 (khung + seed F-S5 + BUG-S23-001), 52–65 (14 task code, đợt W1–W7, 88 ngày dev), 66 tester L6, 67 gate L7 [wait-user]; sửa ghi chú phụ thuộc 'T-50' ở 18, 19 → T-261126-50 (validate báo thiếu) | agent plan-s5 |
