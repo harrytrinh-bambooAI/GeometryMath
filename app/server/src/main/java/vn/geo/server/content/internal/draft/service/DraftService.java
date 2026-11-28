@@ -12,7 +12,6 @@ import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 import vn.geo.server.aigateway.api.AiGateway;
-import vn.geo.server.aigateway.api.AiRequest;
 import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.error.ErrorCode;
 import vn.geo.server.common.id.Uuid7;
@@ -38,6 +37,10 @@ public class DraftService {
   public static final int MIN_CHARS = 10;
   public static final int MAX_CHARS = 2000;
   public static final int PER_HOUR = 20;
+
+  /** N-1: AI không trả được chữ đề đúng định dạng sau khi hỏi lại. */
+  public static final String OCR_FAILED =
+      "AI chưa đọc được chữ trong ảnh này. Thử lại, chụp rõ hơn, hoặc chuyển sang \"Dán chữ\".";
 
   private final DraftRepository repo;
   private final DraftPipeline pipeline;
@@ -124,6 +127,15 @@ public class DraftService {
           Duration.ofSeconds(repo.retryAfterSeconds(me.userId())),
           "Bạn thêm đề hơi nhanh, thử lại sau");
     }
+    if ("text".equals(src) && !text.isBlank()) {
+      // UAT-05: cùng một đề đã có nháp thì dùng lại nháp đó (dựng lại cập nhật bản cũ, không thêm
+      // thẻ)
+      var same = repo.sameStatement(me.userId(), text, null);
+      if (same.isPresent()) {
+        repo.touch(same.get().id());
+        return render.view(repo.draft(same.get().id()).orElseThrow(), null);
+      }
+    }
     UUID id = Uuid7.next();
     repo.insert(id, me.userId(), src, text);
     return render.view(repo.draft(id).orElseThrow(), null);
@@ -169,7 +181,12 @@ public class DraftService {
       }
     }
     checkLength(text, false);
-    repo.updateText(d.id(), text, cellsJson, false);
+    boolean changed = !text.strip().equals(d.statement().strip());
+    repo.updateText(d.id(), text, cellsJson, changed ? false : d.textConfirmed());
+    if (changed && !"editing".equals(d.status())) {
+      // UAT-01: sửa đề sau khi dựng — đề quay về "Đang soạn", hình/lời giải cũ chờ dựng lại
+      repo.setStatus(d.id(), "editing");
+    }
     return render.view(repo.draft(id).orElseThrow(), null);
   }
 
@@ -211,10 +228,38 @@ public class DraftService {
     byte[] clean = ImageSanitizer.strip(img);
     repo.replaceImage(d.id(), clean);
     String prompt = "Ảnh đề (base64): " + Base64.getEncoder().encodeToString(clean);
-    JsonNode r = mapper.readTree(ai.complete(new AiRequest("draft_ocr", prompt)).content());
+    JsonNode r;
+    try {
+      // UAT-02 / N-1: AI đọc ảnh (vision); trả lời không phải JSON thì hỏi lại một lần, vẫn hỏng
+      // thì
+      // báo rõ thay vì 500
+      r =
+          DraftAi.ask(
+              ai::complete,
+              mapper,
+              "draft_ocr",
+              prompt,
+              DraftAi.require(
+                  n -> n.path("cells").isArray() || n.path("text").isTextual(),
+                  "thiếu \"cells\" (mảng các dòng chữ của đề)"));
+    } catch (DraftAi.Failed f) {
+      repo.replaceImage(d.id(), null); // tải lại từ đầu được
+      throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, OCR_FAILED);
+    }
     ArrayNode cells = mapper.createArrayNode();
     List<String> parts = new ArrayList<>();
-    for (JsonNode c : r.path("cells")) {
+    JsonNode source = r.path("cells");
+    if (!source.isArray() || source.isEmpty()) {
+      ArrayNode lines = mapper.createArrayNode();
+      for (String line : r.path("text").asString("").split("\\R")) {
+        lines.addObject().put("text", line).put("confidence", 0.9);
+      }
+      source = lines;
+    }
+    if (r.path("isProblem").isBoolean() && !r.path("isProblem").asBoolean()) {
+      source = mapper.createArrayNode(); // ảnh không phải đề: không đoán chữ
+    }
+    for (JsonNode c : source) {
       String text = c.path("text").asString("").strip();
       if (text.isEmpty()) {
         continue;
@@ -314,6 +359,9 @@ public class DraftService {
       case "text_only" -> throw new AppException(ErrorCode.CONFLICT, "Bản nháp chữ chưa giao được");
       case "editing", "building" -> throw new AppException(ErrorCode.CONFLICT, "Đề chưa dựng xong");
       case "ai_figure" -> {
+        if (!"ai".equals(render.figureSource(d))) {
+          throw new AppException(ErrorCode.CONFLICT, DraftViews.NO_FIGURE_NOTE); // UAT-06
+        }
         if (!confirmAiFigure) {
           throw new AppException(ErrorCode.CONFLICT, DraftViews.ASK_AI_FIGURE);
         }
