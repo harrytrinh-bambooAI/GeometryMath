@@ -593,7 +593,7 @@ Ghi chú chung (task code): cổng riêng trong `app/.env.ports`, khoảng số 
 - Phạm vi tệp: ^(app/e2e/demo-vi/|artifacts/GEO/evidence/DEMO-VI-20261128/|app/\.env\.ports|app/server/src/main/resources/demo/)
 - Cổng: 54941
 
-## T-261128-76 · DEMO · Quay + dựng video tiếng Việt bản cuối sau khi gộp T-74 · wt demo-vi · 1.5h/3M [todo]
+## T-261128-76 · DEMO · Quay + dựng video tiếng Việt bản cuối sau khi gộp T-74 · wt demo-vi · 1.5h/3M [done]
 - Mục tiêu: Gộp worktree-mvp-wave0 (đã có T-74) vào wt demo-vi, quay lại toàn bộ, dựng `GEO-intro-vi-1080p.mp4` bản cuối. Owner 28/11: KHÔNG giới hạn thời lượng — đi chi tiết khi cần, mục tiêu làm người xem HỨNG THÚ với sản phẩm (mở bằng vấn đề thật của GV/HS, khoảnh khắc "wow": hình 3D dựng từ đề, AI trả lời có nguồn, đọc bài viết tay → đề xuất điểm; nhịp có cao trào, kết bằng lợi ích + kêu gọi). Sửa các giả định T-75: đề giao khớp bài viết tay nộp (cùng HKG-01 hoặc đổi ảnh), nhãn nguồn kho tri thức đọc tự nhiên. Soát từng cảnh không còn LaTeX thô / hình mất (trích 1 khung/cảnh vào `frames/`).
 - Nguồn: kết quả T-261128-74, T-261128-75
 - Xong khi: video cuối h264 1920x1080 + aac (không trần thời lượng); `frames/` 1 ảnh/cảnh, 0 khung có LaTeX thô; README.md cách thay giọng Google và dựng lại 1 lệnh.
@@ -604,7 +604,7 @@ Ghi chú chung (task code): cổng riêng trong `app/.env.ports`, khoảng số 
 - Phụ thuộc: T-261128-74, T-261128-75
 
 
-## T-261128-77 · DEMO · Bộ video con hướng dẫn sử dụng (guideline) theo tính năng · wt demo-vi · 3h/5M [todo]
+## T-261128-77 · DEMO · Bộ video con hướng dẫn sử dụng (guideline) theo tính năng · wt demo-vi · 3h/5M [done]
 - Mục tiêu: Sau video giới thiệu, làm bộ video con HƯỚNG DẪN SỬ DỤNG cho người dùng (owner 28/11), mỗi video một tác vụ, xem độc lập: slide mở "Hướng dẫn · <tác vụ>" style BambooAI → thao tác từng bước chậm, có chú thích/khoanh vùng nút cần bấm, lời đọc + phụ đề VI dạng "Bước 1… Bước 2…" → slide tóm tắt + mẹo. Tối thiểu: GV — tạo/nhập đề và dựng hình 3D; giao bài cho lớp; theo dõi lớp; soạn đề bằng AI (từ tài liệu / theo ma trận); soạn giáo án; kho tri thức + hỏi đáp; rubric + chấm bài + nhận AI đề xuất điểm; xem bài viết tay đã nhận dạng; trình chiếu. HS — vào lớp, làm bài trên hình 3D (xoay, vẽ thêm, đo); xem gợi ý/lời giải; hỏi AI; chụp nộp bài viết tay. Dùng chung dữ liệu thật + pipeline giọng thay được của T-75 (mỗi video có lines riêng, giọng thả đè cùng tên). Kèm `GUIDE.md` mục lục (tên video, vai, thời lượng, các bước) để đặt vào trang trợ giúp.
 - Nguồn: kết quả T-261128-75/76; SCRIPT-VI.md; MVP.md, PRODUCT-MASTER.md; app hiện tại sau T-74.
 - Xong khi: ≥ 12 video `guides/NN-<vai>-<tác-vụ>.mp4` (h264 1920x1080 + aac, phụ đề VI burn-in) + `guides/*.srt` + `GUIDE.md`; 1 khung/video ở `guides/frames/`, 0 LaTeX thô.
