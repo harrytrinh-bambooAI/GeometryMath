@@ -14,6 +14,7 @@ import vn.geo.server.content.internal.draft.service.DraftViews.DraftView;
 import vn.geo.server.content.internal.draft.service.DraftViews.JobView;
 import vn.geo.server.content.internal.draft.service.DraftViews.ResultView;
 import vn.geo.server.content.internal.draft.service.DraftViews.StageView;
+import vn.geo.server.content.internal.solution.service.FigureFacts;
 import vn.geo.server.content.internal.solution.service.SolutionReviewService;
 import vn.geo.server.content.internal.solution.service.SolutionViews;
 import vn.geo.server.content.internal.solution.service.SolutionViews.DocView;
@@ -29,16 +30,50 @@ public class DraftRender {
   private final SolutionReviewService solutions;
   private final SubjectRegistry subjects;
   private final JsonMapper mapper;
+  private final FigureFacts facts;
 
   public DraftRender(
       DraftRepository repo,
       SolutionReviewService solutions,
       SubjectRegistry subjects,
-      JsonMapper mapper) {
+      JsonMapper mapper,
+      FigureFacts facts) {
     this.repo = repo;
     this.solutions = solutions;
     this.subjects = subjects;
     this.mapper = mapper;
+    this.facts = facts;
+  }
+
+  // --- T-261128-78 (UAT-06): nhãn theo hình thật có hay không.
+
+  /**
+   * Nguồn hình của lần dựng gần nhất: "engine" | "ai" | "none" (chưa dựng / dựng lỗi không có
+   * hình).
+   */
+  String figureSource(DraftRow d) {
+    JobRow j = repo.lastJob(d.id()).orElse(null);
+    return figureSource(j);
+  }
+
+  private String figureSource(JobRow j) {
+    if (j == null) {
+      return "none";
+    }
+    JsonNode outcome = mapper.readTree(j.outcomeJson());
+    if (!outcome.path("figure").isObject() || outcome.path("figure").isEmpty()) {
+      return "none";
+    }
+    return outcome.path("figureSource").asString("engine");
+  }
+
+  /** "ai_figure" mà không có hình nào: "Chưa có hình", không giao được. */
+  private static boolean noFigure(DraftRow d, String source) {
+    return "ai_figure".equals(d.status()) && !"ai".equals(source);
+  }
+
+  private static String label(DraftRow d, String source) {
+    return noFigure(d, source) ? DraftViews.NO_FIGURE : DraftViews.statusLabel(d.status());
   }
 
   List<CellView> cells(DraftRow d) {
@@ -91,6 +126,10 @@ public class DraftRender {
         scene = null;
       }
     }
+    if (figure.path("space").isObject()) {
+      sceneKind = "space";
+      scene = facts.scene(mapper.writeValueAsString(figure), "needs_review");
+    }
     if (d.docId() == null) {
       return new ResultView(
           null,
@@ -105,7 +144,8 @@ public class DraftRender {
           null);
     }
     DocView v = solutions.view(d.docId(), null);
-    if (figure.hasNonNull("catalogCode")) {
+    if (figure.hasNonNull("catalogCode")
+        || (figure.path("space").isObject() && v.scene() != null)) {
       sceneKind = "space";
       scene = v.scene();
     }
@@ -140,11 +180,12 @@ public class DraftRender {
     if (d.docId() != null) {
       inShelf = solutions.view(d.docId(), null).inMyShelf();
     }
+    String source = figureSource(j);
     return new DraftView(
         d.id(),
         d.source(),
         d.status(),
-        DraftViews.statusLabel(d.status()),
+        label(d, source),
         d.statement(),
         cells,
         d.textConfirmed(),
@@ -155,8 +196,8 @@ public class DraftRender {
         inShelf,
         job,
         result,
-        assignable(d),
-        assignNote(d),
+        assignable(d, source),
+        assignNote(d, source),
         d.assignConfirmedAt() != null,
         d.createdAt());
   }
@@ -168,11 +209,14 @@ public class DraftRender {
     return result(d, j);
   }
 
-  private static boolean assignable(DraftRow d) {
-    return "ready".equals(d.status()) || "ai_figure".equals(d.status());
+  private static boolean assignable(DraftRow d, String source) {
+    return "ready".equals(d.status()) || ("ai_figure".equals(d.status()) && !noFigure(d, source));
   }
 
-  private static String assignNote(DraftRow d) {
+  private static String assignNote(DraftRow d, String source) {
+    if (noFigure(d, source)) {
+      return DraftViews.NO_FIGURE_NOTE;
+    }
     return switch (d.status()) {
       case "text_only" -> DraftViews.TEXT_ONLY;
       case "ai_figure" -> DraftViews.AI_FIGURE;
@@ -184,15 +228,16 @@ public class DraftRender {
   DraftSummary summary(DraftRow d) {
     String s = d.statement().strip();
     String title = s.isEmpty() ? "(đề trống)" : s.length() > 80 ? s.substring(0, 80) + "…" : s;
+    String source = "ai_figure".equals(d.status()) ? figureSource(d) : "engine";
     return new DraftSummary(
         d.id(),
         title,
         d.status(),
-        DraftViews.statusLabel(d.status()),
+        label(d, source),
         d.docId(),
-        assignable(d),
-        assignNote(d),
-        "ai_figure".equals(d.status()),
+        assignable(d, source),
+        assignNote(d, source),
+        "ai_figure".equals(d.status()) && !noFigure(d, source),
         d.createdAt());
   }
 }

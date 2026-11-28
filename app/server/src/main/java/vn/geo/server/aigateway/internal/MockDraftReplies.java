@@ -50,6 +50,9 @@ final class MockDraftReplies {
     String sc = scenario == null ? "" : scenario;
     switch (task) {
       case "draft_ocr" -> {
+        if (sc.equals("s2e3:ocr-garbage")) {
+          return GARBAGE; // N-1: AI trả lời bằng lời, không phải JSON
+        }
         return mapper.writeValueAsString(ocr(prompt));
       }
       case "draft_read" -> {
@@ -64,8 +67,20 @@ final class MockDraftReplies {
         if (sc.equals("s2e3:slow-build")) {
           Thread.sleep(SLOW_MS);
         }
+        if (sc.equals("s2e3:build-garbage")) {
+          return GARBAGE; // N-1: mọi lần hỏi đều không phải JSON
+        }
+        JsonNode r = rule(statement(prompt));
         ObjectNode out = mapper.createObjectNode();
-        out.set("figure", rule(statement(prompt)).path("figure").deepCopy());
+        // T-261128-78: kịch bản "AI sai lần đầu" — lần đầu trả tọa độ sai điều kiện; lần hỏi lại
+        // (prompt
+        // có "Lần trước") trả đúng (UAT-08 b: engine kiểm, AI sửa tối đa N lần).
+        boolean retry = prompt.contains(RETRY_MARK);
+        if (sc.equals("s2e3:build-wrong-first") && !retry && r.has("wrongFigure")) {
+          out.set("figure", r.path("wrongFigure").deepCopy());
+        } else {
+          out.set("figure", r.path("figure").deepCopy());
+        }
         return mapper.writeValueAsString(out);
       }
       case "draft_solve" -> {
@@ -83,6 +98,12 @@ final class MockDraftReplies {
       }
     }
   }
+
+  /** Dấu của lần hỏi lại có phản hồi lỗi (DraftAi trong content gửi kèm). */
+  static final String RETRY_MARK = "Lần trước";
+
+  /** Câu trả lời không phải JSON (như AI thật trả lời bằng lời, RETEST N-1). */
+  static final String GARBAGE = "Mình đã xem đề, đây là hình chóp có đáy là tứ giác.";
 
   private static String statement(String prompt) {
     Matcher m = STATEMENT.matcher(prompt);
@@ -115,6 +136,7 @@ final class MockDraftReplies {
       }
     }
     JsonNode cells = name == null ? null : data.path("ocr").get(name);
+    out.put("isProblem", cells != null && !cells.isEmpty());
     out.set("cells", cells == null ? mapper.createArrayNode() : cells.deepCopy());
     return out;
   }
@@ -166,6 +188,69 @@ final class MockDraftReplies {
   "S2E3-BLANK": []
  },
  "rules": [
+  {
+   "name": "UAT-03",
+   "pattern": "[Xx]ác định giao tuyến",
+   "kind": "space",
+   "figure": {
+    "space": {
+     "solid": "pyramid",
+     "points": {"A": [0, 0, 0], "B": [4, 0, 0], "C": [3, 2, 0], "D": [1, 3, 0], "S": [1.5, 1.2, 4]},
+     "derived": [
+      {"name": "O", "kind": "intersect", "of": [["A", "C"], ["B", "D"]]},
+      {"name": "E", "kind": "intersect", "of": [["A", "B"], ["C", "D"]]},
+      {"name": "F", "kind": "intersect", "of": [["A", "D"], ["B", "C"]]}
+     ],
+     "edges": [["S","A"],["S","B"],["S","C"],["S","D"],["A","B"],["B","C"],["C","D"],["D","A"],["A","C"],["B","D"],["S","O"],["B","E"],["C","E"],["S","E"],["D","F"],["C","F"],["S","F"]],
+     "faces": [["A","B","C","D"],["S","A","B"],["S","B","C"],["S","C","D"],["S","D","A"]],
+     "checks": [
+      {"kind": "not_parallel", "points": ["A", "B", "C", "D"]},
+      {"kind": "not_parallel", "points": ["A", "D", "B", "C"]},
+      {"kind": "coplanar", "points": ["A", "B", "C", "D"]},
+      {"kind": "not_coplanar", "points": ["S", "A", "B", "C"]},
+      {"kind": "line_in_planes", "points": ["S", "O", "S", "A", "C", "S", "B", "D"]},
+      {"kind": "line_in_planes", "points": ["S", "E", "S", "A", "B", "S", "C", "D"]},
+      {"kind": "line_in_planes", "points": ["S", "F", "S", "A", "D", "S", "B", "C"]}
+     ]
+    }
+   },
+   "wrongFigure": {
+    "space": {
+     "solid": "pyramid",
+     "points": {"A": [0, 0, 0], "B": [4, 0, 0], "C": [3, 2, 0], "D": [1, 2, 0], "S": [1.5, 1.2, 4]},
+     "edges": [["S","A"],["S","B"],["S","C"],["S","D"],["A","B"],["B","C"],["C","D"],["D","A"]],
+     "faces": [["A","B","C","D"]],
+     "checks": [{"kind": "not_parallel", "points": ["A", "B", "C", "D"]}]
+    }
+   },
+   "steps": [
+    "1. Gọi $O = AC \\\\cap BD$. $S$ và $O$ cùng thuộc $(SAC)$ và $(SBD)$ nên $(SAC) \\\\cap (SBD) = SO$.",
+    "2. $AB$ và $CD$ không song song, cùng nằm trong $(ABCD)$: gọi $E = AB \\\\cap CD$. Vậy $(SAB) \\\\cap (SCD) = SE$.",
+    "3. $AD$ và $BC$ không song song: gọi $F = AD \\\\cap BC$. Vậy $(SAD) \\\\cap (SBC) = SF$."
+   ]
+  },
+  {
+   "name": "HKG-01",
+   "pattern": "SA ⊥ \\\\(ABCD\\\\), SA = a\\\\. Tính góc giữa SD",
+   "kind": "space",
+   "figure": {
+    "space": {
+     "solid": "pyramid",
+     "template": "pyramid_square_sa",
+     "params": {"a": "a", "sa": "a"},
+     "unit": "a",
+     "chips": [{"text": "SA = a", "points": ["S", "A"]}, {"text": "AD = a", "points": ["A", "D"]}],
+     "asked": [{"name": "", "kind": "angle_line_plane", "points": ["S", "D", "A", "B", "D"]}],
+     "hidden": ["ang:S-D-A", "ang:A-S-D"]
+    }
+   },
+   "steps": [
+    "SA ⊥ (ABCD) nên A là hình chiếu của S, hình chiếu của SD là AD.",
+    "Góc giữa SD và (ABCD) là góc SDA; tam giác SAD vuông tại A.",
+    "tan SDA = SA / AD = a / a = 1",
+    "Vậy góc giữa SD và mặt đáy bằng 45°."
+   ]
+  },
   {
    "name": "FX-10",
    "pattern": "AB = 5, AC = 12, BC = 13",

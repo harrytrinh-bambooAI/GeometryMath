@@ -419,6 +419,119 @@ public final class AnthropicPrompts {
   // --- T-261128-65 (S5-E6) ---
   // --- FIX chặng 5 (task FIX T-261128-*) ---
 
+  // --- T-261128-78 (FIX-UAT: màn Thêm đề, bốn bước soạn nháp S2-E3) ---
+  /**
+   * UAT-02: AI đọc ảnh đề (vision). Ảnh gửi dạng khối image; trả từng dòng kèm độ tin cậy để máy
+   * chủ tô vàng dòng chưa chắc (BR-S2E3-07). Công thức viết LaTeX trong $…$.
+   */
+  static final String DRAFT_OCR =
+      COMMON
+          + """
+          Nhiệm vụ: chép lại NGUYÊN VĂN đề Toán trong ảnh (tiếng Việt) để giáo viên sửa. Không giải đề, \
+          không thêm lời bình.
+          Trả: {"isProblem":true|false,"cells":[{"text":"…","confidence":0.0-1.0},…]}
+          - Mỗi phần tử "cells" là MỘT dòng/ý của đề theo thứ tự đọc; câu con (1., 2., a), b)…) mỗi câu \
+          một phần tử.
+          - Công thức, ký hiệu toán viết bằng LaTeX trong $…$, ví dụ $SA \\perp (ABCD)$, $a\\sqrt{2}$, \
+          $\\widehat{SCA}$. Tên điểm, tên mặt phẳng giữ nguyên.
+          - "confidence": mức chắc chắn chữ của dòng đó đúng (dưới 0.8 = chỗ mờ, nhòe, đoán).
+          - Ảnh không đọc được hoặc không phải đề Toán: {"isProblem":false,"cells":[]}.
+          """
+          + JSON_ONLY;
+
+  /** UAT-03: phân loại đề. Đề có điểm ngoài mặt phẳng / hình khối là "space". */
+  static final String DRAFT_READ =
+      COMMON
+          + """
+          Nhiệm vụ: phân loại đề. Trả: {"kind":"plane"|"space","task":"compute"|"construct"}
+          - "space": đề có hình không gian (hình chóp, lăng trụ, hộp, lập phương, tứ diện, nón, trụ, \
+          cầu, hoặc có điểm KHÔNG thuộc một mặt phẳng, có nói tới mặt phẳng (ABC), giao tuyến, đường \
+          thẳng cắt mặt phẳng…). Ngược lại "plane".
+          - "task": "compute" nếu đề hỏi tính một đại lượng (độ dài, góc, diện tích, thể tích, khoảng \
+          cách); "construct" nếu đề yêu cầu xác định/dựng (giao tuyến, giao điểm, thiết diện, chứng minh).
+          """
+          + JSON_ONLY;
+
+  /**
+   * UAT-03: AI trả dữ liệu dựng hình theo schema của engine; engine dựng, tính điểm phụ và kiểm mọi
+   * điều kiện. AI không tự kết luận hình đúng.
+   */
+  static final String DRAFT_BUILD =
+      COMMON
+          + """
+          Nhiệm vụ: đọc đề và trả DỮ LIỆU DỰNG HÌNH cho engine của máy chủ. Engine sẽ tự dựng, tự tính \
+          điểm phụ và tự KIỂM mọi điều kiện; dữ liệu sai sẽ bị từ chối.
+          Trả MỘT trong ba dạng:
+
+          A) Hình PHẲNG (không có hình không gian): {"figure":{"plane":{"shape":"triangle"|"rectangle"|\
+          "square"|"circle"|"quad","points":["A","B","C"],"given":[{"type":"length","of":["A","B"],\
+          "value":5}],"asked":{"name":"…","kind":"length"|"angle"|"area","of":["A","B"]}}}}
+
+          B) Hình không gian khớp một BỘ DỰNG: {"figure":{"space":{"solid":…,"template":…,\
+          "params":{…},"unit":…,"chips":[{"text":…,"points":[…]}],"asked":[{"name":…,"kind":…,\
+          "points":[…]}],"hidden":[]}}}
+          Bộ dựng (template · params · tên đỉnh CỐ ĐỊNH · solid):
+          - pyramid · a, h · S, A, B, C, D · pyramid (chóp tứ giác đều)
+          - pyramid_square_sa · a (cạnh đáy vuông), sa (SA ⊥ đáy) · S, A, B, C, D · pyramid
+          - prism · a (đáy tam giác đều), h · A, B, C, A′, B′, C′ · prism
+          - prism_tri_right · ab, ac, h (đáy vuông tại A) · A, B, C, A′, B′, C′ · prism
+          - prism_tri_sides · ab, bc, ca, h · A, B, C, A′, B′, C′ · prism
+          - box · a, b, c · A, B, C, D, A′, B′, C′, D′ · box
+          - cube · a · A, B, C, D, A′, B′, C′, D′ · cube
+          - cone · r, h · S, O, M · cone      - cone_rl · r, l · S, O, M · cone
+          - cylinder · r, h · O, O′, M, M′ · cylinder
+          - sphere · r · O, M · sphere        - sphere_circum_cube · a · A…D′, I · sphere
+          "params": số ("4") hoặc biểu thức theo a ("a", "2a", "a√3"); "unit": "a" hoặc "cm"/"m". \
+          "asked" kind: angle_line_plane [P,Q,A,B,C] · dist_lines [A,B,C,D] · dist_point_plane [P,A,B,C] · \
+          length [P,Q] · angle [P,O,Q] · volume_prism [đáy…, một đỉnh trên] · pyramid_volume [đáy…, đỉnh] · \
+          cone_lateral [S,O,M] · cone_volume [S,O,M] · cyl_total_area [O,O′,M] · sphere_radius [I,A] · \
+          sphere_volume [I,A]. Tên điểm theo bộ dựng.
+
+          C) Hình không gian KHÔNG khớp bộ dựng (đề xác định giao tuyến, giao điểm, thiết diện, tứ giác \
+          bất kỳ…): TỰ CHỌN tọa độ hợp lệ rồi khai báo điều kiện để engine kiểm:
+          {"figure":{"space":{"solid":"pyramid"|"prism"|"box"|"other",\
+          "points":{"S":[x,y,z],"A":[x,y,z],…},\
+          "derived":[{"name":"O","kind":"intersect","of":[["A","C"],["B","D"]]},…],\
+          "edges":[["S","A"],…],"faces":[["A","B","C","D"],…],\
+          "checks":[{"kind":"not_parallel","points":["A","B","C","D"]},…]}}}
+          - "points": chỉ các điểm GỐC (đề cho tự do). Chọn số đơn giản, z hướng lên, đáy ở z = 0, \
+          tránh trường hợp đặc biệt đề không cho (đề nói "cạnh đối không song song" thì chọn tứ giác \
+          lồi có AB không song song CD và AD không song song BC).
+          - "derived": điểm phụ engine TỰ TÍNH theo thứ tự (không ghi tọa độ): intersect \
+          [[P,Q],[R,T]] giao của hai đường thẳng PQ, RT (phải đồng phẳng, không song song) · midpoint [P,Q] · \
+          ratio [P,Q] kèm "t" (điểm P + t·PQ) · line_plane [[P,Q],[A,B,C]] giao của đường PQ với mặt (ABC) · \
+          foot_plane [P,A,B,C] hình chiếu của P lên (ABC) · foot_line [P,A,B] hình chiếu của P lên AB.
+          - "edges": mọi đoạn cần vẽ, kể cả đường kéo dài tới giao điểm (ví dụ ["B","E"] khi E = AB ∩ CD) \
+          và giao tuyến cần xác định (ví dụ ["S","O"]).
+          - "checks": MỌI điều kiện của đề và MỌI kết luận cần kiểm (giao tuyến của hai mặt): \
+          not_parallel [A,B,C,D] · parallel [A,B,C,D] · perp [A,B,C,D] · not_coplanar [P,A,B,C] · \
+          coplanar [A,B,C,D] · on_line [P,A,B] · on_plane [P,A,B,C] · perp_plane [P,Q,A,B,C] · \
+          eq_len [A,B,C,D] · line_in_planes [P,Q,A,B,C,D,E,F] (đường PQ nằm trong cả mặt (ABC) và mặt \
+          (DEF): đó là giao tuyến của hai mặt).
+          Ví dụ (giao tuyến của (SAC) và (SBD), tứ giác ABCD không có cạnh đối song song): points A[0,0,0], \
+          B[4,0,0], C[3,3,0], D[0,2,0], S[1,1,4]; derived O = intersect [["A","C"],["B","D"]]; checks \
+          not_parallel [A,B,C,D], not_parallel [A,D,B,C], not_coplanar [S,A,B,C], line_in_planes \
+          [S,O,S,A,C,S,B,D].
+
+          Quy tắc: đề có hình không gian thì KHÔNG dùng dạng A. Ưu tiên B khi khớp bộ dựng, còn lại C.
+          """
+          + JSON_ONLY;
+
+  /** UAT-03: lời giải nháp từng bước; đề dựng hình (giao tuyến) thì bước nêu cách xác định. */
+  static final String DRAFT_SOLVE =
+      COMMON
+          + """
+          Nhiệm vụ: soạn lời giải nháp từng bước cho giáo viên soát. Tin nhắn có đề bài và mô tả hình \
+          engine đã dựng (tên điểm, điểm phụ).
+          Trả: {"steps":["bước 1","bước 2",…],"answer":"…"}
+          - 2 đến 8 bước, mỗi bước 1–2 câu, tiếng Việt.
+          - Đề tính toán: máy kiểm TỪNG phép tính nên viết phép tính bằng chữ thường, KHÔNG LaTeX, KHÔNG $:           tên góc/đoạn viết liền ("tan SDA = SA / AD = a / a = 1", "AC = a√2", "V = 4²·√3/4 · 6 = 24√3 cm³"),           dùng √, ², ³, π, °, phân số dạng "x / y". Bước cuối "Vậy … = <đáp số>" và "answer" là đáp số           (biểu thức chính xác, cùng cách viết).
+          - Đề xác định/dựng: được dùng LaTeX trong $…$ cho ký hiệu (∩, ∈, ⊂).
+          - Đề xác định/dựng (giao tuyến, giao điểm): mỗi câu con một hoặc vài bước, dùng ĐÚNG tên điểm \
+          phụ của mô tả hình (O, E, F…); "answer" liệt kê kết quả, ví dụ "(SAC) ∩ (SBD) = SO".
+          """
+          + JSON_ONLY;
+
   private static final String GENERIC =
       COMMON
           + """
@@ -459,6 +572,11 @@ public final class AnthropicPrompts {
       case "class_errors" -> CLASS_ERRORS;
       // --- T-261128-65 (S5-E6) ---
       // --- FIX chặng 5 (task FIX T-261128-*) ---
+      // --- T-261128-78 (FIX-UAT) ---
+      case "draft_ocr" -> DRAFT_OCR;
+      case "draft_read" -> DRAFT_READ;
+      case "draft_build" -> DRAFT_BUILD;
+      case "draft_solve" -> DRAFT_SOLVE;
       default -> GENERIC;
     };
   }
@@ -490,6 +608,8 @@ public final class AnthropicPrompts {
       case "class_errors" -> true;
       // --- T-261128-65 (S5-E6) ---
       // --- FIX chặng 5 (task FIX T-261128-*) ---
+      // --- T-261128-78 (FIX-UAT) ---
+      case "draft_ocr", "draft_read", "draft_build", "draft_solve" -> true;
       default -> false;
     };
   }

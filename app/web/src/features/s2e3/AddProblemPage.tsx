@@ -8,6 +8,7 @@ import { lengthIssue, MAX_CHARS, MSG, pickImage, charCount } from './logic.ts';
 import { Labels, ResultPanel, Stages } from './Parts.tsx';
 import { Unbuildable } from './Unbuildable.tsx';
 import { MathText } from '../../shared/math/MathText.tsx';
+import { PASTE_HINT, usePasteImage } from '../../shared/ui/pasteImage.ts';
 
 type Notice = { kind: 'error' | 'info'; text: string } | null;
 
@@ -25,6 +26,7 @@ export function AddProblemPage() {
   const [text, setText] = useState('');
   const [notice, setNotice] = useState<Notice>(null);
   const [busy, setBusy] = useState(false);
+  const [over, setOver] = useState(false);
   const draftRef = useRef<DraftView | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const pending = useRef<string | null>(null);
@@ -126,7 +128,7 @@ export function AddProblemPage() {
       return buildDraft(d.id);
     });
 
-  const onFiles = (list: FileList | null) => {
+  const onFiles = (list: FileList | File[] | null) => {
     const { file, message: m } = pickImage(Array.from(list ?? []));
     if (!file) {
       if (m) setNotice({ kind: 'error', text: m });
@@ -134,8 +136,14 @@ export function AddProblemPage() {
     }
     setBusy(true);
     setNotice(null);
-    createDraft('image')
-      .then((d) => uploadImage(d.id, file))
+    // N-2: tải lại sau lần lỗi dùng lại nháp trống đang có, không sinh thêm "(đề trống)"
+    const cur = draftRef.current;
+    const target = cur && cur.status === 'editing' && !cur.statement.trim() ? Promise.resolve(cur) : createDraft('image');
+    target
+      .then((d) => {
+        draftRef.current = d;
+        return uploadImage(d.id, file);
+      })
       .then((d) => {
         apply(d);
         if (m) setNotice({ kind: 'info', text: m });
@@ -150,7 +158,21 @@ export function AddProblemPage() {
     setJob(null);
     setText('');
     setNotice(null);
+    setTab('text'); // N-3: "Thêm đề khác" mở tab Dán chữ
   };
+
+  // UAT-11: dán ảnh (Ctrl/Cmd+V) ở bất kỳ đâu trên màn = tải ảnh đề; dán chữ ở tab ảnh thì báo nhẹ.
+  usePasteImage(
+    loaded && job?.state !== 'running' && !busy,
+    (f) => {
+      setTab('image');
+      onFiles([f]);
+    },
+    (target) => {
+      const typing = target instanceof HTMLTextAreaElement || target instanceof HTMLInputElement;
+      if (tab === 'image' && !typing) setNotice({ kind: 'info', text: 'Ô này nhận ảnh. Chữ đề hãy dán ở tab "Dán chữ".' });
+    },
+  );
 
   if (!loaded) return <p className="muted" aria-busy="true" data-testid="s2e3-loading">Đang tải…</p>;
 
@@ -160,7 +182,8 @@ export function AddProblemPage() {
   const unsure = draft?.cells.some((c) => c.state === 'unsure') ?? false;
   const showCells = image && (draft?.cells.length ?? 0) > 0 && unsure;
   const allOk = (draft?.cells.length ?? 0) > 0 && (draft?.cells.every((c) => c.state === 'ok') ?? false);
-  const locked = running || busy || (draft != null && draft.status !== 'editing');
+  // UAT-01: sau Dựng hình vẫn sửa được đề; chỉ khóa khi đang chạy / đang gửi
+  const locked = running || busy;
   const doc = draft?.result?.docId;
 
   return (
@@ -198,11 +221,28 @@ export function AddProblemPage() {
       )}
 
       {tab === 'image' && !locked && (
-        <label className="s2e3-drop" data-testid="s2e3-drop">
+        <label
+          className={`s2e3-drop${over ? ' over' : ''}`}
+          data-testid="s2e3-drop"
+          data-over={over ? 'true' : 'false'}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setOver(true);
+          }}
+          onDragLeave={() => setOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setOver(false);
+            onFiles(Array.from(e.dataTransfer.files));
+          }}
+        >
           <Icon name="camera" />
           <span>
             <b>Chọn ảnh đề</b>
             <span className="s2e3-sub muted"> Ảnh JPG hoặc PNG, tối đa 5 MB, mỗi lần một ảnh. Chụp thẳng, đủ sáng.</span>
+            <span className="s2e3-sub muted s2e3-paste-hint" data-testid="s2e3-paste-hint">
+              {PASTE_HINT}.
+            </span>
           </span>
           <input type="file" multiple accept="image/jpeg,image/png,.jpg,.jpeg,.png,.gif,.pdf" onChange={(e) => onFiles(e.target.files)} data-testid="s2e3-file" />
         </label>
@@ -243,6 +283,11 @@ export function AddProblemPage() {
               <span className={`s2e3-sub${issue && issue !== MSG.empty ? ' bad' : ' muted'}`} data-testid="s2e3-length">
                 {issue ?? `${charCount(text)} / ${MAX_CHARS} ký tự`}
               </span>
+              {draft && draft.status !== 'editing' && !running && (
+                <span className="s2e3-sub muted" data-testid="s2e3-edit-hint">
+                  Sửa đề được · sửa xong bấm Dựng hình để dựng lại
+                </span>
+              )}
               <span className="s2e3-grow" />
               {image && draft?.textConfirmed && (
                 <span className="chip grn" data-testid="s2e3-confirmed">
@@ -274,7 +319,7 @@ export function AddProblemPage() {
         />
       )}
 
-      {draft?.status === 'ai_figure' && <Unbuildable draft={draft} busy={busy} act={act} />}
+      {draft?.status === 'ai_figure' && job?.state === 'failed' && <Unbuildable draft={draft} busy={busy} act={act} />}
 
       {draft?.result && doc && !running && (
         <ResultPanel
