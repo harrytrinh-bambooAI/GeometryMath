@@ -93,9 +93,9 @@ export function ProblemDetailPage() {
             {p.hints.map((h, i) => (
               <div key={i} className="e5-hint" data-testid={tid('e5', 'hint', i + 1)}>
                 <b>Gợi ý {i + 1}</b>
-                <div>
+                <p>
                   <KwText text={h} testId={tid('e4', 'teacher', 'hint', i + 1)} />
-                </div>
+                </p>
               </div>
             ))}
           </div>
