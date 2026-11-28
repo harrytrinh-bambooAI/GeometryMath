@@ -437,3 +437,105 @@ Kiểm: `make verify` 94 đơn vị + 47 IT đạt; web typecheck/lint/6 test/bu
 - [28/11] PO chốt (T-68): HS không nộp bài vẫn khóa đáp số trong hỏi đáp sau khi GV Trả bài? Nhãn "AI không chấm: <lý do>" hiện cả khi AI lớp tắt? Cách chọn tối thiểu 2 bài cho mẫu chấm song song (10 % theo mã hoặc 2 bài nộp đầu).
 - [28/11] Còn mở từ REVIEW-S5 #8: OcrService không cộng token AI vào trần token của lớp (task FIX riêng). #7: PO chọn cách ghi cặp điểm AI/GV.
 - [28/11] T-74 còn: (1) `math-render.spec.ts` không khớp mẫu `.ui.spec.ts` nên `make e2e` bỏ qua — đổi tên hoặc thêm vào config; (2) `app/test-results/` chưa vào .gitignore; (3) math-render chưa chạy mobile/webkit; (4) LỖI còn: danh sách "Nhắc lại" ở ClassErrorsPage (Lỗi sai lớp) vẫn hiện LaTeX thô `$\dfrac{SA\cdot AB}{SB}$` — video né (cảnh 26, guide 11 bước 3), cần FIX nhỏ + thêm vào math-render.spec; (5) video cảnh 23: phụ đề đè cuối bảng rubric.
+
+## Lô UAT local 28/11 (owner dùng thử http://127.0.0.1:5176 · main c017516 · AI giả lập)
+Mỗi lỗi: UAT-NN · Mục tiêu / Nguồn (màn, bước, ảnh) / Xong khi / Ngoài phạm vi. Chạy cả lô khi owner gõ Go.
+
+### UAT-01 · GV Thêm đề: dán chữ xong không sửa được
+- Mục tiêu: sau khi dán đề vào ô nhập ở màn Thêm đề (`/gv/them-de`), giáo viên vẫn sửa được chữ (gõ, xoá, chọn) trước và sau khi bấm Dựng hình.
+- Nguồn: owner UAT 28/11, local 5176 · bước: dán đề → không sửa được nữa · ảnh `artifacts/GEO/evidence/UAT-20261128/uat-01-man-hinh.png` (21:35): ô đề có nhãn "Đã xác nhận chữ", nhãn ô ghi "thầy cô sửa được" nhưng owner không sửa được → nghi ô bị khoá sau khi xác nhận chữ; đề đã dán: xem UAT-03
+- Xong khi: test UI: dán chữ → gõ thêm/xoá → nội dung ô đổi đúng; sau khi Dựng hình vẫn sửa được (hoặc có nút "Sửa đề" rõ ràng).
+- Ngoài phạm vi: đổi luồng 4 bước Đọc đề → Dựng hình → Giải → Kiểm chứng.
+
+### UAT-02 · GV Thêm đề: tải ảnh báo "không xác nhận được ảnh" → đổi sang AI đọc ảnh
+- Mục tiêu: tải ảnh đề (chụp/scan) ra được chữ đề bài hiển thị trong ô để giáo viên sửa. Owner chỉ hướng: bỏ OCR, gửi ảnh cho AI (vision) nhận dạng, AI trả về chữ đề bài (công thức dạng LaTeX), hiển thị ra ô nhập.
+- Nguồn: owner UAT 28/11 · thông báo lỗi "không xác nhận được ảnh" · ảnh thử: chưa rõ · ghi chú Jarvis: local đang chạy AI giả lập (mock), mock có thể không xử lý ảnh lạ.
+- Xong khi: tải ảnh đề mẫu → ô nhập có chữ đề đúng (so với đề gốc), sửa được; ảnh hỏng/không phải đề → thông báo rõ; test API + UI đạt; chạy với AI thật cần khoá (vùng C).
+- Ngoài phạm vi: chấm bài viết tay S5-E4 (luồng riêng); lưu ảnh lâu dài (QS5-18 chưa chốt).
+
+### UAT-03 · GV Thêm đề: đề owner nhập không dựng được hình → AI trả dữ liệu cho engine dựng
+- Mục tiêu: đề hình không gian bất kỳ (không chỉ đề có sẵn quy tắc) dựng được hình 3D. Owner chỉ hướng: gửi đề cho AI, yêu cầu AI trả đúng cấu trúc dữ liệu mà engine dựng hình cần (điểm, toạ độ/ràng buộc, cạnh, mặt, giả thiết), engine dựng + kiểm chứng, lưu lại dữ liệu hình.
+- Nguồn: owner UAT 28/11 · ảnh `artifacts/GEO/evidence/UAT-20261128/uat-01-man-hinh.png` (21:35): bước 2 "Dựng hình · Lỗi · Máy không dựng được hình", "Máy chưa dựng được hình từ đề này", gợi ý Bổ sung điều kiện / Dựng tay / Lưu nháp chữ · đề đã nhập (255 ký tự): "Bài 1. Cho tứ giác ABCD sao cho các cạnh đối không song song với nhau. Lấy một điểm S không thuộc mặt phẳng (ABCD). Xác định giao tuyến của 1. (SAC) và (SBD). 2. (SAB) và (SCD). 3. (SAD) và (SBC)" — dạng bài XÁC ĐỊNH GIAO TUYẾN (dựng hình, không có đáp số số) → AI phải tự chọn toạ độ hợp lệ (tứ giác cạnh đối không song song, S ngoài mặt đáy) + điểm phụ O = AC∩BD, E = AB∩CD, F = AD∩BC; engine kiểm ràng buộc (không song song, giao điểm tồn tại) thay vì kiểm đáp số · ghi chú Jarvis: luồng S2-E3 đã thiết kế AI đọc đề → engine dựng/kiểm chứng (prompt thật `AnthropicPrompts`), nhưng local chạy AI giả lập chỉ có quy tắc cho HKG-01 → nhiều khả năng đây là nguyên nhân; cần kiểm lại schema AI ↔ engine khi dùng AI thật.
+- Xong khi: với ≥ 5 đề thật (ngân hàng HKG + đề owner) → hình dựng đúng, đáp số engine kiểm chứng; dữ liệu hình lưu và mở lại được; đề AI trả sai cấu trúc → báo "chưa dựng được" thay vì im lặng.
+- Ngoài phạm vi: đổi engine hình học; AI tự quyết đáp số (đáp số vẫn do engine kiểm).
+
+### UAT-04 · GV "Đề của tôi": một số bài đã soạn không mở xem được
+- Mục tiêu: mọi bài trong "Đề của tôi" (`/gv/de-cua-toi`) bấm vào đều mở được chi tiết (đề, hình, lời giải, trạng thái), kể cả nháp / chưa kiểm chứng / đã duyệt.
+- Nguồn: owner UAT 28/11 · ảnh `artifacts/GEO/evidence/UAT-20261128/uat-04-de-cua-toi.png` (21:35, `/gv/de-cua-toi`): 2 thẻ "Bài 1. Cho tứ giác ABCD…" (21:27, 21:29, chính đề ở UAT-03) chỉ có nút "Chọn đề giao", không có cách mở xem / sửa; bấm thẻ không mở chi tiết.
+- Xong khi: mỗi thẻ có hành động "Xem / Sửa" (bấm thẻ hoặc nút) → mở chi tiết đề (chữ đề, hình nếu có, trạng thái, lời giải) và quay lại được luồng dựng hình để sửa; test UI mở đủ loại thẻ (cần xem lại, đang soạn, đã kiểm chứng) = 0 thẻ không mở được.
+- Ngoài phạm vi: đổi quyền xem đề giữa giáo viên/tổ chức.
+
+### UAT-05 · GV Thêm đề tạo bản ghi thừa: "(đề trống)" và đề trùng
+- Mục tiêu: chỉ tạo bản ghi khi giáo viên thực sự lưu; vào màn Thêm đề / bấm "Thêm đề khác" không sinh "(đề trống)"; dựng lại cùng một đề cập nhật bản ghi cũ thay vì thêm bản mới.
+- Nguồn: ảnh uat-04: 2 thẻ "(đề trống) · Đang soạn · 21:26 · chưa dựng xong" và 2 thẻ "Bài 1…" trùng nội dung (21:27, 21:29).
+- Xong khi: test UI: mở Thêm đề rồi rời đi → "Của tôi" không thêm thẻ; dựng cùng đề 2 lần → 1 thẻ; có cách xoá nháp trống/trùng.
+- Ngoài phạm vi: đối chiếu trùng với Kho chung (S2-E4 đã có).
+
+### UAT-06 · Nhãn sai: "Cần xem lại · hình do AI dựng" khi máy chưa dựng được hình; "Chọn đề giao" vẫn bật
+- Mục tiêu: nhãn phản ánh đúng trạng thái: dựng hình lỗi → "Chưa có hình" (không ghi "hình do AI dựng"); đề chưa có hình / chưa kiểm chứng thì nút giao bị chặn hoặc cảnh báo theo quy tắc hiện hành (MVP: chỉ giao đề đã kiểm chứng / GV duyệt).
+- Nguồn: ảnh uat-01 (bước 2 lỗi nhưng hiện "Cần xem lại · hình do AI dựng") + uat-04 (2 thẻ "Bài 1" mang nhãn đó, nút "Chọn đề giao" bật).
+- Xong khi: test API + UI: đề dựng hình lỗi → nhãn "Chưa có hình", nút giao tắt kèm lý do; đề AI dựng được nhưng chưa duyệt → "Cần xem lại · hình do AI dựng".
+- Ngoài phạm vi: đổi quy tắc giao đề của PO.
+
+### UAT-07 · Soát toàn bộ cách trình bày: bỏ đoạn văn viết liền, trình bày ý bằng gạch đầu dòng
+- Mục tiêu: mọi nội dung nhiều ý trên web (GV + HS) hiển thị thành danh sách gạch đầu dòng / đánh số thay vì một đoạn liền: đề có câu con (1., 2., 3. / a), b)), lời giải từng bước, gợi ý, câu "vì sao", giáo án (mục tiêu, tiến trình, hoạt động), câu trả lời hỏi đáp AI, đề nháp AI, thông báo do trợ lý soạn, tổng hợp lỗi sai lớp, nhận xét chấm bài / rubric, thông báo lỗi có nhiều lựa chọn.
+- Nguồn: owner UAT 28/11 ("text viết liền rất không tốt, phải trình bày các ý dưới dạng bullet point"); phạm vi màn: chưa rõ (mặc định TẠM: mọi màn) · ghi chú Jarvis: nội dung do AI/seed sinh ra là chuỗi; cần (a) component hiển thị chung tách ý (dòng mới, "1.", "a)", "-", "•") thành danh sách, dùng cùng MathText (KaTeX); (b) prompt AI yêu cầu trả về dạng danh sách.
+- Xong khi: danh sách màn đã soát (bảng màn × loại nội dung) + ảnh trước/sau mỗi màn; test UI: nội dung có ≥ 2 ý render thành `ul/ol` (không còn đoạn > 3 câu liền ở các vùng trên); KaTeX vẫn đúng (math-render.spec đạt).
+- Ngoài phạm vi: đổi nội dung/ý nghĩa của đề và lời giải; đổi theme/font.
+- Bằng chứng thêm: ảnh `uat-08.png` (21:37, `/gv/chinh-nhap/<id>` "Chỉnh nháp với AI"): khối "Nháp hiện tại" dồn đề + 3 câu con "1. … 2. … 3. …" thành một đoạn liền. Ảnh `uat-13-cho-gv-soat.png` (21:45): khung bài giảng ghi "Ba việc cần làm: (1) … (2) … (3) …" trong một đoạn liền → phải là danh sách đánh số.
+
+### UAT-08 · Chiến lược tích hợp AI: chỗ nào xử lý local (quy tắc/engine) không phủ hết mọi trường hợp thì chuyển sang AI
+- Mục tiêu: owner 28/11: "nếu xử lý local không đáp ứng được tất cả mọi trường hợp thì nghĩ cách tích hợp AI để xử lý cho tốt". Lập phương án (CLAUDE.md §3, trình duyệt trước khi làm) cho các điểm đang dựa quy tắc cố định/OCR: (a) đọc ảnh đề → AI vision trả chữ đề (UAT-02); (b) hiểu đề → AI trả dữ liệu dựng hình theo schema engine, engine dựng + kiểm chứng, AI sai thì hỏi lại/sửa tối đa N lần (UAT-03); (c) chat chỉnh nháp (màn uat-08) dùng AI thật; (d) định dạng nội dung thành danh sách (UAT-07); (e) tách bài khi import docx/pdf (hiện `ExerciseSplitter` quy tắc cố định); (f) các chỗ khác trong bảng soát. Nguyên tắc giữ: AI đề xuất, engine kiểm chứng đáp số, giáo viên duyệt; AI giả lập chỉ dùng cho test tự động.
+- Nguồn: owner UAT 28/11 21:37 + ảnh uat-08 · hiện trạng: `aigateway` đã có `AnthropicPrompts` (prompt thật) + `MockAiProvider`; local đang chạy mock · nhà cung cấp/model, khoá API, trần chi phí: chưa rõ (vùng C).
+- Xong khi: bản phương án (bảng điểm xử lý × hiện trạng × cách tích hợp AI × kiểm chứng × chi phí ước tính/lượt × rủi ro) được owner duyệt; sau đó mỗi điểm có test với AI giả lập (schema) + bench nhỏ với AI thật (≥ 10 đề thật/điểm) báo tỉ lệ đúng.
+- Ngoài phạm vi: thay engine hình học; để AI tự quyết đáp số hoặc tự lưu/giao bài khi chưa có giáo viên duyệt.
+
+### UAT-09 · Chỉnh nháp với AI: gửi yêu cầu không ra đề xuất (AI đang là bản giả lập)
+- Mục tiêu: giáo viên gửi yêu cầu chỉnh (kể cả yêu cầu dựng thêm như "thêm mặt phẳng (α) song song (ABCD) cắt SA, vẽ giao điểm với SB, SC, SD") → AI thật hiểu và trả một đề xuất cụ thể (trước → sau, kèm thay đổi hình) hoặc một câu hỏi lại có nội dung; đề xuất hiện ở "Đề xuất của AI" để Nhận / Bỏ.
+- Nguồn: owner UAT 28/11 21:39 · ảnh `artifacts/GEO/evidence/UAT-20261128/uat-09-chat-ai.png` · log `app/.data/deploy-local/server.log` 14:38:42: `POST /api/v1/teacher/problem-drafts/01a2228f-…/chat/messages 200 24ms` (không lỗi; 24 ms = không gọi AI thật) → câu đáp là mẫu cố định của `aigateway/internal/MockAuthoringReplies` ("Cô muốn chỉnh phần nào của đề: số liệu, điều kiện hay câu hỏi?…"); "Đề xuất của AI: chưa có". Cùng request có `PlaneEngine - plane.unsupported shape=unknown` → đề HÌNH KHÔNG GIAN đang bị đưa vào engine HÌNH PHẲNG (liên quan UAT-03). Ngoài ra chat S2-E4 hiện chỉ cho đề xuất `target: statement|answer`, chưa có loại "dựng thêm vào hình".
+- Xong khi: (1) local chạy AI thật (owner đặt khoá) → gửi 3 yêu cầu mẫu (đổi số liệu, thêm điều kiện, dựng thêm mặt phẳng) đều ra đề xuất có nội dung trong ≤ 30 s, Nhận → nháp + hình đổi, Hoàn tác được; (2) khi đang ở AI giả lập, màn hiện nhãn rõ "AI giả lập — câu trả lời mẫu" thay vì im lặng; (3) đề không gian không còn bị phân loại vào engine phẳng (log không còn `plane.unsupported` với đề có điểm ngoài mặt phẳng).
+- Ngoài phạm vi: AI tự lưu/duyệt; tăng trần 30 lượt chat.
+
+### UAT-10 · Bật AI thật: Anthropic, model Sonnet, một khoá dùng chung mọi môi trường (owner chốt 28/11)
+- Mục tiêu: chuyển `aigateway` từ mock sang AI thật cho bản local (và cấu hình mặc định cho mọi môi trường): `GEO_AI_PROVIDER=anthropic`, model Sonnet mới nhất (`claude-sonnet-5-5`), khoá API owner đã đặt — dùng chung local + production. Khởi động lại máy chủ local với cấu hình mới; giữ mock CHỈ cho test tự động (`make e2e`, IT, bench mặc định).
+- Nguồn: owner 28/11 ("đã thiết lập khóa API key… dùng chung cho tất cả các bản… dùng model Sonnet") · nơi owner đặt khoá: `~/.zshrc`, biến `GEO_AI_API_KEY` (đã kiểm tên biến, không đọc giá trị) — đúng tên máy chủ đọc; máy chủ chạy nền phải được bật từ shell đã nạp `~/.zshrc` (hoặc truyền biến khi bật) · khoá KHÔNG đọc/in/ghi vào repo (vùng C); máy chủ local hiện chạy nền từ trước khi có khoá → phải bật lại để nhận khoá.
+- Xong khi: `/health` 200; log khởi động ghi provider=anthropic, model=claude-sonnet-5-5 (không in khoá); gửi 1 yêu cầu chat chỉnh nháp → thời gian phản hồi > 1 s và đề xuất khác câu mẫu mock; `grep` repo không có chuỗi khoá; test tự động vẫn chạy mock.
+- Ngoài phạm vi: deploy production thật (chưa có nơi host); đổi trần token/chi phí của lớp khi owner chưa chốt.
+
+### UAT-11 · Tải ảnh: hỗ trợ dán ảnh từ clipboard (Ctrl/Cmd + V)
+- Mục tiêu: ở mọi chỗ tải ảnh, người dùng dán ảnh trực tiếp bằng Ctrl+V (Windows) / Cmd+V (macOS) thay vì phải lưu tệp rồi chọn: ảnh chụp màn hình, ảnh copy từ trình duyệt/Zalo/Word. Ưu tiên màn GV Thêm đề → tab "Tải ảnh" (`/gv/them-de`); áp tương tự cho các ô tải ảnh khác (HS chụp nộp bài S5-E4, nhập tệp nếu nhận ảnh). Có thêm kéo-thả nếu chưa có. Dán xong hiện ảnh xem trước + chạy cùng luồng như tải tệp (UAT-02: AI đọc ảnh ra chữ đề).
+- Nguồn: owner UAT 28/11 ("khi tải ảnh đang không support Ctrl V các ảnh từ clipboard, rất bất tiện") · phạm vi màn khác ngoài Thêm đề: TẠM = mọi ô tải ảnh.
+- Xong khi: test UI (Playwright giả lập sự kiện paste chứa ảnh PNG) ở màn Thêm đề → ảnh xem trước hiện, gửi đi đúng luồng; dán chữ (không phải ảnh) vào vùng ảnh thì bỏ qua/báo nhẹ; ảnh dán vượt trần dung lượng → thông báo rõ; có dòng gợi ý "Có thể dán ảnh (Ctrl/Cmd+V)".
+- Ngoài phạm vi: dán nhiều ảnh một lúc nếu luồng hiện tại chỉ nhận 1 ảnh; chỉnh sửa/cắt ảnh trong trình duyệt.
+
+### UAT-12 · Bài giảng mở từ từ khoá gạch chân chưa có hình minh hoạ
+- Mục tiêu: mỗi bài giảng mở từ từ khoá gạch chân trong chi tiết đề/bài giao (vd "góc giữa đường thẳng và mặt phẳng", "khoảng cách từ điểm đến mặt phẳng", "giao tuyến", "đường vuông góc chung", "hình chiếu") có ít nhất 1 hình minh hoạ đúng kiến thức, đặt cạnh phần định nghĩa/định lí; owner chốt 28/11: HÌNH TĨNH là đủ (ảnh SVG/PNG, không cần xoay), vẽ từ engine sẵn có để đúng tỉ lệ, tô sáng đối tượng chính (đường, mặt, góc, đoạn vuông góc), có nhãn điểm + chú thích ngắn. Bài giảng mới/thiếu hình: AI (UAT-10) sinh dữ liệu dựng hình theo schema engine, engine dựng + kiểm, giáo viên duyệt trước khi hiện cho học sinh.
+- Nguồn: owner UAT 28/11 ("bài giảng không có hình ảnh, rất khó tưởng tượng… phải bổ sung") · màn: chi tiết bài giao/đề → bấm từ khoá → khung bài giảng · bài giảng cụ thể: "Góc giữa đường thẳng và mặt phẳng" mở từ Gợi ý 1 của HKG-01 — ảnh `uat-13-cho-gv-soat.png` (21:45): khung chỉ có chữ, không hình · ghi chú Jarvis: prototype cũ (`Design/prototype/fig3d.js`) đã có bộ hình 3D tương tác — có thể tái dùng mẫu.
+- Xong khi: danh sách toàn bộ từ khoá/bài giảng hiện có × có hình (bảng phủ = 100 %); ảnh trước/sau ≥ 5 bài giảng; test UI: mở bài giảng từ từ khoá → có phần tử hình tĩnh (SVG/ảnh) hiển thị, có chú thích; hình vừa khung ở 1920×1080 và điện thoại.
+- Ngoài phạm vi: viết lại nội dung chữ của bài giảng; video bài giảng.
+
+### UAT-13 · Nhãn "Nội dung đang chờ giáo viên soát" không có cách soát ngay tại chỗ
+- Mục tiêu: ở chỗ hiện nhãn/gợi ý "nội dung đang chờ giáo viên soát" (bài giảng mở từ từ khoá trong chi tiết đề/bài giao), nếu người xem là GIÁO VIÊN có quyền thì có nút "Soát ngay" mở khung soát tại chỗ: xem nội dung (chữ + hình UAT-12 + nguồn), sửa, Duyệt / Trả lại kèm lý do; duyệt xong nhãn đổi thành "Đã duyệt" và học sinh thấy bản đã duyệt. Học sinh chỉ thấy nhãn chờ soát, không thấy nút.
+- Nguồn: owner UAT 28/11 21:44 ("tôi là giáo viên, kích vào cũng chỉ có dòng text đó, làm sao để soát… nên có button để giáo viên mở ra và soát ngay ở chỗ gợi ý này") · ảnh `artifacts/GEO/evidence/UAT-20261128/uat-13-cho-gv-soat.png` (21:45, chụp lại; ảnh nhầm đã xoá): `/gv/de/<HKG-01>` "Chi tiết đề & giao bài" → bấm từ khoá gạch chân ở Gợi ý 1 → khung "Góc giữa đường thẳng và mặt phẳng" (nguồn: Giáo án mẫu 11A1, mục 1.3), dòng cuối "Nội dung đang chờ giáo viên soát", chỉ có nút "Đóng" · ghi chú Jarvis: kho tri thức S5-E3 đã có luồng duyệt có phiên bản (`/gv/kho-tri-thuc`) → nút có thể mở đúng mục đó hoặc khung soát rút gọn.
+- Xong khi: test UI vai GV: bấm nhãn chờ soát → mở khung soát đúng nội dung → Duyệt → nhãn đổi "Đã duyệt", ghi nhật ký người duyệt + giờ; vai HS: không có nút, nội dung chưa duyệt không hiện (hoặc hiện kèm nhãn theo quy tắc PO hiện hành); test API quyền: HS gọi duyệt → 403.
+- Ngoài phạm vi: đổi quy tắc ai được duyệt (PO); duyệt hàng loạt.
+
+### UAT-14 · Kho đề "Của tôi": tiêu đề đề bài bị cắt cụt một dòng, không có "…" và không có tooltip
+- Mục tiêu: thẻ đề trong Kho đề → "Của tôi" (`/gv/kho-de-cua-toi`) hiện đủ nội dung để nhận ra đề: tối đa 2–3 dòng đầu của đề (giữ xuống dòng, KaTeX), quá dài thì kết thúc bằng "…" rõ ràng; rê chuột (hoặc nhấn giữ trên điện thoại) hiện tooltip/khung xem nhanh với toàn văn đề; bấm vào mở chi tiết như hiện tại. Áp cùng quy tắc cho các danh sách đề khác (Kho chung, Đề của tôi, Chỉnh nháp, Bộ bài).
+- Nguồn: owner UAT 28/11 21:47 · ảnh `artifacts/GEO/evidence/UAT-20261128/uat-14-kho-cua-toi.png`: thẻ chỉ có "Bài 1. Cho tứ giác ABCD sao cho các cạnh đối không song song" — cắt giữa câu, không dấu "…", không tooltip; đề gốc 255 ký tự (UAT-03) · ghi chú Jarvis: có vẻ cắt chuỗi cố định theo số ký tự ở máy chủ/web chứ không phải CSS line-clamp.
+- Xong khi: test UI: đề dài 255 ký tự → thẻ hiện ≤ 3 dòng kết thúc "…", rê chuột hiện toàn văn (có `title`/tooltip truy cập được), đề ngắn không có "…"; ảnh trước/sau; điện thoại không tràn ngang.
+- Ngoài phạm vi: đổi bộ lọc Không gian/Phẳng; đổi thứ tự sắp xếp.
+
+### UAT-15 · Đề "Chưa có lời giải": không có cách thêm lời giải
+- Mục tiêu: ở chi tiết đề trong Kho của tôi (`/gv/kho-de-cua-toi/de/<id>`), khi đề "Chưa có lời giải" có 2 cách rõ ràng: (a) "Tạo lời giải bằng AI" — AI thật (UAT-10) soạn lời giải từng bước + câu "vì sao" + đường vẽ thêm, engine kiểm chứng (đáp số số; với bài dựng hình/xác định giao tuyến như đề này thì kiểm các điểm/giao tuyến), vào hàng "Soát lời giải" để giáo viên duyệt; (b) "Tự viết lời giải" — trình soạn từng bước (thêm/xoá/sắp xếp bước, KaTeX, đáp số), lưu thành lời giải chờ duyệt. Nút "Soát lời giải" chỉ bật khi đã có lời giải; nhãn và dòng "Hãy duyệt lời giải trước" dẫn tới hành động đúng.
+- Nguồn: owner UAT 28/11 21:48 ("mark là chưa có lời giải, làm sao để thêm lời giải?") · ảnh `artifacts/GEO/evidence/UAT-20261128/uat-15-chua-co-loi-giai.png`: nhãn "Chưa kiểm · Chưa có lời giải", nút "Đề xuất vào Kho chung" (tắt, "Hãy duyệt lời giải trước"), "Soát lời giải", "Trình chiếu" — không có nút tạo/viết lời giải · code: `s2e5` chỉ có `/gv/soat-loi-giai[/:id]` (soát lời giải AI đã có); `s2e7` Trình chiếu báo "Chưa có lời giải". Ảnh cũng cho thấy đề 3 câu con dồn một đoạn (UAT-07) và tiêu đề cắt cụt (UAT-14).
+- Xong khi: test UI: đề chưa có lời giải → bấm "Tạo lời giải bằng AI" → có lời giải chờ duyệt (AI giả lập trong test; AI thật kiểm tay với đề UAT-03) → Soát → Duyệt → nhãn đổi "Đã có lời giải", "Đề xuất vào Kho chung" và Trình chiếu bật; "Tự viết lời giải" lưu ≥ 3 bước có công thức → hiện đúng ở Trình chiếu.
+- Ngoài phạm vi: đổi quy tắc duyệt/đề xuất vào Kho chung (PO); lời giải nhiều cách.
+
+### UAT-16 · Trình chiếu: đề dồn một đoạn, không có hình (lại hiện "Hình phẳng của đề"), Hỏi đáp AI không dùng được, chưa test được "Che lời giải"
+- Mục tiêu: màn Trình chiếu (`/gv/trinh-chieu/:id`) với đề vừa tạo trình bày đúng: (a) đề + câu con thành danh sách đánh số, cỡ chữ trình chiếu (UAT-07); (b) khung hình hiện hình 3D đúng loại đề — đề "Không gian" không được hiện placeholder "Hình phẳng của đề"; chưa có hình thì nói rõ "Chưa có hình · Dựng hình" (UAT-03, UAT-06); (c) "Hỏi đáp AI" có ô nhập và trả lời thật bằng AI (UAT-10) theo đúng đề, không tiết lộ đáp số khi đang Che lời giải; (d) "Che lời giải" + "Hiện bước kế" hoạt động khi đề có lời giải (UAT-15).
+- Nguồn: owner UAT 28/11 21:50 ("trình chiếu vẫn trên một text một dòng; hỏi đáp AI không work; AI giả lập, không có hình; không thể test phần che lời giải") · ảnh `artifacts/GEO/evidence/UAT-20261128/uat-16-trinh-chieu.png`: khung trái trống với chữ "Hình phẳng của đề" (đề đang gắn nhãn Không gian → phân loại sai, cùng gốc `plane.unsupported` ở UAT-09); khung "Hỏi đáp AI" chỉ có dòng "Hỏi AI về đề này (bản thử dùng AI giả lập)." không có ô nhập; nút "Chưa có lời giải" tắt; "Che lời giải" bấm được nhưng không có gì để che.
+- Xong khi: với đề UAT-03 sau khi có hình + lời giải (AI thật): ảnh trình chiếu 1920×1080 có hình 3D, đề dạng danh sách, Hiện bước kế từng bước, Che lời giải ẩn đúng phần lời giải; Hỏi đáp AI trả lời ≤ 30 s, đang che thì không nêu đáp số; test UI: đề Không gian không bao giờ render placeholder "Hình phẳng"; đề chưa có lời giải → nút che/hiện bước tắt kèm lý do.
+- Ngoài phạm vi: chế độ chiếu nhiều màn hình; ghi âm/ghi hình buổi chiếu.
+- Phụ thuộc: UAT-03, UAT-07, UAT-10, UAT-15.
+
