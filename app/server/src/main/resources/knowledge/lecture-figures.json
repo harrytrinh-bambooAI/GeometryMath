@@ -1,5 +1,5 @@
 {
- "_doc": "Phiên bản: v1.0 · 2026-11-28 · T-261128-79 (UAT-12). SINH TỰ ĐỘNG bởi app/db/tools/gen-lecture-figures.py: không sửa tay. Hình tĩnh của 10 bài giảng (phủ 100 % từ khóa).",
+ "_doc": "Phiên bản: v1.0 · 2026-11-28 · T-261128-79 (UAT-12). SINH TỰ ĐỘNG bởi gen-lecture-figures.py (cùng thư mục): không sửa tay. Hình tĩnh của 10 bài giảng (phủ 100 % từ khóa).",
  "figures": {
   "duong-thang-vuong-goc-voi-mat-phang": {
    "caption": "d ⊥ a và d ⊥ b, với a, b cắt nhau tại O trong (P) ⇒ d ⊥ (P).",

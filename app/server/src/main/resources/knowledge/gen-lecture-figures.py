@@ -3,7 +3,7 @@
 
 Hình tĩnh cho 10 bài giảng mẫu (phủ 100 % từ khóa vì mọi từ khóa trỏ về một trong 10 bài): tọa độ 3D chính xác
 (z hướng lên), web (shared/lecture/LectureFigure.tsx) chiếu xiên kiểu SGK thành SVG. hl = đối tượng chính tô sáng,
-hl2 = đối tượng phụ (màu thứ hai), dash = nét khuất. Chạy (từ app/): python3 db/tools/gen-lecture-figures.py
+hl2 = đối tượng phụ (màu thứ hai), dash = nét khuất. Chạy (từ app/): python3 server/src/main/resources/knowledge/gen-lecture-figures.py
 """
 import json
 import math
@@ -138,9 +138,9 @@ F["mat-cau-ngoai-tiep"] = {
     "legend": "Tô đỏ: đường kính SC; tô xanh: bán kính R = IB.",
 }
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "server", "src", "main", "resources", "knowledge",
+OUT = os.path.join(os.path.dirname(__file__),
                    "lecture-figures.json")
-DOC = ("Phiên bản: v1.0 · 2026-11-28 · T-261128-79 (UAT-12). SINH TỰ ĐỘNG bởi app/db/tools/gen-lecture-figures.py: "
+DOC = ("Phiên bản: v1.0 · 2026-11-28 · T-261128-79 (UAT-12). SINH TỰ ĐỘNG bởi gen-lecture-figures.py (cùng thư mục): "
        "không sửa tay. Hình tĩnh của 10 bài giảng (phủ 100 % từ khóa).")
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump({"_doc": DOC, "figures": F}, f, ensure_ascii=False, indent=1)
