@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.05 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
+Phiên bản: v1.06 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -338,6 +338,21 @@ Mỗi bài trong kho, ngoài nhãn category, cần 4 phần mới:
 - Chốt quy ước: lăng trụ / hộp không cho quan hệ gì → Q.KHONG; Q.XIEN chỉ khi đề nói rõ xiên hoặc cho góc / hình chiếu của cạnh bên. (Hai bộ nhãn tay trước lệch nhau ở điểm này.)
 - Chưa xử lý: 10 lỗi luật mới của `REVIEW-LEGO.md` v1.01 (L37–L46) và 27 lỗi vừa / nhẹ cũ.
 
+### 12.6 Lời giải đi kèm đề (BAI-TOAN §9)
+Hiện trạng kho (đếm 25/12 trên 1.170 mục): có đáp án 1.123 (96 %); có lời giải bất kỳ 647 (55 %); lời giải từ 300 ký tự trở lên 397 (34 %). Theo lô: đề chính thức 0 / 159 có lời giải; thi thử 69 / 317; lớp 11 tự luận 233 / 288; lớp 11 chương 7 223 / 284; Oxyz 122 / 122. Chất lượng từng lời giải (đầy đủ / sơ lược / lạc đề) đang được người đọc đánh giá cùng đợt gắn nhãn (trường `sol`).
+
+Mỗi bài có trường `solution_source` với 3 trạng thái, hiển thị cho giáo viên:
+| Trạng thái | Khi nào | Gợi ý + đáp án lấy từ đâu | Nhãn hiển thị |
+|---|---|---|---|
+| `nguon` | kho có lời giải đầy đủ của đề gốc | cấu trúc lời giải gốc: tách thành các bước; mỗi bước → 1 gợi ý; bài biến thể thay số vào đúng các bước đó | "Lời giải theo đề gốc" |
+| `ai` | kho không có lời giải, hoặc chỉ sơ lược / lạc đề | AI viết lời giải; máy tính kiểm đáp số bằng tọa độ trước khi hiện | **"Lời giải của AI — cần thầy cô kiểm lại"** (luôn hiện, không tắt được) |
+| `nguoi-dung` | đủ số giáo viên đã kiểm và sửa lời giải AI | bản lời giải giáo viên đã duyệt thay bản AI | "Lời giải đã được N thầy cô kiểm" |
+
+- Chuyển `ai` → `nguoi-dung`: khi số giáo viên kiểm đạt ngưỡng. Ngưỡng TẠM = 3 giáo viên khác nhau cùng xác nhận một bản, không ai báo sai (Harry nói "một số lượng nhất định", chưa cho con số → thẻ H-03).
+- Bài biến thể (đổi giá trị) của đề có lời giải gốc: giữ cấu trúc bước của lời giải gốc, chỉ thay số; đáp số vẫn phải qua máy tính kiểm.
+- Lớp Vẽ thêm (V) và Hướng giải (G) ở §12.1 lấy từ chính cấu trúc bước này: bài `nguon` rút từ lời giải gốc; bài `ai` rút từ lời giải AI và mang cùng nhãn "cần kiểm".
+- Phụ thuộc quyết định PO cũ: "học trước đáp án sau", "giáo viên là người quyết cuối" — luật này khớp, không đổi quyết định PO nào.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -347,3 +362,4 @@ Mỗi bài trong kho, ngoài nhãn category, cần 4 phần mới:
 | v1.03 | 2026-12-25 | +§11.6 độ đúng thật trên 100 mục giữ riêng; xử lý 8 / 9 lỗi nặng của REVIEW-LEGO | Jarvis (Delivery Lead) |
 | v1.04 | 2026-12-25 | +§12 theo bổ sung của Harry: V, G, độ khó không bắt buộc; keyword là tín hiệu; cấu trúc biến thiên (params, wording, order, chain, kết quả đẹp); đường tới 90–95 % | Jarvis (Delivery Lead) |
 | v1.05 | 2026-12-25 | +§12.5 số đo vòng 3 trên gold3, câu gõ tự do, tín hiệu, chuỗi tiền đề; chốt Q.KHONG cho lăng trụ / hộp không cho quan hệ | Jarvis (Delivery Lead) |
+| v1.06 | 2026-12-25 | +§12.6 lời giải đi kèm đề: 3 nguồn (đề gốc / AI cần kiểm / người dùng đã kiểm), số đếm hiện trạng | Jarvis (Delivery Lead) |

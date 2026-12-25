@@ -1,5 +1,5 @@
 # BÀI TOÁN LỚN: Phân loại category để giáo viên tạo bài theo kiểu Lego
-Phiên bản: v1.01 · 2026-12-25 · ghi từ lời Harry (chat 25/12 ~15:00) · Jarvis (Delivery Lead) ghi · trạng thái: **ĐỀ BÀI, chưa có lời giải chốt**
+Phiên bản: v1.02 · 2026-12-25 · ghi từ lời Harry (chat 25/12 ~15:00) · Jarvis (Delivery Lead) ghi · trạng thái: **ĐỀ BÀI, chưa có lời giải chốt**
 
 > Mục đích tệp: giữ nguyên "mindset" Harry đặt ra để (1) sau khi tải xong bộ đề input thì duyệt toàn bộ đề và đánh category theo mindset này; (2) brainstorm ở phiên sau (đổi model) ra cây category + keyword và đánh giá hướng "gợi ý điều hướng" có đúng không.
 > Mọi gợi ý dưới mục 5 chỉ là **gợi ý ban đầu**, phải brainstorm và có band điều chỉnh, không phải quyết định.
@@ -92,8 +92,15 @@ Nhận xét của Harry: input đầu tiên (đáy cân) **chưa có câu hỏi 
 6. **Kết quả tính luôn ở mức đẹp** để học sinh tính toán, làm bài dễ dàng.
 7. **Gợi ý khi học toán:** bài có nhiều câu a, b, c, d, e thì câu trên luôn là hướng dẫn, gợi ý hoặc tiền đề suy luận cho câu dưới.
 
+## 9. Bổ sung của Harry về lời giải (2026-12-25 18:38) — nguyên văn: `.claude/raw/2026-12-25/18.md`
+1. Soạn đề **luôn đi kèm lời giải**.
+2. Đề nào **đã có lời giải** trong kho: phần gợi ý và phần đáp án phải đưa ra **dựa trên cấu trúc lời giải đó**.
+3. Đề chưa có lời giải: đưa ra theo **lời giải của AI**, và **đánh dấu rõ "đáp án của AI", cần người dùng kiểm lại**.
+4. Khi người dùng đã kiểm lại **đạt một số lượng nhất định** thì dùng lời giải của người dùng **thay cho** lời giải của AI.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-25 | Ghi bài toán từ lời Harry; gợi ý ban đầu G1–G5; câu hỏi mở | Jarvis (Delivery Lead) |
 | v1.01 | 2026-12-25 | +§8 bổ sung của Harry buổi tối (7 ý) | Jarvis |
+| v1.02 | 2026-12-25 | +§9 bổ sung của Harry về lời giải (4 ý) | Jarvis |
