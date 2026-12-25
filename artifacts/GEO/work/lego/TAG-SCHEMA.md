@@ -1,0 +1,24 @@
+# Schema nhãn category (dùng chung cho nhãn máy `tags/` và nhãn tay `gold/`)
+Phiên bản: v1.00 · 2026-12-25 · Jarvis (Delivery Lead) · node lấy từ `taxonomy.json` cùng thư mục
+
+Mỗi mục input (`materials/input/items/<lô>.jsonl`) ↔ đúng 1 dòng JSON, cùng `id`:
+```json
+{"id":"lop11-055","M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.VUONG-CAN","Q":"Q.CHAN.DINH",
+ "K":["K.DAI"],"E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"X":[],
+ "names":{"apex":"S","base":"ABC"},
+ "parts":[{"id":"a","A":"A.CM","C":"C.VG.DT-MP","P":[],"O":null,"V":[],"G":[]},
+          {"id":"b","A":"A.TINH","C":"C.KC.CHEO","P":["P.MAT-BEN","P.DAY"],"O":null,"V":["V.SS","V.CAO-TG"],"G":["G.KC-VE-DIEM-MP"]}],
+ "default":["D"],"unsure":[],"note":""}
+```
+Luật:
+- Mục không có `parts` trong input → `parts` có đúng 1 phần tử, `id` = `"_"` (câu hỏi là câu cuối của stem).
+- Lớp không áp dụng → `null` (lớp đơn) hoặc `[]` (lớp nhiều giá trị). M.OXYZ: H, D, Q = null; mỗi part có `O`, còn `C` = null. Miền khác: `O` = null.
+- `default`: tên các lớp lấy giá trị mặc định theo luật (không có chữ khớp).
+- `unsure`: tên các lớp (hoặc `"parts.a.C"`) không gắn được / không chắc. Lớp bắt buộc không gắn được thì để `null` và ghi vào `unsure`.
+- `V`, `G`: nhãn máy để `[]`; nhãn tay điền khi mục có lời giải.
+- Mọi mã phải có trong `taxonomy.json` (E: cặp [mã E, mã S]). Không tự đặt mã mới; thiếu node thì ghi `note` = `"THIEU-NODE: <mô tả>"`.
+
+## Lịch sử
+| Phiên bản | Ngày | Thay đổi | Ai |
+|---|---|---|---|
+| v1.00 | 2026-12-25 | Tạo | Jarvis |
