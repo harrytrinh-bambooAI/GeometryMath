@@ -2,8 +2,8 @@ Phiên bản: v1.02 · 2026-12-25 · sinh bởi coverage_input.py
 
 # Độ phủ input theo nút (THÔ) · min = 10
 
-- Câu hỏi hhkg: 1083 · nút G11: 67 · đạt ≥ 10: 48 · dưới min: 19 · thiếu tổng (để đạt min): 123
-- Câu hỏi oxyz: 434 theo nhóm tạm: VECTO-TOA-DO=108, GOC-OXYZ=78, PT-MAT-CAU=56, KHAC=44, KC-OXYZ=39, PT-MAT-PHANG=34, PT-DUONG-THANG=25, UNG-DUNG-THUC-TE=22, HINH-CHIEU-DOI-XUNG=11, CUC-TRI-OXYZ=11, VI-TRI-TUONG-DOI=6
+- Câu hỏi hhkg: 1144 · nút G11: 67 · đạt ≥ 10: 48 · dưới min: 19 · thiếu tổng (để đạt min): 123
+- Câu hỏi oxyz: 571 theo nhóm tạm: VECTO-TOA-DO=148, GOC-OXYZ=93, PT-MAT-CAU=70, KC-OXYZ=55, KHAC=48, UNG-DUNG-THUC-TE=44, PT-MAT-PHANG=39, PT-DUONG-THANG=38, CUC-TRI-OXYZ=15, HINH-CHIEU-DOI-XUNG=13, VI-TRI-TUONG-DOI=8
 
 | Câu hỏi có | Nút | Tên |
 |---:|---|---|
@@ -37,69 +37,69 @@ Phiên bản: v1.02 · 2026-12-25 · sinh bởi coverage_input.py
 | 10 | `GEO.G11.C07.B26.KHOANG-CACH.HOP.KC-DIEM-MP` | Khoảng cách từ điểm đến mặt phẳng |
 | 10 | `GEO.G11.C07.B26.KHOANG-CACH.LAP-PHUONG.KC-CHEO-NHAU` | Khoảng cách giữa hai đường thẳng chéo nhau |
 | 10 | `GEO.G11.C07.B26.KHOANG-CACH.TU-DIEN.KC-DIEM-MP` | Khoảng cách từ điểm đến mặt phẳng |
-| 10 | `GEO.G11.C07.B27.THE-TICH.CHOP-DEU.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
-| 10 | `GEO.G11.C07.B27.THE-TICH.LAP-PHUONG.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
 | 10 | `GEO.G11.C07.B27.THE-TICH.LT-DUNG.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
 | 10 | `GEO.G11.C07.B27X.MAT-CAU.CHOP-DEU.MC-NGOAI-TIEP` | Bán kính / diện tích mặt cầu ngoại tiếp |
 | 10 | `GEO.G11.C07.B27X.MAT-CAU.CHOP-TU-GIAC.MC-NGOAI-TIEP` | Bán kính / diện tích mặt cầu ngoại tiếp |
 | 10 | `GEO.G11.C07.B27X.MAT-CAU.LAP-PHUONG.MC-NGOAI-TIEP` | Bán kính / diện tích mặt cầu ngoại tiếp |
 | 11 | `GEO.G11.C04.B12.SONG-SONG.HOP.CM-DT-SONG-SONG-MP` | Chứng minh đường thẳng song song mặt phẳng |
-| 11 | `GEO.G11.C07.B22.GOC.LAP-PHUONG.GOC-2DT` | Góc giữa hai đường thẳng |
-| 11 | `GEO.G11.C07.B24.GOC.LT-DUNG.GOC-DT-MP` | Góc giữa đường thẳng và mặt phẳng |
 | 11 | `GEO.G11.C07.B26.KHOANG-CACH.HOP.KC-CHEO-NHAU` | Khoảng cách giữa hai đường thẳng chéo nhau |
 | 11 | `GEO.G11.C07.B26.KHOANG-CACH.LAP-PHUONG.KC-DIEM-MP` | Khoảng cách từ điểm đến mặt phẳng |
-| 11 | `GEO.G11.C07.B27.THE-TICH.TU-DIEN.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
-| 12 | `GEO.G11.C07.B26.KHOANG-CACH.CHOP-TG.KC-DIEM-MP` | Khoảng cách từ điểm đến mặt phẳng |
+| 11 | `GEO.G11.C07.B27.THE-TICH.CHOP-DEU.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
+| 12 | `GEO.G11.C07.B22.GOC.LAP-PHUONG.GOC-2DT` | Góc giữa hai đường thẳng |
+| 12 | `GEO.G11.C07.B24.GOC.LT-DUNG.GOC-DT-MP` | Góc giữa đường thẳng và mặt phẳng |
 | 13 | `GEO.G11.C04.B10.THIET-DIEN.CHOP-TU-GIAC.THIET-DIEN-Q` | Dựng thiết diện, tính diện tích / tỉ số |
 | 13 | `GEO.G11.C04.B11.SONG-SONG.CHOP-TU-GIAC.CM-SONG-SONG-DT` | Chứng minh hai đường thẳng song song (đường trung bình, trọng tâm) |
 | 13 | `GEO.G11.C04.B12.SONG-SONG.CHOP-TU-GIAC.CM-DT-SONG-SONG-MP` | Chứng minh đường thẳng song song mặt phẳng |
 | 13 | `GEO.G11.C04.B13.THIET-DIEN.CHOP-TU-GIAC.THIET-DIEN-Q` | Dựng thiết diện, tính diện tích / tỉ số |
+| 13 | `GEO.G11.C07.B26.KHOANG-CACH.CHOP-TG.KC-DIEM-MP` | Khoảng cách từ điểm đến mặt phẳng |
 | 13 | `GEO.G11.C07.B26.KHOANG-CACH.LT-DUNG.KC-DIEM-MP` | Khoảng cách từ điểm đến mặt phẳng |
-| 13 | `GEO.G11.C07.B27.THE-TICH.CHOP-TG.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
-| 13 | `GEO.G11.C07.B27.THE-TICH.HOP.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
+| 13 | `GEO.G11.C07.B27.THE-TICH.TU-DIEN.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
 | 14 | `GEO.G11.C04.B10.GIAO-TUYEN.TU-DIEN.GIAO-DIEM` | Tìm giao điểm đường thẳng và mặt phẳng |
 | 14 | `GEO.G11.C04.B10.THIET-DIEN.TU-DIEN.THIET-DIEN-Q` | Dựng thiết diện, tính diện tích / tỉ số |
-| 14 | `GEO.G11.C07.B25.GOC.CHOP-TU-GIAC.GOC-NHI-DIEN` | Góc nhị diện, góc giữa hai mặt phẳng |
 | 14 | `GEO.G11.C07.B26.KHOANG-CACH.LT-DUNG.KC-CHEO-NHAU` | Khoảng cách giữa hai đường thẳng chéo nhau |
+| 14 | `GEO.G11.C07.B27.THE-TICH.CHOP-TG.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
+| 14 | `GEO.G11.C07.B27.THE-TICH.HOP.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
+| 14 | `GEO.G11.C07.B27.THE-TICH.LAP-PHUONG.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
 | 15 | `GEO.G11.C04.B10.GIAO-TUYEN.CHOP-TU-GIAC.GIAO-TUYEN-Q` | Tìm giao tuyến hai mặt phẳng |
 | 15 | `GEO.G11.C04.B12.GIAO-TUYEN.CHOP-TU-GIAC.GIAO-TUYEN-Q` | Tìm giao tuyến hai mặt phẳng |
 | 16 | `GEO.G11.C04.B13.SONG-SONG.LT-XIEN.CM-DT-SONG-SONG-MP` | Chứng minh đường thẳng song song mặt phẳng |
 | 16 | `GEO.G11.C07.B22.VUONG-GOC.TU-DIEN.CM-VUONG-GOC` | Chứng minh vuông góc (đường-đường, đường-mặt, mặt-mặt) |
 | 16 | `GEO.G11.C07.B23.VUONG-GOC.TU-DIEN.CM-VUONG-GOC` | Chứng minh vuông góc (đường-đường, đường-mặt, mặt-mặt) |
+| 17 | `GEO.G11.C07.B25.GOC.CHOP-TU-GIAC.GOC-NHI-DIEN` | Góc nhị diện, góc giữa hai mặt phẳng |
 | 19 | `GEO.G11.C04.B10.GIAO-TUYEN.CHOP-TU-GIAC.GIAO-DIEM` | Tìm giao điểm đường thẳng và mặt phẳng |
 | 20 | `GEO.G11.C07.B24.GOC.CHOP-TU-GIAC.GOC-DT-MP` | Góc giữa đường thẳng và mặt phẳng |
-| 20 | `GEO.G11.C07.B27.THE-TICH.CHOP-TU-GIAC.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
-| 25 | `GEO.G11.C07.B27.THE-TICH.LT-XIEN.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
-| 26 | `GEO.G11.C07.B26.KHOANG-CACH.CHOP-TU-GIAC.KC-CHEO-NHAU` | Khoảng cách giữa hai đường thẳng chéo nhau |
-| 28 | `GEO.G11.C07.B26.KHOANG-CACH.CHOP-TU-GIAC.KC-DIEM-MP` | Khoảng cách từ điểm đến mặt phẳng |
+| 23 | `GEO.G11.C07.B27.THE-TICH.CHOP-TU-GIAC.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
+| 26 | `GEO.G11.C07.B27.THE-TICH.LT-XIEN.TT-KHOI` | Thể tích khối chóp / lăng trụ / hộp / lập phương |
+| 28 | `GEO.G11.C07.B26.KHOANG-CACH.CHOP-TU-GIAC.KC-CHEO-NHAU` | Khoảng cách giữa hai đường thẳng chéo nhau |
+| 31 | `GEO.G11.C07.B26.KHOANG-CACH.CHOP-TU-GIAC.KC-DIEM-MP` | Khoảng cách từ điểm đến mặt phẳng |
 | 70 | `GEO.G11.C07.B23.VUONG-GOC.CHOP-TU-GIAC.CM-VUONG-GOC` | Chứng minh vuông góc (đường-đường, đường-mặt, mặt-mặt) |
 | 70 | `GEO.G11.C07.B25.VUONG-GOC.CHOP-TU-GIAC.CM-VUONG-GOC` | Chứng minh vuông góc (đường-đường, đường-mặt, mặt-mặt) |
 
 ## Cặp (loại hình, đại lượng) ngoài 84 nút (ứng viên nút mới hoặc nhãn thô sai)
 | Số | Loại hình | Đại lượng |
 |---:|---|---|
-| 72 | CHOP-TU-GIAC | ? |
-| 29 | TU-DIEN | ? |
-| 27 | HOP | ? |
-| 24 | LAP-PHUONG | ? |
+| 79 | CHOP-TU-GIAC | ? |
+| 32 | TU-DIEN | ? |
+| 31 | HOP | ? |
+| 29 | LAP-PHUONG | ? |
 | 19 | CHOP-TG | CM-VUONG-GOC |
-| 16 | CHOP-TG | GOC-DT-MP |
-| 15 | ? | THE-TICH-Q |
-| 13 | CHOP-TG | ? |
+| 18 | CHOP-TG | GOC-DT-MP |
+| 16 | CHOP-TG | ? |
+| 16 | ? | THE-TICH-Q |
 | 10 | TU-DIEN | GIAO-TUYEN-Q |
+| 10 | ? | ? |
+| 9 | LT-XIEN | ? |
 | 8 | CHOP-TG | GOC-NHI-DIEN |
-| 7 | LT-XIEN | ? |
 | 7 | CHOP-DEU | ? |
+| 7 | TRU | THE-TICH-Q |
 | 6 | LT-DUNG | ? |
 | 6 | CHOP-TG | KC-CHEO-NHAU |
 | 6 | CHOP-DEU | GOC-NHI-DIEN |
-| 6 | ? | ? |
-| 6 | TRU | THE-TICH-Q |
 | 5 | LT-XIEN | CM-VUONG-GOC |
 | 5 | CHOP-DEU | CM-VUONG-GOC |
 | 5 | LT-XIEN | KC-CHEO-NHAU |
 | 5 | LT-DUNG | GOC-2DT |
+| 5 | LAP-PHUONG | DO-DAI-DOAN |
 | 5 | TRU | DT-XQ-TP |
 | 4 | HOP | CM-VUONG-GOC |
-| 4 | LAP-PHUONG | DO-DAI-DOAN |
 | 4 | CHOP-TG | GIAO-DIEM |
