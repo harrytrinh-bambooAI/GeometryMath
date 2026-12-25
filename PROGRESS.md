@@ -1,4 +1,4 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 2026-12-26 01:17 (Lego vào app thật: ĐÃ XONG vòng 1, demo đã gửi)
+# PROGRESS · GeometryMath (GEO) · cập nhật 26/12/2026 03:12
 Mục tiêu: yêu cầu Harry 25/12 23:02 (`artifacts/GEO/work/lego/BAI-TOAN-PHAN-LOAI.md` v1.03 §10): chat ra đề trên app thật, khớp / tạo mới với AI, đọc ảnh, lưu vào dạng, tạo dạng mới, quay demo bằng chính hệ thống. → Đã làm đủ với AI GIẢ LẬP.
 Worktree `.claude/worktrees/geo-input-lego`, nhánh `worktree-geo-input-lego`, CHƯA push (H-01).
 
@@ -19,3 +19,10 @@ LUÔN `unset GEO_AI_PROVIDER GEO_AI_API_KEY` trước lệnh chạy app. Chỉ c
 
 Board Harry (`.claude/boards/OWNER.md`): H-01 push dữ liệu đề · H-03 ngưỡng giáo viên kiểm (tạm 3) · H-04 mở rộng kho 3.000 (mặc định: bổ sung có mục tiêu) · H-05 AI thật hay giả lập (mặc định giả lập) · H-06 lưu ảnh đề (mặc định lưu).
 Nợ dữ liệu: 866 bài chưa có lời giải; 157 chưa đáp án; ~283 lời giải chép lại chưa soát độc lập; SOLFIX-NOTES 21 mục nghi lệch; 6 nhãn Đáy lop11d3; l11d3-69 ý b; 5 đề ký hiệu toán ngoài `$`.
+
+## Lượt 26/12/2026 03:12 (Harry: lời đọc video, khoá ở retail, kho 3.000, cho dùng AI thật, sửa lỗi sót)
+- Khoá AI: gọi thử Sonnet HTTP 200. Khoá Google TTS đã chép sang `<repo chính>/.claude/secrets/` (ngoài git).
+- Đang chạy (4 agent Sonnet): K-GEOUX27 Justin (AI thật + nợ backend, giữ cụm CSDL) · K-GEOUX28 Will (lời đọc video v1.02 + nợ giao diện) · K-GEODATA1 Celine (thithu4, đích ≥ 300 bài) · K-GEODATA2 Kane (*d4, đích ≥ 350 bài).
+- Chờ: K-GEOUX29 Tester Anna chạy lại 6 ca trượt + 26 ca Vừa / Thấp (sau khi Justin trả cụm) → rồi quay lại demo với AI thật + lời đọc.
+- Kho: 1.472 → đích 3.000 bài; sau đợt 1 còn thiếu ước 880 → mở đợt 2, 3 cùng cách; nguồn cạn thì bài AI tạo có nhãn chờ giáo viên kiểm.
+- Thẻ Harry còn mở: H-01, H-03, H-06.
