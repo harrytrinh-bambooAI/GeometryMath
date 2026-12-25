@@ -70,7 +70,6 @@ export function primaryAction(s: Session, ui: { busy: boolean; failed: boolean; 
     case 'near':
       return 'create';
     case 'ask':
-    case 'unrecognized':
       return s.next?.options.length ? 'option' : 'send';
     default:
       return 'send';
@@ -151,3 +150,45 @@ export const checkBody = (ref: string, verdict: 'dung' | 'sai') =>
  */
 export const statementCells = (count: number, statement: string) =>
   Array.from({ length: count }, (_, i) => ({ text: i === 0 ? statement : '', state: 'confirmed' }));
+
+/** Đáp số bài kho chỉ tô xanh khi lời giải từ đề gốc hoặc đủ ngưỡng giáo viên kiểm; còn lại là bản chưa kiểm. */
+export function answerChecked(x: { solutionSource: SolutionSource | null; confirmed: number; threshold: number }): boolean {
+  const kind = solutionLabel(x.solutionSource, x.confirmed, x.threshold)?.kind;
+  return kind === 'nguon' || kind === 'nguoi-dung';
+}
+
+/** "Chốt đề" gặp lỗi máy chủ (5xx): cho "Thử lại" (gửi lại cùng nháp nên không sinh bản thứ hai). */
+class SaveFailed extends ApiError {
+  override get retryable() {
+    return true;
+  }
+}
+
+export const asRetryableSave = (e: unknown): unknown =>
+  e instanceof ApiError && e.status >= 500 && !e.retryable ? new SaveFailed(e) : e;
+
+export const FIGURE_NOTE = '(hình vẽ: xem trong tài liệu nguồn)';
+
+/** Dấu giữ chỗ hình của tài liệu gốc: "[hình …]" hoặc "(hình … trong nguồn|tài liệu)", kèm nhãn ý "a)" đứng đầu dòng. */
+const FIGURE = /(?:(?<=^|\n)[ \t]*([a-z]\)|\d+\.)[ \t]*)?(?:\[\s*hình[^[\]\n$]{0,40}\]|\(\s*hình[^()\n$]{0,30}trong (?:nguồn|tài liệu)\s*\))/giu;
+
+export type FigureSegment = { text: string } | { note: string };
+
+/** Tách chữ thành đoạn thường và ghi chú hình (`note` = nhãn ý đứng trước, thường rỗng). */
+export function splitFigureNotes(text: string): FigureSegment[] {
+  const out: FigureSegment[] = [];
+  let at = 0;
+  for (const m of text.matchAll(FIGURE)) {
+    if (m.index > at) out.push({ text: text.slice(at, m.index) });
+    out.push({ note: m[1] ?? '' });
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) out.push({ text: text.slice(at) });
+  return out;
+}
+
+/** Cho chỗ chỉ chứa một dòng chữ (ý hỏi, thẻ đề rút gọn). */
+export const plainFigureNotes = (text: string) =>
+  splitFigureNotes(text)
+    .map((s) => ('text' in s ? s.text : `${s.note ? `${s.note} ` : ''}${FIGURE_NOTE}`))
+    .join('');

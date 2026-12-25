@@ -403,6 +403,7 @@
   line-height: 2.4;
 }
 .lg-page .s2e3-unsure {
+  border: 1.5px dashed var(--yel-t);
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -444,6 +445,10 @@
   display: grid;
   gap: 8px;
 }
+.lg-page .s2e4-card,
+.lg-solution {
+  grid-template-columns: minmax(0, 1fr);
+}
 .lg-sol {
   padding: 8px 14px;
   border: 1px solid var(--line);
@@ -452,6 +457,16 @@
   font-family: var(--font-math);
   line-height: 1.8;
   overflow-wrap: anywhere;
+}
+.lg-fignote {
+  color: var(--muted);
+  font-size: 14px;
+}
+/* BUG-LEGO-04: công thức KaTeX không tự xuống dòng nên cuộn ngang trong khối, trang giữ đúng bề rộng màn. */
+.lg-page :is(.lg-text, .lg-answer, .lg-sol, .lg-ask, .lg-refusal) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
 }
 .lg-page .lg-solution summary.lg-link {
   display: flex;

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace } from './logic.ts';
+import { readFileSync } from 'node:fs';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryableSave, splitFigureNotes, plainFigureNotes, FIGURE_NOTE } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
 
+const css = readFileSync(new URL('./lego.css', import.meta.url), 'utf8');
 const layer = (facet: string, code: string, name = code): Layer => ({ facet, code, name, by: 'luat' });
 const sug = (code: string, tier: number): Suggestion => ({ code, tier, stem: code, parts: [], solutionSource: 'nguon' });
 const session = (over: Partial<Session> = {}): Session => ({
@@ -204,4 +206,47 @@ test('thẻ đã lưu: máy chủ trả id nháp thì KHÔNG nói đã vào kho'
   assert.equal(p.title, 'Đã lưu vào dạng · đang ở mục Chỉnh nháp, chưa có lời giải');
   assert.equal(p.to, '/gv/chinh-nhap');
   assert.equal(savedPlace({ docId: 'draft-1' }, { id: 'draft-1', solution: 'x' }).title, 'Đã lưu vào dạng · đang ở mục Chỉnh nháp');
+});
+
+test('BUG-LEGO-03: đáp số bài kho chỉ coi là đã kiểm khi lời giải từ đề gốc hoặc đủ ngưỡng giáo viên', () => {
+  const x = (solutionSource: 'nguon' | 'ai' | 'nguoi-dung' | null, confirmed = 0) => answerChecked({ solutionSource, confirmed, threshold: 3 });
+  assert.equal(x('nguon'), true);
+  assert.equal(x('nguoi-dung', 3), true);
+  assert.equal(x('ai', 3), true);
+  assert.equal(x('ai', 0), false);
+  assert.equal(x('ai', 2), false);
+  assert.equal(x(null), false);
+});
+
+test('BUG-LEGO-04: khối đề, đáp số, lời giải không đẩy trang rộng hơn màn', () => {
+  assert.match(css, /\.lg-page :is\(\.lg-text, \.lg-answer, \.lg-sol[^)]*\) \{[^}]*max-width: 100%;[^}]*overflow-x: auto;/);
+  assert.match(css, /\.lg-solution[^{]*\{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
+});
+
+test('BUG-LEGO-06: câu chưa nhận ra hình thì không nút gợi ý nào tô đậm', () => {
+  const s = session({ messages: said, next: { ...ask, facet: 'H' } });
+  assert.equal(primaryAction(s, idle), 'send');
+});
+
+test('BUG-LEGO-07: lưu lỗi 500 thì thử lại được; lỗi 4xx giữ nguyên', () => {
+  const boom = new ApiError({ code: 'INTERNAL', status: 500, message: 'Lỗi máy chủ', requestId: 'r1' });
+  const out = asRetryableSave(boom) as ApiError;
+  assert.deepEqual([out.retryable, out.message, out.requestId, out.code], [true, 'Lỗi máy chủ', 'r1', 'INTERNAL']);
+  const bad = new ApiError({ code: 'VALIDATION_FAILED', status: 400 });
+  assert.equal(asRetryableSave(bad), bad);
+});
+
+test('BUG-LEGO-09: ô "chưa chắc" có viền đứt', () => {
+  assert.match(css, /\.lg-page \.s2e3-unsure \{[^}]*border: [^;]*dashed/);
+});
+
+test('BUG-LEGO-10: ghi chú hình vẽ tách khỏi chữ, giữ nhãn ý đứng trước', () => {
+  assert.deepEqual(splitFigureNotes('[hình vẽ trong nguồn]\nTa có'), [{ note: '' }, { text: '\nTa có' }]);
+  assert.deepEqual(splitFigureNotes('Gọi $AQJP$. [Hình vẽ trong nguồn] Vậy'), [{ text: 'Gọi $AQJP$. ' }, { note: '' }, { text: ' Vậy' }]);
+  assert.deepEqual(splitFigureNotes('x\na) [hình vẽ trong nguồn]'), [{ text: 'x\n' }, { note: 'a)' }]);
+  for (const v of ['[hình vẽ]', '(hình vẽ trong nguồn)', '[ hình minh hoạ trong tài liệu ]'])
+    assert.deepEqual(splitFigureNotes(v), [{ note: '' }], v);
+  for (const v of ['như hình vẽ (hình bên)', 'đoạn $[0;1]$', 'xem (hình vẽ)', ''])
+    assert.deepEqual(splitFigureNotes(v), v ? [{ text: v }] : [], v);
+  assert.equal(plainFigureNotes('a [hình vẽ trong nguồn] b'), `a ${FIGURE_NOTE} b`);
 });

@@ -8,7 +8,7 @@ import { charCount } from '../logic.ts';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
-import { asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, primaryAction, viewKind, type Primary } from './logic.ts';
+import { asBusyTurn, asRetryableSave, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, primaryAction, viewKind, type Primary } from './logic.ts';
 import { prepareImage } from './prepareImage.ts';
 import { redrawOnCanvas } from './redrawOnCanvas.ts';
 import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
@@ -172,7 +172,14 @@ export function LegoPage() {
       setNotice('Thầy cô gõ điều kiện mới, hoặc bấm vào thẻ để sửa.');
     }
   };
-  const save = (force?: boolean) => apply(() => legoClient.save(id, { layers: Object.fromEntries(session.layers.map((l) => [l.facet, l.code])), force }), 'Đang lưu đề…');
+  const save = (force?: boolean) =>
+    apply(
+      () =>
+        legoClient.save(id, { layers: Object.fromEntries(session.layers.map((l) => [l.facet, l.code])), force }).catch((e: unknown) => {
+          throw asRetryableSave(e);
+        }),
+      'Đang lưu đề…',
+    );
 
   const upload = (file: File) => {
     setImage(null);

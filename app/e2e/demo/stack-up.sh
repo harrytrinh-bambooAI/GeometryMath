@@ -17,7 +17,8 @@ GEO_REDIS_PREFIX="$GEO_E2E_REDIS_PREFIX" GEO_CONTENT_PACK_ON_START=false \
     "--spring.datasource.hikari.connection-init-sql=SET statement_timeout = 10000" \
     "--spring.data.redis.timeout=1000ms" >"$LOG/server.log" 2>&1 &
 echo $! > "$LOG/server.pid"
-(cd web && nohup node node_modules/vite/bin/vite.js preview --strictPort --outDir dist-e2e >"$LOG/web.log" 2>&1 & echo $! > "$LOG/web.pid")
+# Tách `cd` khỏi lệnh nền: `cd web && … &` chạy cả chuỗi trong một vỏ phụ nên $! là PID vỏ, không phải node.
+(cd web || exit 1; nohup node node_modules/vite/bin/vite.js preview --strictPort --outDir dist-e2e >"$LOG/web.log" 2>&1 & echo $! > "$LOG/web.pid")
 for _ in $(seq 1 240); do curl -fsS -o /dev/null "http://127.0.0.1:$GEO_PORT/health" 2>/dev/null && break; sleep 1; done
 curl -fsS -o /dev/null "http://127.0.0.1:$GEO_PORT/health" || { echo "máy chủ không lên, xem $LOG/server.log" >&2; exit 1; }
 for _ in $(seq 1 60); do curl -fsS -o /dev/null "http://127.0.0.1:$GEO_WEB_PORT/" 2>/dev/null && break; sleep 1; done

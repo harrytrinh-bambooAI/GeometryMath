@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { ItemPanel } from './ItemPanel.tsx';
-import { missingCondition, sortSuggestions, tierLabel, type Primary } from './logic.ts';
+import { missingCondition, plainFigureNotes, sortSuggestions, tierLabel, type Primary } from './logic.ts';
 import type { LegoAction, Session, Suggestion } from './types.ts';
 
 function TierChip({ s }: { s: Suggestion }) {
@@ -79,7 +79,7 @@ export function Suggestions({
                       data-testid={`s2e4-lego-item-${s.code}`}
                     >
                       <span className="lg-clamp">
-                        <MathText text={s.stem} inline />
+                        <MathText text={plainFigureNotes(s.stem)} inline />
                       </span>
                       <TierChip s={s} />
                     </button>

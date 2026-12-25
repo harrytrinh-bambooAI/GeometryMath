@@ -7,21 +7,37 @@ import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { ProposalPanel } from '../ProposalPanel.tsx';
-import { canConfirm, canFinalize, solutionLabel, type Primary, canRecheck } from './logic.ts';
+import { answerChecked, canConfirm, canFinalize, canRecheck, FIGURE_NOTE, plainFigureNotes, solutionLabel, splitFigureNotes, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
 export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
 
+/** Đề / lời giải: dấu giữ chỗ hình của tài liệu gốc hiện thành ghi chú mờ, không phải chữ của bài. */
+function FigureText({ text }: { text: string }) {
+  const segments = splitFigureNotes(text);
+  if (!segments.some((s) => 'note' in s)) return <MathText text={text} as="div" />;
+  return segments.map((s, i) =>
+    'note' in s ? (
+      <div key={i}>
+        {s.note && `${s.note} `}
+        <em className="lg-fignote">{FIGURE_NOTE}</em>
+      </div>
+    ) : s.text.trim() ? (
+      <MathText key={i} text={s.text.trim()} as="div" />
+    ) : null,
+  );
+}
+
 export function Statement({ stem, parts }: { stem: string; parts: string[] }) {
   return (
     <div className="lg-text" data-math>
-      <MathText text={stem} as="div" />
+      <FigureText text={stem} />
       {parts.length > 0 && (
         <ul className="lg-parts">
           {parts.map((p, i) => (
             <li key={i}>
-              <MathText text={p} inline />
+              <MathText text={plainFigureNotes(p)} inline />
             </li>
           ))}
         </ul>
@@ -64,7 +80,7 @@ export function SolutionBlock({ value, checkRef, locked = false, collapsed = fal
   };
   const text = (
     <div className="lg-sol" data-math>
-      <MathText text={value.solution} as="div" />
+      <FigureText text={value.solution} />
     </div>
   );
   return (
@@ -188,7 +204,7 @@ export function ItemPanel({
           Đang mở bài…
         </p>
       )}
-      {item?.answer && <Answer answer={item.answer} checked />}
+      {item?.answer && <Answer answer={item.answer} checked={answerChecked(item)} />}
       {missing && (
         <p className="lg-small" data-testid="s2e4-lego-no-solution">
           Bài này trong kho chưa có lời giải.
