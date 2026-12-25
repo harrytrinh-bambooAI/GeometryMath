@@ -87,7 +87,7 @@ final class MockAuthoringReplies {
         String sample =
             "SA".equals(name) && statement.contains("120^\\circ") ? trimEnd(side.group(2)) : "";
         if (sample.equals("a/2") || sample.equals("a√3/2")) {
-          MockLegoReplies.solution(out, sample, false);
+          MockLegoReplies.solution(out, sample, statement.contains("thể tích"));
           out.put("unsure", "Đáp số sau khi đổi: " + out.path("answer").asString() + ".");
         } else {
           out.put(

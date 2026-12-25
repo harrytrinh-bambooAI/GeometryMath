@@ -247,15 +247,26 @@ public class LegoSolutionService {
               mapper,
               "draft_solve",
               "Đề bài: " + statementOf(i),
-              DraftAi.require(
-                  n -> n.path("steps").isArray() && !n.path("steps").isEmpty(), "thiếu steps"));
+              DraftAi.require(n -> usable(joinSteps(n)), "\"steps\" không có lời giải dùng được"));
     } catch (DraftAi.Failed f) {
+      // lời giải dùng chung cho mọi trường: lượt hỏng thì không ghi gì, bấm lại là sinh lại
       throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, "Chưa tạo được lời giải, thử lại");
     }
-    List<String> steps = new ArrayList<>();
-    r.path("steps").forEach(s -> steps.add(s.asString("")));
-    repo.insertAiSolution(code, key(statementOf(i)), String.join("\n", steps));
+    repo.insertAiSolution(code, key(statementOf(i)), joinSteps(r));
     return load(code, me).view();
+  }
+
+  private static String joinSteps(JsonNode reply) {
+    List<String> steps = new ArrayList<>();
+    reply.path("steps").forEach(s -> steps.add(s.asString("").strip()));
+    return String.join("\n", steps).strip();
+  }
+
+  /** Không rỗng và không phải câu báo thất bại (cùng luật với ràng buộc ở V884). */
+  private static boolean usable(String solution) {
+    return !solution.isEmpty()
+        && !solution.startsWith("Chưa soạn được")
+        && !solution.startsWith("Máy chưa có");
   }
 
   // ---------------------------------------------------------------- kiểm lời giải

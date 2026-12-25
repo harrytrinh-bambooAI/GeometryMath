@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -31,6 +32,7 @@ import vn.geo.server.content.internal.draft.repo.DraftRepository.DraftRow;
 import vn.geo.server.content.internal.draft.service.DraftService;
 import vn.geo.server.content.internal.draft.service.DraftViews.DraftView;
 import vn.geo.server.content.internal.solution.repo.SolutionRepository;
+import vn.geo.server.content.internal.solution.service.AnswerCompare;
 import vn.geo.server.content.internal.solution.service.SolutionReviewService;
 import vn.geo.server.content.internal.solution.service.SolutionViews;
 
@@ -49,6 +51,11 @@ public class DraftChatService {
   private static final Logger log = LoggerFactory.getLogger(DraftChatService.class);
 
   static final String TASK = "authoring_chat";
+  private static final Pattern NEEDS_ANSWER =
+      Pattern.compile(
+          "\\b(tính|tìm)\\b",
+          Pattern.UNICODE_CHARACTER_CLASS | Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+  private static final Pattern ANSWER_SEPARATOR = Pattern.compile(";|\\n|,\\s| và ");
   static final String FALLBACK_QUESTION =
       "Tôi chưa rõ ý. Cô muốn chỉnh phần nào của đề: số liệu, điều kiện hay câu hỏi?";
   static final String AI_DOWN = "AI chưa trả lời được, hãy gửi lại sau";
@@ -285,6 +292,18 @@ public class DraftChatService {
       }
     }
     String warning = reply.path("warning").asString("").strip();
+    if (p.has("steps")) {
+      String next =
+          switch (target) {
+            case "append" -> statement.strip() + "\n" + after;
+            case "answer" -> statement;
+            default -> statement.replace(before, after);
+          };
+      String missing = missingAnswers(next, p);
+      if (missing != null) {
+        warning = warning.isEmpty() ? missing : missing + " " + warning;
+      }
+    }
     if (!warning.isEmpty()) {
       p.put("warning", warning.length() > 300 ? warning.substring(0, 300) : warning);
     }
@@ -295,6 +314,25 @@ public class DraftChatService {
       p.put("unsure", unsure.length() > 300 ? unsure.substring(0, 300) : unsure);
     }
     return p;
+  }
+
+  /**
+   * BUG-LEGO-02: đáp số đề xuất ít giá trị hơn số ý cần đáp số (ý "Tính…", "Tìm…") thì cảnh báo,
+   * không chặn. Không nêu "answer" thì lúc Nhận lấy giá trị cuối của lời giải.
+   */
+  private static String missingAnswers(String next, ObjectNode p) {
+    long asked = partsOf(next).stream().filter(x -> NEEDS_ANSWER.matcher(x).find()).count();
+    String answer = p.path("answer").asString("");
+    if (answer.isEmpty()) {
+      List<String> steps = new ArrayList<>();
+      p.path("steps").forEach(x -> steps.add(x.asString("")));
+      String last = AnswerCompare.lastValue(steps);
+      answer = last == null ? "" : last;
+    }
+    long given = Arrays.stream(ANSWER_SEPARATOR.split(answer)).filter(x -> !x.isBlank()).count();
+    return given >= asked
+        ? null
+        : "Đáp số đề xuất có thể còn thiếu: đề có " + asked + " ý cần đáp số, thầy cô kiểm lại.";
   }
 
   /** Các ý "a) …" của đề (không kể phần dẫn). */

@@ -1,6 +1,7 @@
 package vn.geo.server.it.s2e4;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.IOException;
 import java.net.http.HttpClient;
@@ -49,6 +50,9 @@ class LegoSaveIT extends AbstractE1IT {
   @Autowired LegoImportService importer;
   private final HttpClient http = HttpClient.newHttpClient();
 
+  /** Mục kho đã bị đổi chữ trong ca (xem {@link #makeSolvable}), trả lại sau ca. */
+  private final Map<String, String> touched = new LinkedHashMap<>();
+
   @BeforeEach
   void catalog() {
     clean();
@@ -57,6 +61,12 @@ class LegoSaveIT extends AbstractE1IT {
 
   @AfterEach
   void clean() {
+    touched.forEach((code, stem) ->
+        jdbc.sql("UPDATE lego_item SET stem = :s WHERE code = :c")
+            .param("s", stem)
+            .param("c", code)
+            .update());
+    touched.clear();
     for (String sql :
         List.of(
             "UPDATE lego_session SET saved = NULL",
@@ -141,6 +151,28 @@ class LegoSaveIT extends AbstractE1IT {
                 + " AND solution IS NOT NULL ORDER BY code LIMIT 1")
         .query(String.class)
         .single();
+  }
+
+  /** Bài kho đầu tiên chưa có lời giải theo đề gốc; AI giả lập không soạn được cho nó. */
+  private String unsolvedItem() {
+    return jdbc.sql(
+            "SELECT code FROM lego_item WHERE status = 'chot' AND solution_source = 'ai'"
+                + " ORDER BY code LIMIT 1")
+        .query(String.class)
+        .single();
+  }
+
+  /** Đổi đề sang dạng AI giả lập soạn được. */
+  private void makeSolvable(String code) {
+    touched.put(
+        code,
+        jdbc.sql("SELECT stem FROM lego_item WHERE code = :c")
+            .param("c", code)
+            .query(String.class)
+            .single());
+    jdbc.sql("UPDATE lego_item SET stem = stem || ' Xác định giao tuyến.' WHERE code = :c")
+        .param("c", code)
+        .update();
   }
 
   private static Map<String, String> layersOf(JsonNode session) {
@@ -386,6 +418,7 @@ class LegoSaveIT extends AbstractE1IT {
                     + " ORDER BY code LIMIT 1")
             .query(String.class)
             .single();
+    makeSolvable(code);
     assertThat(item(30, code).path("solution").isNull()).isTrue();
     assertThat(
             send(30, "/solutions/check", Map.of("itemCode", code, "verdict", "dung")).statusCode())
@@ -412,6 +445,117 @@ class LegoSaveIT extends AbstractE1IT {
     assertThat(check(39, "docId", docId, "dung").path("confirmed").asInt()).isEqualTo(1);
     assertThat(ok(get(BASE + "/sessions/" + id, tk(39))).path("draft").path("confirmed").asInt())
         .isEqualTo(1);
+  }
+
+  // ---------------------------------------------------------------- lỗi RUN-LEGO-R1
+
+  @Test
+  @DisplayName("BUG-LEGO-01 · AI không soạn được thì không ghi gì, báo lỗi thử lại được")
+  void failedSolveStoresNothing() throws Exception {
+    String code = unsolvedItem();
+    assertThat(send(30, "/items/" + code + "/solve", Map.of()).statusCode()).isEqualTo(503);
+    assertThat(rows("lego_ai_solution")).isZero();
+    assertThat(item(31, code).path("solution").isNull()).isTrue();
+
+    makeSolvable(code); // lượt sau AI soạn được
+    JsonNode made = call(30, "/items/" + code + "/solve", Map.of());
+    assertThat(made.path("solution").asString()).isNotBlank().doesNotContain("Chưa soạn được");
+    assertThat(rows("lego_ai_solution")).isEqualTo(1);
+  }
+
+  @Test
+  @DisplayName("BUG-LEGO-01 · bảng lời giải dùng chung không nhận bản rỗng hay câu báo thất bại")
+  void brokenSharedSolutionIsRejected() {
+    for (String broken :
+        List.of("", "  \n ", "Chưa soạn được lời giải cho đề này.", "Máy chưa có dạng hình này.")) {
+      assertThatThrownBy(() ->
+              jdbc.sql(
+                      "INSERT INTO lego_ai_solution (item_code, statement_key, solution)"
+                          + " VALUES ('x', 'k', :s)")
+                  .param("s", broken)
+                  .update())
+          .as(broken)
+          .hasMessageContaining("lego_ai_solution_usable_ck");
+    }
+  }
+
+  @Test
+  @DisplayName("BUG-LEGO-02 · thêm ý thể tích: đáp số đủ ý, lời giải không còn câu kết thừa")
+  void appendedPartHasItsAnswer() throws Exception {
+    String id = open(30);
+    say(30, id, EXAMPLE);
+    act(30, id, "create");
+    say(30, id, "thêm câu tính thể tích");
+    JsonNode d = act(30, id, "accept").path("draft");
+    assertThat(d.path("answer").asString()).contains("60°").contains("a³/8");
+    assertThat(d.path("solution").asString()).endsWith("a³/8.");
+
+    JsonNode p = say(30, id, "đổi SA = a/2").path("draft").path("proposal");
+    assertThat(p.path("warning").isNull()).as(p.toString()).isTrue();
+    d = act(30, id, "accept").path("draft");
+    assertThat(d.path("answer").asString()).contains("45°").contains("a³√3/24");
+    assertThat(d.path("solution").asString()).endsWith("a³√3/24.");
+  }
+
+  @Test
+  @DisplayName("BUG-LEGO-02 · đề xuất có đáp số thiếu ý thì cảnh báo, vẫn nhận được")
+  void missingAnswerIsWarned() throws Exception {
+    String id = open(31);
+    say(31, id, EXAMPLE);
+    act(31, id, "create");
+    say(31, id, "thêm câu tính khoảng cách");
+    act(31, id, "accept");
+    // bộ giả lập chỉ tính lại góc, không có khoảng cách
+    JsonNode p = say(31, id, "đổi SA = a/2").path("draft").path("proposal");
+    assertThat(p.path("warning").asString()).contains("thiếu");
+    assertThat(act(31, id, "accept").path("draft").path("answer").asString()).isEqualTo("45°");
+  }
+
+  @Test
+  @DisplayName(
+      "BUG-LEGO-05 · tạo mới ở phiên mới ra nháp sạch: không đề xuất chờ, không hoàn tác cũ")
+  void newSessionStartsClean() throws Exception {
+    String old = open(32);
+    say(32, old, EXAMPLE);
+    String draftText = act(32, old, "create").path("draft").path("stem").asString();
+    say(32, old, "thêm câu tính thể tích");
+    act(32, old, "accept");
+    act(32, old, "undo");
+    say(32, old, "thêm câu tính thể tích"); // bỏ dở
+
+    String id = open(32);
+    say(32, id, EXAMPLE);
+    JsonNode s = act(32, id, "create");
+    assertThat(s.path("draft").path("stem").asString()).isEqualTo(draftText);
+    assertThat(s.path("draft").path("proposal").isNull()).as(s.toString()).isTrue();
+    assertThat(s.path("messages").size()).isEqualTo(2);
+    assertThat(send(32, "/sessions/" + id + "/undo", Map.of()).statusCode()).isEqualTo(409);
+    assertThat(save(32, id, layersOf(s), false).path("saved").isNull()).isFalse();
+  }
+
+  @Test
+  @DisplayName("BUG-LEGO-08 · trùng y hệt đề đã lưu: hỏi trước; force trả bản đã có")
+  void exactDuplicateAsksFirst() throws Exception {
+    String text = "Cho hình chóp chốt trùng y hệt. Tính thể tích khối chóp.";
+    JsonNode first = save(33, withDraft(33, text), NEW_FORM, false).path("saved");
+
+    String second = withDraft(33, text);
+    JsonNode asked = save(33, second, NEW_FORM, false);
+    assertThat(asked.path("saved").isNull()).as(asked.toString()).isTrue();
+    assertThat(asked.path("duplicate").path("code").asString()).startsWith("gv-");
+
+    JsonNode forced = save(33, second, NEW_FORM, true).path("saved");
+    assertThat(forced.path("docId").asString()).isEqualTo(first.path("docId").asString());
+    assertThat(forced.path("added").asBoolean()).isFalse();
+    assertThat(rows("lego_contribution")).isEqualTo(1);
+
+    // chọn "Dùng bài đã có" rồi chốt thì không hỏi lại
+    String third = withDraft(33, text);
+    String code = asked.path("duplicate").path("code").asString();
+    call(33, "/sessions/" + third + "/use", Map.of("itemCode", code));
+    JsonNode used = save(33, third, NEW_FORM, false);
+    assertThat(used.path("duplicate").isNull()).isTrue();
+    assertThat(used.path("saved").path("added").asBoolean()).isFalse();
   }
 
   // ---------------------------------------------------------------- thêm / bỏ ý

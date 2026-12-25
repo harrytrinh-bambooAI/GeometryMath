@@ -68,14 +68,11 @@ final class MockLegoReplies {
             "AM = a/2; tan AMS = SA / AM = " + (half ? "1" : "√3"),
             "Vậy góc giữa (AHK) và (ABC) bằng " + angle + ".")
         .forEach(steps::add);
+    String v = half ? "a³√3/24" : "a³/8";
     if (volume) {
-      steps.add(
-          "Diện tích ABC = a²√3/4, thể tích V = SA · diện tích / 3 = "
-              + (half ? "a³√3/24" : "a³/8")
-              + ".");
-      steps.add("Vậy góc bằng " + angle + ".");
+      steps.add("Diện tích ABC = a²√3/4, thể tích V = SA · diện tích / 3 = " + v + ".");
     }
-    out.put("answer", angle);
+    out.put("answer", volume ? angle + "; V = " + v : angle);
   }
 
   /** "Thêm câu …": thể tích hoặc khoảng cách; yêu cầu khác trả false để AI giả lập hỏi lại. */

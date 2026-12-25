@@ -36,6 +36,7 @@ import vn.geo.server.common.security.Role;
 import vn.geo.server.common.security.Roles;
 import vn.geo.server.content.internal.authoring.repo.AuthoringRepository;
 import vn.geo.server.content.internal.authoring.repo.AuthoringRepository.ChatRow;
+import vn.geo.server.content.internal.authoring.service.AuthoringViews;
 import vn.geo.server.content.internal.authoring.service.DraftChatService;
 import vn.geo.server.content.internal.draft.repo.DraftRepository;
 import vn.geo.server.content.internal.draft.repo.DraftRepository.DraftRow;
@@ -511,6 +512,7 @@ public class LegoSessionService {
         id,
         me,
         r -> {
+          fresh(draftId);
           DraftRow d = ownedDraft(draftId, me);
           ObjectNode map = mapper.createObjectNode();
           var own = loaded.saved();
@@ -535,6 +537,21 @@ public class LegoSessionService {
           saves.setSaved(id, null);
         });
     return view(id);
+  }
+
+  /**
+   * BUG-LEGO-05: cùng chữ đề thì {@link DraftService#create} dùng lại nháp cũ; phiên gắn vào phải
+   * bắt đầu sạch nên bác đề xuất còn chờ và bỏ các bước hoàn tác của lần trước. Gọi trong giao
+   * dịch.
+   */
+  private void fresh(UUID draftId) {
+    chatRepo.lockDraft(draftId);
+    for (ChatRow c = pending(draftId); c != null; c = pending(draftId)) {
+      chatRepo.decide(c.id(), "rejected", AuthoringViews.REJECTED);
+    }
+    for (var e = chatRepo.topEdit(draftId); e.isPresent(); e = chatRepo.topEdit(draftId)) {
+      chatRepo.deleteEdit(e.get().id());
+    }
   }
 
   /** Lời giải chia theo giới hạn bước của sổ. */
@@ -637,17 +654,19 @@ public class LegoSessionService {
     change(
         id,
         me,
-        cur ->
-            repo.update(
-                new Row(
-                    cur.id(),
-                    cur.ownerId(),
-                    cur.layers(),
-                    cur.sources(),
-                    cur.asked(),
-                    draftId,
-                    null,
-                    "{\"aiCreated\":true}")));
+        cur -> {
+          fresh(draftId);
+          repo.update(
+              new Row(
+                  cur.id(),
+                  cur.ownerId(),
+                  cur.layers(),
+                  cur.sources(),
+                  cur.asked(),
+                  draftId,
+                  null,
+                  "{\"aiCreated\":true}"));
+        });
     saves.setSaved(id, null);
     // cùng đề thì DraftService dùng lại nháp cũ: vẫn dựng lại, vì phiên bản mới nhất của sổ cũ có
     // thể

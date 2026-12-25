@@ -117,13 +117,19 @@ public class LegoSaveService {
     String key = LegoSolutionService.key(statement);
     var again = repo.byKey(me.userId(), key);
     if (again.isPresent()) {
-      // lưu lại đúng đề này: giữ kết quả lần đầu của phiên, phiên khác thì trỏ tới bản ghi đã có
+      // lưu lại đúng đề này: phiên đã lưu thì giữ kết quả lần đầu. Phiên khác thì hỏi trước
+      // (BUG-LEGO-08), trừ khi force hoặc giáo viên đã chọn đúng bài đó; không sinh bản thứ hai
       boolean shown =
           repo.saved(id)
               .map(j -> key.equals(mapper.readTree(j).path("key").asString()))
               .orElse(false);
       if (!shown) {
-        remember(id, me, again.get(), false);
+        String code = LegoSolutionService.OWN + again.get().id();
+        if (!force && !code.equals(row.baseItemCode())) {
+          var found = solution.load(code, me).view();
+          return new LegoViews.Duplicate(found.code(), found.stem(), found.parts());
+        }
+        remember(id, me, again.get(), false, false);
       }
       return null;
     }
@@ -189,15 +195,19 @@ public class LegoSaveService {
             solved ? entry.path("version").asInt() : null,
             solved ? entry.path("source").asString() : null);
     if (repo.insert(contribution)) {
-      remember(id, me, contribution, isNew);
+      remember(id, me, contribution, isNew, !"co-san".equals(contribution.origin()));
     } else {
-      remember(id, me, repo.byKey(me.userId(), key).orElseThrow(), false);
+      remember(id, me, repo.byKey(me.userId(), key).orElseThrow(), false, false);
     }
     return null;
   }
 
   private void remember(
-      UUID sessionId, AuthPrincipal me, LegoContributionRepository.Row c, boolean isNew) {
+      UUID sessionId,
+      AuthPrincipal me,
+      LegoContributionRepository.Row c,
+      boolean isNew,
+      boolean added) {
     Form f = repo.form(c.formId()).orElseThrow();
     ObjectNode j =
         mapper
@@ -205,7 +215,7 @@ public class LegoSaveService {
             .put("key", c.statementKey())
             // đề chưa có sổ lời giải: trả id nháp (check nhận cả hai)
             .put("docId", (c.docId() != null ? c.docId() : c.draftId()).toString())
-            .put("added", !"co-san".equals(c.origin()))
+            .put("added", added)
             .put("solutionLabel", c.solutionSource() == null ? "ai" : c.solutionSource());
     j.putObject("form")
         .put("id", f.id().toString())
