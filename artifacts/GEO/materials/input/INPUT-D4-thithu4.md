@@ -1,5 +1,5 @@
 # Input đề thật đợt 4 (K-GEODATA1) · lô thithu4
-Phiên bản: v1.00 · 2026-12-26 · (BA) Celine
+Phiên bản: v1.01 · 2026-12-26 · (BA) Celine
 
 ## Kết quả
 - Mục mới ghi vào `items/thithu4.jsonl`: **311** (kho 1.472 → 1.783 mục).
@@ -25,10 +25,11 @@ Lúc kiểm, `thithu/` chỉ còn 2 tệp gộp "lời giải đề thi thử c�
 
 Trang và số câu của từng mục nằm ở `page`, `source_label`; URL và sha256 của tệp ở `manifest/thithu4.csv`.
 
-## Đáp án và lời giải
-- Có đáp án: 275 / 311. Chỉ chép từ bảng khoá hoặc phần lời giải của nguồn, không tự giải.
-- Không có đáp án: 36 mục (18 tự luận). Cả 36 nguồn **có** lời giải nhưng chưa chép đáp số; `note` ghi số trang.
-- Lời giải: **0 / 311** (`solution = null`). 227 mục nguồn có lời giải chưa chép, `note` ghi số trang (với bộ 10 đề ôn là trang đầu phần lời giải của đề đó). Các mục còn lại chỉ có bảng đáp án.
+## Đáp án và lời giải (v1.01, K-GEODATA4)
+- Có đáp án: **311 / 311** (36 đáp số trước để trống nay chép từ lời giải nguồn). Không tự giải.
+- Có lời giải: **218 / 311**, chép từ nguồn, giữ các bước; `note` ghi trang bắt đầu tra.
+- Không có lời giải 93 mục: 84 mục đề Thủ Đức và Bình Chiểu chỉ có bảng đáp án; `t4-cd8-c6`, `t4-ct1-c9`, `t4-kn4-c1` nguồn chỉ ghi "Chọn X"; `t4-nt1-tn5..tn8`, `t4-nt1-ds1` chỉ có bảng đáp án; `t4-nt1-tln3` lời giải trong nguồn là của bài khác nên không chép.
+- Nghi nguồn sai, giữ nguyên lời nguồn và ghi `note`: `t4-on8-tln4` (bước tính AM·OD thừa hệ số 2; theo đề đáp số là 7√10/10·a, nguồn ghi √190/5·a), `t4-on10-tln3` (nguồn viết tan CSI = SI/IC, đúng là IC/SI; đáp số 64,3 vẫn đúng).
 
 ## Bỏ và lý do
 - 15 mục trùng với kho cũ hoặc trùng trong lô (đề, ý và số liệu).
@@ -43,14 +44,20 @@ Trang và số câu của từng mục nằm ở `page`, `source_label`; URL và
 - Ngoài mẫu, đã bắt và sửa 3 lỗi lúc gõ (đề bị cắt ở mép trang): `t4-td4-ds3` ý c, `t4-td7-ds1` ý a, `t4-td7-tn5` phương trình hai đường thẳng.
 - Người soát cũng là người gõ, nên **chưa phải soát độc lập**.
 
+## Tự soát lời giải (v1.01)
+- Mẫu: `random.seed(5)`, 20 lời giải, đối chiếu với ảnh trang lời giải của nguồn. **Sai 0.**
+- So máy: "Chọn X", "Trả lời", Đúng / Sai trong lời giải khớp trường `answer`.
+- Người soát cũng là người gõ, chưa phải soát độc lập.
+
 ## Nợ chất lượng
 1. 39 mục gắn `has_figure = true`, chưa cắt ảnh hình; cờ này gắn tay lúc gõ, có thể sót.
 2. Gõ lại từ ảnh trang (`extract = ocr`, `confidence = 0.9`); giữ nguyên lỗi của nguồn.
 3. `year` trống ở bộ 10 đề ôn (tên tệp không có năm).
-4. 36 đáp số và 227 lời giải còn chép được từ nguồn.
+4. Hai mục nghi nguồn sai ở trên cần người soát quyết.
 
 ## Còn nguồn cho đợt sau
 Tệp `oxyz/` và `lop11/` đã tải chưa tách vẫn còn nhiều (đề cuối kỳ các trường, sách chuyên đề, bộ 10 đề ôn Chân trời sáng tạo đề 3-10).
 
 ## Lịch sử
+- v1.01 · 2026-12-26 · (BA) Celine · K-GEODATA4: chép 218 lời giải và 36 đáp số từ nguồn; thêm mục tự soát lời giải. Số 275 đáp án trong bảng theo đề nguồn là số của v1.00.
 - v1.00 · 2026-12-26 · (BA) Celine · bản đầu (kèm `check_input.py` v1.03 nhận lô thithu4).
