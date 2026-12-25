@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Câu gõ tự do của giáo viên -> lớp nhận ra + tầng cần hỏi tiếp + lựa chọn từ kho thật.
+Phiên bản: v1.00 · 2026-12-25 · (BA) Kane
+Chạy: python3 parse_query.py "câu gõ"
+      python3 parse_query.py --eval <tệp.jsonl>   (mỗi dòng {"q": ..., "expect": {lớp: mã}}; --miss để xem câu sai)
+Cần nhãn máy (chạy tag_input.py trước). Chuẩn hoá + mẫu dùng chung taxonomy.json qua tag_input.
+Lịch sử: v1.00 gồm thêm viết tắt chung và đoán đại lượng con (sau khi chạy QUERY-SET lần 1)
+         v1.00 · 2026-12-25 · bản đầu (bỏ dấu, viết tắt vg / tđ / kc) · Kane
+"""
+import json, re, sys, unicodedata, collections
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tag_input as T
+
+ITEMS = {i['id']: i for _, L in T.load() for i in L}
+TAGS = [json.loads(l) for f in sorted(T.TAGS.glob('*.jsonl')) for l in f.read_text().splitlines() if l.strip()]
+NAME = {n[0]: n[1] for f in T.TAX['facets'] for n in f['nodes']}
+
+# viết tắt giáo viên hay gõ (cả dạng có dấu và không dấu)
+ABBR = [(r'\b(vg|v\.g)\b', 'vuông góc'), (r'\b(tđ|td)\b(?! ?= )', 'trung điểm'), (r'\bkc\b', 'khoảng cách'),
+        (r'\b(ttích|tt)\b', 'thể tích'), (r'\b(dtích|dt)\b', 'diện tích'), (r'\b(đt|dgt)\b', 'đường thẳng'),
+        (r'\bhcn\b', 'hình chữ nhật'), (r'\bhv\b', 'hình vuông'), (r'\bhbh\b', 'hình bình hành'),
+        (r'\b(tgv|tg vuông)\b', 'tam giác vuông'), (r'\btg\b', 'tam giác'), (r'\bss\b', 'song song'),
+        (r'\bgt\b', 'giao tuyến'), (r'\btdien\b', 'thiết diện'), (r'\b(mc)\b', 'mặt cầu'),
+        (r'\blt\b', 'lăng trụ'), (r'\bs(abc[d]?)\b', r's.\1'), (r'\bh ?thoi\b', 'hình thoi'), (r'đáy cn\b', 'đáy hình chữ nhật'),
+        (r'\bhc\b', 'hình chiếu'), (r'(?<!\d)(?<!\d )\bcm\b', 'chứng minh'), (r'\bđ ?/ ?s\b', 'mệnh đề'), (r'\bvtpt\b', 'vectơ pháp tuyến'),
+        (r'\bvtcp\b', 'vectơ chỉ phương'), (r'\bpt\b', 'phương trình'), (r'\bbk\b', 'bán kính'), (r'\bvs\b', 'và'),
+        (r'tỉ số v\b', 'tỉ số thể tích'), (r'\bv ?= ?\?', 'thể tích'), (r'\btt (?=[a-z]\b)', 'trung điểm '), (r'\bgiao diem\b', 'giao điểm'), (r'_\|_', '⊥')]
+# cách nói tắt -> cách nói của mẫu taxonomy
+PHRASE = [(r'^(nón|trụ|cầu)\b', r'hình \1'), (r'^hộp\b', 'hình hộp'), (r'(?<!hình )(?<!khối )\bchóp\b', 'hình chóp'), (r'đáy (là )?(?=(vuông|chữ nhật|thoi|bình hành|thang)\b)', 'đáy là hình '),
+          (r'đáy (là )?(tam giác )?(đều|cân|vuông cân)\b', r'đáy là tam giác \3'),
+          (r'đáy (là )?tam giác vuông\b', 'đáy là tam giác vuông'),
+          (r'hình (chóp )?đỉnh s\b', 'hình chóp đỉnh s'), (r'(mặt )?đáy abcd?\b(?= |,|$)', r'\g<0>')]
+
+def strip_accents(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).replace('đ', 'd')
+
+_VOCAB = None
+def vocab():
+    """cụm không dấu -> cụm có dấu hay gặp nhất trong kho (1–3 từ)"""
+    global _VOCAB
+    if _VOCAB is None:
+        c = collections.defaultdict(collections.Counter)
+        texts = [' '.join([i.get('stem') or ''] + [p['text'] for p in i.get('parts') or []]) for i in ITEMS.values()]
+        texts += [n for n in NAME.values()]
+        for t in texts:
+            w = re.findall(r'[^\W\d_]+', T.norm(t))
+            for k in (1, 2, 3):
+                for j in range(len(w) - k + 1):
+                    g = ' '.join(w[j:j + k]); c[strip_accents(g)][g] += 1
+        _VOCAB = {k: v.most_common(1)[0][0] for k, v in c.items() if sum(v.values()) >= 2}
+    return _VOCAB
+
+def restore(s, sizes):
+    tok = re.findall(r"[^\W\d_]+|[\W\d_]+", s)
+    out, i, V = [], 0, vocab()
+    while i < len(tok):
+        for k in sizes:
+            seg = tok[i:i + 2 * k - 1]
+            if len(seg) == 2 * k - 1 and all(x.isalpha() for x in seg[::2]) and all(x == ' ' for x in seg[1::2]) and ' '.join(seg[::2]) in V:
+                out.append(V[' '.join(seg[::2])]); i += 2 * k - 1
+                break
+        else:
+            out.append(tok[i]); i += 1
+    return ''.join(out)
+
+def clean(q):
+    s = T.norm(q)
+    plain = s == strip_accents(s).replace('⊥', '⊥')
+    for a, b in ABBR:
+        s = re.sub(a, strip_accents(b) if plain else b, s)
+    s = restore(s, (3, 2, 1) if plain else (3, 2))  # câu trộn có / không dấu: chỉ khôi phục cụm từ 2 chữ
+    for a, b in PHRASE:
+        s = re.sub(a, b, s)
+    return s
+
+ASK = r"\b(hỏi|câu hỏi|yêu cầu|tính|tìm(?! tòi)|chứng minh|cmr|xác định|dựng)\b"
+QTY = r"(?<!biết )(?<!cho )\b(thể tích|khoảng cách|góc giữa|góc nhị diện|diện tích|bán kính|độ dài|(?<!vuông )(?<!lục )góc(?! vuông)|giao tuyến|giao điểm|thiết diện|tỉ số)\b(?![^,;]{0,30}(bằng|=))"
+def split(s):
+    """(dữ kiện, câu hỏi)"""
+    m = list(re.finditer(ASK, s))
+    if m:
+        at = m[0].start()
+    else:
+        m = re.search(QTY, s)
+        if not m:
+            return s, ''
+        at = m.start()
+    head, ask = s[:at], s[at:]
+    if at < 25:  # câu hỏi nói trước: dữ kiện lấy cả câu, câu hỏi cắt ở mệnh đề đầu
+        end = re.search(r"[,;.] | (có|biết|với|cho) (?!bao)", ask)
+        return s, ask[:end.start()] if end else ask
+    return head, ask
+
+def child(c, t):
+    """câu gõ chỉ ra đại lượng cha: đoán con theo loại đối tượng gọi tên bằng chữ"""
+    rules = {'C.KC': [('chéo nhau', 'CHEO'), (r'điểm ?(-|–|đến|tới) ?(mặt|mp)', 'DIEM-MP')],
+             'C.GOC': [(r'(đường|cạnh)[^,.]{0,30}(và|với) (mặt đáy|đáy|mặt phẳng)', 'DT-MP'), ('hai mặt', 'MP-MP'),
+                       (r"hai đường thẳng|góc [a-z]'?[a-z] và [a-z]'?[a-z]\b", 'DT-DT')],
+             'C.VG': [(r'(vuông góc|⊥) (với )?mặt', 'DT-MP'), ('hai mặt', 'MP-MP'), (r'hai (cạnh|đường)', 'DT-DT')],
+             'C.SS': [(r'(song song|∥) (với )?mặt', 'DT-MP'), ('hai mặt', 'MP-MP'), ('hai đường', 'DT-DT')]}
+    return next((f'{c}.{k}' for pat, k in rules.get(c, []) if re.search(pat, t)), c)
+
+SOLID_ROUND = ('H.TRU', 'H.NON', 'H.CAU')
+def parse(q):
+    s = clean(q)
+    given, ask = split(s)
+    r = {}
+    oxyz = T.first('M.OXYZ', s) is not None
+    h = T.pick_h(given) or T.pick_h(s)
+    if h in ('H.CHOP', 'H.LT', None):
+        shape = re.search(r'đáy (là )?(một )?(hình )?(vuông|chữ nhật|thoi|bình hành|thang)', s)
+        tri = re.search(r'đáy (là )?(một )?tam giác', s)
+        if h and (shape or tri):
+            h += '.TUG' if shape else '.TG'
+    if oxyz:
+        r['M'] = 'M.OXYZ'
+    elif h:
+        r['M'] = 'M.TRON-XOAY' if h in SOLID_ROUND else 'M.KHOI'
+    elif T.first('M.LY-THUYET', s) is not None:
+        r['M'] = 'M.LY-THUYET'
+    if h:
+        r['H'] = h
+        d = T.pick_d(h, given) if h not in SOLID_ROUND else None
+        d = d or {'H.HOP.LP': 'D.TUG.VUONG', 'H.HOP.CN': 'D.TUG.CN'}.get(h)
+        if d:
+            r['D'] = d
+        qq = T.pick_q(h, given) if h not in SOLID_ROUND else None
+        if not qq and h in ('H.HOP.LP', 'H.HOP.CN'):
+            qq = 'Q.DUNG'
+        if qq:
+            r['Q'] = qq
+    nm = T.names_of(s, h)
+    e = T.extract_e(re.sub(r"hình chiếu (vuông góc )?của (đỉnh )?(s|a') [^,;]*?(là|trùng)", ' ', given), nm, False, r.get('D'))
+    if e:
+        r['E'] = sorted({c for c, _ in e})
+    target = ask or ''
+    a = T.pick_a(target) if target else None
+    if oxyz:
+        o = T.pick_o(target or s)
+        if o:
+            r['O'] = o
+    else:
+        c = T.pick_c(target, a == 'A.CM') if target else None
+        if c in ('C.GOC', 'C.KC'):
+            c = T.by_objects(c, target, nm) or c
+        if c == 'C.TT':
+            c = 'C.TT.KHOI'
+        if c:
+            r['C'] = child(c, target)
+    if a or r.get('C') or r.get('O'):
+        r['A'] = a or 'A.TINH'
+    return r
+
+# ---------- tầng kế tiếp ----------
+ORDER = ['M', 'H', 'C', 'D', 'Q', 'E']
+under = lambda val, want: val is not None and (val == want or val.startswith(want + '.'))
+
+def match(t, r, skip=None):
+    for k, v in r.items():
+        if k == skip:
+            continue
+        if k in 'MHDQ':
+            if not under(t[k], v):
+                return False
+        elif k == 'E':
+            if not set(v) <= {e for e, _ in t['E']}:
+                return False
+    ask = {k: v for k, v in r.items() if k in 'ACO' and k != skip}
+    return not ask or any(all(under(p[k], v) for k, v in ask.items()) for p in t['parts'])
+
+def applicable(layer, r):
+    if layer == 'M':
+        return True
+    if r.get('M') == 'M.OXYZ':
+        return layer == 'C'  # Oxyz: chỉ hỏi dạng toán (O)
+    if layer in ('D', 'Q') and (r.get('H') in SOLID_ROUND or r.get('M') == 'M.LY-THUYET'):
+        return False
+    return not (layer == 'H' and r.get('M') == 'M.LY-THUYET')
+
+def next_step(r):
+    for layer in ORDER:
+        key = 'O' if layer == 'C' and r.get('M') == 'M.OXYZ' else layer
+        if key in r or not applicable(layer, r):
+            continue
+        pool = [t for t in TAGS if match(t, r)]
+        cnt = collections.Counter()
+        for t in pool:
+            if key in ('C', 'O'):
+                cnt.update({p[key] for p in t['parts'] if p[key]})
+            elif key == 'E':
+                cnt.update({e for e, _ in t['E']})
+            elif t[key]:
+                cnt[t[key]] += 1
+        forms = {(t['H'], t['D'], t['Q'], p['C'] or p['O']) for t in pool for p in t['parts'] if match({**t, 'parts': [p]}, r)}
+        return {'layer': key, 'options': [{'code': c, 'name': NAME.get(c, c), 'items': n} for c, n in cnt.most_common(6)],
+                'items': len(pool), 'forms': len(forms)}
+    pool = [t for t in TAGS if match(t, r)]
+    return {'layer': None, 'options': [], 'items': len(pool),
+            'forms': len({(t['H'], t['D'], t['Q'], p['C'] or p['O']) for t in pool for p in t['parts'] if match({**t, 'parts': [p]}, r)})}
+
+def evaluate(path, show):
+    rows = [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip().startswith('{')]
+    ok, n, whole = collections.Counter(), collections.Counter(), 0
+    norm_v = lambda v: sorted({x[0] if isinstance(x, list) else x for x in v}) if isinstance(v, list) else v
+    for row in rows:
+        got = parse(row['q'])
+        good = True
+        for k, v in row['expect'].items():
+            n[k] += 1
+            w, g = norm_v(v), got.get(k)
+            if k == 'E':
+                w, g = sorted([w] if isinstance(w, str) else w or []), g or []
+            same = (g or None) == (w or None)
+            ok[k] += same
+            good &= same
+            if show and not same:
+                print(f"SAI {k}: mong {w} · ra {g} · {row['q']}")
+        whole += good
+    print(f'{len(rows)} câu · đúng mọi lớp {whole}/{len(rows)} = {100 * whole / max(len(rows), 1):.1f} %')
+    for k in 'M H D Q E A C O'.split():
+        if n[k]:
+            print(f'  {k}: {ok[k]}/{n[k]} = {100 * ok[k] / n[k]:.1f} %')
+
+if __name__ == '__main__':
+    if '--eval' in sys.argv:
+        evaluate(sys.argv[sys.argv.index('--eval') + 1], '--miss' in sys.argv)
+    elif len(sys.argv) > 1:
+        r = parse(' '.join(a for a in sys.argv[1:] if not a.startswith('--')))
+        print(json.dumps({'layers': r, 'next': next_step(r)}, ensure_ascii=False, indent=1))
+    else:
+        sys.exit(__doc__)

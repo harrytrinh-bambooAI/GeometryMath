@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.04 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
+Phiên bản: v1.05 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -314,6 +314,30 @@ Mỗi bài trong kho, ngoài nhãn category, cần 4 phần mới:
   1. Vòng 3 (K-GEOCAT7): cài luật v1.04, bảng tín hiệu, sửa theo 250 nhãn tay; đo trên 100 mục mới.
   2. Nếu vẫn dưới 90 %: **hai người gắn** — máy gắn, agent đọc đề gắn độc lập; trùng thì nhận, lệch thì người thứ ba phân xử. Chi phí ước ~1,6–2 triệu token cho toàn kho → cần Harry duyệt (thẻ H-02).
 
+### 12.5 Số đo vòng 3 (bộ gắn nhãn v1.02, taxonomy v1.05) — phiên chính chạy lại
+Đo trên `gold3` (100 mục, (QC) Helen gắn, KHÔNG dùng để sửa luật; 23 mục người gắn ghi không chắc). `check_tags.py` exit 0, ví dụ chuẩn 9/9.
+
+| Lớp | Vòng 2 trên 100 mục giữ riêng cũ | Vòng 3 trên 100 mục giữ riêng mới | Mục tiêu 90–95 % |
+|---|---:|---:|---|
+| Miền | 97,0 % | 98,0 % | ✅ |
+| Hình | 88,7 % | 95,9 % | ✅ |
+| Quan hệ dựng hình | 86,4 % | 95,6 % | ✅ |
+| Hành động | 90,9 % | 95,1 % | ✅ |
+| Kiểu số đo | 80,6 % | 94,4 % | ✅ |
+| Đáy | 87,9 % | 94,1 % | ✅ |
+| Đại lượng × đối tượng | 83,2 % | 86,8 % (90,6 % nếu tính lệch cha–con) | ❌ |
+| Dữ kiện thêm (loại) | 84,7 % | 83,3 % | ❌ |
+| Dạng Oxyz | 78,4 % | 81,6 % | ❌ |
+| Liên quan đáy | 85,7 % | 74,4 % (39 ý) | ❌ |
+
+- Hai cột đo trên hai mẫu khác nhau, mỗi mẫu 100 mục → sai số vài điểm; không so từng điểm phần trăm.
+- 6 / 10 lớp đã vào khoảng 90–95 %. Bốn lớp còn lại (Câu hỏi, Dữ kiện thêm, Oxyz, Liên quan đáy) không lên được bằng keyword + luật → cần bước "hai người gắn" (§12.4 bước 2, thẻ H-02), chỉ cho 4 lớp này.
+- Câu gõ tự do (`QUERY-SET.jsonl`, 60 câu do QC viết): lần chấm đầu, khi người viết bộ phân tích chưa xem câu, đúng mọi lớp **55,0 %**; sau khi xem câu sai và thêm viết tắt: 75,0 % (Miền 100 · Hình 97,9 · Hành động 96,7 · Đáy 95,7 · Oxyz 87,5 · Câu hỏi 82,9 · Quan hệ 79,2 · Dữ kiện thêm 57,1 %). Số độc lập là 55 %; cần bộ câu mới để đo lại.
+- Tín hiệu (§12.2): 27 tín hiệu trong `taxonomy.json` → `signals`. Mạnh nhất: "ABC.A'B'C'" → lăng trụ tam giác 105 / 105; "S.ABCD" → chóp tứ giác 238 / 239. Dùng làm bằng chứng phụ chỉ đổi 3 lớp trên toàn kho: tín hiệu hữu ích cho câu gõ tự do hơn là cho gắn nhãn đề.
+- Chuỗi tiền đề (`CHAIN.md` v1.00): cặp hay gặp nhất là giao tuyến → giao tuyến (21), đường ⊥ mặt → đường ⊥ mặt (12), đường ⊥ đường → đường ⊥ đường (12), đường ⊥ mặt → góc đường–mặt (11), thể tích → khoảng cách chéo nhau (10). Ý sau dùng lại đoạn / mặt của ý trước ở 29,2 % bài nhiều ý — suy bằng tên điểm nên là cận dưới.
+- Chốt quy ước: lăng trụ / hộp không cho quan hệ gì → Q.KHONG; Q.XIEN chỉ khi đề nói rõ xiên hoặc cho góc / hình chiếu của cạnh bên. (Hai bộ nhãn tay trước lệch nhau ở điểm này.)
+- Chưa xử lý: 10 lỗi luật mới của `REVIEW-LEGO.md` v1.01 (L37–L46) và 27 lỗi vừa / nhẹ cũ.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -322,3 +346,4 @@ Mỗi bài trong kho, ngoài nhãn category, cần 4 phần mới:
 | v1.02 | 2026-12-25 | +§11.5 số đo vòng 2 (mọi lớp đạt mục tiêu trên 150 nhãn tay; ghi rõ giới hạn quá khớp) | Jarvis (Delivery Lead) |
 | v1.03 | 2026-12-25 | +§11.6 độ đúng thật trên 100 mục giữ riêng; xử lý 8 / 9 lỗi nặng của REVIEW-LEGO | Jarvis (Delivery Lead) |
 | v1.04 | 2026-12-25 | +§12 theo bổ sung của Harry: V, G, độ khó không bắt buộc; keyword là tín hiệu; cấu trúc biến thiên (params, wording, order, chain, kết quả đẹp); đường tới 90–95 % | Jarvis (Delivery Lead) |
+| v1.05 | 2026-12-25 | +§12.5 số đo vòng 3 trên gold3, câu gõ tự do, tín hiệu, chuỗi tiền đề; chốt Q.KHONG cho lăng trụ / hộp không cho quan hệ | Jarvis (Delivery Lead) |

@@ -1,7 +1,59 @@
 # TAG-REPORT: gắn nhãn category bằng keyword trên 1.170 mục
-Phiên bản: v1.01 · 2026-12-25 · (BA) Kane · nhãn máy: taxonomy.json v1.03 + tools/tag_input.py v1.01
+Phiên bản: v1.02 · 2026-12-25 · (BA) Kane · nhãn máy: taxonomy.json v1.05 + tools/tag_input.py v1.02
 
-## 0. Vòng 2: độ đúng so với 150 nhãn tay (`python3 tools/eval_gold.py`)
+## Vòng 3: độ đúng trên gold, gold2, gold3 (`python3 tools/eval_gold.py --gold …`)
+"Trước" = nhãn máy v1.01, "Sau" = v1.02. `check_tags.py`: exit 0, 1.170 mục, 1.715 câu, ví dụ chuẩn 9/9, unsure 34 mục (2,9 %).
+
+| Lớp | gold trước → sau | gold2 trước → sau | **gold3 trước → sau** | gold3 ≥ 90 |
+|---|---:|---:|---:|---|
+| M | 98,0 → 98,0 | 97,0 → 98,0 | **98,0 → 98,0** | đạt |
+| H | 98,2 → 99,1 | 88,7 → 97,1 | **95,9 → 95,9** | đạt |
+| D | 95,2 → 96,2 | 87,9 → 95,4 | **94,1 → 94,1** | đạt |
+| Q | 94,2 → 90,4 | 86,4 → 98,5 | **91,2 → 95,6** | đạt |
+| A | 99,1 → 98,6 | 90,9 → 99,2 | **94,4 → 95,1** | đạt |
+| C | 97,5 → 98,1 | 83,2 → 97,9 | **84,0 → 86,8** (cha-con 4 → 90,6 nếu tính lỏng) | chưa |
+| O | 91,9 → 95,2 | 78,4 → 86,5 | **81,6 → 81,6** | chưa |
+| P | 88,9 → 90,7 | 85,7 → 96,3 | **71,8 → 74,4** | chưa |
+| K | 96,0 → 98,0 | 86,0 (80,6 bỏ Oxyz) → 97,2 | **83,3 → 94,4** | đạt |
+| X | 94,7 → 98,7 | 93,0 → 99,0 | **90,0 → 90,0** | đạt |
+| E loại | 96,7 → 96,7 | 89,0 (84,7) → 90,3 | **81,9 → 83,3** | chưa |
+| E cặp | 88,7 → 89,3 | 86,0 (80,6) → 90,3 | **80,6 → 81,9** | chưa |
+
+- **Chỉ gold3 là số đo thật**: gold và gold2 đã dùng để sửa luật. gold3 chỉ xem bảng %, không xem nội dung, không sửa theo.
+- gold2 tăng mạnh (C 83 → 98) nhưng gold3 chỉ tăng 2–3 điểm ở C: phần lớn mức tăng trên gold2 là quá khớp.
+- "Trước" trên gold3 đo lại bằng nhãn v1.01 trên chính gold3, nên khác con số gold2 (hai bộ khác mẫu, khác người gắn).
+- gold2 "trước" tính K, E trên cả Oxyz; số trong ngoặc là cách mới (bỏ Oxyz).
+
+### Luật hai bộ nhãn mâu thuẫn (theo `rule` taxonomy, ghi để Jarvis / Harry chốt)
+| Chỗ | gold | gold2 | Đang làm |
+|---|---|---|---|
+| Lăng trụ / hộp không cho gì ngoài tên | Q.XIEN | Q.KHONG | Q.KHONG khi không có số đo (theo REVIEW L16); vì vậy Q trên gold giảm 94,2 → 90,4. Node `rule` chưa nói rõ |
+| Công thức V = Bh (chỉ tham số chữ) | M.LY-THUYET | — | M.KHOI (luật v1.04: có tham số chữ) |
+| Mặt cầu bán kính R | — | M.LY-THUYET | M.TRON-XOAY (luật v1.04) |
+| K, E ở Oxyz | có ghi | rỗng | rỗng (luật v1.04) |
+
+### Tín hiệu (`tools/build_signals.py` → `signals` trong taxonomy.json)
+- 27 tín hiệu. Mạnh nhất (≥ 60 mục): `ABC.A'B'C'` → H.LT.TG 105/105; `S.ABCD` → H.CHOP.TUG 238/239; `S.ABC` → H.CHOP.TG 80/83; `SA = a…` → Q.CHAN.DINH 61/66.
+- Giới hạn: số đếm lấy từ nhãn máy, tín hiệu về H phần nào tự xác nhận (mẫu trùng keyword của node).
+- Làm bằng chứng phụ (tỉ lệ ≥ 80 %, ≥ 12 mục, thay default / unsure): hiện chỉ đổi 3 lớp trên toàn kho, không đổi số đo. Giá trị chính là để gợi ý khi điều hướng.
+- Nhãn do tín hiệu gắn ghi `"by": {"D": "signal"}` ở mục (C: `"by": "signal"` ở ý).
+
+### Câu gõ tự do (`tools/parse_query.py`)
+| Bộ | Đúng mọi lớp | M | H | D | Q | E | A | C | O |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| query_dev (30 câu của tôi, đã dùng để sửa) | 96,7 % | 100 | 100 | 100 | 100 | 100 | 100 | 96,4 | 100 |
+| QUERY-SET của QC, lần 1 (chưa xem) | 55,0 % | 96,3 | 89,4 | 87,0 | 79,2 | 57,1 | 86,7 | 56,1 | 62,5 |
+| QUERY-SET lần 2 (**đã xem câu sai**, thêm viết tắt + đại lượng con) | 75,0 % | 100 | 97,9 | 95,7 | 79,2 | 57,1 | 96,7 | 82,9 | 87,5 |
+
+Số độc lập là lần 1. Còn sai chủ yếu ở cách nói đời thường ("chính giữa cạnh", "chiếu thẳng xuống", "độ nghiêng", "ba cạnh bên dài bằng nhau").
+
+### Vì sao C, O, P, E chưa đạt
+- C: trên gold3 có 4 lệch cha-con; phần còn lại chưa phân tích (không được đọc gold3). Trên gold / gold2 nguồn lỗi là đại lượng nêu trong lựa chọn hoặc đề dẫn, không nằm ở câu hỏi.
+- O: dạng Oxyz thực tế (vùng phủ sóng, ra-đa, drone) cần hiểu nghĩa "đại lượng phải trả lời".
+- P, E: phụ thuộc quy ước đỉnh, điểm phụ (REVIEW L17–L22 chưa xử lý); hai người gắn lệch nhau.
+- Đề xuất: theo CATEGORY-TREE §12.4 bước 2 (hai người gắn) cho C, O, E, P; keyword đã gần trần.
+
+## 0. Vòng 2 (lịch sử): độ đúng so với 150 nhãn tay (`python3 tools/eval_gold.py`)
 "Trước" = nhãn máy v1.00; "Sau" = nhãn máy v1.01. Cả hai đo trên cùng `gold.jsonl` bản 18:02 ngày 25/12 (đang được cập nhật sang quy ước v1.02, cần chạy lại khi chốt). `check_tags.py`: exit 0, 1.170 mục, 1.715 câu, ví dụ chuẩn 9/9, mục có unsure 33 (2,8 %).
 
 **Cảnh báo đọc số:** mẫu regex được sửa bằng cách đọc các mục lệch của chính 150 id này, nên số "Sau" lạc quan hơn độ đúng trên mục chưa thấy. Soát tay không chính thức 20 mục ngoài mẫu (seed 3, trước 2 sửa cuối): khoảng 4–5 mục có ít nhất 1 lỗi rõ. Muốn có số thật cần nhãn tay cho một tập giữ riêng.
@@ -146,5 +198,6 @@ Lỗi nặng đã sửa: `góc` khớp cả "vuông góc"; `\bv_?…` khớp ch�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-25 | +Vòng 3 (K-GEOCAT7): độ đúng gold / gold2 / gold3, mâu thuẫn hai bộ nhãn, tín hiệu, câu gõ tự do | (BA) Kane |
 | v1.01 | 2026-12-25 | +§0 độ đúng trước / sau (K-GEOCAT3), lỗi còn lại, nghi nhãn tay sai, đề xuất | (BA) Kane |
 | v1.00 | 2026-12-25 | Bản đầu sau 3 vòng chỉnh mẫu (K-GEOCAT1) | (BA) Kane |

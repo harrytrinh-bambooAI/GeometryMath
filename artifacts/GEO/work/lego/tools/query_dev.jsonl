@@ -1,0 +1,30 @@
+{"q":"tôi muốn tạo bài tập hình chóp đỉnh S đáy hình vuông, SA vuông góc đáy, hỏi khoảng cách","expect":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH","C":"C.KC","A":"A.TINH"}}
+{"q":"cho chóp S.ABC đáy tam giác đều, SA vg đáy, tính thể tích","expect":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.DEU","Q":"Q.CHAN.DINH","C":"C.TT.KHOI","A":"A.TINH"}}
+{"q":"lang tru dung tam giac, tinh the tich","expect":{"M":"M.KHOI","H":"H.LT.TG","Q":"Q.DUNG","C":"C.TT.KHOI","A":"A.TINH"}}
+{"q":"tứ diện đều ABCD, tính góc giữa hai đường thẳng","expect":{"M":"M.KHOI","H":"H.TUDIEN","D":"D.TG.DEU","Q":"Q.DEU","C":"C.GOC.DT-DT","A":"A.TINH"}}
+{"q":"hình lập phương, kc giữa hai đường thẳng chéo nhau","expect":{"M":"M.KHOI","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.KC.CHEO"}}
+{"q":"bài về hình nón, diện tích xung quanh","expect":{"M":"M.TRON-XOAY","H":"H.NON","C":"C.DT.XQ-TP","A":"A.TINH"}}
+{"q":"chóp tứ giác đều, góc giữa mặt bên và đáy","expect":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU","C":"C.GOC.MP-MP"}}
+{"q":"trong oxyz viết phương trình mặt phẳng","expect":{"M":"M.OXYZ","O":"O.MP.PT"}}
+{"q":"chop S.ABCD day hinh chu nhat, gọi M là tđ SC, chứng minh đường thẳng song song mặt phẳng","expect":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.CN","E":["E.TRUNG-DIEM"],"C":"C.SS.DT-MP","A":"A.CM"}}
+{"q":"hình chóp S.ABCD đáy là hình bình hành, tìm giao tuyến hai mặt phẳng","expect":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.BH","C":"C.GT.TUYEN","A":"A.DUNG"}}
+{"q":"tính thể tích khối chóp có đáy vuông, mặt bên SAB là tam giác đều nằm trong mặt phẳng vuông góc với đáy","expect":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.CANH","C":"C.TT.KHOI"}}
+{"q":"tứ diện OABC có OA, OB, OC đôi một vuông góc, tính kc từ O đến mặt phẳng (ABC)","expect":{"M":"M.KHOI","H":"H.TUDIEN","Q":"Q.TD-VUONG","C":"C.KC.DIEM-MP","A":"A.TINH"}}
+{"q":"chop tam giac deu, tinh ban kinh mat cau ngoai tiep","expect":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.DEU","Q":"Q.DEU","C":"C.MC.NGOAI"}}
+{"q":"hình trụ tính thể tích","expect":{"M":"M.TRON-XOAY","H":"H.TRU","C":"C.TT.KHOI","A":"A.TINH"}}
+{"q":"lăng trụ tam giác xiên, hình chiếu của A' lên đáy là trọng tâm, tính thể tích","expect":{"M":"M.KHOI","H":"H.LT.TG","Q":"Q.XIEN.HC","E":["E.TRONG-TAM"],"C":"C.TT.KHOI"}}
+{"q":"mình cần đề chóp S.ABCD đáy vuông cạnh a, góc giữa SC và đáy","expect":{"H":"H.CHOP.TUG","D":"D.TUG.VUONG","C":"C.GOC.DT-MP"}}
+{"q":"ra cho em vài câu khoảng cách từ điểm đến mặt phẳng trong lăng trụ đứng","expect":{"H":"H.LT","Q":"Q.DUNG","C":"C.KC.DIEM-MP"}}
+{"q":"bài chứng minh hai mặt phẳng vuông góc, hình chóp có SA vuông góc với đáy","expect":{"H":"H.CHOP","Q":"Q.CHAN.DINH","C":"C.VG.MP-MP","A":"A.CM"}}
+{"q":"giao tuyến của hai mặt phẳng trong hình chóp đáy hình thang","expect":{"H":"H.CHOP.TUG","D":"D.TUG.THANG","C":"C.GT.TUYEN"}}
+{"q":"hinh chop tam giac co SA vuong goc day, day la tam giac vuong can, hoi the tich","expect":{"H":"H.CHOP.TG","D":"D.TG.VUONG-CAN","Q":"Q.CHAN.DINH","C":"C.TT.KHOI"}}
+{"q":"hình hộp chữ nhật, độ dài đường chéo","expect":{"H":"H.HOP.CN","D":"D.TUG.CN","Q":"Q.DUNG","C":"C.DAI"}}
+{"q":"góc nhị diện trong chóp tứ giác đều","expect":{"H":"H.CHOP.TUG","Q":"Q.DEU","C":"C.GOC.MP-MP"}}
+{"q":"khối cầu, thể tích","expect":{"M":"M.TRON-XOAY","H":"H.CAU","C":"C.TT.KHOI"}}
+{"q":"oxyz khoảng cách từ điểm đến mặt phẳng","expect":{"M":"M.OXYZ","O":"O.KC"}}
+{"q":"thiết diện của hình chóp S.ABCD đáy bình hành cắt bởi mặt phẳng qua trung điểm","expect":{"H":"H.CHOP.TUG","D":"D.TUG.BH","C":"C.GT.THIET-DIEN","E":["E.TRUNG-DIEM","E.MP-PHU"]}}
+{"q":"tỉ số thể tích khi mặt phẳng cắt tứ diện","expect":{"H":"H.TUDIEN","C":"C.TT.TI-SO"}}
+{"q":"lăng trụ tam giác đều, khoảng cách giữa hai đường thẳng chéo nhau","expect":{"H":"H.LT.TG","D":"D.TG.DEU","Q":"Q.DUNG","C":"C.KC.CHEO"}}
+{"q":"chóp S.ABC, SA SB SC đôi một vuông góc, tính bán kính mặt cầu ngoại tiếp","expect":{"H":"H.CHOP.TG","Q":"Q.TD-VUONG","C":"C.MC.NGOAI"}}
+{"q":"chóp đều, góc giữa cạnh bên và mặt đáy","expect":{"H":"H.CHOP","Q":"Q.DEU","C":"C.GOC.DT-MP"}}
+{"q":"tính diện tích toàn phần hình trụ","expect":{"H":"H.TRU","C":"C.DT.XQ-TP"}}

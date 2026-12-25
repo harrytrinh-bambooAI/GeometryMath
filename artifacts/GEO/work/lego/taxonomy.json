@@ -1,5 +1,5 @@
 {
- "version": "v1.04",
+ "version": "v1.05",
  "date": "2026-12-25",
  "owner": "Jarvis (Delivery Lead)",
  "doc": "artifacts/GEO/work/lego/CATEGORY-TREE.md",
@@ -180,7 +180,8 @@
      "Hình lập phương",
      [
       "lập phương",
-      "sáu mặt đều là (những )?hình vuông"
+      "sáu mặt đều là (những )?hình vuông",
+      "(sáu|6) mặt đều là (những )?hình vuông"
      ]
     ],
     [
@@ -399,7 +400,8 @@
      [
       "chóp (tam giác |tứ giác |lục giác )?đều",
       "tứ diện đều",
-      "chóp[^.]{0,60}tất cả các cạnh (đều )?bằng"
+      "chóp[^.]{0,60}tất cả các cạnh (đều )?bằng",
+      "chóp cụt (tam giác|tứ giác|lục giác) đều"
      ]
     ],
     [
@@ -480,16 +482,21 @@
       "tất cả các cạnh",
       "gấp[^.]{0,15}lần",
       "kích thước",
-      "\\b(bán kính|chiều cao|đường sinh|đường kính|đường cao)( (đáy|hình \\w+|khối \\w+))? ?(bằng |là |= ?)?\\d*[arhlb]\\b",
+      "\\b(bán kính|chiều cao|đường sinh|đường kính|đường cao|bề dày)( (đáy|hình \\w+|khối \\w+))? ?(bằng |là |= ?)?(\\d+([,.]\\d+)?[arhlb]?\\b|\\d*[arhlb]\\b|\\\\|\\d*a\\\\)",
       "(bằng|là|=) ?\\d*[,.]?\\d*(\\\\sqrt\\{?\\d+\\}?)? ?a\\b",
-      "\\ba\\\\sqrt"
+      "\\ba\\\\sqrt",
+      "\\d ?(cm|dm|m|km)\\b(?![²³])",
+      "cạnh( bên| đáy)?( độ dài)? (bằng )?\\d*a\\b",
+      "\\b(cao|bán kính) \\d"
      ]
     ],
     [
      "K.GOC-PHANG",
      "Cho góc phẳng (góc BAC = 120°)",
      [
-      "góc [a-z']{3} ?= ?\\d+°"
+      "góc [a-z']{3} ?= ?\\d+°",
+      "có (một )?góc (bằng )?\\d+°",
+      "góc ở đỉnh (bằng |là )?\\d+°"
      ]
     ],
     [
@@ -500,7 +507,9 @@
       "tạo với[^.]{0,50}(một )?góc( bằng)? ?\\d+°",
       "hợp với[^.]{0,50}góc ?\\d+°",
       "đường chéo[^.]{0,60}đáy[^.]{0,30}(bằng|là) ?\\d+°",
-      "nhị diện[^.]{0,30}(bằng|là) ?\\d+°"
+      "nhị diện[^.]{0,30}(bằng|là) ?\\d+°",
+      "góc giữa[^.]{0,80}xấp xỉ ?\\d",
+      "(cô ?sin|cosin|sin|tan)[^.]{0,30}góc[^.]{0,80}(bằng|là) ?\\\\"
      ]
     ],
     [
@@ -508,7 +517,8 @@
      "Cho khoảng cách",
      [
       "khoảng cách[^.]{0,80}bằng ?(\\d|a\\b|\\\\)",
-      "cách[^.]{0,20}một khoảng"
+      "cách[^.]{0,20}một khoảng",
+      "khoảng cách[^?]{0,120}lần lượt là"
      ]
     ],
     [
@@ -519,7 +529,9 @@
       "(thể tích|diện tích đáy) (bằng|là) [vsb]\\b",
       "thể tích \\d",
       "s_\\{?(xq|tp)\\}? ?= ?\\d",
-      "có thể tích v\\b"
+      "có thể tích v\\b",
+      "diện tích đáy (bằng |là )?[bs]\\b",
+      "thể tích[^.]{0,30}\\d+ ?m³"
      ]
     ]
    ]
@@ -599,7 +611,9 @@
      "Giao điểm đề cho (cắt … tại …)",
      [
       "cắt[^.]{0,30}tại",
-      "[a-z] ?= ?[a-z']{2} ?∩"
+      "[a-z] ?= ?[a-z']{2} ?∩",
+      "[a-z']{2} ?∩ ?[a-z']{2} ?= ?[a-z]\\b",
+      "(gọi|điểm) [a-z] (= )?là giao điểm"
      ]
     ],
     [
@@ -684,7 +698,8 @@
       "\\bgọi tên tọa độ",
       "xác định (tọa độ|một vectơ)",
       "\\btìm [kmxt]\\b",
-      "so sánh"
+      "so sánh",
+      "\\btìm (số đo )?góc"
      ]
     ],
     [
@@ -700,7 +715,7 @@
      "A.DUNG",
      "Xác định / dựng (giao tuyến, giao điểm, thiết diện, hình chiếu, góc)",
      [
-      "(tìm|xác định|dựng) (giao|thiết diện|hình chiếu|góc)",
+      "(tìm|xác định|dựng) (giao|thiết diện|hình chiếu)",
       "thiết diện[^.]{0,60}là (hình )?(gì)?",
       "tìm tập hợp",
       "là hình gì",
@@ -710,7 +725,8 @@
       "(xác định|xét) vị trí",
       "^tìm [^.]{0,30}∩",
       "xét hình tính",
-      "hình chiếu[^.]{0,60}là (điểm |đường )?nào"
+      "hình chiếu[^.]{0,60}là (điểm |đường )?nào",
+      "(xác định|dựng) góc"
      ]
     ],
     [
@@ -737,7 +753,9 @@
       "thấp nhất",
       "tối thiểu",
       "tối đa",
-      "ít nhất"
+      "ít nhất",
+      "nhiều nhất",
+      "(gần|xa) nhau nhất"
      ]
     ]
    ]
@@ -755,7 +773,7 @@
      "C.GOC",
      "Góc",
      [
-      "(?<!vuông )(?<!lục )góc",
+      "(?<!vuông )(?<!lục )góc(?! vuông)",
       "\\b(sin|cos|cosin|tan|cot)\\b"
      ]
     ],
@@ -766,7 +784,8 @@
       "góc (giữa|tạo bởi) (hai |các cặp )đường thẳng|góc (giữa|tạo bởi) đường thẳng [a-z']{2,3} (và|với) (đường thẳng )?[a-z']{2,3}(?![a-z])",
       "góc giữa [a-z']{2} (và|với) [a-z']{2}\\b",
       "\\( ?[a-z']{2} ?[,;] ?[a-z']{2} ?\\)",
-      "góc giữa hai vectơ"
+      "góc giữa hai vectơ",
+      "\\b(cos|cosin|côsin|sin|tan) ?\\( ?[a-z']{2} ?[,;] ?[a-z']{2} ?\\)"
      ]
     ],
     [
@@ -795,7 +814,8 @@
      "Khoảng cách",
      [
       "khoảng cách",
-      "\\bd ?\\("
+      "\\bd ?\\(",
+      "khoảng các từ"
      ]
     ],
     [
@@ -803,7 +823,8 @@
      "Khoảng cách điểm – mặt phẳng",
      [
       "khoảng cách từ[^.]{0,40}đến (mặt phẳng|mặt đáy|mặt bên|một mặt|\\()",
-      "d ?\\( ?[a-z'] ?[,;] ?\\("
+      "d ?\\( ?[a-z'] ?[,;] ?\\(",
+      "khoảng các(h)? từ[^.]{0,40}đến (mặt phẳng|mặt đáy|mặt bên|\\()"
      ]
     ],
     [
@@ -930,7 +951,9 @@
      [
       "[a-z']{2} ?⊥ ?[a-z']{2}\\b",
       "[a-z']{2} vuông góc (với )?[a-z']{2}\\b",
-      "là (các )?tam giác vuông"
+      "là (các )?tam giác vuông",
+      "tam giác [a-z]{3} (là (tam giác )?)?vuông",
+      "hai đường thẳng (vuông góc|⊥)"
      ]
     ],
     [
@@ -938,7 +961,9 @@
      "Đường thẳng vuông góc mặt phẳng",
      [
       "[a-z']{2} ?⊥ ?\\(",
-      "[a-z']{2} vuông góc (với )?(mặt phẳng )?\\("
+      "[a-z']{2} vuông góc (với )?(mặt phẳng )?\\(",
+      "(đường thẳng|hai điểm)[^.?]{0,60}vuông góc với (mặt phẳng |mp )?\\(",
+      "đường thẳng (vuông góc|⊥) (với )?mặt phẳng"
      ]
     ],
     [
@@ -946,7 +971,8 @@
      "Hai mặt phẳng vuông góc",
      [
       "\\) ?⊥ ?\\(",
-      "\\) vuông góc (với )?(mặt phẳng )?\\("
+      "\\) vuông góc (với )?(mặt phẳng )?\\(",
+      "hai mặt phẳng (vuông góc|⊥)"
      ]
     ],
     [
@@ -962,7 +988,8 @@
      "Hai đường thẳng song song",
      [
       "[a-z']{2} ?∥ ?[a-z']{2}\\b",
-      "[a-z']{2} song song (với )?(đường thẳng )?[a-z']{2}\\b"
+      "[a-z']{2} song song (với )?(đường thẳng )?[a-z']{2}\\b",
+      "hai đường thẳng (song song|∥)"
      ]
     ],
     [
@@ -971,7 +998,8 @@
      [
       "[a-z']{2} ?∥ ?\\(",
       "[a-z']{2} song song (với )?(mặt phẳng )?\\(",
-      "đường thẳng [a-z']{2} song song (với )?(mặt phẳng|\\()"
+      "đường thẳng [a-z']{2} song song (với )?(mặt phẳng|\\()",
+      "đường thẳng (song song|∥) (với )?mặt phẳng"
      ]
     ],
     [
@@ -980,7 +1008,8 @@
      [
       "\\) ?∥ ?\\(",
       "\\) song song (với )?(mặt phẳng )?\\(",
-      "mặt phẳng \\([a-z']{3,5}\\) song song với"
+      "mặt phẳng \\([a-z']{3,5}\\) song song với",
+      "hai mặt phẳng (song song|∥)"
      ]
     ],
     [
@@ -1057,7 +1086,10 @@
       "tính [a-z]'?[a-z]'?(?![a-zà-ỹ])",
       "^chứng minh( rằng)? [a-z']{2} ?= ?",
       "bán kính",
-      "tỉ lệ"
+      "tỉ lệ",
+      "[a-z]{2} ?= ?k ?[a-z]{2}",
+      "\\\\frac\\{[a-z']{2}\\}\\{[a-z']{2}\\} ?[.?]? ?$",
+      "đường sinh"
      ]
     ],
     [
@@ -1162,7 +1194,8 @@
       "trọng tâm|trung điểm",
       "tọa độ",
       "^[a-z]'? ?\\( ?-?\\d",
-      "^vec\\([a-z]{2}\\) ?= ?\\("
+      "^vec\\([a-z]{2}\\) ?= ?\\(",
+      "(điểm )?[a-z] ?(\\([^)]*\\) )?(là điểm )?th(ỏa|oả) ?(mãn )?vec"
      ]
     ],
     [
@@ -1199,7 +1232,8 @@
      "Đọc vectơ pháp tuyến / điểm thuộc mặt phẳng",
      [
       "vectơ pháp tuyến[^.]{0,30}(là|của)",
-      "pháp tuyến"
+      "pháp tuyến",
+      "điểm (thuộc|nằm trên) mặt phẳng"
      ]
     ],
     [
@@ -1224,7 +1258,8 @@
      [
       "vectơ chỉ phương",
       "chỉ phương",
-      "đường (thẳng|đi|bay)[^.]{0,60}đi qua điểm"
+      "đường (thẳng|đi|bay)[^.]{0,60}đi qua điểm",
+      "điểm (thuộc|nằm trên) đường thẳng"
      ]
     ],
     [
@@ -1232,7 +1267,7 @@
      "Viết phương trình đường thẳng (tham số, chính tắc, giao tuyến, vuông góc mặt)",
      [
       "phương trình (tham số |chính tắc )?(của )?đường thẳng",
-      "đường thẳng[^.]{0,60}có phương trình",
+      "đường thẳng(?:(?!mặt phẳng)[^.]){0,60}có phương trình",
       "phương trình tham số"
      ]
     ],
@@ -1264,7 +1299,7 @@
      "O.GOC",
      "Góc (đường–đường, đường–mặt, mặt–mặt) bằng tọa độ",
      [
-      "(?<!vuông )góc",
+      "(?<!vuông )góc(?! vuông)",
       "\\b(sin|cos|cosin)\\b",
       "độ dốc"
      ]
@@ -1309,7 +1344,8 @@
      [
       "lớn nhất",
       "nhỏ nhất",
-      "ngắn nhất"
+      "ngắn nhất",
+      "(gần|xa) nhau nhất"
      ]
     ]
    ]
@@ -1332,10 +1368,9 @@
       "máy bay",
       "radar|ra-đa",
       "flycam|uav|drone",
-      "\\b(km|cm|dm|mét)\\b",
-      "m[²³]",
       "đồng\\b",
-      "\\blều\\b|mái nhà|flycam|\\bauv\\b|không lưu|\\b5g\\b|cốt pha"
+      "\\blều\\b|mái nhà|flycam|\\bauv\\b|không lưu|\\b5g\\b|cốt pha",
+      "cột (thép|bê tông)|chân đế|bóng đèn|con kiến|khu bảo tồn|giỏ hoa|kim tự tháp"
      ]
     ],
     [
@@ -1352,7 +1387,9 @@
      "Kết quả dạng tham số (a√b/c, tính T = …)",
      [
       "tối giản",
-      "tính (giá trị )?(biểu thức )?[a-z] ?= ?"
+      "tính (giá trị )?(biểu thức )?[a-z] ?= ?",
+      "tính [^.]{0,40}\\b[a-z] ?\\+ ?\\d*[a-z]\\b",
+      "giá trị (của )?[^.]{0,15}\\b[a-z] ?[+-] ?\\d*[a-z]\\b"
      ]
     ],
     [
@@ -1564,6 +1601,740 @@
    "2026-12-25",
    "Sửa luật theo REVIEW-LEGO (L10, L11, L12, L13): thứ tự M, A.CUC-TRI, scope K = all, K/E rỗng ở Oxyz. Bộ gắn nhãn CHƯA cài các luật này",
    "Jarvis"
+  ],
+  [
+   "v1.05",
+   "2026-12-25",
+   "K-GEOCAT7: thêm / sửa mẫu regex (K, C, A, O, X, E, H, Q); thêm trường signals (đếm trên kho thật); không đổi mã node",
+   "(BA) Kane"
   ]
+ ],
+ "signals": [
+  {
+   "id": "TEN-S.ABCD",
+   "pattern": "\\bs\\.abcd\\b",
+   "layer": "H",
+   "support": 239,
+   "nodes": [
+    [
+     "H.CHOP.TUG",
+     238,
+     0.996
+    ],
+    [
+     "H.HOP.CN",
+     1,
+     0.004
+    ]
+   ]
+  },
+  {
+   "id": "TEN-S.ABC",
+   "pattern": "\\bs\\.abc\\b(?!d)",
+   "layer": "H",
+   "support": 83,
+   "nodes": [
+    [
+     "H.CHOP.TG",
+     80,
+     0.964
+    ],
+    [
+     "H.TUDIEN",
+     2,
+     0.024
+    ],
+    [
+     "H.LT.TG",
+     1,
+     0.012
+    ]
+   ]
+  },
+  {
+   "id": "TEN-LT3",
+   "pattern": "\\babc\\.a'b'c'",
+   "layer": "H",
+   "support": 105,
+   "nodes": [
+    [
+     "H.LT.TG",
+     105,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "TEN-LT4",
+   "pattern": "\\babcd\\.a'b'c'd'",
+   "layer": "H",
+   "support": 150,
+   "nodes": [
+    [
+     "H.HOP.LP",
+     69,
+     0.46
+    ],
+    [
+     "H.HOP",
+     43,
+     0.287
+    ],
+    [
+     "H.HOP.CN",
+     29,
+     0.193
+    ],
+    [
+     "H.LT.TUG",
+     7,
+     0.047
+    ],
+    [
+     "H.CHOP.TUG",
+     1,
+     0.007
+    ]
+   ]
+  },
+  {
+   "id": "TEN-ABCD-TUDIEN",
+   "pattern": "tứ diện (đều )?[a-z]{4}\\b",
+   "layer": "D",
+   "support": 25,
+   "nodes": [
+    [
+     "D.TG.DEU",
+     18,
+     0.72
+    ],
+    [
+     "D.TUG.VUONG",
+     2,
+     0.08
+    ],
+    [
+     "D.TG.VUONG",
+     2,
+     0.08
+    ],
+    [
+     "D.TG.CAN",
+     1,
+     0.04
+    ],
+    [
+     "D.TG.VUONG-CAN",
+     1,
+     0.04
+    ]
+   ]
+  },
+  {
+   "id": "TAM-O",
+   "pattern": "tâm o\\b|\\bo là tâm|o ?= ?ac ?∩ ?bd",
+   "layer": "D",
+   "support": 42,
+   "nodes": [
+    [
+     "D.TUG.VUONG",
+     18,
+     0.429
+    ],
+    [
+     "D.TUG.THOI",
+     10,
+     0.238
+    ],
+    [
+     "D.TUG.BH",
+     8,
+     0.19
+    ],
+    [
+     "D.TUG.THANG",
+     3,
+     0.071
+    ],
+    [
+     "D.TG.DEU",
+     1,
+     0.024
+    ]
+   ]
+  },
+  {
+   "id": "CANH-A",
+   "pattern": "cạnh (bằng )?a\\b",
+   "layer": "D",
+   "support": 98,
+   "nodes": [
+    [
+     "D.TUG.VUONG",
+     50,
+     0.51
+    ],
+    [
+     "D.TG.DEU",
+     33,
+     0.337
+    ],
+    [
+     "D.TUG.THOI",
+     14,
+     0.143
+    ],
+    [
+     "D.TUG.THANG",
+     1,
+     0.01
+    ]
+   ]
+  },
+  {
+   "id": "GOC-BAD",
+   "pattern": "góc (bad|abc) ?= ?\\d+°",
+   "layer": "D",
+   "support": 15,
+   "nodes": [
+    [
+     "D.TUG.THOI",
+     14,
+     0.933
+    ],
+    [
+     "D.TG.VUONG",
+     1,
+     0.067
+    ]
+   ]
+  },
+  {
+   "id": "AB=BC",
+   "pattern": "\\bab ?= ?(bc|ac)\\b",
+   "layer": "D",
+   "support": 12,
+   "nodes": [
+    [
+     "D.TUG.THANG-VUONG",
+     4,
+     0.333
+    ],
+    [
+     "D.TG.VUONG-CAN",
+     4,
+     0.333
+    ],
+    [
+     "D.TG.CAN",
+     3,
+     0.25
+    ],
+    [
+     "D.TG.VUONG",
+     1,
+     0.083
+    ]
+   ]
+  },
+  {
+   "id": "AD=2A",
+   "pattern": "\\bad ?= ?2",
+   "layer": "D",
+   "support": 14,
+   "nodes": [
+    [
+     "D.TUG.CN",
+     8,
+     0.571
+    ],
+    [
+     "D.TUG.THANG-VUONG",
+     4,
+     0.286
+    ],
+    [
+     "D.TUG.THANG",
+     2,
+     0.143
+    ]
+   ]
+  },
+  {
+   "id": "SA=SB=SC",
+   "pattern": "sa ?= ?sb ?= ?sc",
+   "layer": "Q",
+   "support": 5,
+   "nodes": [
+    [
+     "Q.TD-VUONG",
+     3,
+     0.6
+    ],
+    [
+     "Q.CB-BANG",
+     2,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "TAM-GIAC-SAB",
+   "pattern": "tam giác sab\\b",
+   "layer": "Q",
+   "support": 12,
+   "nodes": [
+    [
+     "Q.CHAN.CANH",
+     10,
+     0.833
+    ],
+    [
+     "Q.CHAN.DINH",
+     1,
+     0.083
+    ],
+    [
+     "Q.DEU",
+     1,
+     0.083
+    ]
+   ]
+  },
+  {
+   "id": "SA=",
+   "pattern": "\\bsa ?= ?\\d*a",
+   "layer": "Q",
+   "support": 66,
+   "nodes": [
+    [
+     "Q.CHAN.DINH",
+     61,
+     0.924
+    ],
+    [
+     "Q.DEU",
+     4,
+     0.061
+    ],
+    [
+     "Q.CHAN.TRONG",
+     1,
+     0.015
+    ]
+   ]
+  },
+  {
+   "id": "SO-DOAN",
+   "pattern": "\\bso ?= ?\\d*a|\\bso ?⊥|\\bsh ?⊥",
+   "layer": "Q",
+   "support": 18,
+   "nodes": [
+    [
+     "Q.CHAN.TRONG",
+     9,
+     0.5
+    ],
+    [
+     "Q.DEU",
+     5,
+     0.278
+    ],
+    [
+     "Q.CHAN.DINH",
+     2,
+     0.111
+    ],
+    [
+     "Q.CHAN.CANH",
+     2,
+     0.111
+    ]
+   ]
+  },
+  {
+   "id": "HINH-CHIEU",
+   "pattern": "hình chiếu",
+   "layer": "Q",
+   "support": 45,
+   "nodes": [
+    [
+     "Q.CHAN.DINH",
+     16,
+     0.356
+    ],
+    [
+     "Q.XIEN.HC",
+     12,
+     0.267
+    ],
+    [
+     "Q.CHAN.CANH",
+     6,
+     0.133
+    ],
+    [
+     "Q.DUNG",
+     5,
+     0.111
+    ],
+    [
+     "Q.CHAN.TRONG",
+     4,
+     0.089
+    ]
+   ]
+  },
+  {
+   "id": "GOC-KG",
+   "pattern": "(tạo với|hợp với)[^.]{0,40}góc",
+   "layer": "Q",
+   "support": 15,
+   "nodes": [
+    [
+     "Q.CHAN.DINH",
+     6,
+     0.4
+    ],
+    [
+     "Q.DUNG",
+     5,
+     0.333
+    ],
+    [
+     "Q.XIEN.HC",
+     2,
+     0.133
+    ],
+    [
+     "Q.CHAN.CANH",
+     1,
+     0.067
+    ],
+    [
+     "Q.CB-BANG",
+     1,
+     0.067
+    ]
+   ]
+  },
+  {
+   "id": "NOI",
+   "pattern": "\\bnối\\b",
+   "layer": "C",
+   "support": 2,
+   "nodes": [
+    [
+     "C.DAI",
+     1,
+     0.5
+    ],
+    [
+     "C.VEC",
+     1,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "DOAN-MN",
+   "pattern": "đoạn (thẳng )?mn\\b",
+   "layer": "C",
+   "support": 4,
+   "nodes": [
+    [
+     "C.GOC.DT-DT",
+     3,
+     0.75
+    ],
+    [
+     "C.VEC",
+     1,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "HAI-TRUNG-DIEM",
+   "pattern": "lần lượt là (các )?trung điểm",
+   "layer": "C",
+   "support": 74,
+   "nodes": [
+    [
+     "C.GOC.DT-DT",
+     17,
+     0.23
+    ],
+    [
+     "C.SS.MP-MP",
+     7,
+     0.095
+    ],
+    [
+     "C.TT.KHOI",
+     5,
+     0.068
+    ],
+    [
+     "C.SS.DT-MP",
+     5,
+     0.068
+    ],
+    [
+     "C.GT.HINH-GI",
+     5,
+     0.068
+    ]
+   ]
+  },
+  {
+   "id": "TRUNG-DIEM",
+   "pattern": "trung điểm",
+   "layer": "C",
+   "support": 270,
+   "nodes": [
+    [
+     "C.GOC.DT-DT",
+     26,
+     0.096
+    ],
+    [
+     "C.VG.DT-MP",
+     23,
+     0.085
+    ],
+    [
+     "C.KC.CHEO",
+     22,
+     0.081
+    ],
+    [
+     "C.KC.DIEM-MP",
+     20,
+     0.074
+    ],
+    [
+     "C.GOC.DT-MP",
+     16,
+     0.059
+    ]
+   ]
+  },
+  {
+   "id": "TRONG-TAM",
+   "pattern": "trọng tâm",
+   "layer": "C",
+   "support": 62,
+   "nodes": [
+    [
+     "C.TT.KHOI",
+     13,
+     0.21
+    ],
+    [
+     "C.KC.CHEO",
+     6,
+     0.097
+    ],
+    [
+     "C.KC.DIEM-MP",
+     4,
+     0.065
+    ],
+    [
+     "C.VG.DT-MP",
+     4,
+     0.065
+    ],
+    [
+     "C.GT.TUYEN",
+     3,
+     0.048
+    ]
+   ]
+  },
+  {
+   "id": "KE",
+   "pattern": "\\bkẻ\\b|\\bdựng\\b",
+   "layer": "C",
+   "support": 5,
+   "nodes": [
+    [
+     "C.TT.KHOI",
+     2,
+     0.4
+    ],
+    [
+     "C.VG.DT-MP",
+     1,
+     0.2
+    ],
+    [
+     "C.MC",
+     1,
+     0.2
+    ],
+    [
+     "C.DAI",
+     1,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "CHIEU-LEN",
+   "pattern": "hình chiếu",
+   "layer": "C",
+   "support": 78,
+   "nodes": [
+    [
+     "C.VG.DT-DT",
+     14,
+     0.179
+    ],
+    [
+     "C.VG.DT-MP",
+     10,
+     0.128
+    ],
+    [
+     "C.KC.CHEO",
+     10,
+     0.128
+    ],
+    [
+     "C.TT.KHOI",
+     10,
+     0.128
+    ],
+    [
+     "C.GT.HINH-CHIEU",
+     8,
+     0.103
+    ]
+   ]
+  },
+  {
+   "id": "THUOC-CANH",
+   "pattern": "(thuộc|trên) (các )?(cạnh|đoạn)",
+   "layer": "C",
+   "support": 54,
+   "nodes": [
+    [
+     "C.GT.TUYEN",
+     10,
+     0.185
+    ],
+    [
+     "C.GT.HINH-GI",
+     7,
+     0.13
+    ],
+    [
+     "C.GT.THIET-DIEN",
+     5,
+     0.093
+    ],
+    [
+     "C.GT.DIEM",
+     4,
+     0.074
+    ],
+    [
+     "C.SS.DT-MP",
+     4,
+     0.074
+    ]
+   ]
+  },
+  {
+   "id": "MAT-PHANG-QUA",
+   "pattern": "mặt phẳng[^.]{0,30}(đi )?qua",
+   "layer": "C",
+   "support": 42,
+   "nodes": [
+    [
+     "C.GT.HINH-GI",
+     10,
+     0.238
+    ],
+    [
+     "C.GT.THIET-DIEN",
+     8,
+     0.19
+    ],
+    [
+     "C.TT.TI-SO",
+     7,
+     0.167
+    ],
+    [
+     "C.DT.THIET-DIEN",
+     2,
+     0.048
+    ],
+    [
+     "C.SS.MP-MP",
+     2,
+     0.048
+    ]
+   ]
+  },
+  {
+   "id": "GOI-GIAO",
+   "pattern": "gọi [a-z] là giao điểm",
+   "layer": "C",
+   "support": 19,
+   "nodes": [
+    [
+     "C.GT.TUYEN",
+     3,
+     0.158
+    ],
+    [
+     "C.GT.DIEM",
+     3,
+     0.158
+    ],
+    [
+     "C.GT.DONG-QUY",
+     2,
+     0.105
+    ],
+    [
+     "C.DAI",
+     2,
+     0.105
+    ],
+    [
+     "C.VG.DT-DT",
+     2,
+     0.105
+    ]
+   ]
+  },
+  {
+   "id": "LUC-VEC",
+   "pattern": "vectơ",
+   "layer": "C",
+   "support": 11,
+   "nodes": [
+    [
+     "C.VEC",
+     6,
+     0.545
+    ],
+    [
+     "C.GOC.DT-DT",
+     3,
+     0.273
+    ],
+    [
+     "C.DAI",
+     2,
+     0.182
+    ]
+   ]
+  }
  ]
 }

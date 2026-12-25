@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Đo độ đúng nhãn máy (tags/) so với nhãn tay (gold/gold.jsonl) trên 150 id.
-Phiên bản: v1.00 · 2026-12-25 · (BA) Kane
-Chạy: python3 eval_gold.py [--list LỚP] [--tags THƯ_MỤC]   (luôn exit 0: đo, không phải cổng)
+Phiên bản: v1.01 · 2026-12-25 · (BA) Kane
+Chạy: python3 eval_gold.py [--gold gold|gold2|gold3] [--list LỚP] [--tags THƯ_MỤC]   (luôn exit 0: đo, không phải cổng)
 LỚP: M H D Q K X E-loai E-cap A C P O
 Cách đếm: lớp đơn = mục/ý mà tay hoặc máy có giá trị; K, E, X = cả 150 mục (so tập, E so đa tập);
 P = ý mà tay hoặc máy không rỗng (so tập). "cha-con" = lệch chỉ vì một bên là mã cha của bên kia.
-Lịch sử: v1.00 · 2026-12-25 · bản đầu · Kane
+Lịch sử: v1.01 · 2026-12-25 · --gold; gold2/gold3 bỏ K, E ở mục Oxyz; gold3 cấm --list · Kane
+         v1.00 · 2026-12-25 · bản đầu · Kane
 """
 import json, sys, collections
 from pathlib import Path
@@ -15,7 +16,11 @@ args = sys.argv[1:]
 TAGS = Path(args[args.index('--tags') + 1]) if '--tags' in args else INPUT / 'tags'
 
 load = lambda p: [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
-gold = {r['id']: r for r in load(INPUT / 'gold/gold.jsonl')}
+GOLD = args[args.index('--gold') + 1] if '--gold' in args else 'gold'
+if GOLD == 'gold3' and '--list' in args:
+    sys.exit('gold3 là bộ đo: không được --list')
+gold = {r['id']: r for r in load(INPUT / f'{GOLD}/{GOLD}.jsonl')}
+SKIP_OXYZ = () if GOLD == 'gold' else ('K', 'E-loai', 'E-cap')  # gold2, gold3 để K, E rỗng ở Oxyz
 tags = {r['id']: r for f in sorted(TAGS.glob('*.jsonl')) for r in load(f)}
 
 fmt = lambda v: '∅' if v in (None, (), []) else v if isinstance(v, str) else '+'.join(v)
@@ -29,11 +34,13 @@ for i, g in gold.items():
     for l in 'MHDQ':
         if g[l] or t[l]:
             pairs[l].append((i, g[l], t[l]))
-    for l in 'KX':
+    skip = g['M'] == 'M.OXYZ' and bool(SKIP_OXYZ)
+    for l in ('X',) if skip else ('K', 'X'):
         pairs[l].append((i, tuple(sorted(set(g[l]))), tuple(sorted(set(t[l])))))
-    pairs['E-loai'].append((i, tuple(sorted({e for e, _ in g['E']})), tuple(sorted({e for e, _ in t['E']}))))
     norm = lambda E: tuple(sorted(f'{e}/{s or "-"}' for e, s in E))
-    pairs['E-cap'].append((i, norm(g['E']), norm(t['E'])))
+    if not skip:
+        pairs['E-loai'].append((i, tuple(sorted({e for e, _ in g['E']})), tuple(sorted({e for e, _ in t['E']}))))
+        pairs['E-cap'].append((i, norm(g['E']), norm(t['E'])))
     tp = {str(p['id']): p for p in t['parts']}
     for p in g['parts']:
         q = tp.get(str(p['id']), {})
@@ -51,7 +58,7 @@ if '--list' in args:
             print(f'{i}\t{fmt(g)} <- {fmt(m)}')
     sys.exit(0)
 
-print(f'gold {len(gold)} mục · thiếu trong tags {len(missing)}')
+print(f'{GOLD} {len(gold)} mục · thiếu trong tags {len(missing)}')
 print(f'{"lớp":8}{"số so":>6}{"khớp %":>8}{"cha-con":>8}')
 conf = {}
 for l, rows in pairs.items():
@@ -59,6 +66,8 @@ for l, rows in pairs.items():
     pc = sum(isinstance(g, str) and isinstance(m, str) and kin(g, m) for g, m in bad)
     print(f'{l:8}{len(rows):>6}{100 * (len(rows) - len(bad)) / max(len(rows), 1):>8.1f}{pc:>8}')
     conf[l] = collections.Counter((fmt(g), fmt(m)) for g, m in bad)
+if GOLD == 'gold3':
+    sys.exit(0)  # bộ đo: chỉ in bảng %, không lộ nội dung
 print('\nCặp lệch nhiều nhất (nhãn tay <- nhãn máy)')
 for l, c in conf.items():
     if c:

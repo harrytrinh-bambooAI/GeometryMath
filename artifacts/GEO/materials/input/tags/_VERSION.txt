@@ -1,2 +1,2 @@
-Phiên bản: v1.01 · 2026-12-25
-Sinh bởi tag_input.py + taxonomy.json v1.03
+Phiên bản: v1.02 · 2026-12-25
+Sinh bởi tag_input.py + taxonomy.json v1.05

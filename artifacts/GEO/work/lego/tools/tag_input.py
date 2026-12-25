@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Gắn nhãn category bằng keyword (taxonomy.json) cho kho input.
-Phiên bản: v1.01 · 2026-12-25 · (BA) Kane
+Phiên bản: v1.02 · 2026-12-25 · (BA) Kane
 Chạy: python3 tag_input.py [--debug ID]  -> materials/input/tags/<lô>.jsonl
-Lịch sử: v1.01 · 2026-12-25 · luật taxonomy v1.02 (O bỏ O.TT, X.TDH, E không chủ thể, tứ diện, P mới, A, K, D.KHONG) · Kane
+Lịch sử: v1.02 · 2026-12-25 · luật taxonomy v1.04 (LY-THUYET, CUC-TRI mọi bước, K scope all, Oxyz K/E rỗng), sửa theo gold+gold2, tín hiệu · Kane
+         v1.01 · 2026-12-25 · luật taxonomy v1.02 (O bỏ O.TT, X.TDH, E không chủ thể, tứ diện, P mới, A, K, D.KHONG) · Kane
          v1.00 · 2026-12-25 · bản đầu · Kane
 """
 import json, re, sys, unicodedata
@@ -12,10 +13,13 @@ HERE = Path(__file__).resolve().parent
 GEO = HERE.parents[2]
 ITEMS = GEO / 'materials/input/items'
 TAGS = GEO / 'materials/input/tags'
-LOTS = ['official', 'thithu', 'lop11', 'lop11c7', 'oxyz']
+LOTS = sorted(f.stem for f in ITEMS.glob('*.jsonl'))  # mọi lô có lúc chạy
 TAX = json.loads((HERE.parent / 'taxonomy.json').read_text())
 FAC = {f['id']: f for f in TAX['facets']}
-PAT = {n[0]: [re.compile(p) for p in n[2]] for f in TAX['facets'] for n in f['nodes'] if len(n) > 2}
+DOT = r'(?:[^.%s]|\.(?=[a-z0-9]))'  # dấu chấm trong S.ABCD, 0.5 không kết câu
+def compile_pat(p):
+    return re.compile(p.replace('[^.]', DOT % '').replace('[^.;]', DOT % ';'))
+PAT = {n[0]: [compile_pat(p) for p in n[2]] for f in TAX['facets'] for n in f['nodes'] if len(n) > 2}
 
 # ---------- chuẩn hoá chữ ----------
 SUBS = [(unicodedata.normalize('NFC', a), b) for a, b in [
@@ -158,7 +162,10 @@ def pick_c(text, cm=False):
 
 A_ORDER = ['A.CUC-TRI', 'A.CM', 'A.DUNG', 'A.MENH-DE', 'A.TINH']
 CLAUSE = r"(?:[.;] |\brồi\b|\btừ đó\b|(?:,| và) (?=(?:hãy )?(?:tính|chứng minh|tìm|xác định|dựng)\b))"
-VERB = r"\b(tính(?! chất)|chứng minh|chứng tỏ|cmr|tìm|xác định|dựng)\b"
+VERB = r"\b(tính(?! chất)|chứng minh|chứng tỏ|cmr|tìm|xác định|dựng|là hình gì)\b"
+SHAPE_CHOICES = re.compile(r'hình (thang|bình hành|chữ nhật|thoi|vuông)|(tứ|ngũ|lục|tam) giác')
+WHICH_REL = re.compile(r'(đường thẳng|mặt phẳng|mặt|hai điểm|cặp \w+) nào[^?]{0,80}(song song|vuông góc|⊥|∥|chéo|cắt)|(song song|vuông góc|⊥|∥)[^?]{0,60}(nào (sau đây|dưới đây|trong))')
+
 def pick_a(text, fmt=None):
     cl = [c for c in re.split(CLAUSE, text) if c]
     cmd = [c for c in cl if re.search(VERB, c)]
@@ -220,7 +227,7 @@ def classify(obj, nm):
     known = set(base) | set(top) | ({apex} if apex else set())
     if any(x not in known for x in p):
         if len(p) == 2 and apex in p:
-            return 'CAO'
+            return 'CAO' if set(p) & set('oh') else 'PHU'
         return 'PHU' if len(p) >= 3 else 'KHAC'
     if apex:
         rest = [x for x in p if x != apex]
@@ -249,7 +256,7 @@ def classify(obj, nm):
     return 'KHAC'
 
 S_MAP = {'BEN': 'S.CANH-BEN', 'DAY': 'S.CANH-DAY', 'CHEO': 'S.CHEO-DAY', 'CAO': 'S.DUONG-CAO',
-         'MAT-BEN': 'S.MAT-BEN', 'MAT-CHEO': 'S.MAT-BEN', 'MAT-DAY': 'S.MAT-DAY', 'PHU': 'S.KHAC', 'CHEO-BEN': 'S.KHAC', 'KHAC': 'S.KHAC'}
+         'MAT-BEN': 'S.MAT-BEN', 'MAT-CHEO': 'S.MAT-BEN', 'MAT-DAY': 'S.MAT-DAY', 'PHU': 'S.KHAC', 'CHEO-BEN': 'S.MAT-BEN', 'KHAC': 'S.KHAC'}
 
 OBJ = r"\(?((?:[a-z]'?){2,4})\)?(?![a-zà-ỹ0-9])"
 FILL = r"(?: |của |các |lần lượt |cạnh |đoạn thẳng |đoạn |đường thẳng |tam giác |mặt phẳng |mặt bên |mặt |hai |ba |bên |đáy (?=\(?[a-z]{2}))*"
@@ -289,7 +296,12 @@ def extract_e(text, nm, free=False, d=None):
         if p.search(tam_text):
             out.append(['E.TAM', 'S.MAT' if free else 'S.MAT-DAY']); break  # node TAM = tâm đáy / tâm mặt
     for m in re.finditer(r"(?:hình chiếu (?:vuông góc )?của (?:điểm )?[a-rt-z]'? (?:trên|lên|xuống)|(?:kẻ|dựng) [a-z]{2} ?(?:⊥|vuông góc(?: với)?))", text):
-        o = obj_list(text[m.end():]); add('E.HINH-CHIEU', o[0] if o else '')
+        o = obj_list(text[m.end():])
+        if re.match(r" ?\(?(abcd?|a'b'c'd?')\)?", text[m.end():].replace(' mặt phẳng', '')) and 'hình chiếu' in m[0]:
+            continue  # chân đường cao của đỉnh lên mặt đáy: đã nằm trong Q
+        two = re.search(r"\b([a-z]), ?([a-z]) (lần lượt )?là (các )?$", text[:m.start()])
+        for x in (o[:2] if two and len(o) > 1 else o[:1] or ['']):
+            add('E.HINH-CHIEU', x)
     for m in re.finditer(r"([a-z]'?)([a-z]'?) ?= ?(?:\d|\\frac ?\{?\d\}? ?\{?\d\}?) ?\.? ?([a-z]'?)([a-z]'?)\b", text):
         a, b = m[1] + m[2], m[3] + m[4]
         common = set(pts(a)) & set(pts(b))
@@ -301,6 +313,25 @@ def extract_e(text, nm, free=False, d=None):
         for o in obj_list(text[m.end():]) or ([] if m[0] == '∈' else ['']):
             if ('E.TI-SO', o) not in seen and o not in ratio_segs:
                 add('E.DIEM-THUOC', o)
+    verts = set(''.join(pts(nm.get('base', '')))) | set(nm.get('apex') or '')
+    for m in re.finditer(r"\b([a-z])([a-z]) ?= ?([a-z])\2\b", text):  # AM = CM
+        if m[2] not in verts and m[1] in verts and m[3] in verts and 'sao cho' in text:
+            add('E.TRUNG-DIEM', m[1] + m[3]); ratio_segs.add(m[1] + m[3])
+    for m in re.finditer(r"\\frac\{([a-z])([a-z])\}\{([a-z])([a-z])\} ?=", text):
+        a, b = m[1] + m[2], m[3] + m[4]
+        common = set(a) & set(b)
+        if len(common) == 1 and not common <= verts:
+            seg = ''.join(x for x in a + b if x not in common)[:2]
+            ratio_segs.add(seg); add('E.TI-SO', seg)
+    done = {frozenset(o) for c, o in seen if o and (c == 'E.TI-SO' or c == 'E.TRUNG-DIEM')}
+    done |= {frozenset(x) for x in ratio_segs}
+    if done:
+        for c, o in [x for x in seen if x[0] == 'E.DIEM-THUOC' and x[1] and frozenset(x[1]) in done]:
+            s_ = S_MAP[classify(o, nm)]
+            if free and set(pts(o)) <= verts:
+                s_ = 'S.CANH'
+            if [c, s_] in out:
+                out.remove([c, s_])
     for code in ['E.DOI-XUNG', 'E.GIAO', 'E.MP-PHU']:
         if any(p.search(giao_text if code == 'E.GIAO' else text) for p in PAT[code]):
             add(code, '')
@@ -392,6 +423,18 @@ def by_objects(c, q, nm):
         return ['C.GOC.DT-DT', 'C.GOC.DT-MP', 'C.GOC.MP-MP'][faces]
     return 'C.KC.SS' if faces else 'C.KC.CHEO'
 
+# ---------- tín hiệu (build_signals.py): bằng chứng phụ khi lớp chưa quyết được ----------
+SIG_MIN_RATIO, SIG_MIN_SUPPORT = 0.8, 12
+SIG_ON_DEFAULT = True  # True = tín hiệu được thay cả default
+def by_signal(layer, text, ok=lambda code: True):
+    best = None
+    for s in TAX.get('signals', []):
+        code, _, ratio = s['nodes'][0]
+        if s['layer'] == layer and ratio >= SIG_MIN_RATIO and s['support'] >= SIG_MIN_SUPPORT and ok(code) \
+                and (not best or ratio > best[1]) and compile_pat(s['pattern']).search(text):
+            best = (code, ratio)
+    return best[0] if best else None
+
 # ---------- gắn 1 mục ----------
 def tag(it):
     parts = it.get('parts') or []
@@ -411,6 +454,11 @@ def tag(it):
         if r['M'] is None:
             unsure.append('M')
     M = r['M']
+    rawall = ' '.join([stem_raw] + [p['text'] for p in parts])
+    if r['M'] in (None, 'M.KHOI', 'M.TRON-XOAY') and not re.search(r'[$\d]|\b[A-Z]{2,}|[A-Z]\.[A-Z]', rawall):
+        r['M'] = 'M.LY-THUYET'
+        unsure[:] = []
+    M = r['M']
     r['X'] = [n[0] for n in FAC['X']['nodes'] if first(n[0], every) is not None]
     if it.get('has_figure') and 'X.HINH-VE' not in r['X']:
         r['X'].append('X.HINH-VE')
@@ -421,6 +469,17 @@ def tag(it):
         r['H'] = pick_h(stem) or pick_h(every)
     if M in ('M.KHOI', 'M.TRON-XOAY'):
         h = pick_h(given) or pick_h(stem) or pick_h(every + ' ' + choices)
+        if h in ('H.TRU', 'H.NON', 'H.CAU'):  # đa diện nội tiếp / ngoại tiếp nêu ở câu hỏi thắng khối tròn xoay
+            k = pick_h(stem)
+            if k and k not in ('H.TRU', 'H.NON', 'H.CAU'):
+                h = k
+        if re.search(r'khoét|phần trụ rỗng|quay (hình phẳng|miền)', every):
+            h = 'H.GHEP'
+        if h in ('H.CHOP', None) and re.search(r'khối chóp|hình chóp', every):
+            if re.search(r'đáy (là |\w+ )?(là )?(một )?hình (vuông|chữ nhật|thoi|bình hành|thang)', every):
+                h = 'H.CHOP.TUG'
+            elif re.search(r'đáy (\w+ )?(là )?(một )?tam giác', every):
+                h = 'H.CHOP.TG'
         r['H'] = h
         if not h:
             unsure.append('H')
@@ -432,6 +491,11 @@ def tag(it):
         whole = stem if not re.search(r'chứng minh|chứng tỏ', norm(last)) or parts else given
         if h and h.split('.')[1] not in ('TRU', 'NON', 'CAU'):
             d = pick_d(h, given) or pick_d(h, whole)
+            m = re.search(r'góc ([a-z]{3}) ?= ?90°', every)
+            if not d and base_kind(h) == 'TG' and m and set(m[1]) <= set(nm.get('base', '')) | set(nm.get('apex') or ''):
+                d = 'D.TG.VUONG'
+            if d in (None, 'D.TUG.BH') and h == 'H.HOP' and re.search(r"\bab ?= ?(aa' ?= ?)?ad\b", every) and re.search(r'góc bad', every):
+                d = 'D.TUG.THOI'
             if not d and h in D_DEFAULT:
                 d = D_DEFAULT[h]; default.append('D')
             r['D'] = d
@@ -441,16 +505,22 @@ def tag(it):
             q = pick_q(h, given) or pick_q(h, whole)
             if not q:
                 perp = re.search(r'⊥|vuông góc|hình chiếu|đường cao|chiều cao', given if not parts else stem)
-                if h and (h.startswith('H.LT') or h.startswith('H.HOP')) and not re.search('hình chiếu|đứng|đều', whole):
+                if h and (h.startswith('H.LT') or h.startswith('H.HOP')) and re.search(r'\d ?°|\d+°|= ?\d*a|bằng \d*a\b', every) and not re.search('hình chiếu|đứng|đều', whole):
                     q = 'Q.XIEN'; default.append('Q')
-                elif not perp:
+                elif not perp or h.startswith(('H.LT', 'H.HOP')) and not re.search('hình chiếu|đứng|đều', whole):
                     q = 'Q.KHONG'; default.append('Q')
                 else:
                     unsure.append('Q')
+            if h in ('H.HOP.LP', 'H.HOP.CN'):
+                q = 'Q.DUNG'
+                if q in unsure:
+                    unsure.remove('Q')
             r['Q'] = q
-        ktext = stem
-        r['K'] = [n[0] for n in FAC['K']['nodes'] if first(n[0], ktext) is not None] or ['K.KHONG']
         r['E'] = extract_e(every, nm, td_free(r), r['D'])
+    if M != 'M.OXYZ':  # v1.04: K xét cả đề lẫn ý hỏi; Oxyz: K, E = []
+        r['K'] = [n[0] for n in FAC['K']['nodes'] if first(n[0], every) is not None] or ['K.KHONG']
+    cuc_tri = not parts and first('A.CUC-TRI', stem) is not None
+    f_tn = it.get('format') == 'TN'
     for pid, q in asks:
         p = {'id': pid, 'A': None, 'C': None, 'P': [], 'O': None, 'V': [], 'G': []}
         tagp = f'parts.{pid}.'
@@ -459,6 +529,12 @@ def tag(it):
         else:
             f = it.get('format')
             p['A'] = pick_a(q, f) or (pick_a(norm(ss[-1])) or pick_a(stem) if parts else None)
+            if cuc_tri:
+                p['A'] = 'A.CUC-TRI'
+            elif f == 'TN' and p['A'] in (None, 'A.TINH', 'A.DUNG') and SHAPE_CHOICES.search(choices) and 'thiết diện' in every:
+                p['A'] = 'A.DUNG'
+            elif f == 'TN' and p['A'] in (None, 'A.TINH') and WHICH_REL.search(stem):
+                p['A'] = 'A.MENH-DE'
             if not p['A'] and it.get('format') in ('TN', 'TLN'):
                 p['A'] = 'A.TINH'; default.append('A')
             if not p['A']:
@@ -472,6 +548,10 @@ def tag(it):
         if M == 'M.OXYZ':
             ctx = [q, choices] + ctx[1:]
             p['O'] = next((o for o in map(pick_o, ctx) if o), None)
+            if p['A'] == 'A.CUC-TRI':
+                p['O'] = 'O.CUC-TRI'
+            if p['O'] in (None, 'O.VEC.TOADO') and re.search(r'hình chiếu|đối xứng', q if parts else stem):
+                p['O'] = 'O.HC-DX'
             if not p['O']:
                 unsure.append(tagp + 'O')
         else:
@@ -494,14 +574,43 @@ def tag(it):
                         break
             if p['C'] in ('C.GOC', 'C.KC'):
                 p['C'] = by_objects(p['C'], used, r['names']) or by_objects(p['C'], q, r['names']) or p['C']
+            if p['C'] == 'C.TT':
+                p['C'] = 'C.TT.KHOI'
+            if p['C'] == 'C.MC' and r['H'] in (None, 'H.CAU'):
+                if 'thể tích' in used:
+                    p['C'] = 'C.TT.KHOI'
+                elif 'diện tích' in used:
+                    p['C'] = 'C.DT.XQ-TP'
+            if p['C'] == 'C.MC' and re.search(r'nội tiếp (trong )?(một )?(mặt|khối|hình) cầu', every):
+                p['C'] = 'C.MC.NGOAI'
+            if p['C'] == 'C.GT.THIET-DIEN' and f_tn and SHAPE_CHOICES.search(choices):
+                p['C'] = 'C.GT.HINH-GI'
             if not p['C']:
                 unsure.append(tagp + 'C')
             elif p['C'].startswith(('C.GOC', 'C.KC')):
                 nm = r['names']
-                p['P'] = next((x for x in (extract_p(c, nm, r) for c in [q, used] + ([norm(ss[-1])] if parts else [norm(' '.join(ss[-2:]))])) if x), [])
+                eq = lambda c: re.sub(r"\b[a-z]'?[a-z]'? ?= ?(?=\d|a\b|\\)[^,.; ]*", ' ', c)
+                p['P'] = next((x for x in (extract_p(eq(c), nm, r) for c in [q, used] + ([norm(ss[-1])] if parts else [norm(' '.join(ss[-2:]))])) if x), [])
                 if not p['P']:
                     p['P'] = ['P.KHAC']; unsure.append(tagp + 'P')
         r['parts'].append(p)
+    text = norm(rawall)
+    weak = lambda l: l in unsure or SIG_ON_DEFAULT and l in default
+    fits = {'H': lambda c: True, 'D': lambda c: c.split('.')[1] == base_kind(r['H']),
+            'Q': lambda c: (c in Q_PRISM) == (r['H'] or '').startswith(('H.LT', 'H.HOP'))}
+    for layer, need in (('H', M == 'M.KHOI'), ('D', base_kind(r['H']) is not None), ('Q', M == 'M.KHOI')):
+        code = need and weak(layer) and by_signal(layer, text, fits[layer])
+        if code:
+            r[layer] = code
+            r.setdefault('by', {})[layer] = 'signal'
+            default[:] = [x for x in default if x != layer]
+            unsure[:] = [x for x in unsure if x != layer]
+    for p in r['parts']:
+        k = f"parts.{p['id']}.C"
+        code = k in unsure and by_signal('C', dict(asks)[p['id']])
+        if code:
+            p['C'], p['by'] = code, 'signal'
+            unsure.remove(k)
     r['default'] = sorted(set(default))
     r['unsure'] = unsure
     r['note'] = ''
@@ -525,7 +634,7 @@ def main():
         # JSONL: mỗi dòng 1 mục; phiên bản ghi ở _VERSION.txt để tệp vẫn parse được
         (TAGS / f'{lot}.jsonl').write_text(''.join(json.dumps(tag(i), ensure_ascii=False) + '\n' for i in items))
         n += len(items)
-    (TAGS / '_VERSION.txt').write_text(f"Phiên bản: v1.01 · 2026-12-25\nSinh bởi tag_input.py + taxonomy.json {TAX['version']}\n")
+    (TAGS / '_VERSION.txt').write_text(f"Phiên bản: v1.02 · 2026-12-25\nSinh bởi tag_input.py + taxonomy.json {TAX['version']}\n")
     print('đã gắn', n, 'mục ->', TAGS)
 
 if __name__ == '__main__':
