@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="vi" data-theme="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soạn đề bằng chat · bản UI đề xuất</title>
+<link rel="stylesheet" href="vendor/ui-fonts/fonts.css">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<script src="vendor/katex.min.js"></script>
+<style>
+/* ==== CHÉP NGUYÊN từ app/web/src/styles/tokens.css, base.css, icons.css, features/s2e4/s2e4.css ==== */
+/*
+ * Token theme (T-261126-50). Nguồn: Design/styles/{a,b,c,d}/style.css + STYLES.md v0.1 (T-261126-39, 26/11/2026).
+ * Chọn theme bằng thuộc tính `data-theme` trên <html> (a | b | c | d); không có thuộc tính = token gốc khối D; mặc định ứng dụng = C (index.html + DEFAULT_THEME, lệnh owner 26/11).
+ *
+ * Tên token là hợp đồng chung cho mọi CSS của app: component chỉ dùng var(--…), không đặt mã màu rời.
+ * Thêm theme mới: chép một khối [data-theme='x'] bên dưới, đổi giá trị; thêm mục vào src/shared/theme/themes.ts;
+ * thêm 'x' vào CHECK của bảng user_preference (migration mới) và PreferenceService.THEMES phía máy chủ.
+ *
+ * Nhóm token:
+ *   nền/chữ   --bg --bg-img --panel --soft --hover --line --line-strong --text --muted --faint
+ *   màu nhấn  --pri --pri-d --pri-s --pri-t (chữ màu chính trên nền sáng/tối) --pri-line --on-pri
+ *             --org --grn --yel --pur --sky --red (+ -s nền nhạt), --yel-t (chữ vàng đủ tương phản)
+ *   hình khối --r (thẻ) --r-sm (ô nhỏ) --r-btn (nút) --r-chip --sh (bóng thẻ) --focus (vòng tiêu điểm)
+ *   chữ       --font --font-mono --font-math (nội dung toán) --fs --fs-sm --fs-chip --fs-rail
+ *             (cả 4 theme: chữ phụ --fs-sm/--fs-chip ≥ 14 px theo PO-66 G17, T-261126-44; nhãn thanh dọc --fs-rail 12 px)
+ *   icon      --ic (cỡ icon trong nút, thanh dọc, ghi chú) --ic-chip (trong chip, nút nhỏ); màu icon = currentColor
+ *             (một bộ Material Symbols Rounded đặc cho cả 4 theme, lệnh owner 26/11; luật ở icons.css)
+ *   mật độ    --ctl-h (cao nút/ô nhập với chuột) --gap --pad-card --rail-w --rail-bg
+ * Cảm ứng (iPad/iPhone, pointer: coarse): base.css nâng vùng chạm lên tối thiểu --touch (44 px) cho mọi theme.
+ */
+:root,
+[data-theme='d'] {
+  /* D · Bảng điều khiển gọn (shadcn/Radix + Fluent 2): slate, nhấn #1D4ED8, Inter, bo 6 px, nút 36 px */
+  color-scheme: light;
+  --bg: #f8fafc;
+  --bg-img: none;
+  --panel: #fff;
+  --soft: #f1f5f9;
+  --hover: #f1f5f9;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --faint: #64748b;
+  --pri: #1d4ed8;
+  --pri-d: #1e40af;
+  --pri-s: #dbeafe;
+  --pri-t: #1d4ed8;
+  --pri-line: #93c5fd;
+  --on-pri: #fff;
+  --org: #c2410c;
+  --org-s: #ffedd5;
+  --grn: #15803d;
+  --grn-s: #dcfce7;
+  --yel: #d97706;
+  --yel-s: #fef3c7;
+  --yel-t: #92400e;
+  --pur: #6d28d9;
+  --pur-s: #ede9fe;
+  --sky: #0369a1;
+  --sky-s: #e0f2fe;
+  --red: #b91c1c;
+  --red-s: #fee2e2;
+  --r: 6px;
+  --r-sm: 6px;
+  --r-btn: 6px;
+  --r-chip: 4px;
+  --sh: 0 1px 1px rgba(15, 23, 42, 0.04);
+  --focus: 0 0 0 2px #fff, 0 0 0 4px #2563eb;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-math: var(--font);
+  --fs: 14px;
+  --fs-sm: 14px;
+  --fs-chip: 14px;
+  --fs-rail: 12px;
+  --ctl-h: 36px;
+  --ic: 18px;
+  --ic-chip: 14px;
+  --gap: 14px;
+  --pad-card: 14px 16px;
+  --rail-w: 92px;
+  --rail-bg: #fff;
+  --touch: 44px;
+}
+
+[data-theme='a'] {
+  /* A · Lớp học sáng (Material Design 3): xanh ngọc #00796B, vàng, san hô; Nunito; nút pill 52 px */
+  color-scheme: light;
+  --bg: #f4faf7;
+  --bg-img: none;
+  --panel: #fff;
+  --soft: #eaf4f0;
+  --hover: #e2f0eb;
+  --line: #d5e5df;
+  --line-strong: #bfd3cc;
+  --text: #17302b;
+  --muted: #4a635c;
+  --faint: #5f7770;
+  --pri: #00796b;
+  --pri-d: #004d40;
+  --pri-s: #b2dfdb;
+  --pri-t: #004d40;
+  --pri-line: #00796b;
+  --on-pri: #fff;
+  --org: #e8503f;
+  --org-s: #ffdad4;
+  --grn: #1b6e3a;
+  --grn-s: #cdefd6;
+  --yel: #ffc83d;
+  --yel-s: #fff1c2;
+  --yel-t: #7a4f00;
+  --pur: #6750a4;
+  --pur-s: #eaddff;
+  --sky: #00639b;
+  --sky-s: #cde5ff;
+  --red: #b3261e;
+  --red-s: #ffdad6;
+  --r: 24px;
+  --r-sm: 16px;
+  --r-btn: 999px;
+  --r-chip: 999px;
+  --sh: 0 1px 3px rgba(0, 60, 50, 0.14);
+  --focus: 0 0 0 3px #1a73e8;
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --fs: 16px;
+  --fs-sm: 14px;
+  --fs-chip: 14px;
+  --fs-rail: 12px;
+  --ctl-h: 52px;
+  --ic: 24px;
+  --ic-chip: 18px;
+  --gap: 20px;
+  --pad-card: 20px;
+  --rail-w: 92px;
+  --rail-bg: #f4faf7;
+}
+
+[data-theme='b'] {
+  /* B · Bảng đen tối (IBM Carbon g100): nền #161616, nhấn #0F62FE, nét phấn vàng; IBM Plex; bo 0 */
+  color-scheme: dark;
+  --bg: #161616;
+  --bg-img: none;
+  --panel: #262626;
+  --soft: #333;
+  --hover: #393939;
+  --line: #393939;
+  --line-strong: #525252;
+  --text: #f4f4f4;
+  --muted: #c6c6c6;
+  --faint: #a8a8a8;
+  --pri: #0f62fe;
+  --pri-d: #0050e6;
+  --pri-s: #002d9c;
+  --pri-t: #78a9ff;
+  --pri-line: #78a9ff;
+  --on-pri: #fff;
+  --org: #ff832b;
+  --org-s: #3e1a00;
+  --grn: #42be65;
+  --grn-s: #0e3b1b;
+  --yel: #ffd966;
+  --yel-s: #3d3000;
+  --yel-t: #f1c21b;
+  --pur: #be95ff;
+  --pur-s: #31135e;
+  --sky: #33b1ff;
+  --sky-s: #012749;
+  --red: #ff8389;
+  --red-s: #4d1a1c;
+  --r: 0;
+  --r-sm: 0;
+  --r-btn: 0;
+  --r-chip: 24px;
+  --sh: none;
+  --focus: inset 0 0 0 2px #fff;
+  --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --fs: 16px;
+  --fs-sm: 14px;
+  --fs-chip: 14px;
+  --fs-rail: 12px;
+  --ctl-h: 48px;
+  --ic: 20px;
+  --ic-chip: 16px;
+  --gap: 16px;
+  --pad-card: 20px;
+  --rail-w: 92px;
+  --rail-bg: #000;
+}
+
+[data-theme='c'] {
+  /* C · Giấy kẻ ô (Apple HIG): giấy #FBF8EE kẻ ô xanh nhạt, xanh hệ thống #0A62C9; chữ giao diện Bad Script (lệnh owner 26/11), nội dung toán Be Vietnam Pro; nút 44 px. MẶC ĐỊNH. */
+  color-scheme: light;
+  --bg: #fbf8ee;
+  --bg-img:
+    linear-gradient(to right, rgba(207, 224, 238, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(207, 224, 238, 0.55) 1px, transparent 1px);
+  --panel: #fff;
+  --soft: #efeff4;
+  --hover: #e8f0fb;
+  --line: #e0ddd2;
+  --line-strong: #c7c7cc;
+  --text: #1c1c1e;
+  --muted: #4f4f54;
+  --faint: #6c6c70;
+  --pri: #0a62c9;
+  --pri-d: #084c9e;
+  --pri-s: #e8f0fb;
+  --pri-t: #0a62c9;
+  --pri-line: #0a62c9;
+  --on-pri: #fff;
+  --org: #c93400;
+  --org-s: #ffe5d6;
+  --grn: #1e7a34;
+  --grn-s: #ddf3e1;
+  --yel: #ffe066;
+  --yel-s: #ffefc2;
+  --yel-t: #8a5300;
+  --pur: #7a3db8;
+  --pur-s: #f1e6fb;
+  --sky: #0071a4;
+  --sky-s: #ddf1fb;
+  --red: #c4271c;
+  --red-s: #ffe1de;
+  --r: 14px;
+  --r-sm: 10px;
+  --r-btn: 10px;
+  --r-chip: 8px;
+  --sh: 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+  --focus: 0 0 0 4px rgba(10, 98, 201, 0.45);
+  --font: 'Bad Script', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-math: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs: 16px;
+  --fs-sm: 14px;
+  --fs-chip: 14px;
+  --fs-rail: 12px;
+  --ctl-h: 44px;
+  --ic: 22px;
+  --ic-chip: 16px;
+  --gap: 18px;
+  --pad-card: 18px;
+  --rail-w: 92px;
+  --rail-bg: rgba(239, 239, 244, 0.94);
+}
+
+/*
+ * Lớp dùng chung (.card, .btn, .chip, .rail, .top, .body), rút gọn từ Design/assets/ds.css.
+ * T-261126-50: mọi màu, bo góc, font, mật độ lấy từ token theme (tokens.css); không đặt mã màu rời ở đây.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--bg-img);
+  background-size: 24px 24px;
+  font-family: var(--font);
+  color: var(--text);
+  font-size: var(--fs);
+  line-height: 1.45;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Khung: thanh dọc bên trái + vùng nội dung (như .screen của prototype, nhưng co giãn theo màn) */
+.shell {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: var(--rail-w) 1fr;
+}
+.rail {
+  background: var(--rail-bg);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 6px;
+}
+.rail .logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--pri);
+  color: var(--on-pri);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.rail a {
+  width: 76px;
+  padding: 9px 0 7px;
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-rail);
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+.rail a:hover {
+  background: var(--hover);
+}
+.rail a.active {
+  background: var(--pri-s);
+  color: var(--pri-t);
+}
+/* Cài đặt nằm cuối thanh dọc (T-261126-50) */
+.rail .rail-end {
+  margin-top: auto;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 26px 14px;
+}
+.top .crumb {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.top .spacer {
+  flex: 1;
+}
+.body {
+  flex: 1;
+  padding: 4px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  padding: 18px 20px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: var(--fs-sm);
+}
+.mono {
+  font-family: var(--font-mono);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--ctl-h);
+  padding: 10px 16px;
+  border-radius: var(--r-btn);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  background: var(--pri);
+  color: var(--on-pri);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn:hover {
+  filter: brightness(1.07);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}
+.btn.ghost {
+  background: var(--panel);
+  color: var(--pri-t);
+  border: 1.5px solid var(--pri-line);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--r-chip);
+  font-size: var(--fs-chip);
+  font-weight: 700;
+  background: var(--soft);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.chip.grn {
+  background: var(--grn-s);
+  color: var(--grn);
+  border-color: transparent;
+}
+.chip.red {
+  background: var(--red-s);
+  color: var(--red);
+  border-color: transparent;
+}
+.chip.yel {
+  background: var(--yel-s);
+  color: var(--yel-t);
+  border-color: transparent;
+}
+
+.empty {
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r);
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--soft);
+}
+.alert {
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  background: var(--red-s);
+  color: var(--red);
+  font-weight: 600;
+}
+
+/*
+ * Cảm ứng (iPad/iPhone): vùng chạm ≥ 44 px cho mọi theme (STYLES.md: D web 36 px chỉ cho chuột).
+ * Áp cho nút, mục thanh dọc, ô nhập và ô chọn của khung chung.
+ */
+@media (pointer: coarse) {
+  .btn,
+  .rail a,
+  input:not([type='checkbox']):not([type='radio']),
+  select {
+    min-height: max(var(--touch), var(--ctl-h));
+  }
+}
+
+/* Điện thoại: thanh dọc thành thanh ngang dưới cùng (khung Design/mvp-08-dien-thoai) */
+@media (max-width: 720px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+  /*
+   * Chặng 3 thanh giáo viên có ~15 mục: không co mục (chữ vỡ từng ký tự, thanh cao che nút) và không đẩy trang
+   * rộng ra (cuộn ngang cả trang). Thanh dưới giữ một hàng, cuộn ngang bên trong thanh.
+   */
+  .rail {
+    order: 2;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 6px 4px;
+    border-right: none;
+    border-top: 1px solid var(--line);
+    position: sticky;
+    bottom: 0;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail a {
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 64px;
+    padding-left: 6px;
+    padding-right: 6px;
+    white-space: nowrap;
+  }
+  .rail .logo {
+    display: none;
+  }
+  .rail .rail-end {
+    margin-top: 0;
+  }
+  .top,
+  .body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Ô nhập, ô chọn, nút không có lớp riêng: theo cỡ chữ của khối chứa (mặc định trình duyệt 13,3 px < 14 px, PO-66 G17; T-261126-44). */
+input,
+textarea,
+select,
+button {
+  font-size: inherit;
+}
+
+/* Nội dung toán (đề, đáp số, ô nhập, bảng số liệu, nhãn hình) dùng --font-math: font chữ tay của theme C khó đọc số/dấu chấm. */
+input,
+textarea,
+select,
+table,
+svg text,
+[data-math],
+.katex {
+  font-family: var(--font-math);
+}
+
+/*
+ * Icon dùng chung (lệnh owner 26/11/2026, DECISIONS dòng "Icon"; nguồn Design/styles v0.2: luật .ms/.ic của 4 theme).
+ * MỘT bộ cho cả 4 theme A/B/C/D: Material Symbols Rounded, đặc (FILL 1, wght 500, opsz 24 — trục đã cố định sẵn trong
+ * tệp font). Font TỰ LƯU, chỉ gồm các glyph trong src/shared/ui/icons.ts; không gọi fonts.googleapis/gstatic lúc chạy.
+ * Màu: currentColor, tức màu chữ của khối chứa, vốn lấy từ token theme (tokens.css); không đặt mã màu ở đây.
+ * Cỡ: token --ic (A 24 · B 20 · C 22 · D 18 px) và --ic-chip (A 18 · B 16 · C 16 · D 14 px).
+ * Dùng qua component shared/ui/Icon.tsx (aria-hidden; glyph vẽ bằng ::before nên không thêm chữ vào textContent).
+ */
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('vendor/ui-fonts/ms.woff2') format('woff2');
+}
+
+.ms {
+  font-family: 'Material Symbols Rounded';
+  font-weight: 500;
+  font-style: normal;
+  font-size: var(--ic);
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  text-align: center;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: -0.22em;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  color: inherit;
+  user-select: none;
+  pointer-events: none;
+}
+.ms::before {
+  content: attr(data-icon);
+}
+/* Trong dòng chữ thường (khối chứa không phải flex) */
+.ms-in {
+  margin-right: 0.3em;
+}
+
+.chip .ms {
+  font-size: var(--ic-chip);
+}
+.btn.sm .ms {
+  font-size: var(--ic-chip);
+}
+.rail .logo .ms {
+  font-size: 26px;
+}
+/* Khối thông báo dạng dòng chữ có icon ở đầu */
+.alert > .ms:first-child,
+.gv-toast > .ms:first-child {
+  margin-right: 0.35em;
+}
+/* Băng thông báo dạng lưới/cột (S2-E5, S2-E1): icon đứng cột trái, chữ cột phải (không rơi xuống dòng riêng) */
+.s2e5-ban:has(> .ms:first-child) {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+.s2e1-ban:has(> .ms:first-child) {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 6px;
+}
+.s2e5-ban > .ms-in,
+.s2e1-ban > .ms-in {
+  margin-right: 0;
+}
+
+/* S2-E4 · C2-04a "Chỉnh nháp với AI", C2-04b…d "Nhập từ tệp" (T-261126-24). Màu, bo góc, font chỉ qua token theme; chữ phụ ≥ 14 px. */
+.s2e4-page {
+  display: grid;
+  gap: var(--gap);
+  max-width: 1180px;
+  min-width: 0;
+}
+.s2e4-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.s2e4-grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.s2e4-title {
+  margin: 0;
+  font-size: 22px;
+}
+.s2e4-h {
+  margin: 0;
+  font-size: 17px;
+}
+.s2e4-cap {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.s2e4-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.s2e4-sub.bad {
+  color: var(--red);
+  font-weight: 600;
+}
+.s2e4-card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+.s2e4-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.s2e4-cols > .s2e4-summary {
+  position: sticky;
+  top: 12px;
+}
+.s2e4-side {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .s2e4-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Chat */
+.s2e4-thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+.s2e4-bubble {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  max-width: 92%;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.s2e4-bubble.teacher {
+  align-self: flex-end;
+  background: var(--pri-s);
+  border-color: var(--pri-line);
+  color: var(--text);
+}
+.s2e4-bubble.system {
+  align-self: center;
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 14px;
+}
+.s2e4-compose {
+  display: grid;
+  gap: 8px;
+}
+.s2e4-compose textarea {
+  width: 100%;
+  resize: vertical;
+}
+.s2e4-statement {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--soft);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.s2e4-diff {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.s2e4-diff-cell {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--soft);
+  min-width: 0;
+}
+.s2e4-diff-cell.after {
+  background: var(--panel);
+  border-color: var(--pri-line);
+}
+.s2e4-diff-cell.before .s2e4-diff-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.s2e4-diff-text {
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.s2e4-diff-cell input {
+  width: 100%;
+}
+.s2e4-unsure {
+  color: var(--yel-t);
+}
+.s2e4-done {
+  color: var(--grn);
+  font-weight: 600;
+}
+
+/* Danh sách nháp, mục import */
+.s2e4-list,
+.s2e4-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.s2e4-notes {
+  gap: 4px;
+}
+.s2e4-item {
+  display: grid;
+  gap: 8px;
+}
+.s2e4-item-title {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.s2e4-imp {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+}
+.s2e4-imp[data-state='exists'] {
+  background: var(--soft);
+  border-style: dashed;
+}
+.s2e4-imp > input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+}
+.s2e4-imp-body {
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.s2e4-imp > .s2e4-row {
+  grid-column: 2;
+}
+.s2e4-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==== Phần riêng của màn Soạn đề (chỉ dùng token) ==== */
+#root{height:100vh}
+.shell{height:100vh;min-height:0}
+.main{min-height:0}
+.top{padding:12px 26px 8px}
+.top h2{font-size:20px}
+.body{padding:0 26px 14px;gap:10px;min-height:0}
+.lg-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lg-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.lg-steps li{padding:2px 10px;border-radius:var(--r-chip);border:1px solid var(--line);background:var(--panel);font-size:14px;color:var(--muted)}
+.lg-steps li.on{background:var(--pri-s);color:var(--pri-t);border-color:var(--pri-line);font-weight:700}
+.lg-cols{flex:1;min-height:0;display:grid;grid-template-columns:400px minmax(0,1fr);gap:var(--gap)}
+.lg-chat{display:flex;flex-direction:column;gap:10px;min-height:0}
+.lg-chat .s2e4-thread{flex:1;min-height:0;max-height:none}
+.lg-chat textarea{font-size:15px}
+.lg-work{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow:auto;padding:0 2px 4px}
+.lg-work>*{flex:none}
+.lg-work .card{padding:14px 18px;gap:10px}
+.lg-badge{border:1.5px dashed var(--line-strong);background:var(--panel)}
+.lg-layers{display:flex;flex-wrap:wrap;gap:10px}
+.lg-layer{display:grid;gap:2px;position:relative}
+.lg-layer>span{font-size:14px;color:var(--faint)}
+.lg-tag{font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border:1.5px solid var(--pri-line);border-radius:var(--r-chip);background:var(--pri-s);color:var(--pri-t);cursor:pointer;font-family:var(--font-math)}
+.lg-tag.none{border-style:dashed;background:var(--panel);color:var(--muted);border-color:var(--line-strong)}
+.lg-tag .ms{font-size:var(--ic-chip)}
+.lg-menu{position:absolute;top:100%;left:0;z-index:5;margin-top:4px;min-width:230px;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:var(--sh);padding:6px;display:grid;font-family:var(--font-math)}
+.lg-menu[hidden]{display:none}
+.lg-menu button{font:inherit;font-size:14px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:var(--r-chip);cursor:pointer;color:var(--text)}
+.lg-menu button.on,.lg-menu button:hover{background:var(--hover)}
+.lg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lg-ask{font-size:17px;font-weight:700;margin:0;font-family:var(--font-math)}
+.lg-text{font-family:var(--font-math);font-size:16px;line-height:1.6;margin:0}
+.lg-small{font-family:var(--font-math);font-size:14px;margin:0;color:var(--muted)}
+.lg-parts{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+.lg-starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.lg-start{display:grid;gap:10px;align-content:start}
+.lg-start .ms.big{font-size:30px;color:var(--pri-t)}
+.lg-split{display:grid;grid-template-columns:270px minmax(0,1fr);gap:var(--gap);align-items:start}
+.lg-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lg-list button{font:inherit;width:100%;text-align:left;display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);cursor:pointer;font-family:var(--font-math);font-size:14px;color:var(--text)}
+.lg-list button.on{border:2px solid var(--pri-line);background:var(--pri-s)}
+.lg-answer{font-family:var(--font-math);border-left:4px solid var(--grn);background:var(--grn-s);padding:6px 12px;border-radius:var(--r-chip)}
+.lg-ai{background:var(--yel-s);color:var(--yel-t);border-radius:var(--r-sm);padding:8px 12px;font-family:var(--font-math);font-weight:600;font-size:15px}
+.lg-sol{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 14px;background:var(--soft);font-family:var(--font-math);font-size:15px;line-height:1.7}
+.lg-sol p{margin:2px 0}
+.lg-src{font-size:14px;color:var(--faint);margin:0;font-family:var(--font-math)}
+.lg-miss{background:var(--org-s);color:var(--org);padding:8px 12px;border-radius:var(--r-sm);font-family:var(--font-math);font-weight:600}
+.lg-work .s2e4-diff-text{font-size:16px}
+.lg-work .s2e4-diff-cell{padding:8px 14px}
+.lg-work .s2e4-diff-cell.before .s2e4-diff-text{text-decoration:none}
+.lg-photo{display:grid;grid-template-columns:290px minmax(0,1fr);gap:var(--gap);align-items:start}
+.lg-thumb{background:var(--soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;display:grid;gap:10px}
+.lg-paper{background:var(--panel);box-shadow:var(--sh);transform:rotate(-1.6deg);padding:14px;font-family:'Times New Roman',serif;font-size:13px;line-height:1.55;filter:sepia(.18)}
+.lg-paper .katex{font-size:1em}
+.lg-ocr{display:grid;gap:4px}
+.lg-unsure{background:var(--yel-s);border-bottom:2px solid var(--yel);border-radius:4px;padding:0 4px;cursor:text}
+.lg-done{border-left:5px solid var(--grn)}
+.lg-new{background:var(--pur-s);color:var(--pur);border-color:transparent}
+.lg-form{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:720px){
+  #root,.shell{height:auto;min-height:100vh}
+  .rail{position:fixed;bottom:0;left:0;right:0;z-index:9}
+  .shell{display:block}
+  .body{padding-bottom:90px}
+  .lg-cols{grid-template-columns:minmax(0,1fr)}
+  .lg-work{order:-1;overflow:visible}
+  .lg-steps{width:100%}
+  .lg-chat .s2e4-thread{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+'use strict';
+const S = Math.min(7, Math.max(1, +new URLSearchParams(location.search).get('s') || 1));
+
+/* Công thức: mọi đoạn $…$ dựng bằng KaTeX */
+const m = t => t.replace(/\$([^$]+)\$/g, (_, x) => katex.renderToString(x, {throwOnError: true}));
+const ic = n => `<span class="ms" aria-hidden="true" data-icon="${n}"></span>`;
+const go = (n, label, icon, ghost) => `<button type="button" class="btn${ghost ? ' ghost' : ''}" ${n ? `data-go="${n}"` : ''}>${icon ? ic(icon) : ''}${label}</button>`;
+const off = (label, icon) => `<button type="button" class="btn ghost" disabled>${icon ? ic(icon) : ''}${label}</button>`;
+const teacher = t => `<li class="s2e4-bubble teacher" data-math><span>${m(t)}</span></li>`;
+const sys = t => `<li class="s2e4-bubble assistant" data-math><span>${m(t)}</span></li>`;
+const chip = (t, cls = '', icon) => `<span class="chip ${cls}">${icon ? ic(icon) : ''}${t}</span>`;
+const tag = (layer, value, o = {}) => `<div class="lg-layer"><span>${layer}</span>
+  <button type="button" class="lg-tag${o.none ? ' none' : ''}" data-menu="${o.menu ? 1 : ''}" title="Bấm để sửa">${m(value)} ${ic(o.none ? 'add' : 'edit')}</button>
+  ${o.menu ? `<div class="lg-menu" ${o.open ? '' : 'hidden'}>${o.menu.map((x, i) => `<button type="button"${i === 0 ? ' class="on"' : ''}>${x}</button>`).join('')}</div>` : ''}</div>`;
+const bases = ['Đáy: tam giác cân', 'Đáy: tam giác đều', 'Đáy: tam giác vuông', 'Bỏ điều kiện đáy'];
+const understood = (tags, extra = '') => `<section class="card s2e4-card" aria-label="Tôi hiểu là">
+  <div class="s2e4-row"><h2 class="s2e4-h">Tôi hiểu là</h2><span class="s2e4-grow"></span><span class="lg-small">Bấm vào thẻ để sửa</span></div>
+  <div class="lg-layers">${tags}</div>${extra}</section>`;
+const canon = (q, o = {}) => tag('Hình', 'Chóp tam giác, đỉnh $S$') + tag('Đáy', 'Tam giác cân', {menu: bases, open: o.open}) +
+  tag('Quan hệ', '$SA\\perp(ABC)$') + tag('Dữ kiện', '$H, K$: trung điểm $SB, SC$') +
+  (q ? tag('Câu hỏi', q) : tag('Câu hỏi', 'Chưa có', {none: true}));
+const Q = 'Góc $(AHK)$ và $(ABC)$';
+const STEM = sa => `Cho hình chóp $S.ABC$ có $AB=AC=a$, $\\widehat{BAC}=120^\\circ$, $SA\\perp(ABC)$, $SA=${sa}$. Gọi $H, K$ là trung điểm của $SB, SC$.`;
+const AILINE = `<div class="lg-ai">${ic('warning')} Lời giải của AI — cần thầy cô kiểm lại</div>`;
+const review = `<div class="lg-actions">${chip('0/3 thầy cô đã kiểm', 'yel', 'groups')}<span class="s2e4-grow"></span>
+  <button type="button" class="btn ghost">${ic('check')}Tôi đã kiểm, đúng</button><button type="button" class="btn ghost">${ic('edit')}Sửa lời giải</button><button type="button" class="btn ghost">${ic('error')}Báo sai</button></div>`;
+
+const V = {
+1: {step: 0, thread: sys('Thầy cô muốn ra đề hình học thế nào? Gõ điều kiện, tải ảnh đề, hoặc chọn từng tầng ở bên phải.'),
+  hint: 'Ví dụ "hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy"', value: '',
+  work: `<div class="lg-starts">
+   <section class="card lg-start">${ic('edit').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Gõ điều kiện</h2>
+     <p class="lg-small">Viết như nói với đồng nghiệp: hình gì, đáy gì, vuông góc ở đâu, hỏi gì.</p>
+     <p class="lg-sol">${m('Tạo bài hình chóp $S.ABC$ đáy tam giác cân, $SA$ vuông góc đáy, $H, K$ là trung điểm $SB, SC$.')}</p>${go(2, 'Dùng câu ví dụ', 'send')}</section>
+   <section class="card lg-start">${ic('photo_camera').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Tải ảnh đề</h2>
+     <p class="lg-small">Một ảnh đề bài, JPG hoặc PNG, tối đa 5 MB.</p><div class="empty">Kéo ảnh vào đây hoặc dán từ bộ nhớ tạm</div>
+     <p class="lg-small">${ic('verified_user')} Chỉ chụp đề bài, không chụp bài làm hay tên học sinh.</p>${go(6, 'Chọn ảnh', 'photo_camera', true)}</section>
+   <section class="card lg-start">${ic('layers').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Chọn từng tầng</h2>
+     <p class="lg-small">Bắt đầu từ hình; mỗi lượt hệ thống hỏi thêm một câu.</p>
+     ${['Hình chóp', 'Lăng trụ', 'Hộp / lập phương', 'Trụ, nón, cầu'].map(x => go(2, x, 'deployed_code', true)).join('')}</section></div>`},
+
+2: {step: 0, thread: sys('Thầy cô muốn ra đề hình học thế nào?') + teacher('Tạo bài hình chóp $S.ABC$ đáy tam giác cân, $SA$ vuông góc đáy, $H, K$ là trung điểm $SB, SC$.') +
+   sys('Tôi đã đọc được 4 điều kiện. Thầy cô chưa nói muốn hỏi gì.'),
+  work: understood(canon('', {open: false})) + `<section class="card s2e4-card">
+    <p class="lg-ask">Thầy cô muốn hỏi gì?</p><p class="lg-small">Trong các bài gần dạng này hay hỏi:</p>
+    <div class="lg-actions">${go(4, m('Góc giữa hai mặt phẳng'))}${go(4, 'Khoảng cách', '', true)}${go(4, 'Thể tích', '', true)}${go(4, 'Xem bài khớp ngay', 'search', true)}</div>
+    <p class="lg-small">Hoặc gõ câu hỏi, ví dụ ${m('"Góc giữa $(AHK)$ và $(ABC)$"')}.</p></section>`},
+
+3: {step: 0, thread: teacher('Hình chóp $S.ABCD$ đáy hình vuông, $SA$ vuông góc đáy, hỏi góc nhị diện.') +
+   sys('Tôi tìm được bài khớp đủ dạng này. Thầy cô chọn một bài để xem đề và lời giải.'),
+  work: understood(tag('Hình', 'Chóp tứ giác $S.ABCD$') + tag('Đáy', 'Hình vuông') + tag('Quan hệ', '$SA\\perp(ABCD)$') + tag('Câu hỏi', 'Góc nhị diện')) +
+   `<div class="lg-split"><section class="card s2e4-card"><h2 class="s2e4-h">Bài gợi ý</h2><ul class="lg-list">
+     <li><button type="button" class="on">${m('<b>Góc nhị diện $[C,SA,D]$</b><span>Đáy cạnh $a$. 2 ý. Đề cuối kỳ 2, THPT Trần Quang Khải.</span>')}${chip('Khớp đủ', 'grn', 'check')}</button></li>
+     <li><button type="button">${m('<b>Góc nhị diện $[D,SC,A]$</b><span>Đáy cạnh $2a$, $SA=3a$. Đề thi thử TN THPT 2025, Thái Nguyên.</span>')}${chip('Khớp đủ', 'grn', 'check')}</button></li>
+    </ul></section>
+   <section class="card s2e4-card">
+    <div class="s2e4-row"><h2 class="s2e4-h">Đề bài</h2><span class="s2e4-grow"></span>${chip('Lời giải theo đề gốc', 'grn', 'description')}</div>
+    <div class="lg-text">${m('Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\perp(ABCD)$.')}<ul class="lg-parts"><li>${m('a) Chứng minh $(SAC)\\perp(SBD)$.')}</li><li>${m('b) Tính số đo góc nhị diện $[C,SA,D]$.')}</li></ul></div>
+    <div class="lg-answer">${m('<b>Đáp số:</b> a) chứng minh; b) $45^\\circ$')}</div>
+    <div class="lg-sol"><p>${m('a) $BD\\subset(SBD)$, $BD\\perp SA$, $BD\\perp AC \\Rightarrow BD\\perp(SAC)\\Rightarrow(SAC)\\perp(SBD)$.')}</p>
+     <p>${m('b) Vì $SA\\perp(ABCD)$ nên $SA\\perp AC$, $SA\\perp AD$. Suy ra $\\widehat{CAD}$ là góc phẳng nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\widehat{CAD}=45^\\circ$.')}</p></div>
+    <p class="lg-src">Nguồn: đề cuối kỳ 2 Toán 11 năm 2024–2025, THPT Trần Quang Khải (Bà Rịa – Vũng Tàu), trang 3, Câu 1.</p>
+    <div class="lg-actions">${go(5, 'Dùng bài này', 'check')}${go(5, 'Chỉnh đề', 'edit', true)}${go(0, 'Xem bài khác cùng dạng', 'layers', true)}${go(4, 'Tạo mới với AI', 'auto_awesome', true)}</div>
+   </section></div>`},
+
+4: {step: 0, thread: teacher('Tạo bài hình chóp $S.ABC$ đáy tam giác cân, $SA$ vuông góc đáy, $H, K$ là trung điểm $SB, SC$.') +
+   teacher('Góc giữa $(AHK)$ và $(ABC)$.') + sys('Chưa có bài khớp đủ. Bài gần nhất ở bên phải, khác phần đáy.'),
+  work: understood(canon(Q)) + `<section class="card s2e4-card">
+    <div class="lg-miss">${ic('warning')} Chưa có bài khớp đủ. Thiếu: đáy tam giác cân.</div>
+    <p class="lg-text">${m('Có 13 bài cùng Hình, $SA\\perp$ đáy, hỏi góc với mặt đáy nhưng đáy khác.')}</p></section>
+   <section class="card s2e4-card">
+    <div class="s2e4-row"><h2 class="s2e4-h">Bài gần nhất</h2><span class="s2e4-grow"></span>${chip('Khác: đáy tam giác vuông', 'yel', 'info')}${chip('Lời giải theo đề gốc', '', 'description')}</div>
+    <div class="lg-text">${m('Cho hình chóp $S.ABC$ đáy là tam giác vuông cân tại $B$, $AB=a$, $SA\\perp(ABC)$, $SA=a\\sqrt3$. Tính số đo mỗi góc nhị diện.')}<ul class="lg-parts"><li>${m('a) $[B,SA,C]$.')}</li><li>${m('b) $[A,BC,S]$.')}</li></ul></div>
+    <div class="lg-answer">${m('<b>Đáp số:</b> a) $45^\\circ$; b) $60^\\circ$')}</div>
+    <p class="lg-src">Nguồn: tài liệu Quan hệ vuông góc trong không gian Toán 11 Cánh Diều, Ví dụ 5, trang 63.</p></section>
+   <div class="lg-actions">${go(5, 'Tạo mới với AI', 'auto_awesome')}${go(3, 'Dùng bài gần nhất', 'check', true)}${go(1, 'Đổi điều kiện', 'replay', true)}</div>`},
+
+5: {step: 1, ai: 1, thread: sys('Bản nháp (AI soạn) đã sẵn sàng ở bên phải. Thầy cô muốn chỉnh gì cứ gõ vào ô dưới.') + teacher('Đổi $SA = a/2$.') +
+   sys('Tôi đề xuất đổi $SA$. Đáp số đổi từ $60^\\circ$ thành $45^\\circ$, lời giải viết lại theo số mới. Thầy cô xem trước / sau rồi Nhận hoặc Bác.'),
+  hint: 'Ví dụ "Thêm ý tính khoảng cách từ A đến (SBC)"',
+  work: `<section class="card s2e4-card">
+    <div class="s2e4-row"><h2 class="s2e4-h">Bản nháp (AI soạn)</h2><span class="s2e4-grow"></span>${chip('Đã kiểm chứng', 'grn', 'check')}${chip('AI soạn', '', 'auto_awesome')}</div>
+    <div class="lg-text">${m(STEM('\\dfrac{a\\sqrt3}{2}'))}<ul class="lg-parts"><li>${m('a) Chứng minh $BC\\perp(SAM)$ với $M$ là trung điểm $BC$.')}</li><li>${m('b) Tính góc giữa $(AHK)$ và $(ABC)$. <b>Đáp số:</b> $60^\\circ$.')}</li></ul></div></section>
+   <section class="card s2e4-card" aria-label="Đề xuất của AI">
+    <div class="s2e4-row"><h2 class="s2e4-h">Đề xuất của AI · so sánh trước / sau</h2><span class="s2e4-grow"></span>${chip('Máy đã tính lại: khớp', 'grn', 'verified_user')}</div>
+    <div class="s2e4-diff">
+     <div class="s2e4-diff-cell before"><span class="s2e4-cap">TRƯỚC · bản nháp hiện tại</span><span class="s2e4-diff-text" data-math>${m('$SA=\\dfrac{a\\sqrt3}{2}$, đáp số $60^\\circ$')}</span></div>
+     <div class="s2e4-diff-cell after"><span class="s2e4-cap">SAU · đề xuất</span><span class="s2e4-diff-text" data-math>${m('$SA=\\dfrac{a}{2}$, đáp số $45^\\circ$')}</span></div></div>
+    <div class="lg-actions">${go(7, 'Nhận', 'check')}${go(0, 'Sửa tay', 'edit', true)}${go(0, 'Bác', 'close', true)}${off('Hoàn tác', 'rotate_left')}<span class="s2e4-grow"></span><span class="lg-small">Chưa lưu gì cho tới khi bấm Nhận</span></div></section>
+   <section class="card s2e4-card">${AILINE}
+    <div class="lg-sol"><p>${m('<b>Sau đổi:</b> gọi $N$ là trung điểm $HK$, khi đó $AM\\perp BC$, $AN\\perp HK$, $HK\\parallel BC$.')}</p>
+     <p>${m('Góc cần tìm là $\\widehat{NAM}$, với $\\tan\\widehat{NAM}=\\dfrac{SA/2}{AM/2}=\\dfrac{a/2}{a/2}=1\\Rightarrow\\widehat{NAM}=45^\\circ$.')}</p></div>${review}</section>`},
+
+6: {step: 0, ai: 1, thread: sys('Thầy cô tải một ảnh đề bài.') + `<li class="s2e4-bubble teacher"><span>${ic('photo_camera')} de-bai.jpg</span></li>` +
+   sys('Tôi đọc được đề như bên phải. Chỗ tô vàng tôi chưa chắc. Thầy cô soát giúp trước khi tôi tìm bài.'),
+  hint: 'Ví dụ "SA bằng a, không phải 2a"',
+  work: `<div class="lg-photo"><section class="card s2e4-card"><h2 class="s2e4-h">Ảnh đã tải</h2>
+    <div class="lg-thumb"><div class="lg-paper">${m('<b>Câu 19.</b> Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AB=AC=a$, $\\widehat{BAC}=120^\\circ$, $SA=\\dfrac{a}{2\\sqrt3}$, $M$ trung điểm $BC$.<br>a) $\\widehat{SBA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>b) $\\widehat{SCA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>c) $\\widehat{SMA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>d) Số đo nhị diện $[S,BC,A]$ bằng $60^\\circ$.')}</div></div>
+    <p class="lg-small">${ic('verified_user')} Chỉ chụp đề bài, không chụp bài làm hay tên học sinh.</p></section>
+   <section class="card s2e4-card"><div class="s2e4-row"><h2 class="s2e4-h">Đề tôi đọc được</h2><span class="s2e4-grow"></span>${chip('1 chỗ chưa chắc', 'yel', 'warning')}</div>
+    <div class="lg-text lg-ocr" data-math>
+     <div>${m('Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AB=AC=a$, $\\widehat{BAC}=120^\\circ$, ')}<span class="lg-unsure" tabindex="0" title="Chưa chắc, bấm để sửa">${m('$SA=\\dfrac{a}{2\\sqrt3}$')} ${ic('edit')}</span>${m(', $M$ trung điểm $BC$.')}</div>
+     <div>${m('a) $\\widehat{SBA}$ là góc phẳng nhị diện $[S,BC,A]$.')}</div><div>${m('b) $\\widehat{SCA}$ là góc phẳng nhị diện $[S,BC,A]$.')}</div>
+     <div>${m('c) $\\widehat{SMA}$ là góc phẳng nhị diện $[S,BC,A]$.')}</div><div>${m('d) Số đo nhị diện $[S,BC,A]$ bằng $60^\\circ$.')}</div></div></section></div>` +
+   understood(tag('Hình', 'Chóp tam giác, đỉnh $S$') + tag('Đáy', 'Tam giác cân') + tag('Quan hệ', '$SA\\perp(ABC)$') + tag('Dữ kiện', '$M$ trung điểm $BC$') + tag('Câu hỏi', 'Góc nhị diện với đáy')) +
+   `<div class="lg-actions">${go(3, 'Đúng, tìm bài', 'search')}${go(0, 'Sửa chữ', 'edit', true)}${go(1, 'Tải ảnh khác', 'photo_camera', true)}</div>`},
+
+7: {step: 2, ai: 1, thread: sys('Đã đổi theo đề xuất. Đề đủ ý hỏi, đáp số và lời giải.') + teacher('Chốt đề') +
+   sys('Đã lưu vào "Đề của tôi". Dạng này chưa có trong kho. Tôi tạo dạng mới, trạng thái "Mới, chờ soát".'),
+  work: `<section class="card s2e4-card lg-done"><div class="s2e4-row"><h2 class="s2e4-h">${ic('check')} Đã lưu vào "Đề của tôi"</h2><span class="s2e4-grow"></span>${chip('Mới, chờ soát', 'lg-new', 'schedule')}${chip('Giáo viên đã duyệt', 'grn', 'check')}</div>
+     <p class="lg-small">Dạng này chưa có trong kho. Tôi tạo dạng mới:</p>
+     <div class="lg-form">${['Chóp tam giác', 'đáy tam giác cân', '$SA\\perp$ đáy', 'góc với mặt đáy'].map(x => chip(m(x))).join('')}</div>
+     <p class="lg-small">Chỉ thầy cô và người soát nội dung thấy dạng mới và bài này cho tới khi được soát.</p></section>
+   <section class="card s2e4-card">
+    <div class="lg-text">${m(STEM('\\dfrac{a}{2}'))}<ul class="lg-parts"><li>${m('a) Chứng minh $BC\\perp(SAM)$ với $M$ là trung điểm $BC$.')}</li><li>${m('b) Tính góc giữa $(AHK)$ và $(ABC)$.')}</li></ul></div>
+    <div class="lg-answer">${m('<b>Đáp số:</b> b) $45^\\circ$')}</div>${AILINE}${review}</section>
+   <div class="lg-actions">${go(0, 'Xem trong Đề của tôi', 'layers')}${go(1, 'Soạn bài khác', 'add', true)}${go(0, 'Đề xuất vào Kho chung', 'send', true)}${go(0, 'Giao bài', 'assignment', true)}</div>`}
+};
+
+const v = V[S];
+const nav = [['home','Tổng quan'],['groups','Lớp học'],['auto_awesome','Soạn đề',1],['add','Đề mới'],['edit','Chỉnh nháp'],['description','Kho đề'],['layers','Kho của tôi'],['print','Xuất đề']];
+document.getElementById('root').innerHTML = `<div class="shell">
+ <nav class="rail" aria-label="Điều hướng Giáo viên"><a class="logo" aria-label="Trang chủ">${ic('deployed_code')}</a>
+  ${nav.map(([i, l, on]) => `<a${on ? ' class="active"' : ''} href="?s=1">${ic(i)}${l}</a>`).join('')}<a class="rail-end">${ic('settings')}Cài đặt</a></nav>
+ <div class="main"><header class="top"><h2>Giáo viên</h2><span class="spacer" style="flex:1"></span>${chip('AI giả lập', 'lg-badge', 'info')}</header>
+ <main class="body"><div class="lg-head"><h1 class="s2e4-title">Soạn đề</h1>
+   <ol class="lg-steps">${['1 · Tìm đề', '2 · Chỉnh đề', '3 · Chốt đề'].map((x, i) => `<li${i === v.step ? ' class="on" aria-current="step"' : ''}>${x}</li>`).join('')}</ol>
+   <span class="s2e4-grow"></span>${S > 1 ? go(1, 'Ra đề mới', 'add', true) : ''}</div>
+  <div class="lg-cols">
+   <section class="card lg-chat" aria-label="Trao đổi"><h2 class="s2e4-h">Trao đổi</h2><ol class="s2e4-thread">${v.thread}</ol>
+    <div class="s2e4-compose"><label class="s2e4-cap" for="in">Yêu cầu của thầy cô</label>
+     <textarea id="in" rows="2" data-math placeholder='${v.hint || 'Ví dụ "thêm ý tính thể tích"'}'></textarea>
+     <div class="s2e4-row"><span class="s2e4-sub muted">${S === 1 ? 'Ở đây chỉ ra đề hình học' : ''}</span><span class="s2e4-grow"></span>${go(S === 1 ? 2 : 0, 'Gửi', 'send')}</div></div></section>
+   <div class="lg-work">${v.work}</div>
+  </div></main></div></div>`;
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { location.search = '?s=' + g.dataset.go; return; }
+  const t = e.target.closest('.lg-tag[data-menu="1"]');
+  document.querySelectorAll('.lg-menu').forEach(x => { x.hidden = !(t && x.previousElementSibling === t && x.hidden); });
+});
+</script>
+</body>
+</html>
