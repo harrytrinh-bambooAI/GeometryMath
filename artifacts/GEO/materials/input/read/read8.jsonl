@@ -124,7 +124,7 @@
 {"id": "l11d4-209", "E": [["E.TRONG-TAM", "S.MAT"]], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-21", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-210", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-211", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.SS.DT-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d4-211", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.SS.DT-MP", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-212", "E": [], "parts": [{"id": "_", "C": "C.SS.DT-MP", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-213", "E": [], "parts": [{"id": "_", "C": "C.SS.MP-MP", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-214", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
