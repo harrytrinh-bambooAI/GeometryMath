@@ -1,0 +1,123 @@
+1
+00:00:00,289 --> 00:00:07,145
+Soạn đề hình học bằng cách trò chuyện. Bản này chạy bằng AI thật, model Sonnet.
+
+2
+00:00:07,199 --> 00:00:14,103
+Đây là màn Soạn đề. Thầy cô gõ điều kiện bằng lời thường, như đang nói với đồng nghiệp.
+
+3
+00:00:21,671 --> 00:00:29,367
+Hệ thống gắn nhãn cho câu vừa gõ: hình, đáy, quan hệ. Bấm vào thẻ là sửa được.
+
+4
+00:00:30,767 --> 00:00:35,751
+Còn thiếu câu hỏi, nên hệ thống hỏi lại và đưa sẵn nút chọn.
+
+5
+00:00:35,820 --> 00:00:41,284
+Thử một điều kiện mà kho đã có: chóp đáy hình vuông, tính thể tích.
+
+6
+00:00:49,208 --> 00:00:56,712
+Kho trả ngay các bài khớp đủ. Mở một bài: đề, đáp số và công thức hiển thị đầy đủ.
+
+7
+00:00:57,902 --> 00:01:01,826
+Nhãn nguồn ghi rõ đây là lời giải theo đề gốc.
+
+8
+00:01:01,876 --> 00:01:08,852
+Giờ đến yêu cầu khó hơn: đáy tam giác cân, có trung điểm, hỏi góc giữa hai mặt phẳng.
+
+9
+00:01:20,431 --> 00:01:26,999
+Hệ thống nói thẳng là chưa có bài khớp đủ, và đưa các bài gần nhất, khác đáy.
+
+10
+00:01:27,839 --> 00:01:35,175
+Bấm Tạo mới với AI. AI đang soạn đề và lời giải, mất khoảng vài chục giây.
+
+11
+00:01:48,451 --> 00:01:52,259
+AI vừa soạn một đề mới theo đúng yêu cầu.
+
+12
+00:01:53,667 --> 00:02:00,091
+Máy ghi nhãn Cần xem lại, kèm lý do ngay bên dưới, để thầy cô biết vì sao phải kiểm.
+
+13
+00:02:02,574 --> 00:02:07,252
+Lời giải được ghi rõ là của AI, thầy cô cần kiểm lại trước khi dùng.
+
+14
+00:02:07,302 --> 00:02:12,958
+Muốn đổi số, cứ nói với hệ thống: đổi độ dài cạnh bên thành ba a.
+
+15
+00:02:19,422 --> 00:02:26,110
+Đề chưa đổi ngay. Hệ thống đặt bản trước và bản sau để thầy cô so.
+
+16
+00:02:27,007 --> 00:02:31,895
+Bấm Nhận. AI đang soạn lại lời giải cho đề mới.
+
+17
+00:02:40,626 --> 00:02:44,513
+Đề đã theo số mới, lời giải cũng được soạn lại.
+
+18
+00:02:44,563 --> 00:02:50,099
+Thêm một ý hỏi cũng chỉ cần một câu: thêm câu tính thể tích khối chóp.
+
+19
+00:02:56,168 --> 00:03:00,624
+Bấm Nhận đề xuất. Lời giải được soạn lại lần nữa.
+
+20
+00:03:10,672 --> 00:03:15,248
+Đề giờ có thêm ý mới, lời giải đi kèm cũng được viết lại.
+
+21
+00:03:16,922 --> 00:03:20,898
+Đổi ý thì bấm Hoàn tác, bước vừa nhận được gỡ.
+
+22
+00:03:21,298 --> 00:03:24,674
+Ưng ý rồi thì bấm Chốt đề.
+
+23
+00:03:26,614 --> 00:03:33,062
+Dạng này chưa có, hệ thống tạo dạng mới ở trạng thái chờ soát, rồi lưu bài vào đó.
+
+24
+00:03:34,290 --> 00:03:38,146
+Bấm Ra đề mới, gõ lại đúng yêu cầu lúc nãy.
+
+25
+00:03:50,580 --> 00:03:55,444
+Lần này khớp đủ: chính là bài thầy cô vừa lưu vào kho.
+
+26
+00:03:57,090 --> 00:04:05,554
+Thấy lời giải AI có chỗ sai thì bấm Báo sai. Hệ thống ghi lại, không tính là đã kiểm.
+
+27
+00:04:07,117 --> 00:04:11,851
+Có đề trên giấy thì tải ảnh lên. Đây là ảnh cắt từ một trang đề thi thật.
+
+28
+00:04:11,901 --> 00:04:15,565
+AI đang đọc chữ trong ảnh.
+
+29
+00:04:15,964 --> 00:04:23,060
+AI đọc xong. Thầy cô đối chiếu chữ với ảnh, rồi xác nhận.
+
+30
+00:04:28,221 --> 00:04:32,125
+Từ ảnh, hệ thống cũng gắn nhãn theo từng lớp.
+
+31
+00:04:32,540 --> 00:04:37,788
+Và đưa luôn bài tương tự đang có trong kho. Cảm ơn thầy cô đã xem.

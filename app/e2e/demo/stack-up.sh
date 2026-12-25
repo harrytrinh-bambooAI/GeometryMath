@@ -7,7 +7,13 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 source scripts/env.sh
 LOG="$PWD/.data/demo"; mkdir -p "$LOG"
-unset GEO_AI_PROVIDER GEO_AI_API_KEY   # không gọi AI thật
+# Mặc định AI giả lập. Quay bằng AI thật: GEO_DEMO_REAL_AI=1, khoá lấy từ biến GEO_AI_API_KEY có sẵn (không in ra).
+if [ "${GEO_DEMO_REAL_AI:-}" = 1 ]; then
+  : "${GEO_AI_API_KEY:?GEO_DEMO_REAL_AI=1 cần biến GEO_AI_API_KEY}"
+  export GEO_AI_PROVIDER=anthropic GEO_AI_API_KEY
+else
+  unset GEO_AI_PROVIDER GEO_AI_API_KEY
+fi
 scripts/dev-up.sh >/dev/null
 scripts/db-init.sh >/dev/null
 export GEO_E2E_REDIS_PREFIX="${GEO_E2E_REDIS_PREFIX:-geoe2e:}"
@@ -18,7 +24,7 @@ GEO_REDIS_PREFIX="$GEO_E2E_REDIS_PREFIX" GEO_CONTENT_PACK_ON_START=false \
     "--spring.data.redis.timeout=1000ms" >"$LOG/server.log" 2>&1 &
 echo $! > "$LOG/server.pid"
 # Tách `cd` khỏi lệnh nền: `cd web && … &` chạy cả chuỗi trong một vỏ phụ nên $! là PID vỏ, không phải node.
-(cd web || exit 1; nohup node node_modules/vite/bin/vite.js preview --strictPort --outDir dist-e2e >"$LOG/web.log" 2>&1 & echo $! > "$LOG/web.pid")
+(cd web || exit 1; nohup env -u GEO_AI_API_KEY node node_modules/vite/bin/vite.js preview --strictPort --outDir dist-e2e >"$LOG/web.log" 2>&1 & echo $! > "$LOG/web.pid")
 for _ in $(seq 1 240); do curl -fsS -o /dev/null "http://127.0.0.1:$GEO_PORT/health" 2>/dev/null && break; sleep 1; done
 curl -fsS -o /dev/null "http://127.0.0.1:$GEO_PORT/health" || { echo "máy chủ không lên, xem $LOG/server.log" >&2; exit 1; }
 for _ in $(seq 1 60); do curl -fsS -o /dev/null "http://127.0.0.1:$GEO_WEB_PORT/" 2>/dev/null && break; sleep 1; done

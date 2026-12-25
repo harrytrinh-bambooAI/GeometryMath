@@ -1,5 +1,5 @@
 # Demo tương tác: chọn / gõ để ra đề
-Phiên bản: v1.03 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23, K-GEOUX28
+Phiên bản: v1.04 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23, K-GEOUX28, K-GEOUX32
 
 Hai demo: (1) trang tĩnh tương tác (dưới đây, K-GEOCAT16); (2) video quay trên app thật ở mục "Video trên app thật" (K-GEOUX23, bản mới hơn).
 
@@ -26,70 +26,49 @@ Hai demo: (1) trang tĩnh tương tác (dưới đây, K-GEOCAT16); (2) video qu
 - Khoảng một nửa lời giải gốc là chữ thô rút từ PDF: căn, phân số, mũ góc vỡ. Công thức đề để nguyên dạng `$...$`.
 - Cây nhãn không tách "đi qua ba điểm" nên câu Oxyz ra cả nhóm viết phương trình mặt phẳng.
 
-## Video trên app thật (`/gv/soan-de`)
+## Video AI thật (bản mới nhất)
 
-Video: `lego-app-demo-v1.01.mp4` (H.264, 1440 × 900, 2 phút 58 giây, phụ đề cháy sẵn, không tiếng). Ảnh từng cảnh: `shots/`.
-AI trong video là **giả lập**. Đọc ảnh và tạo đề thật sẽ dùng Claude Sonnet.
+`lego-app-demo-v1.03.mp4` + `.srt` (H.264 + AAC, 1440 × 900, 4 phút 39 giây). AI thật, model `claude-sonnet-5-6`; lời đọc Google `vi-VN-Chirp3-HD-Charon`.
+`narration.json` là nguồn chữ duy nhất: phụ đề in trên hình, lời đọc và `.srt` cùng một câu. Ảnh mỗi cảnh: `shots/v103-*.png`.
+Ảnh đề ở cảnh 7 (`de-anh-v103.jpg`) cắt từ `materials/input-raw/lop11/04-de-tham-khao-…knttvcs.pdf`, trang 21, câu 37.
 
-### Cảnh
+| Cảnh | Mốc | Nội dung |
+|---|---|---|
+| 1 | 0:07 | Gõ câu tự do, gắn nhãn, hỏi lại |
+| 2 | 0:36 | Bài khớp đủ trong kho |
+| 3 | 1:02 | Không khớp, tạo mới với AI; nhãn "Cần xem lại" kèm lý do |
+| 4 | 2:07 | Đổi số, thêm ý bằng chat; nhận, hoàn tác |
+| 5 | 3:21 | Chốt đề vào dạng "chờ soát" |
+| 6 | 3:34 | Gõ lại, ra bài vừa lưu; bấm "Báo sai" |
+| 7 | 4:07 | Đề từ ảnh |
 
-"Ý" là số thứ tự trong `../BAI-TOAN-PHAN-LOAI.md` §10. Mốc giây lấy từ nhật ký phụ đề, lệch khoảng 1 giây.
-Ý 1 (đưa vào app thật) và ý 8 (quay trên chính hệ thống) là cả video.
+### Quay lại bằng AI thật
 
-| Cảnh | Mốc giây | Ý | Câu gõ / thao tác | Ảnh |
-|---|---|---|---|---|
-| Mở đầu | 0 | 8 | Màn tiêu đề, nói rõ AI giả lập | — |
-| a. Gõ câu tự do | 6 | 1, 3, 4 | "Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC." | `a-…` |
-| b. Bài có sẵn | 32 | 5 | "hình chóp S.ABCD đáy hình vuông, SA vuông góc đáy. Tính thể tích khối chóp." rồi mở bài `lop11-047` | `b1-…`, `b2-…` |
-| c. Không khớp, tạo mới | 56 | 5, 6 | Câu ở cảnh a, rồi "Góc giữa (AHK) và (ABC)."; bấm "Tạo mới với AI" | `c1-…` đến `c3-…` |
-| d. Chỉnh bằng chat | 89 | 3 | "đổi SA = a/2" → Nhận; "thêm câu tính thể tích" → Nhận → Hoàn tác | `d1-…` đến `d4-…` |
-| e. Chốt đề | 122 | 7 | "Chốt đề" → dạng mới "Mới, chờ soát" | `e-…` |
-| f. Tìm lại | 135 | 7, 5 | "Ra đề mới", gõ lại hai câu ở cảnh c → "Khớp đủ" | `f-…` |
-| g. Đọc ảnh | 150 | 2 | Tải ảnh đề, sửa ô vàng thành "$SA\perp(ABC)$, SA = a√3/2.", "Đúng, tìm bài" | `g1-…` đến `g3-…` |
-
-### Quay lại
-
-Từ thư mục `app/`. Luôn bỏ biến AI thật trước.
+Cần biến `GEO_AI_API_KEY` sẵn trong shell (không ghi ra đâu) và khoá TTS. Từ gốc kho:
 
 ```bash
-unset GEO_AI_PROVIDER GEO_AI_API_KEY
-(cd server && ./mvnw -DskipTests package) && (cd web && npm run build:e2e)
-bash e2e/demo/stack-up.sh          # chạy lại lần nữa thì dùng: scripts/seed-reset.sh geo_e2e
-rm -f e2e/test-results/demo-raw/failures.log
-(cd e2e && GEO_DEMO_VOICE=Linh GEO_DEMO_RATE=250 npx playwright test -c demo/demo.config.ts lego.demo.ts)
-ffmpeg -y -i e2e/test-results/demo-raw/10-lego-soan-de.webm -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -an ../artifacts/GEO/work/lego/demo/lego-app-demo-v1.01.mp4
-bash e2e/demo/stack-down.sh
-lsof -nP -iTCP:5173 -sTCP:LISTEN   # stack-down.sh có thể để sót vite preview; còn thì kill PID đó
+python3 artifacts/GEO/work/lego/demo/tools/narrate.py tts            # sinh tiếng trước: kịch bản giữ phụ đề theo độ dài tiếng
+(cd app/server && ./mvnw -q -DskipTests package) && (cd app/web && npm run build:e2e)
+(cd app && GEO_DEMO_REAL_AI=1 bash e2e/demo/stack-up.sh)             # không đặt biến thì AI giả lập như cũ
+rm -f app/e2e/test-results/demo-raw/failures.log
+(cd app/e2e && env -u GEO_AI_API_KEY npx playwright test -c demo/demo.config.ts lego.demo.ts)
+python3 artifacts/GEO/work/lego/demo/tools/narrate.py mux            # đặt tiếng theo mốc trong demo-raw/lego-cues.json
+(cd app && bash e2e/demo/stack-down.sh)
 ```
 
-Kịch bản tự nạp kho, tự vẽ ảnh đề, và trượt ngay khi một cảnh lỗi. Giọng `Linh` chỉ dùng để tính thời gian giữ phụ đề.
+Quay lượt nữa khi cụm còn chạy: `(cd app && scripts/seed-reset.sh geo_e2e)`. Đổi phiên bản video ở trường `out` của `narration.json`.
+Một lượt đạt: khoảng 8 phút quay, 20 lượt gọi AI (`ai_call_log`).
+AI trả mỗi lần một khác: kịch bản chờ theo trạng thái giao diện; AI hỏi lại thay vì đề xuất thì lượt quay dừng và in câu hỏi ra nhật ký.
 
-### Giới hạn của bản giả lập
+## Các bản trước (AI giả lập)
 
-- Đề mới, lời giải AI và kết quả đọc ảnh là đáp mẫu soạn sẵn. Ảnh trong cảnh g được vẽ từ đúng đề mẫu và gắn dấu để bộ giả lập nhận.
-- Đổi số chỉ có lời giải cho `SA = a/2` và `SA = a√3/2`.
-- Sau khi thêm ý thể tích, lời giải mẫu kết thúc bằng câu thừa "Vậy góc bằng 45°." và dòng đáp số không gồm thể tích.
-- Lời giải đề gốc của `lop11-047` còn chữ "Vẽ hình / [hình vẽ trong nguồn]" (dữ liệu kho).
-- Ô vàng khi đọc ảnh hiện mã công thức thô (`$SA\perp(ABC)$`) vì là ô sửa chữ.
-- Ảnh đề ghi SA = a√3/2 nhưng bài "Khớp đủ" đứng đầu là bài đã lưu có SA = a/2: khớp theo nhãn dạng, không theo số.
-- Video không có nhánh "chốt đề chưa có lời giải" (thẻ ghi "đang ở mục Chỉnh nháp"); nhánh này kiểm bằng ca đơn vị.
-- Mã `gv-…` của bài đã lưu không hiện trên màn; trên màn chỉ thấy "Khớp đủ" và "Nguồn: Đề thầy cô đã lưu".
-
-## Lời đọc (bản v1.02)
-
-`lego-app-demo-v1.02.mp4` + `lego-app-demo-v1.02.srt`: hình của v1.01, thêm lời đọc tiếng Việt (Google Cloud TTS `vi-VN-Chirp3-HD-Charon`). Phụ đề cháy sẵn trong hình vẫn là của v1.01; `.srt` là lời đọc.
-
-Chạy (tại thư mục `demo/`, cần ffmpeg và khoá `.claude/secrets/gcloud_tts_key.local`):
-
-```bash
-python3 tools/narrate.py
-```
-
-Quay lại với AI thật: sửa `narration.json` (`video`, `out` tăng phiên bản, `start` từng đoạn theo nhật ký phụ đề `app/e2e/test-results/demo-raw/10-lego-soan-de.json`, câu đọc; bỏ câu "AI giả lập") rồi chạy đúng lệnh trên. Lời dài hơn đoạn thì giữ khung cuối. Câu đã đọc lấy lại từ `tts_cache/` (ngoài git); `tts_chars.log` ghi mỗi lần gọi mới; trần 2.500 ký tự một kịch bản, 8.000 cộng dồn trong log.
+v1.01 (không tiếng) và v1.02 (lời đọc ghép sau, phụ đề trên hình khác câu đọc) giữ để đối chiếu.
+Kịch bản và `narrate.py` hiện tại không dựng lại được hai bản này; cần thì lấy từ commit `b1c2028`.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-26 | Quay lại bằng AI thật (`lego-app-demo-v1.03.mp4`); phụ đề và lời đọc chung `narration.json`; `GEO_DEMO_REAL_AI=1` cho `stack-up.sh`; bỏ các mục mô tả bản giả lập | (Dev FE) Will |
 | v1.03 | 2026-12-26 | +lời đọc và `.srt` (`lego-app-demo-v1.02.mp4`), công cụ `tools/narrate.py` + `narration.json` | (Dev FE) Will |
 | v1.01 | 2026-12-26 | +mục "Video trên app thật" (`lego-app-demo-v1.01.mp4`, 7 cảnh a–g) | (Dev FE) Will |
 | v1.00 | 2026-12-25 | Tạo | (Dev FE) Will |
