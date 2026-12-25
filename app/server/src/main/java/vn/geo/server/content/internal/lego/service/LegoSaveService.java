@@ -49,6 +49,10 @@ public class LegoSaveService {
   /** Thiếu hẳn một nút danh mục: giáo viên đặt tên, máy chủ sinh mã. */
   public record NewNode(String facet, String name) {}
 
+  static final String SAME_TEXT =
+      "Đề trùng y hệt bài thầy cô đã lưu nên không lưu thêm bản mới. Thầy cô chọn \"Dùng bài đã"
+          + " có\", hoặc chỉnh đề rồi chốt.";
+
   private final LegoSessionService session;
   private final LegoSessionRepository sessions;
   private final LegoContributionRepository repo;
@@ -125,9 +129,13 @@ public class LegoSaveService {
               .orElse(false);
       if (!shown) {
         String code = LegoSolutionService.OWN + again.get().id();
-        if (!force && !code.equals(row.baseItemCode())) {
+        if (!code.equals(row.baseItemCode())) {
+          // BUG-LEGO-11: mỗi giáo viên một bản cho một chữ đề; "vẫn lưu" không thể thêm bản nữa
+          if (force) {
+            throw new AppException(ErrorCode.CONFLICT, SAME_TEXT);
+          }
           var found = solution.load(code, me).view();
-          return new LegoViews.Duplicate(found.code(), found.stem(), found.parts());
+          return new LegoViews.Duplicate(found.code(), found.stem(), found.parts(), true);
         }
         remember(id, me, again.get(), false, false);
       }
@@ -419,6 +427,6 @@ public class LegoSaveService {
       return null;
     }
     var found = solution.load(best, me).view();
-    return new LegoViews.Duplicate(found.code(), found.stem(), found.parts());
+    return new LegoViews.Duplicate(found.code(), found.stem(), found.parts(), false);
   }
 }

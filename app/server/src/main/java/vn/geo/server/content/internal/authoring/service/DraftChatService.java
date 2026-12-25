@@ -392,7 +392,7 @@ public class DraftChatService {
             next = next.replaceAll("\\n\\s*\\n", "\n").strip();
           }
         }
-        int max = DraftService.maxChars(d.source());
+        int max = DraftService.maxChars(d);
         if (chars(next.strip()) > max) {
           throw AppException.invalidField("after", "Đề tối đa " + max + " ký tự");
         }

@@ -69,7 +69,7 @@ export function PresentFromResultsPage() {
     <div className="s3e6-present" data-testid={tid('s3e6', 'present')} data-step={shown}>
       <header className="s3e6-present-head">
         <h1 className="s3e6-present-title" data-testid={tid('s3e6', 'present', 'title')}>
-          {d.title}
+          <MathText text={d.title} inline />
         </h1>
         {d.locked ? (
           <span className="chip yel" data-testid={tid('s3e6', 'present', 'locked')}>

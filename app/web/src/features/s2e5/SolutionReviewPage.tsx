@@ -189,7 +189,7 @@ function ReviewScreen({ id }: { id: string }) {
           </div>
         )}
         <p className="s2e5-statement" data-math data-testid="s2e5-statement">
-          <b>Đề{doc.code ? ` ${doc.code}` : ''}:</b> {doc.statement}
+          <b>Đề{doc.code ? ` ${doc.code}` : ''}:</b> <MathText text={doc.statement} inline />
         </p>
       </section>
 

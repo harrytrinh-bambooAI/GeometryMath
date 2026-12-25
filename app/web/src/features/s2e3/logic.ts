@@ -29,12 +29,16 @@ export function charCount(text: string): number {
   return [...text.trim()].length;
 }
 
+/** Trần của nháp theo máy chủ: `DraftView.maxChars` nếu có, không thì theo nguồn (chữ đọc từ ảnh dài hơn). */
+export const draftLimit = (d?: { source?: string; maxChars?: number | null } | null) =>
+  d?.maxChars ?? (d?.source === 'image' ? MAX_IMAGE_CHARS : MAX_CHARS);
+
 /** Lỗi độ dài của đề; null = bấm "Dựng hình" được. */
-export function lengthIssue(text: string): string | null {
+export function lengthIssue(text: string, max = MAX_CHARS): string | null {
   const n = charCount(text);
   if (n === 0) return MSG.empty;
   if (n < MIN_CHARS) return MSG.short;
-  if (n > MAX_CHARS) return MSG.long;
+  if (n > max) return `Đề tối đa ${max} ký tự`;
   return null;
 }
 

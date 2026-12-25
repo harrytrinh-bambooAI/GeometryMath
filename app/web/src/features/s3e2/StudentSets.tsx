@@ -60,7 +60,7 @@ export function StudentHomePage() {
             {g.sets.map((s) => (
               <li key={s.id} className="card s3e2-item s3e2-col" data-testid={`s3e2-hs-set-${s.id}`}>
                 <div className="s3e2-row">
-                  <b className="s3e2-grow">{s.title}</b>
+                  <b className="s3e2-grow"><MathText text={s.title} inline /></b>
                   {s.status === 'closed' ? <span className="chip">Đã đóng</span> : null}
                   <Link className="btn ghost sm" to={s.id} data-testid={`s3e2-hs-open-${s.id}`}>
                     Mở bộ
@@ -102,7 +102,7 @@ export function StudentSetPage() {
   return (
     <div className="s3e2-page" data-testid="s3e2-hs-set">
       <div className="s3e2-head">
-        <h1 className="s3e2-title">{s.title}</h1>
+        <h1 className="s3e2-title"><MathText text={s.title} inline /></h1>
         <span className="s3e2-grow" />
         <Link className="btn ghost" to=".." relative="path">
           <Icon name="back" />

@@ -6,6 +6,7 @@ import { formatVnDateTime } from '../../../shared/time/vnTime.ts';
 import { grade, pageUrl, review, type ReviewView } from './api.ts';
 import { keyAction, msg37, parsePoints, total, validPoints, vn } from './logic.ts';
 import './review.css';
+import { MathText } from '../../../shared/math/MathText.tsx';
 
 /**
  * S5-E4 · chấm tay theo rubric C5-05 (US-S5E4-06). T-261128-60. Ảnh bài làm bên trái, rubric bên phải; tổng tự tính;
@@ -123,7 +124,7 @@ function ReviewScreen({ id }: { id: string }) {
         </Link>
         {view && (
           <h1 className="s5e4-title" data-testid="s5e4-review-title">
-            {view.code} · {view.studentName} · {view.assignment.title}
+            {view.code} · {view.studentName} · <MathText text={view.assignment.title} inline />
           </h1>
         )}
       </div>

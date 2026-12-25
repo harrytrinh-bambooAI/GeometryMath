@@ -40,7 +40,7 @@ export function WorkspacePage({ slots }: { slots?: PanelSlots }) {
     <div className="e3-workspace" data-testid={tid('e3', 'workspace')} data-lock={lock} data-kind={data.kind}>
       <header className="e3-head">
         <h2>
-          {data.title} <span className="muted small">· {data.subtitle}</span>
+          <MathText text={data.title} inline /> <span className="muted small">· {data.subtitle}</span>
         </h2>
         <p className="e3-statement" data-testid={tid('e3', 'statement')}>
           <MathText text={data.statement} />

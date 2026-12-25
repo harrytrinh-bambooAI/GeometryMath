@@ -290,3 +290,10 @@ test('Báo sai: mã bài và id nháp đi đúng trường, verdict "sai"; đủ
   assert.equal(solutionLabel('ai', 2, 3)!.count, '2/3 thầy cô đã kiểm');
   assert.equal(solutionLabel('ai', 3, 3)!.kind, 'nguoi-dung');
 });
+
+test('BUG-LEGO-15 / báo sai: lời giải đủ số giáo viên kiểm vẫn báo sai được, lời giải đề gốc thì không', () => {
+  const x = { solution: 'x', solutionSource: 'nguoi-dung' as const };
+  assert.equal(canReport(x, null), true);
+  assert.equal(canReport(x, 'sai'), false);
+  assert.equal(canReport({ solution: 'x', solutionSource: 'nguon' }, null), false);
+});

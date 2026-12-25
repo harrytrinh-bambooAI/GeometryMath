@@ -333,7 +333,7 @@ function Compose({ options, initial }: { options: Options; initial: SetDetail | 
               .filter((r) => r.needsReview)
               .map((r) => (
                 <li key={r.problemVersionId} className="s3e2-item review" data-testid={`s3e2-review-item-${r.code}`}>
-                  {r.title}
+                  <MathText text={r.title} inline />
                 </li>
               ))}
           </ul>

@@ -4,6 +4,7 @@ import { formatVnDateTime } from '../../../shared/time/vnTime.ts';
 import { listRubrics, type RubricLine } from '../rubric/api.ts';
 import { createGraded, listGraded, myClasses, problems, type Graded } from './api.ts';
 import { HelpLevelPanel } from './HelpLevelPanel.tsx';
+import { MathText } from '../../../shared/math/MathText.tsx';
 
 /**
  * C5-01 "Bài có chấm" (US-S5E4-02): giao bài với đề kho, rubric phiên bản hiện hành, hạn nộp, nộp muộn, chế độ chấm
@@ -138,7 +139,7 @@ export function GradedPage() {
           {items.map((g) => (
             <tr key={g.id}>
               <td>{g.code}</td>
-              <td>{g.title}</td>
+              <td><MathText text={g.title} inline /></td>
               <td>{g.className}</td>
               <td>
                 {g.rubric.code} v{g.rubric.version}

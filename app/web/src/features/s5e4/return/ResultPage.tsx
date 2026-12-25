@@ -33,7 +33,7 @@ export function ResultPage() {
       {items.map((a) => (
         <article key={a.id} className="card s5e4-card" data-testid={`s5e4-result-${a.id}`}>
           <h2 className="s5e4-title" style={{ fontSize: 18 }}>
-            {a.title}
+            <MathText text={a.title} inline />
           </h2>
           {!a.result && <span className="s5e4-muted">Em chưa nộp bài này.</span>}
           {a.result && <ResultBody r={a.result} />}
@@ -90,10 +90,10 @@ function ResultBody({ r }: { r: Result }) {
           <strong>Lời giải</strong>
           <ol>
             {r.solution.steps?.map((s, k) => (
-              <li key={k}>{s.body ?? s.title}</li>
+              <li key={k}><MathText text={s.body ?? s.title} inline /></li>
             ))}
           </ol>
-          <p>Đáp số: {r.solution.finalAnswer}</p>
+          <p>Đáp số: <MathText text={r.solution.finalAnswer} inline /></p>
         </div>
       )}
     </>

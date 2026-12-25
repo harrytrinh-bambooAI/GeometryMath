@@ -129,7 +129,7 @@ function SolutionBlock({ p }: { p: ProblemDetail }) {
       ) : (
         <>
           <p className="e5-answer">
-            Đáp số: <b data-testid={tid('e5', 'answer')}>{s.finalAnswer}</b>
+            Đáp số: <b data-testid={tid('e5', 'answer')}><MathText text={s.finalAnswer} inline /></b>
           </p>
           {p.answerMatch ? (
             <p>
@@ -141,7 +141,7 @@ function SolutionBlock({ p }: { p: ProblemDetail }) {
           <ol className="e5-steps">
             {s.steps.map((st, i) => (
               <li key={i} data-testid={tid('e5', 'step', i + 1)}>
-                <b>{st.title}</b>
+                <b><MathText text={st.title} inline /></b>
                 <div className="e5-step-body"><MathText text={st.body} as="div" /></div>
                 {st.why ? <div className="tiny muted e5-step-why"><MathText text={`Vì sao: ${st.why}`} as="div" /></div> : null}
               </li>

@@ -85,7 +85,8 @@ public class DraftRender {
               i++,
               c.path("text").asString(""),
               c.path("confidence").asDouble(1),
-              c.path("state").asString("ok")));
+              c.path("state").asString("ok"),
+              c.hasNonNull("suspect") ? c.get("suspect").asString() : null));
     }
     return out;
   }
@@ -172,7 +173,7 @@ public class DraftRender {
       n = DraftViews.NO_TEXT;
     }
     if (n == null && "image".equals(d.source()) && !d.textConfirmed()) {
-      n = DraftService.cutNotice(d.statement(), cells);
+      n = DraftService.imageNotice(d.statement(), cells);
     }
     boolean unsure = cells.stream().anyMatch(CellView::unsure);
     String machine =
@@ -202,7 +203,8 @@ public class DraftRender {
         assignable(d, source),
         assignNote(d, source),
         d.assignConfirmedAt() != null,
-        d.createdAt());
+        d.createdAt(),
+        DraftService.maxChars(d));
   }
 
   private ResultView resultOrNull(DraftRow d, JobRow j) {

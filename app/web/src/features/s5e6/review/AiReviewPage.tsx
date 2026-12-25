@@ -159,7 +159,7 @@ function AiReviewScreen({ id }: { id: string }) {
         </Link>
         {view && (
           <h1 className="s5e6-title" data-testid="s5e6-review-title">
-            {view.code} · {view.studentName} · {view.assignment.title}
+            {view.code} · {view.studentName} · <MathText text={view.assignment.title} inline />
           </h1>
         )}
       </div>

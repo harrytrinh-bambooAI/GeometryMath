@@ -270,7 +270,7 @@ function Stage({ data, onExit }: { data: Presentation; onExit: () => void }) {
       data-highlight={shown > 0 ? [...hl.edges, ...hl.angles, ...hl.faces].join(',') : ''}
     >
       <header className="s2e7-top">
-        <h1 className="s2e7-title">{data.title}</h1>
+        <h1 className="s2e7-title"><MathText text={data.title} inline /></h1>
         <div className="s2e7-chips">
           <span className="chip grn" data-testid="s2e7-preloaded">
             <Icon name="check" />

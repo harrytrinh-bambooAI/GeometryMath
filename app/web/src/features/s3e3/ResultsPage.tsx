@@ -5,6 +5,7 @@ import { resultsApi, useLoad, type Board, type CellStatus, type ClassOption, typ
 import { EvidencePanel } from './EvidencePanel.tsx';
 import { cellLabel, columnLabel, MSG, STATUS_ICON, STATUS_LABEL } from './format.ts';
 import { StuckPanel } from './StuckPanel.tsx';
+import { MathText } from '../../shared/math/MathText.tsx';
 
 export interface Picked {
   userId: string;
@@ -59,7 +60,7 @@ export function ResultsPage() {
             <select data-testid="s3e3-set-select" value={setId ?? ''} onChange={(e) => select({ lop: classId, bo: e.target.value })}>
               {sets.data.items.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.title}
+                  <MathText text={s.title} inline />
                 </option>
               ))}
             </select>

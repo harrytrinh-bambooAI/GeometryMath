@@ -274,7 +274,7 @@ export function SubmitPage() {
         <ul className="s5e4-list" data-testid="s5e4-hs-list">
           {list.map((g) => (
             <li key={g.id} data-testid={`s5e4-hs-bc-${g.code}`}>
-              <strong>{g.title}</strong> · hạn {formatVnDateTime(g.dueAt)}
+              <strong><MathText text={g.title} inline /></strong> · hạn {formatVnDateTime(g.dueAt)}
               <button type="button" onClick={() => setParams({ bc: g.id })} data-testid={`s5e4-open-${g.code}`}>
                 Mở
               </button>
@@ -285,7 +285,7 @@ export function SubmitPage() {
       )}
       {bc && info && (
         <div className="s5e4-card" data-testid="s5e4-hs-assignment">
-          <h2>{info.title}</h2>
+          <h2><MathText text={info.title} inline /></h2>
           <p>
             Hạn nộp {formatVnDateTime(info.dueAt)}
             {info.allowLate ? ' · nhận nộp muộn (có nhãn)' : ''}

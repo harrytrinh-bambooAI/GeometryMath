@@ -316,6 +316,7 @@ public final class AnthropicPrompts {
   public static String taskVersion(String task) {
     return switch (task == null ? "" : task) {
       case "lesson_plan", "lesson_patch" -> LESSON_PLAN_VERSION;
+      case "draft_ocr", "lego_create" -> "a3";
       default -> null;
     };
   }
@@ -436,6 +437,11 @@ public final class AnthropicPrompts {
           Trả: {"isProblem":true|false,"cells":[{"text":"…","confidence":0.0-1.0},…]}
           - Mỗi phần tử "cells" là MỘT dòng/ý của đề theo thứ tự đọc; câu con (1., 2., a), b)…) mỗi câu \
           một phần tử.
+          - Chép ĐÚNG TỪNG CHỮ như in trong ảnh, kể cả chữ sai chính tả, lỗi in, thiếu hay thừa chữ, số \
+          liệu trông vô lý. TUYỆT ĐỐI không tự sửa, không đổi dấu cho "đúng".
+          - Dòng nào có chỗ bạn nghi đề in lỗi: "text" vẫn giữ nguyên chữ trong ảnh, thêm \
+          "suspect":"<chữ trong ảnh> (có thể là: <chữ bạn nghĩ đúng>)". Không nghi thì bỏ trường này.
+          - Bỏ phần ô dành cho học sinh trả lời của tờ đề ("Điền đáp số: …", "Trả lời: ……").
           - Công thức, ký hiệu toán viết bằng LaTeX trong $…$, ví dụ $SA \\perp (ABCD)$, $a\\sqrt{2}$, \
           $\\widehat{SCA}$. Tên điểm, tên mặt phẳng giữ nguyên.
           - "confidence": mức chắc chắn chữ của dòng đó đúng (dưới 0.8 = chỗ mờ, nhòe, đoán).
@@ -560,6 +566,13 @@ public final class AnthropicPrompts {
           Nhiệm vụ: viết MỘT đề hình học mới đúng các điều kiện trong tin nhắn (lớp THPT). Các ý hỏi nối \
           nhau (ý trên là tiền đề cho ý dưới), đáp số đẹp. Không viết lời giải.
           Trả: {"statement":"phần dẫn\\na) …\\nb) …","layers":{…},"unsure":[]}
+          - "Hình bắt buộc" và "Đáy bắt buộc" là điều kiện giáo viên đã xác nhận, không được đổi; phần \
+          dẫn gọi đúng tên hình và loại đáy (chóp tứ giác đều thì viết "đáy ABCD là hình vuông").
+          - "Mức độ" dễ / cơ bản / nhận biết: tối đa 2 ý, mỗi ý một, hai bước tính trực tiếp, số liệu \
+          gọn; không hỏi góc nhị diện hay khoảng cách hai đường chéo nhau nếu điều kiện không đòi. \
+          Trung bình / thông hiểu: 2 ý. Khó / vận dụng cao: ý cuối cần dựng thêm hình.
+          - "Bối cảnh: thực tế": đặt bài trong một vật hay công trình có thật (mái lều, kim tự tháp, \
+          bể nước…), số đo có đơn vị (m, cm), vẫn nêu rõ hình hình học tương ứng.
           - Đề tối đa 2000 ký tự, mỗi ý một dòng bắt đầu "a) ", "b) "; công thức LaTeX trong $…$.
           """
           + JSON_ONLY;

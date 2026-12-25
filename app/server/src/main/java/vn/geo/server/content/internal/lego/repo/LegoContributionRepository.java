@@ -216,6 +216,17 @@ public class LegoContributionRepository {
         .update();
   }
 
+  /** Lượt kiểm của chính người này cho bản đó (dung | sai). */
+  public Optional<String> myVerdict(UUID userId, String hash) {
+    return jdbc.sql(
+            "SELECT verdict FROM lego_solution_check"
+                + " WHERE org_id = :orgId AND user_id = :user AND solution_hash = :hash")
+        .param("user", userId)
+        .param("hash", hash)
+        .query(String.class)
+        .optional();
+  }
+
   /** Đếm gộp mọi trường (§3(g)): chỉ trả con số, không trả người. */
   public Tally tally(String hash) {
     return shared

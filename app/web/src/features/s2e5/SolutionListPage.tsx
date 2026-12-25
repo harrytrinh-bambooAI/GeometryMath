@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { fetchDocs, type DocSummary } from './api.ts';
 import './s2e5.css';
+import { MathText } from '../../shared/math/MathText.tsx';
 
 /** Danh sách đề đang soát lời giải của giáo viên (lối vào C2-03). */
 export function SolutionListPage() {
@@ -45,7 +46,7 @@ export function SolutionListPage() {
               <Link className="card s2e5-doc" to={d.id} data-testid="s2e5-list-item">
                 <span className="s2e5-hist-title">
                   {d.code ? `${d.code} · ` : ''}
-                  {d.title}
+                  <MathText text={d.title} inline />
                 </span>
                 <span className="s2e5-sub muted">
                   Phiên bản v{d.latestVersion}

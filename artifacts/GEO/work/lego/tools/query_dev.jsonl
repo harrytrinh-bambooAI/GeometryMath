@@ -28,3 +28,26 @@
 {"q":"chóp S.ABC, SA SB SC đôi một vuông góc, tính bán kính mặt cầu ngoại tiếp","expect":{"H":"H.CHOP.TG","Q":"Q.TD-VUONG","C":"C.MC.NGOAI"}}
 {"q":"chóp đều, góc giữa cạnh bên và mặt đáy","expect":{"H":"H.CHOP","Q":"Q.DEU","C":"C.GOC.DT-MP"}}
 {"q":"tính diện tích toàn phần hình trụ","expect":{"H":"H.TRU","C":"C.DT.XQ-TP"}}
+{"q":"hình chóp tam giác, đáy tam giác cân, chân đường cao ở đỉnh đáy, có trung điểm, tính góc giữa hai mặt phẳng","expect":{"H":"H.CHOP.TG","D":"D.TG.CAN","Q":"Q.CHAN.DINH","C":"C.GOC.MP-MP"}}
+{"q":"chóp tam giác chân đường cao tại đỉnh đáy, tính thể tích","expect":{"H":"H.CHOP.TG","Q":"Q.CHAN.DINH"}}
+{"q":"chóp tứ giác, chân đường cao trùng với một đỉnh của đáy","expect":{"H":"H.CHOP.TUG","Q":"Q.CHAN.DINH"}}
+{"q":"chóp S.ABC chân đường cao là đỉnh A","expect":{"H":"H.CHOP.TG","Q":"Q.CHAN.DINH"}}
+{"q":"hình chóp S.ABCD đáy hình vuông, đường cao SA, tính thể tích","expect":{"Q":"Q.CHAN.DINH","D":"D.TUG.VUONG"}}
+{"q":"chóp S.ABC có đường cao là cạnh bên SB","expect":{"Q":"Q.CHAN.DINH"}}
+{"q":"chóp S.ABC, SA là đường cao của hình chóp","expect":{"Q":"Q.CHAN.DINH"}}
+{"q":"chóp S.ABC có chiều cao SA = 2a","expect":{"Q":"Q.CHAN.DINH"}}
+{"q":"chóp S.ABCD, hình chiếu của S là A","expect":{"Q":"Q.CHAN.DINH"}}
+{"q":"chóp S.ABCD, hình chiếu vuông góc của đỉnh S trùng với đỉnh D","expect":{"Q":"Q.CHAN.DINH"}}
+{"q":"chóp S.ABC, hình chiếu của S lên mặt đáy là một đỉnh của đáy","expect":{"Q":"Q.CHAN.DINH"}}
+{"q":"chóp S.ABCD SA vuông góc đáy","expect":{"Q":"Q.CHAN.DINH"}}
+{"q":"chop tam giac, chan duong cao o dinh day","expect":{"H":"H.CHOP.TG","Q":"Q.CHAN.DINH"}}
+{"q":"chop S.ABCD hinh chieu cua S la A","expect":{"Q":"Q.CHAN.DINH"}}
+{"q":"chóp tam giác, chân đường cao trên một cạnh đáy","expect":{"Q":"Q.CHAN.CANH"}}
+{"q":"chóp tứ giác, chân đường cao là trung điểm cạnh AB","expect":{"Q":"Q.CHAN.CANH"}}
+{"q":"chóp tứ giác, chân đường cao là tâm đáy","expect":{"Q":"Q.CHAN.TRONG"}}
+{"q":"chóp tam giác, chân đường cao trùng với trọng tâm đáy","expect":{"Q":"Q.CHAN.TRONG"}}
+{"q":"chóp S.ABC, SH là đường cao, H là trung điểm AB, (SAB) vuông góc đáy","expect":{"Q":"Q.CHAN.CANH"}}
+{"q":"bài nào có hình chóp đều tứ giác rồi hỏi góc giữa cạnh bên với đáy không","expect":{"H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU"}}
+{"q":"chóp đều tam giác, tính thể tích","expect":{"H":"H.CHOP.TG","D":"D.TG.DEU","Q":"Q.DEU"}}
+{"q":"chop deu tu giac","expect":{"H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU"}}
+{"q":"lăng trụ đều tứ giác, tính thể tích","expect":{"H":"H.LT.TUG","D":"D.TUG.VUONG","Q":"Q.DUNG"}}

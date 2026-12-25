@@ -47,7 +47,11 @@ public final class LegoViews {
       String solution,
       String warning) {}
 
-  /** {@code machine} = ok | review | unchecked. */
+  /**
+   * {@code machine} = ok | review | unchecked. {@code solutionStale}: đề đã đổi mà chưa soạn lại
+   * được lời giải; {@code solution} = null, bản của đề cũ nằm ở {@code staleSolution} / {@code
+   * staleAnswer}. {@code myVerdict} = dung | sai | null (lượt kiểm của chính giáo viên này).
+   */
   @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
   public record Draft(
       UUID id,
@@ -61,10 +65,15 @@ public final class LegoViews {
       String machine,
       String machineNote,
       Proposal proposal,
-      int undoSteps) {}
+      int undoSteps,
+      boolean solutionStale,
+      String staleSolution,
+      String staleAnswer,
+      String myVerdict) {}
 
   /** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
-  public record Duplicate(String code, String stem, List<String> parts) {}
+  /** {@code exact}: trùng y hệt đề đã lưu, không lưu thêm được (đừng đưa nút "Vẫn lưu"). */
+  public record Duplicate(String code, String stem, List<String> parts, boolean exact) {}
 
   /** {@code name} ngăn bằng " · "; {@code status} = moi-cho-soat | da-soat. */
   public record Form(UUID id, String name, boolean isNew, String status) {}
@@ -119,5 +128,6 @@ public final class LegoViews {
       String solutionSource,
       int confirmed,
       int threshold,
-      String source) {}
+      String source,
+      String myVerdict) {}
 }

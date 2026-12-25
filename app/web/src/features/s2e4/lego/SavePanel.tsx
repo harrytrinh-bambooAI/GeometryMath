@@ -112,7 +112,7 @@ export function DuplicatePanel({
   return (
     <section className="card s2e4-card" data-testid="s2e4-lego-duplicate">
       <p className="lg-ask">Trùng gần y hệt một bài đã có</p>
-      <p className="lg-small">Chưa lưu gì. Thầy cô so hai đề rồi chọn.</p>
+      <p className="lg-small">{duplicate.exact ? 'Đề này đã lưu rồi nên không lưu thêm.' : 'Chưa lưu gì. Thầy cô so hai đề rồi chọn.'}</p>
       <div className="lg-pair">
         <div>
           <span className="s2e4-cap">BÀI ĐÃ CÓ</span>
@@ -128,10 +128,12 @@ export function DuplicatePanel({
           <Icon name="check" />
           Dùng bài đã có
         </button>
-        <button type="button" className="btn ghost" disabled={busy} onClick={onSaveAnyway} data-testid="s2e4-lego-save-anyway">
-          <Icon name="plus" />
-          Vẫn lưu bài mới
-        </button>
+        {!duplicate.exact && (
+          <button type="button" className="btn ghost" disabled={busy} onClick={onSaveAnyway} data-testid="s2e4-lego-save-anyway">
+            <Icon name="plus" />
+            Vẫn lưu bài mới
+          </button>
+        )}
       </div>
     </section>
   );

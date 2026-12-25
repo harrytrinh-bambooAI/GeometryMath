@@ -19,6 +19,8 @@ interface Props {
  */
 export function ImageCells({ cells, busy, onChange, format = (text) => text }: Props) {
   const [edits, setEdits] = useState<Record<number, string>>({});
+  // BUG-LEGO-18: chỗ AI nghi đề in lỗi, chữ trong ô giữ nguyên như ảnh
+  const suspects = cells.filter((c) => c.suspect);
   const send = (index: number, patch: { text?: string; state?: string }) =>
     onChange(cells.map((c) => (c.index === index ? { text: patch.text ?? c.text, state: patch.state } : { text: c.text })));
 
@@ -58,6 +60,19 @@ export function ImageCells({ cells, busy, onChange, format = (text) => text }: P
           ),
         )}
       </p>
+      {suspects.length > 0 && (
+        <div className="s2e3-unsure-note" role="status" data-testid="s2e3-suspects">
+          <Icon name="warn" inline />
+          Đề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát:
+          <ul>
+            {suspects.map((c) => (
+              <li key={c.index}>
+                <MathText text={c.suspect} inline />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {cells.some((c) => c.state === 'unsure') && (
         <p className="s2e3-unsure-note" data-testid="s2e3-unsure-note">
           <Icon name="warn" inline />

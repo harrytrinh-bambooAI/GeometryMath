@@ -1,5 +1,5 @@
 # Chạy màn "Soạn đề" với AI thật · lượt R1
-Phiên bản: v1.01 · 2026-12-26 · (Dev BE) Justin · thẻ K-GEOUX27, K-GEOUX30
+Phiên bản: v1.02 · 2026-12-26 · (Dev BE) Justin · thẻ K-GEOUX27, K-GEOUX30, K-GEOUX33
 
 Model `claude-sonnet-5-6`, profile dev, cơ sở dữ liệu `geo_e2e`, chạy qua API `/api/v1/teacher/lego` và `/problem-drafts` (không qua trình duyệt).
 
@@ -93,8 +93,28 @@ Xác nhận với AI thật (một lượt qua API): tạo đề, rồi "thêm m
 
 Còn lại: màn "Soạn đề" (`app/web`) chưa vẽ `draft.machineNote`; ô "Sửa chữ" của ảnh còn `maxLength=2000`.
 
+## 7. Lỗi phía máy chủ / prompt của RUN-LEGO-R2 (K-GEOUX33)
+
+| Mục | Trạng thái | Ca tái hiện (AI giả lập / tự động) | Thử với AI thật (đạt / số lần) |
+|---|---|---|---|
+| BUG-LEGO-14 mất lời giải khi soạn lại hỏng | Đã sửa phía máy chủ: giữ bản cũ ở `staleSolution` + cờ, có `refusal`, bấm tạo lại được. `solution` = null nên giao diện hiện tại chưa vẽ bản cũ (việc của FE) | `LegoSaveIT.failedRebuildKeepsTheOldSolution`, `failedRecreateKeepsTheSolution` | Đường soạn lại thành công: 1/1. Đường hỏng không ép được với AI thật |
+| BUG-LEGO-16 "chân đường cao ở đỉnh đáy" | Đã sửa (mẫu trong `taxonomy.json`, dùng chung Python và Java) | 23 câu mới trong `query_dev.jsonl` qua `parser-golden`; trước sửa đúng 3/23, sau 23/23; `QUERY-SET` 60 câu không đổi (46/60) | Không gọi AI (luật đọc câu) |
+| BUG-LEGO-17 "chóp đều tứ giác" | Đã sửa: luật đọc; Hình / Đáy bắt buộc vào prompt; đề lệch thì hỏi lại một lần, vẫn lệch thì 503 nói rõ | `LegoChatIT.createRejectsWrongBase`, `LegoBriefTest` | 3/3 ra chóp tứ giác đáy vuông |
+| "dễ", "thực tế" bị bỏ qua | Đã sửa cho "Tạo mới": dòng Mức độ / Bối cảnh trong lời nhắn + luật trong prompt. Xếp hạng bài gợi ý vẫn KHÔNG dùng mức độ (kho không có nhãn này) | `LegoBriefTest.wishes` | Lều thực tế 2/2 (đề có đơn vị m); lăng trụ "dễ" 2/2 (2 ý, tính trực tiếp; một đề ý b là khối chóp suy từ ý a) |
+| BUG-LEGO-18 tự sửa lỗi in | Đã sửa: prompt chép nguyên chữ, trả `suspect`; ô tô vàng + `notice` | `LegoChatIT.ocrKeepsTyposAndDropsAnswerBlank` | Ảnh "bàng" 3/3 giữ chữ và tô; ảnh "của thuộc" 3/3 giữ chữ và tô |
+| BUG-LEGO-21 "Điền đáp số:" | Đã sửa: prompt + luật dọn ở máy chủ | cùng ca trên | 3/3 không còn |
+| BUG-LEGO-11 "Vẫn lưu bài mới" | Đã sửa: 409 nói đúng lý do, `duplicate.exact`; vẫn không lưu bản thứ hai (một giáo viên, một chữ đề, một bản). FE cần ẩn nút khi `exact` | `LegoSaveIT.exactDuplicateAsksFirst` | Không gọi AI |
+| BUG-LEGO-15 quên "Báo sai" | Máy chủ trả `myVerdict` (phiên, chi tiết bài) và `DraftView.maxChars`; FE cần dùng | `LegoSaveIT.thirdTeacherChangesTheLabel` | Không gọi AI |
+| "thêm câu tính thể tích" bị hỏi "khối nào" | Không tái hiện, không sửa prompt | | 5/5 ra đề xuất thêm ý |
+| Đề dài hơn 2.000 ở "Soạn đề" | Đã sửa: trần dài 4.000 một hằng (`MAX_LONG_CHARS`) cho đề dùng lại / AI tạo; gõ tay vẫn 2.000; migration V886 | `LegoSaveIT.longSavedStatementCanBeReused` | Không gọi AI |
+| "Báo sai" khi đã đủ người kiểm | Máy chủ đã cho phép sẵn; thêm ca kiểm (nhãn về gốc, bộ đếm giữ). FE chưa hiện nút | `LegoSaveIT.thirdTeacherChangesTheLabel` | Không gọi AI |
+
+`make verify`: 421 ca đơn vị (1 bỏ qua), 335 ca tích hợp, 0 trượt, mã thoát 0. `make lego-sync` chạy được; do `items/` đang được BA sửa nên nó đổi `final/lop11d4`, `final/lop12d4` (nguồn lời giải), tôi đã trả hai tệp về như cũ rồi sinh lại hai tệp golden. Cần sinh lại golden sau khi BA chốt dữ liệu.
+AI thật lượt này: 57 lượt gọi (trần 120), 0 lỗi, 138.887 token vào, 21.469 token ra, khoảng 0,38 USD.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-26 | Tạo: số đo lượt chạy AI thật đầu tiên, 10 lỗi đã sửa | (Dev BE) Justin |
 | v1.01 | 2026-12-26 | Sửa 4 lỗi còn lại (mục 6); `make verify` 419 ca đơn vị, 330 ca tích hợp đạt | (Dev BE) Justin |
+| v1.02 | 2026-12-26 | Mục 7: sửa lỗi phía máy chủ / prompt của RUN-LEGO-R2 (K-GEOUX33) | (Dev BE) Justin |

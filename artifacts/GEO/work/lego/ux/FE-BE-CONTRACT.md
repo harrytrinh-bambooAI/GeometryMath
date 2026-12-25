@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.00 · 2026-12-26
+Phiên bản: v1.01 · 2026-12-26
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -33,7 +33,21 @@ Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `S
 - "Sửa chữ" nháp ảnh gửi `PUT {cells}` (ô đầu là cả đề, ô sau rỗng), vì `PUT {statement}` giữ cờ chưa chắc và `/confirm-text` trả 409.
 - `Item.choices` (bài trắc nghiệm) hiện dưới đề.
 
+## 4. Trường mới sau RUN-LEGO-R2 (K-GEOUX33) · việc của FE
+
+| Trường | Ở đâu | Ý nghĩa | FE cần làm |
+|---|---|---|---|
+| `draft.solutionStale`, `draft.staleSolution`, `draft.staleAnswer` | `Session.draft` | Đề đã đổi mà chưa soạn lại được lời giải. `solution` = `answer` = null (nên nút "Tạo lời giải với AI" hiện, "Chốt đề" mờ); bản của đề cũ nằm ở hai trường `stale*`; `machineNote` = "Lời giải chưa cập nhật theo đề mới"; lượt `accept` có thêm `refusal` | Vẽ lời giải cũ (chỉ đọc, không có nút kiểm) kèm nhãn "chưa cập nhật theo đề mới" |
+| `myVerdict` (`dung` / `sai` / null) | `Session.draft`, `Item` | Lượt kiểm của chính giáo viên cho đúng bản đang xem | Khoá nút tương ứng, hiện "Đã ghi báo sai" sau khi tải lại |
+| `maxChars` | `DraftView` | Trần ký tự của đề (2000 hoặc 4000) | Bỏ hằng 4.000 chép tay |
+| `cells[].suspect` | `DraftView` | Chỗ AI nghi đề in lỗi; chữ giữ nguyên, ô `state = unsure`; `notice` liệt kê | Không bắt buộc: `notice` và ô vàng đã hiện sẵn |
+| `duplicate.exact` | `Session` | true = trùng y hệt, không lưu thêm được; gửi `force` thì 409 kèm lời nhắn | Ẩn nút "Vẫn lưu bài mới" khi true |
+
+`create` có thể trả 503 "AI đã ra đề hai lần vẫn sai điều kiện (…)": hiện nguyên câu, cho bấm lại.
+"Báo sai" máy chủ luôn nhận, kể cả khi đã đủ số giáo viên kiểm (nhãn về `ai` / `nguon`, `confirmed` giữ các lượt đúng): FE vẫn hiện nút khi `solutionSource = nguoi-dung`.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-26 | Thêm §4: trường mới sau RUN-LEGO-R2 (K-GEOUX33) | (Dev BE) Justin |
 | v1.00 | 2026-12-26 | Tạo khi nối API thật (K-GEOUX21) | (Dev FE) Will |

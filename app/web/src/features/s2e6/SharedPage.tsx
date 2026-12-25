@@ -40,7 +40,7 @@ export function SharedPage() {
           <Icon name="prev" />
           Kho đề
         </Link>
-        <h1 className="s2e6-title">{item.title}</h1>
+        <h1 className="s2e6-title"><MathText text={item.title} inline /></h1>
       </div>
       <div className="card s2e6-detail">
         <CardLabels card={item} testPrefix="s2e6-shared" />

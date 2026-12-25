@@ -108,7 +108,8 @@ export function ImageReview({
   const [editing, setEditing] = useState<string | null>(null);
   const zoom = useRef<HTMLDialogElement>(null);
   const unsure = read.cells.filter((c) => c.state === 'unsure').length;
-  const overflow = imageOverflow(read.cells);
+  const max = read.maxChars ?? MAX_IMAGE_CHARS;
+  const overflow = imageOverflow(read.cells, max);
   const warning = read.notice ?? overflow;
   const editedChars = editing === null ? 0 : charCount(editing);
   return (
@@ -150,15 +151,15 @@ export function ImageReview({
               <label className="s2e4-cap" htmlFor="s2e4-lego-ocr-text">
                 Đề đã chép lại
               </label>
-              <textarea id="s2e4-lego-ocr-text" rows={8} maxLength={MAX_IMAGE_CHARS} value={editing} onChange={(e) => setEditing(e.target.value)} data-math />
-              <p className={`s2e4-sub${editedChars > MAX_IMAGE_CHARS ? ' bad' : ' muted'}`} data-testid="s2e4-lego-ocr-count">
-                {editedChars}/{MAX_IMAGE_CHARS} ký tự
+              <textarea id="s2e4-lego-ocr-text" rows={8} maxLength={max} value={editing} onChange={(e) => setEditing(e.target.value)} data-math />
+              <p className={`s2e4-sub${editedChars > max ? ' bad' : ' muted'}`} data-testid="s2e4-lego-ocr-count">
+                {editedChars}/{max} ký tự
               </p>
               <div className="s2e4-row">
                 <button
                   type="button"
                   className={btn(primary === 'confirm-image')}
-                  disabled={busy || !editing.trim() || editedChars > MAX_IMAGE_CHARS}
+                  disabled={busy || !editing.trim() || editedChars > max}
                   onClick={() => {
                     onStatement(editing.trim());
                     setEditing(null);

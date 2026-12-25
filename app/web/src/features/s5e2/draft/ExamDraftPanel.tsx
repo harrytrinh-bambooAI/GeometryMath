@@ -101,7 +101,7 @@ export function ExamDraftPanel({ docId, classId }: { docId: string; classId: str
                   {it.source}
                 </div>
                 <div>
-                  Đáp số (máy tính): <strong>{it.answer ?? '—'}</strong>
+                  Đáp số (máy tính): <strong><MathText text={it.answer ?? '—'} inline /></strong>
                   {it.reviewReason && <em> · {it.reviewReason}</em>}
                 </div>
               </li>

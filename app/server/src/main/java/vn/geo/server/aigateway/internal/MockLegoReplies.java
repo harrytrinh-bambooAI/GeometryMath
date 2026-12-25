@@ -10,7 +10,8 @@ import tools.jackson.databind.node.ObjectNode;
  * tam giác cân (ví dụ chuẩn) và chóp đáy hình vuông; điều kiện khác trả lời bằng lời (= AI không
  * tạo được). Đáp số: tam giác cân BAC = 120°, AM = a/2, tan góc = SA/AM; V = SA · a²√3/4 / 3.
  *
- * <p>Kịch bản của móc kiểm thử: {@code lego:ai-junk} (mã nhãn không có trong danh mục).
+ * <p>Kịch bản của móc kiểm thử: {@code lego:ai-junk} (mã nhãn không có trong danh mục), {@code
+ * lego:wrong-base} / {@code lego:wrong-once} (đề lệch đáy).
  */
 final class MockLegoReplies {
 
@@ -46,7 +47,11 @@ final class MockLegoReplies {
       out.put("intent", "tim");
       return mapper.writeValueAsString(out);
     }
-    if (prompt.contains("D.TG.CAN")) {
+    // lego:wrong-base = luôn ra đề đáy vuông; lego:wrong-once = chỉ lần đầu (lời hỏi lại mới đúng)
+    if ("lego:wrong-base".equals(scenario)
+        || ("lego:wrong-once".equals(scenario) && !prompt.contains("bị máy chủ từ chối"))) {
+      out.put("statement", SQUARE);
+    } else if (prompt.contains("D.TG.CAN")) {
       out.put("statement", ISOSCELES);
     } else if (prompt.contains("D.TUG.VUONG")) {
       out.put("statement", SQUARE);

@@ -87,6 +87,8 @@ test('@TC-LEGO-027 "thêm câu tính thể tích": Nhận thì có ý mới, Ho�
   await say(page, 'thêm câu tính thể tích');
   await expect(page.getByTestId('s2e4-proposal')).toHaveAttribute('data-target', 'append');
   await expect(page.getByText('Máy đã tính lại: khớp')).toHaveCount(0);
+  // BUG-LEGO-19: thêm ý thì ô TRƯỚC không để trống
+  await expect(page.getByTestId('s2e4-proposal-before')).toHaveText('(thêm mới)');
   await click(page, 's2e4-accept', '/accept');
   await expect(draft).toContainText('Tính thể tích');
   await click(page, 's2e4-lego-undo', '/undo');
@@ -128,4 +130,41 @@ test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo m�
   await expect(page.getByTestId('s2e4-lego-report')).toBeDisabled();
   await expect(page.getByTestId('s2e4-lego-check')).toBeDisabled();
   await expect(page.getByTestId('s2e4-lego-source')).toContainText('Lời giải của AI');
+});
+
+test('BUG-LEGO-13 "Kho của tôi": tiêu đề bài vừa chốt dựng công thức, không hiện LaTeX thô', async ({ page, request }, info) => {
+  await open(page, request, 35, info);
+  await createDraft(page);
+  await click(page, 's2e4-lego-finalize', '/save');
+  await expect(page.getByTestId('s2e4-lego-saved')).toBeVisible();
+  await page.goto('/gv/kho-de-cua-toi');
+  const title = page.getByTestId('s2e6-card-title').first();
+  await expect(title.locator('.katex').first()).toBeVisible();
+  // innerText: bỏ chú giải TeX ẩn trong MathML của KaTeX
+  await expect(title).not.toContainText(/\$|\\/, { useInnerText: true });
+});
+
+test('BUG-LEGO-20 đáp số, lời giải chữ trần của AI thật được dựng công thức', async ({ page, request }, info) => {
+  await open(page, request, 36, info);
+  // AI giả lập trả LaTeX; thay bằng đúng chuỗi AI thật đã trả (RUN-LEGO-R2 AI-2)
+  await page.route('**/api/v1/teacher/lego/sessions/*/create', async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    body.draft.answer = 'a) AM = a / 2, SM = a√37 / 2; d) a³√3 / 4';
+    body.draft.solution = 'SM = √((3a)² + (a / 2)²) = a√37 / 2.';
+    await route.fulfill({ response: res, json: body });
+  });
+  await createDraft(page);
+  for (const testId of ['s2e4-lego-answer', 's2e4-lego-solution']) {
+    const box = page.getByTestId(testId);
+    await expect(box.locator('.katex').first()).toBeVisible();
+    await expect(box).not.toContainText(/ \/ |√\(|a√/, { useInnerText: true });
+  }
+});
+
+test('BUG-LEGO-12 điện thoại, không có bài nào gần: nói rõ ngay trên thẻ kết quả', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, request, 37, info);
+  await say(page, 'hình trụ, khoảng cách giữa hai đường thẳng chéo nhau');
+  await expect(page.getByTestId('s2e4-lego-miss')).toContainText('Chưa có bài nào gần điều kiện này.');
 });

@@ -64,12 +64,21 @@ public class LegoSessionService {
 
   private static final Logger log = LoggerFactory.getLogger(LegoSessionService.class);
 
-  /** PO-LEGO-05. */
-  static final int MAX_CHARS = 2000;
+  /** PO-LEGO-05: trần một tin chat / ghi chú. */
+  static final int MAX_CHARS = DraftService.MAX_CHARS;
 
   private static final int MAX_SUGGESTIONS = 12;
   private static final int MAX_OPTIONS = 8;
   private static final String PENDING = "pending";
+
+  /** Băm chữ đề còn giữ lời giải gần nhất, khi đề đã đổi mà lời giải mới chưa có (BUG-LEGO-14). */
+  private static final String STALE = "stale";
+
+  static final String STALE_NOTE = "Lời giải chưa cập nhật theo đề mới";
+
+  private static final String STALE_REFUSAL =
+      "Đã nhận đề xuất nhưng chưa soạn lại được lời giải. Lời giải cũ vẫn được giữ, chưa cập nhật"
+          + " theo đề mới. Thầy cô bấm \"Tạo lời giải với AI\" để thử lại, hoặc \"Hoàn tác\".";
 
   /** Thứ tự thẻ "Tôi hiểu là"; A, K, P giữ ngầm (chỉ xếp hạng / lọc), không lên thẻ. */
   static final List<String> SHOWN = List.of("M", "H", "D", "Q", "E", "C", "O");
@@ -492,14 +501,6 @@ public class LegoSessionService {
     return question.isEmpty() ? head : head + " " + question;
   }
 
-  private JsonNode ask(String task, String prompt, DraftAi.Check check, String failed) {
-    try {
-      return DraftAi.ask(ai::complete, mapper, task, prompt, check);
-    } catch (DraftAi.Failed f) {
-      throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, failed);
-    }
-  }
-
   // ---------------------------------------------------------------- sang pha chỉnh đề
 
   public LegoViews.Session use(UUID id, String itemCode) {
@@ -508,7 +509,7 @@ public class LegoSessionService {
     var loaded = solution.load(itemCode, me);
     LegoViews.Item i = loaded.view();
     String statement = LegoSolutionService.statementOf(i);
-    UUID draftId = draftService.create("text", statement).id();
+    UUID draftId = draftService.createFromLego(statement).id();
     change(
         id,
         me,
@@ -524,6 +525,8 @@ public class LegoSessionService {
             UUID docId = d.docId() != null ? d.docId() : newDoc(d, me, i);
             // phiên bản 1 = lời giải gốc; phiên bản sau có thể thuộc chữ đề đã đổi rồi hoàn tác
             put(map, d.statement(), docId, 1, i.answer(), loaded.base());
+          } else {
+            keep(r, d.statement(), map);
           }
           repo.update(
               new Row(
@@ -636,27 +639,26 @@ public class LegoSessionService {
             .filter(m -> "teacher".equals(m.role()))
             .map(LegoSessionRepository.Message::text)
             .collect(Collectors.joining("\n"));
+    String extra = note == null || note.isBlank() ? "" : "\nGhi chú: " + note.strip();
     JsonNode r =
-        ask(
-            "lego_create",
+        askCreate(
             "Điều kiện:\n"
                 + conditions
+                + LegoBrief.required(s.labels, names)
+                + LegoBrief.wishes(said + extra)
                 + "\nGiáo viên đã nói:\n"
                 + said
-                + (note == null || note.isBlank() ? "" : "\nGhi chú: " + note.strip()),
-            DraftAi.require(
-                n -> {
-                  int len = n.path("statement").asString("").strip().length();
-                  return len >= DraftService.MIN_CHARS && len <= DraftService.MAX_CHARS;
-                },
-                "thiếu \"statement\" (đề 10 đến 2000 ký tự)"),
-            "Chưa tạo được bài, thử lại");
-    UUID draftId = draftService.create("text", r.path("statement").asString().strip()).id();
+                + extra,
+            s.labels,
+            names);
+    UUID draftId = draftService.createFromLego(r.path("statement").asString().strip()).id();
     change(
         id,
         me,
         cur -> {
           fresh(draftId);
+          ObjectNode map = mapper.createObjectNode().put("aiCreated", true);
+          keep(cur, ownedDraft(draftId, me).statement(), map);
           repo.update(
               new Row(
                   cur.id(),
@@ -666,7 +668,7 @@ public class LegoSessionService {
                   cur.asked(),
                   draftId,
                   null,
-                  "{\"aiCreated\":true}"));
+                  mapper.writeValueAsString(map)));
         });
     saves.setSaved(id, null);
     // cùng đề thì DraftService dùng lại nháp cũ: vẫn dựng lại, vì phiên bản mới nhất của sổ cũ có
@@ -674,6 +676,51 @@ public class LegoSessionService {
     // thuộc một chữ đề khác (đã đổi rồi hoàn tác)
     build(id, me, ownedDraft(draftId, me));
     return view(id);
+  }
+
+  /**
+   * BUG-LEGO-17: đề AI trả phải đúng Hình / Đáy giáo viên đã xác nhận (đọc lại bằng bộ đọc luật);
+   * lệch thì hỏi lại một lần, vẫn lệch thì báo rõ, không nhận đề sai.
+   */
+  private JsonNode askCreate(
+      String prompt, Map<String, List<String>> wanted, Map<String, String> names) {
+    var parser = index.get().parser();
+    try {
+      return DraftAi.ask(
+          ai::complete,
+          mapper,
+          "lego_create",
+          prompt,
+          n -> {
+            String statement = n.path("statement").asString("").strip();
+            int len = statement.codePointCount(0, statement.length());
+            if (len < DraftService.MIN_CHARS || len > DraftService.MAX_LONG_CHARS) {
+              return "thiếu \"statement\" (đề "
+                  + DraftService.MIN_CHARS
+                  + " đến "
+                  + DraftService.MAX_LONG_CHARS
+                  + " ký tự)";
+            }
+            return LegoBrief.mismatch(wanted, parser.parse(statement), names);
+          });
+    } catch (DraftAi.Failed f) {
+      throw new AppException(
+          ErrorCode.DEPENDENCY_UNAVAILABLE,
+          f.getMessage().startsWith(LegoBrief.MISMATCH)
+              ? "AI đã ra đề hai lần vẫn sai điều kiện ("
+                  + f.getMessage().substring(LegoBrief.MISMATCH.length())
+                  + ") nên không nhận đề. Thầy cô bấm tạo lại, hoặc đổi điều kiện."
+              : "Chưa tạo được bài, thử lại");
+    }
+  }
+
+  /** Chữ đề này đã có lời giải trong phiên thì giữ lại, đừng ghi đè bằng bản trống. */
+  private void keep(Row r, String statement, ObjectNode map) {
+    String key = hash(statement);
+    JsonNode old = mapper.readTree(r.solutions()).path(key);
+    if (old.isObject() && !map.has(key)) {
+      map.set(key, old.deepCopy());
+    }
   }
 
   /** "Tạo lời giải với AI" cho bản nháp: chạy bốn bước đọc, dựng, giải, kiểm. */
@@ -827,7 +874,10 @@ public class LegoSessionService {
     ChatRow proposal = requirePending(draftId);
     JsonNode p = mapper.readTree(proposal.proposalJson());
     String was = hash(ownedDraft(draftId, me).statement());
-    boolean solved = mapper.readTree(row.solutions()).path(was).isObject();
+    JsonNode before = mapper.readTree(row.solutions());
+    // đề đang hiện lời giải (hoặc bản cũ chờ cập nhật): giữ dấu để không mất nó khi soạn lại hỏng
+    String kept = before.path(was).isObject() ? was : before.path(STALE).asString("");
+    boolean solved = before.path(kept).isObject();
     chat.accept(draftId, proposal.id(), after);
     // sửa tay khác đề xuất thì lời giải AI đề xuất không còn đúng cho đề mới
     boolean asProposed =
@@ -852,6 +902,9 @@ public class LegoSessionService {
             String answer = p.hasNonNull("answer") ? p.get("answer").asString() : lastValue(steps);
             put(map, d.statement(), d.docId(), version, answer, "ai");
           }
+          if (solved && !map.has(hash(d.statement()))) {
+            map.put(STALE, kept);
+          }
           repo.update(withSolutions(r, map));
         });
     // AI thật không trả lời giải kèm đề xuất (hoặc giáo viên đã sửa tay): đề trước đó có lời giải
@@ -867,7 +920,11 @@ public class LegoSessionService {
         log.warn("Lego: nhận đề xuất xong nhưng chưa soạn lại được lời giải ({})", e.getMessage());
       }
     }
-    return view(id);
+    LegoViews.Session out = view(id);
+    if (out.draft().solutionStale() && !running(draftId)) {
+      return render(owned(id, me, false), STALE_REFUSAL);
+    }
+    return out;
   }
 
   public LegoViews.Session reject(UUID id) {
@@ -1120,6 +1177,20 @@ public class LegoSessionService {
               .orElse(null);
     }
     var label = solution.label(source, d.statement(), text_);
+    // đề đổi mà chưa có lời giải mới: trả bản cũ riêng ra, không coi là lời giải của đề này
+    String staleText = null;
+    String staleAnswer = null;
+    String staleKey = mapper.readTree(r.solutions()).path(STALE).asString("");
+    JsonNode old = mapper.readTree(r.solutions()).path(staleKey);
+    if (!entry.isObject() && old.isObject()) {
+      staleText =
+          String.join(
+              "\n",
+              solutions.stepsOf(
+                  UUID.fromString(old.path("docId").asString()), old.path("version").asInt()));
+      staleAnswer = old.hasNonNull("answer") ? old.get("answer").asString() : null;
+      note = STALE_NOTE;
+    }
     LegoViews.Proposal proposal = null;
     ChatRow p = pending(d.id());
     if (p != null) {
@@ -1154,6 +1225,10 @@ public class LegoSessionService {
         machine,
         note,
         proposal,
-        chatRepo.editCount(d.id()));
+        chatRepo.editCount(d.id()),
+        staleText != null,
+        staleText,
+        staleAnswer,
+        solution.myVerdict(r.ownerId(), d.statement(), text_));
   }
 }

@@ -6,6 +6,7 @@ import { listGraded, myClasses, type Graded } from '../assign/api.ts';
 import { queue, returnAll, returnStatus, undoReturn, type Queue, type ReturnStatus } from '../review/api.ts';
 import { reviewPath } from '../review/logic.ts';
 import '../review/review.css';
+import { MathText } from '../../../shared/math/MathText.tsx';
 
 /**
  * S5-E4 · hàng chờ chấm C5-04 (US-S5E4-05) + Trả bài / Thu hồi (US-S5E4-07). T-261128-60.
@@ -95,7 +96,7 @@ export function QueuePage() {
               <option value="">Tất cả bài</option>
               {shown.map((g) => (
                 <option key={g.id} value={g.id}>
-                  {g.code} · {g.title}
+                  {g.code} · <MathText text={g.title} inline />
                 </option>
               ))}
             </select>

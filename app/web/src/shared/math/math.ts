@@ -24,8 +24,34 @@ export function looksLikeBareLatex(text: string): boolean {
   return !/\p{Ll}{3,}/u.test(rest);
 }
 
+/**
+ * Đề / tiêu đề bị máy chủ cắt ngang giữa công thức (tiêu đề 60 / 80 ký tự, thẻ đề 600) còn một `$` không đóng, làm cả
+ * cụm hiện LaTeX thô: bỏ công thức dở, thay bằng "…". `$` đứng trước khoảng trắng là chữ thường.
+ */
+function trimCutMath(text: string): string {
+  const cut = text.endsWith('…');
+  let open = -1;
+  let closer = '';
+  for (let i = 0; i < text.length; i++) {
+    if (open < 0) {
+      if (text[i] === '$') [open, closer] = [i, text[i + 1] === '$' ? '$$' : '$'];
+      else if (text.startsWith('\\(', i)) [open, closer] = [i, '\\)'];
+      else if (text.startsWith('\\[', i)) [open, closer] = [i, '\\]'];
+      else if (text[i] === '\\') i++;
+      if (open >= 0) i += closer.length - 1;
+    } else if (text.startsWith(closer, i)) {
+      i += closer.length - 1;
+      open = -1;
+    } else if (text[i] === '\\') i++;
+  }
+  if (open < 0) return text;
+  const tail = text.slice(open + closer.length);
+  if (/^\s/.test(tail) || (!cut && !/^[^$]*(\\[a-zA-Z]|[\^_{=])/.test(tail))) return text;
+  return `${text.slice(0, open).trimEnd()} …`;
+}
+
 export function splitMath(input: string | null | undefined): MathSegment[] {
-  const text = input ?? '';
+  const text = trimCutMath(input ?? '');
   if (!text) return [];
   const out: MathSegment[] = [];
   let buf = '';
@@ -92,7 +118,7 @@ const SYMBOLS: Record<string, string> = {
 
 /** Đổi LaTeX sang chữ Unicode (dùng cho <option>, title, aria-label và đoạn chữ còn sót lệnh). */
 export function latexToPlain(input: string | null | undefined): string {
-  let s = input ?? '';
+  let s = trimCutMath(input ?? '');
   if (!hasMath(s)) return s;
   s = s.replace(/\\\$/g, '\uE000').replace(/\$\$?|\\\(|\\\)|\\\[|\\\]/g, '').replace(/\uE000/g, '$');
   for (let k = 0; k < 4; k++) {
@@ -128,39 +154,148 @@ function sup(a: string): string {
 }
 
 const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-const ROOT = '√(?:\\d+|[a-zA-Z]|\\([^()$]{1,20}\\))';
-const FACTOR = `(?:${ROOT}|(?:\\d+(?:,\\d+)?|[a-zA-Zπ])[${SUPS}]*)`;
-/** Một biểu thức chữ trần: tích các thừa số, có thể chia cho MỘT số / căn / chữ (không đoán mẫu dài hơn). */
-const PLAIN = new RegExp(
-  `(?<![\\p{L}\\p{N}\\\\])(${FACTOR}+)(?:/(\\d+(?:${ROOT})?|${ROOT}|[a-zA-Z][${SUPS}]*)(?![\\p{L}\\p{N}√]))?(?![\\p{L}\\p{N}])`,
-  'gu',
-);
-const NEEDS_TYPESET = new RegExp(`[√${SUPS}]`);
 const MATH_SPAN = /(\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/;
 
-const texOf = (s: string) =>
-  s
-    .replace(new RegExp(`[${SUPS}]+`, 'g'), (m) => `^{${[...m].map((c) => SUPS.indexOf(c)).join('')}}`)
-    .replace(/√\(([^()]*)\)/g, '\\sqrt{$1}')
-    .replace(/√(\d+|[a-zA-Z])/g, '\\sqrt{$1}')
-    .replace(/sin|cos|tan|cot/g, '\\$& ')
-    .replace(/π/g, '\\pi ')
-    .replace(/(\d),(\d)/g, '$1{,}$2')
-    .trim();
+/** Một đoạn công thức chữ trần đã đọc được: `tex` để sắp chữ, `need` = đáng sắp chữ, `end` = vị trí sau đoạn. */
+type Plain = { tex: string; need: boolean; end: number; fraction?: [string, string] };
+
+const NUMBER = /\d+(?:,\d+)?/y;
+const LETTERS = /[a-zA-Z]+/y;
+const SUPERSCRIPT = new RegExp(`[${SUPS}]+`, 'y');
+
+function match(re: RegExp, s: string, at: number): string | null {
+  re.lastIndex = at;
+  return re.exec(s)?.[0] ?? null;
+}
+
+/** Thừa số: số, cụm chữ Latin, π, căn, (tổng); kèm số mũ / dấu độ. */
+function factor(s: string, at: number): Plain | null {
+  let tex: string;
+  let need = false;
+  let end: number;
+  let fraction: Plain['fraction'];
+  const num = match(NUMBER, s, at);
+  const word = num ? null : match(LETTERS, s, at);
+  if (num) [tex, end] = [num.replace(',', '{,}'), at + num.length];
+  else if (word) [tex, end] = [word.replace(/sin|cos|tan|cot/g, '\\$& '), at + word.length];
+  else if (s[at] === 'π') [tex, end] = ['\\pi ', at + 1];
+  else if (s[at] === '√') {
+    const radicand = s[at + 1] === '(' ? group(s, at + 1) : null;
+    const single = match(NUMBER, s, at + 1) ?? /^[a-zA-Z](?![a-zA-Z])/.exec(s.slice(at + 1))?.[0];
+    if (radicand) [tex, end] = [`\\sqrt{${radicand.tex}}`, radicand.end];
+    else if (single) [tex, end] = [`\\sqrt{${single}}`, at + 1 + single.length];
+    else return null;
+    need = true;
+  } else if (s[at] === '(') {
+    const inner = group(s, at);
+    if (!inner) return null;
+    [need, end, fraction] = [inner.need, inner.end, inner.fraction];
+    tex = inner.fraction ? `\\left(${inner.tex}\\right)` : `(${inner.tex})`;
+  } else return null;
+  const sup = match(SUPERSCRIPT, s, end);
+  if (sup) {
+    tex += `^{${[...sup].map((c) => SUPS.indexOf(c)).join('')}}`;
+    [need, end, fraction] = [true, end + sup.length, undefined];
+  }
+  if (s[end] === '°') [tex, end, fraction] = [`${tex}^{\\circ}`, end + 1, undefined];
+  return { tex, need, end, fraction };
+}
+
+/** Tích: thừa số viết liền hoặc nối bằng "·". `parts` để bỏ ngoặc thừa khi cả tử / mẫu là một (…). */
+function term(s: string, at: number): (Plain & { bare: string }) | null {
+  const first = factor(s, at);
+  if (!first) return null;
+  let { tex, need, end } = first;
+  let count = 1;
+  for (;;) {
+    const dot = /^ ?· ?/.exec(s.slice(end, end + 3))?.[0];
+    const next = factor(s, end + (dot?.length ?? 0));
+    if (!next) break;
+    tex += `${dot ? ' \\cdot ' : ''}${next.tex}`;
+    [need, end] = [need || next.need, next.end];
+    count++;
+  }
+  // (…) đứng một mình làm tử / mẫu của phân số thì không cần ngoặc nữa
+  const bare = count === 1 && s[at] === '(' && s[end - 1] === ')' ? tex.replace(/^(\\left)?\(([\s\S]*?)(\\right)?\)$/, '$2') : tex;
+  return { tex, bare, need, end };
+}
+
+/** "tích" hoặc "tích / tích". Gạch liền thì mẫu phải đơn giản (một số, căn hoặc chữ), tránh đoán sai "4/3πa³". */
+function quotient(s: string, at: number): Plain | null {
+  const top = term(s, at);
+  if (!top) return null;
+  const slash = /^ ?\/ ?/.exec(s.slice(top.end, top.end + 3))?.[0];
+  if (!slash) return top;
+  const from = top.end + slash.length;
+  const bottom = term(s, from);
+  if (!bottom || /[\p{L}\p{N}√/]/u.test(s[bottom.end] ?? '')) return top;
+  const den = s.slice(from, bottom.end);
+  if (slash === '/' && !/^(\d+(√(\d+|[a-zA-Z]|\([^()]*\)))?|√(\d+|[a-zA-Z]|\([^()]*\))|[a-zA-Z][⁰¹²³⁴⁵⁶⁷⁸⁹]*|\(.*\))$/.test(den)) return top;
+  // Không có căn / mũ: chỉ coi là phân số khi tử là biến hoặc đoạn thẳng và mẫu là số ("a / 2", "SM / 2"); "SB/SC", "1/2" giữ.
+  const simple = /^(\d*[a-z]|[A-Z]{2})(·(\d*[a-z]|[A-Z]{2}))*$/.test(s.slice(at, top.end)) && /^\d+$/.test(den);
+  const need = top.need || bottom.need || simple;
+  const tex = `\\dfrac{${top.bare}}{${bottom.bare}}`;
+  return { tex, need, end: bottom.end, fraction: [top.bare, bottom.bare] };
+}
+
+/** "( a + b − c )" bắt đầu tại `at`; trả nội dung không kèm ngoặc, `end` sau dấu đóng. */
+function group(s: string, at: number): Plain | null {
+  let i = at + 1;
+  let tex = '';
+  let need = false;
+  let fraction: Plain['fraction'];
+  for (let n = 0; ; n++) {
+    const q = quotient(s, i);
+    if (!q) return null;
+    tex += q.tex;
+    need ||= q.need;
+    fraction = n === 0 ? q.fraction : (fraction ?? q.fraction);
+    i = q.end;
+    const op = /^ ?[+−-] ?/.exec(s.slice(i, i + 3))?.[0];
+    if (!op) break;
+    tex += ` ${op.trim()} `;
+    i += op.length;
+  }
+  return s[i] === ')' ? { tex, need, end: i + 1, fraction } : null;
+}
+
+function typesetChunk(chunk: string): string {
+  let out = '';
+  let copied = 0;
+  for (let i = 0; i < chunk.length; i++) {
+    const c = chunk[i]!;
+    // không bắt đầu giữa một từ ("đa²")
+    if (c !== '(' && /[\p{L}\p{N}]/u.test(chunk[i - 1] ?? '') && !(c === '√')) continue;
+    const q = quotient(chunk, i);
+    if (!q || !q.need || /[\p{L}\p{N}]/u.test(chunk[q.end] ?? '')) continue;
+    out += `${chunk.slice(copied, i)}$${q.tex}$`;
+    copied = q.end;
+    i = q.end - 1;
+  }
+  return out + chunk.slice(copied);
+}
+
+/** Cả chuỗi là một đẳng thức ngắn ("SA = 3a") thì sắp chữ cả chuỗi; còn lại như `typesetPlain`. */
+export function typesetEquation(input: string | null | undefined): string {
+  const text = (input ?? '').trim().replace(/\.$/, '');
+  const sides = text.split(' = ');
+  if (sides.length > 1 && !/[a-zA-Z]{4,}|[$\\\n]/.test(text)) {
+    const tex = sides.map((side) => {
+      const g = group(`(${side})`, 0);
+      return g && g.end === side.length + 2 ? g.tex : null;
+    });
+    if (tex.every((x) => x !== null)) return `$${tex.join(' = ')}$`;
+  }
+  return typesetPlain(input);
+}
 
 /**
- * Công thức gõ bằng ký tự Unicode, không có `$…$` ("a³√3/24") -> bọc `$…$` để bộ dựng công thức sắp chữ.
- * Chỉ đụng cụm có căn hoặc số mũ; đoạn đã là toán hoặc còn lệnh LaTeX thì giữ nguyên.
+ * Công thức gõ bằng ký tự Unicode, không có `$…$` ("a³√3 / 4", "√((3a)² + (a / 2)²)") -> bọc `$…$` để bộ dựng công
+ * thức sắp chữ. Chỉ đụng cụm có căn, số mũ hoặc phân số "biến / số"; đoạn đã là toán hoặc còn lệnh LaTeX giữ nguyên.
  */
 export function typesetPlain(input: string | null | undefined): string {
   return (input ?? '')
     .split(MATH_SPAN)
-    .map((chunk, i) =>
-      i % 2 || /[$\\]/.test(chunk)
-        ? chunk
-        : chunk.replace(PLAIN, (m, num: string, den?: string) =>
-            !NEEDS_TYPESET.test(m) ? m : den ? `$\\dfrac{${texOf(num)}}{${texOf(den)}}$` : `$${texOf(num)}$`,
-          ),
-    )
+    .map((chunk, i) => (i % 2 || /[$\\]/.test(chunk) ? chunk : typesetChunk(chunk)))
     .join('');
 }

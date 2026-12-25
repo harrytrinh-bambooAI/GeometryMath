@@ -12,6 +12,7 @@ import { cutTitle } from './logic.ts';
 import { KIND_FILTERS, MSG } from './logic.ts';
 import './s2e6.css';
 import './uat79.css';
+import { MathText } from '../../shared/math/MathText.tsx';
 
 type View = { state: 'loading' } | { state: 'error'; error: unknown } | { state: 'ok'; items: Card[]; next: string | null; reviewer: boolean };
 
@@ -169,7 +170,7 @@ function Body(props: { view: View; shelf: Shelf; kind: KindFilter; onClear: () =
             data-testid="s2e6-card-title"
             title={latexToPlain(c.preview || c.title)}
           >
-            {c.title}
+            <MathText text={c.title} inline />
           </Link>
           {/* T-261128-79 (UAT-14): 2–3 dòng đầu của đề + "…" + khung xem nhanh toàn văn */}
           {c.preview && c.preview.trim() !== c.title.trim() ? (

@@ -29,7 +29,7 @@ export function TeacherListPage() {
         {load.data.items.map((s) => (
           <li key={s.id} className="card s2e8-row" data-testid={`s2e8-set-${s.id}`}>
             <div className="s2e8-grow">
-              <b>{s.title}</b>
+              <b><MathText text={s.title} inline /></b>
               <div className="s2e8-help">
                 {s.itemCount} câu{s.className ? ` · lớp ${s.className}` : ''}
                 {s.releaseAt ? ` · lời giải mở lúc ${formatVnDateTime(s.releaseAt)}` : ''}

@@ -50,7 +50,7 @@ export function DocPage() {
           <Icon name="prev" />
           Kho đề
         </Link>
-        <h1 className="s2e6-title">{doc.title}</h1>
+        <h1 className="s2e6-title"><MathText text={doc.title} inline /></h1>
       </div>
       <div className="card s2e6-detail">
         <CardLabels card={doc} testPrefix="s2e6-doc" />

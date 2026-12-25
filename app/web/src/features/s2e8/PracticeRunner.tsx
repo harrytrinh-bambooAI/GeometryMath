@@ -219,7 +219,7 @@ function QuestionCard({
     <div className="s2e8-play" data-testid="s2e8-question" data-position={index} data-state={item.state}>
       <section className="card s2e8-stage">
         <h1 className="s2e8-title" data-testid="s2e8-title">
-          {title}
+          <MathText text={title} inline />
         </h1>
         <p className="s2e8-statement" data-math data-testid="s2e8-statement">
           <MathText text={item.statement} />

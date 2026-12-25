@@ -140,7 +140,7 @@ export function SolutionTab({ id, model }: { id: string; model: HelpModel }) {
           <li key={i}>
             <button type="button" className={`e4-step${i === step ? ' on' : ''}`} aria-current={i === step ? 'step' : undefined}
               data-testid={tid('e4', 'step', i + 1)} onClick={() => setStep(i)}>
-              Bước {i + 1}: {s.title}
+              Bước {i + 1}: <MathText text={s.title} inline />
             </button>
             {i === step && (
               <div className="card e4-step-card" data-testid={tid('e4', 'step', 'card')}>

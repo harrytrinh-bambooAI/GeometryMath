@@ -142,13 +142,13 @@ function Variants({ docId, initial }: { docId: string; initial: VariantItem[] })
           <li key={v.id} className="s2e9-row" data-testid={`s2e9-variant-${i + 1}`} data-doc={v.docId}>
             <div className="s2e9-grow">
               <Link className="s2e9-link" to={`/gv/xuat-de/de/${v.docId}`} data-testid={`s2e9-variant-open-${i + 1}`}>
-                {v.title}
+                <MathText text={v.title} inline />
               </Link>
               <p className="s2e9-statement" data-math>
                 <MathText text={v.statement} />
               </p>
               <span className="s2e9-help" data-math data-testid={`s2e9-variant-answer-${i + 1}`}>
-                Đáp số (engine): {v.answer}
+                Đáp số (engine): <MathText text={v.answer} inline />
                 {v.approx && v.answer.includes('√') ? ` ≈ ${v.approx}` : ''}
               </span>
             </div>
@@ -299,7 +299,7 @@ export function DocToolsPage() {
           Đề của tôi
         </Link>
         <h1 className="s2e9-title" data-testid="s2e9-doc-title">
-          {item.title}
+          <MathText text={item.title} inline />
         </h1>
       </div>
       <div className="s2e9-cols">

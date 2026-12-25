@@ -125,9 +125,19 @@ public class LegoSolutionService {
     if (solution == null || solution.isBlank() || base == null) {
       return new Label(null, 0);
     }
-    var tally = repo.tally(key(key(statement) + key(solution)));
+    var tally = repo.tally(hash(statement, solution));
     boolean agreed = tally.right() >= threshold && tally.wrong() == 0;
     return new Label(agreed ? "nguoi-dung" : base, tally.right());
+  }
+
+  String myVerdict(UUID userId, String statement, String solution) {
+    return solution == null || solution.isBlank()
+        ? null
+        : repo.myVerdict(userId, hash(statement, solution)).orElse(null);
+  }
+
+  private static String hash(String statement, String solution) {
+    return key(key(statement) + key(solution));
   }
 
   // ---------------------------------------------------------------- bài đầy đủ
@@ -161,10 +171,11 @@ public class LegoSolutionService {
             null,
             0,
             threshold,
-            i.sourceLabel());
+            i.sourceLabel(),
+            null);
     // bài nhóm "ai" chưa có lời giải trong kho (§3(g)): dùng bản đã sinh trước đó nếu có
     if ("nguon".equals(i.solutionSource()) && secret != null && secret.solution() != null) {
-      return solved(view, "nguon", secret.solution(), null);
+      return solved(view, me, "nguon", secret.solution(), null);
     }
     return generated(view, me, null);
   }
@@ -189,11 +200,12 @@ public class LegoSolutionService {
             null,
             0,
             threshold,
-            OWN_SOURCE);
+            OWN_SOURCE,
+            null);
     String solution = savedSolution(r);
     return solution == null
         ? generated(view, me, r)
-        : solved(view, r.solutionSource(), solution, r);
+        : solved(view, me, r.solutionSource(), solution, r);
   }
 
   String savedSolution(LegoContributionRepository.Row r) {
@@ -206,11 +218,17 @@ public class LegoSolutionService {
       LegoViews.Item view, AuthPrincipal me, LegoContributionRepository.Row saved) {
     Optional<String> kept =
         repo.aiSolution(me.orgId(), me.userId(), view.code(), key(statementOf(view)));
-    return kept.isPresent() ? solved(view, "ai", kept.get(), saved) : new Loaded(view, null, saved);
+    return kept.isPresent()
+        ? solved(view, me, "ai", kept.get(), saved)
+        : new Loaded(view, null, saved);
   }
 
   private Loaded solved(
-      LegoViews.Item i, String base, String solution, LegoContributionRepository.Row saved) {
+      LegoViews.Item i,
+      AuthPrincipal me,
+      String base,
+      String solution,
+      LegoContributionRepository.Row saved) {
     Label l = label(base, statementOf(i), solution);
     return new Loaded(
         new LegoViews.Item(
@@ -223,7 +241,8 @@ public class LegoSolutionService {
             l.source(),
             l.confirmed(),
             threshold,
-            i.source()),
+            i.source(),
+            myVerdict(me.userId(), statementOf(i), solution)),
         base,
         saved);
   }
@@ -283,7 +302,7 @@ public class LegoSolutionService {
     if (t.solution() == null || t.solution().isBlank()) {
       throw new AppException(ErrorCode.CONFLICT, "Bài chưa có lời giải để kiểm");
     }
-    repo.vote(me.userId(), key(key(t.statement()) + key(t.solution())), ref, verdict);
+    repo.vote(me.userId(), hash(t.statement(), t.solution()), ref, verdict);
     Label l = label(t.base(), t.statement(), t.solution());
     return new LegoViews.CheckResult(l.source(), l.confirmed(), threshold);
   }

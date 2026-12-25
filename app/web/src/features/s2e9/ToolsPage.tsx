@@ -8,6 +8,7 @@ import { ExportPanel } from './ExportPanel.tsx';
 import { Labels } from './Labels.tsx';
 import { useFetch } from './useFetch.ts';
 import './s2e9.css';
+import { latexToPlain, MathText } from '../../shared/math/MathText.tsx';
 
 /**
  * S2-E9 · "Xuất đề" (US-S2E9-02; chưa có khung thiết kế, QA-S2E9-01: dựng bằng component sẵn có). Danh sách đề
@@ -47,14 +48,14 @@ export function ToolsPage() {
                       type="checkbox"
                       checked={order >= 0}
                       onChange={() => toggle(d.id)}
-                      aria-label={`Chọn đề ${d.title}`}
+                      aria-label={`Chọn đề ${latexToPlain(d.title)}`}
                       data-testid={`s2e9-pick-${i + 1}`}
                     />
                     {order >= 0 ? <span className="chip" data-testid={`s2e9-order-${i + 1}`}>{order + 1}</span> : null}
                   </label>
                   <div className="s2e9-grow">
                     <Link className="s2e9-link" to={`de/${d.id}`} data-testid={`s2e9-open-${i + 1}`}>
-                      {d.title}
+                      <MathText text={d.title} inline />
                     </Link>
                     <Labels machine={d.machineLabel} human={d.humanLabel} kind={d.kind} />
                   </div>

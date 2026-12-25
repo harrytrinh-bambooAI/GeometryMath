@@ -64,7 +64,7 @@ export function ClassErrorsPage() {
       <h2>Cả lớp hay sai ở đâu</h2>
       {data && (
         <p className="s5e5-muted">
-          {data.code} · {data.title} · {data.approved} bài đã duyệt
+          {data.code} · <MathText text={data.title} inline /> · {data.approved} bài đã duyệt
         </p>
       )}
       {data?.message && (

@@ -4,7 +4,7 @@ import { Icon } from '../../shared/ui/Icon.tsx';
 import { checkVersion, setStatedAnswer, takeMachineAnswer } from '../s2e5/api.ts';
 import { buildDraft, cancelJob, confirmText, createDraft, fetchCurrent, fetchDraft, fetchJob, retryJob, updateDraft, uploadImage, type DraftView, type JobView } from './api.ts';
 import { ImageCells } from './ImageCells.tsx';
-import { lengthIssue, MAX_CHARS, MSG, pickImage, charCount } from './logic.ts';
+import { draftLimit, lengthIssue, MSG, pickImage, charCount } from './logic.ts';
 import { Labels, ResultPanel, Stages } from './Parts.tsx';
 import { Unbuildable } from './Unbuildable.tsx';
 import { MathText } from '../../shared/math/MathText.tsx';
@@ -53,7 +53,7 @@ export function AddProblemPage() {
   /** Lưu chữ đang gõ thành nháp ở máy chủ (BR-S2E3-04); tạo nháp ở lần gõ đầu. */
   const persist = useCallback(async (value: string): Promise<DraftView | null> => {
     pending.current = null;
-    if (charCount(value) > MAX_CHARS) return draftRef.current;
+    if (charCount(value) > draftLimit(draftRef.current)) return draftRef.current;
     const d = draftRef.current;
     try {
       if (!d) {
@@ -176,7 +176,8 @@ export function AddProblemPage() {
 
   if (!loaded) return <p className="muted" aria-busy="true" data-testid="s2e3-loading">Đang tải…</p>;
 
-  const issue = lengthIssue(text);
+  const limit = draftLimit(draft);
+  const issue = lengthIssue(text, limit);
   const running = job?.state === 'running';
   const image = draft?.source === 'image';
   const unsure = draft?.cells.some((c) => c.state === 'unsure') ?? false;
@@ -281,7 +282,7 @@ export function AddProblemPage() {
             />
             <div className="s2e3-row">
               <span className={`s2e3-sub${issue && issue !== MSG.empty ? ' bad' : ' muted'}`} data-testid="s2e3-length">
-                {issue ?? `${charCount(text)} / ${MAX_CHARS} ký tự`}
+                {issue ?? `${charCount(text)} / ${limit} ký tự`}
               </span>
               {draft && draft.status !== 'editing' && !running && (
                 <span className="s2e3-sub muted" data-testid="s2e3-edit-hint">

@@ -3,6 +3,10 @@ import { Icon } from '../../shared/ui/Icon.tsx';
 import type { ProposalView } from './api.ts';
 import { MathText } from '../../shared/math/MathText.tsx';
 
+/** Trần "Sửa tay" của máy chủ (DraftChatService.accept): đáp số 100, đề / ý hỏi 500. */
+const MAX_EDIT_ANSWER = 100;
+const MAX_EDIT_TEXT = 500;
+
 /**
  * Một đề xuất của AI đang chờ (BR-S2E4-02): đã đổi gì (TRƯỚC / SAU), dựa trên nguồn nào, chỗ nào AI chưa chắc.
  * "Sửa tay" cho sửa phần SAU rồi mới Nhận; "Bác" giữ nguyên nháp.
@@ -57,7 +61,7 @@ export function ProposalPanel({
         <div className="s2e4-diff-cell before">
           <span className="s2e4-cap">TRƯỚC · {proposal.target === 'answer' ? 'đáp số đề ghi' : 'bản nháp hiện tại'}</span>
           <span className="s2e4-diff-text" data-math data-testid="s2e4-proposal-before">
-            <MathText text={format(proposal.before)} />
+            {proposal.before.trim() ? <MathText text={format(proposal.before)} /> : <em>(thêm mới)</em>}
           </span>
         </div>
         <div className="s2e4-diff-cell after">
@@ -66,7 +70,7 @@ export function ProposalPanel({
             <input
               type="text"
               value={after}
-              maxLength={500}
+              maxLength={proposal.target === 'answer' ? MAX_EDIT_ANSWER : MAX_EDIT_TEXT}
               aria-label="Sửa tay phần sau"
               onChange={(e) => setAfter(e.target.value)}
               data-math

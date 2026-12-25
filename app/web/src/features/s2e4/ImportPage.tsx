@@ -4,7 +4,7 @@ import { ApiError } from '../../shared/api/errors.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { createDrafts, importFile, type ImportItem, type ImportView } from './api.ts';
 import { defaultSelection, formatSize, MSG, pickFile, refLink, summarize } from './logic.ts';
-import { MathText } from '../../shared/math/MathText.tsx';
+import { latexToPlain, MathText } from '../../shared/math/MathText.tsx';
 
 /**
  * C2-04b…d "Nhập từ tệp" (US-S2E4-02, 03; Design/prototype/s23c.js c2-04b-import-tach-bai, c2-04d-import-loi-tep).
@@ -186,7 +186,7 @@ function ItemRow({ it, checked, disabled, onToggle }: { it: ImportItem; checked:
         checked={checked}
         disabled={disabled || !it.selectable || Boolean(it.draftId)}
         onChange={onToggle}
-        aria-label={`Chọn ${it.title}`}
+        aria-label={`Chọn ${latexToPlain(it.title)}`}
         data-testid={`s2e4-item-check-${it.index}`}
       />
       <label className="s2e4-imp-body" htmlFor={`s2e4-item-check-${it.index}`}>

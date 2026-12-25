@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { formatVnDateTime } from '../../shared/time/vnTime.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { errorText, MSG, newKey, setsApi, STATUS_LABEL, useLoad, type SetLine } from './api.ts';
+import { MathText } from '../../shared/math/MathText.tsx';
 
 type Tab = 'assigned' | 'draft' | 'closed' | 'archived';
 const TABS: Array<[Tab, string]> = [
@@ -79,7 +80,7 @@ export function TeacherSetsPage() {
         {shown.map((s) => (
           <li key={s.id} className="card s3e2-item" data-testid={`s3e2-set-${s.id}`}>
             <div className="s3e2-grow">
-              <b>{s.title}</b>
+              <b><MathText text={s.title} inline /></b>
               <div className="s3e2-help">
                 {s.itemCount} đề{s.className ? ` · lớp ${s.className}` : ''}
                 {s.dueAt ? ` · hạn ${formatVnDateTime(s.dueAt)}` : ''}
@@ -112,7 +113,7 @@ export function TeacherSetsPage() {
         <div className="s3e2-banner yel" role="dialog" aria-label="Xác nhận" data-testid="s3e2-ask">
           {ask.action === 'close' ? (
             <>
-              <b>Đóng {ask.set.title}? Đóng là một chiều, không mở lại được.</b>
+              <b>Đóng <MathText text={ask.set.title} inline />? Đóng là một chiều, không mở lại được.</b>
               <p className="s3e2-help">
                 Em không gửi thêm đáp số và không xin thêm gợi ý; em vẫn xem kết quả của mình; lịch mở lời giải vẫn chạy; bảng lớp
                 vẫn đọc được số liệu.
@@ -120,7 +121,7 @@ export function TeacherSetsPage() {
             </>
           ) : (
             <>
-              <b>Lưu trữ {ask.set.title}?</b>
+              <b>Lưu trữ <MathText text={ask.set.title} inline />?</b>
               <p className="s3e2-help">Bộ rời “Bài đang giao” và danh sách chính của học sinh, nằm ở mục “Bộ đã lưu trữ”. Bảng lớp vẫn đọc được số liệu.</p>
             </>
           )}

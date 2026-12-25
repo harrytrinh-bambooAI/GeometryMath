@@ -407,7 +407,16 @@ class LegoSaveIT extends AbstractE1IT {
     assertThat(used.path("draft").path("solutionSource").asString()).isEqualTo("nguoi-dung");
     assertThat(used.path("draft").path("confirmed").asInt()).isEqualTo(3);
 
-    assertThat(check(34, "itemCode", code, "sai").path("source").asString()).isEqualTo("nguon");
+    // đủ người kiểm vẫn "Báo sai" được: về chờ kiểm lại, bộ đếm giữ các lượt đúng
+    JsonNode wrong = check(34, "itemCode", code, "sai");
+    assertThat(wrong.path("source").asString()).isEqualTo("nguon");
+    assertThat(wrong.path("confirmed").asInt()).isEqualTo(3);
+    // BUG-LEGO-15: màn nhớ lượt của chính mình sau khi tải lại
+    assertThat(item(34, code).path("myVerdict").asString()).isEqualTo("sai");
+    assertThat(item(30, code).path("myVerdict").asString()).isEqualTo("dung");
+    assertThat(item(35, code).path("myVerdict").isNull()).isTrue();
+    assertThat(ok(get(BASE + "/sessions/" + id, tk(33))).path("draft").path("myVerdict").isNull())
+        .isTrue();
     assertThat(item(30, code).path("solutionSource").asString()).isEqualTo("nguon");
     assertThat(send(30, "/solutions/check", Map.of("itemCode", code, "verdict", "x")).statusCode())
         .isEqualTo(400);
@@ -587,7 +596,7 @@ class LegoSaveIT extends AbstractE1IT {
   }
 
   @Test
-  @DisplayName("BUG-LEGO-08 · trùng y hệt đề đã lưu: hỏi trước; force trả bản đã có")
+  @DisplayName("BUG-LEGO-08, 11 · trùng y hệt: hỏi trước; 'vẫn lưu' báo đúng lý do")
   void exactDuplicateAsksFirst() throws Exception {
     String text = "Cho hình chóp chốt trùng y hệt. Tính thể tích khối chóp.";
     JsonNode first = save(33, withDraft(33, text), NEW_FORM, false).path("saved");
@@ -597,9 +606,12 @@ class LegoSaveIT extends AbstractE1IT {
     assertThat(asked.path("saved").isNull()).as(asked.toString()).isTrue();
     assertThat(asked.path("duplicate").path("code").asString()).startsWith("gv-");
 
-    JsonNode forced = save(33, second, NEW_FORM, true).path("saved");
-    assertThat(forced.path("docId").asString()).isEqualTo(first.path("docId").asString());
-    assertThat(forced.path("added").asBoolean()).isFalse();
+    // BUG-LEGO-11: "Vẫn lưu" khi trùng y hệt không thêm được bản: báo đúng lý do
+    assertThat(asked.path("duplicate").path("exact").asBoolean()).isTrue();
+    var forced =
+        send(33, "/sessions/" + second + "/save", Map.of("layers", NEW_FORM, "force", true));
+    assertThat(forced.statusCode()).isEqualTo(409);
+    assertThat(forced.body()).contains("trùng y hệt");
     assertThat(rows("lego_contribution")).isEqualTo(1);
 
     // chọn "Dùng bài đã có" rồi chốt thì không hỏi lại
@@ -609,6 +621,65 @@ class LegoSaveIT extends AbstractE1IT {
     JsonNode used = save(33, third, NEW_FORM, false);
     assertThat(used.path("duplicate").isNull()).isTrue();
     assertThat(used.path("saved").path("added").asBoolean()).isFalse();
+  }
+
+  // ---------------------------------------------------------------- lỗi RUN-LEGO-R2
+
+  @Test
+  @DisplayName(
+      "BUG-LEGO-14 · Nhận đề xuất mà soạn lại hỏng: giữ lời giải cũ có cờ, báo và thử lại được")
+  void failedRebuildKeepsTheOldSolution() throws Exception {
+    String id = open(33);
+    JsonNode used = call(33, "/sessions/" + id + "/use", Map.of("itemCode", solvedItem()));
+    String old = used.path("draft").path("solution").asString();
+    say(33, id, "thêm câu tính thể tích");
+    JsonNode s = act(33, id, "accept");
+    JsonNode d = s.path("draft");
+    assertThat(d.path("solution").isNull()).as(d.toString()).isTrue();
+    assertThat(d.path("solutionStale").asBoolean()).isTrue();
+    assertThat(d.path("staleSolution").asString()).isEqualTo(old);
+    assertThat(d.path("machineNote").asString()).contains("chưa cập nhật theo đề mới");
+    assertThat(s.path("refusal").asString()).contains("chưa soạn lại được lời giải");
+    // tải lại vẫn còn; nhận thêm một đề xuất nữa cũng không mất
+    assertThat(
+            ok(get(BASE + "/sessions/" + id, tk(33)))
+                .path("draft")
+                .path("staleSolution")
+                .asString())
+        .isEqualTo(old);
+    say(33, id, "thêm câu tính khoảng cách");
+    assertThat(act(33, id, "accept").path("draft").path("staleSolution").asString()).isEqualTo(old);
+    act(33, id, "undo");
+    d = act(33, id, "undo").path("draft");
+    assertThat(d.path("solution").asString()).isEqualTo(old);
+    assertThat(d.path("solutionStale").asBoolean()).isFalse();
+  }
+
+  @Test
+  @DisplayName(
+      "BUG-LEGO-14 · tạo lại đúng đề đó mà soạn lời giải hỏng: không ghi đè lời giải đã có")
+  void failedRecreateKeepsTheSolution() throws Exception {
+    String id = open(39);
+    say(39, id, EXAMPLE);
+    String first = act(39, id, "create").path("draft").path("solution").asString();
+    assertThat(first).isNotBlank();
+    boxAi("không phải JSON");
+    assertThat(act(39, id, "create").path("draft").path("solution").asString()).isEqualTo(first);
+  }
+
+  @Test
+  @DisplayName("K-GEOUX33 · đề đã lưu dài hơn 2.000 ký tự: 'Dùng bài này' chạy được")
+  void longSavedStatementCanBeReused() throws Exception {
+    String id = withDraft(33, "Cho hình chóp dài. Tính thể tích khối chóp.");
+    JsonNode saved = save(33, id, NEW_FORM, false);
+    assertThat(saved.path("saved").isNull()).isFalse();
+    String longText = "Cho hình chóp S.ABC. " + "Dữ kiện dài. ".repeat(200);
+    jdbc.sql("UPDATE lego_contribution SET statement = :s").param("s", longText).update();
+    String code = "gv-" + jdbc.sql("SELECT id FROM lego_contribution").query(UUID.class).single();
+    JsonNode s = call(33, "/sessions/" + open(33) + "/use", Map.of("itemCode", code));
+    assertThat(s.path("draft").path("stem").asString()).hasSizeGreaterThan(2000);
+    String draft = s.path("draft").path("id").asString();
+    assertThat(ok(get(DRAFTS + "/" + draft, tk(33))).path("maxChars").asInt()).isEqualTo(4000);
   }
 
   // ---------------------------------------------------------------- thêm / bỏ ý

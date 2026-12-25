@@ -77,7 +77,7 @@ function QueueItem({ row, result, onDone }: { row: QueueRow; result?: string; on
   return (
     <li className="card s2e6-card s2e6-queue-row" data-testid={`s2e6-queue-${row.docId}`}>
       <div className="s2e6-row">
-        <b className="s2e6-grow">{row.title}</b>
+        <b className="s2e6-grow"><MathText text={row.title} inline /></b>
         <span className="chip">{row.kindLabel}</span>
         <span className="s2e6-help">
           {row.ownerName} · {formatVnDateTime(row.submittedAt)}

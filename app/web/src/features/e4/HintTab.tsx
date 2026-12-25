@@ -4,6 +4,7 @@ import { tid } from '../../shared/testid.ts';
 import { e4Api, isNetworkError, M } from './api.ts';
 import { KwText } from './Lecture.tsx';
 import type { HelpModel } from './useHelp.ts';
+import { MathText } from '../../shared/math/MathText.tsx';
 
 /**
  * Tab "Gợi ý" (US-GEO-404): "Tiến độ của em k/3", gợi ý đã xem hiện sẵn (không cần bấm lại), nút xin mức kế tiếp —
@@ -53,7 +54,7 @@ export function HintTab({ id, model }: { id: string; model: HelpModel }) {
             // vỏ ngoài giữ mã e3-hint-n của khung E3 (TC-GEO-0346: gợi ý đã xem còn sau khi xoay máy)
             <div key={h.level} data-testid={tid('e3', 'hint', h.level)}>
               <div className="card e4-hint" data-testid={tid('e4', 'hint', h.level)}>
-                <strong data-testid={tid('e4', 'hint', h.level, 'title')}>{h.title}</strong>
+                <strong data-testid={tid('e4', 'hint', h.level, 'title')}><MathText text={h.title} inline /></strong>
                 <p>
                   <KwText text={h.body} testId={tid('e4', 'hint', h.level, 'body')} />
                 </p>

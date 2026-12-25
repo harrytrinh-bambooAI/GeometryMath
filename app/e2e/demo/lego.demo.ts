@@ -50,10 +50,12 @@ test('10-lego-soan-de | Soạn đề bằng chat', async ({ page, request, demo 
         Object.assign(badge.style, { top: 'auto', right: 'auto', bottom: '6px', left: '6px', fontSize: '13px' });
       }
       const st = document.createElement('style');
-      st.textContent = '#__demo_cap{font-size:25px!important;width:max-content;max-width:1100px!important;bottom:32px!important}';
+      // Phụ đề nằm ở dải riêng dưới đáy: app cuộn trong #root thấp hơn màn hình, nên phụ đề không đè lên dòng nào.
+      st.textContent = `#__demo_cap{font-size:25px!important;width:max-content;max-width:1100px!important;bottom:8px!important}
+        html,body{overflow:hidden}
+        #root{height:calc(100vh - 112px);overflow-y:auto}
+        body:has(#root)::after{content:'';position:fixed;left:0;right:0;bottom:0;height:112px;background:#0f172a;z-index:2147483646}`;
       document.head.appendChild(st);
-      // chừa chỗ để phụ đề ở đáy không che nút cuối trang
-      document.body.style.paddingBottom = '200px';
     });
   });
   await importCatalog(request);

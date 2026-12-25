@@ -54,6 +54,7 @@ export interface Item {
   confirmed: number;
   threshold: number;
   source?: string;
+  myVerdict?: 'dung' | 'sai' | null;
 }
 
 /** Ô chữ đọc từ ảnh (cùng hình dạng `CellView` của s2e3; khai lại để logic chạy được bằng node, không kéo theo DOM). */
@@ -62,6 +63,8 @@ export interface CellView {
   text: string;
   confidence: number;
   state: 'ok' | 'unsure' | 'fixed' | 'confirmed';
+  /** Chỗ AI nghi đề in lỗi (BUG-LEGO-18). */
+  suspect?: string | null;
 }
 
 /** Đề xuất đang chờ: như `ProposalView` của DraftChatService, thêm lời giải sau đổi và cảnh báo khi bỏ một ý. */
@@ -89,6 +92,11 @@ export interface Draft {
   confirmed: number;
   threshold: number;
   machine: 'ok' | 'review' | 'unchecked';
+  myVerdict?: 'dung' | 'sai' | null;
+  /** Đề đã đổi mà chưa soạn lại được lời giải (BUG-LEGO-14): `solution` null, bản đề cũ ở `stale*`. */
+  solutionStale?: boolean;
+  staleSolution?: string | null;
+  staleAnswer?: string | null;
   /** Vì sao máy để "Cần xem lại" (vd. toạ độ do AI tự đặt); null = không có lý do riêng. */
   machineNote?: string | null;
   proposal: Proposal | null;
@@ -105,6 +113,8 @@ export interface SaveResult {
 
 /** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
 export interface Duplicate {
+  /** Trùng y hệt đề đã lưu: không lưu thêm được (BUG-LEGO-11). */
+  exact?: boolean;
   code: string;
   stem: string;
   parts: string[];
@@ -123,6 +133,8 @@ export interface ImageRead {
   cells: CellView[];
   /** Lời báo của máy chủ (chữ trong ảnh vượt trần, phần sau sẽ mất). */
   notice?: string | null;
+  /** Trần ký tự của nháp theo máy chủ; không có thì 4000. */
+  maxChars?: number | null;
 }
 
 /** temp1 */

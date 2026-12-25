@@ -38,10 +38,16 @@ public class DraftService {
   public static final int MAX_CHARS = 2000;
 
   /** Đề đọc từ ảnh được dài hơn (ảnh cả trang ra ~2.600 ký tự); vượt thì báo, không cắt lặng. */
-  public static final int MAX_IMAGE_CHARS = 4000;
+  /** Trần đề dài: chữ đọc từ ảnh cả trang và đề màn "Soạn đề" dùng lại / AI tạo. Gõ tay: 2000. */
+  public static final int MAX_LONG_CHARS = 4000;
 
   public static int maxChars(String source) {
-    return "image".equals(source) ? MAX_IMAGE_CHARS : MAX_CHARS;
+    return "image".equals(source) ? MAX_LONG_CHARS : MAX_CHARS;
+  }
+
+  /** Nháp đang dài hơn trần gõ tay (đề dùng lại từ ảnh) thì vẫn sửa / dựng được. */
+  public static int maxChars(DraftRow d) {
+    return chars(d.statement().strip()) > MAX_CHARS ? MAX_LONG_CHARS : maxChars(d.source());
   }
 
   public static final int PER_HOUR = 20;
@@ -88,13 +94,28 @@ public class DraftService {
             .map(CellView::text)
             .filter(t -> !t.isBlank())
             .collect(java.util.stream.Collectors.joining(" "));
-    return chars(full) <= MAX_IMAGE_CHARS
+    return chars(full) <= MAX_LONG_CHARS
         ? null
         : "Chữ trong ảnh dài "
             + chars(full)
             + " ký tự, đề chỉ giữ "
-            + MAX_IMAGE_CHARS
+            + MAX_LONG_CHARS
             + " ký tự đầu. Bấm \"Sửa chữ\" để bỏ phần thừa hoặc chụp riêng từng câu.";
+  }
+
+  /** Lời báo trên màn soát chữ: phần bị cắt và chỗ nghi lỗi in còn chờ giáo viên xem. */
+  static String imageNotice(String statement, List<CellView> cells) {
+    String suspects =
+        cells.stream()
+            .filter(c -> c.suspect() != null && c.unsure())
+            .map(CellView::suspect)
+            .collect(java.util.stream.Collectors.joining("; "));
+    String typo =
+        suspects.isEmpty()
+            ? null
+            : "Chỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): " + suspects + ".";
+    String cut = cutNotice(statement, cells);
+    return typo == null ? cut : cut == null ? typo : cut + " " + typo;
   }
 
   private static int chars(String s) {
@@ -142,10 +163,19 @@ public class DraftService {
 
   /** Tạo nháp (BR-S2E3-05: quá 20 nháp trong giờ = RATE_LIMITED kèm Retry-After, không tạo). */
   public DraftView create(String source, String statement) {
+    return create(source, statement, MAX_CHARS);
+  }
+
+  /** Màn "Soạn đề": đề từ bài đã lưu / AI tạo được dài như đề đọc từ ảnh. */
+  public DraftView createFromLego(String statement) {
+    return create("text", statement, MAX_LONG_CHARS);
+  }
+
+  private DraftView create(String source, String statement, int max) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
     String src = "image".equals(source) ? "image" : "text";
     String text = statement == null ? "" : statement;
-    checkLength(text, MAX_CHARS, false);
+    checkLength(text, max, false);
     if (repo.createdLastHour(me.userId()) >= PER_HOUR) {
       throw AppException.rateLimited(
           Duration.ofSeconds(repo.retryAfterSeconds(me.userId())),
@@ -204,7 +234,7 @@ public class DraftService {
         text = String.join(" ", parts).strip();
       }
     }
-    checkLength(text, maxChars(d.source()), false);
+    checkLength(text, maxChars(d), false);
     boolean changed = !text.strip().equals(d.statement().strip());
     repo.updateText(d.id(), text, cellsJson, changed ? false : d.textConfirmed());
     if (changed && !"editing".equals(d.status())) {
@@ -284,7 +314,7 @@ public class DraftService {
       source = mapper.createArrayNode(); // ảnh không phải đề: không đoán chữ
     }
     for (JsonNode c : source) {
-      String text = c.path("text").asString("").strip();
+      String text = OcrText.withoutAnswerBlank(c.path("text").asString("").strip());
       if (text.isEmpty()) {
         continue;
       }
@@ -292,13 +322,18 @@ public class DraftService {
       ObjectNode o = mapper.createObjectNode();
       o.put("text", text);
       o.put("confidence", conf);
-      o.put("state", DraftViews.cellState(conf));
+      // BUG-LEGO-18: chỗ AI nghi lỗi in thì giữ chữ gốc và tô vàng cho giáo viên quyết
+      String suspect = c.path("suspect").asString("").strip();
+      if (!suspect.isEmpty()) {
+        o.put("suspect", suspect.length() > 200 ? suspect.substring(0, 200) : suspect);
+      }
+      o.put("state", suspect.isEmpty() ? DraftViews.cellState(conf) : "unsure");
       cells.add(o);
       parts.add(text);
     }
     String statement = String.join(" ", parts).strip();
-    if (chars(statement) > MAX_IMAGE_CHARS) {
-      statement = statement.substring(0, statement.offsetByCodePoints(0, MAX_IMAGE_CHARS));
+    if (chars(statement) > MAX_LONG_CHARS) {
+      statement = statement.substring(0, statement.offsetByCodePoints(0, MAX_LONG_CHARS));
     }
     repo.updateText(d.id(), statement, mapper.writeValueAsString(cells), false);
     return render.view(repo.draft(id).orElseThrow(), cells.isEmpty() ? DraftViews.NO_TEXT : null);
@@ -319,7 +354,7 @@ public class DraftService {
     if (cut != null) {
       throw new AppException(ErrorCode.CONFLICT, cut);
     }
-    checkLength(d.statement(), maxChars(d.source()), true);
+    checkLength(d.statement(), maxChars(d), true);
     repo.updateText(d.id(), d.statement(), d.cellsJson(), true);
     repo.replaceImage(d.id(), null);
     return render.view(repo.draft(id).orElseThrow(), null);
@@ -332,7 +367,7 @@ public class DraftService {
     if ("building".equals(d.status())) {
       return render.view(d, null);
     }
-    checkLength(d.statement(), maxChars(d.source()), true);
+    checkLength(d.statement(), maxChars(d), true);
     if ("image".equals(d.source()) && !d.textConfirmed()) {
       throw new AppException(ErrorCode.CONFLICT, "Xác nhận chữ trước khi dựng hình");
     }
@@ -349,7 +384,7 @@ public class DraftService {
       throw AppException.invalidField("condition", "Hãy nhập điều kiện bổ sung");
     }
     String text = d.statement().strip() + " " + c;
-    checkLength(text, maxChars(d.source()), true);
+    checkLength(text, maxChars(d), true);
     repo.updateText(d.id(), text, d.cellsJson(), d.textConfirmed());
     repo.setStatus(d.id(), "editing");
     return build(id);

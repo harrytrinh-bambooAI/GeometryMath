@@ -36,7 +36,7 @@ export function PreviewPanel({ setId }: { setId: string }) {
   };
   return (
     <section className="card s3e2-card s3e2-preview" aria-label="Xem trước như học sinh" data-testid="s3e2-preview">
-      <h2 className="s3e2-h2">Xem trước như học sinh · {pv.title}</h2>
+      <h2 className="s3e2-h2">Xem trước như học sinh · <MathText text={pv.title} inline /></h2>
       <p className="s3e2-help">
         {pv.dueAt ? `Hạn: ${formatVnDateTime(pv.dueAt)}` : 'Chưa đặt hạn'}
         {pv.overdue ? ` · ${MSG.s28}` : ''} · Không ghi tiến độ, không gửi thông báo.

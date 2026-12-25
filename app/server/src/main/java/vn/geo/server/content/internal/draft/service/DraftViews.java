@@ -32,9 +32,10 @@ public final class DraftViews {
 
   /**
    * Một ô chữ đọc từ ảnh. state = ok (tin cậy ≥ 0,80) | unsure (tô vàng) | fixed (đã sửa) |
-   * confirmed (đã bấm "đúng").
+   * confirmed (đã bấm "đúng"). {@code suspect}: chỗ AI nghi đề in lỗi (chữ giữ nguyên), null =
+   * không.
    */
-  public record CellView(int index, String text, double confidence, String state) {
+  public record CellView(int index, String text, double confidence, String state, String suspect) {
     public boolean unsure() {
       return "unsure".equals(state);
     }
@@ -85,7 +86,8 @@ public final class DraftViews {
       boolean assignable,
       String assignNote,
       boolean assignConfirmed,
-      Instant createdAt) {}
+      Instant createdAt,
+      int maxChars) {}
 
   /** Một dòng ngăn "Của tôi" (nháp đề của giáo viên). */
   public record DraftSummary(

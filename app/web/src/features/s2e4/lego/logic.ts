@@ -21,10 +21,10 @@ export const imageText = (cells: Pick<CellView, 'text'>[]) =>
     .join(' ');
 
 /** Chữ trong ảnh vượt trần: máy chủ sẽ từ chối "xác nhận chữ" (409), nên màn chặn trước. */
-export function imageOverflow(cells: Pick<CellView, 'text'>[]): string | null {
+export function imageOverflow(cells: Pick<CellView, 'text'>[], max = MAX_IMAGE_CHARS): string | null {
   const n = imageChars(imageText(cells));
-  if (n <= MAX_IMAGE_CHARS) return null;
-  return `Chữ trong ảnh dài ${n} ký tự, tối đa ${MAX_IMAGE_CHARS}. Bấm "Sửa chữ" để bỏ phần thừa hoặc chụp riêng từng câu.`;
+  if (n <= max) return null;
+  return `Chữ trong ảnh dài ${n} ký tự, tối đa ${max}. Bấm "Sửa chữ" để bỏ phần thừa hoặc chụp riêng từng câu.`;
 }
 
 /** Lời dưới nhãn máy: lý do máy chủ gửi; "Cần xem lại" không có lý do riêng thì câu chung. */
@@ -150,12 +150,15 @@ export function canConfirm(
   return !mine && !x.proposal && !!x.solution && x.solutionSource === 'ai';
 }
 
-/** "Báo sai": lời giải AI đang hiện, chưa tự báo, không còn đề xuất chờ. Đã xác nhận "đúng" vẫn đổi ý được. */
+/**
+ * "Báo sai": lời giải không phải của đề gốc (AI, kể cả đã đủ số giáo viên kiểm), chưa tự báo, không còn đề xuất chờ.
+ * Đã xác nhận "đúng" vẫn đổi ý được.
+ */
 export function canReport(
   x: { solution: string | null; solutionSource: SolutionSource | null; proposal?: unknown },
   mine: 'dung' | 'sai' | null,
 ): boolean {
-  return mine !== 'sai' && !x.proposal && !!x.solution && x.solutionSource === 'ai';
+  return mine !== 'sai' && !x.proposal && !!x.solution && x.solutionSource !== null && x.solutionSource !== 'nguon';
 }
 
 /**

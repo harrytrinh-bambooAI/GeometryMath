@@ -4,6 +4,7 @@ import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { fetchMyLessons, type MyLesson } from './api.ts';
 import { versionLine } from './logic.ts';
+import { MathText } from '../../shared/math/MathText.tsx';
 
 type Shelf = 'approved' | 'draft' | null;
 const SHELVES: Array<{ id: Shelf; label: string }> = [
@@ -73,7 +74,7 @@ export function MyLessonsPage() {
           {items.map((i) => (
             <li key={i.draftId} className="card s5e1-row" data-testid={`s5e1-my-${i.code}`}>
               <Link to={`/gv/giao-an/${i.draftId}`} className="s5e1-grow">
-                <strong>{i.code}</strong> · {i.title}
+                <strong>{i.code}</strong> · <MathText text={i.title} inline />
               </Link>
               <span className="chip">{i.humanLabel}</span>
               <span className="chip">{i.statusLabel}</span>

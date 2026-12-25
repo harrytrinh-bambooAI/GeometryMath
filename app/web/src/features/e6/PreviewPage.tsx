@@ -91,7 +91,7 @@ export function PreviewPage() {
       </div>
       <header className="e3-head">
         <h2>
-          {data.problem.code} <span className="muted small">· {data.problem.title}</span>
+          {data.problem.code} <span className="muted small">· <MathText text={data.problem.title} inline /></span>
         </h2>
         <p className="e3-statement" data-testid={tid('e6', 'preview', 'statement')}><MathText text={data.problem.statement} /></p>
       </header>

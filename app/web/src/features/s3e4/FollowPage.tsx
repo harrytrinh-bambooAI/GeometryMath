@@ -5,6 +5,7 @@ import { Icon } from '../../shared/ui/Icon.tsx';
 import { errorText, fromLocalInput, newKey, toLocalInput, useLoad } from '../s3e2/api.ts';
 import { MSG, overviewApi, RELEASE_LABEL, type AuditEvent, type Follow, type Overview } from './api.ts';
 import { auditLine, minReleaseIso, vnAt } from './format.ts';
+import { MathText } from '../../shared/math/MathText.tsx';
 
 type Ask = { kind: 'open'; key: string } | { kind: 'change'; key: string; value: string };
 
@@ -61,7 +62,7 @@ export function FollowPage() {
                   .filter((s) => s.classId === current.classId)
                   .map((s) => (
                     <option key={s.setId} value={s.setId}>
-                      {s.title}
+                      <MathText text={s.title} inline />
                     </option>
                   ))}
               </select>
@@ -134,7 +135,7 @@ function FollowCard({ setId }: { setId: string }) {
       <section className="card s3e4-card" data-testid="s3e4-follow-card">
         <div className="s3e4-head">
           <h2 className="s3e4-h2 s3e4-grow">
-            {f.title} · {f.className}
+            <MathText text={f.title} inline /> · {f.className}
           </h2>
           {f.overdue ? <span className="chip red">Quá hạn</span> : null}
           <span className={`chip ${open ? 'grn' : 'yel'}`} data-testid="s3e4-state">

@@ -333,6 +333,44 @@ class LegoChatIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName("BUG-LEGO-17 · đề AI lệch đáy: hỏi lại một lần; vẫn lệch thì báo, không nhận")
+  void createRejectsWrongBase() throws Exception {
+    String id = open(31);
+    say(31, id, EXAMPLE);
+    hook(31, "scenario", "lego:wrong-base");
+    var refused = postJson(BASE + "/sessions/" + id + "/create", tk(31), "{}");
+    assertThat(refused.statusCode()).isEqualTo(503);
+    assertThat(refused.body()).contains("sai điều kiện").contains("Chóp tứ giác");
+    assertThat(ok(get(BASE + "/sessions/" + id, tk(31))).path("phase").asString())
+        .isEqualTo("tim-de");
+    hook(31, "scenario", "lego:wrong-once");
+    assertThat(act(31, id, "create").path("draft").path("stem").asString())
+        .contains("tam giác cân");
+  }
+
+  @Test
+  @DisplayName("BUG-LEGO-18, 21 · đọc ảnh giữ chữ gốc, tô chỗ nghi in lỗi, bỏ ô 'Điền đáp số'")
+  void ocrKeepsTyposAndDropsAnswerBlank() throws Exception {
+    byte[] img = DraftS2E3TestImages.jpegWithGps("LEGO-CHOP");
+    hook(32, "scenario", "s2e3:ocr-typo");
+    String draft = ok(postJson(DRAFTS, tk(32), "{\"source\":\"image\"}")).path("id").asString();
+    JsonNode read =
+        ok(put(DRAFTS + "/" + draft + "/image?offset=0&total=" + img.length, tk(32), OCTET, img));
+    assertThat(read.path("statement").asString())
+        .contains("đáy bàng")
+        .doesNotContain("Điền đáp số");
+    assertThat(read.path("cells").size()).isEqualTo(2);
+    assertThat(read.path("cells").get(0).path("state").asString()).isEqualTo("unsure");
+    assertThat(read.path("cells").get(0).path("suspect").asString()).contains("bằng");
+    assertThat(read.path("notice").asString()).contains("nghi đề in lỗi").contains("bàng");
+    assertThat(read.path("maxChars").asInt()).isEqualTo(4000);
+    assertThat(ok(get(DRAFTS + "/" + draft, tk(32))).path("notice").asString()).contains("bàng");
+    assertThat(postJson(DRAFTS + "/" + draft + "/confirm-text", tk(32), "{}").statusCode())
+        .isEqualTo(409);
+    hook(32, "scenario", "");
+  }
+
+  @Test
   @DisplayName("BE-4 · ảnh: sai loại, quá cỡ bị từ chối; ảnh mẫu ra chữ + ô chưa chắc rồi tìm bài")
   void imageFlow() throws Exception {
     String draft = ok(postJson(DRAFTS, tk(36), "{\"source\":\"image\"}")).path("id").asString();

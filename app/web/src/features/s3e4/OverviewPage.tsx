@@ -3,6 +3,7 @@ import { Icon } from '../../shared/ui/Icon.tsx';
 import { dueLabel, useLoad } from '../s3e2/api.ts';
 import { MSG, overviewApi, type Overview } from './api.ts';
 import { badge, vnAt } from './format.ts';
+import { MathText } from '../../shared/math/MathText.tsx';
 
 /**
  * C3-05 Tổng quan giáo viên (US-S3E4-01): ba thẻ "Bài đang giao", "Lời giải đang khóa", "Em chờ duyệt". Web và điện
@@ -61,7 +62,7 @@ export function OverviewPage() {
                 <li key={s.setId}>
                   <Link className="s3e4-row" to={`/gv/theo-doi-nhanh?set=${s.setId}`} data-testid="s3e4-assigned-row">
                     <span className="s3e4-grow">
-                      <b>{s.title}</b> · {s.className}
+                      <b><MathText text={s.title} inline /></b> · {s.className}
                       {s.dueAt ? ` · hạn ${dueLabel(s.dueAt)}` : ''} · {badge(s.notOpenedCount)} em chưa mở
                     </span>
                     {s.overdue ? <span className="chip red">Quá hạn</span> : null}
@@ -82,7 +83,7 @@ export function OverviewPage() {
                 <li key={s.setId}>
                   <Link className="s3e4-row" to={`/gv/theo-doi-nhanh?set=${s.setId}`} data-testid="s3e4-locked-row">
                     <span className="s3e4-grow">
-                      <b>{s.title}</b> · {s.className} · {s.releaseAt ? `mở lúc ${vnAt(s.releaseAt)}` : 'Chưa đặt giờ'}
+                      <b><MathText text={s.title} inline /></b> · {s.className} · {s.releaseAt ? `mở lúc ${vnAt(s.releaseAt)}` : 'Chưa đặt giờ'}
                     </span>
                     <span className="chip yel">{s.releaseAt ? 'Sắp mở' : 'Chưa đặt giờ'}</span>
                   </Link>

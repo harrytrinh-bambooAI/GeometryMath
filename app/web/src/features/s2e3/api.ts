@@ -14,6 +14,8 @@ export interface CellView {
   text: string;
   confidence: number;
   state: 'ok' | 'unsure' | 'fixed' | 'confirmed';
+  /** Chỗ AI nghi đề in lỗi (chữ giữ nguyên); null / vắng = không. */
+  suspect?: string | null;
 }
 
 export interface StageView {
@@ -65,6 +67,8 @@ export interface DraftView {
   assignNote?: string | null;
   assignConfirmed: boolean;
   createdAt: string;
+  /** Trần ký tự của nháp này theo máy chủ (chữ từ ảnh dài hơn chữ gõ). */
+  maxChars?: number | null;
 }
 
 export interface DraftSummary {

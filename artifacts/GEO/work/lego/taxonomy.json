@@ -94,7 +94,8 @@
      [
       "\\bs\\.abc\\b(?!d)",
       "chóp tam giác",
-      "\\b[a-z]\\.abc\\b(?!d)"
+      "\\b[a-z]\\.abc\\b(?!d)",
+      "chóp đều tam giác"
      ]
     ],
     [
@@ -103,7 +104,8 @@
      [
       "\\bs\\.abcd\\b",
       "chóp tứ giác",
-      "\\b[a-z]\\.abcd\\b"
+      "\\b[a-z]\\.abcd\\b",
+      "chóp đều tứ giác"
      ]
     ],
     [
@@ -111,7 +113,8 @@
      "Chóp đáy ngũ / lục giác",
      [
       "\\bs\\.abcde",
-      "chóp (ngũ|lục) giác"
+      "chóp (ngũ|lục) giác",
+      "chóp đều (ngũ|lục) giác"
      ]
     ],
     [
@@ -261,7 +264,7 @@
       "(chóp|lăng trụ) tam giác đều",
       "tứ diện đều",
       "chóp cụt tam giác đều",
-      "(chóp|lăng trụ) đều",
+      "(chóp|lăng trụ) đều(?! (tứ|ngũ|lục) giác)",
       "tam giác abc (là tam giác )?đều\\b",
       "tất cả các cạnh (đều )?bằng"
      ]
@@ -279,7 +282,8 @@
       "(chóp|lăng trụ) tứ giác đều",
       "chóp cụt tứ giác đều",
       "(chóp|lăng trụ) đều",
-      "đáy (là )?vuông cạnh"
+      "đáy (là )?vuông cạnh",
+      "(chóp|lăng trụ) đều tứ giác"
      ]
     ],
     [
@@ -370,7 +374,12 @@
       "[a-f]{2} ?⊥ ?\\(bcd\\)",
       "s[a-f] ?⊥ ?[a-f]{2},? ?s[a-f] ?⊥ ?[a-f]{2}",
       "s[a-f]\\b[^.;⊥]{0,30}?(và )?vuông góc (với )?(mặt )?(phẳng )?(đáy|\\(abc)",
-      "\\b[a-d]{2} ?(⊥|vuông góc( với)?) ?(mặt phẳng )?\\((bcd|abc|abd|acd)\\)"
+      "\\b[a-d]{2} ?(⊥|vuông góc( với)?) ?(mặt phẳng )?\\((bcd|abc|abd|acd)\\)",
+      "chân đường cao (nằm )?(ở|tại|là|trùng( với)?) (một |1 )?(điểm )?(đỉnh\\b(?! s\\b)|[a-f]\\b)",
+      "(đường|chiều) cao (của (hình |khối )?chóp )?(là )?(cạnh (bên )?)?s[a-f]\\b(?! của (tam giác|hình thang|mặt))",
+      "\\bs[a-f] là (đường|chiều) cao(?! của (tam giác|hình thang|mặt))",
+      "hình chiếu (vuông góc )?của (đỉnh )?s (là|trùng( với)?) (điểm |đỉnh )?[a-f]\\b",
+      "hình chiếu (vuông góc )?của (đỉnh )?s (trên|lên|xuống)[^.]{0,30}(là|trùng( với)?) (một |1 )đỉnh"
      ]
     ],
     [
@@ -380,7 +389,9 @@
       "nằm trong mặt phẳng vuông góc",
       "\\(s[a-f]{2}\\) ?(⊥|vuông góc( với)?) ?(\\(abc|(mặt )?(phẳng )?đáy)",
       "mặt bên[^.]{0,40}vuông góc (với )?(mặt )?(phẳng )?(đáy|\\()",
-      "hình chiếu[^.]{0,40}của (đỉnh )?s[^.]{0,40}trung điểm"
+      "hình chiếu[^.]{0,40}của (đỉnh )?s[^.]{0,40}trung điểm",
+      "chân đường cao (nằm )?(ở|tại|là|trên|thuộc|trùng( với)?) (một |1 )?(trung điểm (của )?(một )?)?(cạnh|[a-f]{2}\\b)",
+      "chân đường cao (nằm )?(ở|tại|là|trùng( với)?) (một |1 )?trung điểm"
      ]
     ],
     [
@@ -391,7 +402,8 @@
       "so ?⊥ ?\\(abc",
       "sh ?⊥ ?\\(abc",
       "\\bs[g-rt-z] ?⊥ ?\\(abc",
-      "sa ?= ?sc[^.]{0,20}sb ?= ?sd"
+      "sa ?= ?sc[^.]{0,20}sb ?= ?sd",
+      "chân đường cao (nằm )?(ở|tại|là|trùng( với)?) (tâm|trọng tâm|trực tâm|giao điểm)"
      ]
     ],
     [

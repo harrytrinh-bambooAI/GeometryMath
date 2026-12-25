@@ -67,7 +67,7 @@ export function LessonResultPage() {
     <div className="s5e1-page" data-testid="s5e1-result" data-status={plan.status}>
       <header className="s5e1-row">
         <h1 className="s5e1-title" data-testid="s5e1-title">
-          {plan.title}
+          <MathText text={plan.title} inline />
         </h1>
         <span className="chip" data-testid="s5e1-human-label">
           {plan.humanLabel}

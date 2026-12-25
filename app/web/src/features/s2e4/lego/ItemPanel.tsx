@@ -3,7 +3,7 @@
  * (mock v1.01 s3, s4, s5, s5b, c1, m*, n1, r2; REVIEW-DOM §6: DQ-LEGO-22, 23, 24).
  */
 import { useEffect, useRef, useState } from 'react';
-import { typesetPlain } from '../../../shared/math/math.ts';
+import { typesetEquation, typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
@@ -58,6 +58,8 @@ function Answer({ answer, checked }: { answer: string; checked: boolean }) {
 type Verdict = 'dung' | 'sai';
 
 interface Solved {
+  /** Lượt kiểm của chính thầy cô, máy chủ nhớ (BUG-LEGO-15). */
+  myVerdict?: Verdict | null;
   solution: string | null;
   solutionSource: SolutionSource | null;
   confirmed: number;
@@ -67,8 +69,8 @@ interface Solved {
 /** Nhãn nguồn + lời giải + mời kiểm (lời giải luôn đứng trước nút kiểm). */
 export function SolutionBlock({ value, checkRef, locked = false, collapsed = false }: { value: Solved; checkRef: string; locked?: boolean; collapsed?: boolean }) {
   const [result, setResult] = useState<CheckResult | null>(null);
-  /** Lượt của chính thầy cô trong lần xem này (máy chủ chưa trả lại, tải lại trang thì quên). */
-  const [mine, setMine] = useState<Verdict | null>(null);
+  /** Lượt của chính thầy cô: máy chủ trả `myVerdict` (nếu có) nên tải lại trang vẫn nhớ. */
+  const [mine, setMine] = useState<Verdict | null>(value.myVerdict ?? null);
   const tried = useRef<Verdict>('dung');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
@@ -110,18 +112,22 @@ export function SolutionBlock({ value, checkRef, locked = false, collapsed = fal
       ) : (
         text
       )}
-      {label.kind === 'ai' && !locked && (
+      {label.kind !== 'nguon' && !locked && (
         <div className="s2e4-row">
           {label.count && <span className="chip yel">{label.count}</span>}
           <span className="s2e4-grow" />
-          <button type="button" className="btn ghost" disabled={busy || !canConfirm(value, mine !== null)} onClick={() => check('dung')} data-testid="s2e4-lego-check">
-            <Icon name="check" />
-            {mine === 'dung' ? 'Thầy cô đã xác nhận' : 'Tôi đã kiểm, đúng'}
-          </button>
-          <button type="button" className="btn ghost" disabled>
-            <Icon name="pencil" />
-            Sửa lời giải (sắp có)
-          </button>
+          {label.kind === 'ai' && (
+            <>
+              <button type="button" className="btn ghost" disabled={busy || !canConfirm(value, mine !== null)} onClick={() => check('dung')} data-testid="s2e4-lego-check">
+                <Icon name="check" />
+                {mine === 'dung' ? 'Thầy cô đã xác nhận' : 'Tôi đã kiểm, đúng'}
+              </button>
+              <button type="button" className="btn ghost" disabled>
+                <Icon name="pencil" />
+                Sửa lời giải (sắp có)
+              </button>
+            </>
+          )}
           <button type="button" className="btn ghost" disabled={busy || !canReport(value, mine)} onClick={() => check('sai')} data-testid="s2e4-lego-report">
             <Icon name="warn" />
             {mine === 'sai' ? 'Đã báo sai' : 'Báo sai'}
@@ -375,6 +381,26 @@ export function DraftPanel({
           </div>
         )}
       </section>
+      {draft.solutionStale && !p && (
+        <section className="card s2e4-card" data-testid="s2e4-lego-stale">
+          <p className="lg-label ai" role="status">
+            <Icon name="warn" inline />
+            Lời giải chưa cập nhật theo đề mới. Thầy cô soạn lại lời giải trước khi chốt.
+          </p>
+          {draft.staleSolution && (
+            <details>
+              <summary className="lg-link">
+                <Icon name="file" />
+                Xem lời giải của đề cũ
+              </summary>
+              <div className="lg-sol" data-math>
+                {draft.staleAnswer && <MathText text={typesetPlain(`Đáp số cũ: ${draft.staleAnswer}`)} as="div" />}
+                <FigureText text={draft.staleSolution} />
+              </div>
+            </details>
+          )}
+        </section>
+      )}
       {p?.warning ? (
         <section className="card s2e4-card" data-testid="s2e4-lego-remove">
           <p className="lg-ask">
@@ -404,7 +430,7 @@ export function DraftPanel({
           // máy chủ chưa kiểm đề xuất (chỉ kiểm bản nháp) nên không được ghi "Máy đã tính lại: khớp"
           checked={false}
           extra={undo}
-          format={typesetPlain}
+          format={typesetEquation}
         >
           {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai' }} checkRef={draft.id} locked collapsed />}
           {waiting}

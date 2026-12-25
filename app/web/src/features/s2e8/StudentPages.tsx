@@ -24,7 +24,7 @@ export function StudentListPage() {
         {load.data.items.map((s) => (
           <li key={s.id} className="card s2e8-row" data-testid={`s2e8-set-${s.id}`}>
             <div className="s2e8-grow">
-              <b>{s.title}</b>
+              <b><MathText text={s.title} inline /></b>
               <div className="s2e8-help">
                 Lớp {s.className} · {s.itemCount} câu
               </div>
@@ -131,7 +131,7 @@ function SolutionPanel({ item }: { item: ResultItem }) {
         ))}
       </ol>
       <p data-math>
-        <b>Đáp số:</b> {state.solution.finalAnswer}
+        <b>Đáp số:</b> <MathText text={state.solution.finalAnswer} inline />
       </p>
     </div>
   );
@@ -150,7 +150,7 @@ export function ResultPage() {
   return (
     <div className="s2e8-page" data-testid="s2e8-result">
       <h1 className="s2e8-title" data-testid="s2e8-result-title">
-        Kết quả: {r.title}
+        Kết quả: <MathText text={r.title} inline />
       </h1>
       <section className="card s2e8-summary">
         <p className="s2e8-big" data-testid="s2e8-result-summary">

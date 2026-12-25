@@ -56,6 +56,15 @@ final class MockDraftReplies {
         if (sc.equals("s2e3:ocr-page") || sc.equals("s2e3:ocr-huge")) {
           return longPage(sc.equals("s2e3:ocr-huge") ? 100 : 55);
         }
+        if (sc.equals("s2e3:ocr-typo")) {
+          return """
+          {"isProblem":true,"cells":[
+          {"text":"Cho hình chóp S.ABC có đáy bàng tam giác đều.","confidence":0.99,
+          "suspect":"bàng (có thể là: bằng)"},
+          {"text":"Tính thể tích khối chóp. Điền đáp số: ……","confidence":0.95},
+          {"text":"Điền đáp số:","confidence":0.95}]}
+          """;
+        }
         return mapper.writeValueAsString(ocr(prompt));
       }
       case "draft_read" -> {

@@ -104,7 +104,7 @@ export function AssignPage() {
         </button>
       </div>
       <section className="card" data-testid={tid('e6', 'assign', 'problem')}>
-        <b>{opt.problem.code}</b> · {opt.problem.title}
+        <b>{opt.problem.code}</b> · <MathText text={opt.problem.title} inline />
         <p className="e1-statement"><MathText text={opt.problem.statement} /></p>
       </section>
 

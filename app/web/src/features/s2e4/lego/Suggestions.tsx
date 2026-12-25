@@ -59,7 +59,7 @@ export function Suggestions({
         <section className="card s2e4-card">
           <div className="lg-miss" role="status" data-testid="s2e4-lego-miss">
             <Icon name="warn" inline />
-            <MathText text={`Chưa có bài khớp đủ.${missing ? ` Thiếu: ${missing}.` : ''}`} inline />
+            <MathText text={item ? `Chưa có bài khớp đủ.${missing ? ` Thiếu: ${missing}.` : ''}` : 'Chưa có bài nào gần điều kiện này.'} inline />
           </div>
           {!item && <p className="lg-small">Thầy cô đổi điều kiện, hoặc tạo đề mới.</p>}
         </section>
