@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck } from './logic.ts';
+import { ApiError } from '../../../shared/api/errors.ts';
+import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
 
 const layer = (facet: string, code: string, name = code): Layer => ({ facet, code, name, by: 'luat' });
@@ -129,4 +131,64 @@ test('statementCells: cả đề vào ô đầu, các ô sau rỗng, không còn
     { text: '', state: 'confirmed' },
     { text: '', state: 'confirmed' },
   ]);
+});
+
+test('TC-LEGO-006: ô chat Soạn đề nhận đủ 2.000 ký tự, quá thì báo; màn Chỉnh nháp cũ giữ 1.000', () => {
+  assert.deepEqual(chatIssue('√'.repeat(2000)), { sendable: true, message: null });
+  assert.deepEqual(chatIssue(`  ${'a'.repeat(2000)}  `), { sendable: true, message: null });
+  assert.deepEqual(chatIssue('a'.repeat(2001)), { sendable: false, message: 'Tin tối đa 2000 ký tự' });
+  assert.deepEqual(chatIssue('   '), { sendable: false, message: null });
+  assert.equal(messageIssue('a'.repeat(1001)).sendable, false);
+});
+
+const ID = '01940000-0000-7000-8000-00000000000a';
+const fake = (get: (id: string) => Promise<Session>) => {
+  const calls: string[] = [];
+  return {
+    calls,
+    open: async () => (calls.push('open'), session({ id: 'moi' })),
+    view: (id: string) => (calls.push(`view ${id}`), get(id)),
+  };
+};
+
+test('TC-LEGO-003: tải lại trang đọc lại đúng phiên trên địa chỉ', async () => {
+  const c = fake(async (id) => session({ id }));
+  assert.deepEqual(await openSession(c, ID), { session: session({ id: ID }), lost: false });
+  assert.deepEqual(c.calls, [`view ${ID}`]);
+});
+
+test('TC-LEGO-003: không có id thì mở mới; id hỏng / 404 thì mở mới và báo; lỗi khác giữ nguyên', async () => {
+  const gone = () => Promise.reject(new ApiError({ code: 'NOT_FOUND', status: 404 }));
+  const none = fake(gone);
+  assert.equal((await openSession(none, null)).lost, false);
+  assert.deepEqual(none.calls, ['open']);
+  const bad = fake(gone);
+  assert.equal((await openSession(bad, 'abc')).lost, true);
+  assert.deepEqual(bad.calls, ['open']);
+  const other = fake(gone);
+  const got = await openSession(other, ID);
+  assert.deepEqual([got.session.id, got.lost], ['moi', true]);
+  assert.deepEqual(other.calls, [`view ${ID}`, 'open']);
+  const down = fake(() => Promise.reject(new ApiError({ code: 'NETWORK', status: 0 })));
+  await assert.rejects(openSession(down, ID), { code: 'NETWORK' });
+  assert.deepEqual(down.calls, [`view ${ID}`]);
+});
+
+test('409 vì lượt trước còn chạy: thành lỗi thử lại được; 409 khác giữ nguyên', () => {
+  const conflict = (message: string) => new ApiError({ code: 'CONFLICT', status: 409, message });
+  for (const [error, stopped] of [[conflict('Đề đang dựng, chờ xong rồi chỉnh'), false], [conflict('x'), true]] as const) {
+    const busy = asBusyTurn(error, stopped) as ApiError;
+    assert.equal(busy.retryable, true);
+    assert.equal(busy.message, 'Đang xử lý lượt trước, thử lại sau ít giây.');
+  }
+  const full = conflict('Nháp này đã đủ 30 lượt chat');
+  assert.equal(asBusyTurn(full, false), full);
+  const net = new ApiError({ code: 'NETWORK', status: 0 });
+  assert.equal(asBusyTurn(net, true), net);
+});
+
+test('dựng lời giải quá giờ: nháp chưa có lời giải thì có "Kiểm tra lại"', () => {
+  assert.equal(canRecheck(draft({ solution: null, solutionSource: null })), true);
+  assert.equal(canRecheck(draft()), false);
+  assert.equal(canRecheck(draft({ solution: null, proposal: pending })), false);
 });

@@ -1,5 +1,46 @@
 /** Hàm thuần của màn "Soạn đề" (chạy được bằng `node --test`). */
-import type { Draft, Layer, LayerRequest, Session, SolutionSource, Suggestion } from './types.ts';
+import { ApiError } from '../../../shared/api/errors.ts';
+import { charCount } from '../logic.ts';
+import type { Draft, Layer, LayerRequest, LegoClient, Session, SolutionSource, Suggestion } from './types.ts';
+
+/** PO-LEGO-05 (máy chủ: LegoSessionService.MAX_CHARS). Màn "Chỉnh nháp" cũ vẫn 1.000. */
+export const MAX_CHAT_CHARS = 2000;
+
+export function chatIssue(text: string): { sendable: boolean; message: string | null } {
+  const n = charCount(text.trim());
+  if (n > MAX_CHAT_CHARS) return { sendable: false, message: `Tin tối đa ${MAX_CHAT_CHARS} ký tự` };
+  return { sendable: n > 0, message: null };
+}
+
+/** Mở màn: đọc lại phiên có id trên địa chỉ; id hỏng hoặc 404 (mất / của người khác) thì mở mới, `lost` để báo. */
+export async function openSession(client: Pick<LegoClient, 'open' | 'view'>, id: string | null) {
+  if (id && UUID.test(id)) {
+    try {
+      return { session: await client.view(id), lost: false };
+    } catch (e) {
+      if (!(e instanceof ApiError && e.status === 404)) throw e;
+    }
+  }
+  return { session: await client.open(), lost: id !== null };
+}
+
+/** 409 vì lượt đã bấm "Dừng" (hoặc đề đang dựng) còn chạy ở máy chủ: cho "Thử lại". */
+class PreviousTurnRunning extends ApiError {
+  constructor() {
+    super({ code: 'CONFLICT', status: 409, message: 'Đang xử lý lượt trước, thử lại sau ít giây.' });
+  }
+  override get retryable() {
+    return true;
+  }
+}
+
+export const asBusyTurn = (error: unknown, stopped: boolean): unknown =>
+  error instanceof ApiError && error.status === 409 && (stopped || error.message.includes('đang dựng'))
+    ? new PreviousTurnRunning()
+    : error;
+
+/** Máy chủ chỉ chờ dựng 120 giây rồi trả nháp chưa có lời giải: cho đọc lại phiên. */
+export const canRecheck = (d: Draft) => !d.solution && !d.proposal;
 
 export type ViewKind = 'start' | 'unrecognized' | 'ask' | 'matched' | 'near';
 export type Primary = 'send' | 'retry' | 'option' | 'use' | 'create' | 'solve' | 'accept' | 'finalize' | 'assign' | 'use-existing' | 'image' | 'confirm-image';

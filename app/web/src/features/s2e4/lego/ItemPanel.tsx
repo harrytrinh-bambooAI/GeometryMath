@@ -7,7 +7,7 @@ import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { ProposalPanel } from '../ProposalPanel.tsx';
-import { canConfirm, canFinalize, solutionLabel, type Primary } from './logic.ts';
+import { canConfirm, canFinalize, solutionLabel, type Primary, canRecheck } from './logic.ts';
 import { legoClient } from './client.ts';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
@@ -248,6 +248,7 @@ export function DraftPanel({
   onUndo,
   onFinalize,
   onSolve,
+  onRecheck,
   onEdit,
   onAddPart,
   onVariant,
@@ -262,6 +263,7 @@ export function DraftPanel({
   onUndo: () => void;
   onFinalize: () => void;
   onSolve: () => void;
+  onRecheck: () => void;
   onEdit: () => void;
   onAddPart: () => void;
   onVariant: () => void;
@@ -297,6 +299,12 @@ export function DraftPanel({
               <button type="button" className={btn(primary === 'solve')} disabled={busy} onClick={onSolve} data-testid="s2e4-lego-solve">
                 <Icon name="spark" />
                 Tạo lời giải với AI
+              </button>
+            )}
+            {canRecheck(draft) && (
+              <button type="button" className="btn ghost" disabled={busy} onClick={onRecheck} data-testid="s2e4-lego-recheck">
+                <Icon name="redo" />
+                Kiểm tra lại
               </button>
             )}
             <button type="button" className={btn(primary === 'finalize')} disabled={busy || !canFinalize(draft)} onClick={onFinalize} data-testid="s2e4-lego-finalize">

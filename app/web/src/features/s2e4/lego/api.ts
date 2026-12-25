@@ -23,6 +23,7 @@ function imageRead(view: DraftView): ImageRead {
 
 export const legoClient: LegoClient = {
   open: () => api.post<Session>(`${BASE}/sessions`, {}),
+  view: (id) => api.get<Session>(session(id)),
   send: (id, text) => act(id, 'messages', { text }),
   setLayers: (id, body) => api.put<Session>(session(id, '/layers'), body),
   item: (code) => api.get<Item>(item(code)),

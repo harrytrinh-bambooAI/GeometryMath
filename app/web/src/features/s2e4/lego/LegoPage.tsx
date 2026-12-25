@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useSearchParams } from 'react-router';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
-import { charCount, MAX_MESSAGE_CHARS, messageIssue } from '../logic.ts';
+import { charCount } from '../logic.ts';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
-import { layerRequest, primaryAction, viewKind, type Primary } from './logic.ts';
+import { asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, primaryAction, viewKind, type Primary } from './logic.ts';
 import { prepareImage } from './prepareImage.ts';
 import { redrawOnCanvas } from './redrawOnCanvas.ts';
 import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
@@ -54,18 +55,24 @@ export function LegoPage() {
   const end = useRef<HTMLLIElement>(null);
   const refusal = useRef<HTMLDivElement>(null);
   const narrow = useNarrow();
+  /** Đã bấm "Dừng": máy chủ có thể còn chạy lượt đó. */
+  const stopped = useRef(false);
+  /** Id phiên nằm trên địa chỉ (?p=) để tải lại trang không mất; nội dung đề không lưu ở trình duyệt. */
+  const [params, setParams] = useSearchParams();
+  const address = params.get('p');
+  const initial = useRef(address);
 
-  const open = useCallback(() => {
+  const load = useCallback((from: string | null) => {
     const mine = ++seq.current;
-    legoClient
-      .open()
-      .then((s) => {
+    openSession(legoClient, from)
+      .then(({ session: s, lost }) => {
         if (mine !== seq.current) return;
         setLoadError(null);
         setSession(s);
         setText('');
         setFailed(null);
-        setNotice(null);
+        setNotice(lost ? 'Không mở được phiên trước, đây là phiên mới.' : null);
+        stopped.current = false;
         setBusy(null);
         setImage(null);
         setImageError(null);
@@ -73,7 +80,14 @@ export function LegoPage() {
       })
       .catch((e: unknown) => mine === seq.current && setLoadError(e));
   }, []);
-  useEffect(open, [open]);
+  useEffect(() => load(initial.current), [load]);
+  const open = () => load(null);
+  const sessionId = session?.id;
+  useEffect(() => {
+    if (!sessionId || sessionId === address) return;
+    initial.current = sessionId;
+    setParams({ p: sessionId }, { replace: true });
+  }, [sessionId, address, setParams]);
   useEffect(() => {
     end.current?.scrollIntoView?.({ block: 'nearest' });
   }, [session?.messages.length]);
@@ -91,7 +105,7 @@ export function LegoPage() {
   const url = image?.url;
   useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url]);
 
-  if (loadError) return <ErrorNotice error={loadError} onRetry={open} testId="s2e4-lego-load-error" />;
+  if (loadError) return <ErrorNotice error={loadError} onRetry={() => load(initial.current)} testId="s2e4-lego-load-error" />;
   if (!session) return <p className="muted" aria-busy="true">Đang tải…</p>;
 
   /** Một việc gọi máy chủ: chỉ nhận kết quả của lượt mới nhất; lỗi thì màn giữ nguyên, thêm dải lỗi (DQ-LEGO-22). */
@@ -103,6 +117,7 @@ export function LegoPage() {
     action()
       .then((value) => {
         if (mine !== seq.current) return;
+        stopped.current = false;
         setBusy(null);
         done(value);
       })
@@ -110,7 +125,7 @@ export function LegoPage() {
         if (mine !== seq.current) return;
         setBusy(null);
         if (onError) onError(error);
-        else setFailed({ error, retry: () => run(label, action, done) });
+        else setFailed({ error: asBusyTurn(error, stopped.current), retry: () => run(label, action, done) });
       });
   }
   const apply = (action: () => Promise<Session>, label = 'Đang xử lý…', after?: () => void) =>
@@ -120,12 +135,13 @@ export function LegoPage() {
     });
   const stop = () => {
     seq.current++;
+    stopped.current = true;
     setBusy(null);
   };
 
   const id = session.id;
   const draft = session.draft ?? null;
-  const issue = messageIssue(text);
+  const issue = chatIssue(text);
   const sendable = issue.sendable && !busy;
   const send = () => {
     if (!sendable) return;
@@ -240,7 +256,7 @@ export function LegoPage() {
         />
         <div className="s2e4-row">
           <span className="s2e4-sub muted lg-hint">
-            {charCount(text.trim()) > 0 ? `${charCount(text.trim())}/${MAX_MESSAGE_CHARS} ký tự` : 'Ở đây chỉ ra đề hình học'}
+            {charCount(text.trim()) > 0 ? `${charCount(text.trim())}/${MAX_CHAT_CHARS} ký tự` : 'Ở đây chỉ ra đề hình học'}
           </span>
           <span className="s2e4-grow" />
           <button type="button" className={btn(hasDraft || primary === 'send')} disabled={!sendable} onClick={send} data-testid="s2e4-lego-send">
@@ -350,6 +366,12 @@ export function LegoPage() {
           onUndo={() => apply(() => legoClient.undo(id))}
           onFinalize={() => save()}
           onSolve={() => apply(() => legoClient.solveDraft(id), 'AI đang giải…')}
+          onRecheck={() =>
+            run('Đang kiểm tra lại…', () => legoClient.view(id), (s) => {
+              setSession(s);
+              if (s.draft && !s.draft.solution) setNotice('Chưa có lời giải. Máy có thể còn đang dựng, thầy cô kiểm tra lại sau ít giây.');
+            })
+          }
           onEdit={() => type()}
           onAddPart={() => type('Thêm ý: ')}
           onVariant={create}
@@ -434,7 +456,7 @@ export function LegoPage() {
             AI giả lập
           </span>
         )}
-        {(kind !== 'start' || image) && !session.saved && (
+        {(kind !== 'start' || image || draft) && !session.saved && (
           <button type="button" className="btn ghost" onClick={open} data-testid="s2e4-lego-new">
             <Icon name="plus" />
             Ra đề mới

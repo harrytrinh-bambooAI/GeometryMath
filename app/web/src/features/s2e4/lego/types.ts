@@ -146,6 +146,8 @@ export interface LayerRequest {
 
 export interface LegoClient {
   open(): Promise<Session>;
+  /** GET phiên đang làm (tải lại trang, kiểm tra lại lời giải). */
+  view(id: string): Promise<Session>;
   send(id: string, text: string): Promise<Session>;
   setLayers(id: string, body: LayerRequest): Promise<Session>;
   item(code: string): Promise<Item>;
