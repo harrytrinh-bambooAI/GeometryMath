@@ -1,5 +1,5 @@
 # Input đề thật đợt 5 (K-GEODATA5): dạng chưa tăng và Oxyz
-Phiên bản: v1.00 · 2026-12-26 · (BA) Kane
+Phiên bản: v1.01 · 2026-12-26 · (BA) Kane
 
 ## Số mục mới: 310 không trùng
 | lô | mục | có đáp án | có lời giải | TN / TL / TLN / DS | tệp nguồn |
@@ -15,7 +15,10 @@ Phiên bản: v1.00 · 2026-12-26 · (BA) Kane
 
 ## Cách tách
 - Đọc ảnh trang (62–70 dpi), gõ lại đề; `extract = ocr`, `confidence = 0.9`. Đáp án và lời giải chỉ chép từ nguồn, không có thì để trống.
-- Phần lớn Oxyz lấy từ hai bộ "Luyện kỹ năng" (Giang Sơn). Đáp án chi tiết không kèm trong tệp; chữ cái gạch chân ở phương án A là định dạng, không phải đáp án, nên để trống.
+- Phần lớn Oxyz lấy từ hai bộ "Luyện kỹ năng" (Giang Sơn). Đáp án chi tiết không kèm trong tệp.
+- **Đính chính (v1.01, K-GEODATA10):** bản v1.00 ghi chữ cái gạch chân chỉ là định dạng; sai với tệp "luyen-ky-nang-toan-12-vector...": gạch chân ở đó là khoá đáp án. Tệp "ung-dung-thuc-te" thì gạch chân ở A đúng là định dạng mặc định, không chép.
+- Đã chép bổ sung: `oxyzd5` đáp án **17 → 110 / 159**, lời giải giữ **23 / 159** (nguồn không có thêm). Đáp án còn trống ghi lý do trong `note`. Tự tính lại khoảng 19 đáp án lấy theo gạch chân: 1 câu nghi sai (`oxd5-142`, giữ nguồn, ghi `note`); phần còn lại chưa soát.
+- Các lô Oxyz cũ (`oxyz`, `oxyzd3`) lấy từ cùng loại tệp có thể còn đáp án gạch chân chưa chép; chưa kiểm.
 
 ## 26 dạng chưa tăng ở đợt 4 (nhãn máy, không soát tay)
 "Trước" = kho gồm cả d4, không gồm d5 và cuoikyd5. Kết quả: **10 / 26 dạng tăng, tổng 64 → 80 lượt mục; 16 dạng chưa tăng.** Phần Oxyz chiếm hơn nửa số mục mới và không nằm trong 26 dạng.
@@ -67,4 +70,5 @@ Các mục có `note` nói rõ: đáp án `2028` (tính lại được 2027), c�
 3. Một số mục xếp `topic = hhkg` / `oxyz` theo tài liệu nguồn, không theo từng câu.
 
 ## Lịch sử
+- v1.01 · 2026-12-26 · (BA) Kane · chép đáp án oxyzd5 (17 → 110); đính chính nhận định về chữ gạch chân. Số "193 mục answer = null" ở mục Nợ chất lượng là số của v1.00, nay còn 100.
 - v1.00 · 2026-12-26 · (BA) Kane · bản đầu.
