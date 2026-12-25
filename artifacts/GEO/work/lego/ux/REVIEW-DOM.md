@@ -1,5 +1,5 @@
 # Review UI "Soạn đề bằng chat" (mock của Will)
-Phiên bản: v1.00 · 2026-12-25 · (Designer) Dom · thẻ K-GEOUX7
+Phiên bản: v1.01 · 2026-12-25 · (Designer) Dom · thẻ K-GEOUX7
 
 Nguồn: `mock/README.md` v1.00, `mock/index.html`, `mock/shots/` (đã đọc đủ 8 ảnh: s1…s7, s2-mobile) · `FEATURE-CHAT-RA-DE.md` v1.00 · `../BAI-TOAN-PHAN-LOAI.md` §10 · `app/web/src/styles/`, `shared/ui/`, `features/s2e3`, `features/s2e4`. Đo thêm: mở mock headless ở 390, 1024, 1440 px cho cả 7 trạng thái.
 
@@ -91,7 +91,68 @@ README của mock báo lời giải `l11d3-69` ý b trong `materials/` ghi SCA, 
 ## Căn cứ quyết định
 Đã đọc: các nguồn ở đầu tệp. Phương án: "Chưa duyệt" hoặc "Duyệt có điều kiện"; chọn cái sau vì khung và component đúng hướng, lỗi sửa được trong mock mà không đổi bố cục. Giả định: điện thoại chỉ để xem nhanh (PO §1) nên lỗi mobile xếp Nặng, không xếp Chặn. Chưa kiểm: trình đọc màn hình, thiết bị thật, theme a / b / d. Độ tin cậy: cao với phần thấy trên ảnh và đo được; vừa với đề xuất rail (DQ-LEGO-10) và tên nhãn (13, 20) vì cần Mia chốt.
 
+## 6. Xem lại lần 2
+Nguồn: `mock/README.md` v1.01 và 40 ảnh trong `mock/shots/` (27/27 trạng thái; 18 ảnh cho s1…s7 và s5b, 22 ảnh cho trạng thái mới). Đối chiếu thêm `mock/index.html` (menu thẻ, Esc, `role="log"`, hộp phóng ảnh) và `ErrorNotice.tsx`. Không chạy lại `shoot.mjs`.
+
+### 6.1 Kết luận lần 2
+**Duyệt có điều kiện.** 20/20 phát hiện cũ đã đóng; còn DQ-LEGO-21…24 phải sửa **ngay trong code app** (không quay lại mock), cùng ba cách làm ở 6.3.
+
+### 6.2 Hai mươi phát hiện cũ
+| Mã | Mức | Lần 2 | Thấy trên ảnh | Ảnh |
+|---|---|---|---|---|
+| DQ-LEGO-01 | Chặn | Đóng | Có s5b, "Chốt đề" là nút chính; "Hoàn tác" sáng sau Nhận; s7 đi sau "Chốt đề". | s5b, s7 |
+| DQ-LEGO-02 | Chặn | Đóng | Đề xuất chờ chỉ còn Nhận / Sửa tay / Bác / Hoàn tác; lời giải mới thu gọn trong thẻ. | s5 |
+| DQ-LEGO-03 | Nặng | Đóng | s7 hiện lời giải trước nút "Tôi đã kiểm, đúng". | s7 |
+| DQ-LEGO-04 | Nặng | Đóng | Ô chưa chắc là ô nhập + "đúng"; "Đúng, tìm bài" mờ kèm "Còn 1 chỗ cần soát". | s6 |
+| DQ-LEGO-05 | Nặng | Đóng | 390 và 1024: s1, s3, s6 về một cột, không thấy tràn hay cắt (thanh dưới cuộn ngang là của app). | s1, s3, s6 |
+| DQ-LEGO-06 | Nặng | Đóng | "Dùng câu ví dụ" là nút viền; "Gửi" là đường chính. | s1 |
+| DQ-LEGO-07 | Nặng | Đóng | "Gửi" mờ khi ô trống; khi có chữ thì xem 6.3 (a). | s2, e1, e2 |
+| DQ-LEGO-08 | Nặng | Đóng | Chip, thanh bước, nhãn tầng, TRƯỚC / SAU đọc được. | s2, s5, s7 |
+| DQ-LEGO-09 | Nặng | Đóng | Thẻ, liên kết, nút đều cao khoảng 44 px. | s2, s6 |
+| DQ-LEGO-10 | Vừa | Đóng | Rail một mục "Soạn đề". | s1 |
+| DQ-LEGO-11 | Vừa | Đóng | Cột chat 340 px, neo đáy, bong bóng một câu. | s2, s3 |
+| DQ-LEGO-12 | Vừa | Đóng | Công thức vừa cỡ chữ, không ngắt giữa công thức. | s3, s5, s7 |
+| DQ-LEGO-13 | Vừa | Đóng | Đủ bốn nút đáy; s7 ẩn nút đầu trang. | s7 |
+| DQ-LEGO-14 | Vừa | Đóng | Có "Nguồn:", "Chưa chắc:", chip máy kiểm, không gạch ngang. | s5 |
+| DQ-LEGO-15 | Vừa | Đóng | Chip vàng "AI giả lập" + "(giả lập)" cạnh nội dung. | s5, s6 |
+| DQ-LEGO-16 | Vừa | Đóng | 390: kết quả trước, ô gõ ghim đáy, lịch sử thu gọn. Hệ quả mới: DQ-LEGO-21. | s2, s5 |
+| DQ-LEGO-17 | Vừa | Đóng | Mã mock có `aria-expanded`, Esc trả focus, `role="log"` (kiểm trên mã, ảnh không thấy được). | s2 |
+| DQ-LEGO-18 | Vừa | Đóng | Ảnh và chữ 1:1 ở 1440; bấm ảnh mở `dialog` (kiểm trên mã). | s6 |
+| DQ-LEGO-19 | Nhẹ | Đóng | Chữ dải "Thiếu" đậm màu; ô chưa chắc viền đứt. | s4, s6 |
+| DQ-LEGO-20 | Nhẹ | Đóng | s4 xem được lời giải; s7 đủ a), b); "Đáp số: đã kiểm chứng". | s4, s7 |
+
+### 6.3 Trả lời Will
+**(a) Giữ cách của Will.** Khi ô gõ có chữ (`draft.trim()` khác rỗng, không tính theo focus), "Gửi" là nút chính và mọi nút chính **đang bật** bên phải (kể cả "Thử lại") hạ xuống viền. Chỉ đổi màu, không đổi vị trí hay cỡ, không hiệu ứng; xoá hết chữ thì trả lại. Trong React: một cờ `hasDraft` ở trang, không dùng CSS đè.
+
+**(b) Thêm `primary?: boolean` cho `ErrorNotice`, mặc định `false`** (màn khác không đổi). Màn Soạn đề truyền `primary={!hasDraft}`. Khi đang hiện lỗi có "Thử lại", nút chính của thẻ bên dưới (ví dụ "Chốt đề") hạ xuống viền. Lỗi không thử lại được thì không có nút, thẻ giữ nguyên nút chính.
+
+**(c) Không ẩn thanh điều hướng; thu gọn ô gõ.** Ở ≤720 px: `textarea rows=1`, tự cao tối đa 4 dòng; nhãn "Yêu cầu của thầy cô" ẩn bằng kiểu chỉ cho trình đọc màn hình (không xoá `label`). Ô gõ còn khoảng 60 px, tổng với thanh dưới khoảng 130 px. Vùng nội dung có `padding-bottom` bằng ô gõ + thanh dưới để nút cuối không bị che.
+
+### 6.4 Phát hiện mới
+| Mã | Mức | Trạng thái | Điều thấy | Cách sửa | Ảnh |
+|---|---|---|---|---|---|
+| DQ-LEGO-21 | Nặng | r1, r3, m2 ở ≤720 | Câu từ chối ("Không ghép được…") và "Đã bác" chỉ nằm trong lịch sử đã thu gọn. Màn điện thoại y như chưa gửi gì. | Lượt nào đề không đổi thì hiện lý do thành dải `.yel` đầu cột kết quả (`role="status"`, cuộn tới), ở mọi bề rộng; mất khi gửi yêu cầu kế. | r1-390, r3-390 |
+| DQ-LEGO-22 | Vừa | e2, e3 | Khi lỗi, thẻ bản nháp mất hết nút, lời giải (e3 mất cả chip đáp số) dù câu lỗi nói "bản nháp vẫn còn nguyên". | `ErrorNotice` chỉ thêm phía trên; thẻ bên dưới giữ nguyên như trước khi lỗi (nút áp dụng 6.3 b). | e2-390, e3-1440 |
+| DQ-LEGO-23 | Vừa | c1 | Chip "Cần xem lại" nhưng ô "Đáp số" vẫn nền xanh như đã kiểm. | Chưa kiểm được: ô đáp số nền `--yel-s`, viền `--yel-t`, nhãn "Đáp số (máy chưa kiểm):". | c1-1440, c1-390 |
+| DQ-LEGO-24 | Vừa | m1 | Đang sửa tay mà chip vẫn "Máy đã tính lại: khớp". Không có cách bỏ phần vừa sửa ngoài "Bác" cả đề xuất. | Vào sửa: chip thành "Máy chưa kiểm", thêm "Huỷ sửa" (viền). Nhận bản sửa tay: bản nháp mang "Cần xem lại" tới khi máy kiểm lại, lời giải cũ không được coi là của bản mới. | m1-1440 |
+| DQ-LEGO-25 | Nhẹ | s7, d1 | "Giáo viên đã duyệt" đứng cạnh "cần thầy cô kiểm lại" và "0/3". | Đổi chip thành "Đề đã chốt" (Mia xác nhận nếu là nhãn PO). | s7-1440, d1-390 |
+| DQ-LEGO-26 | Nhẹ | e4 | "Hình chóp" tô đậm, trông như máy đã đoán. | Bốn nút hình đều là nút viền. | e4-1440 |
+| DQ-LEGO-27 | Nhẹ | p2, e5, e6 | p2 (đọc ảnh) gắn chip "AI soạn"; e6 gộp hai lý do (quá cỡ và sai định dạng); ở 390 lỗi ảnh nằm dưới thẻ đầu, dễ khuất. | p2 dùng "Đọc ảnh giả lập"; e6 chỉ nêu lý do đúng; khi báo lỗi ảnh thì đưa focus và cuộn tới dải lỗi. | p2-390, e6-1440, e5-390 |
+
+**Tổng mới:** Nặng 1 · Vừa 3 · Nhẹ 3.
+
+### 6.5 Điều kiện phải sửa trong code
+1. DQ-LEGO-21: từ chối / không đổi phải thấy được ở cột kết quả.
+2. DQ-LEGO-22: lỗi không làm mất nút và lời giải của bản nháp.
+3. DQ-LEGO-23, 24: không hiện màu / chữ "đã kiểm" cho thứ máy chưa kiểm.
+4. Áp đúng 6.3 (a), (b), (c).
+
+DQ-LEGO-25…27 sửa luôn khi chạm thành phần, không chặn. Kiểm lại ở Design QA trên app thật (390 / 1024 / 1440).
+
+Chưa kiểm: trình đọc màn hình, thiết bị thật, bàn phím ảo trên điện thoại, theme a / b / d. Độ tin cậy: cao với phần thấy trên ảnh; vừa với 6.3 (c) vì chưa đo trên máy thật.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-25 | Xem lại mock v1.01: đóng DQ-LEGO-01…20, thêm 21…27, chốt (a)(b)(c) | (Designer) Dom |
 | v1.00 | 2026-12-25 | Review 7 trạng thái + mobile, 20 phát hiện, điều kiện để code | (Designer) Dom |
