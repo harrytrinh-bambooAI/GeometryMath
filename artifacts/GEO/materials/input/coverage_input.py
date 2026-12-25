@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Độ phủ input theo nút taxonomy (gắn nhãn THÔ bằng keyword, chưa phải phân loại chính thức).
-Phiên bản: v1.00 · 2026-12-25 · Jarvis.
+Phiên bản: v1.01 · 2026-12-25 · Jarvis (v1.01: nhận tên đoạn có phẩy giữa như A'C — Celine phát hiện).
 Đơn vị đếm = câu hỏi (mỗi ý của bài nhiều ý là 1 câu hỏi; đúng/sai 4 ý = 4).
 hhkg: nút = (loại hình × đại lượng) theo taxonomy.json của workbench; oxyz: nhóm tạm (chưa có taxonomy lớp 12).
 Dùng: python3 coverage_input.py [--min 10] [--tax <taxonomy.json>] [--md <out.md>]"""
@@ -17,12 +17,12 @@ SOLID = [  # thứ tự ưu tiên: cụ thể trước
     ("CHOP-TU-GIAC", r"chóp [A-Z]\.?[A-Z]{4}\b|chóp tứ giác"), ("NON", r"hình nón|khối nón"), ("TRU", r"hình trụ|khối trụ"), ("CAU", r"mặt cầu|khối cầu|hình cầu"),
 ]
 ASK = [  # (đại lượng, regex trên câu hỏi)
-    ("KC-CHEO-NHAU", r"khoảng cách giữa (hai )?đường thẳng|khoảng cách giữa [A-Z]{2,3}'? và [A-Z]{2,3}'?(?! ?\))|chéo nhau"),
-    ("KC-DT-MP", r"khoảng cách giữa (đường thẳng )?[A-Z]{2}'? và (mặt phẳng|mp|\()|khoảng cách giữa hai mặt phẳng"),
+    ("KC-CHEO-NHAU", r"khoảng cách giữa (hai )?đường thẳng|khoảng cách giữa (?:[A-Z]'?){2,3} và (?:[A-Z]'?){2,3}(?! ?\))|chéo nhau"),
+    ("KC-DT-MP", r"khoảng cách giữa (đường thẳng )?(?:[A-Z]'?){2} và (mặt phẳng|mp|\()|khoảng cách giữa hai mặt phẳng"),
     ("KC-DIEM-MP", r"khoảng cách từ"),
     ("GOC-NHI-DIEN", r"góc nhị diện|góc giữa (hai )?mặt phẳng|góc giữa \([A-Z' ]+\) và \("),
-    ("GOC-DT-MP", r"góc giữa (đường thẳng )?[A-Z]{2}'? và (mặt phẳng|mp|mặt đáy|đáy|\()|góc tạo bởi [A-Z]{2}'? (với|và) (mặt|đáy|\()"),
-    ("GOC-2DT", r"góc giữa (hai )?đường thẳng|góc giữa [A-Z]{2}'? và [A-Z]{2}'?"),
+    ("GOC-DT-MP", r"góc giữa (đường thẳng )?(?:[A-Z]'?){2} và (mặt phẳng|mp|mặt đáy|đáy|\()|góc tạo bởi (?:[A-Z]'?){2} (với|và) (mặt|đáy|\()"),
+    ("GOC-2DT", r"góc giữa (hai )?đường thẳng|góc giữa (?:[A-Z]'?){2} và (?:[A-Z]'?){2}"),
     ("TT-TI-SO", r"tỉ số thể tích|tỉ số .*thể tích"), ("THE-TICH-Q", r"thể tích"),
     ("MC-NGOAI-TIEP", r"mặt cầu ngoại tiếp|bán kính mặt cầu"), ("DT-XQ-TP", r"diện tích (xung quanh|toàn phần)"),
     ("THIET-DIEN-Q", r"thiết diện"), ("GIAO-TUYEN-Q", r"giao tuyến"), ("GIAO-DIEM", r"giao điểm"),
@@ -113,7 +113,7 @@ def main():
     txt = "\n".join(out)
     print(txt)
     if a.md:
-        open(a.md, "w", encoding="utf-8").write("Phiên bản: v1.00 · 2026-12-25 · sinh bởi coverage_input.py\n\n" + txt + "\n")
+        open(a.md, "w", encoding="utf-8").write("Phiên bản: v1.01 · 2026-12-25 · sinh bởi coverage_input.py\n\n" + txt + "\n")
 
 
 if __name__ == "__main__":
