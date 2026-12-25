@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Kiểm gold.jsonl theo TAG-SCHEMA v1.00 + taxonomy.json. Exit 0 khi đạt.
-Phiên bản: v1.00 · 2026-12-25 · (BA) Celine"""
+"""Kiểm gold.jsonl theo TAG-SCHEMA v1.01 + taxonomy.json v1.02. Exit 0 khi đạt.
+Phiên bản: v1.01 · 2026-12-25 · (BA) Celine"""
 import json, sys, collections, pathlib
 
 GOLD = pathlib.Path(__file__).resolve().parent
@@ -34,7 +34,7 @@ def chk(i, facet, value):
 KEYS = {"id", "M", "H", "D", "Q", "K", "E", "X", "names", "parts", "default", "unsure", "note"}
 for r in rows:
     i = r.get("id")
-    if set(r) != KEYS: err.append(f"{i}: trường sai {set(r) ^ KEYS}"); continue
+    if set(r) - {"rev"} != KEYS: err.append(f"{i}: trường sai {set(r) ^ KEYS}"); continue
     if i not in items: err.append(f"{i}: không có trong items"); continue
     it = items[i]
     want = [str(p["id"]) for p in it.get("parts") or []] or ["_"]
@@ -44,13 +44,18 @@ for r in rows:
     if not r["M"]: err.append(f"{i}: thiếu M")
     for e, s in r["E"]:
         chk(i, "E", e)
-        if s not in subjects: err.append(f"{i}: chủ thể {s} lạ")
+        if e in ("E.GIAO", "E.MP-PHU", "E.DOI-XUNG"):
+            if s is not None: err.append(f"{i}: {e} không có chủ thể")
+        elif s not in subjects: err.append(f"{i}: chủ thể {s} lạ")
     ox = r["M"] == "M.OXYZ"
-    if ox and (r["H"] or r["D"] or r["Q"]): err.append(f"{i}: Oxyz mà H/D/Q khác null")
+    if ox and (r["D"] or r["Q"]): err.append(f"{i}: Oxyz mà D/Q khác null")
+    if ox and r["H"] and "X.TDH" not in r["X"]: err.append(f"{i}: Oxyz có H mà thiếu X.TDH")
     for p in r["parts"]:
         tag = f"{i}.{p['id']}"
         for f in ("A", "C", "P", "O", "V", "G"): chk(tag, f, p[f])
         if not p["A"]: err.append(f"{tag}: thiếu A")
+        if p["P"] != sorted(set(p["P"])): err.append(f"{tag}: P chưa sắp theo mã / lặp")
+        if p["P"] and not (p["C"] or "").startswith(("C.GOC", "C.KC")): err.append(f"{tag}: P chỉ cho C.GOC*, C.KC*")
         if ox and (not p["O"] or p["C"]): err.append(f"{tag}: Oxyz cần O và C=null")
         if not ox and p["O"]: err.append(f"{tag}: không phải Oxyz mà có O")
         if not ox and not p["C"] and f"parts.{p['id']}.C" not in r["unsure"]:
