@@ -1,5 +1,5 @@
 # BÀI TOÁN LỚN: Phân loại category để giáo viên tạo bài theo kiểu Lego
-Phiên bản: v1.00 · 2026-12-25 · ghi từ lời Harry (chat 25/12 ~15:00) · Jarvis (Delivery Lead) ghi · trạng thái: **ĐỀ BÀI, chưa có lời giải chốt**
+Phiên bản: v1.01 · 2026-12-25 · ghi từ lời Harry (chat 25/12 ~15:00) · Jarvis (Delivery Lead) ghi · trạng thái: **ĐỀ BÀI, chưa có lời giải chốt**
 
 > Mục đích tệp: giữ nguyên "mindset" Harry đặt ra để (1) sau khi tải xong bộ đề input thì duyệt toàn bộ đề và đánh category theo mindset này; (2) brainstorm ở phiên sau (đổi model) ra cây category + keyword và đánh giá hướng "gợi ý điều hướng" có đúng không.
 > Mọi gợi ý dưới mục 5 chỉ là **gợi ý ban đầu**, phải brainstorm và có band điều chỉnh, không phải quyết định.
@@ -80,7 +80,20 @@ Nhận xét của Harry: input đầu tiên (đáy cân) **chưa có câu hỏi 
 - Duyệt **toàn bộ** đề đã tải, đánh category theo cây đã brainstorm; mỗi câu có đủ các lớp ở mục 2.
 - **Xong khi (đề xuất, chốt ở buổi brainstorm):** script đếm 100 % câu có category ở các lớp bắt buộc (hoặc cờ `unsure`); mỗi node lá có ≥ 10 câu thật hoặc được đánh dấu "thiếu dữ liệu"; ví dụ chuẩn mục 4 đi đúng nhánh.
 
+## 8. Bổ sung của Harry (2026-12-25 18:23, sau khi xem kết quả vòng 1–2) — nguyên văn: `.claude/raw/2026-12-25/18.md`
+1. **Hướng giải, độ khó, cần vẽ thêm có bắt buộc không?** Harry yêu cầu suy nghĩ lại. → Jarvis chốt: KHÔNG bắt buộc (CATEGORY-TREE §12.1).
+2. **Tên đỉnh, "nối hai điểm" là VÍ DỤ, không phải danh mục phải liệt kê.** Ý là keyword giới hạn ngay phạm vi tìm: đỉnh S → các bài chóp; ABCD, lăng trụ; "nối 2 điểm" → biết đang nối hai trung điểm hay gì.
+3. **Câu gõ tự do phải thử.** Category thử tuần tự theo các level của tree, kết nối với nhau.
+4. **Nâng độ đúng:** cần thêm data thì lấy thêm, càng nhiều càng tốt; thiết lập thêm đánh giá. Mục tiêu độ đúng khoảng **90–95 %**.
+5. **Cấu trúc bộ đề phải đổi để biến thiên được từ đề đã có**, chỉ cần thay giá trị. Cách thay đổi trên cùng một đề:
+   - thay giá trị;
+   - thay cách thức hỏi, câu từ hỏi;
+   - thay thứ tự vẽ hình hoặc thứ tự hỏi, nếu cùng độ khó.
+6. **Kết quả tính luôn ở mức đẹp** để học sinh tính toán, làm bài dễ dàng.
+7. **Gợi ý khi học toán:** bài có nhiều câu a, b, c, d, e thì câu trên luôn là hướng dẫn, gợi ý hoặc tiền đề suy luận cho câu dưới.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-25 | Ghi bài toán từ lời Harry; gợi ý ban đầu G1–G5; câu hỏi mở | Jarvis (Delivery Lead) |
+| v1.01 | 2026-12-25 | +§8 bổ sung của Harry buổi tối (7 ý) | Jarvis |

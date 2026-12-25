@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.03 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
+Phiên bản: v1.04 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -274,6 +274,46 @@ Chín lỗi nặng của bản soát và cách xử lý (đã sửa trong tài l
 
 27 lỗi vừa và nhẹ: chưa xử lý, xem `REVIEW-LEGO.md`.
 
+## 12. Điều chỉnh theo bổ sung của Harry (BAI-TOAN §8) — mục này thắng mọi mục trước
+### 12.1 Vẽ thêm, Hướng giải, Độ khó: KHÔNG bắt buộc
+| Lớp | Có cần để lọc kho / điều hướng? | Dùng khi nào | Quyết |
+|---|---|---|---|
+| Cần vẽ thêm (V) | Không. Giáo viên không chọn đề theo "phải kẻ đường nào" | Làm gợi ý từng bước cho học sinh | Tuỳ chọn; gắn khi có lời giải |
+| Hướng giải (G) | Không ở bước chọn hình và câu hỏi. Chỉ là bộ lọc phụ ("bài dùng ba đường vuông góc") | Gợi ý cho học sinh; lọc phụ | Tuỳ chọn; gắn khi có lời giải |
+| Độ khó | Không cần gắn riêng cho bài biến thể: biến thể giữ độ khó của bài gốc | Xếp gợi ý; đổi thứ tự câu "cùng độ khó" | Tuỳ chọn; lấy từ nguồn khi có, không thì suy thô từ vị trí câu trong đề |
+- Hệ quả: điều kiện "xong" của việc đánh category chỉ còn 9 lớp M, H, D, Q, K, E, A, C / O, P. V, G, độ khó không chặn.
+- Lý do gốc: ba lớp này là **thuộc tính của lời giải**, không phải của đề. Giáo viên tạo đề bằng dữ kiện và câu hỏi; lời giải do máy sinh và kiểm sau.
+
+### 12.2 Keyword là tín hiệu thu hẹp, không phải danh mục
+- Tên đỉnh, "nối", "kẻ", "gọi", "lần lượt"… KHÔNG thành node. Chúng là **tín hiệu**: mỗi tín hiệu làm tăng / loại một số node ở tầng kế tiếp.
+- Bảng tín hiệu (trường mới `signals` trong taxonomy.json): mẫu chữ → danh sách node được ưu tiên, kèm số bài thật ủng hộ. Ví dụ:
+  - "S.ABCD", "đỉnh S" → H.CHOP.TUG; "S.ABC" → H.CHOP.TG; "ABCD" đứng một mình + "tứ diện" → H.TUDIEN; "ABC.A'B'C'" → H.LT.TG.
+  - "nối MN", "đoạn MN" sau hai E.TRUNG-DIEM → câu hỏi thường là song song / đường trung bình / mặt phụ (MN…).
+  - "O là tâm" → đáy hình vuông / chữ nhật / thoi / bình hành.
+- Số ủng hộ lấy từ kho thật (đếm đồng xuất hiện), không gõ tay.
+- Câu gõ tự do của giáo viên đi qua đúng các tầng: Miền → Hình → Câu hỏi → Đáy → Quan hệ → Dữ kiện thêm; tầng nào chữ đã trả lời thì bỏ qua, tầng nào chưa thì hỏi tiếp. Phải thử trên bộ câu gõ mẫu (K-GEOCAT8).
+
+### 12.3 Cấu trúc bài để biến thiên (Lego + đổi giá trị)
+Mỗi bài trong kho, ngoài nhãn category, cần 4 phần mới:
+| Phần | Nội dung | Ví dụ (đề chuẩn của Harry) |
+|---|---|---|
+| `params` — giá trị thay được | mỗi số đo trong đề là một tham số có tên, kiểu, và miền giá trị cho kết quả đẹp | AB = AC = a, BC = a√2 … ; SA = a |
+| `wording` — cách hỏi thay được | các cách nói tương đương của cùng một câu hỏi | "góc giữa (AHK) và (ABC)" = "góc nhị diện [H, AK…]" = "côsin góc giữa…" |
+| `order` — thứ tự thay được | thứ tự khai báo dữ kiện (H trước K hay K trước H) và thứ tự các ý; chỉ đổi giữa các ý **không phụ thuộc nhau** và cùng độ khó | hai trung điểm đổi chỗ được |
+| `chain` — ý trên là tiền đề ý dưới | với bài nhiều ý: ý nào dùng kết quả ý nào (a → b → c) | a) chứng minh BC ⊥ (SAM) → b) tính khoảng cách (dùng a) |
+- **Kết quả đẹp:** miền giá trị của `params` chỉ nhận bộ số cho đáp số thuộc dạng đẹp: số nguyên, phân số nhỏ, a√n / m với n ∈ {2, 3, 5, 6, 7}, góc 30°, 45°, 60°, 90° hoặc tan / cos là số đẹp. Máy tính thử từng bộ, loại bộ ra số xấu.
+- **Luật chuỗi tiền đề:** khi ghép câu hỏi mới vào bài, ưu tiên câu mà kho thật cho thấy hay đứng SAU các câu đã có (ví dụ: chứng minh đường ⊥ mặt → rồi góc đường–mặt → rồi khoảng cách). Bảng "câu nào hay đi sau câu nào" đếm từ 309 bài nhiều ý trong kho.
+- Gỡ một ý: nếu ý đó là tiền đề của ý sau → cảnh báo "ý b sẽ mất gợi ý".
+- Quan hệ với quyết định 13/12 (Workbench "Đề tương tự": đổi số, tên điểm, câu chữ, cách hỏi, thứ tự, máy kiểm): đây là cùng một việc; cây category là cách TÌM bài gốc, 4 phần trên là cách BIẾN bài gốc.
+
+### 12.4 Nâng độ đúng lên 90–95 %
+- Cần thêm dữ liệu ở hai chỗ khác nhau:
+  - **Thêm đề** (K-GEOCAT6): để các dạng mỏng có bài mẫu (231 / 370 dạng chỉ 1–2 bài), không trực tiếp làm nhãn đúng hơn.
+  - **Thêm nhãn tay** (K-GEOCAT8): để sửa luật (250 mục hiện có) và đo trên mẫu chưa ai dùng (100 mục mới).
+- Keyword + luật đang dừng ở 78–89 % trên đề chưa thấy. Đường tới 90–95 %:
+  1. Vòng 3 (K-GEOCAT7): cài luật v1.04, bảng tín hiệu, sửa theo 250 nhãn tay; đo trên 100 mục mới.
+  2. Nếu vẫn dưới 90 %: **hai người gắn** — máy gắn, agent đọc đề gắn độc lập; trùng thì nhận, lệch thì người thứ ba phân xử. Chi phí ước ~1,6–2 triệu token cho toàn kho → cần Harry duyệt (thẻ H-02).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -281,3 +321,4 @@ Chín lỗi nặng của bản soát và cách xử lý (đã sửa trong tài l
 | v1.01 | 2026-12-25 | +§11 số đo vòng 1 và 11 điều chỉnh; thứ tự hỏi mặc định đổi thành Hình → Câu hỏi; gợi ý ba bậc lùi | Jarvis (Delivery Lead) |
 | v1.02 | 2026-12-25 | +§11.5 số đo vòng 2 (mọi lớp đạt mục tiêu trên 150 nhãn tay; ghi rõ giới hạn quá khớp) | Jarvis (Delivery Lead) |
 | v1.03 | 2026-12-25 | +§11.6 độ đúng thật trên 100 mục giữ riêng; xử lý 8 / 9 lỗi nặng của REVIEW-LEGO | Jarvis (Delivery Lead) |
+| v1.04 | 2026-12-25 | +§12 theo bổ sung của Harry: V, G, độ khó không bắt buộc; keyword là tín hiệu; cấu trúc biến thiên (params, wording, order, chain, kết quả đẹp); đường tới 90–95 % | Jarvis (Delivery Lead) |
