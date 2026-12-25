@@ -1,5 +1,5 @@
 # Input đề thật đợt 5 (K-GEODATA4) · lô cuoikyd5
-Phiên bản: v1.00 · 2026-12-26 · (BA) Celine
+Phiên bản: v1.01 · 2026-12-26 · (BA) Celine
 
 ## Kết quả
 - `items/cuoikyd5.jsonl`: **261** mục, đủ đáp án 261 / 261 và lời giải 261 / 261, chép theo nguồn.
@@ -21,6 +21,11 @@ Brief đặt tên `cuoikyd5`, nhưng nội dung là **sách chuyên đề và t�
 | Toán thực tế vectơ và hệ trục tọa độ (12) | 43 | 16 | 27 | 0 | 6 | 17 | 20 | `oxyz/toan-thuc-te-vecto-va-he-truc-toa-do-trong-khong-gian-toan-12.pdf` |
 | **Tổng** | **261** | **174** | **87** | **150** | **17** | **54** | **40** | |
 
+## Sửa ở v1.01 (K-GEODATA11)
+- Tách ý thành `parts`: `ck5-o19` (a–d), `ck5-o20` (a–e), `ck5-o23` (a, b), `ck5-o24` (a, b), `ck5-o50` (a, b, c).
+- `topic`: `ck5-w35`, `ck5-w39` đổi `oxyz` → `hhkg`. Cột hhkg / oxyz trong bảng trên là số của v1.00; tổng sau sửa: hhkg 176, oxyz 85.
+- `read/read9.jsonl` (nhãn người gắn thứ hai) làm theo bản cũ: 7 mục trên cần gắn lại.
+
 ## Cách làm và giới hạn
 - Gõ lại từ ảnh trang (`extract = ocr`, `confidence = 0.9`). Đề giữ nguyên văn, công thức trong `$…$`, giữ lỗi của nguồn. Lời giải giữ các bước, gộp các dòng thành đoạn.
 - **Đáp án và lời giải chưa được kiểm tính.** Đã thấy chỗ nguồn viết lệch: `ck5-o52` (viết t = (14 − 2√33)/13 thay vì √23; kết luận 1,22 km), `ck5-o55` (thiếu bình phương trong căn), `ck5-o23` (tọa độ A trong lời giải khác đề), `ck5-t12`, `ck5-t13` (lỗi chữ trong lời giải).
@@ -37,4 +42,5 @@ Brief đặt tên `cuoikyd5`, nhưng nội dung là **sách chuyên đề và t�
 - Sách tỷ số thể tích mới lấy trang đầu (khối 0-15 trên 27 khối đã cắt trong 30 trang đầu, sách 105 trang); sách song song thực tế còn vài khối; lời giải của bộ 10 đề ôn CTST chủ yếu trùng kho nên bỏ.
 
 ## Lịch sử
+- v1.01 · 2026-12-26 · (BA) Celine · tách `parts` 5 mục, sửa `topic` 2 mục, gắn nhãn máy lại.
 - v1.00 · 2026-12-26 · (BA) Celine · bản đầu (kèm `check_input.py` nhận lô cuoikyd5).
