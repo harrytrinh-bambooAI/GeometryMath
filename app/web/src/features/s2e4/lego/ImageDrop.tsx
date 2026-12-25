@@ -2,6 +2,7 @@
  * FE-2: tải một ảnh đề (chọn tệp / kéo-thả / dán Ctrl+V) và soát chữ đọc được (mock v1.01 s6, t1, e5–e7).
  */
 import { useEffect, useRef, useState } from 'react';
+import { typesetPlain } from '../../../shared/math/math.ts';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { dropProps, PASTE_HINT, usePasteImage } from '../../../shared/ui/pasteImage.ts';
@@ -134,7 +135,7 @@ export function ImageReview({
             {aiMock && <span className="chip yel">Đọc ảnh giả lập</span>}
           </div>
           {editing === null ? (
-            <ImageCells cells={read.cells} busy={busy} onChange={onCells} />
+            <ImageCells cells={read.cells} busy={busy} onChange={onCells} format={typesetPlain} />
           ) : (
             <>
               <label className="s2e4-cap" htmlFor="s2e4-lego-ocr-text">

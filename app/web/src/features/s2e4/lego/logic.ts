@@ -157,15 +157,28 @@ export function answerChecked(x: { solutionSource: SolutionSource | null; confir
   return kind === 'nguon' || kind === 'nguoi-dung';
 }
 
-/** "Chốt đề" gặp lỗi máy chủ (5xx): cho "Thử lại" (gửi lại cùng nháp nên không sinh bản thứ hai). */
-class SaveFailed extends ApiError {
+/** Lỗi máy chủ (5xx) ở bất kỳ việc nào của màn đều cho "Thử lại" (mất mạng thì ApiError đã cho sẵn). */
+class ServerFailed extends ApiError {
   override get retryable() {
     return true;
   }
 }
 
-export const asRetryableSave = (e: unknown): unknown =>
-  e instanceof ApiError && e.status >= 500 && !e.retryable ? new SaveFailed(e) : e;
+export const asRetryable = (e: unknown): unknown =>
+  e instanceof ApiError && e.status >= 500 && !e.retryable ? new ServerFailed(e) : e;
+
+/** Một chỗ xử lý chung: mọi lệnh gọi của máy khách đều ném lỗi đã qua `asRetryable`. */
+export function retryingClient<T extends object>(client: T): T {
+  return Object.fromEntries(
+    Object.entries(client).map(([name, call]: [string, (...args: unknown[]) => Promise<unknown>]) => [
+      name,
+      (...args: unknown[]) =>
+        call(...args).catch((e: unknown) => {
+          throw asRetryable(e);
+        }),
+    ]),
+  ) as T;
+}
 
 export const FIGURE_NOTE = '(hình vẽ: xem trong tài liệu nguồn)';
 

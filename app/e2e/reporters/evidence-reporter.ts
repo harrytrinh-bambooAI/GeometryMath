@@ -10,7 +10,7 @@ import { redactText } from '../support/redact.ts';
  *   evidence/<run>/<TC-id>/<project>__<tên-test>/
  * rồi sinh evidence/<run>/summary.json (TC -> trạng thái -> đường dẫn bằng chứng) và evidence/<run>/index.html.
  * evidence/latest.txt giữ mã lượt mới nhất (make e2e-report mở bản này).
- * Mã TC lấy từ tag của test: '@TC-GEO-0100', '@TC-S2E1-019', '@TC-S5E1-01' (TC của QC chặng 1–5) hoặc '@TC-KHUNG-nn' (test khung, không thuộc test_cases.md).
+ * Mã TC lấy từ tag của test: '@TC-GEO-0100', '@TC-S2E1-019', '@TC-S5E1-01' (TC của QC chặng 1–5), '@TC-LEGO-001' (màn Soạn đề) hoặc '@TC-KHUNG-nn' (test khung, không thuộc test_cases.md).
  * Test không gắn mã TC vẫn có bằng chứng, xếp vào thư mục _khong-ma-TC.
  */
 /** Tệp văn bản trong trace.zip (sự kiện, mạng, tài nguyên JSON/HTML/JS, mã nguồn test): che JWT/Bearer/token. */
@@ -47,7 +47,7 @@ export function redactTraceZip(src: string, target: string): boolean {
   }
 }
 
-const TC_TAG = /^@(TC-GEO-\d{4}|TC-S[235]E\d+-\d+|TC-KHUNG-\d+)$/; // TC-S2E1-019, TC-S3E6-01 (T-261126-45), TC-S5E1-01 (T-261128-51)
+const TC_TAG = /^@(TC-GEO-\d{4}|TC-S[235]E\d+-\d+|TC-LEGO-\d{3}|TC-KHUNG-\d+)$/; // TC-S2E1-019, TC-S3E6-01 (T-261126-45), TC-S5E1-01 (T-261128-51), TC-LEGO-001
 /** Chuỗi trông giống mã TC (để cảnh báo khi sai định dạng, ví dụ @TC-GEO-120, TC_GEO_0120, @tc-geo-0120). */
 const TC_LIKE = /@?\bTC[-_ ]?[A-Z]*[-_ ]?\d+[0-9A-Z-]*/gi;
 const NO_TC = '_khong-ma-TC';
@@ -105,7 +105,7 @@ export default class EvidenceReporter implements Reporter {
     mkdirSync(this.runDir, { recursive: true });
   }
 
-  /** Tiêu đề/tag có chuỗi giống mã TC nhưng sai định dạng (@TC-GEO-nnnn, @TC-KHUNG-n) => cảnh báo, không tính. */
+  /** Tiêu đề/tag có chuỗi giống mã TC nhưng sai định dạng (@TC-GEO-nnnn, @TC-LEGO-nnn, @TC-KHUNG-n) => cảnh báo, không tính. */
   private warnMalformedTc(test: TestCase): void {
     const valid = new Set(test.tags.filter((t) => TC_TAG.test(t)));
     const candidates = [...test.title.matchAll(TC_LIKE), ...test.tags.join(' ').matchAll(TC_LIKE)].map((m) => m[0]);
@@ -117,7 +117,7 @@ export default class EvidenceReporter implements Reporter {
       this.warned.add(key);
       process.stderr.write(
         `[bằng chứng] CẢNH BÁO: "${c}" ở ${path.relative(process.cwd(), test.location.file)}:${test.location.line} ` +
-          `("${test.title}") không đúng định dạng mã TC (@TC-GEO-nnnn, @TC-S2En-nnn, @TC-S3En-nnn, @TC-S5En-nn hoặc @TC-KHUNG-n); không được tính vào truy vết.\n`,
+          `("${test.title}") không đúng định dạng mã TC (@TC-GEO-nnnn, @TC-S2En-nnn, @TC-S3En-nnn, @TC-S5En-nn, @TC-LEGO-nnn hoặc @TC-KHUNG-n); không được tính vào truy vết.\n`,
       );
     }
   }

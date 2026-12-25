@@ -3,6 +3,7 @@
  * (mock v1.01 s3, s4, s5, s5b, c1, m*, n1, r2; REVIEW-DOM §6: DQ-LEGO-22, 23, 24).
  */
 import { useEffect, useState } from 'react';
+import { typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
@@ -16,7 +17,7 @@ export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
 /** Đề / lời giải: dấu giữ chỗ hình của tài liệu gốc hiện thành ghi chú mờ, không phải chữ của bài. */
 function FigureText({ text }: { text: string }) {
   const segments = splitFigureNotes(text);
-  if (!segments.some((s) => 'note' in s)) return <MathText text={text} as="div" />;
+  if (!segments.some((s) => 'note' in s)) return <MathText text={typesetPlain(text)} as="div" />;
   return segments.map((s, i) =>
     'note' in s ? (
       <div key={i}>
@@ -24,7 +25,7 @@ function FigureText({ text }: { text: string }) {
         <em className="lg-fignote">{FIGURE_NOTE}</em>
       </div>
     ) : s.text.trim() ? (
-      <MathText key={i} text={s.text.trim()} as="div" />
+      <MathText key={i} text={typesetPlain(s.text.trim())} as="div" />
     ) : null,
   );
 }
@@ -37,7 +38,7 @@ export function Statement({ stem, parts }: { stem: string; parts: string[] }) {
         <ul className="lg-parts">
           {parts.map((p, i) => (
             <li key={i}>
-              <MathText text={plainFigureNotes(p)} inline />
+              <MathText text={typesetPlain(plainFigureNotes(p))} inline />
             </li>
           ))}
         </ul>
@@ -49,7 +50,7 @@ export function Statement({ stem, parts }: { stem: string; parts: string[] }) {
 function Answer({ answer, checked }: { answer: string; checked: boolean }) {
   return (
     <div className={`lg-answer${checked ? '' : ' unchecked'}`} data-testid="s2e4-lego-answer">
-      <b>{checked ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):'}</b> <MathText text={answer} inline />
+      <b>{checked ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):'}</b> <MathText text={typesetPlain(answer)} inline />
     </div>
   );
 }
@@ -350,7 +351,7 @@ export function DraftPanel({
       {p?.warning ? (
         <section className="card s2e4-card" data-testid="s2e4-lego-remove">
           <p className="lg-ask">
-            <MathText text={`Bỏ ý này? ${p.before}`} inline />
+            <MathText text={typesetPlain(`Bỏ ý này? ${p.before}`)} inline />
           </p>
           <p className="lg-small">{p.warning} Đề chưa đổi.</p>
           <div className="s2e4-row">
@@ -375,6 +376,7 @@ export function DraftPanel({
           // máy chủ chưa kiểm đề xuất (chỉ kiểm bản nháp) nên không được ghi "Máy đã tính lại: khớp"
           checked={false}
           extra={undo}
+          format={typesetPlain}
         >
           {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai' }} checkRef={draft.id} locked collapsed />}
         </ProposalPanel>

@@ -9,13 +9,15 @@ interface Props {
   busy: boolean;
   /** Lưu trạng thái ô: sửa chữ một ô hoặc bấm "đúng" (BR-S2E3-08). */
   onChange: (cells: Array<{ text: string; state?: string }>) => void;
+  /** Biến đổi chữ ô đã chắc trước khi dựng công thức. */
+  format?: (text: string) => string;
 }
 
 /**
  * Chữ đọc từ ảnh: ô có độ tin cậy dưới 0,80 tô vàng (BR-S2E3-07, DQ-02). Ô vàng sửa trực tiếp hoặc bấm "đúng".
  * Chữ hiển thị luôn là văn bản thuần (React không chèn HTML).
  */
-export function ImageCells({ cells, busy, onChange }: Props) {
+export function ImageCells({ cells, busy, onChange, format = (text) => text }: Props) {
   const [edits, setEdits] = useState<Record<number, string>>({});
   const send = (index: number, patch: { text?: string; state?: string }) =>
     onChange(cells.map((c) => (c.index === index ? { text: patch.text ?? c.text, state: patch.state } : { text: c.text })));
@@ -51,7 +53,7 @@ export function ImageCells({ cells, busy, onChange }: Props) {
             </span>
           ) : (
             <span key={c.index} className="s2e3-cell" data-testid={`s2e3-cell-${c.index}`} data-state={c.state}>
-              <MathText text={c.text} />{' '}
+              <MathText text={format(c.text)} />{' '}
             </span>
           ),
         )}

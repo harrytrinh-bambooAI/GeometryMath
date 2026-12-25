@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryableSave, splitFigureNotes, plainFigureNotes, FIGURE_NOTE } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -230,10 +230,10 @@ test('BUG-LEGO-06: câu chưa nhận ra hình thì không nút gợi ý nào tô
 
 test('BUG-LEGO-07: lưu lỗi 500 thì thử lại được; lỗi 4xx giữ nguyên', () => {
   const boom = new ApiError({ code: 'INTERNAL', status: 500, message: 'Lỗi máy chủ', requestId: 'r1' });
-  const out = asRetryableSave(boom) as ApiError;
+  const out = asRetryable(boom) as ApiError;
   assert.deepEqual([out.retryable, out.message, out.requestId, out.code], [true, 'Lỗi máy chủ', 'r1', 'INTERNAL']);
   const bad = new ApiError({ code: 'VALIDATION_FAILED', status: 400 });
-  assert.equal(asRetryableSave(bad), bad);
+  assert.equal(asRetryable(bad), bad);
 });
 
 test('BUG-LEGO-09: ô "chưa chắc" có viền đứt', () => {
@@ -249,4 +249,13 @@ test('BUG-LEGO-10: ghi chú hình vẽ tách khỏi chữ, giữ nhãn ý đứn
   for (const v of ['như hình vẽ (hình bên)', 'đoạn $[0;1]$', 'xem (hình vẽ)', ''])
     assert.deepEqual(splitFigureNotes(v), v ? [{ text: v }] : [], v);
   assert.equal(plainFigureNotes('a [hình vẽ trong nguồn] b'), `a ${FIGURE_NOTE} b`);
+});
+
+test('retryingClient: mọi lệnh gọi lỗi 5xx đều cho Thử lại, 4xx giữ nguyên', async () => {
+  const fail = (status: number) => () => Promise.reject(new ApiError({ code: status >= 500 ? 'INTERNAL' : 'CONFLICT', status }));
+  const c = retryingClient({ solve: fail(500), check: fail(502), accept: fail(409), ok: () => Promise.resolve(1) });
+  await assert.rejects(c.solve(), (e: ApiError) => e.retryable && e.status === 500);
+  await assert.rejects(c.check(), (e: ApiError) => e.retryable);
+  await assert.rejects(c.accept(), (e: ApiError) => !e.retryable && e.status === 409);
+  assert.equal(await c.ok(), 1);
 });

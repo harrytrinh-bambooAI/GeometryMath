@@ -1,5 +1,6 @@
 /** FE-3: sau "Chốt đề" (mock s7, d1) và hỏi trước khi lưu bài trùng (d2). */
 import { Link } from 'react-router';
+import { typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { btn, SolutionBlock, Statement } from './ItemPanel.tsx';
@@ -66,7 +67,7 @@ export function SavePanel({
         <Statement stem={draft.stem} parts={draft.parts} />
         {draft.answer && (
           <div className={`lg-answer${draft.machine === 'ok' ? '' : ' unchecked'}`}>
-            <b>{draft.machine === 'ok' ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):'}</b> <MathText text={draft.answer} inline />
+            <b>{draft.machine === 'ok' ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):'}</b> <MathText text={typesetPlain(draft.answer)} inline />
           </div>
         )}
         <SolutionBlock value={draft} checkRef={saved.docId} />
@@ -74,11 +75,11 @@ export function SavePanel({
       <div className="s2e4-row">
         <button type="button" className={btn(primary === 'assign')} disabled={busy} onClick={onAssign} data-testid="s2e4-lego-assign">
           <Icon name="file" />
-          Giao bài
+          Giao bài (sắp có)
         </button>
         <button type="button" className="btn ghost" disabled={busy} onClick={onShare} data-testid="s2e4-lego-share">
           <Icon name="send" />
-          Đề xuất vào Kho chung
+          Đề xuất vào Kho chung (sắp có)
         </button>
         <button type="button" className="btn ghost" disabled={busy} onClick={onSimilar} data-testid="s2e4-lego-similar">
           <Icon name="spark" />

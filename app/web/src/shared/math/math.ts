@@ -126,3 +126,41 @@ function sup(a: string): string {
   const t = a.trim();
   return [...t].every((ch) => ch in SUP) ? [...t].map((ch) => SUP[ch]).join('') : `^(${t})`;
 }
+
+const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const ROOT = '√(?:\\d+|[a-zA-Z]|\\([^()$]{1,20}\\))';
+const FACTOR = `(?:${ROOT}|(?:\\d+(?:,\\d+)?|[a-zA-Zπ])[${SUPS}]*)`;
+/** Một biểu thức chữ trần: tích các thừa số, có thể chia cho MỘT số / căn / chữ (không đoán mẫu dài hơn). */
+const PLAIN = new RegExp(
+  `(?<![\\p{L}\\p{N}\\\\])(${FACTOR}+)(?:/(\\d+(?:${ROOT})?|${ROOT}|[a-zA-Z][${SUPS}]*)(?![\\p{L}\\p{N}√]))?(?![\\p{L}\\p{N}])`,
+  'gu',
+);
+const NEEDS_TYPESET = new RegExp(`[√${SUPS}]`);
+const MATH_SPAN = /(\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/;
+
+const texOf = (s: string) =>
+  s
+    .replace(new RegExp(`[${SUPS}]+`, 'g'), (m) => `^{${[...m].map((c) => SUPS.indexOf(c)).join('')}}`)
+    .replace(/√\(([^()]*)\)/g, '\\sqrt{$1}')
+    .replace(/√(\d+|[a-zA-Z])/g, '\\sqrt{$1}')
+    .replace(/sin|cos|tan|cot/g, '\\$& ')
+    .replace(/π/g, '\\pi ')
+    .replace(/(\d),(\d)/g, '$1{,}$2')
+    .trim();
+
+/**
+ * Công thức gõ bằng ký tự Unicode, không có `$…$` ("a³√3/24") -> bọc `$…$` để bộ dựng công thức sắp chữ.
+ * Chỉ đụng cụm có căn hoặc số mũ; đoạn đã là toán hoặc còn lệnh LaTeX thì giữ nguyên.
+ */
+export function typesetPlain(input: string | null | undefined): string {
+  return (input ?? '')
+    .split(MATH_SPAN)
+    .map((chunk, i) =>
+      i % 2 || /[$\\]/.test(chunk)
+        ? chunk
+        : chunk.replace(PLAIN, (m, num: string, den?: string) =>
+            !NEEDS_TYPESET.test(m) ? m : den ? `$\\dfrac{${texOf(num)}}{${texOf(den)}}$` : `$${texOf(num)}$`,
+          ),
+    )
+    .join('');
+}

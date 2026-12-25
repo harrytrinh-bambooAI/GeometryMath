@@ -1,0 +1,127 @@
+1
+00:00:00,300 --> 00:00:03,156
+Soạn đề hình học bằng cách trò chuyện.
+
+2
+00:00:04,900 --> 00:00:06,254
+Đây là màn Soạn đề.
+
+3
+00:00:06,254 --> 00:00:07,965
+Bản này dùng AI giả lập.
+
+4
+00:00:07,965 --> 00:00:14,308
+Thầy cô gõ điều kiện bằng lời thường: hình chóp, đáy tam giác cân, S A vuông góc với đáy.
+
+5
+00:00:18,580 --> 00:00:21,798
+Hệ thống tách ra từng lớp: hình, đáy, quan hệ.
+
+6
+00:00:21,798 --> 00:00:25,996
+Còn thiếu câu hỏi, nên hệ thống hỏi lại và đưa sẵn nút chọn.
+
+7
+00:00:29,380 --> 00:00:32,956
+Nếu kho đã có bài đúng điều kiện, hệ thống trả ra ngay.
+
+8
+00:00:36,780 --> 00:00:38,594
+Đây là các bài khớp đủ.
+
+9
+00:00:38,594 --> 00:00:42,066
+Mở một bài, ta thấy đề, đáp số và công thức.
+
+10
+00:00:42,066 --> 00:00:44,748
+Nhãn ghi rõ: lời giải theo đề gốc.
+
+11
+00:00:49,060 --> 00:00:54,364
+Giờ thử một đề kho chưa có: đáy là tam giác cân, hỏi góc giữa hai mặt phẳng.
+
+12
+00:00:58,980 --> 00:01:05,324
+Hệ thống nói thẳng là chưa có bài khớp đủ, và đưa bài gần nhất, khác đáy.
+
+13
+00:01:05,324 --> 00:01:07,236
+Ta bấm Tạo mới với AI.
+
+14
+00:01:08,500 --> 00:01:10,283
+AI giả lập soạn đề mới.
+
+15
+00:01:10,283 --> 00:01:13,695
+Máy chưa tự tính được, nên ghi: cần xem lại.
+
+16
+00:01:13,695 --> 00:01:16,564
+Thầy cô kiểm lời giải trước khi dùng.
+
+17
+00:01:19,100 --> 00:01:22,682
+Muốn đổi số, cứ gõ: S A bằng a trên hai.
+
+18
+00:01:22,682 --> 00:01:27,428
+Đề chưa đổi ngay, mà hiện bản trước và bản sau để so.
+
+19
+00:01:30,020 --> 00:01:30,831
+Bấm Nhận.
+
+20
+00:01:30,831 --> 00:01:33,716
+Đề, đáp số và lời giải đổi theo.
+
+21
+00:01:36,820 --> 00:01:38,567
+Thêm câu tính thể tích.
+
+22
+00:01:38,567 --> 00:01:41,908
+Đáp số là a mũ ba căn ba, trên hai mươi bốn.
+
+23
+00:01:43,740 --> 00:01:47,004
+Đổi ý thì bấm Hoàn tác, ý vừa thêm được gỡ.
+
+24
+00:01:49,260 --> 00:01:51,053
+Ưng ý thì bấm Chốt đề.
+
+25
+00:01:51,053 --> 00:01:57,084
+Dạng này chưa có, nên hệ thống tạo dạng mới, chờ soát, rồi lưu bài vào đó.
+
+26
+00:02:00,060 --> 00:02:03,110
+Bấm Ra đề mới, gõ lại đúng câu lúc nãy.
+
+27
+00:02:03,110 --> 00:02:06,708
+Lần này khớp đủ: chính là bài vừa lưu vào kho.
+
+28
+00:02:13,780 --> 00:02:17,096
+Có đề trên giấy thì tải ảnh lên.
+
+29
+00:02:17,096 --> 00:02:22,276
+AI giả lập đọc ảnh và đánh dấu vàng chỗ chưa chắc.
+
+30
+00:02:23,060 --> 00:02:25,844
+Thầy cô soát ô màu vàng, rồi xác nhận.
+
+31
+00:02:28,380 --> 00:02:32,612
+Từ ảnh, hệ thống cũng gắn nhãn từng lớp và đưa bài tương tự.
+
+32
+00:02:32,612 --> 00:02:34,164
+Cảm ơn thầy cô đã xem.

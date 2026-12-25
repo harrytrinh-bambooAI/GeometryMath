@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { ItemPanel } from './ItemPanel.tsx';
@@ -79,7 +80,7 @@ export function Suggestions({
                       data-testid={`s2e4-lego-item-${s.code}`}
                     >
                       <span className="lg-clamp">
-                        <MathText text={plainFigureNotes(s.stem)} inline />
+                        <MathText text={typesetPlain(plainFigureNotes(s.stem))} inline />
                       </span>
                       <TierChip s={s} />
                     </button>

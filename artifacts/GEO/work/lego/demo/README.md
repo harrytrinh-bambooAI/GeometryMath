@@ -1,5 +1,5 @@
 # Demo tương tác: chọn / gõ để ra đề
-Phiên bản: v1.02 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23
+Phiên bản: v1.03 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23, K-GEOUX28
 
 Hai demo: (1) trang tĩnh tương tác (dưới đây, K-GEOCAT16); (2) video quay trên app thật ở mục "Video trên app thật" (K-GEOUX23, bản mới hơn).
 
@@ -75,9 +75,22 @@ Kịch bản tự nạp kho, tự vẽ ảnh đề, và trượt ngay khi một 
 - Video không có nhánh "chốt đề chưa có lời giải" (thẻ ghi "đang ở mục Chỉnh nháp"); nhánh này kiểm bằng ca đơn vị.
 - Mã `gv-…` của bài đã lưu không hiện trên màn; trên màn chỉ thấy "Khớp đủ" và "Nguồn: Đề thầy cô đã lưu".
 
+## Lời đọc (bản v1.02)
+
+`lego-app-demo-v1.02.mp4` + `lego-app-demo-v1.02.srt`: hình của v1.01, thêm lời đọc tiếng Việt (Google Cloud TTS `vi-VN-Chirp3-HD-Charon`). Phụ đề cháy sẵn trong hình vẫn là của v1.01; `.srt` là lời đọc.
+
+Chạy (tại thư mục `demo/`, cần ffmpeg và khoá `.claude/secrets/gcloud_tts_key.local`):
+
+```bash
+python3 tools/narrate.py
+```
+
+Quay lại với AI thật: sửa `narration.json` (`video`, `out` tăng phiên bản, `start` từng đoạn theo nhật ký phụ đề `app/e2e/test-results/demo-raw/10-lego-soan-de.json`, câu đọc; bỏ câu "AI giả lập") rồi chạy đúng lệnh trên. Lời dài hơn đoạn thì giữ khung cuối. Câu đã đọc lấy lại từ `tts_cache/` (ngoài git); `tts_chars.log` ghi mỗi lần gọi mới; trần 2.500 ký tự một kịch bản, 8.000 cộng dồn trong log.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-26 | +lời đọc và `.srt` (`lego-app-demo-v1.02.mp4`), công cụ `tools/narrate.py` + `narration.json` | (Dev FE) Will |
 | v1.01 | 2026-12-26 | +mục "Video trên app thật" (`lego-app-demo-v1.01.mp4`, 7 cảnh a–g) | (Dev FE) Will |
 | v1.00 | 2026-12-25 | Tạo | (Dev FE) Will |
 | v1.02 | 2026-12-26 | Quay lại video app thật sau lô sửa bug RUN-LEGO-R1 → `lego-app-demo-v1.01.mp4` (157,3 giây); bản v1.00 (177,6 giây, trước khi sửa) giữ lại để đối chiếu | (Delivery Lead) Jarvis |

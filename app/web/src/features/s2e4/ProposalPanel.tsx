@@ -15,6 +15,7 @@ export function ProposalPanel({
   primary = true,
   checked,
   extra,
+  format = (text) => text,
   children,
 }: {
   proposal: ProposalView;
@@ -27,6 +28,8 @@ export function ProposalPanel({
   checked?: boolean;
   /** Nút thêm cạnh "Bác" (ví dụ "Hoàn tác"). */
   extra?: ReactNode;
+  /** Biến đổi chữ TRƯỚC / SAU trước khi dựng công thức (màn "Soạn đề": công thức chữ trần). */
+  format?: (text: string) => string;
   children?: ReactNode;
 }) {
   const [editing, setEditing] = useState(false);
@@ -54,7 +57,7 @@ export function ProposalPanel({
         <div className="s2e4-diff-cell before">
           <span className="s2e4-cap">TRƯỚC · {proposal.target === 'answer' ? 'đáp số đề ghi' : 'bản nháp hiện tại'}</span>
           <span className="s2e4-diff-text" data-math data-testid="s2e4-proposal-before">
-            <MathText text={proposal.before} />
+            <MathText text={format(proposal.before)} />
           </span>
         </div>
         <div className="s2e4-diff-cell after">
@@ -71,7 +74,7 @@ export function ProposalPanel({
             />
           ) : (
             <span className="s2e4-diff-text" data-math data-testid="s2e4-proposal-after">
-              <MathText text={proposal.after} />
+              <MathText text={format(proposal.after)} />
             </span>
           )}
         </div>

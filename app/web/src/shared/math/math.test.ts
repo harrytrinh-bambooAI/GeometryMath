@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { latexToPlain, looksLikeBareLatex, splitMath } from './math.ts';
+import { latexToPlain, looksLikeBareLatex, splitMath, typesetPlain } from './math.ts';
 
 // T-261128-74 · npm test (node --test).
 test('tách $...$ trong câu văn', () => {
@@ -32,4 +32,14 @@ test('latexToPlain cho <option>/title', () => {
   assert.equal(latexToPlain('$\\dfrac{a\\sqrt{3}}{2}$'), 'a√3/2');
   assert.equal(latexToPlain('$a^{3}$'), 'a³');
   assert.equal(latexToPlain('chữ thường'), 'chữ thường');
+});
+
+test('typesetPlain: công thức chữ trần thành toán, chữ thường và $...$ giữ nguyên', () => {
+  assert.equal(typesetPlain('V = a³√3/24.'), 'V = $\\dfrac{a^{3}\\sqrt{3}}{24}$.');
+  assert.equal(typesetPlain('45°; SA = a√3/2, S = a²/4'), '45°; SA = $\\dfrac{a\\sqrt{3}}{2}$, S = $\\dfrac{a^{2}}{4}$');
+  assert.equal(typesetPlain('d = 60/√769 và √(5² − 3²)'), 'd = $\\dfrac{60}{\\sqrt{769}}$ và $\\sqrt{5^{2} − 3^{2}}$');
+  // mẫu số mơ hồ thì không tự ghép phân số
+  assert.equal(typesetPlain('V = 4/3πa³'), 'V = 4/$3\\pi a^{3}$');
+  for (const same of ['a) 60°; b) SB/SC = 1/2', 'đã có $a^{3}\\sqrt{3}$ rồi', '\\dfrac{a³}{3}', 'giá $ lẻ a²', 'Cho hình chóp'])
+    assert.equal(typesetPlain(same), same);
 });

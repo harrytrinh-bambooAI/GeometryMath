@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useSearchParams } from 'react-router';
 import { ApiError } from '../../../shared/api/errors.ts';
+import { typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
@@ -8,7 +9,7 @@ import { charCount } from '../logic.ts';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
-import { asBusyTurn, asRetryableSave, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, primaryAction, viewKind, type Primary } from './logic.ts';
+import { asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, primaryAction, viewKind, type Primary } from './logic.ts';
 import { prepareImage } from './prepareImage.ts';
 import { redrawOnCanvas } from './redrawOnCanvas.ts';
 import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
@@ -174,10 +175,7 @@ export function LegoPage() {
   };
   const save = (force?: boolean) =>
     apply(
-      () =>
-        legoClient.save(id, { layers: Object.fromEntries(session.layers.map((l) => [l.facet, l.code])), force }).catch((e: unknown) => {
-          throw asRetryableSave(e);
-        }),
+      () => legoClient.save(id, { layers: Object.fromEntries(session.layers.map((l) => [l.facet, l.code])), force }),
       'Đang lưu đề…',
     );
 
@@ -189,7 +187,11 @@ export function LegoPage() {
       'Đang đọc ảnh…',
       async () => legoClient.readImage((prepared = await prepareImage(file, redrawOnCanvas))),
       (read) => setImage({ read, url: URL.createObjectURL(prepared) }),
-      (e) => setImageError(e instanceof Error ? e.message : 'Không đọc được ảnh. Hãy thử lại.'),
+      (e) => {
+        // lỗi máy chủ / mất mạng: thử lại đúng ảnh đó; lỗi của ảnh: chọn ảnh khác
+        if (e instanceof ApiError && e.retryable) setFailed({ error: e, retry: () => upload(file) });
+        else setImageError(e instanceof Error ? e.message : 'Không đọc được ảnh. Hãy thử lại.');
+      },
     );
   };
   const reread = (action: () => Promise<ImageRead>) => run('Đang lưu chữ…', action, (read) => setImage((i) => i && { ...i, read }));
@@ -234,7 +236,7 @@ export function LegoPage() {
           {session.messages.map((m, i) => (
             <li key={i} className={`s2e4-bubble ${m.role}`}>
               <span data-math>
-                <MathText text={m.text} />
+                <MathText text={typesetPlain(m.text)} />
               </span>
             </li>
           ))}
@@ -396,7 +398,7 @@ export function LegoPage() {
       {session.refusal && !busy && (
         <div ref={refusal} className="lg-refusal" role="status" data-testid="s2e4-lego-refusal">
           <Icon name="warn" inline />
-          <MathText text={session.refusal} inline />
+          <MathText text={typesetPlain(session.refusal)} inline />
         </div>
       )}
       {failed && !image && <ErrorNotice error={failed.error} onRetry={failed.retry} primary={!hasDraft} testId="s2e4-lego-error" />}
