@@ -1,0 +1,276 @@
+Bài gần nhất
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh bằng 
+2
+𝑎
+2a. Biết 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) và 
+𝑆
+𝐴
+=
+2
+𝑎
+2
+SA=2a
+2
+	​
+
+. Góc giữa đường thẳng 
+𝑆
+𝐶
+SC và mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) bằng
+A. 
+30
+∘
+30
+∘
+.
+B. 
+45
+∘
+45
+∘
+.
+C. 
+90
+∘
+90
+∘
+.
+D. 
+60
+∘
+60
+∘
+.
+Đáp số: A
+
+Lời giải theo đề gốc
+
+Xem lời giải từng bước
+Dựng 
+𝐶
+𝐻
+⊥
+𝐴
+𝐵
+CH⊥AB, 
+𝐻
+∈
+𝐴
+𝐵
+⇒
+{
+𝐶
+𝐻
+⊥
+𝐴
+𝐵
+
+
+𝐶
+𝐻
+⊥
+𝑆
+𝐴
+⇒
+𝐶
+𝐻
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+H∈AB⇒{
+CH⊥AB
+CH⊥SA
+	​
+
+⇒CH⊥(SAB). Ta có: 
+𝐶
+𝐻
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+⇒
+𝑆
+𝐻
+CH⊥(SAB)⇒SH là hình chiếu vuông góc của 
+𝑆
+𝐶
+SC trên mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB). Suy ra: 
+(
+𝑆
+𝐶
+;
+(
+𝑆
+𝐴
+𝐵
+)
+)
+=
+(
+𝑆
+𝐶
+;
+𝑆
+𝐻
+)
+=
+𝐻
+𝑆
+𝐶
+^
+(SC;(SAB))=(SC;SH)=
+HSC
+. Ta có: 
+𝐻
+𝐶
+=
+(
+2
+𝑎
+)
+3
+2
+=
+𝑎
+3
+HC=
+2
+(2a)
+3
+	​
+
+	​
+
+=a
+3
+	​
+
+; 
+𝑆
+𝐶
+=
+𝑆
+𝐴
+2
++
+𝐴
+𝐶
+2
+=
+2
+3
+𝑎
+SC=
+SA
+2
++AC
+2
+	​
+
+=2
+3
+	​
+
+a. Xét tam giác 
+𝑆
+𝐶
+𝐻
+SCH vuông tại 
+𝐻
+H: 
+sin
+⁡
+𝐻
+𝑆
+𝐶
+^
+=
+𝐻
+𝐶
+𝑆
+𝐶
+=
+1
+2
+⇒
+𝐻
+𝑆
+𝐶
+^
+=
+30
+∘
+sin
+HSC
+=
+SC
+HC
+	​
+
+=
+2
+1
+	​
+
+⇒
+HSC
+=30
+∘
+. Vậy 
+(
+𝑆
+𝐶
+;
+(
+𝑆
+𝐴
+𝐵
+)
+)
+=
+30
+∘
+(SC;(SAB))=30
+∘
+.
+
+Nguồn: Dạng toán xác định góc giữa đường thẳng và mặt phẳng (Toán 11), trang 5, Câu 2
+
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện

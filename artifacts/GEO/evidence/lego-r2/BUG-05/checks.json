@@ -1,0 +1,27 @@
+[
+ {
+  "name": "có đề xuất chờ",
+  "ok": true
+ },
+ {
+  "name": "id nháp",
+  "ok": null,
+  "obs": {
+   "d1": "01a2af53-1a93-738b-80f2-25cdea55ac7d",
+   "d2": "01a2af53-1a93-738b-80f2-25cdea55ac7d"
+  }
+ },
+ {
+  "name": "phiên mới ra nháp sạch (không còn đề xuất chờ)",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "phiên cũ sau đó",
+  "ok": null,
+  "obs": {
+   "proposal": false,
+   "id": "01a2af53-1a93-738b-80f2-25cdea55ac7d"
+  }
+ }
+]

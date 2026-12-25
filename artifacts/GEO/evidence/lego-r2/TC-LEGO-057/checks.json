@@ -1,0 +1,26 @@
+[
+ {
+  "name": "dải lỗi + Thử lại",
+  "ok": true,
+  "obs": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại. \nThử lại"
+ },
+ {
+  "name": "ô gõ còn chữ",
+  "ok": true
+ },
+ {
+  "name": "nháp còn nút + lời giải",
+  "ok": true
+ },
+ {
+  "name": "nút đậm",
+  "ok": null,
+  "obs": [
+   "Gửi"
+  ]
+ },
+ {
+  "name": "Thử lại ra đề xuất",
+  "ok": true
+ }
+]

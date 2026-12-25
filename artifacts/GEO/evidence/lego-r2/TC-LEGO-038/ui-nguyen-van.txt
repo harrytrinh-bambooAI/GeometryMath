@@ -1,0 +1,211 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Trao đổi
+Thầy cô muốn ra đề thế nào?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Đã lưu vào "Kho của tôi"
+Đề đã chốt
+
+Bài lấy nguyên từ kho nên không cộng thêm vào số bài của dạng.
+
+Chóp tứ giác S.ABCD
+đáy hình vuông
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Hai mặt phẳng vuông góc
+Xem trong Kho của tôi
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a và 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD).
+a) Chứng minh 
+(
+𝑆
+𝐴
+𝐶
+)
+⊥
+(
+𝑆
+𝐵
+𝐷
+)
+(SAC)⊥(SBD).
+b) Tính số đo góc nhị diện 
+[
+𝐶
+,
+𝑆
+𝐴
+,
+𝐷
+]
+[C,SA,D].
+Đáp số (máy chưa kiểm): a) chứng minh; b) 
+45
+∘
+45
+∘
+
+Lời giải theo đề gốc
+
+a) 
+𝐵
+𝐷
+⊂
+(
+𝑆
+𝐵
+𝐷
+)
+BD⊂(SBD), 
+𝐵
+𝐷
+⊥
+𝑆
+𝐴
+BD⊥SA, 
+𝐵
+𝐷
+⊥
+𝐴
+𝐶
+BD⊥AC 
+⇒
+𝐵
+𝐷
+⊥
+(
+𝑆
+𝐴
+𝐶
+)
+⇒
+(
+𝑆
+𝐴
+𝐶
+)
+⊥
+(
+𝑆
+𝐵
+𝐷
+)
+⇒BD⊥(SAC)⇒(SAC)⊥(SBD).
+b) Vì 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD) nên 
+𝑆
+𝐴
+⊥
+𝐴
+𝐶
+SA⊥AC; 
+𝑆
+𝐴
+⊥
+𝐴
+𝐷
+SA⊥AD. Suy ra 
+𝑆
+𝐶
+𝐴
+^
+SCA
+ là góc phẳng nhị diện của góc nhị diện 
+[
+𝐶
+,
+𝑆
+𝐴
+,
+𝐷
+]
+[C,SA,D]. Do 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông nên 
+𝐶
+𝐴
+𝐷
+^
+=
+45
+∘
+CAD
+=45
+∘
+. Vậy số đo của góc nhị diện 
+[
+𝐶
+,
+𝑆
+𝐴
+,
+𝐷
+]
+=
+45
+∘
+[C,SA,D]=45
+∘
+.
+Giao bài (sắp có)
+Đề xuất vào Kho chung (sắp có)
+Tạo bài tương tự
+Ra đề mới
+➘ không cộng thêm

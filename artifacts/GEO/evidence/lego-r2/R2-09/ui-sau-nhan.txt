@@ -1,0 +1,104 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+thêm câu tính thể tích
+Tôi đề xuất một thay đổi, thầy cô xem trước và sau.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Bản nháp
+Cần xem lại
+AI soạn (giả lập)
+
+Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.
+
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a và 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD).
+a) Chứng minh 
+(
+𝑆
+𝐴
+𝐶
+)
+⊥
+(
+𝑆
+𝐵
+𝐷
+)
+(SAC)⊥(SBD).
+b) Tính số đo góc nhị diện 
+[
+𝐶
+,
+𝑆
+𝐴
+,
+𝐷
+]
+[C,SA,D].
+c) Tính thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD.
+
+Bản nháp chưa có lời giải cho đề này.
+
+Tạo lời giải với AI
+Kiểm tra lại
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+➘ sau Nhận

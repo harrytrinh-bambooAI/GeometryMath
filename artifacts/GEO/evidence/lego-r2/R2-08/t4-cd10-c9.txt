@@ -1,0 +1,249 @@
+Bài gần nhất
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐵
+B và cạnh bên 
+𝑆
+𝐵
+SB vuông góc với mặt phẳng đáy. Biết 
+𝑆
+𝐵
+=
+3
+𝑎
+,
+𝐴
+𝐵
+=
+4
+𝑎
+,
+𝐵
+𝐶
+=
+2
+𝑎
+SB=3a,AB=4a,BC=2a. Khoảng cách từ 
+𝐵
+B đến mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) bằng
+A. 
+12
+61
+𝑎
+61
+61
+12
+61
+	​
+
+a
+	​
+
+.
+B. 
+3
+14
+𝑎
+14
+14
+3
+14
+	​
+
+a
+	​
+
+.
+C. 
+4
+𝑎
+5
+5
+4a
+	​
+
+.
+D. 
+12
+29
+𝑎
+29
+29
+12
+29
+	​
+
+a
+	​
+
+.
+Đáp số: A
+
+Lời giải theo đề gốc
+
+Xem lời giải từng bước
+Chọn A. Từ 
+𝐵
+B kẻ 
+𝐵
+𝐼
+⊥
+𝐴
+𝐶
+BI⊥AC nối 
+𝑆
+S với 
+𝐼
+I và kẻ 
+𝐵
+𝐻
+⊥
+𝑆
+𝐼
+BH⊥SI dễ thấy 
+𝐵
+𝐻
+BH là khoảng cách từ 
+𝐵
+B đến mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC). Ta có 
+𝐵
+.
+𝑆
+𝐴
+𝐶
+B.SAC là tam diện vuông tại 
+𝐵
+B nên: 
+1
+𝐵
+𝐻
+2
+=
+1
+𝐵
+𝑆
+2
++
+1
+𝐵
+𝐶
+2
++
+1
+𝐵
+𝐴
+2
+=
+1
+9
+𝑎
+2
++
+1
+4
+𝑎
+2
++
+1
+16
+𝑎
+2
+=
+61
+144
+𝑎
+2
+⇒
+𝐵
+𝐻
+=
+12
+61
+𝑎
+61
+BH
+2
+1
+	​
+
+=
+BS
+2
+1
+	​
+
++
+BC
+2
+1
+	​
+
++
+BA
+2
+1
+	​
+
+=
+9a
+2
+1
+	​
+
++
+4a
+2
+1
+	​
+
++
+16a
+2
+1
+	​
+
+=
+144a
+2
+61
+	​
+
+⇒BH=
+61
+12
+61
+	​
+
+a
+	​
+
+.
+
+Nguồn: Bộ đề kiểm tra cuối kỳ 2 Toán 11 Cánh diều 2024-2025 (Toán Từ Tâm), đề số 10, trang 30, Câu 9
+
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện

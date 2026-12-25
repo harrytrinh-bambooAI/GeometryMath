@@ -1,0 +1,229 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.
+Hỏi về đại lượng nào?
+Góc giữa (AHK) và (ABC).
+Mời thầy cô xem bài gợi ý.
+đổi SA = a/2
+Tôi đề xuất một thay đổi, thầy cô xem trước và sau.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+
+Trùng gần y hệt một bài đã có
+
+Chưa lưu gì. Thầy cô so hai đề rồi chọn.
+
+BÀI ĐÃ CÓ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác cân tại 
+𝐴
+A, 
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+𝑎
+AB=AC=a, 
+𝐵
+𝐴
+𝐶
+^
+=
+120
+∘
+BAC
+=120
+∘
+, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), SA = 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+. Gọi 
+𝐻
+H, 
+𝐾
+K lần lượt là trung điểm của 
+𝑆
+𝐵
+SB, 
+𝑆
+𝐶
+SC.
+a) Gọi 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC. Chứng minh 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM).
+b) Tính góc giữa hai mặt phẳng 
+(
+𝐴
+𝐻
+𝐾
+)
+(AHK) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+BÀI MỚI
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác cân tại 
+𝐴
+A, 
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+𝑎
+AB=AC=a, 
+𝐵
+𝐴
+𝐶
+^
+=
+120
+∘
+BAC
+=120
+∘
+, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), SA = 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+ .. Gọi 
+𝐻
+H, 
+𝐾
+K lần lượt là trung điểm của 
+𝑆
+𝐵
+SB, 
+𝑆
+𝐶
+SC.
+a) Gọi 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC. Chứng minh 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM).
+b) Tính góc giữa hai mặt phẳng 
+(
+𝐴
+𝐻
+𝐾
+)
+(AHK) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+Dùng bài đã có
+Vẫn lưu bài mới
+➘ so hai đề

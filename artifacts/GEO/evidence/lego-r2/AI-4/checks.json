@@ -1,0 +1,55 @@
+[
+ {
+  "name": "đọc ảnh",
+  "ok": null,
+  "obs": {
+   "ms": 3664,
+   "text": "Đề tôi đọc được\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nCâu 16. Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\n𝐷\nS.ABCD, đáy \n𝐴\n𝐵\n𝐶\n𝐷\nABCD là hình vuông cạnh bằng \n2\n2. Cạnh bên \n𝑆\n𝐴\n=\n2\n2\nSA=2\n2\n\t​\n\n. Hình chiếu vuông góc của đỉnh \n𝑆\nS trên mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) là điểm \n𝐼\nI của thuộc đoạn \n𝐴\n𝐶\nAC thỏa \n𝐴\n𝐶\n=\n4\n𝐴\n𝐼\nAC=4AI. Khoảng cách giữa đường thẳng \n𝐴\n𝐷\nAD và \n𝑆\n𝐵\nSB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)? Điền đáp số:"
+  }
+ },
+ {
+  "name": "sau tìm",
+  "ok": null,
+  "obs": {
+   "layers": [
+    "H:Chóp tứ giác S.ABCD",
+    "D:Hình vuông",
+    "Q:Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)",
+    "E:Điểm chia theo tỉ số",
+    "C:Khoảng cách hai đường thẳng chéo nhau"
+   ],
+   "sug": [
+    "t4-cd1-c16/1",
+    "official-2025-tn25-102-tln6/1",
+    "lop11-189/2",
+    "t4-on1-ds2/2",
+    "official-2025-tn25-101-tln4/2"
+   ],
+   "draft": {
+    "stem": "Câu 16. Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh bằng $2$. Cạnh bên $SA = 2\\sqrt{2}$. Hình chiếu vuông góc của đỉnh $S$ trên mặt phẳng $(ABCD)$ là điểm $I$ của thuộc đoạn $AC$ thỏa $AC = 4AI$. Khoảng cách giữa đường thẳng $AD$ và $SB$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)? Điền đáp số:",
+    "parts": [],
+    "answer": null,
+    "solution": null,
+    "src": null,
+    "machine": "unchecked",
+    "proposal": null
+   }
+  }
+ },
+ {
+  "name": "lời giải",
+  "ok": null,
+  "obs": {
+   "ms": 15376,
+   "answer": "1,75",
+   "solution": "Đáy là hình vuông cạnh 2 nên AC = 2√2 và AI = AC / 4 = √2 / 2.\nVì SI ⊥ (ABCD) nên tam giác SAI vuông tại I, suy ra SI = √(SA² - AI²) = √(8 - 1 / 2) = √30 / 2.\nTa có AD ∥ BC nên AD ∥ (SBC), do đó d(AD, SB) = d(AD, (SBC)) = d(A, (SBC)).\nĐường thẳng AI cắt (SBC) tại C và CA / CI = 4 / 3, nên d(A, (SBC)) = 4 / 3 · d(I, (SBC)).\nTrong (ABCD), kẻ IH ⊥ BC tại H thì IH ∥ AB và IH = 3 / 4 · AB = 3 / 2.\nTa có BC ⊥ IH và BC ⊥ SI nên BC ⊥ (SIH). Kẻ IK ⊥ SH tại K thì IK ⊥ (SBC), do đó d(I, (SBC)) = IK.\nTrong tam giác SIH vuông tại I: SH = √(SI² + IH²) = √(30 / 4 + 9 / 4) = √39 / 2, nên IK = SI · IH / SH = (√30 / 2 · 3 / 2) / (√39 / 2) = 3√30 / (2√39).\nVậy d(AD, SB) = 4 / 3 · 3√30 / (2√39) = 2√30 / √39 ≈ 1,75.",
+   "machine": "review",
+   "err": null
+  }
+ },
+ {
+  "name": "lượt gọi",
+  "ok": null,
+  "obs": "28 | 91928 | 13065 | 276574 | 0"
+ }
+]

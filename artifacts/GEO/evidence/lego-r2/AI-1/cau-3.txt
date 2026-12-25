@@ -1,0 +1,269 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+bài nào có hình chóp đều tứ giác rồi hỏi góc giữa cạnh bên với đáy không
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình chóp
+Đáy
+Tam giác đều
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Góc đường thẳng – mặt phẳng
+Bài gợi ý
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC, cạnh đáy 
+𝑎
+a, cạnh bên 
+𝑏
+b.
+Khớp đủ
+Cho khối chóp tam giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh đáy bằng 
+𝑎
+a và thể tích bằng 
+𝑎
+3
+4
+3
+4
+3
+	​
+
+a
+3
+	​
+
+. Gọi 
+𝐻
+H là hình chiếu vuông góc của 
+𝑆
+S lên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC đáy là tam giác đều tâm 
+𝑂
+O cạnh 
+3
+𝑎
+3a, 
+𝑆
+𝐴
+=
+𝑎
+6
+SA=a
+6
+	​
+
+.
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh đáy bằng 
+𝑎
+a, góc giữa mặt bên và mặt đáy bằng 
+60
+∘
+60
+∘
+. Gọi 
+𝐺
+G là hình chiếu vuông góc của 
+𝑆
+S trên 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC), 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp tam giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh đáy 
+𝑎
+3
+a
+3
+	​
+
+, cạnh bên 
+2
+𝑎
+2a. 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp tam giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC, 
+𝐺
+G là trọng tâm tam giác 
+𝐴
+𝐵
+𝐶
+ABC.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC, cạnh đáy 
+𝑎
+a, cạnh bên 
+𝑏
+b.
+a) Tính sin góc giữa cạnh bên và mặt đáy.
+b) Tính tan góc giữa mặt đáy và mặt bên.
+Đáp số (máy chưa kiểm): a) 
+sin
+⁡
+𝑆
+𝐴
+𝐺
+^
+=
+1
+−
+𝑎
+2
+3
+𝑏
+2
+sin
+SAG
+=
+1−
+3b
+2
+a
+2
+	​
+
+	​
+
+; b) 
+tan
+⁡
+𝑆
+𝐷
+𝐺
+^
+=
+6
+𝑎
+3
+𝑏
+2
+−
+𝑎
+2
+3
+tan
+SDG
+=
+a
+3
+	​
+
+6
+	​
+
+b
+2
+−
+3
+a
+2
+	​
+
+	​
+
+
+Bài này trong kho chưa có lời giải.
+
+Nguồn: quan he vuong goc trong khong gian toan 11 knttvcs phan nhat linh, Câu 4, trang 393
+
+Tạo lời giải với AI
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI

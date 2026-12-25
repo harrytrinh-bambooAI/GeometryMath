@@ -1,0 +1,408 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+Thầy cô muốn ra đề thế nào?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Câu hỏi
+Góc đường thẳng – đường thẳng
+Bản nháp
+Máy chưa kiểm
+Câu 1: Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a. Cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng đáy và 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a. Xét tính đúng sai của các khẳng định sau:
+a) 
+(
+𝐶
+𝐷
+,
+𝑆
+𝐴
+)
+=
+45
+∘
+(CD,SA)=45
+∘
+.
+b) 
+𝐴
+𝐷
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+AD⊥(SAB).
+c) 
+(
+𝑆
+𝐶
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+45
+∘
+(SC,(ABCD))=45
+∘
+.
+d) Số đo của góc nhị diện 
+[
+𝐵
+,
+𝑆
+𝐴
+,
+𝐷
+]
+[B,SA,D] bằng 
+90
+∘
+90
+∘
+.
+
+Bản nháp chưa có lời giải cho đề này.
+
+Tạo lời giải với AI
+Kiểm tra lại
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+SA⊥ đáy, 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+, 
+𝑆
+𝐴
+⊥
+𝐴
+𝐵
+SA⊥AB, 
+𝑆
+𝐴
+⊥
+𝐴
+𝐷
+SA⊥AD. Tính góc giữa các cặp đường thẳng.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD). Gọi 
+𝐻
+H là hình chiếu vuông góc của 
+𝐴
+A trên 
+𝑆
+𝐷
+SD. Cho 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+; 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Gọi 
+𝐺
+1
+;
+𝐺
+2
+G
+1
+	​
+
+;G
+2
+	​
+
+ lần lượt là trọng tâm 
+Δ
+𝐵
+𝐶
+𝐷
+ΔBCD và 
+Δ
+𝑆
+𝐶
+𝐷
+ΔSCD. Tính góc giữa hai đường thẳng 
+𝐶
+𝐷
+CD và 
+𝐺
+1
+𝐺
+2
+G
+1
+	​
+
+G
+2
+	​
+
+.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, cạnh bên 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a và vuông góc với mặt phẳng đáy. Gọi 
+𝐹
+F là trung điểm cạnh 
+𝐴
+𝐵
+AB và 
+𝐺
+G là trung điểm của 
+𝑆
+𝐹
+SF. Gọi 
+𝛼
+α là góc tạo bởi hai đường thẳng 
+𝐶
+𝐺
+CG và 
+𝐵
+𝐷
+BD. Tính 
+cos
+⁡
+𝛼
+cosα?
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+SA⊥ đáy, 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a.
+a) 
+(
+𝐶
+𝐷
+,
+𝑆
+𝐴
+)
+=
+45
+∘
+(CD,SA)=45
+∘
+.
+b) 
+𝐴
+𝐷
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+AD⊥(SAB).
+c) 
+(
+𝑆
+𝐶
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+45
+∘
+(SC,(ABCD))=45
+∘
+.
+d) Số đo nhị diện 
+[
+𝐵
+,
+𝑆
+𝐴
+,
+𝐷
+]
+[B,SA,D] bằng 
+90
+∘
+90
+∘
+.
+
+Bài này trong kho chưa có lời giải.
+
+Nguồn: toan tap quan he vuong goc trong khong gian the tich hinh khoi, trang 62, Câu 23
+
+Tạo lời giải với AI
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI

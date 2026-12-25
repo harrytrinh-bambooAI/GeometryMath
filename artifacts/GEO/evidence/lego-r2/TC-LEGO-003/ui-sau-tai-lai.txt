@@ -1,0 +1,1068 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.
+Hỏi về đại lượng nào?
+Góc giữa (AHK) và (ABC).
+Chưa có bài khớp đủ. Đây là các bài gần nhất, có ghi chỗ khác.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Dữ kiện
+Trung điểm
+Câu hỏi
+Góc hai mặt phẳng / góc nhị diện
+P
+Chưa có
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐵
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SB⊥(ABCD), 
+𝑆
+𝐵
+=
+𝑎
+3
+SB=a
+3
+	​
+
+. 
+𝑀
+M là trung điểm 
+𝐴
+𝐵
+AB.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐶
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SC⊥(ABCD), 
+𝑆
+𝐶
+=
+𝑎
+2
+SC=a
+2
+	​
+
+. 
+𝑁
+N là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+2
+𝑎
+2a, 
+𝑆
+𝐴
+SA vuông góc với đáy, 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=a
+2
+	​
+
+. Gọi 
+𝐼
+,
+𝐾
+I,K là trung điểm 
+𝐵
+𝐶
+BC, 
+𝐶
+𝐷
+CD.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), góc giữa 
+𝑆
+𝐵
+SB và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng 
+60
+∘
+60
+∘
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông, mặt bên 
+𝑆
+𝐴
+𝐵
+SAB là tam giác vuông cân tại 
+𝑆
+S với 
+𝑆
+𝐴
+=
+𝑎
+SA=a, 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) vuông góc với đáy. Gọi 
+𝐻
+H là trung điểm 
+𝐴
+𝐵
+AB.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy 
+2
+𝑎
+2a, đường cao 
+𝑆
+𝑂
+=
+𝑎
+3
+SO=a
+3
+	​
+
+. Gọi 
+𝐼
+I là trung điểm 
+𝑆
+𝑂
+SO.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình thoi cạnh 
+𝑎
+a, 
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+ABC
+=60
+∘
+, tam giác 
+𝑆
+𝐴
+𝐵
+SAB đều nằm trong mặt phẳng vuông góc với đáy. Gọi 
+𝐻
+,
+𝑀
+,
+𝑁
+H,M,N là trung điểm 
+𝐴
+𝐵
+AB, 
+𝑆
+𝐴
+SA, 
+𝐶
+𝐷
+CD.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình thoi cạnh 
+𝑎
+a, 
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+ABC
+=60
+∘
+, mặt bên 
+𝑆
+𝐴
+𝐵
+SAB là tam giác đều nằm trong mặt phẳng vuông góc với đáy. Gọi 
+𝐻
+H là trung điểm 
+𝐴
+𝐵
+AB.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), đáy là hình thoi cạnh 
+𝑎
+a, 
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+ABC
+=60
+∘
+ và 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=a
+2
+	​
+
+.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a và 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD).
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy vuông cạnh 
+𝑎
+a tâm 
+𝑂
+O, 
+𝑆
+𝐴
+=
+𝑎
+SA=a, 
+𝑆
+𝐴
+SA vuông góc đáy. 
+𝑀
+,
+𝐻
+,
+𝐾
+M,H,K lần lượt là trung điểm của 
+𝑆
+𝐷
+,
+𝐴
+𝐷
+,
+𝐴
+𝐵
+SD,AD,AB.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy là hình chữ nhật, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD).
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐵
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SB⊥(ABCD), 
+𝑆
+𝐵
+=
+𝑎
+3
+SB=a
+3
+	​
+
+. 
+𝑀
+M là trung điểm 
+𝐴
+𝐵
+AB.
+a) Chứng minh 
+(
+𝑆
+𝐴
+𝐷
+)
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+(SAD)⊥(SAB).
+b) Tính số đo góc nhị diện 
+[
+𝑆
+,
+𝐶
+𝑀
+,
+𝐵
+]
+[S,CM,B] (làm tròn đến độ).
+c) Tính theo 
+𝑎
+a khoảng cách giữa hai đường thẳng 
+𝑆
+𝐴
+SA và 
+𝐶
+𝑀
+CM.
+Đáp số: a) chứng minh; b) 
+≈
+76
+∘
+≈76
+∘
+; c) 
+𝑎
+57
+19
+19
+a
+57
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+a) 
+𝐴
+𝐷
+⊥
+𝐴
+𝐵
+AD⊥AB, 
+𝐴
+𝐷
+⊥
+𝑆
+𝐵
+AD⊥SB 
+⇒
+𝐴
+𝐷
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+⇒
+(
+𝑆
+𝐴
+𝐷
+)
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+⇒AD⊥(SAB)⇒(SAD)⊥(SAB).
+b) Trong 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) kẻ 
+𝐵
+𝐸
+⊥
+𝐶
+𝑀
+BE⊥CM 
+(
+𝐸
+∈
+𝐶
+𝑀
+)
+(E∈CM). Suy ra 
+𝑆
+𝐸
+⊥
+𝐶
+𝑀
+SE⊥CM, 
+𝐶
+𝑀
+⊥
+(
+𝑆
+𝐸
+𝐵
+)
+CM⊥(SEB), nên 
+𝑆
+𝐸
+𝐵
+^
+SEB
+ là góc nhị diện 
+[
+𝑆
+,
+𝐶
+𝑀
+,
+𝐵
+]
+[S,CM,B].
+1
+𝐵
+𝐸
+2
+=
+1
+𝐵
+𝑀
+2
++
+1
+𝐵
+𝐶
+2
+=
+4
+𝑎
+2
++
+1
+𝑎
+2
+=
+5
+𝑎
+2
+⇒
+𝐵
+𝐸
+=
+𝑎
+5
+5
+BE
+2
+1
+	​
+
+=
+BM
+2
+1
+	​
+
++
+BC
+2
+1
+	​
+
+=
+a
+2
+4
+	​
+
++
+a
+2
+1
+	​
+
+=
+a
+2
+5
+	​
+
+⇒BE=
+5
+a
+5
+	​
+
+	​
+
+. 
+tan
+⁡
+𝑆
+𝐸
+𝐵
+^
+=
+𝑆
+𝐵
+𝐵
+𝐸
+=
+15
+⇒
+𝑆
+𝐸
+𝐵
+^
+≈
+76
+∘
+tan
+SEB
+=
+BE
+SB
+	​
+
+=
+15
+	​
+
+⇒
+SEB
+≈76
+∘
+.
+c) Gọi 
+𝑁
+N là trung điểm 
+𝐶
+𝐷
+CD. 
+𝐶
+𝑀
+⊄
+(
+𝑆
+𝐴
+𝑁
+)
+CM
+
+⊂(SAN), 
+𝐶
+𝑀
+∥
+𝑁
+𝐴
+⊂
+(
+𝑆
+𝐴
+𝑁
+)
+CM∥NA⊂(SAN) 
+⇒
+𝐶
+𝑀
+∥
+(
+𝑆
+𝐴
+𝑁
+)
+⇒CM∥(SAN). Do đó 
+𝑑
+(
+𝑆
+𝐴
+,
+𝐶
+𝑀
+)
+=
+𝑑
+(
+(
+𝑆
+𝐴
+𝑁
+)
+,
+𝐶
+𝑀
+)
+=
+𝑑
+(
+𝑀
+,
+(
+𝑆
+𝐴
+𝑁
+)
+)
+=
+1
+2
+𝑑
+(
+𝐵
+,
+(
+𝑆
+𝐴
+𝑁
+)
+)
+d(SA,CM)=d((SAN),CM)=d(M,(SAN))=
+2
+1
+	​
+
+d(B,(SAN)).
+Trong 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) kẻ 
+𝐵
+𝐾
+⊥
+𝐴
+𝑁
+BK⊥AN 
+(
+𝐾
+∈
+𝐴
+𝑁
+)
+(K∈AN); trong 
+△
+𝑆
+𝐵
+𝐾
+△SBK kẻ 
+𝐵
+𝐻
+⊥
+𝑆
+𝐾
+BH⊥SK 
+(
+𝐻
+∈
+𝑆
+𝐾
+)
+(H∈SK). Suy ra 
+𝐵
+𝐻
+⊥
+(
+𝑆
+𝐴
+𝑁
+)
+BH⊥(SAN), nên 
+𝑑
+(
+𝑆
+𝐴
+,
+𝐶
+𝑀
+)
+=
+1
+2
+𝐵
+𝐻
+d(SA,CM)=
+2
+1
+	​
+
+BH.
+Trong 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) gọi 
+𝐼
+=
+𝐴
+𝑁
+∩
+𝐵
+𝐶
+I=AN∩BC. 
+1
+𝐵
+𝐻
+2
+=
+1
+𝐵
+𝐾
+2
++
+1
+𝐵
+𝑆
+2
+=
+1
+𝐵
+𝐴
+2
++
+1
+𝐵
+𝐼
+2
++
+1
+𝐵
+𝑆
+2
+=
+1
+𝑎
+2
++
+1
+4
+𝑎
+2
++
+1
+3
+𝑎
+2
+=
+19
+12
+𝑎
+2
+BH
+2
+1
+	​
+
+=
+BK
+2
+1
+	​
+
++
+BS
+2
+1
+	​
+
+=
+BA
+2
+1
+	​
+
++
+BI
+2
+1
+	​
+
++
+BS
+2
+1
+	​
+
+=
+a
+2
+1
+	​
+
++
+4a
+2
+1
+	​
+
++
+3a
+2
+1
+	​
+
+=
+12a
+2
+19
+	​
+
+. Suy ra 
+𝐵
+𝐻
+=
+2
+𝑎
+57
+19
+BH=
+19
+2a
+57
+	​
+
+	​
+
+. Vậy 
+𝑑
+(
+𝑆
+𝐴
+,
+𝐶
+𝑀
+)
+=
+1
+2
+𝐵
+𝐻
+=
+𝑎
+57
+19
+d(SA,CM)=
+2
+1
+	​
+
+BH=
+19
+a
+57
+	​
+
+	​
+
+.
+
+Nguồn: de cuoi ky 2 toan 11 nam 2025 2026 truong thpt nui thanh da nang, trang 4, Câu 4
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ sau tải lại

@@ -1,0 +1,47 @@
+[
+ {
+  "name": "20 lượt 200 rồi lần 21 trả 429",
+  "ok": true,
+  "obs": {
+   "ok": 20,
+   "st": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    429
+   ]
+  }
+ },
+ {
+  "name": "429",
+  "ok": null,
+  "obs": "{\"code\":\"RATE_LIMITED\",\"message\":\"Bạn thêm đề hơi nhanh, thử lại sau\",\"requestId\":\"01a2af58-233a-7004-9f63-8f108caf9c80\"}"
+ },
+ {
+  "name": "http",
+  "ok": null,
+  "obs": "xem http.json"
+ },
+ {
+  "name": "429 kèm thời gian chờ (chữ)",
+  "ok": true,
+  "obs": "{\"code\":\"RATE_LIMITED\",\"message\":\"Bạn thêm đề hơi nhanh, thử lại sau\",\"requestId\":\"01a2af58-233a-7004-9f63-8f108caf9c80\"}"
+ }
+]

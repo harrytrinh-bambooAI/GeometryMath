@@ -1,0 +1,70 @@
+[
+ {
+  "name": "lưu 2 lần: cùng docId, không thêm bản",
+  "ok": true,
+  "obs": [
+   {
+    "docId": "01a2af58-4f3b-7510-8b9c-d8eef0d7c9d0",
+    "added": true,
+    "form": {
+     "id": "cca6aa8e-7bdb-3e9b-b423-b5e53b409db3",
+     "name": "Chóp tam giác S.ABC · đáy tam giác cân · Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy) · Góc hai mặt phẳng / góc nhị diện",
+     "isNew": true,
+     "status": "moi-cho-soat"
+    },
+    "solutionLabel": "ai"
+   },
+   {
+    "docId": "01a2af58-4f3b-7510-8b9c-d8eef0d7c9d0",
+    "added": true,
+    "form": {
+     "id": "cca6aa8e-7bdb-3e9b-b423-b5e53b409db3",
+     "name": "Chóp tam giác S.ABC · đáy tam giác cân · Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy) · Góc hai mặt phẳng / góc nhị diện",
+     "isNew": true,
+     "status": "moi-cho-soat"
+    },
+    "solutionLabel": "ai"
+   }
+  ]
+ },
+ {
+  "name": "đúng 1 bản gv-",
+  "ok": true,
+  "obs": [
+   "gv-01a2af58-5017-72df-a57d-41f512550ebe",
+   "lop11-075",
+   "lop11-169",
+   "oxyz-073",
+   "t4-cd1-c14",
+   "t4-cd10-c12",
+   "t4-ct2-c7",
+   "t4-kn4-c2",
+   "t4-on6-tln3",
+   "l11d3-139",
+   "l11d3-52",
+   "l11d3-68"
+  ]
+ },
+ {
+  "name": "bài kho nguyên văn: added=false",
+  "ok": true,
+  "obs": [
+   200,
+   {
+    "docId": "01a2af58-50df-714d-954b-ef3a657afb15",
+    "added": false,
+    "form": {
+     "id": "a8cc126a-79dc-3c45-b7a5-affbcaef94ce",
+     "name": "Chóp tứ giác S.ABCD · đáy hình vuông · Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy) · Hai mặt phẳng vuông góc",
+     "isNew": false,
+     "status": "da-soat"
+    },
+    "solutionLabel": "nguon"
+   }
+  ]
+ },
+ {
+  "name": "ghi \"không cộng thêm vào số bài của dạng\"",
+  "ok": true
+ }
+]

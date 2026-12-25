@@ -1,0 +1,871 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+Thầy cô muốn ra đề thế nào?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tam giác S.ABC
+Đáy
+Tam giác đều
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Dữ kiện
+Trung điểm
+Câu hỏi
+Góc đường thẳng – mặt phẳng
+Bản nháp
+Máy chưa kiểm
+AI soạn (giả lập)
+Cho hình chóp S.ABC có đáy ABC là tam giác đều cạnh a. Gọi M là trung điểm BC, SA vuông góc đáy.
+a. Chứng minh BC vuông góc (SAM).
+b. Tính góc giữa SM và mặt đáy.
+
+Bản nháp chưa có lời giải cho đề này.
+
+Tạo lời giải với AI
+Kiểm tra lại
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+3
+𝑎
+3a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=a
+2
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC, 
+𝐺
+G là trọng tâm tam giác 
+𝐴
+𝐵
+𝐶
+ABC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=a
+2
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC) và 
+𝑆
+𝐵
+=
+𝑎
+5
+SB=a
+5
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC. Tính góc giữa đường thẳng 
+𝑆
+𝑀
+SM và mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC)?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+SA=a. Gọi 
+𝐼
+,
+𝐽
+I,J lần lượt là trung điểm 
+𝐴
+𝐶
+AC, 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh bằng 
+𝑎
+a. Biết 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) và 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Góc giữa đường thẳng 
+𝑆
+𝐵
+SB và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh bằng 
+2
+𝑎
+2a. Biết 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) và 
+𝑆
+𝐴
+=
+2
+𝑎
+2
+SA=2a
+2
+	​
+
+. Góc giữa đường thẳng 
+𝑆
+𝐶
+SC và mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC); tam giác 
+𝐴
+𝐵
+𝐶
+ABC đều cạnh 
+𝑎
+a và 
+𝑆
+𝐴
+=
+𝑎
+SA=a (tham khảo hình vẽ). Tính góc giữa đường thẳng 
+𝑆
+𝐶
+SC với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a. Biết 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=a
+2
+	​
+
+ và 
+𝑆
+𝐴
+SA vuông góc với mặt đáy. Gọi 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC và 
+𝐻
+H là hình chiếu vuông góc của 
+𝐴
+A lên 
+𝑆
+𝑀
+SM. Khi đó:
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC); tam giác 
+𝐴
+𝐵
+𝐶
+ABC đều cạnh 
+𝑎
+a và 
+𝑆
+𝐴
+=
+𝑎
+SA=a (tham khảo hình vẽ bên). Tìm góc giữa đường thẳng 
+𝑆
+𝐶
+SC và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐵
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SB⊥(ABC) và 
+𝑆
+𝐵
+=
+4
+𝑎
+SB=4a. Tính góc giữa đường thẳng 
+𝑆
+𝐶
+SC và mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB)?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Gọi 
+𝐺
+G là trọng tâm tam giác 
+𝐴
+𝐵
+𝐶
+ABC.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+a) Tính góc giữa 
+𝑆
+𝐵
+SB và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+b) Tính số đo góc nhị diện 
+[
+𝑆
+,
+𝐵
+𝐶
+,
+𝐴
+]
+[S,BC,A] (làm tròn đến hàng phần trăm của độ).
+c) Tính khoảng cách từ 
+𝐴
+A đến 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC).
+Đáp số: a) 
+60
+∘
+60
+∘
+; b) 
+≈
+63,43
+∘
+≈63,43
+∘
+; c) 
+𝑎
+15
+5
+5
+a
+15
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+(hình vẽ: xem trong tài liệu nguồn)
+a) 
+𝐴
+𝐵
+AB là hình chiếu của 
+𝑆
+𝐵
+SB trên 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) nên góc cần tìm là 
+𝑆
+𝐵
+𝐴
+^
+SBA
+. 
+tan
+⁡
+𝑆
+𝐵
+𝐴
+^
+=
+𝑆
+𝐴
+𝐴
+𝐵
+=
+3
+tan
+SBA
+=
+AB
+SA
+	​
+
+=
+3
+	​
+
+, suy ra 
+𝑆
+𝐵
+𝐴
+^
+=
+60
+∘
+SBA
+=60
+∘
+.
+b) Tam giác 
+𝐴
+𝐵
+𝐶
+ABC đều nên 
+𝐴
+𝑀
+⊥
+𝐵
+𝐶
+AM⊥BC; lại có 
+𝑆
+𝐴
+⊥
+𝐵
+𝐶
+SA⊥BC nên 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM), suy ra 
+𝑆
+𝑀
+⊥
+𝐵
+𝐶
+SM⊥BC.
+Do đó góc phẳng nhị diện là 
+𝑆
+𝑀
+𝐴
+^
+SMA
+. 
+𝐴
+𝑀
+=
+𝑎
+3
+2
+AM=
+2
+a
+3
+	​
+
+	​
+
+, 
+tan
+⁡
+𝑆
+𝑀
+𝐴
+^
+=
+𝑆
+𝐴
+𝐴
+𝑀
+=
+2
+tan
+SMA
+=
+AM
+SA
+	​
+
+=2, suy ra 
+𝑆
+𝑀
+𝐴
+^
+≈
+63,43
+∘
+SMA
+≈63,43
+∘
+.
+c) Kẻ 
+𝐴
+𝐻
+⊥
+𝑆
+𝑀
+AH⊥SM tại 
+𝐻
+H.
+Vì 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM) nên 
+𝐵
+𝐶
+⊥
+𝐴
+𝐻
+BC⊥AH, suy ra 
+𝐴
+𝐻
+⊥
+(
+𝑆
+𝐵
+𝐶
+)
+AH⊥(SBC).
+Trong tam giác 
+𝑆
+𝐴
+𝑀
+SAM vuông tại 
+𝐴
+A: 
+𝐴
+𝐻
+=
+𝑆
+𝐴
+⋅
+𝐴
+𝑀
+𝑆
+𝐴
+2
++
+𝐴
+𝑀
+2
+=
+𝑎
+3
+⋅
+𝑎
+3
+2
+3
+𝑎
+2
++
+3
+𝑎
+2
+4
+=
+𝑎
+15
+5
+AH=
+SA
+2
++AM
+2
+	​
+
+SA⋅AM
+	​
+
+=
+3a
+2
++
+4
+3a
+2
+	​
+
+	​
+
+a
+3
+	​
+
+⋅
+2
+a
+3
+	​
+
+	​
+
+	​
+
+=
+5
+a
+15
+	​
+
+	​
+
+.
+
+Nguồn: bo de on tap giua ki 2 toan 11 nam 2026 2027 theo cau truc cong van 7991, Câu 3, trang 107
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ 2 ý

@@ -1,0 +1,415 @@
+Bài gần nhất
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+2
+𝑎
+2a. Tam giác 
+𝑆
+𝐴
+𝐵
+SAB vuông tại 
+𝑆
+S và nằm trong mặt phẳng vuông góc với đáy. Gọi 
+𝜑
+φ là góc tạo bởi đường thẳng 
+𝑆
+𝐷
+SD và mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) với 
+𝜑
+≤
+30
+∘
+φ≤30
+∘
+. Giá trị lớn nhất của thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+A. 
+4
+𝑎
+3
+3
+3
+4a
+3
+	​
+
+.
+B. 
+4
+𝑎
+3
+2
+3
+3
+4a
+3
+2
+	​
+
+	​
+
+.
+C. 
+8
+𝑎
+3
+2
+9
+9
+8a
+3
+2
+	​
+
+	​
+
+.
+D. 
+8
+𝑎
+3
+3
+9
+9
+8a
+3
+3
+	​
+
+	​
+
+.
+Đáp số: C
+
+Lời giải theo đề gốc
+
+Xem lời giải từng bước
+Lấy điểm 
+𝐾
+K thỏa mãn 
+𝑆
+𝐾
+→
+=
+𝐴
+𝐷
+→
+SK
+=
+AD
+. Ta chứng minh được 
+𝑆
+𝐴
+⊥
+(
+𝑆
+𝐵
+𝐶
+)
+⇒
+𝐷
+𝐾
+⊥
+(
+𝑆
+𝐵
+𝐶
+)
+SA⊥(SBC)⇒DK⊥(SBC). Do đó 
+𝑆
+𝐷
+,
+(
+𝑆
+𝐵
+𝐶
+)
+^
+=
+𝐾
+𝑆
+𝐷
+^
+=
+𝑆
+𝐷
+𝐴
+^
+=
+𝜑
+SD,(SBC)
+	​
+
+=
+KSD
+=
+SDA
+=φ. Tam giác 
+𝑆
+𝐴
+𝐷
+SAD vuông nên ta có 
+𝑆
+𝐴
+=
+𝐴
+𝐷
+tan
+⁡
+𝜑
+=
+2
+𝑎
+tan
+⁡
+𝜑
+SA=ADtanφ=2atanφ. Trong tam giác vuông 
+𝑆
+𝐴
+𝐵
+SAB, có 
+𝑆
+𝐴
+2
+=
+𝐴
+𝐻
+⋅
+𝐴
+𝐵
+⇒
+𝐴
+𝐻
+=
+2
+𝑎
+tan
+⁡
+2
+𝜑
+SA
+2
+=AH⋅AB⇒AH=2atan
+2
+φ. Suy ra 
+𝑆
+𝐻
+=
+𝑆
+𝐴
+2
+−
+𝐴
+𝐻
+2
+=
+2
+𝑎
+tan
+⁡
+2
+𝜑
+(
+1
+−
+tan
+⁡
+2
+𝜑
+)
+SH=
+SA
+2
+−AH
+2
+	​
+
+=2a
+tan
+2
+φ(1−tan
+2
+φ)
+	​
+
+. Khi đó 
+𝑉
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+=
+1
+3
+𝑆
+𝐴
+𝐵
+𝐶
+𝐷
+⋅
+𝑆
+𝐻
+=
+8
+𝑎
+3
+3
+tan
+⁡
+2
+𝜑
+(
+1
+−
+tan
+⁡
+2
+𝜑
+)
+V
+S.ABCD
+	​
+
+=
+3
+1
+	​
+
+S
+ABCD
+	​
+
+⋅SH=
+3
+8a
+3
+	​
+
+tan
+2
+φ(1−tan
+2
+φ)
+	​
+
+. Xét hàm 
+𝑓
+(
+𝑥
+)
+=
+−
+𝑥
+4
++
+𝑥
+2
+f(x)=−x
+4
++x
+2
+ trên 
+(
+0
+;
+1
+3
+]
+(0;
+3
+	​
+
+1
+	​
+
+], ta được 
+max
+⁡
+𝑓
+(
+𝑥
+)
+=
+𝑓
+(
+1
+3
+)
+=
+2
+9
+maxf(x)=f(
+3
+	​
+
+1
+	​
+
+)=
+9
+2
+	​
+
+. Suy ra 
+max
+⁡
+𝑉
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+=
+8
+𝑎
+3
+2
+9
+maxV
+S.ABCD
+	​
+
+=
+9
+8a
+3
+2
+	​
+
+	​
+
+. Chọn C.
+
+Nguồn: Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 60, Câu 18
+
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện

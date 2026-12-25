@@ -1,0 +1,70 @@
+[
+ {
+  "name": "đề 1",
+  "ok": null,
+  "obs": {
+   "ms": 22721,
+   "stem": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\widehat{BAC} = 120°$. Cạnh bên $SA$ vuông góc với mặt phẳng $(ABC)$ và $SA = \\dfrac{a\\sqrt{3}}{2}$. Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$.",
+   "parts": [
+    "a) Gọi $M$ là trung điểm của $BC$. Tính độ dài các đoạn thẳng $AM$ và $SM$.",
+    "b) Gọi $I$ là giao điểm của $SM$ và $HK$. Tính độ dài đoạn thẳng $AI$ và diện tích tam giác $AHK$.",
+    "c) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$."
+   ],
+   "answer": "a) AM = a / 2, SM = a; b) AI = a / 2, diện tích AHK = a²√3 / 8; c) 60°",
+   "solution": "Tam giác ABC cân tại A có M là trung điểm BC nên AM ⊥ BC và AM là phân giác góc BAC, suy ra góc BAM = 60°. Do đó AM = AB·cos 60° = a / 2.\nVì SA ⊥ (ABC) nên SA ⊥ AM. Tam giác SAM vuông tại A nên SM = √(SA² + AM²) = √(3a² / 4 + a² / 4) = a.\nHK là đường trung bình của tam giác SBC nên HK ∥ BC và HK = BC / 2. Vì BC = 2·AB·sin 60° = a√3 nên HK = a√3 / 2.\nDo HK ∥ BC và H là trung điểm SB nên I = SM ∩ HK là trung điểm của SM, đồng thời là trung điểm của HK. Trong tam giác SAM vuông tại A, AI là trung tuyến ứng với cạnh huyền nên AI = SM / 2 = a / 2.\nTa có SB = SC (do AB = AC), nên AH = SB / 2 = SC / 2 = AK. Tam giác AHK cân tại A có AI là trung tuyến nên AI ⊥ HK, do đó diện tích AHK = AI·HK / 2 = (a / 2)·(a√3 / 2) / 2 = a²√3 / 8.\nHai mặt phẳng (AHK) và (ABC) có chung điểm A và HK ∥ BC, nên giao tuyến là đường thẳng d qua A song song với BC. Vì AI ⊥ HK và AM ⊥ BC nên AI ⊥ d và AM ⊥ d, suy ra góc giữa hai mặt phẳng bằng góc IAM.\nTam giác AIM có AI = a / 2, AM = a / 2 và IM = SM / 2 = a / 2 nên là tam giác đều. Vậy góc giữa (AHK) và (ABC) bằng 60°.",
+   "src": "ai",
+   "machine": "review",
+   "proposal": null,
+   "err": null
+  }
+ },
+ {
+  "name": "lượt gọi",
+  "ok": null,
+  "obs": "13 | 58268 | 5801 | 166872 | 0"
+ },
+ {
+  "name": "chỉnh 1: thêm thể tích",
+  "ok": null,
+  "obs": {
+   "reply": "Tôi đề xuất một thay đổi, thầy cô xem trước và sau.",
+   "proposal": {
+    "target": "append",
+    "before": "",
+    "after": "d) Tính thể tích khối chóp $S.ABC$.",
+    "source": "nháp hiện tại",
+    "unsure": null,
+    "state": "pending",
+    "note": null,
+    "solution": null,
+    "warning": null
+   },
+   "refusal": null
+  }
+ },
+ {
+  "name": "sau Nhận 1",
+  "ok": null,
+  "obs": {
+   "ms": 14956,
+   "stem": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\widehat{BAC} = 120°$. Cạnh bên $SA$ vuông góc với mặt phẳng $(ABC)$ và $SA = \\dfrac{a\\sqrt{3}}{2}$. Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$.",
+   "parts": [
+    "a) Gọi $M$ là trung điểm của $BC$. Tính độ dài các đoạn thẳng $AM$ và $SM$.",
+    "b) Gọi $I$ là giao điểm của $SM$ và $HK$. Tính độ dài đoạn thẳng $AI$ và diện tích tam giác $AHK$.",
+    "c) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.",
+    "d) Tính thể tích khối chóp $S.ABC$."
+   ],
+   "answer": "a) AM = a / 2, SM = a; b) AI = a / 2, S(AHK) = a²√3 / 8; c) 60°; d) a³ / 8",
+   "solution": "Tam giác ABC cân tại A có M là trung điểm BC nên AM ⊥ BC và AM là phân giác, suy ra góc BAM = 60°. Do đó AM = AB·cos 60° = a / 2.\nVì SA ⊥ (ABC) nên SA ⊥ AM, suy ra SM = √(SA² + AM²) = √(3a² / 4 + a² / 4) = a.\nHK là đường trung bình của tam giác SBC nên HK // BC và I là trung điểm của SM. Tam giác SAM vuông tại A nên AI = SM / 2 = a / 2.\nTa có BC = 2·AB·sin 60° = a√3 nên HK = BC / 2 = a√3 / 2. Vì SA ⊥ (ABC) và AB = AC nên SB = SC, do đó AH = SB / 2 = SC / 2 = AK, suy ra AI ⊥ HK.\nDiện tích tam giác AHK là S(AHK) = AI·HK / 2 = (a / 2)·(a√3 / 2) / 2 = a²√3 / 8.\nGiao tuyến của (AHK) và (ABC) là đường thẳng d đi qua A và song song với BC (vì HK // BC). Ta có AM ⊥ d và AI ⊥ d, nên góc giữa hai mặt phẳng là góc IAM.\nTam giác AIM có AI = a / 2, AM = a / 2 và IM = SM / 2 = a / 2 nên là tam giác đều. Vậy góc giữa (AHK) và (ABC) bằng 60°.\nDiện tích đáy S(ABC) = AB·AC·sin 120° / 2 = a²√3 / 4. Vậy V = (a²√3 / 4)·(a√3 / 2) / 3 = a³ / 8.",
+   "src": "ai",
+   "machine": "review",
+   "proposal": null,
+   "err": null
+  }
+ },
+ {
+  "name": "lượt gọi",
+  "ok": null,
+  "obs": "17 | 65807 | 7786 | 193878 | 0"
+ }
+]

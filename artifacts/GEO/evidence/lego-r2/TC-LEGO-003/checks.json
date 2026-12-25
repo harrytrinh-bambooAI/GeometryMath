@@ -1,0 +1,81 @@
+[
+ {
+  "name": "tags",
+  "ok": null,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": null,
+   "Q": null,
+   "C": "Góc hai mặt phẳng / góc nhị diện"
+  }
+ },
+ {
+  "name": "Hình = chóp tứ giác",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": null,
+   "Q": null,
+   "C": "Góc hai mặt phẳng / góc nhị diện"
+  }
+ },
+ {
+  "name": "thẻ Đáy/Quan hệ cũ bị bỏ",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": null,
+   "Q": null,
+   "C": "Góc hai mặt phẳng / góc nhị diện"
+  }
+ },
+ {
+  "name": "thẻ Câu hỏi giữ",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": null,
+   "Q": null,
+   "C": "Góc hai mặt phẳng / góc nhị diện"
+  }
+ },
+ {
+  "name": "gợi ý đổi",
+  "ok": true,
+  "obs": {
+   "before": [
+    "lop11-075",
+    "lop11-169",
+    "oxyz-073",
+    "t4-cd1-c14",
+    "t4-cd10-c12",
+    "t4-ct2-c7",
+    "t4-kn4-c2",
+    "t4-on6-tln3",
+    "l11d3-139",
+    "l11d3-52",
+    "l11d3-68",
+    "lop11-004"
+   ],
+   "after": [
+    "l11d3-74",
+    "l11d3-75",
+    "lop11-058",
+    "lop11-002",
+    "lop11-028",
+    "lop11-031",
+    "lop11-051",
+    "lop11-188",
+    "l11d3-37",
+    "l11d3-69",
+    "l11d3-89",
+    "l11d3-93"
+   ]
+  }
+ },
+ {
+  "name": "tải lại còn chóp tứ giác",
+  "ok": true,
+  "obs": "Chóp tứ giác S.ABCD"
+ }
+]

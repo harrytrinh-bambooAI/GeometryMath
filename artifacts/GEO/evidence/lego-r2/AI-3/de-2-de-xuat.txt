@@ -1,0 +1,326 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+hình chóp tứ giác đáy hình vuông, SA vuông góc đáy, tính góc giữa hai mặt phẳng
+Mời thầy cô xem bài gợi ý.
+đổi cạnh đáy thành 2a
+Nếu cạnh đáy là 2a thì AC = 
+2
+𝑎
+2
+2a
+2
+	​
+
+, lớn hơn SC = 
+𝑎
+3
+a
+3
+	​
+
+ nên không tồn tại hình chóp; thầy/cô có muốn đổi cạnh đáy thành 2a và đổi luôn SC thành 
+2
+𝑎
+3
+2a
+3
+	​
+
+ (giữ đúng tỉ lệ đề cũ) không?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Nếu cạnh đáy là 2a thì AC = 
+2
+𝑎
+2
+2a
+2
+	​
+
+, lớn hơn SC = 
+𝑎
+3
+a
+3
+	​
+
+ nên không tồn tại hình chóp; thầy/cô có muốn đổi cạnh đáy thành 2a và đổi luôn SC thành 
+2
+𝑎
+3
+2a
+3
+	​
+
+ (giữ đúng tỉ lệ đề cũ) không?
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Câu hỏi
+Góc hai mặt phẳng / góc nhị diện
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.
+
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) và 
+𝑆
+𝐶
+=
+𝑎
+3
+SC=a
+3
+	​
+
+.
+a) Tính độ dài cạnh 
+𝑆
+𝐴
+SA theo 
+𝑎
+a.
+b) Tính góc giữa hai mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+c) Tính góc giữa hai mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) và 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD).
+Đáp số (máy chưa kiểm): a) a; b) 45°; c) 60°
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Đáy ABCD là hình vuông cạnh a nên AC = 
+𝑎
+2
+a
+2
+	​
+
+. Vì SA ⊥ (ABCD) nên SA ⊥ AC, tam giác SAC vuông tại A.
+Ta có SA = 
+𝑆
+𝐶
+2
+−
+𝐴
+𝐶
+2
+SC
+2
+−AC
+2
+	​
+
+ = 
+3
+𝑎
+2
+−
+2
+𝑎
+2
+3a
+2
+−2a
+2
+	​
+
+ = a.
+Ta có BC ⊥ AB và BC ⊥ SA nên BC ⊥ (SAB), suy ra BC ⊥ SB. Vì (SBC) ∩ (ABCD) = BC, AB ⊥ BC, SB ⊥ BC nên góc giữa (SBC) và (ABCD) là góc SBA.
+Tam giác SAB vuông tại A có tan SBA = SA / AB = a / a = 1, nên góc SBA = 45°.
+Kẻ BH ⊥ SC tại H. Vì BD ⊥ AC và BD ⊥ SA nên BD ⊥ (SAC), suy ra BD ⊥ SC; do đó SC ⊥ (BHD), nên DH ⊥ SC và góc giữa (SBC), (SCD) là góc giữa hai đường thẳng BH, DH.
+Tam giác SBC vuông tại B có SB = 
+𝑎
+2
+a
+2
+	​
+
+, BC = a, SC = 
+𝑎
+3
+a
+3
+	​
+
+ nên BH = SB · BC / SC = 
+𝑎
+2
+a
+2
+	​
+
+ · a / (
+𝑎
+3
+a
+3
+	​
+
+) = 
+𝑎
+6
+a
+6
+	​
+
+ / 3. Tương tự, DH = 
+𝑎
+6
+a
+6
+	​
+
+ / 3.
+Trong tam giác BHD có BD = 
+𝑎
+2
+a
+2
+	​
+
+ và cos BHD = (
+𝐵
+𝐻
+2
+BH
+2
+ + 
+𝐷
+𝐻
+2
+DH
+2
+ − 
+𝐵
+𝐷
+2
+BD
+2
+) / (2 · BH · DH) = (
+2
+𝑎
+2
+3
+3
+2a
+2
+	​
+
+ + 
+2
+𝑎
+2
+3
+3
+2a
+2
+	​
+
+ − 
+2
+𝑎
+2
+2a
+2
+) / (
+4
+𝑎
+2
+3
+3
+4a
+2
+	​
+
+) = −1/2, nên góc BHD = 120°.
+Góc giữa hai mặt phẳng không vượt quá 90° nên góc cần tìm là 180° − 120° = 60°. Vậy SA = a, góc ở câu b) = 45°, góc ở câu c) = 60°.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

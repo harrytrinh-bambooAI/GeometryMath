@@ -1,0 +1,24 @@
+[
+ {
+  "name": "lop11-289 lời giải có marker",
+  "ok": null,
+  "obs": true
+ },
+ {
+  "name": "lop11-289 không hiện \"[hình …]\" nguyên chữ",
+  "ok": true
+ },
+ {
+  "name": "lop11-289 có ghi chú mờ \"(hình vẽ: xem trong tài liệu nguồn)\"",
+  "ok": true
+ },
+ {
+  "name": "l11d3-139 lời giải có marker",
+  "ok": null,
+  "obs": false
+ },
+ {
+  "name": "l11d3-139 không hiện \"[hình …]\" nguyên chữ",
+  "ok": true
+ }
+]

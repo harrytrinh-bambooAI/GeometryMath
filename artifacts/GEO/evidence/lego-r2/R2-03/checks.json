@@ -1,0 +1,53 @@
+[
+ {
+  "name": "độ dài chữ",
+  "ok": null,
+  "obs": 2575
+ },
+ {
+  "name": "2001–4000",
+  "ok": true,
+  "obs": 2575
+ },
+ {
+  "name": "không cảnh báo, \"Đúng, tìm bài\" bật",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "tìm bài được, có bản nháp đủ chữ",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "nháp",
+  "ok": null,
+  "obs": {
+   "dl": 2575,
+   "tail": "BC đáy vuông. Dòng 55 của đề: cho hình chóp S.ABC đáy vuông."
+  }
+ },
+ {
+  "name": "nháp không bị cắt (còn dòng 55)",
+  "ok": true
+ },
+ {
+  "name": "chỉnh nháp dài",
+  "ok": null,
+  "obs": {
+   "acc": true,
+   "err": null,
+   "tail": "thêm câu tính thể tích\nTôi đề xuất một thay đổi, thầy cô xem trước và sau."
+  }
+ },
+ {
+  "name": "chat chỉnh được đề dài (có đề xuất hoặc câu trả lời, không lỗi)",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "nhận đề xuất trên đề dài không lỗi",
+  "ok": true,
+  "obs": null
+ }
+]

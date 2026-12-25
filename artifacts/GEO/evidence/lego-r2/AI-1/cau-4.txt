@@ -1,0 +1,457 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+mình cần câu Oxyz viết phương trình mặt cầu có tâm và đi qua một điểm
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Mặt cầu / khối cầu (đứng một mình)
+O
+Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc)
+Bài gợi ý
+Trong không gian với hệ tọa độ 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz (đơn vị trên mỗi trục là kilômét), người ta đặt một trạm thu phát sóng điện thoại được đặt ở vị trí 
+𝐴
+(
+−
+1
+;
+2
+;
+−
+3
+)
+A(−1;2;−3). Biết rằng trạm thu phát sóng được thiết kế với bán kính là 4 km, viết phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian?
+Khớp đủ
+Phần mềm mô phỏng thiết bị thám hiểm đại dương có dạng hình cầu trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz. Biết tọa độ tâm mặt cầu là 
+𝐼
+(
+360
+;
+200
+;
+400
+)
+I(360;200;400) và bán kính 
+𝑟
+=
+2
+r=2 m. Phương trình của mặt cầu là
+Khớp đủ
+Trong không gian với hệ tọa độ 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz, đơn vị trên mỗi trục là mét, một ngọn hải đăng được đặt ở vị trí 
+𝐼
+(
+21
+;
+35
+;
+50
+)
+I(21;35;50). Biết ngọn hải đăng đó được thiết kế với đường kính phủ sáng là 8 km. Phương trình mặt cầu để mô tả vùng phủ sáng của ngọn hải đăng là
+Khớp đủ
+Trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz (đơn vị đo là cm), mặt sàn nhà đa năng thuộc mặt phẳng 
+𝑂
+𝑥
+𝑦
+Oxy. Một quả cầu bằng nhựa nằm trên mặt sàn nhà đa năng và có tâm 
+𝐼
+(
+12
+;
+20
+;
+50
+)
+I(12;20;50). Khi đó, mặt ngoài của quả cầu nhựa 
+(
+𝑆
+)
+(S) có phương trình là
+Khớp đủ
+Trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz (đơn vị đo là km), bốn chiếc máy bay ở bốn hướng khác nhau khi vừa bay vào vùng phủ sóng của một chiếc ra đa thì trên ra đa ngay lập tức báo tín hiệu phát hiện mục tiêu. Tại thời điểm ra đa phát hiện mục tiêu thì 4 chiếc máy bay ở vị trí có tọa độ lần lượt là 
+𝐴
+(
+30
+;
+25
+;
+33
+)
+A(30;25;33), 
+𝐵
+(
+14
+;
+1
+;
+49
+)
+B(14;1;49), 
+𝐶
+(
+40
+;
+−
+29
+;
+1
+)
+C(40;−29;1), 
+𝐷
+(
+0
+;
+31
+;
+41
+)
+D(0;31;41). Phương trình mặt cầu 
+(
+𝑆
+)
+(S) biểu diễn ranh giới vùng phủ sóng của ra đa trong không gian là
+Khớp đủ
+Trong không gian hệ trục tọa độ 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz (đơn vị trên mỗi trục là kilômét) một trạm phát sóng điện thoại của nhà mạng Viettel được đặt ở vị trí 
+𝐼
+(
+−
+1
+;
+2
+;
+3
+)
+I(−1;2;3) và được thiết kế bán kính phủ sóng là 
+5000
+𝑚
+5000m. Phương trình mặt cầu biểu diễn ranh giới vùng phủ sóng là:
+Khớp đủ
+Trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz, hãy lập phương trình mặt cầu 
+(
+𝑆
+)
+(S) có tâm là 
+𝐼
+(
+1
+;
+−
+2
+;
+3
+)
+I(1;−2;3) và trục 
+𝑂
+𝑥
+Ox cắt mặt cầu 
+(
+𝑆
+)
+(S) tại hai điểm 
+𝐴
+,
+𝐵
+A,B sao cho 
+𝐴
+𝐵
+=
+2
+3
+AB=2
+3
+	​
+
+.
+Khớp đủ
+Trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz, viết phương trình mặt cầu 
+(
+𝑆
+)
+(S):
+Khớp đủ
+Trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz, cho ba điểm 
+𝐴
+(
+1
+;
+2
+;
+−
+4
+)
+A(1;2;−4), 
+𝐵
+(
+1
+;
+−
+3
+;
+1
+)
+B(1;−3;1), 
+𝐶
+(
+2
+;
+2
+;
+3
+)
+C(2;2;3). Gọi 
+𝑅
+R là bán kính của mặt cầu 
+(
+𝑆
+)
+(S) đi qua ba điểm trên và có tâm nằm trên mặt phẳng 
+(
+𝑂
+𝑥
+𝑦
+)
+(Oxy). Tính 
+𝑅
+2
+R
+2
+.
+Khớp đủ
+Trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz, phương trình của mặt cầu có tâm 
+𝐼
+(
+1
+;
+−
+2
+;
+3
+)
+I(1;−2;3) và bán kính 
+𝑅
+=
+4
+R=4 là
+Khớp đủ
+Trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz, cho mặt cầu 
+(
+𝑆
+)
+(S) có tâm 
+𝐼
+(
+1
+;
+−
+4
+;
+0
+)
+I(1;−4;0) và bán kính bằng 3. Phương trình của 
+(
+𝑆
+)
+(S) là
+Khớp đủ
+Trong không gian 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz, cho mặt cầu 
+(
+𝑆
+)
+(S) có tâm 
+𝐼
+(
+1
+;
+2
+;
+−
+1
+)
+I(1;2;−1) và bán kính 
+𝑅
+=
+2
+R=2. Phương trình của 
+(
+𝑆
+)
+(S) là
+Khớp đủ
+Đề bài
+Khớp đủ
+Trong không gian với hệ tọa độ 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz (đơn vị trên mỗi trục là kilômét), người ta đặt một trạm thu phát sóng điện thoại được đặt ở vị trí 
+𝐴
+(
+−
+1
+;
+2
+;
+−
+3
+)
+A(−1;2;−3). Biết rằng trạm thu phát sóng được thiết kế với bán kính là 4 km, viết phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian?
+Đáp số: 
+(
+𝑥
++
+1
+)
+2
++
+(
+𝑦
+−
+2
+)
+2
++
+(
+𝑧
++
+3
+)
+2
+=
+16
+(x+1)
+2
++(y−2)
+2
++(z+3)
+2
+=16
+
+Lời giải theo đề gốc
+
+Phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian là: 
+(
+𝑥
++
+1
+)
+2
++
+(
+𝑦
+−
+2
+)
+2
++
+(
+𝑧
++
+3
+)
+2
+=
+16
+(x+1)
+2
++(y−2)
+2
++(z+3)
+2
+=16
+
+Nguồn: Toán thực tế phương pháp tọa độ trong không gian (Toán 12), trang 57, Câu 2
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI

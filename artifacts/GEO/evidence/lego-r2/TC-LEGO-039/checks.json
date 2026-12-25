@@ -1,0 +1,71 @@
+[
+ {
+  "name": "3 ý",
+  "ok": true,
+  "obs": [
+   "a) Gọi $M$ là trung điểm của $BC$. Chứng minh $BC\\perp(SAM)$.",
+   "b) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.",
+   "c) Tính thể tích khối chóp $S.ABC$."
+  ]
+ },
+ {
+  "name": "lưu",
+  "ok": null,
+  "obs": {
+   "docId": "01a2af55-aa77-773f-b3cb-35b5f24eaf39",
+   "added": true,
+   "form": {
+    "id": "cca6aa8e-7bdb-3e9b-b423-b5e53b409db3",
+    "name": "Chóp tam giác S.ABC · đáy tam giác cân · Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy) · Góc hai mặt phẳng / góc nhị diện",
+    "isNew": false,
+    "status": "moi-cho-soat"
+   },
+   "solutionLabel": "ai"
+  }
+ },
+ {
+  "name": "tìm",
+  "ok": null,
+  "obs": {
+   "a": [
+    [
+     "gv-01a2af55-ab5a-711b-8192-01078c50dab0",
+     1
+    ]
+   ],
+   "b": [
+    [
+     "gv-01a2af55-ab5a-711b-8192-01078c50dab0",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "cả hai truy vấn ra cùng một bài",
+  "ok": true,
+  "obs": {
+   "a": [
+    [
+     "gv-01a2af55-ab5a-711b-8192-01078c50dab0",
+     1
+    ]
+   ],
+   "b": [
+    [
+     "gv-01a2af55-ab5a-711b-8192-01078c50dab0",
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "name": "Kho của tôi",
+  "ok": null,
+  "obs": "Kho đề\nTheo dõi\nSoạn đề\nĐề của tôi\nChỉnh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nRubric\nBài chấm\nHàng chờ\nThông báo\nCài đặt\nGiáo viên\nKho đề\nThêm đề\nCủa tôi\nKho chung\nTất cả\nKhông gian\nPhẳng\nCho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\wid…\nCho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có đáy \n𝐴\n𝐵\n𝐶\nABC là tam giác cân tại \n𝐴\nA, \n𝐴\n𝐵\n=\n𝐴\n𝐶\n=\n𝑎\nAB=AC=a, \n𝐵\n𝐴\n𝐶\n^\n=\n120\n∘\nBAC\n=120\n∘\n, \n𝑆\n𝐴\n⊥\n(\n𝐴\n𝐵\n𝐶\n)\nSA⊥(ABC), SA = a√3/2. Gọi \n𝐻\nH, \n𝐾\nK lần lượt là trung điểm của \n𝑆\n𝐵\nSB, \n𝑆\n𝐶\nSC.\na) Gọi \n𝑀\nM là trung điểm của \n𝐵\n𝐶\nBC. Chứng minh \n𝐵\n𝐶\n⊥\n(\n𝑆\n𝐴\n𝑀\n)\nBC⊥(SAM).\nb) Tính góc giữa hai mặt phẳng \n(\n𝐴\n𝐻\n𝐾\n)\n(AHK) và \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC).\nc) Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC.\nKhông gian\nCần xem lại\nAI soạn"
+ },
+ {
+  "name": "Kho của tôi chỉ một bài",
+  "ok": true
+ }
+]

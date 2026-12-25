@@ -1,0 +1,53 @@
+[
+ {
+  "name": "lời giải",
+  "ok": null,
+  "obs": "g góc AMS.\nAM = a/2; tan AMS = SA / AM = 1\nVậy góc giữa (AHK) và (ABC) bằng 45°."
+ },
+ {
+  "name": "GV-A bấm 2 lần: confirmed=1",
+  "ok": true,
+  "obs": [
+   {
+    "source": "ai",
+    "confirmed": 1,
+    "threshold": 3
+   },
+   {
+    "source": "ai",
+    "confirmed": 1,
+    "threshold": 3
+   }
+  ]
+ },
+ {
+  "name": "seq",
+  "ok": null,
+  "obs": [
+   {
+    "source": "ai",
+    "confirmed": 2,
+    "threshold": 3
+   },
+   {
+    "source": "ai",
+    "confirmed": 2,
+    "threshold": 3
+   },
+   {
+    "source": "ai",
+    "confirmed": 3,
+    "threshold": 3
+   }
+  ]
+ },
+ {
+  "name": "đủ 3 đúng nhưng có sai: vẫn ai",
+  "ok": true,
+  "obs": {
+   "source": "ai",
+   "confirmed": 3,
+   "threshold": 3
+  }
+ }
+]

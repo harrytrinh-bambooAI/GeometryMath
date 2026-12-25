@@ -1,0 +1,109 @@
+[
+ {
+  "name": "10 bài (seed 29)",
+  "ok": null,
+  "obs": [
+   "ck5-g1",
+   "l11d4-253",
+   "l11d4-207",
+   "t4-cd10-c9",
+   "ck5-v81",
+   "l11d5-24",
+   "t4-td7-tn3",
+   "l11d5-95",
+   "oxd3-28",
+   "l12d4-6"
+  ]
+ },
+ {
+  "name": "kết quả",
+  "ok": null,
+  "obs": [
+   {
+    "code": "ck5-g1",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": true,
+    "src": "nguon"
+   },
+   {
+    "code": "l11d4-253",
+    "tok": [],
+    "err": 0,
+    "answer": false,
+    "solution": false,
+    "src": null
+   },
+   {
+    "code": "l11d4-207",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": true,
+    "src": "nguon"
+   },
+   {
+    "code": "t4-cd10-c9",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": true,
+    "src": "nguon"
+   },
+   {
+    "code": "ck5-v81",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": true,
+    "src": "nguon"
+   },
+   {
+    "code": "l11d5-24",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": true,
+    "src": "nguon"
+   },
+   {
+    "code": "t4-td7-tn3",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": false,
+    "src": null
+   },
+   {
+    "code": "l11d5-95",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": true,
+    "src": "nguon"
+   },
+   {
+    "code": "oxd3-28",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": false,
+    "src": null
+   },
+   {
+    "code": "l12d4-6",
+    "tok": [],
+    "err": 0,
+    "answer": true,
+    "solution": true,
+    "src": "nguon"
+   }
+  ]
+ },
+ {
+  "name": "10 bài: không katex-error, không LaTeX trần / ký tự vỡ",
+  "ok": true,
+  "obs": []
+ }
+]

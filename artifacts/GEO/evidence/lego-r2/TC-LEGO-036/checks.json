@@ -1,0 +1,42 @@
+[
+ {
+  "name": "1440 500: lỗi tại chỗ + Thử lại",
+  "ok": true,
+  "obs": "Lỗi máy chủ \nThử lại"
+ },
+ {
+  "name": "1440 đề, nút còn nguyên",
+  "ok": true
+ },
+ {
+  "name": "1440 thử lại lưu được",
+  "ok": true
+ },
+ {
+  "name": "1440 chỉ một bản ghi",
+  "ok": true,
+  "obs": [
+   "gv-01a2af51-336b-76e4-b6c8-a41c25d32d30"
+  ]
+ },
+ {
+  "name": "390 mang: lỗi tại chỗ + Thử lại",
+  "ok": true,
+  "obs": "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại. \nThử lại"
+ },
+ {
+  "name": "390 đề, nút còn nguyên",
+  "ok": true
+ },
+ {
+  "name": "390 thử lại lưu được",
+  "ok": true
+ },
+ {
+  "name": "390 chỉ một bản ghi",
+  "ok": true,
+  "obs": [
+   "gv-01a2af51-4dfa-76a0-92c4-7e455a32c704"
+  ]
+ }
+]

@@ -1,0 +1,39 @@
+[
+ {
+  "name": "bài vừa lưu có trong gợi ý, Khớp đủ",
+  "ok": true,
+  "obs": {
+   "code": "gv-01a2af53-05d9-7153-aec6-ea476d03d75d",
+   "tier": 1,
+   "tierLabel": "Khớp đủ",
+   "stem": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\widehat{BAC} = 120^\\circ$, $SA\\perp(ABC)$, SA = a√3/2. Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$.",
+   "parts": [
+    "a) Gọi $M$ là trung điểm của $BC$. Chứng minh $BC\\perp(SAM)$.",
+    "b) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$."
+   ],
+   "solutionSource": "ai"
+  }
+ },
+ {
+  "name": "ô đáp số",
+  "ok": null,
+  "obs": {
+   "cls": "lg-answer unchecked",
+   "text": "Đáp số (máy chưa kiểm): 60°",
+   "bg": "rgb(255, 239, 194)",
+   "border": "rgb(28, 28, 30) rgb(28, 28, 30) rgb(28, 28, 30) rgb(138, 83, 0)",
+   "color": "rgb(28, 28, 30)"
+  }
+ },
+ {
+  "name": "ô đáp số không xanh, ghi \"máy chưa kiểm\"",
+  "ok": true,
+  "obs": {
+   "cls": "lg-answer unchecked",
+   "text": "Đáp số (máy chưa kiểm): 60°",
+   "bg": "rgb(255, 239, 194)",
+   "border": "rgb(28, 28, 30) rgb(28, 28, 30) rgb(28, 28, 30) rgb(138, 83, 0)",
+   "color": "rgb(28, 28, 30)"
+  }
+ }
+]

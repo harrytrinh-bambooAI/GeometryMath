@@ -1,0 +1,79 @@
+Bài gần nhất
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình bình hành. 
+𝑀
+M là một điểm thuộc đoạn 
+𝑆
+𝐵
+SB. Mặt phẳng 
+(
+𝐴
+𝐷
+𝑀
+)
+(ADM) cắt hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD theo thiết diện là
+A. Hình thang.
+B. Hình chữ nhật.
+C. Hình bình hành.
+D. Tam giác.
+Đáp số: A
+
+Lời giải theo đề gốc
+
+Xem lời giải từng bước
+Do 
+𝐵
+𝐶
+∥
+𝐴
+𝐷
+BC∥AD nên mặt phẳng 
+(
+𝐴
+𝐷
+𝑀
+)
+(ADM) và 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) có giao tuyến là đường thẳng 
+𝑀
+𝐺
+MG song song với 
+𝐵
+𝐶
+BC nên thiết diện là hình thang 
+𝐴
+𝑀
+𝐺
+𝐷
+AMGD.
+
+Nguồn: duong thang va mat phang trong khong gian quan he song song toan 11 cd, trang 254, Câu 72
+
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện

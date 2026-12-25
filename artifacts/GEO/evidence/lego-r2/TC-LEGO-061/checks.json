@@ -1,0 +1,59 @@
+[
+ {
+  "name": "có mạng",
+  "ok": null,
+  "obs": {
+   "title": "\"Be Vietnam Pro\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "btn": "\"Be Vietnam Pro\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "chip": "\"Be Vietnam Pro\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "loaded": [
+    "Be Vietnam Pro",
+    "Be Vietnam Pro",
+    "Be Vietnam Pro",
+    "Be Vietnam Pro",
+    "Be Vietnam Pro",
+    "Be Vietnam Pro",
+    "Be Vietnam Pro",
+    "Be Vietnam Pro",
+    "Be Vietnam Pro",
+    "KaTeX_Math",
+    "Material Symbols Rounded"
+   ],
+   "clip": 0
+  }
+ },
+ {
+  "name": "mặc định: khai Be Vietnam Pro, không Bad Script",
+  "ok": true,
+  "obs": "[\"\\\"Be Vietnam Pro\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, sans-serif\",\"\\\"Be Vietnam Pro\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, sans-serif\",\"\\\"Be Vietnam Pro\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, sans-serif\"]"
+ },
+ {
+  "name": "mặc định: không cắt chữ trong nút/chip",
+  "ok": true,
+  "obs": 0
+ },
+ {
+  "name": "chặn phông",
+  "ok": null,
+  "obs": {
+   "title": "\"Be Vietnam Pro\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "btn": "\"Be Vietnam Pro\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "chip": "\"Be Vietnam Pro\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "loaded": [
+    "KaTeX_Math",
+    "Material Symbols Rounded"
+   ],
+   "clip": 0
+  }
+ },
+ {
+  "name": "chặn phông: khai Be Vietnam Pro, không Bad Script",
+  "ok": true,
+  "obs": "[\"\\\"Be Vietnam Pro\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, sans-serif\",\"\\\"Be Vietnam Pro\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, sans-serif\",\"\\\"Be Vietnam Pro\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, sans-serif\"]"
+ },
+ {
+  "name": "chặn: không cắt chữ trong nút/chip",
+  "ok": true,
+  "obs": 0
+ }
+]

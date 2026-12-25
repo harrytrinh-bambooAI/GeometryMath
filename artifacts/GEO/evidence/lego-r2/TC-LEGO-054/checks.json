@@ -1,0 +1,18 @@
+[
+ {
+  "name": "\"Sửa lời giải (sắp có)\" mờ",
+  "ok": true
+ },
+ {
+  "name": "Báo sai",
+  "ok": null,
+  "obs": {
+   "text": "Báo sai",
+   "enabled": true
+  }
+ },
+ {
+  "name": "Báo sai có phản hồi thấy được (không im lặng)",
+  "ok": true
+ }
+]

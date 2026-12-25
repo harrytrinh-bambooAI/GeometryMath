@@ -1,0 +1,26 @@
+[
+ {
+  "name": "PNG gốc bytes",
+  "ok": null,
+  "obs": 250605
+ },
+ {
+  "name": "ảnh lớn: cạnh dài ≤ 2576",
+  "ok": true,
+  "obs": {
+   "d": [
+    2576,
+    1932
+   ],
+   "len": 49572
+  }
+ },
+ {
+  "name": "IMG-1: byte gửi đi trùng tệp gốc",
+  "ok": true,
+  "obs": {
+   "a": 143,
+   "b": 143
+  }
+ }
+]

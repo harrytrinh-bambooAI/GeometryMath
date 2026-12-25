@@ -1,0 +1,25 @@
+[
+ {
+  "name": "đang sửa: chip \"Máy chưa kiểm\" + \"Huỷ sửa\"",
+  "ok": true,
+  "obs": "A = \n𝑎\n3\n2\n2\na\n3\n\t​\n\n\t​\n\n. Gọi \n𝐻\nH, \n𝐾\nK lần lượt là trung điểm của \n𝑆\n𝐵\nSB, \n𝑆\n𝐶\nSC.\na) Gọi \n𝑀\nM là trung điểm của \n𝐵\n𝐶\nBC. Chứng minh \n𝐵\n𝐶\n⊥\n(\n𝑆\n𝐴\n𝑀\n)\nBC⊥(SAM).\nb) Tính góc giữa hai mặt phẳng \n(\n𝐴\n𝐻\n𝐾\n)\n(AHK) và \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC).\nĐáp số (máy chưa kiểm): 60°\nĐề xuất của AI · so sánh trước / sau\nMáy chưa kiểm\nTRƯỚC · bản nháp hiện tại\nSA = \n𝑎\n3\n2\n2\na\n3\n\t​\n\n\t​\n\nSAU · đề xuất\n\nNguồn: nháp hiện tại\n\nChưa chắc: Đáp số sau khi đổi: 45°.\n\nLời giải của AI — cần thầy cô kiểm lại\n\nXem lời giải từng bước\nNhận\nSửa tay\nHuỷ sửa\nBác\nHoàn tác\nChưa có gì được lưu cho tới khi cô bấm Nhận"
+ },
+ {
+  "name": "huỷ: trở lại đề xuất gốc (a/2)",
+  "ok": true,
+  "obs": "o). Thầy cô kiểm đáp số trước khi chốt.\n\nCho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có đáy \n𝐴\n𝐵\n𝐶\nABC là tam giác cân tại \n𝐴\nA, \n𝐴\n𝐵\n=\n𝐴\n𝐶\n=\n𝑎\nAB=AC=a, \n𝐵\n𝐴\n𝐶\n^\n=\n120\n∘\nBAC\n=120\n∘\n, \n𝑆\n𝐴\n⊥\n(\n𝐴\n𝐵\n𝐶\n)\nSA⊥(ABC), SA = \n𝑎\n3\n2\n2\na\n3\n\t​\n\n\t​\n\n. Gọi \n𝐻\nH, \n𝐾\nK lần lượt là trung điểm của \n𝑆\n𝐵\nSB, \n𝑆\n𝐶\nSC.\na) Gọi \n𝑀\nM là trung điểm của \n𝐵\n𝐶\nBC. Chứng minh \n𝐵\n𝐶\n⊥\n(\n𝑆\n𝐴\n𝑀\n)\nBC⊥(SAM).\nb) Tính góc giữa hai mặt phẳng \n(\n𝐴\n𝐻\n𝐾\n)\n(AHK) và \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC).\nĐáp số (máy chưa kiểm): 60°"
+ },
+ {
+  "name": "đề có SA = 2a",
+  "ok": true,
+  "obs": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\widehat{BAC} = 120^\\circ$, $SA\\perp(ABC)$, SA = 2a. Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$."
+ },
+ {
+  "name": "không hiện lời giải 45°; đáp số không tô đã kiểm",
+  "ok": true,
+  "obs": {
+   "a": null,
+   "m": "review"
+  }
+ }
+]

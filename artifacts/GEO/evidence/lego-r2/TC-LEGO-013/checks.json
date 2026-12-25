@@ -1,0 +1,20 @@
+[
+ {
+  "name": "dải lỗi + Thử lại",
+  "ok": true,
+  "obs": "AI giả lập không có lời giải mẫu cho đề này; chạy với AI thật để tạo lời giải (mã yêu cầu: 01a2af54-a626-7630-8305-8ff62bc6aefc) \nThử lại"
+ },
+ {
+  "name": "chữ lỗi",
+  "ok": null,
+  "obs": "AI giả lập không có lời giải mẫu cho đề này; chạy với AI thật để tạo lời giải (mã yêu cầu: 01a2af54-a626-7630-8305-8ff62bc6aefc) \nThử lại"
+ },
+ {
+  "name": "đề vẫn hiện",
+  "ok": true
+ },
+ {
+  "name": "Thử lại thành công không phải mở lại bài (phản hồi giả ở trình duyệt)",
+  "ok": true
+ }
+]

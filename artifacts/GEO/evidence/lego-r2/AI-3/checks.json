@@ -1,0 +1,40 @@
+[
+ {
+  "name": "đề 2",
+  "ok": null,
+  "obs": {
+   "ms": 17571,
+   "stem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên $SA$ vuông góc với mặt phẳng $(ABCD)$ và $SC = a\\sqrt{3}$.",
+   "parts": [
+    "a) Tính độ dài cạnh $SA$ theo $a$.",
+    "b) Tính góc giữa hai mặt phẳng $(SBC)$ và $(ABCD)$.",
+    "c) Tính góc giữa hai mặt phẳng $(SBC)$ và $(SCD)$."
+   ],
+   "answer": "a) a; b) 45°; c) 60°",
+   "solution": "Đáy ABCD là hình vuông cạnh a nên AC = a√2. Vì SA ⊥ (ABCD) nên SA ⊥ AC, tam giác SAC vuông tại A.\nTa có SA = √(SC² − AC²) = √(3a² − 2a²) = a.\nTa có BC ⊥ AB và BC ⊥ SA nên BC ⊥ (SAB), suy ra BC ⊥ SB. Vì (SBC) ∩ (ABCD) = BC, AB ⊥ BC, SB ⊥ BC nên góc giữa (SBC) và (ABCD) là góc SBA.\nTam giác SAB vuông tại A có tan SBA = SA / AB = a / a = 1, nên góc SBA = 45°.\nKẻ BH ⊥ SC tại H. Vì BD ⊥ AC và BD ⊥ SA nên BD ⊥ (SAC), suy ra BD ⊥ SC; do đó SC ⊥ (BHD), nên DH ⊥ SC và góc giữa (SBC), (SCD) là góc giữa hai đường thẳng BH, DH.\nTam giác SBC vuông tại B có SB = a√2, BC = a, SC = a√3 nên BH = SB · BC / SC = a√2 · a / (a√3) = a√6 / 3. Tương tự, DH = a√6 / 3.\nTrong tam giác BHD có BD = a√2 và cos BHD = (BH² + DH² − BD²) / (2 · BH · DH) = (2a²/3 + 2a²/3 − 2a²) / (4a²/3) = −1/2, nên góc BHD = 120°.\nGóc giữa hai mặt phẳng không vượt quá 90° nên góc cần tìm là 180° − 120° = 60°. Vậy SA = a, góc ở câu b) = 45°, góc ở câu c) = 60°.",
+   "src": "ai",
+   "machine": "review",
+   "proposal": null,
+   "err": null
+  }
+ },
+ {
+  "name": "lượt gọi",
+  "ok": null,
+  "obs": "22 | 77651 | 10214 | 230913 | 0"
+ },
+ {
+  "name": "chỉnh 2: đổi cạnh",
+  "ok": null,
+  "obs": {
+   "reply": "Nếu cạnh đáy là 2a thì AC = 2a√2, lớn hơn SC = a√3 nên không tồn tại hình chóp; thầy/cô có muốn đổi cạnh đáy thành 2a và đổi luôn SC thành 2a√3 (giữ đúng tỉ lệ đề cũ) không?",
+   "proposal": null,
+   "refusal": null
+  }
+ },
+ {
+  "name": "lượt gọi",
+  "ok": null,
+  "obs": "23 | 78967 | 10735 | 236732 | 0"
+ }
+]

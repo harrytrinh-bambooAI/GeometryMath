@@ -1,0 +1,78 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af56-3807-767f-b5b7-0a7929c7afc9\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af56-3807-767f-b5b7-0a7929c7afc9/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af56-3807-767f-b5b7-0a7929c7afc9\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":44},\"next\":{\"facet\":\"C\",\"question\":\"Hỏi về đại lượng nào?\",\"options\":[{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\",\"items\":36},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"items\":25},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\",\"items\":23},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"items\":20},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\",\"items\":20},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\",\"items\":12},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"items\":10},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\",\"items\":10}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"},{\"role\":\"assistant\",\"text\":\"Hỏi về đạ…"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af56-3807-767f-b5b7-0a7929c7afc9/messages",
+  "req": "{\"text\":\"Ẳ Ẫ Ệ ưỡng Đề đã chốt\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af56-3807-767f-b5b7-0a7929c7afc9\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":44},\"next\":{\"facet\":\"C\",\"question\":\"Hỏi về đại lượng nào?\",\"options\":[{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\",\"items\":36},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"items\":25},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\",\"items\":23},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"items\":20},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\",\"items\":20},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\",\"items\":12},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"items\":10},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\",\"items\":10}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"},{\"role\":\"assistant\",\"text\":\"Hỏi về đạ…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af56-3efa-7627-8b5f-7f4ad299a18d\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af56-3efa-7627-8b5f-7f4ad299a18d",
+  "status": 200,
+  "res": "{\"id\":\"01a2af56-3efa-7627-8b5f-7f4ad299a18d\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af56-3efa-7627-8b5f-7f4ad299a18d/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af56-3efa-7627-8b5f-7f4ad299a18d\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":44},\"next\":{\"facet\":\"C\",\"question\":\"Hỏi về đại lượng nào?\",\"options\":[{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\",\"items\":36},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"items\":25},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\",\"items\":23},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"items\":20},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\",\"items\":20},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\",\"items\":12},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"items\":10},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\",\"items\":10}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"},{\"role\":\"assistant\",\"text\":\"Hỏi về đạ…"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af56-3efa-7627-8b5f-7f4ad299a18d/messages",
+  "req": "{\"text\":\"Ẳ Ẫ Ệ ưỡng Đề đã chốt\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af56-3efa-7627-8b5f-7f4ad299a18d\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":44},\"next\":{\"facet\":\"C\",\"question\":\"Hỏi về đại lượng nào?\",\"options\":[{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\",\"items\":36},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"items\":25},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\",\"items\":23},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"items\":20},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\",\"items\":20},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\",\"items\":12},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"items\":10},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\",\"items\":10}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"},{\"role\":\"assistant\",\"text\":\"Hỏi về đạ…"
+ }
+]

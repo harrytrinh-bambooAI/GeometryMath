@@ -1,0 +1,312 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-c656-71f3-9eee-3eaca620e81b\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5b-c656-71f3-9eee-3eaca620e81b/messages",
+  "req": "{\"text\":\"Cho em một bài chóp đáy hình chữ nhật, cạnh bên vuông góc đáy, tính khoảng cách từ A tới mặt SBD\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-c656-71f3-9eee-3eaca620e81b\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"}]},{\"facet\":\"D\",\"code\":\"D.TUG.CN\",\"name\":\"Hình chữ nhật\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TUG.CN\",\"name\":\"Hình chữ nhật\"},{\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\"},{\"code\":\"D.TUG.THANG-VUONG\",\"name\":\"Hình thang vuông\"},{\"code\":\"D.TUG.THOI\",\"name\":\"Hình thoi\"},{\"code\":\"D.TUG.BH\",\"name\":\"Hình bình hành\"},{\"code\":\"D.TUG.THANG\",\"name\":\"Hình thang (thường / cân)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"C\",\"code\":\"C.KC\",\"name\":\"Khoảng cách\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.KC\",\"name\":\"Khoảng cách\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.GT.HINH-CHIEU\",\"name\":\"Hình chiếu / ảnh qua phép chiếu song song; quỹ tích\"}]}],\"matched\":{\"items\":13,\"forms\":2},\"next\":null,\"suggestions\":[{\"code\":\"lop11-057\",\"tier\":1,\"tierLab…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-057",
+  "status": 200,
+  "res": "{\"code\":\"lop11-057\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $SA\\\\perp(ABCD)$, $SA=AB=a$, $AD=a\\\\sqrt3$.\",\"parts\":[\"a) Chứng minh $BC\\\\perp(SAB)$.\",\"b) Tính $d(A,(SCD))$.\"],\"choices\":null,\"answer\":\"a) chứng minh; b) $\\\\dfrac{a\\\\sqrt3}{2}$\",\"solution\":\"[hình vẽ trong nguồn]\\na) Chứng minh $BC\\\\perp(SAB)$\\n$\\\\begin{cases}BC\\\\perp SA\\\\subset(SAB)\\\\ (SA\\\\perp(ABCD))\\\\\\\\ BC\\\\perp AB\\\\subset(SAB)\\\\ (ABCD\\\\text{ là hcn})\\\\end{cases}\\\\Rightarrow BC\\\\perp(SAB)$\\nb) Tính $d(A,(SCD))$\\nKẻ $AH\\\\perp SD$. Ta có: $CD\\\\perp AD$ ($ABCD$ là hình chữ nhật)\\n$CD\\\\perp SA\\\\ (SA\\\\perp(ABCD))\\\\Rightarrow CD\\\\perp(SAD)$\\nMà $AH\\\\subset(SAD)\\\\Rightarrow CD\\\\perp AH$\\nTa lại có: $\\\\begin{cases}AH\\\\perp SD\\\\\\\\ AH\\\\perp CD\\\\end{cases}\\\\Rightarrow AH\\\\perp(SCD)$. Suy ra $d(A,(SCD))=AH$\\nXét $\\\\triangle SAD$ vuông tại $A$: $\\\\dfrac{1}{AH^2}=\\\\dfrac{1}{SA^2}+\\\\dfrac{1}{AD^2}=\\\\dfrac{1}{a^2}+\\\\dfrac{1}{3a^2}=\\\\dfrac{4}{3a^2}$\\n$\\\\Rightarrow AH=\\\\dfrac{a\\\\sqrt3}{2}$\\n$d(A,(SCD))=AH=\\\\dfrac{a\\\\sqrt3}{2}$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"18 de on tap kiem tra cuoi ki 2 toan 11 nam 2023 2024 70 tn 30 tl, Câu 3, trang 110\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5b-c656-71f3-9eee-3eaca620e81b",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-c656-71f3-9eee-3eaca620e81b\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"}]},{\"facet\":\"D\",\"code\":\"D.TUG.CN\",\"name\":\"Hình chữ nhật\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TUG.CN\",\"name\":\"Hình chữ nhật\"},{\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\"},{\"code\":\"D.TUG.THANG-VUONG\",\"name\":\"Hình thang vuông\"},{\"code\":\"D.TUG.THOI\",\"name\":\"Hình thoi\"},{\"code\":\"D.TUG.BH\",\"name\":\"Hình bình hành\"},{\"code\":\"D.TUG.THANG\",\"name\":\"Hình thang (thường / cân)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"C\",\"code\":\"C.KC\",\"name\":\"Khoảng cách\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.KC\",\"name\":\"Khoảng cách\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.GT.HINH-CHIEU\",\"name\":\"Hình chiếu / ảnh qua phép chiếu song song; quỹ tích\"}]}],\"matched\":{\"items\":13,\"forms\":2},\"next\":null,\"suggestions\":[{\"code\":\"lop11-057\",\"tier\":1,\"tierLab…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-057",
+  "status": 200,
+  "res": "{\"code\":\"lop11-057\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $SA\\\\perp(ABCD)$, $SA=AB=a$, $AD=a\\\\sqrt3$.\",\"parts\":[\"a) Chứng minh $BC\\\\perp(SAB)$.\",\"b) Tính $d(A,(SCD))$.\"],\"choices\":null,\"answer\":\"a) chứng minh; b) $\\\\dfrac{a\\\\sqrt3}{2}$\",\"solution\":\"[hình vẽ trong nguồn]\\na) Chứng minh $BC\\\\perp(SAB)$\\n$\\\\begin{cases}BC\\\\perp SA\\\\subset(SAB)\\\\ (SA\\\\perp(ABCD))\\\\\\\\ BC\\\\perp AB\\\\subset(SAB)\\\\ (ABCD\\\\text{ là hcn})\\\\end{cases}\\\\Rightarrow BC\\\\perp(SAB)$\\nb) Tính $d(A,(SCD))$\\nKẻ $AH\\\\perp SD$. Ta có: $CD\\\\perp AD$ ($ABCD$ là hình chữ nhật)\\n$CD\\\\perp SA\\\\ (SA\\\\perp(ABCD))\\\\Rightarrow CD\\\\perp(SAD)$\\nMà $AH\\\\subset(SAD)\\\\Rightarrow CD\\\\perp AH$\\nTa lại có: $\\\\begin{cases}AH\\\\perp SD\\\\\\\\ AH\\\\perp CD\\\\end{cases}\\\\Rightarrow AH\\\\perp(SCD)$. Suy ra $d(A,(SCD))=AH$\\nXét $\\\\triangle SAD$ vuông tại $A$: $\\\\dfrac{1}{AH^2}=\\\\dfrac{1}{SA^2}+\\\\dfrac{1}{AD^2}=\\\\dfrac{1}{a^2}+\\\\dfrac{1}{3a^2}=\\\\dfrac{4}{3a^2}$\\n$\\\\Rightarrow AH=\\\\dfrac{a\\\\sqrt3}{2}$\\n$d(A,(SCD))=AH=\\\\dfrac{a\\\\sqrt3}{2}$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"18 de on tap kiem tra cuoi ki 2 toan 11 nam 2023 2024 70 tn 30 tl, Câu 3, trang 110\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-072",
+  "status": 200,
+  "res": "{\"code\":\"lop11-072\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $AB=a$, $AD=2a$, $SA\\\\perp(ABCD)$, $SA=a$. Gọi $M$ là trung điểm $SC$.\",\"parts\":[\"a) Tính khoảng cách từ $B$ đến $(SAD)$.\",\"b) Tính khoảng cách từ $A$ đến $(SBD)$.\",\"c) Tính khoảng cách từ $M$ đến $(SBD)$.\"],\"choices\":null,\"answer\":\"a) $a$; b) $\\\\dfrac{2a}{3}$; c) $\\\\dfrac{a}{3}$\",\"solution\":\"[hình vẽ trong nguồn]\\na) $AB\\\\perp AD$ và $AB\\\\perp SA$ nên $AB\\\\perp(SAD)$.\\nDo đó $d(B,(SAD))=AB=a$.\\nb) Kẻ $AK\\\\perp BD$ tại $K$, rồi kẻ $AH\\\\perp SK$ tại $H$.\\nVì $BD\\\\perp AK$, $BD\\\\perp SA$ nên $BD\\\\perp(SAK)$, suy ra $BD\\\\perp AH$; kết hợp $AH\\\\perp SK$ được $AH\\\\perp(SBD)$.\\nTa có $AK=\\\\dfrac{AB\\\\cdot AD}{BD}=\\\\dfrac{2a}{\\\\sqrt5}$ và $\\\\dfrac{1}{AH^2}=\\\\dfrac{1}{SA^2}+\\\\dfrac{1}{AK^2}=\\\\dfrac{1}{a^2}+\\\\dfrac{5}{4a^2}=\\\\dfrac{9}{4a^2}$, nên $d(A,(SBD))=AH=\\\\dfrac{2a}{3}$.\\nc) Gọi $O=AC\\\\cap BD$ thì $O$ là trung điểm của $AC$ và $O\\\\in(SBD)$, nên $d(C,(SBD))=d(A,(SBD))=\\\\dfrac{2a}{3}$. Đường thẳng $SC$ cắt $(SBD)$ tại $S$ và $\\\\dfrac{SM}{SC}=\\\\dfrac12$, nên $d(M,(SBD))=\\\\dfrac12d(C,(SBD))=\\\\dfrac a3$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"bo de on tap giua ki 2 toan 11 nam 2026 2027 theo cau truc cong van 7991, Câu 3, trang 71\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/t4-cd2-c21",
+  "status": 200,
+  "res": "{\"code\":\"t4-cd2-c21\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, biết $AB=2$, $AD=1$, $SA=3$ và $SA$ vuông góc với mặt phẳng đáy. Gọi $M$ là trung điểm cạnh $CD$. Khoảng cách giữa hai đường thẳng $SC$ và $BM$ bằng bao nhiêu (làm tròn đến hàng phần chục)\",\"parts\":[],\"choices\":null,\"answer\":\"0,6\",\"solution\":\"Gọi $O$ là tâm hình chữ nhật, $I=BM\\\\cap AC$. Dựng $IN\\\\parallel SC$ $(N\\\\in SA)\\\\Rightarrow NA=\\\\frac23 SA=2$.\\nGọi $E$ là trung điểm của $AB$. Ta có $ME=AD=\\\\frac12 AB=1$, mà $ME$ là đường trung tuyến của tam giác $AMB$, suy ra $AM\\\\perp MB$.\\nDựng $AH\\\\perp MN\\\\Rightarrow AH\\\\perp(NBM)$. Ta có $d(SC,BM)=d(SC,(BMN))=d(C,(BMN))$.\\nTa lại có: $\\\\frac{d(C,(BMN))}{d(A,(BMN))}=\\\\frac{CI}{AI}=\\\\frac{\\\\frac23 CO}{CO+\\\\frac13 CO}=\\\\frac12\\\\Rightarrow d(C,(BMN))=\\\\frac12 d(A,(BMN))=\\\\frac12 AH$.\\nXét tam giác vuông $ANM$: $AM=\\\\frac{2S_{ABM}}{BM}=\\\\frac{AB\\\\cdot d(M,AB)}{BM}=\\\\frac{2}{\\\\sqrt{1^2+1^2}}=\\\\sqrt2$.\\nSuy ra: $AH=\\\\frac{AN\\\\cdot AM}{\\\\sqrt{AN^2+AM^2}}=\\\\frac{2\\\\sqrt2}{\\\\sqrt{2^2+(\\\\sqrt2)^2}}=\\\\frac{2\\\\sqrt3}{3}$. Vậy: $d(SC,BM)=\\\\frac12 AH=\\\\frac{\\\\sqrt3}{3}\\\\approx 0{,}6$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bộ đề kiểm tra cuối kỳ 2 Toán 11 Cánh diều 2024-2025 (Toán Từ Tâm), đề số 2, trang 7, Câu 21\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-d6f6-76f4-9787-5a9bc9131392\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5b-d6f6-76f4-9787-5a9bc9131392/messages",
+  "req": "{\"text\":\"lăng trụ đứng đáy tam giác vuông, hỏi thể tích, loại dễ cho học sinh trung bình\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-d6f6-76f4-9787-5a9bc9131392\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"}]},{\"facet\":\"Q\",\"code\":\"Q.DUNG\",\"name\":\"Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DUNG\",\"name\":\"Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)\"},{\"code\":\"Q.XIEN.HC\",\"name\":\"Lăng trụ xiên cho hình chiếu của đỉnh (A' xuống đáy là trung điểm / trọng tâm / tâm)\"},{\"code\":\"Q.XIEN\",\"name\":\"Lăng trụ / hộp xiên (không cho hình chiếu)\"},{\"code\":\"Q.KHONG\",\"name\":\"Không cho quan hệ vuông góc (hình tổng quát; chương quan hệ song song)\"}]},{\"facet\":\"C\",\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.KC.SS\",\"name\":\"Khoảng cách đường ∥ mặt, hai mặt song song\"}]}],\"matched\":{\"items\":10,\"forms\":1},\"next\":null,\"suggestions\":[{\"code\":\"lop11c7-cdqhvgtk-p523-c74choh\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình lăng trụ đứng $ABC.A'B'C'…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11c7-cdqhvgtk-p523-c74choh",
+  "status": 200,
+  "res": "{\"code\":\"lop11c7-cdqhvgtk-p523-c74choh\",\"stem\":\"Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông, $AB=BC=a$. Biết rằng góc giữa hai mặt phẳng $(ACC')$ và $(AB'C')$ bằng $60^\\\\circ$. Tính thể tích khối chóp $B'.ACC'A'$.\",\"parts\":[],\"choices\":null,\"answer\":\"$\\\\dfrac{a^3}{3}$\",\"solution\":\"Page 12 \\n)\\n(\\n′\\n′\\n′ ′ thì ta có: \\nB D\\nACC\\nGọi D là trung điểm A C\\n. Khi đó: \\n° . \\n.cos60\\n⊥\\nS\\nS\\n=\\n′\\n′ ′\\nADC\\nAB C\\n(\\n)\\n′ =\\n′ ′ ′ và AA B\\n0\\nAA\\nx\\nx\\n. Do các tam giác A B C\\nĐặt \\n′ ′ vuông nên: \\n>\\n′ ′\\n′\\n2\\n2\\n2; \\nA C\\na\\nAB\\na\\nx\\n=\\n=\\n+\\n1\\n1\\n(\\n)\\n′\\n′ ′\\n′ ′\\n′ ′\\n2\\n2\\n.\\nS\\nAB B C\\na a\\nx\\nB C\\nABB A\\nDo \\n nên: \\n=\\n=\\n+\\n⊥\\n′ ′\\nAB C\\n2\\n2\\n1\\n1\\n2\\na\\n′ ⊥\\nDo AA\\nDC\\n nên: \\n′\\n′\\n.\\n.\\n.\\nS\\nAA DC\\nx\\n=\\n=\\n′\\nADC\\n2\\n2\\n2\\n2\\n2\\n2\\na\\na a\\nx\\n+\\n2\\n2\\n2\\nNên: \\n. \\nx\\nx\\na\\nx\\nx\\na\\n=\\n⇔\\n=\\n+\\n⇔\\n=\\n4\\n4\\n3\\n2\\n2 1\\na\\n2\\nVậy \\n. \\n. .\\n.\\nV\\nV\\na a\\n=\\n=\\n=\\n′\\n′ ′\\n′ ′ ′\\n.\\n.\\nB ACC A\\nABC A B C\\n3\\n3 2\\n3\\n′ ′ ′. Biết rằng góc giữa hai mặt phẳng (\\n)\\n′\\nA BC\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen-de-quan-he-vuong-goc-trong-khong-gian-toan-11-knttvcs (toanmath.com), trang 523, Câu 74: Cho h\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5b-d6f6-76f4-9787-5a9bc9131392",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-d6f6-76f4-9787-5a9bc9131392\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"}]},{\"facet\":\"Q\",\"code\":\"Q.DUNG\",\"name\":\"Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DUNG\",\"name\":\"Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)\"},{\"code\":\"Q.XIEN.HC\",\"name\":\"Lăng trụ xiên cho hình chiếu của đỉnh (A' xuống đáy là trung điểm / trọng tâm / tâm)\"},{\"code\":\"Q.XIEN\",\"name\":\"Lăng trụ / hộp xiên (không cho hình chiếu)\"},{\"code\":\"Q.KHONG\",\"name\":\"Không cho quan hệ vuông góc (hình tổng quát; chương quan hệ song song)\"}]},{\"facet\":\"C\",\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.KC.SS\",\"name\":\"Khoảng cách đường ∥ mặt, hai mặt song song\"}]}],\"matched\":{\"items\":10,\"forms\":1},\"next\":null,\"suggestions\":[{\"code\":\"lop11c7-cdqhvgtk-p523-c74choh\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình lăng trụ đứng $ABC.A'B'C'…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11c7-cdqhvgtk-p523-c74choh",
+  "status": 200,
+  "res": "{\"code\":\"lop11c7-cdqhvgtk-p523-c74choh\",\"stem\":\"Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông, $AB=BC=a$. Biết rằng góc giữa hai mặt phẳng $(ACC')$ và $(AB'C')$ bằng $60^\\\\circ$. Tính thể tích khối chóp $B'.ACC'A'$.\",\"parts\":[],\"choices\":null,\"answer\":\"$\\\\dfrac{a^3}{3}$\",\"solution\":\"Page 12 \\n)\\n(\\n′\\n′\\n′ ′ thì ta có: \\nB D\\nACC\\nGọi D là trung điểm A C\\n. Khi đó: \\n° . \\n.cos60\\n⊥\\nS\\nS\\n=\\n′\\n′ ′\\nADC\\nAB C\\n(\\n)\\n′ =\\n′ ′ ′ và AA B\\n0\\nAA\\nx\\nx\\n. Do các tam giác A B C\\nĐặt \\n′ ′ vuông nên: \\n>\\n′ ′\\n′\\n2\\n2\\n2; \\nA C\\na\\nAB\\na\\nx\\n=\\n=\\n+\\n1\\n1\\n(\\n)\\n′\\n′ ′\\n′ ′\\n′ ′\\n2\\n2\\n.\\nS\\nAB B C\\na a\\nx\\nB C\\nABB A\\nDo \\n nên: \\n=\\n=\\n+\\n⊥\\n′ ′\\nAB C\\n2\\n2\\n1\\n1\\n2\\na\\n′ ⊥\\nDo AA\\nDC\\n nên: \\n′\\n′\\n.\\n.\\n.\\nS\\nAA DC\\nx\\n=\\n=\\n′\\nADC\\n2\\n2\\n2\\n2\\n2\\n2\\na\\na a\\nx\\n+\\n2\\n2\\n2\\nNên: \\n. \\nx\\nx\\na\\nx\\nx\\na\\n=\\n⇔\\n=\\n+\\n⇔\\n=\\n4\\n4\\n3\\n2\\n2 1\\na\\n2\\nVậy \\n. \\n. .\\n.\\nV\\nV\\na a\\n=\\n=\\n=\\n′\\n′ ′\\n′ ′ ′\\n.\\n.\\nB ACC A\\nABC A B C\\n3\\n3 2\\n3\\n′ ′ ′. Biết rằng góc giữa hai mặt phẳng (\\n)\\n′\\nA BC\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen-de-quan-he-vuong-goc-trong-khong-gian-toan-11-knttvcs (toanmath.com), trang 523, Câu 74: Cho h\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11c7-kda-p53-phn1c3",
+  "status": 200,
+  "res": "{\"code\":\"lop11c7-kda-p53-phn1c3\",\"stem\":\"Cho lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông tại $A$ và $AB=a$, $AC=a\\\\sqrt3$, mặt phẳng $(A'BC)$ tạo với đáy một góc $30^\\\\circ$. Thể tích của khối lăng trụ $ABC.A'B'C'$ bằng\",\"parts\":[],\"choices\":null,\"answer\":\"$V=\\\\dfrac{a^3\\\\sqrt3}{4}$\",\"solution\":\"Gọi $AH$ là đường cao $\\\\triangle ABC$: $BC\\\\perp(AA'H)$, góc giữa $(A'BC)$ và $(ABC)$ là $\\\\widehat{AHA'}=30^\\\\circ$. $AH=\\\\dfrac{a\\\\sqrt3}2$; $AA'=AH\\\\tan30^\\\\circ=\\\\dfrac a2$; $S_{ABC}=\\\\dfrac{a^2\\\\sqrt3}2$. $V=\\\\dfrac{a^3\\\\sqrt3}4$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Chuyên đề khối đa diện và thể tích khối đa diện (tổng hợp, toanmath), trang 53, Phần 1 câu 3\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d4-168",
+  "status": 200,
+  "res": "{\"code\":\"l11d4-168\",\"stem\":\"Cho khối lăng trụ đứng tam giác $ABC.A'B'C'$ có đáy là một tam giác vuông tại $A$. Cho $AC=AB=2a$, góc giữa $AC'$ và mặt phẳng $(ABC)$ bằng $30^\\\\circ$. Tính thể tích khối lăng trụ $ABC.A'B'C'$.\",\"parts\":[],\"choices\":[\"A. $\\\\dfrac{2a^3\\\\sqrt3}{3}$.\",\"B. $\\\\dfrac{a^3\\\\sqrt3}{3}$.\",\"C. $\\\\dfrac{5a^3\\\\sqrt3}{3}$.\",\"D. $\\\\dfrac{4a^3\\\\sqrt3}{3}$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de quan he vuong goc trong khong gian toan 11 knttvcs, trang 650, Câu 23\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-e93a-742c-8dc0-b96091efd2f7\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5b-e93a-742c-8dc0-b96091efd2f7/messages",
+  "req": "{\"text\":\"bài nào có hình chóp đều tứ giác rồi hỏi góc giữa cạnh bên với đáy không\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-e93a-742c-8dc0-b96091efd2f7\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP\",\"name\":\"Hình chóp\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"}]},{\"facet\":\"D\",\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\"}]},{\"facet\":\"Q\",\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"C\",\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.TT.TI-SO\",\"name\":\"Tỉ số thể tích\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.DT.XQ-TP\",\"name\":\"Diện tích xung quanh / toàn phần\"},{\"code\":\"C.KC.DIEM-DT\",\"name\":\"Khoảng cách điểm – đường thẳng\"},{\"code\":\"C.VEC\",\"name\":\"Vectơ trong hình khối (tổng, tích vô hướng, độ dài)\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code\":\"C.VT\",\"name\":\"Vị trí tương đối / hình biểu diễn / đếm (lý thuyết)\"}]}],\"matched\":{\"items\":6,\"forms\":1},\"next\":null,\"suggestions\":[{\"code\":\"lop11-131\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp đều $S.ABC$, cạnh đáy $a$, cạnh bên $b$.\",\"pa…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-131",
+  "status": 200,
+  "res": "{\"code\":\"lop11-131\",\"stem\":\"Cho hình chóp đều $S.ABC$, cạnh đáy $a$, cạnh bên $b$.\",\"parts\":[\"a) Tính sin góc giữa cạnh bên và mặt đáy.\",\"b) Tính tan góc giữa mặt đáy và mặt bên.\"],\"choices\":null,\"answer\":\"a) $\\\\sin\\\\widehat{SAG}=\\\\sqrt{1-\\\\dfrac{a^2}{3b^2}}$; b) $\\\\tan\\\\widehat{SDG}=\\\\dfrac{6}{a\\\\sqrt3}\\\\sqrt{b^2-\\\\dfrac{a^2}{3}}$\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"quan he vuong goc trong khong gian toan 11 knttvcs phan nhat linh, Câu 4, trang 393\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5b-e93a-742c-8dc0-b96091efd2f7",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-e93a-742c-8dc0-b96091efd2f7\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP\",\"name\":\"Hình chóp\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"}]},{\"facet\":\"D\",\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\"}]},{\"facet\":\"Q\",\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"C\",\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.TT.TI-SO\",\"name\":\"Tỉ số thể tích\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.DT.XQ-TP\",\"name\":\"Diện tích xung quanh / toàn phần\"},{\"code\":\"C.KC.DIEM-DT\",\"name\":\"Khoảng cách điểm – đường thẳng\"},{\"code\":\"C.VEC\",\"name\":\"Vectơ trong hình khối (tổng, tích vô hướng, độ dài)\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code\":\"C.VT\",\"name\":\"Vị trí tương đối / hình biểu diễn / đếm (lý thuyết)\"}]}],\"matched\":{\"items\":6,\"forms\":1},\"next\":null,\"suggestions\":[{\"code\":\"lop11-131\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp đều $S.ABC$, cạnh đáy $a$, cạnh bên $b$.\",\"pa…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-131",
+  "status": 200,
+  "res": "{\"code\":\"lop11-131\",\"stem\":\"Cho hình chóp đều $S.ABC$, cạnh đáy $a$, cạnh bên $b$.\",\"parts\":[\"a) Tính sin góc giữa cạnh bên và mặt đáy.\",\"b) Tính tan góc giữa mặt đáy và mặt bên.\"],\"choices\":null,\"answer\":\"a) $\\\\sin\\\\widehat{SAG}=\\\\sqrt{1-\\\\dfrac{a^2}{3b^2}}$; b) $\\\\tan\\\\widehat{SDG}=\\\\dfrac{6}{a\\\\sqrt3}\\\\sqrt{b^2-\\\\dfrac{a^2}{3}}$\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"quan he vuong goc trong khong gian toan 11 knttvcs phan nhat linh, Câu 4, trang 393\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d4-13",
+  "status": 200,
+  "res": "{\"code\":\"l11d4-13\",\"stem\":\"Cho khối chóp tam giác đều $S.ABC$ có cạnh đáy bằng $a$ và thể tích bằng $\\\\dfrac{a^3}{4\\\\sqrt3}$. Gọi $H$ là hình chiếu vuông góc của $S$ lên mặt phẳng $(ABC)$.\",\"parts\":[\"a) $H$ là trọng tâm của tam giác $ABC$.\",\"b) $AH=\\\\dfrac{a\\\\sqrt3}{2}$.\",\"c) $SH=2a$.\",\"d) Góc giữa cạnh bên và mặt đáy bằng $60^\\\\circ$.\"],\"choices\":null,\"answer\":\"a) Đúng b) Sai c) Sai d) Đúng\",\"solution\":\"Vì $S.ABC$ là hình chóp đều nên $H$ là trọng tâm tam giác $ABC$. Gọi $I$ là trung điểm $BC$. $AI$ vừa là trung tuyến vừa là đường cao nên $AI=\\\\dfrac{a\\\\sqrt3}{2}\\\\Rightarrow AH=\\\\dfrac23AI=\\\\dfrac{a\\\\sqrt3}{3}$. $V_{S.ABC}=\\\\dfrac13SH\\\\cdot S_{ABC}\\\\Rightarrow SH=\\\\dfrac{3V_{S.ABC}}{S_{ABC}}=a$. Xét tam giác $SHA$ vuông tại $H$ có: $\\\\tan\\\\widehat{SAH}=\\\\dfrac{SH}{AH}=\\\\sqrt3$. Vậy góc giữa cạnh bên và mặt đáy bằng $60^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"quan he vuong goc trong khong gian toan 11 knttvcs phan nhat linh, trang 580, Câu 6\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d3-105",
+  "status": 200,
+  "res": "{\"code\":\"l11d3-105\",\"stem\":\"Cho hình chóp đều $S.ABC$ đáy là tam giác đều tâm $O$ cạnh $3a$, $SA=a\\\\sqrt6$.\",\"parts\":[\"a) Góc phẳng nhị diện $[S,BC,A]=60^\\\\circ$.\",\"b) Khoảng cách từ $A$ đến $(SBC)$ bằng $\\\\dfrac{3a\\\\sqrt{15}}{5}$.\",\"c) $SO=a\\\\sqrt3$.\",\"d) Góc giữa $SA$ và mặt đáy bằng $45^\\\\circ$.\"],\"choices\":null,\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"de tham khao cuoi ki 2 toan 11 nam 2024 2025 truong thpt marie curie tp hcm, trang 3, Câu 3\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-f879-7686-ae37-c214cb95fd69\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5b-f879-7686-ae37-c214cb95fd69/messages",
+  "req": "{\"text\":\"mình cần câu Oxyz viết phương trình mặt cầu có tâm và đi qua một điểm\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-f879-7686-ae37-c214cb95fd69\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CAU\",\"name\":\"Mặt cầu / khối cầu (đứng một mình)\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CAU\",\"name\":\"Mặt cầu / khối cầu (đứng một mình)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"}]},{\"facet\":\"O\",\"code\":\"O.MC.PT\",\"name\":\"Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc)\",\"by\":\"luat\",\"choices\":[{\"code\":\"O.MC.PT\",\"name\":\"Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc)\"},{\"code\":\"O.VEC.TOADO\",\"name\":\"Tọa độ điểm / vectơ, trung điểm, trọng tâm, hình bình hành\"},{\"code\":\"O.VTTD\",\"name\":\"Vị trí tương đối, giao điểm, tiếp xúc\"},{\"code\":\"O.CUC-TRI\",\"name\":\"Cực trị hình học Oxyz\"},{\"code\":\"O.DT.PT\",\"name\":\"Viết phương trình đường thẳng (tham số, chính tắc, giao tuyến, vuông góc mặt)\"},{\"code\":\"O.VEC.TVH\",\"name\":\"Tích vô hướng, độ dài, góc hai vectơ\"},{\"code\":\"O.KC\",\"name\":\"Khoảng cách (điểm–mặt, điểm–đường, hai mặt song song, chéo nhau)\"},{\"code\":\"O.MP.PT\",\"name\":\"Viết phương trình mặt phẳng (qua điểm + VTPT, 3 điểm, song song / vuông góc, trung trực, đoạn chắn)\"},{\"code\":\"O.DT.VTCP\",\"name\":\"Đọc vectơ chỉ phương / điểm thuộc đường thẳng\"},{\"code\":\"O.GOC\",\"name\":\"Góc (đường–đường, đường–mặt, mặt–mặt) bằng tọa độ\"},{\"code\":\"O.MP.VTPT\",\"name\":\"Đọc vectơ pháp tuyến / điểm thuộc mặt phẳng\"},{\"code\":\"O.MC.DOC\",\"name\":\"Đọc tâm, bán kính; điều kiện là mặt cầu\"},{\"code\":\"O.HC-DX\",\"name\":\"Hình chiếu vuông góc, điểm đối xứng\"},{\"code\":\"O.VEC.TCH\",\"name\":\"Tích có hướng, diện tích, thể tích bằng tọa độ\"},{\"code\":\"O.VEC\",\"name\":\"Điểm – vectơ\"},{\"code\":\"O.MC\",\"name\":\"Mặt cầu\"}]}],\"matched\":{\"items\":85,\"forms\":2},\"next\":null,\"suggestions\":[{\"code\":\"ck5-o26\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là kilômét), người ta đặt một trạm thu phát sóng điện thoại được đặt ở vị trí $A(-1;2;-3)$. Biết rằng trạm thu phát sóng được thiết kế với bán kính là 4 km, viết phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"ck5-o30\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Phần mềm mô phỏng thiết bị thám hiểm đại dương có dạng hình cầu trong không gian $Oxyz$. Biết tọa độ tâm mặt cầu là $I(360;200;400)$ và bán kính $r=2$ m. Phương trình của mặt cầu là\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"ck5-o31\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$, đơn vị trên mỗi trục là mét, một ngọn hải đăng được đặt ở vị…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-o26",
+  "status": 200,
+  "res": "{\"code\":\"ck5-o26\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là kilômét), người ta đặt một trạm thu phát sóng điện thoại được đặt ở vị trí $A(-1;2;-3)$. Biết rằng trạm thu phát sóng được thiết kế với bán kính là 4 km, viết phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian?\",\"parts\":[],\"choices\":null,\"answer\":\"$(x+1)^2+(y-2)^2+(z+3)^2=16$\",\"solution\":\"Phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian là: $(x+1)^2+(y-2)^2+(z+3)^2=16$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Toán thực tế phương pháp tọa độ trong không gian (Toán 12), trang 57, Câu 2\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5b-f879-7686-ae37-c214cb95fd69",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5b-f879-7686-ae37-c214cb95fd69\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CAU\",\"name\":\"Mặt cầu / khối cầu (đứng một mình)\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CAU\",\"name\":\"Mặt cầu / khối cầu (đứng một mình)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"}]},{\"facet\":\"O\",\"code\":\"O.MC.PT\",\"name\":\"Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc)\",\"by\":\"luat\",\"choices\":[{\"code\":\"O.MC.PT\",\"name\":\"Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc)\"},{\"code\":\"O.VEC.TOADO\",\"name\":\"Tọa độ điểm / vectơ, trung điểm, trọng tâm, hình bình hành\"},{\"code\":\"O.VTTD\",\"name\":\"Vị trí tương đối, giao điểm, tiếp xúc\"},{\"code\":\"O.CUC-TRI\",\"name\":\"Cực trị hình học Oxyz\"},{\"code\":\"O.DT.PT\",\"name\":\"Viết phương trình đường thẳng (tham số, chính tắc, giao tuyến, vuông góc mặt)\"},{\"code\":\"O.VEC.TVH\",\"name\":\"Tích vô hướng, độ dài, góc hai vectơ\"},{\"code\":\"O.KC\",\"name\":\"Khoảng cách (điểm–mặt, điểm–đường, hai mặt song song, chéo nhau)\"},{\"code\":\"O.MP.PT\",\"name\":\"Viết phương trình mặt phẳng (qua điểm + VTPT, 3 điểm, song song / vuông góc, trung trực, đoạn chắn)\"},{\"code\":\"O.DT.VTCP\",\"name\":\"Đọc vectơ chỉ phương / điểm thuộc đường thẳng\"},{\"code\":\"O.GOC\",\"name\":\"Góc (đường–đường, đường–mặt, mặt–mặt) bằng tọa độ\"},{\"code\":\"O.MP.VTPT\",\"name\":\"Đọc vectơ pháp tuyến / điểm thuộc mặt phẳng\"},{\"code\":\"O.MC.DOC\",\"name\":\"Đọc tâm, bán kính; điều kiện là mặt cầu\"},{\"code\":\"O.HC-DX\",\"name\":\"Hình chiếu vuông góc, điểm đối xứng\"},{\"code\":\"O.VEC.TCH\",\"name\":\"Tích có hướng, diện tích, thể tích bằng tọa độ\"},{\"code\":\"O.VEC\",\"name\":\"Điểm – vectơ\"},{\"code\":\"O.MC\",\"name\":\"Mặt cầu\"}]}],\"matched\":{\"items\":85,\"forms\":2},\"next\":null,\"suggestions\":[{\"code\":\"ck5-o26\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là kilômét), người ta đặt một trạm thu phát sóng điện thoại được đặt ở vị trí $A(-1;2;-3)$. Biết rằng trạm thu phát sóng được thiết kế với bán kính là 4 km, viết phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"ck5-o30\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Phần mềm mô phỏng thiết bị thám hiểm đại dương có dạng hình cầu trong không gian $Oxyz$. Biết tọa độ tâm mặt cầu là $I(360;200;400)$ và bán kính $r=2$ m. Phương trình của mặt cầu là\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"ck5-o31\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$, đơn vị trên mỗi trục là mét, một ngọn hải đăng được đặt ở vị…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-o26",
+  "status": 200,
+  "res": "{\"code\":\"ck5-o26\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là kilômét), người ta đặt một trạm thu phát sóng điện thoại được đặt ở vị trí $A(-1;2;-3)$. Biết rằng trạm thu phát sóng được thiết kế với bán kính là 4 km, viết phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian?\",\"parts\":[],\"choices\":null,\"answer\":\"$(x+1)^2+(y-2)^2+(z+3)^2=16$\",\"solution\":\"Phương trình mặt cầu mô tả ranh giới bên ngoài của vùng phủ sóng trong không gian là: $(x+1)^2+(y-2)^2+(z+3)^2=16$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Toán thực tế phương pháp tọa độ trong không gian (Toán 12), trang 57, Câu 2\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-o30",
+  "status": 200,
+  "res": "{\"code\":\"ck5-o30\",\"stem\":\"Phần mềm mô phỏng thiết bị thám hiểm đại dương có dạng hình cầu trong không gian $Oxyz$. Biết tọa độ tâm mặt cầu là $I(360;200;400)$ và bán kính $r=2$ m. Phương trình của mặt cầu là\",\"parts\":[],\"choices\":null,\"answer\":\"$(x-360)^2+(y-200)^2+(z-400)^2=4$\",\"solution\":\"Mặt cầu có tâm $I(360;200;400)$ và bán kính $r=2$ nên có phương trình là $(x-360)^2+(y-200)^2+(z-400)^2=4$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Toán thực tế phương pháp tọa độ trong không gian (Toán 12), trang 59, Câu 7\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-o31",
+  "status": 200,
+  "res": "{\"code\":\"ck5-o31\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$, đơn vị trên mỗi trục là mét, một ngọn hải đăng được đặt ở vị trí $I(21;35;50)$. Biết ngọn hải đăng đó được thiết kế với đường kính phủ sáng là 8 km. Phương trình mặt cầu để mô tả vùng phủ sáng của ngọn hải đăng là\",\"parts\":[],\"choices\":null,\"answer\":\"$(x-21)^2+(y-35)^2+(z-50)^2=4000^2$\",\"solution\":\"Vùng phủ sáng của ngọn hải đăng có bán kính là $4$ km $=4000$ m. Phương trình mặt cầu để mô tả vùng phủ sáng của ngọn hải đăng là $(x-21)^2+(y-35)^2+(z-50)^2=4000^2$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Toán thực tế phương pháp tọa độ trong không gian (Toán 12), trang 59, Câu 8\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5c-04e0-70c2-8661-4915338e4f4c\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5c-04e0-70c2-8661-4915338e4f4c/messages",
+  "req": "{\"text\":\"soạn giúp tôi 1 bài thực tế về cái lều hình chóp để học sinh tính thể tích\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5c-04e0-70c2-8661-4915338e4f4c\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP\",\"name\":\"Hình chóp\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"C\",\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.GT.TUYEN\",\"name\":\"Giao tuyến hai mặt phẳng\"},{\"code\":\"C.TT.TI-SO\",\"name\":\"Tỉ số thể tích\"},{\"code\":\"C.GT.DIEM\",\"name\":\"Giao điểm đường thẳng – mặt phẳng\"},{\"code\":\"C.GT.HINH-CHIEU\",\"name\":\"Hình chiếu / ảnh qua phép chiếu song song; quỹ tích\"},{\"code\":\"C.GT.HINH-GI\",\"name\":\"Một tứ giác / thiết diện là hình gì (hỏi hoặc chứng minh là hình bình hành, hình thang…)\"},{\"code\":\"C.GT.THIET-DIEN\",\"name\":\"Thiết diện (dựng, hình dạng)\"},{\"code\":\"C.SS.DT-MP\",\"name\":\"Đường thẳng song song mặt phẳng\"},{\"code\":\"C.VEC\",\"name\":\"Vectơ trong hình khối (tổng, tích vô hướng, độ dài)\"},{\"code\":\"C.VT\",\"name\":\"Vị trí tương đối / hình biểu diễn / đếm (lý thuyết)\"},{\"code\":\"C.DT.THIET-DIEN\",\"name\":\"Diện tích thiết diện\"},{\"code\":\"C.GT.DONG-QUY\",\"name\":\"Đồng quy / thẳng hàng / cố định\"},{\"code\":\"C.KC.DIEM-DT\",\"name\":\"Khoảng cách điểm – đường thẳng\"},{\"code\":\"C.SS.DT-DT\",\"name\":\"Hai…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-t14",
+  "status": 200,
+  "res": "{\"code\":\"ck5-t14\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AC=2a$, $SA\\\\perp(ABC)$ và $SA=a$. Điểm $I$ thuộc cạnh $SB$ sao cho $SI=\\\\frac13 SB$. Thể tích khối tứ diện $SAIC$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{2a^3}{9}$.\",\"B. $\\\\frac{a^3}{9}$.\",\"C. $\\\\frac{a^3}{3}$.\",\"D. $\\\\frac{2a^3}{3}$.\"],\"answer\":\"B\",\"solution\":\"Ta có $V_{SAIC}=\\\\frac{SI}{SB}\\\\cdot V_{SABC}=\\\\frac13\\\\cdot\\\\frac13\\\\cdot S_{ABC}=\\\\frac19 SA\\\\cdot\\\\frac12 AB\\\\cdot BC=\\\\frac{a^3}{9}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Một số ứng dụng hay về tỷ số thể tích trong việc giải toán trắc nghiệm, trang 22, Câu 7\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af5c-04e0-70c2-8661-4915338e4f4c",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5c-04e0-70c2-8661-4915338e4f4c\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP\",\"name\":\"Hình chóp\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"C\",\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.GT.TUYEN\",\"name\":\"Giao tuyến hai mặt phẳng\"},{\"code\":\"C.TT.TI-SO\",\"name\":\"Tỉ số thể tích\"},{\"code\":\"C.GT.DIEM\",\"name\":\"Giao điểm đường thẳng – mặt phẳng\"},{\"code\":\"C.GT.HINH-CHIEU\",\"name\":\"Hình chiếu / ảnh qua phép chiếu song song; quỹ tích\"},{\"code\":\"C.GT.HINH-GI\",\"name\":\"Một tứ giác / thiết diện là hình gì (hỏi hoặc chứng minh là hình bình hành, hình thang…)\"},{\"code\":\"C.GT.THIET-DIEN\",\"name\":\"Thiết diện (dựng, hình dạng)\"},{\"code\":\"C.SS.DT-MP\",\"name\":\"Đường thẳng song song mặt phẳng\"},{\"code\":\"C.VEC\",\"name\":\"Vectơ trong hình khối (tổng, tích vô hướng, độ dài)\"},{\"code\":\"C.VT\",\"name\":\"Vị trí tương đối / hình biểu diễn / đếm (lý thuyết)\"},{\"code\":\"C.DT.THIET-DIEN\",\"name\":\"Diện tích thiết diện\"},{\"code\":\"C.GT.DONG-QUY\",\"name\":\"Đồng quy / thẳng hàng / cố định\"},{\"code\":\"C.KC.DIEM-DT\",\"name\":\"Khoảng cách điểm – đường thẳng\"},{\"code\":\"C.SS.DT-DT\",\"name\":\"Hai…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-t14",
+  "status": 200,
+  "res": "{\"code\":\"ck5-t14\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AC=2a$, $SA\\\\perp(ABC)$ và $SA=a$. Điểm $I$ thuộc cạnh $SB$ sao cho $SI=\\\\frac13 SB$. Thể tích khối tứ diện $SAIC$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{2a^3}{9}$.\",\"B. $\\\\frac{a^3}{9}$.\",\"C. $\\\\frac{a^3}{3}$.\",\"D. $\\\\frac{2a^3}{3}$.\"],\"answer\":\"B\",\"solution\":\"Ta có $V_{SAIC}=\\\\frac{SI}{SB}\\\\cdot V_{SABC}=\\\\frac13\\\\cdot\\\\frac13\\\\cdot S_{ABC}=\\\\frac19 SA\\\\cdot\\\\frac12 AB\\\\cdot BC=\\\\frac{a^3}{9}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Một số ứng dụng hay về tỷ số thể tích trong việc giải toán trắc nghiệm, trang 22, Câu 7\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-v1",
+  "status": 200,
+  "res": "{\"code\":\"ck5-v1\",\"stem\":\"Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $1$, góc giữa cạnh bên và mặt đáy bằng $60^\\\\circ$. Gọi $A',B',C'$ lần lượt là các điểm đối xứng của $A,B,C$ qua $S$. Thể tích của khối bát diện $ABC.A'B'C'$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{\\\\sqrt3}{2}$.\",\"B. $\\\\frac{2\\\\sqrt3}{3}$.\",\"C. $\\\\frac{4\\\\sqrt3}{3}$.\",\"D. $2\\\\sqrt3$.\"],\"answer\":\"B\",\"solution\":\"Dễ dàng tính được $V_{S.ABC}=\\\\frac{\\\\sqrt3}{12}$. Thể tích khối bát diện $V=2V_{B.ACA'C'}=2\\\\cdot 4V_{B.ACS}=8V_{S.ABC}=\\\\frac{2\\\\sqrt3}{3}$. Chọn B.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 18, Câu 2\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-v11",
+  "status": 200,
+  "res": "{\"code\":\"ck5-v11\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành và có thể tích $V$. Gọi $E$ là điểm trên cạnh $SC$ sao cho $EC=2ES$. Gọi $(\\\\alpha)$ là mặt phẳng chứa đường thẳng $AE$ và song song với đường thẳng $BD$, $(\\\\alpha)$ cắt hai cạnh $SB,SD$ lần lượt tại hai điểm $M,N$. Thể tích khối chóp $S.AMEN$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac V6$.\",\"B. $\\\\frac V9$.\",\"C. $\\\\frac V{12}$.\",\"D. $\\\\frac V{27}$.\"],\"answer\":\"A\",\"solution\":\"Kẻ $OF$ song song $IE$, suy ra $\\\\frac{SI}{SO}=\\\\frac{SE}{SF}=\\\\frac12\\\\Rightarrow\\\\frac{SM}{SB}=\\\\frac{SN}{SD}=\\\\frac12$. Khi đó $a=\\\\frac{SA}{SA}=1$, $c=\\\\frac{SC}{SE}=3$, $b=\\\\frac{SB}{SM}=2$, $d=\\\\frac{SD}{SN}=2$. Áp dụng công thức tính nhanh $\\\\frac{V_{S.MNPQ}}{V_{S.ABCD}}=\\\\frac{a+b+c+d}{4abcd}$ (với $a+c=b+d$) ta được $\\\\frac{V_{S.AMEN}}{V_{S.ABCD}}=\\\\frac16$. Chọn A.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 23, Câu 14\"}"
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "name": "xác nhận đúng: 1/3",
+  "ok": true,
+  "obs": "Lời giải của AI — cần thầy cô kiểm lại\n\nTam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến "
+ },
+ {
+  "name": "báo sai: bộ đếm về 0/3, nhãn AI giữ",
+  "ok": true,
+  "obs": "Lời giải của AI — cần thầy cô kiểm lại\n\nTam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến "
+ },
+ {
+  "name": "có dòng \"Đã ghi báo sai\"",
+  "ok": true
+ },
+ {
+  "name": "nút thành \"Đã báo sai\" và khoá",
+  "ok": true
+ },
+ {
+  "name": "sau tải lại",
+  "ok": null,
+  "obs": {
+   "t": "Lời giải của AI — cần thầy cô kiểm lại\n\nTam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến ",
+   "rep": "Báo sai",
+   "repEnabled": true,
+   "line": false
+  }
+ },
+ {
+  "name": "tải lại: đếm còn 0/3",
+  "ok": true
+ },
+ {
+  "name": "tải lại: còn nhớ mình đã báo sai",
+  "ok": false
+ }
+]

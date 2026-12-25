@@ -1,0 +1,877 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+Cho em một bài chóp đáy hình chữ nhật, cạnh bên vuông góc đáy, tính khoảng cách từ A tới mặt SBD
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình chữ nhật
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Câu hỏi
+Khoảng cách
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), 
+𝑆
+𝐴
+=
+𝐴
+𝐵
+=
+𝑎
+SA=AB=a, 
+𝐴
+𝐷
+=
+𝑎
+3
+AD=a
+3
+	​
+
+.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐴
+𝐷
+=
+2
+𝑎
+AD=2a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), 
+𝑆
+𝐴
+=
+𝑎
+SA=a. Gọi 
+𝑀
+M là trung điểm 
+𝑆
+𝐶
+SC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, biết 
+𝐴
+𝐵
+=
+2
+AB=2, 
+𝐴
+𝐷
+=
+1
+AD=1, 
+𝑆
+𝐴
+=
+3
+SA=3 và 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng đáy. Gọi 
+𝑀
+M là trung điểm cạnh 
+𝐶
+𝐷
+CD. Khoảng cách giữa hai đường thẳng 
+𝑆
+𝐶
+SC và 
+𝐵
+𝑀
+BM bằng bao nhiêu (làm tròn đến hàng phần chục)
+Khớp đủ
+Cho hình chóp tứ giác 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật cạnh 
+𝐴
+𝐷
+=
+2
+𝑎
+AD=2a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD) và 
+𝑆
+𝐴
+=
+𝑎
+SA=a. Khoảng cách giữa hai đường thẳng 
+𝐴
+𝐵
+AB và 
+𝑆
+𝐷
+SD bằng bao nhiêu? Làm tròn kết quả đến hàng phần trăm.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật tâm 
+𝑂
+O, 
+𝑆
+𝐵
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SB⊥(ABCD). Biết 
+𝐵
+𝐶
+=
+9
+𝑎
+,
+𝐵
+𝐴
+=
+11
+𝑎
+BC=9a,BA=11a. Tính khoảng cách từ điểm 
+𝑂
+O đến mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC)?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình chữ nhật và 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD). Khoảng cách từ điểm 
+𝐷
+D đến mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) bằng:
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝐴
+𝐵
+=
+𝑎
+3
+AB=a
+3
+	​
+
+, 
+𝐴
+𝐷
+=
+𝑎
+AD=a, 
+𝑆
+𝐴
+=
+𝑎
+SA=a và 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD).
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐴
+𝐷
+=
+2
+𝑎
+AD=2a, 
+𝑆
+𝐴
+SA vuông góc với đáy. Gọi 
+𝐻
+,
+𝐾
+H,K lần lượt là hình chiếu của 
+𝐴
+A lên 
+𝑆
+𝐵
+SB và 
+𝑆
+𝐷
+SD.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), 
+𝑆
+𝐴
+=
+𝑎
+SA=a, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐵
+𝐶
+=
+𝑎
+3
+BC=a
+3
+	​
+
+.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐴
+𝐷
+=
+𝑎
+3
+AD=a
+3
+	​
+
+, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), 
+𝑆
+𝐷
+SD tạo với đáy góc 
+45
+∘
+45
+∘
+.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐵
+𝐶
+=
+2
+𝑎
+BC=2a, 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng đáy và 
+𝑆
+𝐴
+=
+𝑎
+SA=a. Khoảng cách giữa hai đường thẳng 
+𝐴
+𝐶
+AC và 
+𝑆
+𝐵
+SB bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝑆
+𝐵
+=
+𝑎
+2
+SB=a
+2
+	​
+
+. Các kết luận sau đúng hay sai?
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), 
+𝑆
+𝐴
+=
+𝐴
+𝐵
+=
+𝑎
+SA=AB=a, 
+𝐴
+𝐷
+=
+𝑎
+3
+AD=a
+3
+	​
+
+.
+a) Chứng minh 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+BC⊥(SAB).
+b) Tính 
+𝑑
+(
+𝐴
+,
+(
+𝑆
+𝐶
+𝐷
+)
+)
+d(A,(SCD)).
+Đáp số: a) chứng minh; b) 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+(hình vẽ: xem trong tài liệu nguồn)
+a) Chứng minh 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+BC⊥(SAB)
+{
+𝐵
+𝐶
+⊥
+𝑆
+𝐴
+⊂
+(
+𝑆
+𝐴
+𝐵
+)
+ 
+(
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+
+
+𝐵
+𝐶
+⊥
+𝐴
+𝐵
+⊂
+(
+𝑆
+𝐴
+𝐵
+)
+ 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+ l
+a
+ˋ
+ hcn
+)
+⇒
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+{
+BC⊥SA⊂(SAB) (SA⊥(ABCD))
+BC⊥AB⊂(SAB) (ABCD l
+a
+ˋ
+ hcn)
+	​
+
+⇒BC⊥(SAB)
+b) Tính 
+𝑑
+(
+𝐴
+,
+(
+𝑆
+𝐶
+𝐷
+)
+)
+d(A,(SCD))
+Kẻ 
+𝐴
+𝐻
+⊥
+𝑆
+𝐷
+AH⊥SD. Ta có: 
+𝐶
+𝐷
+⊥
+𝐴
+𝐷
+CD⊥AD (
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình chữ nhật)
+𝐶
+𝐷
+⊥
+𝑆
+𝐴
+ 
+(
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+⇒
+𝐶
+𝐷
+⊥
+(
+𝑆
+𝐴
+𝐷
+)
+CD⊥SA (SA⊥(ABCD))⇒CD⊥(SAD)
+Mà 
+𝐴
+𝐻
+⊂
+(
+𝑆
+𝐴
+𝐷
+)
+⇒
+𝐶
+𝐷
+⊥
+𝐴
+𝐻
+AH⊂(SAD)⇒CD⊥AH
+Ta lại có: 
+{
+𝐴
+𝐻
+⊥
+𝑆
+𝐷
+
+
+𝐴
+𝐻
+⊥
+𝐶
+𝐷
+⇒
+𝐴
+𝐻
+⊥
+(
+𝑆
+𝐶
+𝐷
+)
+{
+AH⊥SD
+AH⊥CD
+	​
+
+⇒AH⊥(SCD). Suy ra 
+𝑑
+(
+𝐴
+,
+(
+𝑆
+𝐶
+𝐷
+)
+)
+=
+𝐴
+𝐻
+d(A,(SCD))=AH
+Xét 
+△
+𝑆
+𝐴
+𝐷
+△SAD vuông tại 
+𝐴
+A: 
+1
+𝐴
+𝐻
+2
+=
+1
+𝑆
+𝐴
+2
++
+1
+𝐴
+𝐷
+2
+=
+1
+𝑎
+2
++
+1
+3
+𝑎
+2
+=
+4
+3
+𝑎
+2
+AH
+2
+1
+	​
+
+=
+SA
+2
+1
+	​
+
++
+AD
+2
+1
+	​
+
+=
+a
+2
+1
+	​
+
++
+3a
+2
+1
+	​
+
+=
+3a
+2
+4
+	​
+
+⇒
+𝐴
+𝐻
+=
+𝑎
+3
+2
+⇒AH=
+2
+a
+3
+	​
+
+	​
+
+𝑑
+(
+𝐴
+,
+(
+𝑆
+𝐶
+𝐷
+)
+)
+=
+𝐴
+𝐻
+=
+𝑎
+3
+2
+d(A,(SCD))=AH=
+2
+a
+3
+	​
+
+	​
+
+
+Nguồn: 18 de on tap kiem tra cuoi ki 2 toan 11 nam 2023 2024 70 tn 30 tl, Câu 3, trang 110
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI

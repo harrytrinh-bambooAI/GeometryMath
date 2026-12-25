@@ -1,0 +1,113 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Kho đề
+Thêm đề
+Của tôi
+Kho chung
+Tất cả
+Không gian
+Phẳng
+Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\wid…
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác cân tại 
+𝐴
+A, 
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+𝑎
+AB=AC=a, 
+𝐵
+𝐴
+𝐶
+^
+=
+120
+∘
+BAC
+=120
+∘
+, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), SA = a√3/2. Gọi 
+𝐻
+H, 
+𝐾
+K lần lượt là trung điểm của 
+𝑆
+𝐵
+SB, 
+𝑆
+𝐶
+SC.
+a) Gọi 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC. Chứng minh 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM).
+b) Tính góc giữa hai mặt phẳng 
+(
+𝐴
+𝐻
+𝐾
+)
+(AHK) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+Không gian
+Cần xem lại
+AI soạn

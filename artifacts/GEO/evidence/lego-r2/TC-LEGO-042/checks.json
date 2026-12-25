@@ -1,0 +1,62 @@
+[
+ {
+  "name": "chữ",
+  "ok": null,
+  "obs": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\widehat{BAC} = 120^\\circ$, $SA\\perp(ABC)$, SA = a√3/2 ? Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$. Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$."
+ },
+ {
+  "name": "nút \"Đúng, tìm bài\" bật",
+  "ok": true
+ },
+ {
+  "name": "nhãn Đáy = tam giác đều",
+  "ok": true,
+  "obs": "Tam giác đều"
+ },
+ {
+  "name": "gợi ý",
+  "ok": null,
+  "obs": [
+   {
+    "code": "lop11-075",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "oxyz-073",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "t4-ct2-c7",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "t4-on6-tln3",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "l11d3-52",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "t4-kn3-c6",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "l11d3-134",
+    "tier": "Khớp đủ"
+   }
+  ]
+ },
+ {
+  "name": "matched",
+  "ok": null,
+  "obs": {
+   "items": 7,
+   "forms": 1
+  }
+ },
+ {
+  "name": "không gợi ý \"Khớp đủ\" cho đáy cân",
+  "ok": true
+ }
+]

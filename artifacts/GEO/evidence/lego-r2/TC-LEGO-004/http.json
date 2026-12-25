@@ -1,0 +1,71 @@
+[
+ {
+  "via": "ui390",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui390",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af50-ffa5-76c4-a07e-00e917e0fb7c\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui390",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af50-ffa5-76c4-a07e-00e917e0fb7c/messages",
+  "req": "{\"text\":\"Cho tôi một bài hay cho lớp 11\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af50-ffa5-76c4-a07e-00e917e0fb7c\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":494},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":326},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":248},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":225},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":171},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":102},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":87},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":35}]},\"suggestions\":[],\"actions\":[],\"messages\":[{\"role\":\"teacher\",\"text\":\"Cho tôi một bài hay cho lớp 11\"},{\"role\":\"assistant\",\"text\":\"Tôi chưa nhận ra hình nào. Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1024",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1024",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af51-0704-715e-aaec-dd2c537633eb\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1024",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af51-0704-715e-aaec-dd2c537633eb/messages",
+  "req": "{\"text\":\"Cho tôi một bài hay cho lớp 11\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af51-0704-715e-aaec-dd2c537633eb\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":494},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":326},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":248},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":225},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":171},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":102},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":87},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":35}]},\"suggestions\":[],\"actions\":[],\"messages\":[{\"role\":\"teacher\",\"text\":\"Cho tôi một bài hay cho lớp 11\"},{\"role\":\"assistant\",\"text\":\"Tôi chưa nhận ra hình nào. Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af51-0bb2-7644-8914-16b6efe39747\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af51-0bb2-7644-8914-16b6efe39747/messages",
+  "req": "{\"text\":\"Cho tôi một bài hay cho lớp 11\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af51-0bb2-7644-8914-16b6efe39747\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":494},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":326},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":248},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":225},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":171},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":102},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":87},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":35}]},\"suggestions\":[],\"actions\":[],\"messages\":[{\"role\":\"teacher\",\"text\":\"Cho tôi một bài hay cho lớp 11\"},{\"role\":\"assistant\",\"text\":\"Tôi chưa nhận ra hình nào. Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ }
+]

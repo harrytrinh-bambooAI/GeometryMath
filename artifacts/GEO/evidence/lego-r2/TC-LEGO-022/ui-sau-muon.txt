@@ -1,0 +1,614 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.
+Hỏi về đại lượng nào?
+Góc giữa (AHK) và (ABC).
+Chưa có bài khớp đủ. Đây là các bài gần nhất, có ghi chỗ khác.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tam giác S.ABC
+Đáy
+Tam giác cân
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Dữ kiện
+Trung điểm
+Câu hỏi
+Góc hai mặt phẳng / góc nhị diện
+Chưa có bài khớp đủ. Thiếu: đáy tam giác cân.
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC đáy là tam giác vuông cân tại 
+𝐵
+B, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Tính số đo mỗi góc nhị diện.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a và độ dài cạnh 
+𝑆
+𝐴
+=
+𝑎
+SA=a và vuông góc với 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC). Góc giữa mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) là 
+𝛼
+α. Tính 
+tan
+⁡
+2
+𝛼
+tan
+2
+α.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác vuông cân tại 
+𝐵
+B, 
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+𝑎
+AB=BC=a. Cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) và 
+𝑆
+𝐴
+=
+𝑎
+SA=a. Gọi 
+𝐼
+I là trung điểm của 
+𝐴
+𝐶
+AC và 
+𝐻
+H là hình chiếu vuông góc của 
+𝐼
+I lên 
+𝑆
+𝐶
+SC. Khi đó:
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có tam giác 
+𝐴
+𝐵
+𝐶
+ABC vuông cân tại 
+𝐵
+B, 
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+𝑎
+AB=BC=a, 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC). Góc nhị diện 
+[
+𝑆
+,
+𝐵
+𝐶
+,
+𝐴
+]
+[S,BC,A] có số đo bằng
+Khác đáy
+Cho hình chóp tam giác 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+, đáy là tam giác đều cạnh 
+2
+𝑎
+2a. Tính góc phẳng nhị diện 
+[
+𝑆
+,
+𝐵
+𝐶
+,
+𝐴
+]
+[S,BC,A]
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh bên 
+𝑆
+𝐴
+SA vuông góc với đáy. Tam giác 
+𝐴
+𝐵
+𝐶
+ABC có 
+𝐵
+𝐴
+𝐶
+=
+30
+∘
+BAC=30
+∘
+. Khi đó góc giữa hai mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) có số đo là:
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC) và 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a. Tính góc phẳng nhị diện 
+[
+𝐴
+,
+𝑆
+𝐶
+,
+𝐵
+]
+[A,SC,B]?
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+𝑎
+AB=AC=a, 
+𝐵
+𝐴
+𝐶
+^
+=
+120
+∘
+BAC
+=120
+∘
+, 
+𝑆
+𝐴
+=
+𝑎
+2
+3
+SA=
+2
+3
+	​
+
+a
+	​
+
+, 
+𝑀
+M trung điểm 
+𝐵
+𝐶
+BC.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+SA vuông góc đáy, 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=
+2
+a
+	​
+
+.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC đáy đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+=
+3
+𝑎
+2
+SA=
+2
+3a
+	​
+
+, 
+𝑆
+𝐴
+SA vuông góc đáy. 
+𝑀
+M trung điểm 
+𝐵
+𝐶
+BC, 
+𝐻
+H là hình chiếu của 
+𝐴
+A lên 
+𝑆
+𝑀
+SM.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác vuông cân tại 
+𝐵
+B, 
+𝐴
+𝐶
+=
+2
+AC=2, 
+𝑆
+𝐴
+SA vuông góc với đáy và 
+𝑆
+𝐴
+=
+2
+SA=
+2
+	​
+
+.
+Khác đáy
+Bài gần nhất
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+a) Tính góc giữa 
+𝑆
+𝐵
+SB và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+b) Tính số đo góc nhị diện 
+[
+𝑆
+,
+𝐵
+𝐶
+,
+𝐴
+]
+[S,BC,A] (làm tròn đến hàng phần trăm của độ).
+c) Tính khoảng cách từ 
+𝐴
+A đến 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC).
+Đáp số: a) 
+60
+∘
+60
+∘
+; b) 
+≈
+63,43
+∘
+≈63,43
+∘
+; c) 
+𝑎
+15
+5
+5
+a
+15
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+Xem lời giải từng bước
+
+Nguồn: bo de on tap giua ki 2 toan 11 nam 2026 2027 theo cau truc cong van 7991, Câu 3, trang 107
+
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện
+➘ không đè

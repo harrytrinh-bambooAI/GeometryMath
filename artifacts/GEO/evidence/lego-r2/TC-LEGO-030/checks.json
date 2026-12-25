@@ -1,0 +1,16 @@
+[
+ {
+  "name": "hỏi \"Khó hơn theo hướng nào…\"",
+  "ok": true,
+  "obs": "B, \n𝑆\n𝐶\nSC.\na) Gọi \n𝑀\nM là trung điểm của \n𝐵\n𝐶\nBC. Chứng minh \n𝐵\n𝐶\n⊥\n(\n𝑆\n𝐴\n𝑀\n)\nBC⊥(SAM).\nb) Tính góc giữa hai mặt phẳng \n(\n𝐴\n𝐻\n𝐾\n)\n(AHK) và \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC).\nĐáp số (máy chưa kiểm): 60°\nChốt đề\nChỉnh đề\nThêm ý hỏi\nTạo bản khác\nBỏ\nHoàn tác\n\nLời giải của AI — cần thầy cô kiểm lại\n\nTam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến của (AHK) và (ABC) qua A, song song BC, vuông góc (SAM).\nGọi I là trung điểm HK thì I là trung điểm SM; góc cần tìm là góc IAM, bằng góc AMS vì AI = IM.\nAM = a·cos 60° = a/2; tan AMS = SA / AM = (\n𝑎\n3\n2\n2\na\n3\n\t​\n\n\t​\n\n) / (a/2) = \n3\n3\n\t​\n\nVậy góc giữa (AHK) và (ABC) bằng 60°.\n0/3 thầy cô đã kiểm\nTôi đã kiểm, đúng\nSửa lời giải (sắp có)\nBáo sai"
+ },
+ {
+  "name": "báo không thấy dữ kiện XY",
+  "ok": true,
+  "obs": "B, \n𝑆\n𝐶\nSC.\na) Gọi \n𝑀\nM là trung điểm của \n𝐵\n𝐶\nBC. Chứng minh \n𝐵\n𝐶\n⊥\n(\n𝑆\n𝐴\n𝑀\n)\nBC⊥(SAM).\nb) Tính góc giữa hai mặt phẳng \n(\n𝐴\n𝐻\n𝐾\n)\n(AHK) và \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC).\nĐáp số (máy chưa kiểm): 60°\nChốt đề\nChỉnh đề\nThêm ý hỏi\nTạo bản khác\nBỏ\nHoàn tác\n\nLời giải của AI — cần thầy cô kiểm lại\n\nTam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến của (AHK) và (ABC) qua A, song song BC, vuông góc (SAM).\nGọi I là trung điểm HK thì I là trung điểm SM; góc cần tìm là góc IAM, bằng góc AMS vì AI = IM.\nAM = a·cos 60° = a/2; tan AMS = SA / AM = (\n𝑎\n3\n2\n2\na\n3\n\t​\n\n\t​\n\n) / (a/2) = \n3\n3\n\t​\n\nVậy góc giữa (AHK) và (ABC) bằng 60°.\n0/3 thầy cô đã kiểm\nTôi đã kiểm, đúng\nSửa lời giải (sắp có)\nBáo sai"
+ },
+ {
+  "name": "đề không đổi, không đề xuất",
+  "ok": true
+ }
+]

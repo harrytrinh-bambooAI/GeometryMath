@@ -1,0 +1,28 @@
+[
+ {
+  "name": "1440 \"Chưa có bài nào gần điều kiện này.\"",
+  "ok": true,
+  "obs": "Soạn đề\n1 · Tìm đề\n2 · Chỉnh đề\n3 · Chốt đề\nAI giả lập\nRa đề mới\nTrao đổi\nhình trụ, khoảng cách giữa hai đường thẳng chéo nhau\nChưa có bài nào gần điều kiện này.\nYêu cầu của thầy cô\nỞ đây chỉ ra đề hình học\nGửi\nTôi hiểu là\nBấm vào thẻ để sửa\nHình\nHình trụ\nCâu hỏi\nKhoảng cách hai đường thẳng chéo nhau\nChưa có bài khớp đủ.\n\nThầy cô đổi điều kiện, hoặc tạo đề mới.\n\nTạo mới với AI\nĐổi điều kiện"
+ },
+ {
+  "name": "1440 không thẻ bài",
+  "ok": true
+ },
+ {
+  "name": "1440 có Tạo mới + Đổi điều kiện",
+  "ok": true
+ },
+ {
+  "name": "390 \"Chưa có bài nào gần điều kiện này.\"",
+  "ok": false,
+  "obs": "Soạn đề\n1 · Tìm đề\n2 · Chỉnh đề\n3 · Chốt đề\nAI giả lập\nRa đề mới\nTôi hiểu là\nBấm vào thẻ để sửa\nHình\nHình trụ\nCâu hỏi\nKhoảng cách hai đường thẳng chéo nhau\nChưa có bài khớp đủ.\n\nThầy cô đổi điều kiện, hoặc tạo đề mới.\n\nTạo mới với AI\nĐổi điều kiện\nXem trao đổi\nYêu cầu của thầy cô\nGửi"
+ },
+ {
+  "name": "390 không thẻ bài",
+  "ok": true
+ },
+ {
+  "name": "390 có Tạo mới + Đổi điều kiện",
+  "ok": true
+ }
+]

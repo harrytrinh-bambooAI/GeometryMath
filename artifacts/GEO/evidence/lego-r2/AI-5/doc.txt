@@ -1,0 +1,116 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+Thầy cô muốn ra đề thế nào?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Ảnh đã tải
+
+Bấm vào ảnh để phóng to.
+
+Đề tôi đọc được
+ĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp
+
+Câu 1: Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a. Cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng đáy và 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a. Xét tính đúng sai của các khẳng định sau: a) 
+(
+𝐶
+𝐷
+,
+𝑆
+𝐴
+)
+=
+45
+∘
+(CD,SA)=45
+∘
+. b) 
+𝐴
+𝐷
+⊥
+(
+𝑆
+𝐴
+𝐵
+)
+AD⊥(SAB). c) 
+(
+𝑆
+𝐶
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+45
+∘
+(SC,(ABCD))=45
+∘
+. d) Số đo của góc nhị diện 
+[
+𝐵
+,
+𝑆
+𝐴
+,
+𝐷
+]
+[B,SA,D] bằng 
+90
+∘
+90
+∘
+.
+
+Đúng, tìm bài
+Sửa chữ
+Tải ảnh khác

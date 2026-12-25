@@ -1,0 +1,734 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+bài nào có hình chóp đều tứ giác rồi hỏi góc giữa cạnh bên với đáy không
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình chóp
+Đáy
+Tam giác đều
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Góc đường thẳng – mặt phẳng
+Bài gợi ý
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC, đáy có cạnh bằng 
+𝑎
+a, cạnh bên bằng 
+𝑏
+b.
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC, cạnh đáy 
+𝑎
+a, cạnh bên 
+𝑏
+b.
+Khớp đủ
+Cho khối chóp tam giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh đáy bằng 
+𝑎
+a và thể tích bằng 
+𝑎
+3
+4
+3
+4
+3
+	​
+
+a
+3
+	​
+
+. Gọi 
+𝐻
+H là hình chiếu vuông góc của 
+𝑆
+S lên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC đáy là tam giác đều tâm 
+𝑂
+O cạnh 
+3
+𝑎
+3a, 
+𝑆
+𝐴
+=
+𝑎
+6
+SA=a
+6
+	​
+
+.
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh đáy bằng 
+𝑎
+a, góc giữa mặt bên và mặt đáy bằng 
+60
+∘
+60
+∘
+. Gọi 
+𝐺
+G là hình chiếu vuông góc của 
+𝑆
+S trên 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC), 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp tam giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh đáy 
+𝑎
+3
+a
+3
+	​
+
+, cạnh bên 
+2
+𝑎
+2a. 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp tam giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC, 
+𝐺
+G là trọng tâm tam giác 
+𝐴
+𝐵
+𝐶
+ABC.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC, đáy có cạnh bằng 
+𝑎
+a, cạnh bên bằng 
+𝑏
+b.
+a) Tính sin của góc tạo bởi cạnh bên và mặt đáy.
+b) Tính tan của góc giữa mặt phẳng chứa mặt đáy và mặt phẳng chứa mặt bên.
+Đáp số: a) 
+1
+−
+𝑎
+2
+3
+𝑏
+2
+1−
+3b
+2
+a
+2
+	​
+
+	​
+
+; b) 
+6
+𝑎
+3
+⋅
+𝑏
+2
+−
+𝑎
+2
+3
+a
+3
+	​
+
+6
+	​
+
+⋅
+b
+2
+−
+3
+a
+2
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+Vì hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC đều Gọi 
+𝐺
+G là hình chiếu của 
+𝑆
+S trên 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) nên 
+𝐺
+G là tâm của đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều do đó G cũng là trọng tâm hay trực tâm của tam giác 
+𝐴
+𝐵
+𝐶
+ABC.
+Gọi 
+𝐴
+𝐺
+AG cắt 
+𝐵
+𝐶
+BC tại 
+𝐷
+D
+a) Ta có 
+𝐴
+A là hình chiếu của 
+𝐴
+A trên 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC); 
+𝐺
+G là hình chiếu của 
+𝑆
+S trên 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC)
+⇒
+𝐴
+𝐺
+⇒AG là hình chiếu của 
+𝑆
+𝐴
+SA trên 
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+(
+𝑆
+𝐴
+,
+(
+𝐴
+𝐵
+𝐶
+)
+)
+=
+(
+𝑆
+𝐴
+,
+𝐴
+𝐺
+)
+=
+𝑆
+𝐴
+𝐺
+^
+(ABC)⇒(SA,(ABC))=(SA,AG)=
+SAG
+Tam giác 
+𝐴
+𝐵
+𝐶
+ABC đều cạnh 
+𝑎
+a nên 
+𝐴
+𝐷
+=
+𝑎
+3
+2
+AD=
+2
+a
+3
+	​
+
+	​
+
+ mà 
+𝐺
+G là trọng tâm nên 
+𝐴
+𝐺
+=
+2
+3
+𝐴
+𝐷
+=
+𝑎
+3
+3
+AG=
+3
+2
+	​
+
+AD=
+3
+a
+3
+	​
+
+	​
+
+Xét tam giác 
+𝑆
+𝐴
+𝐺
+SAG vuông tại 
+𝐺
+G có: 
+𝑆
+𝐺
+=
+𝑆
+𝐴
+2
+−
+𝐴
+𝐺
+2
+=
+𝑏
+2
+−
+(
+𝑎
+3
+3
+)
+2
+=
+𝑏
+2
+−
+𝑎
+2
+3
+SG=
+SA
+2
+−AG
+2
+	​
+
+=
+b
+2
+−(
+3
+a
+3
+	​
+
+	​
+
+)
+2
+	​
+
+=
+b
+2
+−
+3
+a
+2
+	​
+
+	​
+
+Khi đó: 
+sin
+⁡
+𝑆
+𝐴
+𝐺
+^
+=
+𝑆
+𝐺
+𝑆
+𝐴
+=
+𝑏
+2
+−
+𝑎
+2
+3
+:
+𝑏
+=
+1
+−
+𝑎
+2
+3
+𝑏
+2
+sin
+SAG
+=
+SA
+SG
+	​
+
+=
+b
+2
+−
+3
+a
+2
+	​
+
+	​
+
+:b=
+1−
+3b
+2
+a
+2
+	​
+
+	​
+
+b) Ta có 
+𝐴
+𝐺
+⊥
+𝐵
+𝐶
+,
+𝑆
+𝐺
+⊥
+𝐵
+𝐶
+⇒
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝐷
+)
+;
+𝑆
+𝐷
+⊂
+(
+𝑆
+𝐴
+𝐷
+)
+⇒
+𝐵
+𝐶
+⊥
+𝑆
+𝐷
+AG⊥BC,SG⊥BC⇒BC⊥(SAD);SD⊂(SAD)⇒BC⊥SD
+Suy ra: 
+𝐵
+𝐶
+⊥
+𝐴
+𝐷
+BC⊥AD (
+𝐺
+G là trọng tâm)
+Mặt khác: 
+(
+𝑆
+𝐵
+𝐶
+)
+∩
+(
+𝐴
+𝐵
+𝐶
+)
+=
+𝐵
+𝐶
+⇒
+(
+(
+𝑆
+𝐵
+𝐶
+)
+,
+(
+𝐴
+𝐵
+𝐶
+)
+)
+=
+(
+𝐴
+𝐷
+,
+𝑆
+𝐷
+)
+=
+𝑆
+𝐷
+𝐴
+^
+(SBC)∩(ABC)=BC⇒((SBC),(ABC))=(AD,SD)=
+SDA
+Mà 
+𝐺
+G là trọng tâm nên 
+𝐺
+𝐷
+=
+1
+3
+𝐴
+𝐷
+=
+𝑎
+3
+6
+GD=
+3
+1
+	​
+
+AD=
+6
+a
+3
+	​
+
+	​
+
+Xét tam giác 
+𝑆
+𝐺
+𝐷
+SGD vuông tại 
+𝐺
+G có: 
+tan
+⁡
+𝑆
+𝐺
+𝐷
+^
+=
+𝑆
+𝐺
+𝐺
+𝐷
+=
+𝑏
+2
+−
+𝑎
+2
+3
+:
+𝑎
+3
+6
+=
+6
+𝑎
+3
+⋅
+𝑏
+2
+−
+𝑎
+2
+3
+tan
+SGD
+=
+GD
+SG
+	​
+
+=
+b
+2
+−
+3
+a
+2
+	​
+
+	​
+
+:
+6
+a
+3
+	​
+
+	​
+
+=
+a
+3
+	​
+
+6
+	​
+
+⋅
+b
+2
+−
+3
+a
+2
+	​
+
+	​
+
+
+Nguồn: kntt phan nhat linh qhvg 11, trang 393, Câu 4
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ hiểu sai thành đáy tam giác đều

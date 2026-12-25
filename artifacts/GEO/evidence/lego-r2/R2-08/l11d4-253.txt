@@ -1,0 +1,69 @@
+Bài gần nhất
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình thang với đáy lớn 
+𝐴
+𝐵
+AB đáy nhỏ 
+𝐶
+𝐷
+CD. Gọi 
+𝑀
+,
+𝑁
+M,N lần lượt là trung điểm của 
+𝑆
+𝐴
+SA và 
+𝑆
+𝐵
+SB. Gọi 
+𝑃
+P là giao điểm của 
+𝑆
+𝐶
+SC và 
+(
+𝐴
+𝑁
+𝐷
+)
+(AND). Gọi 
+𝐼
+I là giao điểm của 
+𝐴
+𝑁
+AN và 
+𝐷
+𝑃
+DP. Hỏi tứ giác 
+𝑆
+𝐴
+𝐵
+𝐼
+SABI là hình gì?
+A. Hình bình hành.
+B. Hình chữ nhật.
+C. Hình vuông.
+D. Hình thoi.
+
+Bài này trong kho chưa có lời giải.
+
+Nguồn: bai tap quan he song song trong khong gian vo cong truong, trang 20, Câu 51
+
+Tạo lời giải với AI
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện

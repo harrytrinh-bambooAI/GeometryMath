@@ -1,0 +1,740 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+Thầy cô muốn ra đề thế nào?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tam giác S.ABC
+Đáy
+Tam giác đều
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Dữ kiện
+Trung điểm
+Câu hỏi
+Góc hai mặt phẳng / góc nhị diện
+Bản nháp
+Máy chưa kiểm
+AI soạn (giả lập)
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều, 
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+𝑎
+AB=AC=a, 
+𝐵
+𝐴
+𝐶
+^
+=
+120
+∘
+BAC
+=120
+∘
+, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), SA = 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+ Gọi 
+𝐻
+H, 
+𝐾
+K lần lượt là trung điểm của 
+𝑆
+𝐵
+SB, 
+𝑆
+𝐶
+SC. Tính góc giữa hai mặt phẳng 
+(
+𝐴
+𝐻
+𝐾
+)
+(AHK) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+
+Bản nháp chưa có lời giải cho đề này.
+
+Tạo lời giải với AI
+Kiểm tra lại
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a và độ dài cạnh 
+𝑆
+𝐴
+=
+𝑎
+SA=a và vuông góc với 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC). Góc giữa mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) là 
+𝛼
+α. Tính 
+tan
+⁡
+2
+𝛼
+tan
+2
+α.
+Khớp đủ
+Cho hình chóp tam giác 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+, đáy là tam giác đều cạnh 
+2
+𝑎
+2a. Tính góc phẳng nhị diện 
+[
+𝑆
+,
+𝐵
+𝐶
+,
+𝐴
+]
+[S,BC,A]
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC) và 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a. Tính góc phẳng nhị diện 
+[
+𝐴
+,
+𝑆
+𝐶
+,
+𝐵
+]
+[A,SC,B]?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+SA vuông góc đáy, 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=
+2
+a
+	​
+
+.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều 
+𝐴
+𝐵
+𝐶
+ABC, cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC). Khi đó góc nhị diện 
+[
+𝐴
+;
+𝐵
+𝐶
+;
+𝑆
+]
+[A;BC;S] là góc nào dưới đây?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+2
+SA=
+2
+a
+3
+	​
+
+	​
+
+, tam giác 
+𝐴
+𝐵
+𝐶
+ABC đều cạnh 
+𝑎
+a.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+a) Tính góc giữa 
+𝑆
+𝐵
+SB và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+b) Tính số đo góc nhị diện 
+[
+𝑆
+,
+𝐵
+𝐶
+,
+𝐴
+]
+[S,BC,A] (làm tròn đến hàng phần trăm của độ).
+c) Tính khoảng cách từ 
+𝐴
+A đến 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC).
+Đáp số: a) 
+60
+∘
+60
+∘
+; b) 
+≈
+63,43
+∘
+≈63,43
+∘
+; c) 
+𝑎
+15
+5
+5
+a
+15
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+(hình vẽ: xem trong tài liệu nguồn)
+a) 
+𝐴
+𝐵
+AB là hình chiếu của 
+𝑆
+𝐵
+SB trên 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) nên góc cần tìm là 
+𝑆
+𝐵
+𝐴
+^
+SBA
+. 
+tan
+⁡
+𝑆
+𝐵
+𝐴
+^
+=
+𝑆
+𝐴
+𝐴
+𝐵
+=
+3
+tan
+SBA
+=
+AB
+SA
+	​
+
+=
+3
+	​
+
+, suy ra 
+𝑆
+𝐵
+𝐴
+^
+=
+60
+∘
+SBA
+=60
+∘
+.
+b) Tam giác 
+𝐴
+𝐵
+𝐶
+ABC đều nên 
+𝐴
+𝑀
+⊥
+𝐵
+𝐶
+AM⊥BC; lại có 
+𝑆
+𝐴
+⊥
+𝐵
+𝐶
+SA⊥BC nên 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM), suy ra 
+𝑆
+𝑀
+⊥
+𝐵
+𝐶
+SM⊥BC.
+Do đó góc phẳng nhị diện là 
+𝑆
+𝑀
+𝐴
+^
+SMA
+. 
+𝐴
+𝑀
+=
+𝑎
+3
+2
+AM=
+2
+a
+3
+	​
+
+	​
+
+, 
+tan
+⁡
+𝑆
+𝑀
+𝐴
+^
+=
+𝑆
+𝐴
+𝐴
+𝑀
+=
+2
+tan
+SMA
+=
+AM
+SA
+	​
+
+=2, suy ra 
+𝑆
+𝑀
+𝐴
+^
+≈
+63,43
+∘
+SMA
+≈63,43
+∘
+.
+c) Kẻ 
+𝐴
+𝐻
+⊥
+𝑆
+𝑀
+AH⊥SM tại 
+𝐻
+H.
+Vì 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM) nên 
+𝐵
+𝐶
+⊥
+𝐴
+𝐻
+BC⊥AH, suy ra 
+𝐴
+𝐻
+⊥
+(
+𝑆
+𝐵
+𝐶
+)
+AH⊥(SBC).
+Trong tam giác 
+𝑆
+𝐴
+𝑀
+SAM vuông tại 
+𝐴
+A: 
+𝐴
+𝐻
+=
+𝑆
+𝐴
+⋅
+𝐴
+𝑀
+𝑆
+𝐴
+2
++
+𝐴
+𝑀
+2
+=
+𝑎
+3
+⋅
+𝑎
+3
+2
+3
+𝑎
+2
++
+3
+𝑎
+2
+4
+=
+𝑎
+15
+5
+AH=
+SA
+2
++AM
+2
+	​
+
+SA⋅AM
+	​
+
+=
+3a
+2
++
+4
+3a
+2
+	​
+
+	​
+
+a
+3
+	​
+
+⋅
+2
+a
+3
+	​
+
+	​
+
+	​
+
+=
+5
+a
+15
+	​
+
+	​
+
+.
+
+Nguồn: bo de on tap giua ki 2 toan 11 nam 2026 2027 theo cau truc cong van 7991, Câu 3, trang 107
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ đáy đều

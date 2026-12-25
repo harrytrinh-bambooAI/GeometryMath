@@ -1,0 +1,91 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Kho đề hình không gian
+Cô Trang
+
+6 đề · 6 đã kiểm chứng · tài liệu của Giáo viên mẫu
+
+Lớp của tôi
+Cấp
+Tất cả
+THCS
+THPT
+Hình
+Tất cả
+Hình chóp
+Lăng trụ
+Hình hộp
+Lập phương
+Nón
+Trụ
+Cầu
+Dạng bài
+Tất cả
+Góc
+Khoảng cách
+Thể tích
+Diện tích
+Mặt cầu
+HKG-01
+THPT
+Góc
+Đã kiểm chứng
+Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.
+AI soạn · 3 bước
+Giao bài
+HKG-02
+THPT
+Khoảng cách
+Đã kiểm chứng
+Cho hình lập phương ABCD.A′B′C′D′ cạnh a. Tính khoảng cách giữa AC và B′D′.
+AI soạn · 2 bước
+Giao bài
+HKG-03
+THCS
+Thể tích
+Đã kiểm chứng
+Lăng trụ đứng tam giác có đáy là tam giác đều cạnh 4 cm, chiều cao 6 cm. Tính thể tích.
+AI soạn · 2 bước
+Giao bài
+HKG-04
+THCS
+Thể tích
+Đã kiểm chứng
+Hình nón có bán kính đáy 3 cm, đường sinh 5 cm. Tính diện tích xung quanh và thể tích.
+AI soạn · 2 bước
+Giao bài
+HKG-05
+THCS
+Diện tích
+Đã kiểm chứng
+Hình trụ có chiều cao 10 cm, bán kính đáy 4 cm. Tính diện tích toàn phần.
+AI soạn · 1 bước
+Giao bài
+HKG-06
+THPT
+Mặt cầu
+Đã kiểm chứng
+Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.
+AI soạn · 2 bước
+Giao bài

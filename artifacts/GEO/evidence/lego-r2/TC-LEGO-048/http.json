@@ -1,0 +1,64 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af58-54eb-73e9-a329-01b0283a0eff\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts",
+  "req": "{\"source\":\"image\",\"statement\":\"\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af58-5623-73db-a0ea-54aa8a1842bb\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T22:35:31.749690Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "PUT",
+  "path": "/api/v1/teacher/problem-drafts/01a2af58-5623-73db-a0ea-54aa8a1842bb/image?offset=0&total=37178",
+  "req": "<image>",
+  "status": 200,
+  "res": "{\"id\":\"01a2af58-5623-73db-a0ea-54aa8a1842bb\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":true,\"notice\":\"Máy không đọc được chữ trong ảnh, hãy gõ lại đề\",\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T22:35:31.749690Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af58-6721-709a-9e7b-96dbf9fce558\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts",
+  "req": "{\"source\":\"image\",\"statement\":\"\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af58-677f-71d1-8e23-4022bdeb2894\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T22:35:36.193136Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "PUT",
+  "path": "/api/v1/teacher/problem-drafts/01a2af58-677f-71d1-8e23-4022bdeb2894/image?offset=0&total=143",
+  "req": "<image>",
+  "status": 200,
+  "res": "{\"id\":\"01a2af58-677f-71d1-8e23-4022bdeb2894\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\widehat{BAC} = 120^\\\\circ$, $SA\\\\perp(ABC)$, SA = a√3/2 ? Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$. Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.\",\"cells\":[{\"index\":0,\"text\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\widehat{BAC} = 120^\\\\circ$,\",\"confidence\":0.97,\"state\":\"ok\"},{\"index\":1,\"text\":\"$SA\\\\perp(ABC)$, SA = a√3/2 ?\",\"confidence\":0.6,\"state\":\"unsure\"},{\"index\":2,\"text\":\"Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$.\",\"confidence\":0.95,\"state\":\"ok\"},{\"index\":3,\"text\":\"Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.\",\"confidence\":0.96,\"state\":\"ok\"}],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":true,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T22:35:36.193136Z\"}"
+ }
+]

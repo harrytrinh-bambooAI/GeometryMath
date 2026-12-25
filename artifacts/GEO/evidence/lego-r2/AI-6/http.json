@@ -1,0 +1,33 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5e-7ef5-7690-bb30-f3ec3b4f677c\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts",
+  "req": "{\"source\":\"image\",\"statement\":\"\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5e-7f48-75a9-b5ae-4b3b4bb83b5c\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T22:42:15.497110Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "PUT",
+  "path": "/api/v1/teacher/problem-drafts/01a2af5e-7f48-75a9-b5ae-4b3b4bb83b5c/image?offset=0&total=58852",
+  "req": "<image>",
+  "status": 200,
+  "res": "{\"id\":\"01a2af5e-7f48-75a9-b5ae-4b3b4bb83b5c\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"Câu 37 (1.0 điểm): Cho hình chóp $S.ABC$ có cạnh bên $SA$ vuông góc với mặt phẳng $(ABC)$ và $ABC$ là tam giác đều cạnh bằng $a$. Biết khoảng cách từ điểm $A$ đến mặt phẳng $(SBC)$ bằng $a\\\\sqrt{\\\\dfrac{6}{11}}$. Tính thể tích khối chóp $S.ABC$.\",\"cells\":[{\"index\":0,\"text\":\"Câu 37 (1.0 điểm): Cho hình chóp $S.ABC$ có cạnh bên $SA$ vuông góc với mặt phẳng $(ABC)$ và $ABC$ là tam giác đều cạnh bằng $a$. Biết khoảng cách từ điểm $A$ đến mặt phẳng $(SBC)$ bằng $a\\\\sqrt{\\\\dfrac{6}{11}}$. Tính thể tích khối chóp $S.ABC$.\",\"confidence\":0.99,\"state\":\"ok\"}],\"textConfirmed\":false,\"canConfirmText\":true,\"hasImage\":true,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T22:42:15.497110Z\"}"
+ }
+]

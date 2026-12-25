@@ -1,0 +1,961 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+lăng trụ đứng đáy tam giác vuông, hỏi thể tích, loại dễ cho học sinh trung bình
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Lăng trụ tam giác ABC.A'B'C'
+Đáy
+Tam giác vuông (tại X)
+Quan hệ
+Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bài gợi ý
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông, 
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+𝑎
+AB=BC=a. Biết rằng góc giữa hai mặt phẳng 
+(
+𝐴
+𝐶
+𝐶
+′
+)
+(ACC
+′
+) và 
+(
+𝐴
+𝐵
+′
+𝐶
+′
+)
+(AB
+′
+C
+′
+) bằng 
+60
+∘
+60
+∘
+. Tính thể tích khối chóp 
+𝐵
+′
+.
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+B
+′
+.ACC
+′
+A
+′
+.
+Khớp đủ
+Cho lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐴
+A và 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐴
+𝐶
+=
+𝑎
+3
+AC=a
+3
+	​
+
+, mặt phẳng 
+(
+𝐴
+′
+𝐵
+𝐶
+)
+(A
+′
+BC) tạo với đáy một góc 
+30
+∘
+30
+∘
+. Thể tích của khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ bằng
+Khớp đủ
+Cho khối lăng trụ đứng tam giác 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy là một tam giác vuông tại 
+𝐴
+A. Cho 
+𝐴
+𝐶
+=
+𝐴
+𝐵
+=
+2
+𝑎
+AC=AB=2a, góc giữa 
+𝐴
+𝐶
+′
+AC
+′
+ và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng 
+30
+∘
+30
+∘
+. Tính thể tích khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+.
+Khớp đủ
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐴
+A, 
+𝐴
+𝐶
+𝐵
+^
+=
+30
+∘
+ACB
+=30
+∘
+, biết góc giữa 
+𝐵
+′
+𝐶
+B
+′
+C và mặt phẳng 
+(
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+)
+(ACC
+′
+A
+′
+) bằng 
+𝛼
+α thỏa mãn 
+sin
+⁡
+𝛼
+=
+1
+2
+5
+sinα=
+2
+5
+	​
+
+1
+	​
+
+. Cho khoảng cách giữa hai đường thẳng 
+𝐴
+′
+𝐵
+A
+′
+B và 
+𝐶
+𝐶
+′
+CC
+′
+ bằng 
+𝑎
+3
+a
+3
+	​
+
+. Tính thể tích 
+𝑉
+V của khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+.
+Khớp đủ
+Lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐴
+A, 
+𝐵
+𝐶
+=
+2
+𝑎
+,
+𝐴
+𝐵
+=
+𝑎
+BC=2a,AB=a. Mặt bên 
+𝐵
+𝐵
+′
+𝐶
+′
+𝐶
+BB
+′
+C
+′
+C là hình vuông. Khi đó thể tích lăng trụ là
+Khớp đủ
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy là tam giác ABC vuông tại A, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, góc 
+𝐴
+𝐵
+𝐶
+=
+30
+∘
+ABC=30
+∘
+, cạnh 
+𝐶
+′
+𝐴
+C
+′
+A hợp với mặt đáy góc 
+60
+∘
+60
+∘
+. Thể tích của khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ là:
+Khớp đủ
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy là tam giác vuông tại 
+𝐴
+A, 
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+𝑎
+AB=AC=a. Biết rằng 
+𝐵
+𝐶
+′
+BC
+′
+ tạo với mặt phẳng 
+(
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+)
+(ACC
+′
+A
+′
+) một góc 
+30
+0
+30
+0
+. Tính thể tích khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+.
+Khớp đủ
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐶
+C, 
+𝐴
+𝐵
+=
+3
+𝑎
+AB=3a, 
+𝐵
+𝐶
+=
+2
+𝑎
+BC=2a. Góc giữa 
+𝐵
+𝐶
+′
+BC
+′
+ và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng 
+60
+∘
+60
+∘
+. Tính thể tích khối lăng trụ đó.
+Khớp đủ
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐴
+A, biết 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐴
+𝐶
+=
+2
+𝑎
+AC=2a và 
+𝐴
+′
+𝐵
+=
+3
+𝑎
+A
+′
+B=3a. Tính thể tích của khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+.
+Khớp đủ
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐴
+A. Gọi 
+𝐸
+,
+𝐹
+E,F lần lượt là trung điểm của 
+𝐴
+𝐵
+AB và 
+𝐴
+𝐴
+′
+AA
+′
+. Cho biết 
+𝐴
+𝐵
+=
+2
+AB=2, 
+𝐵
+𝐶
+=
+13
+BC=
+13
+	​
+
+, 
+𝐶
+𝐶
+′
+=
+4
+CC
+′
+=4. Khi đó:
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông, 
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+𝑎
+AB=BC=a. Biết rằng góc giữa hai mặt phẳng 
+(
+𝐴
+𝐶
+𝐶
+′
+)
+(ACC
+′
+) và 
+(
+𝐴
+𝐵
+′
+𝐶
+′
+)
+(AB
+′
+C
+′
+) bằng 
+60
+∘
+60
+∘
+. Tính thể tích khối chóp 
+𝐵
+′
+.
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+B
+′
+.ACC
+′
+A
+′
+.
+Đáp số: 
+𝑎
+3
+3
+3
+a
+3
+	​
+
+
+Lời giải theo đề gốc
+
+Page 12
+)
+(
+′
+′
+′ ′ thì ta có:
+B D
+ACC
+Gọi D là trung điểm A C
+. Khi đó:
+° .
+.cos60
+⊥
+S
+S
+=
+′
+′ ′
+ADC
+AB C
+(
+)
+′ =
+′ ′ ′ và AA B
+0
+AA
+x
+x
+. Do các tam giác A B C
+Đặt
+′ ′ vuông nên:
+>
+′ ′
+′
+2
+2
+2;
+A C
+a
+AB
+a
+x
+=
+=
++
+1
+1
+(
+)
+′
+′ ′
+′ ′
+′ ′
+2
+2
+.
+S
+AB B C
+a a
+x
+B C
+ABB A
+Do
+nên:
+=
+=
++
+⊥
+′ ′
+AB C
+2
+2
+1
+1
+2
+a
+′ ⊥
+Do AA
+DC
+nên:
+′
+′
+.
+.
+.
+S
+AA DC
+x
+=
+=
+′
+ADC
+2
+2
+2
+2
+2
+2
+a
+a a
+x
++
+2
+2
+2
+Nên:
+.
+x
+x
+a
+x
+x
+a
+=
+⇔
+=
++
+⇔
+=
+4
+4
+3
+2
+2 1
+a
+2
+Vậy
+.
+. .
+.
+V
+V
+a a
+=
+=
+=
+′
+′ ′
+′ ′ ′
+.
+.
+B ACC A
+ABC A B C
+3
+3 2
+3
+′ ′ ′. Biết rằng góc giữa hai mặt phẳng (
+)
+′
+A BC
+
+Nguồn: chuyen-de-quan-he-vuong-goc-trong-khong-gian-toan-11-knttvcs (toanmath.com), trang 523, Câu 74: Cho h
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI

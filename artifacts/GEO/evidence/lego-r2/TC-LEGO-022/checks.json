@@ -1,0 +1,35 @@
+[
+ {
+  "name": "\"AI đang soạn bản nháp…\"",
+  "ok": true,
+  "obs": "AI đang soạn bản nháp…"
+ },
+ {
+  "name": "\"Gửi\" mờ",
+  "ok": true
+ },
+ {
+  "name": "chưa có \"Dừng\" trước 20s",
+  "ok": true
+ },
+ {
+  "name": "sau 20s có \"Dừng\"",
+  "ok": true
+ },
+ {
+  "name": "hết chờ, nhãn còn",
+  "ok": true
+ },
+ {
+  "name": "kết quả về muộn không tự đè lên màn",
+  "ok": true
+ },
+ {
+  "name": "bấm Tạo mới lại sau Dừng",
+  "ok": null,
+  "obs": {
+   "draft": true,
+   "err": null
+  }
+ }
+]

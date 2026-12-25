@@ -1,0 +1,60 @@
+[
+ {
+  "name": "bản 1",
+  "ok": null,
+  "obs": {
+   "docId": "01a2af51-59d9-71ff-9677-1b737ad9b68e",
+   "added": true,
+   "form": {
+    "id": "cca6aa8e-7bdb-3e9b-b423-b5e53b409db3",
+    "name": "Chóp tam giác S.ABC · đáy tam giác cân · Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy) · Góc hai mặt phẳng / góc nhị diện",
+    "isNew": false,
+    "status": "moi-cho-soat"
+   },
+   "solutionLabel": "ai"
+  }
+ },
+ {
+  "name": "(y hệt, BUG-08) hiện thẻ so hai đề, chưa lưu",
+  "ok": true,
+  "obs": {
+   "dup": false,
+   "saved": null
+  }
+ },
+ {
+  "name": "\"Dùng bài đã có\" không sinh bản trùng",
+  "ok": true,
+  "obs": {
+   "n0": [
+    "gv-01a2af51-5c11-7100-84e6-03fcfa478e43"
+   ],
+   "n1": [
+    "gv-01a2af51-5c11-7100-84e6-03fcfa478e43"
+   ]
+  }
+ },
+ {
+  "name": "\"Vẫn lưu bài mới\" sinh đúng một bản",
+  "ok": false,
+  "obs": {
+   "nx": [
+    "gv-01a2af51-5c11-7100-84e6-03fcfa478e43"
+   ],
+   "ny": [
+    "gv-01a2af51-5c11-7100-84e6-03fcfa478e43"
+   ],
+   "saved": {
+    "docId": "01a2af51-59d9-71ff-9677-1b737ad9b68e",
+    "added": false,
+    "form": {
+     "id": "cca6aa8e-7bdb-3e9b-b423-b5e53b409db3",
+     "name": "Chóp tam giác S.ABC · đáy tam giác cân · Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy) · Góc hai mặt phẳng / góc nhị diện",
+     "isNew": false,
+     "status": "moi-cho-soat"
+    },
+    "solutionLabel": "ai"
+   }
+  }
+ }
+]

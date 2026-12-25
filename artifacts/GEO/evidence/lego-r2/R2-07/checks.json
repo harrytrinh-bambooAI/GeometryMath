@@ -1,0 +1,239 @@
+[
+ {
+  "name": "t4-: GET t4-cd1-c2 200",
+  "ok": true,
+  "obs": [
+   200
+  ]
+ },
+ {
+  "name": "l11d4-: GET l11d4-0 200",
+  "ok": true,
+  "obs": [
+   200
+  ]
+ },
+ {
+  "name": "ck5-: GET ck5-g0 200",
+  "ok": true,
+  "obs": [
+   200
+  ]
+ },
+ {
+  "name": "oxd5-: GET oxd5-0 200",
+  "ok": true,
+  "obs": [
+   200
+  ]
+ },
+ {
+  "name": "l11d5-: GET l11d5-0 200",
+  "ok": true,
+  "obs": [
+   200
+  ]
+ },
+ {
+  "name": "lop11c7-: GET lop11c7-pnl-p13-tluync1 200",
+  "ok": true,
+  "obs": [
+   200
+  ]
+ },
+ {
+  "name": "t4-: GET t4-cd1-c2 200",
+  "ok": true,
+  "obs": [
+   200
+  ]
+ },
+ {
+  "name": "gợi ý theo câu",
+  "ok": null,
+  "obs": {
+   "hình chóp đáy hình vuông, SA vuông góc đáy, tính thể tích": [
+    "ck5-v21",
+    "l11d5-101",
+    "lop11-047",
+    "t4-cd4-c12",
+    "t4-cd7-c4",
+    "t4-ct3-c16",
+    "t4-ct5-c12",
+    "lop11-002",
+    "lop11-041",
+    "lop11-044",
+    "lop11-045",
+    "lop11-048"
+   ],
+   "hình lăng trụ đứng đáy tam giác, tính thể tích": [
+    "cd6-cd246-278",
+    "ck5-v23",
+    "l11d5-82",
+    "l11d5-85",
+    "l11d5-94",
+    "l11d5-95",
+    "l12d5-10",
+    "l12d5-16",
+    "l12d5-17",
+    "l12d5-18",
+    "l12d5-20",
+    "l12d5-23"
+   ],
+   "hình chóp tam giác, tính khoảng cách từ điểm đến mặt phẳng": [
+    "cd6-cd244-277",
+    "cd6-ct100-7",
+    "cd6-ct115-11",
+    "cd6-kn245-40",
+    "cd6-tl97-106",
+    "l11d3-41",
+    "l11d3-43",
+    "l11d6-44",
+    "lop11-039",
+    "lop11-056",
+    "lop11-075",
+    "lop11c7-cdqhvgtk-p409-c75choh"
+   ],
+   "phương trình mặt cầu trong không gian Oxyz": [
+    "ck5-o26",
+    "ck5-o30",
+    "ck5-o31",
+    "ck5-o32",
+    "ck5-o34",
+    "ck5-o38",
+    "ck5-o50",
+    "oxyz-067",
+    "oxyz-071",
+    "oxyz-095",
+    "thithu-2025-dongnai-p1-phanicau4",
+    "official-2021-tn21-101-tn3"
+   ],
+   "phương trình đường thẳng trong không gian Oxyz": [
+    "ck5-o19",
+    "ck5-o20",
+    "oxd3-36",
+    "oxyz-021",
+    "oxyz-076",
+    "oxyz-109",
+    "oxyz-111",
+    "t4-nt1-tl3",
+    "thithu-2025-danang-p1-phanicau8",
+    "thithu-2025-quangninh-p4-phaniiicau4",
+    "official-2017-tn17-101-tn20",
+    "official-2017-tn17-101-tn34"
+   ],
+   "hình hộp chữ nhật, khoảng cách giữa hai đường thẳng chéo nhau": [
+    "l11d5-12",
+    "l11d5-21",
+    "l11d4-270",
+    "l11d4-34",
+    "l11d4-60",
+    "lop11c7-hnams-p1-c4",
+    "lop11c7-qhvgtkgp-p243-c2choh",
+    "official-2022-tn22-101-tn34",
+    "official-2023-tn23-101-tn34",
+    "lop11c7-pnl-p157-ngsaic4",
+    "l11d3-40"
+   ],
+   "chóp đều tứ giác, góc giữa đường thẳng và mặt phẳng": [
+    "l11d6-49",
+    "lop11-131",
+    "l11d4-13",
+    "l11d3-105",
+    "l11d3-2",
+    "l11d3-30",
+    "l11d3-66"
+   ],
+   "hình lập phương góc giữa hai đường thẳng": [
+    "l11d5-39",
+    "l11d5-41",
+    "l11d5-42",
+    "l11d5-43",
+    "l11d5-46",
+    "l11d5-48",
+    "l11d5-50",
+    "l11d5-51",
+    "l11d5-54",
+    "l11d5-56",
+    "lop11-101",
+    "lop11-115"
+   ],
+   "khối trụ, tính thể tích": [
+    "l12d4-49",
+    "l12d4-51",
+    "l12d4-52",
+    "l12d4-60",
+    "l12d4-65",
+    "official-2017-tn17-101-tn11",
+    "official-2021-tn21-101-tn24",
+    "thithu3-27",
+    "l11d5-72",
+    "thithu3-16"
+   ],
+   "khối nón tính diện tích xung quanh": [
+    "l12d4-0",
+    "l12d4-12",
+    "l12d4-2",
+    "l12d4-3",
+    "l12d4-43",
+    "l12d4-5",
+    "l12d4-6",
+    "l12d4-9",
+    "l12d4-42",
+    "official-2020-tn20-101-tn35",
+    "official-2021-tn21-101-tn42",
+    "l12d4-11"
+   ],
+   "góc giữa hai đường thẳng trong Oxyz": [
+    "ck5-o11",
+    "ck5-o13b",
+    "ck5-o16b",
+    "ck5-o17",
+    "ck5-o18",
+    "ck5-o19",
+    "oxd5-18",
+    "oxd5-24",
+    "oxd5-25",
+    "oxd5-26",
+    "oxd5-27",
+    "oxyz-005"
+   ]
+  }
+ },
+ {
+  "name": "gợi ý có bài lô t4-",
+  "ok": true,
+  "obs": [
+   "t4-cd4-c12",
+   "t4-cd7-c4",
+   "t4-ct3-c16"
+  ]
+ },
+ {
+  "name": "gợi ý có bài lô l11d4-",
+  "ok": true,
+  "obs": [
+   "l11d4-270",
+   "l11d4-34",
+   "l11d4-60"
+  ]
+ },
+ {
+  "name": "gợi ý có bài lô ck5-",
+  "ok": true,
+  "obs": [
+   "ck5-v21",
+   "ck5-v23",
+   "ck5-o26"
+  ]
+ },
+ {
+  "name": "gợi ý có bài lô oxd5-",
+  "ok": true,
+  "obs": [
+   "oxd5-18",
+   "oxd5-24",
+   "oxd5-25"
+  ]
+ }
+]

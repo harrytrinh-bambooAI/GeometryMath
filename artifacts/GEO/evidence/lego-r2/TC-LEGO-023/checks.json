@@ -1,0 +1,22 @@
+[
+ {
+  "name": "phiên rỗng 409 \"chọn hình hoặc gõ điều kiện\"",
+  "ok": true,
+  "obs": [
+   409,
+   "{\"code\":\"CONFLICT\",\"message\":\"Thầy cô chọn hình hoặc gõ điều kiện trước\",\"requestId\":\"01a2af55-6990-7588-a6c2-2b2e7fa7e604\"}"
+  ]
+ },
+ {
+  "name": "Oxyz 409 \"Chưa hỗ trợ tạo bài toạ độ\"",
+  "ok": true,
+  "obs": [
+   409,
+   "{\"code\":\"CONFLICT\",\"message\":\"Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề\",\"requestId\":\"01a2af55-69c8-70b4-a085-fced7f49fe8a\"}"
+  ]
+ },
+ {
+  "name": "không có nháp",
+  "ok": true
+ }
+]

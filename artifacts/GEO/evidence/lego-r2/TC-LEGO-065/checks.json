@@ -1,0 +1,15 @@
+[
+ {
+  "name": "về bước 1",
+  "ok": true,
+  "obs": "1 · Tìm đề"
+ },
+ {
+  "name": "thẻ tam giác cân còn",
+  "ok": true
+ },
+ {
+  "name": "không tạo bản đã chốt",
+  "ok": true
+ }
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "name": "thẻ chóp tam giác, cân, SA ⊥",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tam giác S.ABC",
+   "D": "Tam giác cân",
+   "Q": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)"
+  }
+ },
+ {
+  "name": "gợi ý khi AI lỗi (chỉ câu 1)",
+  "ok": null,
+  "obs": 0
+ },
+ {
+  "name": "đối chứng AI không lỗi (chỉ câu 1)",
+  "ok": null,
+  "obs": {
+   "n0": 0,
+   "q": "Hỏi về đại lượng nào?\n\nGóc đường thẳng – mặt phẳng\nThể tích khối (chóp, lăng trụ, hộp, tròn xoay)\nKhoảng cách điểm – mặt phẳng\nGóc hai mặt phẳng / góc nhị diện\n\nHoặc gõ câu trả lời vào ô trao đổi.",
+   "detail": false
+  }
+ },
+ {
+  "name": "có danh sách gợi ý như khi AI chạy",
+  "ok": false,
+  "obs": {
+   "n1": 0,
+   "n0": 0
+  }
+ },
+ {
+  "name": "không dải lỗi",
+  "ok": true
+ }
+]

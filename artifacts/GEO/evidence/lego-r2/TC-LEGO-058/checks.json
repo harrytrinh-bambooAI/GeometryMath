@@ -1,0 +1,191 @@
+[
+ {
+  "name": "390 mo-man: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 390,
+   "W": 390,
+   "over": []
+  }
+ },
+ {
+  "name": "390 hoi: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 390,
+   "W": 390,
+   "over": []
+  }
+ },
+ {
+  "name": "390 khong-khop: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 390,
+   "W": 390,
+   "over": []
+  }
+ },
+ {
+  "name": "390 loi-giai-mo: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 390,
+   "W": 390,
+   "over": []
+  }
+ },
+ {
+  "name": "390 de-xuat: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 390,
+   "W": 390,
+   "over": []
+  }
+ },
+ {
+  "name": "390 soat-anh: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 390,
+   "W": 390,
+   "over": []
+  }
+ },
+ {
+  "name": "390 da-chot: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 390,
+   "W": 390,
+   "over": []
+  }
+ },
+ {
+  "name": "1024 mo-man: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1024,
+   "W": 1024,
+   "over": []
+  }
+ },
+ {
+  "name": "1024 hoi: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1024,
+   "W": 1024,
+   "over": []
+  }
+ },
+ {
+  "name": "1024 khong-khop: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1024,
+   "W": 1024,
+   "over": []
+  }
+ },
+ {
+  "name": "1024 loi-giai-mo: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1024,
+   "W": 1024,
+   "over": []
+  }
+ },
+ {
+  "name": "1024 de-xuat: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1024,
+   "W": 1024,
+   "over": []
+  }
+ },
+ {
+  "name": "1024 soat-anh: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1024,
+   "W": 1024,
+   "over": []
+  }
+ },
+ {
+  "name": "1024 da-chot: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1024,
+   "W": 1024,
+   "over": []
+  }
+ },
+ {
+  "name": "1440 mo-man: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1440,
+   "W": 1440,
+   "over": []
+  }
+ },
+ {
+  "name": "1440 hoi: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1440,
+   "W": 1440,
+   "over": []
+  }
+ },
+ {
+  "name": "1440 khong-khop: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1440,
+   "W": 1440,
+   "over": []
+  }
+ },
+ {
+  "name": "1440 loi-giai-mo: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1440,
+   "W": 1440,
+   "over": []
+  }
+ },
+ {
+  "name": "1440 de-xuat: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1440,
+   "W": 1440,
+   "over": []
+  }
+ },
+ {
+  "name": "1440 soat-anh: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1440,
+   "W": 1440,
+   "over": []
+  }
+ },
+ {
+  "name": "1440 da-chot: không cuộn ngang / không tràn",
+  "ok": true,
+  "obs": {
+   "sw": 1440,
+   "W": 1440,
+   "over": []
+  }
+ }
+]

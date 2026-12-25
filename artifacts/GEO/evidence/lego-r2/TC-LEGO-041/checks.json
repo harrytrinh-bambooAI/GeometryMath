@@ -1,0 +1,63 @@
+[
+ {
+  "name": "ô chưa chắc",
+  "ok": null,
+  "obs": [
+   {
+    "cls": "s2e3-cell s2e3-unsure",
+    "style": "dashed",
+    "inner": [
+     "solid"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ô chưa chắc viền đứt (BUG-09)",
+  "ok": true,
+  "obs": [
+   {
+    "cls": "s2e3-cell s2e3-unsure",
+    "style": "dashed",
+    "inner": [
+     "solid"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "nút mờ + \"Còn 1 chỗ cần soát\"",
+  "ok": true
+ },
+ {
+  "name": "nhãn đọc ảnh giả lập",
+  "ok": true
+ },
+ {
+  "name": "API session trước confirm-text 409",
+  "ok": true,
+  "obs": 409
+ },
+ {
+  "name": "sau xác nhận nút bật",
+  "ok": true
+ },
+ {
+  "name": "thẻ chóp tam giác, cân, SA ⊥ đáy",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tam giác S.ABC",
+   "D": "Tam giác cân",
+   "Q": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)"
+  }
+ },
+ {
+  "name": "có nháp \"tam giác cân\" + bài tương tự",
+  "ok": true
+ },
+ {
+  "name": "\"Tạo lời giải với AI\" ra 60°",
+  "ok": true,
+  "obs": "60°"
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "name": ">4000: có cảnh báo nêu trần 4.000",
+  "ok": true,
+  "obs": "Chữ trong ảnh dài 4691 ký tự, đề chỉ giữ 4000 ký tự đầu. Bấm \"Sửa chữ\" để bỏ phần thừa hoặc chụp riêng từng câu."
+ },
+ {
+  "name": "\"Đúng, tìm bài\" mờ",
+  "ok": true
+ },
+ {
+  "name": "API confirm-text bị chặn (4xx)",
+  "ok": true,
+  "obs": [
+   409,
+   "{\"code\":\"CONFLICT\",\"message\":\"Chữ trong ảnh dài 4691 ký tự, đề chỉ giữ 4000 ký tự đầu. Bấm \\\"Sửa chữ\\\" để bỏ phần thừa hoặc chụp riêng từng câu.\",\"requestId\":\"01a2af59-82ff-76da-a5dd-a85d0e0e807d\"}"
+  ]
+ },
+ {
+  "name": "khung sửa",
+  "ok": null,
+  "obs": {
+   "len": 4691,
+   "count": "4691/4000 ký tự"
+  }
+ },
+ {
+  "name": "khung sửa giữ đủ chữ, báo n/4000, \"Lưu sửa\" mờ",
+  "ok": true,
+  "obs": 4691
+ },
+ {
+  "name": "cắt còn 3900 thì tìm bài được",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "ra bản nháp",
+  "ok": true,
+  "obs": null
+ }
+]

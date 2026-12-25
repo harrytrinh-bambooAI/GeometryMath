@@ -1,0 +1,1140 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+Thầy cô muốn ra đề thế nào?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)
+Dữ kiện
+Điểm chia theo tỉ số
+Câu hỏi
+Khoảng cách hai đường thẳng chéo nhau
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được đáp số vì hình do AI tự đặt toạ độ (chỉ kiểm được quan hệ, không kiểm được số đo). Thầy cô kiểm đáp số trước khi chốt.
+
+Câu 16. Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+2
+2. Cạnh bên 
+𝑆
+𝐴
+=
+2
+2
+SA=2
+2
+	​
+
+. Hình chiếu vuông góc của đỉnh 
+𝑆
+S trên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là điểm 
+𝐼
+I của thuộc đoạn 
+𝐴
+𝐶
+AC thỏa 
+𝐴
+𝐶
+=
+4
+𝐴
+𝐼
+AC=4AI. Khoảng cách giữa đường thẳng 
+𝐴
+𝐷
+AD và 
+𝑆
+𝐵
+SB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)? Điền đáp số:
+Đáp số (máy chưa kiểm): 1,75
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Đáy là hình vuông cạnh 2 nên AC = 
+2
+2
+2
+2
+	​
+
+ và AI = AC / 4 = 
+2
+2
+	​
+
+ / 2.
+Vì SI ⊥ (ABCD) nên tam giác SAI vuông tại I, suy ra SI = 
+𝑆
+𝐴
+2
+−
+𝐴
+𝐼
+2
+SA
+2
+−AI
+2
+	​
+
+ = 
+8
+−
+1
+/
+2
+8−1/2
+	​
+
+ = 
+30
+30
+	​
+
+ / 2.
+Ta có AD ∥ BC nên AD ∥ (SBC), do đó d(AD, SB) = d(AD, (SBC)) = d(A, (SBC)).
+Đường thẳng AI cắt (SBC) tại C và CA / CI = 4 / 3, nên d(A, (SBC)) = 4 / 3 · d(I, (SBC)).
+Trong (ABCD), kẻ IH ⊥ BC tại H thì IH ∥ AB và IH = 3 / 4 · AB = 3 / 2.
+Ta có BC ⊥ IH và BC ⊥ SI nên BC ⊥ (SIH). Kẻ IK ⊥ SH tại K thì IK ⊥ (SBC), do đó d(I, (SBC)) = IK.
+Trong tam giác SIH vuông tại I: SH = 
+𝑆
+𝐼
+2
++
+𝐼
+𝐻
+2
+SI
+2
++IH
+2
+	​
+
+ = 
+30
+/
+4
++
+9
+/
+4
+30/4+9/4
+	​
+
+ = 
+39
+39
+	​
+
+ / 2, nên IK = SI · IH / SH = (
+30
+30
+	​
+
+ / 2 · 3 / 2) / (
+39
+39
+	​
+
+ / 2) = 
+3
+30
+3
+30
+	​
+
+ / (
+2
+39
+2
+39
+	​
+
+).
+Vậy d(AD, SB) = 4 / 3 · 
+3
+30
+3
+30
+	​
+
+ / (
+2
+39
+2
+39
+	​
+
+) = 
+2
+30
+2
+30
+	​
+
+ / 
+39
+39
+	​
+
+ ≈ 1,75.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+2
+2. Cạnh bên 
+𝑆
+𝐴
+=
+2
+2
+SA=2
+2
+	​
+
+. Hình chiếu vuông góc của đỉnh 
+𝑆
+S trên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là điểm 
+𝐼
+I của thuộc đoạn 
+𝐴
+𝐶
+AC thỏa 
+𝐴
+𝐶
+=
+4
+𝐴
+𝐼
+AC=4AI. Khoảng cách giữa đường thẳng 
+𝐴
+𝐷
+AD và 
+𝑆
+𝐵
+SB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông với 
+𝐴
+𝐵
+=
+2
+AB=2. Biết hình chiếu vuông góc của 
+𝑆
+S trên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là trọng tâm 
+𝐻
+H của tam giác 
+𝐴
+𝐵
+𝐶
+ABC và 
+𝑆
+𝐻
+=
+2
+SH=
+2
+	​
+
+. Khoảng cách giữa hai đường thẳng 
+𝐴
+𝐶
+AC và 
+𝑆
+𝐷
+SD là bao nhiêu (làm tròn đến hàng phần trăm)?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình thoi cạnh 
+𝑎
+a, 
+𝐵
+𝐴
+𝐷
+^
+=
+60
+∘
+BAD
+=60
+∘
+, 
+𝑂
+=
+𝐴
+𝐶
+∩
+𝐵
+𝐷
+O=AC∩BD, 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD), 
+𝑆
+𝑂
+=
+3
+𝑎
+4
+SO=
+4
+3a
+	​
+
+. Gọi 
+𝐸
+E là trung điểm 
+𝐵
+𝐶
+BC, 
+𝐹
+F là trung điểm 
+𝐵
+𝐸
+BE.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình thoi tâm 
+𝑂
+O, cạnh 
+𝑎
+a, 
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+ABC
+=60
+∘
+, 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD) và 
+𝑆
+𝑂
+=
+3
+𝑎
+4
+SO=
+4
+3a
+	​
+
+, đặt 
+𝑥
+=
+𝑑
+(
+𝑂
+,
+(
+𝑆
+𝐴
+𝐵
+)
+)
+x=d(O,(SAB)), 
+𝑦
+=
+𝑑
+(
+𝐷
+,
+(
+𝑆
+𝐴
+𝐵
+)
+)
+y=d(D,(SAB)), 
+𝑧
+=
+𝑑
+(
+𝐶
+𝐷
+,
+𝑆
+𝐴
+)
+z=d(CD,SA). Các mệnh đề sau đúng hay sai?
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình thoi với 
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+ABC
+=60
+∘
+ và 
+𝐴
+𝐵
+=
+2
+AB=2. Biết hình chiếu vuông góc của 
+𝑆
+S trên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là trọng tâm 
+𝐻
+H của tam giác 
+𝐴
+𝐵
+𝐶
+ABC và 
+𝑆
+𝐻
+=
+3
+SH=
+3
+	​
+
+. Khoảng cách giữa hai đường thẳng 
+𝐴
+𝐶
+AC và 
+𝑆
+𝐷
+SD bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
+Khác đáy
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+2
+2. Cạnh bên 
+𝑆
+𝐴
+=
+2
+2
+SA=2
+2
+	​
+
+. Hình chiếu vuông góc của đỉnh 
+𝑆
+S trên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là điểm 
+𝐼
+I của thuộc đoạn 
+𝐴
+𝐶
+AC thỏa 
+𝐴
+𝐶
+=
+4
+𝐴
+𝐼
+AC=4AI. Khoảng cách giữa đường thẳng 
+𝐴
+𝐷
+AD và 
+𝑆
+𝐵
+SB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?
+Đáp số: 1,75
+
+Lời giải theo đề gốc
+
+Trả lời: 1,75. Ta có 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông, suy ra: 
+𝐴
+𝐷
+∥
+𝐵
+𝐶
+⇒
+𝐴
+𝐷
+∥
+(
+𝑆
+𝐵
+𝐶
+)
+⇒
+𝑑
+(
+𝐴
+𝐷
+,
+𝑆
+𝐵
+)
+=
+𝑑
+(
+𝐴
+𝐷
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+=
+𝑑
+(
+𝐴
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+AD∥BC⇒AD∥(SBC)⇒d(AD,SB)=d(AD,(SBC))=d(A,(SBC)).
+Mặt khác 
+𝐴
+𝐶
+=
+4
+𝐴
+𝐼
+⇒
+𝐴
+𝐼
+𝐴
+𝐶
+=
+1
+4
+⇒
+𝐶
+𝐼
+𝐴
+𝐶
+=
+3
+4
+⇒
+𝑑
+(
+𝐴
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+=
+4
+3
+𝑑
+(
+𝐼
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+AC=4AI⇒
+AC
+AI
+	​
+
+=
+4
+1
+	​
+
+⇒
+AC
+CI
+	​
+
+=
+4
+3
+	​
+
+⇒d(A,(SBC))=
+3
+4
+	​
+
+d(I,(SBC)).
+Vẽ 
+𝐼
+𝐻
+⊥
+𝐵
+𝐶
+IH⊥BC tại 
+𝐻
+H, mà 
+𝑆
+𝐼
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+𝑆
+𝐼
+⊥
+𝐵
+𝐶
+SI⊥(ABCD)⇒SI⊥BC. Suy ra 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐻
+𝐼
+)
+BC⊥(SHI). Vẽ 
+𝐼
+𝐾
+⊥
+𝑆
+𝐻
+IK⊥SH tại 
+𝐾
+K.
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐻
+𝐼
+)
+⇒
+𝐵
+𝐶
+⊥
+𝐼
+𝐾
+⊂
+(
+𝑆
+𝐻
+𝐼
+)
+BC⊥(SHI)⇒BC⊥IK⊂(SHI). Suy ra 
+𝐼
+𝐾
+⊥
+(
+𝑆
+𝐵
+𝐶
+)
+IK⊥(SBC) tại 
+𝐾
+⇒
+𝑑
+(
+𝐼
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+=
+𝐼
+𝐾
+K⇒d(I,(SBC))=IK.
+Ta có 
+{
+𝐼
+𝐻
+⊥
+𝐵
+𝐶
+
+
+𝐴
+𝐵
+⊥
+𝐵
+𝐶
+⇒
+𝐼
+𝐻
+∥
+𝐴
+𝐵
+⇒
+𝐻
+𝐼
+𝐴
+𝐵
+=
+𝐶
+𝐼
+𝐴
+𝐶
+=
+3
+4
+⇒
+𝐻
+𝐼
+=
+3
+4
+𝐴
+𝐵
+=
+3
+2
+{
+IH⊥BC
+AB⊥BC
+	​
+
+⇒IH∥AB⇒
+AB
+HI
+	​
+
+=
+AC
+CI
+	​
+
+=
+4
+3
+	​
+
+⇒HI=
+4
+3
+	​
+
+AB=
+2
+3
+	​
+
+.
+Ta có 
+𝐴
+𝐼
+=
+1
+4
+𝐴
+𝐶
+=
+1
+4
+⋅
+2
+2
+=
+2
+2
+AI=
+4
+1
+	​
+
+AC=
+4
+1
+	​
+
+⋅2
+2
+	​
+
+=
+2
+2
+	​
+
+	​
+
+.
+𝑆
+𝐼
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+𝑆
+𝐼
+⊥
+𝐴
+𝐶
+SI⊥(ABCD)⇒SI⊥AC. Xét 
+Δ
+𝑆
+𝐼
+𝐴
+ΔSIA vuông tại 
+𝐼
+I, ta có: 
+𝑆
+𝐼
+2
+=
+𝑆
+𝐴
+2
+−
+𝐴
+𝐼
+2
+=
+15
+2
+SI
+2
+=SA
+2
+−AI
+2
+=
+2
+15
+	​
+
+.
+𝑆
+𝐼
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+𝑆
+𝐼
+⊥
+𝐼
+𝐻
+SI⊥(ABCD)⇒SI⊥IH. Xét 
+Δ
+𝑆
+𝐼
+𝐻
+ΔSIH vuông tại 
+𝐼
+I, ta có: 
+1
+𝐼
+𝐾
+2
+=
+1
+𝐼
+𝐻
+2
++
+1
+𝐼
+𝑆
+2
+=
+26
+45
+⇒
+𝐼
+𝐾
+=
+3
+130
+26
+IK
+2
+1
+	​
+
+=
+IH
+2
+1
+	​
+
++
+IS
+2
+1
+	​
+
+=
+45
+26
+	​
+
+⇒IK=
+26
+3
+130
+	​
+
+	​
+
+.
+𝑑
+(
+𝐴
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+=
+4
+3
+𝑑
+(
+𝐼
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+=
+4
+3
+⋅
+3
+130
+26
+=
+2
+130
+13
+≈
+1,75
+d(A,(SBC))=
+3
+4
+	​
+
+d(I,(SBC))=
+3
+4
+	​
+
+⋅
+26
+3
+130
+	​
+
+	​
+
+=
+13
+2
+130
+	​
+
+	​
+
+≈1,75.
+
+Nguồn: Bộ đề kiểm tra cuối kỳ 2 Toán 11 Cánh diều 2024-2025 (Toán Từ Tâm), đề số 1, trang 3, Câu 16
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI

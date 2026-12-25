@@ -1,0 +1,189 @@
+[
+ {
+  "name": "câu 1",
+  "ok": null,
+  "obs": {
+   "q": "Cho em một bài chóp đáy hình chữ nhật, cạnh bên vuông góc đáy, tính khoảng cách từ A tới mặt SBD",
+   "ms": 3631,
+   "tags": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình chữ nhật",
+    "Q": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)",
+    "C": "Khoảng cách"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "miss": null,
+   "top": [
+    {
+     "c": "lop11-057/1",
+     "stem": "Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $SA\\perp(ABCD)$, $SA=AB=a$, $AD=a\\sqrt3$.",
+     "parts": [
+      "a) Chứng minh $BC\\perp(SAB)$.",
+      "b) Tính $d(A,(SCD))$."
+     ]
+    },
+    {
+     "c": "lop11-072/1",
+     "stem": "Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $AB=a$, $AD=2a$, $SA\\perp(ABCD)$, $SA=a$. Gọi $M$ là trung điểm $SC$.",
+     "parts": [
+      "a) Tính khoảng cách từ $B$ đến $(SAD)$.",
+      "b) Tính khoảng cách từ $A$ đến $(SBD)$.",
+      "c) Tính khoảng cách từ $M$ đến $(SBD)$."
+     ]
+    },
+    {
+     "c": "t4-cd2-c21/1",
+     "stem": "Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, biết $AB=2$, $AD=1$, $SA=3$ và $SA$ vuông góc với mặt phẳng đáy. Gọi $M$ là trung điểm cạnh $CD$. Khoảng cách giữa hai đường thẳng $SC$ và $BM$ bằng bao",
+     "parts": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "câu 2",
+  "ok": null,
+  "obs": {
+   "q": "lăng trụ đứng đáy tam giác vuông, hỏi thể tích, loại dễ cho học sinh trung bình",
+   "ms": 4089,
+   "tags": {
+    "H": "Lăng trụ tam giác ABC.A'B'C'",
+    "D": "Tam giác vuông (tại X)",
+    "Q": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)",
+    "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "miss": null,
+   "top": [
+    {
+     "c": "lop11c7-cdqhvgtk-p523-c74choh/1",
+     "stem": "Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông, $AB=BC=a$. Biết rằng góc giữa hai mặt phẳng $(ACC')$ và $(AB'C')$ bằng $60^\\circ$. Tính thể tích khối chóp $B'.ACC'A'$.",
+     "parts": []
+    },
+    {
+     "c": "lop11c7-kda-p53-phn1c3/1",
+     "stem": "Cho lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông tại $A$ và $AB=a$, $AC=a\\sqrt3$, mặt phẳng $(A'BC)$ tạo với đáy một góc $30^\\circ$. Thể tích của khối lăng trụ $ABC.A'B'C'$ bằng",
+     "parts": []
+    },
+    {
+     "c": "l11d4-168/1",
+     "stem": "Cho khối lăng trụ đứng tam giác $ABC.A'B'C'$ có đáy là một tam giác vuông tại $A$. Cho $AC=AB=2a$, góc giữa $AC'$ và mặt phẳng $(ABC)$ bằng $30^\\circ$. Tính thể tích khối lăng trụ $ABC.A'B'C'$.",
+     "parts": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "câu 3",
+  "ok": null,
+  "obs": {
+   "q": "bài nào có hình chóp đều tứ giác rồi hỏi góc giữa cạnh bên với đáy không",
+   "ms": 3503,
+   "tags": {
+    "H": "Hình chóp",
+    "D": "Tam giác đều",
+    "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+    "C": "Góc đường thẳng – mặt phẳng"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "miss": null,
+   "top": [
+    {
+     "c": "lop11-131/1",
+     "stem": "Cho hình chóp đều $S.ABC$, cạnh đáy $a$, cạnh bên $b$.",
+     "parts": [
+      "a) Tính sin góc giữa cạnh bên và mặt đáy.",
+      "b) Tính tan góc giữa mặt đáy và mặt bên."
+     ]
+    },
+    {
+     "c": "l11d4-13/1",
+     "stem": "Cho khối chóp tam giác đều $S.ABC$ có cạnh đáy bằng $a$ và thể tích bằng $\\dfrac{a^3}{4\\sqrt3}$. Gọi $H$ là hình chiếu vuông góc của $S$ lên mặt phẳng $(ABC)$.",
+     "parts": [
+      "a) $H$ là trọng tâm của tam giác $ABC$.",
+      "b) $AH=\\dfrac{a\\sqrt3}{2}$.",
+      "c) $SH=2a$.",
+      "d) Góc giữa cạnh bên và mặt đáy bằng $60^\\circ$."
+     ]
+    },
+    {
+     "c": "l11d3-105/1",
+     "stem": "Cho hình chóp đều $S.ABC$ đáy là tam giác đều tâm $O$ cạnh $3a$, $SA=a\\sqrt6$.",
+     "parts": [
+      "a) Góc phẳng nhị diện $[S,BC,A]=60^\\circ$.",
+      "b) Khoảng cách từ $A$ đến $(SBC)$ bằng $\\dfrac{3a\\sqrt{15}}{5}$.",
+      "c) $SO=a\\sqrt3$.",
+      "d) Góc giữa $SA$ và mặt đáy bằng $45^\\circ$."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "câu 4",
+  "ok": null,
+  "obs": {
+   "q": "mình cần câu Oxyz viết phương trình mặt cầu có tâm và đi qua một điểm",
+   "ms": 2686,
+   "tags": {
+    "H": "Mặt cầu / khối cầu (đứng một mình)",
+    "O": "Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc)"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "miss": null,
+   "top": [
+    {
+     "c": "ck5-o26/1",
+     "stem": "Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là kilômét), người ta đặt một trạm thu phát sóng điện thoại được đặt ở vị trí $A(-1;2;-3)$. Biết rằng trạm thu phát sóng được thiết kế với b",
+     "parts": []
+    },
+    {
+     "c": "ck5-o30/1",
+     "stem": "Phần mềm mô phỏng thiết bị thám hiểm đại dương có dạng hình cầu trong không gian $Oxyz$. Biết tọa độ tâm mặt cầu là $I(360;200;400)$ và bán kính $r=2$ m. Phương trình của mặt cầu là",
+     "parts": []
+    },
+    {
+     "c": "ck5-o31/1",
+     "stem": "Trong không gian với hệ tọa độ $Oxyz$, đơn vị trên mỗi trục là mét, một ngọn hải đăng được đặt ở vị trí $I(21;35;50)$. Biết ngọn hải đăng đó được thiết kế với đường kính phủ sáng là 8 km. Phương trình",
+     "parts": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "câu 5",
+  "ok": null,
+  "obs": {
+   "q": "soạn giúp tôi 1 bài thực tế về cái lều hình chóp để học sinh tính thể tích",
+   "ms": 2945,
+   "tags": {
+    "H": "Hình chóp",
+    "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý. Thầy cô muốn hình gì?",
+   "next": "Thầy cô muốn hình gì?",
+   "miss": null,
+   "top": [
+    {
+     "c": "ck5-t14/1",
+     "stem": "Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AC=2a$, $SA\\perp(ABC)$ và $SA=a$. Điểm $I$ thuộc cạnh $SB$ sao cho $SI=\\frac13 SB$. Thể tích khối tứ diện $SAIC$ bằng",
+     "parts": []
+    },
+    {
+     "c": "ck5-v1/1",
+     "stem": "Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $1$, góc giữa cạnh bên và mặt đáy bằng $60^\\circ$. Gọi $A',B',C'$ lần lượt là các điểm đối xứng của $A,B,C$ qua $S$. Thể tích của khối bát diện $ABC",
+     "parts": []
+    },
+    {
+     "c": "ck5-v11/1",
+     "stem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành và có thể tích $V$. Gọi $E$ là điểm trên cạnh $SC$ sao cho $EC=2ES$. Gọi $(\\alpha)$ là mặt phẳng chứa đường thẳng $AE$ và song song với đường thẳ",
+     "parts": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "lượt gọi",
+  "ok": null,
+  "obs": "5 | 28528 | 1443 | 66557 | 0"
+ }
+]

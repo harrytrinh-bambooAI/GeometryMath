@@ -1,0 +1,42 @@
+[
+ {
+  "name": "\"Bài này trong kho chưa có lời giải.\"",
+  "ok": true
+ },
+ {
+  "name": "sau bấm (giả lập không có mẫu)",
+  "ok": null,
+  "obs": ") \n𝑆\n𝐵\n𝐴\n^\nSBA\n là góc phẳng nhị diện \n[\n𝑆\n,\n𝐵\n𝐶\n,\n𝐴\n]\n[S,BC,A].\nb) \n𝑆\n𝐶\n𝐴\n^\nSCA\n là góc phẳng nhị diện \n[\n𝑆\n,\n𝐵\n𝐶\n,\n𝐴\n]\n[S,BC,A].\nc) \n𝑆\n𝑀\n𝐴\n^\nSMA\n là góc phẳng nhị diện \n[\n𝑆\n,\n𝐵\n𝐶\n,\n𝐴\n]\n[S,BC,A].\nd) Số đo nhị diện \n[\n𝑆\n,\n𝐵\n𝐶\n,\n𝐴\n]\n[S,BC,A] bằng \n60\n∘\n60\n∘\n.\n\nBài này trong kho chưa có lời giải.\n\nNguồn: toan tap quan he vuong goc trong khong gian the tich hinh khoi, trang 61, Câu 19\n\nTạo lời giải với AI\nTạo mới với AI\nDùng bài gần nhất\nXem bài khác cùng dạng\nĐổi điều kiện"
+ },
+ {
+  "name": "báo lỗi rõ, không lưu câu thất bại làm lời giải",
+  "ok": true,
+  "obs": "AI giả lập không có lời giải mẫu cho đề này; chạy với AI thật để tạo lời giải (mã yêu cầu: 01a2af51-18fc-7270-99da-e2d91fc45e58) \nThử lại"
+ },
+ {
+  "name": "còn nút tạo lại",
+  "ok": true
+ },
+ {
+  "name": "GV-B không thấy lời giải",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "GV trường khác không thấy lời giải",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "gọi lại vẫn chạy AI (không khoá): 503",
+  "ok": true,
+  "obs": [
+   503,
+   {
+    "code": "DEPENDENCY_UNAVAILABLE",
+    "message": "AI giả lập không có lời giải mẫu cho đề này; chạy với AI thật để tạo lời giải",
+    "requestId": "01a2af51-1f50-72a4-bd02-09e77a4f0351"
+   }
+  ]
+ }
+]

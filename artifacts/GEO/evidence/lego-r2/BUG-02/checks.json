@@ -1,0 +1,43 @@
+[
+ {
+  "name": "sau Nhận",
+  "ok": null,
+  "obs": {
+   "parts": [
+    "a) Gọi $M$ là trung điểm của $BC$. Chứng minh $BC\\perp(SAM)$.",
+    "b) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.",
+    "c) Tính thể tích khối chóp $S.ABC$."
+   ],
+   "answer": "60°; V = a³/8",
+   "sol": "Gọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của (AHK) và (ABC) qua A, song song BC; góc cần tìm bằng góc AMS.\nAM = a/2; tan AMS = SA / AM = √3\nVậy góc giữa (AHK) và (ABC) bằng 60°.\nDiện tích ABC = a²√3/4, thể tích V = SA · diện tích / 3 = a³/8."
+  }
+ },
+ {
+  "name": "còn lời giải sau Nhận",
+  "ok": true
+ },
+ {
+  "name": "đáp số có thể tích",
+  "ok": true,
+  "obs": "60°; V = a³/8"
+ },
+ {
+  "name": "lời giải không thừa \"Vậy góc bằng\" sau kết luận thể tích",
+  "ok": true,
+  "obs": "của (AHK) và (ABC) qua A, song song BC; góc cần tìm bằng góc AMS.\nAM = a/2; tan AMS = SA / AM = √3\nVậy góc giữa (AHK) và (ABC) bằng 60°.\nDiện tích ABC = a²√3/4, thể tích V = SA · diện tích / 3 = a³/8."
+ },
+ {
+  "name": "sau đổi SA",
+  "ok": null,
+  "obs": {
+   "parts": [
+    "a) Gọi $M$ là trung điểm của $BC$. Chứng minh $BC\\perp(SAM)$.",
+    "b) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.",
+    "c) Tính thể tích khối chóp $S.ABC$."
+   ],
+   "answer": "45°; V = a³√3/24",
+   "sol": "Gọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của (AHK) và (ABC) qua A, song song BC; góc cần tìm bằng góc AMS.\nAM = a/2; tan AMS = SA / AM = 1\nVậy góc giữa (AHK) và (ABC) bằng 45°.\nDiện tích ABC = a²√3/4, thể tích V = SA · diện tích / 3 = a³√3/24.",
+   "machine": "review"
+  }
+ }
+]

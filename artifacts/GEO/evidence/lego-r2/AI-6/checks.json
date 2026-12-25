@@ -1,0 +1,12 @@
+[
+ {
+  "name": "chữ đọc",
+  "ok": null,
+  "obs": "Đề tôi đọc được\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bằng \n𝑎\n6\n11\na\n11\n6\n\t​\n\n\t​\n\n. Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC."
+ },
+ {
+  "name": "giữ nguyên chữ in sai \"bàng\" hoặc đánh dấu chỗ đã sửa",
+  "ok": false,
+  "obs": "Đề tôi đọc được\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bằng \n𝑎\n6\n11\na\n11\n6\n\t​\n\n\t​\n\n. Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC."
+ }
+]

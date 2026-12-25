@@ -1,0 +1,21 @@
+[
+ {
+  "name": "GV thứ 4 thấy",
+  "ok": null,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của ("
+ },
+ {
+  "name": "GV thứ 4 còn chỗ \"Báo sai\" khi lời giải đã 3 người kiểm",
+  "ok": false,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của (AHK) và (ABC) qua A, song song BC; góc cần tìm bằng góc AMS.\nAM = a/2; tan AMS ="
+ },
+ {
+  "name": "API báo sai sau 3 đúng: nhãn về ai",
+  "ok": true,
+  "obs": {
+   "source": "ai",
+   "confirmed": 3,
+   "threshold": 3
+  }
+ }
+]
