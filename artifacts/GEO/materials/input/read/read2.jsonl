@@ -1,0 +1,234 @@
+{"id": "lop11-005", "E": [], "parts": [{"id": "a", "C": "C.VG.MP-MP", "P": []}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-011", "E": [["E.TAM", "S.MAT-DAY"], ["E.TRONG-TAM", "S.MAT-BEN"]], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "lac-de", "note": "lời giải của mã đề khác (khoảng cách A-SB, G của SAB)"}
+{"id": "lop11-020", "E": [["E.HINH-CHIEU", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.VG.MP-MP", "P": []}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "lop11-025", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.VG.MP-MP", "P": []}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.MAT-BEN", "P.MAT-PHU"]}], "sol": "so-luoc", "note": "lời giải chỉ có ý b"}
+{"id": "lop11-027", "E": [], "parts": [{"id": "a", "C": "C.TT.KHOI", "P": []}, {"id": "b", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11-028", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "c", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "so-luoc", "note": "ý c bị cắt giữa chừng"}
+{"id": "lop11-029", "E": [["E.TRONG-TAM", "S.MAT-DAY"]], "parts": [{"id": "a", "C": "C.TT.KHOI", "P": []}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": "G là chân đường cao của lăng trụ"}
+{"id": "lop11-030", "E": [["E.TRONG-TAM", "S.MAT-DAY"]], "parts": [{"id": "a", "C": "C.TT.KHOI", "P": []}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": "G là chân đường cao của lăng trụ"}
+{"id": "lop11-033", "E": [], "parts": [{"id": "a", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}, {"id": "b", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "c", "C": "C.GOC.MP-MP", "P": ["P.MAT-BEN"]}, {"id": "d", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "lop11-039", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}, {"id": "b", "C": "C.KC.DIEM-MP", "P": ["P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-045", "E": [], "parts": [{"id": "a", "C": "C.TT.KHOI", "P": []}, {"id": "b", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "lop11-052", "E": [], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-059", "E": [], "parts": [{"id": "a", "C": "C.VG.MP-MP", "P": []}, {"id": "b", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}, {"id": "c", "C": "C.TT.KHOI", "P": []}], "sol": "lac-de", "note": "lời giải là đề trắc nghiệm khác"}
+{"id": "lop11-061", "E": [], "parts": [{"id": "a", "C": "C.TT.KHOI", "P": []}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "lop11-065", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "lac-de", "note": "lời giải của bản đề vuông tại A (lop11-066)"}
+{"id": "lop11-066", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-073", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.VG.DT-MP", "P": []}, {"id": "c", "C": "C.VG.DT-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-076", "E": [["E.HINH-CHIEU", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.VG.MP-MP", "P": []}, {"id": "b", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "c", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-078", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.VG.DT-DT", "P": []}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-080", "E": [], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.VG.MP-MP", "P": []}], "sol": "so-luoc", "note": "lời giải bị cắt ở ý a"}
+{"id": "lop11-092", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TRONG-TAM", "S.MAT-DAY"]], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-100", "E": [["E.DOI-XUNG", null], ["E.TRUNG-DIEM", "S.CANH"]], "parts": [{"id": "a", "C": "C.GT.THIET-DIEN", "P": []}, {"id": "b", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "day-du", "note": "E, F trên tia kéo dài: tạm ghi đối xứng", "unsure": ["E"]}
+{"id": "lop11-105", "E": [], "parts": [{"id": "a", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}, {"id": "b", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-106", "E": [["E.GIAO", null], ["E.MP-PHU", null]], "parts": [{"id": "a", "C": "C.GT.HINH-GI", "P": []}, {"id": "b", "C": "C.DAI", "P": []}], "sol": "so-luoc", "note": "lời giải chỉ còn một dòng"}
+{"id": "lop11-134", "E": [], "parts": [{"id": "a", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "b", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-137", "E": [], "parts": [{"id": "a", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-142", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.VG.DT-DT", "P": []}, {"id": "b", "C": "C.VG.DT-DT", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-147", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-150", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.GT.DIEM", "P": []}, {"id": "b", "C": "C.GT.TUYEN", "P": []}, {"id": "c", "C": "C.GT.TUYEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-159", "E": [["E.TAM", "S.MAT-DAY"], ["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.GT.DIEM", "P": []}, {"id": "b", "C": "C.GT.DIEM", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-160", "E": [], "parts": [{"id": "a", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11-165", "E": [], "parts": [{"id": "a", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN", "P.MAT-CHEO"]}], "sol": "so-luoc", "note": "thiếu ý b"}
+{"id": "lop11-166", "E": [["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.GT.TUYEN", "P": []}, {"id": "b", "C": "C.GT.TUYEN", "P": []}, {"id": "c", "C": "C.GT.TUYEN", "P": []}, {"id": "d", "C": "C.GT.TUYEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-168", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TI-SO", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.MAT-BEN"]], "parts": [{"id": "a", "C": "C.GT.DIEM", "P": []}, {"id": "b", "C": "C.GT.DIEM", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-174", "E": [], "parts": [{"id": "a", "C": "C.GT.HINH-CHIEU", "P": []}, {"id": "b", "C": "C.GT.HINH-CHIEU", "P": []}, {"id": "c", "C": "C.GT.HINH-CHIEU", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-176", "E": [["E.TI-SO", "S.CANH-BEN"], ["E.TI-SO", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.SS.DT-MP", "P": []}, {"id": "b", "C": "C.SS.DT-MP", "P": []}, {"id": "c", "C": "C.SS.DT-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-177", "E": [["E.TAM", "S.MAT-DAY"], ["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.GT.DIEM", "P": []}, {"id": "b", "C": "C.GT.DIEM", "P": []}, {"id": "c", "C": "C.GT.DONG-QUY", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-184", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.GIAO", null]], "parts": [{"id": "a", "C": "C.SS.DT-DT", "P": []}, {"id": "b", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-201", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-202", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-211", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TI-SO", "S.CANH-DAY"], ["E.MP-PHU", null], ["E.GIAO", null]], "parts": [{"id": "a", "C": "C.SS.DT-DT", "P": []}, {"id": "b", "C": "C.SS.DT-MP", "P": []}, {"id": "c", "C": "C.SS.MP-MP", "P": []}, {"id": "d", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-213", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.SS.MP-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-216", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.SS.DT-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-222", "E": [["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-225", "E": [["E.DIEM-THUOC", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.GT.THIET-DIEN", "P": []}, {"id": "b", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-228", "E": [["E.DIEM-THUOC", "S.CANH-DAY"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-241", "E": [["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-242", "E": [["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-244", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.TI-SO", "S.CANH"], ["E.GIAO", null]], "parts": [{"id": "a", "C": "C.GT.DIEM", "P": []}, {"id": "b", "C": "C.GT.TUYEN", "P": []}, {"id": "c", "C": "C.GT.DONG-QUY", "P": []}, {"id": "d", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-252", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-262", "E": [], "parts": [{"id": "_", "C": "C.GT.HINH-CHIEU", "P": []}], "sol": "khong", "note": "câu lý thuyết phép chiếu song song"}
+{"id": "lop11-268", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11-271", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.TI-SO", "S.CANH"]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-275", "E": [["E.TAM", "S.MAT-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GT.TUYEN", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11-276", "E": [], "parts": [{"id": "_", "C": "C.SS.DT-MP", "P": []}], "sol": "so-luoc", "note": "giải thích một dòng"}
+{"id": "lop11-294", "E": [], "parts": [{"id": "_", "C": "C.SS.DT-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-295", "E": [["E.TRONG-TAM", "S.MAT"]], "parts": [{"id": "_", "C": "C.SS.DT-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-298", "E": [["E.DIEM-THUOC", "S.MAT-BEN"], ["E.DIEM-THUOC", "S.CHEO-DAY"]], "parts": [{"id": "a", "C": "C.SS.DT-MP", "P": []}, {"id": "b", "C": "C.SS.DT-DT", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11-299", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.GIAO", null]], "parts": [{"id": "a", "C": "C.SS.MP-MP", "P": []}, {"id": "b", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-cdbtvmck-p8-bt2tn", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-cdmnmtmc-p248-c51mtcu", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "so-luoc", "note": "vài dòng, công thức hỏng"}
+{"id": "lop11c7-cdqhvgtk-p123-c19choh", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-cdqhvgtk-p124-c21chot", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-cdqhvgtk-p131-c30chot", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-TD"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-cdqhvgtk-p271-c25chol", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-cdqhvgtk-p354-c12", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-cdqhvgtk-p523-c74choh", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-dvdc-p232-cau19", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-dvdc-p354-cau231", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-hnams-p1-c4", "E": [], "parts": [{"id": "a", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.MAT-BEN", "P.MAT-CHEO"]}, {"id": "c", "C": "C.KC.SS", "P": ["P.MAT-XIEN"]}], "sol": "khong", "note": ""}
+{"id": "lop11c7-hoc247-201876-p1-cauhoi", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-hoc247-260213-p1-cauhoi", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-kda-p363-c56", "E": [["E.TRONG-TAM", "S.MAT"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-kda-p364-c67", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-kda-p364-c70", "E": [["E.TRONG-TAM", "S.MAT-BEN"], ["E.TRONG-TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-kda-p365-c73", "E": [["E.TRONG-TAM", "S.MAT"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-kddtt4-p264-c72choh", "E": [["E.TRUNG-DIEM", "S.CHEO-DAY"]], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-kddtt4-p274-c86choh", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-knttvcs-p186-cau50", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-lvd-p47-nhm2b14", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p48-nhm2b17", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p52-dng4b7", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p55-rnluynln1c17", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p55-rnluynln1c18", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p56-rnluynln1c25", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p59-rnluynln2c14", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p59-rnluynln2c15", "E": [], "parts": [{"id": "_", "C": "C.MC.NOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p59-rnluynln2c17", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p65-rnluynln3c20", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p65-rnluynln3c26", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-lvd-p69-rnluync17", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-nnd-p7-btptrcnghimc2", "E": [["E.TI-SO", "S.CANH-BEN"], ["E.MP-PHU", null], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-nnd-p8-btptrcnghimc17", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TI-SO", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-pnl-p164-trlingnc14", "E": [["E.DIEM-THUOC", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p197-trcnghimc21", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p62-c6", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p63-c8", "E": [["E.DIEM-THUOC", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p70-c20", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p70-c21", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-CHEO", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p71-c23", "E": [["E.TRUNG-DIEM", "S.CHEO-DAY"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p73-c25", "E": [["E.TAM", "S.MAT-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-CHEO", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p76-trcnghimc11", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-pnl-p82-trcnghimc51", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-qhvgtkgp-p243-c2choh", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "so-luoc", "note": "lời giải trích xuất hỏng, dính đoạn bài khác"}
+{"id": "lop11c7-tt-p102-c37", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.MAT-TD"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-tt-p13-c18", "E": [["E.TRUNG-DIEM", "S.CANH"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-TD"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-tt-p9-vd21", "E": [["E.TRUNG-DIEM", "S.CANH"]], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-tt-p92-vd74", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-tt-p93-vd78", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-tt-p97-c10", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-tt-p98-c16", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-tt-p99-c21", "E": [["E.HINH-CHIEU", "S.KHAC"]], "parts": [{"id": "a", "C": "C.KC.DIEM-DT", "P": ["P.MAT-CHEO"]}, {"id": "b", "C": "C.DAI", "P": []}, {"id": "c", "C": "C.KC.DIEM-DT", "P": ["P.DAY"]}, {"id": "d", "C": "C.KC.DIEM-DT", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "lop11c7-ttqhvg-p23-c10", "E": [["E.TI-SO", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-ttqhvg-p23-c4", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "khong", "note": ""}
+{"id": "lop11c7-ttqhvg-p23-c7", "E": [["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "khong", "note": ""}
+{"id": "official-2018-tn18-101-tn15", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "official-2018-tn18-101-tn20", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "khong", "note": ""}
+{"id": "official-2018-tn18-101-tn33", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "official-2018-tn18-101-tn49", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "official-2019-tn19-101-tn22", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "official-2019-tn19-101-tn27", "E": [], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "khong", "note": "bài hình trụ, hỏi bán kính"}
+{"id": "official-2019-tn19-101-tn33", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "official-2019-tn19-101-tn7", "E": [], "parts": [{"id": "_", "O": "O.DT.VTCP"}], "sol": "khong", "note": ""}
+{"id": "official-2020-tn20-101-tn19", "E": [], "parts": [{"id": "_", "O": "O.DT.VTCP"}], "sol": "khong", "note": ""}
+{"id": "official-2020-tn20-101-tn27", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "official-2020-tn20-101-tn30", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "khong", "note": ""}
+{"id": "official-2021-tn21-101-tn19", "E": [], "parts": [{"id": "_", "C": "C.DT.XQ-TP", "P": [], "unsure": ["C"]}], "sol": "khong", "note": "công thức diện tích mặt cầu, không gắn đa diện"}
+{"id": "official-2021-tn21-101-tn22", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "official-2021-tn21-101-tn3", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "khong", "note": ""}
+{"id": "official-2022-tn22-101-tn23", "E": [], "parts": [{"id": "_", "O": "O.DT.VTCP"}], "sol": "khong", "note": ""}
+{"id": "official-2022-tn22-101-tn43", "E": [], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "khong", "note": "mặt cầu gắn hình nón"}
+{"id": "official-2023-tn23-101-tn19", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "khong", "note": ""}
+{"id": "official-2024-tn24-101-tn26", "E": [], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "khong", "note": "hỏi chiều cao khối chóp"}
+{"id": "official-2024-tn24-101-tn3", "E": [], "parts": [{"id": "_", "O": "O.DT.VTCP"}], "sol": "khong", "note": ""}
+{"id": "official-2025-mh25-tn4", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "official-2025-tn25-101-tn12", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "official-2025-tn25-102-ds4", "E": [], "parts": [{"id": "a", "O": "O.VEC.TVH"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": null, "unsure": ["O"]}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "khong", "note": "THIEU-NODE: ý c tính hệ số beta từ quãng đường (vận tốc - tích phân), không phải dạng Oxyz"}
+{"id": "official-2025-tn25-102-tn12", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "khong", "note": ""}
+{"id": "official-2025-tn25-102-tn7", "E": [], "parts": [{"id": "_", "O": "O.MP.VTPT"}], "sol": "khong", "note": ""}
+{"id": "official-2026-tn26-0102-tln1", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "oxyz-003", "E": [], "parts": [{"id": "a", "O": "O.VTTD"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.MC.PT"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-008", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-010", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-019", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-020", "E": [], "parts": [{"id": "_", "O": "O.DT.VTCP", "unsure": ["O"]}], "sol": "day-du", "note": "dùng hình chiếu lên trục nhưng hỏi VTCP"}
+{"id": "oxyz-022", "E": [], "parts": [{"id": "_", "O": "O.MC.DOC"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-023", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": "O.MP.PT"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-033", "E": [], "parts": [{"id": "a", "O": "O.HC-DX"}, {"id": "b", "O": "O.HC-DX"}, {"id": "c", "O": "O.HC-DX"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-046", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-052", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-058", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.MP.VTPT"}, {"id": "c", "O": "O.MP.PT"}, {"id": "d", "O": "O.MP.VTPT"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-059", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.HC-DX"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-063", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-064", "E": [], "parts": [{"id": "_", "O": "O.VTTD", "unsure": ["O"]}], "sol": "day-du", "note": "bóng đoạn thẳng: tìm giao điểm rồi cộng độ dài"}
+{"id": "oxyz-067", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-070", "E": [], "parts": [{"id": "a", "O": "O.MP.PT"}, {"id": "b", "O": "O.MP.PT"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-075", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-082", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-083", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-086", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-091", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-109", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-110", "E": [], "parts": [{"id": "_", "O": "O.HC-DX"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-111", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "day-du", "note": ""}
+{"id": "oxyz-113", "E": [], "parts": [{"id": "_", "O": "O.HC-DX"}], "sol": "so-luoc", "note": "một dòng đáp số"}
+{"id": "oxyz-116", "E": [], "parts": [{"id": "_", "O": "O.HC-DX"}], "sol": "so-luoc", "note": "một dòng đáp số"}
+{"id": "thithu-2025-ams2-ds2", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.DT.VTCP"}, {"id": "c", "O": "O.VEC.TVH"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-ams2-tn6", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-ams2-tn9", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-bacgiang2-ds3", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.VEC.TVH"}, {"id": "c", "O": "O.CUC-TRI"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-bacgiang2-tln6", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-bacgiang2-tn11", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-bariavungtau-p2-phaniicau1", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.MP.VTPT"}, {"id": "c", "O": "O.GOC"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-bariavungtau-p4-phaniiicau6", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-binhphuoc1-ds4", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.MP.VTPT"}, {"id": "c", "O": "O.MP.VTPT"}, {"id": "d", "O": "O.GOC"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-binhphuoc1-tln1", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-binhphuoc1-tn7", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-binhphuoc1-tn8", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-chuyenhalong-p2-phanicau10", "E": [["E.TRUC-TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-chuyenhalong-p2-phanicau5", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-chuyenhalong-p4-phaniiicau6", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-chuyenhungvuong-p1-phanicau5", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-chuyenhungvuong-p2-phanicau8", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-chuyenhungvuong-p3-phaniicau2", "E": [], "parts": [{"id": "a", "O": "O.DT.VTCP"}, {"id": "b", "O": "O.VTTD"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-chuyenhungvuong-p4-phaniiicau4", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-chuyenthaibinh-p2-phanicau11", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-chuyenthaibinh-p5-phaniiicau3", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-CHEO", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-daklak-p2-phanicau11", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-danang-p1-phanicau8", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-gialai10-p1-phanicau1", "E": [], "parts": [{"id": "_", "O": "O.MP.VTPT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-gialai10-p2-phanicau10", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-gialai10-p4-phaniiicau1", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-gialai10-p5-phaniiicau6", "E": [], "parts": [{"id": "_", "O": "O.MC", "unsure": ["O"]}], "sol": "so-luoc", "note": "lời giải dừng ở phương trình, chưa ra đáp số; hỏi thể tích viên bi (mặt cầu) đặt hệ tọa độ"}
+{"id": "thithu-2025-haiduong-p1-phanicau4", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-haiduong-p2-phanicau9", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-hanoi-tn11", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-hatinh-tln3", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-haugiang1-ds2", "E": [], "parts": [{"id": "a", "O": "O.MP.VTPT"}, {"id": "b", "O": "O.DT.VTCP"}, {"id": "c", "O": "O.GOC"}, {"id": "d", "O": "O.MP.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-haugiang1-tln2", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.KHAC"], "unsure": ["P"]}], "sol": "khong", "note": "không đặt tên đỉnh"}
+{"id": "thithu-2025-haugiang1-tn7", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-haugiang2-tln4", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-haugiang2-tn11", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-haugiang2-tn9", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-hoabinh2-p2-phaniicau2", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.DT.VTCP"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "so-luoc", "note": "ý d không ra phương trình"}
+{"id": "thithu-2025-hoabinh2-p4-phaniiicau4", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": "công thức cuối lệch hệ số (49/8 và 49/32)"}
+{"id": "thithu-2025-hue-tn11", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-hungyen-tn12", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-khanhhoa-p1-phanicau2", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-khanhhoa-p4-phaniiicau6", "E": [["E.TAM", "S.MAT-DAY"], ["E.TRONG-TAM", "S.MAT-BEN"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-laichau-ds1", "E": [], "parts": [{"id": "a", "O": "O.DT.PT"}, {"id": "b", "O": "O.GOC"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.KC", "unsure": ["O"]}], "sol": "khong", "note": "ý d (tầm nhìn 800 m): tạm coi là bài khoảng cách"}
+{"id": "thithu-2025-laichau-tln4", "E": [], "parts": [{"id": "_", "O": "O.MC.DOC", "unsure": ["O"]}], "sol": "khong", "note": "đường kính vùng cầu"}
+{"id": "thithu-2025-laichau-tn12", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-lamdong-tn5", "E": [], "parts": [{"id": "_", "O": "O.MP.VTPT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-lamson-tn8", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-lamson-tn9", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-namdinh1-ds2", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.MP.VTPT"}, {"id": "c", "O": "O.MP.PT"}, {"id": "d", "O": "O.GOC"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-namdinh1-tln4", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-namdinhhk2-tln2", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-namdinhhk2-tn11", "E": [], "parts": [{"id": "_", "O": "O.DT.VTCP"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-nghean1-p4-phaniiicau6", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "thithu-2025-nghean3-p3-phaniiicau1", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-ninhbinh2-tln3", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-pbcht-ds3", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": "O.MP.VTPT"}, {"id": "d", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-pbcht-tn2", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-pbcht-tn4", "E": [], "parts": [{"id": "_", "O": "O.HC-DX"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-pbcht-tn6", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-thaibinh-ds1", "E": [], "parts": [{"id": "a", "O": "O.DT.VTCP"}, {"id": "b", "O": "O.MP.VTPT"}, {"id": "c", "O": "O.DT.VTCP"}, {"id": "d", "O": "O.DT.PT"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-thaibinh-tln4", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-thainguyen1-tn4", "E": [], "parts": [{"id": "_", "O": "O.HC-DX"}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-thanhhoa2-p6-phanicau3", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-thanhhoa2-p7-phanicau11", "E": [["E.HINH-CHIEU", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-tiengiang-p1-phanicau3", "E": [], "parts": [{"id": "_", "C": "C.GT.HINH-CHIEU", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-2025-tiengiang-p2-phanicau12", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "khong", "note": ""}
+{"id": "thithu-dhvinhlan1-p2-phnic10", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
