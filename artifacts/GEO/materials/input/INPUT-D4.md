@@ -1,5 +1,17 @@
 # Input đề thật đợt 4 (K-GEODATA2): dạng mỏng
-Phiên bản: v1.00 · 2026-12-26 · (BA) Kane
+Phiên bản: v1.01 · 2026-12-26 · (BA) Kane
+
+## v1.01 (K-GEODATA5): chép đáp án và lời giải vào 362 mục
+| | trước | sau |
+|---|---:|---:|
+| có đáp án | 67 | 139 (lop11d4 88, lop12d4 51) |
+| có lời giải | 11 | 129 (lop11d4 63, lop12d4 66) |
+
+- Chỉ chép từ nguồn, không tự giải. Nhiều lời giải lấy từ bản in cùng đề ở tài liệu khác trong kho; 30 mục có ghi rõ tài liệu / trang trong `note`, các mục chép chéo còn lại chưa ghi.
+- Còn 223 mục chưa có đáp án và 233 mục chưa có lời giải: không có nghĩa là nguồn không có. Một phần (chủ yếu khoi-da-dien-443 và qhvg-knttvcs) còn chép được nhưng chưa làm.
+- Vài mục chỉ chép một phần lời giải: `l11d4-264`, `l12d4-34`, `-59`, `-67`. `l12d4-41` đáp án lấy từ câu hỏi khác dữ kiện giống (hỏi diện tích), cần QC kiểm.
+- `l11d4-246`: nguồn gạch chân D nhưng lời giải kết luận C; giữ C, ghi trong `note`.
+- Tự soát 20 lời giải ngẫu nhiên (random.seed 11) so trang nguồn: sai 0.
 
 ## Số mục mới: 362 không trùng (kho không trùng 1.755 → 2.117; mốc "trước" đã gồm thithu4 của Celine)
 `check_input.py`: exit 0, 0 lỗi, 2.145 mục, trùng nội dung 28 (không tăng do đợt 4). `tag_input.py` + `check_tags.py`: exit 0, 0 lỗi.
@@ -82,10 +94,11 @@ Kết quả: 14 dạng tăng, 8 dạng đạt ≥ 5 bài, tổng 87 → 134 lư�
 `l11d4-11`, `-44`, `-108`, `-189`, `-269`; `l12d4-41`, `-46`.
 
 ## Nợ chất lượng
-1. 295 mục `answer = null` ("không có ở trang đã đọc", chưa chắc cả tài liệu không có); 351 mục chưa có lời giải, kể cả khi tài liệu có.
+1. 223 mục `answer = null`, 233 mục chưa có lời giải (v1.00: 295 và 351), kể cả khi tài liệu có.
 2. Lớp 12 hay 11 gán theo tài liệu nguồn (khối đa diện, tròn xoay = 12), nên thể tích lăng trụ có ở cả hai lô.
 3. `has_figure` chỉ đánh theo chữ "hình vẽ / hình bên" trong đề; chưa cắt hình.
 4. `year` trống.
 
 ## Lịch sử
+- v1.01 · 2026-12-26 · (BA) Kane · chép 72 đáp án, 118 lời giải (K-GEODATA5).
 - v1.00 · 2026-12-26 · (BA) Kane · bản đầu.
