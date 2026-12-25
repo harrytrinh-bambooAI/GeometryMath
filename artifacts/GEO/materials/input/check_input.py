@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Kiểm input đề thật (đợt tải 1). Phiên bản: v1.00 · 2026-12-25.
+"""Kiểm input đề thật. Phiên bản: v1.01 · 2026-12-25 (thêm đếm trùng nội dung).
 exit 0: mọi dòng items/*.jsonl hợp lệ, mọi tệp gốc trong manifest tồn tại + khớp sha256.
 In thống kê theo lô / topic / format / năm."""
-import csv, glob, hashlib, json, os, sys
+import csv, glob, hashlib, json, os, re, sys
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +34,7 @@ for m in sorted(glob.glob(os.path.join(HERE, "manifest", "*.csv"))):
             errs.append(f"{os.path.basename(m)}:{i} sha256 lệch {r.get('file')}")
         files.add(r.get("file"))
 
-ids, st = set(), Counter()
+ids, st, seen = set(), Counter(), Counter()
 by = {k: Counter() for k in ("lot", "topic", "format", "year", "answer")}
 for j in sorted(glob.glob(os.path.join(HERE, "items", "*.jsonl"))):
     for i, line in enumerate(open(j, encoding="utf-8"), 1):
@@ -62,11 +62,14 @@ for j in sorted(glob.glob(os.path.join(HERE, "items", "*.jsonl"))):
         if d["format"] == "DS" and len(d.get("parts") or []) != 4: errs.append(f"{where} DS cần 4 parts")
         if d.get("figure_file") and not os.path.isfile(os.path.join(RAW, d["figure_file"])):
             errs.append(f"{where} không có ảnh hình {d['figure_file']}")
+        key = re.sub(r"[^0-9a-zà-ỹ]", "", re.sub(r"\\[a-zA-Z]+", "", str(d["stem"]).lower()))[:160]
+        seen[key] += 1
         for k in ("lot", "topic", "format", "year"):
             by[k][d.get(k)] += 1
         by["answer"]["có đáp án" if d["answer"] not in (None, "") else "không đáp án"] += 1
 
-print(f"tệp gốc: {len(files)} · câu/bài: {len(ids)}")
+dup = sum(n - 1 for n in seen.values() if n > 1)
+print(f"tệp gốc: {len(files)} · câu/bài: {len(ids)} · trùng nội dung: {dup} · không trùng: {len(ids) - dup}")
 for k, c in by.items():
     print(f"  {k}: " + ", ".join(f"{a}={b}" for a, b in sorted(c.items(), key=lambda x: str(x[0]))))
 for e in errs[:50]:
