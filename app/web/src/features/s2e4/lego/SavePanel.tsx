@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { btn, SolutionBlock, Statement } from './ItemPanel.tsx';
-import type { Primary } from './logic.ts';
+import { savedPlace, type Primary } from './logic.ts';
 import type { Draft, Duplicate, SaveResult } from './types.ts';
 
 export function SavePanel({
@@ -26,13 +26,14 @@ export function SavePanel({
   onNew: () => void;
 }) {
   const pending = saved.form.status === 'moi-cho-soat';
+  const place = savedPlace(saved, draft);
   return (
     <>
       <section className="card s2e4-card lg-done" data-testid="s2e4-lego-saved" role="status">
         <div className="s2e4-row">
           <h2 className="s2e4-h">
             <Icon name="check" inline />
-            Đã lưu vào "Kho của tôi"
+            {place.title}
           </h2>
           <span className="s2e4-grow" />
           {pending && <span className="chip yel">Mới, chờ soát</span>}
@@ -56,9 +57,9 @@ export function SavePanel({
           ))}
         </div>
         {pending && <p className="lg-small">Chỉ thầy cô và người soát nội dung thấy dạng mới và bài này cho tới khi được soát.</p>}
-        <Link className="lg-link" to="/gv/kho-de-cua-toi">
+        <Link className="lg-link" to={place.to}>
           <Icon name="layers" />
-          Xem trong Kho của tôi
+          {place.link}
         </Link>
       </section>
       <section className="card s2e4-card">

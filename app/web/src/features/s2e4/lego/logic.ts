@@ -126,6 +126,16 @@ export function canConfirm(
   return !mine && !x.proposal && !!x.solution && x.solutionSource === 'ai';
 }
 
+/**
+ * Chỗ bài vừa chốt thật sự nằm. Đề chưa có sổ lời giải thì máy chủ trả `saved.docId` = id nháp
+ * (LegoSaveService.remember) và "Kho của tôi" (chỉ liệt kê sổ lời giải) không có bài đó.
+ */
+export function savedPlace(saved: { docId: string }, draft: { id: string; solution: string | null }) {
+  if (saved.docId !== draft.id) return { title: 'Đã lưu vào "Kho của tôi"', to: '/gv/kho-de-cua-toi', link: 'Xem trong Kho của tôi' };
+  const title = `Đã lưu vào dạng · đang ở mục Chỉnh nháp${draft.solution ? '' : ', chưa có lời giải'}`;
+  return { title, to: '/gv/chinh-nhap', link: 'Xem trong Chỉnh nháp' };
+}
+
 /** PO §3: đề đủ đáp số, lời giải và không còn đề xuất đang chờ. */
 export const canFinalize = (d: Draft) => !!d.answer && !!d.solution && !d.proposal;
 

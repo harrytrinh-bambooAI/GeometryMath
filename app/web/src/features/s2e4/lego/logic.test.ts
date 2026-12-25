@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -191,4 +191,17 @@ test('dựng lời giải quá giờ: nháp chưa có lời giải thì có "Ki�
   assert.equal(canRecheck(draft({ solution: null, solutionSource: null })), true);
   assert.equal(canRecheck(draft()), false);
   assert.equal(canRecheck(draft({ solution: null, proposal: pending })), false);
+});
+
+test('thẻ đã lưu: có sổ lời giải thì ở Kho của tôi', () => {
+  const p = savedPlace({ docId: 'doc-1' }, { id: 'draft-1', solution: 'x' });
+  assert.equal(p.title, 'Đã lưu vào "Kho của tôi"');
+  assert.equal(p.to, '/gv/kho-de-cua-toi');
+});
+
+test('thẻ đã lưu: máy chủ trả id nháp thì KHÔNG nói đã vào kho', () => {
+  const p = savedPlace({ docId: 'draft-1' }, { id: 'draft-1', solution: null });
+  assert.equal(p.title, 'Đã lưu vào dạng · đang ở mục Chỉnh nháp, chưa có lời giải');
+  assert.equal(p.to, '/gv/chinh-nhap');
+  assert.equal(savedPlace({ docId: 'draft-1' }, { id: 'draft-1', solution: 'x' }).title, 'Đã lưu vào dạng · đang ở mục Chỉnh nháp');
 });
