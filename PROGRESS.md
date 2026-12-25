@@ -1,4 +1,4 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 26/12/2026 04:30
+# PROGRESS · GeometryMath (GEO) · cập nhật 26/12/2026 05:41
 Mục tiêu: yêu cầu Harry 25/12 23:02 (`artifacts/GEO/work/lego/BAI-TOAN-PHAN-LOAI.md` v1.03 §10): chat ra đề trên app thật, khớp / tạo mới với AI, đọc ảnh, lưu vào dạng, tạo dạng mới, quay demo bằng chính hệ thống. → Đã làm đủ với AI GIẢ LẬP.
 Worktree `.claude/worktrees/geo-input-lego`, nhánh `worktree-geo-input-lego`, CHƯA push (H-01).
 
@@ -20,10 +20,11 @@ LUÔN `unset GEO_AI_PROVIDER GEO_AI_API_KEY` trước lệnh chạy app. Chỉ c
 Board Harry (`.claude/boards/OWNER.md`): H-01 push dữ liệu đề · H-03 ngưỡng giáo viên kiểm (tạm 3) · H-04 mở rộng kho 3.000 (mặc định: bổ sung có mục tiêu) · H-05 AI thật hay giả lập (mặc định giả lập) · H-06 lưu ảnh đề (mặc định lưu).
 Nợ dữ liệu: 866 bài chưa có lời giải; 157 chưa đáp án; ~283 lời giải chép lại chưa soát độc lập; SOLFIX-NOTES 21 mục nghi lệch; 6 nhãn Đáy lop11d3; l11d3-69 ý b; 5 đề ký hiệu toán ngoài `$`.
 
-## Lượt 26/12/2026 04:30 (Harry 26/12: lời đọc video, khoá ở retail, kho 3.000, AI thật, sửa lỗi sót)
-- Đã commit: Will video v1.02 có lời đọc + nợ giao diện (b23dd4c) · thithu4 311 bài (75c1d61, lời giải 218 ở 4743974) · d4 362 bài (5a1ab95) · cuoikyd5 261 bài (4743974) · d5 310 bài (5314074) · nhãn lần hai lô 7, 8, 9 (d240036, 10dfcf9). Kho: 2.716 mục, không trùng 2.683; đích 3.000.
-- CHƯA commit: phần AI thật của Justin (K-GEOUX27, số đo ở `artifacts/GEO/work/lego/ux/AI-REAL-R1.md`) + golden sinh lại + `final/` tạm cho thithu4, lop11d4, lop12d4 — vì `make verify` đỏ khi kho có lô chưa chốt nhãn và ca kiểm ghi cứng số kho.
-- Đang chạy: K-GEOUX30 Justin (kho chỉ nạp lô đã chốt, gỡ số ghi cứng, lệnh đồng bộ kho, 4 lỗi AI thật; giữ cụm CSDL; tệp thử `items/zz-thu.jsonl` là của Justin) · K-GEODATA9 Tiara (lô 10) · K-GEODATA10 Kane (lô d6) · K-GEODATA11 Celine (lô cd6).
-- Sau khi Justin xong: phiên chính chạy `make verify` → commit → đồng bộ kho (gộp read7–10 vào final, mở 2 dạng mới: vectơ lực, vị trí thừa nhận; quy ước KC hai điểm = O.KC) → K-GEOUX29 Anna chạy lại 6 ca trượt + 26 ca Vừa / Thấp → quay lại demo AI thật + lời đọc khớp phụ đề (tools/narrate.py).
-- Luật mới: không tải tự động từ toanmath (robots.txt cấm) → H-07. AI thật: `GEO_AI_PROVIDER=anthropic`, khoá chỉ qua biến; `make verify` / e2e vẫn unset để chạy giả lập.
-- Thẻ Harry còn mở: H-01, H-03, H-06, H-07.
+## Lượt 26/12/2026 05:41 (Harry 26/12: lời đọc video, khoá ở retail, kho 3.000, AI thật, sửa lỗi sót)
+- ĐÃ GIAO Harry: demo v1.03 quay trên app thật bằng AI thật Sonnet + lời đọc Google (`artifacts/GEO/work/lego/demo/lego-app-demo-v1.03.mp4`, 4:39; commit 31631f6). Khoá AI còn hiệu lực; khoá TTS ở `<repo chính>/.claude/secrets/` (ngoài git); hạn mức TTS 1 triệu ký tự / tháng, mới dùng ~15 nghìn.
+- App (commit b1c2028): AI thật chạy được (`GEO_AI_PROVIDER=anthropic`; demo: `GEO_DEMO_REAL_AI=1`), số đo ở `ux/AI-REAL-R1.md` v1.01; kho chỉ nạp lô có trong `final/`; `make lego-sync`; verify 419 đơn vị + 330/330 tích hợp, web-build 184 ca, e2e 83/83 (đều AI giả lập).
+- Kho: 3.057 mục, không trùng 3.021 (check_input lỗi 0) → QUA MỐC 3.000 về số. 9 lô mới (1.585 bài): thithu4, lop11d4, lop12d4, cuoikyd5, lop11d5, lop12d5, oxyzd5, lop11d6, cd6. Nhãn lần hai đủ cả 9 lô (read7–12). Đã `make lego-sync`: chốt 17 lô, 3.057 mục — `final/` của lop11d6, cd6, cuoikyd5 + 2 tệp golden CHƯA commit, chờ `make verify` (cụm CSDL đang do Anna dùng).
+- CHẤT LƯỢNG kho mới chưa đạt: REVIEW-D456.md (QC Tiara, 160 mục mẫu) sai nặng 4,4 %, sai nhẹ 6 %; REVIEW-D6.md lời giải rút gọn sai 8/30. Quyết định: lời giải rút gọn không tính là lời giải nguồn.
+- Đang chạy: K-GEOUX29 Anna (RUN-LEGO-R2, phần 1–3 xong, còn phần AI thật) · K-GEODATA16 Celine (chép lại nguyên văn lời giải cd6, rà thithu4 / cuoikyd5) · K-GEODATA17 Kane (sửa mục sai theo REVIEW-D456 ở 6 lô, 233 mục "chưa chép").
+- Bước tiếp: (1) Anna xong → `cd app && unset GEO_AI_PROVIDER GEO_AI_API_KEY && make up && make verify; make down` → commit final + golden; (2) bug của RUN-LEGO-R2 + 4 lỗi thấy khi quay demo (AI hỏi lại "khối nào", đọc ảnh tự sửa lỗi in, lời giải lẫn chữ Unicode trần, ô TRƯỚC trống) → Justin / Will; (3) Celine sửa t4-on8-ds2 + lỗi nhẹ thithu4 theo REVIEW-D456; 2 mục cd6 gộp ý (cd244-277, cd246-278), tl90-79a đáp án nghi sai; (4) QC soát độc lập lại sau khi sửa; (5) mở dạng mới: vectơ lực (32 mục), vị trí thừa nhận, KC hai đường song song, đỉnh vẽ thêm; quy ước góc hai vectơ; (6) 7 dạng mỏng chưa tăng (lập phương ×4, hộp chữ nhật, LT tứ giác VG, chóp tứ giác KC song song) → H-07.
+- Thẻ Harry còn mở: H-01 (push), H-03 (ngưỡng kiểm, tạm 3), H-06 (lưu ảnh, tạm lưu), H-07 (nguồn đề khi trang cấm tải tự động).
