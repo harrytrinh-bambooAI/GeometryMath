@@ -3,6 +3,7 @@ import 'katex/dist/katex.min.css';
 import { createElement, memo } from 'react';
 import type { ReactNode } from 'react';
 import { latexToPlain, splitMath } from './math.ts';
+import { needsBlocks, toBlocks } from './blocks.ts';
 import './math.css';
 
 /**
@@ -40,10 +41,44 @@ type Props = {
   as?: 'span' | 'div' | 'p' | 'li' | 'strong' | 'label' | 'h1' | 'h2' | 'h3' | 'h4' | 'td' | 'dd';
   className?: string;
   'data-testid'?: string;
+  /**
+   * T-261128-79 (UAT-07): nội dung nhiều ý (dòng "1.", "a)", "-"; dãy "1. … 2. …" trong một dòng) hiện thành danh sách
+   * (mặc định BẬT). `inline` = giữ một dòng (tiêu đề, nhãn, thẻ đề rút gọn, chỗ chỉ chứa được chữ).
+   */
+  inline?: boolean;
 };
 
-export const MathText = memo(function MathText({ text, as = 'span', className, ...rest }: Props) {
-  return createElement(as, { className, 'data-testid': rest['data-testid'] }, ...mathNodes(text));
+/** Thẻ bao chứa được khối (ul/ol): p/span/strong/label/h* đổi sang div khi nội dung là danh sách. */
+const BLOCK_OK = new Set(['div', 'li', 'td', 'dd']);
+
+export const MathText = memo(function MathText({ text, as = 'span', className, inline, ...rest }: Props) {
+  const blocks = inline ? null : toBlocks(text);
+  if (!blocks || !needsBlocks(blocks)) {
+    return createElement(as, { className, 'data-testid': rest['data-testid'] }, ...mathNodes(text));
+  }
+  const tag = BLOCK_OK.has(as) ? as : 'div';
+  const cls = ['mt-blocks', className].filter(Boolean).join(' ');
+  return createElement(
+    tag,
+    { className: cls, 'data-testid': rest['data-testid'], 'data-blocks': '' },
+    ...blocks.map((b, i) =>
+      b.kind === 'p' ? (
+        <span key={i} className="mt-p">
+          {mathNodes(b.text)}{' '}
+        </span>
+      ) : (
+        createElement(
+          b.ordered ? 'ol' : 'ul',
+          { key: i, className: 'mt-list' },
+          ...b.items.map((it, j) => (
+            <li key={j}>
+              <MathText text={it} />{' '}
+            </li>
+          )),
+        )
+      ),
+    ),
+  );
 });
 
 export { latexToPlain };

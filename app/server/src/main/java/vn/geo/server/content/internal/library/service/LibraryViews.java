@@ -21,7 +21,10 @@ public final class LibraryViews {
       String status,
       String statusLabel,
       String reason,
-      Instant createdAt) {}
+      Instant createdAt,
+      // T-261128-79 (UAT-14): toàn văn đề (≤ 600 ký tự) để thẻ hiện 2–3 dòng đầu + "…" và tooltip
+      // toàn văn.
+      String preview) {}
 
   /** Một trang danh sách (không có tổng số bản ghi, BR-S2E6-03). */
   public record CardPage(List<Card> items, String nextCursor, boolean reviewer) {}
@@ -44,7 +47,12 @@ public final class LibraryViews {
       boolean owner,
       boolean canSubmit,
       String submitBlockedReason,
-      List<HistoryRow> history) {}
+      List<HistoryRow> history,
+      // T-261128-79 (UAT-15): đề đã có ít nhất một phiên bản lời giải (bật "Soát lời giải").
+      boolean hasSolution) {}
+
+  /** T-261128-79 (UAT-16): câu trả lời Hỏi đáp AI ở Trình chiếu. */
+  public record PresentAnswer(String question, String kind, String reply) {}
 
   /** Chi tiết đề Kho chung cho giáo viên: lời giải xem ngay kèm nhãn hai trục (BR-S2E6-14). */
   public record LibraryDetail(

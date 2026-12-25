@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { dropProps, PASTE_HINT, usePasteImage } from '../../../shared/ui/pasteImage.ts';
 import { useSearchParams } from 'react-router';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
@@ -202,6 +203,11 @@ export function SubmitPage() {
     const f = e.target.files?.[0];
     e.target.value = '';
     if (!f) return;
+    await takeImage(f);
+  }
+
+  /** Ảnh từ chọn tệp / dán (Ctrl/Cmd+V) / kéo-thả (T-261128-78, UAT-11): cùng luồng xem trước. */
+  async function takeImage(f: File) {
     setError(null);
     try {
       setCandidate(await prepare(f));
@@ -256,6 +262,8 @@ export function SubmitPage() {
   }
 
   const acked = notice?.acked ?? false;
+  const canTake = Boolean(bc) && started && acked && pages.length < MAX_PAGES && !busy;
+  usePasteImage(canTake, (f) => void takeImage(f)); // UAT-11
   const ready = canSubmit(acked, pages.map((p) => ({ clarity: p.clarity, bytes: p.blob.size })));
 
   return (
@@ -319,14 +327,19 @@ export function SubmitPage() {
             onChange={onFile}
             data-testid="s5e4-file"
           />
-          <button
-            type="button"
-            disabled={!acked || pages.length >= MAX_PAGES || busy}
-            onClick={() => capture(null)}
-            data-testid="s5e4-capture"
-          >
-            Chụp trang {pages.length + 1}
-          </button>
+          <div className="s5e4-drop" data-testid="s5e4-drop" {...dropProps((files) => canTake && files[0] && void takeImage(files[0]))}>
+            <button
+              type="button"
+              disabled={!acked || pages.length >= MAX_PAGES || busy}
+              onClick={() => capture(null)}
+              data-testid="s5e4-capture"
+            >
+              Chụp trang {pages.length + 1}
+            </button>
+            <small className="s5e4-paste-hint" data-testid="s5e4-paste-hint">
+              {PASTE_HINT}
+            </small>
+          </div>
           {candidate && (
             <div className="s5e4-candidate" data-testid="s5e4-candidate" data-clarity={candidate.clarity}>
               <img src={candidate.url} alt="Ảnh vừa chụp" width={160} />

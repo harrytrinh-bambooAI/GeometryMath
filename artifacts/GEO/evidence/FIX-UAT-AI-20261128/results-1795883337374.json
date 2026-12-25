@@ -1,0 +1,22 @@
+[
+ {
+  "key": "uat03-owner",
+  "secs": 18,
+  "stages": [
+   "Xong · Xong · 195 ký tự",
+   "Xong · Xong · hình không gian · máy kiểm 6 điều kiện",
+   "Xong · Xong · 6 bước",
+   "Xong · Xong · Cần xem lại"
+  ],
+  "viewer3d": true,
+  "machine": "Cần xem lại",
+  "steps": [
+   "Gọi \n𝑂\n=\n𝐴\n𝐶\n∩\n𝐵\n𝐷\nO=AC∩BD. Vì \n𝑂\n∈\n𝐴\n𝐶\n⊂\n(\n𝑆\n𝐴\n𝐶\n)\nO∈AC⊂(SAC) và \n𝑂\n∈\n𝐵\n𝐷\n⊂\n(\n𝑆\n𝐵\n𝐷\n)\nO∈BD⊂(SBD) nên \n𝑂\nO là điểm chung của \n(\n𝑆\n𝐴\n𝐶\n)\n(SAC) và \n(\n𝑆\n𝐵\n𝐷\n)\n(SBD). \n𝑆\nS cũng là điểm chung của hai mặt phẳng này.",
+   "Hai mặt phẳng \n(\n𝑆\n𝐴\n𝐶\n)\n(SAC) và \n(\n𝑆\n𝐵\n𝐷\n)\n(SBD) phân biệt và có hai điểm chung \n𝑆\nS, \n𝑂\nO. Vậy \n(\n𝑆\n𝐴\n𝐶\n)\n∩\n(\n𝑆\n𝐵\n𝐷\n)\n=\n𝑆\n𝑂\n(SAC)∩(SBD)=SO.",
+   "Vì \n𝐴\n𝐵\n∦\n𝐶\n𝐷\nAB\n\n∥CD nên trong mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) gọi \n𝐸\n=\n𝐴\n𝐵\n∩\n𝐶\n𝐷\nE=AB∩CD. Khi đó \n𝐸\n∈\n𝐴\n𝐵\n⊂\n(\n𝑆\n𝐴\n𝐵\n)\nE∈AB⊂(SAB) và \n𝐸\n∈\n𝐶\n𝐷\n⊂\n(\n𝑆\n𝐶\n𝐷\n)\nE∈CD⊂(SCD), nên \n𝐸\nE là điểm chung của \n(\n𝑆\n𝐴\n𝐵\n)\n(SAB) và \n(\n𝑆\n𝐶\n𝐷\n)\n(SCD).",
+   "𝑆\nS cũng là điểm chung của \n(\n𝑆\n𝐴\n𝐵\n)\n(SAB) và \n(\n𝑆\n𝐶\n𝐷\n)\n(SCD). Hai mặt phẳng này phân biệt nên \n(\n𝑆\n𝐴\n𝐵\n)\n∩\n(\n𝑆\n𝐶\n𝐷\n)\n=\n𝑆\n𝐸\n(SAB)∩(SCD)=SE.",
+   "Vì \n𝐴\n𝐷\n∦\n𝐵\n𝐶\nAD\n\n∥BC nên trong mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) gọi \n𝐹\n=\n𝐴\n𝐷\n∩\n𝐵\n𝐶\nF=AD∩BC. Khi đó \n𝐹\n∈\n𝐴\n𝐷\n⊂\n(\n𝑆\n𝐴\n𝐷\n)\nF∈AD⊂(SAD) và \n𝐹\n∈\n𝐵\n𝐶\n⊂\n(\n𝑆\n𝐵\n𝐶\n)\nF∈BC⊂(SBC), nên \n𝐹\nF là điểm chung của \n(\n𝑆\n𝐴\n𝐷\n)\n(SAD) và \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC).",
+   "𝑆\nS cũng là điểm chung của \n(\n𝑆\n𝐴\n𝐷\n)\n(SAD) và \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC). Hai mặt phẳng này phân biệt nên \n(\n𝑆\n𝐴\n𝐷\n)\n∩\n(\n𝑆\n𝐵\n𝐶\n)\n=\n𝑆\n𝐹\n(SAD)∩(SBC)=SF."
+  ]
+ }
+]

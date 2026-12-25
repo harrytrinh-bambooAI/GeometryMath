@@ -110,6 +110,14 @@
 .s2e3-drop input {
   font-size: 14px;
 }
+/* T-261128-78 (UAT-11): kéo ảnh vào vùng tải */
+.s2e3-drop.over {
+  border-color: var(--pri);
+  background: var(--pri-s);
+}
+.s2e3-paste-hint {
+  display: block;
+}
 .s2e3-ban {
   margin: 0;
   padding: 10px 12px;

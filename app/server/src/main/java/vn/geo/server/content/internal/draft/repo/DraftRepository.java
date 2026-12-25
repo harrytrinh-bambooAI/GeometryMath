@@ -74,14 +74,25 @@ public class DraftRepository {
         .optional();
   }
 
+  /**
+   * Ngăn "Của tôi". T-261128-78 (UAT-05, N-2): bỏ nháp trống (mở màn / tải ảnh lỗi không thành thẻ
+   * "(đề trống)"); cùng một đề (so chữ đã gộp khoảng trắng, không phân biệt hoa thường) chỉ hiện
+   * MỘT thẻ — bản đụng tới gần nhất (dọn cả bản trùng đã có từ trước).
+   */
   public List<DraftRow> mine(UUID ownerId) {
     return jdbc.sql(
             "SELECT "
                 + DRAFT_COLS
                 + """
-                FROM problem_draft WHERE org_id = :orgId AND owner_user_id = :owner
+                FROM (
+                  SELECT DISTINCT ON (%1$s) *
+                  FROM problem_draft
+                  WHERE org_id = :orgId AND owner_user_id = :owner AND btrim(statement) <> ''
+                  ORDER BY %1$s, updated_at DESC, id DESC
+                ) d
                 ORDER BY created_at DESC, id DESC LIMIT 100
-                """)
+                """
+                    .formatted(NORM))
         .param("owner", ownerId)
         .query((rs, i) -> draftRow(rs))
         .list();
@@ -95,11 +106,45 @@ public class DraftRepository {
                 + """
                 FROM problem_draft
                 WHERE org_id = :orgId AND owner_user_id = :owner
+                  AND (btrim(statement) <> '' OR image_tmp IS NOT NULL OR cells <> '[]'::jsonb)
                 ORDER BY updated_at DESC, id DESC LIMIT 1
                 """)
         .param("owner", ownerId)
         .query((rs, i) -> draftRow(rs))
         .optional();
+  }
+
+  /** Chữ đề đã chuẩn hóa để so trùng (T-261128-78, UAT-05). */
+  private static final String NORM = "lower(regexp_replace(btrim(statement), '\\s+', ' ', 'g'))";
+
+  /**
+   * Nháp khác của cùng giáo viên có cùng chữ đề (đã chuẩn hóa), không đang dựng; gần nhất trước.
+   * Dùng để "dựng lại cùng một đề" cập nhật bản ghi cũ thay vì thêm bản mới (UAT-05).
+   */
+  public Optional<DraftRow> sameStatement(UUID ownerId, String statement, UUID exclude) {
+    return jdbc.sql(
+            "SELECT "
+                + DRAFT_COLS
+                + """
+                FROM problem_draft
+                WHERE org_id = :orgId AND owner_user_id = :owner AND status <> 'building'
+                  AND id <> :exclude AND btrim(statement) <> ''
+                  AND %s = lower(regexp_replace(btrim(CAST(:statement AS text)), '\\s+', ' ', 'g'))
+                ORDER BY updated_at DESC, id DESC LIMIT 1
+                """
+                    .formatted(NORM))
+        .param("owner", ownerId)
+        .param("statement", statement)
+        .param("exclude", exclude == null ? new UUID(0, 0) : exclude)
+        .query((rs, i) -> draftRow(rs))
+        .optional();
+  }
+
+  /** Đánh dấu nháp vừa được dùng lại (thành "nháp gần nhất" của màn Thêm đề). */
+  public void touch(UUID id) {
+    jdbc.sql("UPDATE problem_draft SET updated_at = now() WHERE org_id = :orgId AND id = :id")
+        .param("id", id)
+        .update();
   }
 
   /** Số nháp tạo trong 1 giờ gần nhất (BR-S2E3-05). */

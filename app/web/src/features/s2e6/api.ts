@@ -17,6 +17,8 @@ export interface Card {
   statusLabel: string;
   reason?: string | null;
   createdAt: string;
+  /** T-261128-79 (UAT-14): toàn văn đề (≤ 600 ký tự) cho thẻ 2–3 dòng + tooltip. */
+  preview?: string;
 }
 
 export interface CardPage {
@@ -47,6 +49,8 @@ export interface DocDetail {
   canSubmit: boolean;
   submitBlockedReason?: string | null;
   history: HistoryRow[];
+  /** T-261128-79 (UAT-15): đã có lời giải (bật "Soát lời giải"). */
+  hasSolution?: boolean;
 }
 
 export interface LibraryDetail {
@@ -104,6 +108,11 @@ export const libraryApi = {
   queueItem: (id: string, signal?: AbortSignal) =>
     api.get<QueueDetail>(`${BASE}/review-queue/${encodeURIComponent(id)}`, { signal }),
   accept: (id: string) => api.post<Decision>(`${BASE}/review-queue/${encodeURIComponent(id)}/accept`, {}),
+  /** T-261128-79 (UAT-15): AI soạn lời giải (engine kiểm, vào hàng Soát). */
+  generateSolution: (id: string) => api.post<DocDetail>(`${BASE}/problems/${encodeURIComponent(id)}/solution/ai`, {}),
+  /** T-261128-79 (UAT-15): giáo viên tự viết lời giải từng bước. */
+  writeSolution: (id: string, steps: string[]) =>
+    api.post<DocDetail>(`${BASE}/problems/${encodeURIComponent(id)}/solution`, { steps }),
   reject: (id: string, reason: string) =>
     api.post<Decision>(`${BASE}/review-queue/${encodeURIComponent(id)}/reject`, { reason }),
 };

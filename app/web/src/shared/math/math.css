@@ -16,3 +16,28 @@
 :where(li, p, label, td, dd):has(.katex .mfrac) {
   line-height: 2.1;
 }
+/* T-261128-79 · UAT-07: nội dung nhiều ý thành danh sách; chữ của ý giữ nguyên dấu "1.", "a)", "-" nên tắt số tự động,
+   thụt lề treo để dòng thứ hai thẳng hàng với chữ. */
+.mt-blocks {
+  display: block;
+}
+.mt-blocks > .mt-p {
+  display: block;
+}
+.mt-blocks > .mt-p + .mt-p,
+.mt-blocks > .mt-list + .mt-p {
+  margin-top: 0.35em;
+}
+.mt-list {
+  list-style: none;
+  margin: 0.3em 0 0.3em 0;
+  padding-left: 1.4em;
+}
+.mt-list > li {
+  text-indent: -1.1em;
+  padding-left: 0.1em;
+  margin: 0.2em 0;
+}
+.mt-list > li .mt-blocks {
+  text-indent: 0;
+}

@@ -1,0 +1,9 @@
+/* T-261128-79 · UAT-14: thẻ Kho đề hiện 3 dòng đầu của đề, quá dài kết thúc "…" (title = toàn văn). */
+.e5-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  white-space: pre-line;
+}

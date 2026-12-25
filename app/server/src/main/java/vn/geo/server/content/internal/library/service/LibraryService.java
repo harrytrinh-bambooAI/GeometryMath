@@ -162,7 +162,8 @@ public class LibraryService implements LibraryQuota {
         LibraryLabels.status(d.shelfStatus()),
         LibraryLabels.statusLabel(d.shelfStatus()),
         "rejected".equals(d.shelfStatus()) ? d.reason() : null,
-        d.createdAt());
+        d.createdAt(),
+        preview(d.statement()));
   }
 
   static Card libraryCard(LibraryRow l) {
@@ -177,7 +178,17 @@ public class LibraryService implements LibraryQuota {
         "accepted",
         LibraryLabels.statusLabel("accepted"),
         null,
-        l.acceptedAt());
+        l.acceptedAt(),
+        preview(l.statement()));
+  }
+
+  /** T-261128-79 (UAT-14): đoạn đầu của đề cho thẻ (giữ xuống dòng; cắt ở 600 ký tự kèm "…"). */
+  static String preview(String statement) {
+    if (statement == null) {
+      return "";
+    }
+    String s = statement.strip();
+    return s.length() <= 600 ? s : s.substring(0, 600).stripTrailing() + "…";
   }
 
   // ---------------------------------------------------------------- chi tiết
@@ -220,7 +231,8 @@ public class LibraryService implements LibraryQuota {
         owner,
         owner && blocked == null,
         owner ? blocked : null,
-        owner ? history : List.of());
+        owner ? history : List.of(),
+        d.latestVersion() > 0 && d.humanStatus() != null);
   }
 
   public LibraryDetail libraryItem(UUID id) {

@@ -1,0 +1,171 @@
+/* T-261128-79 · UAT-12/13: hộp bài giảng có hình tĩnh + khung "Soát ngay". Màu chỉ qua token theme. */
+.e4-modal-back {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+.e4-modal.sl-modal {
+  max-width: 980px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.e4-kw {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .sl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.sl-par + .sl-par {
+  margin-top: 0.6em;
+}
+.lf {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.lf-svg {
+  width: 100%;
+  height: auto;
+  max-height: 46vh;
+  display: block;
+}
+.lf-face {
+  fill: var(--sky-s);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+.lf-face-hl {
+  fill: var(--red-s);
+  stroke: var(--red);
+  stroke-width: 2.4;
+}
+.lf-line,
+.lf-line polyline,
+.lf-seg.lf-line {
+  stroke: var(--text);
+  stroke-width: 1.8;
+}
+.lf-hl,
+.lf-hl polyline,
+.lf-seg.lf-hl {
+  stroke: var(--red);
+  stroke-width: 3.4;
+}
+.lf-hl2,
+.lf-seg.lf-hl2 {
+  stroke: var(--pri);
+  stroke-width: 3;
+}
+.lf-dash {
+  stroke-dasharray: 6 5;
+}
+.lf-right {
+  stroke: var(--text);
+  stroke-width: 1.4;
+}
+.lf-arc {
+  stroke-width: 2.4;
+}
+.lf-sphere {
+  fill: none;
+  stroke: var(--pri);
+  stroke-width: 1.8;
+  stroke-dasharray: 2 0;
+  opacity: 0.85;
+}
+.lf-dot {
+  fill: var(--text);
+}
+.lf-pt,
+.lf-face-label,
+.lf-seg-label,
+.lf-angle-label {
+  fill: var(--text);
+  font-size: 17px;
+  font-family: var(--font-math);
+  font-style: italic;
+  stroke: none;
+}
+.lf-face-label {
+  fill: var(--muted);
+}
+.lf-t-hl,
+.lf-hl .lf-angle-label {
+  fill: var(--red);
+  font-weight: 700;
+}
+.lf-t-hl2 {
+  fill: var(--pri-t);
+  font-weight: 700;
+}
+.lf-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+}
+.lf-cap-main {
+  font-weight: 600;
+}
+.lf-legend {
+  color: var(--muted);
+}
+.sl-review {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--pri-line);
+  border-radius: var(--r);
+  background: var(--pri-s);
+}
+.sl-review textarea,
+.sl-review input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.sl-review-help {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.sl-review-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

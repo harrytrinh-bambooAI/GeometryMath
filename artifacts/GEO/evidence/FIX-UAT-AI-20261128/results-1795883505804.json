@@ -1,0 +1,40 @@
+[
+ {
+  "key": "hkg01",
+  "secs": 10,
+  "stages": [
+   "Xong · Xong · 97 ký tự",
+   "Xong · Xong · hình không gian · bộ dựng pyramid_square_sa",
+   "Xong · Xong · 6 bước",
+   "Xong · Xong · Đã kiểm chứng"
+  ],
+  "viewer3d": true,
+  "machine": "Đã kiểm chứng",
+  "steps": [
+   "Vì SA ⊥ (ABCD) nên hình chiếu vuông góc của S lên (ABCD) là A, suy ra hình chiếu của SD lên (ABCD) là AD.",
+   "Do đó góc giữa SD và mặt đáy (ABCD) là góc giữa SD và AD, tức là góc SDA.",
+   "Tam giác SAD vuông tại A (vì SA ⊥ AD) có SA = a, AD = a.",
+   "tan SDA = SA / AD = a / a = 1.",
+   "Suy ra góc SDA = 45°.",
+   "Vậy góc giữa SD và mặt đáy = 45°"
+  ]
+ },
+ {
+  "key": "hkg03",
+  "secs": 7,
+  "stages": [
+   "Xong · Xong · 87 ký tự",
+   "Xong · Xong · hình không gian · bộ dựng prism",
+   "Xong · Xong · 4 bước",
+   "Xong · Xong · Cần xem lại"
+  ],
+  "viewer3d": true,
+  "machine": "Cần xem lại",
+  "steps": [
+   "Lăng trụ đứng ABC.A′B′C′ có đáy ABC là tam giác đều cạnh 4 cm, chiều cao AA′ = 6 cm, nên thể tích V = S_ABC · AA′.",
+   "Diện tích tam giác đều cạnh 4: S_ABC = 4²·√3 / 4 = 4√3 cm².",
+   "Thể tích: V = 4√3 · 6 = 24√3 cm³.",
+   "Vậy V = 24√3 cm³."
+  ]
+ }
+]

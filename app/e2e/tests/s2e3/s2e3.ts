@@ -129,3 +129,11 @@ export function jpeg(marker: string, size?: number): Buffer {
 }
 
 export const stage = (page: Page, key: string) => page.getByTestId(`s2e3-stage-${key}`);
+
+// --- T-261128-78 (lô UAT local 28/11) ---
+export const OWNER =
+  'Bài 1. Cho tứ giác ABCD sao cho các cạnh đối không song song với nhau. Lấy một điểm S không thuộc mặt phẳng (ABCD). Xác định giao tuyến của 1. (SAC) và (SBD). 2. (SAB) và (SCD). 3. (SAD) và (SBC)';
+export const HKG01 = 'Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.';
+export const NO_FIGURE = 'Chưa có hình';
+export const NO_FIGURE_NOTE = 'Chưa có hình · dựng được hình mới giao được';
+export const AI_FIGURE = 'Cần xem lại · hình do AI dựng';

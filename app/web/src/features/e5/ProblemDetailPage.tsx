@@ -5,7 +5,8 @@ import { tid } from '../../shared/testid.ts';
 import { fromScene } from '../../shared/viewer/adapter.ts';
 import { Figure3DViewer } from '../../shared/viewer/Figure3DViewer.tsx';
 import { errorText } from '../e1/messages.ts';
-import { KwText, LectureProvider } from '../e4/Lecture.tsx';
+// T-261128-79 (UAT-12/13): hộp bài giảng dùng chung có hình minh hoạ + "Soát ngay" cho giáo viên (giữ testid e4-*).
+import { SharedKwText as KwText, SharedLectureProvider as LectureProvider } from '../../shared/lecture/Lecture.tsx';
 import { e5Api } from './api.ts';
 import type { ProblemDetail } from './api.ts';
 import { levelLabel } from './labels.tsx';
@@ -69,9 +70,9 @@ export function ProblemDetailPage() {
       </header>
       <section className="card e5-part e5-part-statement" data-testid={tid('e5', 'part', 'statement')}>
         <h3>Đề bài</h3>
-        <p className="e1-statement" data-testid={tid('e2', 'problem', 'statement')}>
-          <MathText text={p.statement} />
-        </p>
+        <div className="e1-statement" data-testid={tid('e2', 'problem', 'statement')}>
+          <MathText text={p.statement} as="div" />
+        </div>
       </section>
       <section className="card e5-part e5-part-figure" data-testid={tid('e5', 'part', 'figure')}>
         <h3>Hình</h3>
@@ -141,8 +142,8 @@ function SolutionBlock({ p }: { p: ProblemDetail }) {
             {s.steps.map((st, i) => (
               <li key={i} data-testid={tid('e5', 'step', i + 1)}>
                 <b>{st.title}</b>
-                <p className="e5-step-body"><MathText text={st.body} /></p>
-                {st.why ? <p className="tiny muted e5-step-why">Vì sao: {st.why}</p> : null}
+                <div className="e5-step-body"><MathText text={st.body} as="div" /></div>
+                {st.why ? <div className="tiny muted e5-step-why"><MathText text={`Vì sao: ${st.why}`} as="div" /></div> : null}
               </li>
             ))}
           </ol>

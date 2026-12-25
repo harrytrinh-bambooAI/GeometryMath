@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { ApiError } from '../../shared/api/errors.ts';
 import { getToken, signalUnauthenticated } from '../../shared/auth/session.ts';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
@@ -11,6 +11,7 @@ import { exitPresentFullscreen, fullscreenResult, requestPresentFullscreen } fro
 import { highlightOf, MSG, next, pollMs, prev, START, toggleCover, visible, type StepState } from './logic.ts';
 import './s2e7.css';
 import { MathText } from '../../shared/math/MathText.tsx';
+import { AskPanel } from './AskPanel.tsx';
 
 type Phase =
   | { k: 'checking' }
@@ -303,17 +304,26 @@ function Stage({ data, onExit }: { data: Presentation; onExit: () => void }) {
         <section className="s2e7-figure" data-testid="s2e7-figure">
           {solid ? (
             <Figure3DViewer solid={solid} lock="open" highlight={highlight} className="s2e7-viewer" />
-          ) : (
+          ) : data.kind === 'plane' ? (
             <div className="s2e7-figure-plain" data-testid="s2e7-figure-plain">
               <Icon name="file" />
               Hình phẳng của đề
             </div>
+          ) : (
+            /* T-261128-79 (UAT-16b): đề Không gian chưa có hình -> nói rõ, không hiện placeholder "Hình phẳng". */
+            <div className="s2e7-figure-plain" data-testid="s2e7-figure-none">
+              <Icon name="cube" />
+              <span>Chưa có hình</span>
+              <Link className="btn sm ghost" to="/gv/them-de" data-testid="s2e7-build-figure">
+                Dựng hình
+              </Link>
+            </div>
           )}
         </section>
         <section className="s2e7-text">
-          <p className="s2e7-statement" data-math data-testid="s2e7-statement">
-            <MathText text={data.statement} />
-          </p>
+          <div className="s2e7-statement" data-math data-testid="s2e7-statement">
+            <MathText text={data.statement} as="div" />
+          </div>
           <ol className="s2e7-steps" data-testid="s2e7-steps">
             {data.steps.slice(0, shown).map((s, i) => (
               <li key={i} className="s2e7-step" data-math data-testid={`s2e7-step-${i + 1}`}>
@@ -328,16 +338,17 @@ function Stage({ data, onExit }: { data: Presentation; onExit: () => void }) {
           ) : null}
         </section>
       </div>
-      {aiOpen && online ? (
-        <div className="card s2e7-ai" data-testid="s2e7-ai-panel">
-          <b>Hỏi đáp AI</b>
-          <p className="muted">Hỏi AI về đề này (bản thử dùng AI giả lập).</p>
-        </div>
-      ) : null}
+      {aiOpen && online ? <AskPanel docId={data.id} hidden={steps.covered || shown < total} /> : null}
       {!online ? (
         <p className="s2e7-note" data-testid="s2e7-ai-offline">
           <Icon name="warn" />
           {MSG.aiOffline}
+        </p>
+      ) : null}
+      {!data.hasSolution ? (
+        <p className="s2e7-note" id="s2e7-why-off" data-testid="s2e7-why-off">
+          <Icon name="info" />
+          {MSG.noSolutionCover}
         </p>
       ) : null}
       <nav className="s2e7-bar" aria-label="Điều khiển trình chiếu">
@@ -356,7 +367,16 @@ function Stage({ data, onExit }: { data: Presentation; onExit: () => void }) {
           <Icon name="next" />
           {!data.hasSolution ? MSG.noSolution : atEnd ? MSG.lastStep : 'Hiện bước kế'}
         </button>
-        <button type="button" className="btn ghost" data-testid="s2e7-cover" aria-pressed={steps.covered} onClick={() => setSteps((s) => toggleCover(s))}>
+        <button
+          type="button"
+          className="btn ghost"
+          data-testid="s2e7-cover"
+          aria-pressed={steps.covered}
+          disabled={!data.hasSolution}
+          title={!data.hasSolution ? MSG.noSolutionCover : undefined}
+          aria-describedby={!data.hasSolution ? 's2e7-why-off' : undefined}
+          onClick={() => setSteps((s) => toggleCover(s))}
+        >
           <Icon name={steps.covered ? 'eye' : 'lock'} />
           {steps.covered ? 'Bỏ che' : 'Che lời giải'}
         </button>

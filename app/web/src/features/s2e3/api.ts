@@ -121,7 +121,12 @@ export async function uploadImage(id: string, file: Blob): Promise<DraftView> {
       throw new ApiError({ code: 'NETWORK', status: 0 });
     }
     const text = await res.text();
-    const data: unknown = text ? JSON.parse(text) : undefined;
+    let data: unknown;
+    try {
+      data = text ? JSON.parse(text) : undefined;
+    } catch {
+      data = undefined; // N-1: thân lỗi không phải JSON vẫn thành ApiError có thông báo
+    }
     if (!res.ok) {
       throw isApiErrorBody(data)
         ? new ApiError({ status: res.status, code: toErrorCode(data.code, res.status), message: data.message, requestId: data.requestId, details: data.details })

@@ -27,7 +27,16 @@ const BASE = '/api/v1/teacher/present';
 export const presentApi = {
   preflight: (id: string, signal?: AbortSignal) => api.get<Preflight>(`${BASE}/${encodeURIComponent(id)}/preflight`, { signal }),
   load: (id: string, signal?: AbortSignal) => api.get<Presentation>(`${BASE}/${encodeURIComponent(id)}`, { signal }),
+  /** T-261128-79 (UAT-16): Hỏi đáp AI; hidden = lời giải đang che / chưa hiện hết (máy chủ không nêu đáp số). */
+  ask: (id: string, question: string, hidden: boolean) =>
+    api.post<PresentAnswer>(`${BASE}/${encodeURIComponent(id)}/ask`, { question, hidden }),
 };
+
+export interface PresentAnswer {
+  question: string;
+  kind: string;
+  reply: string;
+}
 
 /** Đường dẫn màn đề (Kho đề › đề) để quay về khi thoát hoặc hủy. */
 export const docPath = (id: string) => `/gv/kho-de-cua-toi/de/${encodeURIComponent(id)}`;

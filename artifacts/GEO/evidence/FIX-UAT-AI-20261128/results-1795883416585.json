@@ -1,0 +1,103 @@
+[
+ {
+  "key": "hkg01",
+  "secs": 15,
+  "stages": [
+   "Xong · Xong · 97 ký tự",
+   "Xong · Xong · hình không gian · bộ dựng pyramid_square_sa",
+   "Xong · Xong · 6 bước",
+   "Xong · Xong · Cần xem lại"
+  ],
+  "viewer3d": true,
+  "machine": "Cần xem lại",
+  "steps": [
+   "Vì \n𝑆\n𝐴\n⊥\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nSA⊥(ABCD) nên \n𝐴\n𝐷\nAD là hình chiếu vuông góc của \n𝑆\n𝐷\nSD lên mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD).",
+   "Do đó góc giữa \n𝑆\n𝐷\nSD và mặt đáy là \n𝑆\n𝐷\n𝐴\n^\nSDA\n, tức \n(\n𝑆\n𝐷\n,\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n)\n=\n𝑆\n𝐷\n𝐴\n^\n(SD,(ABCD))=\nSDA\n.",
+   "Vì \n𝑆\n𝐴\n⊥\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nSA⊥(ABCD) và \n𝐴\n𝐷\n⊂\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nAD⊂(ABCD) nên \n𝑆\n𝐴\n⊥\n𝐴\n𝐷\nSA⊥AD, tam giác \n𝑆\n𝐴\n𝐷\nSAD vuông tại \n𝐴\nA.",
+   "Trong tam giác vuông \n𝑆\n𝐴\n𝐷\nSAD có \n𝑆\n𝐴\n=\n𝑎\nSA=a, \n𝐴\n𝐷\n=\n𝑎\nAD=a (cạnh hình vuông) nên \ntan\n⁡\n𝑆\n𝐷\n𝐴\n^\n=\n𝑆\n𝐴\n𝐴\n𝐷\n=\n𝑎\n𝑎\n=\n1\ntan\nSDA\n=\nAD\nSA\n\t​\n\n=\na\na\n\t​\n\n=1.",
+   "Suy ra \n𝑆\n𝐷\n𝐴\n^\n=\n45\n°\nSDA\n=45° (tam giác \n𝑆\n𝐴\n𝐷\nSAD vuông cân tại \n𝐴\nA).",
+   "Vậy góc giữa \n𝑆\n𝐷\nSD và mặt đáy \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) bằng \n45\n°\n45°."
+  ]
+ },
+ {
+  "key": "hkg02",
+  "secs": 8,
+  "stages": [
+   "Xong · Xong · 75 ký tự",
+   "Xong · Xong · hình không gian · bộ dựng cube",
+   "Xong · Xong · 4 bước",
+   "Xong · Xong · Cần xem lại"
+  ],
+  "viewer3d": true,
+  "machine": "Cần xem lại",
+  "steps": [
+   "AC nằm trong mặt phẳng đáy \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) và \n𝐵\n′\n𝐷\n′\n∥\n𝐵\n𝐷\nB′D′∥BD nên \n𝐵\n′\n𝐷\n′\n∥\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nB′D′∥(ABCD). Do đó \n𝑑\n(\n𝐴\n𝐶\n,\n𝐵\n′\n𝐷\n′\n)\n=\n𝑑\n(\n𝐵\n′\n𝐷\n′\n,\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n)\nd(AC,B′D′)=d(B′D′,(ABCD)).",
+   "Vì \n𝐵\n′\n𝐷\n′\n∥\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nB′D′∥(ABCD) nên khoảng cách từ mọi điểm của \n𝐵\n′\n𝐷\n′\nB′D′ đến \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) đều bằng nhau, chẳng hạn bằng khoảng cách từ \n𝐵\n′\nB′ đến \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD).",
+   "Vì \n𝐵\n𝐵\n′\n⊥\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nBB′⊥(ABCD) nên \n𝑑\n(\n𝐵\n′\n,\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n)\n=\n𝐵\n𝐵\n′\n=\n𝑎\nd(B′,(ABCD))=BB′=a.",
+   "Vậy \n𝑑\n(\n𝐴\n𝐶\n,\n𝐵\n′\n𝐷\n′\n)\n=\n𝑎\nd(AC,B′D′)=a."
+  ]
+ },
+ {
+  "key": "hkg03",
+  "secs": 8,
+  "stages": [
+   "Xong · Xong · 87 ký tự",
+   "Xong · Xong · hình không gian · bộ dựng prism",
+   "Xong · Xong · 4 bước",
+   "Xong · Xong · Cần xem lại"
+  ],
+  "viewer3d": true,
+  "machine": "Cần xem lại",
+  "steps": [
+   "Đáy ABC là tam giác đều cạnh \n𝑎\n=\n4\na=4 cm nên diện tích đáy là \n𝑆\n𝐴\n𝐵\n𝐶\n=\n𝑎\n2\n3\n4\n=\n4\n2\n3\n4\n=\n4\n3\nS\nABC\n\t​\n\n=\n4\na\n2\n3\n\t​\n\n\t​\n\n=\n4\n4\n2\n3\n\t​\n\n\t​\n\n=4\n3\n\t​\n\n cm².",
+   "Lăng trụ đứng nên cạnh bên \n𝐴\n𝐴\n′⊥\n(\n𝐴\n𝐵\n𝐶\n)\nAA′⊥(ABC), do đó chiều cao của lăng trụ là \nℎ\n=\n𝐴\n𝐴\n′\n=\n6\nh=AA′=6 cm.",
+   "Thể tích lăng trụ là \n𝑉\n=\n𝑆\n𝐴\n𝐵\n𝐶\n⋅\nℎ\n=\n4\n3\n⋅\n6\n=\n24\n3\nV=S\nABC\n\t​\n\n⋅h=4\n3\n\t​\n\n⋅6=24\n3\n\t​\n\n cm³.",
+   "Vậy \n𝑉\n=\n24\n3\nV=24\n3\n\t​\n\n cm³."
+  ]
+ },
+ {
+  "key": "hkg04",
+  "secs": 10,
+  "stages": [
+   "Xong · Xong · 86 ký tự",
+   "Xong · Xong · hình không gian · bộ dựng cone_rl",
+   "Xong · Xong · 5 bước",
+   "Xong · Xong · Cần xem lại"
+  ],
+  "viewer3d": true,
+  "machine": "Cần xem lại",
+  "steps": [
+   "Hình nón có đỉnh \n𝑆\nS, tâm đáy \n𝑂\nO, \n𝑀\nM là một điểm trên đường tròn đáy, với bán kính \n𝑟\n=\n𝑂\n𝑀\n=\n3\nr=OM=3 cm và đường sinh \n𝑙\n=\n𝑆\n𝑀\n=\n5\nl=SM=5 cm.",
+   "Diện tích xung quanh: \n𝑆\n𝑥\n𝑞\n=\n𝜋\n𝑟\n𝑙\n=\n𝜋\n⋅\n3\n⋅\n5\n=\n15\n𝜋\nS\nxq\n\t​\n\n=πrl=π⋅3⋅5=15π cm².",
+   "Tam giác \n𝑆\n𝑂\n𝑀\nSOM vuông tại \n𝑂\nO (vì \n𝑆\n𝑂\n⊥\n(\n𝑂\n)\nSO⊥(O)), nên chiều cao \nℎ\n=\n𝑆\n𝑂\n=\n𝑆\n𝑀\n2\n−\n𝑂\n𝑀\n2\n=\n5\n2\n−\n3\n2\n=\n16\n=\n4\nh=SO=\nSM\n2\n−OM\n2\n\t​\n\n=\n5\n2\n−3\n2\n\t​\n\n=\n16\n\t​\n\n=4 cm.",
+   "Thể tích: \n𝑉\n=\n1\n3\n𝜋\n𝑟\n2\nℎ\n=\n1\n3\n𝜋\n⋅\n3\n2\n⋅\n4\n=\n12\n𝜋\nV=\n3\n1\n\t​\n\nπr\n2\nh=\n3\n1\n\t​\n\nπ⋅3\n2\n⋅4=12π cm³.",
+   "Vậy \n𝑆\n𝑥\n𝑞\n=\n15\n𝜋\nS\nxq\n\t​\n\n=15π cm² và \n𝑉\n=\n12\n𝜋\nV=12π cm³."
+  ]
+ },
+ {
+  "key": "hkg06",
+  "secs": 11,
+  "stages": [
+   "Xong · Xong · 78 ký tự",
+   "Xong · Xong · hình không gian · bộ dựng sphere_circum_cube",
+   "Xong · Xong · 5 bước",
+   "Xong · Xong · Cần xem lại"
+  ],
+  "viewer3d": true,
+  "machine": "Cần xem lại",
+  "steps": [
+   "Hình lập phương ABCD.A′B′C′D′ cạnh \n𝑎\na có tâm đối xứng \n𝐼\nI là trung điểm của mọi đường chéo, nên \n𝐼\nI cách đều 8 đỉnh. Do đó \n𝐼\nI là tâm mặt cầu ngoại tiếp và bán kính là \n𝑅\n=\n𝐼\n𝐴\nR=IA.",
+   "Đường chéo của đáy: \n𝐴\n𝐶\n=\n𝑎\n2\nAC=a\n2\n\t​\n\n. Đường chéo của hình lập phương: \n𝐴\n𝐶\n′\n=\n𝐴\n𝐶\n2\n+\n𝐶\n𝐶\n′\n2\n=\n2\n𝑎\n2\n+\n𝑎\n2\n=\n𝑎\n3\nAC′=\nAC\n2\n+CC′\n2\n\t​\n\n=\n2a\n2\n+a\n2\n\t​\n\n=a\n3\n\t​\n\n.",
+   "Vì \n𝐼\nI là trung điểm của \n𝐴\n𝐶\n′\nAC′ nên \n𝑅\n=\n𝐼\n𝐴\n=\n𝐴\n𝐶\n′\n2\n=\n𝑎\n3\n2\nR=IA=\n2\nAC′\n\t​\n\n=\n2\na\n3\n\t​\n\n\t​\n\n.",
+   "Thể tích khối cầu: \n𝑉\n=\n4\n3\n𝜋\n𝑅\n3\n=\n4\n3\n𝜋\n⋅\n3\n3\n \n𝑎\n3\n8\n=\n𝜋\n𝑎\n3\n3\n2\nV=\n3\n4\n\t​\n\nπR\n3\n=\n3\n4\n\t​\n\nπ⋅\n8\n3\n3\n\t​\n\na\n3\n\t​\n\n=\n2\nπa\n3\n3\n\t​\n\n\t​\n\n.",
+   "Vậy \n𝑅\n=\n𝑎\n3\n2\nR=\n2\na\n3\n\t​\n\n\t​\n\n và \n𝑉\n=\n𝜋\n3\n \n𝑎\n3\n2\nV=\n2\nπ\n3\n\t​\n\na\n3\n\t​\n\n."
+  ]
+ },
+ {
+  "key": "ocr",
+  "status": 200,
+  "secs": 3,
+  "text": "Bài 1. Cho tứ giác $ABCD$ sao cho các cạnh đối không song song với nhau. Lấy một điểm $S$ không thuộc mặt phẳng $(ABCD)$. Xác định giao tuyến của 1. $(SAC)$ và $(SBD)$. 2. $(SAB)$ và $(SCD)$. 3. $(SAD)$ và $(SBC)$.",
+  "cells": []
+ }
+]

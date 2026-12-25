@@ -29,7 +29,7 @@ export function Unbuildable({ draft, busy, act }: { draft: DraftView; busy: bool
       </p>
       <span className="chip yel" data-testid="s2e3-ai-figure">
         <Icon name="eye" />
-        {MSG.aiFigure}
+        {draft.statusLabel || MSG.aiFigure}
       </span>
       <h2 className="s2e3-h">Chọn cách đi tiếp</h2>
       {opt('more', 'Bổ sung điều kiện', 'Thêm điều kiện để máy dựng được, ví dụ SM = 2·MD', 'pencil')}

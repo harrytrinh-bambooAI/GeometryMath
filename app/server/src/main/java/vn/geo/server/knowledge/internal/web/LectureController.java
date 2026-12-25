@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import vn.geo.server.knowledge.internal.service.LectureService;
@@ -38,5 +40,22 @@ public class LectureController {
   @GetMapping("/api/v1/lectures/{slug}")
   public LectureService.LectureView bySlug(@PathVariable String slug) {
     return service.bySlugView(slug);
+  }
+
+  /**
+   * T-261128-79 (UAT-13): {@code action} approve | return; lý do khi trả lại; nội dung đã sửa (tuỳ
+   * chọn).
+   */
+  public record ReviewBody(String action, String reason, String body) {}
+
+  /** T-261128-79 (UAT-13): "Soát ngay" tại hộp bài giảng. Chỉ giáo viên (học sinh 403). */
+  @PostMapping("/api/v1/lectures/{slug}/review")
+  public LectureService.LectureView review(
+      @PathVariable String slug, @RequestBody(required = false) ReviewBody body) {
+    return service.review(
+        slug,
+        body == null ? null : body.action(),
+        body == null ? null : body.reason(),
+        body == null ? null : body.body());
   }
 }

@@ -16,6 +16,12 @@ public final class DraftViews {
   public static final String NO_TEXT = "Máy không đọc được chữ trong ảnh, hãy gõ lại đề";
   public static final String AI_FIGURE = "Cần xem lại · hình do AI dựng";
   public static final String TEXT_ONLY = "bản nháp chữ";
+
+  /** T-261128-78 (UAT-06): dựng hình lỗi, không có hình nào. */
+  public static final String NO_FIGURE = "Chưa có hình";
+
+  public static final String NO_FIGURE_NOTE = "Chưa có hình · dựng được hình mới giao được";
+
   public static final String ASK_AI_FIGURE = "Hình do AI dựng, chưa kiểm chứng. Vẫn giao?";
 
   /** Bốn bước theo thứ tự (BR-S2E3-11). */

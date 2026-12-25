@@ -48,6 +48,8 @@ public class FigureFacts {
       JsonNode fig = mapper.readTree(figureJson);
       if (fig.hasNonNull("catalogCode")) {
         space(fig.path("catalogCode").asString(), ctx, givens);
+      } else if (fig.path("space").isObject()) {
+        spaceFigure(fig.path("space"), ctx, givens); // T-261128-78 (UAT-03)
       } else if (fig.path("plane").isObject()) {
         plane(statement, fig.path("plane"), ctx);
       }
@@ -68,6 +70,9 @@ public class FigureFacts {
     }
     try {
       JsonNode fig = mapper.readTree(figureJson);
+      if (fig.path("space").isObject()) {
+        return spaceScene(fig.path("space"), machineStatus); // T-261128-78 (UAT-03)
+      }
       if (!fig.hasNonNull("catalogCode")) {
         return null;
       }
@@ -84,6 +89,62 @@ public class FigureFacts {
     } catch (RuntimeException e) {
       return null;
     }
+  }
+
+  // --- T-261128-78 (UAT-03): hình {"space": {template…}} (bộ dựng engine) hoặc {"space":
+  // {points, edges, faces}} (tọa độ AI đã được máy kiểm điều kiện, coordSource "ai").
+
+  private Object spaceScene(JsonNode sp, String machineStatus) {
+    if (sp.hasNonNull("template") && !sp.path("template").asString("").isBlank()) {
+      GeometryEngine.ProblemSpec spec = geometry.specFrom(sp);
+      Figure figure = geometry.build(spec, 1.0);
+      return geometry.toScene(
+          figure,
+          new GeometryEngine.SceneMeta(
+              null, "engine", spec.unit(), spec.chips(), spec.hidden(), machineStatus));
+    }
+    Figure figure = aiFigure(sp);
+    return geometry.toScene(
+        figure, new GeometryEngine.SceneMeta(null, "ai", "", List.of(), List.of(), machineStatus));
+  }
+
+  private Figure aiFigure(JsonNode sp) {
+    Map<String, double[]> pts = new LinkedHashMap<>();
+    for (var e : sp.path("points").properties()) {
+      JsonNode c = e.getValue();
+      pts.put(
+          e.getKey(),
+          new double[] {c.path(0).asDouble(), c.path(1).asDouble(), c.path(2).asDouble()});
+    }
+    return geometry.fromAi(pts, lists(sp.path("edges")), lists(sp.path("faces")));
+  }
+
+  private static List<List<String>> lists(JsonNode arr) {
+    List<List<String>> out = new ArrayList<>();
+    for (JsonNode e : arr) {
+      List<String> one = new ArrayList<>();
+      e.forEach(n -> one.add(n.asString("")));
+      out.add(one);
+    }
+    return out;
+  }
+
+  private void spaceFigure(JsonNode sp, Map<String, Object> ctx, List<String> givens) {
+    if (sp.hasNonNull("template") && !sp.path("template").asString("").isBlank()) {
+      GeometryEngine.ProblemSpec spec = geometry.specFrom(sp);
+      Figure figure = geometry.build(spec, 1.0);
+      ctx.put("points", new HashMap<>(figure.points()));
+      if (spec.chips() != null) {
+        spec.chips().forEach(c -> givens.add(c.text()));
+      }
+      if (spec.asked() != null && !spec.asked().isEmpty()) {
+        GeometryEngine.AskedQuantity asked = spec.asked().get(0);
+        ctx.put("askedValue", geometry.measure(figure, asked));
+        ctx.put("askedIsAngle", asked.kind().startsWith("angle"));
+      }
+      return;
+    }
+    ctx.put("points", new HashMap<>(aiFigure(sp).points()));
   }
 
   private void space(String code, Map<String, Object> ctx, List<String> givens) {

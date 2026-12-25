@@ -41,8 +41,15 @@ public class DraftPipeline {
 
   private static final Logger log = LoggerFactory.getLogger(DraftPipeline.class);
 
-  /** Hạn một bước (BR-S2E3-12). */
+  /** Hạn một bước mặc định (BR-S2E3-12). */
   public static final long STAGE_LIMIT_MS = 30_000;
+
+  /**
+   * Hạn một bước đang dùng: mặc định {@link #STAGE_LIMIT_MS}; T-261128-78: đặt được bằng {@code
+   * geo.draft.stage-limit-ms} / {@code GEO_DRAFT_STAGE_LIMIT_MS} khi chạy AI thật (một lượt Sonnet
+   * dựng hình mất 15–25 giây, hỏi lại khi AI trả sai có thể vượt 30 giây).
+   */
+  private final long stageLimitMs;
 
   private final DraftRepository drafts;
   private final DraftStages stages;
@@ -54,7 +61,14 @@ public class DraftPipeline {
   private volatile Function<AiRequest, AiResponse> ai;
 
   public DraftPipeline(
-      DraftRepository drafts, DraftStages stages, JsonMapper mapper, AiGateway gateway) {
+      DraftRepository drafts,
+      DraftStages stages,
+      JsonMapper mapper,
+      AiGateway gateway,
+      @org.springframework.beans.factory.annotation.Value(
+              "${geo.draft.stage-limit-ms:${GEO_DRAFT_STAGE_LIMIT_MS:30000}}")
+          long stageLimitMs) {
+    this.stageLimitMs = stageLimitMs > 0 ? stageLimitMs : STAGE_LIMIT_MS;
     this.drafts = drafts;
     this.stages = stages;
     this.mapper = mapper;
@@ -201,12 +215,12 @@ public class DraftPipeline {
             executor.submit(
                 () -> RequestContext.callAs(me, () -> stages.run(idx, draft, outcome, aiNow)));
         try {
-          note = f.get(STAGE_LIMIT_MS + 1_000, TimeUnit.MILLISECONDS);
+          note = f.get(stageLimitMs + 1_000, TimeUnit.MILLISECONDS);
         } catch (TimeoutException e) {
           f.cancel(true);
           error = "TIMEOUT";
         }
-        if (error == null && clock.getAsLong() - t0 > STAGE_LIMIT_MS) {
+        if (error == null && clock.getAsLong() - t0 > stageLimitMs) {
           error = "TIMEOUT";
         }
       } catch (InterruptedException e) {
@@ -235,7 +249,7 @@ public class DraftPipeline {
         stage.put(
             "note",
             switch (error) {
-              case "TIMEOUT" -> "Quá 30 giây";
+              case "TIMEOUT" -> "Quá " + (stageLimitMs / 1000) + " giây";
               case "UNBUILDABLE" -> note == null ? "Máy không dựng được hình" : note;
               default -> "Bước này lỗi";
             });
@@ -263,7 +277,10 @@ public class DraftPipeline {
         return;
       }
       if (last) {
-        drafts.setStatus(draft.id(), "ready");
+        // UAT-06: tọa độ do AI đặt (engine đã kiểm điều kiện) vẫn là "Cần xem lại · hình do AI
+        // dựng"
+        boolean aiFigure = "ai".equals(outcome.path("figureSource").asString(""));
+        drafts.setStatus(draft.id(), aiFigure ? "ai_figure" : "ready");
       }
     }
   }

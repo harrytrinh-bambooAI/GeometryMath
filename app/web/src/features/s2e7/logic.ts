@@ -10,6 +10,8 @@ export const MSG = {
   ask: 'Lớp sẽ thấy lời giải trên màn chiếu, tiếp tục?',
   lastStep: 'Hết bước',
   noSolution: 'Chưa có lời giải',
+  /** T-261128-79 (UAT-16d): lý do nút Hiện bước / Che lời giải tắt. */
+  noSolutionCover: 'Đề chưa có lời giải nên chưa che / hiện bước được. Thêm lời giải ở màn đề (Tạo bằng AI hoặc Tự viết).',
   expired: 'Phiên đã hết. Vui lòng vào lại.',
 };
 

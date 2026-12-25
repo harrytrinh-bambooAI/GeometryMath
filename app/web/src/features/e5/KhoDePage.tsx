@@ -11,7 +11,8 @@ import type { CatalogFilter, CatalogItem, CatalogSummary } from './api.ts';
 import { authoredLine, levelLabel, LEVELS, SolidThumb, SOLIDS, TOPICS } from './labels.tsx';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { verifyIcon } from '../../shared/ui/icons.ts';
-import { MathText } from '../../shared/math/MathText.tsx';
+import { latexToPlain, MathText } from '../../shared/math/MathText.tsx';
+import './uat79.css';
 
 /** MSG-GEO-40 (05_dictionary.md). */
 export const MSG_40 = 'Không có đề nào khớp bộ lọc. Hãy bỏ bớt điều kiện.';
@@ -178,8 +179,9 @@ function ProblemCard({ p }: { p: CatalogItem }) {
           {p.label}
         </span>
       </div>
-      <Link to={open} className="e5-statement" data-testid={tid('e5', 'open', p.code)}>
-        <MathText text={p.statement} />
+      {/* T-261128-79 (UAT-14): 3 dòng đầu + "…" (line-clamp), rê chuột hiện toàn văn (title) */}
+      <Link to={open} className="e5-statement e5-clamp" data-testid={tid('e5', 'open', p.code)} title={latexToPlain(p.statement)}>
+        <MathText text={p.statement} inline />
       </Link>
       <div className="e5-card-foot">
         <span className="tiny muted" data-testid={tid('e5', 'authored', p.code)}>{authoredLine(p.stepCount)}</span>

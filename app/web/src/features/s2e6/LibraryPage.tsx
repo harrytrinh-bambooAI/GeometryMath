@@ -6,8 +6,12 @@ import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { libraryApi, type Card, type KindFilter, type Shelf } from './api.ts';
 import { CardLabels } from './CardLabels.tsx';
+import { ClampText } from '../../shared/ui/ClampText.tsx';
+import { latexToPlain } from '../../shared/math/MathText.tsx';
+import { cutTitle } from './logic.ts';
 import { KIND_FILTERS, MSG } from './logic.ts';
 import './s2e6.css';
+import './uat79.css';
 
 type View = { state: 'loading' } | { state: 'error'; error: unknown } | { state: 'ok'; items: Card[]; next: string | null; reviewer: boolean };
 
@@ -159,9 +163,18 @@ function Body(props: { view: View; shelf: Shelf; kind: KindFilter; onClear: () =
     <ul className="s2e6-list" data-testid="s2e6-list">
       {view.items.map((c) => (
         <li key={c.id} className="card s2e6-card" data-testid={`s2e6-card-${c.id}`} data-kind={c.kind}>
-          <Link className="s2e6-card-link" to={c.shelf === 'mine' ? `de/${c.id}` : `kho-chung/${c.id}`} data-testid="s2e6-card-title">
+          <Link
+            className={`s2e6-card-link${cutTitle(c.title, c.preview) ? ' s2e6-cut' : ''}`}
+            to={c.shelf === 'mine' ? `de/${c.id}` : `kho-chung/${c.id}`}
+            data-testid="s2e6-card-title"
+            title={latexToPlain(c.preview || c.title)}
+          >
             {c.title}
           </Link>
+          {/* T-261128-79 (UAT-14): 2–3 dòng đầu của đề + "…" + khung xem nhanh toàn văn */}
+          {c.preview && c.preview.trim() !== c.title.trim() ? (
+            <ClampText text={c.preview} lines={3} className="s2e6-card-preview" testId="s2e6-card-preview" />
+          ) : null}
           <CardLabels card={c} />
         </li>
       ))}

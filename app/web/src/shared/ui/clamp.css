@@ -1,0 +1,46 @@
+/* T-261128-79 · UAT-14: 2–3 dòng đầu + "…" (line-clamp), khung xem nhanh toàn văn khi rê chuột / focus. Màu qua token. */
+.clamp {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.clamp-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.clamp-tip {
+  display: none;
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  top: calc(100% + 4px);
+  width: min(560px, 90vw);
+  max-height: 50vh;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card, 10px);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+  font-weight: 400;
+  white-space: normal;
+}
+.clamp:hover > .clamp-tip,
+.clamp:focus-within > .clamp-tip,
+.clamp:focus > .clamp-tip {
+  display: block;
+}
