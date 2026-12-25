@@ -1,0 +1,181 @@
+# CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
+Phiên bản: v1.00 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **bản brainstorm 1, đang kiểm trên toàn bộ input** (số đo thật điền ở v1.01)
+
+- Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
+- Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
+- Căn cứ: đọc mẫu phân tầng 130 đề (5 lô × 4 định dạng) + `materials/input/COVERAGE-INPUT.md` v1.02 (1.170 mục, ~1.715 câu hỏi).
+
+## 1. Ý chính (đọc 1 phút)
+- Một bài = **KHUNG** (dựng được hình) + **các KHỐI dữ kiện thêm** + **các KHỐI câu hỏi**. Ba thứ này là ba loại viên Lego.
+- Không dùng một cây duy nhất. Dùng **12 lớp (facet)**, mỗi lớp là một cây nhỏ 1–3 tầng. Một bài = một bộ giá trị, mỗi lớp một giá trị (hoặc một danh sách).
+- Thứ tự hỏi giáo viên **không cố định cứng**: có một thứ tự phụ thuộc tối thiểu (phải biết Hình mới hỏi Đáy), trong phạm vi đó hệ thống hỏi lớp **chia kho đề còn lại đều nhất**.
+- Đồng nghĩa giải bằng **chuẩn hoá về ý nghĩa hình học**, không bằng danh sách từ: mọi cách nói về đỉnh đều quy về "chân đường cao nằm ở đâu".
+- Oxyz là **cây riêng** (lớp O), dùng chung lớp Miền, Hành động, nhãn ngang.
+
+## 2. Mười hai lớp
+| Lớp | Tên | Gắn vào | Trả lời câu | Số node | Nguồn nhãn |
+|---|---|---|---|---:|---|
+| M | Miền | bài | Bài thuộc loại nào: hình khối, tròn xoay, lý thuyết, Oxyz | 4 | keyword |
+| H | Hình | bài | Hình gì: chóp, tứ diện, lăng trụ, hộp, lập phương, trụ, nón, cầu | 17 | keyword + tên đỉnh |
+| D | Đáy | bài | Đáy là đa giác gì, đặc điểm gì | 15 | keyword + mặc định theo H |
+| Q | Quan hệ dựng hình | bài | Chân đường cao nằm ở đâu | 11 | keyword (chuẩn hoá đồng nghĩa) |
+| K | Kiểu số đo cho trước | bài | Cho độ dài trực tiếp, hay gián tiếp qua góc, khoảng cách, thể tích | 6 | keyword |
+| E | Dữ kiện thêm | bài + câu | Thêm điểm, đường, mặt gì; **của cái gì** | 10 × 7 | keyword + luật tên điểm |
+| A | Hành động | câu | Tính, chứng minh, dựng, chọn mệnh đề, tìm cực trị | 5 | keyword + format |
+| C | Đại lượng × đối tượng | câu | Hỏi gì, giữa cái gì với cái gì | 39 | keyword |
+| P | Liên quan đáy | câu | Đối tượng hỏi là mặt đáy, mặt bên, mặt chéo hay mặt phụ | 5 | luật tên điểm |
+| O | Dạng Oxyz | câu | Dạng câu hỏi tọa độ | 20 | keyword |
+| X | Nhãn ngang | bài | Thực tế, có hình vẽ, kết quả tham số, làm tròn | 4 | keyword |
+| V, G | Cần vẽ thêm, Hướng giải | câu | Phải dựng thêm gì, giải theo hướng nào | 8 + 12 | lời giải (agent đọc) + bảng luật |
+
+Lớp chưa thành cây ở bản này (ghi là trường, lý do ở §8): tên đỉnh, điểm của câu, độ khó, bài SGK.
+
+### 2.1 Ba viên Lego và lớp tương ứng
+| Viên | Gồm lớp | "Cần gì" | "Tạo ra gì" |
+|---|---|---|---|
+| KHUNG | M, H, D, Q, K | không cần gì | tập điểm + quan hệ đủ dựng hình (tên đỉnh, chân đường cao, cạnh, góc) |
+| KHỐI DỮ KIỆN | E (loại, chủ thể) | các điểm / cạnh / mặt mà nó gắn vào phải có trong khung hoặc khối trước | điểm / đường / mặt mới có tên |
+| KHỐI CÂU HỎI | A, C, P (+ V, G) | mọi điểm nó nhắc tới phải tồn tại; nếu A = Tính thì khung phải có đủ số đo | một kết quả (số, mệnh đề, hình dựng); kết quả này có thể thành dữ kiện cho câu sau |
+
+### 2.2 Ví dụ chuẩn của Harry đi qua cây
+Đề: chóp S.ABC, đáy tam giác cân, SA ⊥ (ABC); H trung điểm SB, K trung điểm SC; tính góc giữa (AHK) và (ABC).
+
+| Lớp | Node | Vì sao |
+|---|---|---|
+| M | M.KHOI | có "hình chóp" |
+| H | H.CHOP.TG | S.ABC |
+| D | D.TG.CAN | "đáy tam giác cân" |
+| Q | Q.CHAN.DINH | SA ⊥ (ABC): chân đường cao tại đỉnh A |
+| K | K.KHONG | chưa cho số đo → câu Tính góc cần bổ sung (xem §5.3) |
+| E | (E.TRUNG-DIEM, S.CANH-BEN) × 2 | SB, SC chứa đỉnh S → cạnh bên |
+| A | A.TINH | "tính" |
+| C | C.GOC.MP-MP | góc giữa hai mặt phẳng |
+| P | P.MAT-PHU + P.DAY | (AHK) chứa điểm dữ kiện thêm; (ABC) là đáy |
+
+Ca kiểm máy: `taxonomy.json` → `canonical_example`; bộ gắn nhãn phải ra đúng bảng này.
+
+## 3. Trả lời câu 1: bao nhiêu tầng, thứ tự hỏi
+- Số tầng: mỗi lớp 1–3 tầng (ví dụ C: Góc → Góc đường–mặt). Không có cây 8 tầng; độ sâu của một bài = số lớp đã có giá trị.
+- Thứ tự phụ thuộc tối thiểu (bắt buộc):
+  - M trước mọi lớp.
+  - H trước D và Q (đáy và quan hệ phụ thuộc loại hình).
+  - Khung (H, D, Q) trước E (dữ kiện thêm phải gắn vào cạnh có thật).
+  - C trước P.
+- Ngoài các ràng buộc trên, thứ tự **tuỳ kho**: ở mỗi bước, trong các lớp được phép hỏi, chọn lớp có **độ chia đều cao nhất** trên tập đề còn khớp (entropy của phân bố node). Lớp chỉ còn 1 giá trị thì bỏ qua, không hỏi.
+- Giáo viên được vào từ hai cửa:
+  - Cửa hình: H → D → Q → (C hoặc E).
+  - Cửa câu hỏi: C ("tôi muốn bài khoảng cách hai đường chéo nhau") → H → D → Q.
+- Mặc định cho người mới: H → D → Q → C → E → K, đúng luồng §3.1 của đề bài. Số liệu thứ tự theo kho thật: xem `NAV-SIM.md` (sinh bằng script).
+
+## 4. Trả lời câu 2: keyword → node, đồng nghĩa
+- Ba tầng nhận dạng, chạy lần lượt:
+  1. **Chuẩn hoá chữ** (LaTeX → ký hiệu, chính tả): `taxonomy.json` → `normalize`.
+  2. **Keyword → node**: mỗi node có danh sách mẫu; chọn node sâu nhất khớp.
+  3. **Luật tên điểm**: suy "của cái gì" và "liên quan đáy" từ tên điểm, không từ chữ.
+- Đồng nghĩa quy về nghĩa hình học:
+
+| Cách nói | Node |
+|---|---|
+| "SA ⊥ (ABCD)" · "cạnh bên SA vuông góc đáy" · "(SAB) và (SAD) cùng vuông góc đáy" · "hình chiếu của S trên đáy là A" · "SA ⊥ AB, SA ⊥ AD" | Q.CHAN.DINH |
+| "(SAB) ⊥ đáy" · "tam giác SAB đều nằm trong mặt phẳng vuông góc đáy" · "hình chiếu của S là trung điểm AB" | Q.CHAN.CANH |
+| "hình chiếu của S là trọng tâm / tâm O" · "SO ⊥ (ABCD)" | Q.CHAN.TRONG |
+| "chóp đều" · "tứ diện đều" | Q.DEU |
+| "SA = SB = SC" · "các cạnh bên bằng nhau" | Q.CB-BANG |
+| "OA, OB, OC đôi một vuông góc" | Q.TD-VUONG |
+| "góc nhị diện [A, BC, D]" · "góc giữa (ABC) và (DBC)" | C.GOC.MP-MP |
+| "d(A,(SBC))" · "khoảng cách từ A đến mặt phẳng (SBC)" | C.KC.DIEM-MP |
+
+- Luật tên điểm (cho E.chủ thể và P):
+  - Tập đỉnh đáy và đỉnh chóp lấy từ tên hình (S.ABCD → đỉnh S, đáy A B C D; ABC.A'B'C' → hai đáy).
+  - Đoạn chứa đỉnh chóp, hoặc nối hai đáy lăng trụ → cạnh bên. Hai đỉnh đáy kề → cạnh đáy. Hai đỉnh đáy đối → đường chéo đáy.
+  - Mặt gồm toàn đỉnh đáy → mặt đáy. Đỉnh chóp + 2 đỉnh đáy kề → mặt bên. Đỉnh chóp + 2 đỉnh đáy đối → mặt chéo. Mặt chứa điểm sinh từ E → mặt phụ.
+- Vai của LLM: chỉ dịch câu gõ tự do của giáo viên sang tập node; kết quả phải là mã node có trong `taxonomy.json`, máy kiểm. Kho đề gắn nhãn bằng keyword + luật; LLM chỉ xử lý phần `unsure`.
+
+## 5. Trả lời câu 3, 4: khi nào gợi ý đề; luật ghép / gỡ
+### 5.1 Đủ rõ để gợi ý
+- **Dạng đề** = khoá (H, D, Q) × (C). Hai bài cùng khoá là cùng dạng.
+- Dừng hỏi và đưa gợi ý khi thoả một trong hai:
+  - còn ≤ 5 dạng khớp; hoặc
+  - đã hỏi 4 câu (trần, tránh hỏi dài).
+- Gợi ý xếp theo số bài thật của dạng (dạng gặp nhiều lên trước), mỗi dạng kèm 1 bài mẫu.
+- Ngưỡng 5 và trần 4 là giá trị khởi đầu, chỉnh theo band §9.
+
+### 5.2 Ghép câu hỏi mới vào bài đang có
+Kiểm lần lượt, dừng ở lỗi đầu tiên:
+| # | Kiểm | Kết quả khi không đạt |
+|---|---|---|
+| 1 | Miền / chương: câu hỏi cần quan hệ vuông góc mà khung là Q.KHONG | "Không ghép được: hình chưa có quan hệ vuông góc" + gợi ý thêm Q |
+| 2 | Điểm tồn tại: mọi điểm trong câu hỏi có trong khung hoặc khối dữ kiện | danh sách khối dữ kiện phải thêm |
+| 3 | Số đo: A = Tính mà K không đủ xác định hình | danh sách số đo phải thêm (§5.3) |
+| 4 | Lộ đáp số: đại lượng hỏi trùng một dữ kiện đã cho (K.GOC-KG cho đúng góc đang hỏi) | "Xung đột: đề đã cho giá trị này" |
+| 5 | Suy biến / sai mệnh đề: máy tính thử trên toạ độ dựng từ khung; chứng minh phải đúng, góc khác 0° và 90° tầm thường, khoảng cách khác 0 | "Không hợp lý" + lý do |
+| 6 | Trùng: câu mới cùng (C, đối tượng) với câu đã có | "Đã có câu này" |
+
+- Trong kho không có bài nào cùng khung chứa câu đó, và kiểm 1–5 đạt → vẫn ghép được nhưng ghi "dạng mới, chưa có bài mẫu".
+- Kiểm 1–5 không đạt và không sửa được bằng thêm dữ kiện → trả lời rõ "không ghép được".
+
+### 5.3 "Cần bổ sung dữ kiện gì"
+- Dữ kiện cần bổ sung = (điểm câu hỏi cần − điểm đã có) + (số đo câu hỏi cần − số đo đã có).
+- Số đo cần theo hành động:
+  - Chứng minh, dựng: không cần số đo.
+  - Tính góc, tỉ số: cần hình xác định **sai khác đồng dạng** (đủ tỉ lệ các cạnh, hoặc góc).
+  - Tính độ dài, khoảng cách, diện tích, thể tích: cần thêm **một độ dài**.
+- Ví dụ chuẩn: khung "đáy tam giác cân, SA ⊥ đáy" chưa có số đo → câu "tính góc (AHK),(ABC)" cần bổ sung: tỉ lệ AB : BC (hoặc góc ở đỉnh cân) và tỉ lệ SA : AB. Hệ thống báo "phải thêm 2 dữ kiện".
+- Gỡ câu hỏi: gỡ khối câu hỏi; khối dữ kiện nào không còn câu nào dùng thì đề nghị gỡ theo.
+
+## 6. Trả lời câu 5: độ khó, điểm, vẽ thêm, hướng giải
+- Điểm của câu: lấy từ nguồn khi có (hiện 119 / 1.170 mục). Không tự đoán.
+- Nhãn mức độ từ nguồn: 0 / 1.170 mục → **độ khó phải tự suy**.
+- Độ khó tự suy = điểm cộng, 4 bậc (NB, TH, VD, VDC):
+
+| Tín hiệu | Cộng |
+|---|---:|
+| P có mặt phụ hoặc mặt chéo (không chỉ đáy / mặt bên) | +1 |
+| K gián tiếp (cho góc không gian, khoảng cách, thể tích) | +1 |
+| Mỗi khối dữ kiện thêm ngoài trung điểm, tâm | +1 |
+| C thuộc nhóm phải dựng hình phụ: C.KC.CHEO, C.GOC.MP-MP không chứa đáy, C.TT.CAT, C.MC.NGOAI, A.CUC-TRI | +1 |
+| Q.XIEN.HC, Q.CHAN.TRONG, Q.KHAC | +1 |
+| Vị trí câu trong đề (đề TN: câu ≥ 40; phần trả lời ngắn) — chỉ dùng để hiệu chỉnh | hiệu chỉnh |
+
+  0 → NB · 1 → TH · 2 → VD · ≥ 3 → VDC. Trọng số chỉnh theo band §9.
+- Cần vẽ thêm (V) và hướng giải (G): không đánh bằng keyword đề bài.
+  - Bước 1: agent đọc lời giải của mục có lời giải, gắn V và G.
+  - Bước 2: từ kết quả bước 1, lập bảng luật (Q, C, P) → (V, G) thường gặp, áp cho mục không có lời giải, ghi `suy=true`.
+  - Ví dụ luật dự kiến: (Q.CHAN.DINH, C.KC.DIEM-MP, mặt bên) → V.CAO-TG × 2, G.3DVG.
+
+## 7. Trả lời câu 6: Oxyz
+- Cây riêng (lớp O, 20 node, 6 nhánh: vectơ, mặt phẳng, đường thẳng, mặt cầu, góc – khoảng cách – vị trí, thực tế).
+- Dùng chung: M (M.OXYZ), A, X.
+- Không dùng H, D, Q, E, P. Lý do: trong Oxyz "hình" là điểm, mặt, đường, cầu cho bằng tọa độ / phương trình; dữ kiện là cách cho (qua điểm, song song, vuông góc, tiếp xúc), không dựng hình từ đáy.
+- Cầu nối: bài hình khối giải bằng tọa độ hoá gắn G.TOA-DO; bài Oxyz đặt trên hình khối gắn O.TDH + H.
+- Bài thực tế Oxyz (radar, máy bay, flycam, mái nhà) chiếm tỉ lệ lớn ở đề 2025 → O.TT + X.THUC-TE; ngữ cảnh ghi ở trường `context`, chưa thành node.
+
+## 8. Chưa chốt ở bản này (TẠM, có lý do)
+| Điểm | Tạm quyết | Lý do | Điều làm đổi |
+|---|---|---|---|
+| Tứ diện và chóp tam giác | hai node H riêng, ghi "đồng cấu", kho câu hỏi dùng chung | giáo viên gõ hai từ khác nhau; đề "tứ diện" thường không có đỉnh ưu tiên | số đo cho thấy phân bố câu hỏi của hai node giống nhau → gộp |
+| Tên đỉnh (S, A…) | trường `names`, không là node | không chia kho đề; chỉ cần cho hiển thị và luật tên điểm | giáo viên muốn lọc theo tên |
+| Ngữ cảnh thực tế | cờ X.THUC-TE + trường `context` | chưa đủ số liệu chia node | ≥ 10 bài / ngữ cảnh |
+| Bài SGK | chưa có lớp | input là đề thi, không có mã bài SGK | có nguồn ánh xạ |
+| Nút taxonomy G11 cũ (84 nút loại hình × đại lượng) | thay bằng khoá (H, D, Q) × C | G11 thiếu nút đề thật có nhiều (chóp tam giác × chứng minh vuông góc 19, × góc đường–mặt 18) và thừa 15 nút nguồn cạn | — |
+
+## 9. Trả lời câu 7: band điều chỉnh
+| Chỉ số | Đo bằng | Mục tiêu khởi đầu | Chỉnh gì khi lệch |
+|---|---|---|---|
+| Tỉ lệ gắn nhãn tự động theo lớp bắt buộc | `check_tags.py` | ≥ 90 % mục không `unsure` | thêm mẫu keyword |
+| Độ đúng nhãn tự động | so với bộ nhãn tay (150 mục) | ≥ 90 % mỗi lớp M, H, D, Q, A, C | sửa mẫu, sửa thứ tự ưu tiên |
+| Node lá quá mỏng | số bài thật / node | ≥ 10 hoặc ghi "thiếu dữ liệu" | gộp node lên cha |
+| Node lá quá dày | % kho rơi vào 1 node | ≤ 25 % | tách node |
+| Số câu hỏi tới khi còn ≤ 5 dạng | `nav_sim.py` trên kho thật | trung bình ≤ 4 | đổi thứ tự, đổi ngưỡng |
+| Ví dụ chuẩn | `canonical_example` | đúng 9 / 9 lớp | — |
+| Khi có giáo viên thật | % chọn gợi ý thứ 1–3; số lần quay lại | ≥ 70 %; ≤ 1 | đổi cách xếp gợi ý |
+
+## 10. Việc tiếp theo
+1. Bộ gắn nhãn + kiểm (`tag_input.py`, `check_tags.py`, `nav_sim.py`) chạy trên 1.170 mục → số đo cho §9.
+2. Bộ nhãn tay 150 mục (đọc đề, không dùng keyword) → đo độ đúng, tìm node thiếu.
+3. v1.01: chỉnh node theo số đo; gắn V, G từ lời giải.
+
+## Lịch sử
+| Phiên bản | Ngày | Thay đổi | Ai |
+|---|---|---|---|
+| v1.00 | 2026-12-25 | Bản brainstorm 1: 12 lớp, luật điều hướng, luật ghép, band | Jarvis (Delivery Lead) |
