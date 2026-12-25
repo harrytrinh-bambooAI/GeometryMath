@@ -1,0 +1,310 @@
+{"id": "l11d5-0", "E": [], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-1", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "so-luoc", "note": ""}
+{"id": "l11d5-10", "E": [], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-100", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-101", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-102", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-103", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-104", "E": [], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-105", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-106", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-107", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-108", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-109", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-11", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-110", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-111", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "so-luoc", "note": ""}
+{"id": "l11d5-112", "E": [], "parts": [{"id": "_", "C": "C.SS.MP-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-113", "E": [["E.TAM", "S.MAT-BEN"]], "parts": [{"id": "_", "C": "C.GT.HINH-CHIEU", "P": []}], "sol": "khong", "note": ""}
+{"id": "l11d5-114", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-115", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GT.HINH-CHIEU", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-116", "E": [["E.TI-SO", "S.CANH-BEN"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-117", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-118", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-119", "E": [], "parts": [{"id": "a", "C": "C.SS.MP-MP", "P": []}, {"id": "b", "C": "C.SS.MP-MP", "P": []}, {"id": "c", "C": "C.SS.MP-MP", "P": []}, {"id": "d", "C": "C.SS.MP-MP", "P": []}], "sol": "so-luoc", "note": "mệnh đề lý thuyết về hai mặt phẳng song song"}
+{"id": "l11d5-12", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-120", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "day-du", "note": "mệnh đề tính chất hình lăng trụ, không có nút riêng"}
+{"id": "l11d5-121", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-122", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-13", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-14", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": "(BCD'A') chứa cạnh đáy BC và đỉnh đáy kia: xếp mặt xiên"}
+{"id": "l11d5-15", "E": [], "parts": [{"id": "a", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "b", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-16", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.VG.DT-DT", "P": []}, {"id": "b", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-17", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-18", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-19", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.KC.SS", "P": ["P.MAT-CHEO", "P.MAT-PHU"]}], "sol": "day-du", "note": "P phân vân: (MNP) là mặt qua trung điểm, (ACC') là mặt chéo"}
+{"id": "l11d5-2", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-20", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN", "P.MAT-PHU"]}], "sol": "day-du", "note": "P phân vân: MN nối hai trung điểm (mặt phụ), B'C thuộc mặt bên"}
+{"id": "l11d5-21", "E": [], "parts": [{"id": "a", "C": "C.KC.SS", "P": ["P.MAT-BEN", "P.MAT-CHEO"]}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-22", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-23", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-CHEO"]}], "sol": "day-du", "note": "P phân vân: CA' là đường chéo khối, xếp mặt chéo"}
+{"id": "l11d5-24", "E": [], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-25", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "a", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "b", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-26", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-27", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-28", "E": [["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-29", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-3", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-30", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "so-luoc", "note": ""}
+{"id": "l11d5-31", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-32", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-33", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "khong", "note": ""}
+{"id": "l11d5-34", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "khong", "note": ""}
+{"id": "l11d5-35", "E": [], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-36", "E": [], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-37", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "l11d5-38", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-39", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-4", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-40", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-41", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-42", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-43", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-44", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-45", "E": [["E.TAM", "S.KHAC"], ["E.TAM", "S.MAT-DAY"], ["E.TI-SO", "S.KHAC"]], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.MAT-PHU"]}], "sol": "khong", "note": ""}
+{"id": "l11d5-46", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-47", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.MAT-BEN", "P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-48", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-49", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-5", "E": [], "parts": [{"id": "a", "C": "C.DT.TG", "P": []}, {"id": "b", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": "ý a hỏi sức chứa theo diện tích đáy (diện tích hình chữ nhật); ý b gộp thể tích và mực nước"}
+{"id": "l11d5-50", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-51", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-52", "E": [["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-53", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-54", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-55", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-56", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-57", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-58", "E": [], "parts": [{"id": "a", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}, {"id": "b", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "l11d5-59", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-6", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-60", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-61", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-62", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-63", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-64", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-65", "E": [["E.TAM", "S.MAT-DAY"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "khong", "note": ""}
+{"id": "l11d5-66", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TI-SO", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.VG.DT-DT", "P": []}, {"id": "b", "C": "C.VG.DT-DT", "P": []}, {"id": "c", "C": "C.VG.DT-DT", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-67", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "l11d5-68", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN", "P.MAT-XIEN"]}], "sol": "khong", "note": ""}
+{"id": "l11d5-69", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": ""}
+{"id": "l11d5-7", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-70", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-71", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-72", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": "hỏi thể tích lớn nhất của khối hộp cưa từ trụ (cực trị); lớp C gắn theo đại lượng"}
+{"id": "l11d5-73", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-74", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-75", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-76", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-77", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-78", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-79", "E": [], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-8", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-80", "E": [], "parts": [{"id": "a", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}, {"id": "b", "C": "C.GOC.MP-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-81", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-82", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-83", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-84", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-85", "E": [], "parts": [{"id": "a", "C": "C.KC.SS", "P": ["P.DAY"]}, {"id": "b", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-86", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-87", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-88", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-89", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-9", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-90", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-91", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-92", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-93", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-94", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-95", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d5-96", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l11d5-97", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "day-du", "note": "đếm cạnh đáy trên hình vẽ"}
+{"id": "l11d5-98", "E": [], "parts": [{"id": "_", "C": "C.GT.HINH-CHIEU", "P": []}], "sol": "so-luoc", "note": ""}
+{"id": "l11d5-99", "E": [], "parts": [{"id": "a", "C": "C.DAI", "P": []}, {"id": "b", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "l12d5-0", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "l12d5-1", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-10", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-11", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-12", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "l12d5-13", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "day-du", "note": ""}
+{"id": "l12d5-14", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-15", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "l12d5-16", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-17", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-18", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-19", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.MC.NGOAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-2", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-20", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-21", "E": [["E.TRONG-TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
+{"id": "l12d5-22", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "l12d5-23", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-24", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-25", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-26", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-27", "E": [], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-3", "E": [["E.TRONG-TAM", "S.MAT"]], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-XIEN"]}], "sol": "khong", "note": ""}
+{"id": "l12d5-4", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-5", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-6", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-7", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-8", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l12d5-9", "E": [], "parts": [{"id": "_", "C": "C.KC.SS", "P": ["P.DAY"]}], "sol": "day-du", "note": ""}
+{"id": "oxd5-0", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "khong", "note": "góc giữa hai mặt bên chóp cụt, đề không có toạ độ (kho xếp topic oxyz)"}
+{"id": "oxd5-1", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-10", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-100", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-101", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": "độ dài trung tuyến AM (điểm–điểm): theo quy ước KC hai điểm"}
+{"id": "oxd5-102", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-103", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "độ dài vectơ tổng CA+CB, không phải khoảng cách hai điểm"}
+{"id": "oxd5-104", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-105", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-106", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-107", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-108", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-109", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-11", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-110", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "khong", "note": "phân vân: tỉ số AM/BM tại giao điểm AB với (Oxz)"}
+{"id": "oxd5-111", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-112", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-113", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-114", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-115", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-116", "E": [["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-117", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-118", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-119", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-12", "E": [], "parts": [{"id": "a", "O": "O.GOC"}, {"id": "b", "O": "O.GOC"}, {"id": "c", "O": "O.GOC"}, {"id": "d", "O": "O.GOC"}], "sol": "day-du", "note": "góc giữa hai đường thẳng trong lập phương, đề không dùng vectơ/toạ độ"}
+{"id": "oxd5-120", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-121", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-122", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-123", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-124", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-125", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-126", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-127", "E": [["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-128", "E": [], "parts": [{"id": "_", "O": "O.HC-DX"}], "sol": "khong", "note": ""}
+{"id": "oxd5-129", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-13", "E": [], "parts": [{"id": "a", "O": "O.VEC.TVH"}, {"id": "b", "O": "O.VEC.TVH"}, {"id": "c", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-130", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-131", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-132", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-133", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-134", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-135", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-136", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-137", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-138", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-139", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-14", "E": [["E.GIAO", null]], "parts": [{"id": "a", "O": "O.VEC"}, {"id": "b", "O": "O.VEC.TVH"}, {"id": "c", "O": "O.VEC"}, {"id": "d", "O": "O.GOC"}], "sol": "day-du", "note": "ý a, c là đẳng thức vectơ (gắn nút cha O.VEC)"}
+{"id": "oxd5-140", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-141", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-142", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-143", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": "độ dài trung tuyến MI (điểm–điểm): theo quy ước KC hai điểm"}
+{"id": "oxd5-144", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-145", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-146", "E": [["E.TRUNG-DIEM", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-147", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-148", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-149", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-15", "E": [], "parts": [{"id": "a", "O": "O.VEC"}, {"id": "b", "O": "O.VEC"}, {"id": "c", "O": "O.VEC.TVH"}, {"id": "d", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "ý a, b là đẳng thức vectơ (O.VEC); ý c, d là độ dài vectơ tổng"}
+{"id": "oxd5-150", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-151", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-152", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-153", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-154", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-155", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-156", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-157", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-158", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-16", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "độ dài AC' tính bằng tổng vectơ, đề không có toạ độ: giữ TVH"}
+{"id": "oxd5-17", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-18", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-19", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-2", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-20", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-21", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-22", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-23", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-24", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-25", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-26", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-27", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-28", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "khong", "note": ""}
+{"id": "oxd5-29", "E": [["E.TAM", "S.MAT-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-3", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-30", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-31", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": "máy thu nhận sớm nhất = điểm gần A nhất trên (Oxy): theo luật ưu tiên cực trị"}
+{"id": "oxd5-32", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-33", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-34", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — tỉ số độ lớn lực cản cùng phương"}
+{"id": "oxd5-35", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-36", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — phản lực trên ba chân đế"}
+{"id": "oxd5-37", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.DIEM-THUOC", "S.CANH-DAY"], ["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-38", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — định luật II Newton F = m·a"}
+{"id": "oxd5-39", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-4", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-40", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-41", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-42", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ ba lực căng vuông góc"}
+{"id": "oxd5-43", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-44", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-45", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-46", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "độ lớn vectơ tổng vận tốc, không phải khoảng cách hai điểm"}
+{"id": "oxd5-47", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — toạ độ lực thành phần"}
+{"id": "oxd5-48", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "mệnh đề về hai vectơ lực đối nhau (khái niệm vectơ, gắn nút cha)"}
+{"id": "oxd5-49", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "quan hệ hai vectơ độ dời (khái niệm vectơ, gắn nút cha)"}
+{"id": "oxd5-5", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-50", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — định luật II Newton F = m·a"}
+{"id": "oxd5-51", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực ba lực"}
+{"id": "oxd5-52", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-53", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng dây cáp"}
+{"id": "oxd5-54", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-55", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": "phân vân: diện tích mái nhà, đề không đặt hệ toạ độ"}
+{"id": "oxd5-56", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-57", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-58", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — toạ độ lực trên giá ba chân"}
+{"id": "oxd5-59", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-6", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-60", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TAM", "S.MAT-BEN"]], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": "đoạn nối hai vị trí (điểm–điểm) sau khi tìm điểm"}
+{"id": "oxd5-61", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — chiều dài dây tối thiểu theo lực căng"}
+{"id": "oxd5-62", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-63", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-64", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-65", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-66", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-67", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-68", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-69", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-7", "E": [["E.TRUNG-DIEM", "S.KHAC"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-70", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-71", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd5-72", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-73", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-74", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "khong", "note": "đề không rõ: điểm chạm mặt nước phải có cao độ 0 nhưng phương án 1,2–1,8"}
+{"id": "oxd5-75", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-76", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ ba lực căng vuông góc"}
+{"id": "oxd5-77", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-78", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-79", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "độ lớn vectơ vận tốc, không phải khoảng cách hai điểm"}
+{"id": "oxd5-8", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-80", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-81", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-82", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-83", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-84", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-85", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực ba lực"}
+{"id": "oxd5-86", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-87", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-88", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-89", "E": [["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-9", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "oxd5-90", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-91", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-92", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-93", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
+{"id": "oxd5-94", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-95", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-96", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-97", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
+{"id": "oxd5-98", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-99", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}

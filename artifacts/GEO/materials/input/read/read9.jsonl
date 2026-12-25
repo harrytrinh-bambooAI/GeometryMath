@@ -131,7 +131,7 @@
 {"id": "ck5-o2", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o3", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o4", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "khoảng cách điểm–mặt dưới lời \"ngắn nhất tới mục tiêu\": giữ KC, không tính cực trị"}
-{"id": "ck5-o5", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "điểm–điểm sau khi tìm giao: TVH"}
+{"id": "ck5-o5", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "điểm–điểm sau khi tìm giao: TVH; đổi theo quy ước KC hai điểm"}
 {"id": "ck5-o6", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o7", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o8", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
@@ -142,7 +142,7 @@
 {"id": "ck5-o13b", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o14", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o15", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
-{"id": "ck5-o16", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "ck5-o16", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-o16b", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o17", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o18", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
@@ -161,14 +161,14 @@
 {"id": "ck5-o32", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o33", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o34", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": ""}
-{"id": "ck5-o36", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "độ dài tiếp tuyến (điểm–điểm)"}
-{"id": "ck5-o37", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "độ dài dây cung (điểm–điểm)"}
+{"id": "ck5-o36", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "độ dài tiếp tuyến (điểm–điểm); đổi theo quy ước KC hai điểm"}
+{"id": "ck5-o37", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "độ dài dây cung (điểm–điểm); đổi theo quy ước KC hai điểm"}
 {"id": "ck5-o38", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o39", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o40", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o41", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o42", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
-{"id": "ck5-o43", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "ck5-o43", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-o45", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o46", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o47", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": ""}
@@ -187,7 +187,7 @@
 {"id": "ck5-o60", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.VTTD"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o61", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.MC.PT"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o62", "E": [], "parts": [{"id": "a", "O": "O.MC.DOC"}, {"id": "b", "O": "O.MC.PT"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w0", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "ck5-w0", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-w3", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng"}
 {"id": "ck5-w4", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng"}
 {"id": "ck5-w5", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ lực căng"}
@@ -210,9 +210,9 @@
 {"id": "ck5-w21", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w22", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w23", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w24", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "ck5-w24", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-w25", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w26", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "ck5-w26", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-w26b", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w27", "E": [["E.HINH-CHIEU", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w28", "E": [["E.HINH-CHIEU", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
@@ -221,15 +221,15 @@
 {"id": "ck5-w31", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w32", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w33", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w34", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "ck5-w34", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-w35", "E": [["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "góc hai vectơ, đề không có toạ độ (kho xếp topic oxyz)"}
 {"id": "ck5-w36", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w37", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "ck5-w37", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-w38", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w39", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — tổng hợp lực trên tứ diện, đề không có toạ độ"}
 {"id": "ck5-w40", "E": [["E.DIEM-THUOC", "S.KHAC"]], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "day-du", "note": "đường vuông góc chung \"ngắn nhất\": theo luật ưu tiên cực trị"}
-{"id": "ck5-w41", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.VEC.TVH"}, {"id": "d", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w42", "E": [], "parts": [{"id": "a", "O": "O.VEC.TVH"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.VEC.TVH"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
+{"id": "ck5-w41", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.VTTD"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm (ý c)"}
+{"id": "ck5-w42", "E": [], "parts": [{"id": "a", "O": "O.KC"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm (ý a, c)"}
 {"id": "ck5-t0", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "day-du", "note": ""}
 {"id": "ck5-t1", "E": [["E.TAM", "S.MAT-DAY"], ["E.DIEM-THUOC", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "so-luoc", "note": ""}
 {"id": "ck5-t1b", "E": [["E.TRUNG-DIEM", "S.CANH"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "day-du", "note": ""}
