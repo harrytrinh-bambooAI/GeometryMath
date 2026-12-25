@@ -1,5 +1,6 @@
 package vn.geo.server.content.internal.lego.web;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,7 +10,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import vn.geo.server.common.web.NoStore;
+import vn.geo.server.content.internal.lego.service.LegoSaveService;
+import vn.geo.server.content.internal.lego.service.LegoSaveService.NewNode;
 import vn.geo.server.content.internal.lego.service.LegoSessionService;
+import vn.geo.server.content.internal.lego.service.LegoSolutionService;
+import vn.geo.server.content.internal.lego.service.LegoViews.CheckResult;
 import vn.geo.server.content.internal.lego.service.LegoViews.Item;
 import vn.geo.server.content.internal.lego.service.LegoViews.Session;
 
@@ -25,9 +30,25 @@ public class LegoController {
   private static final String ONE = BASE + "/sessions/{id}";
 
   private final LegoSessionService lego;
+  private final LegoSaveService saves;
+  private final LegoSolutionService solutions;
 
-  public LegoController(LegoSessionService lego) {
+  public LegoController(
+      LegoSessionService lego, LegoSaveService saves, LegoSolutionService solutions) {
     this.lego = lego;
+    this.saves = saves;
+    this.solutions = solutions;
+  }
+
+  public record SaveRequest(Map<String, String> layers, List<NewNode> newNodes, Boolean force) {}
+
+  /**
+   * Một trong ba: {@code itemCode} (bài kho / đề đã lưu), {@code docId} (nháp hoặc tài liệu), ref.
+   */
+  public record CheckRequest(String itemCode, String docId, String ref, String verdict) {
+    String target() {
+      return itemCode != null ? itemCode : docId != null ? docId : ref;
+    }
   }
 
   public record OpenRequest(UUID draftId) {}
@@ -99,11 +120,24 @@ public class LegoController {
 
   @GetMapping(BASE + "/items/{code}")
   public Item item(@PathVariable String code) {
-    return lego.item(code);
+    return solutions.item(code);
   }
 
   @PostMapping(BASE + "/items/{code}/solve")
   public Item solveItem(@PathVariable String code) {
-    return lego.solveItem(code);
+    return solutions.solveItem(code);
+  }
+
+  @PostMapping(ONE + "/save")
+  public Session save(@PathVariable UUID id, @RequestBody(required = false) SaveRequest body) {
+    return body == null
+        ? saves.save(id, null, null, false)
+        : saves.save(id, body.layers(), body.newNodes(), Boolean.TRUE.equals(body.force()));
+  }
+
+  @PostMapping(BASE + "/solutions/check")
+  public CheckResult check(@RequestBody(required = false) CheckRequest body) {
+    return solutions.check(
+        body == null ? null : body.target(), body == null ? null : body.verdict());
   }
 }

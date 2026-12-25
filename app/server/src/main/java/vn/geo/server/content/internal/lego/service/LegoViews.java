@@ -62,7 +62,17 @@ public final class LegoViews {
       Proposal proposal,
       int undoSteps) {}
 
-  /** {@code duplicate}, {@code saved}: của việc lưu vào dạng (BE-5), hiện luôn null. */
+  /** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
+  public record Duplicate(String code, String stem, List<String> parts) {}
+
+  /** {@code name} ngăn bằng " · "; {@code status} = moi-cho-soat | da-soat. */
+  public record Form(UUID id, String name, boolean isNew, String status) {}
+
+  /** temp4: {@code added} false = bài lấy nguyên từ kho. */
+  public record Saved(UUID docId, boolean added, Form form, String solutionLabel) {}
+
+  public record CheckResult(String source, int confirmed, int threshold) {}
+
   @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
   public record Session(
       UUID id,
@@ -76,8 +86,26 @@ public final class LegoViews {
       boolean aiMock,
       Draft draft,
       String refusal,
-      Object duplicate,
-      Object saved) {}
+      Duplicate duplicate,
+      Saved saved) {
+
+    Session withDuplicate(Duplicate found) {
+      return new Session(
+          id,
+          phase,
+          layers,
+          matched,
+          next,
+          suggestions,
+          actions,
+          messages,
+          aiMock,
+          draft,
+          refusal,
+          found,
+          saved);
+    }
+  }
 
   @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
   public record Item(

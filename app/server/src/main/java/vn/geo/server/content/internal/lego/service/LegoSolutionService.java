@@ -1,0 +1,313 @@
+package vn.geo.server.content.internal.lego.service;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import vn.geo.server.aigateway.api.AiGateway;
+import vn.geo.server.common.error.AppException;
+import vn.geo.server.common.error.ErrorCode;
+import vn.geo.server.common.security.AuthPrincipal;
+import vn.geo.server.common.security.Role;
+import vn.geo.server.common.security.Roles;
+import vn.geo.server.content.internal.draft.repo.DraftRepository;
+import vn.geo.server.content.internal.draft.repo.DraftRepository.DraftRow;
+import vn.geo.server.content.internal.draft.service.DraftAi;
+import vn.geo.server.content.internal.lego.repo.LegoCatalogRepository;
+import vn.geo.server.content.internal.lego.repo.LegoContributionRepository;
+import vn.geo.server.content.internal.solution.service.SolutionReviewService;
+
+/**
+ * BE-5 (TECH-LEGO-UX §3(g)): bài đầy đủ (kho và đề đã lưu), nhãn nguồn lời giải và lượt kiểm. Ba
+ * nhãn: {@code nguon} (theo đề gốc), {@code ai} (cần kiểm), {@code nguoi-dung} (đủ số giáo viên
+ * khác nhau xác nhận CÙNG một bản và không ai báo sai; ngưỡng {@code geo.lego.confirm-threshold}).
+ */
+@Service
+public class LegoSolutionService {
+
+  /** Tiền tố mã của đề giáo viên đã lưu; mã kho không có dạng này. */
+  static final String OWN = "gv-";
+
+  private static final String OWN_SOURCE = "Đề thầy cô đã lưu";
+
+  /**
+   * @param view phần trả cho màn
+   * @param base nguồn gốc của lời giải (nguon | ai), chưa tính lượt kiểm; null khi chưa có
+   * @param saved bản ghi đã lưu khi là đề của giáo viên
+   */
+  record Loaded(LegoViews.Item view, String base, LegoContributionRepository.Row saved) {}
+
+  record Label(String source, int confirmed) {}
+
+  private final LegoContributionRepository repo;
+  private final LegoCatalogRepository catalog;
+  private final DraftRepository drafts;
+  private final SolutionReviewService solutions;
+  private final AiGateway ai;
+  private final JsonMapper mapper;
+  private final int threshold;
+
+  public LegoSolutionService(
+      LegoContributionRepository repo,
+      LegoCatalogRepository catalog,
+      DraftRepository drafts,
+      SolutionReviewService solutions,
+      AiGateway ai,
+      JsonMapper mapper,
+      @Value("${geo.lego.confirm-threshold:3}") int threshold) {
+    this.repo = repo;
+    this.catalog = catalog;
+    this.drafts = drafts;
+    this.solutions = solutions;
+    this.ai = ai;
+    this.mapper = mapper;
+    this.threshold = threshold;
+  }
+
+  int threshold() {
+    return threshold;
+  }
+
+  // ---------------------------------------------------------------- chữ đề
+
+  /** Băm chữ đề / lời giải, chỉ bỏ qua khác biệt khoảng trắng (không hạ chữ: a khác A). */
+  static String key(String text) {
+    try {
+      return HexFormat.of()
+          .formatHex(
+              MessageDigest.getInstance("SHA-256")
+                  .digest(text.strip().replaceAll("\\s+", " ").getBytes(StandardCharsets.UTF_8)));
+    } catch (NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  /** Phần dẫn rồi tới các ý "a) …". */
+  static List<String> split(String statement) {
+    return Arrays.stream(statement.strip().split("\\s+(?=[a-h]\\)\\s)"))
+        .map(String::strip)
+        .toList();
+  }
+
+  static String statementOf(LegoViews.Item i) {
+    List<String> lines = new ArrayList<>();
+    lines.add(i.stem().strip());
+    lines.addAll(i.parts());
+    if (i.choices() != null) {
+      lines.addAll(i.choices());
+    }
+    return String.join("\n", lines);
+  }
+
+  List<String> partTexts(String json, boolean lettered) {
+    List<String> out = new ArrayList<>();
+    mapper
+        .readTree(json == null ? "[]" : json)
+        .forEach(p ->
+            out.add(
+                p.isString()
+                    ? p.asString()
+                    : (lettered ? p.path("id").asString() + ") " : "")
+                        + p.path("text").asString()));
+    return out;
+  }
+
+  // ---------------------------------------------------------------- nhãn nguồn
+
+  Label label(String base, String statement, String solution) {
+    if (solution == null || solution.isBlank() || base == null) {
+      return new Label(null, 0);
+    }
+    var tally = repo.tally(key(key(statement) + key(solution)));
+    boolean agreed = tally.right() >= threshold && tally.wrong() == 0;
+    return new Label(agreed ? "nguoi-dung" : base, tally.right());
+  }
+
+  // ---------------------------------------------------------------- bài đầy đủ
+
+  public LegoViews.Item item(String code) {
+    return load(code, Roles.require(Role.TEACHER)).view();
+  }
+
+  Loaded load(String code, AuthPrincipal me) {
+    if (code == null || code.isBlank() || code.length() > 100) {
+      throw new AppException(ErrorCode.NOT_FOUND);
+    }
+    return code.startsWith(OWN) ? own(code, me) : kho(code, me);
+  }
+
+  private Loaded kho(String code, AuthPrincipal me) {
+    var i =
+        catalog.items(List.of(code)).stream()
+            .findFirst()
+            .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+    var secret = catalog.secret(me.orgId(), me.userId(), code).orElse(null);
+    List<String> choices = partTexts(i.choices(), false);
+    var view =
+        new LegoViews.Item(
+            code,
+            i.stem(),
+            partTexts(i.parts(), true),
+            choices.isEmpty() ? null : choices,
+            secret == null ? null : secret.answer(),
+            null,
+            null,
+            0,
+            threshold,
+            i.sourceLabel());
+    // bài nhóm "ai" chưa có lời giải trong kho (§3(g)): dùng bản đã sinh trước đó nếu có
+    if ("nguon".equals(i.solutionSource()) && secret != null && secret.solution() != null) {
+      return solved(view, "nguon", secret.solution(), null);
+    }
+    return generated(view, me, null);
+  }
+
+  private Loaded own(String code, AuthPrincipal me) {
+    UUID id;
+    try {
+      id = UUID.fromString(code.substring(OWN.length()));
+    } catch (IllegalArgumentException e) {
+      throw new AppException(ErrorCode.NOT_FOUND);
+    }
+    var r = repo.byId(me.userId(), id).orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+    List<String> split = split(r.statement());
+    var view =
+        new LegoViews.Item(
+            code,
+            split.get(0),
+            split.subList(1, split.size()),
+            null,
+            r.answer(),
+            null,
+            null,
+            0,
+            threshold,
+            OWN_SOURCE);
+    String solution = savedSolution(r);
+    return solution == null
+        ? generated(view, me, r)
+        : solved(view, r.solutionSource(), solution, r);
+  }
+
+  String savedSolution(LegoContributionRepository.Row r) {
+    return r.solutionVersion() == null
+        ? null
+        : String.join("\n", solutions.stepsOf(r.docId(), r.solutionVersion()));
+  }
+
+  private Loaded generated(
+      LegoViews.Item view, AuthPrincipal me, LegoContributionRepository.Row saved) {
+    Optional<String> kept =
+        repo.aiSolution(me.orgId(), me.userId(), view.code(), key(statementOf(view)));
+    return kept.isPresent() ? solved(view, "ai", kept.get(), saved) : new Loaded(view, null, saved);
+  }
+
+  private Loaded solved(
+      LegoViews.Item i, String base, String solution, LegoContributionRepository.Row saved) {
+    Label l = label(base, statementOf(i), solution);
+    return new Loaded(
+        new LegoViews.Item(
+            i.code(),
+            i.stem(),
+            i.parts(),
+            i.choices(),
+            i.answer(),
+            solution,
+            l.source(),
+            l.confirmed(),
+            threshold,
+            i.source()),
+        base,
+        saved);
+  }
+
+  /**
+   * "Tạo lời giải với AI" cho bài chưa có: sinh một lần, giữ lại để mọi người kiểm cùng một bản.
+   */
+  public LegoViews.Item solveItem(String code) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    LegoViews.Item i = load(code, me).view();
+    if (i.solution() != null) {
+      return i;
+    }
+    JsonNode r;
+    try {
+      r =
+          DraftAi.ask(
+              ai::complete,
+              mapper,
+              "draft_solve",
+              "Đề bài: " + statementOf(i),
+              DraftAi.require(
+                  n -> n.path("steps").isArray() && !n.path("steps").isEmpty(), "thiếu steps"));
+    } catch (DraftAi.Failed f) {
+      throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, "Chưa tạo được lời giải, thử lại");
+    }
+    List<String> steps = new ArrayList<>();
+    r.path("steps").forEach(s -> steps.add(s.asString("")));
+    repo.insertAiSolution(code, key(statementOf(i)), String.join("\n", steps));
+    return load(code, me).view();
+  }
+
+  // ---------------------------------------------------------------- kiểm lời giải
+
+  private record Target(String statement, String solution, String base) {}
+
+  /** {@code ref} = mã bài (kho hoặc đã lưu), id nháp, hoặc id tài liệu của đề đã lưu. */
+  public LegoViews.CheckResult check(String ref, String verdict) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    if (!"dung".equals(verdict) && !"sai".equals(verdict)) {
+      throw AppException.invalidField("verdict", "Chọn đúng hoặc sai");
+    }
+    Target t = target(ref, me);
+    if (t.solution() == null || t.solution().isBlank()) {
+      throw new AppException(ErrorCode.CONFLICT, "Bài chưa có lời giải để kiểm");
+    }
+    repo.vote(me.userId(), key(key(t.statement()) + key(t.solution())), ref, verdict);
+    Label l = label(t.base(), t.statement(), t.solution());
+    return new LegoViews.CheckResult(l.source(), l.confirmed(), threshold);
+  }
+
+  private Target target(String ref, AuthPrincipal me) {
+    UUID id;
+    try {
+      id = UUID.fromString(ref == null ? "" : ref);
+    } catch (IllegalArgumentException e) {
+      Loaded l = load(ref, me);
+      return new Target(statementOf(l.view()), l.view().solution(), l.base());
+    }
+    Optional<DraftRow> draft = drafts.draft(id).filter(d -> d.ownerId().equals(me.userId()));
+    if (draft.isPresent()) {
+      String statement = draft.get().statement();
+      JsonNode entry =
+          mapper
+              .readTree(repo.sessionSolutions(me.userId(), id).orElse("{}"))
+              .path(LegoSessionService.hash(statement));
+      if (!entry.isObject()) {
+        // phiên này không giữ lời giải: đề đã chốt đúng chữ này thì dùng bản đã lưu
+        var kept = repo.byKey(me.userId(), key(statement)).orElse(null);
+        return kept == null
+            ? new Target(statement, null, null)
+            : new Target(statement, savedSolution(kept), kept.solutionSource());
+      }
+      String steps =
+          String.join(
+              "\n",
+              solutions.stepsOf(
+                  UUID.fromString(entry.path("docId").asString()), entry.path("version").asInt()));
+      return new Target(statement, steps, entry.path("source").asString());
+    }
+    var saved =
+        repo.byDoc(me.userId(), id).orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+    return new Target(saved.statement(), savedSolution(saved), saved.solutionSource());
+  }
+}

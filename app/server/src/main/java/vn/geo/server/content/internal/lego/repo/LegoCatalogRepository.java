@@ -60,6 +60,13 @@ public class LegoCatalogRepository {
     return out;
   }
 
+  public Optional<String> labels(String code) {
+    return jdbc.sql("SELECT labels::text FROM lego_item WHERE code = :code AND status = 'chot'")
+        .param("code", code)
+        .query(String.class)
+        .optional();
+  }
+
   /** Bài kho đã chốt (không có đáp số, lời giải). {@code parts}, {@code choices} là JSON. */
   public record ItemRow(
       String code,
@@ -122,7 +129,8 @@ public class LegoCatalogRepository {
     batch(
         """
         INSERT INTO lego_form (id, m, h, d, q, c, o) VALUES (:id, :m, :h, :d, :q, :c, :o)
-        ON CONFLICT (m, h, d, q, c, o) DO NOTHING
+        ON CONFLICT (m, h, d, q, c, o) DO UPDATE SET status = 'chot', proposed_org = NULL
+        WHERE lego_form.status <> 'chot'
         """,
         rows);
   }

@@ -328,7 +328,11 @@ public class LegoImportService {
     return out;
   }
 
-  private static UUID formId(Map<String, Object> key) {
+  /**
+   * Id dạng suy từ khoá (thứ tự m h d q c o). Dạng giáo viên đề xuất (BE-5) PHẢI dùng cùng công
+   * thức: gói nạp sau có đúng khoá đó thì ý hỏi trỏ vào id này.
+   */
+  static UUID formId(Map<String, Object> key) {
     return UUID.nameUUIDFromBytes(("lego_form:" + key.values()).getBytes(StandardCharsets.UTF_8));
   }
 

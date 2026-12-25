@@ -1947,3 +1947,39 @@ api	api	machine	Màn Soạn đề (chat ra đề) của giáo viên; nội dung 
 api	api	refusal	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
 api	api	duplicate	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
 api	api	itemCode	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+# --- Lego BE-5 (chốt đề, lượt kiểm) ---
+api	api	added	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+api	api	force	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+api	api	form	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+api	api	isNew	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+api	api	newNodes	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+api	api	ref	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+api	api	verdict	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	org_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	owner_user_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	draft_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	doc_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	form_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	origin	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	base_item_code	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	labels	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	statement	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	statement_key	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	answer	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	solution_version	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	solution_source	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	status	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	created_at	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_solution_check	id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_solution_check	org_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_solution_check	user_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_solution_check	solution_hash	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_solution_check	item_ref	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_solution_check	verdict	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_solution_check	updated_at	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_ai_solution	item_code	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_ai_solution	statement_key	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_ai_solution	solution	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_ai_solution	created_at	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	saved	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
