@@ -1,5 +1,5 @@
 # Demo tương tác: chọn / gõ để ra đề
-Phiên bản: v1.01 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23
+Phiên bản: v1.02 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23
 
 Hai demo: (1) trang tĩnh tương tác (dưới đây, K-GEOCAT16); (2) video quay trên app thật ở mục "Video trên app thật" (K-GEOUX23, bản mới hơn).
 
@@ -28,7 +28,7 @@ Hai demo: (1) trang tĩnh tương tác (dưới đây, K-GEOCAT16); (2) video qu
 
 ## Video trên app thật (`/gv/soan-de`)
 
-Video: `lego-app-demo-v1.00.mp4` (H.264, 1440 × 900, 2 phút 58 giây, phụ đề cháy sẵn, không tiếng). Ảnh từng cảnh: `shots/`.
+Video: `lego-app-demo-v1.01.mp4` (H.264, 1440 × 900, 2 phút 58 giây, phụ đề cháy sẵn, không tiếng). Ảnh từng cảnh: `shots/`.
 AI trong video là **giả lập**. Đọc ảnh và tạo đề thật sẽ dùng Claude Sonnet.
 
 ### Cảnh
@@ -57,7 +57,7 @@ unset GEO_AI_PROVIDER GEO_AI_API_KEY
 bash e2e/demo/stack-up.sh          # chạy lại lần nữa thì dùng: scripts/seed-reset.sh geo_e2e
 rm -f e2e/test-results/demo-raw/failures.log
 (cd e2e && GEO_DEMO_VOICE=Linh GEO_DEMO_RATE=250 npx playwright test -c demo/demo.config.ts lego.demo.ts)
-ffmpeg -y -i e2e/test-results/demo-raw/10-lego-soan-de.webm -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -an ../artifacts/GEO/work/lego/demo/lego-app-demo-v1.00.mp4
+ffmpeg -y -i e2e/test-results/demo-raw/10-lego-soan-de.webm -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -an ../artifacts/GEO/work/lego/demo/lego-app-demo-v1.01.mp4
 bash e2e/demo/stack-down.sh
 lsof -nP -iTCP:5173 -sTCP:LISTEN   # stack-down.sh có thể để sót vite preview; còn thì kill PID đó
 ```
@@ -78,5 +78,6 @@ Kịch bản tự nạp kho, tự vẽ ảnh đề, và trượt ngay khi một 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
-| v1.01 | 2026-12-26 | +mục "Video trên app thật" (`lego-app-demo-v1.00.mp4`, 7 cảnh a–g) | (Dev FE) Will |
+| v1.01 | 2026-12-26 | +mục "Video trên app thật" (`lego-app-demo-v1.01.mp4`, 7 cảnh a–g) | (Dev FE) Will |
 | v1.00 | 2026-12-25 | Tạo | (Dev FE) Will |
+| v1.02 | 2026-12-26 | Quay lại video app thật sau lô sửa bug RUN-LEGO-R1 → `lego-app-demo-v1.01.mp4` (157,3 giây); bản v1.00 (177,6 giây, trước khi sửa) giữ lại để đối chiếu | (Delivery Lead) Jarvis |
