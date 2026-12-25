@@ -1,5 +1,5 @@
 # FIX-D456-kane: sửa lỗi các lô Kane theo REVIEW-D456 và rà soát thêm (K-GEODATA17)
-Phiên bản: v1.00 · 2026-12-26 · (BA) Kane
+Phiên bản: v1.01 · 2026-12-26 · (BA) Kane
 
 Nguồn đối chiếu: ảnh trang PDF trong `input-raw/`, `REVIEW-D456.md` v1.00, `.claude/progress/sweep-d456.json`. Chưa được QC soát lại.
 
@@ -78,6 +78,54 @@ l11d4-70, l11d4-72, l11d4-73, l11d4-74, l11d4-83, l11d4-85, l11d4-89, l11d4-92, 
 - l11d4-72, -73, -125, -129 và nhiều mục khác: lỗi in của nguồn, giữ nguyên văn, ghi note.
 - Không đổi `parts`, `id`; không thêm / bớt mục. Đổi `format` TL→TN: l12d4-16, l12d4-65 (cần gắn lại nhãn nếu nhãn phụ thuộc format).
 
+## Vòng 2 (K-GEODATA21, sau REVIEW-D456-R2)
+
+Theo quyết định 26/12: phương án nguồn gạch chân / tô màu là đáp án của nguồn. Chưa được QC soát lại.
+
+**oxyzd5: trống đáp án 49 → 9 (có đáp án 110 → 150 / 159).**
+
+| Mục | Sửa gì |
+|---|---|
+| oxd5-30, 32, 33-45 (mục đang trống), 50, 52, 54, 56-58, 61, 62, 64, 65, 67-70, 72, 73, 75, 77, 78, 80-82, 84, 85, 87 (40 mục) | đáp án A, note "nguồn gạch chân phương án A" (bỏ câu "không tin được") |
+| oxd5-30, 32, 65, 68 | thêm "nguồn nghi sai": f·a = 230 (C); 144 J không khớp; tổng nhỏ nhất 6√3 không khớp; √3 ≈ 1,73 không khớp. Đáp án A vẫn theo nguồn |
+| oxd5-72 | note: nguồn in phương án A và B trùng nhau |
+| Còn trống: oxd5-0, 6, 7, 13, 19, 23 | tự luận / trả lời ngắn, trang nguồn không đánh dấu đáp án |
+| Còn trống: oxd5-28 | chỉ có lời giải nguồn tính sai, không có đánh dấu |
+| Còn trống: oxd5-94 | không phương án nào được gạch chân |
+| Còn trống: oxd5-116 | nguồn gạch hai phương án A và D |
+
+Việc từng mục (mục 2-6 của thẻ):
+
+| Mã | Sửa gì |
+|---|---|
+| oxd5-51 | đề và phương án đúng nguyên văn; giữ B, note "nguồn nghi sai" (≈ 11) |
+| l11d4-72 | thay bằng lời giải của Câu 77 (tr.PDF 273-274, Cách 1 và Cách 2) |
+| l11d4-170 | trả "(A'BC) = (ABC) = BC", thêm note |
+| l11d4-264 | thêm note: c) nguồn ghi Đúng, lời giải cho thấy sai |
+| l11d4-205 | note: AH đúng là a√3/3, đáp án C của nguồn đúng; bỏ "cần QC/PO xử lý" |
+| l11d5-119 | source_label Bài 4.22 → 4.21 |
+| l11d6-142 | source_label Câu 27 → Câu 26 (đã đối chiếu tr.PDF 302) |
+
+**Rà 7a (trắc nghiệm đủ phương án mà trống đáp án, 6 lô):** ngoài 40 mục oxyzd5 ở trên còn 81 mục TN (gồm oxd5-94, 116) và 9 mục đúng/sai.
+
+| Kết quả | Số mục | Mã |
+|---|---:|---|
+| điền theo bảng đáp án tr.PDF 45 (Võ Công Trường; vòng 1 ghi "chỉ có bảng đáp án" mà chưa chép) | 10 | l11d4-214..218, 220, 231, 232, 252, 253 |
+| gạch chân | 1 | l11d4-156 (B) |
+| dòng "Chọn đáp án D" của nguồn (vòng 1 ghi nhầm là không nêu) | 1 | l12d5-27 |
+| theo kết luận lời giải đã có trong kho | 6 | l11d4-134, 194, 211 (lời giải từ bản in cùng đề ở tài liệu khác), 243, 244, 245 |
+| không thấy đánh dấu (báo nhầm) | 72 | 64 TN lop11d4 / lop12d5, oxd5-94, 116, DS l11d4-6, 67, 105, 106, 109, 110 |
+
+- l11d4-218: bảng ghi A (hình vuông), theo đề là hình thang vuông (B); giữ A, note "nguồn nghi sai".
+- Cách dò mục còn trống ở lop11d4 / lop12d5: xem ảnh trang đề và dò gạch chân / tô vàng / chữ khác màu bằng máy trên trang của mục; không lật lời giải ở trang khác. Hai cảnh báo gạch chân giả (l11d4-36, 54) đã xem ảnh 200 dpi.
+
+**Rà 7b (lời giải giống hệt ở ≥ 2 id):** 2 nhóm / 4 mục (l11d4-123 + l12d4-55; l11d4-270 + l11d5-12) và 1 cặp gần giống (l12d4-26 + l12d4-41). Đã mở trang nguồn: mỗi mục có lời giải in riêng đúng như kho. Sửa 0, báo nhầm 3 nhóm. Script chỉ bắt lời giải giống nhau giữa các mục trong 6 lô; mục chép từ bản trùng không nằm trong kho (như l11d4-72 cũ) thì không bắt được.
+
+**Chỉ liệt kê, không sửa (ngoài trường được phép):** l11d6-142 đề trong kho dựng lại từ lời giải; đề nguyên văn "Câu 26" nằm ở cuối tr.PDF 302 (tam giác ABC vuông tại B, AB = 1, góc ACB = 30°, SA = 2, H là hình chiếu của A trên SB).
+
+`check_input.py`: lỗi 0.
+
 ## Lịch sử
 
+- v1.01 · 2026-12-26 · (BA) Kane · thêm Vòng 2 (K-GEODATA21).
 - v1.00 · 2026-12-26 · (BA) Kane · bản đầu (K-GEODATA17).
