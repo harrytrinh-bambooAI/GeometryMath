@@ -181,7 +181,7 @@
 }
 
 [data-theme='c'] {
-  /* C · Giấy kẻ ô (Apple HIG): giấy #FBF8EE kẻ ô xanh nhạt, xanh hệ thống #0A62C9; chữ giao diện Bad Script (lệnh owner 26/11), nội dung toán Be Vietnam Pro; nút 44 px. MẶC ĐỊNH. */
+  /* C · Giấy kẻ ô (Apple HIG): giấy #FBF8EE kẻ ô xanh nhạt, xanh hệ thống #0A62C9; chữ giao diện Be Vietnam Pro (owner 26/12: bỏ Bad Script vì đẹp nhưng khó đọc; trước đó Bad Script theo lệnh owner 26/11), nội dung toán Be Vietnam Pro; nút 44 px. MẶC ĐỊNH. */
   color-scheme: light;
   --bg: #fbf8ee;
   --bg-img:
@@ -220,7 +220,7 @@
   --r-chip: 8px;
   --sh: 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
   --focus: 0 0 0 4px rgba(10, 98, 201, 0.45);
-  --font: 'Bad Script', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, cursive;
+  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   --font-math: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fs: 16px;
