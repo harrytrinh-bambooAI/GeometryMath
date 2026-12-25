@@ -51,7 +51,7 @@
 {"id": "l11d4-143", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-TD"]}], "sol": "khong", "note": ""}
 {"id": "l11d4-144", "E": [["E.TRUNG-DIEM", "S.CANH"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-TD"]}], "sol": "khong", "note": ""}
 {"id": "l11d4-145", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": ""}
-{"id": "l11d4-146", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "khong", "note": ""}
+{"id": "l11d4-146", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "khong", "note": "soát K-GEODATA8: MN qua hai trung điểm → thêm MAT-PHU"}
 {"id": "l11d4-147", "E": [["E.TRUNG-DIEM", "S.CANH"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-TD"]}], "sol": "khong", "note": ""}
 {"id": "l11d4-148", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TI-SO", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.MAT-BEN", "P.MAT-PHU"]}], "sol": "khong", "note": "P: MD chứa M (điểm thêm) → MAT-PHU"}
 {"id": "l11d4-149", "E": [["E.TI-SO", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.MAT-BEN", "P.MAT-PHU"]}], "sol": "khong", "note": "P: DM chứa M → MAT-PHU"}
@@ -119,7 +119,7 @@
 {"id": "l11d4-204", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-205", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-206", "E": [["E.TAM", "S.MAT-DAY"], ["E.TI-SO", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-207", "E": [["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d4-207", "E": [["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-208", "E": [["E.DIEM-THUOC", "S.CANH"]], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-209", "E": [["E.TRONG-TAM", "S.MAT"]], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-21", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
@@ -143,9 +143,9 @@
 {"id": "l11d4-226", "E": [["E.TAM", "S.MAT-DAY"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-227", "E": [["E.TRONG-TAM", "S.MAT"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-228", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-229", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d4-229", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-23", "E": [], "parts": [{"id": "_", "C": "C.TT.CAT", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-230", "E": [["E.TRONG-TAM", "S.MAT"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d4-230", "E": [["E.TRONG-TAM", "S.MAT"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-231", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-232", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-233", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
@@ -158,10 +158,10 @@
 {"id": "l11d4-24", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.CAT", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-240", "E": [["E.DIEM-THUOC", "S.CANH-BEN"], ["E.DIEM-THUOC", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GT.TUYEN", "P": []}], "sol": "khong", "note": "2 ý gộp"}
 {"id": "l11d4-241", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "khong", "note": "3 ý gộp"}
-{"id": "l11d4-242", "E": [["E.DIEM-THUOC", "S.MAT"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d4-242", "E": [["E.DIEM-THUOC", "S.MAT"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-243", "E": [["E.TAM", "S.MAT-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.SS.DT-MP", "P": []}, {"id": "b", "C": "C.GT.THIET-DIEN", "P": []}, {"id": "c", "C": "C.SS.DT-MP", "P": []}, {"id": "d", "C": "C.GT.TUYEN", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-244", "E": [["E.TRONG-TAM", "S.MAT"], ["E.MP-PHU", null], ["E.TRUNG-DIEM", "S.CANH"], ["E.GIAO", null]], "parts": [{"id": "a", "C": "C.GT.THIET-DIEN", "P": []}, {"id": "b", "C": "C.DAI", "P": []}, {"id": "c", "C": "C.DAI", "P": []}, {"id": "d", "C": "C.GT.TUYEN", "P": []}], "sol": "day-du", "note": ""}
-{"id": "l11d4-245", "E": [["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "a", "C": "C.GT.TUYEN", "P": []}, {"id": "b", "C": "C.GT.TUYEN", "P": []}, {"id": "c", "C": "C.GT.TUYEN", "P": []}, {"id": "d", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d4-245", "E": [["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "a", "C": "C.GT.TUYEN", "P": []}, {"id": "b", "C": "C.GT.TUYEN", "P": []}, {"id": "c", "C": "C.GT.TUYEN", "P": []}, {"id": "d", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-246", "E": [["E.DIEM-THUOC", "S.CANH-DAY"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-247", "E": [["E.TAM", "S.MAT-DAY"], ["E.DIEM-THUOC", "S.CHEO-DAY"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-248", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": "2 ý gộp"}
@@ -169,13 +169,13 @@
 {"id": "l11d4-25", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-250", "E": [["E.DIEM-THUOC", "S.CANH-DAY"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.SS.DT-MP", "P": []}], "sol": "khong", "note": "2 ý gộp, gắn theo ưu tiên SS"}
 {"id": "l11d4-251", "E": [], "parts": [{"id": "_", "C": "C.DT.TG", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-252", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
+{"id": "l11d4-252", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": "soát K-GEODATA8: giữ THIET-DIEN, phương án là đa giác cụ thể phải dựng (kèm đỉnh)"}
 {"id": "l11d4-253", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-254", "E": [["E.TRONG-TAM", "S.MAT"], ["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-255", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.TRUNG-DIEM", "S.KHAC"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.GT.DIEM", "P": []}], "sol": "day-du", "note": "hỏi tính chất của giao điểm A1"}
 {"id": "l11d4-256", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-257", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.TI-SO", "S.CANH"]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-258", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.DIEM-THUOC", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d4-257", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.TI-SO", "S.CANH"]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": "soát K-GEODATA8: giữ THIET-DIEN, phương án là đa giác cụ thể phải dựng (điểm F)"}
+{"id": "l11d4-258", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.DIEM-THUOC", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-259", "E": [["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-26", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-260", "E": [["E.DIEM-THUOC", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
@@ -204,7 +204,7 @@
 {"id": "l11d4-281", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "khong", "note": ""}
 {"id": "l11d4-282", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-283", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.SS.MP-MP", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-284", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
+{"id": "l11d4-284", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "khong", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-285", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-286", "E": [["E.TI-SO", "S.CANH-BEN"], ["E.MP-PHU", null]], "parts": [{"id": "a", "C": "C.GT.TUYEN", "P": []}, {"id": "b", "C": "C.GT.TUYEN", "P": []}, {"id": "c", "C": "C.DAI", "P": []}, {"id": "d", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-287", "E": [["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "khong", "note": ""}
@@ -258,8 +258,8 @@
 {"id": "l11d4-70", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.DIEM-THUOC", "S.KHAC"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-71", "E": [["E.TI-SO", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-72", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-73", "E": [["E.TI-SO", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-74", "E": [["E.TRONG-TAM", "S.MAT"], ["E.MP-PHU", null], ["E.TRUNG-DIEM", "S.CANH"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
+{"id": "l11d4-73", "E": [["E.TI-SO", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "khong", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
+{"id": "l11d4-74", "E": [["E.TRONG-TAM", "S.MAT"], ["E.MP-PHU", null], ["E.TRUNG-DIEM", "S.CANH"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": "soát K-GEODATA8: giữ THIET-DIEN, mệnh đề trộn hình dạng, tỉ số AK, giao tuyến"}
 {"id": "l11d4-75", "E": [["E.TRONG-TAM", "S.MAT"]], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-76", "E": [["E.TRONG-TAM", "S.MAT"]], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "day-du", "note": ""}
 {"id": "l11d4-77", "E": [["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "day-du", "note": ""}
@@ -268,12 +268,12 @@
 {"id": "l11d4-8", "E": [["E.DIEM-THUOC", "S.CANH-BEN"], ["E.DIEM-THUOC", "S.CHEO-DAY"]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-80", "E": [["E.DIEM-THUOC", "S.CANH-DAY"], ["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "a", "C": "C.GT.DONG-QUY", "P": []}, {"id": "b", "C": "C.GT.DONG-QUY", "P": []}, {"id": "c", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-81", "E": [["E.TRONG-TAM", "S.MAT-DAY"], ["E.TRONG-TAM", "S.MAT-BEN"]], "parts": [{"id": "a", "C": "C.SS.MP-MP", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-82", "E": [["E.DIEM-THUOC", "S.MAT"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
-{"id": "l11d4-83", "E": [["E.TI-SO", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
-{"id": "l11d4-84", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
-{"id": "l11d4-85", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "khong", "note": ""}
+{"id": "l11d4-82", "E": [["E.DIEM-THUOC", "S.MAT"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
+{"id": "l11d4-83", "E": [["E.TI-SO", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "khong", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
+{"id": "l11d4-84", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
+{"id": "l11d4-85", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "khong", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-86", "E": [["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": "hỏi chu vi thiết diện, không có node riêng"}
-{"id": "l11d4-87", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "l11d4-87", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.GT.HINH-GI", "P": []}], "sol": "day-du", "note": "soát K-GEODATA8: hỏi thiết diện là hình gì (đáp án là tên hình) → HINH-GI"}
 {"id": "l11d4-88", "E": [["E.TRUNG-DIEM", "S.CANH"], ["E.DIEM-THUOC", "S.CANH"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": "hỏi chu vi thiết diện"}
 {"id": "l11d4-89", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
 {"id": "l11d4-9", "E": [], "parts": [{"id": "_", "C": "C.GT.HINH-CHIEU", "P": []}], "sol": "khong", "note": ""}
