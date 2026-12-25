@@ -255,9 +255,11 @@ class AllowedFieldsS3E5IT extends AbstractE1IT {
             vn.geo.server.iam.internal.code.FieldNames.tokens(c).contains("ip")
                 && !c.equals("auth_failure.ip_key"))
         .noneMatch(c -> c.contains("device") || c.contains("user_agent") || c.contains("browser"));
-    assertThat(valueMatches("(^|[^0-9.])([0-9]{1,3}\\.){3}[0-9]{1,3}($|[^0-9.])"))
-        .as("địa chỉ IP")
-        .isEmpty();
+    // lego_item là kho đề công khai nạp từ tệp (không từ yêu cầu của người dùng); lời giải có số
+    // viết kiểu 2.499.962.936 trông giống địa chỉ IP nên bỏ bảng này khỏi phép quét.
+    var ipHits = valueMatches("(^|[^0-9.])([0-9]{1,3}\\.){3}[0-9]{1,3}($|[^0-9.])");
+    ipHits.keySet().removeIf(k -> k.startsWith("lego_item."));
+    assertThat(ipHits).as("địa chỉ IP").isEmpty();
     assertThat(valueMatches("Mozilla/|AppleWebKit|iPhone OS|CPU OS"))
         .as("chuỗi trình duyệt")
         .isEmpty();

@@ -128,6 +128,8 @@ public class DraftEditor {
           doc.hasNonNull("figure") ? doc.get("figure").asString() : null);
       repo.setStatedAnswer(
           docId, doc.hasNonNull("statedAnswer") ? doc.get("statedAnswer").asString() : null);
+      // lời giải có thể đã soạn lại sang sổ mới sau khi nhận đề xuất: hoàn tác trỏ về sổ cũ
+      drafts.setDoc(d.id(), docId);
       clearChecks(docId);
     }
     JsonNode job = s.path("job");

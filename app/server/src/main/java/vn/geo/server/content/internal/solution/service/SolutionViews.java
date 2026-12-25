@@ -100,6 +100,15 @@ public final class SolutionViews {
   public record PinnedLabels(
       UUID assignmentId, int version, String machineLabel, String machineNote, String humanLabel) {}
 
+  public static final String AI_COORDS_REASON =
+      "Máy không tính lại được đáp số vì hình do AI tự đặt toạ độ (chỉ kiểm được quan hệ, không kiểm"
+          + " được số đo). Thầy cô kiểm đáp số trước khi chốt.";
+
+  /** Lý do hiển thị cho giáo viên khi nhãn "Cần xem lại"; null nếu không có lý do riêng. */
+  public static String reviewReason(String figureSource) {
+    return "ai".equals(figureSource) ? AI_COORDS_REASON : null;
+  }
+
   public static String machineLabel(String status) {
     return "verified".equals(status) ? MACHINE_VERIFIED : MACHINE_NEEDS_REVIEW;
   }

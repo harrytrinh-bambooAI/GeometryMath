@@ -144,6 +144,12 @@ Bảng thuộc trường: `org_id uuid NOT NULL`, khóa chính `uuid`, `created_
 ## Thử tải
 Chưa có; xem [loadtest/README.md](loadtest/README.md).
 
+## Kho đề Lego và lệnh đồng bộ
+- Nguồn: `artifacts/GEO/materials/input/` gồm `items/<lô>.jsonl` (đề), `tags/` (nhãn máy), `read/` (nhãn người đọc), `final/<lô>.jsonl` (nhãn chốt).
+- **Kho của app chỉ gồm lô đã chốt** (có tệp trong `final/`). Lô mới có trong `items/` bị bỏ qua (nhật ký ghi "bỏ qua lô chưa chốt"). Lô đã chốt mà thiếu nhãn một mục thì lệnh nạp và ca kiểm báo lỗi.
+- **Đồng bộ kho** (sau khi thêm / sửa lô hoặc nhãn): `make lego-sync` chạy `merge_labels.py` rồi `gen_java_golden.py`, in số lô / mục. Lô mới tự được chốt khi mọi mục đã có nhãn máy và nhãn người đọc; chốt tạm bằng nhãn máy: `make lego-sync CHOT="cuoikyd5 lop11d5"`. Lô mới chưa có `tags/` thì chạy `tag_input.py` trước. Sau đó commit `final/` cùng hai tệp `server/src/test/resources/lego/*-golden.jsonl`, rồi `make lego-import` để nạp.
+- Ca kiểm tự đếm số mục / ý / lời giải từ dữ liệu, thêm lô không phải sửa mã.
+
 ## Chặng 2–3 (S2, S3)
 Kế hoạch: `artifacts/GEO/work/s23/PLAN_code-s23.md` (module, cổng, khoảng migration, tệp sở hữu). Khung do T-261126-41 dựng sẵn:
 - Giao diện: 15 chỗ cắm rỗng `web/src/features/s2e1…s2e9, s3e1…s3e6/index.tsx` (đã có trong `features/index.ts`); task chỉ sửa thư mục feature của mình.

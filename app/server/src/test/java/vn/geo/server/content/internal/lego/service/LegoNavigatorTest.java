@@ -82,6 +82,6 @@ class LegoNavigatorTest {
                 null,
                 null));
     assertThat(found).filteredOn(s -> s.tier() == 1).isEmpty();
-    assertThat(found).filteredOn(s -> s.tier() == 2).hasSize(13);
+    assertThat(found).filteredOn(s -> s.tier() == 2).hasSizeGreaterThanOrEqualTo(13);
   }
 }

@@ -1,7 +1,8 @@
 /** Hàm thuần của màn "Soạn đề" (chạy được bằng `node --test`). */
 import { ApiError } from '../../../shared/api/errors.ts';
+import { charCount as imageChars, MAX_IMAGE_CHARS } from '../../s2e3/logic.ts';
 import { charCount } from '../logic.ts';
-import type { Draft, Layer, LayerRequest, LegoClient, Session, SolutionSource, Suggestion } from './types.ts';
+import type { CellView, Draft, Layer, LayerRequest, LegoClient, Session, SolutionSource, Suggestion } from './types.ts';
 
 /** PO-LEGO-05 (máy chủ: LegoSessionService.MAX_CHARS). Màn "Chỉnh nháp" cũ vẫn 1.000. */
 export const MAX_CHAT_CHARS = 2000;
@@ -11,6 +12,30 @@ export function chatIssue(text: string): { sendable: boolean; message: string | 
   if (n > MAX_CHAT_CHARS) return { sendable: false, message: `Tin tối đa ${MAX_CHAT_CHARS} ký tự` };
   return { sendable: n > 0, message: null };
 }
+
+/** Cả đề đã đọc từ ảnh, nối như máy chủ (bỏ ô rỗng). */
+export const imageText = (cells: Pick<CellView, 'text'>[]) =>
+  cells
+    .map((c) => c.text)
+    .filter((t) => t.trim())
+    .join(' ');
+
+/** Chữ trong ảnh vượt trần: máy chủ sẽ từ chối "xác nhận chữ" (409), nên màn chặn trước. */
+export function imageOverflow(cells: Pick<CellView, 'text'>[]): string | null {
+  const n = imageChars(imageText(cells));
+  if (n <= MAX_IMAGE_CHARS) return null;
+  return `Chữ trong ảnh dài ${n} ký tự, tối đa ${MAX_IMAGE_CHARS}. Bấm "Sửa chữ" để bỏ phần thừa hoặc chụp riêng từng câu.`;
+}
+
+/** Lời dưới nhãn máy: lý do máy chủ gửi; "Cần xem lại" không có lý do riêng thì câu chung. */
+export function machineHint(d: Pick<Draft, 'machine' | 'machineNote'>): string | null {
+  if (d.machine === 'ok') return null;
+  if (d.machineNote) return d.machineNote;
+  return d.machine === 'review' ? 'Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.' : null;
+}
+
+/** Máy chủ soạn lại lời giải khi nhận đề xuất nên lượt này lâu hơn hẳn. */
+export const ACCEPT_BUSY = 'Đang nhận đề xuất và soạn lại lời giải…';
 
 /** Mở màn: đọc lại phiên có id trên địa chỉ; id hỏng hoặc 404 (mất / của người khác) thì mở mới, `lost` để báo. */
 export async function openSession(client: Pick<LegoClient, 'open' | 'view'>, id: string | null) {
@@ -123,6 +148,14 @@ export function canConfirm(
   mine: boolean,
 ): boolean {
   return !mine && !x.proposal && !!x.solution && x.solutionSource === 'ai';
+}
+
+/** "Báo sai": lời giải AI đang hiện, chưa tự báo, không còn đề xuất chờ. Đã xác nhận "đúng" vẫn đổi ý được. */
+export function canReport(
+  x: { solution: string | null; solutionSource: SolutionSource | null; proposal?: unknown },
+  mine: 'dung' | 'sai' | null,
+): boolean {
+  return mine !== 'sai' && !x.proposal && !!x.solution && x.solutionSource === 'ai';
 }
 
 /**

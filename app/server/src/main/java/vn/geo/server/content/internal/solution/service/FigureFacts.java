@@ -138,7 +138,9 @@ public class FigureFacts {
         spec.chips().forEach(c -> givens.add(c.text()));
       }
       if (spec.asked() != null && !spec.asked().isEmpty()) {
-        GeometryEngine.AskedQuantity asked = spec.asked().get(0);
+        // K-GEOUX27: máy đối chiếu đáp số CUỐI của lời giải nên lấy đại lượng của ý cuối, không
+        // phải ý đầu (đề nhiều ý bị báo lệch giả)
+        GeometryEngine.AskedQuantity asked = spec.asked().get(spec.asked().size() - 1);
         ctx.put("askedValue", geometry.measure(figure, asked));
         ctx.put("askedIsAngle", asked.kind().startsWith("angle"));
       }

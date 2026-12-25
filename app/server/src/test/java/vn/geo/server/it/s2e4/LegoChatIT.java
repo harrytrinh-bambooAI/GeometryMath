@@ -46,6 +46,8 @@ class LegoChatIT extends AbstractE1IT {
     post("/test-hooks/ai/reset", null, "{}");
   }
 
+  private static final String OCTET = "application/octet-stream";
+
   private static UUID teacher(int tc) {
     return UUID.fromString(String.format("00000000-0000-7000-8002-%012d", 841000000L + tc * 100L));
   }
@@ -249,7 +251,8 @@ class LegoChatIT extends AbstractE1IT {
     d = act(34, id, "accept").path("draft");
     assertThat(d.path("parts").size()).isEqualTo(2);
     assertThat(d.has("solution")).isTrue(); // FE cần thấy null chứ không vắng
-    assertThat(d.hasNonNull("solution")).isFalse(); // đề đổi, chưa có lời giải
+    // K-GEOUX30: đề xuất không kèm lời giải thì máy soạn lại cho đề mới, màn không mất lời giải
+    assertThat(d.path("solution").asString()).isNotBlank();
 
     JsonNode unclear = say(34, id, "làm đề khó hơn");
     assertThat(unclear.path("refusal").asString()).isNotBlank();
@@ -284,6 +287,49 @@ class LegoChatIT extends AbstractE1IT {
     say(35, other, "Cho hình lăng trụ, tính thể tích");
     assertThat(postJson(BASE + "/sessions/" + other + "/create", tk(35), "{}").statusCode())
         .isEqualTo(503);
+  }
+
+  @Test
+  @DisplayName(
+      "K-GEOUX30 · sửa tay rồi Nhận: lời giải soạn lại, hoàn tác về bản cũ; có lý do nhãn máy")
+  void acceptKeepsASolution() throws Exception {
+    String id = open(38);
+    say(38, id, EXAMPLE);
+    JsonNode d = act(38, id, "create").path("draft");
+    assertThat(d.path("machine").asString()).isEqualTo("review");
+    assertThat(d.path("machineNote").asString()).contains("AI tự đặt toạ độ");
+
+    say(38, id, "đổi SA = a/2");
+    d =
+        call(38, "/sessions/" + id + "/accept", java.util.Map.of("after", "SA = a/2 (đã soát)"))
+            .path("draft");
+    assertThat(d.path("stem").asString()).contains("SA = a/2 (đã soát)");
+    assertThat(d.path("solution").asString()).isNotBlank();
+    d = act(38, id, "undo").path("draft");
+    assertThat(d.path("stem").asString()).contains("SA = a√3/2");
+    assertThat(d.path("answer").asString()).isEqualTo("60°");
+  }
+
+  @Test
+  @DisplayName("K-GEOUX30 · ảnh cả trang ~2.600 ký tự giữ đủ; vượt 4.000 thì báo, không cắt lặng")
+  void longPageFromImage() throws Exception {
+    byte[] img = DraftS2E3TestImages.jpegWithGps("LEGO-CHOP");
+    hook(39, "scenario", "s2e3:ocr-page");
+    String page = ok(postJson(DRAFTS, tk(39), "{\"source\":\"image\"}")).path("id").asString();
+    JsonNode read =
+        ok(put(DRAFTS + "/" + page + "/image?offset=0&total=" + img.length, tk(39), OCTET, img));
+    assertThat(read.path("statement").asString()).hasSizeGreaterThan(2000).contains("Dòng 55 ");
+    assertThat(read.hasNonNull("notice")).isFalse();
+    ok(postJson(DRAFTS + "/" + page + "/confirm-text", tk(39), "{}"));
+
+    hook(39, "scenario", "s2e3:ocr-huge");
+    String huge = ok(postJson(DRAFTS, tk(39), "{\"source\":\"image\"}")).path("id").asString();
+    read = ok(put(DRAFTS + "/" + huge + "/image?offset=0&total=" + img.length, tk(39), OCTET, img));
+    assertThat(read.path("notice").asString()).contains("chỉ giữ 4000 ký tự");
+    var refused = postJson(DRAFTS + "/" + huge + "/confirm-text", tk(39), "{}");
+    assertThat(refused.statusCode()).isEqualTo(409);
+    assertThat(refused.body()).contains("chỉ giữ 4000 ký tự");
+    hook(39, "scenario", "");
   }
 
   @Test

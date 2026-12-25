@@ -59,6 +59,7 @@ public final class LegoViews {
       int confirmed,
       int threshold,
       String machine,
+      String machineNote,
       Proposal proposal,
       int undoSteps) {}
 

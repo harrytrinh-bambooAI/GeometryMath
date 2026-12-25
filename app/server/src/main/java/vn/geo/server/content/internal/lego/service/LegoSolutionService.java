@@ -4,7 +4,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Optional;
@@ -22,6 +21,7 @@ import vn.geo.server.common.security.Roles;
 import vn.geo.server.content.internal.draft.repo.DraftRepository;
 import vn.geo.server.content.internal.draft.repo.DraftRepository.DraftRow;
 import vn.geo.server.content.internal.draft.service.DraftAi;
+import vn.geo.server.content.internal.draft.service.Parts;
 import vn.geo.server.content.internal.lego.repo.LegoCatalogRepository;
 import vn.geo.server.content.internal.lego.repo.LegoContributionRepository;
 import vn.geo.server.content.internal.solution.service.SolutionReviewService;
@@ -91,11 +91,9 @@ public class LegoSolutionService {
     }
   }
 
-  /** Phần dẫn rồi tới các ý "a) …". */
+  /** Phần dẫn rồi tới các ý "a) …" / "a. …". */
   static List<String> split(String statement) {
-    return Arrays.stream(statement.strip().split("\\s+(?=[a-h]\\)\\s)"))
-        .map(String::strip)
-        .toList();
+    return Parts.split(statement);
   }
 
   static String statementOf(LegoViews.Item i) {
@@ -247,26 +245,28 @@ public class LegoSolutionService {
               mapper,
               "draft_solve",
               "Đề bài: " + statementOf(i),
-              DraftAi.require(n -> usable(joinSteps(n)), "\"steps\" không có lời giải dùng được"));
+              DraftAi.require(
+                  n -> DraftAi.usableSolution(joinSteps(n)),
+                  "\"steps\" không có lời giải dùng được"));
     } catch (DraftAi.Failed f) {
       // lời giải dùng chung cho mọi trường: lượt hỏng thì không ghi gì, bấm lại là sinh lại
-      throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, "Chưa tạo được lời giải, thử lại");
+      throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, noSolution(ai.provider()));
     }
     repo.insertAiSolution(code, key(statementOf(i)), joinSteps(r));
     return load(code, me).view();
+  }
+
+  /** Giả lập chỉ có lời giải mẫu cho vài đề: nói rõ, đừng bảo "thử lại". */
+  static String noSolution(String provider) {
+    return "mock".equals(provider)
+        ? "AI giả lập không có lời giải mẫu cho đề này; chạy với AI thật để tạo lời giải"
+        : "Chưa tạo được lời giải, thử lại";
   }
 
   private static String joinSteps(JsonNode reply) {
     List<String> steps = new ArrayList<>();
     reply.path("steps").forEach(s -> steps.add(s.asString("").strip()));
     return String.join("\n", steps).strip();
-  }
-
-  /** Không rỗng và không phải câu báo thất bại (cùng luật với ràng buộc ở V884). */
-  private static boolean usable(String solution) {
-    return !solution.isEmpty()
-        && !solution.startsWith("Chưa soạn được")
-        && !solution.startsWith("Máy chưa có");
   }
 
   // ---------------------------------------------------------------- kiểm lời giải

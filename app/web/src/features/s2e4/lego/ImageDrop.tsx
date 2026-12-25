@@ -7,9 +7,9 @@ import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { dropProps, PASTE_HINT, usePasteImage } from '../../../shared/ui/pasteImage.ts';
 import { ImageCells } from '../../s2e3/ImageCells.tsx';
-import { pickImage } from '../../s2e3/logic.ts';
+import { charCount, MAX_IMAGE_CHARS, pickImage } from '../../s2e3/logic.ts';
 import { btn } from './ItemPanel.tsx';
-import type { Primary } from './logic.ts';
+import { imageOverflow, imageText, type Primary } from './logic.ts';
 import type { ImageRead } from './types.ts';
 
 export function ImageDrop({
@@ -108,6 +108,9 @@ export function ImageReview({
   const [editing, setEditing] = useState<string | null>(null);
   const zoom = useRef<HTMLDialogElement>(null);
   const unsure = read.cells.filter((c) => c.state === 'unsure').length;
+  const overflow = imageOverflow(read.cells);
+  const warning = read.notice ?? overflow;
+  const editedChars = editing === null ? 0 : charCount(editing);
   return (
     <>
       {failed && <ErrorNotice error={failed.error} onRetry={failed.retry} primary={primary === 'retry'} testId="s2e4-lego-error" />}
@@ -134,6 +137,12 @@ export function ImageReview({
             {unsure > 0 && <span className="chip yel">{unsure} chỗ chưa chắc</span>}
             {aiMock && <span className="chip yel">Đọc ảnh giả lập</span>}
           </div>
+          {warning && (
+            <div className="alert" role="alert" data-testid="s2e4-lego-ocr-notice">
+              <Icon name="warn" />
+              {warning}
+            </div>
+          )}
           {editing === null ? (
             <ImageCells cells={read.cells} busy={busy} onChange={onCells} format={typesetPlain} />
           ) : (
@@ -141,12 +150,15 @@ export function ImageReview({
               <label className="s2e4-cap" htmlFor="s2e4-lego-ocr-text">
                 Đề đã chép lại
               </label>
-              <textarea id="s2e4-lego-ocr-text" rows={8} maxLength={2000} value={editing} onChange={(e) => setEditing(e.target.value)} data-math />
+              <textarea id="s2e4-lego-ocr-text" rows={8} maxLength={MAX_IMAGE_CHARS} value={editing} onChange={(e) => setEditing(e.target.value)} data-math />
+              <p className={`s2e4-sub${editedChars > MAX_IMAGE_CHARS ? ' bad' : ' muted'}`} data-testid="s2e4-lego-ocr-count">
+                {editedChars}/{MAX_IMAGE_CHARS} ký tự
+              </p>
               <div className="s2e4-row">
                 <button
                   type="button"
                   className={btn(primary === 'confirm-image')}
-                  disabled={busy || !editing.trim()}
+                  disabled={busy || !editing.trim() || editedChars > MAX_IMAGE_CHARS}
                   onClick={() => {
                     onStatement(editing.trim());
                     setEditing(null);
@@ -166,11 +178,11 @@ export function ImageReview({
       </div>
       {editing === null && (
         <div className="s2e4-row">
-          <button type="button" className={btn(primary === 'confirm-image')} disabled={busy || unsure > 0} onClick={onConfirm} data-testid="s2e4-lego-confirm-image">
+          <button type="button" className={btn(primary === 'confirm-image' && !overflow)} disabled={busy || unsure > 0 || !!overflow} onClick={onConfirm} data-testid="s2e4-lego-confirm-image">
             <Icon name="check" />
             Đúng, tìm bài
           </button>
-          <button type="button" className="btn ghost" disabled={busy} onClick={() => setEditing(read.cells.map((c) => c.text).join(' '))} data-testid="s2e4-lego-fix-text">
+          <button type="button" className={btn(primary === 'confirm-image' && !!overflow)} disabled={busy} onClick={() => setEditing(imageText(read.cells))} data-testid="s2e4-lego-fix-text">
             <Icon name="pencil" />
             Sửa chữ
           </button>

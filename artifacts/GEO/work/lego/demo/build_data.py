@@ -20,7 +20,8 @@ SUSPECT = {'oxyz-081', 'oxyz-044', 'oxyz-068', 'thithu-2025-haugiang2-tln6', 'lo
 AD = re.compile(r'https?://|www\.|facebook|zalo|\bweb:|\.com\b|0\d{3}[ .]?\d{3}[ .]?\d{3}', re.I)  # quảng cáo / số điện thoại lẫn trong chữ PDF
 
 def load(d):
-    return {r['id']: r for f in sorted((INP / d).glob('*.jsonl')) for r in map(json.loads, filter(str.strip, f.read_text().splitlines()))}
+    # chỉ các lô đã chốt (có tệp trong final/)
+    return {r['id']: r for f in sorted((INP / d / c.name) for c in (INP / 'final').glob('*.jsonl')) for r in map(json.loads, filter(str.strip, f.read_text().splitlines()))}
 
 def clean_sol(s):
     """-> (lời giải gọn, là chữ thô PDF?, bị cắt?)"""

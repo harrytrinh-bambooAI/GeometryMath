@@ -2,6 +2,8 @@
 
 export const MIN_CHARS = 10;
 export const MAX_CHARS = 2000;
+/** Đề đọc từ ảnh được dài hơn đề gõ tay (máy chủ: DraftService.MAX_IMAGE_CHARS). */
+export const MAX_IMAGE_CHARS = 4000;
 /** Ảnh tối đa 5 MB = 5 242 880 byte (BR-S2E3-06, QA-S2E3-03). */
 export const MAX_IMAGE_BYTES = 5_242_880;
 /** Mỗi đoạn tải ảnh (thân yêu cầu của máy chủ ≤ 1 MB). */

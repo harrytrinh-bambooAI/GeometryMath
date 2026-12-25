@@ -200,8 +200,12 @@ class IdentityS2E1IT extends AbstractE1IT {
     if (ids.isEmpty()) {
       return;
     }
-    jdbc.sql("DELETE FROM app_user WHERE id = ANY(:ids)")
-        .param("ids", ids.toArray(new UUID[0]))
-        .update();
+    // xoá theo lô 100: một câu xoá 1.000 tài khoản (kiểm khoá ngoại hàng chục bảng) vượt trần
+    // statement_timeout 2 giây khi máy tải cao; trần của ứng dụng giữ nguyên
+    for (int from = 0; from < ids.size(); from += 100) {
+      jdbc.sql("DELETE FROM app_user WHERE id = ANY(:ids)")
+          .param("ids", ids.subList(from, Math.min(from + 100, ids.size())).toArray(new UUID[0]))
+          .update();
+    }
   }
 }

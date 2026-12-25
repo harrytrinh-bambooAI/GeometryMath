@@ -295,8 +295,11 @@ public class DraftStages {
               "draft_solve",
               "Đề bài: " + d.statement().strip() + "\nMô tả hình: " + figure,
               DraftAi.require(
-                  n -> n.path("steps").isArray() && !n.path("steps").isEmpty(),
-                  "thiếu \"steps\" (mảng các bước)"));
+                  n ->
+                      n.path("steps").isArray()
+                          && !n.path("steps").isEmpty()
+                          && DraftAi.usableSolution(n.path("steps").get(0).asString("x")),
+                  "thiếu \"steps\" (mảng các bước lời giải)"));
     } catch (DraftAi.Failed f) {
       throw new IllegalStateException("AI không trả bước giải: " + f.getMessage());
     }
@@ -336,6 +339,12 @@ public class DraftStages {
     solutionsRepo.insertAiVersion(Uuid7.next(), docId, 1, mapper.writeValueAsString(steps));
     drafts.setDoc(d.id(), docId);
     outcome.put("docId", docId.toString());
+    // đáp số AI tự tóm (mọi ý); đề chứng minh trả rỗng. Vắng = dùng giá trị cuối của lời giải.
+    if (r.path("answer").isString()) {
+      outcome.put("aiAnswer", r.path("answer").asString().strip());
+    } else {
+      outcome.remove("aiAnswer");
+    }
     return "Xong · " + steps.size() + " bước";
   }
 

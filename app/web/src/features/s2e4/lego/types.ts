@@ -89,6 +89,8 @@ export interface Draft {
   confirmed: number;
   threshold: number;
   machine: 'ok' | 'review' | 'unchecked';
+  /** Vì sao máy để "Cần xem lại" (vd. toạ độ do AI tự đặt); null = không có lý do riêng. */
+  machineNote?: string | null;
   proposal: Proposal | null;
   undoSteps: number;
 }
@@ -119,6 +121,8 @@ export interface CheckResult {
 export interface ImageRead {
   draftId: string;
   cells: CellView[];
+  /** Lời báo của máy chủ (chữ trong ảnh vượt trần, phần sau sẽ mất). */
+  notice?: string | null;
 }
 
 /** temp1 */

@@ -36,6 +36,14 @@ public class DraftService {
 
   public static final int MIN_CHARS = 10;
   public static final int MAX_CHARS = 2000;
+
+  /** Đề đọc từ ảnh được dài hơn (ảnh cả trang ra ~2.600 ký tự); vượt thì báo, không cắt lặng. */
+  public static final int MAX_IMAGE_CHARS = 4000;
+
+  public static int maxChars(String source) {
+    return "image".equals(source) ? MAX_IMAGE_CHARS : MAX_CHARS;
+  }
+
   public static final int PER_HOUR = 20;
 
   /** N-1: AI không trả được chữ đề đúng định dạng sau khi hỏi lại. */
@@ -73,15 +81,31 @@ public class DraftService {
         .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
   }
 
+  /** null nếu chữ đọc từ ảnh vừa trong trần; khác null là lời báo phần sau sẽ bị mất. */
+  static String cutNotice(String statement, List<CellView> cells) {
+    String full =
+        cells.stream()
+            .map(CellView::text)
+            .filter(t -> !t.isBlank())
+            .collect(java.util.stream.Collectors.joining(" "));
+    return chars(full) <= MAX_IMAGE_CHARS
+        ? null
+        : "Chữ trong ảnh dài "
+            + chars(full)
+            + " ký tự, đề chỉ giữ "
+            + MAX_IMAGE_CHARS
+            + " ký tự đầu. Bấm \"Sửa chữ\" để bỏ phần thừa hoặc chụp riêng từng câu.";
+  }
+
   private static int chars(String s) {
     return s.codePointCount(0, s.length());
   }
 
   /** Độ dài đề theo BR-S2E3-02 (sau khi cắt khoảng trắng đầu cuối). */
-  static void checkLength(String statement, boolean forBuild) {
+  static void checkLength(String statement, int max, boolean forBuild) {
     String t = statement == null ? "" : statement.strip();
-    if (chars(t) > MAX_CHARS) {
-      throw AppException.invalidField("statement", "Đề tối đa 2000 ký tự");
+    if (chars(t) > max) {
+      throw AppException.invalidField("statement", "Đề tối đa " + max + " ký tự");
     }
     if (forBuild && t.isEmpty()) {
       throw AppException.invalidField("statement", "Hãy dán hoặc gõ đề");
@@ -121,7 +145,7 @@ public class DraftService {
     AuthPrincipal me = Roles.require(Role.TEACHER);
     String src = "image".equals(source) ? "image" : "text";
     String text = statement == null ? "" : statement;
-    checkLength(text, false);
+    checkLength(text, MAX_CHARS, false);
     if (repo.createdLastHour(me.userId()) >= PER_HOUR) {
       throw AppException.rateLimited(
           Duration.ofSeconds(repo.retryAfterSeconds(me.userId())),
@@ -180,7 +204,7 @@ public class DraftService {
         text = String.join(" ", parts).strip();
       }
     }
-    checkLength(text, false);
+    checkLength(text, maxChars(d.source()), false);
     boolean changed = !text.strip().equals(d.statement().strip());
     repo.updateText(d.id(), text, cellsJson, changed ? false : d.textConfirmed());
     if (changed && !"editing".equals(d.status())) {
@@ -273,8 +297,8 @@ public class DraftService {
       parts.add(text);
     }
     String statement = String.join(" ", parts).strip();
-    if (chars(statement) > MAX_CHARS) {
-      statement = statement.substring(0, MAX_CHARS);
+    if (chars(statement) > MAX_IMAGE_CHARS) {
+      statement = statement.substring(0, statement.offsetByCodePoints(0, MAX_IMAGE_CHARS));
     }
     repo.updateText(d.id(), statement, mapper.writeValueAsString(cells), false);
     return render.view(repo.draft(id).orElseThrow(), cells.isEmpty() ? DraftViews.NO_TEXT : null);
@@ -291,7 +315,11 @@ public class DraftService {
     if (cells.stream().anyMatch(CellView::unsure)) {
       throw new AppException(ErrorCode.CONFLICT, "Còn ô tô vàng chưa sửa hoặc chưa bấm \"đúng\"");
     }
-    checkLength(d.statement(), true);
+    String cut = cutNotice(d.statement(), cells);
+    if (cut != null) {
+      throw new AppException(ErrorCode.CONFLICT, cut);
+    }
+    checkLength(d.statement(), maxChars(d.source()), true);
     repo.updateText(d.id(), d.statement(), d.cellsJson(), true);
     repo.replaceImage(d.id(), null);
     return render.view(repo.draft(id).orElseThrow(), null);
@@ -304,7 +332,7 @@ public class DraftService {
     if ("building".equals(d.status())) {
       return render.view(d, null);
     }
-    checkLength(d.statement(), true);
+    checkLength(d.statement(), maxChars(d.source()), true);
     if ("image".equals(d.source()) && !d.textConfirmed()) {
       throw new AppException(ErrorCode.CONFLICT, "Xác nhận chữ trước khi dựng hình");
     }
@@ -321,7 +349,7 @@ public class DraftService {
       throw AppException.invalidField("condition", "Hãy nhập điều kiện bổ sung");
     }
     String text = d.statement().strip() + " " + c;
-    checkLength(text, true);
+    checkLength(text, maxChars(d.source()), true);
     repo.updateText(d.id(), text, d.cellsJson(), d.textConfirmed());
     repo.setStatus(d.id(), "editing");
     return build(id);

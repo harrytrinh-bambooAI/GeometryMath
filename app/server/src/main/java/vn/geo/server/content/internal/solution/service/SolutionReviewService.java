@@ -196,7 +196,7 @@ public class SolutionReviewService {
             latest,
             stepViews,
             SolutionViews.machineLabel(v.machineStatus()),
-            verified ? SolutionViews.MACHINE_NOTE : null,
+            verified ? SolutionViews.MACHINE_NOTE : SolutionViews.reviewReason(doc.figureSource()),
             SolutionViews.humanLabel(v.humanStatus()),
             checked,
             fails,

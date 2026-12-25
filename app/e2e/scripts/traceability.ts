@@ -3,6 +3,7 @@
  * Chạy: `node scripts/traceability.ts [--run <mã>] [--all] [--epic E1,S2-E1|MVP|S2|S3|S5] [--defer US-S2E5-05,…] [--strict]`
  * (Node ≥ 22.18 tự bỏ kiểu TypeScript; không cần cài gì thêm.)
  * Nguồn:
+ *   - TC màn "Soạn đề": artifacts/GEO/work/lego/ux/TC-LEGO.md (mã TC-LEGO-nnn, nhóm "LEGO"; story lấy từ cột Remark).
  *   - TC: artifacts/GEO/work/epics/{E*,S2-E*,S3-E*,S5-E*}/test_cases.md (hoặc GEO_TC_DIR), mã TC-GEO-nnnn / TC-S2En-nnn /
  *     TC-S3En-nn / TC-S5En-nn; cột "Tự động hóa" (E2E-UI / E2E-API / IT / UT / Manual). Story của TC = tiêu đề `### US-…` gần nhất.
  *   - Test Playwright: tag @TC-… trong app/e2e/tests/**; kết quả evidence/<run>/summary.json (mặc định evidence/latest.txt).
@@ -34,9 +35,15 @@ const strict = args.includes('--strict');
 const deferred = new Set(listOf('--defer'));
 
 const EPIC_DIR = /^(E\d+|S[235]-E\d+)$/;
-const allEpics = readdirSync(tcDir)
-  .filter((d) => EPIC_DIR.test(d) && existsSync(path.join(tcDir, d, 'test_cases.md')))
-  .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+/** Tệp TC nằm ngoài cây epics. */
+const EXTRA: Record<string, string> = { LEGO: path.resolve(appDir, '../artifacts/GEO/work/lego/ux/TC-LEGO.md') };
+const tcFile = (epic: string) => EXTRA[epic] ?? path.join(tcDir, epic, 'test_cases.md');
+const allEpics = [
+  ...readdirSync(tcDir)
+    .filter((d) => EPIC_DIR.test(d) && existsSync(tcFile(d)))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true })),
+  ...Object.keys(EXTRA).filter((e) => existsSync(tcFile(e))),
+];
 const ALIASES: Record<string, (e: string) => boolean> = {
   MVP: (e) => /^E\d+$/.test(e),
   S2: (e) => e.startsWith('S2-'),
@@ -57,13 +64,13 @@ const inScope = (epic: string) => wanted.length === 0 || selected.has(epic);
 // ---- TC từ test_cases.md
 type Tc = { id: string; epic: string; story: string; title: string; auto: string; required: boolean };
 const tcs = new Map<string, Tc>();
-const TC_ROW = /^\| (TC-(?:GEO-\d{4}|S[235]E\d+-\d+)) \|/;
+const TC_ROW = /^\| (TC-(?:GEO-\d{4}|S[235]E\d+-\d+|LEGO-\d{3})) \|/;
 const AUTO = /^(E2E-UI|E2E-API|IT|UT)$/;
 const splitRow = (line: string) => line.trim().slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim());
 for (const epic of allEpics) {
   let hdr: string[] | null = null;
   let story = '';
-  for (const line of readFileSync(path.join(tcDir, epic, 'test_cases.md'), 'utf8').split('\n')) {
+  for (const line of readFileSync(tcFile(epic), 'utf8').split('\n')) {
     if (line.startsWith('## ')) story = '';
     const us = /^###\s+(US-[A-Z0-9]+-\d+)/.exec(line);
     if (us) story = us[1]!;
@@ -80,7 +87,8 @@ for (const epic of allEpics) {
     // Cột "Tự động hóa" (PO-50). Thiếu cột thì suy từ tầng cũ.
     const layer = row['Tầng tự động hóa'] ?? '';
     const auto = (row['Tự động hóa'] ?? '').split(' ')[0] || (/E2E/.test(layer) ? 'E2E-UI' : '');
-    tcs.set(id, { id, epic, story, title: row['Tiêu đề'] ?? '', auto, required: AUTO.test(auto) });
+    const own = epic in EXTRA ? (/\bUS-[A-Z]+-\d+/.exec(row['Remark'] ?? '')?.[0] ?? story) : story;
+    tcs.set(id, { id, epic, story: own, title: row['Tiêu đề'] ?? '', auto, required: AUTO.test(auto) });
   }
 }
 
@@ -106,6 +114,7 @@ const idsIn = (s: string, methodStyle = false): string[] => {
   const out = [
     ...[...s.matchAll(/TC[-_]GEO[-_](\d{4})/g)].map((m) => `TC-GEO-${m[1]}`),
     ...[...s.matchAll(/TC[-_](S[235]E\d+)[-_](\d+)/gi)].map((m) => `TC-${m[1]!.toUpperCase()}-${m[2]}`),
+    ...[...s.matchAll(/TC[-_]LEGO[-_](\d{3})/g)].map((m) => `TC-LEGO-${m[1]}`),
   ];
   if (methodStyle) out.push(...[...s.matchAll(/\btc(\d{4})/g)].map((m) => `TC-GEO-${m[1]}`));
   return [...new Set(out)];

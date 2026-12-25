@@ -60,6 +60,7 @@ test('@TC-LEGO-019 tạo mới với AI: đề mới, nhãn lời giải AI, kh�
   await createDraft(page);
   await expect(page.getByTestId('s2e4-lego-source')).toContainText('Lời giải của AI');
   await expect(page.getByTestId('s2e4-lego-machine')).toHaveText('Cần xem lại');
+  await expect(page.getByTestId('s2e4-lego-machine-note')).toContainText('AI tự đặt toạ độ');
   await expect(page.getByTestId('s2e4-lego-answer')).toHaveClass(/unchecked/);
   await expect(page.getByTestId('s2e4-lego-ai-mock')).toBeVisible();
 });
@@ -104,4 +105,27 @@ test('@TC-LEGO-033 @TC-LEGO-034 lưu vào dạng chưa có: chờ soát, tìm l�
   await say(page, EXAMPLE_ASK);
   await expect(page.getByTestId('s2e4-lego-tier').first()).toHaveText('Khớp đủ');
   await expect(page.getByTestId('s2e4-lego-miss')).toHaveCount(0);
+});
+
+test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo máy chủ, không bấm lặp', async ({ page, request }, info) => {
+  await open(page, request, 34, info);
+  await createDraft(page);
+  const solution = page.getByTestId('s2e4-lego-solution');
+  // lượt kiểm tính chung cả trường (các dự án trình duyệt chạy chung dữ liệu) nên so với số máy chủ trả
+  const vote = async (testId: string, verdict: 'dung' | 'sai') => {
+    const done = page.waitForResponse((r) => r.url().includes('/solutions/check') && r.request().method() === 'POST');
+    await page.getByTestId(testId).click();
+    const r = await done;
+    expect(r.status()).toBe(200);
+    expect(r.request().postDataJSON().verdict).toBe(verdict);
+    const body = (await r.json()) as { source: string; confirmed: number; threshold: number };
+    expect(body.source).toBe('ai');
+    await expect(solution.locator('.chip')).toHaveText(`${body.confirmed}/${body.threshold} thầy cô đã kiểm`);
+  };
+  await vote('s2e4-lego-check', 'dung');
+  await vote('s2e4-lego-report', 'sai');
+  await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
+  await expect(page.getByTestId('s2e4-lego-report')).toBeDisabled();
+  await expect(page.getByTestId('s2e4-lego-check')).toBeDisabled();
+  await expect(page.getByTestId('s2e4-lego-source')).toContainText('Lời giải của AI');
 });

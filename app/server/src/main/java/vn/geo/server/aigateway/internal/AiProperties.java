@@ -43,13 +43,14 @@ public record AiProperties(
       provider = "mock";
     }
     provider = provider.strip();
-    if (timeout == null) {
-      timeout = Duration.ofSeconds(10);
-    }
     if (mockLatency == null) {
       mockLatency = Duration.ZERO;
     }
     boolean real = "anthropic".equals(provider);
+    if (timeout == null) {
+      // AI thật trả lời lâu hơn giả lập nhiều: 10 giây chặn cả lượt đọc ảnh, dựng hình (K-GEOUX27)
+      timeout = Duration.ofSeconds(real ? 90 : 10);
+    }
     // giá trị giả lập (F-GEO-096) của application.yml không phải model/prompt thật: AI thật dùng
     // mặc
     // định của nó (CatalogImporter đọc thẳng geo.ai.model nên yml luôn có giá trị)

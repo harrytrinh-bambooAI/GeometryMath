@@ -9,7 +9,7 @@ import { charCount } from '../logic.ts';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
-import { asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, primaryAction, viewKind, type Primary } from './logic.ts';
+import { ACCEPT_BUSY, asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, primaryAction, viewKind, type Primary } from './logic.ts';
 import { prepareImage } from './prepareImage.ts';
 import { redrawOnCanvas } from './redrawOnCanvas.ts';
 import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
@@ -369,8 +369,9 @@ export function LegoPage() {
           draft={d}
           primary={primary}
           busy={!!busy}
+          accepting={busy === ACCEPT_BUSY}
           aiMock={session.aiMock}
-          onAccept={(after) => apply(() => legoClient.accept(id, after))}
+          onAccept={(after) => apply(() => legoClient.accept(id, after), ACCEPT_BUSY)}
           onReject={() => apply(() => legoClient.reject(id))}
           onUndo={() => apply(() => legoClient.undo(id))}
           onFinalize={() => save()}

@@ -340,4 +340,38 @@ class AnthropicAiProviderTest {
     assertThat(settings.costMicro("claude-sonnet-5-6", new AiProvider.Usage(0, 0, 1000, 1000)))
         .isEqualTo(200 + 2500); // 1000 × 0,2 + 1000 × 2,5
   }
+
+  @Test
+  void realProviderWaitsLongerThanMockWhenTimeoutUnset() {
+    assertThat(props(null, null, 0).timeout()).isEqualTo(Duration.ofSeconds(90));
+    assertThat(new AiProperties("mock", null, null).timeout()).isEqualTo(Duration.ofSeconds(10));
+  }
+
+  @Test
+  void oversizedImageIsShrunkBeforeSending() throws Exception {
+    var out = new java.io.ByteArrayOutputStream();
+    javax.imageio.ImageIO.write(
+        new java.awt.image.BufferedImage(9000, 40, java.awt.image.BufferedImage.TYPE_INT_RGB),
+        "png",
+        out);
+    String big = java.util.Base64.getEncoder().encodeToString(out.toByteArray());
+    fake.enqueue(Reply.ok(FakeAnthropic.message("{\"cells\":[]}", 10, 10)));
+
+    gateway().complete(new AiRequest("draft_ocr", "Ảnh đề (base64): " + big));
+
+    JsonNode source =
+        mapper
+            .readTree(fake.seen().get(0).body())
+            .path("messages")
+            .get(0)
+            .path("content")
+            .get(0)
+            .path("source");
+    assertThat(source.path("media_type").asString()).isEqualTo("image/jpeg");
+    var sent =
+        javax.imageio.ImageIO.read(
+            new java.io.ByteArrayInputStream(
+                java.util.Base64.getDecoder().decode(source.path("data").asString())));
+    assertThat(sent.getWidth()).isBetween(1000, 2576);
+  }
 }

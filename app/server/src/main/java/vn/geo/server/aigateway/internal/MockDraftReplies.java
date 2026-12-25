@@ -53,6 +53,9 @@ final class MockDraftReplies {
         if (sc.equals("s2e3:ocr-garbage")) {
           return GARBAGE; // N-1: AI trả lời bằng lời, không phải JSON
         }
+        if (sc.equals("s2e3:ocr-page") || sc.equals("s2e3:ocr-huge")) {
+          return longPage(sc.equals("s2e3:ocr-huge") ? 100 : 55);
+        }
         return mapper.writeValueAsString(ocr(prompt));
       }
       case "draft_read" -> {
@@ -104,6 +107,19 @@ final class MockDraftReplies {
 
   /** Câu trả lời không phải JSON (như AI thật trả lời bằng lời, RETEST N-1). */
   static final String GARBAGE = "Mình đã xem đề, đây là hình chóp có đáy là tứ giác.";
+
+  /** Ảnh cả trang: mỗi dòng khoảng 47 ký tự (55 dòng ≈ 2.600, 100 dòng ≈ 4.700). */
+  private String longPage(int lines) {
+    ObjectNode out = mapper.createObjectNode();
+    var cells = out.putArray("cells");
+    for (int i = 1; i <= lines; i++) {
+      cells
+          .addObject()
+          .put("text", "Dòng " + i + " của đề: cho hình chóp S.ABC đáy vuông.")
+          .put("confidence", 0.95);
+    }
+    return mapper.writeValueAsString(out);
+  }
 
   private static String statement(String prompt) {
     Matcher m = STATEMENT.matcher(prompt);

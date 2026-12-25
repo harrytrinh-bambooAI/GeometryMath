@@ -1,5 +1,9 @@
 package vn.geo.server.aigateway.internal;
 
+import java.awt.Color;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -11,6 +15,10 @@ import java.time.Duration;
 import java.util.Base64;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReadParam;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -137,7 +145,7 @@ public class AnthropicAiProvider implements AiProvider {
             ? IMAGE.matcher(prompt)
             : null;
     if (m != null && m.find()) {
-      String b64 = m.group(1).replaceAll("\\s", "");
+      String b64 = fit(m.group(1).replaceAll("\\s", ""));
       ObjectNode img = content.addObject();
       img.put("type", "image");
       ObjectNode src = img.putObject("source");
@@ -169,6 +177,54 @@ public class AnthropicAiProvider implements AiProvider {
       r.header("anthropic-beta", FALLBACK_BETA);
     }
     return r.build();
+  }
+
+  /** API từ chối ảnh có cạnh quá 8000 px. */
+  private static final int MAX_EDGE = 8000;
+
+  /** Cạnh dài sau khi thu: đủ đọc chữ, bằng mức giao diện đang gửi. */
+  private static final int SHRINK_EDGE = 2576;
+
+  /**
+   * Ảnh có cạnh quá {@link #MAX_EDGE} (ảnh quét khổ lớn gửi thẳng qua API) thu về khoảng {@link
+   * #SHRINK_EDGE} dạng JPEG; ảnh khác, hoặc không đọc được kích thước, giữ nguyên byte.
+   */
+  static String fit(String b64) {
+    byte[] bytes;
+    try {
+      bytes = Base64.getDecoder().decode(b64);
+    } catch (IllegalArgumentException e) {
+      return b64;
+    }
+    try (ImageInputStream in = ImageIO.createImageInputStream(new ByteArrayInputStream(bytes))) {
+      var readers = ImageIO.getImageReaders(in);
+      if (!readers.hasNext()) {
+        return b64;
+      }
+      ImageReader reader = readers.next();
+      try {
+        reader.setInput(in);
+        int edge = Math.max(reader.getWidth(0), reader.getHeight(0));
+        if (edge <= MAX_EDGE) {
+          return b64;
+        }
+        // đọc thưa điểm ảnh: không dựng cả ảnh gốc trong bộ nhớ
+        int step = (edge + SHRINK_EDGE - 1) / SHRINK_EDGE;
+        ImageReadParam param = reader.getDefaultReadParam();
+        param.setSourceSubsampling(step, step, 0, 0);
+        BufferedImage small = reader.read(0, param);
+        BufferedImage rgb =
+            new BufferedImage(small.getWidth(), small.getHeight(), BufferedImage.TYPE_INT_RGB);
+        rgb.createGraphics().drawImage(small, 0, 0, Color.WHITE, null);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageIO.write(rgb, "jpeg", out);
+        return Base64.getEncoder().encodeToString(out.toByteArray());
+      } finally {
+        reader.dispose();
+      }
+    } catch (IOException | RuntimeException e) {
+      return b64;
+    }
   }
 
   /** Loại ảnh theo byte đầu (API nhận JPEG, PNG, GIF, WebP). */

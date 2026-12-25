@@ -18,7 +18,7 @@ function imageRead(view: DraftView): ImageRead {
   if (view.cells.length === 0) {
     throw new ApiError({ code: 'VALIDATION_FAILED', status: 422, message: view.notice ?? 'Máy không đọc được chữ trong ảnh, hãy gõ lại đề.' });
   }
-  return { draftId: view.id, cells: view.cells };
+  return { draftId: view.id, cells: view.cells, notice: view.notice };
 }
 
 export const legoClient: LegoClient = {

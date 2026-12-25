@@ -12,8 +12,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tag_input as T
 
-ITEMS = {i['id']: i for _, L in T.load() for i in L}
-TAGS = [json.loads(l) for f in sorted(T.TAGS.glob('*.jsonl')) for l in f.read_text().splitlines() if l.strip()]
+# kho = các LÔ ĐÃ CHỐT (có tệp trong final/), giống lệnh nạp của app; lô đang làm thì bỏ qua
+CHOT = sorted(f.stem for f in (T.ITEMS.parent / 'final').glob('*.jsonl'))
+def _rows(d):
+    return [json.loads(l) for lot in CHOT for l in (d / f'{lot}.jsonl').read_text().splitlines() if l.strip()]
+ITEMS = {i['id']: i for i in _rows(T.ITEMS)}
+TAGS = _rows(T.TAGS)
 NAME = {n[0]: n[1] for f in T.TAX['facets'] for n in f['nodes']}
 
 # viết tắt giáo viên hay gõ (cả dạng có dấu và không dấu)

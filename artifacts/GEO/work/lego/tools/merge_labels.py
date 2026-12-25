@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Phiên bản: v1.00 · 2026-12-25 · Jarvis.
+"""Phiên bản: v1.01 · 2026-12-26 · Jarvis, (Dev BE) Justin.
 Ghép nhãn chốt (CATEGORY-TREE §12.7): nhãn máy tags/ cho M, H, D, Q, K, X, A + nhãn người đọc read/ cho C, P, O, E.
-Ghi materials/input/final/<lô>.jsonl. Exit 0 khi mọi mục items có nhãn chốt và mọi mã hợp lệ. `--eval gold3` in độ khớp với bộ nhãn tay."""
+Ghi materials/input/final/<lô>.jsonl = "chốt lô": kho của app chỉ nạp lô có tệp ở đây.
+Được chốt: lô đã có trong final/, lô mà mọi mục đã có nhãn máy + người đọc, và lô nêu tên trên dòng lệnh
+(`merge_labels.py cuoikyd5`: chốt tạm bằng nhãn máy). Lô khác bỏ qua. Thiếu nhãn người đọc chỉ cảnh báo.
+Exit 1 khi lô được chốt thiếu nhãn máy / thiếu ý / sai mã (tệp final của lô đó giữ nguyên). `--eval gold3` in độ khớp với bộ nhãn tay.
+Lịch sử: v1.01 · 2026-12-26 · chỉ chốt lô đủ điều kiện, cảnh báo thay vì lỗi khi thiếu người đọc · (Dev BE) Justin"""
 import json, glob, sys, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parents[3]; INP = ROOT / 'materials/input'
 tax = json.load(open(ROOT / 'work/lego/taxonomy.json', encoding='utf-8'))
@@ -14,10 +18,15 @@ tags = {}
 for f in glob.glob(str(INP / 'tags/*.jsonl')): tags.update(load(f))
 read = {}
 for f in glob.glob(str(INP / 'read/read*.jsonl')): read.update(load(f))
-out = collections.defaultdict(list); err = []; diff = collections.Counter(); n = collections.Counter()
+named = [a for k, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[k - 1] != '--eval']
+if set(named) - set(lot.values()): sys.exit(f'không có lô: {sorted(set(named) - set(lot.values()))}')
+full = {k for k in set(lot.values()) if all(i in tags and i in read for i, l in lot.items() if l == k)}
+chot = full | set(named) | {p.stem for p in (INP / 'final').glob('*.jsonl')}
+skipped = sorted(set(lot.values()) - chot); items = {i: d for i, d in items.items() if lot[i] in chot}
+out = collections.defaultdict(list); err = []; warn = []; bad = set(); diff = collections.Counter(); n = collections.Counter()
 for i, it in items.items():
     t = tags.get(i); r = read.get(i)
-    if not t: err.append(f'{i}: thiếu nhãn máy'); continue
+    if not t: err.append(f'{i}: thiếu nhãn máy (chạy tag_input.py)'); bad.add(lot[i]); continue
     d = json.loads(json.dumps(t)); d['src'] = {'M,H,D,Q,K,X,A': 'may'}
     if r:
         rp = {p['id']: p for p in r['parts']}
@@ -26,7 +35,7 @@ for i, it in items.items():
             d['E'] = r.get('E') or []
         for p in d['parts']:
             q = rp.get(p['id'])
-            if not q: err.append(f"{i}#{p['id']}: người đọc thiếu ý"); continue
+            if not q: err.append(f"{i}#{p['id']}: người đọc thiếu ý"); bad.add(lot[i]); continue
             if it['topic'] == 'oxyz':
                 n['O'] += 1; diff['O'] += p.get('O') != q.get('O'); p['O'] = q.get('O')
             else:
@@ -35,21 +44,24 @@ for i, it in items.items():
         d['src']['C,P,O,E'] = 'nguoi-doc'; d['sol'] = r.get('sol')
         if r.get('note'): d['note_read'] = r['note']
     else:
-        d['src']['C,P,O,E'] = 'may'; err.append(f'{i}: thiếu nhãn người đọc')
+        d['src']['C,P,O,E'] = 'may'; warn.append(i)
     s = (it.get('solution') or '').strip()
     if d.get('sol') in (None, 'khong') and len(s) >= 300: d['sol'] = 'co-chua-danh-gia'
     if d.get('sol') is None: d['sol'] = 'khong' if not s else 'so-luoc'
     d['solution_source'] = 'nguon' if d['sol'] in ('day-du', 'co-chua-danh-gia') else 'ai'
     for p in d['parts']:
         for k in ('A', 'C', 'O'):
-            if p.get(k) and p[k] not in F[k]: err.append(f"{i}#{p['id']}: mã {k} {p[k]}")
+            if p.get(k) and p[k] not in F[k]: err.append(f"{i}#{p['id']}: mã {k} {p[k]}"); bad.add(lot[i])
     out[lot[i]].append(d)
 (INP / 'final').mkdir(exist_ok=True)
 for k, rows in out.items():
+    if k in bad: continue
     with open(INP / 'final' / f'{k}.jsonl', 'w', encoding='utf-8') as f:
         for d in rows: f.write(json.dumps(d, ensure_ascii=False) + '\n')
-tot = sum(len(v) for v in out.values())
-print(f'nhãn chốt: {tot} / {len(items)} mục · lỗi {len(err)}'); [print(' ', e) for e in err[:20]]
+done = {k: v for k, v in out.items() if k not in bad}
+print(f'chốt {len(done)} lô · {sum(len(v) for v in done.values())} mục · lỗi {len(err)}'); [print(' ', e) for e in err[:20]]
+if warn: print(f'cảnh báo: {len(warn)} mục chưa có người đọc (dùng nhãn máy), ví dụ {warn[:3]}')
+if skipped: print('bỏ qua lô chưa đủ nhãn (chốt tạm: make lego-sync CHOT="tên lô"):', ' '.join(skipped))
 print('máy đổi sang người đọc:', {k: f'{diff[k]}/{n[k]}' for k in n})
 print('nguồn lời giải:', dict(collections.Counter(d['solution_source'] for v in out.values() for d in v)), '· sol:', dict(collections.Counter(d['sol'] for v in out.values() for d in v)))
 if '--eval' in sys.argv:

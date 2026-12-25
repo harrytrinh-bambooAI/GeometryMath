@@ -158,7 +158,7 @@ public class InstrumentedAiGateway implements AiGateway {
           "nhà cung cấp AI lỗi: provider={} task={} lỗi={}",
           provider.name(),
           request.task(),
-          e.getCause() == null ? "?" : e.getCause().getClass().getSimpleName());
+          why(e.getCause()));
       throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, "AI tạm thời chưa sẵn sàng.", e);
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -235,6 +235,14 @@ public class InstrumentedAiGateway implements AiGateway {
     } catch (RuntimeException e) {
       log.warn("không ghi được ai_call_log: {}", e.toString());
     }
+  }
+
+  /** Thông điệp của nhà cung cấp thật (mã HTTP, loại lỗi) không chứa khóa hay phản hồi thô. */
+  private static String why(Throwable cause) {
+    if (cause instanceof AnthropicAiProvider.AnthropicException) {
+      return cause.getMessage();
+    }
+    return cause == null ? "?" : cause.getClass().getSimpleName();
   }
 
   /** Nhà cung cấp từ chối an toàn (AnthropicAiProvider: "… (refusal)"; giả lập: cùng câu). */

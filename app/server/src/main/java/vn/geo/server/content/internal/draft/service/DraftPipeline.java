@@ -66,9 +66,13 @@ public class DraftPipeline {
       JsonMapper mapper,
       AiGateway gateway,
       @org.springframework.beans.factory.annotation.Value(
-              "${geo.draft.stage-limit-ms:${GEO_DRAFT_STAGE_LIMIT_MS:30000}}")
+              "${geo.draft.stage-limit-ms:${GEO_DRAFT_STAGE_LIMIT_MS:0}}")
           long stageLimitMs) {
-    this.stageLimitMs = stageLimitMs > 0 ? stageLimitMs : STAGE_LIMIT_MS;
+    // chưa đặt: AI thật lấy trần một lượt của cổng (90 giây), giả lập giữ 30 giây (K-GEOUX27)
+    this.stageLimitMs =
+        stageLimitMs > 0
+            ? stageLimitMs
+            : "anthropic".equals(gateway.provider()) ? 90_000 : STAGE_LIMIT_MS;
     this.drafts = drafts;
     this.stages = stages;
     this.mapper = mapper;

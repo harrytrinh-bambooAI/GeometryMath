@@ -107,6 +107,12 @@ public final class DraftAi {
     }
   }
 
+  /** Lời giải dùng được: không rỗng và không phải câu báo thất bại (cùng luật với V884). */
+  public static boolean usableSolution(String text) {
+    String t = text == null ? "" : text.strip();
+    return !t.isEmpty() && !t.startsWith("Chưa soạn được") && !t.startsWith("Máy chưa có");
+  }
+
   /** Tiện ích cho Check: luôn đạt. */
   static Check any() {
     return n -> null;

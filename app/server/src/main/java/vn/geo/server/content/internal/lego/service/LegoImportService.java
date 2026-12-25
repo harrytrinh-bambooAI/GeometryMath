@@ -15,6 +15,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -26,11 +28,13 @@ import vn.geo.server.content.internal.lego.repo.LegoCatalogRepository;
 /**
  * Lệnh nạp kho Lego (BE-2, TECH-LEGO-UX §3(a)): đọc {@code materials/input} (chỉ đọc): đề (items),
  * nhãn chốt (final), lời giải chép lại (solfix, có thể thiếu) và taxonomy.json; kiểm mã nhãn; ghi
- * trong một giao dịch; chạy lại chỉ ghi mục đổi.
+ * trong một giao dịch; chạy lại chỉ ghi mục đổi. Kho chỉ gồm các LÔ ĐÃ CHỐT (có tệp trong final/);
+ * lô mới có items/ thì bỏ qua và ghi nhật ký. Lô đã chốt mà thiếu nhãn một mục là lỗi.
  */
 @Service
 public class LegoImportService {
 
+  private static final Logger log = LoggerFactory.getLogger(LegoImportService.class);
   private static final List<String> ITEM_FACETS = List.of("M", "H", "D", "Q");
   private static final List<String> PART_FACETS = List.of("A", "C", "O");
 
@@ -77,7 +81,7 @@ public class LegoImportService {
     return run(dataPath());
   }
 
-  /** Nạp từ thư mục {@code dir} (có items/, final/, tùy chọn solfix/). */
+  /** Nạp các lô đã chốt trong {@code dir} (có items/, final/, tùy chọn solfix/). */
   public synchronized Report run(Path dir) {
     return tx.execute(s -> persist(dir));
   }
@@ -112,10 +116,17 @@ public class LegoImportService {
     });
 
     Map<String, JsonNode> labels = new HashMap<>();
-    jsonl(dir.resolve("final")).forEach(n -> labels.put(n.path("id").asString(), n));
-    List<JsonNode> items = jsonl(dir.resolve("items"));
+    List<Path> lots = jsonlFiles(dir.resolve("final"));
+    jsonl(lots).forEach(n -> labels.put(n.path("id").asString(), n));
+    List<JsonNode> items =
+        jsonl(lots.stream().map(f -> dir.resolve("items").resolve(f.getFileName())).toList());
     if (items.isEmpty()) {
-      throw new IllegalStateException("không có mục nào trong " + dir.resolve("items"));
+      throw new IllegalStateException("không có lô đã chốt nào trong " + dir.resolve("final"));
+    }
+    for (Path f : jsonlFiles(dir.resolve("items"))) {
+      if (lots.stream().noneMatch(l -> l.getFileName().equals(f.getFileName()))) {
+        log.warn("kho Lego: bỏ qua lô chưa chốt {} (chạy make lego-sync)", f.getFileName());
+      }
     }
     Solfix fix = solfix(dir.resolve("solfix"));
 
@@ -269,8 +280,8 @@ public class LegoImportService {
     return new Solfix(out, bad);
   }
 
-  private List<JsonNode> jsonl(Path dir) {
-    return jsonlFiles(dir).stream()
+  private List<JsonNode> jsonl(List<Path> files) {
+    return files.stream()
         .flatMap(f -> read(f).lines())
         .filter(line -> !line.isBlank())
         .map(mapper::readTree)

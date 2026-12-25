@@ -31,6 +31,7 @@ import vn.geo.server.content.internal.draft.repo.DraftRepository;
 import vn.geo.server.content.internal.draft.repo.DraftRepository.DraftRow;
 import vn.geo.server.content.internal.draft.service.DraftService;
 import vn.geo.server.content.internal.draft.service.DraftViews.DraftView;
+import vn.geo.server.content.internal.draft.service.Parts;
 import vn.geo.server.content.internal.solution.repo.SolutionRepository;
 import vn.geo.server.content.internal.solution.service.AnswerCompare;
 import vn.geo.server.content.internal.solution.service.SolutionReviewService;
@@ -337,8 +338,7 @@ public class DraftChatService {
 
   /** Các ý "a) …" của đề (không kể phần dẫn). */
   private static List<String> partsOf(String statement) {
-    String[] all = statement.strip().split("\\s+(?=[a-h]\\)\\s)");
-    return Arrays.stream(all).skip(1).map(String::strip).toList();
+    return Parts.split(statement).stream().skip(1).toList();
   }
 
   // ---------------------------------------------------------------- nhận / bác / hoàn tác
@@ -392,8 +392,9 @@ public class DraftChatService {
             next = next.replaceAll("\\n\\s*\\n", "\n").strip();
           }
         }
-        if (chars(next.strip()) > DraftService.MAX_CHARS) {
-          throw AppException.invalidField("after", "Đề tối đa 2000 ký tự");
+        int max = DraftService.maxChars(d.source());
+        if (chars(next.strip()) > max) {
+          throw AppException.invalidField("after", "Đề tối đa " + max + " ký tự");
         }
         boolean patch = "statement".equals(target);
         editor.applyStatement(d, next, patch ? before : null, patch ? after : null);

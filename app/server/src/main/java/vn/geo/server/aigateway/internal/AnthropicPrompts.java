@@ -490,6 +490,9 @@ public final class AnthropicPrompts {
           length [P,Q] · angle [P,O,Q] · volume_prism [đáy…, một đỉnh trên] · pyramid_volume [đáy…, đỉnh] · \
           cone_lateral [S,O,M] · cone_volume [S,O,M] · cyl_total_area [O,O′,M] · sphere_radius [I,A] · \
           sphere_volume [I,A]. Tên điểm theo bộ dựng.
+          "asked" xếp ĐÚNG thứ tự các ý; phần tử CUỐI phải là đại lượng ở kết luận cuối của lời giải \
+          (máy đối chiếu đáp số cuối với phần tử này). Đại lượng cuối không thuộc các "kind" trên thì \
+          để "asked": [].
 
           C) Hình không gian KHÔNG khớp bộ dựng (đề xác định giao tuyến, giao điểm, thiết diện, tứ giác \
           bất kỳ…): TỰ CHỌN tọa độ hợp lệ rồi khai báo điều kiện để engine kiểm:
@@ -529,6 +532,8 @@ public final class AnthropicPrompts {
           engine đã dựng (tên điểm, điểm phụ).
           Trả: {"steps":["bước 1","bước 2",…],"answer":"…"}
           - 2 đến 8 bước, mỗi bước 1–2 câu, tiếng Việt.
+          - "answer" CHỈ liệt kê giá trị kết quả của các ý phải tính, theo ý, ngăn bằng "; " (ví dụ \
+          "a) a√2; b) 30°"), không viết câu văn. Đề chỉ chứng minh / không có gì để tính: "answer": "".
           - Đề tính toán: máy kiểm TỪNG phép tính nên viết phép tính bằng chữ thường, KHÔNG LaTeX, KHÔNG $:           tên góc/đoạn viết liền ("tan SDA = SA / AD = a / a = 1", "AC = a√2", "V = 4²·√3/4 · 6 = 24√3 cm³"),           dùng √, ², ³, π, °, phân số dạng "x / y". Bước cuối "Vậy … = <đáp số>" và "answer" là đáp số           (biểu thức chính xác, cùng cách viết).
           - Đề xác định/dựng: được dùng LaTeX trong $…$ cho ký hiệu (∩, ∈, ⊂).
           - Đề xác định/dựng (giao tuyến, giao điểm): mỗi câu con một hoặc vài bước, dùng ĐÚNG tên điểm \
@@ -542,6 +547,8 @@ public final class AnthropicPrompts {
           + """
           Nhiệm vụ: gắn nhãn cho yêu cầu ra đề hình học của giáo viên. Tin nhắn có câu gõ, nhãn máy đã \
           đọc bằng luật và danh sách mã hợp lệ. CHỈ dùng mã trong danh sách; không chắc thì bỏ qua lớp đó.
+          - Chỉ gắn lớp mà CÂU GÕ có nói tới (bằng lời khác cũng được). Câu không nhắc thì KHÔNG đoán: \
+          đặc biệt không tự gắn đáy chung chung, "không có quan hệ vuông góc" hay đại lượng câu không hỏi.
           Trả: {"layers":{"H":"mã","D":"mã",…},"intent":"tim"|"tao-moi"|"sua"|"khac"}
           """
           + JSON_ONLY;

@@ -10,8 +10,8 @@ import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.content.internal.lego.repo.LegoCatalogRepository;
 
 /**
- * Kho Lego giữ trong bộ nhớ (~1.472 mục): bộ đọc câu và bộ điều hướng dựng từ bảng kho đã nạp. Mỗi
- * lần lấy chỉ hỏi băm của gói đang nạp; đổi (vừa {@code make lego-import}) thì dựng lại.
+ * Kho Lego giữ trong bộ nhớ (vài nghìn mục): bộ đọc câu và bộ điều hướng dựng từ bảng kho đã nạp.
+ * Mỗi lần lấy chỉ hỏi băm của gói đang nạp; đổi (vừa {@code make lego-import}) thì dựng lại.
  */
 @Component
 public class LegoIndex {

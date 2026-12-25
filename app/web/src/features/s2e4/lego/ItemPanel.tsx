@@ -2,13 +2,13 @@
  * FE-3: xem một bài kho (ItemPanel) và bản nháp đang chỉnh (DraftPanel), kèm lời giải có đúng MỘT nhãn nguồn
  * (mock v1.01 s3, s4, s5, s5b, c1, m*, n1, r2; REVIEW-DOM §6: DQ-LEGO-22, 23, 24).
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { ProposalPanel } from '../ProposalPanel.tsx';
-import { answerChecked, canConfirm, canFinalize, canRecheck, FIGURE_NOTE, plainFigureNotes, solutionLabel, splitFigureNotes, type Primary } from './logic.ts';
+import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, FIGURE_NOTE, machineHint, plainFigureNotes, solutionLabel, splitFigureNotes, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
@@ -55,6 +55,8 @@ function Answer({ answer, checked }: { answer: string; checked: boolean }) {
   );
 }
 
+type Verdict = 'dung' | 'sai';
+
 interface Solved {
   solution: string | null;
   solutionSource: SolutionSource | null;
@@ -65,17 +67,24 @@ interface Solved {
 /** Nhãn nguồn + lời giải + mời kiểm (lời giải luôn đứng trước nút kiểm). */
 export function SolutionBlock({ value, checkRef, locked = false, collapsed = false }: { value: Solved; checkRef: string; locked?: boolean; collapsed?: boolean }) {
   const [result, setResult] = useState<CheckResult | null>(null);
+  /** Lượt của chính thầy cô trong lần xem này (máy chủ chưa trả lại, tải lại trang thì quên). */
+  const [mine, setMine] = useState<Verdict | null>(null);
+  const tried = useRef<Verdict>('dung');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const source = result?.source ?? value.solutionSource;
   const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold);
   if (!value.solution || !label) return null;
-  const check = () => {
+  const check = (verdict: Verdict) => {
+    tried.current = verdict;
     setBusy(true);
     setError(null);
     legoClient
-      .check(checkRef, 'dung')
-      .then(setResult)
+      .check(checkRef, verdict)
+      .then((r) => {
+        setResult(r);
+        setMine(verdict);
+      })
       .catch(setError)
       .finally(() => setBusy(false));
   };
@@ -105,21 +114,26 @@ export function SolutionBlock({ value, checkRef, locked = false, collapsed = fal
         <div className="s2e4-row">
           {label.count && <span className="chip yel">{label.count}</span>}
           <span className="s2e4-grow" />
-          <button type="button" className="btn ghost" disabled={busy || !canConfirm(value, result !== null)} onClick={check} data-testid="s2e4-lego-check">
+          <button type="button" className="btn ghost" disabled={busy || !canConfirm(value, mine !== null)} onClick={() => check('dung')} data-testid="s2e4-lego-check">
             <Icon name="check" />
-            {result ? 'Thầy cô đã xác nhận' : 'Tôi đã kiểm, đúng'}
+            {mine === 'dung' ? 'Thầy cô đã xác nhận' : 'Tôi đã kiểm, đúng'}
           </button>
           <button type="button" className="btn ghost" disabled>
             <Icon name="pencil" />
             Sửa lời giải (sắp có)
           </button>
-          <button type="button" className="btn ghost" disabled>
+          <button type="button" className="btn ghost" disabled={busy || !canReport(value, mine)} onClick={() => check('sai')} data-testid="s2e4-lego-report">
             <Icon name="warn" />
-            Báo sai (sắp có)
+            {mine === 'sai' ? 'Đã báo sai' : 'Báo sai'}
           </button>
         </div>
       )}
-      {error != null && <ErrorNotice error={error} onRetry={check} primary={false} />}
+      {mine === 'sai' && (
+        <p className="lg-small" role="status" data-testid="s2e4-lego-reported">
+          Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm.
+        </p>
+      )}
+      {error != null && <ErrorNotice error={error} onRetry={() => check(tried.current)} primary={false} />}
     </div>
   );
 }
@@ -259,6 +273,7 @@ export function DraftPanel({
   draft,
   primary,
   busy,
+  accepting = false,
   aiMock,
   onAccept,
   onReject,
@@ -274,6 +289,8 @@ export function DraftPanel({
   draft: Draft;
   primary: Primary;
   busy: boolean;
+  /** Đang chờ lượt "Nhận" (máy chủ soạn lại lời giải). */
+  accepting?: boolean;
   aiMock?: boolean;
   onAccept: (after?: string) => void;
   onReject: () => void;
@@ -288,6 +305,12 @@ export function DraftPanel({
 }) {
   const p = draft.proposal;
   const [tone, icon, machine] = MACHINE[draft.machine];
+  const hint = machineHint(draft);
+  const waiting = accepting && (
+    <p className="lg-small" role="status" data-testid="s2e4-lego-accepting">
+      Đang soạn lại lời giải cho đề mới, có thể mất một lúc…
+    </p>
+  );
   const undo = (
     <button type="button" className="btn ghost" disabled={busy || draft.undoSteps === 0 || !!p} onClick={onUndo} data-testid="s2e4-lego-undo">
       <Icon name="redo" />
@@ -306,7 +329,11 @@ export function DraftPanel({
           </span>
           {aiMock && <span className="chip yel">AI soạn (giả lập)</span>}
         </div>
-        {draft.machine === 'review' && <p className="lg-small">Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.</p>}
+        {hint && (
+          <p className="lg-small" data-testid="s2e4-lego-machine-note">
+            {hint}
+          </p>
+        )}
         <Statement stem={draft.stem} parts={draft.parts} />
         {draft.answer && <Answer answer={draft.answer} checked={draft.machine === 'ok'} />}
         {!draft.solution && <p className="lg-small">Bản nháp chưa có lời giải cho đề này.</p>}
@@ -364,6 +391,7 @@ export function DraftPanel({
               Vẫn bỏ
             </button>
           </div>
+          {waiting}
         </section>
       ) : p ? (
         <ProposalPanel
@@ -379,6 +407,7 @@ export function DraftPanel({
           format={typesetPlain}
         >
           {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai' }} checkRef={draft.id} locked collapsed />}
+          {waiting}
         </ProposalPanel>
       ) : (
         draft.solution && (

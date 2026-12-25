@@ -32,7 +32,7 @@ Chưa có trong khung (sẽ thêm khi có tác vụ nền thật): nhóm riêng 
 | Trần thân yêu cầu | **1 MB** (1 048 576 byte), vượt trả `413 PAYLOAD_TOO_LARGE` | `geo.http.max-body-bytes`; `BodySizeLimitFilter` | M-004 (5) |
 | `Retry-After` mặc định | 2 giây (giây nguyên, làm tròn lên) cho `429` và `503 SERVICE_OVERLOADED` | `geo.http.retry-after` | `05_capacity.md` §7; NFR-GEO-055 |
 | Phản hồi nhạy cảm | `Cache-Control: no-store` (kèm `Pragma: no-cache`) cho lời giải, gợi ý, trạng thái khóa; áp cả phản hồi lỗi của endpoint đó | chú thích `@NoStore` (phương thức hoặc lớp controller) → `NoStoreInterceptor`; ngoài MVC dùng `CacheHeaders.noStore(response)` | D-GEO-145 |
-| Cổng AI | 10 giây **TẠM** (dev/test), 90 giây ở prod (AI thật, **TẠM**, chưa đo); trần một lượt kể cả thử lại | `geo.ai.timeout` (`GEO_AI_TIMEOUT`) | D-GEO-072 (owner TechLead); PO-60 |
+| Cổng AI | bỏ trống = 10 giây (AI giả lập), 90 giây (AI thật, mọi profile; **TẠM**); trần một lượt kể cả thử lại | `geo.ai.timeout` (`GEO_AI_TIMEOUT`) | D-GEO-072 (owner TechLead); PO-60; K-GEOUX27 |
 
 ## 4. Phân trang
 | Khóa | Giá trị | Ở đâu | Nguồn |

@@ -31,13 +31,15 @@ final class LegoKho {
     return read(file).lines().filter(l -> !l.isBlank()).map(JSON::readTree).toList();
   }
 
+  /** Dòng của các lô đã chốt (có tệp trong final/), đọc ở thư mục con {@code sub}. */
   static List<JsonNode> lots(String sub) {
-    try (var files = Files.list(repo("artifacts/GEO/materials/input/" + sub))) {
+    Path input = repo("artifacts/GEO/materials/input");
+    try (var files = Files.list(input.resolve("final"))) {
       List<JsonNode> out = new ArrayList<>();
       files
           .filter(f -> f.toString().endsWith(".jsonl"))
           .sorted()
-          .forEach(f -> out.addAll(jsonl(f)));
+          .forEach(f -> out.addAll(jsonl(input.resolve(sub).resolve(f.getFileName()))));
       return out;
     } catch (IOException e) {
       throw new UncheckedIOException(e);

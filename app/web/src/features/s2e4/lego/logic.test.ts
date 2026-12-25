@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -258,4 +258,35 @@ test('retryingClient: mọi lệnh gọi lỗi 5xx đều cho Thử lại, 4xx g
   await assert.rejects(c.check(), (e: ApiError) => e.retryable);
   await assert.rejects(c.accept(), (e: ApiError) => !e.retryable && e.status === 409);
   assert.equal(await c.ok(), 1);
+});
+
+test('lý do nhãn máy: ưu tiên lời máy chủ; khớp thì không ghi gì', () => {
+  assert.equal(machineHint({ machine: 'review', machineNote: 'Toạ độ do AI tự đặt.' }), 'Toạ độ do AI tự đặt.');
+  assert.match(machineHint({ machine: 'review', machineNote: null })!, /Máy không tính lại được/);
+  assert.equal(machineHint({ machine: 'unchecked' }), null);
+  assert.equal(machineHint({ machine: 'ok', machineNote: 'x' }), null);
+});
+
+test('chữ đọc từ ảnh: trần 4.000 ký tự (điểm mã), bỏ ô rỗng khi nối', () => {
+  const cells = (...t: string[]) => t.map((text) => ({ text }));
+  assert.equal(imageText(cells('a', '', '  ', 'b')), 'a b');
+  assert.equal(imageOverflow(cells('x'.repeat(2500))), null);
+  assert.equal(imageOverflow(cells('𝑎'.repeat(4000), '', '')), null);
+  assert.match(imageOverflow(cells('x'.repeat(3000), 'y'.repeat(1000)))!, /dài 4001 ký tự, tối đa 4000/);
+});
+
+test('Báo sai: chỉ lời giải AI đang hiện, chưa tự báo, không có đề xuất chờ', () => {
+  const x = { solution: 'x', solutionSource: 'ai' as const };
+  assert.equal(canReport(x, null), true);
+  assert.equal(canReport(x, 'dung'), true);
+  assert.equal(canReport(x, 'sai'), false);
+  assert.equal(canReport({ ...x, proposal: {} }, null), false);
+  assert.equal(canReport({ ...x, solutionSource: 'nguon' }, null), false);
+  assert.equal(canReport({ ...x, solution: null }, null), false);
+});
+
+test('Báo sai: mã bài và id nháp đi đúng trường, verdict "sai"; đủ ngưỡng rồi bị báo thì về nhãn AI', () => {
+  assert.deepEqual(checkBody('l11d3-1', 'sai'), { itemCode: 'l11d3-1', verdict: 'sai' });
+  assert.equal(solutionLabel('ai', 2, 3)!.count, '2/3 thầy cô đã kiểm');
+  assert.equal(solutionLabel('ai', 3, 3)!.kind, 'nguoi-dung');
 });

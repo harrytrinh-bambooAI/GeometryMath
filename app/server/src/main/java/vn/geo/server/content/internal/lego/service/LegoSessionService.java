@@ -49,6 +49,7 @@ import vn.geo.server.content.internal.lego.repo.LegoSessionRepository.Row;
 import vn.geo.server.content.internal.solution.repo.SolutionRepository;
 import vn.geo.server.content.internal.solution.repo.SolutionRepository.DocRow;
 import vn.geo.server.content.internal.solution.service.SolutionReviewService;
+import vn.geo.server.content.internal.solution.service.SolutionViews;
 
 /**
  * BE-4: phiên chat ra đề (TECH-LEGO-UX §3(b)-(e)). Hai pha: tìm đề (luật đọc câu TRƯỚC, AI chỉ điền
@@ -679,8 +680,15 @@ public class LegoSessionService {
   public LegoViews.Session solve(UUID id) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
     Row r = owned(id, me, false);
-    build(id, me, ownedDraft(requireDraft(r), me));
-    return view(id);
+    UUID draftId = requireDraft(r);
+    build(id, me, ownedDraft(draftId, me));
+    LegoViews.Session out = view(id);
+    // hình không dựng được hoặc AI không giải được: nói ra, đừng trả màn như chưa bấm
+    if (out.draft().solution() == null && !running(draftId)) {
+      throw new AppException(
+          ErrorCode.DEPENDENCY_UNAVAILABLE, LegoSolutionService.noSolution(ai.provider()));
+    }
+    return out;
   }
 
   /** Chạy bốn bước và chờ; quá hạn chờ thì lần xem sau tự gắn lời giải. */
@@ -731,8 +739,21 @@ public class LegoSessionService {
     ObjectNode map = (ObjectNode) mapper.readTree(r.solutions());
     map.remove(PENDING);
     List<String> steps = solutions.stepsOf(doc.id(), doc.latestVersion());
-    put(map, statement, doc.id(), doc.latestVersion(), lastValue(steps), source);
+    put(map, statement, doc.id(), doc.latestVersion(), answerOf(r.draftId(), steps), source);
     repo.update(withSolutions(r, map));
+  }
+
+  /** Đáp số AI tóm ở bước giải; không có thì lấy giá trị cuối của lời giải. */
+  private String answerOf(UUID draftId, List<String> steps) {
+    JsonNode a =
+        drafts
+            .lastJob(draftId)
+            .map(j -> mapper.readTree(j.outcomeJson()).path("aiAnswer"))
+            .orElse(null);
+    if (a == null || !a.isString()) {
+      return lastValue(steps);
+    }
+    return a.asString().isEmpty() ? null : a.asString();
   }
 
   private static String lastValue(List<String> steps) {
@@ -805,6 +826,8 @@ public class LegoSessionService {
     UUID draftId = requireDraft(row);
     ChatRow proposal = requirePending(draftId);
     JsonNode p = mapper.readTree(proposal.proposalJson());
+    String was = hash(ownedDraft(draftId, me).statement());
+    boolean solved = mapper.readTree(row.solutions()).path(was).isObject();
     chat.accept(draftId, proposal.id(), after);
     // sửa tay khác đề xuất thì lời giải AI đề xuất không còn đúng cho đề mới
     boolean asProposed =
@@ -831,6 +854,19 @@ public class LegoSessionService {
           }
           repo.update(withSolutions(r, map));
         });
+    // AI thật không trả lời giải kèm đề xuất (hoặc giáo viên đã sửa tay): đề trước đó có lời giải
+    // thì soạn lại cho đề mới, đừng để màn mất lời giải
+    DraftRow now = ownedDraft(draftId, me);
+    String key = hash(now.statement());
+    if (solved
+        && !key.equals(was)
+        && !mapper.readTree(owned(id, me, false).solutions()).path(key).isObject()) {
+      try {
+        build(id, me, now);
+      } catch (AppException e) {
+        log.warn("Lego: nhận đề xuất xong nhưng chưa soạn lại được lời giải ({})", e.getMessage());
+      }
+    }
     return view(id);
   }
 
@@ -1064,6 +1100,7 @@ public class LegoSessionService {
     String text_ = null;
     String source = null;
     String machine = "ai_figure".equals(d.status()) ? "review" : "unchecked";
+    String note = null;
     if (entry.isObject()) {
       UUID docId = UUID.fromString(entry.path("docId").asString());
       int version = entry.path("version").asInt();
@@ -1074,6 +1111,13 @@ public class LegoSessionService {
       if (v != null && v.checkedAt() != null) {
         machine = "verified".equals(v.machineStatus()) ? "ok" : "review";
       }
+    }
+    if ("review".equals(machine) && d.docId() != null) {
+      note =
+          solutionRepo
+              .doc(d.docId())
+              .map(doc -> SolutionViews.reviewReason(doc.figureSource()))
+              .orElse(null);
     }
     var label = solution.label(source, d.statement(), text_);
     LegoViews.Proposal proposal = null;
@@ -1108,6 +1152,7 @@ public class LegoSessionService {
         label.confirmed(),
         solution.threshold(),
         machine,
+        note,
         proposal,
         chatRepo.editCount(d.id()));
   }

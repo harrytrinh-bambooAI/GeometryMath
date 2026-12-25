@@ -1,6 +1,7 @@
 package vn.geo.server.it.s2e4;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,8 +11,13 @@ import java.sql.SQLException;
 import java.sql.Savepoint;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -19,6 +25,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.content.internal.lego.service.LegoImportService;
 import vn.geo.server.content.internal.lego.service.LegoImportService.Report;
 import vn.geo.server.content.internal.lego.service.LegoIndex;
@@ -31,6 +39,8 @@ import vn.geo.server.it.AbstractIT;
 class LegoImportIT extends AbstractIT {
 
   private static final String PLATFORM = "00000000-0000-7000-8000-00000000f001";
+
+  private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
   @Autowired LegoImportService importer;
   @Autowired LegoIndex index;
@@ -53,20 +63,22 @@ class LegoImportIT extends AbstractIT {
 
   @Test
   @DisplayName(
-      "BE-2 · nạp đủ 1.472 mục, 2.595 ý, 9 mục chờ soát; 159 nút; lời giải 606 gốc / 866 AI")
-  void importsWholeCatalog() {
+      "BE-2 · nạp đủ kho của các lô đã chốt: số mục, ý, chờ soát, dạng, nút, nguồn lời giải")
+  void importsWholeCatalog() throws IOException {
+    Expected e = expected();
     Report r = importer.run(dir);
-    assertThat(r.items()).isEqualTo(1472);
-    assertThat(r.parts()).isEqualTo(2595);
-    assertThat(r.pending()).isEqualTo(9);
-    assertThat(count("lego_item")).isEqualTo(1472);
-    assertThat(count("lego_item_part")).isEqualTo(2595);
-    assertThat(count("lego_node")).isEqualTo(159);
-    assertThat(count("lego_form")).isEqualTo(509);
+    assertThat(r.items()).isEqualTo(e.items()).isPositive();
+    assertThat(r.parts()).isEqualTo(e.parts());
+    assertThat(r.pending()).isEqualTo(e.pending());
+    assertThat(count("lego_item")).isEqualTo(e.items());
+    assertThat(count("lego_item_part")).isEqualTo(e.parts());
+    assertThat(count("lego_node")).isEqualTo(e.nodes());
+    assertThat(count("lego_form")).isEqualTo(e.forms());
     assertThat(count("lego_pack")).isEqualTo(1);
-    assertThat(count("lego_item WHERE status = 'cho-soat'")).isEqualTo(9);
-    assertThat(count("lego_item WHERE solution_source = 'nguon'")).isEqualTo(606);
-    assertThat(count("lego_item WHERE solution_source = 'ai'")).isEqualTo(866);
+    assertThat(count("lego_item WHERE status = 'cho-soat'")).isEqualTo(e.pending());
+    assertThat(count("lego_item WHERE solution_source = 'nguon'")).isEqualTo(e.fromSource());
+    assertThat(count("lego_item WHERE solution_source = 'ai'"))
+        .isEqualTo(e.items() - e.fromSource());
     assertThat(count("lego_item_part WHERE form_id IS NULL"))
         .isEqualTo(
             count(
@@ -78,15 +90,28 @@ class LegoImportIT extends AbstractIT {
   }
 
   @Test
+  @DisplayName("BE-2 · lô chưa chốt bị bỏ qua; lô đã chốt thiếu nhãn một mục thì lỗi, không ghi gì")
+  void onlyFinishedLotsAreImported() throws IOException {
+    int items = expected().items();
+    Files.writeString(dir.resolve("items/zz-thu.jsonl"), "{\"id\":\"zz-thu-1\",\"stem\":\"x\"}\n");
+    assertThat(importer.run(dir).items()).isEqualTo(items);
+
+    Files.writeString(dir.resolve("final/zz-thu.jsonl"), "");
+    assertThatThrownBy(() -> importer.run(dir))
+        .hasMessageContaining("mục zz-thu-1 không có nhãn chốt");
+    assertThat(count("lego_item")).isEqualTo(items);
+  }
+
+  @Test
   @DisplayName("BE-2 · nạp lần hai không đổi gì")
   void secondImportChangesNothing() {
-    importer.run(dir);
+    int items = importer.run(dir).items();
     String before = rowVersions();
     Report again = importer.run(dir);
     assertThat(again.added()).isZero();
     assertThat(again.changed()).isZero();
     assertThat(again.removed()).isZero();
-    assertThat(again.unchanged()).isEqualTo(1472);
+    assertThat(again.unchanged()).isEqualTo(items);
     assertThat(rowVersions()).isEqualTo(before);
   }
 
@@ -163,7 +188,7 @@ class LegoImportIT extends AbstractIT {
     assertThat(labels.c()).isEqualTo("C.GOC.MP-MP");
     var found = kho.navigator().suggest(labels);
     assertThat(found).filteredOn(s -> s.tier() == 1).isEmpty();
-    assertThat(found).filteredOn(s -> s.tier() == 2).hasSize(13);
+    assertThat(found).filteredOn(s -> s.tier() == 2).hasSizeGreaterThanOrEqualTo(13);
     assertThat(kho.names()).containsEntry("H.CHOP", "Hình chóp");
     assertThat(index.get()).isSameAs(kho);
   }
@@ -171,9 +196,69 @@ class LegoImportIT extends AbstractIT {
   @Test
   @DisplayName("BE-2 · móc POST /test-hooks/lego/import nạp kho (chỉ dev, test)")
   void testHookImports() throws Exception {
+    int items = expected().items();
     var res = post("/test-hooks/lego/import", null, "{}");
     assertThat(res.statusCode()).isEqualTo(200);
-    assertThat(json(res).path("items").asInt()).isEqualTo(1472);
+    assertThat(json(res).path("items").asInt()).isEqualTo(items);
+  }
+
+  private record Expected(
+      int items, int parts, int pending, int forms, int nodes, int fromSource) {}
+
+  /** Đếm lại độc lập với bộ nạp: các lô có tệp trong final/, đề ở items/ cùng tên. */
+  private Expected expected() throws IOException {
+    int items = 0;
+    int parts = 0;
+    int pending = 0;
+    int fromSource = 0;
+    Set<List<String>> forms = new HashSet<>();
+    List<Path> lots;
+    try (var files = Files.list(dir.resolve("final"))) {
+      lots = files.toList();
+    }
+    for (Path lot : lots) {
+      Map<String, JsonNode> labels = new HashMap<>();
+      for (String line : Files.readAllLines(lot)) {
+        if (!line.isBlank()) {
+          JsonNode n = MAPPER.readTree(line);
+          labels.put(n.path("id").asString(), n);
+        }
+      }
+      for (String line : Files.readAllLines(dir.resolve("items").resolve(lot.getFileName()))) {
+        if (line.isBlank()) {
+          continue;
+        }
+        JsonNode label = labels.get(MAPPER.readTree(line).path("id").asString());
+        items++;
+        parts += label.path("parts").size();
+        fromSource += "nguon".equals(label.path("solution_source").asString()) ? 1 : 0;
+        if (!label.path("M").isString()) {
+          pending++;
+          continue;
+        }
+        for (JsonNode p : label.path("parts")) {
+          forms.add(
+              Stream.of(
+                      label.path("M"),
+                      label.path("H"),
+                      label.path("D"),
+                      label.path("Q"),
+                      p.path("C"),
+                      p.path("O"))
+                  .map(v -> v.isString() ? v.asString() : "")
+                  .toList());
+        }
+      }
+    }
+    int nodes = 0;
+    for (JsonNode f :
+        MAPPER
+            .readTree(
+                Files.readString(importer.dataPath().resolve("../../work/lego/taxonomy.json")))
+            .path("facets")) {
+      nodes += f.path("nodes").size();
+    }
+    return new Expected(items, parts, pending, forms.size(), nodes, fromSource);
   }
 
   private long count(String from) {

@@ -171,6 +171,9 @@ public class DraftRender {
     if (n == null && "image".equals(d.source()) && cells.isEmpty() && d.imageBytes() > 0) {
       n = DraftViews.NO_TEXT;
     }
+    if (n == null && "image".equals(d.source()) && !d.textConfirmed()) {
+      n = DraftService.cutNotice(d.statement(), cells);
+    }
     boolean unsure = cells.stream().anyMatch(CellView::unsure);
     String machine =
         result != null && result.docId() != null

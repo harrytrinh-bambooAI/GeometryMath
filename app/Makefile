@@ -63,7 +63,9 @@ s2e4-fixtures: ; $(MVN) -q test -Dtest=ImportFilesTest -Dgeo.s2e4.fixtures=write
 .PHONY: exam-import
 exam-import: ; $(ENV) $(MVN) spring-boot:run -Dspring-boot.run.profiles=$(or $(PROFILE),dev) -Dspring-boot.run.arguments="--geo.s5.exam.import=true --server.port=0 $(if $(VERSION),--geo.s5.exam.import-version=$(VERSION))"   # US-S5E2-01: nạp materials/de-thi (4 ma trận, 110 mẫu, 1 774 câu) có kiểm schema + đáp số engine; lũy đẳng; exit 1 khi có bản ghi bị loại
 .PHONY: lego-import
-lego-import: ; $(ENV) $(MVN) spring-boot:run -Dspring-boot.run.profiles=$(or $(PROFILE),dev) -Dspring-boot.run.arguments="--geo.lego.import=true --server.port=0"   # BE-2 Lego: nạp kho 1 472 mục (materials/input + taxonomy.json), lũy đẳng
+lego-import: ; $(ENV) $(MVN) spring-boot:run -Dspring-boot.run.profiles=$(or $(PROFILE),dev) -Dspring-boot.run.arguments="--geo.lego.import=true --server.port=0"   # BE-2 Lego: nạp kho (các lô đã chốt trong materials/input/final + taxonomy.json), lũy đẳng
+.PHONY: lego-sync
+lego-sync: ; cd ../artifacts/GEO/work/lego/tools && python3 merge_labels.py $(CHOT) && python3 gen_java_golden.py   # đồng bộ kho: chốt lô -> final/, sinh lại tệp đối chiếu của ca kiểm, báo số lô / mục
 # --- T-261128-53 (S5-E1) ---
 # --- T-261128-54 (S5-E1, S5-E2 xuất) ---
 # --- T-261128-55 (S5-E5) ---

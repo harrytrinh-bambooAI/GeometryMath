@@ -25,7 +25,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
 import tools.jackson.databind.JsonNode;
+import vn.geo.server.aigateway.api.AiResponse;
 import vn.geo.server.common.security.Role;
+import vn.geo.server.content.internal.draft.service.DraftPipeline;
 import vn.geo.server.content.internal.lego.service.LegoImportService;
 import vn.geo.server.it.e1.AbstractE1IT;
 
@@ -48,6 +50,7 @@ class LegoSaveIT extends AbstractE1IT {
       Map.of("H", "H.CHOP.TG", "D", "D.TUG.VUONG", "C", "C.TT");
 
   @Autowired LegoImportService importer;
+  @Autowired DraftPipeline pipeline;
   private final HttpClient http = HttpClient.newHttpClient();
 
   /** Mục kho đã bị đổi chữ trong ca (xem {@link #makeSolvable}), trả lại sau ca. */
@@ -61,6 +64,7 @@ class LegoSaveIT extends AbstractE1IT {
 
   @AfterEach
   void clean() {
+    pipeline.overrideForTest(null, null);
     touched.forEach((code, stem) ->
         jdbc.sql("UPDATE lego_item SET stem = :s WHERE code = :c")
             .param("s", stem)
@@ -453,7 +457,9 @@ class LegoSaveIT extends AbstractE1IT {
   @DisplayName("BUG-LEGO-01 · AI không soạn được thì không ghi gì, báo lỗi thử lại được")
   void failedSolveStoresNothing() throws Exception {
     String code = unsolvedItem();
-    assertThat(send(30, "/items/" + code + "/solve", Map.of()).statusCode()).isEqualTo(503);
+    var failed = send(30, "/items/" + code + "/solve", Map.of());
+    assertThat(failed.statusCode()).isEqualTo(503);
+    assertThat(failed.body()).contains("AI giả lập không có lời giải mẫu");
     assertThat(rows("lego_ai_solution")).isZero();
     assertThat(item(31, code).path("solution").isNull()).isTrue();
 
@@ -461,6 +467,53 @@ class LegoSaveIT extends AbstractE1IT {
     JsonNode made = call(30, "/items/" + code + "/solve", Map.of());
     assertThat(made.path("solution").asString()).isNotBlank().doesNotContain("Chưa soạn được");
     assertThat(rows("lego_ai_solution")).isEqualTo(1);
+  }
+
+  /** AI giả cho bốn bước: đề hộp chữ nhật dựng bằng bộ dựng của engine, lời giải tùy ca. */
+  private void boxAi(String solveReply) {
+    pipeline.overrideForTest(
+        null,
+        q ->
+            new AiResponse(
+                switch (q.task()) {
+                  case "draft_read" -> "{\"kind\":\"space\"}";
+                  case "draft_build" ->
+                      """
+                      {"figure":{"space":{"solid":"box","template":"box",
+                      "params":{"a":"a","b":"a√2","c":"a"},"unit":"a","chips":[],"hidden":[],
+                      "asked":[{"name":"AC","kind":"length","points":["A","C"]},
+                      {"name":"g","kind":"angle_line_plane","points":["A′","C","A","B","C"]}]}}}
+                      """;
+                  default -> solveReply;
+                },
+                "gia",
+                1));
+  }
+
+  private static final String BOX =
+      "Cho hình hộp chữ nhật ABCD.A′B′C′D′ có AB = a, AD = a√2, AA′ = a. a) Tính AC. "
+          + "b) Tính góc giữa A′C và (ABCD).";
+
+  @Test
+  @DisplayName("K-GEOUX27 · đề nhiều ý: máy đối chiếu ý cuối, đáp số đủ ý theo AI")
+  void engineConfirmsTheLastPart() throws Exception {
+    boxAi(
+        "{\"steps\":[\"AC = a√3.\",\"tan A′CA = AA′ / AC = a / (a√3), góc A′CA = 30°.\","
+            + "\"Vậy góc giữa A′C và (ABCD) = 30°.\"],\"answer\":\"a) a√3; b) 30°\"}");
+    String id = withDraft(30, BOX);
+    JsonNode d = act(30, id, "solve").path("draft");
+    assertThat(d.path("answer").asString()).isEqualTo("a) a√3; b) 30°");
+    assertThat(d.path("machine").asString()).isEqualTo("ok");
+  }
+
+  @Test
+  @DisplayName("K-GEOUX27 · AI chỉ trả câu báo thất bại: không gắn làm lời giải, báo lỗi")
+  void brokenDraftSolutionIsNotAttached() throws Exception {
+    boxAi("{\"steps\":[\"Chưa soạn được lời giải cho đề này.\"]}");
+    String id = withDraft(31, BOX);
+    assertThat(send(31, "/sessions/" + id + "/solve", Map.of()).statusCode()).isEqualTo(503);
+    assertThat(ok(get(BASE + "/sessions/" + id, tk(31))).path("draft").path("solution").isNull())
+        .isTrue();
   }
 
   @Test
