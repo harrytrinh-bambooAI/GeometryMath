@@ -17,7 +17,7 @@ import vn.geo.server.common.error.ErrorCode;
  * chối thì hỏi lại MỘT lần kèm ràng buộc định dạng và lý do bị từ chối; vẫn hỏng thì ném {@link
  * Failed} (không bao giờ để lọt lỗi phân tích thành 500).
  */
-final class DraftAi {
+public final class DraftAi {
 
   private static final Logger log = LoggerFactory.getLogger(DraftAi.class);
 
@@ -25,7 +25,7 @@ final class DraftAi {
   static final int MAX_ATTEMPTS = 2;
 
   /** AI không trả được dữ liệu dùng được sau {@link #MAX_ATTEMPTS} lần. */
-  static final class Failed extends RuntimeException {
+  public static final class Failed extends RuntimeException {
     /** Khác null = không lần hỏi nào nhận được câu trả lời (chỉ toàn lỗi nhà cung cấp). */
     final transient AppException providerError;
 
@@ -36,11 +36,11 @@ final class DraftAi {
   }
 
   /** Kiểm dữ liệu: trả null = dùng được, khác null = lý do từ chối (gửi lại cho AI). */
-  interface Check extends Function<JsonNode, String> {}
+  public interface Check extends Function<JsonNode, String> {}
 
   private DraftAi() {}
 
-  static JsonNode ask(
+  public static JsonNode ask(
       Function<AiRequest, AiResponse> ai,
       JsonMapper mapper,
       String task,
@@ -113,7 +113,7 @@ final class DraftAi {
   }
 
   /** Tiện ích cho Check từ điều kiện + lý do. */
-  static Check require(Predicate<JsonNode> ok, String reason) {
+  public static Check require(Predicate<JsonNode> ok, String reason) {
     return n -> ok.test(n) ? null : reason;
   }
 }

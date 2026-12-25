@@ -1,9 +1,11 @@
 package vn.geo.server.content.internal.lego.repo;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -56,6 +58,46 @@ public class LegoCatalogRepository {
         .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
         .list();
     return out;
+  }
+
+  /** Bài kho đã chốt (không có đáp số, lời giải). {@code parts}, {@code choices} là JSON. */
+  public record ItemRow(
+      String code,
+      String stem,
+      String parts,
+      String choices,
+      String solutionSource,
+      String sourceLabel) {}
+
+  public List<ItemRow> items(Collection<String> codes) {
+    if (codes.isEmpty()) {
+      return List.of();
+    }
+    return jdbc.sql(
+            "SELECT code, stem, parts::text, choices::text, solution_source, source_label FROM lego_item"
+                + " WHERE status = 'chot' AND code IN (:codes) -- sqllint:allow=unbounded theo danh sách mã gợi ý")
+        .param("codes", codes)
+        .query((rs, i) ->
+            new ItemRow(
+                rs.getString(1),
+                rs.getString(2),
+                rs.getString(3),
+                rs.getString(4),
+                rs.getString(5),
+                rs.getString(6)))
+        .list();
+  }
+
+  /** Lời giải và đáp số: chỉ qua hàm của CSDL, hàm tự kiểm người gọi là giáo viên. */
+  public record Secret(String solution, String answer) {}
+
+  public Optional<Secret> secret(UUID orgId, UUID userId, String code) {
+    return jdbc.sql("SELECT solution, answer FROM fn_lego_solution_teacher(:org, :user, :code)")
+        .param("org", orgId)
+        .param("user", userId)
+        .param("code", code)
+        .query((rs, i) -> new Secret(rs.getString(1), rs.getString(2)))
+        .optional();
   }
 
   public void upsertNodes(List<Map<String, Object>> rows) {

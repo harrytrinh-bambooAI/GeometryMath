@@ -158,13 +158,18 @@ public class DraftChatService {
 
   /** Gửi một tin; AI trả một câu hỏi lại hoặc một đề xuất. Nháp KHÔNG đổi ở bước này. */
   public ChatView send(UUID draftId, String text) {
+    return send(draftId, text, AuthoringViews.MAX_CHARS);
+  }
+
+  /** Màn "Soạn đề" (PO-LEGO-05) cho tin dài hơn màn chỉnh nháp. */
+  public ChatView send(UUID draftId, String text, int maxChars) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
     String t = text == null ? "" : text.strip();
     if (t.isEmpty()) {
       throw AppException.invalidField("text", AuthoringViews.EMPTY);
     }
-    if (chars(t) > AuthoringViews.MAX_CHARS) {
-      throw AppException.invalidField("text", AuthoringViews.TOO_LONG);
+    if (chars(t) > maxChars) {
+      throw AppException.invalidField("text", "Tin tối đa " + maxChars + " ký tự");
     }
     DraftRow d =
         tx.execute(s -> {
@@ -198,11 +203,17 @@ public class DraftChatService {
     ObjectNode proposal = proposal(reply, d.statement(), stated);
     if (proposal != null) {
       String content =
-          "Đề xuất: đổi \""
-              + proposal.path("before").asString()
-              + "\" thành \""
-              + proposal.path("after").asString()
-              + "\". Chưa có gì được lưu cho tới khi cô bấm Nhận.";
+          switch (proposal.path("target").asString()) {
+                case "append" -> "Đề xuất: thêm ý \"" + proposal.path("after").asString() + "\"";
+                case "remove" -> "Đề xuất: bỏ ý \"" + proposal.path("before").asString() + "\"";
+                default ->
+                    "Đề xuất: đổi \""
+                        + proposal.path("before").asString()
+                        + "\" thành \""
+                        + proposal.path("after").asString()
+                        + "\"";
+              }
+              + ". Chưa có gì được lưu cho tới khi cô bấm Nhận.";
       repo.insertChat(
           Uuid7.next(),
           draftId,
@@ -236,25 +247,47 @@ public class DraftChatService {
     if (!"proposal".equals(reply.path("kind").asString())) {
       return null;
     }
-    boolean answer = "answer".equals(reply.path("target").asString());
+    String target = reply.path("target").asString("statement");
+    if (!List.of("answer", "append", "remove").contains(target)) {
+      target = "statement";
+    }
+    boolean answer = "answer".equals(target);
     String before = reply.path("before").asString("").strip();
     String after = reply.path("after").asString("").strip();
     if (answer) {
       before = stated == null ? "(chưa ghi)" : stated;
     }
-    if (before.isEmpty() || after.isEmpty() || before.equals(after)) {
-      return null;
-    }
-    if (before.length() > 500 || after.length() > (answer ? 100 : 500)) {
-      return null;
-    }
-    if (!answer && !statement.contains(before)) {
+    boolean usable =
+        switch (target) {
+          case "append" -> before.isEmpty() && !after.isEmpty();
+          // chỉ bỏ được trọn một ý
+          case "remove" -> after.isEmpty() && partsOf(statement).contains(before);
+          default ->
+              !before.isEmpty()
+                  && !after.isEmpty()
+                  && !before.equals(after)
+                  && (answer || statement.contains(before));
+        };
+    if (!usable || before.length() > 500 || after.length() > (answer ? 100 : 500)) {
       return null;
     }
     ObjectNode p = mapper.createObjectNode();
-    p.put("target", answer ? "answer" : "statement");
+    p.put("target", target);
     p.put("before", before);
     p.put("after", after);
+    // màn "Soạn đề": lời giải, đáp số sau đổi và cảnh báo khi bỏ một ý (AI không nêu thì không có)
+    JsonNode steps = reply.path("steps");
+    if (steps.isArray() && !steps.isEmpty() && steps.size() <= SolutionReviewService.MAX_STEPS) {
+      p.set("steps", steps.deepCopy());
+      String newAnswer = reply.path("answer").asString("").strip();
+      if (!newAnswer.isEmpty() && newAnswer.length() <= 100) {
+        p.put("answer", newAnswer);
+      }
+    }
+    String warning = reply.path("warning").asString("").strip();
+    if (!warning.isEmpty()) {
+      p.put("warning", warning.length() > 300 ? warning.substring(0, 300) : warning);
+    }
     String source = reply.path("source").asString("").strip();
     p.put("source", source.isEmpty() ? AuthoringViews.SOURCE_DRAFT : source);
     String unsure = reply.path("unsure").asString("").strip();
@@ -262,6 +295,12 @@ public class DraftChatService {
       p.put("unsure", unsure.length() > 300 ? unsure.substring(0, 300) : unsure);
     }
     return p;
+  }
+
+  /** Các ý "a) …" của đề (không kể phần dẫn). */
+  private static List<String> partsOf(String statement) {
+    String[] all = statement.strip().split("\\s+(?=[a-h]\\)\\s)");
+    return Arrays.stream(all).skip(1).map(String::strip).toList();
   }
 
   // ---------------------------------------------------------------- nhận / bác / hoàn tác
@@ -288,7 +327,10 @@ public class DraftChatService {
       boolean answer = "answer".equals(p.path("target").asString());
       String before = p.path("before").asString();
       String proposed = p.path("after").asString();
-      String after = editedAfter == null || editedAfter.isBlank() ? proposed : editedAfter.strip();
+      String target = p.path("target").asString();
+      boolean remove = "remove".equals(target);
+      String after =
+          remove || editedAfter == null || editedAfter.isBlank() ? proposed : editedAfter.strip();
       if (after.length() > (answer ? 100 : 500)) {
         throw AppException.invalidField("after", "Nội dung sửa tay quá dài");
       }
@@ -296,16 +338,27 @@ public class DraftChatService {
       if (answer) {
         editor.applyStatedAnswer(d, after);
       } else {
-        int at = d.statement().indexOf(before);
-        if (at < 0) {
-          throw new AppException(ErrorCode.CONFLICT, AuthoringViews.STALE);
+        String next;
+        if ("append".equals(target)) {
+          next = d.statement().strip() + "\n" + after;
+        } else {
+          int at = d.statement().indexOf(before);
+          if (at < 0) {
+            throw new AppException(ErrorCode.CONFLICT, AuthoringViews.STALE);
+          }
+          next =
+              d.statement().substring(0, at)
+                  + after
+                  + d.statement().substring(at + before.length());
+          if (remove) {
+            next = next.replaceAll("\\n\\s*\\n", "\n").strip();
+          }
         }
-        String next =
-            d.statement().substring(0, at) + after + d.statement().substring(at + before.length());
         if (chars(next.strip()) > DraftService.MAX_CHARS) {
           throw AppException.invalidField("after", "Đề tối đa 2000 ký tự");
         }
-        editor.applyStatement(d, next, before, after);
+        boolean patch = "statement".equals(target);
+        editor.applyStatement(d, next, patch ? before : null, patch ? after : null);
       }
       repo.pushEdit(Uuid7.next(), draftId, m.id(), snapshot, AuthoringViews.MAX_UNDO);
       String note = AuthoringViews.ACCEPTED;

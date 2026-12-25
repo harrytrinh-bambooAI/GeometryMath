@@ -126,6 +126,30 @@ public final class LegoNavigator {
     return new Step(stop.tier(), stop.items(), forms, best, bestOptions);
   }
 
+  /** Giá trị có thể đổi cho một lớp đơn trị, giữ các lớp không phụ thuộc nó (thẻ "Tôi hiểu là"). */
+  public List<Option> choices(String layer, LegoLabels s) {
+    boolean h = layer.equals("H");
+    boolean c = layer.equals("C");
+    LegoLabels sel =
+        matchable(
+            new LegoLabels(
+                s.m(),
+                h ? null : s.h(),
+                h || layer.equals("D") ? null : s.d(),
+                h || layer.equals("Q") ? null : s.q(),
+                null,
+                null,
+                null,
+                c ? null : s.c(),
+                c || layer.equals("O") ? null : s.o(),
+                c || layer.equals("P") ? null : s.p()));
+    List<Row> rows =
+        pool(sel).items().stream()
+            .flatMap(t -> t.parts().stream().filter(p -> hit(p, sel)).map(p -> new Row(t, p)))
+            .toList();
+    return options(layer, sel, rows);
+  }
+
   /** Bài gợi ý: bậc 1 khớp đủ; dưới 3 bài thì thêm bậc 2 (khác đáy), rồi bậc 3 (khác quan hệ). */
   public List<Suggestion> suggest(LegoLabels selection) {
     LegoLabels sel = matchable(selection);

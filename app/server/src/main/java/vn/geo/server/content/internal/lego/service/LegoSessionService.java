@@ -1,0 +1,1070 @@
+package vn.geo.server.content.internal.lego.service;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
+import vn.geo.server.aigateway.api.AiGateway;
+import vn.geo.server.aigateway.api.AiRequest;
+import vn.geo.server.common.error.AppException;
+import vn.geo.server.common.error.ErrorCode;
+import vn.geo.server.common.id.Uuid7;
+import vn.geo.server.common.security.AuthPrincipal;
+import vn.geo.server.common.security.Role;
+import vn.geo.server.common.security.Roles;
+import vn.geo.server.content.internal.authoring.repo.AuthoringRepository;
+import vn.geo.server.content.internal.authoring.repo.AuthoringRepository.ChatRow;
+import vn.geo.server.content.internal.authoring.service.DraftChatService;
+import vn.geo.server.content.internal.draft.repo.DraftRepository;
+import vn.geo.server.content.internal.draft.repo.DraftRepository.DraftRow;
+import vn.geo.server.content.internal.draft.service.DraftAi;
+import vn.geo.server.content.internal.draft.service.DraftService;
+import vn.geo.server.content.internal.lego.repo.LegoCatalogRepository;
+import vn.geo.server.content.internal.lego.repo.LegoSessionRepository;
+import vn.geo.server.content.internal.lego.repo.LegoSessionRepository.Row;
+import vn.geo.server.content.internal.solution.repo.SolutionRepository;
+import vn.geo.server.content.internal.solution.repo.SolutionRepository.DocRow;
+import vn.geo.server.content.internal.solution.service.SolutionReviewService;
+
+/**
+ * BE-4: phiên chat ra đề (TECH-LEGO-UX §3(b)-(e)). Hai pha: tìm đề (luật đọc câu TRƯỚC, AI chỉ điền
+ * lớp còn trống và chỉ bằng mã có trong danh mục; AI lỗi thì dùng kết quả luật) và chỉnh đề (nháp
+ * {@code problem_draft}; lệnh chat đi qua {@link DraftChatService}, không có luồng chỉnh thứ hai).
+ *
+ * <p>Lời giải giữ ở sổ lời giải; phiên chỉ nhớ "chữ đề nào đi với phiên bản nào" (băm chữ đề), nên
+ * đề đổi thì lời giải cũ không còn được trình, hoàn tác thì hiện lại.
+ */
+@Service
+public class LegoSessionService {
+
+  private static final Logger log = LoggerFactory.getLogger(LegoSessionService.class);
+
+  /** PO-LEGO-05. */
+  static final int MAX_CHARS = 2000;
+
+  private static final int MAX_SUGGESTIONS = 12;
+  private static final int MAX_OPTIONS = 8;
+  private static final String PENDING = "pending";
+
+  /** Thứ tự thẻ "Tôi hiểu là"; A, K, P giữ ngầm (chỉ xếp hạng / lọc), không lên thẻ. */
+  private static final List<String> SHOWN = List.of("M", "H", "D", "Q", "E", "C", "O");
+
+  private static final List<String> FACETS =
+      List.of("M", "H", "D", "Q", "E", "K", "A", "C", "O", "P");
+  private static final Set<String> MANY = Set.of("E", "K");
+
+  private static final Map<String, String> ASKING =
+      Map.of(
+          "H", "Thầy cô muốn hình gì?",
+          "C", "Hỏi về đại lượng nào?",
+          "D", "Đáy là hình gì?",
+          "Q", "Đường cao / quan hệ dựng hình ra sao?",
+          "P", "Câu hỏi đụng tới mặt nào?",
+          "O", "Dạng bài Oxyz nào?");
+
+  private static final Map<Integer, String> TIERS =
+      Map.of(1, "Khớp đủ", 2, "Khác đáy", 3, "Khác quan hệ");
+
+  private final LegoSessionRepository repo;
+  private final LegoCatalogRepository catalog;
+  private final LegoIndex index;
+  private final DraftService draftService;
+  private final DraftRepository drafts;
+  private final DraftChatService chat;
+  private final AuthoringRepository chatRepo;
+  private final SolutionRepository solutionRepo;
+  private final SolutionReviewService solutions;
+  private final AiGateway ai;
+  private final JsonMapper mapper;
+  private final TransactionTemplate tx;
+  private final int threshold;
+  private final long buildWaitMs;
+
+  public LegoSessionService(
+      LegoSessionRepository repo,
+      LegoCatalogRepository catalog,
+      LegoIndex index,
+      DraftService draftService,
+      DraftRepository drafts,
+      DraftChatService chat,
+      AuthoringRepository chatRepo,
+      SolutionRepository solutionRepo,
+      SolutionReviewService solutions,
+      AiGateway ai,
+      JsonMapper mapper,
+      PlatformTransactionManager tm,
+      @Value("${geo.lego.confirm-threshold:3}") int threshold,
+      @Value("${geo.lego.build-wait-ms:120000}") long buildWaitMs) {
+    this.repo = repo;
+    this.catalog = catalog;
+    this.index = index;
+    this.draftService = draftService;
+    this.drafts = drafts;
+    this.chat = chat;
+    this.chatRepo = chatRepo;
+    this.solutionRepo = solutionRepo;
+    this.solutions = solutions;
+    this.ai = ai;
+    this.mapper = mapper;
+    this.tx = new TransactionTemplate(tm);
+    this.threshold = threshold;
+    this.buildWaitMs = buildWaitMs;
+  }
+
+  // ---------------------------------------------------------------- phiên
+
+  public LegoViews.Session open(UUID draftId) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    String statement = null;
+    if (draftId != null) {
+      DraftRow d = ownedDraft(draftId, me);
+      if ("image".equals(d.source()) && !d.textConfirmed()) {
+        throw new AppException(ErrorCode.CONFLICT, "Xác nhận chữ trước khi tìm bài");
+      }
+      statement = d.statement();
+    }
+    UUID id = Uuid7.next();
+    repo.insert(id, me.userId(), draftId);
+    if (statement != null && !statement.isBlank()) {
+      understand(id, me, statement, false);
+    }
+    return view(id);
+  }
+
+  public LegoViews.Session view(UUID id) {
+    return render(owned(id, Roles.require(Role.TEACHER), false), null);
+  }
+
+  public LegoViews.Session send(UUID id, String text) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    String t = text == null ? "" : text.strip();
+    if (t.isEmpty()) {
+      throw AppException.invalidField("text", "Hãy nhập yêu cầu");
+    }
+    if (t.codePointCount(0, t.length()) > MAX_CHARS) {
+      throw AppException.invalidField("text", "Tin tối đa " + MAX_CHARS + " ký tự");
+    }
+    Row row = owned(id, me, false);
+    if (row.draftId() == null) {
+      understand(id, me, t, true);
+      return view(id);
+    }
+    List<vn.geo.server.content.internal.authoring.service.AuthoringViews.MessageView> messages =
+        chat.send(row.draftId(), t, MAX_CHARS).messages();
+    var last = messages.get(messages.size() - 1);
+    boolean proposed = "proposal".equals(last.kind());
+    String reply = proposed ? "Tôi đề xuất một thay đổi, thầy cô xem trước và sau." : last.text();
+    change(
+        id,
+        me,
+        r -> {
+          repo.addMessage(id, "teacher", t);
+          repo.addMessage(id, "assistant", reply);
+        });
+    return render(owned(id, me, false), proposed ? null : reply);
+  }
+
+  public LegoViews.Session setLayers(UUID id, Map<String, String> wanted) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    if (wanted == null) {
+      throw AppException.invalidField("layers", "Thiếu nhãn");
+    }
+    LegoIndex.Snapshot kho = index.get();
+    Map<String, List<String>> next = new LinkedHashMap<>();
+    wanted.forEach((facet, codes) -> {
+      List<String> values =
+          codes == null ? List.of() : Arrays.stream(codes.split(",")).map(String::strip).toList();
+      if (!SHOWN.contains(facet)
+          || values.isEmpty()
+          || (!MANY.contains(facet) && values.size() > 1)
+          || !values.stream().allMatch(v -> valid(kho, facet, v))) {
+        throw AppException.invalidField("layers", "Nhãn không có trong danh mục");
+      }
+      next.put(facet, values);
+    });
+    change(
+        id,
+        me,
+        r -> {
+          State s = state(r);
+          var asked = new LinkedHashSet<>(s.asked);
+          String pending =
+              s.labels.isEmpty() ? "H" : kho.navigator().next(labels(s.labels), s.asked).layer();
+          if (pending != null && next.containsKey(pending)) {
+            asked.add(pending);
+          }
+          Map<String, List<String>> merged = new LinkedHashMap<>(next);
+          // lớp không lên thẻ thì giữ, trừ khi lớp cha đổi
+          s.labels.forEach((f, v) -> {
+            if (!SHOWN.contains(f)
+                || (f.equals("M") && s.labels.containsKey("H"))) { // Miền không lên thẻ
+              merged.put(f, v);
+            }
+          });
+          clearChildren(s.labels, merged);
+          Map<String, String> by = new HashMap<>();
+          merged.forEach(
+              (f, v) -> by.put(f, v.equals(s.labels.get(f)) ? s.by.getOrDefault(f, "gv") : "gv"));
+          asked.removeIf(f -> !merged.containsKey(f));
+          save(r, merged, by, new ArrayList<>(asked));
+        });
+    return view(id);
+  }
+
+  /** "Bỏ" bản nháp: phiên về pha tìm đề, nhãn giữ nguyên (nháp vẫn nằm ở "Của tôi"). */
+  public LegoViews.Session discard(UUID id) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    change(
+        id,
+        me,
+        r ->
+            repo.update(
+                new Row(
+                    r.id(), r.ownerId(), r.layers(), r.sources(), r.asked(), null, null, "{}")));
+    return view(id);
+  }
+
+  // ---------------------------------------------------------------- tìm đề
+
+  private record State(
+      Map<String, List<String>> labels, Map<String, String> by, List<String> asked) {}
+
+  private State state(Row r) {
+    Map<String, List<String>> labels = new LinkedHashMap<>();
+    JsonNode l = mapper.readTree(r.layers());
+    for (String f : FACETS) {
+      JsonNode v = l.path(f);
+      if (v.isString()) {
+        labels.put(f, List.of(v.asString()));
+      } else if (v.isArray() && !v.isEmpty()) {
+        List<String> all = new ArrayList<>();
+        v.forEach(x -> all.add(x.asString()));
+        labels.put(f, all);
+      }
+    }
+    Map<String, String> by = new HashMap<>();
+    mapper
+        .readTree(r.sources())
+        .properties()
+        .forEach(e -> by.put(e.getKey(), e.getValue().asString()));
+    List<String> asked = new ArrayList<>();
+    mapper.readTree(r.asked()).forEach(x -> asked.add(x.asString()));
+    return new State(labels, by, asked);
+  }
+
+  private void save(
+      Row r, Map<String, List<String>> labels, Map<String, String> by, List<String> asked) {
+    ObjectNode l = mapper.createObjectNode();
+    labels.forEach((f, v) -> {
+      if (MANY.contains(f)) {
+        v.forEach(l.putArray(f)::add);
+      } else {
+        l.put(f, v.get(0));
+      }
+    });
+    repo.update(
+        new Row(
+            r.id(),
+            r.ownerId(),
+            mapper.writeValueAsString(l),
+            mapper.writeValueAsString(by),
+            mapper.writeValueAsString(asked),
+            r.draftId(),
+            r.baseItemCode(),
+            r.solutions()));
+  }
+
+  private static LegoLabels labels(Map<String, List<String>> l) {
+    return new LegoLabels(
+        one(l, "M"),
+        one(l, "H"),
+        one(l, "D"),
+        one(l, "Q"),
+        l.get("E"),
+        l.get("K"),
+        one(l, "A"),
+        one(l, "C"),
+        one(l, "O"),
+        one(l, "P"));
+  }
+
+  private static String one(Map<String, List<String>> l, String facet) {
+    List<String> v = l.get(facet);
+    return v == null ? null : v.get(0);
+  }
+
+  private static boolean valid(LegoIndex.Snapshot kho, String facet, String code) {
+    return code.startsWith(facet + ".") && kho.names().containsKey(code);
+  }
+
+  /** Đổi Hình / Câu hỏi / Miền thì lớp con đem theo từ trước bị xoá (demo {@code set()}). */
+  private static void clearChildren(Map<String, List<String>> old, Map<String, List<String>> next) {
+    if (next.containsKey("M") && changed(old, next, "M")) {
+      dropCarried(old, next, "H", "D", "Q", "C", "P", "O", "E", "K");
+    }
+    if (changed(old, next, "H")) {
+      dropCarried(old, next, "D", "Q", "O");
+    }
+    if (changed(old, next, "C")) {
+      dropCarried(old, next, "P", "O");
+    }
+    if (next.containsKey("O") && changed(old, next, "O")) {
+      dropCarried(old, next, "H", "D", "Q", "C", "P", "E", "K");
+      next.put("M", List.of("M.OXYZ"));
+    } else if (next.containsKey("H") && changed(old, next, "H")) {
+      String h = next.get("H").get(0);
+      boolean round = h.startsWith("H.TRU") || h.startsWith("H.NON") || h.startsWith("H.CAU");
+      next.put("M", List.of(round ? "M.TRON-XOAY" : "M.KHOI"));
+    }
+  }
+
+  private static boolean changed(
+      Map<String, List<String>> old, Map<String, List<String>> next, String facet) {
+    return old.containsKey(facet) && !Objects.equals(old.get(facet), next.get(facet));
+  }
+
+  private static void dropCarried(
+      Map<String, List<String>> old, Map<String, List<String>> next, String... facets) {
+    for (String f : facets) {
+      if (next.containsKey(f) && next.get(f).equals(old.get(f))) {
+        next.remove(f);
+      }
+    }
+  }
+
+  /** Luật đọc trước, AI điền chỗ trống; ghép vào nhãn đang giữ (nhãn giáo viên bấm thắng). */
+  private void understand(UUID id, AuthPrincipal me, String text, boolean record) {
+    LegoIndex.Snapshot kho = index.get();
+    Map<String, List<String>> read = read(kho.parser().parse(text));
+    Map<String, List<String>> filled = fromAi(kho, text, read);
+    change(
+        id,
+        me,
+        r -> {
+          State s = state(r);
+          Map<String, List<String>> next = new LinkedHashMap<>(s.labels);
+          Map<String, String> by = new HashMap<>(s.by);
+          read.forEach((f, v) -> {
+            if (!"gv".equals(by.get(f))) {
+              next.put(f, v);
+              by.put(f, "luat");
+            }
+          });
+          if (changed(s.labels, next, "H")) {
+            for (String f : List.of("D", "Q", "O")) {
+              if (!read.containsKey(f)) {
+                next.remove(f);
+              }
+            }
+          }
+          if (changed(s.labels, next, "C") && !read.containsKey("P")) {
+            next.remove("P");
+          }
+          filled.forEach((f, v) -> {
+            if (!next.containsKey(f)) {
+              next.put(f, v);
+              by.put(f, "ai");
+            }
+          });
+          by.keySet().retainAll(next.keySet());
+          var asked = new LinkedHashSet<>(s.asked);
+          String pending =
+              s.labels.isEmpty() ? null : kho.navigator().next(labels(s.labels), s.asked).layer();
+          if (pending != null && read.containsKey(pending)) {
+            asked.add(pending);
+          }
+          save(r, next, by, new ArrayList<>(asked));
+          if (record) {
+            repo.addMessage(id, "teacher", text);
+            repo.addMessage(id, "assistant", reply(kho, labels(next), new ArrayList<>(asked)));
+          }
+        });
+  }
+
+  private static Map<String, List<String>> read(LegoLabels p) {
+    Map<String, List<String>> out = new LinkedHashMap<>();
+    for (String f : FACETS) {
+      if (MANY.contains(f)) {
+        List<String> v = f.equals("E") ? p.e() : p.k();
+        if (!v.isEmpty()) {
+          out.put(f, v);
+        }
+      } else if (p.get(f) != null) {
+        out.put(f, List.of(p.get(f)));
+      }
+    }
+    return out;
+  }
+
+  private Map<String, List<String>> fromAi(
+      LegoIndex.Snapshot kho, String text, Map<String, List<String>> read) {
+    String codes =
+        kho.names().entrySet().stream()
+            .sorted(Map.Entry.comparingByKey())
+            .map(e -> e.getKey() + " = " + e.getValue())
+            .collect(Collectors.joining("\n"));
+    String prompt =
+        "Câu giáo viên: "
+            + text
+            + "\nNhãn luật đã đọc: "
+            + mapper.writeValueAsString(read)
+            + "\nMã hợp lệ:\n"
+            + codes;
+    Map<String, List<String>> out = new LinkedHashMap<>();
+    try {
+      JsonNode reply =
+          mapper.readTree(ai.complete(new AiRequest("lego_understand", prompt)).content());
+      reply
+          .path("layers")
+          .properties()
+          .forEach(e -> {
+            String code = e.getValue().asString("");
+            if (SHOWN.contains(e.getKey()) && valid(kho, e.getKey(), code)) {
+              out.put(e.getKey(), List.of(code));
+            }
+          });
+    } catch (RuntimeException e) {
+      log.info("lego_understand: AI lỗi, dùng kết quả luật ({})", e.getClass().getSimpleName());
+    }
+    return out;
+  }
+
+  private static boolean showSuggestions(LegoLabels sel, String nextLayer) {
+    return sel.c() != null || sel.o() != null || nextLayer == null;
+  }
+
+  private static boolean empty(LegoLabels l) {
+    return l.m() == null
+        && l.h() == null
+        && l.d() == null
+        && l.q() == null
+        && l.c() == null
+        && l.o() == null
+        && l.p() == null
+        && l.e().isEmpty();
+  }
+
+  private String reply(LegoIndex.Snapshot kho, LegoLabels sel, List<String> asked) {
+    if (empty(sel)) {
+      return "Tôi chưa nhận ra hình nào. " + ASKING.get("H");
+    }
+    String layer = kho.navigator().next(sel, asked).layer();
+    String question = layer == null ? "" : ASKING.get(layer);
+    if (!showSuggestions(sel, layer)) {
+      return question;
+    }
+    var found = kho.navigator().suggest(sel);
+    String head =
+        found.isEmpty()
+            ? "Chưa có bài nào gần điều kiện này."
+            : found.stream().anyMatch(s -> s.tier() == 1)
+                ? "Mời thầy cô xem bài gợi ý."
+                : "Chưa có bài khớp đủ. Đây là các bài gần nhất, có ghi chỗ khác.";
+    return question.isEmpty() ? head : head + " " + question;
+  }
+
+  // ---------------------------------------------------------------- bài kho
+
+  private LegoCatalogRepository.ItemRow itemRow(String code) {
+    if (code == null || code.isBlank() || code.length() > 100) {
+      throw new AppException(ErrorCode.NOT_FOUND);
+    }
+    return catalog.items(List.of(code)).stream()
+        .findFirst()
+        .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+  }
+
+  private List<String> partTexts(String json, boolean lettered) {
+    List<String> out = new ArrayList<>();
+    mapper
+        .readTree(json == null ? "[]" : json)
+        .forEach(p ->
+            out.add(
+                p.isString()
+                    ? p.asString()
+                    : (lettered ? p.path("id").asString() + ") " : "")
+                        + p.path("text").asString()));
+    return out;
+  }
+
+  public LegoViews.Item item(String code) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    var i = itemRow(code);
+    var secret = catalog.secret(me.orgId(), me.userId(), code).orElse(null);
+    // bài nhóm "ai" chưa có lời giải nào (§3(g))
+    boolean solved =
+        "nguon".equals(i.solutionSource()) && secret != null && secret.solution() != null;
+    List<String> choices = partTexts(i.choices(), false);
+    return new LegoViews.Item(
+        i.code(),
+        i.stem(),
+        partTexts(i.parts(), true),
+        choices.isEmpty() ? null : choices,
+        secret == null ? null : secret.answer(),
+        solved ? secret.solution() : null,
+        solved ? "nguon" : null,
+        0,
+        threshold,
+        i.sourceLabel());
+  }
+
+  /** "Tạo lời giải với AI" cho bài kho chưa có: sinh lúc hỏi, không ghi vào kho dùng chung. */
+  public LegoViews.Item solveItem(String code) {
+    LegoViews.Item i = item(code);
+    if (i.solution() != null) {
+      return i;
+    }
+    JsonNode r =
+        ask(
+            "draft_solve",
+            "Đề bài: " + statementOf(i),
+            DraftAi.require(
+                n -> n.path("steps").isArray() && !n.path("steps").isEmpty(), "thiếu steps"),
+            "Chưa tạo được lời giải, thử lại");
+    List<String> steps = new ArrayList<>();
+    r.path("steps").forEach(s -> steps.add(s.asString("")));
+    return new LegoViews.Item(
+        i.code(),
+        i.stem(),
+        i.parts(),
+        i.choices(),
+        i.answer(),
+        String.join("\n", steps),
+        "ai",
+        0,
+        threshold,
+        i.source());
+  }
+
+  private static String statementOf(LegoViews.Item i) {
+    List<String> lines = new ArrayList<>();
+    lines.add(i.stem().strip());
+    lines.addAll(i.parts());
+    if (i.choices() != null) {
+      lines.addAll(i.choices());
+    }
+    return String.join("\n", lines);
+  }
+
+  private JsonNode ask(String task, String prompt, DraftAi.Check check, String failed) {
+    try {
+      return DraftAi.ask(ai::complete, mapper, task, prompt, check);
+    } catch (DraftAi.Failed f) {
+      throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, failed);
+    }
+  }
+
+  // ---------------------------------------------------------------- sang pha chỉnh đề
+
+  public LegoViews.Session use(UUID id, String itemCode) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    owned(id, me, false);
+    LegoViews.Item i = item(itemCode);
+    String statement = statementOf(i);
+    UUID draftId = draftService.create("text", statement).id();
+    change(
+        id,
+        me,
+        r -> {
+          DraftRow d = ownedDraft(draftId, me);
+          ObjectNode map = mapper.createObjectNode();
+          if (i.solution() != null) {
+            UUID docId = d.docId() != null ? d.docId() : newDoc(d, me, i);
+            // phiên bản 1 = lời giải gốc; phiên bản sau có thể thuộc chữ đề đã đổi rồi hoàn tác
+            put(map, d.statement(), docId, 1, i.answer(), "nguon");
+          }
+          repo.update(
+              new Row(
+                  r.id(),
+                  r.ownerId(),
+                  r.layers(),
+                  r.sources(),
+                  r.asked(),
+                  draftId,
+                  itemCode,
+                  mapper.writeValueAsString(map)));
+        });
+    return view(id);
+  }
+
+  /** Sổ lời giải của nháp dùng bài kho: phiên bản 1 là lời giải gốc, chia theo giới hạn của sổ. */
+  private UUID newDoc(DraftRow d, AuthPrincipal me, LegoViews.Item i) {
+    List<String> steps = new ArrayList<>();
+    StringBuilder step = new StringBuilder();
+    for (String line : i.solution().split("\\R")) {
+      if (step.length() > 0
+          && step.length() + line.length() + 1 > SolutionReviewService.MAX_STEP_CHARS / 2) {
+        steps.add(step.toString());
+        step.setLength(0);
+      }
+      if (!line.isBlank()) {
+        String cut =
+            line.length() > SolutionReviewService.MAX_STEP_CHARS
+                ? line.substring(0, SolutionReviewService.MAX_STEP_CHARS)
+                : line;
+        step.append(step.length() > 0 ? "\n" : "").append(cut);
+      }
+    }
+    if (step.length() > 0) {
+      steps.add(step.toString());
+    }
+    if (steps.size() > SolutionReviewService.MAX_STEPS) {
+      steps = steps.subList(0, SolutionReviewService.MAX_STEPS);
+    }
+    UUID docId = Uuid7.next();
+    String statement = d.statement().strip();
+    String answer =
+        i.answer() == null || i.answer().isBlank() || i.answer().length() > 100 ? null : i.answer();
+    solutionRepo.insertDraftDoc(
+        docId,
+        me.userId(),
+        statement.length() > 80 ? statement.substring(0, 80) + "…" : statement,
+        statement,
+        null,
+        "engine",
+        answer,
+        d.id());
+    addVersion(docId, steps);
+    drafts.setDoc(d.id(), docId);
+    return docId;
+  }
+
+  private int addVersion(UUID docId, List<String> steps) {
+    int latest = solutionRepo.doc(docId).orElseThrow().latestVersion();
+    if (!solutionRepo.bumpLatest(docId, latest)) {
+      throw new AppException(ErrorCode.CONFLICT, "Lời giải vừa đổi, thử lại");
+    }
+    solutionRepo.insertAiVersion(Uuid7.next(), docId, latest + 1, mapper.writeValueAsString(steps));
+    return latest + 1;
+  }
+
+  public LegoViews.Session create(UUID id, String note) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    Row row = owned(id, me, false);
+    State s = state(row);
+    LegoLabels sel = labels(s.labels);
+    if (empty(sel)) {
+      throw new AppException(ErrorCode.CONFLICT, "Thầy cô chọn hình hoặc gõ điều kiện trước");
+    }
+    if ("M.OXYZ".equals(sel.m())) {
+      throw new AppException(
+          ErrorCode.CONFLICT, "Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề");
+    }
+    if (note != null && note.length() > MAX_CHARS) {
+      throw AppException.invalidField("note", "Ghi chú tối đa " + MAX_CHARS + " ký tự");
+    }
+    Map<String, String> names = index.get().names();
+    String conditions =
+        s.labels.entrySet().stream()
+            .flatMap(e -> e.getValue().stream())
+            .map(c -> c + " = " + names.getOrDefault(c, c))
+            .collect(Collectors.joining("\n"));
+    String said =
+        repo.messages(id).stream()
+            .filter(m -> "teacher".equals(m.role()))
+            .map(LegoSessionRepository.Message::text)
+            .collect(Collectors.joining("\n"));
+    JsonNode r =
+        ask(
+            "lego_create",
+            "Điều kiện:\n"
+                + conditions
+                + "\nGiáo viên đã nói:\n"
+                + said
+                + (note == null || note.isBlank() ? "" : "\nGhi chú: " + note.strip()),
+            DraftAi.require(
+                n -> {
+                  int len = n.path("statement").asString("").strip().length();
+                  return len >= DraftService.MIN_CHARS && len <= DraftService.MAX_CHARS;
+                },
+                "thiếu \"statement\" (đề 10 đến 2000 ký tự)"),
+            "Chưa tạo được bài, thử lại");
+    UUID draftId = draftService.create("text", r.path("statement").asString().strip()).id();
+    change(
+        id,
+        me,
+        cur ->
+            repo.update(
+                new Row(
+                    cur.id(),
+                    cur.ownerId(),
+                    cur.layers(),
+                    cur.sources(),
+                    cur.asked(),
+                    draftId,
+                    null,
+                    "{}")));
+    // cùng đề thì DraftService dùng lại nháp cũ: vẫn dựng lại, vì phiên bản mới nhất của sổ cũ có
+    // thể
+    // thuộc một chữ đề khác (đã đổi rồi hoàn tác)
+    build(id, me, ownedDraft(draftId, me));
+    return view(id);
+  }
+
+  /** "Tạo lời giải với AI" cho bản nháp: chạy bốn bước đọc, dựng, giải, kiểm. */
+  public LegoViews.Session solve(UUID id) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    Row r = owned(id, me, false);
+    build(id, me, ownedDraft(requireDraft(r), me));
+    return view(id);
+  }
+
+  /** Chạy bốn bước và chờ; quá hạn chờ thì lần xem sau tự gắn lời giải. */
+  private void build(UUID id, AuthPrincipal me, DraftRow d) {
+    String hash = hash(d.statement());
+    change(
+        id,
+        me,
+        r -> {
+          ObjectNode map = (ObjectNode) mapper.readTree(r.solutions());
+          map.put(PENDING, hash);
+          repo.update(withSolutions(r, map));
+        });
+    draftService.build(d.id());
+    long end = System.currentTimeMillis() + buildWaitMs;
+    while (running(d.id()) && System.currentTimeMillis() < end) {
+      try {
+        Thread.sleep(100);
+      } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        return;
+      }
+    }
+  }
+
+  private boolean running(UUID draftId) {
+    return drafts.lastJob(draftId).map(j -> "running".equals(j.state())).orElse(false);
+  }
+
+  /** Bốn bước xong mà phiên chưa gắn lời giải thì gắn. */
+  private Row settle(Row r, DraftRow d) {
+    JsonNode pending = mapper.readTree(r.solutions()).path(PENDING);
+    if (!pending.isString()
+        || !pending.asString().equals(hash(d.statement()))
+        || d.docId() == null
+        || !drafts.lastJob(d.id()).map(j -> "done".equals(j.state())).orElse(false)) {
+      return r;
+    }
+    DocRow doc = solutionRepo.doc(d.docId()).orElse(null);
+    if (doc == null) {
+      return r;
+    }
+    attach(r, d.statement(), doc, "ai");
+    return repo.find(r.id(), false).orElseThrow();
+  }
+
+  private void attach(Row r, String statement, DocRow doc, String source) {
+    ObjectNode map = (ObjectNode) mapper.readTree(r.solutions());
+    map.remove(PENDING);
+    List<String> steps = solutions.stepsOf(doc.id(), doc.latestVersion());
+    put(map, statement, doc.id(), doc.latestVersion(), lastValue(steps), source);
+    repo.update(withSolutions(r, map));
+  }
+
+  private static String lastValue(List<String> steps) {
+    return vn.geo.server.content.internal.solution.service.AnswerCompare.lastValue(steps);
+  }
+
+  private static Row withSolutions(Row r, ObjectNode map) {
+    return new Row(
+        r.id(),
+        r.ownerId(),
+        r.layers(),
+        r.sources(),
+        r.asked(),
+        r.draftId(),
+        r.baseItemCode(),
+        map.toString());
+  }
+
+  private static void put(
+      ObjectNode map, String statement, UUID docId, int version, String answer, String source) {
+    map.putObject(hash(statement))
+        .put("docId", docId.toString())
+        .put("version", version)
+        .put("answer", answer)
+        .put("source", source);
+  }
+
+  private static String hash(String statement) {
+    try {
+      return HexFormat.of()
+          .formatHex(
+              MessageDigest.getInstance("SHA-256")
+                  .digest(statement.strip().getBytes(StandardCharsets.UTF_8)));
+    } catch (NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  // ---------------------------------------------------------------- nhận / bác / hoàn tác
+
+  private static UUID requireDraft(Row r) {
+    if (r.draftId() == null) {
+      throw new AppException(ErrorCode.CONFLICT, "Chưa có đề để chỉnh");
+    }
+    return r.draftId();
+  }
+
+  /** Đề xuất mới nhất đang chờ; null khi không có. */
+  private ChatRow pending(UUID draftId) {
+    ChatRow found = null;
+    for (ChatRow c : chatRepo.chat(draftId)) {
+      if ("proposal".equals(c.kind()) && "pending".equals(c.proposalState())) {
+        found = c;
+      }
+    }
+    return found;
+  }
+
+  private ChatRow requirePending(UUID draftId) {
+    ChatRow p = pending(draftId);
+    if (p == null) {
+      throw new AppException(ErrorCode.CONFLICT, "Không có đề xuất nào đang chờ");
+    }
+    return p;
+  }
+
+  public LegoViews.Session accept(UUID id, String after) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    Row row = owned(id, me, false);
+    UUID draftId = requireDraft(row);
+    ChatRow proposal = requirePending(draftId);
+    JsonNode p = mapper.readTree(proposal.proposalJson());
+    chat.accept(draftId, proposal.id(), after);
+    // sửa tay khác đề xuất thì lời giải AI đề xuất không còn đúng cho đề mới
+    boolean asProposed =
+        after == null || after.isBlank() || after.strip().equals(p.path("after").asString());
+    change(
+        id,
+        me,
+        r -> {
+          DraftRow d = ownedDraft(draftId, me);
+          if (d.docId() == null) {
+            return;
+          }
+          ObjectNode map = (ObjectNode) mapper.readTree(r.solutions());
+          if ("answer".equals(p.path("target").asString())) {
+            if (map.path(hash(d.statement())) instanceof ObjectNode entry) {
+              entry.put("answer", solutionRepo.doc(d.docId()).orElseThrow().statedAnswer());
+            }
+          } else if (asProposed && p.path("steps").isArray()) {
+            List<String> steps = new ArrayList<>();
+            p.path("steps").forEach(x -> steps.add(x.asString("")));
+            int version = addVersion(d.docId(), steps);
+            String answer = p.hasNonNull("answer") ? p.get("answer").asString() : lastValue(steps);
+            put(map, d.statement(), d.docId(), version, answer, "ai");
+          }
+          repo.update(withSolutions(r, map));
+        });
+    return view(id);
+  }
+
+  public LegoViews.Session reject(UUID id) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    UUID draftId = requireDraft(owned(id, me, false));
+    chat.reject(draftId, requirePending(draftId).id());
+    return view(id);
+  }
+
+  public LegoViews.Session undo(UUID id) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    chat.undo(requireDraft(owned(id, me, false)));
+    return view(id);
+  }
+
+  // ---------------------------------------------------------------- hiển thị
+
+  private Row owned(UUID id, AuthPrincipal me, boolean lock) {
+    return repo.find(id, lock)
+        .filter(r -> r.ownerId().equals(me.userId()))
+        .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+  }
+
+  private DraftRow ownedDraft(UUID draftId, AuthPrincipal me) {
+    return drafts
+        .draft(draftId)
+        .filter(d -> d.ownerId().equals(me.userId()))
+        .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+  }
+
+  /** Một giao dịch trên hàng phiên đã khoá. */
+  private void change(UUID id, AuthPrincipal me, Consumer<Row> action) {
+    tx.executeWithoutResult(s -> action.accept(owned(id, me, true)));
+  }
+
+  private LegoViews.Session render(Row r, String refusal) {
+    LegoIndex.Snapshot kho = index.get();
+    State s = state(r);
+    LegoLabels sel = labels(s.labels);
+    List<LegoViews.Layer> layers = new ArrayList<>();
+    for (String f : SHOWN) {
+      List<String> codes = s.labels.get(f);
+      if (codes == null || (f.equals("M") && sel.h() != null)) {
+        continue;
+      }
+      List<LegoViews.Choice> choices = null;
+      if (!MANY.contains(f)) {
+        Set<String> values = new LinkedHashSet<>(codes);
+        if (f.equals("M")) {
+          kho.names().keySet().stream()
+              .filter(c -> c.startsWith("M."))
+              .sorted()
+              .forEach(values::add);
+        } else {
+          kho.navigator().choices(f, sel).forEach(o -> values.add(o.code()));
+        }
+        choices =
+            values.stream()
+                .limit(30)
+                .map(c -> new LegoViews.Choice(c, kho.names().getOrDefault(c, c)))
+                .toList();
+      }
+      layers.add(
+          new LegoViews.Layer(
+              f,
+              String.join(",", codes),
+              codes.stream()
+                  .map(c -> kho.names().getOrDefault(c, c))
+                  .collect(Collectors.joining(", ")),
+              s.by.getOrDefault(f, "luat"),
+              choices));
+    }
+
+    boolean started = !empty(sel) || !repo.messages(r.id()).isEmpty();
+    var step = kho.navigator().next(sel, s.asked);
+    LegoViews.NextQuestion next = null;
+    if (started && step.layer() != null) {
+      next =
+          new LegoViews.NextQuestion(
+              step.layer(),
+              ASKING.get(step.layer()),
+              step.options().stream()
+                  .limit(MAX_OPTIONS)
+                  .map(o ->
+                      new LegoViews.Option(
+                          o.code(), kho.names().getOrDefault(o.code(), o.code()), o.items()))
+                  .toList());
+    }
+    List<LegoViews.Suggestion> suggestions =
+        empty(sel) || !showSuggestions(sel, step.layer()) ? List.of() : suggestions(kho, sel);
+    boolean exact = !suggestions.isEmpty() && suggestions.get(0).tier() == 1;
+
+    LegoViews.Draft draft = null;
+    if (r.draftId() != null) {
+      DraftRow d =
+          drafts.draft(r.draftId()).orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+      draft = draft(settle(r, d), d);
+    }
+    return new LegoViews.Session(
+        r.id(),
+        draft == null ? "tim-de" : "chinh-de",
+        layers,
+        new LegoViews.Matched(exact ? step.items() : 0, empty(sel) ? 0 : step.forms()),
+        next,
+        suggestions,
+        empty(sel) ? List.of() : List.of("tao-moi"),
+        repo.messages(r.id()).stream().map(m -> new LegoViews.Message(m.role(), m.text())).toList(),
+        "mock".equals(ai.provider()),
+        draft,
+        refusal,
+        null,
+        null);
+  }
+
+  private List<LegoViews.Suggestion> suggestions(LegoIndex.Snapshot kho, LegoLabels sel) {
+    var found = kho.navigator().suggest(sel).stream().limit(MAX_SUGGESTIONS).toList();
+    Map<String, LegoCatalogRepository.ItemRow> rows =
+        catalog.items(found.stream().map(LegoNavigator.Suggestion::code).toList()).stream()
+            .collect(Collectors.toMap(LegoCatalogRepository.ItemRow::code, i -> i));
+    return found.stream()
+        .filter(f -> rows.containsKey(f.code()))
+        .map(f -> {
+          var i = rows.get(f.code());
+          return new LegoViews.Suggestion(
+              f.code(),
+              f.tier(),
+              TIERS.get(f.tier()),
+              i.stem(),
+              partTexts(i.parts(), true),
+              "nguon".equals(i.solutionSource()) ? "nguon" : null);
+        })
+        .toList();
+  }
+
+  private LegoViews.Draft draft(Row r, DraftRow d) {
+    String[] split = d.statement().strip().split("\\s+(?=[a-h]\\)\\s)");
+    JsonNode entry = mapper.readTree(r.solutions()).path(hash(d.statement()));
+    String answer = null;
+    String solution = null;
+    String source = null;
+    String machine = "ai_figure".equals(d.status()) ? "review" : "unchecked";
+    if (entry.isObject()) {
+      UUID docId = UUID.fromString(entry.path("docId").asString());
+      int version = entry.path("version").asInt();
+      solution = String.join("\n", solutions.stepsOf(docId, version));
+      answer = entry.hasNonNull("answer") ? entry.get("answer").asString() : null;
+      source = entry.path("source").asString();
+      var v = solutionRepo.version(docId, version).orElse(null);
+      if (v != null && v.checkedAt() != null) {
+        machine = "verified".equals(v.machineStatus()) ? "ok" : "review";
+      }
+    }
+    LegoViews.Proposal proposal = null;
+    ChatRow p = pending(d.id());
+    if (p != null) {
+      JsonNode j = mapper.readTree(p.proposalJson());
+      String steps = null;
+      if (j.path("steps") instanceof ArrayNode a) {
+        List<String> lines = new ArrayList<>();
+        a.forEach(x -> lines.add(x.asString("")));
+        steps = String.join("\n", lines);
+      }
+      proposal =
+          new LegoViews.Proposal(
+              j.path("target").asString("statement"),
+              j.path("before").asString(""),
+              j.path("after").asString(""),
+              j.path("source").asString(""),
+              j.hasNonNull("unsure") ? j.get("unsure").asString() : null,
+              p.proposalState(),
+              p.decidedNote(),
+              steps,
+              j.hasNonNull("warning") ? j.get("warning").asString() : null);
+    }
+    return new LegoViews.Draft(
+        d.id(),
+        split[0].strip(),
+        Arrays.stream(split).skip(1).map(String::strip).toList(),
+        answer,
+        solution,
+        source,
+        0,
+        threshold,
+        machine,
+        proposal,
+        chatRepo.editCount(d.id()));
+  }
+}

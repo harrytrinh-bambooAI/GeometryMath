@@ -1,0 +1,94 @@
+package vn.geo.server.content.internal.lego.service;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * BE-4: hình dạng trả cho màn "Soạn đề" — khớp {@code app/web/src/features/s2e4/lego/types.ts}
+ * (temp1 = phiên, temp2 = bài gợi ý, temp3 = bài đầy đủ).
+ */
+public final class LegoViews {
+
+  private LegoViews() {}
+
+  public record Choice(String code, String name) {}
+
+  /** {@code by} = luat | ai | gv. */
+  public record Layer(String facet, String code, String name, String by, List<Choice> choices) {}
+
+  public record Option(String code, String name, int items) {}
+
+  @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
+  public record NextQuestion(String facet, String question, List<Option> options) {}
+
+  public record Matched(int items, int forms) {}
+
+  @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
+  public record Suggestion(
+      String code,
+      int tier,
+      String tierLabel,
+      String stem,
+      List<String> parts,
+      String solutionSource) {}
+
+  public record Message(String role, String text) {}
+
+  @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
+  public record Proposal(
+      String target,
+      String before,
+      String after,
+      String source,
+      String unsure,
+      String state,
+      String note,
+      String solution,
+      String warning) {}
+
+  /** {@code machine} = ok | review | unchecked. */
+  @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
+  public record Draft(
+      UUID id,
+      String stem,
+      List<String> parts,
+      String answer,
+      String solution,
+      String solutionSource,
+      int confirmed,
+      int threshold,
+      String machine,
+      Proposal proposal,
+      int undoSteps) {}
+
+  /** {@code duplicate}, {@code saved}: của việc lưu vào dạng (BE-5), hiện luôn null. */
+  @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
+  public record Session(
+      UUID id,
+      String phase,
+      List<Layer> layers,
+      Matched matched,
+      NextQuestion next,
+      List<Suggestion> suggestions,
+      List<String> actions,
+      List<Message> messages,
+      boolean aiMock,
+      Draft draft,
+      String refusal,
+      Object duplicate,
+      Object saved) {}
+
+  @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
+  public record Item(
+      String code,
+      String stem,
+      List<String> parts,
+      List<String> choices,
+      String answer,
+      String solution,
+      String solutionSource,
+      int confirmed,
+      int threshold,
+      String source) {}
+}

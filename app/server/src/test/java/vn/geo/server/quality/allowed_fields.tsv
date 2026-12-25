@@ -1910,3 +1910,40 @@ db	lego_item_part	a	Kho bài Lego dùng chung (đề, nhãn, lời giải từ t
 db	lego_item_part	c	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
 db	lego_item_part	o	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
 db	lego_item_part	p	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+# --- Lego BE-4 (phiên chat ra đề) ---
+db	lego_session	id	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	org_id	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	owner_user_id	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	layers	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	layer_sources	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	asked	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	draft_id	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	base_item_code	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	solutions	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	created_at	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_session	updated_at	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_message	id	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_message	org_id	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_message	session_id	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_message	seq	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_message	role	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_message	text	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_message	created_at	Phiên chat ra đề của giáo viên: nhãn điều kiện, chữ yêu cầu soạn đề, con trỏ nháp và lời giải; không thu dữ liệu học sinh	PO-60
+api	api	phase	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	layers	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	facet	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	by	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	choices	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	forms	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	next	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	suggestions	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	tier	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	tierLabel	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	stem	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	solutionSource	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	aiMock	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	threshold	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	machine	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	refusal	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	duplicate	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60
+api	api	itemCode	Màn Soạn đề (chat ra đề) của giáo viên; nội dung đề, nhãn điều kiện, lời giải	PO-60

@@ -58,7 +58,9 @@ public class InstrumentedAiGateway implements AiGateway {
           "grade_ocr",
           "grade",
           "exam_draft",
-          "class_errors");
+          "class_errors",
+          "lego_understand",
+          "lego_create");
 
   /**
    * Chi tiết lỗi khi nhà cung cấp từ chối an toàn ({@code stop_reason = refusal}): người gọi phân

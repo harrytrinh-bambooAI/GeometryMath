@@ -181,6 +181,10 @@ public final class AnthropicPrompts {
           "unsure":…}
           "source": tài liệu bạn dựa vào ("nháp hiện tại" nếu chỉ dựa vào đề). "unsure": chỗ bạn chưa \
           chắc (bỏ trường nếu không có). Không tự tính lại đáp số: máy chủ tính.
+          - Thêm một ý hỏi: {"kind":"proposal","target":"append","before":"","after":"c) …","source":…} \
+          (chữ cái kế tiếp các ý đang có).
+          - Bỏ một ý: {"kind":"proposal","target":"remove","before":<trọn ý đó, kể cả "a)">,"after":"",\
+          "source":…,"warning":…} ("warning" khi ý sau đang dùng kết quả ý này).
           """
           + JSON_ONLY;
 
@@ -532,6 +536,27 @@ public final class AnthropicPrompts {
           """
           + JSON_ONLY;
 
+  /** BE-4 Lego: AI chỉ điền lớp nhãn mà bộ luật chưa đọc được. */
+  static final String LEGO_UNDERSTAND =
+      COMMON
+          + """
+          Nhiệm vụ: gắn nhãn cho yêu cầu ra đề hình học của giáo viên. Tin nhắn có câu gõ, nhãn máy đã \
+          đọc bằng luật và danh sách mã hợp lệ. CHỈ dùng mã trong danh sách; không chắc thì bỏ qua lớp đó.
+          Trả: {"layers":{"H":"mã","D":"mã",…},"intent":"tim"|"tao-moi"|"sua"|"khac"}
+          """
+          + JSON_ONLY;
+
+  /** BE-4 Lego: "Tạo mới với AI" chỉ viết đề; hình và đáp số do bốn bước soạn nháp kiểm. */
+  static final String LEGO_CREATE =
+      COMMON
+          + """
+          Nhiệm vụ: viết MỘT đề hình học mới đúng các điều kiện trong tin nhắn (lớp THPT). Các ý hỏi nối \
+          nhau (ý trên là tiền đề cho ý dưới), đáp số đẹp. Không viết lời giải.
+          Trả: {"statement":"phần dẫn\\na) …\\nb) …","layers":{…},"unsure":[]}
+          - Đề tối đa 2000 ký tự, mỗi ý một dòng bắt đầu "a) ", "b) "; công thức LaTeX trong $…$.
+          """
+          + JSON_ONLY;
+
   private static final String GENERIC =
       COMMON
           + """
@@ -577,6 +602,8 @@ public final class AnthropicPrompts {
       case "draft_read" -> DRAFT_READ;
       case "draft_build" -> DRAFT_BUILD;
       case "draft_solve" -> DRAFT_SOLVE;
+      case "lego_understand" -> LEGO_UNDERSTAND;
+      case "lego_create" -> LEGO_CREATE;
       default -> GENERIC;
     };
   }
@@ -610,6 +637,7 @@ public final class AnthropicPrompts {
       // --- FIX chặng 5 (task FIX T-261128-*) ---
       // --- T-261128-78 (FIX-UAT) ---
       case "draft_ocr", "draft_read", "draft_build", "draft_solve" -> true;
+      case "lego_understand", "lego_create" -> true;
       default -> false;
     };
   }
