@@ -1,0 +1,43 @@
+== CÓ MẠNG: family=Inter:wght@400;500;600;700 family=JetBrains+Mono:wght@400;500;700 family=Nunito:wght@400;600;700;800 family=IBM+Plex+Sans:wght@400;500;600;700 family=IBM+Plex+Mono:wght@400;500 family=Be+Vietnam+Pro:wght@400;500;600;700;800
+Be Vietnam Pro 400: 134/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: Be Vietnam Pro
+Be Vietnam Pro 500: 134/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: Be Vietnam Pro Medium
+Be Vietnam Pro 600: 134/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: Be Vietnam Pro SemiBold
+Be Vietnam Pro 700: 134/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: Be Vietnam Pro
+Be Vietnam Pro 800: 134/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: Be Vietnam Pro ExtraBold
+JetBrains Mono 400: 134/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: JetBrains Mono
+JetBrains Mono 500: 134/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: JetBrains Mono
+JetBrains Mono 700: 134/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: JetBrains Mono
+Hộp dòng (âm = nét vượt hộp dòng, chỉ bị cắt khi overflow ẩn):
+  12px lh 1.15: dư trên -3.4 px (Ẳ), dư dưới -0.6 px (ạ)
+  12px lh 1.3: dư trên -2.5 px (Ẳ), dư dưới 0.3 px (ạ)
+  12px lh 1.45: dư trên -1.6 px (Ẳ), dư dưới 1.2 px (ạ)
+  14px lh 1.15: dư trên -4.2 px (Ẳ), dư dưới -0.5 px (ụ)
+  14px lh 1.3: dư trên -3.1 px (Ẳ), dư dưới 0.6 px (ụ)
+  14px lh 1.45: dư trên -2.1 px (Ẳ), dư dưới 1.6 px (ụ)
+  16px lh 1.15: dư trên -4.5 px (Ẳ), dư dưới -0.8 px (ệ)
+  16px lh 1.3: dư trên -3.3 px (Ẳ), dư dưới 0.4 px (ệ)
+  16px lh 1.45: dư trên -2.1 px (Ẳ), dư dưới 1.6 px (ệ)
+  26px lh 1.15: dư trên -7.6 px (Ẳ), dư dưới -1.1 px (ạ)
+  26px lh 1.3: dư trên -5.6 px (Ẳ), dư dưới 0.8 px (ạ)
+  26px lh 1.45: dư trên -3.7 px (Ẳ), dư dưới 2.8 px (ạ)
+
+== MẤT MẠNG (chặn Google Fonts)
+Be Vietnam Pro 400: 0/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: .SF NS
+Be Vietnam Pro 500: 0/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: .SF NS
+Be Vietnam Pro 600: 0/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: .SF NS
+Be Vietnam Pro 700: 0/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: .SF NS
+Be Vietnam Pro 800: 0/134 đúng phông (cỡ 12,14,15,16,17,22,26,34) · phông dùng: .SF NS
+Hộp dòng (âm = nét vượt hộp dòng, chỉ bị cắt khi overflow ẩn):
+  12px lh 1.15: dư trên -0.3 px (Ả), dư dưới -0.5 px (Ụ)
+  12px lh 1.3: dư trên 0.6 px (Ả), dư dưới 0.4 px (Ụ)
+  12px lh 1.45: dư trên 1.5 px (Ả), dư dưới 1.3 px (Ụ)
+  14px lh 1.15: dư trên -0.0 px (Ả), dư dưới -0.8 px (Ụ)
+  14px lh 1.3: dư trên 1.0 px (Ả), dư dưới 0.3 px (Ụ)
+  14px lh 1.45: dư trên 2.1 px (Ả), dư dưới 1.3 px (Ụ)
+  16px lh 1.15: dư trên -0.3 px (Ả), dư dưới -0.6 px (Ụ)
+  16px lh 1.3: dư trên 0.9 px (Ả), dư dưới 0.6 px (Ụ)
+  16px lh 1.45: dư trên 2.1 px (Ả), dư dưới 1.8 px (Ụ)
+  26px lh 1.15: dư trên 0.1 px (Ẳ), dư dưới -0.9 px (Ụ)
+  26px lh 1.3: dư trên 2.0 px (Ẳ), dư dưới 1.1 px (Ụ)
+  26px lh 1.45: dư trên 4.0 px (Ẳ), dư dưới 3.0 px (Ụ)
+KẾT QUẢ: ĐẠT 134/134 ở mọi độ đậm khi có mạng
