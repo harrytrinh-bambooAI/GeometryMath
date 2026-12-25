@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
@@ -13,7 +14,18 @@ const SHAPES: Array<[string, Record<string, string>]> = [
 ];
 
 /** Mở màn (mock s1): gõ điều kiện, tải ảnh (FE-2), chọn từng tầng. */
-export function Start({ busy, onExample, onPick }: { busy: boolean; onExample: (text: string) => void; onPick: (body: LayerRequest) => void }) {
+export function Start({
+  busy,
+  image,
+  onExample,
+  onPick,
+}: {
+  busy: boolean;
+  /** Thẻ tải ảnh (lego/ImageDrop). */
+  image: ReactNode;
+  onExample: (text: string) => void;
+  onPick: (body: LayerRequest) => void;
+}) {
   return (
     <div className="lg-starts" data-testid="s2e4-lego-start">
       <section className="card s2e4-card">
@@ -31,16 +43,7 @@ export function Start({ busy, onExample, onPick }: { busy: boolean; onExample: (
           Dán chữ / nạp tệp
         </Link>
       </section>
-      <section className="card s2e4-card">
-        <h2 className="s2e4-h">Tải ảnh đề</h2>
-        <p className="lg-small">Một ảnh đề bài, JPG hoặc PNG, tối đa 5 MB.</p>
-        <p className="lg-small">Chỉ chụp đề bài, không chụp bài làm hay tên học sinh.</p>
-        {/* FE-2: lego/ImageDrop thay nút này. */}
-        <button type="button" className="btn ghost" disabled data-testid="s2e4-lego-image">
-          <Icon name="camera" />
-          Chọn ảnh (sắp có)
-        </button>
-      </section>
+      {image}
       <section className="card s2e4-card">
         <h2 className="s2e4-h">Chọn từng tầng</h2>
         <p className="lg-small">Bắt đầu từ hình; mỗi lượt hệ thống hỏi thêm một câu.</p>

@@ -1,0 +1,365 @@
+/**
+ * FE-3: xem một bài kho (ItemPanel) và bản nháp đang chỉnh (DraftPanel), kèm lời giải có đúng MỘT nhãn nguồn
+ * (mock v1.01 s3, s4, s5, s5b, c1, m*, n1, r2; REVIEW-DOM §6: DQ-LEGO-22, 23, 24).
+ */
+import { useEffect, useState } from 'react';
+import { MathText } from '../../../shared/math/MathText.tsx';
+import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
+import { Icon } from '../../../shared/ui/Icon.tsx';
+import { ProposalPanel } from '../ProposalPanel.tsx';
+import { canConfirm, canFinalize, solutionLabel, type Primary } from './logic.ts';
+import { legoClient } from './client.ts';
+import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
+
+export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
+
+export function Statement({ stem, parts }: { stem: string; parts: string[] }) {
+  return (
+    <div className="lg-text" data-math>
+      <MathText text={stem} as="div" />
+      {parts.length > 0 && (
+        <ul className="lg-parts">
+          {parts.map((p, i) => (
+            <li key={i}>
+              <MathText text={p} inline />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function Answer({ answer, checked }: { answer: string; checked: boolean }) {
+  return (
+    <div className={`lg-answer${checked ? '' : ' unchecked'}`} data-testid="s2e4-lego-answer">
+      <b>{checked ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):'}</b> <MathText text={answer} inline />
+    </div>
+  );
+}
+
+interface Solved {
+  solution: string | null;
+  solutionSource: SolutionSource | null;
+  confirmed: number;
+  threshold: number;
+}
+
+/** Nhãn nguồn + lời giải + mời kiểm (lời giải luôn đứng trước nút kiểm). */
+export function SolutionBlock({ value, checkRef, locked = false, collapsed = false }: { value: Solved; checkRef: string; locked?: boolean; collapsed?: boolean }) {
+  const [result, setResult] = useState<CheckResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const source = result?.source ?? value.solutionSource;
+  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold);
+  if (!value.solution || !label) return null;
+  const check = () => {
+    setBusy(true);
+    setError(null);
+    legoClient
+      .check(checkRef, 'dung')
+      .then(setResult)
+      .catch(setError)
+      .finally(() => setBusy(false));
+  };
+  const text = (
+    <div className="lg-sol" data-math>
+      <MathText text={value.solution} as="div" />
+    </div>
+  );
+  return (
+    <div className="lg-solution" data-testid="s2e4-lego-solution">
+      <p className={`lg-label ${label.kind}`} data-testid="s2e4-lego-source">
+        <Icon name={label.kind === 'ai' ? 'warn' : 'file'} inline />
+        {label.text}
+      </p>
+      {collapsed ? (
+        <details>
+          <summary className="lg-link">
+            <Icon name="file" />
+            Xem lời giải từng bước
+          </summary>
+          {text}
+        </details>
+      ) : (
+        text
+      )}
+      {label.kind === 'ai' && !locked && (
+        <div className="s2e4-row">
+          {label.count && <span className="chip yel">{label.count}</span>}
+          <span className="s2e4-grow" />
+          <button type="button" className="btn ghost" disabled={busy || !canConfirm(value, result !== null)} onClick={check} data-testid="s2e4-lego-check">
+            <Icon name="check" />
+            {result ? 'Thầy cô đã xác nhận' : 'Tôi đã kiểm, đúng'}
+          </button>
+          <button type="button" className="btn ghost" disabled>
+            <Icon name="pencil" />
+            Sửa lời giải (sắp có)
+          </button>
+          <button type="button" className="btn ghost" disabled>
+            <Icon name="warn" />
+            Báo sai (sắp có)
+          </button>
+        </div>
+      )}
+      {error != null && <ErrorNotice error={error} onRetry={check} primary={false} />}
+    </div>
+  );
+}
+
+export function ItemPanel({
+  code,
+  preview,
+  exact,
+  chips,
+  primary,
+  busy,
+  hasDraft,
+  onUse,
+  onEdit,
+  onNext,
+  onCreate,
+  onChange,
+}: {
+  code: string;
+  /** Đề đã có sẵn từ gợi ý: hiện ngay trong lúc tải bài đầy đủ. */
+  preview: { stem: string; parts: string[] };
+  exact: boolean;
+  chips: React.ReactNode;
+  primary: Primary;
+  busy: boolean;
+  hasDraft: boolean;
+  onUse: () => void;
+  onEdit: () => void;
+  onNext?: () => void;
+  onCreate?: () => void;
+  onChange?: () => void;
+}) {
+  const [item, setItem] = useState<Item | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  /** Lượt tải: 'solve' = "Tạo lời giải với AI"; "Thử lại" lặp đúng việc vừa lỗi. */
+  const [request, setRequest] = useState<{ kind: 'open' | 'solve'; n: number }>({ kind: 'open', n: 0 });
+  const [solving, setSolving] = useState(false);
+  useEffect(() => {
+    let live = true;
+    (request.kind === 'solve' ? legoClient.solveItem(code) : legoClient.item(code))
+      .then((x) => {
+        if (!live) return;
+        setItem(x);
+        setSolving(false);
+      })
+      .catch((e: unknown) => {
+        if (!live) return;
+        setError(e);
+        setSolving(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, [code, request]);
+  const ask = (kind: 'open' | 'solve') => {
+    setError(null);
+    setSolving(kind === 'solve');
+    setRequest((r) => ({ kind, n: r.n + 1 }));
+  };
+  const failed = error !== null;
+  const solve = () => ask('solve');
+  const missing = item !== null && !item.solution;
+  // Đang lỗi thì "Thử lại" là nút chính duy nhất; đang gõ thì không nút nào ở đây (DQ-LEGO 6.3).
+  const main = failed ? null : primary;
+  const create = onCreate && (
+    <button type="button" className={btn(main === 'create')} disabled={busy} onClick={onCreate} data-testid="s2e4-lego-create">
+      <Icon name="spark" />
+      Tạo mới với AI
+    </button>
+  );
+
+  return (
+    <section className="card s2e4-card" data-testid="s2e4-lego-detail">
+      {failed && <ErrorNotice error={error} onRetry={() => ask(request.kind)} primary={!hasDraft && primary !== 'retry'} testId="s2e4-lego-item-error" />}
+      <div className="s2e4-row">
+        <h2 className="s2e4-h">{exact ? 'Đề bài' : 'Bài gần nhất'}</h2>
+        <span className="s2e4-grow" />
+        {chips}
+      </div>
+      <Statement stem={item?.stem ?? preview.stem} parts={item?.parts ?? preview.parts} />
+      {!item && !failed && (
+        <p className="lg-small" aria-busy="true">
+          Đang mở bài…
+        </p>
+      )}
+      {item?.answer && <Answer answer={item.answer} checked />}
+      {missing && (
+        <p className="lg-small" data-testid="s2e4-lego-no-solution">
+          Bài này trong kho chưa có lời giải.
+        </p>
+      )}
+      {item && <SolutionBlock key={item.code} value={item} checkRef={item.code} collapsed={!exact} />}
+      {item?.source && <p className="lg-small">Nguồn: {item.source}</p>}
+      <div className="s2e4-row">
+        {missing && (
+          <button type="button" className={btn(main === 'use')} disabled={busy || solving} onClick={solve} data-testid="s2e4-lego-solve">
+            <Icon name="spark" />
+            {solving ? 'AI đang giải…' : 'Tạo lời giải với AI'}
+          </button>
+        )}
+        {!exact && create}
+        <button type="button" className={btn(main === 'use' && !missing)} disabled={busy} onClick={onUse} data-testid="s2e4-lego-use">
+          <Icon name="check" />
+          {exact ? 'Dùng bài này' : 'Dùng bài gần nhất'}
+        </button>
+        {exact && (
+          <button type="button" className="btn ghost" disabled={busy} onClick={onEdit} data-testid="s2e4-lego-edit">
+            <Icon name="pencil" />
+            Chỉnh đề
+          </button>
+        )}
+        {onNext && (
+          <button type="button" className="btn ghost" disabled={busy} onClick={onNext} data-testid="s2e4-lego-next">
+            <Icon name="layers" />
+            Xem bài khác cùng dạng
+          </button>
+        )}
+        {exact && create}
+        {onChange && (
+          <button type="button" className="btn ghost" disabled={busy} onClick={onChange} data-testid="s2e4-lego-change">
+            <Icon name="redo" />
+            Đổi điều kiện
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const MACHINE = {
+  ok: ['grn', 'check', 'Đáp số: đã kiểm chứng'],
+  review: ['yel', 'warn', 'Cần xem lại'],
+  unchecked: ['yel', 'warn', 'Máy chưa kiểm'],
+} as const;
+
+export function DraftPanel({
+  draft,
+  primary,
+  busy,
+  aiMock,
+  onAccept,
+  onReject,
+  onUndo,
+  onFinalize,
+  onSolve,
+  onEdit,
+  onAddPart,
+  onVariant,
+  onDiscard,
+}: {
+  draft: Draft;
+  primary: Primary;
+  busy: boolean;
+  aiMock?: boolean;
+  onAccept: (after?: string) => void;
+  onReject: () => void;
+  onUndo: () => void;
+  onFinalize: () => void;
+  onSolve: () => void;
+  onEdit: () => void;
+  onAddPart: () => void;
+  onVariant: () => void;
+  onDiscard: () => void;
+}) {
+  const p = draft.proposal;
+  const [tone, icon, machine] = MACHINE[draft.machine];
+  const undo = (
+    <button type="button" className="btn ghost" disabled={busy || draft.undoSteps === 0 || !!p} onClick={onUndo} data-testid="s2e4-lego-undo">
+      <Icon name="redo" />
+      Hoàn tác
+    </button>
+  );
+  return (
+    <>
+      <section className="card s2e4-card" data-testid="s2e4-lego-draft">
+        <div className="s2e4-row">
+          <h2 className="s2e4-h">{p ? 'Bản nháp đang có' : 'Bản nháp'}</h2>
+          <span className="s2e4-grow" />
+          <span className={`chip ${tone}`} data-testid="s2e4-lego-machine">
+            <Icon name={icon} />
+            {machine}
+          </span>
+          {aiMock && <span className="chip yel">AI soạn (giả lập)</span>}
+        </div>
+        {draft.machine === 'review' && <p className="lg-small">Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.</p>}
+        <Statement stem={draft.stem} parts={draft.parts} />
+        {draft.answer && <Answer answer={draft.answer} checked={draft.machine === 'ok'} />}
+        {!draft.solution && <p className="lg-small">Bản nháp chưa có lời giải cho đề này.</p>}
+        {!p && (
+          <div className="s2e4-row">
+            {!canFinalize(draft) && (
+              <button type="button" className={btn(primary === 'solve')} disabled={busy} onClick={onSolve} data-testid="s2e4-lego-solve">
+                <Icon name="spark" />
+                Tạo lời giải với AI
+              </button>
+            )}
+            <button type="button" className={btn(primary === 'finalize')} disabled={busy || !canFinalize(draft)} onClick={onFinalize} data-testid="s2e4-lego-finalize">
+              <Icon name="check" />
+              Chốt đề
+            </button>
+            <button type="button" className="btn ghost" disabled={busy} onClick={onEdit} data-testid="s2e4-lego-refine">
+              <Icon name="pencil" />
+              Chỉnh đề
+            </button>
+            <button type="button" className="btn ghost" disabled={busy} onClick={onAddPart} data-testid="s2e4-lego-add-part">
+              <Icon name="plus" />
+              Thêm ý hỏi
+            </button>
+            <button type="button" className="btn ghost" disabled={busy} onClick={onVariant} data-testid="s2e4-lego-variant">
+              <Icon name="spark" />
+              Tạo bản khác
+            </button>
+            <button type="button" className="btn ghost" disabled={busy} onClick={onDiscard} data-testid="s2e4-lego-discard">
+              <Icon name="x" />
+              Bỏ
+            </button>
+            {undo}
+          </div>
+        )}
+      </section>
+      {p?.warning ? (
+        <section className="card s2e4-card" data-testid="s2e4-lego-remove">
+          <p className="lg-ask">
+            <MathText text={`Bỏ ý này? ${p.before}`} inline />
+          </p>
+          <p className="lg-small">{p.warning} Đề chưa đổi.</p>
+          <div className="s2e4-row">
+            <button type="button" className={btn(primary === 'accept')} disabled={busy} onClick={onReject} data-testid="s2e4-lego-keep">
+              <Icon name="check" />
+              Giữ lại
+            </button>
+            <button type="button" className="btn ghost" disabled={busy} onClick={() => onAccept()} data-testid="s2e4-lego-remove-ok">
+              <Icon name="x" />
+              Vẫn bỏ
+            </button>
+          </div>
+        </section>
+      ) : p ? (
+        <ProposalPanel
+          key={`${draft.id}-${p.after}`}
+          proposal={p}
+          busy={busy}
+          onAccept={onAccept}
+          onReject={onReject}
+          primary={primary === 'accept'}
+          checked={draft.machine === 'ok'}
+          extra={undo}
+        >
+          {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai' }} checkRef={draft.id} locked collapsed />}
+        </ProposalPanel>
+      ) : (
+        draft.solution && (
+          <section className="card s2e4-card">
+            <SolutionBlock key={`${draft.id}-${draft.solution}`} value={draft} checkRef={draft.id} />
+          </section>
+        )
+      )}
+    </>
+  );
+}

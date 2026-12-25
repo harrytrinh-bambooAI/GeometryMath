@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import type { ProposalView } from './api.ts';
 import { MathText } from '../../shared/math/MathText.tsx';
@@ -12,11 +12,22 @@ export function ProposalPanel({
   busy,
   onAccept,
   onReject,
+  primary = true,
+  checked,
+  extra,
+  children,
 }: {
   proposal: ProposalView;
   busy: boolean;
   onAccept: (after?: string) => void;
   onReject: () => void;
+  /** false = "Nhận" là nút viền (màn đã có nút chính khác). */
+  primary?: boolean;
+  /** Màn "Soạn đề" (DQ-LEGO-14): truyền vào thì hiện chip theo máy kiểm và không gạch ngang phần TRƯỚC. */
+  checked?: boolean;
+  /** Nút thêm cạnh "Bác" (ví dụ "Hoàn tác"). */
+  extra?: ReactNode;
+  children?: ReactNode;
 }) {
   const [editing, setEditing] = useState(false);
   const [after, setAfter] = useState(proposal.after);
@@ -27,12 +38,19 @@ export function ProposalPanel({
       <div className="s2e4-row">
         <h2 className="s2e4-h">Đề xuất của AI · so sánh trước / sau</h2>
         <span className="s2e4-grow" />
-        <span className="chip yel">
-          <Icon name="warn" />
-          Máy chưa kiểm
-        </span>
+        {checked && !editing ? (
+          <span className="chip grn">
+            <Icon name="check" />
+            Máy đã tính lại: khớp
+          </span>
+        ) : (
+          <span className="chip yel">
+            <Icon name="warn" />
+            Máy chưa kiểm
+          </span>
+        )}
       </div>
-      <div className="s2e4-diff">
+      <div className={`s2e4-diff${checked === undefined ? '' : ' plain'}`}>
         <div className="s2e4-diff-cell before">
           <span className="s2e4-cap">TRƯỚC · {proposal.target === 'answer' ? 'đáp số đề ghi' : 'bản nháp hiện tại'}</span>
           <span className="s2e4-diff-text" data-math data-testid="s2e4-proposal-before">
@@ -67,8 +85,9 @@ export function ProposalPanel({
           Chưa chắc: {proposal.unsure}
         </p>
       )}
+      {children}
       <div className="s2e4-row">
-        <button type="button" className="btn" disabled={busy || (editing && after.trim() === '')} onClick={() => onAccept(edited ? after.trim() : undefined)} data-testid="s2e4-accept">
+        <button type="button" className={primary ? 'btn' : 'btn ghost'} disabled={busy || (editing && after.trim() === '')} onClick={() => onAccept(edited ? after.trim() : undefined)} data-testid="s2e4-accept">
           <Icon name="check" />
           Nhận
         </button>
@@ -76,10 +95,26 @@ export function ProposalPanel({
           <Icon name="pencil" />
           Sửa tay
         </button>
+        {editing && (
+          <button
+            type="button"
+            className="btn ghost"
+            disabled={busy}
+            onClick={() => {
+              setEditing(false);
+              setAfter(proposal.after);
+            }}
+            data-testid="s2e4-edit-cancel"
+          >
+            <Icon name="redo" />
+            Huỷ sửa
+          </button>
+        )}
         <button type="button" className="btn ghost" disabled={busy} onClick={onReject} data-testid="s2e4-reject">
           <Icon name="x" />
           Bác
         </button>
+        {extra}
         <span className="s2e4-grow" />
         <span className="s2e4-sub muted">Chưa có gì được lưu cho tới khi cô bấm Nhận</span>
       </div>

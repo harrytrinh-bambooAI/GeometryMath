@@ -1,8 +1,8 @@
 /** Hàm thuần của màn "Soạn đề" (chạy được bằng `node --test`). */
-import type { Layer, LayerRequest, Session, Suggestion } from './types.ts';
+import type { Draft, Layer, LayerRequest, Session, SolutionSource, Suggestion } from './types.ts';
 
 export type ViewKind = 'start' | 'unrecognized' | 'ask' | 'matched' | 'near';
-export type Primary = 'send' | 'retry' | 'option' | 'use' | 'create';
+export type Primary = 'send' | 'retry' | 'option' | 'use' | 'create' | 'solve' | 'accept' | 'finalize' | 'assign' | 'use-existing' | 'image' | 'confirm-image';
 
 export const FACET_NAMES: Record<string, string> = { M: 'Miền', H: 'Hình', D: 'Đáy', Q: 'Quan hệ', E: 'Dữ kiện', C: 'Câu hỏi' };
 export const facetName = (facet: string) => FACET_NAMES[facet] ?? facet;
@@ -17,6 +17,12 @@ export function viewKind(s: Session): ViewKind {
 export function primaryAction(s: Session, ui: { busy: boolean; failed: boolean; typing: boolean }): Primary {
   if (ui.busy || ui.typing) return 'send';
   if (ui.failed) return 'retry';
+  if (s.saved) return 'assign';
+  if (s.duplicate) return 'use-existing';
+  if (s.draft) {
+    if (s.draft.proposal) return 'accept';
+    return canFinalize(s.draft) ? 'finalize' : 'solve';
+  }
   switch (viewKind(s)) {
     case 'matched':
       return 'use';
@@ -53,3 +59,31 @@ export function missingCondition(s: Session): string | null {
   if (!layer) return null;
   return `${best === 2 ? 'đáy' : 'quan hệ'} ${lowerFirst(layer.name)}`;
 }
+
+export interface SolutionLabel {
+  kind: SolutionSource;
+  text: string;
+  /** "n/3 thầy cô đã kiểm", chỉ với lời giải AI chưa đủ ngưỡng. */
+  count: string | null;
+}
+
+/** §3(g): đúng một nhãn nguồn; đủ ngưỡng xác nhận thì lời giải AI thành "đã được N thầy cô kiểm". */
+export function solutionLabel(source: SolutionSource | null, confirmed: number, threshold: number): SolutionLabel | null {
+  if (source === null) return null;
+  if (source === 'nguon') return { kind: 'nguon', text: 'Lời giải theo đề gốc', count: null };
+  if (source === 'ai' && confirmed < threshold) {
+    return { kind: 'ai', text: 'Lời giải của AI — cần thầy cô kiểm lại', count: `${confirmed}/${threshold} thầy cô đã kiểm` };
+  }
+  return { kind: 'nguoi-dung', text: `Lời giải đã được ${confirmed} thầy cô kiểm`, count: null };
+}
+
+/** "Tôi đã kiểm, đúng": chỉ lời giải AI đang hiện, chưa tự xác nhận, không còn đề xuất chờ (DQ-LEGO-02). */
+export function canConfirm(
+  x: { solution: string | null; solutionSource: SolutionSource | null; proposal?: unknown },
+  mine: boolean,
+): boolean {
+  return !mine && !x.proposal && !!x.solution && x.solutionSource === 'ai';
+}
+
+/** PO §3: đề đủ đáp số, lời giải và không còn đề xuất đang chờ. */
+export const canFinalize = (d: Draft) => !!d.answer && !!d.solution && !d.proposal;

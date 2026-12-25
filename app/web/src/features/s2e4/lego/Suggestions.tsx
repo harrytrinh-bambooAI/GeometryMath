@@ -1,14 +1,9 @@
 import { useState } from 'react';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
+import { ItemPanel } from './ItemPanel.tsx';
 import { missingCondition, sortSuggestions, tierLabel, type Primary } from './logic.ts';
 import type { LegoAction, Session, Suggestion } from './types.ts';
-
-const SOLUTION = {
-  nguon: 'Lời giải theo đề gốc',
-  ai: 'Lời giải của AI — cần thầy cô kiểm lại',
-  'nguoi-dung': 'Lời giải đã được thầy cô kiểm',
-} as const;
 
 function TierChip({ s }: { s: Suggestion }) {
   return (
@@ -19,16 +14,18 @@ function TierChip({ s }: { s: Suggestion }) {
   );
 }
 
-/** Danh sách bài gợi ý + đề của bài đang chọn. Không khớp đủ thì nói chỗ thiếu trước (TECH §3(c)). */
+/** Danh sách bài gợi ý + bài đang chọn (ItemPanel). Không khớp đủ thì nói chỗ thiếu trước (TECH §3(c)). */
 export function Suggestions({
   session,
   primary,
   busy,
+  hasDraft,
   onAction,
 }: {
   session: Session;
   primary: Primary;
   busy: boolean;
+  hasDraft: boolean;
   onAction: (a: LegoAction) => void;
 }) {
   const list = sortSuggestions(session.suggestions);
@@ -39,14 +36,17 @@ export function Suggestions({
   const cls = (kind: Primary) => (primary === kind ? 'btn' : 'btn ghost');
   const sessionId = session.id;
 
-  const create = (session.actions.includes('tao-moi') || !exact) && (
-    <button type="button" className={cls('create')} disabled={busy} onClick={() => onAction({ type: 'create', sessionId })} data-testid="s2e4-lego-create">
+  const canCreate = session.actions.includes('tao-moi') || !exact;
+  const createNew = () => onAction({ type: 'create', sessionId });
+  const changeConditions = () => onAction({ type: 'change-conditions', sessionId });
+  const create = canCreate && (
+    <button type="button" className={cls('create')} disabled={busy} onClick={createNew} data-testid="s2e4-lego-create">
       <Icon name="spark" />
       Tạo mới với AI
     </button>
   );
   const change = (
-    <button type="button" className="btn ghost" disabled={busy} onClick={() => onAction({ type: 'change-conditions', sessionId })} data-testid="s2e4-lego-change">
+    <button type="button" className="btn ghost" disabled={busy} onClick={changeConditions} data-testid="s2e4-lego-change">
       <Icon name="redo" />
       Đổi điều kiện
     </button>
@@ -88,49 +88,21 @@ export function Suggestions({
               </ul>
             </section>
           )}
-          <section className="card s2e4-card" data-testid="s2e4-lego-detail">
-            <div className="s2e4-row">
-              <h2 className="s2e4-h">{exact ? 'Đề bài' : 'Bài gần nhất'}</h2>
-              <span className="s2e4-grow" />
-              <TierChip s={item} />
-              <span className={`chip${item.solutionSource ? '' : ' yel'}`}>
-                <Icon name={item.solutionSource ? 'file' : 'info'} />
-                {item.solutionSource ? SOLUTION[item.solutionSource] : 'Chưa có lời giải'}
-              </span>
-            </div>
-            <div className="lg-text" data-math>
-              <MathText text={item.stem} as="div" />
-              {item.parts.length > 0 && (
-                <ul className="lg-parts">
-                  {item.parts.map((p, i) => (
-                    <li key={i}>
-                      <MathText text={p} inline />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-            <div className="s2e4-row">
-              <button
-                type="button"
-                className={cls('use')}
-                disabled={busy}
-                onClick={() => onAction({ type: 'use', sessionId, itemCode: item.code })}
-                data-testid="s2e4-lego-use"
-              >
-                <Icon name="check" />
-                {exact ? 'Dùng bài này' : 'Dùng bài gần nhất'}
-              </button>
-              {exact && (
-                <button type="button" className="btn ghost" disabled={busy} onClick={() => onAction({ type: 'edit', sessionId, itemCode: item.code })} data-testid="s2e4-lego-edit">
-                  <Icon name="pencil" />
-                  Chỉnh đề
-                </button>
-              )}
-              {create}
-              {!exact && change}
-            </div>
-          </section>
+          <ItemPanel
+            key={item.code}
+            code={item.code}
+            preview={item}
+            exact={exact}
+            chips={<TierChip s={item} />}
+            primary={primary}
+            busy={busy}
+            hasDraft={hasDraft}
+            onUse={() => onAction({ type: 'use', sessionId, itemCode: item.code })}
+            onEdit={() => onAction({ type: 'edit', sessionId, itemCode: item.code })}
+            onNext={list.length > 1 ? () => setPicked(list[(list.indexOf(item) + 1) % list.length]!.code) : undefined}
+            onCreate={canCreate ? createNew : undefined}
+            onChange={exact ? undefined : changeConditions}
+          />
         </div>
       ) : (
         <div className="s2e4-row">

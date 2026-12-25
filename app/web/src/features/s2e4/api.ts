@@ -7,7 +7,7 @@ import { CHUNK_BYTES, type ItemState } from './logic.ts';
 
 /** S2-E4 · màn C2-04a "Chỉnh nháp với AI" (GET /api/v1/teacher/problem-drafts/{id}/chat). */
 export interface ProposalView {
-  target: 'statement' | 'answer';
+  target: 'statement' | 'answer' | 'append' | 'remove';
   before: string;
   after: string;
   source: string;

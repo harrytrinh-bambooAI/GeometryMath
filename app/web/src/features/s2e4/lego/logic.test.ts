@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { layerRequest, missingCondition, primaryAction, sortSuggestions, tierLabel, viewKind } from './logic.ts';
-import type { Layer, Session, Suggestion } from './types.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind } from './logic.ts';
+import type { Draft, Layer, Session, Suggestion } from './types.ts';
 
 const layer = (facet: string, code: string, name = code): Layer => ({ facet, code, name, by: 'luat' });
 const sug = (code: string, tier: number): Suggestion => ({ code, tier, stem: code, parts: [], solutionSource: 'nguon' });
@@ -36,7 +36,7 @@ test('mỗi màn đúng một nút chính (DQ-LEGO-06, 07)', () => {
   assert.equal(primaryAction(asking, { ...idle, typing: true }), 'send');
   assert.equal(primaryAction(asking, { ...idle, busy: true }), 'send');
   assert.equal(primaryAction(asking, { ...idle, failed: true }), 'retry');
-  assert.equal(primaryAction(asking, { ...idle, failed: true, typing: true }), 'send');
+  assert.equal(primaryAction(asking, { ...idle, failed: true, typing: true }), 'send'); // DQ-LEGO 6.3(a)
   assert.equal(primaryAction(session({ layers: [layer('H', 'x')], suggestions: [sug('a', 1)] }), idle), 'use');
   assert.equal(primaryAction(session({ layers: [layer('H', 'x')], suggestions: [sug('a', 2)] }), idle), 'create');
 });
@@ -64,4 +64,55 @@ test('nhãn bậc khớp và điều kiện còn thiếu (§3(c))', () => {
   assert.equal(missingCondition(session({ layers, suggestions: [sug('a', 2)] })), 'đáy tam giác cân');
   assert.equal(missingCondition(session({ layers, suggestions: [sug('a', 3)] })), 'quan hệ cạnh bên vuông góc đáy');
   assert.equal(missingCondition(session({ layers, suggestions: [sug('a', 1)] })), null);
+});
+
+const draft = (over: Partial<Draft> = {}): Draft => ({
+  id: 'd',
+  stem: 'x',
+  parts: ['a)'],
+  answer: '1',
+  solution: 'vì thế',
+  solutionSource: 'ai',
+  confirmed: 0,
+  threshold: 3,
+  machine: 'ok',
+  proposal: null,
+  undoSteps: 0,
+  ...over,
+});
+const pending = { target: 'statement' as const, before: 'a', after: 'b', source: 's', state: 'pending' as const };
+
+test('nhãn nguồn lời giải: đúng một nhãn, theo số xác nhận và ngưỡng', () => {
+  assert.deepEqual(solutionLabel('nguon', 0, 3), { kind: 'nguon', text: 'Lời giải theo đề gốc', count: null });
+  assert.deepEqual(solutionLabel('ai', 2, 3), { kind: 'ai', text: 'Lời giải của AI — cần thầy cô kiểm lại', count: '2/3 thầy cô đã kiểm' });
+  assert.deepEqual(solutionLabel('ai', 3, 3), { kind: 'nguoi-dung', text: 'Lời giải đã được 3 thầy cô kiểm', count: null });
+  assert.equal(solutionLabel('nguoi-dung', 4, 3)?.text, 'Lời giải đã được 4 thầy cô kiểm');
+  assert.equal(solutionLabel(null, 0, 3), null);
+});
+
+test('khi nào cho bấm "Tôi đã kiểm, đúng"', () => {
+  assert.equal(canConfirm(draft(), false), true);
+  assert.equal(canConfirm(draft({ proposal: pending }), false), false);
+  assert.equal(canConfirm(draft(), true), false); // đã xác nhận rồi
+  assert.equal(canConfirm(draft({ solution: null, solutionSource: null }), false), false);
+  assert.equal(canConfirm(draft({ solutionSource: 'nguon' }), false), false);
+});
+
+test('"Chốt đề" chỉ khi đề đủ đáp số, lời giải và không còn đề xuất chờ; "Cần xem lại" vẫn chốt được', () => {
+  assert.equal(canFinalize(draft()), true);
+  assert.equal(canFinalize(draft({ machine: 'review' })), true);
+  assert.equal(canFinalize(draft({ proposal: pending })), false);
+  assert.equal(canFinalize(draft({ solution: null })), false);
+  assert.equal(canFinalize(draft({ answer: null })), false);
+});
+
+test('nút chính theo trạng thái nháp, sau chốt, trùng bài', () => {
+  const s = (over: Partial<Session>) => session({ phase: 'chinh-de', ...over });
+  assert.equal(primaryAction(s({ draft: draft() }), idle), 'finalize');
+  assert.equal(primaryAction(s({ draft: draft({ proposal: pending }) }), idle), 'accept');
+  assert.equal(primaryAction(s({ draft: draft({ solution: null }) }), idle), 'solve');
+  assert.equal(primaryAction(s({ draft: draft() }), { ...idle, failed: true }), 'retry');
+  assert.equal(primaryAction(s({ draft: draft() }), { ...idle, typing: true }), 'send');
+  assert.equal(primaryAction(s({ saved: { docId: 'x', added: true, form: { id: 'f', name: 'n', isNew: true, status: 'moi-cho-soat' }, solutionLabel: 'ai' } }), idle), 'assign');
+  assert.equal(primaryAction(s({ draft: draft(), duplicate: { code: 'c', stem: 's', parts: [] } }), idle), 'use-existing');
 });

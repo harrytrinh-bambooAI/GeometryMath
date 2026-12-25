@@ -1,5 +1,6 @@
 /**
  * Hình dạng dữ liệu của phiên "Soạn đề" (TECH-LEGO-UX §3(b), §4.4: temp1 = phiên chat, temp2 = bài gợi ý).
+ * temp3 = `Item`, temp4 = `SaveResult`.
  * Phần FE thêm so với §3(b), BE cần trả (không có thì màn vẫn chạy): `aiMock`, `layers[].choices`.
  */
 export interface Choice {
@@ -38,6 +39,88 @@ export interface Message {
   text: string;
 }
 
+export type SolutionSource = 'nguon' | 'ai' | 'nguoi-dung';
+
+/** temp3 = GET /items/{code}. FE thêm: `source` (dòng nguồn của bài kho). */
+export interface Item {
+  code: string;
+  stem: string;
+  parts: string[];
+  choices: string[] | null;
+  answer: string | null;
+  /** null = bài kho chưa có lời giải. */
+  solution: string | null;
+  solutionSource: SolutionSource | null;
+  confirmed: number;
+  threshold: number;
+  source?: string;
+}
+
+/** Ô chữ đọc từ ảnh (cùng hình dạng `CellView` của s2e3; khai lại để logic chạy được bằng node, không kéo theo DOM). */
+export interface CellView {
+  index: number;
+  text: string;
+  confidence: number;
+  state: 'ok' | 'unsure' | 'fixed' | 'confirmed';
+}
+
+/** Đề xuất đang chờ: như `ProposalView` của DraftChatService, thêm lời giải sau đổi và cảnh báo khi bỏ một ý. */
+export interface Proposal {
+  target: 'statement' | 'answer' | 'append' | 'remove';
+  before: string;
+  after: string;
+  source: string;
+  unsure?: string | null;
+  state: 'pending' | 'accepted' | 'rejected';
+  note?: string | null;
+  solution?: string | null;
+  /** Có chữ = hỏi "Bỏ ý …?" thay cho khối trước / sau. */
+  warning?: string | null;
+}
+
+/** Bản nháp của phiên (pha chỉnh đề). `machine`: ok = máy tính lại khớp; review = không kiểm được; unchecked = vừa sửa tay. */
+export interface Draft {
+  id: string;
+  stem: string;
+  parts: string[];
+  answer: string | null;
+  solution: string | null;
+  solutionSource: SolutionSource | null;
+  confirmed: number;
+  threshold: number;
+  machine: 'ok' | 'review' | 'unchecked';
+  proposal: Proposal | null;
+  undoSteps: number;
+}
+
+/** temp4 = POST /sessions/{id}/save (§3(f)). */
+export interface SaveResult {
+  docId: string;
+  added: boolean;
+  form: { id: string; name: string; isNew: boolean; status: string };
+  solutionLabel: SolutionSource;
+}
+
+/** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
+export interface Duplicate {
+  code: string;
+  stem: string;
+  parts: string[];
+}
+
+/** Trả về của POST /solutions/check (§3(g)). */
+export interface CheckResult {
+  source: SolutionSource;
+  confirmed: number;
+  threshold: number;
+}
+
+/** Chữ đọc từ ảnh (nháp nguồn ảnh, chưa /confirm-text). */
+export interface ImageRead {
+  draftId: string;
+  cells: CellView[];
+}
+
 /** temp1 */
 export interface Session {
   id: string;
@@ -49,6 +132,11 @@ export interface Session {
   actions: string[];
   messages: Message[];
   aiMock?: boolean;
+  draft?: Draft | null;
+  /** Lượt vừa rồi đề không đổi: lý do (DQ-LEGO-21). */
+  refusal?: string | null;
+  duplicate?: Duplicate | null;
+  saved?: SaveResult | null;
 }
 
 /** Thân PUT /sessions/{id}/layers: toàn bộ nhãn đang giữ, theo tầng. */
@@ -62,9 +150,29 @@ export interface LegoClient {
   open(): Promise<Session>;
   send(id: string, text: string): Promise<Session>;
   setLayers(id: string, body: LayerRequest): Promise<Session>;
+  item(code: string): Promise<Item>;
+  /** "Tạo lời giải với AI" cho bài kho hoặc bản nháp chưa có lời giải. */
+  solveItem(code: string): Promise<Item>;
+  solveDraft(id: string): Promise<Session>;
+  use(id: string, itemCode: string): Promise<Session>;
+  create(id: string): Promise<Session>;
+  accept(id: string, after?: string): Promise<Session>;
+  reject(id: string): Promise<Session>;
+  undo(id: string): Promise<Session>;
+  discard(id: string): Promise<Session>;
+  /** `force` = vẫn lưu dù trùng bài đã có. */
+  save(id: string, body: LayerRequest & { force?: boolean }): Promise<Session>;
+  /** `ref` = mã bài kho hoặc id tài liệu / nháp. */
+  check(ref: string, verdict: 'dung' | 'sai'): Promise<CheckResult>;
+  readImage(image: Blob): Promise<ImageRead>;
+  updateCells(draftId: string, cells: Array<{ text: string; state?: string }>): Promise<ImageRead>;
+  /** "Sửa chữ": thay cả đề đã đọc. */
+  updateStatement(draftId: string, statement: string): Promise<ImageRead>;
+  /** /confirm-text rồi POST /sessions {draftId}. */
+  openFromImage(draftId: string): Promise<Session>;
 }
 
-/** Sự kiện cho phần sau (FE-3: xem bài, chỉnh, lưu; tạo mới với AI). */
+/** Việc giáo viên chọn từ danh sách gợi ý. */
 export type LegoAction =
   | { type: 'use'; sessionId: string; itemCode: string }
   | { type: 'edit'; sessionId: string; itemCode: string }

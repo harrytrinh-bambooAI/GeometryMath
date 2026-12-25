@@ -4,13 +4,17 @@ import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { charCount, MAX_MESSAGE_CHARS, messageIssue } from '../logic.ts';
+import { ImageDrop, ImageReview } from './ImageDrop.tsx';
+import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
-import { layerRequest, primaryAction, viewKind } from './logic.ts';
+import { layerRequest, primaryAction, viewKind, type Primary } from './logic.ts';
+import { prepareImage } from './prepareImage.ts';
+import { redrawOnCanvas } from './redrawOnCanvas.ts';
+import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
 import { Start } from './Start.tsx';
 import { Suggestions } from './Suggestions.tsx';
-// FE-4: đổi dòng này sang './api.ts' khi nối API thật.
-import { legoClient } from './temp.ts';
-import type { LayerRequest, LegoAction, Session } from './types.ts';
+import { legoClient } from './client.ts';
+import type { Draft, ImageRead, LayerRequest, LegoAction, Session } from './types.ts';
 import './lego.css';
 
 /** Ngưỡng hiện nút "Dừng" khi chờ lâu (mock p1). */
@@ -30,20 +34,23 @@ function useNarrow() {
 }
 
 /**
- * /gv/soan-de "Soạn đề" (FE-1, mock v1.01 s1–s4 + đang xử lý + lỗi): chat tìm đề, thẻ nhãn, một câu hỏi tầng kế,
- * danh sách bài gợi ý. Việc sau đó (xem lời giải, chỉnh, tạo mới, lưu: FE-3) chỉ phát `LegoAction`.
+ * /gv/soan-de "Soạn đề" (mock v1.01): chat tìm đề, thẻ nhãn, gợi ý (FE-1); tải ảnh đề (FE-2, ImageDrop); xem bài,
+ * chỉnh bản nháp bằng chat, chốt đề (FE-3, ItemPanel + SavePanel). Mọi trạng thái nằm trong `Session`.
  */
-export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
+export function LegoPage() {
   const [session, setSession] = useState<Session | null>(null);
   const [loadError, setLoadError] = useState<unknown>(null);
   const [text, setText] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
   const [slow, setSlow] = useState(false);
-  const [failed, setFailed] = useState<{ error: unknown; text: string; retry: () => void } | null>(null);
+  const [failed, setFailed] = useState<{ error: unknown; retry: () => void } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [image, setImage] = useState<{ read: ImageRead; url: string } | null>(null);
+  const [imageError, setImageError] = useState<string | null>(null);
   const seq = useRef(0);
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLLIElement>(null);
+  const refusal = useRef<HTMLDivElement>(null);
   const narrow = useNarrow();
 
   const open = useCallback(() => {
@@ -57,7 +64,9 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
         setText('');
         setFailed(null);
         setNotice(null);
-        setBusy(false);
+        setBusy(null);
+        setImage(null);
+        setImageError(null);
       })
       .catch((e: unknown) => mine === seq.current && setLoadError(e));
   }, []);
@@ -66,6 +75,9 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
     end.current?.scrollIntoView?.({ block: 'nearest' });
   }, [session?.messages.length]);
   useEffect(() => {
+    if (session?.refusal) refusal.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [session]);
+  useEffect(() => {
     if (!busy) return;
     const timer = setTimeout(() => setSlow(true), SLOW_MS);
     return () => {
@@ -73,61 +85,95 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
       setSlow(false);
     };
   }, [busy]);
+  const url = image?.url;
+  useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url]);
 
   if (loadError) return <ErrorNotice error={loadError} onRetry={open} testId="s2e4-lego-load-error" />;
   if (!session) return <p className="muted" aria-busy="true">Đang tải…</p>;
 
-  const run = (action: () => Promise<Session>, after?: () => void) => {
+  /** Một việc gọi máy chủ: chỉ nhận kết quả của lượt mới nhất; lỗi thì màn giữ nguyên, thêm dải lỗi (DQ-LEGO-22). */
+  function run<T>(label: string, action: () => Promise<T>, done: (value: T) => void, onError?: (e: unknown) => void) {
     const mine = ++seq.current;
-    setBusy(true);
+    setBusy(label);
     setFailed(null);
     setNotice(null);
     action()
-      .then((s) => {
+      .then((value) => {
         if (mine !== seq.current) return;
-        setSession(s);
-        setBusy(false);
-        after?.();
+        setBusy(null);
+        done(value);
       })
       .catch((error: unknown) => {
         if (mine !== seq.current) return;
-        setBusy(false);
-        setFailed({ error, text: text.trim(), retry: () => run(action, after) });
+        setBusy(null);
+        if (onError) onError(error);
+        else setFailed({ error, retry: () => run(label, action, done) });
       });
-  };
+  }
+  const apply = (action: () => Promise<Session>, label = 'Đang xử lý…', after?: () => void) =>
+    run(label, action, (s) => {
+      setSession(s);
+      after?.();
+    });
   const stop = () => {
     seq.current++;
-    setBusy(false);
+    setBusy(null);
   };
 
+  const id = session.id;
+  const draft = session.draft ?? null;
   const issue = messageIssue(text);
   const sendable = issue.sendable && !busy;
   const send = () => {
     if (!sendable) return;
     const body = text.trim();
-    run(
-      () => legoClient.send(session.id, body),
+    apply(
+      () => legoClient.send(id, body),
+      draft ? 'AI đang chỉnh đề…' : 'Đang tìm bài…',
       () => setText(''),
     );
   };
-  const setLayers = (body: LayerRequest) => run(() => legoClient.setLayers(session.id, body));
+  const setLayers = (body: LayerRequest) => apply(() => legoClient.setLayers(id, body), 'Đang tìm bài…');
   const edit = (facet: string, code: string | null) => setLayers(layerRequest(session.layers, facet, code));
+  const type = (prefill?: string) => {
+    if (prefill !== undefined) setText(prefill);
+    input.current?.focus();
+  };
+  const create = () => apply(() => legoClient.create(id), 'AI đang soạn bản nháp…');
   const act = (a: LegoAction) => {
-    onAction?.(a);
-    if (a.type === 'change-conditions') {
-      input.current?.focus();
+    if (a.type === 'use') apply(() => legoClient.use(id, a.itemCode));
+    else if (a.type === 'edit') apply(() => legoClient.use(id, a.itemCode), 'Đang mở bản nháp…', () => type());
+    else if (a.type === 'create') create();
+    else {
+      type();
       setNotice('Thầy cô gõ điều kiện mới, hoặc bấm vào thẻ để sửa.');
-    } else if (!onAction) {
-      // FE-3 chưa có: nút vẫn trả lời, không im lặng (REVIEW-DOM §4).
-      setNotice('Phần xem lời giải, chỉnh và lưu đề chưa có ở bản này.');
     }
   };
+  const save = (force?: boolean) => apply(() => legoClient.save(id, { layers: Object.fromEntries(session.layers.map((l) => [l.facet, l.code])), force }), 'Đang lưu đề…');
+
+  const upload = (file: File) => {
+    setImage(null);
+    setImageError(null);
+    let prepared: Blob;
+    run(
+      'Đang đọc ảnh…',
+      async () => legoClient.readImage((prepared = await prepareImage(file, redrawOnCanvas))),
+      (read) => setImage({ read, url: URL.createObjectURL(prepared) }),
+      (e) => setImageError(e instanceof Error ? e.message : 'Không đọc được ảnh. Hãy thử lại.'),
+    );
+  };
+  const reread = (action: () => Promise<ImageRead>) => run('Đang lưu chữ…', action, (read) => setImage((i) => i && { ...i, read }));
 
   const kind = viewKind(session);
-  const primary = primaryAction(session, { busy, failed: failed !== null, // chữ của lượt vừa lỗi vẫn nằm trong ô: chưa sửa thì nút chính vẫn là "Thử lại"
-    typing: text.trim() !== '' && text.trim() !== failed?.text });
+  const hasDraft = text.trim() !== '';
+  // Lỗi không thử lại được thì không có nút "Thử lại": thẻ giữ nguyên nút chính (DQ-LEGO 6.3 b).
+  const retryable = failed !== null && !(failed.error instanceof ApiError && !failed.error.retryable);
+  const base = primaryAction(session, { busy: busy !== null, failed: retryable, typing: hasDraft });
+  const primary: Primary =
+    busy || hasDraft || retryable ? base : image ? 'confirm-image' : imageError && kind === 'start' ? 'image' : base;
   const next = session.next;
   const missingFacet = next && !session.layers.some((l) => l.facet === next.facet) ? next : null;
+  const step = session.saved ? 3 : draft ? 2 : 1;
 
   const options = next && next.options.length > 0 && session.suggestions.length === 0 && (
     <div className="s2e4-row" data-testid="s2e4-lego-options">
@@ -135,8 +181,8 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
         <button
           type="button"
           key={o.code}
-          className={primary === 'option' && i === 0 ? 'btn' : 'btn ghost'}
-          disabled={busy}
+          className={btn(primary === 'option' && i === 0)}
+          disabled={!!busy}
           onClick={() => edit(next.facet, o.code)}
         >
           <MathText text={o.name} inline />
@@ -172,9 +218,9 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
         <textarea
           ref={input}
           id="s2e4-lego-input"
-          rows={2}
+          rows={narrow ? 1 : 2}
           value={text}
-          placeholder='Ví dụ "chóp đáy tam giác cân, SA vuông góc đáy"'
+          placeholder={draft ? 'Ví dụ "đổi SA = a/2", "thêm ý tính khoảng cách"' : 'Ví dụ "chóp đáy tam giác cân, SA vuông góc đáy"'}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
@@ -190,7 +236,7 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
             {charCount(text.trim()) > 0 ? `${charCount(text.trim())}/${MAX_MESSAGE_CHARS} ký tự` : 'Ở đây chỉ ra đề hình học'}
           </span>
           <span className="s2e4-grow" />
-          <button type="button" className={primary === 'send' ? 'btn' : 'btn ghost'} disabled={!sendable} onClick={send} data-testid="s2e4-lego-send">
+          <button type="button" className={btn(hasDraft || primary === 'send')} disabled={!sendable} onClick={send} data-testid="s2e4-lego-send">
             <Icon name="send" />
             Gửi
           </button>
@@ -204,50 +250,35 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
     </section>
   );
 
-  const work = (
-    <div key="work" className="lg-work">
-      {failed && (
-        <div className="lg-fail">
-          <ErrorNotice error={failed.error instanceof ApiError ? failed.error : null} testId="s2e4-lego-error" />
-          <p className="lg-small">Điều kiện và chữ đang gõ vẫn được giữ.</p>
-          <button type="button" className={primary === 'retry' ? 'btn' : 'btn ghost'} onClick={failed.retry} data-testid="s2e4-lego-retry">
-            <Icon name="redo" />
-            Thử lại
-          </button>
-        </div>
+  const layersCard = session.layers.length > 0 && !session.saved && (
+    <section className="card s2e4-card" aria-label="Tôi hiểu là" data-testid="s2e4-lego-layers">
+      <div className="s2e4-row">
+        <h2 className="s2e4-h">Tôi hiểu là</h2>
+        <span className="s2e4-grow" />
+        <span className="lg-small">Bấm vào thẻ để sửa</span>
+      </div>
+      <div className="lg-layers">
+        {session.layers.map((l) => (
+          <LayerTag key={l.facet} facet={l.facet} value={l} choices={l.choices ?? []} busy={!!busy} onPick={(code) => edit(l.facet, code)} />
+        ))}
+        {missingFacet && (
+          <LayerTag facet={missingFacet.facet} value={null} choices={missingFacet.options} busy={!!busy} onPick={(code) => edit(missingFacet.facet, code)} />
+        )}
+      </div>
+    </section>
+  );
+
+  const searching = () => (
+    <>
+      {kind === 'start' && !busy && (
+        <Start
+          busy={!!busy}
+          image={<ImageDrop error={imageError} primary={primary} busy={!!busy} onFile={upload} onTypeInstead={() => type()} />}
+          onExample={(t) => type(t)}
+          onPick={setLayers}
+        />
       )}
-      {kind === 'start' && !busy && <Start busy={busy} onExample={(t) => { setText(t); input.current?.focus(); }} onPick={setLayers} />}
-      {session.layers.length > 0 && (
-        <section className="card s2e4-card" aria-label="Tôi hiểu là" data-testid="s2e4-lego-layers">
-          <div className="s2e4-row">
-            <h2 className="s2e4-h">Tôi hiểu là</h2>
-            <span className="s2e4-grow" />
-            <span className="lg-small">Bấm vào thẻ để sửa</span>
-          </div>
-          <div className="lg-layers">
-            {session.layers.map((l) => (
-              <LayerTag key={l.facet} facet={l.facet} value={l} choices={l.choices ?? []} busy={busy} onPick={(code) => edit(l.facet, code)} />
-            ))}
-            {missingFacet && (
-              <LayerTag facet={missingFacet.facet} value={null} choices={missingFacet.options} busy={busy} onPick={(code) => edit(missingFacet.facet, code)} />
-            )}
-          </div>
-        </section>
-      )}
-      {busy && (
-        <section className="card s2e4-card" aria-busy="true" role="status" data-testid="s2e4-lego-busy">
-          <h2 className="s2e4-h">Đang tìm bài…</h2>
-          {slow && (
-            <>
-              <p className="lg-small">Đã quá 20 giây. Thầy cô có thể đợi thêm hoặc dừng; điều kiện đã nhập được giữ nguyên.</p>
-              <button type="button" className="btn ghost" onClick={stop} data-testid="s2e4-lego-stop">
-                <Icon name="x" />
-                Dừng
-              </button>
-            </>
-          )}
-        </section>
-      )}
+      {layersCard}
       {!busy && kind === 'unrecognized' && (
         <section className="card s2e4-card" data-testid="s2e4-lego-unknown">
           <p className="lg-ask">Tôi chưa nhận ra hình nào</p>
@@ -268,7 +299,100 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
           <p className="lg-small">Hoặc gõ câu trả lời vào ô trao đổi.</p>
         </section>
       )}
-      {!busy && (kind === 'matched' || kind === 'near') && <Suggestions session={session} primary={primary} busy={busy} onAction={act} />}
+      {!busy && (kind === 'matched' || kind === 'near') && <Suggestions session={session} primary={primary} busy={!!busy} hasDraft={hasDraft} onAction={act} />}
+    </>
+  );
+
+  const drafting = (d: Draft) => {
+    if (session.saved) {
+      return (
+        <SavePanel
+          saved={session.saved}
+          draft={d}
+          primary={primary}
+          busy={!!busy}
+          onAssign={() => setNotice('Giao bài sẽ nối ở bước nối máy chủ.')}
+          onShare={() => setNotice('Đề xuất vào Kho chung sẽ nối ở bước nối máy chủ.')}
+          onSimilar={create}
+          onNew={open}
+        />
+      );
+    }
+    if (session.duplicate) {
+      return (
+        <DuplicatePanel
+          duplicate={session.duplicate}
+          draft={d}
+          primary={primary}
+          busy={!!busy}
+          onUseExisting={() => apply(() => legoClient.use(id, session.duplicate!.code))}
+          onSaveAnyway={() => save(true)}
+        />
+      );
+    }
+    return (
+      <>
+        {layersCard}
+        <DraftPanel
+          draft={d}
+          primary={primary}
+          busy={!!busy}
+          aiMock={session.aiMock}
+          onAccept={(after) => apply(() => legoClient.accept(id, after))}
+          onReject={() => apply(() => legoClient.reject(id))}
+          onUndo={() => apply(() => legoClient.undo(id))}
+          onFinalize={() => save()}
+          onSolve={() => apply(() => legoClient.solveDraft(id), 'AI đang giải…')}
+          onEdit={() => type()}
+          onAddPart={() => type('Thêm ý: ')}
+          onVariant={create}
+          onDiscard={() => apply(() => legoClient.discard(id))}
+        />
+      </>
+    );
+  };
+
+  const work = (
+    <div key="work" className="lg-work">
+      {session.refusal && !busy && (
+        <div ref={refusal} className="lg-refusal" role="status" data-testid="s2e4-lego-refusal">
+          <Icon name="warn" inline />
+          <MathText text={session.refusal} inline />
+        </div>
+      )}
+      {failed && !image && <ErrorNotice error={failed.error} onRetry={failed.retry} primary={!hasDraft} testId="s2e4-lego-error" />}
+      {busy && (
+        <section className="card s2e4-card" aria-busy="true" role="status" data-testid="s2e4-lego-busy">
+          <h2 className="s2e4-h">{busy}</h2>
+          {slow && (
+            <>
+              <p className="lg-small">Đã quá 20 giây. Thầy cô có thể đợi thêm hoặc dừng; điều kiện đã nhập được giữ nguyên.</p>
+              <button type="button" className="btn ghost" onClick={stop} data-testid="s2e4-lego-stop">
+                <Icon name="x" />
+                Dừng
+              </button>
+            </>
+          )}
+        </section>
+      )}
+      {image ? (
+        <ImageReview
+          read={image.read}
+          url={image.url}
+          primary={primary}
+          busy={!!busy}
+          aiMock={session.aiMock}
+          failed={failed}
+          onCells={(cells) => reread(() => legoClient.updateCells(image.read.draftId, cells))}
+          onStatement={(statement) => reread(() => legoClient.updateStatement(image.read.draftId, statement))}
+          onConfirm={() => apply(() => legoClient.openFromImage(image.read.draftId), 'Đang tìm bài…', () => setImage(null))}
+          onOther={() => setImage(null)}
+        />
+      ) : draft ? (
+        drafting(draft)
+      ) : (
+        searching()
+      )}
       {notice && (
         <p className="lg-small" role="status" data-testid="s2e4-lego-notice">
           {notice}
@@ -282,9 +406,11 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
       <header className="s2e4-row">
         <h1 className="s2e4-title">Soạn đề</h1>
         <ol className="lg-steps">
-          <li className="on" aria-current="step">1 · Tìm đề</li>
-          <li>2 · Chỉnh đề</li>
-          <li>3 · Chốt đề</li>
+          {['1 · Tìm đề', '2 · Chỉnh đề', '3 · Chốt đề'].map((label, i) => (
+            <li key={label} className={step === i + 1 ? 'on' : undefined} aria-current={step === i + 1 ? 'step' : undefined}>
+              {label}
+            </li>
+          ))}
         </ol>
         <span className="s2e4-grow" />
         {session.aiMock && (
@@ -294,7 +420,7 @@ export function LegoPage({ onAction }: { onAction?: (a: LegoAction) => void }) {
           </span>
         )}
         {legoClient.temp && <span className="chip yel">Dữ liệu tạm</span>}
-        {kind !== 'start' && (
+        {(kind !== 'start' || image) && !session.saved && (
           <button type="button" className="btn ghost" onClick={open} data-testid="s2e4-lego-new">
             <Icon name="plus" />
             Ra đề mới

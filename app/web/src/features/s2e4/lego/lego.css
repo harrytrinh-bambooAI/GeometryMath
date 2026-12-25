@@ -359,3 +359,130 @@
     top: auto;
   }
 }
+
+/* FE-2, FE-3: ảnh đề, bài đầy đủ, lời giải, bản nháp, sau chốt. */
+.lg-page .btn {
+  min-width: var(--touch);
+}
+.lg-drop.over {
+  border: 2px dashed var(--pri-line);
+  background: var(--pri-s);
+}
+.lg-photo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.lg-thumb {
+  min-height: var(--touch);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--soft);
+  cursor: zoom-in;
+}
+.lg-thumb img {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
+}
+.lg-big {
+  max-width: 96vw;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+}
+.lg-big img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+}
+.lg-page .s2e3-cell-line {
+  font-family: var(--font-math);
+  line-height: 2.4;
+}
+.lg-page .s2e3-unsure {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.lg-page .s2e3-cell-input {
+  min-height: var(--touch);
+}
+.lg-page textarea {
+  width: 100%;
+}
+@container (max-width: 640px) {
+  .lg-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lg-answer,
+.lg-label,
+.lg-refusal {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--grn);
+  border-radius: var(--r-chip);
+  background: var(--grn-s);
+  font-family: var(--font-math);
+  overflow-wrap: anywhere;
+}
+/* DQ-LEGO-23: chưa kiểm được thì không tô xanh. */
+.lg-answer.unchecked,
+.lg-label.ai,
+.lg-refusal {
+  border-left-color: var(--yel-t);
+  background: var(--yel-s);
+}
+.lg-label {
+  font-weight: 700;
+}
+.lg-solution {
+  display: grid;
+  gap: 8px;
+}
+.lg-sol {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--soft);
+  font-family: var(--font-math);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.lg-page .lg-solution summary.lg-link {
+  display: flex;
+}
+.s2e4-diff.plain .s2e4-diff-cell.before .s2e4-diff-text {
+  text-decoration: none;
+}
+.lg-done {
+  border-left: 4px solid var(--grn);
+}
+.lg-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--gap);
+}
+@media (max-width: 720px) {
+  .lg-page .s2e4-diff {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* DQ-LEGO 6.3 (c): ô gõ một dòng, tự cao tối đa 4; nhãn chỉ cho trình đọc màn hình. */
+  .lg-chat .s2e4-compose > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .lg-chat .s2e4-compose textarea {
+    field-sizing: content;
+    min-height: var(--touch);
+    max-height: calc(4lh + 16px);
+  }
+}
