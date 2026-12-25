@@ -188,22 +188,22 @@
 {"id": "ck5-o61", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.MC.PT"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o62", "E": [], "parts": [{"id": "a", "O": "O.MC.DOC"}, {"id": "b", "O": "O.MC.PT"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w0", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
-{"id": "ck5-w3", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng"}
-{"id": "ck5-w4", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng"}
-{"id": "ck5-w5", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ lực căng"}
-{"id": "ck5-w6", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ lực căng"}
-{"id": "ck5-w7", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hỏi sin góc dây cáp qua cân bằng lực"}
-{"id": "ck5-w8", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ lực căng"}
-{"id": "ck5-w9", "E": [], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — chiều dài dây tối thiểu theo lực căng"}
-{"id": "ck5-w10", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng"}
-{"id": "ck5-w11", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — cân bằng lực"}
-{"id": "ck5-w12", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — cân bằng lực"}
-{"id": "ck5-w12b", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực"}
-{"id": "ck5-w13", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực"}
-{"id": "ck5-w14", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực"}
-{"id": "ck5-w15", "E": [], "parts": [{"id": "a", "C": "C.VEC", "P": []}, {"id": "b", "C": "C.VEC", "P": []}, {"id": "c", "C": "C.VEC", "P": []}, {"id": "d", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực"}
-{"id": "ck5-w16", "E": [], "parts": [{"id": "a", "C": "C.VEC", "P": []}, {"id": "b", "C": "C.DAI", "P": []}, {"id": "c", "C": "C.VEC", "P": []}, {"id": "d", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của trọng lực"}
-{"id": "ck5-w17", "E": [], "parts": [{"id": "a", "C": "C.VEC", "P": []}, {"id": "b", "C": "C.VEC", "P": []}, {"id": "c", "C": "C.VEC", "P": []}, {"id": "d", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lực, lực căng"}
+{"id": "ck5-w3", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng"}
+{"id": "ck5-w4", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng"}
+{"id": "ck5-w5", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ lực căng"}
+{"id": "ck5-w6", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ lực căng"}
+{"id": "ck5-w7", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hỏi sin góc dây cáp qua cân bằng lực"}
+{"id": "ck5-w8", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ lực căng"}
+{"id": "ck5-w9", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — chiều dài dây tối thiểu theo lực căng"}
+{"id": "ck5-w10", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng"}
+{"id": "ck5-w11", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — cân bằng lực"}
+{"id": "ck5-w12", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — cân bằng lực"}
+{"id": "ck5-w12b", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực"}
+{"id": "ck5-w13", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực"}
+{"id": "ck5-w14", "E": [], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực"}
+{"id": "ck5-w15", "E": [], "parts": [{"id": "a", "C": "C.VEC.LUC", "P": []}, {"id": "b", "C": "C.VEC.LUC", "P": []}, {"id": "c", "C": "C.VEC.LUC", "P": []}, {"id": "d", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực"}
+{"id": "ck5-w16", "E": [], "parts": [{"id": "a", "C": "C.VEC.LUC", "P": []}, {"id": "b", "C": "C.DAI", "P": []}, {"id": "c", "C": "C.VEC.LUC", "P": []}, {"id": "d", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của trọng lực"}
+{"id": "ck5-w17", "E": [], "parts": [{"id": "a", "C": "C.VEC.LUC", "P": []}, {"id": "b", "C": "C.VEC.LUC", "P": []}, {"id": "c", "C": "C.VEC.LUC", "P": []}, {"id": "d", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lực, lực căng"}
 {"id": "ck5-w18", "E": [["E.TAM", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w19", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w20", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
@@ -220,13 +220,13 @@
 {"id": "ck5-w30", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.VEC.TOADO"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w31", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w32", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w33", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
+{"id": "ck5-w33", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "day-du", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — phân tích trọng lực lên ba chân rồi tính F1·F2"}
 {"id": "ck5-w34", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-w35", "E": [["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-PHU"]}], "sol": "day-du", "note": "góc liên kết trong tứ diện đều: hai đoạn nối trọng tâm với đỉnh (điểm sinh từ E)"}
 {"id": "ck5-w36", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w37", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-w38", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w39", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — tổng hợp lực trên tứ diện đều"}
+{"id": "ck5-w39", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.VEC.LUC", "P": []}], "sol": "day-du", "note": "C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — tổng hợp lực trên tứ diện đều"}
 {"id": "ck5-w40", "E": [["E.DIEM-THUOC", "S.KHAC"]], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "day-du", "note": "đường vuông góc chung \"ngắn nhất\": theo luật ưu tiên cực trị"}
 {"id": "ck5-w41", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.VTTD"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm (ý c)"}
 {"id": "ck5-w42", "E": [], "parts": [{"id": "a", "O": "O.KC"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm (ý a, c)"}
@@ -248,13 +248,13 @@
 {"id": "ck5-t13", "E": [["E.TI-SO", "S.CANH"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "day-du", "note": ""}
 {"id": "ck5-t14", "E": [["E.TI-SO", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "ck5-t15", "E": [["E.TRUNG-DIEM", "S.CANH"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
-{"id": "ck5-s0", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "so-luoc", "note": "THIEU-NUT: C.VT.THUA-NHAN (vận dụng tính chất thừa nhận vào thực tế)"}
+{"id": "ck5-s0", "E": [], "parts": [{"id": "_", "C": "C.VT.THUA-NHAN", "P": []}], "sol": "so-luoc", "note": "C.VT.THUA-NHAN (vận dụng tính chất thừa nhận vào thực tế)"}
 {"id": "ck5-s1", "E": [], "parts": [{"id": "_", "C": "C.GT.TUYEN", "P": []}], "sol": "day-du", "note": "giải thích: giao của mặt phẳng tia laser với tường là đường thẳng"}
-{"id": "ck5-s2", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VT.THUA-NHAN (ba điểm xác định một mặt phẳng)"}
+{"id": "ck5-s2", "E": [], "parts": [{"id": "_", "C": "C.VT.THUA-NHAN", "P": []}], "sol": "day-du", "note": "C.VT.THUA-NHAN (ba điểm xác định một mặt phẳng)"}
 {"id": "ck5-s3", "E": [], "parts": [{"id": "_", "C": "C.GT.TUYEN", "P": []}], "sol": "day-du", "note": ""}
 {"id": "ck5-s4", "E": [], "parts": [{"id": "_", "C": "C.GT.TUYEN", "P": []}], "sol": "day-du", "note": ""}
 {"id": "ck5-s5", "E": [], "parts": [{"id": "_", "C": "C.GT.TUYEN", "P": []}], "sol": "day-du", "note": ""}
-{"id": "ck5-s5b", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VT.THUA-NHAN (xác định mặt phẳng)"}
+{"id": "ck5-s5b", "E": [], "parts": [{"id": "_", "C": "C.VT.THUA-NHAN", "P": []}], "sol": "day-du", "note": "C.VT.THUA-NHAN (xác định mặt phẳng)"}
 {"id": "ck5-s7", "E": [], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "day-du", "note": ""}
 {"id": "ck5-s8", "E": [], "parts": [{"id": "_", "C": "C.SS.DT-DT", "P": []}], "sol": "day-du", "note": ""}
 {"id": "ck5-s9", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "day-du", "note": ""}

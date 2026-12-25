@@ -345,7 +345,7 @@ export function DraftPanel({
         {!draft.solution && <p className="lg-small">Bản nháp chưa có lời giải cho đề này.</p>}
         {!p && (
           <div className="s2e4-row">
-            {!canFinalize(draft) && (
+            {!canFinalize(draft) && !draft.solutionStale && (
               <button type="button" className={btn(primary === 'solve')} disabled={busy} onClick={onSolve} data-testid="s2e4-lego-solve">
                 <Icon name="spark" />
                 Tạo lời giải với AI
@@ -382,23 +382,24 @@ export function DraftPanel({
         )}
       </section>
       {draft.solutionStale && !p && (
-        <section className="card s2e4-card" data-testid="s2e4-lego-stale">
+        <section className="card s2e4-card lg-stale" data-testid="s2e4-lego-stale">
           <p className="lg-label ai" role="status">
             <Icon name="warn" inline />
-            Lời giải chưa cập nhật theo đề mới. Thầy cô soạn lại lời giải trước khi chốt.
+            Lời giải cũ, chưa cập nhật theo đề mới
           </p>
+          <p className="lg-small">Tạo lại lời giải cho đề mới rồi mới chốt được đề.</p>
           {draft.staleSolution && (
-            <details>
-              <summary className="lg-link">
-                <Icon name="file" />
-                Xem lời giải của đề cũ
-              </summary>
-              <div className="lg-sol" data-math>
-                {draft.staleAnswer && <MathText text={typesetPlain(`Đáp số cũ: ${draft.staleAnswer}`)} as="div" />}
-                <FigureText text={draft.staleSolution} />
-              </div>
-            </details>
+            <div className="lg-sol" data-math data-testid="s2e4-lego-stale-solution">
+              {draft.staleAnswer && <MathText text={typesetPlain(`Đáp số cũ: ${draft.staleAnswer}`)} as="div" />}
+              <FigureText text={draft.staleSolution} />
+            </div>
           )}
+          <div className="s2e4-row">
+            <button type="button" className={btn(primary === 'solve')} disabled={busy} onClick={onSolve} data-testid="s2e4-lego-solve">
+              <Icon name="spark" />
+              Tạo lại lời giải
+            </button>
+          </div>
         </section>
       )}
       {p?.warning ? (

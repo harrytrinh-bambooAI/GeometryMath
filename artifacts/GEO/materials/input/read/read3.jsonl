@@ -29,7 +29,7 @@
 {"id":"lop11-151","E":[],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[]},{"id":"b","C":"C.VG.DT-DT","P":[]},{"id":"c","C":"C.VG.DT-DT","P":[]}],"sol":"day-du","note":""}
 {"id":"lop11-158","E":[["E.GIAO",null],["E.TI-SO","S.CANH-BEN"],["E.MP-PHU",null]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.DAI","P":[]}],"sol":"day-du","note":""}
 {"id":"lop11-175","E":[["E.DIEM-THUOC","S.CANH-BEN"],["E.GIAO",null]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.TUYEN","P":[]},{"id":"c","C":"C.GT.TUYEN","P":[]}],"sol":"day-du","note":""}
-{"id":"lop11-180","E":[],"parts":[{"id":"a","C":"C.KC.DIEM-DT","P":["P.DAY","P.MAT-BEN"],"unsure":["C"]},{"id":"b","C":"C.KC.SS","P":["P.DAY","P.MAT-BEN","P.MAT-CHEO","P.MAT-XIEN"]},{"id":"c","C":"C.KC.SS","P":["P.MAT-XIEN"]},{"id":"d","C":"C.KC.SS","P":["P.MAT-BEN","P.MAT-XIEN"]}],"sol":"so-luoc","note":"ý a: khoảng cách hai đường song song, không có node riêng; lời giải thiếu ý c, d"}
+{"id":"lop11-180","E":[],"parts":[{"id":"a","C":"C.KC.DT-SS","P":["P.DAY","P.MAT-BEN"]},{"id":"b","C":"C.KC.SS","P":["P.DAY","P.MAT-BEN","P.MAT-CHEO","P.MAT-XIEN"]},{"id":"c","C":"C.KC.SS","P":["P.MAT-XIEN"]},{"id":"d","C":"C.KC.SS","P":["P.MAT-BEN","P.MAT-XIEN"]}],"sol":"so-luoc","note":"ý a: khoảng cách hai đường song song, không có node riêng; lời giải thiếu ý c, d · C.KC.DT-SS (khoảng cách hai đường thẳng song song) — ý a: CC′∥AA′, C′D′∥AB; thay nhãn tạm C.KC.DIEM-DT"}
 {"id":"lop11-185","E":[["E.TRUNG-DIEM","S.CANH"],["E.DIEM-THUOC","S.CANH"],["E.MP-PHU",null],["E.GIAO",null]],"parts":[{"id":"a","C":"C.GT.DIEM","P":[]},{"id":"b","C":"C.GT.HINH-CHIEU","P":[]}],"sol":"day-du","note":""}
 {"id":"lop11-187","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-PHU"]}],"sol":"khong","note":""}
 {"id":"lop11-188","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.VG.MP-MP","P":[]},{"id":"b","C":"C.GOC.MP-MP","P":["P.MAT-BEN","P.MAT-CHEO"]}],"sol":"so-luoc","note":"lời giải bị cụt trước kết quả ý b"}
@@ -211,7 +211,7 @@
 {"id":"thithu-2025-namdinh1-tln3","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"khong","note":""}
 {"id":"thithu-2025-namdinh1-tn12","E":[],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
 {"id":"thithu-2025-namdinh1-tn7","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
-{"id":"thithu-2025-namdinhhk2-ds3","E":[],"parts":[{"id":"a","C":"C.VEC","P":[]},{"id":"b","C":"C.VEC","P":[]},{"id":"c","C":"C.VEC","P":[]},{"id":"d","C":"C.VEC","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-namdinhhk2-ds3","E":[],"parts":[{"id":"a","C":"C.VEC","P":[]},{"id":"b","C":"C.VEC","P":[]},{"id":"c","C":"C.VEC.LUC","P":[]},{"id":"d","C":"C.VEC.LUC","P":[]}],"sol":"khong","note":"C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — ý c, d về trọng lực / lực căng; ý a, b là đẳng thức vectơ thuần hình"}
 {"id":"thithu-2025-nghean1-p3-phaniiicau1","E":[],"parts":[{"id":"_","O":"O.KC"}],"sol":"day-du","note":""}
 {"id":"thithu-2025-ninhbinh3-p2-phanicau11","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
 {"id":"thithu-2025-ninhbinh3-p3-phaniicau4","E":[],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.DAI","P":[]},{"id":"c","C":"C.TT.KHOI","P":[]},{"id":"d","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
@@ -224,7 +224,7 @@
 {"id":"thithu-2025-quangninh-p2-phaniicau2","E":[],"parts":[{"id":"a","O":"O.DT.PT"},{"id":"b","O":"O.MC.PT"},{"id":"c","O":"O.KC"},{"id":"d","O":"O.VTTD"}],"sol":"so-luoc","note":"lời giải chỉ có ý a, b"}
 {"id":"thithu-2025-soctrang-tn8","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"khong","note":""}
 {"id":"thithu-2025-thaibinh-tn12","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"khong","note":""}
-{"id":"thithu-2025-thainguyen1-tln4","E":[],"parts":[{"id":"_","O":"O.VEC.TVH"}],"sol":"khong","note":""}
+{"id":"thithu-2025-thainguyen1-tln4","E":[],"parts":[{"id":"_","O":"O.VEC.LUC"}],"sol":"khong","note":"O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng ba dây cáp"}
 {"id":"thithu-2025-thainguyen2-p1-phanicau6","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
 {"id":"thithu-2025-thainguyen2-p2-phaniicau2","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.MC.PT"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.VTTD"}],"sol":"khong","note":""}
 {"id":"thithu-2025-thanhhoa2-p7-phanicau9","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"khong","note":""}

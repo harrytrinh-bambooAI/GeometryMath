@@ -111,6 +111,27 @@
 {"set":"query-dev","q":"chóp đều tam giác, tính thể tích","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.DEU","Q":"Q.DEU","C":"C.TT.KHOI","A":"A.TINH"}}
 {"set":"query-dev","q":"chop deu tu giac","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU"}}
 {"set":"query-dev","q":"lăng trụ đều tứ giác, tính thể tích","layers":{"M":"M.KHOI","H":"H.LT.TUG","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"query-dev","q":"soạn bài vectơ tính lực căng dây, hỏi độ lớn mỗi lực","layers":{"C":"C.VEC.LUC","A":"A.TINH"}}
+{"set":"query-dev","q":"tính hợp lực của ba lực đồng quy trong hình hộp","layers":{"M":"M.KHOI","H":"H.HOP","C":"C.VEC.LUC","A":"A.TINH"}}
+{"set":"query-dev","q":"bài toán cân bằng lực treo đèn chùm hình chóp tứ giác đều","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU","C":"C.VEC.LUC","A":"A.TINH"}}
+{"set":"query-dev","q":"tinh trong luong vat treo tren ba soi day","layers":{"C":"C.VEC.LUC","A":"A.TINH"}}
+{"set":"query-dev","q":"trong Oxyz, tìm hợp lực tác dụng lên vật","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"set":"query-dev","q":"oxyz tính lực căng của ba sợi cáp","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"set":"query-dev","q":"bài tọa độ Oxyz về công sinh ra bởi lực","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"set":"query-dev","q":"oxyz, cân bằng lực, tìm trọng lượng vật","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"set":"query-dev","q":"tính khoảng cách giữa hai đường thẳng song song","layers":{"C":"C.KC.DT-SS","A":"A.TINH"}}
+{"set":"query-dev","q":"hình lập phương, kc giữa 2 đt song song","layers":{"M":"M.KHOI","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.KC.DT-SS","A":"A.TINH"}}
+{"set":"query-dev","q":"bài tìm khoảng cách giữa hai cạnh bên song song của lăng trụ tam giác","layers":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC.DT-SS","A":"A.TINH"}}
+{"set":"query-dev","q":"khoang cach giua hai duong thang song song","layers":{"C":"C.KC.DT-SS","A":"A.TINH"}}
+{"set":"query-dev","q":"câu hỏi về tính chất thừa nhận trong thực tế","layers":{"C":"C.VT.THUA-NHAN","A":"A.TINH"}}
+{"set":"query-dev","q":"ba điểm không thẳng hàng xác định một mặt phẳng","layers":{"C":"C.VT.THUA-NHAN","A":"A.TINH"}}
+{"set":"query-dev","q":"bài có bao nhiêu mặt phẳng đi qua ba điểm cho trước","layers":{"C":"C.VT.THUA-NHAN","A":"A.TINH"}}
+{"set":"query-dev","q":"tại sao kiềng ba chân không bị cập kênh","layers":{"C":"C.VT.THUA-NHAN","A":"A.TINH"}}
+{"set":"query-dev","q":"bài tứ diện đều có vẽ thêm đỉnh tạo hình bình hành","layers":{"M":"M.KHOI","H":"H.TUDIEN","D":"D.TG.DEU","Q":"Q.DEU","E":["E.DINH-VE-THEM"]}}
+{"set":"query-dev","q":"cho chóp S.ABC, dựng thêm điểm D để ABCD là hình bình hành, tính thể tích","layers":{"M":"M.KHOI","H":"H.CHOP.TG","E":["E.DINH-VE-THEM"],"C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"query-dev","q":"lăng trụ có đỉnh vẽ thêm, tính góc giữa hai đường thẳng","layers":{"M":"M.KHOI","H":"H.LT","E":["E.DINH-VE-THEM"],"C":"C.GOC.DT-DT","A":"A.TINH"}}
+{"set":"query-dev","q":"chóp S.ABC, tính $d\\big(B,(SAC)\\big)$","layers":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.KC.DIEM-MP","A":"A.TINH"}}
+{"set":"query-dev","q":"chóp S.ABC, tính $d\\Bigl(A,(SBC)\\Bigr)$","layers":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.KC.DIEM-MP","A":"A.TINH"}}
 {"set":"khong-dau","q":"toi can bai hinh chop s.abc co day la tam giac can tai a, sa vuong goc voi day, h va k lan luot la trung diem cua sb, sc. tinh goc giua mat phang (ahk) va mat phang (abc).","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.CAN","Q":"Q.CHAN.DINH","E":["E.TRUNG-DIEM"],"C":"C.GOC.MP-MP","A":"A.TINH"}}
 {"set":"khong-dau","q":"cho toi bai hinh chop tu giac co day la hinh vuong, canh ben sa vuong goc voi day, tinh the tich khoi chop.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH","C":"C.TT.KHOI","A":"A.TINH"}}
 {"set":"khong-dau","q":"soan giup toi mot bai hinh chop s.abcd day la hinh chu nhat, mat ben sab la tam giac deu nam trong mat phang vuong goc voi day, tinh khoang cach tu a den mat phang (sbd).","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.CN","Q":"Q.CHAN.CANH","C":"C.KC.DIEM-MP","A":"A.TINH"}}
@@ -224,6 +245,27 @@
 {"set":"khong-dau","q":"chop deu tam giac, tinh the tich","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.DEU","Q":"Q.DEU","C":"C.TT.KHOI","A":"A.TINH"}}
 {"set":"khong-dau","q":"chop deu tu giac","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU"}}
 {"set":"khong-dau","q":"lang tru deu tu giac, tinh the tich","layers":{"M":"M.KHOI","H":"H.LT.TUG","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"khong-dau","q":"soan bai vecto tinh luc cang day, hoi do lon moi luc","layers":{"C":"C.VEC.LUC","A":"A.TINH"}}
+{"set":"khong-dau","q":"tinh hop luc cua ba luc dong quy trong hinh hop","layers":{"M":"M.KHOI","H":"H.HOP","C":"C.VEC.LUC","A":"A.TINH"}}
+{"set":"khong-dau","q":"bai toan can bang luc treo den chum hinh chop tu giac deu","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU","C":"C.VEC.LUC","A":"A.TINH"}}
+{"set":"khong-dau","q":"tinh trong luong vat treo tren ba soi day","layers":{"C":"C.VEC.LUC","A":"A.TINH"}}
+{"set":"khong-dau","q":"trong oxyz, tim hop luc tac dung len vat","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"set":"khong-dau","q":"oxyz tinh luc cang cua ba soi cap","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"set":"khong-dau","q":"bai toa do oxyz ve cong sinh ra boi luc","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"set":"khong-dau","q":"oxyz, can bang luc, tim trong luong vat","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"set":"khong-dau","q":"tinh khoang cach giua hai duong thang song song","layers":{"C":"C.KC.DT-SS","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh lap phuong, kc giua 2 dt song song","layers":{"M":"M.KHOI","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.KC","A":"A.TINH"}}
+{"set":"khong-dau","q":"bai tim khoang cach giua hai canh ben song song cua lang tru tam giac","layers":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC.DT-SS","A":"A.TINH"}}
+{"set":"khong-dau","q":"khoang cach giua hai duong thang song song","layers":{"C":"C.KC.DT-SS","A":"A.TINH"}}
+{"set":"khong-dau","q":"cau hoi ve tinh chat thua nhan trong thuc te","layers":{"M":"M.TRON-XOAY","H":"H.CAU"}}
+{"set":"khong-dau","q":"ba diem khong thang hang xac dinh mot mat phang","layers":{"C":"C.VT.THUA-NHAN","A":"A.TINH"}}
+{"set":"khong-dau","q":"bai co bao nhieu mat phang di qua ba diem cho truoc","layers":{"C":"C.VT.THUA-NHAN","A":"A.TINH"}}
+{"set":"khong-dau","q":"tai sao kieng ba chan khong bi cap kenh","layers":{}}
+{"set":"khong-dau","q":"bai tu dien deu co ve them dinh tao hinh binh hanh","layers":{"M":"M.KHOI","H":"H.TUDIEN","D":"D.TG.DEU","Q":"Q.DEU"}}
+{"set":"khong-dau","q":"cho chop s.abc, dung them diem d de abcd la hinh binh hanh, tinh the tich","layers":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"khong-dau","q":"lang tru co dinh ve them, tinh goc giua hai duong thang","layers":{"M":"M.KHOI","H":"H.LT","C":"C.GOC.DT-DT","A":"A.TINH"}}
+{"set":"khong-dau","q":"chop s.abc, tinh $d\\big(b,(sac)\\big)$","layers":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.KC.DIEM-MP","A":"A.TINH"}}
+{"set":"khong-dau","q":"chop s.abc, tinh $d\\bigl(a,(sbc)\\bigr)$","layers":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.KC.DIEM-MP","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Cho hình lăng trụ đứng $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình thoi. Biết $AC=2$, $AA'=\\sqrt3$. Tính góc giữa hai mặt phẳng $(AB'D')$ và $(CB'D')$.","layers":{"M":"M.KHOI","H":"H.LT.TUG","D":"D.TUG.THOI","Q":"Q.DUNG","C":"C.GOC.MP-MP","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Trong không gian với hệ trục tọa độ $Oxyz$, mặt phẳng $(P): x+2y-z-2=0$ cắt trục hoành tại điểm có tọa độ","layers":{"M":"M.OXYZ","E":["E.GIAO","E.MP-PHU"],"O":"O.VEC.TOADO","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABCD$ có đáy là hình vuông, $SA$ vuông góc với đáy.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH"}}
@@ -273,7 +315,7 @@
 {"set":"de-trong-kho","q":"Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có độ dài cạnh đáy bằng $a$ và chiều cao bằng $2a$. Thể tích của khối cầu ngoại tiếp hình lăng trụ $ABC.A'B'C'$ bằng","layers":{"M":"M.KHOI","H":"H.LT.TG","D":"D.TG.DEU","Q":"Q.DUNG","C":"C.MC.NGOAI","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Bạn A muốn làm các viên nước đá có dạng khối chóp cụt tứ giác đều có đáy lớn bằng $3$ cm, đáy nhỏ bằng $1{,}5$ cm và cao $3$ cm bằng cách dùng khay đá, mỗi khay sẽ tạo được $6$ viên đá. Hỏi bạn A cần ít nhất bao nhiêu khay để chứa đồng thời $2$ lít nước?","layers":{"M":"M.KHOI","H":"H.CHOP-CUT","D":"D.TUG.VUONG","Q":"Q.DEU","A":"A.CUC-TRI"}}
 {"set":"de-trong-kho","q":"Cho hình lập phương $ABCDEFGH$, góc giữa hai đường thẳng $EG$ và $BC$ là","layers":{"M":"M.KHOI","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.GOC.DT-DT","A":"A.TINH"}}
-{"set":"de-trong-kho","q":"Gia tốc của một vật có cùng hướng với lực tác dụng lên vật. Độ lớn của gia tốc tỉ lệ thuận với độ lớn của lực và tỉ lệ nghịch với khối lượng của vật được tính bởi công thức $\\vec F=m\\vec a$. Trong đó $\\vec a$ là vectơ gia tốc $(m/s^2)$, $\\vec F$ là vectơ lực (N) tác dụng lên vật, $m$(kg) là khối lượng của vật. Muốn truyền cho quả bóng có khối lượng $0{,}5$ kg một gia tốc $50$ m/s$^2$ thì cần một lực đá có độ lớn là bao nhiêu Newton","layers":{"C":"C.VEC","A":"A.TINH"}}
+{"set":"de-trong-kho","q":"Gia tốc của một vật có cùng hướng với lực tác dụng lên vật. Độ lớn của gia tốc tỉ lệ thuận với độ lớn của lực và tỉ lệ nghịch với khối lượng của vật được tính bởi công thức $\\vec F=m\\vec a$. Trong đó $\\vec a$ là vectơ gia tốc $(m/s^2)$, $\\vec F$ là vectơ lực (N) tác dụng lên vật, $m$(kg) là khối lượng của vật. Muốn truyền cho quả bóng có khối lượng $0{,}5$ kg một gia tốc $50$ m/s$^2$ thì cần một lực đá có độ lớn là bao nhiêu Newton","layers":{"C":"C.VEC.LUC","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABC$ có đáy là tam giác vuông tại $B$, $AB=a$, $BC=a\\sqrt3$, $SA=2a$, $SA\\perp(ABC)$.","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.VUONG","Q":"Q.CHAN.DINH"}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABCD$ có đáy là hình bình hành.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.BH"}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABCD$ có đáy là hình vuông, mặt bên $SAB$ là tam giác vuông cân tại $S$ với $SA=a$, $(SAB)$ vuông góc với đáy. Gọi $H$ là trung điểm $AB$.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH","E":["E.TRUNG-DIEM"]}}
@@ -432,7 +474,7 @@
 {"set":"de-trong-kho","q":"Cho hình hộp $ABCD.A'B'C'D'$ và điểm $M$ nằm giữa hai điểm $A$ và $B$. Gọi $(P)$ là mặt phẳng đi qua $M$ và song song với mặt phẳng $(AB'D')$. Mặt phẳng $(P)$ cắt hình hộp theo thiết diện là hình gì?","layers":{"M":"M.KHOI","H":"H.HOP","E":["E.MP-PHU"],"C":"C.GT.HINH-GI","A":"A.DUNG"}}
 {"set":"de-trong-kho","q":"Trong không gian tọa độ $Oxyz$, phương trình mặt cầu tâm $I(2;-3;-4)$, bán kính bằng $4$ có phương trình là","layers":{"M":"M.OXYZ","H":"H.CAU","E":["E.TAM"],"O":"O.MC.PT","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Trong không gian $Oxyz$ (đơn vị km), mặt $Oxy$ trùng mặt đất, $Ox$ hướng nam, $Oy$ hướng đông, $Oz$ hướng lên. Tại thời điểm bắt đầu quan sát, khinh khí cầu thứ nhất ở $A(2;1{,}5;0{,}5)$ bay thẳng về phía bắc với tốc độ 60 km/h, khinh khí cầu thứ hai ở $B(-1;-1;0{,}8)$ bay thẳng về phía đông với tốc độ 40 km/h; cả hai giữ nguyên độ cao. Khoảng cách ngắn nhất giữa hai khinh khí cầu bằng bao nhiêu km (làm tròn đến hàng phần trăm)?","layers":{"M":"M.OXYZ","O":"O.CUC-TRI","A":"A.CUC-TRI"}}
-{"set":"de-trong-kho","q":"Cho tứ diện $ABCD$. Gọi $M,N$ lần lượt là trung điểm của các cạnh $BC$ và $AC$. Trên cạnh $PD$ (nguồn viết vậy, đúng là $BD$) lấy điểm $P$ sao cho $DP=2PB$.","layers":{"M":"M.KHOI","H":"H.TUDIEN","E":["E.TI-SO","E.TRUNG-DIEM"]}}
+{"set":"de-trong-kho","q":"Cho tứ diện $ABCD$. Gọi $M,N$ lần lượt là trung điểm của các cạnh $BC$ và $AC$. Trên cạnh $PD$ lấy điểm $P$ sao cho $DP=2PB$.","layers":{"M":"M.KHOI","H":"H.TUDIEN","E":["E.TI-SO","E.TRUNG-DIEM"]}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.BH"}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, $AB\\parallel CD$ và $AB=2CD$.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.THANG"}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $AB=a$, $AD=2a$, $SA$ vuông góc với đáy, khoảng cách từ $A$ đến $(SBD)$ bằng $\\dfrac{2a}{3}$.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.CN","Q":"Q.CHAN.DINH"}}
@@ -445,7 +487,7 @@
 {"set":"de-trong-kho","q":"Cho tứ diện $ABCD$. $M$ là điểm thuộc $BC$ sao cho $MC=3MB$. Gọi $N$, $P$ lần lượt là trung điểm của $BD$ và $AD$. Điểm $Q$ là giao điểm của $AC$ với $(MNP)$. Tính $\\dfrac{QC}{QA}$.","layers":{"M":"M.KHOI","H":"H.TUDIEN","E":["E.DIEM-THUOC","E.GIAO","E.TRUNG-DIEM"],"C":"C.DAI","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông tại $A$, $AA'=AC=a$ và $AB=a\\sqrt{3}$. Khoảng cách từ điểm $A$ đến mặt phẳng $(A'BC)$ bằng","layers":{"M":"M.KHOI","H":"H.LT.TG","D":"D.TG.VUONG","Q":"Q.DUNG","C":"C.KC.DIEM-MP","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Trong không gian $Oxyz$, cho ba điểm $A(2;-1;1), B(-1;3;-1), C(5;-3;4)$.","layers":{"M":"M.OXYZ"}}
-{"set":"de-trong-kho","q":"Một chiếc điện thoại iphone được đặt trên một giá đỡ có ba chân với điểm đặt $S(0;0;20)$ và các điểm chạm mặt đất của ba chân lần lượt là $A(0;-6;0)$, $B(3\\sqrt3;3;0)$, $C(-3\\sqrt3;3;0)$ (đơn vị cm). Cho biết điện thoại có trọng lượng là $2$ N và ba lực tác dụng lên giá đỡ được phân bố như hình vẽ là ba lực $\\vec F_1,\\vec F_2,\\vec F_3$ có độ lớn bằng nhau. Biết tọa độ của lực $\\vec F_1=(a;b;c)$, khi đó $T=2a+5b+6c$ bằng","layers":{"M":"M.OXYZ","O":"O.VEC.TOADO","A":"A.CM"}}
+{"set":"de-trong-kho","q":"Một chiếc điện thoại iphone được đặt trên một giá đỡ có ba chân với điểm đặt $S(0;0;20)$ và các điểm chạm mặt đất của ba chân lần lượt là $A(0;-6;0)$, $B(3\\sqrt3;3;0)$, $C(-3\\sqrt3;3;0)$ (đơn vị cm). Cho biết điện thoại có trọng lượng là $2$ N và ba lực tác dụng lên giá đỡ được phân bố như hình vẽ là ba lực $\\vec F_1,\\vec F_2,\\vec F_3$ có độ lớn bằng nhau. Biết tọa độ của lực $\\vec F_1=(a;b;c)$, khi đó $T=2a+5b+6c$ bằng","layers":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.CM"}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh bằng $2$. Cạnh bên $SA=2\\sqrt{2}$. Hình chiếu vuông góc của đỉnh $S$ trên mặt phẳng $(ABCD)$ là điểm $I$ của thuộc đoạn $AC$ thỏa $AC=4AI$. Khoảng cách giữa đường thẳng $AD$ và $SB$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.TRONG","E":["E.TI-SO"]}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABC$ có $ABC$ là tam giác đều cạnh $a$, $SA$ vuông góc đáy, $SA=\\dfrac a2$.","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.DEU","Q":"Q.CHAN.DINH"}}
 {"set":"de-trong-kho","q":"Trong không gian $Oxyz$, cho mặt phẳng $(P):2x-y+3z-4=0$. Một vectơ pháp tuyến của $(P)$ có toạ độ là","layers":{"M":"M.OXYZ","E":["E.MP-PHU"],"O":"O.MP.VTPT","A":"A.TINH"}}
@@ -580,7 +622,7 @@
 {"set":"de-kem-y","q":"Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có độ dài cạnh đáy bằng $a$ và chiều cao bằng $2a$. Thể tích của khối cầu ngoại tiếp hình lăng trụ $ABC.A'B'C'$ bằng","layers":{"M":"M.KHOI","H":"H.LT.TG","D":"D.TG.DEU","Q":"Q.DUNG","C":"C.MC.NGOAI","A":"A.TINH"}}
 {"set":"de-kem-y","q":"Bạn A muốn làm các viên nước đá có dạng khối chóp cụt tứ giác đều có đáy lớn bằng $3$ cm, đáy nhỏ bằng $1{,}5$ cm và cao $3$ cm bằng cách dùng khay đá, mỗi khay sẽ tạo được $6$ viên đá. Hỏi bạn A cần ít nhất bao nhiêu khay để chứa đồng thời $2$ lít nước?","layers":{"M":"M.KHOI","H":"H.CHOP-CUT","D":"D.TUG.VUONG","Q":"Q.DEU","A":"A.CUC-TRI"}}
 {"set":"de-kem-y","q":"Cho hình lập phương $ABCDEFGH$, góc giữa hai đường thẳng $EG$ và $BC$ là","layers":{"M":"M.KHOI","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.GOC.DT-DT","A":"A.TINH"}}
-{"set":"de-kem-y","q":"Gia tốc của một vật có cùng hướng với lực tác dụng lên vật. Độ lớn của gia tốc tỉ lệ thuận với độ lớn của lực và tỉ lệ nghịch với khối lượng của vật được tính bởi công thức $\\vec F=m\\vec a$. Trong đó $\\vec a$ là vectơ gia tốc $(m/s^2)$, $\\vec F$ là vectơ lực (N) tác dụng lên vật, $m$(kg) là khối lượng của vật. Muốn truyền cho quả bóng có khối lượng $0{,}5$ kg một gia tốc $50$ m/s$^2$ thì cần một lực đá có độ lớn là bao nhiêu Newton","layers":{"C":"C.VEC","A":"A.TINH"}}
+{"set":"de-kem-y","q":"Gia tốc của một vật có cùng hướng với lực tác dụng lên vật. Độ lớn của gia tốc tỉ lệ thuận với độ lớn của lực và tỉ lệ nghịch với khối lượng của vật được tính bởi công thức $\\vec F=m\\vec a$. Trong đó $\\vec a$ là vectơ gia tốc $(m/s^2)$, $\\vec F$ là vectơ lực (N) tác dụng lên vật, $m$(kg) là khối lượng của vật. Muốn truyền cho quả bóng có khối lượng $0{,}5$ kg một gia tốc $50$ m/s$^2$ thì cần một lực đá có độ lớn là bao nhiêu Newton","layers":{"C":"C.VEC.LUC","A":"A.TINH"}}
 {"set":"de-kem-y","q":"Cho hình chóp $S.ABC$ có đáy là tam giác vuông tại $B$, $AB=a$, $BC=a\\sqrt3$, $SA=2a$, $SA\\perp(ABC)$. Tính khoảng cách từ $A$ đến $(SBC)$. Gọi $M$ là trung điểm $AC$. Tính khoảng cách từ $A$ đến $(SBM)$.","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.VUONG","Q":"Q.CHAN.DINH","C":"C.KC.DIEM-MP","A":"A.TINH"}}
 {"set":"de-kem-y","q":"Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Tìm giao tuyến của $(SCD)$ và $(SAB)$. Lấy $M$ trên đoạn $SA$ ($M\\ne S,A$), $(BCM)$ cắt $SD$ tại $N$. Tứ giác $CBMN$ là hình gì?","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.BH","C":"C.GT.HINH-GI","A":"A.DUNG"}}
 {"set":"de-kem-y","q":"Cho hình chóp $S.ABCD$ có đáy là hình vuông, mặt bên $SAB$ là tam giác vuông cân tại $S$ với $SA=a$, $(SAB)$ vuông góc với đáy. Gọi $H$ là trung điểm $AB$. Chứng minh $SH\\perp(ABCD)$. Gọi $\\alpha$ là góc giữa hai mặt phẳng $(SCD)$ và $(ABCD)$. Tính $\\tan\\alpha$. Tính khoảng cách từ $A$ đến $(SBD)$.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH","E":["E.TRUNG-DIEM"],"C":"C.KC.DIEM-MP","A":"A.TINH"}}

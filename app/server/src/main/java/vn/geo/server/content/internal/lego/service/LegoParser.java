@@ -112,7 +112,7 @@ public final class LegoParser {
     String c = null;
     String o = null;
     if (oxyz) {
-      o = pickO(ask.isEmpty() ? s : ask);
+      o = first("O.VEC.LUC", s) >= 0 ? "O.VEC.LUC" : pickO(ask.isEmpty() ? s : ask);
     } else if (!ask.isEmpty()) {
       c = pickC(ask, "A.CM".equals(a));
       if ("C.GOC".equals(c) || "C.KC".equals(c)) {
@@ -124,6 +124,13 @@ public final class LegoParser {
       }
       if (c != null) {
         c = child(c, ask);
+      }
+    }
+    if (!oxyz) { // tên bài nói rõ dạng, không cần động từ hỏi
+      for (String k : List.of("C.VEC.LUC", "C.VT.THUA-NHAN")) {
+        if ((c == null || k.startsWith(c + ".")) && first(k, s) >= 0) {
+          c = k;
+        }
       }
     }
     if (a == null && (c != null || o != null)) {
@@ -251,7 +258,7 @@ public final class LegoParser {
   // ---------- tách dữ kiện / câu hỏi ----------
 
   private static final Pattern ASK =
-      re("\\b(hỏi|câu hỏi|yêu cầu|tính|tìm(?! tòi)|chứng minh|cmr|xác định|dựng)\\b");
+      re("\\b(hỏi|câu hỏi|yêu cầu|tính|tìm(?! tòi)|chứng minh|cmr|xác định|dựng(?! thêm))\\b");
   private static final Pattern QTY =
       re(
           "(?<!biết )(?<!cho )\\b(thể tích|khoảng cách|góc giữa|góc nhị diện|diện tích|bán kính|độ dài"
@@ -425,6 +432,9 @@ public final class LegoParser {
     if (!proof && h.keySet().stream().anyMatch(k -> k.startsWith("C.GT."))) {
       h.keySet().removeIf(k -> k.startsWith("C.SS") || k.startsWith("C.VG"));
     }
+    if (h.containsKey("C.VEC.LUC")) { // bài lực: "độ dài hợp lực", "lực đồng quy" vẫn là bài lực
+      h.keySet().removeIf(k -> k.startsWith("C.DAI") || k.equals("C.GT.DONG-QUY"));
+    }
     for (String g : C_GROUPS) {
       List<String> family =
           h.keySet().stream().filter(k -> k.equals(g) || k.startsWith(g + ".")).toList();
@@ -432,7 +442,8 @@ public final class LegoParser {
         continue;
       }
       List<String> kids = family.stream().filter(k -> !k.equals(g)).toList();
-      for (String top : List.of("C.GT.HINH-CHIEU", "C.GT.DONG-QUY", "C.GT.HINH-GI", "C.KC.SS")) {
+      for (String top :
+          List.of("C.GT.HINH-CHIEU", "C.GT.DONG-QUY", "C.GT.HINH-GI", "C.KC.DT-SS", "C.KC.SS")) {
         if (kids.contains(top)) {
           return top;
         }
@@ -466,6 +477,7 @@ public final class LegoParser {
 
   private static final List<List<String>> O_TIERS =
       List.of(
+          List.of("O.VEC.LUC"),
           List.of("O.CUC-TRI"),
           List.of("O.MP.PT", "O.DT.PT", "O.MC.PT"),
           List.of("O.KC"),
@@ -638,7 +650,8 @@ public final class LegoParser {
         .toList();
   }
 
-  private static final List<String> NO_SUBJECT = List.of("E.DOI-XUNG", "E.GIAO", "E.MP-PHU");
+  private static final List<String> NO_SUBJECT =
+      List.of("E.DOI-XUNG", "E.GIAO", "E.MP-PHU", "E.DINH-VE-THEM");
   private static final Pattern DIAGONALS_MEET =
       re(
           "(?:[a-z] ?= ?ac ?∩ ?bd|(?:[a-z] là )?giao điểm (?:của )?(?:hai đường chéo )?ac (?:và|với) bd)");

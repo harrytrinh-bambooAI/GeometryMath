@@ -3,6 +3,7 @@ import { Icon } from '../../shared/ui/Icon.tsx';
 import type { CellView } from './api.ts';
 import { MSG } from './logic.ts';
 import { MathText } from '../../shared/math/MathText.tsx';
+import './ImageCells.css';
 
 interface Props {
   cells: CellView[];
@@ -12,6 +13,9 @@ interface Props {
   /** Biến đổi chữ ô đã chắc trước khi dựng công thức. */
   format?: (text: string) => string;
 }
+
+/** Nhãn chữ cho ô nghi đề in lỗi; số khớp với danh sách chú giải bên dưới (không chỉ phân biệt bằng màu). */
+const SuspectTag = ({ n }: { n: number }) => <span className="s2e3-suspect-tag">Nghi in lỗi {n}</span>;
 
 /**
  * Chữ đọc từ ảnh: ô có độ tin cậy dưới 0,80 tô vàng (BR-S2E3-07, DQ-02). Ô vàng sửa trực tiếp hoặc bấm "đúng".
@@ -30,15 +34,36 @@ export function ImageCells({ cells, busy, onChange, format = (text) => text }: P
       <p className="s2e3-cell-line" data-math>
         {cells.map((c) =>
           c.state === 'unsure' ? (
-            <span key={c.index} className="s2e3-cell s2e3-unsure" data-testid={`s2e3-cell-${c.index}`} data-state={c.state}>
-              <input
-                className="s2e3-cell-input"
-                aria-label={`Ô chưa chắc ${c.index + 1}`}
-                value={edits[c.index] ?? c.text}
-                onChange={(e) => setEdits({ ...edits, [c.index]: e.target.value })}
-                data-math
-                data-testid={`s2e3-cell-input-${c.index}`}
-              />
+            <span key={c.index} className={`s2e3-cell s2e3-unsure${c.suspect ? ' s2e3-suspect' : ''}`} data-testid={`s2e3-cell-${c.index}`} data-state={c.state}>
+              {c.suspect && <SuspectTag n={suspects.indexOf(c) + 1} />}
+              {c.suspect ? (
+                // BUG-LEGO-18: cả câu phải đọc được (công thức đã dựng); mã nguồn chỉ mở khi cần sửa
+                <>
+                  <span className="s2e3-suspect-text" data-math>
+                    <MathText text={format(edits[c.index] ?? c.text)} />
+                  </span>
+                  <details className="s2e3-suspect-edit">
+                    <summary>Sửa chữ ô này</summary>
+                    <textarea
+                      rows={4}
+                      className="s2e3-cell-input"
+                      aria-label={`Ô chưa chắc ${c.index + 1}`}
+                      value={edits[c.index] ?? c.text}
+                      onChange={(e) => setEdits({ ...edits, [c.index]: e.target.value })}
+                      data-testid={`s2e3-cell-input-${c.index}`}
+                    />
+                  </details>
+                </>
+              ) : (
+                <input
+                  className="s2e3-cell-input"
+                  aria-label={`Ô chưa chắc ${c.index + 1}`}
+                  value={edits[c.index] ?? c.text}
+                  onChange={(e) => setEdits({ ...edits, [c.index]: e.target.value })}
+                  data-math
+                  data-testid={`s2e3-cell-input-${c.index}`}
+                />
+              )}
               <button
                 type="button"
                 className="btn ghost s2e3-cell-btn"
@@ -54,7 +79,8 @@ export function ImageCells({ cells, busy, onChange, format = (text) => text }: P
               </button>
             </span>
           ) : (
-            <span key={c.index} className="s2e3-cell" data-testid={`s2e3-cell-${c.index}`} data-state={c.state}>
+            <span key={c.index} className={`s2e3-cell${c.suspect ? ' s2e3-suspect' : ''}`} data-testid={`s2e3-cell-${c.index}`} data-state={c.state}>
+              {c.suspect && <SuspectTag n={suspects.indexOf(c) + 1} />}
               <MathText text={format(c.text)} />{' '}
             </span>
           ),
@@ -63,14 +89,14 @@ export function ImageCells({ cells, busy, onChange, format = (text) => text }: P
       {suspects.length > 0 && (
         <div className="s2e3-unsure-note" role="status" data-testid="s2e3-suspects">
           <Icon name="warn" inline />
-          Đề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát:
-          <ul>
+          Đề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn "Nghi in lỗi":
+          <ol>
             {suspects.map((c) => (
               <li key={c.index}>
-                <MathText text={c.suspect} inline />
+                <MathText text={c.suspect ?? ''} inline />
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       )}
       {cells.some((c) => c.state === 'unsure') && (

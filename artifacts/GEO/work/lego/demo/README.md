@@ -1,5 +1,5 @@
 # Demo tương tác: chọn / gõ để ra đề
-Phiên bản: v1.04 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23, K-GEOUX28, K-GEOUX32
+Phiên bản: v1.05 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23, K-GEOUX28, K-GEOUX32, K-GEOUX35
 
 Hai demo: (1) trang tĩnh tương tác (dưới đây, K-GEOCAT16); (2) video quay trên app thật ở mục "Video trên app thật" (K-GEOUX23, bản mới hơn).
 
@@ -28,19 +28,21 @@ Hai demo: (1) trang tĩnh tương tác (dưới đây, K-GEOCAT16); (2) video qu
 
 ## Video AI thật (bản mới nhất)
 
-`lego-app-demo-v1.03.mp4` + `.srt` (H.264 + AAC, 1440 × 900, 4 phút 39 giây). AI thật, model `claude-sonnet-5-6`; lời đọc Google `vi-VN-Chirp3-HD-Charon`.
-`narration.json` là nguồn chữ duy nhất: phụ đề in trên hình, lời đọc và `.srt` cùng một câu. Ảnh mỗi cảnh: `shots/v103-*.png`.
-Ảnh đề ở cảnh 7 (`de-anh-v103.jpg`) cắt từ `materials/input-raw/lop11/04-de-tham-khao-…knttvcs.pdf`, trang 21, câu 37.
+`lego-app-demo-v1.04.mp4` + `.srt` (H.264 + AAC, 1440 × 900, 5 phút 1 giây). AI thật, model `claude-sonnet-5-6`; lời đọc Google `vi-VN-Chirp3-HD-Charon`. Kho 3.057 bài.
+`narration.json` là nguồn chữ duy nhất: phụ đề in trên hình, lời đọc và `.srt` cùng một câu. Ảnh mỗi cảnh: `shots/v104-*.png`.
+Ảnh đề ở cảnh 7 (`de-anh-v103.jpg`) cắt từ `materials/input-raw/lop11/04-de-tham-khao-…knttvcs.pdf`, trang 21, câu 37; đề gốc in "bàng" thay vì "bằng".
+Ảnh cảnh 8 (`de-loi-in-v104.jpg`) là ảnh tự dựng, cố ý in sai một chữ.
 
 | Cảnh | Mốc | Nội dung |
 |---|---|---|
 | 1 | 0:07 | Gõ câu tự do, gắn nhãn, hỏi lại |
-| 2 | 0:36 | Bài khớp đủ trong kho |
-| 3 | 1:02 | Không khớp, tạo mới với AI; nhãn "Cần xem lại" kèm lý do |
-| 4 | 2:07 | Đổi số, thêm ý bằng chat; nhận, hoàn tác |
+| 2 | 0:34 | Bài khớp đủ trong kho |
+| 3 | 1:00 | Không khớp, tạo mới với AI; nhãn "Cần xem lại" kèm lý do |
+| 4 | 2:04 | Đổi số, thêm ý bằng chat; nhận, hoàn tác |
 | 5 | 3:21 | Chốt đề vào dạng "chờ soát" |
 | 6 | 3:34 | Gõ lại, ra bài vừa lưu; bấm "Báo sai" |
-| 7 | 4:07 | Đề từ ảnh |
+| 7 | 4:08 | Đề từ ảnh |
+| 8 | 4:41 | Đọc ảnh: chỗ nghi đề in lỗi được đánh dấu |
 
 ### Quay lại bằng AI thật
 
@@ -57,7 +59,7 @@ python3 artifacts/GEO/work/lego/demo/tools/narrate.py mux            # đặt ti
 ```
 
 Quay lượt nữa khi cụm còn chạy: `(cd app && scripts/seed-reset.sh geo_e2e)`. Đổi phiên bản video ở trường `out` của `narration.json`.
-Một lượt đạt: khoảng 8 phút quay, 20 lượt gọi AI (`ai_call_log`).
+Một lượt đạt: khoảng 5 phút quay, 21 lượt gọi AI (`ai_call_log`).
 AI trả mỗi lần một khác: kịch bản chờ theo trạng thái giao diện; AI hỏi lại thay vì đề xuất thì lượt quay dừng và in câu hỏi ra nhật ký.
 
 ## Các bản trước (AI giả lập)
@@ -68,6 +70,7 @@ Kịch bản và `narrate.py` hiện tại không dựng lại được hai bả
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.05 | 2026-12-26 | `lego-app-demo-v1.04.mp4`: thêm cảnh 8 (chỗ nghi in lỗi), cảnh 1 đổi câu gõ (câu cũ nay đã khớp đủ trong kho 3.057 bài), nhãn "Bản demo" không còn đè phụ đề | (Dev FE) Will |
 | v1.04 | 2026-12-26 | Quay lại bằng AI thật (`lego-app-demo-v1.03.mp4`); phụ đề và lời đọc chung `narration.json`; `GEO_DEMO_REAL_AI=1` cho `stack-up.sh`; bỏ các mục mô tả bản giả lập | (Dev FE) Will |
 | v1.03 | 2026-12-26 | +lời đọc và `.srt` (`lego-app-demo-v1.02.mp4`), công cụ `tools/narrate.py` + `narration.json` | (Dev FE) Will |
 | v1.01 | 2026-12-26 | +mục "Video trên app thật" (`lego-app-demo-v1.01.mp4`, 7 cảnh a–g) | (Dev FE) Will |

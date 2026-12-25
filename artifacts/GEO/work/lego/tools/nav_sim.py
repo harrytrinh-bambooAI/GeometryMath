@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mô phỏng luồng hỏi giáo viên từng lớp trên kho nhãn máy -> NAV-SIM.md
-Phiên bản: v1.03 · 2026-12-25 · (BA) Kane, Jarvis · chạy sau tag_input.py (v1.03: LEGO_LABELS=final chạy trên nhãn chốt) (v1.01: +mục f gợi ý ba bậc lùi)
+Phiên bản: v1.04 · 2026-12-26 · (BA) Kane, Jarvis, (Dev BE) Justin · chạy sau tag_input.py (v1.04: chỉ đọc lô đã chốt trong final/) (v1.03: LEGO_LABELS=final chạy trên nhãn chốt) (v1.01: +mục f gợi ý ba bậc lùi)
 """
 import json, math, collections
 from pathlib import Path
@@ -9,7 +9,8 @@ LEGO = HERE.parent
 import os
 TAGS = HERE.parents[2] / 'materials/input' / os.environ.get('LEGO_LABELS', 'tags')  # LEGO_LABELS=final → chạy trên nhãn chốt
 TAX = json.loads((LEGO / 'taxonomy.json').read_text())
-rows = [json.loads(l) for f in sorted(TAGS.glob('*.jsonl')) for l in f.read_text().splitlines()]
+CHOT = {f.stem for f in (HERE.parents[2] / 'materials/input/final').glob('*.jsonl')}  # chỉ lô đã chốt, như merge_labels.py
+rows = [json.loads(l) for f in sorted(TAGS.glob('*.jsonl')) if f.stem in CHOT for l in f.read_text().splitlines()]
 KEY = ('H', 'D', 'Q', 'C')
 NEED = {'D': 'H', 'Q': 'H', 'P': 'C'}
 

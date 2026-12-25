@@ -78,7 +78,7 @@ def clean(q):
         s = re.sub(a, b, s)
     return s
 
-ASK = r"\b(hỏi|câu hỏi|yêu cầu|tính|tìm(?! tòi)|chứng minh|cmr|xác định|dựng)\b"
+ASK = r"\b(hỏi|câu hỏi|yêu cầu|tính|tìm(?! tòi)|chứng minh|cmr|xác định|dựng(?! thêm))\b"
 QTY = r"(?<!biết )(?<!cho )\b(thể tích|khoảng cách|góc giữa|góc nhị diện|diện tích|bán kính|độ dài|(?<!vuông )(?<!lục )góc(?! vuông)|giao tuyến|giao điểm|thiết diện|tỉ số)\b(?![^,;]{0,30}(bằng|=))"
 def split(s):
     """(dữ kiện, câu hỏi)"""
@@ -141,7 +141,7 @@ def parse(q):
     target = ask or ''
     a = T.pick_a(target) if target else None
     if oxyz:
-        o = T.pick_o(target or s)
+        o = 'O.VEC.LUC' if T.first('O.VEC.LUC', s) is not None else T.pick_o(target or s)
         if o:
             r['O'] = o
     else:
@@ -150,6 +150,9 @@ def parse(q):
             c = T.by_objects(c, target, nm) or c
         if c == 'C.TT':
             c = 'C.TT.KHOI'
+        for k in ('C.VEC.LUC', 'C.VT.THUA-NHAN'):  # tên bài nói rõ dạng, không cần động từ hỏi
+            if c in (None, k.rsplit('.', 1)[0]) and T.first(k, s) is not None:
+                c = k
         if c:
             r['C'] = child(c, target)
     if a or r.get('C') or r.get('O'):

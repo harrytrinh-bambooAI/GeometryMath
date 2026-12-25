@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Đo độ đúng nhãn máy (tags/) so với nhãn tay (gold/gold.jsonl) trên 150 id.
-Phiên bản: v1.01 · 2026-12-25 · (BA) Kane
+Phiên bản: v1.02 · 2026-12-26 · (BA) Kane, (Dev BE) Justin
 Chạy: python3 eval_gold.py [--gold gold|gold2|gold3] [--list LỚP] [--tags THƯ_MỤC]   (luôn exit 0: đo, không phải cổng)
 LỚP: M H D Q K X E-loai E-cap A C P O
 Cách đếm: lớp đơn = mục/ý mà tay hoặc máy có giá trị; K, E, X = cả 150 mục (so tập, E so đa tập);
 P = ý mà tay hoặc máy không rỗng (so tập). "cha-con" = lệch chỉ vì một bên là mã cha của bên kia.
-Lịch sử: v1.01 · 2026-12-25 · --gold; gold2/gold3 bỏ K, E ở mục Oxyz; gold3 cấm --list · Kane
+Lịch sử: v1.02 · 2026-12-26 · chỉ đọc nhãn của lô đã chốt (final/) · Justin
+         v1.01 · 2026-12-25 · --gold; gold2/gold3 bỏ K, E ở mục Oxyz; gold3 cấm --list · Kane
          v1.00 · 2026-12-25 · bản đầu · Kane
 """
 import json, sys, collections
@@ -21,7 +22,8 @@ if GOLD == 'gold3' and '--list' in args:
     sys.exit('gold3 là bộ đo: không được --list')
 gold = {r['id']: r for r in load(INPUT / f'{GOLD}/{GOLD}.jsonl')}
 SKIP_OXYZ = () if GOLD == 'gold' else ('K', 'E-loai', 'E-cap')  # gold2, gold3 để K, E rỗng ở Oxyz
-tags = {r['id']: r for f in sorted(TAGS.glob('*.jsonl')) for r in load(f)}
+CHOT = {f.stem for f in (INPUT / 'final').glob('*.jsonl')}  # chỉ lô đã chốt, như merge_labels.py
+tags = {r['id']: r for f in sorted(TAGS.glob('*.jsonl')) if f.stem in CHOT for r in load(f)}
 
 fmt = lambda v: '∅' if v in (None, (), []) else v if isinstance(v, str) else '+'.join(v)
 kin = lambda a, b: bool(a and b and (a.startswith(b + '.') or b.startswith(a + '.')))

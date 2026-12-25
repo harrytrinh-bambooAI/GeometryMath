@@ -51,3 +51,24 @@
 {"q":"chóp đều tam giác, tính thể tích","expect":{"H":"H.CHOP.TG","D":"D.TG.DEU","Q":"Q.DEU"}}
 {"q":"chop deu tu giac","expect":{"H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU"}}
 {"q":"lăng trụ đều tứ giác, tính thể tích","expect":{"H":"H.LT.TUG","D":"D.TUG.VUONG","Q":"Q.DUNG"}}
+{"q":"soạn bài vectơ tính lực căng dây, hỏi độ lớn mỗi lực","expect":{"C":"C.VEC.LUC","A":"A.TINH"}}
+{"q":"tính hợp lực của ba lực đồng quy trong hình hộp","expect":{"M":"M.KHOI","H":"H.HOP","C":"C.VEC.LUC","A":"A.TINH"}}
+{"q":"bài toán cân bằng lực treo đèn chùm hình chóp tứ giác đều","expect":{"M":"M.KHOI","H":"H.CHOP.TUG","C":"C.VEC.LUC"}}
+{"q":"tinh trong luong vat treo tren ba soi day","expect":{"C":"C.VEC.LUC","A":"A.TINH"}}
+{"q":"trong Oxyz, tìm hợp lực tác dụng lên vật","expect":{"M":"M.OXYZ","O":"O.VEC.LUC","A":"A.TINH"}}
+{"q":"oxyz tính lực căng của ba sợi cáp","expect":{"M":"M.OXYZ","O":"O.VEC.LUC"}}
+{"q":"bài tọa độ Oxyz về công sinh ra bởi lực","expect":{"M":"M.OXYZ","O":"O.VEC.LUC"}}
+{"q":"oxyz, cân bằng lực, tìm trọng lượng vật","expect":{"M":"M.OXYZ","O":"O.VEC.LUC"}}
+{"q":"tính khoảng cách giữa hai đường thẳng song song","expect":{"C":"C.KC.DT-SS","A":"A.TINH"}}
+{"q":"hình lập phương, kc giữa 2 đt song song","expect":{"M":"M.KHOI","H":"H.HOP.LP","C":"C.KC.DT-SS"}}
+{"q":"bài tìm khoảng cách giữa hai cạnh bên song song của lăng trụ tam giác","expect":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC.DT-SS","A":"A.TINH"}}
+{"q":"khoang cach giua hai duong thang song song","expect":{"C":"C.KC.DT-SS"}}
+{"q":"câu hỏi về tính chất thừa nhận trong thực tế","expect":{"C":"C.VT.THUA-NHAN"}}
+{"q":"ba điểm không thẳng hàng xác định một mặt phẳng","expect":{"C":"C.VT.THUA-NHAN"}}
+{"q":"bài có bao nhiêu mặt phẳng đi qua ba điểm cho trước","expect":{"C":"C.VT.THUA-NHAN"}}
+{"q":"tại sao kiềng ba chân không bị cập kênh","expect":{"C":"C.VT.THUA-NHAN"}}
+{"q":"bài tứ diện đều có vẽ thêm đỉnh tạo hình bình hành","expect":{"M":"M.KHOI","H":"H.TUDIEN","E":["E.DINH-VE-THEM"]}}
+{"q":"cho chóp S.ABC, dựng thêm điểm D để ABCD là hình bình hành, tính thể tích","expect":{"M":"M.KHOI","H":"H.CHOP.TG","E":["E.DINH-VE-THEM"],"C":"C.TT.KHOI"}}
+{"q":"lăng trụ có đỉnh vẽ thêm, tính góc giữa hai đường thẳng","expect":{"H":"H.LT","E":["E.DINH-VE-THEM"],"C":"C.GOC.DT-DT"}}
+{"q":"chóp S.ABC, tính $d\\big(B,(SAC)\\big)$","expect":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.KC.DIEM-MP","A":"A.TINH"}}
+{"q":"chóp S.ABC, tính $d\\Bigl(A,(SBC)\\Bigr)$","expect":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.KC.DIEM-MP"}}

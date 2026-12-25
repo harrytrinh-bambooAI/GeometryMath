@@ -232,41 +232,41 @@
 {"id": "oxd5-28", "E": [], "parts": [{"id": "_", "O": "O.MP.PT"}], "sol": "khong", "note": ""}
 {"id": "oxd5-29", "E": [["E.TAM", "S.MAT-DAY"], ["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "oxd5-3", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": ""}
-{"id": "oxd5-30", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-30", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của lực đẩy"}
 {"id": "oxd5-31", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": "máy thu nhận sớm nhất = điểm gần A nhất trên (Oxy): theo luật ưu tiên cực trị"}
-{"id": "oxd5-32", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-32", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của lực"}
 {"id": "oxd5-33", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
-{"id": "oxd5-34", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — tỉ số độ lớn lực cản cùng phương"}
+{"id": "oxd5-34", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — tỉ số độ lớn lực cản cùng phương"}
 {"id": "oxd5-35", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
-{"id": "oxd5-36", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — phản lực trên ba chân đế"}
+{"id": "oxd5-36", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — phản lực trên ba chân đế"}
 {"id": "oxd5-37", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.DIEM-THUOC", "S.CANH-DAY"], ["E.DIEM-THUOC", "S.CANH-BEN"]], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
-{"id": "oxd5-38", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — định luật II Newton F = m·a"}
+{"id": "oxd5-38", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — định luật II Newton F = m·a"}
 {"id": "oxd5-39", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
 {"id": "oxd5-4", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
 {"id": "oxd5-40", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
 {"id": "oxd5-41", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
-{"id": "oxd5-42", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ ba lực căng vuông góc"}
+{"id": "oxd5-42", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ ba lực căng vuông góc"}
 {"id": "oxd5-43", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
-{"id": "oxd5-44", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-44", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của lực drone"}
 {"id": "oxd5-45", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
 {"id": "oxd5-46", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "độ lớn vectơ tổng vận tốc, không phải khoảng cách hai điểm"}
-{"id": "oxd5-47", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — toạ độ lực thành phần"}
-{"id": "oxd5-48", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "mệnh đề về hai vectơ lực đối nhau (khái niệm vectơ, gắn nút cha)"}
+{"id": "oxd5-47", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — toạ độ lực thành phần"}
+{"id": "oxd5-48", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "mệnh đề về hai vectơ lực đối nhau (khái niệm vectơ, gắn nút cha) · O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực và phản lực đối nhau"}
 {"id": "oxd5-49", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "quan hệ hai vectơ độ dời (khái niệm vectơ, gắn nút cha)"}
 {"id": "oxd5-5", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
-{"id": "oxd5-50", "E": [], "parts": [{"id": "_", "O": "O.VEC"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — định luật II Newton F = m·a"}
-{"id": "oxd5-51", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực ba lực"}
+{"id": "oxd5-50", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — định luật II Newton F = m·a"}
+{"id": "oxd5-51", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực ba lực"}
 {"id": "oxd5-52", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
-{"id": "oxd5-53", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng dây cáp"}
-{"id": "oxd5-54", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-53", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — lực căng dây cáp"}
+{"id": "oxd5-54", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của trọng lực"}
 {"id": "oxd5-55", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "khong", "note": "phân vân: diện tích mái nhà, đề không đặt hệ toạ độ"}
 {"id": "oxd5-56", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
 {"id": "oxd5-57", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
-{"id": "oxd5-58", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — toạ độ lực trên giá ba chân"}
-{"id": "oxd5-59", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-58", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — toạ độ lực trên giá ba chân"}
+{"id": "oxd5-59", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của lực tĩnh điện"}
 {"id": "oxd5-6", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
 {"id": "oxd5-60", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TAM", "S.MAT-BEN"]], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": "đoạn nối hai vị trí (điểm–điểm) sau khi tìm điểm"}
-{"id": "oxd5-61", "E": [], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — chiều dài dây tối thiểu theo lực căng"}
+{"id": "oxd5-61", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — chiều dài dây tối thiểu theo lực căng"}
 {"id": "oxd5-62", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
 {"id": "oxd5-63", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
 {"id": "oxd5-64", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
@@ -282,19 +282,19 @@
 {"id": "oxd5-73", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
 {"id": "oxd5-74", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "khong", "note": "đề không rõ: điểm chạm mặt nước phải có cao độ 0 nhưng phương án 1,2–1,8"}
 {"id": "oxd5-75", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
-{"id": "oxd5-76", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ ba lực căng vuông góc"}
+{"id": "oxd5-76", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng từ ba lực căng vuông góc"}
 {"id": "oxd5-77", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
-{"id": "oxd5-78", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-78", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của lực đẩy"}
 {"id": "oxd5-79", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "độ lớn vectơ vận tốc, không phải khoảng cách hai điểm"}
 {"id": "oxd5-8", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
 {"id": "oxd5-80", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
-{"id": "oxd5-81", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
-{"id": "oxd5-82", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-81", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của trọng lực"}
+{"id": "oxd5-82", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của trọng lực"}
 {"id": "oxd5-83", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
 {"id": "oxd5-84", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "khong", "note": ""}
-{"id": "oxd5-85", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": "THIEU-NUT: O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực ba lực"}
+{"id": "oxd5-85", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — hợp lực ba lực"}
 {"id": "oxd5-86", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "khong", "note": ""}
-{"id": "oxd5-87", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "khong", "note": ""}
+{"id": "oxd5-87", "E": [], "parts": [{"id": "_", "O": "O.VEC.LUC"}], "sol": "khong", "note": "O.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — công của lực"}
 {"id": "oxd5-88", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
 {"id": "oxd5-89", "E": [["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "khong", "note": ""}
 {"id": "oxd5-9", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}

@@ -23,7 +23,7 @@ PAT = {n[0]: [compile_pat(p) for p in n[2]] for f in TAX['facets'] for n in f['n
 
 # ---------- chuẩn hoá chữ ----------
 SUBS = [(unicodedata.normalize('NFC', a), b) for a, b in [
-    (r'\\(left|right|displaystyle)(?![a-z])', ''), (r'\\[,;!:]|\\q?quad|~', ' '), (r'\$', ''),
+    (r'\\(left|right|middle|bigg?[lrm]?|displaystyle)(?![a-z])', ''), (r'\\[,;!:]|\\q?quad|~', ' '), (r'\$', ''),
     (r'\\(mathrm|text|mathbf|mathit)\s*\{([^{}]*)\}', r'\2'),
     (r'\\perp|\\bot', '⊥'), (r'\\parallel|//|\\\|', '∥'),
     (r'\^\s*\{?\s*\\circ\s*\}?|(?<=\d)\^\{?0\}?', '°'), (r'\\[dt]frac', r'\\frac'),
@@ -150,11 +150,13 @@ def pick_c(text, cm=False):
     if not cm:  # "tìm giao tuyến / giao điểm ... song song": đại lượng là giao, song song chỉ là dữ kiện
         if any(k.startswith('C.GT.') for k in h) and any(k.startswith(('C.SS', 'C.VG')) for k in h):
             h = {k: v for k, v in h.items() if not k.startswith(('C.SS', 'C.VG'))}
+    if 'C.VEC.LUC' in h:  # bài lực: "độ dài hợp lực", "lực đồng quy" vẫn là bài hợp lực / cân bằng
+        h = {k: v for k, v in h.items() if not k.startswith('C.DAI') and k != 'C.GT.DONG-QUY'}
     for g in C_GROUPS:
         fam = [k for k in h if k == g or k.startswith(g + '.')]
         if fam:
             kids = [k for k in fam if k != g]
-            for top in ('C.GT.HINH-CHIEU', 'C.GT.DONG-QUY', 'C.GT.HINH-GI', 'C.KC.SS'):
+            for top in ('C.GT.HINH-CHIEU', 'C.GT.DONG-QUY', 'C.GT.HINH-GI', 'C.KC.DT-SS', 'C.KC.SS'):
                 if top in kids:
                     return top
             return min(kids, key=lambda k: h[k]) if kids else g
@@ -180,7 +182,7 @@ def pick_a(text, fmt=None):
             return n
     return None
 
-O_TIERS = [['O.CUC-TRI'], ['O.MP.PT', 'O.DT.PT', 'O.MC.PT'], ['O.KC'], ['O.GOC'], ['O.HC-DX'], ['O.VTTD'],
+O_TIERS = [['O.VEC.LUC'], ['O.CUC-TRI'], ['O.MP.PT', 'O.DT.PT', 'O.MC.PT'], ['O.KC'], ['O.GOC'], ['O.HC-DX'], ['O.VTTD'],
            ['O.MP.VTPT', 'O.DT.VTCP', 'O.MC.DOC'], ['O.VEC.TCH', 'O.VEC.TVH'], ['O.VEC.TOADO'],
            ['O.MC', 'O.MP', 'O.DT'], ['O.VEC']]
 def pick_o(text):
@@ -268,7 +270,7 @@ def obj_list(tail):
     return re.findall(r"(?<![a-zà-ỹ])\(?((?:[a-z]'?){2,4})\)?(?![a-zà-ỹ0-9'])", re.sub(FILL.rstrip('*') + '+', ' ', m[1])) if m else []
 
 STOP = {'và', 'là', 'sao', 'cho', 'các', 'của', 'sa o'}
-NO_SUBJECT = ('E.DOI-XUNG', 'E.GIAO', 'E.MP-PHU')
+NO_SUBJECT = ('E.DOI-XUNG', 'E.GIAO', 'E.MP-PHU', 'E.DINH-VE-THEM')
 TAM_BD = r"(?:[a-z] ?= ?ac ?∩ ?bd|(?:[a-z] là )?giao điểm (?:của )?(?:hai đường chéo )?ac (?:và|với) bd)"
 def extract_e(text, nm, free=False, d=None):
     """free = tứ diện không phân cạnh bên / đáy"""
@@ -332,7 +334,7 @@ def extract_e(text, nm, free=False, d=None):
                 s_ = 'S.CANH'
             if [c, s_] in out:
                 out.remove([c, s_])
-    for code in ['E.DOI-XUNG', 'E.GIAO', 'E.MP-PHU']:
+    for code in ['E.DOI-XUNG', 'E.GIAO', 'E.MP-PHU', 'E.DINH-VE-THEM']:
         if any(p.search(giao_text if code == 'E.GIAO' else text) for p in PAT[code]):
             add(code, '')
     return out
@@ -552,6 +554,8 @@ def tag(it):
                 p['O'] = 'O.CUC-TRI'
             if p['O'] in (None, 'O.VEC.TOADO') and re.search(r'hình chiếu|đối xứng', q if parts else stem):
                 p['O'] = 'O.HC-DX'
+            if first('O.VEC.LUC', every) is not None:
+                p['O'] = 'O.VEC.LUC'
             if not p['O']:
                 unsure.append(tagp + 'O')
         else:
@@ -585,6 +589,8 @@ def tag(it):
                 p['C'] = 'C.MC.NGOAI'
             if p['C'] == 'C.GT.THIET-DIEN' and f_tn and SHAPE_CHOICES.search(choices):
                 p['C'] = 'C.GT.HINH-GI'
+            if p['C'] in (None, 'C.VEC', 'C.DAI') and first('C.VEC.LUC', every) is not None:
+                p['C'] = 'C.VEC.LUC'
             if not p['C']:
                 unsure.append(tagp + 'C')
             elif p['C'].startswith(('C.GOC', 'C.KC')):

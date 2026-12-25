@@ -39,6 +39,20 @@ class LegoParserTest {
     assertThat(wrong).isEmpty();
   }
 
+  @Test
+  @DisplayName("K-GEOUX36 · năm dạng mới và ngoặc lớn LaTeX được nhận ra")
+  void newNodesAndBigBrackets() {
+    LegoParser parser = parser();
+    assertThat(parser.parse("soạn bài vectơ tính lực căng dây").c()).isEqualTo("C.VEC.LUC");
+    assertThat(parser.parse("trong Oxyz, tìm hợp lực tác dụng lên vật").o()).isEqualTo("O.VEC.LUC");
+    assertThat(parser.parse("kc giữa 2 đt song song").c()).isEqualTo("C.KC.DT-SS");
+    assertThat(parser.parse("ba điểm không thẳng hàng xác định một mặt phẳng").c())
+        .isEqualTo("C.VT.THUA-NHAN");
+    assertThat(parser.parse("bài tứ diện đều có đỉnh vẽ thêm").e()).contains("E.DINH-VE-THEM");
+    assertThat(parser.parse("chóp S.ABC, tính $d\\big(B,(SAC)\\big)$").c())
+        .isEqualTo("C.KC.DIEM-MP");
+  }
+
   static LegoParser parser() {
     JsonNode tax = LegoKho.taxonomy();
     List<String> texts = new ArrayList<>();

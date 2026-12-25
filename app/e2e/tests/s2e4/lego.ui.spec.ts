@@ -1,7 +1,8 @@
 import type { APIRequestContext, Page, TestInfo } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
-import { ORG_LIB, signIn, teacherLib } from './s2e4.ts';
-import { EXAMPLE, EXAMPLE_ASK, SQUARE, importCatalog, photo } from './lego.ts';
+import { aiScenario } from '../s2e3/s2e3.ts';
+import { bearer, ORG_LIB, signIn, teacherLib, tokenFor } from './s2e4.ts';
+import { act, BASE, createdDraft, EXAMPLE, EXAMPLE_ASK, SQUARE, importCatalog, openSession, photo, say as apiSay } from './lego.ts';
 
 /** S2-E4 "Soạn đề" trên trình duyệt: 6 ca nghiệm thu TECH-LEGO-UX §4.5 (nối API thật, AI giả lập). */
 
@@ -167,4 +168,85 @@ test('BUG-LEGO-12 điện thoại, không có bài nào gần: nói rõ ngay tr�
   await open(page, request, 37, info);
   await say(page, 'hình trụ, khoảng cách giữa hai đường thẳng chéo nhau');
   await expect(page.getByTestId('s2e4-lego-miss')).toContainText('Chưa có bài nào gần điều kiện này.');
+});
+
+/** Mở lại phiên đã chuẩn bị bằng API (địa chỉ `?p=`, như khi tải lại trang). */
+const resume = (page: Page, request: APIRequestContext, tc: number, info: TestInfo, sessionId: string) =>
+  signIn(page, request, teacherLib(tc, info), `/gv/soan-de?p=${sessionId}`, ORG_LIB);
+
+test('BUG-LEGO-14 soạn lại lời giải hỏng: hiện lời giải cũ có nhãn, có nút tạo lại, chưa chốt được', async ({ page, request }, info) => {
+  const t = await tokenFor(request, teacherLib(38, info), ORG_LIB);
+  const s = await openSession(request, t);
+  await apiSay(request, t, s.id, EXAMPLE);
+  const found = await apiSay(request, t, s.id, EXAMPLE_ASK);
+  // bài kho có lời giải theo đề gốc; thêm ý thì AI giả lập không soạn lại được
+  const item = found.suggestions.find((x) => x.solutionSource === 'nguon');
+  expect(item, JSON.stringify(found.suggestions.map((x) => x.solutionSource))).toBeTruthy();
+  const used = await act(request, t, s.id, 'use', { itemCode: item!.code });
+  await apiSay(request, t, s.id, 'thêm câu tính thể tích');
+  await resume(page, request, 38, info, s.id);
+  await click(page, 's2e4-accept', '/accept');
+  const stale = page.getByTestId('s2e4-lego-stale');
+  await expect(stale).toContainText('Lời giải cũ, chưa cập nhật theo đề mới');
+  await expect(page.getByTestId('s2e4-lego-stale-solution')).toBeVisible();
+  expect(used.draft!.solution).toBeTruthy();
+  await expect(stale.getByTestId('s2e4-lego-solve')).toHaveText('Tạo lại lời giải');
+  await expect(page.getByTestId('s2e4-lego-solve')).toHaveCount(1);
+  await expect(page.getByTestId('s2e4-lego-finalize')).toBeDisabled();
+  await expect(page.getByTestId('s2e4-lego-refusal')).toContainText('chưa soạn lại được lời giải');
+  await page.reload();
+  await expect(page.getByTestId('s2e4-lego-stale-solution')).toBeVisible();
+  await page.screenshot({ path: info.outputPath('stale.png'), fullPage: true });
+});
+
+test('BUG-LEGO-15 đủ số giáo viên kiểm vẫn "Báo sai" được, tải lại vẫn nhớ lượt của mình', async ({ page, request }, info) => {
+  let mine = '';
+  // lời giải riêng (đề đã thêm ý) để không đụng bộ đếm của ca TC-LEGO-051
+  for (const tc of [39, 40, 38]) {
+    const t = await tokenFor(request, teacherLib(tc, info), ORG_LIB);
+    const s = await createdDraft(request, t);
+    await apiSay(request, t, s.id, 'thêm câu tính thể tích');
+    const done = await act(request, t, s.id, 'accept');
+    const r = await request.post(`${BASE}/solutions/check`, { headers: bearer(t), data: { docId: done.draft!.id, verdict: 'dung' } });
+    expect(r.status(), await r.text()).toBe(200);
+    mine = s.id;
+  }
+  await resume(page, request, 38, info, mine);
+  await expect(page.getByTestId('s2e4-lego-source')).toContainText('thầy cô kiểm');
+  await expect(page.getByTestId('s2e4-lego-check')).toHaveCount(0);
+  await click(page, 's2e4-lego-report', '/solutions/check');
+  await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
+  await expect(page.getByTestId('s2e4-lego-report')).toHaveText('Đã báo sai');
+  await expect(page.getByTestId('s2e4-lego-report')).toBeDisabled();
+});
+
+test('BUG-LEGO-18 đọc ảnh: chỗ nghi đề in lỗi có nhãn chữ và chú giải, chữ giữ nguyên', async ({ page, request }, info) => {
+  await aiScenario(request, teacherLib(39, info), 's2e3:ocr-typo');
+  await open(page, request, 39, info);
+  await page.getByTestId('s2e4-lego-file').setInputFiles({ name: 'de.jpg', mimeType: 'image/jpeg', buffer: photo('LEGO-CHOP') });
+  const cell = page.getByTestId('s2e3-cell-0');
+  await expect(cell).toContainText('Nghi in lỗi 1');
+  // cả câu đọc được ngay trên màn; mã nguồn chỉ mở khi bấm "Sửa chữ ô này"
+  await expect(cell).toContainText('đáy bàng tam giác đều');
+  await cell.getByText('Sửa chữ ô này').click();
+  await expect(cell.getByRole('textbox')).toHaveValue(/đáy bàng tam giác/);
+  await expect(page.getByTestId('s2e3-suspects')).toContainText('có thể là: bằng');
+  await page.screenshot({ path: info.outputPath('suspect.png'), fullPage: true });
+  await aiScenario(request, teacherLib(39, info), '');
+});
+
+test('BUG-LEGO-11 trùng y hệt bài đã lưu: không đưa nút "Vẫn lưu bài mới"', async ({ page, request }, info) => {
+  await open(page, request, 40, info);
+  await createDraft(page);
+  // máy chủ đã có ca tích hợp cho cờ `exact`; ở đây chỉ kiểm giao diện đọc cờ đó
+  await page.route('**/api/v1/teacher/lego/sessions/*/save', async (route) => {
+    const r = await route.fetch({ url: route.request().url().replace(/\/save$/, ''), method: 'GET', postData: undefined });
+    const s = (await r.json()) as { draft: { stem: string; parts: string[] } };
+    await route.fulfill({ json: { ...s, saved: null, duplicate: { code: 'gv-x', stem: s.draft.stem, parts: s.draft.parts, exact: true } } });
+  });
+  await click(page, 's2e4-lego-finalize', '/save');
+  await expect(page.getByTestId('s2e4-lego-duplicate')).toContainText('đã lưu rồi');
+  await expect(page.getByTestId('s2e4-lego-save-anyway')).toHaveCount(0);
 });

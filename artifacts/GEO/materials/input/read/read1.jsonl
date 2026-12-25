@@ -90,7 +90,7 @@
 {"id":"lop11c7-nnd-p8-btptrcnghimc15","E":[["E.TRUNG-DIEM","S.CANH-BEN"],["E.TI-SO","S.CANH-BEN"]],"parts":[{"id":"_","C":"C.TT.TI-SO","P":[]}],"sol":"khong","note":""}
 {"id":"lop11c7-pnl-p14-trcnghimc3","E":[["E.TRUNG-DIEM","S.CANH-BEN"],["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"day-du","note":""}
 {"id":"lop11c7-pnl-p14-trcnghimc8","E":[],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-BEN"]}],"sol":"day-du","note":""}
-{"id":"lop11c7-pnl-p148-vd21","E":[],"parts":[{"id":"a","C":"C.KC.DIEM-DT","P":["P.DAY"]},{"id":"b","C":"C.KC.SS","P":["P.MAT-BEN","P.MAT-CHEO"]},{"id":"c","C":"C.KC.SS","P":["P.MAT-BEN"]}],"sol":"day-du","note":"a: hai đường thẳng song song"}
+{"id":"lop11c7-pnl-p148-vd21","E":[],"parts":[{"id":"a","C":"C.KC.DT-SS","P":["P.DAY"]},{"id":"b","C":"C.KC.SS","P":["P.MAT-BEN","P.MAT-CHEO"]},{"id":"c","C":"C.KC.SS","P":["P.MAT-BEN"]}],"sol":"day-du","note":"a: hai đường thẳng song song · C.KC.DT-SS (khoảng cách hai đường thẳng song song) — ý a: A′D′∥BC"}
 {"id":"lop11c7-pnl-p15-trcnghimc14","E":[["E.TRUNG-DIEM","S.CANH"]],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.MAT-PHU","P.MAT-TD"]}],"sol":"day-du","note":""}
 {"id":"lop11c7-pnl-p15-trcnghimc18","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-BEN"]}],"sol":"day-du","note":""}
 {"id":"lop11c7-pnl-p15-trcnghimc19","E":[],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.MAT-BEN","P.MAT-CHEO"]}],"sol":"day-du","note":""}
@@ -99,8 +99,8 @@
 {"id":"lop11c7-pnl-p154-trcnghimc12","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
 {"id":"lop11c7-pnl-p155-trcnghimc19","E":[],"parts":[{"id":"_","C":"C.KC.CHEO","P":["P.MAT-TD"]}],"sol":"day-du","note":""}
 {"id":"lop11c7-pnl-p16-trcnghimc29","E":[["E.TRUNG-DIEM","S.CANH"]],"parts":[{"id":"_","C":"C.DAI","P":[]}],"sol":"day-du","note":""}
-{"id":"lop11c7-pnl-p160-ngsaic16","E":[["E.TAM","S.MAT-DAY"],["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.KC.DIEM-DT","P":["P.DAY"]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-PHU"]},{"id":"c","C":"C.KC.CHEO","P":["P.MAT-BEN","P.MAT-PHU"]},{"id":"d","C":"C.KC.CHEO","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"day-du","note":"đúng/sai; a là hai đường song song"}
-{"id":"lop11c7-pnl-p162-ngsaic20","E":[["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.KC.DIEM-DT","P":["P.DAY"]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY"]},{"id":"c","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]},{"id":"d","C":"C.KC.CHEO","P":["P.DAY","P.MAT-PHU"]}],"sol":"day-du","note":"đúng/sai; a là hai đường song song"}
+{"id":"lop11c7-pnl-p160-ngsaic16","E":[["E.TAM","S.MAT-DAY"],["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.KC.DT-SS","P":["P.DAY"]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-PHU"]},{"id":"c","C":"C.KC.CHEO","P":["P.MAT-BEN","P.MAT-PHU"]},{"id":"d","C":"C.KC.CHEO","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"day-du","note":"đúng/sai; a là hai đường song song · C.KC.DT-SS (khoảng cách hai đường thẳng song song) — ý a: AB∥CD"}
+{"id":"lop11c7-pnl-p162-ngsaic20","E":[["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.KC.DT-SS","P":["P.DAY"]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY"]},{"id":"c","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]},{"id":"d","C":"C.KC.CHEO","P":["P.DAY","P.MAT-PHU"]}],"sol":"day-du","note":"đúng/sai; a là hai đường song song · C.KC.DT-SS (khoảng cách hai đường thẳng song song) — ý a: AB∥A′B′"}
 {"id":"lop11c7-pnl-p163-trlingnc3","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"_","C":"C.KC.SS","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
 {"id":"lop11c7-pnl-p164-trlingnc11","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.DAY"]}],"sol":"day-du","note":""}
 {"id":"lop11c7-pnl-p164-trlingnc15","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-XIEN"]}],"sol":"day-du","note":""}

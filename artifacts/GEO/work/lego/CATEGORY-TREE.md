@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.08 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
+Phiên bản: v1.09 · 2026-12-26 · Jarvis (Delivery Lead), (Dev BE) Justin · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -20,11 +20,11 @@ Phiên bản: v1.08 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **
 | D | Đáy | bài | Đáy là đa giác gì, đặc điểm gì | 15 | keyword + mặc định theo H |
 | Q | Quan hệ dựng hình | bài | Chân đường cao nằm ở đâu | 11 | keyword (chuẩn hoá đồng nghĩa) |
 | K | Kiểu số đo cho trước | bài | Cho độ dài trực tiếp, hay gián tiếp qua góc, khoảng cách, thể tích | 6 | keyword |
-| E | Dữ kiện thêm | bài + câu | Thêm điểm, đường, mặt gì; **của cái gì** | 10 × 7 | keyword + luật tên điểm |
+| E | Dữ kiện thêm | bài + câu | Thêm điểm, đường, mặt gì; **của cái gì** | 11 × 7 | keyword + luật tên điểm |
 | A | Hành động | câu | Tính, chứng minh, dựng, chọn mệnh đề, tìm cực trị | 5 | keyword + format |
-| C | Đại lượng × đối tượng | câu | Hỏi gì, giữa cái gì với cái gì | 39 | keyword |
+| C | Đại lượng × đối tượng | câu | Hỏi gì, giữa cái gì với cái gì | 41 | keyword |
 | P | Liên quan đáy | câu | Đối tượng hỏi là mặt đáy, mặt bên, mặt chéo hay mặt phụ | 5 | luật tên điểm |
-| O | Dạng Oxyz | câu | Dạng câu hỏi tọa độ | 20 | keyword |
+| O | Dạng Oxyz | câu | Dạng câu hỏi tọa độ | 19 | keyword |
 | X | Nhãn ngang | bài | Thực tế, có hình vẽ, kết quả tham số, làm tròn | 4 | keyword |
 | V, G | Cần vẽ thêm, Hướng giải | câu | Phải dựng thêm gì, giải theo hướng nào | 8 + 12 | lời giải (agent đọc) + bảng luật |
 
@@ -389,6 +389,17 @@ Ba người đọc (QC Anna, Tiara, Jennie) gắn độc lập 4 lớp cho 3 lô
 - Giới hạn: gold3 và người đọc đều là agent → đây là mức thống nhất giữa hai người gắn. Chưa có giáo viên Toán soát. Chỉ đo được trên 100 mục kho cũ; 302 mục đợt 3 chưa có nhãn tay để đo, và 14 mục trong đó đề gõ lỗi.
 - Nghi đáp án kho sai (người đọc báo, chưa kiểm): oxyz-081, oxyz-044, oxyz-068a, thithu-2025-haugiang2-tln6, lop11-162b, lop11-119a, lop11c7-tt-p102-c41.
 
+### 12.9 Năm node bổ sung theo người đọc (K-GEOUX36, taxonomy v1.06)
+| Lớp | Node | Nhánh cha | Nghĩa | Từ khoá nhận dạng chính |
+|---|---|---|---|---|
+| C | C.VEC.LUC | C.VEC | Ứng dụng vectơ trong hình khối: hợp lực, cân bằng, công | lực, trọng lượng, công sinh ra |
+| O | O.VEC.LUC | O.VEC | Như trên, bản Oxyz; ưu tiên trước mọi dạng O khác | lực, trọng lượng, công sinh ra |
+| C | C.KC.DT-SS | C.KC | Khoảng cách hai đường thẳng song song | khoảng cách (giữa) hai đường thẳng / cạnh song song |
+| C | C.VT.THUA-NHAN | C.VT | Tính chất thừa nhận, cách xác định mặt phẳng | tính chất thừa nhận, ba điểm xác định một mặt phẳng, kiềng ba chân |
+| E | E.DINH-VE-THEM | (không chủ thể, như E.DOI-XUNG) | Đỉnh / điểm dựng thêm ngoài hình đã cho | vẽ / dựng thêm đỉnh, vẽ hình bình hành XXXX |
+
+Bài lực thắng C.VEC và C.DAI ("độ lớn / độ dài hợp lực" vẫn là C.VEC.LUC); góc, khoảng cách, thể tích vẫn thắng C.VEC.LUC ở nhãn máy khi ý hỏi không nhắc tới lực.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -401,3 +412,4 @@ Ba người đọc (QC Anna, Tiara, Jennie) gắn độc lập 4 lớp cho 3 lô
 | v1.06 | 2026-12-25 | +§12.6 lời giải đi kèm đề: 3 nguồn (đề gốc / AI cần kiểm / người dùng đã kiểm), số đếm hiện trạng | Jarvis (Delivery Lead) |
 | v1.07 | 2026-12-25 | +§12.7 đợt thử hai người gắn: dùng nhãn người đọc cho 4 lớp, bỏ phân xử | Jarvis (Delivery Lead) |
 | v1.08 | 2026-12-25 | +§12.8 bộ nhãn chốt 1.472 mục: mọi lớp 92–99 % khớp gold3 | Jarvis (Delivery Lead) |
+| v1.09 | 2026-12-26 | +§12.9 năm node người đọc đề nghị (THIEU-NUT): C.VEC.LUC, O.VEC.LUC, C.KC.DT-SS, C.VT.THUA-NHAN, E.DINH-VE-THEM (K-GEOUX36) | (Dev BE) Justin |

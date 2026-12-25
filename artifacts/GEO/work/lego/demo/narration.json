@@ -1,6 +1,6 @@
 {
-  "version": "v1.01",
-  "out": "lego-app-demo-v1.03.mp4",
+  "version": "v1.02",
+  "out": "lego-app-demo-v1.04.mp4",
   "voice": "vi-VN-Chirp3-HD-Charon",
   "segments": [
     {"id": "intro", "scene": "mở đầu", "text": "Soạn đề hình học bằng cách trò chuyện. Bản này chạy bằng AI thật, model Sonnet."},
@@ -32,8 +32,10 @@
     {"id": "f3", "scene": "6", "text": "Thấy lời giải AI có chỗ sai thì bấm Báo sai. Hệ thống ghi lại, không tính là đã kiểm."},
     {"id": "g1", "scene": "7", "text": "Có đề trên giấy thì tải ảnh lên. Đây là ảnh cắt từ một trang đề thi thật."},
     {"id": "g2", "scene": "7", "text": "AI đang đọc chữ trong ảnh."},
-    {"id": "g3", "scene": "7", "text": "AI đọc xong. Thầy cô đối chiếu chữ với ảnh, rồi xác nhận."},
+    {"id": "g3", "scene": "7", "text": "AI đọc xong, và đánh dấu một chỗ nghi đề in lỗi. Thầy cô đối chiếu với ảnh rồi xác nhận."},
     {"id": "g4", "scene": "7", "text": "Từ ảnh, hệ thống cũng gắn nhãn theo từng lớp."},
-    {"id": "g5", "scene": "7", "text": "Và đưa luôn bài tương tự đang có trong kho. Cảm ơn thầy cô đã xem."}
+    {"id": "g5", "scene": "7", "text": "Và đưa luôn bài tương tự đang có trong kho."},
+    {"id": "h1", "scene": "8", "text": "Thêm một ví dụ: ảnh này cố ý in sai một chữ."},
+    {"id": "h2", "scene": "8", "text": "AI chép đúng như trong ảnh, và đánh dấu chỗ nghi in lỗi để thầy cô soát. Cảm ơn thầy cô đã xem."}
   ]
 }

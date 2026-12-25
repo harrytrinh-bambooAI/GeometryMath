@@ -1,0 +1,34 @@
+/* Ô nghi đề in lỗi: viền nét đôi + nhãn chữ, không chỉ bằng màu. */
+.s2e3-cells .s2e3-suspect {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  border: 3px double var(--red);
+  border-radius: var(--r-sm);
+  padding: 2px 6px;
+}
+.s2e3-suspect-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+  border-bottom: 1px solid var(--red);
+  line-height: 1.4;
+}
+.s2e3-suspect-text,
+.s2e3-cells .s2e3-suspect-edit {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.s2e3-suspect-edit summary {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.s2e3-cells .s2e3-suspect-edit textarea {
+  width: 100%;
+}

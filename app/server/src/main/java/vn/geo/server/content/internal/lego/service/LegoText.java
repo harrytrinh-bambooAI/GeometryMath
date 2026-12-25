@@ -22,7 +22,7 @@ public final class LegoText {
 
   private static final List<Sub> SUBS =
       List.of(
-          sub("\\\\(left|right|displaystyle)(?![a-z])", ""),
+          sub("\\\\(left|right|middle|bigg?[lrm]?|displaystyle)(?![a-z])", ""),
           sub("\\\\[,;!:]|\\\\q?quad|~", " "),
           sub("\\$", ""),
           sub("\\\\(mathrm|text|mathbf|mathit)\\s*\\{([^{}]*)\\}", "$2"),

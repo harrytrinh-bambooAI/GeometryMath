@@ -8,7 +8,7 @@ import { ORG_LIB, signIn } from '../tests/s2e4/s2e4.ts';
 import { EXAMPLE, EXAMPLE_ASK, importCatalog } from '../tests/s2e4/lego.ts';
 
 /**
- * K-GEOUX23, K-GEOUX32 (DEMO): màn "Soạn đề" trên app thật với AI THẬT, 7 cảnh theo ý chủ sản phẩm.
+ * K-GEOUX23, K-GEOUX32 (DEMO): màn "Soạn đề" trên app thật với AI THẬT, 8 cảnh theo ý chủ sản phẩm.
  * Chữ phụ đề lấy từ artifacts/GEO/work/lego/demo/narration.json (nguồn duy nhất, dùng chung với lời đọc).
  * AI thật trả lời mỗi lần một khác: chỉ chờ theo TRẠNG THÁI giao diện, không so nguyên văn.
  *   (cd artifacts/GEO/work/lego/demo && python3 tools/narrate.py tts)
@@ -25,6 +25,8 @@ const NARRATION = JSON.parse(readFileSync(path.join(DEMO, 'narration.json'), 'ut
   segments: Array<{ id: string; text: string }>;
 };
 const TEACHER = '00000000-0000-7000-8002-000862003500';
+/** Chưa nói hỏi gì nên hệ thống hỏi lại (kho 3.057 bài: câu ví dụ tam giác cân đã ra bài ngay). */
+const SQUARE_ASK = 'Tạo bài hình chóp đỉnh S, đáy hình vuông, SA vuông góc đáy.';
 const SQUARE_VOLUME = 'hình chóp S.ABCD đáy hình vuông, SA vuông góc đáy. Tính thể tích khối chóp.';
 /** Trần chờ một lượt AI thật (máy chủ tự cắt ở 90 giây mỗi bước). */
 const AI_WAIT = 240_000;
@@ -47,11 +49,11 @@ test('10-lego-soan-de | Soạn đề bằng chat', async ({ page, request, demo 
       if (badge) {
         badge.textContent = 'Bản demo · dữ liệu mẫu · AI thật (Claude Sonnet)';
         // góc trên phải che chip trạng thái của màn; dời xuống góc dưới trái
-        Object.assign(badge.style, { top: 'auto', right: 'auto', bottom: '6px', left: '6px', fontSize: '13px' });
+        Object.assign(badge.style, { top: 'auto', right: 'auto', bottom: '2px', left: '50%', transform: 'translateX(-50%)', fontSize: '12px', padding: '2px 10px', background: 'none', color: '#94a3b8', whiteSpace: 'nowrap' });
       }
       const st = document.createElement('style');
       // Phụ đề nằm ở dải riêng dưới đáy: app cuộn trong #root thấp hơn màn hình, nên phụ đề không đè lên dòng nào.
-      st.textContent = `#__demo_cap{font-size:25px!important;width:max-content;max-width:1100px!important;bottom:8px!important}
+      st.textContent = `#__demo_cap{font-size:25px!important;width:max-content;max-width:1100px!important;bottom:26px!important;padding:8px 30px!important}
         html,body{overflow:hidden}
         #root{height:calc(100vh - 112px);overflow-y:auto}
         body:has(#root)::after{content:'';position:fixed;left:0;right:0;bottom:0;height:112px;background:#0f172a;z-index:2147483646}`;
@@ -148,7 +150,7 @@ test('10-lego-soan-de | Soạn đề bằng chat', async ({ page, request, demo 
     await expect(id('s2e4-lego-start')).toBeVisible({ timeout: 30_000 });
     await expect(id('s2e4-lego-ai-mock')).toHaveCount(0); // đúng là AI thật
     await say('a1');
-    await type(EXAMPLE);
+    await type(SQUARE_ASK);
     await look(id('s2e4-lego-layers'), 'start');
     await demo.mark(id('s2e4-lego-layers'), 900);
     await say('a2');
@@ -313,6 +315,20 @@ test('10-lego-soan-de | Soạn đề bằng chat', async ({ page, request, demo 
     await expect(id('s2e4-lego-detail')).not.toContainText('Đang mở bài');
     await clean('cảnh 7 bài tương tự');
     await say('g5');
+  });
+
+  await scene('8. đề in lỗi', async () => {
+    await fresh();
+    await look(id('s2e4-lego-drop'));
+    await say('h1');
+    await id('s2e4-lego-file').setInputFiles(path.join(DEMO, 'de-loi-in-v104.jpg'));
+    await expect(id('s2e4-lego-ocr')).toBeVisible({ timeout: AI_WAIT });
+    await look(id('s2e4-lego-ocr'), 'start');
+    await expect(id('s2e3-suspects')).toBeVisible();
+    console.log('chỗ nghi in lỗi:', await id('s2e3-suspects').innerText());
+    await demo.mark(id('s2e3-suspects'), 1500);
+    await clean('cảnh 8');
+    await say('h2');
   });
 
   expect(demo.failures).toEqual([]);

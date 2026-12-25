@@ -175,7 +175,7 @@
 {"id":"thithu-2025-chuyenhungvuong-p1-phanicau2","E":[],"parts":[{"id":"_","O":"O.MP.VTPT"}],"sol":"khong","note":""}
 {"id":"thithu-2025-chuyenthaibinh-p1-phanicau3","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"day-du","note":""}
 {"id":"thithu-2025-chuyenthaibinh-p1-phanicau6","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
-{"id":"thithu-2025-chuyenthaibinh-p5-phaniiicau4","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"so-luoc","note":"lời giải dừng ở P=3SO, thiếu lực căng và đáp số"}
+{"id":"thithu-2025-chuyenthaibinh-p5-phaniiicau4","E":[],"parts":[{"id":"_","C":"C.VEC.LUC","P":[]}],"sol":"so-luoc","note":"lời giải dừng ở P=3SO, thiếu lực căng và đáp số · C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — trọng lượng tối đa theo lực căng ba dây"}
 {"id":"thithu-2025-daklak-p1-phanicau6","E":[],"parts":[{"id":"_","C":"C.VG.DT-MP","P":[]}],"sol":"khong","note":""}
 {"id":"thithu-2025-daklak-p4-phaniiicau1","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"khong","note":""}
 {"id":"thithu-2025-daklak-p4-phaniiicau5","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}

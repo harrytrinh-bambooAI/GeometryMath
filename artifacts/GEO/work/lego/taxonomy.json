@@ -1,11 +1,11 @@
 {
- "version": "v1.05",
- "date": "2026-12-25",
+ "version": "v1.06",
+ "date": "2026-12-26",
  "owner": "Jarvis (Delivery Lead)",
  "doc": "artifacts/GEO/work/lego/CATEGORY-TREE.md",
  "note": "NGUỒN DUY NHẤT của node + keyword. Mẫu (pattern) là regex Python áp trên chữ ĐÃ CHUẨN HOÁ (mục normalize). Mẫu v1.00 là hạt giống, được chỉnh theo dữ liệu; đổi CẤU TRÚC node phải qua Jarvis.",
  "normalize": [
-  "chữ thường; bỏ $ \\left \\right \\, \\; \\displaystyle; gộp khoảng trắng",
+  "chữ thường; bỏ $ \\left \\right \\middle \\big \\Big \\bigg (kèm l, r, m) \\, \\; \\displaystyle; gộp khoảng trắng",
   "\\perp → ⊥ ; \\parallel, //, \\| → ∥ ; ^\\circ, ^{\\circ}, ^0 sau số → ° ; \\dfrac, \\tfrac → \\frac",
   "\\widehat{X} → góc X ; \\overrightarrow{X}, \\vec{X}, \\vec X → vec(X)",
   "\\alpha → α ; \\beta → β ; \\varphi, \\phi → φ ; \\in → ∈ ; \\cap → ∩ ; \\triangle → tam giác",
@@ -643,6 +643,15 @@
       "mặt phẳng[^.]{0,40}(đi )?qua[^.]{0,60}(song song|vuông góc|∥|⊥)",
       "bởi (một )?mặt phẳng"
      ]
+    ],
+    [
+     "E.DINH-VE-THEM",
+     "Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)",
+     [
+      "đỉnh vẽ thêm",
+      "(vẽ|dựng|lấy) thêm (một )?(đỉnh|điểm)",
+      "(vẽ|dựng) hình bình hành [a-z]{4}\\b"
+     ]
     ]
    ],
    "subject_nodes": [
@@ -864,6 +873,14 @@
       "khoảng cách giữa[^.]{0,30}(và|với) (mặt phẳng|\\()",
       "khoảng cách giữa hai mặt",
       "khoảng cách từ (đường thẳng )?[a-z']{2} đến (mặt phẳng |mp )?\\("
+     ]
+    ],
+    [
+     "C.KC.DT-SS",
+     "Khoảng cách hai đường thẳng song song",
+     [
+      "khoảng cách (giữa )?(hai|2) (đường thẳng|đường|cạnh bên|cạnh đáy|cạnh) (song song|∥)",
+      "khoảng cách giữa (hai|2) (đường thẳng|đường|cạnh bên|cạnh) [^.]{0,30}(song song|∥) với nhau"
      ]
     ],
     [
@@ -1114,6 +1131,15 @@
      ]
     ],
     [
+     "C.VEC.LUC",
+     "Ứng dụng vectơ: hợp lực, cân bằng, công",
+     [
+      "(?<!năng )(?<!nỗ )\\blực\\b(?! lượng)",
+      "trọng lượng",
+      "công (sinh ra|được sinh)"
+     ]
+    ],
+    [
      "C.VT",
      "Vị trí tương đối / hình biểu diễn / đếm (lý thuyết)",
      [
@@ -1122,6 +1148,19 @@
       "có bao nhiêu",
       "chéo nhau",
       "hình biểu diễn|phép chiếu"
+     ]
+    ],
+    [
+     "C.VT.THUA-NHAN",
+     "Tính chất thừa nhận, cách xác định mặt phẳng",
+     [
+      "tính chất thừa nhận",
+      "(ba|3) điểm( không thẳng hàng)? xác định( được)?( một| duy nhất)* mặt phẳng",
+      "(bao nhiêu|mấy) mặt phẳng[^.]{0,30}(đi )?qua (ba|3|bốn|4) điểm",
+      "xác định (được )?(một|duy nhất|bao nhiêu)( duy nhất| một)? mặt phẳng",
+      "cách xác định (một )?mặt phẳng",
+      "kiềng ba chân",
+      "(bàn|ghế) (ba|3|bốn|4) chân"
      ]
     ]
    ]
@@ -1230,6 +1269,15 @@
       "tích có hướng",
       "\\[vec",
       "vuông góc với cả hai vectơ"
+     ]
+    ],
+    [
+     "O.VEC.LUC",
+     "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công",
+     [
+      "(?<!năng )(?<!nỗ )\\blực\\b(?! lượng)",
+      "trọng lượng",
+      "công (sinh ra|được sinh)"
      ]
     ],
     [
@@ -1619,6 +1667,12 @@
    "2026-12-25",
    "K-GEOCAT7: thêm / sửa mẫu regex (K, C, A, O, X, E, H, Q); thêm trường signals (đếm trên kho thật); không đổi mã node",
    "(BA) Kane"
+  ],
+  [
+   "v1.06",
+   "2026-12-26",
+   "K-GEOUX36: +5 node người đọc đề nghị (THIEU-NUT): C.VEC.LUC, O.VEC.LUC, C.KC.DT-SS, C.VT.THUA-NHAN, E.DINH-VE-THEM; chuẩn hoá bỏ \\big, \\Big, \\bigl, \\bigr, \\middle",
+   "(Dev BE) Justin"
   ]
  ],
  "signals": [
