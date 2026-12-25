@@ -1,4 +1,4 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 26/12/2026 03:12
+# PROGRESS · GeometryMath (GEO) · cập nhật 26/12/2026 04:30
 Mục tiêu: yêu cầu Harry 25/12 23:02 (`artifacts/GEO/work/lego/BAI-TOAN-PHAN-LOAI.md` v1.03 §10): chat ra đề trên app thật, khớp / tạo mới với AI, đọc ảnh, lưu vào dạng, tạo dạng mới, quay demo bằng chính hệ thống. → Đã làm đủ với AI GIẢ LẬP.
 Worktree `.claude/worktrees/geo-input-lego`, nhánh `worktree-geo-input-lego`, CHƯA push (H-01).
 
@@ -20,9 +20,10 @@ LUÔN `unset GEO_AI_PROVIDER GEO_AI_API_KEY` trước lệnh chạy app. Chỉ c
 Board Harry (`.claude/boards/OWNER.md`): H-01 push dữ liệu đề · H-03 ngưỡng giáo viên kiểm (tạm 3) · H-04 mở rộng kho 3.000 (mặc định: bổ sung có mục tiêu) · H-05 AI thật hay giả lập (mặc định giả lập) · H-06 lưu ảnh đề (mặc định lưu).
 Nợ dữ liệu: 866 bài chưa có lời giải; 157 chưa đáp án; ~283 lời giải chép lại chưa soát độc lập; SOLFIX-NOTES 21 mục nghi lệch; 6 nhãn Đáy lop11d3; l11d3-69 ý b; 5 đề ký hiệu toán ngoài `$`.
 
-## Lượt 26/12/2026 03:12 (Harry: lời đọc video, khoá ở retail, kho 3.000, cho dùng AI thật, sửa lỗi sót)
-- Khoá AI: gọi thử Sonnet HTTP 200. Khoá Google TTS đã chép sang `<repo chính>/.claude/secrets/` (ngoài git).
-- Đang chạy (4 agent Sonnet): K-GEOUX27 Justin (AI thật + nợ backend, giữ cụm CSDL) · K-GEOUX28 Will (lời đọc video v1.02 + nợ giao diện) · K-GEODATA1 Celine (thithu4, đích ≥ 300 bài) · K-GEODATA2 Kane (*d4, đích ≥ 350 bài).
-- Chờ: K-GEOUX29 Tester Anna chạy lại 6 ca trượt + 26 ca Vừa / Thấp (sau khi Justin trả cụm) → rồi quay lại demo với AI thật + lời đọc.
-- Kho: 1.472 → đích 3.000 bài; sau đợt 1 còn thiếu ước 880 → mở đợt 2, 3 cùng cách; nguồn cạn thì bài AI tạo có nhãn chờ giáo viên kiểm.
-- Thẻ Harry còn mở: H-01, H-03, H-06.
+## Lượt 26/12/2026 04:30 (Harry 26/12: lời đọc video, khoá ở retail, kho 3.000, AI thật, sửa lỗi sót)
+- Đã commit: Will video v1.02 có lời đọc + nợ giao diện (b23dd4c) · thithu4 311 bài (75c1d61, lời giải 218 ở 4743974) · d4 362 bài (5a1ab95) · cuoikyd5 261 bài (4743974) · d5 310 bài (5314074) · nhãn lần hai lô 7, 8, 9 (d240036, 10dfcf9). Kho: 2.716 mục, không trùng 2.683; đích 3.000.
+- CHƯA commit: phần AI thật của Justin (K-GEOUX27, số đo ở `artifacts/GEO/work/lego/ux/AI-REAL-R1.md`) + golden sinh lại + `final/` tạm cho thithu4, lop11d4, lop12d4 — vì `make verify` đỏ khi kho có lô chưa chốt nhãn và ca kiểm ghi cứng số kho.
+- Đang chạy: K-GEOUX30 Justin (kho chỉ nạp lô đã chốt, gỡ số ghi cứng, lệnh đồng bộ kho, 4 lỗi AI thật; giữ cụm CSDL; tệp thử `items/zz-thu.jsonl` là của Justin) · K-GEODATA9 Tiara (lô 10) · K-GEODATA10 Kane (lô d6) · K-GEODATA11 Celine (lô cd6).
+- Sau khi Justin xong: phiên chính chạy `make verify` → commit → đồng bộ kho (gộp read7–10 vào final, mở 2 dạng mới: vectơ lực, vị trí thừa nhận; quy ước KC hai điểm = O.KC) → K-GEOUX29 Anna chạy lại 6 ca trượt + 26 ca Vừa / Thấp → quay lại demo AI thật + lời đọc khớp phụ đề (tools/narrate.py).
+- Luật mới: không tải tự động từ toanmath (robots.txt cấm) → H-07. AI thật: `GEO_AI_PROVIDER=anthropic`, khoá chỉ qua biến; `make verify` / e2e vẫn unset để chạy giả lập.
+- Thẻ Harry còn mở: H-01, H-03, H-06, H-07.
