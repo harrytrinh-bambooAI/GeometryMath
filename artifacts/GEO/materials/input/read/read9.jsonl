@@ -146,10 +146,10 @@
 {"id": "ck5-o16b", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o17", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o18", "E": [], "parts": [{"id": "_", "O": "O.GOC"}], "sol": "day-du", "note": ""}
-{"id": "ck5-o19", "E": [["E.HINH-CHIEU", "S.KHAC"]], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "day-du", "note": "đề gộp nhiều ý trong stem (không tách parts): lấy theo thứ tự ưu tiên O"}
-{"id": "ck5-o20", "E": [], "parts": [{"id": "_", "O": "O.DT.PT"}], "sol": "day-du", "note": "đề gộp nhiều ý trong stem (không tách parts): lấy theo thứ tự ưu tiên O"}
-{"id": "ck5-o23", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": "đề gộp nhiều ý trong stem (không tách parts): lấy theo thứ tự ưu tiên O"}
-{"id": "ck5-o24", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": "đề gộp nhiều ý trong stem (không tách parts): lấy theo thứ tự ưu tiên O"}
+{"id": "ck5-o19", "E": [], "parts": [{"id": "a", "O": "O.GOC"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.KC"}], "sol": "day-du", "note": "tách ý theo đề mới; c: giao đường bay với độ cao z=2; d: hỏi cuối là khoảng cách; Oxyz nên E=[]"}
+{"id": "ck5-o20", "E": [], "parts": [{"id": "a", "O": "O.DT.PT"}, {"id": "b", "O": "O.GOC"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.VTTD"}, {"id": "e", "O": "O.KC"}], "sol": "day-du", "note": "tách ý theo đề mới; d: điểm trên AB ở độ cao cho trước (giao với mặt z=0,12)"}
+{"id": "ck5-o23", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
+{"id": "ck5-o24", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o25", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "phân vân: chiều cao vòm = cách tâm đến sàn + R"}
 {"id": "ck5-o26", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o27", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
@@ -174,7 +174,7 @@
 {"id": "ck5-o47", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o48", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o49", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
-{"id": "ck5-o50", "E": [], "parts": [{"id": "_", "O": "O.MC.PT"}], "sol": "day-du", "note": "đề gộp nhiều ý trong stem (không tách parts): lấy theo thứ tự ưu tiên O"}
+{"id": "ck5-o50", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.VTTD"}, {"id": "c", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o51", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o52", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.VTTD"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-o53", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.VTTD"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
@@ -222,11 +222,11 @@
 {"id": "ck5-w32", "E": [], "parts": [{"id": "_", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w33", "E": [], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w34", "E": [], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
-{"id": "ck5-w35", "E": [["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "góc hai vectơ, đề không có toạ độ (kho xếp topic oxyz)"}
+{"id": "ck5-w35", "E": [["E.TRONG-TAM", "S.KHAC"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-PHU"]}], "sol": "day-du", "note": "góc liên kết trong tứ diện đều: hai đoạn nối trọng tâm với đỉnh (điểm sinh từ E)"}
 {"id": "ck5-w36", "E": [], "parts": [{"id": "_", "O": "O.VTTD"}], "sol": "day-du", "note": ""}
 {"id": "ck5-w37", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.KC"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm"}
 {"id": "ck5-w38", "E": [], "parts": [{"id": "_", "O": "O.VEC.TCH"}], "sol": "day-du", "note": ""}
-{"id": "ck5-w39", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "O": "O.VEC.TVH"}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — tổng hợp lực trên tứ diện, đề không có toạ độ"}
+{"id": "ck5-w39", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": "THIEU-NUT: C.VEC.LUC (ứng dụng vectơ: hợp lực, cân bằng, công) — tổng hợp lực trên tứ diện đều"}
 {"id": "ck5-w40", "E": [["E.DIEM-THUOC", "S.KHAC"]], "parts": [{"id": "_", "O": "O.CUC-TRI"}], "sol": "day-du", "note": "đường vuông góc chung \"ngắn nhất\": theo luật ưu tiên cực trị"}
 {"id": "ck5-w41", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.VTTD"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm (ý c)"}
 {"id": "ck5-w42", "E": [], "parts": [{"id": "a", "O": "O.KC"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.VEC.TOADO"}], "sol": "day-du", "note": "đổi theo quy ước KC hai điểm (ý a, c)"}
