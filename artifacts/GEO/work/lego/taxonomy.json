@@ -1,5 +1,5 @@
 {
- "version": "v1.03",
+ "version": "v1.04",
  "date": "2026-12-25",
  "owner": "Jarvis (Delivery Lead)",
  "doc": "artifacts/GEO/work/lego/CATEGORY-TREE.md",
@@ -25,7 +25,7 @@
    "scope": "all",
    "multi": false,
    "required": true,
-   "rule": "Xét theo thứ tự; node đầu tiên khớp thì dừng. M.OXYZ thắng khi có tọa độ / phương trình. Cờ ngang THUC-TE ghi riêng ở facet X. v1.02: M.LY-THUYET khi không có tên đỉnh và không có số đo cụ thể (công thức tổng quát). Bài thực tế không có tọa độ trong đề → không phải M.OXYZ.",
+   "rule": "Xét theo thứ tự; node đầu tiên khớp thì dừng. M.OXYZ thắng khi có tọa độ / phương trình. Cờ ngang THUC-TE ghi riêng ở facet X. v1.02: M.LY-THUYET khi không có tên đỉnh và không có số đo cụ thể (công thức tổng quát). Bài thực tế không có tọa độ trong đề → không phải M.OXYZ. v1.04 (REVIEW L10): xét M.LY-THUYET TRƯỚC M.KHOI — không có tên đỉnh VÀ không có số đo nào (kể cả tham số chữ a, r, h) → M.LY-THUYET; có tham số chữ → M.KHOI / M.TRON-XOAY.",
    "nodes": [
     [
      "M.OXYZ",
@@ -460,10 +460,10 @@
    "id": "K",
    "name": "Kiểu số đo cho trước",
    "level": "item",
-   "scope": "given",
+   "scope": "all",
    "multi": true,
    "required": false,
-   "rule": "Nhiều giá trị. Bài chứng minh / dựng hình thường K rỗng (K.KHONG). K gián tiếp (góc, khoảng cách, thể tích cho trước) là tín hiệu độ khó. v1.02: tham số chữ (cạnh a, bán kính r, chiều cao h) tính là K.DAI. K.KHONG chỉ khi đề không có độ dài, góc, khoảng cách, thể tích nào.",
+   "rule": "Nhiều giá trị. Bài chứng minh / dựng hình thường K rỗng (K.KHONG). K gián tiếp (góc, khoảng cách, thể tích cho trước) là tín hiệu độ khó. v1.02: tham số chữ (cạnh a, bán kính r, chiều cao h) tính là K.DAI. K.KHONG chỉ khi đề không có độ dài, góc, khoảng cách, thể tích nào. v1.04 (REVIEW L12): scope = all — số đo cho ở ý hỏi cũng tính. Oxyz: K = [].",
    "nodes": [
     [
      "K.KHONG",
@@ -531,7 +531,7 @@
    "scope": "all",
    "multi": true,
    "required": false,
-   "rule": "Mỗi dữ kiện = (loại E, chủ thể S). Chủ thể suy từ tên điểm: đoạn chứa đỉnh chóp / nối hai đáy lăng trụ → S.CANH-BEN; hai điểm cùng đáy → S.CANH-DAY (kề) hoặc S.CHEO-DAY (đối); tam giác chứa đỉnh → S.MAT-BEN; tam giác trong đáy → S.MAT-DAY. Không suy được → S.KHAC. v1.02: E.GIAO, E.MP-PHU, E.DOI-XUNG KHÔNG có chủ thể (S = null). Tứ diện không có quan hệ vuông góc (Q.KHONG, Q.DEU, Q.KHAC) không phân cạnh bên / cạnh đáy → S.CANH, S.MAT; tứ diện có Q.CHAN.DINH (AB ⊥ (BCD)) hoặc Q.TD-VUONG thì đỉnh = đầu mút ngoài đáy của đoạn vuông góc, áp luật như chóp. E lấy cả dữ kiện nêu trong ý hỏi.",
+   "rule": "Mỗi dữ kiện = (loại E, chủ thể S). Chủ thể suy từ tên điểm: đoạn chứa đỉnh chóp / nối hai đáy lăng trụ → S.CANH-BEN; hai điểm cùng đáy → S.CANH-DAY (kề) hoặc S.CHEO-DAY (đối); tam giác chứa đỉnh → S.MAT-BEN; tam giác trong đáy → S.MAT-DAY. Không suy được → S.KHAC. v1.02: E.GIAO, E.MP-PHU, E.DOI-XUNG KHÔNG có chủ thể (S = null). Tứ diện không có quan hệ vuông góc (Q.KHONG, Q.DEU, Q.KHAC) không phân cạnh bên / cạnh đáy → S.CANH, S.MAT; tứ diện có Q.CHAN.DINH (AB ⊥ (BCD)) hoặc Q.TD-VUONG thì đỉnh = đầu mút ngoài đáy của đoạn vuông góc, áp luật như chóp. E lấy cả dữ kiện nêu trong ý hỏi. v1.04: Oxyz: E = [].",
    "nodes": [
     [
      "E.TRUNG-DIEM",
@@ -665,7 +665,7 @@
    "scope": "ask",
    "multi": false,
    "required": true,
-   "rule": "Format DS → A.MENH-DE cho mọi ý. Trắc nghiệm: A.MENH-DE CHỈ khi các lựa chọn là mệnh đề (đề có 'mệnh đề / khẳng định / phát biểu'); lựa chọn là giá trị, tọa độ, phương trình → A.TINH. Ý gộp hai hành động → lấy yêu cầu CUỐI. Ưu tiên: CUC-TRI > CM > DUNG > MENH-DE > TINH.",
+   "rule": "Format DS → A.MENH-DE cho mọi ý. Trắc nghiệm: A.MENH-DE CHỈ khi các lựa chọn là mệnh đề (đề có 'mệnh đề / khẳng định / phát biểu'); lựa chọn là giá trị, tọa độ, phương trình → A.TINH. Ý gộp hai hành động → lấy yêu cầu CUỐI. Ưu tiên: CUC-TRI > CM > DUNG > MENH-DE > TINH. v1.04 (REVIEW L11): có yêu cầu lớn nhất / nhỏ nhất ở bất kỳ bước nào (kể cả 'tìm cực trị rồi tính T') → A.CUC-TRI; luật 'lấy yêu cầu cuối' chỉ áp cho các hành động còn lại.",
    "nodes": [
     [
      "A.TINH",
@@ -1558,6 +1558,12 @@
    "2026-12-25",
    "K-GEOCAT3: thêm/thu hẹp mẫu regex (GOLD-NOTES §3, K.DAI tham số chữ, O theo dạng phải trả lời, C.GT, E.TAM); không đổi mã node",
    "(BA) Kane"
+  ],
+  [
+   "v1.04",
+   "2026-12-25",
+   "Sửa luật theo REVIEW-LEGO (L10, L11, L12, L13): thứ tự M, A.CUC-TRI, scope K = all, K/E rỗng ở Oxyz. Bộ gắn nhãn CHƯA cài các luật này",
+   "Jarvis"
   ]
  ]
 }

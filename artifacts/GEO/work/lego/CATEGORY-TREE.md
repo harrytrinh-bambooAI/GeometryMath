@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.02 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
+Phiên bản: v1.03 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -240,9 +240,44 @@ Lệnh: `python3 tools/check_tags.py` (exit 0) và `python3 tools/eval_gold.py`,
 - Gợi ý ba bậc lùi (NAV-SIM v1.01): % câu có ≥ 3 bài mẫu = 54,7 % ở (H, D, Q, C) → 70,7 % ở (H, Q, C) → 82,2 % ở (H, C); 4,8 % câu không có bài mẫu nào ở bậc 3.
 - Vẽ thêm + Hướng giải: `VG-RULES.md` v1.00 có 42 luật (7 cao, 16 vừa, 19 thấp); chưa áp cho toàn kho.
 
+### 11.6 Số đo trên 100 mục giữ riêng (độ đúng THẬT) và bản soát độc lập
+Nguồn: `materials/input/gold2/gold2.jsonl` ((QC) Helen gắn, không xem nhãn máy và nhãn tay cũ; `check_gold2.py` exit 0); bản soát `REVIEW-LEGO.md` v1.00 (36 lỗi: 9 nặng, 20 vừa, 7 nhẹ).
+
+| Lớp | Trên 150 mục đã dùng để sửa | Trên 100 mục giữ riêng | Mục tiêu | Đạt |
+|---|---:|---:|---:|---|
+| Miền | 98,0 % | 97,0 % | ≥ 90 % | ✅ |
+| Hành động | 99,1 % | 90,9 % | ≥ 90 % | ✅ |
+| Hình | 98,2 % | 88,7 % | ≥ 90 % | ❌ |
+| Đáy | 95,2 % | 87,9 % | ≥ 90 % | ❌ |
+| Quan hệ dựng hình | 94,2 % | 86,4 % | ≥ 90 % | ❌ |
+| Đại lượng × đối tượng | 97,5 % | 83,2 % (91,6 % nếu tính lệch cha–con) | ≥ 90 % | ❌ |
+| Dạng Oxyz | 91,9 % | 78,4 % | ≥ 90 % | ❌ |
+| Kiểu số đo (không tính Oxyz) | 96,0 % | 80,6 % | ≥ 80 % | ✅ |
+| Dữ kiện thêm, loại (không tính Oxyz) | 96,7 % | 84,7 % | — | theo dõi |
+| Liên quan đáy | 88,9 % | 85,7 % (28 ý) | ≥ 80 % | ✅ |
+
+- Kết luận: keyword + luật đủ tốt để gắn Miền, Hành động; các lớp Hình, Đáy, Quan hệ, Câu hỏi còn 8–17 % sai trên đề chưa thấy; Oxyz yếu nhất. Chênh giữa hai cột chính là mức quá khớp của vòng 2.
+- Số này cũng có sai số của người gắn: 32 / 100 mục Helen ghi không chắc, phần lớn vì luật mơ hồ.
+
+Chín lỗi nặng của bản soát và cách xử lý (đã sửa trong tài liệu này; bộ gắn nhãn chưa cài):
+| Lỗi | Nội dung | Sửa |
+|---|---|---|
+| L01 | §5.3 đòi số đo cho bài tỉ số, trong khi tỉ số độ dài / diện tích / thể tích trên hình tổng quát không cần số đo nào | Tính tỉ số trên khung không có quan hệ vuông góc: không cần số đo |
+| L02 | §5.2 kiểm 5 loại mệnh đề sai, nhưng đề Đúng/Sai cố ý có ý sai | Kiểm đúng–sai chỉ áp cho câu Chứng minh; câu Mệnh đề được phép sai, ghi đáp án Đ/S |
+| L03 | §5.2 kiểm 2 loại câu hỏi tự đặt tên điểm mới (giao điểm cần tìm) | Khối câu hỏi được khai báo điểm do chính nó tạo ra; chỉ kiểm điểm tham chiếu |
+| L04 | §6 cộng điểm khó cho "cho sẵn chiều cao" → câu công thức một bước thành Vận dụng | Không cộng khi đại lượng cho sẵn là thành phần trực tiếp của công thức |
+| L05 | §6 không có tín hiệu độ khó cho Oxyz → câu 49 đề chính thức ra Nhận biết | CHƯA SỬA: cần bảng điểm riêng cho Oxyz (số điều kiện đồng thời, tham số, cực trị) |
+| L07 | §5.2–5.3 không có luật cho bài cực trị (hình chưa xác định) | Bài cực trị: cần còn ít nhất một bậc tự do, không đòi hình xác định |
+| L10 | Thứ tự xét Miền mâu thuẫn với luật "lý thuyết" | Xét Lý thuyết trước; tham số chữ tính là số đo (taxonomy v1.04) |
+| L11 | Ưu tiên "cực trị" mâu thuẫn với "lấy yêu cầu cuối" | Có cực trị ở bất kỳ bước nào → Cực trị (taxonomy v1.04) |
+| L12 | Số đo cho ở ý hỏi bị bỏ sót | Kiểu số đo xét cả đề lẫn ý hỏi (taxonomy v1.04) |
+
+27 lỗi vừa và nhẹ: chưa xử lý, xem `REVIEW-LEGO.md`.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-25 | Bản brainstorm 1: 12 lớp, luật điều hướng, luật ghép, band | Jarvis (Delivery Lead) |
 | v1.01 | 2026-12-25 | +§11 số đo vòng 1 và 11 điều chỉnh; thứ tự hỏi mặc định đổi thành Hình → Câu hỏi; gợi ý ba bậc lùi | Jarvis (Delivery Lead) |
 | v1.02 | 2026-12-25 | +§11.5 số đo vòng 2 (mọi lớp đạt mục tiêu trên 150 nhãn tay; ghi rõ giới hạn quá khớp) | Jarvis (Delivery Lead) |
+| v1.03 | 2026-12-25 | +§11.6 độ đúng thật trên 100 mục giữ riêng; xử lý 8 / 9 lỗi nặng của REVIEW-LEGO | Jarvis (Delivery Lead) |
