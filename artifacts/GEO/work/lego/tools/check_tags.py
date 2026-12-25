@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Kiểm nhãn máy: đủ id, mã hợp lệ, lớp bắt buộc có giá trị hoặc unsure, ví dụ chuẩn 9/9. In tỉ lệ từng lớp.
-Phiên bản: v1.00 · 2026-12-25 · (BA) Kane
+Phiên bản: v1.01 · 2026-12-25 · (BA) Kane (v1.01: E chủ thể null, D không bắt buộc ở Oxyz, P so theo tập)
 Chạy: python3 check_tags.py [--nodes]   (exit 0 = đạt)
 """
 import json, sys, collections
@@ -28,7 +28,7 @@ def check(layer, val, uns_key, r, required):
         if v is None:
             continue
         code = v[0] if isinstance(v, list) else v
-        if code not in codes[layer] or (isinstance(v, list) and v[1] not in subjects):
+        if code not in codes[layer] or (isinstance(v, list) and v[1] not in subjects and not (v[1] is None and v[0] in T.NO_SUBJECT)):
             errors.append(f"{r['id']} {layer} mã lạ {v}")
     if required:
         if val in (None, []) and uns_key not in r['unsure']:
@@ -41,7 +41,7 @@ for r in rows:
     check('M', M, 'M', r, True)
     check('H', r['H'], 'H', r, M in ('M.KHOI', 'M.TRON-XOAY'))
     h = r['H'] or ''
-    check('D', r['D'], 'D', r, h.startswith(('H.CHOP', 'H.LT', 'H.HOP', 'H.TUDIEN')))
+    check('D', r['D'], 'D', r, M != 'M.OXYZ' and h.startswith(('H.CHOP', 'H.LT', 'H.HOP', 'H.TUDIEN')))
     check('Q', r['Q'], 'Q', r, M == 'M.KHOI')
     for layer in ('K', 'E', 'X'):
         check(layer, r[layer], layer, r, False)
@@ -66,7 +66,7 @@ for r in rows:
             vs |= set(p[layer]) if layer == 'P' else {p[layer]} - {None}
         count[layer].update(vs)
     count['K'].update(set(r['K'])); count['X'].update(set(r['X']))
-    count['E'].update({e[0] for e in r['E']}); count['E'].update({e[1] for e in r['E']})
+    count['E'].update({e[0] for e in r['E']}); count['E'].update({e[1] for e in r['E'] if e[1]})
 
 # ví dụ chuẩn
 ex = T.TAX['canonical_example']
@@ -77,8 +77,9 @@ want |= {x: ex['expect']['parts'][0][x] for x in ('A', 'C', 'P')}
 have = got | {x: got['parts'][0][x] for x in ('A', 'C', 'P')}
 passed = 0
 for k, v in want.items():
-    passed += have[k] == v
-    if have[k] != v:
+    same = sorted(have[k]) == sorted(v) if k == 'P' else have[k] == v
+    passed += same
+    if not same:
         errors.append(f'canonical {k}: mong {v}, ra {have[k]}')
 
 print(f'mục: {len(rows)} · câu hỏi: {sum(len(r["parts"]) for r in rows)} · ví dụ chuẩn: {passed}/{len(want)}')

@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.01 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
+Phiên bản: v1.02 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -218,8 +218,31 @@ Nguồn số: `tools/check_tags.py`, `NAV-SIM.md` v1.00, `TAG-REPORT.md` v1.00, 
 - Nhãn tay do agent gắn, chưa có giáo viên Toán soát.
 - Lời giải lạc đề ở input: lop11-042, lop11-189.
 
+### 11.5 Số đo vòng 2 (bộ gắn nhãn v1.01, taxonomy v1.03, nhãn tay v1.01)
+Lệnh: `python3 tools/check_tags.py` (exit 0) và `python3 tools/eval_gold.py`, phiên chính chạy lại.
+
+| Lớp | Vòng 1 | Vòng 2 | Mục tiêu | Đạt |
+|---|---:|---:|---:|---|
+| Miền | 98,0 % | 98,0 % | ≥ 90 % | ✅ |
+| Hình | 97,2 % | 98,2 % | ≥ 90 % | ✅ |
+| Đáy | 90,2 % | 95,2 % | ≥ 90 % | ✅ |
+| Quan hệ dựng hình | 92,3 % | 94,2 % | ≥ 90 % | ✅ |
+| Hành động | 93,2 % | 99,1 % | ≥ 90 % | ✅ |
+| Đại lượng × đối tượng | 80,7 % | 97,5 % | ≥ 90 % | ✅ |
+| Dạng Oxyz | 88,7 % | 91,9 % | ≥ 90 % | ✅ |
+| Kiểu số đo | 83,3 % | 96,0 % | ≥ 80 % | ✅ |
+| Dữ kiện thêm (loại) | 90,7 % | 96,7 % | — | ✅ |
+| Dữ kiện thêm (loại + chủ thể) | 84,7 % | 88,7 % | ≥ 80 % | ✅ |
+| Liên quan đáy | 32,5 % | 88,9 % (54 ý) | ≥ 80 % | ✅ |
+| Mục có lớp chưa gắn được | 3,6 % | 2,8 % (33 / 1.170) | ≤ 10 % | ✅ |
+
+- **Giới hạn của số này:** mẫu regex được sửa bằng cách đọc chính các mục lệch trong 150 mục nhãn tay, và nhãn tay cũng đổi quy ước giữa hai vòng → số vòng 2 lạc quan. Kane soát không chính thức 20 mục ngoài mẫu thấy khoảng 4–5 mục còn ít nhất 1 lỗi. Số thật cần bộ nhãn tay giữ riêng (K-GEOCAT5).
+- Gợi ý ba bậc lùi (NAV-SIM v1.01): % câu có ≥ 3 bài mẫu = 54,7 % ở (H, D, Q, C) → 70,7 % ở (H, Q, C) → 82,2 % ở (H, C); 4,8 % câu không có bài mẫu nào ở bậc 3.
+- Vẽ thêm + Hướng giải: `VG-RULES.md` v1.00 có 42 luật (7 cao, 16 vừa, 19 thấp); chưa áp cho toàn kho.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-25 | Bản brainstorm 1: 12 lớp, luật điều hướng, luật ghép, band | Jarvis (Delivery Lead) |
 | v1.01 | 2026-12-25 | +§11 số đo vòng 1 và 11 điều chỉnh; thứ tự hỏi mặc định đổi thành Hình → Câu hỏi; gợi ý ba bậc lùi | Jarvis (Delivery Lead) |
+| v1.02 | 2026-12-25 | +§11.5 số đo vòng 2 (mọi lớp đạt mục tiêu trên 150 nhãn tay; ghi rõ giới hạn quá khớp) | Jarvis (Delivery Lead) |

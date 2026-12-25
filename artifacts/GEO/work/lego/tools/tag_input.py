@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Gắn nhãn category bằng keyword (taxonomy.json) cho kho input.
-Phiên bản: v1.00 · 2026-12-25 · (BA) Kane
+Phiên bản: v1.01 · 2026-12-25 · (BA) Kane
 Chạy: python3 tag_input.py [--debug ID]  -> materials/input/tags/<lô>.jsonl
-Lịch sử: v1.00 · 2026-12-25 · bản đầu · Kane
+Lịch sử: v1.01 · 2026-12-25 · luật taxonomy v1.02 (O bỏ O.TT, X.TDH, E không chủ thể, tứ diện, P mới, A, K, D.KHONG) · Kane
+         v1.00 · 2026-12-25 · bản đầu · Kane
 """
 import json, re, sys, unicodedata
 from pathlib import Path
@@ -105,6 +106,10 @@ D_DEFAULT = {'H.CHOP.TG': 'D.TG.THUONG', 'H.TUDIEN': 'D.TG.THUONG', 'H.LT.TG': '
              'H.HOP': 'D.TUG.BH', 'H.LT.TUG': 'D.TUG.THUONG', 'H.CHOP.NG': 'D.NG', 'H.LT.NG': 'D.NG'}
 def pick_d(h, text):
     kind = base_kind(h)
+    if first('D.KHONG', text) is not None:  # công thức tổng quát
+        return 'D.KHONG'
+    if kind == 'TUG' and re.search(r'không (là hình thang|song song)', text):
+        return 'D.TUG.THUONG'
     for n in D_ORDER:
         if kind and n.split('.')[1] != kind:
             continue
@@ -124,35 +129,55 @@ def pick_q(h, text):
         order = Q_CHOP + Q_CHOP_LAST
     else:
         order = Q_CHOP + Q_PRISM
+    if 'Q.CHAN.CANH' in order and re.search(r"(tam giác |\()s(ac|bd)\b\)?[^.]{0,60}(nằm trong (mặt phẳng|mp) vuông góc|⊥ ?\(abcd|vuông góc (với )?(mặt )?(phẳng )?đáy)", text):
+        return 'Q.CHAN.TRONG'
     for n in order:
         if first(n, text) is not None:
             return n
     return None
 
 C_GROUPS = ['C.MC', 'C.TT', 'C.KC', 'C.GOC', 'C.DT', 'C.VG', 'C.SS', 'C.GT', 'C.DAI', 'C.VEC', 'C.VT']
-def pick_c(text):
+def pick_c(text, cm=False):
     h = hits('C', text)
     if not h:
         return None
+    if 'C.GT.HINH-GI' in h:  # "thiết diện là hình gì" -> hình gì
+        h.pop('C.GT.THIET-DIEN', None)
+    if not cm:  # "tìm giao tuyến / giao điểm ... song song": đại lượng là giao, song song chỉ là dữ kiện
+        if any(k.startswith('C.GT.') for k in h) and any(k.startswith(('C.SS', 'C.VG')) for k in h):
+            h = {k: v for k, v in h.items() if not k.startswith(('C.SS', 'C.VG'))}
     for g in C_GROUPS:
         fam = [k for k in h if k == g or k.startswith(g + '.')]
         if fam:
             kids = [k for k in fam if k != g]
+            for top in ('C.GT.HINH-CHIEU', 'C.GT.DONG-QUY', 'C.GT.HINH-GI', 'C.KC.SS'):
+                if top in kids:
+                    return top
             return min(kids, key=lambda k: h[k]) if kids else g
     return None
 
 A_ORDER = ['A.CUC-TRI', 'A.CM', 'A.DUNG', 'A.MENH-DE', 'A.TINH']
-def pick_a(text):
+CLAUSE = r"(?:[.;] |\brồi\b|\btừ đó\b|(?:,| và) (?=(?:hãy )?(?:tính|chứng minh|tìm|xác định|dựng)\b))"
+VERB = r"\b(tính(?! chất)|chứng minh|chứng tỏ|cmr|tìm|xác định|dựng)\b"
+def pick_a(text, fmt=None):
+    cl = [c for c in re.split(CLAUSE, text) if c]
+    cmd = [c for c in cl if re.search(VERB, c)]
+    if len(cmd) > 1:  # ý gộp hai hành động -> yêu cầu cuối
+        a = pick_a(cmd[-1], fmt)
+        if a:
+            return a
+    menh_de = re.search('mệnh đề|khẳng định|phát biểu|kết luận', text)
     for n in A_ORDER:
-        if first(n, text) is not None:
+        # trắc nghiệm chỉ là mệnh đề khi lựa chọn là mệnh đề
+        if menh_de if (fmt == 'TN' and n == 'A.MENH-DE') else first(n, text) is not None:
             return n
     return None
 
 O_TIERS = [['O.CUC-TRI'], ['O.MP.PT', 'O.DT.PT', 'O.MC.PT'], ['O.KC'], ['O.GOC'], ['O.HC-DX'], ['O.VTTD'],
-           ['O.MP.VTPT', 'O.DT.VTCP', 'O.MC.DOC'], ['O.VEC.TCH', 'O.VEC.TVH', 'O.VEC.TOADO'],
+           ['O.MP.VTPT', 'O.DT.VTCP', 'O.MC.DOC'], ['O.VEC.TCH', 'O.VEC.TVH'], ['O.VEC.TOADO'],
            ['O.MC', 'O.MP', 'O.DT'], ['O.VEC']]
 def pick_o(text):
-    h = hits('O', text)
+    h = hits('O', re.sub(r'hệ (trục )?(tọa độ|toạ độ)( đề[- ]?các)?( oxyz)?', ' ', text))
     for tier in O_TIERS:
         c = [k for k in tier if k in h]
         if c:
@@ -236,10 +261,17 @@ def obj_list(tail):
     return re.findall(r"(?<![a-zà-ỹ])\(?((?:[a-z]'?){2,4})\)?(?![a-zà-ỹ0-9'])", re.sub(FILL.rstrip('*') + '+', ' ', m[1])) if m else []
 
 STOP = {'và', 'là', 'sao', 'cho', 'các', 'của', 'sa o'}
-def extract_e(text, nm):
-    out, seen = [], []
+NO_SUBJECT = ('E.DOI-XUNG', 'E.GIAO', 'E.MP-PHU')
+TAM_BD = r"(?:[a-z] ?= ?ac ?∩ ?bd|(?:[a-z] là )?giao điểm (?:của )?(?:hai đường chéo )?ac (?:và|với) bd)"
+def extract_e(text, nm, free=False, d=None):
+    """free = tứ diện không phân cạnh bên / đáy"""
+    out, seen, ratio_segs = [], [], set()
     def add(code, obj):
         s = S_MAP[classify(obj, nm)] if obj else 'S.KHAC'
+        if free and obj and set(pts(obj)) <= set(nm.get('base', '')) | {nm.get('apex')}:
+            s = 'S.CANH' if len(pts(obj)) == 2 else 'S.MAT'
+        if code in NO_SUBJECT:
+            s = None
         if (code, obj) not in seen or not obj:
             seen.append((code, obj)); out.append([code, s])
     face_or_base = lambda obj: obj
@@ -249,54 +281,116 @@ def extract_e(text, nm):
                 objs = obj_list(text[m.end():])
                 for o in objs or ['']:
                     add(code, o)
+    if d in ('D.TUG.THANG', 'D.TUG.THANG-VUONG', 'D.TUG.THUONG'):  # giao hai đường chéo không phải tâm
+        tam_text, giao_text = re.sub(TAM_BD, ' ', text), text
+    else:
+        tam_text, giao_text = text, re.sub(TAM_BD, ' ', text)
     for p in PAT['E.TAM']:
-        if p.search(text):
-            out.append(['E.TAM', 'S.MAT-DAY']); break  # node TAM = tâm đáy / tâm mặt
+        if p.search(tam_text):
+            out.append(['E.TAM', 'S.MAT' if free else 'S.MAT-DAY']); break  # node TAM = tâm đáy / tâm mặt
     for m in re.finditer(r"(?:hình chiếu (?:vuông góc )?của (?:điểm )?[a-rt-z]'? (?:trên|lên|xuống)|(?:kẻ|dựng) [a-z]{2} ?(?:⊥|vuông góc(?: với)?))", text):
         o = obj_list(text[m.end():]); add('E.HINH-CHIEU', o[0] if o else '')
-    for m in re.finditer(r"([a-z]'?)([a-z]'?) ?= ?(?:\d|\\frac\{\d\}\{\d\}) ?\.? ?([a-z]'?)([a-z]'?)\b", text):
+    for m in re.finditer(r"([a-z]'?)([a-z]'?) ?= ?(?:\d|\\frac ?\{?\d\}? ?\{?\d\}?) ?\.? ?([a-z]'?)([a-z]'?)\b", text):
         a, b = m[1] + m[2], m[3] + m[4]
         common = set(pts(a)) & set(pts(b))
         if common:
             ends = [x for x in pts(a) + pts(b) if x not in common]
+            ratio_segs.update((a, b))
             add('E.TI-SO', ''.join(ends[:2]) if len(ends) >= 2 else '')
-    for m in re.finditer(r"(?:thuộc|trên) (?:các )?(?:cạnh|đoạn thẳng|đoạn|miền trong|mặt)(?: bên| đáy)?", text):
-        for o in obj_list(text[m.end():]) or ['']:
-            if ('E.TI-SO', o) not in seen:
+    for m in re.finditer(r"(?:thuộc|∈|lần lượt (?:nằm )?trên|trên (?:các )?tia|(?:thuộc|trên) (?:các )?(?:cạnh|đoạn thẳng|đoạn|miền trong|mặt)(?: bên| đáy)?)", text):
+        for o in obj_list(text[m.end():]) or ([] if m[0] == '∈' else ['']):
+            if ('E.TI-SO', o) not in seen and o not in ratio_segs:
                 add('E.DIEM-THUOC', o)
     for code in ['E.DOI-XUNG', 'E.GIAO', 'E.MP-PHU']:
-        if any(p.search(text) for p in PAT[code]):
+        if any(p.search(giao_text if code == 'E.GIAO' else text) for p in PAT[code]):
             add(code, '')
     return out
 
-def extract_p(q, nm):
-    found = []
-    for m in re.finditer(r"mặt đáy|mặt bên|cạnh bên|cạnh đáy|đáy(?! (là|lớn|nhỏ|bằng))|\(((?:[a-z]'?){3,6})\)", q):
-        w = m[0]
-        if w.startswith('('):
-            k = classify(m[2], nm)
-            if not nm.get('base'):
-                if re.fullmatch('abcd?', m[2]):
-                    k = 'MAT-DAY'
-                else:
-                    continue
-            code = {'MAT-DAY': 'P.DAY', 'MAT-BEN': 'P.MAT-BEN', 'MAT-CHEO': 'P.MAT-CHEO', 'PHU': 'P.MAT-PHU'}.get(k, 'P.KHAC')
-        else:
-            code = 'P.MAT-BEN' if 'bên' in w else 'P.DAY'
-        found.append((m.start(), code))
-    if nm.get('base'):
-        rest = re.sub(r"\((?:[a-z]'?){3,6}\)|\b(?:[a-z]\.)?[a-h]{3,4}\.(?:[a-h]'){3,4}|\b[a-z]\.[a-h]{3,6}", lambda m: ' ' * len(m[0]), q)
-        letters = set(nm['base']) | {nm.get('apex')} | set('hkmnpqoigef')
-        for m in re.finditer(r"(?<![a-zà-ỹ0-9\\_])([a-z]'?)([a-z]'?)(?![a-zà-ỹ0-9'{(])", rest):
-            a, b = m[1], m[2]
-            if a[0] in letters and b[0] in letters and a != b:
-                k = classify(a + b, nm)
-                found.append((m.start(), {'BEN': 'P.MAT-BEN', 'CHEO-BEN': 'P.MAT-BEN', 'DAY': 'P.DAY', 'CHEO': 'P.DAY', 'CAO': 'P.MAT-PHU'}.get(k, 'P.MAT-PHU')))
+def td_free(r):
+    return r['H'] == 'H.TUDIEN' and r['Q'] not in ('Q.CHAN.DINH', 'Q.TD-VUONG')
+
+FACE = r"\(((?:[a-z]'?){3,6})\)|(?<=mặt phẳng )((?:[a-z]'?){3,4})(?![a-zà-ỹ0-9'])"
+WORD = r"mặt đáy|mặt bên|cạnh bên|cạnh đáy|đáy(?! (là|lớn|nhỏ|bằng))"
+def objects(q, nm):
+    """đối tượng mặt / đường của câu hỏi (bỏ điểm): [(vị trí, 'face'|'line'|'word', chữ)]"""
+    q = re.sub(r"\b(?:[a-z]\.)?[a-h]{3,4}\.(?:[a-h]'){3,4}|\b[a-z]\.[a-h]{3,6}(?![a-z'])|\d ?(?:cm|dm|km|m)\b",
+               lambda m: ' ' * len(m[0]), q)
     out = []
-    for _, c in sorted(found):
-        if c not in out:
-            out.append(c)
-    return out
+    for m in re.finditer(r"\[ ?([a-z]'?) ?, ?([a-z]'?[a-z]'?) ?, ?([a-z]'?) ?\]", q):  # nhị diện [S,BD,C]
+        out += [(m.start(), 'face', m[1] + m[2]), (m.start() + 1, 'face', m[3] + m[2])]
+    q = re.sub(r"\[[^\]]*\]", lambda m: ' ' * len(m[0]), q)
+    for m in re.finditer(FACE, q):
+        out.append((m.start(), 'face', m[1] or m[2]))
+    q = re.sub(FACE, lambda m: ' ' * len(m[0]), q)
+    for m in re.finditer(WORD, q):
+        out.append((m.start(), 'word', m[0]))
+    letters = set(''.join(pts(nm.get('base', '')))) | set((nm.get('apex') or '')) | set('hkmnpqoigefj')
+    for m in re.finditer(r"(?<![a-zà-ỹ0-9\\_.])([a-z]'?)([a-z]'?)(?![a-zà-ỹ0-9'{(])", q):
+        a, b = m[1], m[2]
+        if a[0] in letters and b[0] in letters and a != b:
+            out.append((m.start(), 'line', a + b))
+    return sorted(out)
+
+def p_code(kind, obj, r):
+    nm = r['names']
+    if kind == 'word':
+        return 'P.MAT-BEN' if 'bên' in obj else 'P.DAY'
+    base, apex, top = pts(nm.get('base', '')), nm.get('apex'), pts(nm.get('top', ''))
+    if not base:
+        return 'P.DAY' if re.fullmatch('abcd?', obj) else 'P.KHAC'
+    p = pts(obj)
+    known = set(base) | set(top) | ({apex} if apex else set())
+    if any(x not in known for x in p):
+        return 'P.MAT-PHU'
+    if td_free(r):
+        return 'P.MAT-TD'
+    n = len(base)
+    ix = lambda x: [y[0] for y in base].index(x[0])
+    adj = lambda a, b: n == 3 or abs(ix(a) - ix(b)) in (1, n - 1)
+    if apex:
+        rest = [x for x in p if x != apex]
+        if apex not in p:
+            return 'P.DAY'
+        if len(rest) == 1:
+            return 'P.MAT-BEN'
+        if len(rest) == 2:
+            return 'P.MAT-BEN' if adj(*rest) else 'P.MAT-CHEO'
+        return 'P.MAT-PHU'
+    if top:
+        low = [x for x in p if "'" not in x]; up = [x for x in p if "'" in x]
+        if not low or not up:
+            return 'P.DAY'
+        cols = {x[0] for x in p}
+        if len(p) == 2:  # cạnh bên, đường chéo mặt bên, đường chéo khối
+            return 'P.MAT-BEN' if len(cols) == 1 or adj(*p) else 'P.MAT-CHEO'
+        if {x[0] for x in low} == {x[0] for x in up}:  # mặt chứa cạnh bên: mặt bên hoặc mặt chéo
+            if len(low) == 2:
+                return 'P.MAT-BEN' if adj(*low) else 'P.MAT-CHEO'
+        if len(p) == 3 and len(cols) == 2:  # (AA'C)
+            a, b = [next(x for x in p if x[0] == c) for c in sorted(cols)]
+            return 'P.MAT-BEN' if adj(a, b) else 'P.MAT-CHEO'
+        return 'P.MAT-XIEN'
+    return 'P.KHAC'
+
+def extract_p(q, nm, r):
+    return sorted({p_code(k, o, r) for _, k, o in objects(q, nm)})
+
+def by_objects(c, q, nm):
+    """đại lượng cha (góc / khoảng cách giữa hai đối tượng): loại con suy từ loại đối tượng"""
+    m = re.search(r"(góc (giữa|tạo bởi)|khoảng cách (giữa|từ))(.*)", q)
+    if not m and len(q) > 40:
+        return None
+    t = m[4] if m else q  # ý chỉ liệt kê đối tượng: "AB và B'C'"
+    o = [('face' if k == 'word' and 'cạnh' not in x else 'line' if k == 'word' else k) for _, k, x in objects(t, nm)][:2]
+    point = re.match(r" ?(?:điểm )?[a-z]'? (?:đến|tới) ", t)
+    if c == 'C.KC' and point and o:
+        return 'C.KC.DIEM-MP' if o[0] == 'face' else 'C.KC.DIEM-DT'
+    if len(o) < 2:
+        return None
+    faces = o.count('face')
+    if c == 'C.GOC':
+        return ['C.GOC.DT-DT', 'C.GOC.DT-MP', 'C.GOC.MP-MP'][faces]
+    return 'C.KC.SS' if faces else 'C.KC.CHEO'
 
 # ---------- gắn 1 mục ----------
 def tag(it):
@@ -320,7 +414,11 @@ def tag(it):
     r['X'] = [n[0] for n in FAC['X']['nodes'] if first(n[0], every) is not None]
     if it.get('has_figure') and 'X.HINH-VE' not in r['X']:
         r['X'].append('X.HINH-VE')
+    if M != 'M.OXYZ' and 'X.TDH' in r['X']:
+        r['X'].remove('X.TDH')
     khoi = M == 'M.KHOI'
+    if M == 'M.OXYZ' and 'X.TDH' in r['X']:
+        r['H'] = pick_h(stem) or pick_h(every)
     if M in ('M.KHOI', 'M.TRON-XOAY'):
         h = pick_h(given) or pick_h(stem) or pick_h(every + ' ' + choices)
         r['H'] = h
@@ -350,16 +448,17 @@ def tag(it):
                 else:
                     unsure.append('Q')
             r['Q'] = q
-        ktext = given or stem
+        ktext = stem
         r['K'] = [n[0] for n in FAC['K']['nodes'] if first(n[0], ktext) is not None] or ['K.KHONG']
-        r['E'] = extract_e(every, nm)
+        r['E'] = extract_e(every, nm, td_free(r), r['D'])
     for pid, q in asks:
         p = {'id': pid, 'A': None, 'C': None, 'P': [], 'O': None, 'V': [], 'G': []}
         tagp = f'parts.{pid}.'
         if it.get('format') == 'DS':
             p['A'] = 'A.MENH-DE'
         else:
-            p['A'] = pick_a(q) or (pick_a(norm(ss[-1])) or pick_a(stem) if parts else None)
+            f = it.get('format')
+            p['A'] = pick_a(q, f) or (pick_a(norm(ss[-1])) or pick_a(stem) if parts else None)
             if not p['A'] and it.get('format') in ('TN', 'TLN'):
                 p['A'] = 'A.TINH'; default.append('A')
             if not p['A']:
@@ -371,11 +470,8 @@ def tag(it):
         else:
             ctx += [stem]
         if M == 'M.OXYZ':
-            if 'X.THUC-TE' in r['X']:
-                p['O'] = 'O.TT'
-            else:
-                ctx = [q, choices] + ctx[1:]
-                p['O'] = next((o for o in map(pick_o, ctx) if o), None)
+            ctx = [q, choices] + ctx[1:]
+            p['O'] = next((o for o in map(pick_o, ctx) if o), None)
             if not p['O']:
                 unsure.append(tagp + 'O')
         else:
@@ -387,7 +483,7 @@ def tag(it):
                 if it.get('format') != 'DS':
                     ctx += [norm(ss[-1]), stem]
             for c in ctx:
-                p['C'] = pick_c(c)
+                p['C'] = pick_c(c, p['A'] == 'A.CM')
                 if p['C']:
                     used = c; break
             if p['C'] in ('C.GOC', 'C.KC', 'C.TT'):  # chỉ ra đại lượng cha: tìm loại con ở ngữ cảnh rộng hơn
@@ -396,11 +492,13 @@ def tag(it):
                     if k and k.startswith(p['C'] + '.'):
                         p['C'], used = k, c
                         break
+            if p['C'] in ('C.GOC', 'C.KC'):
+                p['C'] = by_objects(p['C'], used, r['names']) or by_objects(p['C'], q, r['names']) or p['C']
             if not p['C']:
                 unsure.append(tagp + 'C')
             elif p['C'].startswith(('C.GOC', 'C.KC')):
                 nm = r['names']
-                p['P'] = next((x for x in (extract_p(c, nm) for c in [q, used] + ([norm(ss[-1]), stem] if parts else [norm(' '.join(ss[-2:])), stem])) if x), [])
+                p['P'] = next((x for x in (extract_p(c, nm, r) for c in [q, used] + ([norm(ss[-1])] if parts else [norm(' '.join(ss[-2:]))])) if x), [])
                 if not p['P']:
                     p['P'] = ['P.KHAC']; unsure.append(tagp + 'P')
         r['parts'].append(p)
@@ -427,7 +525,7 @@ def main():
         # JSONL: mỗi dòng 1 mục; phiên bản ghi ở _VERSION.txt để tệp vẫn parse được
         (TAGS / f'{lot}.jsonl').write_text(''.join(json.dumps(tag(i), ensure_ascii=False) + '\n' for i in items))
         n += len(items)
-    (TAGS / '_VERSION.txt').write_text(f"Phiên bản: v1.00 · 2026-12-25\nSinh bởi tag_input.py + taxonomy.json {TAX['version']}\n")
+    (TAGS / '_VERSION.txt').write_text(f"Phiên bản: v1.01 · 2026-12-25\nSinh bởi tag_input.py + taxonomy.json {TAX['version']}\n")
     print('đã gắn', n, 'mục ->', TAGS)
 
 if __name__ == '__main__':

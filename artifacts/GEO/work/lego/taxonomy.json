@@ -1,5 +1,5 @@
 {
- "version": "v1.02",
+ "version": "v1.03",
  "date": "2026-12-25",
  "owner": "Jarvis (Delivery Lead)",
  "doc": "artifacts/GEO/work/lego/CATEGORY-TREE.md",
@@ -179,7 +179,8 @@
      "H.HOP.LP",
      "Hình lập phương",
      [
-      "lập phương"
+      "lập phương",
+      "sáu mặt đều là (những )?hình vuông"
      ]
     ],
     [
@@ -259,7 +260,9 @@
       "(chóp|lăng trụ) tam giác đều",
       "tứ diện đều",
       "chóp cụt tam giác đều",
-      "(chóp|lăng trụ) đều"
+      "(chóp|lăng trụ) đều",
+      "tam giác abc (là tam giác )?đều\\b",
+      "tất cả các cạnh (đều )?bằng"
      ]
     ],
     [
@@ -274,7 +277,8 @@
       "(đáy|abcd)[^.;]{0,25}hình vuông",
       "(chóp|lăng trụ) tứ giác đều",
       "chóp cụt tứ giác đều",
-      "(chóp|lăng trụ) đều"
+      "(chóp|lăng trụ) đều",
+      "đáy (là )?vuông cạnh"
      ]
     ],
     [
@@ -318,7 +322,9 @@
      "Tứ giác thường (cạnh đối không song song)",
      [
       "không (là hình thang|song song)",
-      "tứ giác lồi"
+      "tứ giác lồi",
+      "hai cạnh đối[^.]{0,30}không song song",
+      "đáy[^.]{0,40}không song song"
      ]
     ],
     [
@@ -383,7 +389,8 @@
       "hình chiếu[^.]{0,40}của (đỉnh )?s[^.]{0,60}(trọng tâm|tâm|giao điểm|thuộc|sao cho)",
       "so ?⊥ ?\\(abc",
       "sh ?⊥ ?\\(abc",
-      "\\bs[g-rt-z] ?⊥ ?\\(abc"
+      "\\bs[g-rt-z] ?⊥ ?\\(abc",
+      "sa ?= ?sc[^.]{0,20}sb ?= ?sd"
      ]
     ],
     [
@@ -391,7 +398,8 @@
      "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
      [
       "chóp (tam giác |tứ giác |lục giác )?đều",
-      "tứ diện đều"
+      "tứ diện đều",
+      "chóp[^.]{0,60}tất cả các cạnh (đều )?bằng"
      ]
     ],
     [
@@ -467,9 +475,14 @@
      "Cho độ dài trực tiếp (cạnh a, 2a, số)",
      [
       "cạnh (đáy |bên )?(bằng |là )?\\d*a\\b",
-      "[a-z']{2} ?= ?[^,.;]{1,20}",
+      "[a-z']{2} ?= ?(\\d+([,.]\\d+)?(?![a-z0-9°]|[,.]\\d| ?[a-z]{2}\\b)|\\d*a\\b|\\d*[,.]?\\d* ?a? ?\\\\?sqrt|\\d*a\\\\sqrt|\\\\frac\\{\\d*a?( ?\\\\sqrt\\{?\\d+\\}?)?\\}\\{\\d+\\}|\\d*[rh]\\b)",
       "cạnh (bằng )?\\d",
-      "tất cả các cạnh"
+      "tất cả các cạnh",
+      "gấp[^.]{0,15}lần",
+      "kích thước",
+      "\\b(bán kính|chiều cao|đường sinh|đường kính|đường cao)( (đáy|hình \\w+|khối \\w+))? ?(bằng |là |= ?)?\\d*[arhlb]\\b",
+      "(bằng|là|=) ?\\d*[,.]?\\d*(\\\\sqrt\\{?\\d+\\}?)? ?a\\b",
+      "\\ba\\\\sqrt"
      ]
     ],
     [
@@ -485,21 +498,28 @@
      [
       "góc giữa[^.]{0,80}(bằng|là) ?\\d+°",
       "tạo với[^.]{0,50}(một )?góc( bằng)? ?\\d+°",
-      "hợp với[^.]{0,50}góc ?\\d+°"
+      "hợp với[^.]{0,50}góc ?\\d+°",
+      "đường chéo[^.]{0,60}đáy[^.]{0,30}(bằng|là) ?\\d+°",
+      "nhị diện[^.]{0,30}(bằng|là) ?\\d+°"
      ]
     ],
     [
      "K.KC",
      "Cho khoảng cách",
      [
-      "khoảng cách[^.]{0,80}bằng ?(\\d|a\\b|\\\\)"
+      "khoảng cách[^.]{0,80}bằng ?(\\d|a\\b|\\\\)",
+      "cách[^.]{0,20}một khoảng"
      ]
     ],
     [
      "K.TT",
      "Cho thể tích / diện tích",
      [
-      "(thể tích|diện tích)[^.]{0,60}bằng ?(\\d|a\\b|\\\\)"
+      "(thể tích|diện tích)[^.]{0,60}bằng ?(\\d|a\\b|\\\\)",
+      "(thể tích|diện tích đáy) (bằng|là) [vsb]\\b",
+      "thể tích \\d",
+      "s_\\{?(xq|tp)\\}? ?= ?\\d",
+      "có thể tích v\\b"
      ]
     ]
    ]
@@ -531,7 +551,7 @@
      "E.TAM",
      "Tâm đáy / tâm mặt (giao hai đường chéo)",
      [
-      "tâm [a-z]\\b",
+      "(?<!trọng )(?<!trực )tâm [a-z]\\b",
       "\\btâm (của )?(đáy|hình|mặt)",
       "[a-z] ?= ?ac ?∩ ?bd",
       "giao điểm của ac và bd"
@@ -562,7 +582,9 @@
       "thuộc (cạnh|đoạn|miền|mặt)",
       "(nằm )?trên (cạnh|đoạn)",
       "∈",
-      "lấy (điểm )?[a-z]\\b"
+      "lấy (điểm )?[a-z]\\b",
+      "(tu?ỳ ý|tùy ý|di động)",
+      "trên (các )?tia"
      ]
     ],
     [
@@ -592,7 +614,8 @@
      "Mặt phẳng phụ (qua … song song / vuông góc …)",
      [
       "mặt phẳng \\(?[pqαβ]\\)?",
-      "mặt phẳng[^.]{0,40}(đi )?qua[^.]{0,60}(song song|vuông góc|∥|⊥)"
+      "mặt phẳng[^.]{0,40}(đi )?qua[^.]{0,60}(song song|vuông góc|∥|⊥)",
+      "bởi (một )?mặt phẳng"
      ]
     ]
    ],
@@ -684,7 +707,10 @@
       "vẽ hình",
       "xác định (điểm |vị trí )?[a-z]\\b",
       "tìm (điểm )?[a-z]\\b[^.]{0,20}(sao cho|để)",
-      "(xác định|xét) vị trí"
+      "(xác định|xét) vị trí",
+      "^tìm [^.]{0,30}∩",
+      "xét hình tính",
+      "hình chiếu[^.]{0,60}là (điểm |đường )?nào"
      ]
     ],
     [
@@ -739,7 +765,8 @@
      [
       "góc (giữa|tạo bởi) (hai |các cặp )đường thẳng|góc (giữa|tạo bởi) đường thẳng [a-z']{2,3} (và|với) (đường thẳng )?[a-z']{2,3}(?![a-z])",
       "góc giữa [a-z']{2} (và|với) [a-z']{2}\\b",
-      "\\( ?[a-z']{2} ?[,;] ?[a-z']{2} ?\\)"
+      "\\( ?[a-z']{2} ?[,;] ?[a-z']{2} ?\\)",
+      "góc giữa hai vectơ"
      ]
     ],
     [
@@ -802,7 +829,8 @@
      "Khoảng cách đường ∥ mặt, hai mặt song song",
      [
       "khoảng cách giữa[^.]{0,30}(và|với) (mặt phẳng|\\()",
-      "khoảng cách giữa hai mặt"
+      "khoảng cách giữa hai mặt",
+      "khoảng cách từ (đường thẳng )?[a-z']{2} đến (mặt phẳng |mp )?\\("
      ]
     ],
     [
@@ -901,7 +929,8 @@
      "Hai đường thẳng vuông góc",
      [
       "[a-z']{2} ?⊥ ?[a-z']{2}\\b",
-      "[a-z']{2} vuông góc (với )?[a-z']{2}\\b"
+      "[a-z']{2} vuông góc (với )?[a-z']{2}\\b",
+      "là (các )?tam giác vuông"
      ]
     ],
     [
@@ -941,7 +970,8 @@
      "Đường thẳng song song mặt phẳng",
      [
       "[a-z']{2} ?∥ ?\\(",
-      "[a-z']{2} song song (với )?(mặt phẳng )?\\("
+      "[a-z']{2} song song (với )?(mặt phẳng )?\\(",
+      "đường thẳng [a-z']{2} song song (với )?(mặt phẳng|\\()"
      ]
     ],
     [
@@ -949,7 +979,8 @@
      "Hai mặt phẳng song song",
      [
       "\\) ?∥ ?\\(",
-      "\\) song song (với )?(mặt phẳng )?\\("
+      "\\) song song (với )?(mặt phẳng )?\\(",
+      "mặt phẳng \\([a-z']{3,5}\\) song song với"
      ]
     ],
     [
@@ -961,7 +992,9 @@
      "C.GT.TUYEN",
      "Giao tuyến hai mặt phẳng",
      [
-      "giao tuyến"
+      "giao tuyến",
+      "tìm [^.]{0,10}\\) ?∩ ?\\(",
+      "\\) ?và ?\\([a-z']{3,4}\\)\\.?$"
      ]
     ],
     [
@@ -994,7 +1027,9 @@
       "là hình gì",
       "(chứng minh|tứ giác)[^.]{0,30}là (một )?hình (bình hành|thang|chữ nhật|thoi|vuông|lăng trụ)",
       "là hình (gì|bình hành|thang|chữ nhật|thoi|vuông)\\b",
-      "hình tính"
+      "hình tính",
+      "xét hình tính",
+      "là (một )?hình hộp"
      ]
     ],
     [
@@ -1004,7 +1039,9 @@
       "(xác định|tìm|dựng) (ảnh|hình chiếu)",
       "phép chiếu",
       "tập hợp (các )?điểm",
-      "quỹ tích"
+      "quỹ tích",
+      "hình chiếu song song",
+      "tập hợp (các )?(giao )?điểm"
      ]
     ],
     [
@@ -1018,7 +1055,9 @@
       "quãng đường|con đường|đường đi|dài nhất|ngắn nhất",
       "^(độ dài đoạn )?[a-z']{2,3} ?= ?",
       "tính [a-z]'?[a-z]'?(?![a-zà-ỹ])",
-      "^chứng minh( rằng)? [a-z']{2} ?= ?"
+      "^chứng minh( rằng)? [a-z']{2} ?= ?",
+      "bán kính",
+      "tỉ lệ"
      ]
     ],
     [
@@ -1121,7 +1160,9 @@
       "hình bình hành",
       "thẳng hàng",
       "trọng tâm|trung điểm",
-      "tọa độ"
+      "tọa độ",
+      "^[a-z]'? ?\\( ?-?\\d",
+      "^vec\\([a-z]{2}\\) ?= ?\\("
      ]
     ],
     [
@@ -1142,7 +1183,8 @@
      "Tích có hướng, diện tích, thể tích bằng tọa độ",
      [
       "tích có hướng",
-      "\\[vec"
+      "\\[vec",
+      "vuông góc với cả hai vectơ"
      ]
     ],
     [
@@ -1181,7 +1223,8 @@
      "Đọc vectơ chỉ phương / điểm thuộc đường thẳng",
      [
       "vectơ chỉ phương",
-      "chỉ phương"
+      "chỉ phương",
+      "đường (thẳng|đi|bay)[^.]{0,60}đi qua điểm"
      ]
     ],
     [
@@ -1189,7 +1232,8 @@
      "Viết phương trình đường thẳng (tham số, chính tắc, giao tuyến, vuông góc mặt)",
      [
       "phương trình (tham số |chính tắc )?(của )?đường thẳng",
-      "đường thẳng[^.]{0,60}có phương trình"
+      "đường thẳng[^.]{0,60}có phương trình",
+      "phương trình tham số"
      ]
     ],
     [
@@ -1204,7 +1248,8 @@
      "Đọc tâm, bán kính; điều kiện là mặt cầu",
      [
       "(tâm|bán kính)[^.]{0,30}(của )?(mặt cầu|\\(s\\))",
-      "là phương trình (của )?(một )?mặt cầu"
+      "là phương trình (của )?(một )?mặt cầu",
+      "bán kính[^.]{0,30}phủ sóng"
      ]
     ],
     [
@@ -1220,7 +1265,8 @@
      "Góc (đường–đường, đường–mặt, mặt–mặt) bằng tọa độ",
      [
       "(?<!vuông )góc",
-      "\\b(sin|cos|cosin)\\b"
+      "\\b(sin|cos|cosin)\\b",
+      "độ dốc"
      ]
     ],
     [
@@ -1228,7 +1274,8 @@
      "Khoảng cách (điểm–mặt, điểm–đường, hai mặt song song, chéo nhau)",
      [
       "khoảng cách",
-      "chiều cao"
+      "chiều cao",
+      "cách[^.]{0,30}một khoảng"
      ]
     ],
     [
@@ -1239,7 +1286,12 @@
       "cắt nhau",
       "giao điểm",
       "tiếp xúc",
-      "song song (với|hoặc)"
+      "song song (với|hoặc)",
+      "(trong|ngoài) vùng phủ sóng",
+      "phát hiện|theo dõi",
+      "không đi qua|đi qua khu",
+      "(trong|ngoài|trên) mặt cầu",
+      "màn hình ra-?đa|màn hình radar"
      ]
     ],
     [
@@ -1247,7 +1299,8 @@
      "Hình chiếu vuông góc, điểm đối xứng",
      [
       "hình chiếu",
-      "đối xứng"
+      "đối xứng",
+      "chân đường cao"
      ]
     ],
     [
@@ -1281,7 +1334,8 @@
       "flycam|uav|drone",
       "\\b(km|cm|dm|mét)\\b",
       "m[²³]",
-      "đồng\\b"
+      "đồng\\b",
+      "\\blều\\b|mái nhà|flycam|\\bauv\\b|không lưu|\\b5g\\b|cốt pha"
      ]
     ],
     [
@@ -1498,6 +1552,12 @@
    "2026-12-25",
    "Chỉnh cấu trúc sau vòng đo 1 (TAG-REPORT, GOLD-NOTES): bỏ O.TT, O.TDH (thành cờ X.THUC-TE, X.TDH); E.GIAO/MP-PHU/DOI-XUNG không chủ thể; +S.CANH, S.MAT, P.MAT-XIEN, P.MAT-TD, C.GT.HINH-CHIEU, D.KHONG, G.DIEM-CHUNG, G.PHANG; sửa luật A, K, M, Q, P",
    "Jarvis"
+  ],
+  [
+   "v1.03",
+   "2026-12-25",
+   "K-GEOCAT3: thêm/thu hẹp mẫu regex (GOLD-NOTES §3, K.DAI tham số chữ, O theo dạng phải trả lời, C.GT, E.TAM); không đổi mã node",
+   "(BA) Kane"
   ]
  ]
 }

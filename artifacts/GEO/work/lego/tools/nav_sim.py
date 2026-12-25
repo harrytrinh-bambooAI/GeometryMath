@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mô phỏng luồng hỏi giáo viên từng lớp trên kho nhãn máy -> NAV-SIM.md
-Phiên bản: v1.00 · 2026-12-25 · (BA) Kane · chạy sau tag_input.py
+Phiên bản: v1.01 · 2026-12-25 · (BA) Kane · chạy sau tag_input.py (v1.01: +mục f gợi ý ba bậc lùi)
 """
 import json, math, collections
 from pathlib import Path
@@ -67,7 +67,7 @@ def ask_count(target, first, limit=5):
         S = [q for q in S if q[f] == target[f]]
     return n
 
-out = ['# NAV-SIM: mô phỏng hỏi giáo viên trên kho thật', 'Phiên bản: v1.00 · 2026-12-25 · (BA) Kane · sinh bằng `tools/nav_sim.py`, không sửa tay', '']
+out = ['# NAV-SIM: mô phỏng hỏi giáo viên trên kho thật', 'Phiên bản: v1.01 · 2026-12-25 · (BA) Kane · sinh bằng `tools/nav_sim.py`, không sửa tay', '']
 w = out.append
 w(f'Kho: {len(khoi)} bài M.KHOI, {len(all_parts)} câu hỏi; dùng {len(Qs)} câu có nhãn C ({len(all_parts)-len(Qs)} câu thiếu C bị loại). Giá trị trống của H, D, Q ghi "—" và tính như một giá trị.')
 
@@ -132,6 +132,20 @@ tvd = sum(abs(share('H.TUDIEN', c) - share('H.CHOP.TG', c)) for c in cs) / 2
 grp = lambda h, g: 100 * sum(v for k, v in d[h].items() if k.startswith(g)) / max(tot[h], 1)
 w('\nTheo nhóm lớn: ' + ' · '.join(f'{g[2:]} {grp("H.TUDIEN", g):.0f}/{grp("H.CHOP.TG", g):.0f} %' for g in ['C.GT', 'C.SS', 'C.VG', 'C.GOC', 'C.KC', 'C.TT']) + ' (tứ diện / chóp tam giác).')
 w(f'\nKhoảng cách phân bố (total variation) = **{tvd:.0f} %** (0 % = giống hệt). Đề xuất: ' + ('TÁCH (giữ hai node), dùng chung kho câu hỏi.' if tvd > 20 else 'có thể GỘP.'))
-w('\n## Lịch sử\n| Phiên bản | Ngày | Thay đổi | Ai |\n|---|---|---|---|\n| v1.00 | 2026-12-25 | Sinh lần đầu trên nhãn máy v1.00 (taxonomy v1.01) | Kane |')
+w('\n## f. Gợi ý ba bậc lùi (CATEGORY-TREE §11.3)')
+w('Mỗi câu thật làm đích một lần; bài mẫu = bài KHÁC (đếm theo mục, không tính chính bài đó) có ít nhất 1 câu khớp. Bậc sau bao gồm bậc trước.\n')
+w('| Bậc | Khoá khớp | % câu có ≥ 3 bài mẫu | % câu có 1–2 | % câu có 0 | Trung vị số bài |\n|---:|---|---:|---:|---:|---:|')
+tier_out = []
+for i, keys in enumerate([('H', 'D', 'Q', 'C'), ('H', 'Q', 'C'), ('H', 'C')], 1):
+    idx = collections.defaultdict(set)
+    for q in Qs:
+        idx[tuple(q[k] for k in keys)].add(q['id'].split('#')[0])
+    ns = sorted(len(idx[tuple(q[k] for k in keys)]) - 1 for q in Qs)
+    pct = lambda f: 100 * sum(map(f, ns)) / len(ns)
+    tier_out.append(round(pct(lambda n: n >= 3), 1))
+    w(f'| {i} | ({", ".join(keys)}) | {pct(lambda n: n >= 3):.1f} | {pct(lambda n: 0 < n < 3):.1f} | {pct(lambda n: n == 0):.1f} | {ns[len(ns) // 2]} |')
+print('ba bậc lùi, % câu >= 3 bài mẫu:', tier_out)
+
+w('\n## Lịch sử\n| Phiên bản | Ngày | Thay đổi | Ai |\n|---|---|---|---|\n| v1.01 | 2026-12-25 | Sinh lại trên nhãn máy v1.01 (taxonomy v1.03); +mục f ba bậc lùi | Kane |\n| v1.00 | 2026-12-25 | Sinh lần đầu trên nhãn máy v1.00 (taxonomy v1.01) | Kane |')
 (LEGO / 'NAV-SIM.md').write_text('\n'.join(out) + '\n')
 print(n, 'dạng;', {k: (round(sum(v)/len(v), 2), v[int(.9*(len(v)-1))]) for k, v in sim.items()})

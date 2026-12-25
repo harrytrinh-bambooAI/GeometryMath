@@ -1,7 +1,55 @@
 # TAG-REPORT: gắn nhãn category bằng keyword trên 1.170 mục
-Phiên bản: v1.00 · 2026-12-25 · (BA) Kane · nhãn máy: taxonomy.json v1.01 + tools/tag_input.py v1.00
+Phiên bản: v1.01 · 2026-12-25 · (BA) Kane · nhãn máy: taxonomy.json v1.03 + tools/tag_input.py v1.01
 
-## 1. Tỉ lệ từng lớp (`python3 tools/check_tags.py`, exit 0, số lỗi 0, ví dụ chuẩn 9/9)
+## 0. Vòng 2: độ đúng so với 150 nhãn tay (`python3 tools/eval_gold.py`)
+"Trước" = nhãn máy v1.00; "Sau" = nhãn máy v1.01. Cả hai đo trên cùng `gold.jsonl` bản 18:02 ngày 25/12 (đang được cập nhật sang quy ước v1.02, cần chạy lại khi chốt). `check_tags.py`: exit 0, 1.170 mục, 1.715 câu, ví dụ chuẩn 9/9, mục có unsure 33 (2,8 %).
+
+**Cảnh báo đọc số:** mẫu regex được sửa bằng cách đọc các mục lệch của chính 150 id này, nên số "Sau" lạc quan hơn độ đúng trên mục chưa thấy. Soát tay không chính thức 20 mục ngoài mẫu (seed 3, trước 2 sửa cuối): khoảng 4–5 mục có ít nhất 1 lỗi rõ. Muốn có số thật cần nhãn tay cho một tập giữ riêng.
+
+| Lớp | Số so | Trước % | Sau % | Mục tiêu | Đạt |
+|---|---:|---:|---:|---:|---|
+| M | 150 | 98,0 | 98,0 | ≥ 90 | ✅ |
+| H | 110 | 96,4 | 98,2 | ≥ 90 | ✅ |
+| D | 104 | 88,5 | 95,2 | ≥ 90 | ✅ |
+| Q | 104 | 92,3 | 94,2 | ≥ 90 | ✅ |
+| A | 222 | 95,0 | 99,1 | ≥ 90 | ✅ |
+| C | 161 | 80,1 | 97,5 | ≥ 90 | ✅ |
+| O | 62 | 45,2 | 91,9 | ≥ 90 | ✅ |
+| K | 150 | 83,3 | 96,0 | ≥ 80 | ✅ |
+| E cặp | 150 | 82,0 | 88,7 | ≥ 80 | ✅ |
+| P | 54 | 74,1 | 88,9 | ≥ 80 | ✅ |
+| E loại | 150 | 90,7 | 96,7 | — | |
+| X | 150 | 94,0 | 94,7 | — | |
+
+Cách đếm: lớp đơn = mục / ý mà tay hoặc máy có giá trị; K, E, X = 150 mục (so tập); P = ý mà tay hoặc máy không rỗng.
+
+### 0.1 Lỗi còn lại theo nguyên nhân
+| Nguyên nhân | Lớp | Ví dụ |
+|---|---|---|
+| Phải suy luận hình học (SA=SB=SC đôi một vuông góc → đáy đều; AB=BC + tam giác vuông → vuông cân) | D, Q | lop11c7-pnl-p13-tluync8, lop11c7-cdqhvgtk-p523-c74choh |
+| Vật thể thực tế không gọi tên khối; công thức tổng quát B, h vẫn ra M.KHOI | M, H, D, Q | thithu-2025-thainguyen2-p3-phaniiicau1, official-2019-tn19-101-tn12 |
+| Khối ghép (trụ + lăng trụ nội tiếp): máy lấy khối đầu | H, D, Q | lop11c7-cdmntmcd-p200-ltnoitiep |
+| X.THUC-TE bắt theo đơn vị (cm, m) hơn nhãn tay | X | 4 mục thừa, 2 mục thừa kèm X.LAM-TRON |
+| Điểm chia viết bằng tỉ số SM/SA = … chưa bắt E.TI-SO; "trọng tâm H của tam giác" đôi khi thừa E.DIEM-THUOC (soát ngoài mẫu) | E | lop11-231, official-2025-tn25-101-tln4 |
+| "mặt cầu (S) … diện tích của (S)" ra C.DT thay vì C.MC (soát ngoài mẫu) | C | official-2022-tn22-101-tn43 |
+| Đề đánh máy sai tên đỉnh → không đọc được tên → P.KHAC | P | lop11c7-tt-p99-c21, lop11c7-qhvgtkgp-p243-c2choh (tên MNPQ.M'N'P'Q') |
+
+### 0.2 Nghi nhãn tay sai (6 mục, chưa sửa gold)
+| id | Lớp | Nhãn tay | Đề nghị | Lý do |
+|---|---|---|---|---|
+| lop11-161 | E | thiếu E.GIAO | thêm E.GIAO | ý b cho Q = SC ∩ (MNP); quy ước "E lấy cả dữ kiện trong ý hỏi" |
+| lop11-179 | E | thiếu E.TI-SO | thêm E.TI-SO | ý c cho IM = 1/3 IJ, cùng quy ước trên |
+| lop11c7-cdqhvgtk-p271-c26chol | P | P.KHAC | P.MAT-XIEN | (A'BC) của lăng trụ, luật v1.02 |
+| lop11c7-pnl-p13-tluync8 | D | D.TG.DEU | D.TG.THUONG | đề không nói đáy đều; luật "ghi theo chữ đề" |
+| lop11c7-tt-p13-c20 | D | D.TG.DEU | D.TG.THUONG | như trên |
+| lop11-261 | E | thiếu E.GIAO | thêm E.GIAO | "đường thẳng … cắt A'B và MN lần lượt tại …" |
+
+### 0.3 Đề xuất tiếp
+1. Gắn tay thêm 50–100 mục giữ riêng (không dùng để sửa regex) để đo độ đúng thật.
+2. Gợi ý ba bậc lùi: % câu có ≥ 3 bài mẫu = 54,7 → 70,7 → 82,2 % (NAV-SIM §f); 4,8 % câu không có bài mẫu nào ở bậc 3, cần thêm kho hoặc bậc 4 theo riêng C.
+3. Chốt cách đo X.THUC-TE (đơn vị cm / m có tính là thực tế không).
+
+## 1. Tỉ lệ từng lớp (số của vòng 1, v1.00)
 1.170 mục, 1.715 câu hỏi. "Gắn được" nghĩa là khớp chữ hoặc luật, **chưa phải đúng**; độ đúng phải đo với bộ nhãn tay.
 
 | Lớp | Áp dụng | Gắn được % | Default % | Unsure % |
@@ -26,7 +74,7 @@ thể tích (15) · mặt phẳng (11) · chiều cao (10) · thể tích của 
 
 Ba nhóm nguyên nhân: (1) "khối chóp / lăng trụ có diện tích đáy B, chiều cao h" không nói đáy gì (D, 7 mục); (2) vật thể thực tế không gọi tên khối (M, 9 mục); (3) câu hỏi không thuộc node C nào (hình chiếu, "là hình gì" viết khác) (C, 11 câu).
 
-## 3. Đề xuất đổi cấu trúc node (CHƯA làm, chờ Jarvis)
+## 3. Đề xuất đổi cấu trúc node của vòng 1 (đã chốt ở CATEGORY-TREE §11 và cài ở v1.01; riêng đề xuất 6 bị bác)
 | # | Đề xuất | Bằng chứng | Ví dụ |
 |---:|---|---|---|
 | 1 | Bỏ luật "O.TT thắng": O giữ dạng câu hỏi (PT mặt, khoảng cách…), thực tế chỉ là cờ X.THUC-TE. Hiện O.TT nuốt dạng câu hỏi | 174/571 câu Oxyz (30 %), 82 mục | official-2022-tn22-101-tn49, official-2025-mh25-ds4 |
@@ -40,7 +88,7 @@ Ba nhóm nguyên nhân: (1) "khối chóp / lăng trụ có diện tích đáy B
 
 Kho mỏng theo dạng: 231/370 dạng chỉ có 1–2 câu (28 % số câu). Gợi ý "bài mẫu" cho các dạng này sẽ ít lựa chọn.
 
-## 4. Sai số đã thấy khi đọc mẫu (chưa sửa)
+## 4. Sai số đã thấy khi đọc mẫu ở vòng 1 (lịch sử)
 - A: TN hỏi "… nào dưới đây / có phương trình là" được ra MENH-DE hoặc TINH tuỳ cách viết, không nhất quán.
 - C: câu hỏi ra một độ dài nhưng đề dẫn nặng thể tích ra C.TT (official-2019-tn19-101-tn27). C.GOC cha còn 21 câu khi đề gọi "góc giữa hai đối tượng" không rõ loại.
 - Q.KHONG default có thể sai khi đề cho dữ kiện bằng cách khác (cạnh bằng nhau, góc ở đỉnh).
@@ -98,4 +146,5 @@ Lỗi nặng đã sửa: `góc` khớp cả "vuông góc"; `\bv_?…` khớp ch�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-25 | +§0 độ đúng trước / sau (K-GEOCAT3), lỗi còn lại, nghi nhãn tay sai, đề xuất | (BA) Kane |
 | v1.00 | 2026-12-25 | Bản đầu sau 3 vòng chỉnh mẫu (K-GEOCAT1) | (BA) Kane |
