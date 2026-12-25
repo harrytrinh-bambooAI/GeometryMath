@@ -1867,3 +1867,46 @@ db	lecture_review_log	action	Nhật ký duyệt / trả lại bài giảng: ngư
 db	lecture_review_log	reason	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
 db	lecture_review_log	body_edited	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
 db	lecture_review_log	at	Nhật ký duyệt / trả lại bài giảng: người duyệt + giờ (UAT-13, V865)	PO-65
+db	lego_pack	version	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_pack	content_hash	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_pack	taxonomy	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_pack	vocab	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_pack	report	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_pack	loaded_at	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_node	code	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_node	facet	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_node	name	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_node	parent	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_node	status	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_node	proposed_org	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	id	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	m	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	h	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	d	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	q	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	c	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	o	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	status	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_form	proposed_org	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	code	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	grade	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	format	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	stem	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	parts	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	choices	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	figure_file	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	answer	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	solution	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	solution_source	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	labels	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	source_label	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	status	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	content_hash	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item_part	item_code	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item_part	part_id	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item_part	ord	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item_part	form_id	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item_part	a	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item_part	c	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item_part	o	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item_part	p	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60

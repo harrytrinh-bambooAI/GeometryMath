@@ -1,0 +1,120 @@
+package vn.geo.server.content.internal.lego.repo;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Repository;
+
+/** Kho Lego dùng chung (không theo trường). Ghi chỉ qua lệnh nạp (LegoImportService). */
+@Repository
+public class LegoCatalogRepository {
+
+  private final JdbcClient jdbc;
+  private final NamedParameterJdbcTemplate named;
+
+  public LegoCatalogRepository(JdbcClient jdbc, NamedParameterJdbcTemplate named) {
+    this.jdbc = jdbc;
+    this.named = named;
+  }
+
+  /** Mã mục -> băm nội dung đang lưu. */
+  public Map<String, String> itemHashes() {
+    Map<String, String> out = new HashMap<>();
+    jdbc.sql(
+            "SELECT code, content_hash FROM lego_item -- sqllint:allow=unbounded ~1 472 mục, chỉ lệnh nạp")
+        .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
+        .list();
+    return out;
+  }
+
+  public void upsertNodes(List<Map<String, Object>> rows) {
+    batch(
+        """
+        INSERT INTO lego_node (code, facet, name, parent) VALUES (:code, :facet, :name, :parent)
+        ON CONFLICT (code) DO UPDATE SET facet = EXCLUDED.facet, name = EXCLUDED.name, parent = EXCLUDED.parent
+        WHERE (lego_node.facet, lego_node.name, lego_node.parent)
+              IS DISTINCT FROM (EXCLUDED.facet, EXCLUDED.name, EXCLUDED.parent)
+        """,
+        rows);
+  }
+
+  /** Bỏ nút không còn trong danh mục; nút giáo viên đề xuất (moi-cho-soat) giữ nguyên. */
+  public void deleteOtherNodes(List<String> keep) {
+    named.update(
+        "DELETE FROM lego_node WHERE status = 'chot' AND proposed_org IS NULL AND code NOT IN (:keep)",
+        Map.of("keep", keep));
+  }
+
+  public void insertForms(List<Map<String, Object>> rows) {
+    batch(
+        """
+        INSERT INTO lego_form (id, m, h, d, q, c, o) VALUES (:id, :m, :h, :d, :q, :c, :o)
+        ON CONFLICT (m, h, d, q, c, o) DO NOTHING
+        """,
+        rows);
+  }
+
+  public void upsertItems(List<Map<String, Object>> rows) {
+    batch(
+        """
+        INSERT INTO lego_item (code, grade, format, stem, parts, choices, figure_file, answer, solution,
+                               solution_source, labels, source_label, status, content_hash)
+        VALUES (:code, :grade, :format, :stem, CAST(:parts AS jsonb), CAST(:choices AS jsonb), :figure, :answer,
+                :solution, :source, CAST(:labels AS jsonb), :sourceLabel, :status, :hash)
+        ON CONFLICT (code) DO UPDATE SET grade = EXCLUDED.grade, format = EXCLUDED.format, stem = EXCLUDED.stem,
+          parts = EXCLUDED.parts, choices = EXCLUDED.choices, figure_file = EXCLUDED.figure_file,
+          answer = EXCLUDED.answer, solution = EXCLUDED.solution, solution_source = EXCLUDED.solution_source,
+          labels = EXCLUDED.labels, source_label = EXCLUDED.source_label, status = EXCLUDED.status,
+          content_hash = EXCLUDED.content_hash
+        """,
+        rows);
+  }
+
+  /** Thay toàn bộ ý hỏi của các mục đã đổi. */
+  public void replaceItemParts(List<String> codes, List<Map<String, Object>> rows) {
+    if (codes.isEmpty()) {
+      return;
+    }
+    named.update("DELETE FROM lego_item_part WHERE item_code IN (:codes)", Map.of("codes", codes));
+    batch(
+        """
+        INSERT INTO lego_item_part (item_code, part_id, ord, form_id, a, c, o, p)
+        VALUES (:item, :part, :ord, :form, :a, :c, :o, CAST(:p AS jsonb))
+        """,
+        rows);
+  }
+
+  public void deleteItems(List<String> codes) {
+    if (!codes.isEmpty()) {
+      named.update("DELETE FROM lego_item WHERE code IN (:codes)", Map.of("codes", codes));
+    }
+  }
+
+  public void upsertPack(
+      String version, String hash, String taxonomy, String vocab, String report) {
+    jdbc.sql(
+            """
+            INSERT INTO lego_pack (version, content_hash, taxonomy, vocab, report)
+            VALUES (:v, :h, CAST(:t AS jsonb), CAST(:vocab AS jsonb), CAST(:r AS jsonb))
+            ON CONFLICT (version) DO UPDATE SET content_hash = EXCLUDED.content_hash, taxonomy = EXCLUDED.taxonomy,
+              vocab = EXCLUDED.vocab, report = EXCLUDED.report, loaded_at = now()
+            WHERE lego_pack.content_hash IS DISTINCT FROM EXCLUDED.content_hash
+            """)
+        .param("v", version)
+        .param("h", hash)
+        .param("t", taxonomy)
+        .param("vocab", vocab)
+        .param("r", report)
+        .update();
+  }
+
+  private void batch(String sql, List<Map<String, Object>> rows) {
+    if (!rows.isEmpty()) {
+      named.batchUpdate(
+          sql, rows.stream().map(MapSqlParameterSource::new).toArray(MapSqlParameterSource[]::new));
+    }
+  }
+}

@@ -1,0 +1,344 @@
+package vn.geo.server.content.internal.lego.service;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import vn.geo.server.content.internal.lego.repo.LegoCatalogRepository;
+
+/**
+ * Lệnh nạp kho Lego (BE-2, TECH-LEGO-UX §3(a)): đọc {@code materials/input} (chỉ đọc): đề (items),
+ * nhãn chốt (final), lời giải chép lại (solfix, có thể thiếu) và taxonomy.json; kiểm mã nhãn; ghi
+ * trong một giao dịch; chạy lại chỉ ghi mục đổi.
+ */
+@Service
+public class LegoImportService {
+
+  private static final List<String> ITEM_FACETS = List.of("M", "H", "D", "Q");
+  private static final List<String> PART_FACETS = List.of("A", "C", "O");
+
+  public record Report(
+      String version,
+      int nodes,
+      int forms,
+      int items,
+      int parts,
+      int pending,
+      int added,
+      int changed,
+      int unchanged,
+      int removed,
+      int solfixApplied,
+      int solfixBadLines) {}
+
+  private record Solfix(Map<String, String> solutions, int badLines) {}
+
+  private final LegoCatalogRepository repo;
+  private final JsonMapper mapper;
+  private final TransactionTemplate tx;
+  private final String dataDir;
+  private final String taxonomyFile;
+
+  public LegoImportService(
+      LegoCatalogRepository repo,
+      JsonMapper mapper,
+      TransactionTemplate tx,
+      @Value("${geo.lego.data-dir:artifacts/GEO/materials/input}") String dataDir,
+      @Value("${geo.lego.taxonomy:artifacts/GEO/work/lego/taxonomy.json}") String taxonomyFile) {
+    this.repo = repo;
+    this.mapper = mapper;
+    this.tx = tx;
+    this.dataDir = dataDir;
+    this.taxonomyFile = taxonomyFile;
+  }
+
+  public Path dataPath() {
+    return find(dataDir);
+  }
+
+  public Report run() {
+    return run(dataPath());
+  }
+
+  /** Nạp từ thư mục {@code dir} (có items/, final/, tùy chọn solfix/). */
+  public synchronized Report run(Path dir) {
+    return tx.execute(s -> persist(dir));
+  }
+
+  private Report persist(Path dir) {
+    String taxonomy = read(find(taxonomyFile));
+    JsonNode tax = mapper.readTree(taxonomy);
+    String version = tax.path("version").asString();
+
+    // nút danh mục
+    Map<String, String> facetOf = new LinkedHashMap<>();
+    Map<String, String> names = new LinkedHashMap<>();
+    for (JsonNode f : tax.path("facets")) {
+      for (JsonNode n : f.path("nodes")) {
+        facetOf.put(n.get(0).asString(), f.path("id").asString());
+        names.put(n.get(0).asString(), n.get(1).asString());
+      }
+    }
+    List<Map<String, Object>> nodes = new ArrayList<>();
+    facetOf.forEach((code, facet) -> {
+      String parent = code.substring(0, code.lastIndexOf('.'));
+      nodes.add(
+          row(
+              "code",
+              code,
+              "facet",
+              facet,
+              "name",
+              names.get(code),
+              "parent",
+              facetOf.containsKey(parent) ? parent : null));
+    });
+
+    Map<String, JsonNode> labels = new HashMap<>();
+    jsonl(dir.resolve("final")).forEach(n -> labels.put(n.path("id").asString(), n));
+    List<JsonNode> items = jsonl(dir.resolve("items"));
+    if (items.isEmpty()) {
+      throw new IllegalStateException("không có mục nào trong " + dir.resolve("items"));
+    }
+    Solfix fix = solfix(dir.resolve("solfix"));
+
+    Map<String, String> old = repo.itemHashes();
+    Map<UUID, Map<String, Object>> forms = new LinkedHashMap<>();
+    List<Map<String, Object>> itemRows = new ArrayList<>();
+    List<Map<String, Object>> partRows = new ArrayList<>();
+    List<String> dirty = new ArrayList<>();
+    List<String> texts = new ArrayList<>();
+    List<String> hashes = new ArrayList<>();
+    int parts = 0;
+    int pending = 0;
+    int added = 0;
+    int applied = 0;
+    for (JsonNode it : items) {
+      String code = it.path("id").asString();
+      JsonNode label = labels.get(code);
+      if (label == null) {
+        throw new IllegalStateException("mục " + code + " không có nhãn chốt");
+      }
+      StringBuilder text = new StringBuilder(it.path("stem").asString());
+      for (JsonNode p : it.path("parts")) {
+        text.append(' ').append(p.path("text").asString());
+      }
+      texts.add(text.toString());
+
+      boolean waiting = str(label, "M") == null;
+      if (waiting) {
+        pending++;
+      }
+      ITEM_FACETS.forEach(f -> known(facetOf, f, str(label, f), code));
+      List<Map<String, Object>> mine = new ArrayList<>();
+      for (JsonNode p : label.path("parts")) {
+        PART_FACETS.forEach(f -> known(facetOf, f, str(p, f), code));
+        UUID form = null;
+        if (!waiting) {
+          Map<String, Object> key =
+              row(
+                  "m", str(label, "M"),
+                  "h", str(label, "H"),
+                  "d", str(label, "D"),
+                  "q", str(label, "Q"),
+                  "c", str(p, "C"),
+                  "o", str(p, "O"));
+          form = formId(key);
+          key.put("id", form);
+          forms.put(form, key);
+        }
+        mine.add(
+            row(
+                "item", code,
+                "part", p.path("id").asString(),
+                "ord", mine.size(),
+                "form", form,
+                "a", str(p, "A"),
+                "c", str(p, "C"),
+                "o", str(p, "O"),
+                "p", p.path("P").isArray() ? p.path("P").toString() : "[]"));
+      }
+      parts += mine.size();
+
+      String solution = str(it, "solution");
+      if (fix.solutions().containsKey(code)) {
+        solution = fix.solutions().get(code);
+        applied++;
+      }
+      Map<String, Object> item =
+          row(
+              "code", code,
+              "grade", it.path("grade").asInt(),
+              "format", it.path("format").asString(),
+              "stem", it.path("stem").asString(),
+              "parts", it.path("parts").isArray() ? it.path("parts").toString() : "[]",
+              "choices", it.path("choices").isArray() ? it.path("choices").toString() : null,
+              "figure", str(it, "figure_file"),
+              "answer", str(it, "answer"),
+              "solution", solution,
+              "source", label.path("solution_source").asString(),
+              "labels", label.toString(),
+              "sourceLabel", it.path("source_label").asString(),
+              "status", waiting ? "cho-soat" : "chot");
+      String hash = sha256(mapper.writeValueAsString(item));
+      item.put("hash", hash);
+      hashes.add(hash);
+      String was = old.remove(code);
+      if (!Objects.equals(was, hash)) {
+        added += was == null ? 1 : 0;
+        dirty.add(code);
+        itemRows.add(item);
+        partRows.addAll(mine);
+      }
+    }
+    int changed = dirty.size() - added;
+    List<String> gone = List.copyOf(old.keySet());
+
+    repo.upsertNodes(nodes);
+    repo.deleteOtherNodes(List.copyOf(facetOf.keySet()));
+    repo.insertForms(List.copyOf(forms.values()));
+    repo.upsertItems(itemRows);
+    repo.replaceItemParts(dirty, partRows);
+    repo.deleteItems(gone);
+    Report r =
+        new Report(
+            version,
+            nodes.size(),
+            forms.size(),
+            items.size(),
+            parts,
+            pending,
+            added,
+            changed,
+            items.size() - dirty.size(),
+            gone.size(),
+            applied,
+            fix.badLines());
+    texts.addAll(names.values());
+    repo.upsertPack(
+        version,
+        sha256(taxonomy + String.join(",", hashes)),
+        taxonomy,
+        mapper.writeValueAsString(LegoText.vocab(texts)),
+        mapper.writeValueAsString(r));
+    return r;
+  }
+
+  /**
+   * Lời giải chép lại: chỉ dòng status = ok; tệp đang được ghi nên dòng hỏng thì đếm và bỏ qua, nạp
+   * lại sau sẽ cập nhật.
+   */
+  private Solfix solfix(Path dir) {
+    Map<String, String> out = new HashMap<>();
+    int bad = 0;
+    if (Files.isDirectory(dir)) {
+      for (Path f : jsonlFiles(dir)) {
+        for (String line : read(f).split("\n")) {
+          if (line.isBlank()) {
+            continue;
+          }
+          try {
+            JsonNode n = mapper.readTree(line);
+            String solution = str(n, "solution");
+            if ("ok".equals(str(n, "status")) && solution != null) {
+              out.put(n.path("id").asString(), solution);
+            }
+          } catch (JacksonException e) {
+            bad++;
+          }
+        }
+      }
+    }
+    return new Solfix(out, bad);
+  }
+
+  private List<JsonNode> jsonl(Path dir) {
+    return jsonlFiles(dir).stream()
+        .flatMap(f -> read(f).lines())
+        .filter(line -> !line.isBlank())
+        .map(mapper::readTree)
+        .toList();
+  }
+
+  private static List<Path> jsonlFiles(Path dir) {
+    try (var files = Files.list(dir)) {
+      return files.filter(f -> f.toString().endsWith(".jsonl")).sorted().toList();
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  private static String read(Path f) {
+    try {
+      return Files.readString(f);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  /** Đường dẫn tuyệt đối, hoặc tương đối tìm từ thư mục chạy lên các thư mục cha. */
+  private static Path find(String path) {
+    Path p = Path.of(path);
+    if (p.isAbsolute() || Files.exists(p)) {
+      return p;
+    }
+    for (Path d = Path.of("").toAbsolutePath(); d != null; d = d.getParent()) {
+      if (Files.exists(d.resolve(path))) {
+        return d.resolve(path);
+      }
+    }
+    throw new IllegalStateException("không thấy dữ liệu Lego " + path);
+  }
+
+  private static void known(Map<String, String> facetOf, String facet, String code, String item) {
+    if (code != null && !facet.equals(facetOf.get(code))) {
+      throw new IllegalStateException(
+          "mục " + item + ": mã " + code + " không có trong lớp " + facet + " của danh mục");
+    }
+  }
+
+  private static String str(JsonNode n, String field) {
+    JsonNode v = n.path(field);
+    return v.isString() ? v.asString() : null;
+  }
+
+  /** Cặp khoá, giá trị theo thứ tự; cho phép null. */
+  private static Map<String, Object> row(Object... kv) {
+    Map<String, Object> out = new LinkedHashMap<>();
+    for (int i = 0; i < kv.length; i += 2) {
+      out.put((String) kv[i], kv[i + 1]);
+    }
+    return out;
+  }
+
+  private static UUID formId(Map<String, Object> key) {
+    return UUID.nameUUIDFromBytes(("lego_form:" + key.values()).getBytes(StandardCharsets.UTF_8));
+  }
+
+  private static String sha256(String s) {
+    try {
+      return HexFormat.of()
+          .formatHex(
+              MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8)));
+    } catch (NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+}
