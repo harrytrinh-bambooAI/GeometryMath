@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Độ phủ input theo nút taxonomy (gắn nhãn THÔ bằng keyword, chưa phải phân loại chính thức).
-Phiên bản: v1.01 · 2026-12-25 · Jarvis (v1.01: nhận tên đoạn có phẩy giữa như A'C — Celine phát hiện).
+Phiên bản: v1.02 · 2026-12-25 · Jarvis (v1.02: bỏ '_' như AC_1; v1.01: nhận tên đoạn có phẩy giữa như A'C — Celine phát hiện).
 Đơn vị đếm = câu hỏi (mỗi ý của bài nhiều ý là 1 câu hỏi; đúng/sai 4 ý = 4).
 hhkg: nút = (loại hình × đại lượng) theo taxonomy.json của workbench; oxyz: nhóm tạm (chưa có taxonomy lớp 12).
 Dùng: python3 coverage_input.py [--min 10] [--tax <taxonomy.json>] [--md <out.md>]"""
@@ -52,7 +52,7 @@ def questions(d):
 def clean(t):
     t = t.replace("\\perp", "⊥").replace("\\parallel", "∥").replace("\\left", "").replace("\\right", "")
     t = re.sub(r"\\(mathrm|text|operatorname)\{([^}]*)\}", r"\2", t)
-    t = re.sub(r"[\$\\{}]", "", t).replace("′", "'").replace("’", "'")
+    t = re.sub(r"[\$\\{}_]", "", t).replace("′", "'").replace("’", "'")
     return re.sub(r"\s+", " ", t)
 
 
@@ -113,7 +113,7 @@ def main():
     txt = "\n".join(out)
     print(txt)
     if a.md:
-        open(a.md, "w", encoding="utf-8").write("Phiên bản: v1.01 · 2026-12-25 · sinh bởi coverage_input.py\n\n" + txt + "\n")
+        open(a.md, "w", encoding="utf-8").write("Phiên bản: v1.02 · 2026-12-25 · sinh bởi coverage_input.py\n\n" + txt + "\n")
 
 
 if __name__ == "__main__":
