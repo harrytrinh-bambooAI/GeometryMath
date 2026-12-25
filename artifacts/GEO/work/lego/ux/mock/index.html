@@ -833,29 +833,39 @@ svg text,
   pointer-events: none;
 }
 
-/* ==== Phần riêng của màn Soạn đề (chỉ dùng token) ==== */
+/* ==== Phần riêng của màn Soạn đề (chỉ dùng token) · v1.01 theo REVIEW-DOM ==== */
 #root{height:100vh}
 .shell{height:100vh;min-height:0}
-.main{min-height:0}
+.main{min-height:0;min-width:0}
 .top{padding:12px 26px 8px}
 .top h2{font-size:20px}
 .body{padding:0 26px 14px;gap:10px;min-height:0}
-.lg-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.lg-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+/* DQ-08: nhãn nhỏ dùng phông đọc được; nút, tiêu đề, rail giữ phông theme */
+.main .chip,.lg-layer>span,.lg-steps li,.main .s2e4-cap,.main .s2e4-sub,.main .s2e3-cap{font-family:var(--font-math)}
+.main .chip{white-space:normal;text-align:left}
+/* DQ-09: vùng bấm >= 44 px */
+.btn,.rail a,.lg-tag,.lg-menu button,.lg-list button,.lg-link,summary,.lg-zoom{min-height:var(--touch)}
+.rail .logo{min-width:44px}
+/* DQ-12: công thức cân với chữ, không ngắt giữa công thức */
+.main .katex{font-size:1.05em;white-space:nowrap}
+.lg-head{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.lg-steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .lg-steps li{padding:2px 10px;border-radius:var(--r-chip);border:1px solid var(--line);background:var(--panel);font-size:14px;color:var(--muted)}
 .lg-steps li.on{background:var(--pri-s);color:var(--pri-t);border-color:var(--pri-line);font-weight:700}
-.lg-cols{flex:1;min-height:0;display:grid;grid-template-columns:400px minmax(0,1fr);gap:var(--gap)}
-.lg-chat{display:flex;flex-direction:column;gap:10px;min-height:0}
+.lg-steps li.next{border:1.5px dashed var(--pri-line);color:var(--pri-t)}
+.lg-cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:var(--gap)}
+.lg-chat{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
 .lg-chat .s2e4-thread{flex:1;min-height:0;max-height:none}
-.lg-chat textarea{font-size:15px}
-.lg-work{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow:auto;padding:0 2px 4px}
+.lg-chat .s2e4-thread>:first-child{margin-top:auto}
+.lg-chat textarea{font-size:15px;width:100%}
+.lg-history{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.lg-work{container-type:inline-size;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow:auto;padding:0 2px 4px}
 .lg-work>*{flex:none}
-.lg-work .card{padding:14px 18px;gap:10px}
-.lg-badge{border:1.5px dashed var(--line-strong);background:var(--panel)}
+.lg-work .card{padding:14px 18px;gap:10px;min-width:0}
 .lg-layers{display:flex;flex-wrap:wrap;gap:10px}
-.lg-layer{display:grid;gap:2px;position:relative}
+.lg-layer{display:grid;gap:2px;position:relative;min-width:0;max-width:100%}
 .lg-layer>span{font-size:14px;color:var(--faint)}
-.lg-tag{font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border:1.5px solid var(--pri-line);border-radius:var(--r-chip);background:var(--pri-s);color:var(--pri-t);cursor:pointer;font-family:var(--font-math)}
+.lg-tag{font:inherit;font-size:14px;font-weight:700;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid var(--pri-line);border-radius:var(--r-chip);background:var(--pri-s);color:var(--pri-t);cursor:pointer;font-family:var(--font-math);text-align:left}
 .lg-tag.none{border-style:dashed;background:var(--panel);color:var(--muted);border-color:var(--line-strong)}
 .lg-tag .ms{font-size:var(--ic-chip)}
 .lg-menu{position:absolute;top:100%;left:0;z-index:5;margin-top:4px;min-width:230px;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:var(--sh);padding:6px;display:grid;font-family:var(--font-math)}
@@ -873,34 +883,60 @@ svg text,
 .lg-split{display:grid;grid-template-columns:270px minmax(0,1fr);gap:var(--gap);align-items:start}
 .lg-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .lg-list button{font:inherit;width:100%;text-align:left;display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);cursor:pointer;font-family:var(--font-math);font-size:14px;color:var(--text)}
+.lg-list button .chip{justify-self:start}
 .lg-list button.on{border:2px solid var(--pri-line);background:var(--pri-s)}
+.lg-link{display:inline-flex;align-items:center;gap:6px;color:var(--pri-t);font-family:var(--font-math);font-size:15px;font-weight:700;text-decoration:underline}
 .lg-answer{font-family:var(--font-math);border-left:4px solid var(--grn);background:var(--grn-s);padding:6px 12px;border-radius:var(--r-chip)}
 .lg-ai{background:var(--yel-s);color:var(--yel-t);border-radius:var(--r-sm);padding:8px 12px;font-family:var(--font-math);font-weight:600;font-size:15px}
-.lg-sol{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 14px;background:var(--soft);font-family:var(--font-math);font-size:15px;line-height:1.7}
+.lg-sol{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 14px;background:var(--soft);font-family:var(--font-math);font-size:15px;line-height:1.8;min-width:0}
 .lg-sol p{margin:2px 0}
+summary.lg-link{display:flex;cursor:pointer}
 .lg-src{font-size:14px;color:var(--faint);margin:0;font-family:var(--font-math)}
-.lg-miss{background:var(--org-s);color:var(--org);padding:8px 12px;border-radius:var(--r-sm);font-family:var(--font-math);font-weight:600}
+/* DQ-19 */
+.lg-miss{background:var(--org-s);color:var(--text);border-left:4px solid var(--org);padding:8px 12px;border-radius:var(--r-chip);font-family:var(--font-math);font-weight:600}
+.lg-miss .ms{color:var(--org)}
 .lg-work .s2e4-diff-text{font-size:16px}
-.lg-work .s2e4-diff-cell{padding:8px 14px}
+.lg-work .s2e4-diff-cell{padding:8px 14px;min-width:0}
 .lg-work .s2e4-diff-cell.before .s2e4-diff-text{text-decoration:none}
-.lg-photo{display:grid;grid-template-columns:290px minmax(0,1fr);gap:var(--gap);align-items:start}
-.lg-thumb{background:var(--soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;display:grid;gap:10px}
-.lg-paper{background:var(--panel);box-shadow:var(--sh);transform:rotate(-1.6deg);padding:14px;font-family:'Times New Roman',serif;font-size:13px;line-height:1.55;filter:sepia(.18)}
-.lg-paper .katex{font-size:1em}
-.lg-ocr{display:grid;gap:4px}
-.lg-unsure{background:var(--yel-s);border-bottom:2px solid var(--yel);border-radius:4px;padding:0 4px;cursor:text}
+.lg-work textarea,.lg-work input[type=text]{font-family:var(--font-math);font-size:16px;width:100%;min-height:var(--touch)}
+/* DQ-18: ảnh và chữ 1:1, bấm để phóng to */
+.lg-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.lg-thumb{background:var(--soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;display:grid;gap:10px}
+.lg-zoom{border:0;background:none;padding:0;cursor:zoom-in;text-align:left;width:100%;color:var(--text)}
+.lg-paper{display:block;background:var(--panel);box-shadow:var(--sh);padding:14px;font-family:'Times New Roman',serif;font-size:15px;line-height:1.7;filter:sepia(.18)}
+.main .lg-paper .katex{font-size:1em}
+dialog.lg-big{width:min(720px,94vw);max-height:60vh;overflow:auto;border:1px solid var(--line-strong);border-radius:var(--r);padding:16px;background:var(--panel);color:var(--text)}
+dialog.lg-big .lg-paper{font-size:18px}
+.lg-work .s2e3-cell-line{font-family:var(--font-math);line-height:2.2;margin:0}
+.lg-work .s2e3-unsure{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;vertical-align:middle}
+.lg-work input.s2e3-cell-input{width:11ch;border:0;border-bottom:2px dashed var(--yel-t);background:var(--yel-s);border-radius:4px}
+.lg-wait{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-family:var(--font-math)}
+.lg-wait li{color:var(--muted)}
+.lg-wait li[aria-current]{color:var(--text);font-weight:700}
 .lg-done{border-left:5px solid var(--grn)}
 .lg-new{background:var(--pur-s);color:var(--pur);border-color:transparent}
 .lg-form{display:flex;flex-wrap:wrap;gap:8px}
+.lg-work .alert{font-family:var(--font-math);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lg-work .lg-start .alert{flex-wrap:nowrap;align-items:flex-start}
+@container (max-width:640px){
+  .lg-starts,.lg-split,.lg-photo,.lg-work .s2e4-diff{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:720px){
   #root,.shell{height:auto;min-height:100vh}
-  .rail{position:fixed;bottom:0;left:0;right:0;z-index:9}
   .shell{display:block}
-  .body{padding-bottom:90px}
-  .lg-cols{grid-template-columns:minmax(0,1fr)}
-  .lg-work{order:-1;overflow:visible}
-  .lg-steps{width:100%}
+  .rail{position:fixed;bottom:0;top:auto;left:0;right:0;z-index:9}
+  .body{padding:0 12px 250px}
+  .top{padding:10px 12px}
+  .lg-cols{display:block}
+  .lg-work{overflow:visible}
+  .lg-chat{margin-top:12px}
+  .lg-history{display:block}
+  .lg-chat .s2e4-compose{grid-template-columns:minmax(0,1fr) auto;display:grid;align-items:end}
+  .lg-chat .s2e4-compose label{grid-column:1/-1}
+  .lg-chat .s2e4-compose textarea{min-width:0}
   .lg-chat .s2e4-thread{overflow:visible}
+  .lg-chat .s2e4-compose{position:fixed;left:0;right:0;bottom:var(--railh,64px);z-index:8;background:var(--panel);border-top:1px solid var(--line-strong);padding:6px 12px 8px;gap:4px}
+  .lg-chat .s2e4-compose .lg-hint{display:none}
 }
 </style>
 </head>
@@ -908,146 +944,238 @@ svg text,
 <div id="root"></div>
 <script>
 'use strict';
-const S = Math.min(7, Math.max(1, +new URLSearchParams(location.search).get('s') || 1));
+const S = new URLSearchParams(location.search).get('s') || '1';
+const narrow = matchMedia('(max-width:720px)');
 
-/* Công thức: mọi đoạn $…$ dựng bằng KaTeX */
-const m = t => t.replace(/\$([^$]+)\$/g, (_, x) => katex.renderToString(x, {throwOnError: true}));
+/* Công thức: $…$ trong dòng dùng \tfrac; md() giữ \dfrac cho khối đứng riêng (DQ-12) */
+const md = t => t.replace(/\$([^$]+)\$/g, (_, x) => katex.renderToString(x, {throwOnError: true}));
+const m = t => md(t.replace(/\\dfrac/g, '\\tfrac'));
 const ic = n => `<span class="ms" aria-hidden="true" data-icon="${n}"></span>`;
-const go = (n, label, icon, ghost) => `<button type="button" class="btn${ghost ? ' ghost' : ''}" ${n ? `data-go="${n}"` : ''}>${icon ? ic(icon) : ''}${label}</button>`;
-const off = (label, icon) => `<button type="button" class="btn ghost" disabled>${icon ? ic(icon) : ''}${label}</button>`;
+/* go(đích, nhãn, icon, kiểu): kiểu 'p' = nút chính duy nhất của màn, 'off' = mờ */
+const go = (n, label, icon, kind = '') => `<button type="button" class="btn ${kind.includes('p') ? 'btn-primary' : 'ghost'}"${n ? ` data-go="${n}"` : ''}${kind.includes('off') ? ' disabled' : ''}>${icon ? ic(icon) : ''}${label}</button>`;
 const teacher = t => `<li class="s2e4-bubble teacher" data-math><span>${m(t)}</span></li>`;
 const sys = t => `<li class="s2e4-bubble assistant" data-math><span>${m(t)}</span></li>`;
 const chip = (t, cls = '', icon) => `<span class="chip ${cls}">${icon ? ic(icon) : ''}${t}</span>`;
+const row = (title, chips = '') => `<div class="s2e4-row"><h2 class="s2e4-h">${title}</h2><span class="s2e4-grow"></span>${chips}</div>`;
+const card = (inner, extra = '', attrs = '') => `<section class="card s2e4-card ${extra}" ${attrs}>${inner}</section>`;
+const actions = (...b) => `<div class="lg-actions">${b.join('')}</div>`;
+const small = t => `<p class="lg-small">${m(t)}</p>`;
+const parts = list => `<ul class="lg-parts">${list.map(x => `<li>${m(x)}</li>`).join('')}</ul>`;
+const chipFake = () => chip('AI soạn (giả lập)', 'yel', 'auto_awesome');
+
+/* DQ-17: mọi thẻ có menu, tên nút kèm tên tầng */
+const OPTS = {
+  'Hình': ['Chóp tam giác', 'Chóp tứ giác', 'Lăng trụ', 'Hộp / lập phương'],
+  'Đáy': ['Tam giác cân', 'Tam giác đều', 'Tam giác vuông', 'Bỏ điều kiện đáy'],
+  'Quan hệ': ['Cạnh bên vuông góc đáy', 'Mặt bên vuông góc đáy', 'Bỏ điều kiện này'],
+  'Dữ kiện': ['Trung điểm', 'Trọng tâm', 'Bỏ dữ kiện này'],
+  'Câu hỏi': ['Góc giữa hai mặt phẳng', 'Khoảng cách', 'Thể tích']
+};
+const plain = t => t.replace(/\\perp/g, '⊥').replace(/[$\\]/g, '');
 const tag = (layer, value, o = {}) => `<div class="lg-layer"><span>${layer}</span>
-  <button type="button" class="lg-tag${o.none ? ' none' : ''}" data-menu="${o.menu ? 1 : ''}" title="Bấm để sửa">${m(value)} ${ic(o.none ? 'add' : 'edit')}</button>
-  ${o.menu ? `<div class="lg-menu" ${o.open ? '' : 'hidden'}>${o.menu.map((x, i) => `<button type="button"${i === 0 ? ' class="on"' : ''}>${x}</button>`).join('')}</div>` : ''}</div>`;
-const bases = ['Đáy: tam giác cân', 'Đáy: tam giác đều', 'Đáy: tam giác vuông', 'Bỏ điều kiện đáy'];
-const understood = (tags, extra = '') => `<section class="card s2e4-card" aria-label="Tôi hiểu là">
-  <div class="s2e4-row"><h2 class="s2e4-h">Tôi hiểu là</h2><span class="s2e4-grow"></span><span class="lg-small">Bấm vào thẻ để sửa</span></div>
-  <div class="lg-layers">${tags}</div>${extra}</section>`;
-const canon = (q, o = {}) => tag('Hình', 'Chóp tam giác, đỉnh $S$') + tag('Đáy', 'Tam giác cân', {menu: bases, open: o.open}) +
-  tag('Quan hệ', '$SA\\perp(ABC)$') + tag('Dữ kiện', '$H, K$: trung điểm $SB, SC$') +
-  (q ? tag('Câu hỏi', q) : tag('Câu hỏi', 'Chưa có', {none: true}));
+  <button type="button" class="lg-tag${o.none ? ' none' : ''}" aria-haspopup="true" aria-expanded="false" aria-label="${o.none ? 'Thêm' : 'Sửa'} ${layer}: ${plain(value)}">${m(value)} ${ic(o.none ? 'add' : 'edit')}</button>
+  <div class="lg-menu" hidden>${OPTS[layer].map((x, i) => `<button type="button"${i === 0 ? ' class="on"' : ''}>${x}</button>`).join('')}</div></div>`;
+const understood = tags => card(row('Tôi hiểu là', '<span class="lg-small">Bấm vào thẻ để sửa</span>') + `<div class="lg-layers">${tags}</div>`, '', 'aria-label="Tôi hiểu là"');
+const canon = q => tag('Hình', 'Chóp tam giác, đỉnh $S$') + tag('Đáy', 'Tam giác cân') + tag('Quan hệ', '$SA\\perp(ABC)$') +
+  tag('Dữ kiện', '$H, K$: trung điểm $SB, SC$') + (q ? tag('Câu hỏi', q) : tag('Câu hỏi', 'Chưa có', {none: true}));
 const Q = 'Góc $(AHK)$ và $(ABC)$';
+const ASK = 'Tạo bài hình chóp $S.ABC$ đáy tam giác cân, $SA$ vuông góc đáy, $H, K$ là trung điểm $SB, SC$.';
+const HALF = '\\dfrac{a}{2}', ROOT = '\\dfrac{a\\sqrt3}{2}';
 const STEM = sa => `Cho hình chóp $S.ABC$ có $AB=AC=a$, $\\widehat{BAC}=120^\\circ$, $SA\\perp(ABC)$, $SA=${sa}$. Gọi $H, K$ là trung điểm của $SB, SC$.`;
+const PA = 'a) Chứng minh $BC\\perp(SAM)$ với $M$ là trung điểm $BC$.';
+const PB = 'b) Tính góc giữa $(AHK)$ và $(ABC)$.';
+const stem = (sa, deg, list = [PA, PB]) => `<div class="lg-text">${m(STEM(sa))}${parts(list)}</div>${deg ? `<div class="lg-answer">${m(`<b>Đáp số:</b> a) chứng minh; b) $${deg}^\\circ$`)}</div>` : ''}`;
 const AILINE = `<div class="lg-ai">${ic('warning')} Lời giải của AI — cần thầy cô kiểm lại</div>`;
+/* Lời giải theo đúng số của bản đang gắn: tan NAM = SA/AM, AM = a/2 */
+const sol = deg => `<div class="lg-sol"><p>${m('a) $AM\\perp BC$, $SA\\perp BC$ nên $BC\\perp(SAM)$.')}</p>
+  <p>${m('b) Gọi $N$ là trung điểm $HK$. Khi đó $AN\\perp HK$, $AM\\perp BC$, $HK\\parallel BC$, nên góc cần tìm là $\\widehat{NAM}$.')}</p>
+  <p>${md(deg === 45 ? '$\\tan\\widehat{NAM}=\\dfrac{SA}{AM}=1\\Rightarrow\\widehat{NAM}=45^\\circ$.' : '$\\tan\\widehat{NAM}=\\dfrac{SA}{AM}=\\sqrt3\\Rightarrow\\widehat{NAM}=60^\\circ$.')}</p></div>`;
 const review = `<div class="lg-actions">${chip('0/3 thầy cô đã kiểm', 'yel', 'groups')}<span class="s2e4-grow"></span>
-  <button type="button" class="btn ghost">${ic('check')}Tôi đã kiểm, đúng</button><button type="button" class="btn ghost">${ic('edit')}Sửa lời giải</button><button type="button" class="btn ghost">${ic('error')}Báo sai</button></div>`;
+  ${go(0, 'Tôi đã kiểm, đúng', 'check')}${go(0, 'Sửa lời giải (sắp có)', 'edit', 'off')}${go(0, 'Báo sai (sắp có)', 'error', 'off')}</div>`;
+
+/* Bản nháp chờ chốt (s5b) và các biến thể */
+const draft = (o = {}) => {
+  const deg = o.deg || 45;
+  return card(row('Bản nháp', `${o.check || chip('Đáp số: đã kiểm chứng', 'grn', 'check')}${chipFake()}`) + (o.note || '') + stem(deg === 45 ? HALF : ROOT, deg) +
+    actions(go(7, 'Chốt đề', 'check', o.primary === false ? '' : 'p'), go('5', 'Chỉnh đề', 'edit'), go('p1', 'Tạo bản khác', 'replay'), go(1, 'Bỏ', 'close'),
+      go(5, 'Hoàn tác', 'rotate_left', o.undo === false ? 'off' : ''))) + card(AILINE + sol(deg) + review);
+};
+const proposal = (o = {}) => card(row('Đề xuất của AI · so sánh trước / sau', `${chip('Máy đã tính lại: khớp', 'grn', 'verified_user')}${chipFake()}`) +
+  `<div class="s2e4-diff"><div class="s2e4-diff-cell before"><span class="s2e4-cap">TRƯỚC · bản nháp hiện tại</span><span class="s2e4-diff-text" data-math>${md(`$SA=${ROOT}$, đáp số $60^\\circ$`)}</span></div>
+   <div class="s2e4-diff-cell after"><span class="s2e4-cap">SAU · đề xuất</span>${o.edit ? '<input type="text" value="SA = a/2, đáp số 45°" aria-label="Sửa tay phần sau">' : `<span class="s2e4-diff-text" data-math>${md(`$SA=${HALF}$, đáp số $45^\\circ$`)}</span>`}</div></div>
+  <p class="s2e4-sub">${m('Nguồn: bản nháp hiện tại và yêu cầu "Đổi $SA = a/2$".')}</p>
+  <p class="s2e4-sub s2e4-unsure">${ic('warning')} Chưa chắc: lời giải viết lại theo số mới chưa có thầy cô kiểm.</p>
+  <details><summary class="lg-link">${ic('description')}Lời giải sau đổi</summary>${AILINE}${sol(45)}</details>` +
+  actions(go('5b', 'Nhận', 'check', 'p'), go('m1', 'Sửa tay', 'edit', o.edit ? 'off' : ''), go('m2', 'Bác', 'close'), go(0, 'Hoàn tác', 'rotate_left', 'off'),
+    '<span class="s2e4-grow"></span><span class="lg-small">Chưa lưu gì cho tới khi bấm Nhận</span>'), '', 'aria-label="Đề xuất của AI"');
+const oldDraft = card(row('Bản nháp đang có', `${chip('Đáp số: đã kiểm chứng', 'grn', 'check')}${chipFake()}`) + stem(ROOT, 60));
+
+const NEAR = 'Cho hình chóp $S.ABC$ đáy là tam giác vuông cân tại $B$, $AB=a$, $SA\\perp(ABC)$, $SA=a\\sqrt3$. Tính số đo mỗi góc nhị diện.';
+const VQ = 'Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\perp(ABCD)$.';
+const VQP = ['a) Chứng minh $(SAC)\\perp(SBD)$.', 'b) Tính số đo góc nhị diện $[C,SA,D]$.'];
+const squareTags = tag('Hình', 'Chóp tứ giác $S.ABCD$') + tag('Đáy', 'Hình vuông') + tag('Quan hệ', '$SA\\perp(ABCD)$') + tag('Câu hỏi', 'Góc nhị diện');
+const squareThread = teacher('Hình chóp $S.ABCD$ đáy hình vuông, $SA$ vuông góc đáy, hỏi góc nhị diện.') + sys('Có bài khớp đủ. Thầy cô chọn ở bên phải.');
+const matched = noSol => understood(squareTags) + `<div class="lg-split">${card(row('Bài gợi ý') + `<ul class="lg-list">
+   <li><button type="button" class="on">${m('<b>Góc nhị diện $[C,SA,D]$</b><span>Đáy cạnh $a$. 2 ý. Đề cuối kỳ 2, THPT Trần Quang Khải.</span>')}${chip('Khớp đủ', 'grn', 'check')}</button></li>
+   <li><button type="button">${m('<b>Góc nhị diện $[D,SC,A]$</b><span>Đáy cạnh $2a$, $SA=3a$. Đề thi thử TN THPT 2025, Thái Nguyên.</span>')}${chip('Khớp đủ', 'grn', 'check')}</button></li></ul>`)}
+  ${card(row('Đề bài', noSol ? chip('Chưa có lời giải', 'yel', 'info') : chip('Lời giải theo đề gốc', 'grn', 'description')) +
+   `<div class="lg-text">${m(VQ)}${parts(VQP)}</div>` + (noSol ? small('Bài này trong kho chưa có lời giải.') :
+   `<div class="lg-answer">${m('<b>Đáp số:</b> a) chứng minh; b) $45^\\circ$')}</div>
+    <div class="lg-sol"><p>${m('a) $BD\\perp SA$, $BD\\perp AC$ nên $BD\\perp(SAC)$, suy ra $(SAC)\\perp(SBD)$.')}</p>
+    <p>${m('b) $SA\\perp AC$, $SA\\perp AD$ nên $\\widehat{CAD}$ là góc phẳng nhị diện $[C,SA,D]$. $ABCD$ là hình vuông nên $\\widehat{CAD}=45^\\circ$.')}</p></div>`) +
+   `<p class="lg-src">Nguồn: đề cuối kỳ 2 Toán 11 năm 2024–2025, THPT Trần Quang Khải (Bà Rịa – Vũng Tàu), trang 3, Câu 1.</p>` +
+   (noSol ? actions(go('p1', 'Tạo lời giải với AI', 'auto_awesome', 'p'), go('5b', 'Dùng bài này', 'check'), go('5', 'Chỉnh đề', 'edit'))
+     : actions(go('5b', 'Dùng bài này', 'check', 'p'), go('5', 'Chỉnh đề', 'edit'), go(0, 'Xem bài khác cùng dạng', 'layers'), go('p1', 'Tạo mới với AI', 'auto_awesome'))))}</div>`;
+
+/* Ảnh đề */
+const PAPER = m('<b>Câu 19.</b> Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AB=AC=a$, $\\widehat{BAC}=120^\\circ$, $SA=\\dfrac{a}{2\\sqrt3}$, $M$ trung điểm $BC$.<br>a) $\\widehat{SBA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>b) $\\widehat{SCA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>c) $\\widehat{SMA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>d) Số đo nhị diện $[S,BC,A]$ bằng $60^\\circ$.');
+const photoCard = card(row('Ảnh đã tải') + `<div class="lg-thumb"><button type="button" class="lg-zoom" data-zoom aria-label="Phóng to ảnh đề"><span class="lg-paper">${PAPER}</span></button></div>
+  ${small('Bấm vào ảnh để phóng to. Chỉ chụp đề bài, không chụp bài làm hay tên học sinh.')}<dialog class="lg-big"><span class="lg-paper">${PAPER}</span><form method="dialog">${'<button class="btn ghost">Đóng</button>'}</form></dialog>`);
+const photoTags = understood(tag('Hình', 'Chóp tam giác, đỉnh $S$') + tag('Đáy', 'Tam giác cân') + tag('Quan hệ', '$SA\\perp(ABC)$') + tag('Dữ kiện', '$M$ trung điểm $BC$') + tag('Câu hỏi', 'Góc nhị diện với đáy'));
+const OPTSQ = ['a) $\\widehat{SBA}$ là góc phẳng nhị diện $[S,BC,A]$.', 'b) $\\widehat{SCA}$ là góc phẳng nhị diện $[S,BC,A]$.', 'c) $\\widehat{SMA}$ là góc phẳng nhị diện $[S,BC,A]$.', 'd) Số đo nhị diện $[S,BC,A]$ bằng $60^\\circ$.'];
+const ocr = card(row('Đề tôi đọc được', `<span data-count>${chip('1 chỗ chưa chắc', 'yel', 'warning')}</span>${chip('Đọc ảnh giả lập', 'yel', 'auto_awesome')}`) +
+  `<div class="s2e3-cap">ĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp</div><div class="s2e3-cell-line" data-math>${m('Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AB=AC=a$, $\\widehat{BAC}=120^\\circ$, ')}
+   <span class="s2e3-unsure" data-cell><input type="text" class="s2e3-cell-input" aria-label="Ô chưa chắc 1" value="SA = a/(2√3)">${go(0, '<span>đúng</span>', 'check').replace('<button', '<button data-ok')}</span>${m(', $M$ trung điểm $BC$.')}${parts(OPTSQ)}</div>`);
+const photoThread = teacher('Ảnh de-bai.jpg') + sys('Tôi đọc được đề. Thầy cô soát chỗ tô vàng.');
+
+const starts = (o = {}) => `<div class="lg-starts">
+ ${card(`${ic('edit').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Gõ điều kiện</h2>${small('Viết vào ô "Yêu cầu của thầy cô" như nói với đồng nghiệp: hình gì, đáy gì, vuông góc ở đâu, hỏi gì.')}
+   <p class="lg-sol">${m(ASK)}</p><button type="button" class="btn ghost" data-fill="Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.">${ic('edit')}Dùng câu ví dụ</button>
+   <a class="lg-link" href="?s=1">${ic('description')}Dán chữ / nạp tệp</a>`, 'lg-start')}
+ ${card(`${ic('photo_camera').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Tải ảnh đề</h2>${small('Một ảnh đề bài, JPG hoặc PNG, tối đa 5 MB.')}<div class="empty">Kéo ảnh vào đây hoặc dán từ bộ nhớ tạm</div>${o.alert || ''}
+   ${small('Chỉ chụp đề bài, không chụp bài làm hay tên học sinh.')}${o.buttons || go('p2', 'Chọn ảnh', 'photo_camera')}`, 'lg-start')}
+ ${card(`${ic('layers').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Chọn từng tầng</h2>${small('Bắt đầu từ hình; mỗi lượt hệ thống hỏi thêm một câu.')}
+   ${['Hình chóp', 'Lăng trụ', 'Hộp / lập phương', 'Trụ, nón, cầu'].map(x => go(2, x, 'deployed_code')).join('')}`, 'lg-start')}</div>`;
+const imgAlert = (t, o = {}) => starts({alert: `<div class="alert" role="alert">${ic('warning')}<span>${t}</span></div>`,
+  buttons: go('p2', o.first || 'Tải ảnh khác', 'photo_camera', 'p') + go(1, 'Tự gõ đề', 'edit')});
+const wait = (title, steps, at) => card(row(title, chipFake()) + `<ol class="lg-wait">${steps.map((x, i) => `<li${i === at ? ' aria-current="step"' : ''}>${i < at ? '✓ ' : ''}${x}${i === at ? '…' : ''}</li>`).join('')}</ol>
+  ${small('Đã quá 20 giây. Thầy cô có thể đợi thêm hoặc dừng; điều kiện đã nhập được giữ nguyên.')}${actions(go(2, 'Dừng', 'close'))}`, '', 'aria-busy="true"');
+const errBox = t => `<div class="alert" role="alert">${ic('warning')}<span>${t}</span>${go('p1', 'Thử lại', 'replay', 'p')}</div>`;
+const saved = o => card(row(`${ic('check')} Đã lưu vào "Kho của tôi"`, (o.old ? '' : chip('Mới, chờ soát', 'lg-new', 'schedule')) + chip('Giáo viên đã duyệt', 'grn', 'check')) +
+  small(o.old ? 'Đã vào dạng:' : 'Dạng này chưa có trong kho. Tôi tạo dạng mới:') +
+  `<div class="lg-form">${['Chóp tam giác', 'đáy tam giác cân', '$SA\\perp$ đáy', 'góc với mặt đáy'].map(x => chip(m(x))).join('')}</div>` +
+  (o.old ? '' : small('Chỉ thầy cô và người soát nội dung thấy dạng mới và bài này cho tới khi được soát.')) +
+  `<a class="lg-link" href="?s=7">${ic('layers')}Xem trong Kho của tôi</a>`, 'lg-done') +
+  card(stem(HALF, 45) + AILINE + sol(45) + review) +
+  actions(go(0, 'Giao bài', 'assignment', 'p'), go(0, 'Đề xuất vào Kho chung', 'send'), go('p1', 'Tạo bài tương tự', 'auto_awesome'), go(1, 'Ra đề mới', 'add'));
+
+const draftThread = sys('Bản nháp đã sẵn sàng.') + teacher('Đổi $SA = a/2$.');
+const propThread = draftThread + sys('Đáp số đổi từ $60^\\circ$ thành $45^\\circ$. Mời xem đề xuất.');
+const askThread = teacher(ASK) + teacher('Góc giữa $(AHK)$ và $(ABC)$.');
+const savedThread = sys('Đã đổi theo đề xuất.') + teacher('Chốt đề');
 
 const V = {
-1: {step: 0, thread: sys('Thầy cô muốn ra đề hình học thế nào? Gõ điều kiện, tải ảnh đề, hoặc chọn từng tầng ở bên phải.'),
-  hint: 'Ví dụ "hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy"', value: '',
-  work: `<div class="lg-starts">
-   <section class="card lg-start">${ic('edit').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Gõ điều kiện</h2>
-     <p class="lg-small">Viết như nói với đồng nghiệp: hình gì, đáy gì, vuông góc ở đâu, hỏi gì.</p>
-     <p class="lg-sol">${m('Tạo bài hình chóp $S.ABC$ đáy tam giác cân, $SA$ vuông góc đáy, $H, K$ là trung điểm $SB, SC$.')}</p>${go(2, 'Dùng câu ví dụ', 'send')}</section>
-   <section class="card lg-start">${ic('photo_camera').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Tải ảnh đề</h2>
-     <p class="lg-small">Một ảnh đề bài, JPG hoặc PNG, tối đa 5 MB.</p><div class="empty">Kéo ảnh vào đây hoặc dán từ bộ nhớ tạm</div>
-     <p class="lg-small">${ic('verified_user')} Chỉ chụp đề bài, không chụp bài làm hay tên học sinh.</p>${go(6, 'Chọn ảnh', 'photo_camera', true)}</section>
-   <section class="card lg-start">${ic('layers').replace('ms"', 'ms big"')}<h2 class="s2e4-h">Chọn từng tầng</h2>
-     <p class="lg-small">Bắt đầu từ hình; mỗi lượt hệ thống hỏi thêm một câu.</p>
-     ${['Hình chóp', 'Lăng trụ', 'Hộp / lập phương', 'Trụ, nón, cầu'].map(x => go(2, x, 'deployed_code', true)).join('')}</section></div>`},
-
-2: {step: 0, thread: sys('Thầy cô muốn ra đề hình học thế nào?') + teacher('Tạo bài hình chóp $S.ABC$ đáy tam giác cân, $SA$ vuông góc đáy, $H, K$ là trung điểm $SB, SC$.') +
-   sys('Tôi đã đọc được 4 điều kiện. Thầy cô chưa nói muốn hỏi gì.'),
-  work: understood(canon('', {open: false})) + `<section class="card s2e4-card">
-    <p class="lg-ask">Thầy cô muốn hỏi gì?</p><p class="lg-small">Trong các bài gần dạng này hay hỏi:</p>
-    <div class="lg-actions">${go(4, m('Góc giữa hai mặt phẳng'))}${go(4, 'Khoảng cách', '', true)}${go(4, 'Thể tích', '', true)}${go(4, 'Xem bài khớp ngay', 'search', true)}</div>
-    <p class="lg-small">Hoặc gõ câu hỏi, ví dụ ${m('"Góc giữa $(AHK)$ và $(ABC)$"')}.</p></section>`},
-
-3: {step: 0, thread: teacher('Hình chóp $S.ABCD$ đáy hình vuông, $SA$ vuông góc đáy, hỏi góc nhị diện.') +
-   sys('Tôi tìm được bài khớp đủ dạng này. Thầy cô chọn một bài để xem đề và lời giải.'),
-  work: understood(tag('Hình', 'Chóp tứ giác $S.ABCD$') + tag('Đáy', 'Hình vuông') + tag('Quan hệ', '$SA\\perp(ABCD)$') + tag('Câu hỏi', 'Góc nhị diện')) +
-   `<div class="lg-split"><section class="card s2e4-card"><h2 class="s2e4-h">Bài gợi ý</h2><ul class="lg-list">
-     <li><button type="button" class="on">${m('<b>Góc nhị diện $[C,SA,D]$</b><span>Đáy cạnh $a$. 2 ý. Đề cuối kỳ 2, THPT Trần Quang Khải.</span>')}${chip('Khớp đủ', 'grn', 'check')}</button></li>
-     <li><button type="button">${m('<b>Góc nhị diện $[D,SC,A]$</b><span>Đáy cạnh $2a$, $SA=3a$. Đề thi thử TN THPT 2025, Thái Nguyên.</span>')}${chip('Khớp đủ', 'grn', 'check')}</button></li>
-    </ul></section>
-   <section class="card s2e4-card">
-    <div class="s2e4-row"><h2 class="s2e4-h">Đề bài</h2><span class="s2e4-grow"></span>${chip('Lời giải theo đề gốc', 'grn', 'description')}</div>
-    <div class="lg-text">${m('Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\perp(ABCD)$.')}<ul class="lg-parts"><li>${m('a) Chứng minh $(SAC)\\perp(SBD)$.')}</li><li>${m('b) Tính số đo góc nhị diện $[C,SA,D]$.')}</li></ul></div>
-    <div class="lg-answer">${m('<b>Đáp số:</b> a) chứng minh; b) $45^\\circ$')}</div>
-    <div class="lg-sol"><p>${m('a) $BD\\subset(SBD)$, $BD\\perp SA$, $BD\\perp AC \\Rightarrow BD\\perp(SAC)\\Rightarrow(SAC)\\perp(SBD)$.')}</p>
-     <p>${m('b) Vì $SA\\perp(ABCD)$ nên $SA\\perp AC$, $SA\\perp AD$. Suy ra $\\widehat{CAD}$ là góc phẳng nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\widehat{CAD}=45^\\circ$.')}</p></div>
-    <p class="lg-src">Nguồn: đề cuối kỳ 2 Toán 11 năm 2024–2025, THPT Trần Quang Khải (Bà Rịa – Vũng Tàu), trang 3, Câu 1.</p>
-    <div class="lg-actions">${go(5, 'Dùng bài này', 'check')}${go(5, 'Chỉnh đề', 'edit', true)}${go(0, 'Xem bài khác cùng dạng', 'layers', true)}${go(4, 'Tạo mới với AI', 'auto_awesome', true)}</div>
-   </section></div>`},
-
-4: {step: 0, thread: teacher('Tạo bài hình chóp $S.ABC$ đáy tam giác cân, $SA$ vuông góc đáy, $H, K$ là trung điểm $SB, SC$.') +
-   teacher('Góc giữa $(AHK)$ và $(ABC)$.') + sys('Chưa có bài khớp đủ. Bài gần nhất ở bên phải, khác phần đáy.'),
-  work: understood(canon(Q)) + `<section class="card s2e4-card">
-    <div class="lg-miss">${ic('warning')} Chưa có bài khớp đủ. Thiếu: đáy tam giác cân.</div>
-    <p class="lg-text">${m('Có 13 bài cùng Hình, $SA\\perp$ đáy, hỏi góc với mặt đáy nhưng đáy khác.')}</p></section>
-   <section class="card s2e4-card">
-    <div class="s2e4-row"><h2 class="s2e4-h">Bài gần nhất</h2><span class="s2e4-grow"></span>${chip('Khác: đáy tam giác vuông', 'yel', 'info')}${chip('Lời giải theo đề gốc', '', 'description')}</div>
-    <div class="lg-text">${m('Cho hình chóp $S.ABC$ đáy là tam giác vuông cân tại $B$, $AB=a$, $SA\\perp(ABC)$, $SA=a\\sqrt3$. Tính số đo mỗi góc nhị diện.')}<ul class="lg-parts"><li>${m('a) $[B,SA,C]$.')}</li><li>${m('b) $[A,BC,S]$.')}</li></ul></div>
+'1': {thread: sys('Thầy cô muốn ra đề thế nào?'), hint: 'Gõ điều kiện, ví dụ "chóp đáy tam giác cân, SA vuông góc đáy"', send: true, work: starts()},
+'2': {thread: teacher(ASK) + sys('Thầy cô chưa nói muốn hỏi gì.'), work: understood(canon('')) + card(`<p class="lg-ask">Thầy cô muốn hỏi gì?</p>${small('Trong các bài gần dạng này hay hỏi:')}
+   ${actions(go(4, m('Góc giữa hai mặt phẳng'), '', 'p'), go(4, 'Khoảng cách'), go(4, 'Thể tích'), go(4, 'Xem bài khớp ngay', 'search'))}${small('Hoặc gõ câu hỏi, ví dụ "Góc giữa $(AHK)$ và $(ABC)$".')}`)},
+'3': {thread: squareThread, work: matched(false)},
+'4': {thread: askThread + sys('Bài gần nhất khác phần đáy.'), work: understood(canon(Q)) +
+   card(`<div class="lg-miss">${ic('warning')} Chưa có bài khớp đủ. Thiếu: đáy tam giác cân.</div>${small('Có 13 bài cùng Hình, $SA\\perp$ đáy, hỏi góc với mặt đáy nhưng đáy khác.')}`) +
+   card(row('Bài gần nhất', chip('Khác: đáy tam giác vuông', 'yel', 'info') + chip('Lời giải theo đề gốc', '', 'description')) + `<div class="lg-text">${m(NEAR)}${parts(['a) $[B,SA,C]$.', 'b) $[A,BC,S]$.'])}</div>
     <div class="lg-answer">${m('<b>Đáp số:</b> a) $45^\\circ$; b) $60^\\circ$')}</div>
-    <p class="lg-src">Nguồn: tài liệu Quan hệ vuông góc trong không gian Toán 11 Cánh Diều, Ví dụ 5, trang 63.</p></section>
-   <div class="lg-actions">${go(5, 'Tạo mới với AI', 'auto_awesome')}${go(3, 'Dùng bài gần nhất', 'check', true)}${go(1, 'Đổi điều kiện', 'replay', true)}</div>`},
-
-5: {step: 1, ai: 1, thread: sys('Bản nháp (AI soạn) đã sẵn sàng ở bên phải. Thầy cô muốn chỉnh gì cứ gõ vào ô dưới.') + teacher('Đổi $SA = a/2$.') +
-   sys('Tôi đề xuất đổi $SA$. Đáp số đổi từ $60^\\circ$ thành $45^\\circ$, lời giải viết lại theo số mới. Thầy cô xem trước / sau rồi Nhận hoặc Bác.'),
-  hint: 'Ví dụ "Thêm ý tính khoảng cách từ A đến (SBC)"',
-  work: `<section class="card s2e4-card">
-    <div class="s2e4-row"><h2 class="s2e4-h">Bản nháp (AI soạn)</h2><span class="s2e4-grow"></span>${chip('Đã kiểm chứng', 'grn', 'check')}${chip('AI soạn', '', 'auto_awesome')}</div>
-    <div class="lg-text">${m(STEM('\\dfrac{a\\sqrt3}{2}'))}<ul class="lg-parts"><li>${m('a) Chứng minh $BC\\perp(SAM)$ với $M$ là trung điểm $BC$.')}</li><li>${m('b) Tính góc giữa $(AHK)$ và $(ABC)$. <b>Đáp số:</b> $60^\\circ$.')}</li></ul></div></section>
-   <section class="card s2e4-card" aria-label="Đề xuất của AI">
-    <div class="s2e4-row"><h2 class="s2e4-h">Đề xuất của AI · so sánh trước / sau</h2><span class="s2e4-grow"></span>${chip('Máy đã tính lại: khớp', 'grn', 'verified_user')}</div>
-    <div class="s2e4-diff">
-     <div class="s2e4-diff-cell before"><span class="s2e4-cap">TRƯỚC · bản nháp hiện tại</span><span class="s2e4-diff-text" data-math>${m('$SA=\\dfrac{a\\sqrt3}{2}$, đáp số $60^\\circ$')}</span></div>
-     <div class="s2e4-diff-cell after"><span class="s2e4-cap">SAU · đề xuất</span><span class="s2e4-diff-text" data-math>${m('$SA=\\dfrac{a}{2}$, đáp số $45^\\circ$')}</span></div></div>
-    <div class="lg-actions">${go(7, 'Nhận', 'check')}${go(0, 'Sửa tay', 'edit', true)}${go(0, 'Bác', 'close', true)}${off('Hoàn tác', 'rotate_left')}<span class="s2e4-grow"></span><span class="lg-small">Chưa lưu gì cho tới khi bấm Nhận</span></div></section>
-   <section class="card s2e4-card">${AILINE}
-    <div class="lg-sol"><p>${m('<b>Sau đổi:</b> gọi $N$ là trung điểm $HK$, khi đó $AM\\perp BC$, $AN\\perp HK$, $HK\\parallel BC$.')}</p>
-     <p>${m('Góc cần tìm là $\\widehat{NAM}$, với $\\tan\\widehat{NAM}=\\dfrac{SA/2}{AM/2}=\\dfrac{a/2}{a/2}=1\\Rightarrow\\widehat{NAM}=45^\\circ$.')}</p></div>${review}</section>`},
-
-6: {step: 0, ai: 1, thread: sys('Thầy cô tải một ảnh đề bài.') + `<li class="s2e4-bubble teacher"><span>${ic('photo_camera')} de-bai.jpg</span></li>` +
-   sys('Tôi đọc được đề như bên phải. Chỗ tô vàng tôi chưa chắc. Thầy cô soát giúp trước khi tôi tìm bài.'),
-  hint: 'Ví dụ "SA bằng a, không phải 2a"',
-  work: `<div class="lg-photo"><section class="card s2e4-card"><h2 class="s2e4-h">Ảnh đã tải</h2>
-    <div class="lg-thumb"><div class="lg-paper">${m('<b>Câu 19.</b> Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AB=AC=a$, $\\widehat{BAC}=120^\\circ$, $SA=\\dfrac{a}{2\\sqrt3}$, $M$ trung điểm $BC$.<br>a) $\\widehat{SBA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>b) $\\widehat{SCA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>c) $\\widehat{SMA}$ là góc phẳng nhị diện $[S,BC,A]$.<br>d) Số đo nhị diện $[S,BC,A]$ bằng $60^\\circ$.')}</div></div>
-    <p class="lg-small">${ic('verified_user')} Chỉ chụp đề bài, không chụp bài làm hay tên học sinh.</p></section>
-   <section class="card s2e4-card"><div class="s2e4-row"><h2 class="s2e4-h">Đề tôi đọc được</h2><span class="s2e4-grow"></span>${chip('1 chỗ chưa chắc', 'yel', 'warning')}</div>
-    <div class="lg-text lg-ocr" data-math>
-     <div>${m('Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AB=AC=a$, $\\widehat{BAC}=120^\\circ$, ')}<span class="lg-unsure" tabindex="0" title="Chưa chắc, bấm để sửa">${m('$SA=\\dfrac{a}{2\\sqrt3}$')} ${ic('edit')}</span>${m(', $M$ trung điểm $BC$.')}</div>
-     <div>${m('a) $\\widehat{SBA}$ là góc phẳng nhị diện $[S,BC,A]$.')}</div><div>${m('b) $\\widehat{SCA}$ là góc phẳng nhị diện $[S,BC,A]$.')}</div>
-     <div>${m('c) $\\widehat{SMA}$ là góc phẳng nhị diện $[S,BC,A]$.')}</div><div>${m('d) Số đo nhị diện $[S,BC,A]$ bằng $60^\\circ$.')}</div></div></section></div>` +
-   understood(tag('Hình', 'Chóp tam giác, đỉnh $S$') + tag('Đáy', 'Tam giác cân') + tag('Quan hệ', '$SA\\perp(ABC)$') + tag('Dữ kiện', '$M$ trung điểm $BC$') + tag('Câu hỏi', 'Góc nhị diện với đáy')) +
-   `<div class="lg-actions">${go(3, 'Đúng, tìm bài', 'search')}${go(0, 'Sửa chữ', 'edit', true)}${go(1, 'Tải ảnh khác', 'photo_camera', true)}</div>`},
-
-7: {step: 2, ai: 1, thread: sys('Đã đổi theo đề xuất. Đề đủ ý hỏi, đáp số và lời giải.') + teacher('Chốt đề') +
-   sys('Đã lưu vào "Đề của tôi". Dạng này chưa có trong kho. Tôi tạo dạng mới, trạng thái "Mới, chờ soát".'),
-  work: `<section class="card s2e4-card lg-done"><div class="s2e4-row"><h2 class="s2e4-h">${ic('check')} Đã lưu vào "Đề của tôi"</h2><span class="s2e4-grow"></span>${chip('Mới, chờ soát', 'lg-new', 'schedule')}${chip('Giáo viên đã duyệt', 'grn', 'check')}</div>
-     <p class="lg-small">Dạng này chưa có trong kho. Tôi tạo dạng mới:</p>
-     <div class="lg-form">${['Chóp tam giác', 'đáy tam giác cân', '$SA\\perp$ đáy', 'góc với mặt đáy'].map(x => chip(m(x))).join('')}</div>
-     <p class="lg-small">Chỉ thầy cô và người soát nội dung thấy dạng mới và bài này cho tới khi được soát.</p></section>
-   <section class="card s2e4-card">
-    <div class="lg-text">${m(STEM('\\dfrac{a}{2}'))}<ul class="lg-parts"><li>${m('a) Chứng minh $BC\\perp(SAM)$ với $M$ là trung điểm $BC$.')}</li><li>${m('b) Tính góc giữa $(AHK)$ và $(ABC)$.')}</li></ul></div>
-    <div class="lg-answer">${m('<b>Đáp số:</b> b) $45^\\circ$')}</div>${AILINE}${review}</section>
-   <div class="lg-actions">${go(0, 'Xem trong Đề của tôi', 'layers')}${go(1, 'Soạn bài khác', 'add', true)}${go(0, 'Đề xuất vào Kho chung', 'send', true)}${go(0, 'Giao bài', 'assignment', true)}</div>`}
+    <details><summary class="lg-link">${ic('description')}Xem lời giải từng bước</summary><div class="lg-sol"><p>${m('a) $AB\\perp SA$, $AC\\perp SA$ nên góc cần tìm là $\\widehat{BAC}=45^\\circ$.')}</p><p>${m('b) $BC\\perp AB$, $BC\\perp SB$ nên góc cần tìm là $\\widehat{SBA}$, $\\tan\\widehat{SBA}=\\sqrt3$, $\\widehat{SBA}=60^\\circ$.')}</p></div></details>
+    <p class="lg-src">Nguồn: tài liệu Quan hệ vuông góc trong không gian Toán 11 Cánh Diều, Ví dụ 5, trang 63.</p>`) +
+   actions(go('p1', 'Tạo mới với AI', 'auto_awesome', 'p'), go('5b', 'Dùng bài gần nhất', 'check'), go(1, 'Đổi điều kiện', 'replay'))},
+'5': {step: 1, thread: propThread, hint: 'Ví dụ "thêm ý tính khoảng cách từ A đến (SBC)"', work: oldDraft + proposal()},
+'5b': {step: 1, next: 1, thread: draftThread + sys('Đã đổi theo đề xuất.'), work: draft()},
+'6': {thread: photoThread, hint: 'Ví dụ "SA bằng a, không phải 2a"', work: `<div class="lg-photo">${photoCard}${ocr}</div>${photoTags}` +
+   actions(go(3, 'Đúng, tìm bài', 'search', 'p off').replace('<button', '<button data-find'), go('t1', 'Sửa chữ', 'edit'), go(1, 'Tải ảnh khác', 'photo_camera'), '<span class="lg-small" data-left>Còn 1 chỗ cần soát</span>')},
+'7': {step: 2, thread: savedThread + sys('Đã lưu, dạng mới chờ soát.'), work: saved({})},
+/* đang xử lý */
+'p1': {busy: true, thread: askThread, work: understood(canon(Q)) + wait('AI đang soạn bản nháp', ['Đọc điều kiện', 'Soạn đề và lời giải', 'Máy tính lại đáp số'], 1)},
+'p2': {busy: true, thread: teacher('Ảnh de-bai.jpg'), work: wait('Đang đọc ảnh', ['Tải ảnh lên', 'Đọc chữ và công thức', 'Đọc điều kiện'], 1)},
+/* lỗi */
+'e1': {thread: askThread, value: 'Đổi SA thành a/2', work: errBox('Chưa tạo được bài, thử lại. Điều kiện vẫn được giữ.') + understood(canon(Q))},
+'e2': {thread: draftThread, value: 'Thêm ý tính thể tích', work: errBox('Mất kết nối mạng. Bản nháp và chữ đang gõ vẫn còn, kết nối lại rồi thử lại.') + oldDraft},
+'e3': {step: 1, thread: savedThread, work: errBox('Chưa lưu được đề. Bản nháp vẫn còn nguyên.') + card(row('Bản nháp', chipFake()) + stem(HALF, 45))},
+'e4': {thread: teacher('Cho tôi một bài hay hay.') + sys('Tôi chưa nhận ra hình nào.'), work: card(`<p class="lg-ask">Tôi chưa nhận ra hình nào</p>${small('Thầy cô chọn hình, hoặc gõ lại rõ hơn.')}
+   ${actions(go(2, 'Hình chóp', 'deployed_code', 'p'), go(2, 'Lăng trụ'), go(2, 'Hộp / lập phương'), go(2, 'Trụ, nón, cầu'))}`)},
+'e5': {thread: teacher('Ảnh de-bai.jpg') + sys('Ảnh mờ, tôi không đọc được.'), work: imgAlert('Không đọc được đề trong ảnh vì ảnh mờ. Chụp lại đủ sáng, thẳng góc.')},
+'e6': {thread: sys('Thầy cô muốn ra đề thế nào?'), work: imgAlert('Ảnh 7,2 MB, quá giới hạn 5 MB nên chưa được gửi. Chỉ nhận JPG hoặc PNG.')},
+'e7': {thread: teacher('Ảnh anh-lop.jpg') + sys('Ảnh này không phải đề hình.'), work: imgAlert('Không đọc được đề trong ảnh: không thấy đề bài hình học.')},
+/* kiểm và chỉnh */
+'c1': {step: 1, next: 1, thread: draftThread + sys('Máy chưa kiểm được đáp số.'), work: draft({check: chip('Cần xem lại', 'yel', 'warning'), note: `<p class="lg-ai">Máy không tính lại được góc ở ý b. Thầy cô xem kỹ bước dựng góc trước khi chốt.</p>`})},
+'r1': {step: 1, next: 1, thread: draftThread + teacher('Thêm ý: đáy $ABC$ là tam giác đều.') + sys('Không ghép được: mâu thuẫn với $\\widehat{BAC}=120^\\circ$. Đề giữ nguyên.'), work: draft()},
+'r2': {step: 1, thread: draftThread + teacher('Bỏ ý a.') + sys('Ý b đang dùng kết quả ý a, bỏ thì học sinh mất gợi ý.'), work: card(`<p class="lg-ask">Bỏ ý a?</p>${small('Ý b đang dùng kết quả ý a, bỏ thì học sinh mất gợi ý. Đề chưa đổi.')}${actions(go('5b', 'Giữ lại', 'check', 'p'), go('5b', 'Vẫn bỏ', 'close'))}`) + card(row('Bản nháp đang có', chipFake()) + stem(HALF, 45))},
+'r3': {step: 1, next: 1, thread: draftThread + teacher('Đưa ý b lên trước ý a.') + sys('Không đổi được thứ tự: ý b cần kết quả ý a. Đề giữ nguyên.'), work: draft()},
+'m1': {step: 1, thread: propThread, work: oldDraft + proposal({edit: true})},
+'m2': {step: 1, next: 1, thread: propThread + `<li class="s2e4-bubble teacher">${chip('Đã bác', '', 'close')}</li>`, work: draft({deg: 60, undo: false})},
+'t1': {thread: photoThread, work: `<div class="lg-photo">${photoCard}${card(row('Sửa chữ đề', chip('Đọc ảnh giả lập', 'yel', 'auto_awesome')) +
+   `<label class="s2e4-cap" for="ocr">Đề đã chép lại</label><textarea id="ocr" rows="12">Cho hình chóp S.ABC có SA ⊥ (ABC), AB = AC = a, góc BAC = 120°, SA = a/(2√3), M trung điểm BC.
+a) Góc SBA là góc phẳng nhị diện [S,BC,A].
+b) Góc SCA là góc phẳng nhị diện [S,BC,A].
+c) Góc SMA là góc phẳng nhị diện [S,BC,A].
+d) Số đo nhị diện [S,BC,A] bằng 60°.</textarea>${small('Lưu sửa xong, tôi đọc lại các thẻ "Tôi hiểu là".')}${actions(go(6, 'Lưu sửa', 'check', 'p'), go(6, 'Huỷ', 'close'))}`)}</div>`},
+/* chốt */
+'d1': {step: 2, thread: savedThread + sys('Đã lưu vào dạng có sẵn.'), work: saved({old: true})},
+'d2': {step: 1, next: 1, thread: savedThread + sys('Kho đã có bài gần y hệt.'), work: card(`<p class="lg-ask">Trùng gần y hệt một bài đã có</p>${small('Chưa lưu gì. Thầy cô so hai đề rồi chọn.')}
+   <div class="lg-split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div class="lg-sol"><span class="s2e4-cap">BÀI ĐÃ CÓ</span><div>${m(STEM('\\dfrac{a}{2}'))}</div>${parts([PA, PB])}</div>
+   <div class="lg-sol"><span class="s2e4-cap">BÀI MỚI</span><div>${m(STEM('\\dfrac{a}{2}'))}</div>${parts([PA, PB])}</div></div>${actions(go('d1', 'Dùng bài đã có', 'check', 'p'), go(7, 'Vẫn lưu bài mới', 'add'))}`)},
+'n1': {thread: squareThread, work: matched(true)}
 };
 
-const v = V[S];
-const nav = [['home','Tổng quan'],['groups','Lớp học'],['auto_awesome','Soạn đề',1],['add','Đề mới'],['edit','Chỉnh nháp'],['description','Kho đề'],['layers','Kho của tôi'],['print','Xuất đề']];
+const v = V[S] || V['1'];
+const nav = [['home','Tổng quan'],['groups','Lớp học'],['auto_awesome','Soạn đề',1],['edit','Chỉnh nháp'],['description','Kho đề'],['layers','Kho của tôi'],['print','Xuất đề']];
+const sendPrimary = v.send || v.busy;
+const chat = `<section class="card lg-chat" aria-label="Trao đổi">
+  ${narrow.matches ? `<details class="lg-history"><summary class="lg-link">${ic('description')}Xem trao đổi</summary>` : '<div class="lg-history">'}<h2 class="s2e4-h">Trao đổi</h2><ol class="s2e4-thread" role="log" aria-live="polite">${v.thread}</ol>${narrow.matches ? '</details>' : '</div>'}
+  <div class="s2e4-compose"><label class="s2e4-cap" for="in">Yêu cầu của thầy cô</label>
+   <textarea id="in" rows="2" data-math placeholder='${v.hint || 'Ví dụ "thêm ý tính thể tích"'}'>${v.value || ''}</textarea>
+   <div class="s2e4-row"><span class="s2e4-sub muted lg-hint">${S === '1' ? 'Ở đây chỉ ra đề hình học' : ''}</span><span class="s2e4-grow"></span><button type="button" class="btn ${sendPrimary ? 'btn-primary' : 'ghost'}" id="send" data-go="${S === '1' ? 2 : 0}" disabled>${ic('send')}Gửi</button></div></div></section>`;
+const work = `<div class="lg-work">${v.work}</div>`;
+const step = v.step || 0;
 document.getElementById('root').innerHTML = `<div class="shell">
- <nav class="rail" aria-label="Điều hướng Giáo viên"><a class="logo" aria-label="Trang chủ">${ic('deployed_code')}</a>
-  ${nav.map(([i, l, on]) => `<a${on ? ' class="active"' : ''} href="?s=1">${ic(i)}${l}</a>`).join('')}<a class="rail-end">${ic('settings')}Cài đặt</a></nav>
- <div class="main"><header class="top"><h2>Giáo viên</h2><span class="spacer" style="flex:1"></span>${chip('AI giả lập', 'lg-badge', 'info')}</header>
+ <nav class="rail" aria-label="Điều hướng Giáo viên"><a class="logo" href="?s=1" aria-label="Trang chủ">${ic('deployed_code')}</a>
+  ${nav.map(([i, l, on]) => `<a${on ? ' class="active" aria-current="page"' : ''} href="?s=1">${ic(i)}${l}</a>`).join('')}<a class="rail-end" href="?s=1">${ic('settings')}Cài đặt</a></nav>
+ <div class="main"><header class="top"><h2>Giáo viên</h2><span class="spacer" style="flex:1"></span>${chip('AI giả lập', 'yel', 'info')}</header>
  <main class="body"><div class="lg-head"><h1 class="s2e4-title">Soạn đề</h1>
-   <ol class="lg-steps">${['1 · Tìm đề', '2 · Chỉnh đề', '3 · Chốt đề'].map((x, i) => `<li${i === v.step ? ' class="on" aria-current="step"' : ''}>${x}</li>`).join('')}</ol>
-   <span class="s2e4-grow"></span>${S > 1 ? go(1, 'Ra đề mới', 'add', true) : ''}</div>
-  <div class="lg-cols">
-   <section class="card lg-chat" aria-label="Trao đổi"><h2 class="s2e4-h">Trao đổi</h2><ol class="s2e4-thread">${v.thread}</ol>
-    <div class="s2e4-compose"><label class="s2e4-cap" for="in">Yêu cầu của thầy cô</label>
-     <textarea id="in" rows="2" data-math placeholder='${v.hint || 'Ví dụ "thêm ý tính thể tích"'}'></textarea>
-     <div class="s2e4-row"><span class="s2e4-sub muted">${S === 1 ? 'Ở đây chỉ ra đề hình học' : ''}</span><span class="s2e4-grow"></span>${go(S === 1 ? 2 : 0, 'Gửi', 'send')}</div></div></section>
-   <div class="lg-work">${v.work}</div>
-  </div></main></div></div>`;
+   <ol class="lg-steps">${['1 · Tìm đề', '2 · Chỉnh đề', '3 · Chốt đề'].map((x, i) => `<li${i === step ? ' class="on" aria-current="step"' : v.next && i === 2 ? ' class="next"' : ''}>${x}</li>`).join('')}</ol>
+   <span class="s2e4-grow"></span>${S === '1' || step === 2 ? '' : go(1, 'Ra đề mới', 'add')}</div>
+  <div class="lg-cols">${narrow.matches ? work + chat : chat + work}</div></main></div></div>`;
+narrow.addEventListener('change', () => location.reload()); /* DQ-16: thứ tự DOM theo bề rộng */
 
+/* DQ-07: Gửi mờ khi ô trống; đang gõ thì Gửi là nút chính duy nhất */
+const input = document.getElementById('in'), send = document.getElementById('send');
+let demoted = null;
+const sync = () => {
+  const has = !v.busy && input.value.trim() !== '';
+  send.disabled = !has;
+  if (sendPrimary) return;
+  if (has && !demoted) { demoted = document.querySelector('.lg-work .btn-primary'); if (demoted) demoted.classList.replace('btn-primary', 'ghost'); }
+  if (!has && demoted) { demoted.classList.replace('ghost', 'btn-primary'); demoted = null; }
+  send.classList.toggle('btn-primary', has); send.classList.toggle('ghost', !has);
+};
+input.addEventListener('input', sync); sync();
+const setRail = () => document.documentElement.style.setProperty('--railh', document.querySelector('.rail').offsetHeight + 'px');
+setRail(); document.fonts.ready.then(setRail);
+
+const closeMenus = keep => document.querySelectorAll('.lg-menu').forEach(x => { if (x !== keep) { x.hidden = true; x.previousElementSibling.setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const open = document.querySelector('.lg-menu:not([hidden])');
+  if (open) { closeMenus(); open.previousElementSibling.focus(); }
+});
 document.addEventListener('click', e => {
+  const fill = e.target.closest('[data-fill]');
+  if (fill) { input.value = fill.dataset.fill; sync(); input.focus(); return; }
+  if (e.target.closest('[data-zoom]')) { document.querySelector('dialog.lg-big').showModal(); return; }
+  if (e.target.closest('[data-ok]')) { /* DQ-04: xác nhận ô chưa chắc */
+    const cell = document.querySelector('[data-cell]');
+    cell.textContent = cell.querySelector('input').value;
+    document.querySelector('[data-count]').innerHTML = chip('0 chỗ chưa chắc', 'grn', 'check');
+    document.querySelector('[data-find]').disabled = false;
+    document.querySelector('[data-left]').textContent = 'Đã soát xong';
+    return;
+  }
   const g = e.target.closest('[data-go]');
-  if (g) { location.search = '?s=' + g.dataset.go; return; }
-  const t = e.target.closest('.lg-tag[data-menu="1"]');
-  document.querySelectorAll('.lg-menu').forEach(x => { x.hidden = !(t && x.previousElementSibling === t && x.hidden); });
+  if (g && g.dataset.go !== '0') { location.search = '?s=' + g.dataset.go; return; }
+  const t = e.target.closest('.lg-tag');
+  const menu = t && t.nextElementSibling;
+  closeMenus(menu);
+  if (menu) { menu.hidden = !menu.hidden; t.setAttribute('aria-expanded', String(!menu.hidden)); }
+});
+document.addEventListener('input', e => { /* sửa chữ trong ô chưa chắc đổi nhãn nút */
+  if (e.target.matches('.s2e3-cell-input')) e.target.nextElementSibling.querySelector('span:last-child').textContent = e.target.value !== e.target.defaultValue ? 'Lưu sửa' : 'đúng';
 });
 </script>
 </body>
