@@ -7,7 +7,7 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.environ.get("GEO_INPUT_RAW", "/Users/harry/IdeaProjects/GeometryMathSupport/artifacts/GEO/materials/input-raw")
-LOTS = {"official", "thithu", "lop11", "oxyz"}
+LOTS = {"official", "thithu", "lop11", "oxyz", "lop11c7"}
 REQ = ["id", "lot", "file", "source_label", "grade", "topic", "format", "stem", "answer", "has_figure", "extract"]
 TOPIC = {"hhkg", "oxyz"}
 FMT = {"TN", "DS", "TLN", "TL"}
