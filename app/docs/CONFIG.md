@@ -109,7 +109,7 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 | Khóa (biến môi trường) | Mặc định | Ghi chú |
 |---|---|---|
 | `geo.ai.provider` (`GEO_AI_PROVIDER`) | `mock` (dev/test/CI), `anthropic` (prod) | `MockAiProvider` (D-GEO-047) / `AnthropicAiProvider` (Claude Messages API qua HttpClient của JDK) |
-| `geo.ai.model` (`GEO_AI_MODEL`) | `gia-lap-1` (mock); provider `anthropic` thì giá trị giả lập này thành `claude-sonnet-5-5` (prod yml đặt sẵn) | đổi model bằng cấu hình (US-GEO-103-SC2) |
+| `geo.ai.model` (`GEO_AI_MODEL`) | `gia-lap-1` (mock); provider `anthropic` thì giá trị giả lập này thành `claude-sonnet-5-6` (prod yml đặt sẵn) | đổi model bằng cấu hình (US-GEO-103-SC2) |
 | `geo.ai.prompt-version` (`GEO_AI_PROMPT_VERSION`) | `p1` (mock); `anthropic` + `p1` thành `a2` (`AnthropicPrompts.VERSION`) | ghi vào ai_call_log và báo cáo bộ đề chuẩn |
 | `geo.ai.anthropic.base-url` (`GEO_AI_BASE_URL`) | `https://api.anthropic.com` | test trỏ vào máy chủ HTTP giả |
 | `geo.ai.anthropic.api-version` | `2023-06-01` | tiêu đề `anthropic-version` |
@@ -117,8 +117,8 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 | `geo.ai.anthropic.attempt-timeout` (`GEO_AI_ATTEMPT_TIMEOUT`) | 45 s | một lần gọi HTTP; hết giờ = lỗi quá thời gian (`TIMEOUT`, không thử lại) |
 | `geo.ai.anthropic.max-retries` / `retry-backoff` | 2 / 1 s (nhân đôi; theo `retry-after` nếu có, tối đa 30 s) | chỉ 429, 5xx, lỗi mạng; 4xx khác, JSON hỏng, `refusal` trả ngay `DEPENDENCY_UNAVAILABLE` |
 | `geo.ai.anthropic.fallbacks` | `default` (+ beta `server-side-fallback-2026-07-01`) | chuyển model khi bị từ chối an toàn; rỗng = tắt |
-| `geo.ai.anthropic.effort` (`GEO_AI_EFFORT`) | rỗng = mặc định của model | `output_config.effort` |
-| `geo.ai.pricing.<model>` | Sonnet 5.5: 2 / 10 USD (cache đọc 0,10); Opus 5.5: 4 / 20 (0,20); Haiku 5.5: 0,10 / 0,50 — USD / 1 triệu token | bắt buộc có giá của `geo.ai.model` khi provider=anthropic (ProfileGuard từ chối khởi động nếu thiếu; model khác ghi 0 + cảnh báo một lần); nguồn: bảng giá Anthropic theo skill claude-api (cached 2026-11-03), chép 2026-11-26; chi phí = usage thật × giá → `ai_call_log.cost_micro_usd` |
+| `geo.ai.anthropic.effort` (`GEO_AI_EFFORT`) | `medium`; đặt rỗng = không gửi (mặc định của model) | `output_config.effort`; chỉ nhận phản hồi có `stop_reason` = `end_turn`, lý do khác là lỗi |
+| `geo.ai.pricing.<model>` | Sonnet 5.6: 2 / 10 USD (cache đọc 0,10); Sonnet 5.5 (giữ cho chế độ dự phòng): như 5.6; Opus 5.5: 4 / 20 (0,20); Haiku 5.5: 0,10 / 0,50 — USD / 1 triệu token | bắt buộc có giá của `geo.ai.model` khi provider=anthropic (ProfileGuard từ chối khởi động nếu thiếu; model khác ghi 0 + cảnh báo một lần); nguồn: bảng giá Anthropic theo skill claude-api (cached 2026-12-10), chép 2026-12-25; chi phí = usage thật × giá → `ai_call_log.cost_micro_usd` |
 | `geo.ai.cost-per-call` | 0,12 | chi phí mô phỏng của mock (KG-07) |
 | `geo.tracking.stuck-deadline` | `PT10S` | PO-83 (BR-S3E3-42): trần chờ bộ gộp "Cả lớp vướng ở đâu" của CẢ màn; mỗi lượt chỉ chờ phần còn lại (`AiGateway.complete(req, maxWait)`), không cộng dồn, không theo `geo.ai.timeout`. Task `class_stuck` có prompt hệ thống riêng và `ai_purpose` = `class_stuck` (V421) |
 | `geo.auth.failure-purge-cron` | `0 */10 * * * *` (mỗi 10 phút, giờ VN; `-` = tắt) | PO-71: `AuthFailurePurgeJob` dọn `auth_failure` (HMAC IP) cũ hơn 1 giờ (V420 `fn_purge_auth_failure`) |

@@ -115,9 +115,9 @@ public class ProfileGuard implements EnvironmentPostProcessor {
             "GEO_AI_API_KEY (geo.ai.api-key) chưa đặt hoặc rỗng; bắt buộc khi geo.ai.provider=anthropic.");
       }
       String model = safe(env, "geo.ai.model");
-      // giá trị giả lập mặc định được đổi thành claude-sonnet-5-5 (AiProperties)
+      // giá trị giả lập mặc định được đổi thành claude-sonnet-5-6 (AiProperties)
       boolean placeholder = model == null || model.isBlank() || "gia-lap-1".equals(model.strip());
-      String effective = placeholder ? "claude-sonnet-5-5" : model.strip();
+      String effective = placeholder ? "claude-sonnet-5-6" : model.strip();
       if (safe(env, "geo.ai.pricing." + effective + ".input") == null) {
         problems.add(
             "geo.ai.model="

@@ -101,7 +101,7 @@ class AnthropicProviderIT extends AbstractE1IT {
     assertThat(FAKE.seen()).hasSize(2);
     var row = lastCall();
     assertThat(row.get("purpose")).isEqualTo("qa");
-    assertThat(row.get("model")).isEqualTo("claude-sonnet-5-5");
+    assertThat(row.get("model")).isEqualTo("claude-sonnet-5-6");
     assertThat(row.get("prompt_version")).isEqualTo("a2");
     assertThat(((Number) row.get("tokens_in")).intValue()).isEqualTo(321);
     assertThat(((Number) row.get("tokens_out")).intValue()).isEqualTo(45);

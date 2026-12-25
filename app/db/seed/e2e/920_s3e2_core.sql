@@ -57,20 +57,21 @@ UPDATE problem_version pv SET verification_report_id = format('00000000-0000-700
 FROM t_s3e2 t WHERE pv.org_id = platform_org_id() AND t.n <> 3
   AND pv.id = format('00000000-0000-7000-8003-%s', lpad((922000 + t.n)::text, 12, '0'))::uuid;
 
+-- Hạn = ngày T0+7 lúc 20:00, giờ mở = ngày T0+9 lúc 08:00 (giờ VN): luôn ở tương lai, không phụ thuộc ngày chạy.
 -- (TẠM) F-S3E2-050: bộ Đã giao của 10B (Thầy Khôi F-S3-002) — Đề 5 lăng trụ, Đề 6 khoảng cách của bộ 's3_tuan' (910).
 INSERT INTO assignment_set (id, org_id, owner_user_id, class_id, title, status, due_at, release_at, assigned_at, created_at, updated_at) VALUES
   ('00000000-0000-7000-8003-000000920050', '00000000-0000-7000-8002-000000000100', '00000000-0000-7000-8003-000000000002',
-   '00000000-0000-7000-8003-000000000012', 'Bộ bài tuần 15 lớp 10B', 'assigned', '2026-12-04 20:00:00+07'::timestamptz,
-   '2026-12-06 08:00:00+07'::timestamptz, :'t0'::timestamptz - interval '3 days', :'t0'::timestamptz - interval '4 days',
+   '00000000-0000-7000-8003-000000000012', 'Bộ bài tuần 15 lớp 10B', 'assigned', (((:'t0'::timestamptz AT TIME ZONE 'Asia/Ho_Chi_Minh')::date + 7 + time '20:00') AT TIME ZONE 'Asia/Ho_Chi_Minh'),
+   (((:'t0'::timestamptz AT TIME ZONE 'Asia/Ho_Chi_Minh')::date + 9 + time '08:00') AT TIME ZONE 'Asia/Ho_Chi_Minh'), :'t0'::timestamptz - interval '3 days', :'t0'::timestamptz - interval '4 days',
    :'t0'::timestamptz - interval '3 days');
 INSERT INTO assignment (id, org_id, kind, class_id, content_org_id, problem_id, problem_version_id, assigned_by, release_at,
                         release_rev, created_at) VALUES
   ('00000000-0000-7000-8003-000000920151', '00000000-0000-7000-8002-000000000100', 'class', '00000000-0000-7000-8003-000000000012',
    platform_org_id(), '00000000-0000-7000-8003-000000910005', '00000000-0000-7000-8003-000000910105',
-   '00000000-0000-7000-8003-000000000002', '2026-12-06 08:00:00+07'::timestamptz, 1, :'t0'::timestamptz - interval '3 days'),
+   '00000000-0000-7000-8003-000000000002', (((:'t0'::timestamptz AT TIME ZONE 'Asia/Ho_Chi_Minh')::date + 9 + time '08:00') AT TIME ZONE 'Asia/Ho_Chi_Minh'), 1, :'t0'::timestamptz - interval '3 days'),
   ('00000000-0000-7000-8003-000000920152', '00000000-0000-7000-8002-000000000100', 'class', '00000000-0000-7000-8003-000000000012',
    platform_org_id(), '00000000-0000-7000-8003-000000910006', '00000000-0000-7000-8003-000000910106',
-   '00000000-0000-7000-8003-000000000002', '2026-12-06 08:00:00+07'::timestamptz, 1, :'t0'::timestamptz - interval '3 days');
+   '00000000-0000-7000-8003-000000000002', (((:'t0'::timestamptz AT TIME ZONE 'Asia/Ho_Chi_Minh')::date + 9 + time '08:00') AT TIME ZONE 'Asia/Ho_Chi_Minh'), 1, :'t0'::timestamptz - interval '3 days');
 INSERT INTO assignment_item (id, org_id, set_id, position, content_org_id, problem_id, problem_version_id, assignment_id, answer_snapshot) VALUES
   ('00000000-0000-7000-8003-000000920051', '00000000-0000-7000-8002-000000000100', '00000000-0000-7000-8003-000000920050', 1,
    platform_org_id(), '00000000-0000-7000-8003-000000910005', '00000000-0000-7000-8003-000000910105',

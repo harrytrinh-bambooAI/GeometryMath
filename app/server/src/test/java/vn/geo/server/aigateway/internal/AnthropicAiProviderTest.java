@@ -14,8 +14,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.env.YamlPropertySourceLoader;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
+import org.springframework.core.io.ClassPathResource;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.aigateway.api.AiRequest;
@@ -57,10 +59,10 @@ class AnthropicAiProviderTest {
         new AiProperties.Anthropic(
             fake.baseUrl(), null, 4000, attempt, retries, Duration.ofMillis(10), "default", null),
         Map.of(
-            "claude-sonnet-5-5",
+            "claude-sonnet-5-6",
             new AiProperties.Price(new BigDecimal("2.00"), new BigDecimal("10.00"), null, null),
-            "claude-haiku-5-5",
-            new AiProperties.Price(new BigDecimal("0.10"), new BigDecimal("0.50"), null, null)));
+            "claude-sonnet-5-5",
+            new AiProperties.Price(new BigDecimal("1.00"), new BigDecimal("5.00"), null, null)));
   }
 
   private InstrumentedAiGateway gateway(AiProperties p) {
@@ -92,7 +94,7 @@ class AnthropicAiProviderTest {
     assertThat(seen.header("anthropic-version")).isEqualTo("2023-06-01");
     assertThat(seen.header("anthropic-beta")).isEqualTo(AnthropicAiProvider.FALLBACK_BETA);
     JsonNode body = mapper.readTree(seen.body());
-    assertThat(body.path("model").asString()).isEqualTo("claude-sonnet-5-5");
+    assertThat(body.path("model").asString()).isEqualTo("claude-sonnet-5-6");
     assertThat(body.path("max_tokens").asInt()).isEqualTo(4000);
     assertThat(body.path("fallbacks").asString()).isEqualTo("default");
     assertThat(body.path("system").get(0).path("text").asString()).contains("HAI gợi ý");
@@ -105,7 +107,7 @@ class AnthropicAiProviderTest {
         .satisfies(e -> {
           assertThat(e.status()).isEqualTo("ok");
           assertThat(e.purpose()).isEqualTo("hint");
-          assertThat(e.model()).isEqualTo("claude-sonnet-5-5");
+          assertThat(e.model()).isEqualTo("claude-sonnet-5-6");
           assertThat(e.promptVersion()).isEqualTo(AnthropicPrompts.VERSION);
           assertThat(e.tokensIn()).isEqualTo(1200);
           assertThat(e.tokensOut()).isEqualTo(300);
@@ -199,6 +201,40 @@ class AnthropicAiProviderTest {
     }
   }
 
+  /** BE-1: chỉ end_turn là đạt; mọi lý do dừng khác (kể cả lạ hoặc thiếu) là lỗi. */
+  @Test
+  void onlyEndTurnIsAccepted() {
+    for (String stop :
+        List.of(
+            "stop_sequence",
+            "tool_use",
+            "pause_turn",
+            "model_context_window_exceeded",
+            "schema_enforcement_failed",
+            "ly-do-moi",
+            "")) {
+      fake.enqueue(Reply.ok(FakeAnthropic.message("{\"hints\":[\"a\",\"b\"]}", 5, 5, stop)));
+      assertThatThrownBy(() -> gateway().complete(new AiRequest("hint", "Đề bài: x")))
+          .as("stop_reason=" + stop)
+          .isInstanceOf(AppException.class);
+    }
+  }
+
+  /** BE-1: cấu hình giao kèm — effort mặc định medium, giá 5.6 và giữ giá 5.5, prod dùng 5.6. */
+  @Test
+  void shippedConfigTargetsSonnet56WithExplicitEffort() throws Exception {
+    var loader = new YamlPropertySourceLoader();
+    var base = loader.load("base", new ClassPathResource("application.yml")).get(0);
+    var prod = loader.load("prod", new ClassPathResource("application-prod.yml")).get(0);
+    assertThat(base.getProperty("geo.ai.anthropic.effort")).isEqualTo("${GEO_AI_EFFORT:medium}");
+    assertThat(prod.getProperty("geo.ai.model")).isEqualTo("${GEO_AI_MODEL:claude-sonnet-5-6}");
+    String price = "geo.ai.pricing.claude-sonnet-5-6.";
+    assertThat(base.getProperty(price + "input")).hasToString("2.0");
+    assertThat(base.getProperty(price + "output")).hasToString("10.0");
+    assertThat(base.getProperty(price + "cache-read")).hasToString("0.1");
+    assertThat(base.getProperty("geo.ai.pricing.claude-sonnet-5-5.input")).isNotNull();
+  }
+
   @Test
   void qaAcceptsPlainTextAndJson() {
     fake.enqueue(Reply.ok(FakeAnthropic.message("Em thử xét tam giác SAD nhé.", 5, 5)));
@@ -257,14 +293,14 @@ class AnthropicAiProviderTest {
     fake.enqueue(
         Reply.ok(
             FakeAnthropic.message("{\"hints\":[\"a\",\"b\"]}", 1200, 300)
-                .replace("\"model\":\"claude-sonnet-5-5\"", "\"model\":\"claude-haiku-5-5\"")));
+                .replace("\"model\":\"claude-sonnet-5-6\"", "\"model\":\"claude-sonnet-5-5\"")));
     gateway().complete(new AiRequest("hint", "Đề bài: x"));
     assertThat(logged)
         .singleElement()
         .satisfies(e -> {
-          assertThat(e.model()).isEqualTo("claude-haiku-5-5");
-          // 1200 × 0,1 + 300 × 0,5 = 270 micro-USD
-          assertThat(e.costMicro()).isEqualTo(270);
+          assertThat(e.model()).isEqualTo("claude-sonnet-5-5");
+          // giá thử của model dự phòng: 1200 × 1 + 300 × 5 = 2700 micro-USD
+          assertThat(e.costMicro()).isEqualTo(2700);
         });
   }
 
@@ -273,12 +309,12 @@ class AnthropicAiProviderTest {
     fake.enqueue(
         Reply.ok(
             FakeAnthropic.message("{\"hints\":[\"a\",\"b\"]}", 1200, 300)
-                .replace("\"model\":\"claude-sonnet-5-5\",", "")));
+                .replace("\"model\":\"claude-sonnet-5-6\",", "")));
     gateway().complete(new AiRequest("hint", "Đề bài: x"));
     assertThat(logged)
         .singleElement()
         .satisfies(e -> {
-          assertThat(e.model()).isEqualTo("claude-sonnet-5-5");
+          assertThat(e.model()).isEqualTo("claude-sonnet-5-6");
           assertThat(e.costMicro()).isEqualTo(5400);
         });
   }
@@ -301,7 +337,7 @@ class AnthropicAiProviderTest {
     var p = props(Duration.ofSeconds(5), Duration.ofSeconds(2), 0);
     var settings = new AiSettings(p);
     assertThat(settings.costMicro("model-khong-co", new AiProvider.Usage(100, 100, 0, 0))).isZero();
-    assertThat(settings.costMicro("claude-sonnet-5-5", new AiProvider.Usage(0, 0, 1000, 1000)))
+    assertThat(settings.costMicro("claude-sonnet-5-6", new AiProvider.Usage(0, 0, 1000, 1000)))
         .isEqualTo(200 + 2500); // 1000 × 0,2 + 1000 × 2,5
   }
 }

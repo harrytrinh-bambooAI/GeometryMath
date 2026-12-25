@@ -30,8 +30,8 @@ import tools.jackson.databind.node.ObjectNode;
  *   <li>Prompt hệ thống theo task ({@link AnthropicPrompts}); đầu ra đưa về đúng định dạng của
  *       MockAiProvider (JSON gọn) để đường kiểm hiện có dùng nguyên.
  *   <li>Thử lại có giới hạn ({@code max-retries}) cho 429/5xx/lỗi mạng, giãn cách theo retry-after
- *       hoặc nhân đôi; lỗi khác (4xx, JSON hỏng, bị từ chối, cắt cụt) trả ngay. Quá thời gian một
- *       lần gọi ném {@link HttpTimeoutException} (cổng ghi "timeout").
+ *       hoặc nhân đôi; lỗi khác (4xx, JSON hỏng, stop_reason khác end_turn) trả ngay. Quá thời gian
+ *       một lần gọi ném {@link HttpTimeoutException} (cổng ghi "timeout").
  *   <li>Trả usage thật để cổng ghi token vào/ra và chi phí (geo.ai.pricing).
  * </ul>
  */
@@ -222,6 +222,10 @@ public class AnthropicAiProvider implements AiProvider {
     }
     if ("max_tokens".equals(stop)) {
       throw new AnthropicException("đầu ra bị cắt (max_tokens)", null);
+    }
+    if (!"end_turn".equals(stop)) {
+      // chỉ end_turn là câu trả lời trọn vẹn; lý do khác (kể cả mới thêm) coi là lỗi
+      throw new AnthropicException("AI dừng bất thường (stop_reason=" + stop + ")", null);
     }
     StringBuilder text = new StringBuilder();
     for (JsonNode c : root.path("content")) {

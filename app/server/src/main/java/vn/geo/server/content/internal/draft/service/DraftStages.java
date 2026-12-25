@@ -141,6 +141,10 @@ public class DraftStages {
       DraftAi.ask(ai, mapper, "draft_build", prompt, n -> tryFigure(d, n, space, t));
       figure = t.figure;
     } catch (DraftAi.Failed f) {
+      if (f.providerError != null) {
+        // nhà cung cấp AI lỗi, chưa nhận câu trả lời nào: lỗi tạm, cho Thử lại (TC-S2E3-023)
+        throw f.providerError;
+      }
       if (t.aiFigure != null) {
         // tọa độ AI tự đặt (đề lạ) mà engine không dựng/không kiểm đạt: giữ để xem, "hình do AI
         // dựng"

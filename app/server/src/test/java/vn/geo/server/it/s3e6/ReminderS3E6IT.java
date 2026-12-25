@@ -6,9 +6,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.OffsetDateTime;
+import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -30,7 +33,7 @@ import vn.geo.server.it.s3e4.AbstractS3E4IT;
  * US-S3E6-03 — tác vụ nhắc việc trong ứng dụng (T-261126-31, mở rộng): sắp hết hạn 24 giờ trước hạn
  * cho em chưa xong, giờ yên lặng 21:00–06:00, chạy lặp, lời giải mở theo lịch, đổi hạn, bộ giao
  * muộn, bộ không hạn, em không Đang học, bộ Đã đóng, chỉ trong ứng dụng, sai số ≤ 1 phút. Đồng hồ
- * giả lập qua {@link ReminderService#runAt(Instant)}; các mốc ở tháng 12/2026 nên tác vụ chạy nền
+ * giả lập qua {@link ReminderService#runAt(Instant)}; các mốc ở tháng kế tiếp nên tác vụ chạy nền
  * theo giờ thật không chạm tới.
  */
 class ReminderS3E6IT extends AbstractS3E4IT {
@@ -71,8 +74,18 @@ class ReminderS3E6IT extends AbstractS3E4IT {
                     List.of("Lê Bình")))));
   }
 
+  /** Tháng giả lập: tháng kế tiếp của ngày chạy, để giờ giao (giờ thật) luôn trước các mốc nhắc. */
+  private static final YearMonth MONTH = YearMonth.now(VN).plusMonths(1);
+
   private static Instant vn(int day, int hour, int minute, int second) {
-    return LocalDateTime.of(2026, 12, day, hour, minute, second).atZone(VN).toInstant();
+    return LocalDateTime.of(MONTH.atDay(day), LocalTime.of(hour, minute, second))
+        .atZone(VN)
+        .toInstant();
+  }
+
+  /** "20:00, dd/MM/yyyy" của ngày {@code day} trong tháng giả lập (chữ trong thông báo). */
+  private static String dueLabel(int day) {
+    return "20:00, " + MONTH.atDay(day).format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
   }
 
   private static OffsetDateTime odt(Instant t) {
@@ -163,7 +176,7 @@ class ReminderS3E6IT extends AbstractS3E4IT {
     reminders.runAt(vn(3, 20, 0, 0));
     assertThat(received(w, set, "due_soon")).isEqualTo(once(UNFINISHED_4));
     assertThat(bodies(set, "due_soon"))
-        .containsExactly("Bộ bài tuần 15 sắp hết hạn: 20:00, 04/12/2026");
+        .containsExactly("Bộ bài tuần 15 sắp hết hạn: " + dueLabel(4));
   }
 
   @Test
@@ -298,7 +311,7 @@ class ReminderS3E6IT extends AbstractS3E4IT {
     reminders.runAt(vn(4, 20, 0, 0));
     assertThat(received(w, set, "due_soon")).isEqualTo(once(UNFINISHED_4));
     assertThat(bodies(set, "due_soon"))
-        .containsExactly("Bộ bài tuần 15 sắp hết hạn: 20:00, 05/12/2026");
+        .containsExactly("Bộ bài tuần 15 sắp hết hạn: " + dueLabel(5));
   }
 
   @Test
@@ -495,7 +508,7 @@ class ReminderS3E6IT extends AbstractS3E4IT {
     assertThat(received(w, set, "due_soon")).isEqualTo(times(ACTIVE_8, 2));
     assertThat(bodies(set, "due_soon"))
         .containsExactlyInAnyOrder(
-            "Bộ bài tuần 15 sắp hết hạn: 20:00, 04/12/2026",
-            "Bộ bài tuần 15 sắp hết hạn: 20:00, 05/12/2026");
+            "Bộ bài tuần 15 sắp hết hạn: " + dueLabel(4),
+            "Bộ bài tuần 15 sắp hết hạn: " + dueLabel(5));
   }
 }

@@ -25,7 +25,7 @@ class ProfileGuardTest {
     env.setProperty("geo.paging.cursor-key", CURSOR);
     env.setProperty("geo.ai.provider", "anthropic");
     env.setProperty("geo.ai.api-key", AI_KEY);
-    env.setProperty("geo.ai.pricing.claude-sonnet-5-5.input", "2.00");
+    env.setProperty("geo.ai.pricing.claude-sonnet-5-6.input", "2.00");
     return env;
   }
 
@@ -115,7 +115,7 @@ class ProfileGuardTest {
     MockEnvironment dev = new MockEnvironment();
     dev.setActiveProfiles("dev");
     dev.setProperty("geo.ai.provider", "anthropic");
-    dev.setProperty("geo.ai.pricing.claude-sonnet-5-5.input", "2.00");
+    dev.setProperty("geo.ai.pricing.claude-sonnet-5-6.input", "2.00");
     assertThat(ProfileGuard.check(dev)).singleElement().asString().contains("GEO_AI_API_KEY");
   }
 
@@ -131,7 +131,7 @@ class ProfileGuardTest {
         .contains("geo.ai.pricing");
     prod.setProperty("geo.ai.pricing.claude-chua-co-gia.input", "1.00");
     assertThat(ProfileGuard.check(prod)).isEmpty();
-    // model giả lập mặc định = claude-sonnet-5-5 (đã có giá)
+    // model giả lập mặc định = claude-sonnet-5-6 (đã có giá)
     MockEnvironment dflt = prodWithAllKeys();
     dflt.setProperty("geo.ai.model", "gia-lap-1");
     assertThat(ProfileGuard.check(dflt)).isEmpty();

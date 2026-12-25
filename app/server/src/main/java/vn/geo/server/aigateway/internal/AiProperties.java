@@ -33,7 +33,7 @@ public record AiProperties(
     Anthropic anthropic,
     Map<String, Price> pricing) {
 
-  public static final String ANTHROPIC_DEFAULT_MODEL = "claude-sonnet-5-5";
+  public static final String ANTHROPIC_DEFAULT_MODEL = "claude-sonnet-5-6";
   static final String MOCK_MODEL = "gia-lap-1";
   static final String MOCK_PROMPT = "p1";
 
@@ -97,7 +97,8 @@ public record AiProperties(
    * @param maxRetries số lần thử lại tối đa cho 429/5xx/lỗi mạng
    * @param retryBackoff giãn cách cơ sở giữa hai lần thử (nhân đôi mỗi lần; retry-after nếu có)
    * @param fallbacks giá trị tham số fallbacks ("default"); rỗng = không gửi
-   * @param effort output_config.effort (low|medium|high|xhigh|max); rỗng = mặc định của model
+   * @param effort output_config.effort (low|medium|high|xhigh|max); rỗng = không gửi (mặc định của
+   *     model)
    */
   public record Anthropic(
       String baseUrl,

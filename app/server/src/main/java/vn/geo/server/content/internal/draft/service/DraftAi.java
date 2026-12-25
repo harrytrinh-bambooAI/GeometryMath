@@ -26,8 +26,12 @@ final class DraftAi {
 
   /** AI không trả được dữ liệu dùng được sau {@link #MAX_ATTEMPTS} lần. */
   static final class Failed extends RuntimeException {
-    Failed(String reason) {
+    /** Khác null = không lần hỏi nào nhận được câu trả lời (chỉ toàn lỗi nhà cung cấp). */
+    final transient AppException providerError;
+
+    Failed(String reason, AppException providerError) {
       super(reason);
+      this.providerError = providerError;
     }
   }
 
@@ -43,6 +47,8 @@ final class DraftAi {
       String prompt,
       Check check) {
     String reason = null;
+    AppException providerError = null;
+    boolean answered = false;
     for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       String p = reason == null ? prompt : retryPrompt(prompt, reason);
       String content;
@@ -53,9 +59,11 @@ final class DraftAi {
           throw e; // quá giờ / quá trần: không hỏi lại
         }
         reason = "nhà cung cấp AI báo lỗi";
+        providerError = e;
         log.info("AI {} lần {} lỗi: {}", task, attempt, e.code());
         continue;
       }
+      answered = true;
       JsonNode node = parse(mapper, content);
       if (node == null) {
         reason = "câu trả lời không phải một đối tượng JSON";
@@ -69,7 +77,7 @@ final class DraftAi {
       reason = bad;
       log.info("AI {} lần {} bị từ chối: {}", task, attempt, bad);
     }
-    throw new Failed(reason);
+    throw new Failed(reason, answered ? null : providerError);
   }
 
   /** Lời hỏi lại: nhắc định dạng + lý do; dữ liệu gốc (ảnh, đề) đặt cuối để giữ nguyên. */

@@ -109,7 +109,7 @@ public final class FakeAnthropic implements AutoCloseable {
   public static String message(String text, int in, int out, String stopReason) {
     String esc =
         text.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\t", "\\t");
-    return "{\"id\":\"msg_gia\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-sonnet-5-5\","
+    return "{\"id\":\"msg_gia\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-sonnet-5-6\","
         + "\"content\":[{\"type\":\"text\",\"text\":\""
         + esc
         + "\"}],\"stop_reason\":\""
