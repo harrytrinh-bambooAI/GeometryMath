@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.06 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
+Phiên bản: v1.07 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -353,6 +353,21 @@ Mỗi bài có trường `solution_source` với 3 trạng thái, hiển thị c
 - Lớp Vẽ thêm (V) và Hướng giải (G) ở §12.1 lấy từ chính cấu trúc bước này: bài `nguon` rút từ lời giải gốc; bài `ai` rút từ lời giải AI và mang cùng nhãn "cần kiểm".
 - Phụ thuộc quyết định PO cũ: "học trước đáp án sau", "giáo viên là người quyết cuối" — luật này khớp, không đổi quyết định PO nào.
 
+### 12.7 Đợt thử "hai người gắn" (H-02 đã duyệt) — 702 mục, 3 người đọc
+Ba người đọc (QC Anna, Tiara, Jennie) gắn độc lập 4 lớp cho 3 lô × 234 mục, không xem nhãn máy và nhãn tay; `check_read.py` exit 0 cả 3 lô. 100 mục giữ riêng (gold3) nằm rải trong 3 lô.
+
+| Lớp | Máy so với gold3 | Người đọc so với gold3 | Máy trùng người đọc (702 mục) | Khi trùng: đúng | Khi lệch: người đọc đúng / máy đúng |
+|---|---:|---:|---:|---:|---|
+| Đại lượng × đối tượng | 86,8 % | 99,1 % | 91,1 % | 98,9 % | 13 / 0 |
+| Dữ kiện thêm (loại) | 83,3 % | 95,8 % | 89,6 % | 98,3 % | 10 / 1 |
+| Dạng Oxyz | 81,6 % | 92,1 % | 82,5 % | 93,8 % | 5 / 1 |
+| Liên quan đáy | 82,9 % | 100 % | 93,5 % | 100 % | 6 / 0 |
+
+- Quyết định: **bỏ bước phân xử**. Nhãn chốt = nhãn máy cho 6 lớp đã đạt (Miền, Hình, Đáy, Quan hệ, Số đo, Hành động) + **nhãn người đọc** cho 4 lớp (Câu hỏi, Dữ kiện thêm, Oxyz, Liên quan đáy). Lý do: ở 37 ô lệch trên gold3, người đọc đúng 34, máy đúng 2.
+- Giới hạn phải nhớ: gold3 và người đọc đều là agent cùng loại, đọc cùng bộ luật → "người đọc đúng 92–100 %" thực chất là **mức thống nhất giữa hai người gắn**, chưa phải đúng so với giáo viên thật. Số Liên quan đáy chỉ trên 37 ý.
+- Chỗ máy và người đọc lệch (185 ô / 160 mục trong 702) giữ làm danh sách ưu tiên khi có giáo viên soát.
+- Lời giải trong kho, theo đánh giá của người đọc trên 702 mục: đầy đủ 329 · sơ lược 42 · không có 323 · lạc đề 8 (lop11-011, 059, 065, 082, 089, 090, 104, 125). Người đọc chỉ xem đầu và đuôi lời giải dài.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -363,3 +378,4 @@ Mỗi bài có trường `solution_source` với 3 trạng thái, hiển thị c
 | v1.04 | 2026-12-25 | +§12 theo bổ sung của Harry: V, G, độ khó không bắt buộc; keyword là tín hiệu; cấu trúc biến thiên (params, wording, order, chain, kết quả đẹp); đường tới 90–95 % | Jarvis (Delivery Lead) |
 | v1.05 | 2026-12-25 | +§12.5 số đo vòng 3 trên gold3, câu gõ tự do, tín hiệu, chuỗi tiền đề; chốt Q.KHONG cho lăng trụ / hộp không cho quan hệ | Jarvis (Delivery Lead) |
 | v1.06 | 2026-12-25 | +§12.6 lời giải đi kèm đề: 3 nguồn (đề gốc / AI cần kiểm / người dùng đã kiểm), số đếm hiện trạng | Jarvis (Delivery Lead) |
+| v1.07 | 2026-12-25 | +§12.7 đợt thử hai người gắn: dùng nhãn người đọc cho 4 lớp, bỏ phân xử | Jarvis (Delivery Lead) |
