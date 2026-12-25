@@ -1,22 +1,22 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 2026-12-25 19:19 (phân loại Lego: nhãn chốt + demo XONG)
-Mục tiêu: phân loại category kiểu Lego + cấu trúc biến thiên + lời giải đi kèm, theo `artifacts/GEO/work/lego/BAI-TOAN-PHAN-LOAI.md` v1.02.
-Worktree `.claude/worktrees/geo-input-lego`, nhánh `worktree-geo-input-lego`, CHƯA push (H-01).
+# PROGRESS · GeometryMath (GEO) · cập nhật 2026-12-26 00:15 (đưa Lego vào hệ thống thật: đang làm)
+Mục tiêu: yêu cầu Harry 25/12 23:02 (`artifacts/GEO/work/lego/BAI-TOAN-PHAN-LOAI.md` v1.03 §10): UI cho Dom review → cập nhật app thật (chat ra đề, khớp / tạo mới với AI, đọc ảnh đề bằng Sonnet, lưu vào dạng, tạo dạng mới) → quay demo trên chính hệ thống.
+Worktree `.claude/worktrees/geo-input-lego`, nhánh `worktree-geo-input-lego`, CHƯA push (H-01). Đã gộp `worktree-mvp-wave0` (bfe96c0).
 
-Đã xong (phiên chính chạy lại mọi lệnh kiểm):
-- Thiết kế: `work/lego/CATEGORY-TREE.md` v1.08 (§12 thắng mục trước), `taxonomy.json` v1.05, `TAG-SCHEMA.md` v1.02.
-- Kho 1.472 mục (check_input exit 0; 1.315 có đáp án). Nhãn máy `materials/input/tags/`; nhãn người đọc `read/read1..6.jsonl`.
-- NHÃN CHỐT `materials/input/final/`: `python3 artifacts/GEO/work/lego/tools/merge_labels.py --eval gold3` exit 0; khớp gold3 92,1–99,1 % mọi lớp. Nguồn lời giải: 606 đề gốc, 866 cần AI.
-- `NAV-SIM.md` v1.03 trên nhãn chốt: 464 dạng; 2,5 lượt hỏi; ba bậc lùi 61,0 → 74,4 → 89,5 %.
-- DEMO `work/lego/demo/`: index.html (mở thẳng), demo.mp4 137,8 giây. Chạy lại: `cd artifacts/GEO/work/lego/demo && python3 build_data.py && node record.mjs`.
+Đã xong (phiên chính chạy lại lệnh kiểm, đã commit):
+- Phạm vi: `work/lego/ux/FEATURE-CHAT-RA-DE.md` v1.00 (Mia; 9 story US-LEGO, 10 quyết định PO-LEGO tạm).
+- Thiết kế: `work/lego/ux/TECH-LEGO-UX.md` v1.00 (Ben; S0 + BE-1…5 + FE-1…4, §5 cách chạy + quay demo).
+- UI đề xuất: `work/lego/ux/mock/` v1.00 (Will; `node shoot.mjs` 8/8) → `REVIEW-DOM.md` v1.00: Duyệt có điều kiện (Chặn 2, Nặng 7).
+- BE-0 + BE-1 (Justin, 96d2edc): seed giao bài tính ngày tương đối; cổng AI mặc định claude-sonnet-5-6. `make verify`: 412 đơn vị, 295/295 tích hợp.
+- Lời giải: 378 mục chữ thô PDF đã chép lại LaTeX từ ảnh trang gốc: `materials/input/solfix/fix1.jsonl`, `fix2.jsonl` (`check_solfix.py 1 2` exit 0: 375 ok, 3 nguồn không có); `SOLFIX-NOTES.md` 21 mục nghi lệch / sai (kho chưa sửa).
 
-Đang dở: không.
+Đang dở (queue `.claude/queue.md`, thẻ K-GEOUX*):
+- K-GEOUX8 Will: mock v1.01 theo review Dom → Dom xem lại → FE-1…3 code vào `app/web/src/features/s2e4/lego/`.
+- K-GEOUX9 Justin: BE-2 bảng kho + `make lego-import` (dùng solfix khi status ok) → BE-3 đọc câu + điều hướng → BE-4 phiên chat → BE-5 lưu vào dạng.
+- QC Anna: soát độc lập 38 mục solfix (`solfix/sample-qc.txt`).
 
-Bước tiếp theo (theo thứ tự giá trị):
-1. Chờ Harry xem demo → nhận phản hồi luồng tương tác.
-2. Sửa nhãn Đáy 6 mục lop11d3 (l11d3-59, 63, 68, 77, 131, 136: "đáy đều" bị gắn tam giác thường) + cho "cân" nhận "vuông cân" / "đều" khi lùi bậc.
-3. Làm sạch lời giải gốc: 285/606 là chữ thô PDF vỡ công thức; 18 lạc đề; 35 chưa đánh giá.
-4. Máy tính thử "giá trị thay được + kết quả đẹp" (`params`); AI viết lời giải có nhãn; máy kiểm ý ghép.
-5. Nợ khác: độ khó Oxyz; 37 lỗi luật (REVIEW-LEGO v1.01); 14 mục đợt 3 đề gõ lỗi; 7 đáp án kho nghi sai (CATEGORY-TREE §12.8); 110 mục đợt 3 chưa có đáp án; bộ câu gõ tự do mới (hiện 55 % độc lập); 9 mục thiếu nhãn Miền.
+Bước tiếp theo: nghiệm thu từng thẻ bằng lệnh "Xong khi" → commit → giao thẻ kế; cuối: FE-4 nối API + e2e, K-GEOUX10 (test e2e ghi cứng ngày 12/2026), quay demo theo TECH §5.4 (AI giả lập, màn ghi rõ) → gửi Harry.
+LUÔN `unset GEO_AI_PROVIDER GEO_AI_API_KEY` trước lệnh chạy app (khoá thật có thể nằm trong cấu hình shell; không đọc / in).
 
-Board Harry (.claude/boards/OWNER.md): H-01 (push dữ liệu đề), H-03 (ngưỡng số giáo viên kiểm lời giải, tạm 3). Quyết định: .claude/DECISIONS.md.
-Rủi ro: mọi người gắn nhãn đều là agent, chưa có giáo viên Toán soát; đợt 3 gõ lại từ ảnh chưa soát; bản quyền đề (nội bộ).
+Board Harry (`.claude/boards/OWNER.md`): H-01 push dữ liệu đề · H-03 ngưỡng giáo viên kiểm (tạm 3) · H-04 mở rộng kho 3.000 (đề xuất: bổ sung có mục tiêu) · H-05 demo AI thật hay giả lập (mặc định giả lập) · H-06 lưu ảnh đề (mặc định lưu).
+Nợ dữ liệu: 866 bài chưa có lời giải (cần AI viết + giáo viên kiểm); 157 chưa đáp án; 6 nhãn Đáy lop11d3; l11d3-69 ý b; 5 đề có ký hiệu toán ngoài $…$; các nợ cũ ở CATEGORY-TREE §12.8.
+Rủi ro: chưa gọi AI thật lần nào cho Sonnet 5.6; người gắn nhãn / chép lời giải đều là agent.
