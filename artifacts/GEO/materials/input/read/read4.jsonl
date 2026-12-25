@@ -1,0 +1,234 @@
+{"id":"lop11-002","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.KC.SS","P":["P.DAY","P.MAT-BEN"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-PHU"]}],"sol":"khong","note":""}
+{"id":"lop11-008","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.VG.MP-MP","P":[]}],"sol":"so-luoc","note":"lời giải trích đáp án cả đề, sơ lược"}
+{"id":"lop11-015","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-PHU"]}],"sol":"khong","note":""}
+{"id":"lop11-022","E":[["E.HINH-CHIEU","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.VG.MP-MP","P":[]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"lac-de","note":"lời giải của mã đề khác (AB=13, AC=14, BC=15)"}
+{"id":"lop11-024","E":[],"parts":[{"id":"a","C":"C.VG.MP-MP","P":[]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"so-luoc","note":"lời giải lẫn hai mã đề, rất vắn"}
+{"id":"lop11-032","E":[],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"lop11-035","E":[],"parts":[{"id":"a","C":"C.VG.MP-MP","P":[]},{"id":"b","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"lop11-038","E":[],"parts":[{"id":"a","C":"C.DAI","P":[]},{"id":"b","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"lop11-041","E":[["E.HINH-CHIEU","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[]},{"id":"b","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]},{"id":"c","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"lop11-044","E":[["E.TRUNG-DIEM","S.CANH-BEN"],["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-PHU"]}],"sol":"khong","note":""}
+{"id":"lop11-054","E":[],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"lop11-063","E":[],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"lop11-070","E":[["E.TAM","S.MAT-DAY"],["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.VG.MP-MP","P":[]},{"id":"c","C":"C.DAI","P":[],"unsure":["C"]}],"sol":"day-du","note":"c: hỏi I.ABCD có là chóp đều (chứng minh cạnh bằng nhau), không có node đúng"}
+{"id":"lop11-079","E":[["E.HINH-CHIEU","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[]},{"id":"b","C":"C.GOC.DT-MP","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"lac-de","note":"lời giải trích có đề A (SA=a√2, hỏi góc SB), phần đề B bị cắt"}
+{"id":"lop11-094","E":[["E.TAM","S.MAT-DAY"],["E.TRUNG-DIEM","S.CANH-DAY"],["E.HINH-CHIEU","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.VG.DT-DT","P":[]},{"id":"c","C":"C.GOC.DT-MP","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"so-luoc","note":"chữ thô hai cột lẫn hai mã đề"}
+{"id":"lop11-103","E":[["E.DIEM-THUOC","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.TUYEN","P":[]},{"id":"c","C":"C.GT.TUYEN","P":[]},{"id":"d","C":"C.GT.TUYEN","P":[]},{"id":"e","C":"C.GT.TUYEN","P":[]},{"id":"f","C":"C.GT.TUYEN","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-107","E":[["E.DIEM-THUOC","S.CANH"]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.TUYEN","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-108","E":[["E.DIEM-THUOC","S.MAT-BEN"]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.TUYEN","P":[]},{"id":"c","C":"C.GT.TUYEN","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-111","E":[["E.DIEM-THUOC","S.CANH"],["E.DIEM-THUOC","S.MAT"]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.TUYEN","P":[]},{"id":"c","C":"C.GT.TUYEN","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-119","E":[],"parts":[{"id":"a","C":"C.GT.HINH-CHIEU","P":[]},{"id":"b","C":"C.VG.DT-DT","P":[]}],"sol":"lac-de","note":"lời giải sai rõ (cho SA, SB, SC cùng vuông góc (ABC)); đáp án kho câu a (AD, BE, CF không định nghĩa) nghi sai"}
+{"id":"lop11-122","E":[["E.HINH-CHIEU","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.DT.XQ-TP","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-124","E":[["E.TAM","S.MAT-DAY"],["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.VG.DT-MP","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-126","E":[["E.DIEM-THUOC","S.MAT-BEN"]],"parts":[{"id":"a","C":"C.GT.DIEM","P":[]},{"id":"b","C":"C.GT.DIEM","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-127","E":[["E.DIEM-THUOC","S.CANH-DAY"],["E.MP-PHU",null]],"parts":[{"id":"a","C":"C.GT.THIET-DIEN","P":[]},{"id":"b","C":"C.DT.THIET-DIEN","P":[]},{"id":"c","C":"C.DT.THIET-DIEN","P":[]}],"sol":"so-luoc","note":"lời giải bị cắt, chưa tới câu c"}
+{"id":"lop11-136","E":[["E.MP-PHU",null],["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.VG.DT-MP","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-139","E":[["E.DIEM-THUOC","S.CANH-BEN"],["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.VT","P":[],"unsure":["C"]},{"id":"b","C":"C.VT","P":[],"unsure":["C"]}],"sol":"day-du","note":"chứng minh đường thuộc mặt / điểm chung: không có node riêng"}
+{"id":"lop11-144","E":[["E.TAM","S.MAT-DAY"],["E.TRUNG-DIEM","S.CANH-DAY"],["E.HINH-CHIEU","S.CHEO-DAY"],["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.VG.DT-DT","P":[]},{"id":"c","C":"C.VG.DT-DT","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-146","E":[],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[],"unsure":["C"]},{"id":"b","C":"C.DAI","P":[]},{"id":"c","C":"C.GOC.DT-DT","P":["P.DAY"],"unsure":["C"]}],"sol":"day-du","note":"a: chứng minh hình chiếu là trực tâm; c: chứng minh góc tam giác nhọn"}
+{"id":"lop11-153","E":[["E.TRONG-TAM","S.MAT-DAY"],["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.KC.DIEM-DT","P":["P.MAT-PHU"]},{"id":"b","C":"C.KC.DIEM-DT","P":["P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"lop11-155","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.HINH-CHIEU","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[]},{"id":"b","C":"C.VG.DT-MP","P":[]},{"id":"c","C":"C.VG.DT-MP","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-161","E":[["E.TI-SO","S.CANH-DAY"],["E.TI-SO","S.CANH-BEN"],["E.GIAO",null]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.HINH-GI","P":[]},{"id":"c","C":"C.GT.HINH-CHIEU","P":[]},{"id":"d","C":"C.SS.DT-DT","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-162","E":[],"parts":[{"id":"a","C":"C.KC.DIEM-DT","P":["P.MAT-CHEO"]},{"id":"b","C":"C.KC.DIEM-DT","P":["P.DAY"]}],"sol":"day-du","note":"đáp án kho câu b nghi sai: đúng là 3√6a/2, không phải 3√3a/2"}
+{"id":"lop11-171","E":[["E.TRONG-TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.KC.DIEM-DT","P":["P.DAY"]},{"id":"b","C":"C.KC.DIEM-DT","P":["P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"lop11-178","E":[["E.TRUNG-DIEM","S.CANH-BEN"],["E.TRUNG-DIEM","S.CANH-DAY"],["E.TI-SO","S.CANH-BEN"],["E.GIAO",null]],"parts":[{"id":"a","C":"C.GT.THIET-DIEN","P":[]},{"id":"b","C":"C.DAI","P":[]}],"sol":"so-luoc","note":"lời giải bị cắt ở câu b"}
+{"id":"lop11-181","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.GT.DIEM","P":[]},{"id":"b","C":"C.DAI","P":[]}],"sol":"so-luoc","note":"phần tỉ số câu b vắn, chữ lỗi"}
+{"id":"lop11-183","E":[],"parts":[{"id":"a","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"b","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-CHEO"]},{"id":"c","C":"C.GT.HINH-CHIEU","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-189","E":[["E.TAM","S.MAT-DAY"],["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.VG.MP-MP","P":[]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11-196","E":[],"parts":[{"id":"_","C":"C.SS.MP-MP","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-204","E":[["E.TI-SO","S.CANH-DAY"],["E.TI-SO","S.CANH-BEN"],["E.MP-PHU",null]],"parts":[{"id":"_","C":"C.GT.THIET-DIEN","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-206","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.MP-PHU",null]],"parts":[{"id":"_","C":"C.GT.HINH-GI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-210","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.TI-SO","S.MAT-DAY"],["E.TI-SO","S.MAT-BEN"],["E.MP-PHU",null],["E.GIAO",null]],"parts":[{"id":"a","C":"C.SS.DT-MP","P":[]},{"id":"b","C":"C.SS.DT-MP","P":[]},{"id":"c","C":"C.SS.MP-MP","P":[]},{"id":"d","C":"C.DAI","P":[]}],"sol":"so-luoc","note":"phần d lời giải bị cắt"}
+{"id":"lop11-215","E":[["E.TRONG-TAM","S.MAT-DAY"],["E.TRONG-TAM","S.MAT-BEN"],["E.TRONG-TAM","S.KHAC"]],"parts":[{"id":"_","C":"C.SS.MP-MP","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-229","E":[["E.DIEM-THUOC","S.CANH-BEN"],["E.DIEM-THUOC","S.CANH-DAY"],["E.MP-PHU",null]],"parts":[{"id":"_","C":"C.GT.THIET-DIEN","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-230","E":[["E.DIEM-THUOC","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.TUYEN","P":[]},{"id":"c","C":"C.GT.TUYEN","P":[]},{"id":"d","C":"C.GT.TUYEN","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-234","E":[["E.TRONG-TAM","S.MAT"]],"parts":[{"id":"_","C":"C.SS.DT-DT","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-235","E":[["E.TRONG-TAM","S.MAT"],["E.TI-SO","S.CANH"]],"parts":[{"id":"_","C":"C.SS.DT-MP","P":[]}],"sol":"lac-de","note":"lời giải giả thiết khác đề (G trọng tâm BCD, kết luận MG∥CD)"}
+{"id":"lop11-248","E":[["E.DIEM-THUOC","S.MAT"],["E.DIEM-THUOC","S.KHAC"]],"parts":[{"id":"_","C":"C.GT.DIEM","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-249","E":[["E.TI-SO","S.CANH"],["E.TRUNG-DIEM","S.CANH"],["E.GIAO",null]],"parts":[{"id":"_","C":"C.DAI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-253","E":[],"parts":[{"id":"_","C":"C.GT.HINH-CHIEU","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-255","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"_","C":"C.GT.HINH-CHIEU","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-259","E":[],"parts":[{"id":"_","C":"C.GT.HINH-CHIEU","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11-264","E":[],"parts":[{"id":"_","C":"C.VT","P":[]}],"sol":"khong","note":""}
+{"id":"lop11-269","E":[],"parts":[{"id":"_","C":"C.GT.TUYEN","P":[]}],"sol":"khong","note":""}
+{"id":"lop11-272","E":[],"parts":[{"id":"_","C":"C.GT.TUYEN","P":[]}],"sol":"khong","note":""}
+{"id":"lop11-273","E":[["E.TRUNG-DIEM","S.CANH"]],"parts":[{"id":"_","C":"C.GT.TUYEN","P":[]}],"sol":"khong","note":""}
+{"id":"lop11-274","E":[["E.TRONG-TAM","S.MAT-BEN"],["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"_","C":"C.SS.DT-MP","P":[]}],"sol":"khong","note":""}
+{"id":"lop11-290","E":[],"parts":[{"id":"_","C":"C.VT","P":[]}],"sol":"so-luoc","note":"chỉ ghi đáp án"}
+{"id":"lop11-297","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.TRUNG-DIEM","S.CANH-BEN"],["E.TRUNG-DIEM","S.MAT-BEN"]],"parts":[{"id":"a","C":"C.SS.DT-DT","P":[]},{"id":"b","C":"C.GT.HINH-GI","P":[]},{"id":"c","C":"C.SS.DT-MP","P":[]},{"id":"d","C":"C.SS.MP-MP","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-cdmnmtmc-p307-c145chol","E":[],"parts":[{"id":"_","C":"C.MC.NGOAI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-cdmtxmnt-p53-c35choh","E":[["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"_","C":"C.MC.NGOAI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-cdqhvgtk-p113-c4choh","E":[],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-cdqhvgtk-p235-c38choh","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.MAT-XIEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-cdqhvgtk-p409-c75choh","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-cdqhvgtk-p528-c81choh","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-cdqhvgtk-p662-c11choh","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-dvdc-p341-cau207","E":[],"parts":[{"id":"_","C":"C.MC.NGOAI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-dvdtx-p54-cau37","E":[["E.TRUNG-DIEM","S.CHEO-DAY"]],"parts":[{"id":"_","C":"C.MC.NGOAI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-hoc247-28278-p1-cauhoi","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"khong","note":""}
+{"id":"lop11c7-htt-p8-c16","E":[],"parts":[{"id":"_","C":"C.MC.NGOAI","P":[]}],"sol":"khong","note":""}
+{"id":"lop11c7-kda-p54-dng5loi3c1hp","E":[["E.TRONG-TAM","S.MAT-DAY"]],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kda-p55-dng5loi2c6","E":[["E.TRUNG-DIEM","S.CHEO-DAY"]],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kda-p56-dng6c10","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kda-p56-dng6c6","E":[["E.TAM","S.MAT-DAY"],["E.DOI-XUNG",null]],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kda-p56-dng6c8","E":[["E.TRUNG-DIEM","S.CANH"]],"parts":[{"id":"_","C":"C.TT.TI-SO","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kda-p59-dng81loi1c1","E":[["E.TRUNG-DIEM","S.CANH"]],"parts":[{"id":"_","C":"C.TT.TI-SO","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kda-p59-dng81loi1c2","E":[["E.TRONG-TAM","S.MAT-BEN"],["E.MP-PHU",null]],"parts":[{"id":"_","C":"C.TT.TI-SO","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kddtt4-p303-c3","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"so-luoc","note":"chỉ ghi đáp án"}
+{"id":"lop11c7-kddtt4-p398-c46cho","E":[["E.TI-SO","S.CANH-BEN"],["E.MP-PHU",null]],"parts":[{"id":"_","C":"C.TT.TI-SO","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kddtt4-p403-c50chok","E":[["E.TI-SO","S.CANH-BEN"],["E.TI-SO","S.CANH-DAY"]],"parts":[{"id":"_","C":"C.TT.TI-SO","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-knttvcs-p112-cau3","E":[],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-CHEO"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-kpnlq1-p420-c28choh","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.MAT-BEN","P.MAT-XIEN"],"unsure":["C"]}],"sol":"day-du","note":"hỏi biểu thức từ hai góc (đường-mặt và mặt-mặt)"}
+{"id":"lop11c7-lvd-p56-rnluynln1c21","E":[],"parts":[{"id":"_","C":"C.MC.NGOAI","P":[]}],"sol":"khong","note":""}
+{"id":"lop11c7-lvd-p59-rnluynln2c12","E":[],"parts":[{"id":"_","C":"C.MC.NGOAI","P":[]}],"sol":"khong","note":""}
+{"id":"lop11c7-lvd-p70-rnluync22","E":[],"parts":[{"id":"_","C":"C.MC.NGOAI","P":[]}],"sol":"khong","note":""}
+{"id":"lop11c7-pnl-p13-tluync6","E":[["E.HINH-CHIEU","S.CANH-BEN"],["E.TRONG-TAM","S.MAT-DAY"],["E.TRONG-TAM","S.MAT-BEN"]],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p13-tluync8","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p14-trcnghimc10","E":[],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.MAT-BEN","P.MAT-CHEO"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p14-trcnghimc6","E":[],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p15-trcnghimc21","E":[],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p154-trcnghimc9","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-CHEO"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p157-ngsaic1","E":[],"parts":[{"id":"a","C":"C.KC.DIEM-MP","P":["P.DAY"]},{"id":"b","C":"C.KC.DIEM-MP","P":["P.MAT-CHEO"]},{"id":"c","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]},{"id":"d","C":"C.KC.DIEM-MP","P":["P.MAT-XIEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p158-ngsaic8","E":[["E.TAM","S.MAT-DAY"],["E.GIAO",null]],"parts":[{"id":"a","C":"C.KC.SS","P":["P.DAY"]},{"id":"b","C":"C.KC.DIEM-MP","P":["P.MAT-CHEO"]},{"id":"c","C":"C.KC.CHEO","P":["P.MAT-BEN"]},{"id":"d","C":"C.KC.DIEM-MP","P":["P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p162-ngsaic19","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.HINH-CHIEU","S.CANH-BEN"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]},{"id":"c","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]},{"id":"d","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p163-trlingnc8","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p179-vd23","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p198-trcnghimc23","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p336-cau22","E":[],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.MAT-BEN","P.MAT-CHEO"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p67-c17","E":[["E.TI-SO","S.CANH-BEN"]],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-pnl-p74-trcnghimc1","E":[],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-CHEO"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-tt-p112-vd24","E":[["E.TRUNG-DIEM","S.CANH"]],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.MAT-TD"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-tt-p121-c24","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"lop11c7-tt-p14-c21","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-tt-p14-c22","E":[["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-tt-p17-c39","E":[],"parts":[{"id":"_","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-tt-p7-vd13","E":[],"parts":[{"id":"a","C":"C.GOC.DT-DT","P":["P.DAY"]},{"id":"b","C":"C.GOC.DT-DT","P":["P.DAY"]},{"id":"c","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"lop11c7-tt-p96-c6","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"lop11c7-ttqhvg-p23-c1","E":[["E.TRUNG-DIEM","S.CANH-BEN"]],"parts":[{"id":"_","C":"C.TT.TI-SO","P":[]}],"sol":"khong","note":""}
+{"id":"official-2017-tn17-101-tn20","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"official-2019-tn19-101-tn1","E":[],"parts":[{"id":"_","O":"O.MP.VTPT"}],"sol":"khong","note":""}
+{"id":"official-2019-tn19-101-tn12","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2019-tn19-101-tn17","E":[],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"official-2019-tn19-101-tn21","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"khong","note":""}
+{"id":"official-2019-tn19-101-tn42","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id":"official-2019-tn19-101-tn48","E":[],"parts":[{"id":"_","O":"O.VTTD"}],"sol":"khong","note":""}
+{"id":"official-2019-tn19-101-tn8","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2020-tn20-101-tn32","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"official-2020-tn20-101-tn5","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2021-tn21-101-tn17","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2021-tn21-101-tn23","E":[],"parts":[{"id":"_","O":"O.MP.VTPT"}],"sol":"khong","note":""}
+{"id":"official-2021-tn21-101-tn48","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2022-tn22-101-tn24","E":[],"parts":[{"id":"_","C":"C.DAI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2022-tn22-101-tn29","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"official-2023-tn23-101-tn14","E":[],"parts":[{"id":"_","C":"C.DAI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2023-tn23-101-tn20","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
+{"id":"official-2023-tn23-101-tn25","E":[],"parts":[{"id":"_","O":"O.MP.PT"}],"sol":"khong","note":""}
+{"id":"official-2023-tn23-101-tn38","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"official-2023-tn23-101-tn49","E":[],"parts":[{"id":"_","O":"O.VTTD"}],"sol":"khong","note":""}
+{"id":"official-2024-tn24-101-tn22","E":[],"parts":[{"id":"_","C":"C.DAI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2024-tn24-101-tn29","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-CHEO"]}],"sol":"khong","note":""}
+{"id":"official-2024-tn24-101-tn35","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"official-2024-tn24-101-tn44","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2024-tn24-101-tn45","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id":"official-2025-mh25-tn11","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"khong","note":""}
+{"id":"official-2025-tn25-101-tln6","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2025-tn25-101-tn1","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"khong","note":""}
+{"id":"official-2025-tn25-102-tln1","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"official-2026-tn26-0102-tn3","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
+{"id":"oxyz-004","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"day-du","note":""}
+{"id":"oxyz-009","E":[],"parts":[{"id":"_","O":"O.GOC"}],"sol":"day-du","note":""}
+{"id":"oxyz-012","E":[],"parts":[{"id":"_","O":"O.MP.VTPT"}],"sol":"day-du","note":""}
+{"id":"oxyz-018","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"day-du","note":""}
+{"id":"oxyz-029","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.VEC.TOADO"}],"sol":"so-luoc","note":"chỉ ghi đáp số"}
+{"id":"oxyz-031","E":[],"parts":[{"id":"a","O":"O.MP.PT"},{"id":"b","O":"O.MP.PT"}],"sol":"day-du","note":""}
+{"id":"oxyz-034","E":[],"parts":[{"id":"a","O":"O.VTTD"},{"id":"b","O":"O.VTTD"},{"id":"c","O":"O.VTTD"}],"sol":"day-du","note":""}
+{"id":"oxyz-036","E":[],"parts":[{"id":"a","O":"O.MP.PT"},{"id":"b","O":"O.MP.PT"}],"sol":"day-du","note":""}
+{"id":"oxyz-039","E":[],"parts":[{"id":"a","O":"O.GOC"},{"id":"b","O":"O.GOC"}],"sol":"day-du","note":""}
+{"id":"oxyz-044","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"lac-de","note":"lời giải sai (t=-775/9; đúng t=1700/19); đáp án kho 3150 nghi sai, đúng ≈ -11"}
+{"id":"oxyz-045","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"day-du","note":""}
+{"id":"oxyz-049","E":[],"parts":[{"id":"_","O":"O.HC-DX"}],"sol":"day-du","note":""}
+{"id":"oxyz-050","E":[],"parts":[{"id":"_","O":"O.HC-DX"}],"sol":"day-du","note":""}
+{"id":"oxyz-051","E":[],"parts":[{"id":"_","O":"O.VTTD"}],"sol":"day-du","note":""}
+{"id":"oxyz-054","E":[],"parts":[{"id":"_","O":"O.HC-DX"}],"sol":"day-du","note":""}
+{"id":"oxyz-068","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.VEC.TOADO"},{"id":"c","O":"O.VEC.TOADO"}],"sol":"lac-de","note":"lời giải và đáp án câu a sai: AQ=3 cho x=±2, không phải ±1"}
+{"id":"oxyz-073","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"oxyz-079","E":[],"parts":[{"id":"_","O":"O.VTTD"}],"sol":"day-du","note":""}
+{"id":"oxyz-087","E":[],"parts":[{"id":"_","O":"O.MP.PT"}],"sol":"day-du","note":""}
+{"id":"oxyz-094","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"day-du","note":""}
+{"id":"oxyz-095","E":[],"parts":[{"id":"_","O":"O.MC.PT"}],"sol":"day-du","note":""}
+{"id":"oxyz-097","E":[],"parts":[{"id":"_","O":"O.MP.PT"}],"sol":"day-du","note":""}
+{"id":"oxyz-106","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"day-du","note":""}
+{"id":"oxyz-107","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"day-du","note":""}
+{"id":"oxyz-114","E":[],"parts":[{"id":"_","O":"O.HC-DX"}],"sol":"day-du","note":""}
+{"id":"oxyz-115","E":[],"parts":[{"id":"_","O":"O.HC-DX"}],"sol":"day-du","note":""}
+{"id":"oxyz-120","E":[],"parts":[{"id":"_","O":"O.VTTD"}],"sol":"day-du","note":""}
+{"id":"thithu-2025-bacgiang2-tln3","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-bacgiang2-tn10","E":[],"parts":[{"id":"_","O":"O.VEC.TVH"}],"sol":"khong","note":""}
+{"id":"thithu-2025-bacgiang2-tn12","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"thithu-2025-bariavungtau-p1-phanicau1","E":[],"parts":[{"id":"_","C":"C.VG.DT-MP","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-bariavungtau-p1-phanicau5","E":[],"parts":[{"id":"_","O":"O.DT.VTCP"}],"sol":"khong","note":""}
+{"id":"thithu-2025-binhphuoc1-tln2","E":[],"parts":[{"id":"_","O":"O.VEC.TVH"}],"sol":"khong","note":""}
+{"id":"thithu-2025-binhphuoc1-tn4","E":[],"parts":[{"id":"_","O":"O.DT.VTCP"}],"sol":"khong","note":""}
+{"id":"thithu-2025-binhphuoc2-p4-phaniiicau4","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[],"unsure":["C"]}],"sol":"day-du","note":"hỏi tốc độ dâng mực nước (bài đạo hàm trên thể tích)"}
+{"id":"thithu-2025-binhphuoc2-p4-phaniiicau5","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"day-du","note":""}
+{"id":"thithu-2025-chuyenhalong-p4-phaniiicau2","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"day-du","note":""}
+{"id":"thithu-2025-chuyenhungvuong-p1-phanicau2","E":[],"parts":[{"id":"_","O":"O.MP.VTPT"}],"sol":"khong","note":""}
+{"id":"thithu-2025-chuyenthaibinh-p1-phanicau3","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"day-du","note":""}
+{"id":"thithu-2025-chuyenthaibinh-p1-phanicau6","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
+{"id":"thithu-2025-chuyenthaibinh-p5-phaniiicau4","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"so-luoc","note":"lời giải dừng ở P=3SO, thiếu lực căng và đáp số"}
+{"id":"thithu-2025-daklak-p1-phanicau6","E":[],"parts":[{"id":"_","C":"C.VG.DT-MP","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-daklak-p4-phaniiicau1","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id":"thithu-2025-daklak-p4-phaniiicau5","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-danang-p1-phanicau1","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"thithu-2025-dongnai-p1-phanicau7","E":[],"parts":[{"id":"_","O":"O.DT.VTCP"}],"sol":"day-du","note":""}
+{"id":"thithu-2025-haiduong-p4-phaniiicau6","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"_","C":"C.KC.CHEO","P":["P.DAY","P.MAT-PHU"]}],"sol":"day-du","note":""}
+{"id":"thithu-2025-haiphong-tln5","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"thithu-2025-haiphong-tn12","E":[],"parts":[{"id":"_","O":"O.DT.VTCP"}],"sol":"khong","note":""}
+{"id":"thithu-2025-hanoi-tln2","E":[],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"thithu-2025-hanoi-tn12","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-haugiang1-tln1","E":[],"parts":[{"id":"_","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"thithu-2025-haugiang1-tn4","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"thithu-2025-haugiang2-ds4","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.VEC.TCH"},{"id":"c","O":"O.MP.PT"},{"id":"d","O":"O.KC"}],"sol":"khong","note":""}
+{"id":"thithu-2025-hue-tln1","E":[],"parts":[{"id":"_","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"thithu-2025-hungyen-tn3","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"thithu-2025-khanhhoa-p1-phanicau7","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"khong","note":""}
+{"id":"thithu-2025-khanhhoa-p3-phaniicau3","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.DT.PT"},{"id":"c","O":"O.GOC"},{"id":"d","O":"O.VTTD"}],"sol":"khong","note":""}
+{"id":"thithu-2025-laichau-tn10","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"khong","note":""}
+{"id":"thithu-2025-laichau-tn8","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-lamdong-tn2","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"khong","note":""}
+{"id":"thithu-2025-lamdong-tn3","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"thithu-2025-laocai-p1-phanicau6","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-laocai-p2-phanicau10","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-laocai-p3-phaniiicau1","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-CHEO"]}],"sol":"khong","note":""}
+{"id":"thithu-2025-laocai-p4-phaniiicau6","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id":"thithu-2025-lqdbinhdinh2-p5-phan1cau4","E":[],"parts":[{"id":"_","O":"O.MC.PT"}],"sol":"khong","note":""}
+{"id":"thithu-2025-namdinhhk2-ds4","E":[],"parts":[{"id":"a","O":"O.MC.PT"},{"id":"b","O":"O.VTTD"},{"id":"c","O":"O.DT.PT"},{"id":"d","O":"O.VTTD"}],"sol":"khong","note":""}
+{"id":"thithu-2025-namdinhhk2-tln6","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
+{"id":"thithu-2025-nghean3-p1-phanicau5","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-nghean3-p2-phaniicau1","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.DT.VTCP"},{"id":"c","O":"O.MP.VTPT"},{"id":"d","O":"O.HC-DX"}],"sol":"khong","note":""}
+{"id":"thithu-2025-ninhbinh2-tn12","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"_","C":"C.VG.DT-DT","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-ninhbinh3-p1-phanicau2","E":[["E.TRONG-TAM","S.MAT-DAY"]],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-ninhbinh3-p2-phanicau9","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"_","C":"C.VG.DT-DT","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-ninhbinh3-p4-phaniiicau4","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
+{"id":"thithu-2025-pbcht-tln3","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-pbcht-tln4","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id":"thithu-2025-pbcht-tn3","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"thithu-2025-phuyen-p1-phanicau7","E":[],"parts":[{"id":"_","C":"C.VT","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-quangninh-p1-phanicau7","E":[],"parts":[{"id":"_","C":"C.VG.MP-MP","P":[]}],"sol":"day-du","note":""}
+{"id":"thithu-2025-quangninh-p4-phaniiicau4","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"day-du","note":""}
+{"id":"thithu-2025-quangninh-p4-phaniiicau5","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"day-du","note":""}
+{"id":"thithu-2025-soctrang-tn1","E":[],"parts":[{"id":"_","O":"O.DT.VTCP"}],"sol":"khong","note":""}
+{"id":"thithu-2025-soctrang-tn3","E":[],"parts":[{"id":"_","C":"C.VG.DT-MP","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-soctrang-tn5","E":[["E.TRONG-TAM","S.MAT"]],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-2025-thaibinh-tln5","E":[],"parts":[{"id":"_","C":"C.DT.XQ-TP","P":[],"unsure":["C"]}],"sol":"khong","note":"hỏi bán kính để diện tích toàn phần nhỏ nhất"}
+{"id":"thithu-2025-thainguyen1-ds4","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.VEC.TVH"},{"id":"c","O":"O.GOC"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id":"thithu-2025-thainguyen2-p3-phaniiicau1","E":[],"parts":[{"id":"_","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id":"thithu-2025-thainguyen2-p3-phaniiicau2","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.MAT-BEN","P.MAT-CHEO"]}],"sol":"khong","note":""}
+{"id":"thithu-2025-tiengiang-p1-phanicau10","E":[],"parts":[{"id":"_","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id":"thithu-2025-tiengiang-p2-phaniicau1","E":[],"parts":[{"id":"a","O":"O.VTTD"},{"id":"b","O":"O.GOC"},{"id":"c","O":"O.MP.VTPT"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id":"thithu-2025-vinhphuc1-ds2","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.CUC-TRI"},{"id":"c","O":"O.VEC.TVH"},{"id":"d","O":"O.VEC.TVH"}],"sol":"khong","note":""}
+{"id":"thithu-2025-vinhphuc1-tln4","E":[],"parts":[{"id":"_","C":"C.DT.XQ-TP","P":[],"unsure":["C"]}],"sol":"khong","note":"hỏi chi phí xây nhỏ nhất (diện tích mặt nhỏ nhất)"}
+{"id":"thithu-2025-vinhphuc1-tn5","E":[],"parts":[{"id":"_","C":"C.VEC","P":[]}],"sol":"khong","note":""}
+{"id":"thithu-cantho-p15-phniiic1","E":[],"parts":[{"id":"_","C":"C.KC.DIEM-MP","P":["P.DAY"]}],"sol":"khong","note":""}
+{"id":"thithu-thaibinhlan2-p4-phniiic5","E":[],"parts":[{"id":"_","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id":"thithu-vinhphuclan2-p8-phniiic1","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.TRUNG-DIEM","S.CHEO-DAY"]],"parts":[{"id":"_","C":"C.KC.CHEO","P":["P.MAT-PHU"]}],"sol":"day-du","note":""}
