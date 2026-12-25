@@ -3,6 +3,7 @@ package vn.geo.server.content.internal.lego.repo;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -25,6 +26,33 @@ public class LegoCatalogRepository {
     Map<String, String> out = new HashMap<>();
     jdbc.sql(
             "SELECT code, content_hash FROM lego_item -- sqllint:allow=unbounded ~1 472 mục, chỉ lệnh nạp")
+        .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
+        .list();
+    return out;
+  }
+
+  /** Gói đang nạp (mới nhất): danh mục và bảng khôi phục dấu, dạng JSON. */
+  public record Pack(String taxonomy, String vocab) {}
+
+  public Optional<String> packHash() {
+    return jdbc.sql("SELECT content_hash FROM lego_pack ORDER BY loaded_at DESC LIMIT 1")
+        .query(String.class)
+        .optional();
+  }
+
+  public Pack pack(String hash) {
+    return jdbc.sql(
+            "SELECT taxonomy::text, vocab::text FROM lego_pack WHERE content_hash = :h LIMIT 1")
+        .param("h", hash)
+        .query((rs, i) -> new Pack(rs.getString(1), rs.getString(2)))
+        .single();
+  }
+
+  /** Mã mục -> nhãn chốt (JSON) của các mục được đem gợi ý (bỏ mục chờ soát). */
+  public Map<String, String> suggestableLabels() {
+    Map<String, String> out = new HashMap<>();
+    jdbc.sql(
+            "SELECT code, labels::text FROM lego_item WHERE status = 'chot' -- sqllint:allow=unbounded ~1 472 mục, nạp vào bộ nhớ một lần")
         .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
         .list();
     return out;

@@ -21,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import vn.geo.server.content.internal.lego.service.LegoImportService;
 import vn.geo.server.content.internal.lego.service.LegoImportService.Report;
+import vn.geo.server.content.internal.lego.service.LegoIndex;
 import vn.geo.server.it.AbstractIT;
 
 /**
@@ -32,6 +33,7 @@ class LegoImportIT extends AbstractIT {
   private static final String PLATFORM = "00000000-0000-7000-8000-00000000f001";
 
   @Autowired LegoImportService importer;
+  @Autowired LegoIndex index;
   @Autowired JdbcClient jdbc;
   @Autowired DataSource dataSource;
   @TempDir Path dir;
@@ -144,6 +146,26 @@ class LegoImportIT extends AbstractIT {
         .isEqualTo(1);
     assertThat(jdbc.sql(gate).param("o", org).param("u", student).query(Long.class).single())
         .isZero();
+  }
+
+  @Test
+  @DisplayName("BE-3 · LegoIndex dựng từ bảng kho: đọc câu và ví dụ chuẩn ra như bản Python")
+  void indexReadsFromTables() {
+    importer.run(dir);
+    var kho = index.get();
+    var labels =
+        kho.parser()
+            .parse(
+                "Hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H và K là trung điểm SB, SC."
+                    + " Tính góc giữa (AHK) và (ABC).");
+    assertThat(labels.h()).isEqualTo("H.CHOP.TG");
+    assertThat(labels.d()).isEqualTo("D.TG.CAN");
+    assertThat(labels.c()).isEqualTo("C.GOC.MP-MP");
+    var found = kho.navigator().suggest(labels);
+    assertThat(found).filteredOn(s -> s.tier() == 1).isEmpty();
+    assertThat(found).filteredOn(s -> s.tier() == 2).hasSize(13);
+    assertThat(kho.names()).containsEntry("H.CHOP", "Hình chóp");
+    assertThat(index.get()).isSameAs(kho);
   }
 
   @Test

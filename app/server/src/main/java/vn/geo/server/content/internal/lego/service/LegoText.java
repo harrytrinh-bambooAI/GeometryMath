@@ -4,6 +4,7 @@ import java.text.Normalizer;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -11,6 +12,11 @@ import java.util.regex.Pattern;
  * tag_input.norm, parse_query.vocab). Sửa bên này phải sửa bên kia.
  */
 public final class LegoText {
+
+  private static final Pattern PY_BOUNDARY = Pattern.compile("(?<!\\\\)\\\\b");
+  private static final String WORD_CHAR = "[\\p{L}\\p{N}_]";
+  private static final String BOUNDARY =
+      "(?:(?<=" + WORD_CHAR + ")(?!" + WORD_CHAR + ")|(?<!" + WORD_CHAR + ")(?=" + WORD_CHAR + "))";
 
   private record Sub(Pattern pattern, String replacement) {}
 
@@ -48,10 +54,19 @@ public final class LegoText {
   private LegoText() {}
 
   private static Sub sub(String regex, String replacement) {
-    return new Sub(
-        Pattern.compile(
-            Normalizer.normalize(regex, Normalizer.Form.NFC), Pattern.UNICODE_CHARACTER_CLASS),
-        replacement);
+    return new Sub(pattern(Normalizer.normalize(regex, Normalizer.Form.NFC)), replacement);
+  }
+
+  /**
+   * Biên dịch mẫu viết cho Python. {@code \b} của Python coi ³, ² là chữ (nên "cm³" không tách ra
+   * "cm"), của Java thì không, nên thay bằng ranh giới theo đúng định nghĩa Python. Mẫu chỉ dùng
+   * {@code \b} ngoài lớp ký tự.
+   */
+  static Pattern pattern(String regex) {
+    // "\\\\bot" là dấu gạch chéo thật rồi chữ b, không phải ranh giới từ
+    return Pattern.compile(
+        PY_BOUNDARY.matcher(regex).replaceAll(Matcher.quoteReplacement(BOUNDARY)),
+        Pattern.UNICODE_CHARACTER_CLASS);
   }
 
   public static String norm(String s) {
