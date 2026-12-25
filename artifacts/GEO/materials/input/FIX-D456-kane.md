@@ -1,5 +1,5 @@
 # FIX-D456-kane: sửa lỗi các lô Kane theo REVIEW-D456 và rà soát thêm (K-GEODATA17)
-Phiên bản: v1.01 · 2026-12-26 · (BA) Kane
+Phiên bản: v1.02 · 2026-12-26 · (BA) Kane
 
 Nguồn đối chiếu: ảnh trang PDF trong `input-raw/`, `REVIEW-D456.md` v1.00, `.claude/progress/sweep-d456.json`. Chưa được QC soát lại.
 
@@ -125,7 +125,37 @@ Việc từng mục (mục 2-6 của thẻ):
 
 `check_input.py`: lỗi 0.
 
+## Vòng 3 (K-GEODATA23, sau REVIEW-D456-R3)
+
+Chưa được QC soát lại. Lần này sửa cả lô cd6, thithu4, cuoikyd5 (Celine) cho đúng các mục nêu tên.
+
+| Mã | Sửa gì |
+|---|---|
+| l11d4-211 | bỏ trống `answer`, `solution` (lời giải cũ là của câu khác); note "nguồn không có lời giải" (tài liệu chỉ có phần đề, tr.PDF 40 không đánh dấu đáp án) |
+| l11d6-142 | đề + 4 ý chép nguyên văn từ tr.PDF 302-303; `page` 303 → 302, `source_label` theo; sửa note. Đã đối chiếu lời giải 4 ý (ý d ở tr.304): khớp, đáp án Đ S Đ S giữ nguyên |
+| l12d5-27 | chép lại "(với r là bán kính)" và câu "Ta tính được thể tích của hình trụ nội tiếp..." |
+| l11d4-244 | chép lại "Xác định thiết diện:", "ta được", "song song", "nên (α) là một tứ giác"; note lỗi in đó |
+| cd6-bgss52-214 | bỏ chú thích trong đề (giữ "cạnh PD"), chuyển sang note |
+| ck5-o8 | đề trả "như hình vẽ dưới", "là……." |
+| ck5-v21 | đề trả "lượt là trung điểm"; note |
+| cd6-ct87-5, cd6-ss103-151, cd6-bgss102-177 | thêm note lỗi in (ss103-151 thêm cả "ABC.A’B’C" thiếu dấu phẩy) |
+| t4-td4-ds2 | note nguồn nghi sai: ý d bán kính đúng là √38/2 (đáp án nguồn giữ nguyên) |
+| t4-on5-ds2, t4-ct2-c11 | note "O∈SI" đúng là SH; "H∈BC" đúng là H∈SB |
+| ck5-w27 | note: tính lại ≈ 126,6, nguồn ghi 114,9 (đáp án giữ nguyên) |
+| l11d4-255 (tìm ra khi rà) | trả "BP=BO" (1) đúng như nguồn (kho đã tự sửa thành PO); note, kèm O = A₁ của đề |
+| l11d4-282 (tìm ra khi rà) | note: trang lời giải tr.206 → tr.206-207 |
+
+**Rà lời giải lấy từ tài liệu khác (`lop11d4`, `lop12d4`):**
+- 11 mục có ghi nguồn chép chéo (l11d4-16, 17, 65, 66, 71, 219, 221, 254, 255, 282, 285): đã mở trang lời giải của tài liệu kia, đối chiếu đề và số liệu: **sai câu: 0**; lỗi chép 1 (l11d4-255, đã sửa). Trong lượt này không mở lại ảnh trang đề của 11 mục, so với đề trong kho.
+- 99 mục không ghi nguồn chép chéo và lời giải không đổi từ K-GEODATA5 (INPUT-D4 nói có mục chép chéo chưa ghi): dò bằng máy trên lớp chữ của tài liệu gốc (cụm từ + chữ ký tên điểm), 3 mục khớp thấp hoặc ít chữ (l11d4-78, 242, l12d4-58) kiểm thêm bằng mắt / lớp chữ. Không thấy mục nào phải lấy ở tài liệu khác. Đây là dò máy, không phải soát từng mục bằng mắt.
+- `lop12d4`: không có mục nào còn ghi lấy lời giải ở tài liệu khác.
+
+**Đổi `parts` (cần QC gắn nhãn lại):** chỉ `l11d6-142` (đổi cả `stem`; 4 ý cùng nội dung, khác dấu câu / cách viết). Đổi `stem` không đổi nghĩa: cd6-bgss52-214, ck5-o8, ck5-v21.
+
+`check_input.py`: lỗi 0.
+
 ## Lịch sử
 
+- v1.02 · 2026-12-26 · (BA) Kane · thêm Vòng 3 (K-GEODATA23).
 - v1.01 · 2026-12-26 · (BA) Kane · thêm Vòng 2 (K-GEODATA21).
 - v1.00 · 2026-12-26 · (BA) Kane · bản đầu (K-GEODATA17).
