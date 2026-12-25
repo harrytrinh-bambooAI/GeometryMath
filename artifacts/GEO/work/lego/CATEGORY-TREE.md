@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.07 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
+Phiên bản: v1.08 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -368,6 +368,27 @@ Ba người đọc (QC Anna, Tiara, Jennie) gắn độc lập 4 lớp cho 3 lô
 - Chỗ máy và người đọc lệch (185 ô / 160 mục trong 702) giữ làm danh sách ưu tiên khi có giáo viên soát.
 - Lời giải trong kho, theo đánh giá của người đọc trên 702 mục: đầy đủ 329 · sơ lược 42 · không có 323 · lạc đề 8 (lop11-011, 059, 065, 082, 089, 090, 104, 125). Người đọc chỉ xem đầu và đuôi lời giải dài.
 
+### 12.8 Bộ nhãn chốt toàn kho (1.472 mục)
+`python3 tools/merge_labels.py --eval gold3` (exit 0): nhãn chốt ở `materials/input/final/<lô>.jsonl` = nhãn máy (Miền, Hình, Đáy, Quan hệ, Số đo, nhãn ngang, Hành động) + nhãn người đọc (Câu hỏi, Liên quan đáy, Oxyz, Dữ kiện thêm). Cả 6 lô đọc qua `check_read.py` exit 0.
+
+| Lớp | Độ khớp với 100 mục giữ riêng (gold3) | Mục tiêu 90–95 % |
+|---|---:|---|
+| Miền | 98,0 % | ✅ |
+| Hình | 95,9 % | ✅ |
+| Đáy | 94,1 % | ✅ |
+| Quan hệ dựng hình | 95,6 % | ✅ |
+| Kiểu số đo | 94,4 % | ✅ |
+| Hành động | 95,1 % | ✅ |
+| Dữ kiện thêm (loại) | 95,8 % | ✅ |
+| Đại lượng × đối tượng | 99,1 % | ✅ |
+| Dạng Oxyz | 92,1 % (38 ý) | ✅ |
+| Liên quan đáy | 97,4 % (38 ý) | ✅ |
+
+- Người đọc đổi nhãn máy ở: Câu hỏi 189 / 1.616 ý · Oxyz 349 / 979 ý · Dữ kiện thêm 105 / 961 mục.
+- Nguồn lời giải theo nhãn chốt: 594 mục dùng lời giải đề gốc, 878 mục cần lời giải AI (792 không có, 68 sơ lược, 18 lạc đề). 302 mục đợt 3 đang được chép lời giải từ tệp gốc → số này sẽ đổi; chạy lại `merge_labels.py` sau khi chép xong.
+- Giới hạn: gold3 và người đọc đều là agent → đây là mức thống nhất giữa hai người gắn. Chưa có giáo viên Toán soát. Chỉ đo được trên 100 mục kho cũ; 302 mục đợt 3 chưa có nhãn tay để đo, và 14 mục trong đó đề gõ lỗi.
+- Nghi đáp án kho sai (người đọc báo, chưa kiểm): oxyz-081, oxyz-044, oxyz-068a, thithu-2025-haugiang2-tln6, lop11-162b, lop11-119a, lop11c7-tt-p102-c41.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -379,3 +400,4 @@ Ba người đọc (QC Anna, Tiara, Jennie) gắn độc lập 4 lớp cho 3 lô
 | v1.05 | 2026-12-25 | +§12.5 số đo vòng 3 trên gold3, câu gõ tự do, tín hiệu, chuỗi tiền đề; chốt Q.KHONG cho lăng trụ / hộp không cho quan hệ | Jarvis (Delivery Lead) |
 | v1.06 | 2026-12-25 | +§12.6 lời giải đi kèm đề: 3 nguồn (đề gốc / AI cần kiểm / người dùng đã kiểm), số đếm hiện trạng | Jarvis (Delivery Lead) |
 | v1.07 | 2026-12-25 | +§12.7 đợt thử hai người gắn: dùng nhãn người đọc cho 4 lớp, bỏ phân xử | Jarvis (Delivery Lead) |
+| v1.08 | 2026-12-25 | +§12.8 bộ nhãn chốt 1.472 mục: mọi lớp 92–99 % khớp gold3 | Jarvis (Delivery Lead) |
