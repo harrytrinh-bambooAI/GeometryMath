@@ -1,0 +1,107 @@
+import type { APIRequestContext, Page, TestInfo } from '@playwright/test';
+import { expect, test } from '../../support/fixtures.ts';
+import { ORG_LIB, signIn, teacherLib } from './s2e4.ts';
+import { EXAMPLE, EXAMPLE_ASK, SQUARE, importCatalog, photo } from './lego.ts';
+
+/** S2-E4 "Soạn đề" trên trình duyệt: 6 ca nghiệm thu TECH-LEGO-UX §4.5 (nối API thật, AI giả lập). */
+
+test.beforeEach(async ({ request }) => {
+  await importCatalog(request);
+});
+
+const open = async (page: Page, request: APIRequestContext, tc: number, info: TestInfo) => {
+  await signIn(page, request, teacherLib(tc, info), '/gv/soan-de', ORG_LIB);
+  await expect(page.getByTestId('s2e4-lego')).toBeVisible();
+};
+
+/** Bấm và chờ máy chủ trả lời 200. */
+async function click(page: Page, testId: string, urlPart: string) {
+  const done = page.waitForResponse((r) => r.url().includes(urlPart) && r.request().method() !== 'GET');
+  await page.getByTestId(testId).first().click();
+  expect((await done).status()).toBe(200);
+}
+
+async function say(page: Page, text: string) {
+  await page.getByTestId('s2e4-lego-input').fill(text);
+  await click(page, 's2e4-lego-send', '/messages');
+}
+
+async function createDraft(page: Page) {
+  await say(page, EXAMPLE);
+  await say(page, EXAMPLE_ASK);
+  await click(page, 's2e4-lego-create', '/create');
+  await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
+}
+
+test('@TC-LEGO-001 @TC-LEGO-002 gõ điều kiện: thấy nhãn, câu hỏi kế, chọn thì ra bài', async ({ page, request }, info) => {
+  await open(page, request, 28, info);
+  await say(page, SQUARE);
+  await expect(page.getByTestId('s2e4-lego-layers')).toBeVisible();
+  await expect(page.getByTestId('s2e4-lego-tag-D')).toContainText('Hình vuông');
+  await expect(page.getByTestId('s2e4-lego-question')).toBeVisible();
+  const done = page.waitForResponse((r) => r.url().includes('/layers') && r.request().method() === 'PUT');
+  await page.getByTestId('s2e4-lego-options').getByRole('button').first().click();
+  expect((await done).status()).toBe(200);
+  await expect(page.getByTestId('s2e4-lego-detail')).toBeVisible();
+  await expect(page.getByText('Dữ liệu tạm')).toHaveCount(0);
+});
+
+test('@TC-LEGO-015 ví dụ chuẩn: nói rõ chưa có bài khớp đủ, hiện bài khác đáy', async ({ page, request }, info) => {
+  await open(page, request, 29, info);
+  await say(page, EXAMPLE);
+  await say(page, EXAMPLE_ASK);
+  await expect(page.getByTestId('s2e4-lego-miss')).toContainText('Chưa có bài khớp đủ');
+  await expect(page.getByTestId('s2e4-lego-tier').first()).toHaveText('Khác đáy');
+  await expect(page.getByTestId('s2e4-lego-detail')).toBeVisible();
+});
+
+test('@TC-LEGO-019 tạo mới với AI: đề mới, nhãn lời giải AI, không nói máy đã khớp', async ({ page, request }, info) => {
+  await open(page, request, 30, info);
+  await createDraft(page);
+  await expect(page.getByTestId('s2e4-lego-source')).toContainText('Lời giải của AI');
+  await expect(page.getByTestId('s2e4-lego-machine')).toHaveText('Cần xem lại');
+  await expect(page.getByTestId('s2e4-lego-answer')).toHaveClass(/unchecked/);
+  await expect(page.getByTestId('s2e4-lego-ai-mock')).toBeVisible();
+});
+
+test('@TC-LEGO-041 tải ảnh mẫu: sửa ô vàng rồi ra nhãn và bài tương tự', async ({ page, request }, info) => {
+  await open(page, request, 31, info);
+  await page.getByTestId('s2e4-lego-file').setInputFiles({ name: 'de-chop.jpg', mimeType: 'image/jpeg', buffer: photo('LEGO-CHOP') });
+  await expect(page.getByTestId('s2e4-lego-ocr')).toBeVisible();
+  await expect(page.getByTestId('s2e4-lego-confirm-image')).toBeDisabled();
+  await page.getByTestId('s2e3-cell-input-1').fill('$SA\\perp(ABC)$, SA = a√3/2.');
+  const saved = page.waitForResponse((r) => r.url().includes('/problem-drafts/') && r.request().method() === 'PUT');
+  await page.getByTestId('s2e3-cell-ok-1').click();
+  await saved;
+  await click(page, 's2e4-lego-confirm-image', '/lego/sessions');
+  await expect(page.getByTestId('s2e4-lego-tag-D')).toContainText('cân');
+  await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
+  await expect(page.getByTestId('s2e4-lego-detail')).toBeVisible();
+});
+
+test('@TC-LEGO-027 "thêm câu tính thể tích": Nhận thì có ý mới, Hoàn tác thì mất', async ({ page, request }, info) => {
+  await open(page, request, 32, info);
+  await createDraft(page);
+  const draft = page.getByTestId('s2e4-lego-draft');
+  await say(page, 'thêm câu tính thể tích');
+  await expect(page.getByTestId('s2e4-proposal')).toHaveAttribute('data-target', 'append');
+  await expect(page.getByText('Máy đã tính lại: khớp')).toHaveCount(0);
+  await click(page, 's2e4-accept', '/accept');
+  await expect(draft).toContainText('Tính thể tích');
+  await click(page, 's2e4-lego-undo', '/undo');
+  await expect(draft).not.toContainText('Tính thể tích');
+});
+
+test('@TC-LEGO-033 @TC-LEGO-034 lưu vào dạng chưa có: chờ soát, tìm lại thấy bài', async ({ page, request }, info) => {
+  await open(page, request, 33, info);
+  await createDraft(page);
+  await click(page, 's2e4-lego-finalize', '/save');
+  await expect(page.getByTestId('s2e4-lego-saved')).toContainText('chờ soát');
+  await expect(page.getByTestId('s2e4-lego-form')).toBeVisible();
+  await page.getByTestId('s2e4-lego-new').first().click();
+  await expect(page.getByTestId('s2e4-lego-start')).toBeVisible();
+  await say(page, EXAMPLE);
+  await say(page, EXAMPLE_ASK);
+  await expect(page.getByTestId('s2e4-lego-tier').first()).toHaveText('Khớp đủ');
+  await expect(page.getByTestId('s2e4-lego-miss')).toHaveCount(0);
+});

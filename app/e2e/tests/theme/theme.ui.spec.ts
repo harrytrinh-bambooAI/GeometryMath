@@ -140,8 +140,8 @@ const fontFamilyOf = (page: Page, selector: string) =>
 test('Ảnh màn MVP (Kho đề, Chi tiết đề) ở 4 theme; chữ ≥ 14 px, không tràn; theme C: nội dung toán dùng --font-math', async ({ page, request }, testInfo) => {
   test.skip(testInfo.project.name !== 'ui-chromium', 'ảnh bằng chứng chụp một lần trên Chromium máy tính');
   test.slow();
-  // Không chặn Google Fonts ở test này: có mạng thì ảnh và phép đo bố cục dùng đúng chữ tay Bad Script của theme C;
-  // mất mạng thì chữ rơi về font hệ thống (ghi vào annotation `bad-script`), các kiểm tra còn lại vẫn chạy.
+  // Không chặn Google Fonts ở test này: có mạng thì ảnh và phép đo bố cục dùng đúng Be Vietnam Pro;
+  // mất mạng thì chữ rơi về font hệ thống, các kiểm tra còn lại vẫn chạy.
   await page.setViewportSize({ width: 1440, height: 900 });
   await signInPage(page, request, 'F-GEO-003');
   let theme = 'd';
@@ -166,14 +166,7 @@ test('Ảnh màn MVP (Kho đề, Chi tiết đề) ở 4 theme; chữ ≥ 14 px,
     const fsSm = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--fs-sm').trim());
     expect(fsSm, `theme ${t}: --fs-sm`).toBe('14px');
     if (t === 'c') {
-      const loaded = await page.evaluate(() =>
-        Promise.race([
-          document.fonts.load("16px 'Bad Script'", 'Đề bài').then((f) => f.length > 0, () => false),
-          new Promise<boolean>((r) => setTimeout(() => r(false), 5000)),
-        ]),
-      );
-      testInfo.annotations.push({ type: 'bad-script', description: loaded ? 'đã tải font Bad Script' : 'không tải được (mất mạng), dùng font dự phòng' });
-      expect(await fontFamilyOf(page, 'body')).toMatch(/^"?Bad Script/);
+      expect(await fontFamilyOf(page, 'body')).toMatch(/^"?Be Vietnam Pro/);
       expect(await fontFamilyOf(page, '.e5-statement')).toMatch(/^"?Be Vietnam Pro/);
     }
     await shoot(`kho-de-${t}`);
@@ -189,7 +182,7 @@ test('Ảnh màn MVP (Kho đề, Chi tiết đề) ở 4 theme; chữ ≥ 14 px,
       for (const sel of ['.gv-point text', '[data-testid="e5-answer"]', '.e5-step-body']) {
         if ((await page.locator(sel).count()) > 0) expect(await fontFamilyOf(page, sel), `font toán: ${sel}`).toMatch(/^"?Be Vietnam Pro/);
       }
-      expect(await fontFamilyOf(page, '.e5-detail-head h2')).toMatch(/^"?Bad Script/);
+      expect(await fontFamilyOf(page, '.e5-detail-head h2')).toMatch(/^"?Be Vietnam Pro/);
     }
     await shoot(`chi-tiet-de-${t}`);
   }

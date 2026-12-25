@@ -87,3 +87,16 @@ export function canConfirm(
 
 /** PO §3: đề đủ đáp số, lời giải và không còn đề xuất đang chờ. */
 export const canFinalize = (d: Draft) => !!d.answer && !!d.solution && !d.proposal;
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Thân POST /solutions/check: mã bài kho không phải UUID; id tài liệu / nháp thì là UUID. */
+export const checkBody = (ref: string, verdict: 'dung' | 'sai') =>
+  UUID.test(ref) ? { docId: ref, verdict } : { itemCode: ref, verdict };
+
+/**
+ * "Sửa chữ" trên nháp ảnh: máy chủ chỉ bỏ cờ "chưa chắc" khi sửa theo ô (PUT {cells}), còn PUT {statement} giữ ô cũ
+ * và /confirm-text sẽ từ chối. Nên dồn cả đề vào ô đầu, để rỗng các ô sau.
+ */
+export const statementCells = (count: number, statement: string) =>
+  Array.from({ length: count }, (_, i) => ({ text: i === 0 ? statement : '', state: 'confirmed' }));

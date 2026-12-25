@@ -96,6 +96,8 @@ test('@TC-S2E3-008 nháp chữ còn khi rời màn rồi quay lại', async ({ p
   await typeAndSave(page, half);
   await page.getByTestId('e1-nav-kho-de').click();
   await expect(page).toHaveURL(/\/gv\/kho-de/);
-  await page.getByTestId('s2e3-nav-them-de').click();
+  // màn cũ không còn ở mục rail: vào qua "Soạn đề" rồi liên kết "Dán chữ / nạp tệp" (DQ-LEGO-10)
+  await page.getByTestId('s2e4-nav-soan-de').click();
+  await page.getByTestId('s2e4-lego-old-add').click();
   await expect(box(page)).toHaveValue(half);
 });

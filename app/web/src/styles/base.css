@@ -99,6 +99,12 @@ h3 {
   gap: 14px;
   padding: 18px 26px 14px;
 }
+/* nhãn vùng ("Giáo viên") nhỏ hơn tên màn (REVIEW-FONT F2) */
+.top h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted);
+}
 .top .crumb {
   color: var(--muted);
   font-size: var(--fs-sm);
@@ -168,6 +174,7 @@ h3 {
 }
 
 .chip {
+  font-family: inherit; /* button.chip không được rơi về Arial (REVIEW-FONT F3) */
   display: inline-flex;
   align-items: center;
   gap: 5px;

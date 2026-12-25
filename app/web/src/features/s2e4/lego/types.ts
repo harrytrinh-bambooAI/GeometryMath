@@ -1,7 +1,7 @@
 /**
  * Hình dạng dữ liệu của phiên "Soạn đề" (TECH-LEGO-UX §3(b), §4.4: temp1 = phiên chat, temp2 = bài gợi ý).
  * temp3 = `Item`, temp4 = `SaveResult`.
- * Phần FE thêm so với §3(b), BE cần trả (không có thì màn vẫn chạy): `aiMock`, `layers[].choices`.
+ * Máy chủ trả đúng các hình dạng này (LegoViews.java); trường không có giá trị là `null`.
  */
 export interface Choice {
   code: string;
@@ -145,8 +145,6 @@ export interface LayerRequest {
 }
 
 export interface LegoClient {
-  /** true = dữ liệu tạm, màn hiện nhãn để không nhầm với dữ liệu thật. */
-  temp?: boolean;
   open(): Promise<Session>;
   send(id: string, text: string): Promise<Session>;
   setLayers(id: string, body: LayerRequest): Promise<Session>;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells } from './logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
 
 const layer = (facet: string, code: string, name = code): Layer => ({ facet, code, name, by: 'luat' });
@@ -115,4 +115,18 @@ test('nút chính theo trạng thái nháp, sau chốt, trùng bài', () => {
   assert.equal(primaryAction(s({ draft: draft() }), { ...idle, typing: true }), 'send');
   assert.equal(primaryAction(s({ saved: { docId: 'x', added: true, form: { id: 'f', name: 'n', isNew: true, status: 'moi-cho-soat' }, solutionLabel: 'ai' } }), idle), 'assign');
   assert.equal(primaryAction(s({ draft: draft(), duplicate: { code: 'c', stem: 's', parts: [] } }), idle), 'use-existing');
+});
+
+test('checkBody: mã bài kho gửi itemCode, id tài liệu / nháp gửi docId', () => {
+  assert.deepEqual(checkBody('l11d3-69', 'dung'), { itemCode: 'l11d3-69', verdict: 'dung' });
+  const id = '01940000-0000-7000-8000-00000000000a';
+  assert.deepEqual(checkBody(id, 'sai'), { docId: id, verdict: 'sai' });
+});
+
+test('statementCells: cả đề vào ô đầu, các ô sau rỗng, không còn ô chưa chắc', () => {
+  assert.deepEqual(statementCells(3, 'Đề mới'), [
+    { text: 'Đề mới', state: 'confirmed' },
+    { text: '', state: 'confirmed' },
+    { text: '', state: 'confirmed' },
+  ]);
 });

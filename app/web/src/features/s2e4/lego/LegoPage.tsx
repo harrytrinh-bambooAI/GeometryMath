@@ -46,6 +46,8 @@ export function LegoPage() {
   const [failed, setFailed] = useState<{ error: unknown; retry: () => void } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [image, setImage] = useState<{ read: ImageRead; url: string } | null>(null);
+  /** Nháp vừa đọc từ ảnh: máy chủ đã gắn nháp vào phiên, vẫn phải bày bài tương tự dưới bản nháp. */
+  const [similar, setSimilar] = useState(false);
   const [imageError, setImageError] = useState<string | null>(null);
   const seq = useRef(0);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -67,6 +69,7 @@ export function LegoPage() {
         setBusy(null);
         setImage(null);
         setImageError(null);
+        setSimilar(false);
       })
       .catch((e: unknown) => mine === seq.current && setLoadError(e));
   }, []);
@@ -139,10 +142,14 @@ export function LegoPage() {
     if (prefill !== undefined) setText(prefill);
     input.current?.focus();
   };
-  const create = () => apply(() => legoClient.create(id), 'AI đang soạn bản nháp…');
+  const create = () => apply(() => legoClient.create(id), 'AI đang soạn bản nháp…', () => setSimilar(false));
   const act = (a: LegoAction) => {
-    if (a.type === 'use') apply(() => legoClient.use(id, a.itemCode));
-    else if (a.type === 'edit') apply(() => legoClient.use(id, a.itemCode), 'Đang mở bản nháp…', () => type());
+    if (a.type === 'use') apply(() => legoClient.use(id, a.itemCode), undefined, () => setSimilar(false));
+    else if (a.type === 'edit')
+      apply(() => legoClient.use(id, a.itemCode), 'Đang mở bản nháp…', () => {
+        setSimilar(false);
+        type();
+      });
     else if (a.type === 'create') create();
     else {
       type();
@@ -311,8 +318,8 @@ export function LegoPage() {
           draft={d}
           primary={primary}
           busy={!!busy}
-          onAssign={() => setNotice('Giao bài sẽ nối ở bước nối máy chủ.')}
-          onShare={() => setNotice('Đề xuất vào Kho chung sẽ nối ở bước nối máy chủ.')}
+          onAssign={() => setNotice('Giao bài từ màn này sắp có.')}
+          onShare={() => setNotice('Đề xuất vào Kho chung từ màn này sắp có.')}
           onSimilar={create}
           onNew={open}
         />
@@ -348,6 +355,9 @@ export function LegoPage() {
           onVariant={create}
           onDiscard={() => apply(() => legoClient.discard(id))}
         />
+        {similar && !d.proposal && session.suggestions.length > 0 && (
+          <Suggestions session={session} primary={primary} busy={!!busy} hasDraft={hasDraft} onAction={act} />
+        )}
       </>
     );
   };
@@ -385,7 +395,12 @@ export function LegoPage() {
           failed={failed}
           onCells={(cells) => reread(() => legoClient.updateCells(image.read.draftId, cells))}
           onStatement={(statement) => reread(() => legoClient.updateStatement(image.read.draftId, statement))}
-          onConfirm={() => apply(() => legoClient.openFromImage(image.read.draftId), 'Đang tìm bài…', () => setImage(null))}
+          onConfirm={() =>
+            apply(() => legoClient.openFromImage(image.read.draftId), 'Đang tìm bài…', () => {
+              setImage(null);
+              setSimilar(true);
+            })
+          }
           onOther={() => setImage(null)}
         />
       ) : draft ? (
@@ -419,7 +434,6 @@ export function LegoPage() {
             AI giả lập
           </span>
         )}
-        {legoClient.temp && <span className="chip yel">Dữ liệu tạm</span>}
         {(kind !== 'start' || image) && !session.saved && (
           <button type="button" className="btn ghost" onClick={open} data-testid="s2e4-lego-new">
             <Icon name="plus" />

@@ -182,7 +182,7 @@ export function ItemPanel({
         <span className="s2e4-grow" />
         {chips}
       </div>
-      <Statement stem={item?.stem ?? preview.stem} parts={item?.parts ?? preview.parts} />
+      <Statement stem={item?.stem ?? preview.stem} parts={[...(item?.parts ?? preview.parts), ...(item?.choices ?? [])]} />
       {!item && !failed && (
         <p className="lg-small" aria-busy="true">
           Đang mở bài…
@@ -348,7 +348,8 @@ export function DraftPanel({
           onAccept={onAccept}
           onReject={onReject}
           primary={primary === 'accept'}
-          checked={draft.machine === 'ok'}
+          // máy chủ chưa kiểm đề xuất (chỉ kiểm bản nháp) nên không được ghi "Máy đã tính lại: khớp"
+          checked={false}
           extra={undo}
         >
           {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai' }} checkRef={draft.id} locked collapsed />}
