@@ -1,0 +1,60 @@
+{"id": "q01", "q": "Tôi cần bài hình chóp S.ABC có đáy là tam giác cân tại A, SA vuông góc với đáy, H và K lần lượt là trung điểm của SB, SC. Tính góc giữa mặt phẳng (AHK) và mặt phẳng (ABC).", "expect": {"M": "M.KHOI", "H": "H.CHOP.TG", "D": "D.TG.CAN", "Q": "Q.CHAN.DINH", "E": ["E.TRUNG-DIEM"], "A": "A.TINH", "C": "C.GOC.MP-MP"}, "style": "chuan"}
+{"id": "q02", "q": "Cho tôi bài hình chóp tứ giác có đáy là hình vuông, cạnh bên SA vuông góc với đáy, tính thể tích khối chóp.", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.VUONG", "Q": "Q.CHAN.DINH", "A": "A.TINH", "C": "C.TT.KHOI"}, "style": "chuan"}
+{"id": "q03", "q": "Soạn giúp tôi một bài hình chóp S.ABCD đáy là hình chữ nhật, mặt bên SAB là tam giác đều nằm trong mặt phẳng vuông góc với đáy, tính khoảng cách từ A đến mặt phẳng (SBD).", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.CN", "Q": "Q.CHAN.CANH", "A": "A.TINH", "C": "C.KC.DIEM-MP"}, "style": "chuan"}
+{"id": "q04", "q": "Tôi muốn một bài về hình chóp tứ giác.", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG"}, "style": "chuan"}
+{"id": "q05", "q": "Cho bài lăng trụ đứng có đáy là tam giác vuông.", "expect": {"M": "M.KHOI", "H": "H.LT.TG", "D": "D.TG.VUONG", "Q": "Q.DUNG"}, "style": "chuan"}
+{"id": "q06", "q": "Tôi cần bài hình chóp S.ABCD đáy là hình thang vuông, SA vuông góc với đáy, chứng minh hai mặt phẳng vuông góc với nhau.", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.THANG-VUONG", "Q": "Q.CHAN.DINH", "A": "A.CM", "C": "C.VG.MP-MP"}, "style": "chuan"}
+{"id": "q07", "q": "Cho tôi bài hình chóp, yêu cầu chứng minh đường thẳng song song với mặt phẳng.", "expect": {"M": "M.KHOI", "H": "H.CHOP", "A": "A.CM", "C": "C.SS.DT-MP"}, "style": "chuan"}
+{"id": "q08", "q": "Tạo cho tôi một bài về tứ diện đều.", "expect": {"M": "M.KHOI", "H": "H.TUDIEN", "D": "D.TG.DEU", "Q": "Q.DEU"}, "style": "chuan"}
+{"id": "q09", "q": "Tôi muốn bài hình hộp chữ nhật, tính góc giữa đường chéo của hộp và mặt đáy.", "expect": {"M": "M.KHOI", "H": "H.HOP.CN", "A": "A.TINH", "C": "C.GOC.DT-MP"}, "style": "chuan"}
+{"id": "q10", "q": "Cho bài hình lập phương, chứng minh đường chéo vuông góc với mặt phẳng.", "expect": {"M": "M.KHOI", "H": "H.HOP.LP", "A": "A.CM", "C": "C.VG.DT-MP"}, "style": "chuan"}
+{"id": "q11", "q": "Tôi cần một bài về hình lăng trụ tam giác.", "expect": {"M": "M.KHOI", "H": "H.LT.TG"}, "style": "chuan"}
+{"id": "q12", "q": "Cho bài tứ diện, xác định giao tuyến của hai mặt phẳng.", "expect": {"M": "M.KHOI", "H": "H.TUDIEN", "A": "A.DUNG", "C": "C.GT.TUYEN"}, "style": "chuan"}
+{"id": "q13", "q": "Cho tôi một bài về hình nón.", "expect": {"M": "M.TRON-XOAY", "H": "H.NON"}, "style": "chuan"}
+{"id": "q14", "q": "Tạo bài hình trụ, tính diện tích xung quanh.", "expect": {"M": "M.TRON-XOAY", "H": "H.TRU", "A": "A.TINH", "C": "C.DT.XQ-TP"}, "style": "chuan"}
+{"id": "q15", "q": "Tôi cần bài viết phương trình mặt phẳng trong không gian Oxyz.", "expect": {"M": "M.OXYZ", "O": "O.MP.PT"}, "style": "chuan"}
+{"id": "q16", "q": "Cho bài Oxyz tính khoảng cách từ một điểm đến mặt phẳng.", "expect": {"M": "M.OXYZ", "A": "A.TINH", "O": "O.KC"}, "style": "chuan"}
+{"id": "q17", "q": "Cho tôi bài khoảng cách hai đường thẳng chéo nhau.", "expect": {"C": "C.KC.CHEO"}, "style": "chuan"}
+{"id": "q18", "q": "Tôi muốn bài tính góc giữa đường thẳng và mặt phẳng.", "expect": {"A": "A.TINH", "C": "C.GOC.DT-MP"}, "style": "chuan"}
+{"id": "q19", "q": "Cho bài hình chóp tam giác đều, tính bán kính mặt cầu ngoại tiếp.", "expect": {"M": "M.KHOI", "H": "H.CHOP.TG", "D": "D.TG.DEU", "Q": "Q.DEU", "A": "A.TINH", "C": "C.MC.NGOAI"}, "style": "chuan"}
+{"id": "q20", "q": "Tạo bài phương trình mặt cầu trong Oxyz.", "expect": {"M": "M.OXYZ", "O": "O.MC.PT"}, "style": "chuan"}
+{"id": "q21", "q": "chóp S.ABCD đáy vuông, SA vg đáy, kc từ A đến (SBC)", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.VUONG", "Q": "Q.CHAN.DINH", "C": "C.KC.DIEM-MP"}, "style": "tat"}
+{"id": "q22", "q": "chóp S.ABC đáy vuông tại B, SA ⊥ đáy, góc (SBC) và (ABC)", "expect": {"M": "M.KHOI", "H": "H.CHOP.TG", "D": "D.TG.VUONG", "Q": "Q.CHAN.DINH", "C": "C.GOC.MP-MP"}, "style": "tat"}
+{"id": "q23", "q": "LT đứng ABC.A'B'C' đáy đều", "expect": {"M": "M.KHOI", "H": "H.LT.TG", "D": "D.TG.DEU", "Q": "Q.DUNG"}, "style": "tat"}
+{"id": "q24", "q": "chóp đều S.ABCD, TT M SC, góc BM vs (ABCD)", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.VUONG", "Q": "Q.DEU", "E": ["E.TRUNG-DIEM"], "C": "C.GOC.DT-MP"}, "style": "tat"}
+{"id": "q25", "q": "chóp SABCD đáy hthoi, kc AB - SC", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.THOI", "C": "C.KC.CHEO"}, "style": "tat"}
+{"id": "q26", "q": "tứ diện OABC vuông tại O, tính d(O,(ABC))", "expect": {"M": "M.KHOI", "H": "H.TUDIEN", "Q": "Q.TD-VUONG", "A": "A.TINH", "C": "C.KC.DIEM-MP"}, "style": "tat"}
+{"id": "q27", "q": "LT xiên ABC.A'B'C', hc A' là trọng tâm ABC, thể tích", "expect": {"M": "M.KHOI", "H": "H.LT.TG", "Q": "Q.XIEN.HC", "C": "C.TT.KHOI"}, "style": "tat"}
+{"id": "q28", "q": "chóp S.ABC, M N TĐ SA SB, tỉ số V", "expect": {"M": "M.KHOI", "H": "H.CHOP.TG", "E": ["E.TRUNG-DIEM"], "C": "C.TT.TI-SO"}, "style": "tat"}
+{"id": "q29", "q": "hộp ABCD.A'B'C'D', cm (BDA') // (B'D'C)", "expect": {"M": "M.KHOI", "H": "H.HOP", "A": "A.CM", "C": "C.SS.MP-MP"}, "style": "tat"}
+{"id": "q30", "q": "lập phương, góc A'B và AC", "expect": {"M": "M.KHOI", "H": "H.HOP.LP", "C": "C.GOC.DT-DT"}, "style": "tat"}
+{"id": "q31", "q": "chóp SABCD đáy hbh, giao tuyến (SAB) (SCD)", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.BH", "C": "C.GT.TUYEN"}, "style": "tat"}
+{"id": "q32", "q": "oxyz vtpt của mp", "expect": {"M": "M.OXYZ", "O": "O.MP.VTPT"}, "style": "tat"}
+{"id": "q33", "q": "tứ diện, G trọng tâm, tìm giao điểm", "expect": {"M": "M.KHOI", "H": "H.TUDIEN", "E": ["E.TRONG-TAM"], "A": "A.DUNG", "C": "C.GT.DIEM"}, "style": "tat"}
+{"id": "q34", "q": "khối cầu", "expect": {"M": "M.TRON-XOAY", "H": "H.CAU"}, "style": "tat"}
+{"id": "q35", "q": "nón, V=?", "expect": {"M": "M.TRON-XOAY", "H": "H.NON", "A": "A.TINH", "C": "C.TT.KHOI"}, "style": "tat"}
+{"id": "q36", "q": "oxyz pt đường thẳng", "expect": {"M": "M.OXYZ", "O": "O.DT.PT"}, "style": "tat"}
+{"id": "q37", "q": "Oxyz đ/s mặt cầu: tâm, bk", "expect": {"M": "M.OXYZ", "A": "A.MENH-DE", "O": "O.MC.DOC"}, "style": "tat"}
+{"id": "q38", "q": "kc điểm - mp", "expect": {"C": "C.KC.DIEM-MP"}, "style": "tat"}
+{"id": "q39", "q": "bài góc nhị diện", "expect": {"C": "C.GOC.MP-MP"}, "style": "tat"}
+{"id": "q40", "q": "chóp SABCD đáy cn, SA vg (ABCD), H hc A lên SB, cm AH vg (SBC)", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.CN", "Q": "Q.CHAN.DINH", "E": ["E.HINH-CHIEU"], "A": "A.CM", "C": "C.VG.DT-MP"}, "style": "tat"}
+{"id": "q41", "q": "cho toi bai hinh chop S.ABC day la tam giac deu, SA vuong goc day, tinh the tich", "expect": {"M": "M.KHOI", "H": "H.CHOP.TG", "D": "D.TG.DEU", "Q": "Q.CHAN.DINH", "A": "A.TINH", "C": "C.TT.KHOI"}, "style": "khong-dau"}
+{"id": "q42", "q": "cho toi bai hinh chop tu giac deu", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.VUONG", "Q": "Q.DEU"}, "style": "khong-dau"}
+{"id": "q43", "q": "lang tru dung day tam giac vuong can", "expect": {"M": "M.KHOI", "H": "H.LT.TG", "D": "D.TG.VUONG-CAN", "Q": "Q.DUNG"}, "style": "khong-dau"}
+{"id": "q44", "q": "chop S.ABCD day hinh vuong, M la trung diem SD, chung minh SB song song (ACM)", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.VUONG", "E": ["E.TRUNG-DIEM"], "A": "A.CM", "C": "C.SS.DT-MP"}, "style": "khong-dau"}
+{"id": "q45", "q": "tu dien deu canh a, chung minh hai canh doi vuong goc", "expect": {"M": "M.KHOI", "H": "H.TUDIEN", "D": "D.TG.DEU", "Q": "Q.DEU", "A": "A.CM", "C": "C.VG.DT-DT"}, "style": "khong-dau"}
+{"id": "q46", "q": "hinh hop chu nhat, tinh the tich", "expect": {"M": "M.KHOI", "H": "H.HOP.CN", "A": "A.TINH", "C": "C.TT.KHOI"}, "style": "khong-dau"}
+{"id": "q47", "q": "bai ve hinh lap phuong", "expect": {"M": "M.KHOI", "H": "H.HOP.LP"}, "style": "khong-dau"}
+{"id": "q48", "q": "bai hinh tru", "expect": {"M": "M.TRON-XOAY", "H": "H.TRU"}, "style": "khong-dau"}
+{"id": "q49", "q": "oxyz tim hinh chieu cua diem len mat phang", "expect": {"M": "M.OXYZ", "A": "A.DUNG", "O": "O.HC-DX"}, "style": "khong-dau"}
+{"id": "q50", "q": "bai tim thiet dien", "expect": {"C": "C.GT.THIET-DIEN"}, "style": "khong-dau"}
+{"id": "q51", "q": "Hình chóp S.ABC, hình chiếu của S xuống đáy là A, đáy là tam giác có hai cạnh bằng nhau AB = AC, tính góc nhị diện cạnh BC.", "expect": {"M": "M.KHOI", "H": "H.CHOP.TG", "D": "D.TG.CAN", "Q": "Q.CHAN.DINH", "A": "A.TINH", "C": "C.GOC.MP-MP"}, "style": "dong-nghia"}
+{"id": "q52", "q": "Hình chóp S.ABCD đáy hình vuông, hai mặt bên (SAB) và (SAD) cùng vuông góc với đáy, hỏi khoảng cách từ C đến mặt (SBD).", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.VUONG", "Q": "Q.CHAN.DINH", "C": "C.KC.DIEM-MP"}, "style": "dong-nghia"}
+{"id": "q53", "q": "Chóp S.ABCD đáy hình chữ nhật có đỉnh S chiếu thẳng xuống trung điểm cạnh AB, tính thể tích.", "expect": {"M": "M.KHOI", "H": "H.CHOP.TUG", "D": "D.TUG.CN", "Q": "Q.CHAN.CANH", "A": "A.TINH", "C": "C.TT.KHOI"}, "style": "dong-nghia"}
+{"id": "q54", "q": "Hình chóp tam giác có ba cạnh bên dài bằng nhau, tính đường cao hạ từ S xuống đáy.", "expect": {"M": "M.KHOI", "H": "H.CHOP.TG", "Q": "Q.CB-BANG", "A": "A.TINH", "C": "C.KC.DIEM-MP"}, "style": "dong-nghia"}
+{"id": "q55", "q": "Khối lăng trụ có đáy ABC là tam giác đều, cạnh bên nghiêng so với đáy, điểm A' nhìn thẳng xuống đúng tâm tam giác ABC, hỏi thể tích.", "expect": {"M": "M.KHOI", "H": "H.LT.TG", "D": "D.TG.DEU", "Q": "Q.XIEN.HC", "C": "C.TT.KHOI"}, "style": "dong-nghia"}
+{"id": "q56", "q": "Tứ diện ABCD có AB, AC, AD đôi một vuông góc, lấy điểm I ở chính giữa cạnh BC, tính độ nghiêng của DI so với mặt (ABC).", "expect": {"M": "M.KHOI", "H": "H.TUDIEN", "Q": "Q.TD-VUONG", "E": ["E.TRUNG-DIEM"], "A": "A.TINH", "C": "C.GOC.DT-MP"}, "style": "dong-nghia"}
+{"id": "q57", "q": "Vật hình phễu tròn xoay đỉnh nhọn (hình nón), hỏi nó chứa được bao nhiêu.", "expect": {"M": "M.TRON-XOAY", "H": "H.NON", "A": "A.TINH", "C": "C.TT.KHOI"}, "style": "dong-nghia"}
+{"id": "q58", "q": "Mặt cầu đi qua tất cả các đỉnh của một hình chóp, tính bán kính.", "expect": {"M": "M.KHOI", "H": "H.CHOP", "A": "A.TINH", "C": "C.MC.NGOAI"}, "style": "dong-nghia"}
+{"id": "q59", "q": "Trong hệ trục toạ độ, gắn hình lập phương vào rồi tính khoảng cách giữa hai đường chéo nhau.", "expect": {"M": "M.OXYZ", "H": "H.HOP.LP", "A": "A.TINH", "O": "O.KC"}, "style": "dong-nghia"}
+{"id": "q60", "q": "Tôi muốn bài hỏi đoạn vuông góc chung của hai đường không cắt nhau cũng không song song dài bao nhiêu.", "expect": {"C": "C.KC.CHEO"}, "style": "dong-nghia"}

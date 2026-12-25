@@ -1,5 +1,5 @@
 # Soát độc lập cây category Lego · bảng lỗi (K-GEOCAT5)
-Phiên bản: v1.00 · 2026-12-25 · (QC) Helen
+Phiên bản: v1.01 · 2026-12-25 · (QC) Helen
 
 Nguồn soát: `taxonomy.json` v1.03 (trường `rule`), `CATEGORY-TREE.md` v1.02, `TAG-SCHEMA.md` v1.01, 100 mục trong `materials/input/gold2/sample_ids.txt`. Số trong cột bằng chứng là số thứ tự trong 100 mục; "#1 = lop11-005".
 
@@ -63,7 +63,25 @@ Node quá rộng: với 100 mục này không tìm thấy thêm ngoài các mụ
 | L35 | Nhẹ | Số node ở bảng §2 lệch taxonomy: D 15/16, C 39/38, P 5/7, O 20/18, G 12/14 (tài liệu/thực tế). §7 vẫn ghi 20 node O. | đếm `facets[].nodes` | Sinh bảng bằng script |
 | L36 | Nhẹ | §11 thắng §2–§9 nhưng thân chưa sửa: §3 còn "mặc định H → D → Q → C" dù §11.3 đã đổi thành Hình → Câu hỏi. | `CATEGORY-TREE.md` §3 so §11.3 | Gộp §11 vào thân, bỏ đoạn cũ |
 
+## Lỗi mới (vòng gold3)
+
+Nguồn: `taxonomy.json` v1.04, `CATEGORY-TREE.md` v1.04, 100 mục trong `materials/input/gold3/sample_ids.txt` (số "#n" là số thứ tự trong danh sách này). Không lặp lỗi L01–L36.
+
+| Mã | Mức | Lỗi | Bằng chứng | Đề xuất sửa |
+|---|---|---|---|---|
+| L37 | Nặng | A: "Format DS → A.MENH-DE cho mọi ý" mâu thuẫn với luật v1.04 "có lớn nhất / nhỏ nhất ở bất kỳ bước nào → A.CUC-TRI". Hai người gắn sẽ ra hai nhãn; lọc "bài cực trị" hoặc "bài đúng/sai" đều sót. | #77 thithu-2025-hatinh-ds4 d ("độ dài ngắn nhất của đường dây … lớn hơn 9,5"); gold3 ghi A.CUC-TRI | Ghi rõ thứ tự: DS → MENH-DE luôn thắng; cực trị thể hiện ở C / O (O.CUC-TRI) |
+| L38 | Vừa | A: luật cực trị bắt theo chữ "ngắn nhất" cả khi đó là định nghĩa khoảng cách điểm – mặt, không có đại lượng nào thay đổi. | #57 thithu-2025-hungyen-tln6 ("con đường ngắn nhất từ một mặt bên đến tâm đáy") | "Ngắn nhất từ điểm đến mặt / đường cố định" → A.TINH + C.KC |
+| L39 | Vừa | D: bắt buộc với H.LT nhưng không có node cho "lăng trụ đều" không nói đáy mấy cạnh; D.KHONG định nghĩa cho công thức tổng quát. | #26 lop11c7-cdbtvmck-p8-bt2tn | Cho D = null + unsure, hoặc thêm D.CHUA-RO |
+| L40 | Vừa | C: góc giữa hai vectơ trong hình khối: ưu tiên GOC > VEC, nhưng các node C.GOC chỉ nói đường và mặt (góc vectơ có thể tù, khác góc hai đường). | #61 thithu-2025-namdinhhk2-tln4 | "Góc / tích vô hướng giữa hai vectơ → C.VEC" |
+| L41 | Vừa | H, D: vật thể thực tế không gọi tên hình nhưng là một lăng trụ (nhìn theo mặt bên): H.GHEP, H.LT.TUG hay H.HOP.CN đều có lý. | #62 thithu-2025-nghean1-p4-phaniiicau6 (bể bơi đáy nghiêng); gold3 ghi H.LT.TUG + D.TUG.THANG-VUONG | Thêm luật: một khối duy nhất → H theo khối toán học của lời giải; từ hai khối → H.GHEP |
+| L42 | Vừa | C: cực trị chi phí không có node đại lượng; phải ép về diện tích. | #64 thithu-2025-tiengiang-p4-phaniiicau6 | Luật: đại lượng cực trị quy đổi (chi phí, vật liệu) → node của đại lượng hình học sinh ra nó; hoặc thêm C.THUC-TE.CHI-PHI |
+| L43 | Vừa | E.MP-PHU định nghĩa "qua … song song / vuông góc …", không nói mặt phẳng cho bằng ba điểm hoặc chỉ "qua một cạnh" để cắt khối. | #19 lop11-207 (qua một cạnh, gắn MP-PHU); #33 lop11c7-kda-p56-dng6c5 ((MA'D) cắt, không gắn) | "Mặt phẳng được đặt tên để cắt khối → MP-PHU khi không xác định bởi 3 điểm có sẵn"; ghi rõ trong `rule` |
+| L44 | Nhẹ | O: hình chiếu của đường thẳng lên mặt phẳng: ưu tiên "viết phương trình > hình chiếu" đẩy về O.DT.PT, lọc theo dạng hình chiếu sẽ sót. | #88 official-2021-tn21-101-tn45 | Đối tượng là ảnh chiếu / đối xứng → O.HC-DX kể cả khi đáp án là phương trình |
+| L45 | Nhẹ | E: điểm trên tia kéo dài cạnh (CE = a) không nằm trên cạnh; TI-SO và DIEM-THUOC đều không đúng nghĩa. | #10 lop11-100 | Mở rộng E.TI-SO: "điểm trên đường thẳng chứa cạnh theo tỉ số / độ dài" |
+| L46 | Nhẹ | X.TDH "Oxyz đặt trên hình khối" không nói công trình thực tế (nhà kho, toà nhà) có tính không; cờ này quyết việc H được ghi. | #74 thithu-2025-chuyenhungvuong-p4-phaniiicau4; #77 thithu-2025-hatinh-ds4 | Ghi: đề đặt tên hình khối / đỉnh khối → TDH |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-25 | +Lỗi mới vòng gold3: L37–L46 (1 nặng, 6 vừa, 3 nhẹ) | (QC) Helen |
 | v1.00 | 2026-12-25 | Bản soát đầu: 36 lỗi | (QC) Helen |
