@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<!-- Phiên bản: v1.00 · 2026-12-25 · (Dev FE) Will · dữ liệu: data.js (build_data.py) -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lego đề hình không gian: chọn / gõ để ra đề</title>
+<style>
+:root{--ink:#1d2733;--mute:#5b6876;--line:#d8dee5;--bg:#eef1f4;--card:#fff;--acc:#0b5f73;--acc-bg:#e2f0f3;--ok:#23683b;--ok-bg:#e5f3e9;--warn:#8a4b00;--warn-bg:#fdf0db;--cap:0px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden;padding-bottom:var(--cap)}
+h1,h2,h3,p{margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 11px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button:disabled{opacity:.4;cursor:default}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.lnk{border:0;background:none;color:var(--acc);padding:2px 4px;text-decoration:underline}
+.mute{color:var(--mute);font-size:14px}
+.code{color:var(--mute);font:14px ui-monospace,Menlo,monospace;opacity:.85}
+.math{color:#17425e}
+header{display:flex;align-items:center;gap:20px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;line-height:1.3}
+#todo{margin-left:auto;border:1px dashed var(--warn);border-radius:6px;padding:4px 10px;font-size:14px;line-height:1.4;max-width:590px;color:var(--warn)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:396px minmax(0,1fr)}
+#left{overflow-y:auto;padding:12px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+#right{overflow-y:auto;padding:12px 16px;min-width:0}
+textarea{width:100%;height:76px;resize:none;border:1px solid #aab4bf;border-radius:6px;padding:7px 9px;background:var(--card)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#cells{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cell{position:relative;text-align:left;padding:3px 9px;min-height:46px;line-height:1.3;border-radius:6px;width:100%}
+.cell small{font-size:14px;color:var(--mute);display:block}
+.cell span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:12px}
+.cellw{position:relative;min-width:0}
+.cellw.on .cell{background:var(--acc-bg);border-color:var(--acc)}
+.cellw.on span{font-weight:600}
+.cellw.cur .cell{box-shadow:0 0 0 2px var(--acc)}
+.cellw .x{position:absolute;right:3px;top:3px;border:0;background:none;padding:0 6px;color:var(--acc);font-size:17px;line-height:1.2}
+#count{font-size:15px}
+#count b{font-size:20px}
+#ask{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+#ask h2{font-size:16px}
+.opt{display:flex;width:100%;gap:8px;align-items:baseline;text-align:left;margin-top:5px;padding:5px 9px}
+.opt span:first-child{flex:1;min-width:0}
+.opt b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;color:var(--acc)}
+.opt.on{background:var(--acc-bg);border-color:var(--acc)}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.head h2{font-size:18px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:6px 10px;font-size:14px;margin-bottom:8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:9px}
+.it p,.txt{overflow-wrap:anywhere}
+.it .p{padding-left:20px;text-indent:-20px}
+.bdg{display:inline-block;border-radius:4px;padding:0 7px;font-size:14px;line-height:1.6;background:#e8ecf0;white-space:nowrap}
+.b1,.src{background:var(--ok-bg);color:var(--ok)}
+.b2,.b3,.ai{background:var(--warn-bg);color:var(--warn)}
+.foot{display:flex;gap:8px;align-items:center;margin-top:6px}
+.foot .mute{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#detail{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.box h3{font-size:16px;margin-bottom:4px}
+.part{border-top:1px solid var(--line);padding:8px 0}
+.part .tool{float:right;display:flex;gap:3px;margin-left:8px}
+.part .tool button{padding:0 8px}
+.part.new{background:linear-gradient(90deg,var(--acc-bg),transparent);margin:0 -14px;padding:8px 14px}
+.join{font-size:14px;color:var(--ok)}
+.w{font-size:14px;color:var(--warn);margin-top:3px}
+.cand{border-top:1px solid var(--line);padding:8px 0}
+.sol{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55}
+.aibox{border:2px solid #c9821f;background:var(--warn-bg);border-radius:8px;padding:12px 14px}
+.aibox h3{color:var(--warn);font-size:17px}
+.bar{height:10px;border-radius:5px;background:#fff;border:1px solid #c9821f;margin:6px 0 3px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Lego đề hình không gian</h1><div class="mute" id="meta"></div></div>
+  <div id="todo"><b>Chưa làm trong bản demo:</b> đổi giá trị + kết quả đẹp · AI viết lời giải · vẽ hình · máy kiểm ý ghép đúng / sai</div>
+</header>
+<main>
+  <section id="left" aria-label="Ý định của giáo viên">
+    <div>
+      <textarea id="q" aria-label="Thầy cô muốn bài gì" placeholder="Gõ ý định, ví dụ: hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, góc giữa hai mặt phẳng"></textarea>
+      <div class="row"><button class="pri" id="go">Đọc câu này</button><button id="reset">Làm lại</button><span class="mute" id="heard"></span></div>
+    </div>
+    <div id="cells"></div>
+    <div id="count"></div>
+    <div id="ask"></div>
+  </section>
+  <section id="right" aria-label="Đề gợi ý"></section>
+</main>
+<script src="data.js"></script>
+<script>
+'use strict'
+const DB = window.LEGO_DATA, $ = s => document.querySelector(s)
+const NAME = {}
+for (const f of Object.values(DB.facets)) for (const [c, n] of f.nodes) NAME[c] = n
+const short = c => (NAME[c] || c).split(' (')[0]
+// tên gọn cho ô hẹp; tên đầy đủ nằm ở tooltip và danh sách lựa chọn
+const CELL = {'M.KHOI': 'Khối đa diện', 'Q.CHAN.DINH': 'Cạnh bên ⊥ đáy', 'Q.CHAN.CANH': 'Chân trên cạnh đáy', 'Q.CHAN.TRONG': 'Chân trong đáy'}
+const cellName = c => CELL[c] || short(c)
+const under = (v, want) => v != null && (v === want || v.startsWith(want + '.'))
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]))
+const text = s => esc(s).replace(/\$[^$]+\$/g, m => `<span class="math">${m}</span>`)
+
+/* ---------- Đọc câu gõ: chuyển từ tools/parse_query.py + tag_input.py ---------- */
+const Parser = (() => {
+  let skipped = 0
+  const W = 'A-Za-z0-9_\u00B2\u00B3\u00B9\\u00C0-\\u024F\\u0370-\\u03FF\\u1E00-\\u1EFF'
+  // \b và \w của JS chỉ hiểu ASCII; đổi sang chữ Việt cho giống Python
+  function rx(src, flags = '') {
+    let inClass = false
+    const js = src.replace(/\\[\s\S]|[[\]]/g, m => {
+      if (m === '[') { if (inClass) return '\\['; inClass = true; return m }
+      if (m === ']') { inClass = false; return m }
+      if (m === '\\w') return inClass ? W : `[${W}]`
+      if (m === '\\b' && !inClass) return `(?:(?<=[${W}])(?![${W}])|(?<![${W}])(?=[${W}]))`
+      return m
+    })
+    try { return new RegExp(js, flags) } catch { skipped++; return null }
+  }
+  const tpl = s => s.replace(/\$/g, '$$$$').replace(/\\(\d)/g, '$$$1').replace(/\\g<0>/g, '$$&').replace(/\\\\/g, '\\')
+  const subs = L => L.map(([a, b]) => [rx(a, 'g'), tpl(b)]).filter(x => x[0])
+  const PAT = Object.fromEntries(Object.entries(DB.rx.node).map(([n, L]) => [n, L.map(p => rx(p)).filter(Boolean)]))
+  const SUBS = subs(DB.rx.subs), ONE = DB.rx.one
+  const plainOf = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
+  const ABBR = [DB.rx.abbr, DB.rx.abbr.map(([a, b]) => [a, plainOf(b)])].map(subs), PHRASE = subs(DB.rx.phrase)
+  const VOCAB = new Map(DB.vocab.map(v => [plainOf(v), v]))
+  const run = (s, L) => L.reduce((t, [a, b]) => t.replace(a, b), s)
+  const norm = s => run(s.normalize('NFC').toLowerCase(), SUBS).trim()
+  const has = (re, s) => rx(re).test(s)
+  const first = (node, s) => {
+    const p = (PAT[node] || []).map(r => s.search(r)).filter(i => i >= 0)
+    return p.length ? Math.min(...p) : null
+  }
+  const hits = (facet, s) => {
+    const o = {}
+    for (const [n] of DB.facets[facet].nodes) { const p = first(n, s); if (p != null) o[n] = p }
+    return o
+  }
+  const pts = s => s.match(/[a-z]'?/g) || []
+  const minBy = (L, f) => L.reduce((a, b) => f(b) < f(a) ? b : a)
+
+  function restore(s, sizes) {
+    const tok = s.match(/\p{L}+|[^\p{L}]+/gu) || [], out = []
+    for (let i = 0; i < tok.length;) {
+      const k = sizes.find(k => {
+        const seg = tok.slice(i, i + 2 * k - 1)
+        return seg.length === 2 * k - 1 && seg.every((x, j) => j % 2 ? x === ' ' : /^\p{L}/u.test(x)) && VOCAB.has(seg.join(''))
+      })
+      if (k) { out.push(VOCAB.get(tok.slice(i, i + 2 * k - 1).join(''))); i += 2 * k - 1 } else out.push(tok[i++])
+    }
+    return out.join('')
+  }
+  function clean(q) {
+    let s = norm(q)
+    const plain = s === plainOf(s)
+    s = restore(run(s, ABBR[plain ? 1 : 0]), plain ? [3, 2, 1] : [3, 2])
+    return run(s, PHRASE)
+  }
+  function split(s) {
+    let at = s.search(rx(ONE.ASK))
+    if (at < 0) at = s.search(rx(ONE.QTY))
+    if (at < 0) return [s, '']
+    const ask = s.slice(at)
+    if (at < 25) {
+      const end = ask.search(rx('[,;.] | (có|biết|với|cho) (?!bao)'))
+      return [s, end >= 0 ? ask.slice(0, end) : ask]
+    }
+    return [s.slice(0, at), ask]
+  }
+  const ROUND = ['H.TRU', 'H.NON', 'H.CAU']
+  const fam = k => ({'CHOP-CUT': 'CHOP'})[k.split('.')[1]] || k.split('.')[1]
+  function pickH(s) {
+    const h = hits('H', s)
+    delete h['H.GHEP']
+    const all = Object.keys(h)
+    if (!all.length) return null
+    const solid = all.filter(k => !ROUND.includes(k)), pool = solid.length ? solid : all
+    const dots = k => k.split('.').length
+    const lead = minBy(pool, k => h[k] * 100 - dots(k))
+    const order = DB.facets.H.nodes.map(n => n[0])
+    const key = k => [dots(k), +(k === 'H.CHOP-CUT'), +(k === 'H.HOP.CN' || k === 'H.HOP.LP'), -h[k], -order.indexOf(k)]
+    return pool.filter(k => fam(k) === fam(lead)).sort((a, b) => { const x = key(a), y = key(b), i = x.findIndex((v, j) => v !== y[j]); return i < 0 ? 0 : y[i] - x[i] })[0]
+  }
+  const baseKind = h => ['H.CHOP.TG', 'H.TUDIEN', 'H.LT.TG'].includes(h) ? 'TG' : ['H.CHOP.TUG', 'H.LT.TUG'].includes(h) || (h || '').startsWith('H.HOP') ? 'TUG' : ['H.CHOP.NG', 'H.LT.NG'].includes(h) ? 'NG' : null
+  const D_ORDER = ['D.TG.VUONG-CAN', 'D.TG.DEU', 'D.TG.VUONG', 'D.TG.CAN', 'D.TUG.THANG-VUONG', 'D.TUG.VUONG', 'D.TUG.CN', 'D.TUG.THOI', 'D.TUG.BH', 'D.TUG.THANG', 'D.TUG.THUONG', 'D.NG', 'D.TG.THUONG']
+  function pickD(h, s) {
+    const kind = baseKind(h)
+    if (first('D.KHONG', s) != null) return 'D.KHONG'
+    if (kind === 'TUG' && has('không (là hình thang|song song)', s)) return 'D.TUG.THUONG'
+    return D_ORDER.find(n => (!kind || n.split('.')[1] === kind) && first(n, s) != null) || null
+  }
+  function pickQ(h, s) {
+    const prism = h && (h.startsWith('H.LT') || h.startsWith('H.HOP'))
+    const chop = ['Q.DEU', 'Q.TD-VUONG', 'Q.CHAN.DINH', 'Q.CHAN.CANH', 'Q.CHAN.TRONG', 'Q.CB-BANG'], pr = ['Q.XIEN.HC', 'Q.DUNG']
+    const order = h === 'H.HOP.LP' || h === 'H.HOP.CN' || prism && has('đứng|lăng trụ (tam giác |tứ giác |lục giác )?đều', s) ? ['Q.DUNG'] : prism ? pr : h ? [...chop, 'Q.KHAC'] : [...chop, ...pr]
+    if (order.includes('Q.CHAN.CANH') && has("(tam giác |\\()s(ac|bd)\\b\\)?[^.]{0,60}(nằm trong (mặt phẳng|mp) vuông góc|⊥ ?\\(abcd|vuông góc (với )?(mặt )?(phẳng )?đáy)", s)) return 'Q.CHAN.TRONG'
+    return order.find(n => first(n, s) != null) || null
+  }
+  function pickC(s, cm) {
+    let h = hits('C', s)
+    if (!Object.keys(h).length) return null
+    if ('C.GT.HINH-GI' in h) delete h['C.GT.THIET-DIEN']
+    const rel = k => k.startsWith('C.SS') || k.startsWith('C.VG')
+    if (!cm && Object.keys(h).some(k => k.startsWith('C.GT.'))) h = Object.fromEntries(Object.entries(h).filter(([k]) => !rel(k)))
+    for (const g of ['C.MC', 'C.TT', 'C.KC', 'C.GOC', 'C.DT', 'C.VG', 'C.SS', 'C.GT', 'C.DAI', 'C.VEC', 'C.VT']) {
+      const f = Object.keys(h).filter(k => under(k, g))
+      if (!f.length) continue
+      const kids = f.filter(k => k !== g)
+      return ['C.GT.HINH-CHIEU', 'C.GT.DONG-QUY', 'C.GT.HINH-GI', 'C.KC.SS'].find(k => kids.includes(k)) || (kids.length ? minBy(kids, k => h[k]) : g)
+    }
+    return null
+  }
+  function pickA(s) {
+    // re.split của Python: CLAUSE không có nhóm bắt nên hai bên giống nhau
+    const cmd = s.split(rx(ONE.CLAUSE)).filter(c => c && has(ONE.VERB, c))
+    if (cmd.length > 1) { const a = pickA(cmd.at(-1)); if (a) return a }
+    return ['A.CUC-TRI', 'A.CM', 'A.DUNG', 'A.MENH-DE', 'A.TINH'].find(n => first(n, s) != null) || null
+  }
+  const O_TIERS = [['O.CUC-TRI'], ['O.MP.PT', 'O.DT.PT', 'O.MC.PT'], ['O.KC'], ['O.GOC'], ['O.HC-DX'], ['O.VTTD'], ['O.MP.VTPT', 'O.DT.VTCP', 'O.MC.DOC'], ['O.VEC.TCH', 'O.VEC.TVH'], ['O.VEC.TOADO'], ['O.MC', 'O.MP', 'O.DT'], ['O.VEC']]
+  function pickO(s) {
+    const h = hits('O', s.replace(/hệ (trục )?(tọa độ|toạ độ)( đề[- ]?các)?( oxyz)?/g, ' '))
+    for (const t of O_TIERS) { const c = t.filter(k => k in h); if (c.length) return minBy(c, k => h[k]) }
+    return null
+  }
+  function namesOf(s, h) {
+    let m = s.match(rx("\\b([a-z])\\.([a-h]{3,6})\\b(?!')"))
+    if (m && !m[2].includes(m[1])) return {apex: m[1], base: m[2]}
+    m = s.match(rx("\\b([a-h]{3,6})\\.((?:[a-h]'){3,6})"))
+    if (m) return {base: m[1], top: m[2]}
+    m = s.match(rx('\\b([a-d]{3,4})\\.([e-q]{3,4})\\b'))
+    if (m && m[1].length === m[2].length) return {base: m[1], top: [...m[2]].map(c => c + "'").join('')}
+    m = s.match(rx('tứ diện (đều )?([a-z]{4})\\b'))
+    if (m && new Set(m[2]).size === 4) {
+      let a = m[2].includes('s') ? 's' : m[2][0]
+      const p = s.match(rx('\\b([a-d])([a-d]) ?(?:⊥|vuông góc(?: với)?) ?(?:mặt phẳng )?\\(([a-d]{3})\\)'))
+      if (p) a = p[3].includes(p[1]) ? p[2] : p[1]
+      return {apex: a, base: m[2].replace(a, '')}
+    }
+    return {}
+  }
+  function objList(tail) {
+    tail = tail.replace(/^ ?[a-z]'? (?=của )/, ' ')
+    const m = tail.match(rx('^(?:' + ONE.LIST + ')'))
+    if (!m) return []
+    const s = m[1].replace(rx(ONE.FILL.replace(/\*+$/, '') + '+', 'g'), ' ')
+    return [...s.matchAll(/(?<![a-zà-ỹ])\(?((?:[a-z]'?){2,4})\)?(?![a-zà-ỹ0-9'])/g)].map(x => x[1])
+  }
+  const setKey = s => [...new Set(s)].sort().join('')
+  /** các mã E có trong dữ kiện (bỏ phần chủ thể S vì câu gõ chỉ cần loại) */
+  function extractE(s, nm, d) {
+    const out = [], seen = new Set(), ratio = new Set()
+    const add = (c, o) => { if (!o || !seen.has(c + '|' + o)) { seen.add(c + '|' + o); out.push([c, o]) } }
+    const each = (re, f) => { for (const m of s.matchAll(re)) f(m, s.slice(m.index + m[0].length)) }
+    for (const c of ['E.TRUNG-DIEM', 'E.TRONG-TAM', 'E.TRUC-TAM']) for (const p of PAT[c]) each(new RegExp(p.source, 'g'), (m, tail) => { const L = objList(tail); (L.length ? L : ['']).forEach(o => add(c, o)) })
+    const noTam = s.replace(rx(ONE.TAM_BD, 'g'), ' '), skew = ['D.TUG.THANG', 'D.TUG.THANG-VUONG', 'D.TUG.THUONG'].includes(d)
+    if (PAT['E.TAM'].some(p => p.test(skew ? noTam : s))) out.push(['E.TAM', ''])
+    each(/(?:hình chiếu (?:vuông góc )?của (?:điểm )?[a-rt-z]'? (?:trên|lên|xuống)|(?:kẻ|dựng) [a-z]{2} ?(?:⊥|vuông góc(?: với)?))/g, (m, tail) => {
+      const o = objList(tail)
+      if (/^ ?\(?(abcd?|a'b'c'd?')\)?/.test(tail.replaceAll(' mặt phẳng', '')) && m[0].includes('hình chiếu')) return
+      const two = has('\\b([a-z]), ?([a-z]) (lần lượt )?là (các )?$', s.slice(0, m.index))
+      ;(two && o.length > 1 ? o.slice(0, 2) : o.length ? [o[0]] : ['']).forEach(x => add('E.HINH-CHIEU', x))
+    })
+    each(rx("([a-z]'?)([a-z]'?) ?= ?(?:\\d|\\\\frac ?\\{?\\d\\}? ?\\{?\\d\\}?) ?\\.? ?([a-z]'?)([a-z]'?)\\b", 'g'), m => {
+      const common = [m[1], m[2]].filter(x => x === m[3] || x === m[4])
+      if (!common.length) return
+      const ends = [m[1], m[2], m[3], m[4]].filter(x => !common.includes(x))
+      ratio.add(m[1] + m[2]).add(m[3] + m[4]); add('E.TI-SO', ends.length >= 2 ? ends[0] + ends[1] : '')
+    })
+    each(/(?:thuộc|∈|lần lượt (?:nằm )?trên|trên (?:các )?tia|(?:thuộc|trên) (?:các )?(?:cạnh|đoạn thẳng|đoạn|miền trong|mặt)(?: bên| đáy)?)/g, (m, tail) => {
+      const L = objList(tail)
+      for (const o of L.length ? L : m[0] === '∈' ? [] : ['']) if (!seen.has('E.TI-SO|' + o) && !ratio.has(o)) add('E.DIEM-THUOC', o)
+    })
+    const verts = new Set([...(nm.base || ''), ...(nm.apex || '')])
+    if (s.includes('sao cho')) each(rx('\\b([a-z])([a-z]) ?= ?([a-z])\\2\\b', 'g'), m => {
+      if (!verts.has(m[2]) && verts.has(m[1]) && verts.has(m[3])) { add('E.TRUNG-DIEM', m[1] + m[3]); ratio.add(m[1] + m[3]) }
+    })
+    each(/\\frac\{([a-z])([a-z])\}\{([a-z])([a-z])\} ?=/g, m => {
+      const all = [m[1], m[2], m[3], m[4]], common = [...new Set([m[1], m[2]].filter(x => x === m[3] || x === m[4]))]
+      if (common.length === 1 && !verts.has(common[0])) { const seg = all.filter(x => x !== common[0]).join('').slice(0, 2); ratio.add(seg); add('E.TI-SO', seg) }
+    })
+    const done = new Set([...ratio, ...[...seen].filter(x => /^E\.(TI-SO|TRUNG-DIEM)\|./.test(x)).map(x => x.split('|')[1])].map(setKey))
+    const L = out.filter(([c, o]) => !(c === 'E.DIEM-THUOC' && o && done.has(setKey(o)))).map(x => x[0])
+    for (const c of ['E.DOI-XUNG', 'E.GIAO', 'E.MP-PHU']) if ((PAT[c] || []).some(p => p.test(c === 'E.GIAO' && !skew ? noTam : s))) L.push(c)
+    return [...new Set(L)].sort()
+  }
+  function objects(q, nm) {
+    const blank = m => ' '.repeat(m.length), out = []
+    q = q.replace(rx("\\b(?:[a-z]\\.)?[a-h]{3,4}\\.(?:[a-h]'){3,4}|\\b[a-z]\\.[a-h]{3,6}(?![a-z'])|\\d ?(?:cm|dm|km|m)\\b", 'g'), blank)
+    for (const m of q.matchAll(/\[ ?([a-z]'?) ?, ?([a-z]'?[a-z]'?) ?, ?([a-z]'?) ?\]/g)) out.push([m.index, 'face', m[1] + m[2]], [m.index + 1, 'face', m[3] + m[2]])
+    q = q.replace(/\[[^\]]*\]/g, blank)
+    for (const m of q.matchAll(rx(ONE.FACE, 'g'))) out.push([m.index, 'face', m[1] || m[2]])
+    q = q.replace(rx(ONE.FACE, 'g'), blank)
+    for (const m of q.matchAll(rx(ONE.WORD, 'g'))) out.push([m.index, 'word', m[0]])
+    const letters = new Set([...(nm.base || ''), ...(nm.apex || ''), ...'hkmnpqoigefj'])
+    for (const m of q.matchAll(/(?<![a-zà-ỹ0-9\\_.])([a-z]'?)([a-z]'?)(?![a-zà-ỹ0-9'{(])/g)) if (letters.has(m[1][0]) && letters.has(m[2][0]) && m[1] !== m[2]) out.push([m.index, 'line', m[1] + m[2]])
+    return out.sort((a, b) => a[0] - b[0])
+  }
+  function byObjects(c, q, nm) {
+    const m = q.match(/(góc (giữa|tạo bởi)|khoảng cách (giữa|từ))(.*)/)
+    if (!m && q.length > 40) return null
+    const t = m ? m[4] : q
+    const o = objects(t, nm).map(([, k, x]) => k !== 'word' ? k : x.includes('cạnh') ? 'line' : 'face').slice(0, 2)
+    if (c === 'C.KC' && /^ ?(?:điểm )?[a-z]'? (?:đến|tới) /.test(t) && o.length) return o[0] === 'face' ? 'C.KC.DIEM-MP' : 'C.KC.DIEM-DT'
+    if (o.length < 2) return null
+    const faces = o.filter(x => x === 'face').length
+    return c === 'C.GOC' ? ['C.GOC.DT-DT', 'C.GOC.DT-MP', 'C.GOC.MP-MP'][faces] : faces ? 'C.KC.SS' : 'C.KC.CHEO'
+  }
+  const CHILD = {
+    'C.KC': [['chéo nhau', 'CHEO'], ['điểm ?(-|–|đến|tới) ?(mặt|mp)', 'DIEM-MP']],
+    'C.GOC': [['(đường|cạnh)[^,.]{0,30}(và|với) (mặt đáy|đáy|mặt phẳng)', 'DT-MP'], ['hai mặt', 'MP-MP'], ["hai đường thẳng|góc [a-z]'?[a-z] và [a-z]'?[a-z]\\b", 'DT-DT']],
+    'C.VG': [['(vuông góc|⊥) (với )?mặt', 'DT-MP'], ['hai mặt', 'MP-MP'], ['hai (cạnh|đường)', 'DT-DT']],
+    'C.SS': [['(song song|∥) (với )?mặt', 'DT-MP'], ['hai mặt', 'MP-MP'], ['hai đường', 'DT-DT']],
+  }
+  const child = (c, t) => { const r = (CHILD[c] || []).find(([p]) => has(p, t)); return r ? c + '.' + r[1] : c }
+
+  function parse(q) {
+    const s = clean(q), [given, ask] = split(s), r = {}
+    const oxyz = first('M.OXYZ', s) != null
+    let h = pickH(given) || pickH(s)
+    if (h === 'H.CHOP' || h === 'H.LT') {
+      if (has('đáy (là )?(một )?(hình )?(vuông|chữ nhật|thoi|bình hành|thang)', s)) h += '.TUG'
+      else if (has('đáy (là )?(một )?tam giác', s)) h += '.TG'
+    }
+    const round = ROUND.includes(h)
+    if (oxyz) r.M = 'M.OXYZ'
+    else if (h) r.M = round ? 'M.TRON-XOAY' : 'M.KHOI'
+    else if (first('M.LY-THUYET', s) != null) r.M = 'M.LY-THUYET'
+    if (h) {
+      r.H = h
+      const d = (!round && pickD(h, given)) || {'H.HOP.LP': 'D.TUG.VUONG', 'H.HOP.CN': 'D.TUG.CN'}[h]
+      if (d) r.D = d
+      const qq = (!round && pickQ(h, given)) || (h === 'H.HOP.LP' || h === 'H.HOP.CN' ? 'Q.DUNG' : null)
+      if (qq) r.Q = qq
+    }
+    const nm = namesOf(s, h)
+    const e = extractE(given.replace(/hình chiếu (vuông góc )?của (đỉnh )?(s|a') [^,;]*?(là|trùng)/g, ' '), nm, r.D)
+    if (e.length) r.E = e
+    const a = ask ? pickA(ask) : null
+    if (oxyz) { const o = pickO(ask || s); if (o) r.O = o }
+    else if (ask) {
+      let c = pickC(ask, a === 'A.CM')
+      if (c === 'C.GOC' || c === 'C.KC') c = byObjects(c, ask, nm) || c
+      if (c === 'C.TT') c = 'C.TT.KHOI'
+      if (c) r.C = child(c, ask)
+    }
+    if (a || r.C || r.O) r.A = a || 'A.TINH'
+    return r
+  }
+  return {parse, get skipped() { return skipped }}
+})()
+
+/* ---------- Điều hướng: luật của tools/nav_sim.py + CATEGORY-TREE §11.3 ---------- */
+const LAYERS = [['M', 'Miền'], ['H', 'Hình'], ['D', 'Đáy'], ['Q', 'Quan hệ dựng hình'], ['C', 'Câu hỏi'], ['P', 'Liên quan đáy'], ['E', 'Dữ kiện thêm'], ['K', 'Số đo đã cho'], ['A', 'Hành động'], ['O', 'Dạng Oxyz']]
+const LNAME = Object.fromEntries(LAYERS)
+const ASKING = {H: 'Thầy cô muốn hình gì?', C: 'Hỏi về đại lượng nào?', D: 'Đáy là hình gì?', Q: 'Đường cao / quan hệ dựng hình ra sao?', P: 'Câu hỏi đụng tới mặt nào?', O: 'Dạng bài Oxyz nào?'}
+const MULTI = ['E', 'K'], ROUND_H = ['H.TRU', 'H.NON', 'H.CAU']
+const TIERS = [[], ['D'], ['D', 'Q']]
+const MAX_ASK = 4, MAX_FORMS = 5, MIN_ITEMS = 3
+const st = {sel: {}, asked: [], pick: null, all: false, open: null, shown: 12}
+
+function match(it, sel, drop = []) {
+  for (const k of ['M', 'H', 'D', 'Q']) if (sel[k] && !drop.includes(k) && !under(it[k], sel[k])) return false
+  return !sel.C && !sel.O && !sel.P || it.parts.some(p => partHit(p, sel))
+}
+const partHit = (p, sel) => (!sel.C || under(p.C, sel.C)) && (!sel.O || under(p.O, sel.O)) && (!sel.P || (p.P || []).includes(sel.P))
+const find = (sel, drop) => DB.items.filter(i => match(i, sel, drop))
+function formsOf(items, sel) {
+  const s = new Set()
+  for (const i of items) for (const p of i.parts) if (partHit(p, sel) && (p.C || p.O)) s.add([i.H, i.D, i.Q, p.C || p.O].join('|'))
+  return s
+}
+/** Kho để hỏi tiếp: khớp đủ; dưới 3 bài thì lùi bậc (bỏ Đáy, rồi bỏ Quan hệ) */
+function pool(sel) {
+  let best = null
+  for (const drop of TIERS) {
+    const real = drop.filter(k => sel[k])
+    const items = find(sel, real)
+    if (!best || items.length > best.items.length) best = {items, drop: real}
+    if (items.length >= MIN_ITEMS) break
+  }
+  return best
+}
+const valuesOf = (it, k, sel) => MULTI.includes(k) ? it[k] : 'CPOA'.includes(k) ? [...new Set(it.parts.filter(p => partHit(p, {...sel, [k]: null})).flatMap(p => p[k] || []))] : it[k] ? [it[k]] : []
+/** số BÀI của từng lựa chọn; lớp đang ở nhóm cha (Góc) thì chỉ đếm các nhóm con */
+function options(k, items, sel) {
+  const n = new Map()
+  for (const i of items) for (const v of valuesOf(i, k, sel)) if (!sel[k] || MULTI.includes(k) || under(v, sel[k])) n.set(v, (n.get(v) || 0) + 1)
+  return [...n].sort((a, b) => b[1] - a[1])
+}
+const entropy = opts => { const t = opts.reduce((s, o) => s + o[1], 0); return -opts.reduce((s, [, v]) => s + v / t * Math.log2(v / t), 0) }
+const hasKids = c => Object.keys(NAME).some(x => x.startsWith(c + '.'))
+
+function next(sel, asked) {
+  const p = pool(sel), forms = formsOf(p.items, sel), out = {...p, forms: forms.size, layer: null}
+  const layers = sel.M === 'M.OXYZ' ? ['O'] : sel.M === 'M.LY-THUYET' ? ['C'] : sel.M === 'M.TRON-XOAY' ? ['H', 'C'] : ['H', 'C', 'D', 'Q', 'P']
+  const need = {D: 'H', Q: 'H', P: 'C'}
+  const cand = layers.filter(k => !asked.includes(k) && (!need[k] || sel[need[k]]) && (!sel[k] || hasKids(sel[k])) && !(k === 'P' && hasKids(sel.C)))
+    .map(k => ({k, opts: options(k, p.items, sel)})).filter(x => x.opts.length > 1)
+  if (asked.length >= MAX_ASK) return {...out, why: `đã hỏi ${MAX_ASK} câu`}
+  // hình trước (đáy, quan hệ phụ thuộc hình); chưa biết câu hỏi thì chưa thành dạng nên vẫn phải hỏi
+  const must = cand.find(x => x.k === 'H') || (forms.size <= MAX_FORMS && cand.find(x => x.k === 'C' || x.k === 'O'))
+  if (!must && forms.size <= MAX_FORMS) return {...out, why: `còn ≤ ${MAX_FORMS} dạng`}
+  if (!cand.length) return {...out, why: 'không còn lớp nào chia nhỏ thêm được'}
+  const c = must || cand.reduce((a, b) => entropy(b.opts) > entropy(a.opts) ? b : a)
+  return {...out, layer: c.k, opts: c.opts}
+}
+
+/** Gợi ý ba bậc lùi: (H,D,Q,C) → dưới 3 bài thêm (H,Q,C) → thêm (H,C) */
+function suggest(sel) {
+  const out = [], seen = new Set()
+  for (const [t, drop] of TIERS.entries()) {
+    if (t && (out.length >= MIN_ITEMS || !drop.some(k => sel[k]))) break
+    const L = find(sel, drop).filter(i => !seen.has(i.id)).map(it => {
+      const plus = [...(sel.E || []).filter(e => it.E.includes(e)), ...(sel.K || []).filter(k => it.K.includes(k)), ...(sel.A && it.parts.some(p => p.A === sel.A && partHit(p, sel)) ? [sel.A] : [])]
+      const diff = ['D', 'Q'].filter(k => sel[k] && !under(it[k], sel[k]))
+      return {it, tier: t + 1, plus, diff, rank: plus.length * 10 + (it.ss === 'nguon' ? it.raw ? 1 : 2 : 0)}
+    }).sort((a, b) => b.rank - a.rank)
+    L.forEach(x => seen.add(x.it.id)); out.push(...L)
+  }
+  return out
+}
+
+function set(k, v) {
+  const s = st.sel
+  if (MULTI.includes(k)) { const L = s[k] || []; s[k] = L.includes(v) ? L.filter(x => x !== v) : [...L, v]; if (!s[k].length) delete s[k]; return }
+  if (v == null) delete s[k]; else s[k] = v
+  if (k === 'H') { delete s.D; delete s.Q; delete s.O; if (v) s.M = ROUND_H.includes(v) ? 'M.TRON-XOAY' : 'M.KHOI' }
+  if (k === 'C') { delete s.P; delete s.O }
+  if (k === 'M') for (const x of ['H', 'D', 'Q', 'C', 'P', 'O', 'E', 'K']) delete s[x]
+  if (k === 'O' && v) { for (const x of ['H', 'D', 'Q', 'C', 'P', 'E', 'K']) delete s[x]; s.M = 'M.OXYZ' }
+}
+function readQuery(q) {
+  const r = Parser.parse(q)
+  if (r.M === 'M.OXYZ') for (const k of ['H', 'D', 'Q', 'E', 'C']) delete r[k]  // nhãn Oxyz không có các lớp này
+  Object.assign(st, {sel: r, asked: [], pick: null, all: false, open: null, shown: 12, from: q})
+  return r
+}
+
+/* ---------- Ghép câu (Lego) ---------- */
+const mathOf = s => (String(s || '').match(/\$[^$]*\$/g) || []).join(' ').replace(/\\[a-zA-Z]+/g, ' ')
+const objs = s => new Set(mathOf(s).match(/(?<![A-Za-z])(?:[A-Z]'?){1,4}(?![A-Za-z{_])/g) || [])
+const points = s => new Set([...objs(s)].flatMap(o => o.match(/[A-Z]'?/g)))
+const bigObjs = s => [...objs(s)].filter(o => o.replaceAll("'", '').length > 1)
+const isDS = it => it.fmt === 'DS'
+const sentences = s => s.split(/(?<=[.;?!])\s+(?=[A-ZĐ$])|\n+/)
+const definition = (pt, it) => sentences(it.stem).find(s => points(s).has(pt)) || null
+const verts = it => new Set(((it.names.apex || '') + (it.names.base || '') + (it.names.top || '')).toUpperCase().match(/[A-Z]'?/g) || [])
+const shared = (a, b) => { const B = new Set(bigObjs(b)); return bigObjs(a).filter(x => B.has(x)) }
+
+/** Điểm mà ý p cần nhưng khung + các ý đứng trước chưa có */
+function missing(p, before, build) {
+  const have = new Set([...points(build.base.stem), ...verts(build.base), ...build.extra.flatMap(s => [...points(s)]), ...before.flatMap(x => [...points(x.t)])])
+  return [...points(p.t)].filter(x => !have.has(x) && x !== 'V')
+}
+/** Kiểm theo CATEGORY-TREE §5.2 – 5.3, phần làm được bằng nhãn */
+function checks(p, idx, build) {
+  const w = [], b = build.base, before = build.parts.slice(0, idx)
+  const m = missing(p, before, build)
+  if (m.length) w.push({kind: 'need', pts: m, msg: `Dữ kiện cần bổ sung: điểm ${m.join(', ')} chưa có trong khung`})
+  if (p.from !== b.id) {
+    if (b.Q === 'Q.KHONG' && /^C\.(VG|KC|GOC)/.test(p.C || '')) w.push({msg: 'Khung chưa cho quan hệ vuông góc; ý này có thể không giải được'})
+    const len = /^C\.(DAI|KC|DT|TT|MC)/.test(p.C || ''), ang = /^C\.(GOC|TS)/.test(p.C || '')
+    if (p.A === 'A.TINH' && len && !b.K.some(k => ['K.DAI', 'K.KC', 'K.TT'].includes(k))) w.push({msg: 'Dữ kiện cần bổ sung: khung chưa cho độ dài nào'})
+    if (p.A === 'A.TINH' && ang && b.K.every(k => k === 'K.KHONG')) w.push({msg: 'Dữ kiện cần bổ sung: khung chưa cho số đo (tỉ lệ cạnh hoặc góc)'})
+    if (ang && b.K.includes('K.GOC-KG')) w.push({msg: 'Đề đã cho một góc không gian; kiểm xem có trùng góc đang hỏi không'})
+    const own = verts(b), re = [...points(p.t)].filter(x => !own.has(x) && !m.includes(x) && !(p.src && build.extra.includes(definition(x, p.src))))
+    if (re.length) w.push({msg: `Điểm ${re.join(', ')} trùng tên với khung; bài gốc của ý này có thể đặt khác`})
+  }
+  const dup = before.find(x => x.C === p.C && bigObjs(p.t).length && setEq(bigObjs(p.t), bigObjs(x.t)))
+  if (dup) w.push({msg: 'Đã có câu này ở trên'})
+  const lost = b.fmt === 'DS' ? [] : build.orig.filter(o => p.from === b.id && o.i < p.i && shared(o.t, p.t).length && !before.includes(o))
+  for (const o of lost) w.push({msg: `Ý gốc ${o.id}) vốn đứng trước, cùng dùng ${shared(o.t, p.t).join(', ')}; ${build.parts.includes(o) ? 'giờ nằm dưới' : 'đã bỏ'} nên ý này có thể mất gợi ý`})
+  return w
+}
+const setEq = (a, b) => [...new Set(a)].sort().join() === [...new Set(b)].sort().join()
+function openItem(id) {
+  const it = DB.items.find(i => i.id === id)
+  const orig = it.parts.filter(p => p.t).map((p, i) => ({...p, i, from: id}))
+  st.open = {base: it, orig, parts: [...orig], extra: []}
+}
+/** Ý kế tiếp: loại câu hay đứng sau ý cuối (khung cùng H, Q trước, rồi cả kho) + một câu thật trong kho */
+function nextParts(build) {
+  const last = build.parts.at(-1), b = build.base
+  if (!last?.C || b.M === 'M.OXYZ') return []
+  const count = table => Object.entries(table || {}).filter(([k]) => k.startsWith(last.C + '>')).map(([k, n]) => [k.split('>')[1], n]).sort((x, y) => y[1] - x[1])
+  const frame = count(DB.chain.frame[`${b.H}|${b.Q}`]).map(([c, n]) => ({c, n, scope: 'khung cùng hình và quan hệ'}))
+  const rest = count(DB.chain.all).filter(([c]) => !frame.some(f => f.c === c)).map(([c, n]) => ({c, n, scope: 'cả kho, khác khung'}))
+  const types = [...frame, ...rest], out = []
+  for (const t of types) {
+    const part = realPart(t.c, build, false)
+    if (part) out.push({...t, part})
+    if (out.length === 3) break
+  }
+  // thêm một ý cần viên "dữ kiện thêm" (điểm mới) để giáo viên thấy phải bổ sung gì
+  for (const t of types) { const part = realPart(t.c, build, true); if (part) { out.push({...t, part}); break } }
+  return out
+}
+/** Câu thật hợp khung nhất cho loại câu c; needPoint = chỉ lấy câu cần điểm mới và bài gốc có câu đặt điểm rõ ràng */
+function realPart(c, build, needPoint) {
+  const b = build.base, vs = verts(b)
+  let best = null
+  for (const it of DB.items) {
+    if (it.H !== b.H || it.Q !== b.Q || isDS(it) || it.id === b.id || it.bad) continue
+    for (const p of it.parts) {
+      if (p.C !== c || !p.t || !bigObjs(p.t).length) continue
+      if (build.parts.some(x => x.C === p.C && setEq(bigObjs(x.t), bigObjs(p.t)))) continue
+      const miss = missing(p, build.parts, build), defs = miss.map(x => definition(x, it))
+      const canAdd = defs.every(d => d && !/hình chóp|lăng trụ|tứ diện|hình hộp|lập phương/i.test(d) && [...points(d)].every(x => vs.has(x) || miss.includes(x)))
+      if (needPoint ? !miss.length || !canAdd : miss.length) continue
+      const reuse = [...points(p.t)].filter(x => !vs.has(x)).length
+      const cost = miss.length * 10 + reuse * 3 + (it.D !== b.D) * 4 + (it.fmt === 'TL' ? 0 : 5) + p.t.length / 200 - Math.min(2, build.parts.reduce((s, x) => s + shared(x.t, p.t).length, 0))
+      if (!best || cost < best.cost) best = {...p, from: it.id, src: it, cost}
+    }
+  }
+  return best
+}
+
+/* ---------- Vẽ màn hình ---------- */
+const tag = c => c ? `${esc(short(c))} <span class="code">${esc(c)}</span>` : '<span class="mute">chưa gắn</span>'
+const srcBadge = it => it.ss === 'nguon' ? '<span class="bdg src">Có lời giải gốc</span>' : '<span class="bdg ai">Chưa có lời giải đủ</span>'
+
+function drawLeft(nx) {
+  const s = st.sel, val = k => MULTI.includes(k) ? (s[k] || []).map(cellName).join(', ') : s[k] ? cellName(s[k]) : ''
+  const off = k => s.M === 'M.OXYZ' ? !['M', 'O', 'A'].includes(k) : k === 'O' ? !!s.H : (k === 'D' || k === 'Q') ? !s.H : k === 'P' ? !s.C : false
+  const layer = st.pick || nx.layer
+  $('#cells').innerHTML = LAYERS.map(([k, n]) => `<div class="cellw${val(k) ? ' on' : ''}${layer === k ? ' cur' : ''}"><button class="cell" data-pick="${k}" ${off(k) ? 'disabled' : ''} title="${esc([s[k] || []].flat().map(c => `${NAME[c]} · ${c}`).join('\n'))}"><small>${n}</small><span>${esc(val(k)) || '<span class="mute">chọn…</span>'}</span></button>${val(k) ? `<button class="x" data-clear="${k}" aria-label="Bỏ ${n}">×</button>` : ''}</div>`).join('')
+  const any = Object.keys(s).length
+  const label = nx.drop.length ? ` <span class="mute">(bỏ lớp ${nx.drop.map(k => LNAME[k]).join(' và ')} vì khớp đủ chỉ có ${find(s).length} bài)</span>` : ''
+  $('#count').innerHTML = `Còn <b>${nx.forms}</b> dạng · <b>${nx.items.length}</b> bài${label}`
+  let h
+  if (st.pick) {
+    const k = st.pick, base = {...s}
+    if (!MULTI.includes(k)) delete base[k]
+    const items = find(k === 'M' ? {} : k === 'H' ? {C: base.C} : base).filter(i => k !== 'H' || i.M !== 'M.OXYZ')
+    h = `<div class="row"><h2>Chọn tay: ${LNAME[k]}</h2><button class="lnk" data-act="unpick">đóng</button></div>` + optList(k, options(k, items, base), MULTI.includes(k) ? s[k] || [] : [s[k]])
+  } else if (nx.layer) {
+    const opts = [...nx.opts]
+    if (nx.layer === 'H' && !s.M) { const o = DB.items.filter(i => i.M === 'M.OXYZ').length; h = `<button class="opt" data-set="M" data-v="M.OXYZ"><span>Không phải hình khối: tọa độ Oxyz</span><b>${o} bài</b></button>` }
+    const list = nx.layer === 'H' && !s.M ? options('H', nx.items.filter(i => i.M !== 'M.OXYZ'), s) : opts
+    h = `<div class="mute">Câu hỏi ${st.asked.length + 1} / tối đa ${MAX_ASK}</div><h2>${s[nx.layer] ? `${esc(short(s[nx.layer]))}: cụ thể là gì?` : ASKING[nx.layer]}</h2>` + optList(nx.layer, list, []) + (h || '') + `<button class="lnk" data-act="skip" data-k="${nx.layer}">Bỏ qua câu này</button>`
+  } else h = `<h2>Đủ rõ, dừng hỏi</h2><div class="mute">Lý do: ${nx.why}. Muốn hẹp hơn, bấm một ô ở trên để chọn tay.</div>`
+  $('#ask').innerHTML = h
+}
+function optList(k, opts, on) {
+  const L = st.all ? opts : opts.slice(0, 5)
+  return L.map(([c, n]) => `<button class="opt${on.includes(c) ? ' on' : ''}" data-set="${k}" data-v="${esc(c)}"><span>${tag(c)}</span><b>${n} bài</b></button>`).join('') + (opts.length > L.length ? `<button class="lnk" data-act="more">Xem thêm ${opts.length - L.length} lựa chọn</button>` : '') || '<div class="mute">Không có bài nào cho lớp này.</div>'
+}
+const choices = it => it.choices ? `<p class="mute">${it.choices.map(text).join(' &nbsp; ')}</p>` : ''
+
+function drawList(nx) {
+  if (!Object.keys(st.sel).length) {
+    $('#right').innerHTML = `<div class="head"><h2>Đề gợi ý sẽ hiện ở đây</h2></div><p>Gõ một câu như khi nhờ đồng nghiệp, hoặc trả lời câu hỏi bên trái. Mỗi lựa chọn ghi sẵn số bài thật trong kho.</p>`
+    return
+  }
+  const L = suggest(st.sel), n = t => L.filter(x => x.tier === t).length
+  const strict = n(1), pend = nx.layer ? 'Xem trước, còn câu hỏi bên trái' : 'Đã đủ rõ'
+  const lost = [2, 3].filter(n).map(t => `bậc ${t} (${t === 2 ? 'khác đáy' : 'khác quan hệ'}): ${n(t)} bài`)
+  $('#right').innerHTML = `<div class="head"><h2>Đề gợi ý</h2><span class="mute">${pend} · ${L.length} bài</span></div>` +
+    (lost.length ? `<div class="note">Khớp đủ mọi lớp chỉ có <b>${strict}</b> bài nên lùi thêm ${lost.join(', ')}. Bài lùi bậc cần chỉnh lại khung.</div>` : '') +
+    L.slice(0, st.shown).map(({it, tier, plus, diff}) => `<article class="it" data-id="${esc(it.id)}">
+      <div class="row"><span class="bdg b${tier}">Bậc ${tier} · ${tier === 1 ? 'khớp đủ' : `khác ${diff.map(k => `${LNAME[k].toLowerCase()}: ${esc(short(it[k]))}`).join(', ') || 'khung'}`}</span>${plus.length ? `<span class="mute">trùng thêm: ${plus.map(c => esc(short(c).toLowerCase())).join(', ')}</span>` : ''}${srcBadge(it)}</div>
+      <p style="margin-top:5px">${text(it.stem)}</p>${it.parts.filter(p => p.t).map(p => `<p class="p">${p.id === '_' ? '' : esc(p.id) + ') '}${text(p.t)}</p>`).join('')}${choices(it)}
+      <div class="foot"><span class="mute" title="${esc(it.src)}">${esc(it.src)}</span><button class="pri" data-open="${esc(it.id)}">Mở, ghép ý</button></div></article>`).join('') +
+    (L.length > st.shown ? `<button data-act="morelist">Hiện thêm (${L.length - st.shown} bài nữa)</button>` : '') + (L.length ? '' : '<p>Không có bài nào. Bỏ bớt một ô bên trái.</p>')
+}
+
+function drawDetail() {
+  const o = st.open, b = o.base, added = o.parts.filter(p => p.from !== b.id)
+  const parts = o.parts.map((p, i) => {
+    const prev = o.parts[i - 1], n = prev && !isDS(b) && prev.C && p.C ? DB.chain.all[`${prev.C}>${p.C}`] || 0 : 0
+    const use = prev && !isDS(b) ? shared(prev.t, p.t) : []
+    return `<div class="part${p.from !== b.id ? ' new' : ''}" data-part="${i}">
+      ${n || use.length ? `<div class="join">↳ ${[use.length && `dùng lại ${use.map(esc).join(', ')} của ý trên`, n && `cặp câu này gặp ${n} lần liền nhau trong kho`].filter(Boolean).join('; ')}</div>` : ''}
+      <div class="tool"><button data-mv="${i},-1" ${i ? '' : 'disabled'} aria-label="Đưa lên">↑</button><button data-mv="${i},1" ${i < o.parts.length - 1 ? '' : 'disabled'} aria-label="Đưa xuống">↓</button><button data-rm="${i}" aria-label="Bỏ ý">×</button></div>
+      <div class="txt"><b>${String.fromCharCode(97 + i)})</b> ${text(p.t)}</div><div class="mute">${tag(p.C || p.O)}${p.from !== b.id ? ` · ghép từ ${esc(p.from)}` : ''}</div>
+      ${checks(p, i, o).map(w => `<div class="w">⚠ ${esc(w.msg)}${w.pts && p.src ? w.pts.map(x => { const d = definition(x, p.src); return d ? `<div>Bài gốc của ý ghi: “${text(d)}” <button class="lnk" data-add="${esc(d)}">Thêm câu này vào đề</button></div>` : '' }).join('') : ''}</div>`).join('')}</div>`
+  }).join('')
+  const cands = nextParts(o), lastC = o.parts.at(-1)?.C
+  st.cands = cands
+  const candHtml = b.M === 'M.OXYZ' ? '<div class="mute">Chuỗi ý mới đếm cho hình khối, chưa làm cho Oxyz.</div>' : isDS(b) ? '<div class="mute">Đề Đúng / Sai: các ý độc lập, không có chuỗi tiền đề để gợi ý.</div>' : cands.length ? cands.map((c, i) => {
+    const m = missing(c.part, o.parts, o)
+    return `<div class="cand" data-cand="${i}"><div class="tool" style="float:right"><button data-join="${i}">+ Ghép</button></div><div><b>${esc(short(c.c))}</b> <span class="mute">đứng sau ${c.n} lần (${c.scope})</span></div><div class="txt">${text(c.part.t)}</div><div class="mute">từ ${esc(c.part.from)}${c.part.src.D !== b.D ? ` · bài đó khác đáy: ${esc(short(c.part.src.D))}` : ''}</div>${m.length ? `<div class="w">Dữ kiện cần bổ sung: điểm ${m.join(', ')}</div>` : ''}</div>`
+  }).join('') : '<div class="mute">Kho chưa có câu nào hay đi sau ý cuối trong khung này.</div>'
+  const sol = b.ss === 'nguon'
+    ? `<div class="box" id="sol"><h3><span class="bdg src">Lời giải theo đề gốc</span></h3>${b.ans ? `<p class="txt"><b>Đáp án:</b> ${text(b.ans)}</p>` : ''}${b.bad ? '<div class="w">⚠ Người đọc nghi đáp án này sai, chưa kiểm.</div>' : ''}${b.raw ? '<div class="w">Chữ thô rút từ PDF: căn, phân số, mũ góc có thể vỡ.</div>' : ''}<div class="sol">${text(b.s)}${b.cut ? '…' : ''}</div>${b.cut ? '<div class="mute">Đã cắt ở 1.500 ký tự cho bản demo.</div>' : ''}</div>`
+    : aiBox(b.ans, b.bad, {'so-luoc': 'Kho chỉ có lời giải sơ lược.', 'lac-de': 'Lời giải trong kho lạc đề.'}[b.sol] || 'Kho không có lời giải của đề này.')
+  $('#right').innerHTML = `<div class="head"><button data-act="back">← Danh sách</button><h2>Bàn ghép ý</h2><span class="mute">${esc(b.id)}</span></div><div id="detail"><div>
+    <div class="box"><div class="txt">${text(b.stem)}${o.extra.map(e => ` <mark>${text(e)}</mark>`).join('')}</div>${choices(b)}${b.fig ? '<div class="w">Đề gốc có hình vẽ; bản demo chưa hiện hình.</div>' : ''}<div style="margin-top:6px">${parts || '<div class="mute">Đề chưa còn ý nào.</div>'}</div></div>
+    <div class="box" id="chain"><h3>Ý kế tiếp nên ghép${lastC && !isDS(b) ? ` sau “${esc(short(lastC))}”` : ''}</h3>${candHtml}</div></div>
+    <div>${sol}${added.length && b.ss === 'nguon' ? aiBox(null, false, `${added.length} ý ghép thêm không có trong lời giải gốc.`) : ''}
+    <div class="box"><h3>Nhãn của bài</h3>${(b.M === 'M.OXYZ' ? ['M'] : ['H', 'D', 'Q']).map(k => `<div><span class="mute">${LNAME[k]}:</span> ${tag(b[k])}</div>`).join('')}<div class="mute" style="margin-top:4px">Nguồn: ${esc(b.src)}</div></div></div></div>`
+}
+const aiBox = (ans, bad, why) => `<div class="aibox box" data-ai><h3>Lời giải của AI — cần thầy cô kiểm lại</h3><p>${why}</p><p><b>(bản demo chưa gọi AI)</b></p><div class="bar"></div><div>0/3 giáo viên đã kiểm <span class="mute">(ngưỡng 3 là tạm)</span></div>${ans ? `<p class="txt" style="margin-top:6px"><b>Đáp án ghi trong kho:</b> ${text(ans)}</p>` : ''}${bad ? '<div class="w">⚠ Người đọc nghi đáp án này sai, chưa kiểm.</div>' : ''}</div>`
+
+function draw() {
+  const nx = next(st.sel, st.asked)
+  drawLeft(nx)
+  if (st.open) drawDetail(); else drawList(nx)
+  return nx
+}
+function answer(k, v) {
+  const manual = st.pick
+  set(k, v)
+  if (!manual) st.asked.push(k)
+  if (!MULTI.includes(k)) st.pick = null
+  Object.assign(st, {all: false, open: null, shown: 12}); draw(); $('#right').scrollTop = 0
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button')
+  if (!t) return
+  const d = t.dataset, o = st.open
+  if (t.id === 'go') {
+    const r = readQuery($('#q').value), n = Object.keys(r).length
+    $('#heard').textContent = n ? `Hiểu được ${n} lớp, sửa ở dưới` : 'Chưa nhận ra lớp nào, chọn tay ở dưới'
+    draw(); $('#right').scrollTop = 0
+  } else if (t.id === 'reset') { Object.assign(st, {sel: {}, asked: [], pick: null, all: false, open: null}); $('#q').value = ''; $('#heard').textContent = ''; draw() }
+  else if (d.set) answer(d.set, d.v)
+  else if (d.pick) { st.pick = d.pick; st.all = false; draw() }
+  else if (d.clear) { set(d.clear, null); if (MULTI.includes(d.clear)) delete st.sel[d.clear]; st.asked = st.asked.filter(k => k !== d.clear); st.open = null; draw() }
+  else if (d.open) { openItem(d.open); draw(); $('#right').scrollTop = 0 }
+  else if (d.mv) { const [i, s] = d.mv.split(',').map(Number); [o.parts[i], o.parts[i + s]] = [o.parts[i + s], o.parts[i]]; draw() }
+  else if (d.rm) { o.parts.splice(+d.rm, 1); draw() }
+  else if (d.join) { o.parts.push(st.cands[d.join].part); draw() }
+  else if (d.add) { o.extra.push(d.add); draw() }
+  else if (d.act === 'skip') { st.asked.push(d.k); draw() }
+  else if (d.act === 'more') { st.all = true; draw() }
+  else if (d.act === 'unpick') { st.pick = null; draw() }
+  else if (d.act === 'morelist') { st.shown += 20; draw() }
+  else if (d.act === 'back') { st.open = null; draw() }
+})
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#go').click() } })
+draw()
+$('#meta').textContent = `${DB.items.length} mục đề thật, nhãn chốt; dữ liệu dựng ${DB.built}`
+window.LEGO = {parse: Parser.parse, get skipped() { return Parser.skipped }, st, next, suggest, pool}
+</script>
+</body>
+</html>
