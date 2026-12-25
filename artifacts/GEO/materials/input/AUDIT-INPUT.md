@@ -1,4 +1,4 @@
-Phiên bản: v1.00 · 2026-12-25
+Phiên bản: v1.01 · 2026-12-25
 
 # AUDIT-INPUT — soát độc lập input đề thật (K-GEOIN6)
 
@@ -164,8 +164,113 @@ Mẫu TỔNG không lấy theo tỉ trọng lô, nên tỉ lệ TỔNG chỉ đ�
 4. **Kiểm ngắt trang.** Ý hỏi nằm ở trang sau bị mất (oxyz-033). Sau khi trích, so số ý a/b/c/d với lời giải nguồn.
 5. **Chốt quy ước nhãn và ảnh.** `grade` = lớp theo nội dung (hiện cùng kiểu câu gắn 11 lẫn 12); `topic` = hhkg khi đề không có Oxyz; chỉ gắn ảnh thuộc đề (không lấy hình lời giải), và đặt `has_figure=true` khi đề nguồn in hình.
 
+## Vòng 2 (K-GEOIN10)
+
+Người soát: (QC) Helen (QT-1). Dữ liệu: bản đã commit `37b9eaa` (`git show HEAD:…items/<lô>.jsonl`). Đối chiếu bằng ảnh cắt trang từ tệp gốc (1 mục HTML đọc bằng chữ). Không sửa dữ liệu. Lô `thithu` không soát.
+
+### V2.1 Mẫu và cách chấm
+
+- `random.seed(20261226)`, thứ tự rút oxyz 40, lop11 25, lop11c7 15, loại các id đã soát ở vòng 1. lop11c7 chỉ rút từ mục mới (không có ở `ac79d27`, 90 mục).
+- Cùng 5 tiêu chí và định nghĩa mức lỗi như vòng 1. Đáp án: so với đáp án / lời giải nguồn khi có, đồng thời tính lại.
+- Rút gọn câu chữ giữ nguyên nghĩa bằng ký hiệu (ví dụ "mặt phẳng (MNP)" thành "(MNP)", bỏ "lần lượt") không tính lỗi, như vòng 1 (xem V2.7).
+- Kiểm thêm, không tính vào tỉ lệ: 7 mục lỗi nặng vòng 1; 3 mục oxyz-064, 119, 122 (cùng oxyz-118 trong mẫu là đủ 6 câu nhóm "vị trí tương đối").
+
+- **oxyz** (40): oxyz-021, oxyz-099, oxyz-108, oxyz-015, oxyz-061, oxyz-042, oxyz-076, oxyz-098, oxyz-057, oxyz-010, oxyz-029, oxyz-013, oxyz-053, oxyz-088, oxyz-006, oxyz-086, oxyz-065, oxyz-058, oxyz-062, oxyz-002, oxyz-059, oxyz-082, oxyz-014, oxyz-111, oxyz-081, oxyz-022, oxyz-012, oxyz-069, oxyz-080, oxyz-025, oxyz-078, oxyz-077, oxyz-105, oxyz-083, oxyz-079, oxyz-018, oxyz-118, oxyz-031, oxyz-020, oxyz-005
+- **lop11** (25): lop11-161, lop11-123, lop11-007, lop11-008, lop11-003, lop11-126, lop11-081, lop11-145, lop11-068, lop11-205, lop11-189, lop11-012, lop11-228, lop11-122, lop11-190, lop11-077, lop11-180, lop11-167, lop11-212, lop11-059, lop11-230, lop11-166, lop11-037, lop11-141, lop11-290
+- **lop11c7** (15): lop11c7-kddtt4-p274-c86choh, lop11c7-cdmnmtmc-p233-c21tnh, lop11c7-cdqhvgtk-p124-c21chot, lop11c7-ttqhvg-p12-cau19, lop11c7-kddtt4-p271-c83cho, lop11c7-kddtt4-p398-c46cho, lop11c7-knttvcs-p163-cau18, lop11c7-cdtnmchc-p8-vd5cho, lop11c7-cdqhvgtk-p528-c81choh, lop11c7-hoc247-87095-p1-cauhoi, lop11c7-cdqhvgtk-p12-c12choh, lop11c7-cdqhvgtk-p514-c53tht, lop11c7-dvdc-p253-cau65, lop11c7-kpnlq1-p216-vd10cho, lop11c7-cdmnmtmc-p352-c228chol
+
+### V2.2 Bảng lô × tiêu chí
+
+| Lô | Tiêu chí | Đạt | Lỗi nặng | Lỗi nhẹ | Không kiểm được | Không áp dụng |
+|---|---|---|---|---|---|---|
+| oxyz | 1 Đề nguyên văn | 40 | 0 | 0 | 0 | 0 |
+| oxyz | 2 Công thức | 40 | 0 | 0 | 0 | 0 |
+| oxyz | 3 Đáp án | 38 | 1 | 0 | 1 | 0 |
+| oxyz | 4 Phạm vi/nhãn | 40 | 0 | 0 | 0 | 0 |
+| oxyz | 5 Hình | 5 | 0 | 0 | 0 | 35 |
+| lop11 | 1 Đề nguyên văn | 23 | 1 | 1 | 0 | 0 |
+| lop11 | 2 Công thức | 25 | 0 | 0 | 0 | 0 |
+| lop11 | 3 Đáp án | 23 | 0 | 1 | 1 | 0 |
+| lop11 | 4 Phạm vi/nhãn | 25 | 0 | 0 | 0 | 0 |
+| lop11 | 5 Hình | 1 | 0 | 1 | 0 | 23 |
+| lop11c7 | 1 Đề nguyên văn | 15 | 0 | 0 | 0 | 0 |
+| lop11c7 | 2 Công thức | 15 | 0 | 0 | 0 | 0 |
+| lop11c7 | 3 Đáp án | 14 | 1 | 0 | 0 | 0 |
+| lop11c7 | 4 Phạm vi/nhãn | 11 | 0 | 4 | 0 | 0 |
+| lop11c7 | 5 Hình | 1 | 0 | 2 | 0 | 12 |
+| TỔNG | 1 Đề nguyên văn | 78 | 1 | 1 | 0 | 0 |
+| TỔNG | 2 Công thức | 80 | 0 | 0 | 0 | 0 |
+| TỔNG | 3 Đáp án | 75 | 2 | 1 | 2 | 0 |
+| TỔNG | 4 Phạm vi/nhãn | 76 | 0 | 4 | 0 | 0 |
+| TỔNG | 5 Hình | 7 | 0 | 3 | 0 | 70 |
+
+Không kiểm được: oxyz-042 và lop11-003 (nguồn không có đáp án, `answer = null` là đúng).
+
+### V2.3 Tỉ lệ mục có ít nhất 1 lỗi nặng (Wilson 95 %)
+
+| Lô | Mục lỗi nặng / mẫu | Tỉ lệ | Khoảng tin cậy 95 % | Mục có lỗi bất kỳ |
+|---|---|---|---|---|
+| oxyz | 1/40 | 2.5 % | 0.4 – 12.9 % | 1/40 |
+| lop11 | 1/25 | 4.0 % | 0.7 – 19.5 % | 3/25 |
+| lop11c7 | 1/15 | 6.7 % | 1.2 – 29.8 % | 6/15 |
+| TỔNG | 3/80 | 3.8 % | 1.3 – 10.5 % | 10/80 |
+
+Lỗi nặng của lop11c7 là lỗi có sẵn trong nguồn (dữ liệu chép đúng). Nếu chỉ tính lỗi do trích xuất: lop11c7 0/15 (0.0 – 20.4 %).
+
+### V2.4 So sánh vòng 1 → vòng 2
+
+| Lô | Vòng 1: lỗi nặng (95 %) | Vòng 2: lỗi nặng (95 %) | Nhận xét |
+|---|---|---|---|
+| oxyz | 6/20 = 30 % (14.5 – 51.9 %) | 1/40 = 2.5 % (0.4 – 12.9 %) | giảm rõ; hết sai dấu, căn, chú thích chèn; đáp án trống 0 trong mẫu (trừ mục nguồn không có) |
+| lop11 | 1/25 = 4 % (0.7 – 19.5 %) | 1/25 = 4 % (0.7 – 19.5 %) | không đổi; đáp án trống đã lấy lại; lỗi mới do gỡ hình của đề |
+| lop11c7 | 0/20 = 0 % (0.0 – 16.1 %) | 1/15 = 6.7 % (1.2 – 29.8 %) | khác tập mục (mục mới); lỗi từ nguồn, khoảng tin cậy chồng nhau |
+
+Hai vòng rút từ hai phiên bản dữ liệu và loại trừ id của nhau; chỉ oxyz đủ khác biệt để kết luận là đã tốt lên.
+
+### V2.5 Trạng thái 7 mục lỗi nặng vòng 1
+
+| id | Trạng thái | Kiểm lại |
+|---|---|---|
+| oxyz-072 | Đã sửa đúng | OC = √2, đáp án 1, bỏ chú thích, topic hhkg |
+| oxyz-071 | Đã sửa đúng | dấu (α) đúng, đáp án a, b đúng |
+| oxyz-087 | Đã sửa đúng | hỏi a+b−c, đáp án 3 |
+| oxyz-047 | Đã sửa đúng | dấu (P), (Q) đúng, đã gắn hình ngôi nhà |
+| oxyz-033 | Đã sửa đúng | A(−2;−4;3), đủ ý c, đáp án đúng (A5, A6 đúng dù lời giải nguồn sai, chưa ghi vào note). Còn lỗi gõ nhẹ ý b: "điêm" (nguồn "điểm") |
+| oxyz-073 | Đã sửa đúng | tan²α, đáp án 6, topic hhkg |
+| lop11-028 | Sửa một phần | ý c đã là (SBD); đáp án c vẫn 2a√3/3 (chép nguồn), đúng là a√6/3; note đã cảnh báo "không dùng làm mốc" |
+
+Đúng hoàn toàn 6/7, một phần 1/7.
+
+Nhóm "vị trí tương đối" (oxyz-064, 118, 119, 122): đề chép lại không đổi câu chữ so với nguồn. oxyz-064 (ngoài mẫu) có **đáp án sai từ nguồn**: Q''(0;5;0) nên PQ'' = 2√5, tổng = 2√5 + 2 ≈ 6,5; dữ liệu ghi 6,9 theo nguồn (nguồn tính PQ'' = √24), không gắn cờ.
+
+### V2.6 Chi tiết mọi lỗi của mẫu vòng 2 (12 dòng = 3 nặng + 9 nhẹ)
+
+| # | id | Trang | Tiêu chí | Mức | Nguồn ghi gì | Dữ liệu ghi gì |
+|---|---|---|---|---|---|---|
+| V2-1 | oxyz-081 | 112 | 3 Đáp án | Nặng | Dòng "Trả lời: 20" nhưng chính lời giải ra a² = 120; tự tính lại: a = 2√30, a² = 120 | answer = 20 (chép dòng nguồn gõ sai), note = null |
+| V2-2 | lop11-122 | 28 | 1 Đề nguyên văn | Nặng | "…có các kích thước trên hình: AH…" (hình cho biết H là trung điểm BC) | đề viết lại, bỏ "trên hình"; không còn dữ kiện H trung điểm BC nên ý b không giải được từ dữ liệu |
+| V2-3 | lop11-122 | 28 | 5 Hình | Nhẹ | Hình lều (BH = HC, AH = 1,2 m, BC = 3,2 m, CC' = 5 m) là hình của đề, in dưới dòng "Lời giải" | has_figure=false; ac79d27 có hình (lop11-pick159.png), K-GEOIN7 đã gỡ |
+| V2-4 | lop11-059 | 6 | 1 Đề nguyên văn | Nhẹ | Hai ý đánh số 1 (a, b) và 2, câu chữ đầy đủ | chèn "Hai bài: (1)… (2)…", viết lại câu, đổi ý 2 thành c |
+| V2-5 | lop11-180 | 85 | 3 Đáp án | Nhẹ | Lời giải không tính d(BB', (ACC'A')) | answer chèn chú thích "(lời giải nguồn chỉ tính A'B')", ý b thiếu nửa sau |
+| V2-6 | lop11c7-cdtnmchc-p8-vd5cho | 8 | 3 Đáp án | Nặng | Đề hỏi khối cầu ngoại tiếp C.MNP; đáp án C (9π/2) là của S.MNP. Với C.MNP: đường kính AC = 4, V = 32π/3, không có trong phương án. Lỗi của nguồn | đề và answer = C chép đúng nguồn, không gắn cờ |
+| V2-7 | lop11c7-cdtnmchc-p8-vd5cho | 8 | 4 Phạm vi/nhãn | Nhẹ | Chuyên đề mặt cầu (nội dung lớp 12) | grade = 11; lop11c7-dvdc-p253-cau65 cùng kiểu gắn 12 |
+| V2-8 | lop11c7-ttqhvg-p12-cau19 | 12 | 4 Phạm vi/nhãn | Nhẹ | Khoảng cách từ điểm đến mặt phẳng (nội dung lớp 11) | grade = 12 |
+| V2-9 | lop11c7-cdmnmtmc-p233-c21tnh | 233 | 4 Phạm vi/nhãn | Nhẹ | Chuyên đề mặt cầu (nội dung lớp 12) | grade = 11 |
+| V2-10 | lop11c7-cdmnmtmc-p352-c228chol | 352 | 4 Phạm vi/nhãn | Nhẹ | Chuyên đề mặt cầu (nội dung lớp 12) | grade = 11 |
+| V2-11 | lop11c7-cdqhvgtk-p12-c12choh | 12 | 5 Hình | Nhẹ | Đề không có hình; hình nằm trong lời giải | has_figure=true, figure_file=null |
+| V2-12 | lop11c7-cdqhvgtk-p514-c53tht | 514 | 5 Hình | Nhẹ | Đề không có hình; hình nằm trong lời giải | has_figure=true, figure_file=null |
+
+### V2.7 Mẫu lỗi còn lặp và khuyến nghị
+
+1. **Đáp án sai từ nguồn không được gắn cờ** (oxyz-081, lop11c7 vd5, oxyz-064, lop11-028): trước khi dùng làm mốc đo AI, cho giải độc lập toàn bộ đáp án rồi ghi `note` hoặc `answer = null`.
+2. **lop11: K-GEOIN7 gỡ 50 hình "lấy từ lời giải"**, ít nhất 1 hình là hình của đề (lop11-122). Soát lại 49 hình còn lại (trong mẫu: lop11-205, 212, 230 gỡ đúng), ưu tiên đề có chữ "hình".
+3. **lop11c7: `has_figure=true` mà không có tệp** ở 12/284 mục; đặt lại cờ hoặc cắt hình.
+4. **Nhãn grade cho mặt cầu** chưa thống nhất (11 và 12): PO/QC lead chốt quy ước (hai lỗi nhẹ vòng này phụ thuộc quy ước).
+5. Quan sát, không tính lỗi: nhiều đề tự luận lop11 rút gọn câu chữ (ví dụ lop11-123, 141, 161, 167, 189). Nếu yêu cầu nguyên văn từng chữ thì tỉ lệ đạt tiêu chí 1 của lop11 thấp hơn bảng trên. lop11c7-cdmnmtmc-p233-c21tnh: nguồn in phương án A và B cùng giá trị (a/√2 = √2a/2).
+
 ## Lịch sử
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-25 | Soát 100 mục mẫu trên commit ac79d27 | (QC) Helen |
+| v1.01 | 2026-12-25 | Thêm "Vòng 2": 80 mục mẫu mới + 7 mục lỗi cũ trên commit 37b9eaa (K-GEOIN10) | (QC) Helen |
