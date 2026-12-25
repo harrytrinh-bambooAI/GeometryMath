@@ -1,5 +1,5 @@
 # CÂY CATEGORY + KEYWORD cho tạo bài kiểu Lego
-Phiên bản: v1.00 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **bản brainstorm 1, đang kiểm trên toàn bộ input** (số đo thật điền ở v1.01)
+Phiên bản: v1.01 · 2026-12-25 · Jarvis (Delivery Lead) · trạng thái: **đã đo vòng 1 trên 1.170 mục + 150 nhãn tay; điều chỉnh ở §11 (thắng các mục trước khi mâu thuẫn); vòng 2 đang chạy**
 
 - Đề bài: `BAI-TOAN-PHAN-LOAI.md` v1.00 (lời Harry). Tệp này là lời giải đề xuất cho §6 của đề bài.
 - Node + keyword: **chỉ nằm ở `taxonomy.json`** (cùng thư mục, cùng phiên bản). Tệp này giải thích cấu trúc và luật, không chép lại keyword.
@@ -175,7 +175,51 @@ Kiểm lần lượt, dừng ở lỗi đầu tiên:
 2. Bộ nhãn tay 150 mục (đọc đề, không dùng keyword) → đo độ đúng, tìm node thiếu.
 3. v1.01: chỉnh node theo số đo; gắn V, G từ lời giải.
 
+## 11. Số đo vòng 1 và điều chỉnh (v1.01) — mục này thắng §2–§9 khi mâu thuẫn
+Nguồn số: `tools/check_tags.py`, `NAV-SIM.md` v1.00, `TAG-REPORT.md` v1.00, `materials/input/gold/GOLD-NOTES.md` v1.00; độ đúng = nhãn máy so với 150 nhãn tay.
+
+### 11.1 Số đo
+| Chỉ số | Kết quả | Mục tiêu §9 | Đạt |
+|---|---|---|---|
+| Mục có ít nhất 1 lớp `unsure` | 42 / 1.170 (3,6 %) | ≤ 10 % | ✅ |
+| Ví dụ chuẩn | 9 / 9 lớp | 9 / 9 | ✅ |
+| Độ đúng M · H · Q · A · D | 98,0 · 97,2 · 92,3 · 93,2 · 90,2 % | ≥ 90 % | ✅ |
+| Độ đúng C | 80,7 % (85,7 % nếu tính cả lệch cha–con) | ≥ 90 % | ❌ |
+| Độ đúng O | 88,7 % | ≥ 90 % | ❌ |
+| Độ đúng K · E (loại) · E (loại + chủ thể) | 83,3 · 90,7 · 84,7 % | — | theo dõi |
+| Độ đúng P | 32,5 % (máy bỏ trống, quy ước chưa chốt) | — | ❌ |
+| Số dạng (H, D, Q) × C | 370 dạng / 1.085 câu; 15 dạng ≥ 10 câu, 124 dạng 3–9, 231 dạng 1–2 | — | kho mỏng theo dạng |
+| Số lượt hỏi tới khi còn ≤ 5 dạng | trung bình 2,3 · p90 3 · tối đa 4 | ≤ 4 | ✅ |
+| Thứ tự hỏi theo kho thật | Hình → Câu hỏi → Đáy → Liên quan đáy → Quan hệ (cửa hình); Câu hỏi → Hình → … (cửa câu hỏi) | — | khác mặc định §3 |
+
+### 11.2 Điều chỉnh đã chốt (TẠM, hoàn tác = về taxonomy v1.01)
+| # | Điều chỉnh | Bằng chứng |
+|---|---|---|
+| 1 | Bỏ node O.TT và O.TDH. Lớp O chỉ ghi dạng toán; thực tế là cờ X.THUC-TE; Oxyz trên hình khối là cờ X.TDH và được ghi H | O.TT nuốt dạng hỏi của 174 / 571 câu Oxyz; 27 / 61 ý Oxyz trong nhãn tay |
+| 2 | E.GIAO, E.MP-PHU, E.DOI-XUNG không có chủ thể | 88 / 98 cặp S.KHAC thuộc 3 loại này |
+| 3 | Giữ tách Tứ diện và Chóp tam giác; thêm S.CANH, S.MAT, P.MAT-TD cho tứ diện không có đỉnh ưu tiên | phân bố câu hỏi lệch 56 %: tứ diện nghiêng giao tuyến – giao điểm, chóp tam giác nghiêng góc – vuông góc – tỉ số thể tích |
+| 4 | Thêm P.MAT-XIEN cho mặt kiểu (A'BC) của lăng trụ; chốt quy ước P: đối tượng là mặt hoặc đường, bỏ điểm | P là lớp khó gắn nhất; nhãn tay phải tự quy ước |
+| 5 | Thêm C.GT.HINH-CHIEU; mở rộng C.GT.HINH-GI cho "chứng minh là hình bình hành" | 6 câu máy + 5 mục nhãn tay không có node |
+| 6 | Thêm D.KHONG (đề công thức tổng quát) | 7 mục |
+| 7 | Thêm G.DIEM-CHUNG, G.PHANG | 9 mục nhãn tay thiếu node hướng giải |
+| 8 | Luật A: trắc nghiệm chỉ là "mệnh đề" khi lựa chọn là mệnh đề; ý gộp lấy yêu cầu cuối | lệch A.MENH-DE ↔ A.TINH 8 / 15 lỗi lớp A |
+| 9 | Luật K: tham số chữ (a, r, h) là K.DAI | lệch K.DAI ↔ K.KHONG 15 / 25 lỗi lớp K |
+| 10 | KHÔNG gộp node lá mỏng (C.DT.*, C.MC.NOI, C.KC.SS); ghi "thiếu dữ liệu" | giáo viên vẫn cần chọn được; gộp làm mất nghĩa |
+| 11 | Band "node > 25 %" đo trên dạng, không đo từng lớp | dạng lớn nhất chỉ 1,6 % kho; M.KHOI 65 % là bản chất đề |
+
+### 11.3 Sửa luật điều hướng (thay §3 và §5.1)
+- Mặc định mới: **Hình → Câu hỏi → Đáy → Quan hệ → Dữ kiện thêm → Số đo**. Hai câu đầu (Hình, Câu hỏi) đã đưa kho từ 370 dạng xuống trung bình 4,5 dạng.
+- Vì 231 / 370 dạng chỉ có 1–2 bài, gợi ý theo **ba bậc lùi**: khớp đủ (H, D, Q, C) → nếu dưới 3 bài thì thêm bài khớp (H, Q, C) → rồi (H, C). Bài lùi bậc hiện kèm nhãn "khác đáy" hoặc "khác quan hệ" để giáo viên biết phải chỉnh gì.
+- Đáy và Quan hệ vẫn phải hỏi dù ít chia kho, vì cần để dựng hình (khung), không phải để lọc.
+
+### 11.4 Còn mở
+- Độ đúng C, O, K, P chưa đạt → vòng 2 sửa bộ gắn nhãn theo §11.2 rồi đo lại.
+- V, G: nhãn tay có 147 / 150 mục, trong đó 60 mục là suy (không có lời giải); bảng luật (Q, C, P) → (V, G) ở GOLD-NOTES §4 chưa áp cho toàn kho.
+- Nhãn tay do agent gắn, chưa có giáo viên Toán soát.
+- Lời giải lạc đề ở input: lop11-042, lop11-189.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-25 | Bản brainstorm 1: 12 lớp, luật điều hướng, luật ghép, band | Jarvis (Delivery Lead) |
+| v1.01 | 2026-12-25 | +§11 số đo vòng 1 và 11 điều chỉnh; thứ tự hỏi mặc định đổi thành Hình → Câu hỏi; gợi ý ba bậc lùi | Jarvis (Delivery Lead) |
