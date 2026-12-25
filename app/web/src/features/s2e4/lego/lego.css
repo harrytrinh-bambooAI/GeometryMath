@@ -1,0 +1,361 @@
+/* /gv/soan-de (mock v1.01). Màu, bo góc, phông chỉ qua token theme. Dùng lại lớp .s2e4-* (s2e4.css). */
+.lg-page {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+  max-width: 1280px;
+}
+/* DQ-LEGO-08: nhãn nhỏ dùng phông đọc được. */
+.lg-page :is(.chip, .lg-facet, .lg-steps li, .s2e4-cap, .s2e4-sub) {
+  font-family: var(--font-math);
+}
+/* DQ-LEGO-09: vùng bấm ≥ 44 px với mọi loại con trỏ. */
+.lg-page :is(.btn, .lg-tag, .lg-menu button, .lg-list button, .lg-link, summary) {
+  min-height: var(--touch);
+}
+.lg-page .katex {
+  font-size: 1.05em;
+}
+.lg-page .chip {
+  white-space: normal;
+}
+.lg-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lg-steps li {
+  padding: 2px 10px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 14px;
+  color: var(--muted);
+}
+.lg-steps li.on {
+  background: var(--pri-s);
+  color: var(--pri-t);
+  border-color: var(--pri-line);
+  font-weight: 700;
+}
+.lg-cols {
+  display: grid;
+  grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.lg-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 12px;
+  height: calc(100vh - 140px);
+  min-height: 420px;
+}
+.lg-history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.lg-history > summary {
+  display: none;
+}
+.lg-history .s2e4-thread {
+  max-height: none;
+  margin-top: 10px;
+}
+/* Lịch sử neo đáy, gần ô gõ (DQ-LEGO-11). */
+.lg-history::details-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.lg-history .s2e4-thread > :first-child {
+  margin-top: auto;
+}
+.lg-chat textarea {
+  font-size: 16px;
+}
+.lg-chat .lg-hint {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.lg-page .alert {
+  font-family: var(--font-math);
+}
+.lg-work {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+  align-content: start;
+}
+.lg-fail {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.lg-starts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.lg-example {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--soft);
+  font-family: var(--font-math);
+  line-height: 1.8;
+}
+.lg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+@container (max-width: 640px) {
+  .lg-starts,
+  .lg-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lg-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lg-layer {
+  display: grid;
+  gap: 2px;
+  position: relative;
+  max-width: 100%;
+}
+.lg-facet {
+  font-size: 14px;
+  color: var(--faint);
+}
+.lg-tag {
+  font: inherit;
+  font-family: var(--font-math);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--pri-line);
+  border-radius: var(--r-chip);
+  background: var(--pri-s);
+  color: var(--pri-t);
+  cursor: pointer;
+}
+.lg-tag.none {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: var(--panel);
+  color: var(--muted);
+}
+.lg-tag .ms {
+  font-size: var(--ic-chip);
+}
+.lg-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  margin-top: 4px;
+  min-width: 230px;
+  display: grid;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  box-shadow: var(--sh);
+}
+.lg-menu button {
+  font: inherit;
+  font-family: var(--font-math);
+  font-size: 14px;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 8px 10px;
+  border-radius: var(--r-chip);
+  color: var(--text);
+  cursor: pointer;
+}
+.lg-menu button.on,
+.lg-menu button:hover {
+  background: var(--hover);
+}
+.lg-ask {
+  margin: 0;
+  font-family: var(--font-math);
+  font-size: 17px;
+  font-weight: 700;
+}
+.lg-text {
+  margin: 0;
+  font-family: var(--font-math);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.lg-small {
+  margin: 0;
+  font-family: var(--font-math);
+  font-size: 14px;
+  color: var(--muted);
+}
+.lg-parts {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+.lg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.lg-list button {
+  font: inherit;
+  font-family: var(--font-math);
+  font-size: 14px;
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+.lg-list button.on {
+  border: 2px solid var(--pri-line);
+  background: var(--pri-s);
+}
+.lg-list .chip {
+  justify-self: start;
+}
+.lg-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  line-height: 1.7;
+}
+.lg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pri-t);
+  font-family: var(--font-math);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.lg-miss {
+  padding: 8px 12px;
+  border-left: 4px solid var(--org);
+  border-radius: var(--r-chip);
+  background: var(--org-s);
+  color: var(--text);
+  font-family: var(--font-math);
+  font-weight: 600;
+}
+.lg-miss .ms {
+  color: var(--org);
+}
+@media (max-width: 1100px) and (min-width: 721px) {
+  .lg-cols {
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  }
+}
+/* Điện thoại: kết quả trước, ô gõ + "Gửi" ghim trên thanh dưới, lịch sử thu vào "Xem trao đổi" (DQ-LEGO-16). */
+@media (max-width: 720px) {
+  .lg-page {
+    padding-bottom: 130px;
+  }
+  /* Công thức KaTeX là phần tử định vị nên đè lên thanh dưới (sticky) nếu thanh không có z-index. */
+  .shell:has(.lg-page) > .rail {
+    z-index: 9;
+    background: var(--panel);
+  }
+  .lg-cols {
+    display: block;
+  }
+  .lg-chat {
+    position: static;
+    height: auto;
+    min-height: 0;
+    margin-top: var(--gap);
+  }
+  .lg-history {
+    display: block;
+    overflow: visible;
+  }
+  .lg-history > summary {
+    display: flex;
+  }
+  .lg-history::details-content {
+    min-height: 0;
+  }
+  .lg-history:not([open])::details-content {
+    display: none;
+  }
+  .lg-chat .s2e4-compose {
+    position: fixed;
+    left: 0;
+    right: 0;
+    /* cao thanh điều hướng dưới theo cỡ icon của theme */
+    bottom: calc(var(--ic) + 50px);
+    z-index: 8;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 4px 8px;
+    padding: 6px 12px 8px;
+    background: var(--panel);
+    border-top: 1px solid var(--line-strong);
+  }
+  .lg-chat .s2e4-compose > label,
+  .lg-chat .s2e4-compose > p {
+    grid-column: 1 / -1;
+  }
+  .lg-chat .s2e4-compose textarea {
+    min-width: 0;
+    resize: none;
+  }
+  .lg-chat .lg-hint {
+    display: none;
+  }
+  /* Menu thẻ rộng theo cả khối, không tràn mép phải. */
+  .lg-layers {
+    position: relative;
+  }
+  .lg-layer {
+    position: static;
+    display: block;
+  }
+  .lg-facet {
+    display: block;
+  }
+  .lg-menu {
+    right: 0;
+    top: auto;
+  }
+}

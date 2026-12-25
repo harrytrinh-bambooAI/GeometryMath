@@ -20,3 +20,17 @@ export function liveCounts<R extends RouteLike>(lists: R[][]): number[] {
   const live = new Set(mergeRoutes(lists));
   return lists.map((rs) => rs.filter((r) => live.has(r)).length);
 }
+
+/**
+ * Mục rail mới thay CHỖ mục cũ (`replaces` = mục mới → mục bị ẩn). Route của mục bị ẩn vẫn còn.
+ * Thiếu một trong hai mục thì giữ nguyên.
+ */
+export function replaceNav<N extends { to: string }>(items: N[], replaces: Record<string, string>): N[] {
+  let out = items;
+  for (const [added, hidden] of Object.entries(replaces)) {
+    const item = out.find((n) => n.to === added);
+    if (!item || !out.some((n) => n.to === hidden)) continue;
+    out = out.filter((n) => n !== item).map((n) => (n.to === hidden ? item : n));
+  }
+  return out;
+}
