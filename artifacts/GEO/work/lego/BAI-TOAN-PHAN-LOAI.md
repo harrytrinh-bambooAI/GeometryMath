@@ -1,5 +1,5 @@
 # BÀI TOÁN LỚN: Phân loại category để giáo viên tạo bài theo kiểu Lego
-Phiên bản: v1.02 · 2026-12-25 · ghi từ lời Harry (chat 25/12 ~15:00) · Jarvis (Delivery Lead) ghi · trạng thái: **ĐỀ BÀI, chưa có lời giải chốt**
+Phiên bản: v1.03 · 2026-12-25 · ghi từ lời Harry (chat 25/12 ~15:00) · Jarvis (Delivery Lead) ghi · trạng thái: **ĐỀ BÀI, chưa có lời giải chốt**
 
 > Mục đích tệp: giữ nguyên "mindset" Harry đặt ra để (1) sau khi tải xong bộ đề input thì duyệt toàn bộ đề và đánh category theo mindset này; (2) brainstorm ở phiên sau (đổi model) ra cây category + keyword và đánh giá hướng "gợi ý điều hướng" có đúng không.
 > Mọi gợi ý dưới mục 5 chỉ là **gợi ý ban đầu**, phải brainstorm và có band điều chỉnh, không phải quyết định.
@@ -98,9 +98,22 @@ Nhận xét của Harry: input đầu tiên (đáy cân) **chưa có câu hỏi 
 3. Đề chưa có lời giải: đưa ra theo **lời giải của AI**, và **đánh dấu rõ "đáp án của AI", cần người dùng kiểm lại**.
 4. Khi người dùng đã kiểm lại **đạt một số lượng nhất định** thì dùng lời giải của người dùng **thay cho** lời giải của AI.
 
+## 10. Yêu cầu của Harry: đưa vào hệ thống thật (2026-12-25 23:02) — nguyên văn: `.claude/raw/2026-12-25/23.md`
+1. **Áp vào UI/UX hệ thống đã xây** (app GeometryMath, phần giáo viên soạn bài / soạn đề): đưa ra bản UI cập nhật **cho Dom review**, rồi cập nhật tính năng.
+2. **Nhận diện bài toán từ ảnh chụp bằng AI model Sonnet** (Harry đã thử OCR, kết quả không tốt).
+3. **Chat để ra đề:** giáo viên đọc, xác nhận với AI qua ô chat; ra lệnh chỉnh sửa để có đề hợp lý, hoặc bổ sung câu hỏi.
+4. **Hệ thống hiểu prompt theo category đã có** → gợi ý bài phù hợp, đồng thời **chat lại một số lựa chọn bước tiếp theo** cho giáo viên chọn.
+5. **Khớp:** điều kiện giáo viên đưa có trong hệ thống → tìm ra bài tương ứng và đưa kết quả.
+6. **Không khớp:** giáo viên chọn "tạo mới với AI" → AI tạo bài mới theo yêu cầu.
+7. **Kết quả cuối cùng luôn được bổ sung vào dạng bài tương ứng** (dù bài có sẵn hay tạo mới). Chưa có dạng → **tạo category mới** và thêm bài vào đó.
+8. **Sau khi** chỉnh UI/UX và cập nhật hệ thống thật, **dùng chính hệ thống** để quay demo (không dùng trang demo tĩnh).
+
+Ý hiểu của Jarvis (TẠM, Harry sửa nếu sai): "bài" ở ý 5–7 = một đề + các ý hỏi + lời giải theo luật §9 (lời giải AI có nhãn chờ giáo viên kiểm); "category mới" = một dạng mới (khoá Hình × Đáy × Quan hệ × Câu hỏi) hoặc một nút mới trong lớp còn thiếu, ghi ở trạng thái "mới, chờ soát"; ảnh chụp chỉ là ảnh đề bài, không chứa thông tin học sinh.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-25 | Ghi bài toán từ lời Harry; gợi ý ban đầu G1–G5; câu hỏi mở | Jarvis (Delivery Lead) |
 | v1.01 | 2026-12-25 | +§8 bổ sung của Harry buổi tối (7 ý) | Jarvis |
 | v1.02 | 2026-12-25 | +§9 bổ sung của Harry về lời giải (4 ý) | Jarvis |
+| v1.03 | 2026-12-25 | +§10 yêu cầu đưa vào hệ thống thật: UI cho Dom review, nhận diện ảnh bằng Sonnet, chat ra đề, khớp / tạo mới, bổ sung vào dạng, demo trên hệ thống thật | Jarvis |
