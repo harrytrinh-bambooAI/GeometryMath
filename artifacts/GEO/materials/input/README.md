@@ -1,5 +1,5 @@
 # Input đề thật cho phân loại Lego (đợt tải 1)
-Phiên bản: v1.00 · 2026-12-25 · Jarvis (Delivery Lead)
+Phiên bản: v1.01 · 2026-12-25 · (BA) Celine (trước đó v1.00 Jarvis)
 
 Mục đích: thu đề / bài thật (hình học không gian lớp 11, Oxyz lớp 12) làm input để brainstorm và đánh category theo `artifacts/GEO/work/lego/BAI-TOAN-PHAN-LOAI.md`. **Chưa đánh category ở đợt này.**
 
@@ -7,6 +7,8 @@ Mục đích: thu đề / bài thật (hình học không gian lớp 11, Oxyz l�
 - Tệp gốc (PDF, ảnh, docx, html): `/Users/harry/IdeaProjects/GeometryMathSupport/artifacts/GEO/materials/input-raw/<lô>/` (repo chính, NGOÀI git, không mất khi xoá worktree).
 - Trong git (thư mục này): `manifest/<lô>.csv` (mỗi tệp gốc 1 dòng) và `items/<lô>.jsonl` (mỗi câu / bài 1 dòng).
 - Lô: `official` (đề TN THPT chính thức + minh hoạ), `thithu` (đề thi thử TN THPT), `lop11` (đề kiểm tra, bài tập tự luận lớp 11 chương 4, 7), `oxyz` (bài tập, đề kiểm tra Oxyz lớp 12).
+
+- Lô đợt 3 (K-GEOCAT6): `thithu3`, `lop11d3`, `oxyzd3`: câu tách từ tệp gốc đã tải ở lô trước nhưng chưa tách; `file` vẫn trỏ thư mục `thithu/`, `lop11/`, `oxyz/`. Chi tiết: `INPUT-D3.md`.
 
 ## manifest/<lô>.csv
 Cột: `file,url,sha256,downloaded_at,publisher,year,kind,pages,note`
@@ -35,3 +37,7 @@ Mỗi dòng một câu hoặc một bài (bài nhiều ý giữ chung 1 dòng, c
 
 ## Kiểm
 `python3 artifacts/GEO/materials/input/check_input.py` → exit 0 khi mọi dòng hợp lệ, mọi tệp gốc tồn tại và khớp sha256; in số câu theo lô / topic / format / năm.
+
+## Lịch sử
+- v1.01 · 2026-12-25 · (BA) Celine · thêm lô đợt 3 thithu3 / lop11d3 / oxyzd3.
+- v1.00 · 2026-12-25 · Jarvis · bản đầu.
