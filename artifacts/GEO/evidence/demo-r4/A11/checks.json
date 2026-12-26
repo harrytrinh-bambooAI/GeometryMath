@@ -1,0 +1,15 @@
+[
+ {
+  "name": "không mục / liên kết nào tới danh sách soát /gv/soat-loi-giai",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "gõ thẳng: màn danh sách chạy được (giữ theo đề xuất)",
+  "ok": true,
+  "obs": {
+   "blank": false,
+   "err": false
+  }
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "name": "/gv/soan-de có \"Đang dùng câu trả lời mẫu\"",
+  "ok": true,
+  "obs": "Đang dùng câu trả lời mẫu"
+ },
+ {
+  "name": "/gv/them-de có dòng",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "/gv/tro-ly/thong-bao có dòng",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "/gv/ket-qua-lop có dòng",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "/gv/kho-de (không AI) không có dòng",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "/hs/tu-hoc có dòng",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "/hs/hoi-dap có dòng",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "/hs/nop-bai có dòng",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "/hs/lich-su có dòng",
+  "ok": true,
+  "obs": null
+ }
+]

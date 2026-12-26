@@ -1,0 +1,24 @@
+[
+ {
+  "via": "api",
+  "who": "TEACHER:861000100",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":false,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":false,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ }
+]

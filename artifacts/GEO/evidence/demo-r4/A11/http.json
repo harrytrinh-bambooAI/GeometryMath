@@ -1,0 +1,682 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/catalog/summary",
+  "status": 200,
+  "res": "{\"total\":6,\"verified\":6,\"author\":\"Giáo viên mẫu\",\"mvpMet\":false,\"mvp\":\"chưa đạt (cần ≥ 40 đề đã kiểm chứng, kho 40 đến 100 đề)\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/catalog/problems",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"00000000-0000-7000-8000-000000000031\",\"code\":\"HKG-01\",\"level\":\"thpt\",\"solidKind\":\"pyramid\",\"topic\":\"Góc\",\"topicSlug\":\"angle\",\"versionId\":\"00000000-0000-7000-8000-000000100031\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":3},{\"id\":\"00000000-0000-7000-8000-000000000032\",\"code\":\"HKG-02\",\"level\":\"thpt\",\"solidKind\":\"cube\",\"topic\":\"Khoảng cách\",\"topicSlug\":\"distance\",\"versionId\":\"00000000-0000-7000-8000-000000100032\",\"statement\":\"Cho hình lập phương ABCD.A′B′C′D′ cạnh a. Tính khoảng cách giữa AC và B′D′.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":2},{\"id\":\"00000000-0000-7000-8000-000000000033\",\"code\":\"HKG-03\",\"level\":\"thcs\",\"solidKind\":\"prism\",\"topic\":\"Thể tích\",\"topicSlug\":\"volume\",\"versionId\":\"00000000-0000-7000-8000-000000100033\",\"statement\":\"Lăng trụ đứng tam giác có đáy là tam giác đều cạnh 4 cm, chiều cao 6 cm. Tính thể tích.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":2},{\"id\":\"00000000-0000-7000-8000-000000000034\",\"code\":\"HKG-04\",\"level\":\"thcs\",\"solidKind\":\"cone\",\"topic\":\"Thể tích\",\"topicSlug\":\"volume\",\"versionId\":\"00000000-0000-7000-8000-000000100034\",\"statement\":\"Hình nón có bán kính đáy 3 cm, đường sinh 5 cm. Tính diện tích xung quanh và thể tích.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":2},{\"id\":\"00000000-0000-7000-8000-000000000035\",\"code\":\"HKG-05\",\"level\":\"thcs\",\"solidKind\":\"cylinder\",\"topic\":\"Diện tích\",\"topicSlug\":\"area\",\"versionId\":\"00000000-0000-7000-8000-000000100035\",\"statement\":\"Hình trụ có chiều cao 10 cm, bán kính đáy 4 cm. Tính diện tích toàn phần.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":1},{\"id\":\"00000000-0000-7000-8000-000000000036\",\"code\":\"HKG-06\",\"level\":\"thpt\",\"solidKind\":\"sphere\",\"topic\":\"Mặt cầu\",\"topicSlug\":\"sphere\",\"versionId\":\"00000000-0000-7000-8000-000000100036\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":2}],\"hasMore\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/privacy",
+  "status": 200,
+  "res": "{\"version\":\"1.0\",\"title\":\"Thông báo riêng tư\",\"body\":\"Ứng dụng chỉ thu tên hiển thị, mã người dùng, vai (giáo viên hoặc học sinh), lớp và bài làm. Chúng tôi không thu email, số điện thoại, ngày sinh, trường hay ảnh, và không xác minh phụ huynh.\\nMã người dùng dùng để đăng nhập. Học sinh quên mật khẩu thì dùng mã khôi phục của mình hoặc nhờ giáo viên của lớp đặt lại. Giáo viên mất cả mật khẩu lẫn mã khôi phục thì không lấy lại được tài khoản.\\nBài làm, tiến độ và câu hỏi gửi trợ lý được lưu để thầy cô của lớp theo dõi việc học. Bài làm được giữ tới khi bạn xóa tài khoản. Nhật ký truy cập của máy chủ web (có địa chỉ IP) giữ không quá 7 ngày. Khi bạn xóa tài khoản (Cài đặt > Xóa tài khoản), dữ liệu được xóa trong tối đa 30 ngày.\",\"required\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/assigned",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 500,
+  "res": "{\"code\":\"INTERNAL\",\"message\":\"Hệ thống gặp lỗi, vui lòng thử lại sau.\",\"requestId\":\"01a2b094-1c1f-70b5-8e13-29041d49c9de\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/problem-drafts",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/problem-drafts",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/library?shelf=mine&kind=all&limit=20",
+  "status": 200,
+  "res": "{\"items\":[],\"reviewer\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/practice-sets",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/exports/problems",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/assignment-sets?view=archived",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/assignment-sets?view=active",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/class-results/classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/class-results/classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/overview",
+  "status": 200,
+  "res": "{\"hasClasses\":false,\"assigned\":[],\"pending\":{\"total\":0,\"byClass\":[]},\"serverNow\":\"2026-12-26T04:20:35.633479Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/overview",
+  "status": 200,
+  "res": "{\"hasClasses\":false,\"assigned\":[],\"pending\":{\"total\":0,\"byClass\":[]},\"serverNow\":\"2026-12-26T04:20:36.568529Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lesson-plans",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/knowledge",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/rubrics",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/rubrics",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/practice/problems",
+  "status": 200,
+  "res": "{\"items\":[{\"problemId\":\"00000000-0000-7000-8000-000000000031\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100031\",\"code\":\"HKG-01\",\"title\":\"Hình chóp S.ABCD: tính góc giữa SD và mặt đáy\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"problemKind\":\"space\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000032\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100032\",\"code\":\"HKG-02\",\"title\":\"Hình lập phương: khoảng cách giữa AC và B′D′\",\"statement\":\"Cho hình lập phương ABCD.A′B′C′D′ cạnh a. Tính khoảng cách giữa AC và B′D′.\",\"problemKind\":\"space\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000033\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100033\",\"code\":\"HKG-03\",\"title\":\"Lăng trụ đứng tam giác đều: tính thể tích\",\"statement\":\"Lăng trụ đứng tam giác có đáy là tam giác đều cạnh 4 cm, chiều cao 6 cm. Tính thể tích.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000034\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100034\",\"code\":\"HKG-04\",\"title\":\"Hình nón: diện tích xung quanh và thể tích\",\"statement\":\"Hình nón có bán kính đáy 3 cm, đường sinh 5 cm. Tính diện tích xung quanh và thể tích.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000035\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100035\",\"code\":\"HKG-05\",\"title\":\"Hình trụ: diện tích toàn phần\",\"statement\":\"Hình trụ có chiều cao 10 cm, bán kính đáy 4 cm. Tính diện tích toàn phần.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000036\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100036\",\"code\":\"HKG-06\",\"title\":\"Mặt cầu ngoại tiếp hình lập phương\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\",\"problemKind\":\"space\",\"gradable\":false}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/grading/queue",
+  "status": 200,
+  "res": "{\"state\":\"empty\",\"summary\":{\"waiting\":0,\"processing\":0,\"notSubmitted\":0,\"approved\":0,\"returned\":0},\"summaryLine\":\"0 chờ chấm · 0 chưa nộp · 0 đã duyệt\",\"assignments\":[],\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/catalog/problems/00000000-0000-7000-8000-000000100036",
+  "status": 200,
+  "res": "{\"versionId\":\"00000000-0000-7000-8000-000000100036\",\"code\":\"HKG-06\",\"level\":\"thpt\",\"solidKind\":\"sphere\",\"topic\":\"Mặt cầu\",\"topicSlug\":\"sphere\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"author\":\"Giáo viên mẫu\",\"hints\":[\"Tâm mặt cầu là tâm hình lập phương.\",\"Bán kính bằng nửa đường chéo của hình lập phương.\"],\"solution\":{\"finalAnswer\":\"R = a√3/2; V = (√3/2)·π·a³\",\"steps\":[{\"why\":\"Mặt cầu ngoại tiếp đi qua cả 8 đỉnh.\",\"body\":\"Đường chéo hình lập phương bằng a√3, nên R = a√3 / 2.\",\"title\":\"Bán kính\"},{\"why\":\"Thay R vào công thức thể tích khối cầu.\",\"body\":\"V = 4/3·π·R³ = (√3/2)·π·a³.\",\"title\":\"Thể tích\"}],\"aiAuthored\":true,\"author\":\"Giáo viên mẫu\"},\"answerMatch\":\"R = a√3/2; V = (√3/2)·π·a³\",\"scene\":{\"schemaVersion\":1,\"figureType\":\"3d\",\"sceneId\":\"00000000-0000-7000-8000-000000300036\",\"coordSource\":\"engine\",\"template\":\"sphere_circum_cube\",\"solidKind\":\"sphere\",\"unit\":\"a\",\"params\":{\"a\":1.0},\"points\":[{\"name\":\"A\",\"x\":0.0,\"y\":0.0,\"z\":0.0},{\"name\":\"B\",\"x\":1.0,\"y\":0.0,\"z\":0.0},{\"name\":\"C\",\"x\":1.0,\"y\":1.0,\"z\":0.0},{\"name\":\"D\",\"x\":0.0,\"y\":1.0,\"z\":0.0},{\"name\":\"A′\",\"x\":0.0,\"y\":0.0,\"z\":1.0},{\"name\":\"B′\",\"x\":1.0,\"y\":0.0,\"z\":1.0},{\"name\":\"C′\",\"x\":1.0,\"y\":1.0,\"z\":1.0},{\"name\":\"D′\",\"x\":0.0,\"y\":1.0,\"z\":1.0},{\"name\":\"I\",\"x\":0.5,\"y\":0.5,\"z\":0.5}],\"edges\":[[\"A\",\"B\"],[\"B\",\"C\"],[\"C\",\"D\"],[\"D\",\"A\"],[\"A′\",\"B′\"],[\"B′\",\"C′\"],[\"C′\",\"D′\"],[\"D′\",\"A′\"],[\"A\",\"A′\"],[\"B\",\"B′\"],[\"C\",\"C′\"],[\"D\",\"D′\"]],\"faces\":[[\"A\",\"B\",\"C\",\"D\"],[\"A′\",\"B′\",\"C′\",\"D′\"],[\"A\",\"B\",\"B′\",\"A′\"],[\"B\",\"C\",\"C′\",\"B′\"],[\"C\",\"D\",\"D′\",\"C′\"],[\"D\",\"A\",\"A′\",\"D′\"]],\"surfaces\":[{\"kind\":\"sphere\",\"center\":[0.5,0.5,0.5],\"radius\":0.8660254037844386}],\"chips\":[{\"text\":\"AB = a\",\"points\":[\"A\",\"B\"]}],\"hiddenMeasures\":[\"len:I-A\",\"len:I-B\",\"len:I-C\",\"len:I-D\",\"len:I-A′\",\"len:I-B′\",\"len:I-C′\",\"len:I-D′\"],\"axes\":{\"available\":true,\"origin\":[0.0,0.0,0.0],\"up\":\"z\"},\"verification\":{\"status\":\"verified\",\"label\":\"Đã kiểm chứng\"}}}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/lectures/keywords",
+  "status": 200,
+  "res": "{\"items\":[{\"term\":\"khoảng cách giữa hai mặt phẳng song song\",\"slug\":\"khoang-cach-giua-hai-mat-phang-song-song\"},{\"term\":\"tỉ số lượng giác trong tam giác vuông\",\"slug\":\"ti-so-luong-giac-trong-tam-giac-vuong\"},{\"term\":\"đường thẳng vuông góc với mặt phẳng\",\"slug\":\"duong-thang-vuong-goc-voi-mat-phang\"},{\"term\":\"góc giữa đường thẳng và mặt phẳng\",\"slug\":\"goc-giua-duong-thang-va-mat-phang\"},{\"term\":\"khoảng cách giữa hai mặt phẳng\",\"slug\":\"khoang-cach-giua-hai-mat-phang-song-song\"},{\"term\":\"diện tích xung quanh hình nón\",\"slug\":\"dien-tich-xung-quanh-hinh-non\"},{\"term\":\"diện tích toàn phần hình trụ\",\"slug\":\"dien-tich-toan-phan-hinh-tru\"},{\"term\":\"hai đường thẳng chéo nhau\",\"slug\":\"hai-duong-thang-cheo-nhau\"},{\"term\":\"hai mặt phẳng song song\",\"slug\":\"khoang-cach-giua-hai-mat-phang-song-song\"},{\"term\":\"vuông góc với mặt phẳng\",\"slug\":\"duong-thang-vuong-goc-voi-mat-phang\"},{\"term\":\"thể tích khối lăng trụ\",\"slug\":\"the-tich-khoi-lang-tru\"},{\"term\":\"góc giữa đường và mặt\",\"slug\":\"goc-giua-duong-thang-va-mat-phang\"},{\"term\":\"vuông góc với mặt đáy\",\"slug\":\"duong-thang-vuong-goc-voi-mat-phang\"},{\"term\":\"diện tích xung quanh\",\"slug\":\"dien-tich-xung-quanh-hinh-non\"},{\"term\":\"hình chiếu vuông góc\",\"slug\":\"hinh-chieu-vuong-goc\"},{\"term\":\"diện tích toàn phần\",\"slug\":\"dien-tich-toan-phan-hinh-tru\"},{\"term\":\"hai đường chéo nhau\",\"slug\":\"hai-duong-thang-cheo-nhau\"},{\"term\":\"mặt phẳng song song\",\"slug\":\"khoang-cach-giua-hai-mat-phang-song-song\"},{\"term\":\"mặt cầu ngoại tiếp\",\"slug\":\"mat-cau-ngoai-tiep\"},{\"term\":\"thể tích lăng trụ\",\"slug\":\"the-tich-khoi-lang-tru\"},{\"term\":\"tan của góc nhọn\",\"slug\":\"ti-so-luong-giac-trong-tam-giac-vuong\"},{\"term\":\"tỉ số lượng giác\",\"slug\":\"ti-so-luong-giac-trong-tam-giac-vuong\"},{\"term\":\"đường chéo nhau\",\"slug\":\"hai-duong-thang-cheo-nhau\"},{\"term\":\"tam giác vuông\",\"slug\":\"ti-so-luong-giac-trong-tam-giac-vuong\"},{\"term\":\"lăng trụ đứng\",\"slug\":\"the-tich-khoi-lang-tru\"},{\"term\":\"tâm mặt cầu\",\"slug\":\"mat-cau-ngoai-tiep\"},{\"term\":\"hình chiếu\",\"slug\":\"hinh-chieu-vuong-goc\"},{\"term\":\"đường sinh\",\"slug\":\"dien-tich-xung-quanh-hinh-non\"},{\"term\":\"chéo nhau\",\"slug\":\"hai-duong-thang-cheo-nhau\"}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/problems/00000000-0000-7000-8000-000000100036/assign-options",
+  "status": 200,
+  "res": "{\"problem\":{\"versionId\":\"00000000-0000-7000-8000-000000100036\",\"code\":\"HKG-06\",\"title\":\"Mặt cầu ngoại tiếp hình lập phương\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\"},\"classes\":[],\"serverNow\":\"2026-12-26T04:20:46.934163Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/practice-reports",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/assignment-sets/options",
+  "status": 200,
+  "res": "{\"classes\":[],\"problems\":[{\"problemId\":\"00000000-0000-7000-8000-000000000031\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100031\",\"code\":\"HKG-01\",\"title\":\"Hình chóp S.ABCD: tính góc giữa SD và mặt đáy\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"needsReview\":false,\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000032\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100032\",\"code\":\"HKG-02\",\"title\":\"Hình lập phương: khoảng cách giữa AC và B′D′\",\"statement\":\"Cho hình lập phương ABCD.A′B′C′D′ cạnh a. Tính khoảng cách giữa AC và B′D′.\",\"needsReview\":false,\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000033\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100033\",\"code\":\"HKG-03\",\"title\":\"Lăng trụ đứng tam giác đều: tính thể tích\",\"statement\":\"Lăng trụ đứng tam giác có đáy là tam giác đều cạnh 4 cm, chiều cao 6 cm. Tính thể tích.\",\"needsReview\":false,\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000034\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100034\",\"code\":\"HKG-04\",\"title\":\"Hình nón: diện tích xung quanh và thể tích\",\"statement\":\"Hình nón có bán kính đáy 3 cm, đường sinh 5 cm. Tính diện tích xung quanh và thể tích.\",\"needsReview\":false,\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000035\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100035\",\"code\":\"HKG-05\",\"title\":\"Hình trụ: diện tích toàn phần\",\"statement\":\"Hình trụ có chiều cao 10 cm, bán kính đáy 4 cm. Tính diện tích toàn phần.\",\"needsReview\":false,\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000036\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100036\",\"code\":\"HKG-06\",\"title\":\"Mặt cầu ngoại tiếp hình lập phương\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\",\"needsReview\":false,\"gradable\":false}],\"serverNow\":\"2026-12-26T04:20:48.787131Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lesson-plans/catalog",
+  "status": 200,
+  "res": "{\"chapters\":[{\"no\":4,\"label\":\"Chương IV\",\"title\":\"Quan hệ song song trong không gian\",\"lessons\":[{\"no\":10,\"title\":\"Bài 10. Đường thẳng và mặt phẳng trong không gian\",\"periods\":[{\"periods\":1,\"id\":\"B10-T3\",\"label\":\"Tiết 3/4\",\"focus\":[\"KT11-C04-PP-002\",\"KT11-C04-PP-003\",\"KT11-C04-TC-001\"]}],\"knowledge\":[{\"code\":\"KT11-C04-DN-001\",\"statement\":\"Hình chóp S.A1...An có đỉnh S, đáy là đa giác A1...An, các mặt bên là tam giác; tứ diện ABCD là hình chóp tam giác.\",\"status\":\"nhap-tam\"},{\"code\":\"KT11-C04-PP-001\",\"statement\":\"Xác định mặt phẳng: qua 3 điểm không thẳng hàng; qua một đường thẳng và một điểm ngoài nó; qua hai đường thẳng cắt nhau; qua hai đường thẳng song song.\",\"status\":\"nhap-tam\"},{\"code\":\"KT11-C04-PP-002\",\"statement\":\"Tìm giao tuyến của hai mặt phẳng: tìm hai điểm chung của hai mặt phẳng.\",\"status\":\"nhap-tam\"},{\"code\":\"KT11-C04-PP-003\",\"statement\":\"Tìm giao điểm của d và (P): chọn (Q) chứa d, tìm giao tuyến Δ của (P) và (Q); giao điểm của d và Δ là giao điểm cần tìm.\",\"status\":\"nhap-tam\"},{\"code\":\"KT11-C04-TC-001\",\"statement\":\"Các tính chất thừa nhận: qua 2 điểm phân biệt có duy nhất 1 đường thẳng; qua 3 điểm không thẳng hàng có duy nhất 1 mặt phẳng; đường thẳng có 2 điểm chung với mặt phẳng thì nằm trong mặt phẳng; hai mặt phẳng phân biệt có điểm chung thì cắt nhau theo một giao tuyến.\",\"status\":\"nhap-tam\"}]},{\"no\":11,\"title\":\"Bài 11. Hai đường thẳng song song\",\"periods\":[{\"periods\":1,\"id\":\"B11-T1\",\"label\":\"Tiết 1/1\",\"focus\":[\"KT11-C04-DN-002\",\"KT11-C04-DL-001\"]}],\"knowledge\":[{\"code\":\"KT11-C04-DL-001\",\"statement\":\"Định lí về giao tuyến của ba mặt phẳng: ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến đồng quy hoặc đôi một song song.\",\"status\":\"nhap-tam\"},{\"code\":\"KT11-C04-DL-002\",\"statement\":\"Hệ quả: hai mặt phẳng cắt nhau lần lượt chứa hai đường thẳng song song thì giao tuyến song song (hoặc trùng) với một trong hai đường thẳng đó.\",\"status\":\"nhap-tam\"},{\"code\":\"KT11-C04-DN-002\",\"statement\":\"Hai đường thẳng trong không gian: cắt nhau, song song (đồng phẳng, không có điểm chung), chéo nhau (không đồng phẳng).\",\"status\":\"nhap-tam\"},{\"code\":\"KT11-C04-TC-004\",\"statement\":\"Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.\",\"status\":\"nhap-tam\"}]},{\"no\":12,\"title\":\"Bài 12. Đường thẳng và mặt phẳng song song\",\"periods\":[{\"periods\":1,\"id\":\"B12-T1\",\"label\":\"Tiết 1/1\",\"focus\":[\"KT11-C04-DN-003\",\"KT11-C04-DL-003\",\"KT11-C04-TC-005\"]}],\"knowledge\":[{\"code\":\"KT11-C04-DL-003\",\"statement\":\"Nếu d không…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/solutions",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ }
+]

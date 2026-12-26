@@ -1,0 +1,57 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Thử nghiệm
+Bài chấm
+Thử nghiệm
+Hàng chờ
+Thử nghiệm
+Thông báo
+Cài đặt
+Giáo viên
+Đang dùng câu trả lời mẫu
+Thêm đề mới
+Cần xem lại
+Chưa vào "Của tôi"
+Thêm đề khác
+Dán chữ
+Tải ảnh
+Đề đã chép lại
+97 / 2000 ký tự
+Sửa đề được · sửa xong bấm Dựng hình để dựng lại
+Dựng hình
+1 · Đọc đề
+Xong · Xong · 97 ký tự
+2 · Dựng hình
+Lỗi · Máy không dựng được hình · câu trả lời không phải một đối tượng JSON
+3 · Giải
+Chờ
+4 · Kiểm chứng
+Chờ
+Dừng ở bước lỗi
+
+Máy chưa dựng được hình từ đề này.
+
+Chưa có hình
+Chọn cách đi tiếp
+Bổ sung điều kiện Thêm điều kiện để máy dựng được, ví dụ SM = 2·MD
+Dựng tay Thầy cô đặt điểm trong trình dựng hình; đề vẫn giữ nhãn "Cần xem lại".
+Sắp có
+Lưu bản nháp chữ Chưa có hình, mang nhãn "Cần xem lại", chưa giao được cho học sinh
+Dựng lại
+➘ sau khi bấm

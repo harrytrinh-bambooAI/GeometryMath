@@ -1,0 +1,28 @@
+[
+ {
+  "name": "/gv/dang-nhap có liên kết \"Đăng nhập bằng mã người dùng\"",
+  "ok": true,
+  "obs": "Kho đề\nTheo dõi\nSoạn đề\nĐề của tôi\nChỉnh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nThông báo\nCài đặt\nGiáo viên\nGiáo viên mẫu\nMã giáo viên\nVào\nĐăng nhập bằng mã người dùng\nTôi là học sinh"
+ },
+ {
+  "name": "/gv/dang-nhap bấm → màn đăng nhập mã, có \"Tạo tài khoản\"",
+  "ok": true,
+  "obs": [
+   "http://127.0.0.1:5173/gv/dang-nhap-ma",
+   "Kho đề\nTheo dõi\nSoạn đề\nĐề của tôi\nChỉnh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nThông báo\nCài đặt\nGiáo viên\nĐăng nhập\nMã người dùng\nMật khẩu\nĐăng nhập\nQuên mật khẩu? Dùng mã khôi phục, hoặc nhờ giáo viên của lớp đặt lại (nếu em"
+  ]
+ },
+ {
+  "name": "/hs/vao-lop có liên kết \"Đăng nhập bằng mã người dùng\"",
+  "ok": true,
+  "obs": "Tổng quan\nBài của em\nTự học\nLịch sử\nBài luyện\nLớp của em\nBộ bài\nThông báo\nHỏi đáp\nCài đặt\nHọc sinh\nVào lớp\nTên hiển thị\nMã lớp\nVào lớp\nĐăng nhập bằng mã người dùng\nTôi là giáo viên"
+ },
+ {
+  "name": "/hs/vao-lop bấm → màn đăng nhập mã, có \"Tạo tài khoản\"",
+  "ok": true,
+  "obs": [
+   "http://127.0.0.1:5173/hs/dang-nhap-ma",
+   "Tổng quan\nBài của em\nTự học\nLịch sử\nBài luyện\nLớp của em\nBộ bài\nThông báo\nHỏi đáp\nCài đặt\nHọc sinh\nĐăng nhập\nMã người dùng\nMật khẩu\nĐăng nhập\nQuên mật khẩu? Dùng mã khôi phục, hoặc nhờ giáo viên của lớp đặt lại (nếu em đã vào lớp).\nChưa có tài khoản? Tạo tài khoản bằng tên"
+  ]
+ }
+]

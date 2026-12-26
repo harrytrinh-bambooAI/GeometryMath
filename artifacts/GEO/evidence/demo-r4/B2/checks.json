@@ -1,0 +1,99 @@
+[
+ {
+  "name": "trước",
+  "ok": null,
+  "obs": [
+   "ck5-v21",
+   "ck5-v25",
+   "ck5-v26",
+   "ck5-v27",
+   "ck5-v27b",
+   "ck5-v28",
+   "ck5-v29",
+   "ck5-v30",
+   "ck5-v31",
+   "ck5-v33",
+   "ck5-v33b",
+   "ck5-v34"
+  ]
+ },
+ {
+  "name": "sau",
+  "ok": null,
+  "obs": [
+   "ck5-v35",
+   "ck5-v36",
+   "ck5-v40",
+   "ck5-v41",
+   "ck5-v46",
+   "ck5-v47",
+   "ck5-v56",
+   "l11d3-45",
+   "l11d5-101",
+   "l11d5-107",
+   "l11d6-146",
+   "l12d4-14"
+  ]
+ },
+ {
+  "name": "màn",
+  "ok": null,
+  "obs": [
+   "ck5-v35",
+   "ck5-v36",
+   "ck5-v40",
+   "ck5-v41",
+   "ck5-v46",
+   "ck5-v47",
+   "ck5-v56",
+   "l11d3-45",
+   "l11d5-101",
+   "l11d5-107",
+   "l11d6-146",
+   "l12d4-14"
+  ]
+ },
+ {
+  "name": "matched",
+  "ok": null,
+  "obs": {
+   "items": 166,
+   "forms": 45
+  }
+ },
+ {
+  "name": "\"xem thêm\": trả 12 bài kế",
+  "ok": true,
+  "obs": 12
+ },
+ {
+  "name": "\"xem thêm\": không trùng trang trước",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không trùng cả trang 1",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "\"xem thêm\": danh sách trên màn đổi theo, là các bài của trang mới",
+  "ok": true,
+  "obs": {
+   "ui": [
+    "ck5-v35",
+    "ck5-v36",
+    "ck5-v40",
+    "ck5-v41",
+    "ck5-v46",
+    "ck5-v47",
+    "ck5-v56",
+    "l11d3-45",
+    "l11d5-101",
+    "l11d5-107",
+    "l11d6-146",
+    "l12d4-14"
+   ]
+  }
+ }
+]

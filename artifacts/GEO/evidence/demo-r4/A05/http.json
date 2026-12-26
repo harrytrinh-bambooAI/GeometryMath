@@ -1,0 +1,62 @@
+[
+ {
+  "via": "api",
+  "who": "-",
+  "method": "POST",
+  "path": "/test-hooks/ai",
+  "req": "{\"userId\":\"00000000-0000-7000-8002-000841003400\",\"scenario\":\"s2e3:build-garbage\"}",
+  "status": 200,
+  "res": "{\"model\":\"gia-lap-1\",\"timeoutMs\":10000}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/problem-drafts/current",
+  "status": 204,
+  "res": ""
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts",
+  "req": "{\"source\":\"text\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2b099-15bf-7304-af8a-2c908a9a8a6d\",\"source\":\"text\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T04:25:52.320082Z\",\"maxChars\":2000}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts/01a2b099-15bf-7304-af8a-2c908a9a8a6d/build",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2b099-15bf-7304-af8a-2c908a9a8a6d\",\"source\":\"text\",\"status\":\"building\",\"statusLabel\":\"Đang dựng\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"job\":{\"id\":\"01a2b099-1c23-73c5-8f82-60d47fc45828\",\"draftId\":\"01a2b099-15bf-7304-af8a-2c908a9a8a6d\",\"state\":\"running\",\"stages\":[{\"key\":\"read\",\"label\":\"Đọc đề\",\"state\":\"waiting\",\"aiCalls\":0},{\"key\":\"build\",\"label\":\"Dựng hình\",\"state\":\"waiting\",\"aiCalls\":0},{\"key\":\"solve\",\"label\":\"Giải\",\"state\":\"waiting\",\"aiCalls\":0},{\"key\":\"verify\",\"label\":\"Kiểm chứng\",\"state\":\"waiting\",\"aiCalls\":0}],\"retryable\":false},\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T04:25:52.320082Z\",\"maxChars\":2000}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/problem-draft-jobs/01a2b099-1c23-73c5-8f82-60d47fc45828",
+  "status": 200,
+  "res": "{\"id\":\"01a2b099-1c23-73c5-8f82-60d47fc45828\",\"draftId\":\"01a2b099-15bf-7304-af8a-2c908a9a8a6d\",\"state\":\"failed\",\"stages\":[{\"key\":\"read\",\"label\":\"Đọc đề\",\"state\":\"done\",\"note\":\"Xong · 97 ký tự\",\"aiCalls\":1},{\"key\":\"build\",\"label\":\"Dựng hình\",\"state\":\"error\",\"note\":\"Máy không dựng được hình · câu trả lời không phải một đối tượng JSON\",\"error\":\"UNBUILDABLE\",\"aiCalls\":1},{\"key\":\"solve\",\"label\":\"Giải\",\"state\":\"waiting\",\"aiCalls\":0},{\"key\":\"verify\",\"label\":\"Kiểm chứng\",\"state\":\"waiting\",\"aiCalls\":0}],\"retryable\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/problem-drafts/01a2b099-15bf-7304-af8a-2c908a9a8a6d",
+  "status": 200,
+  "res": "{\"id\":\"01a2b099-15bf-7304-af8a-2c908a9a8a6d\",\"source\":\"text\",\"status\":\"ai_figure\",\"statusLabel\":\"Chưa có hình\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"job\":{\"id\":\"01a2b099-1c23-73c5-8f82-60d47fc45828\",\"draftId\":\"01a2b099-15bf-7304-af8a-2c908a9a8a6d\",\"state\":\"failed\",\"stages\":[{\"key\":\"read\",\"label\":\"Đọc đề\",\"state\":\"done\",\"note\":\"Xong · 97 ký tự\",\"aiCalls\":1},{\"key\":\"build\",\"label\":\"Dựng hình\",\"state\":\"error\",\"note\":\"Máy không dựng được hình · câu trả lời không phải một đối tượng JSON\",\"error\":\"UNBUILDABLE\",\"aiCalls\":1},{\"key\":\"solve\",\"label\":\"Giải\",\"state\":\"waiting\",\"aiCalls\":0},{\"key\":\"verify\",\"label\":\"Kiểm chứng\",\"state\":\"waiting\",\"aiCalls\":0}],\"retryable\":false},\"result\":{\"machineLabel\":\"Cần xem lại\",\"humanLabel\":\"AI soạn\",\"steps\":[],\"approveBlocked\":true},\"assignable\":false,\"assignNote\":\"Chưa có hình · dựng được hình mới giao được\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T04:25:52.320082Z\",\"maxChars\":2000}"
+ }
+]

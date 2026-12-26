@@ -1,0 +1,77 @@
+[
+ {
+  "name": "cờ bật: mục rubric có nhãn \"Thử nghiệm\"",
+  "ok": true,
+  "obs": {
+   "href": "/gv/rubric",
+   "text": "Rubric Thử nghiệm",
+   "status": "trial",
+   "title": "Thử nghiệm: tính năng còn đang hoàn thiện."
+  }
+ },
+ {
+  "name": "cờ bật: mục bai-co-cham có nhãn \"Thử nghiệm\"",
+  "ok": true,
+  "obs": {
+   "href": "/gv/bai-co-cham",
+   "text": "Bài chấm Thử nghiệm",
+   "status": "trial",
+   "title": "Thử nghiệm: tính năng còn đang hoàn thiện."
+  }
+ },
+ {
+  "name": "cờ bật: mục hang-cho có nhãn \"Thử nghiệm\"",
+  "ok": true,
+  "obs": {
+   "href": "/gv/hang-cho",
+   "text": "Hàng chờ Thử nghiệm",
+   "status": "trial",
+   "title": "Thử nghiệm: tính năng còn đang hoàn thiện."
+  }
+ },
+ {
+  "name": "cờ bật: /gv/rubric mở được, không lỗi",
+  "ok": true,
+  "obs": "Kho đề\nTheo dõi\nSoạn đề\nĐề của tôi\nChỉnh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nRubric\nThử nghiệm\nBài chấm\nThử nghiệm\nHàng chờ\nThử nghiệm\nThông báo\nCài đặt\nGiáo viên\nRubric\nTạo từ mẫu Tính toán\nTạo từ mẫu Chứng minh"
+ },
+ {
+  "name": "cờ bật: /gv/bai-co-cham mở được, không lỗi",
+  "ok": true,
+  "obs": "ên\nBài có chấm\nTên bài\nLớp\nChọn lớp\nĐề\nChọn đề\nHKG-01\nHKG-02\nHKG-03\nHKG-04\nHKG-05\nHKG-06\nRubric\nChọn rubric\nHạn nộp\nChế độ chấm\nChấm tay\nChạy song song\nAI đề xuất\nCho nộp muộn (có nhãn)\nĐiểm và lời giải công bố khi thầy cô bấm Trả bài.\nGiao bài\nMã\tBài\tLớp\tRubric\tHạn nộp\tChế độ\tTrạng thái\tTrợ giúp AI"
+ },
+ {
+  "name": "cờ bật: /gv/hang-cho mở được, không lỗi",
+  "ok": true,
+  "obs": "nh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nRubric\nThử nghiệm\nBài chấm\nThử nghiệm\nHàng chờ\nThử nghiệm\nThông báo\nCài đặt\nGiáo viên\nHàng chờ chấm\nLớp\nTất cả lớp\nBài\nTất cả bài\n\n0 chờ chấm · 0 chưa nộp · 0 đã duyệt\n\nChưa có bài nộp."
+ },
+ {
+  "name": "cờ bật: mục nop-bai có nhãn \"Thử nghiệm\"",
+  "ok": true,
+  "obs": {
+   "href": "/hs/nop-bai",
+   "text": "Nộp bài Thử nghiệm",
+   "status": "trial",
+   "title": "Thử nghiệm: tính năng còn đang hoàn thiện."
+  }
+ },
+ {
+  "name": "cờ bật: mục ket-qua có nhãn \"Thử nghiệm\"",
+  "ok": true,
+  "obs": {
+   "href": "/hs/ket-qua",
+   "text": "Kết quả Thử nghiệm",
+   "status": "trial",
+   "title": "Thử nghiệm: tính năng còn đang hoàn thiện."
+  }
+ },
+ {
+  "name": "cờ bật: /hs/nop-bai mở được, không lỗi",
+  "ok": true,
+  "obs": "Tổng quan\nBài của em\nTự học\nLịch sử\nBài luyện\nLớp của em\nBộ bài\nThông báo\nHỏi đáp\nNộp bài\nThử nghiệm\nKết quả\nThử nghiệm\nCài đặt\nHọc sinh\nĐang dùng câu trả lời mẫu\nNộp bài viết tay\nChưa có bài cần nộp."
+ },
+ {
+  "name": "cờ bật: /hs/ket-qua mở được, không lỗi",
+  "ok": true,
+  "obs": "Tổng quan\nBài của em\nTự học\nLịch sử\nBài luyện\nLớp của em\nBộ bài\nThông báo\nHỏi đáp\nNộp bài\nThử nghiệm\nKết quả\nThử nghiệm\nCài đặt\nHọc sinh\nKết quả bài có chấm\n\nChưa có bài có chấm."
+ }
+]

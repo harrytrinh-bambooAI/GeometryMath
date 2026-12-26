@@ -1,0 +1,84 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2b09e-9f7f-729f-ad61-a2610a246cd5\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2b09e-9f7f-729f-ad61-a2610a246cd5/messages",
+  "req": "{\"text\":\"chóp tứ giác đều, không cần bài thực tế\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2b09e-9f7f-729f-ad61-a2610a246cd5\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\"},{\"code\":\"D.TUG.THUONG\",\"name\":\"Tứ giác thường (cạnh đối không song song)\"}]},{\"facet\":\"Q\",\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"},{\"code\":\"Q.KHONG\",\"name\":\"Không cho quan hệ vuông góc (hình tổng quát; chương quan hệ song song)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"}]}],\"matched\":{\"items\":0,\"forms\":17},\"next\":{\"facet\":\"C\",\"question\":\"Hỏi về đại lượng nào?\",\"options\":[{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"items\":29},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\",\"items\":19},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"items\":12},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\",\"items\":10},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\",\"items\":8},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"items\":8},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\",\"items\":7},{\"code\":\"C.DAI\",\"name\":\"Độ dài đo…"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2b09e-9f7f-729f-ad61-a2610a246cd5/messages",
+  "req": "{\"text\":\"tính thể tích\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2b09e-9f7f-729f-ad61-a2610a246cd5\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\"}]},{\"facet\":\"Q\",\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"},{\"code\":\"Q.KHONG\",\"name\":\"Không cho quan hệ vuông góc (hình tổng quát; chương quan hệ song song)\"}]},{\"facet\":\"C\",\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-v17",
+  "status": 200,
+  "res": "{\"code\":\"ck5-v17\",\"stem\":\"Cho hình chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Gọi $M$ là trung điểm $SA$. Biết mặt phẳng $(MCD)$ vuông góc với mặt phẳng $(SAB)$. Thể tích của khối chóp $S.ABCD$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{a^3}{\\\\sqrt3}$.\",\"B. $\\\\frac{a^3\\\\sqrt5}{2}$.\",\"C. $\\\\frac{a^3\\\\sqrt3}{6}$.\",\"D. $\\\\frac{a^3\\\\sqrt5}{6}$.\"],\"answer\":\"C\",\"solution\":\"Gọi $N=(MCD)\\\\cap SB$, suy ra $N$ là trung điểm $SB$. Gọi $P,Q,R$ lần lượt là trung điểm $MN,CD,AB\\\\Rightarrow\\\\begin{cases}SP\\\\perp MN\\\\\\\\ QP\\\\perp MN\\\\end{cases}$ nên $90^\\\\circ=((MCD),(SAB))=\\\\widehat{QPS}$. Xét tam giác $SQR$, có $QP$ là đường trung tuyến và cũng là đường cao nên tam giác $SQR$ cân tại $Q\\\\Rightarrow SQ=QR=a$. Tam giác vuông $SQO$, có $SO=\\\\sqrt{SQ^2-QO^2}=\\\\frac{a\\\\sqrt3}{2}$. Vậy $V_{S.ABCD}=\\\\frac13 S_{ABCD}\\\\cdot SO=\\\\frac{a^3\\\\sqrt3}{6}$. Chọn C.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 25, Câu 21\",\"myVerdict\":null,\"reported\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2b09e-b4f5-710d-a9ed-31d68a6d6c28\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2b09e-b4f5-710d-a9ed-31d68a6d6c28/messages",
+  "req": "{\"text\":\"chóp tứ giác đều, tính thể tích, bài thực tế\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2b09e-b4f5-710d-a9ed-31d68a6d6c28\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TUG.VUONG\",\"name\":\"Hình vuông\"}]},{\"facet\":\"Q\",\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"},{\"code\":\"Q.KHONG\",\"name\":\"Không cho quan hệ vuông góc (hình tổng quát; chương quan hệ song song)\"}]},{\"facet\":\"C\",\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/thithu-2025-ninhbinh2-tln1",
+  "status": 200,
+  "res": "{\"code\":\"thithu-2025-ninhbinh2-tln1\",\"stem\":\"Kim tự tháp kính Louvre có dạng hình chóp tứ giác đều cao 20,6 m, góc giữa cạnh bên và mặt đáy xấp xỉ $39^\\\\circ46'22''$. Thể tích của kim tự tháp đó bằng bao nhiêu mét khối (làm tròn đến hàng đơn vị)?\",\"parts\":[],\"choices\":null,\"answer\":\"8412\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"Đề khảo sát chất lượng lần 2 năm 2024-2025 Sở GD&ĐT Ninh Bình, mã đề 101, Phần III câu 1\",\"myVerdict\":null,\"reported\":false}"
+ }
+]

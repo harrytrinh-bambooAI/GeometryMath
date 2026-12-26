@@ -1,0 +1,70 @@
+[
+ {
+  "name": "GV A mở",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "count": "0/3 thầy cô đã kiểm",
+   "btnDung": false,
+   "btnSai": "Báo sai"
+  }
+ },
+ {
+  "name": "GV A đã báo sai",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "count": "0/3 thầy cô đã kiểm",
+   "btnDung": true,
+   "btnSai": "Đã báo sai"
+  }
+ },
+ {
+  "name": "sau báo sai: cảnh báo + 0/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "count": "0/3 thầy cô đã kiểm",
+   "btnDung": true,
+   "btnSai": "Đã báo sai"
+  }
+ },
+ {
+  "name": "trên giao diện: nút \"Tôi đã kiểm, đúng\" của người đã báo sai bị khoá",
+  "ok": null,
+  "obs": true
+ },
+ {
+  "name": "API đổi sang đúng",
+  "ok": null,
+  "obs": [
+   200,
+   "{\"source\":\"ai\",\"confirmed\":1,\"threshold\":3,\"reported\":true}"
+  ]
+ },
+ {
+  "name": "máy chủ nhận lượt \"đúng\" của người báo, vẫn reported=true, 1/3",
+  "ok": true,
+  "obs": "{\"source\":\"ai\",\"confirmed\":1,\"threshold\":3,\"reported\":true}"
+ },
+ {
+  "name": "màn người báo: cảnh báo CHƯA gỡ, 1/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "count": "1/3 thầy cô đã kiểm",
+   "btnDung": true,
+   "btnSai": "Báo sai"
+  }
+ },
+ {
+  "name": "GV B vẫn thấy cảnh báo",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "count": "1/3 thầy cô đã kiểm",
+   "btnDung": false,
+   "btnSai": "Báo sai"
+  }
+ }
+]

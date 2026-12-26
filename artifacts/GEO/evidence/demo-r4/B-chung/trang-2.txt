@@ -1,0 +1,1193 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Thử nghiệm
+Bài chấm
+Thử nghiệm
+Hàng chờ
+Thử nghiệm
+Thông báo
+Cài đặt
+Giáo viên
+Đang dùng câu trả lời mẫu
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+hình chóp, tính thể tích
+Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ "bài khác". Thầy cô muốn hình gì?
+bài khác
+Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ "bài khác". Thầy cô muốn hình gì?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình chóp
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Cạnh bên 
+𝑆
+𝐴
+SA vuông góc với đáy, 
+𝑆
+𝐶
+=
+𝑎
+3
+SC=a
+3
+	​
+
+. Gọi 
+𝑀
+,
+𝑁
+,
+𝑃
+,
+𝑄
+M,N,P,Q lượt là trung điểm của 
+𝑆
+𝐵
+,
+𝑆
+𝐷
+,
+𝐶
+𝐷
+,
+𝐵
+𝐶
+SB,SD,CD,BC. Thể tích của khối chóp 
+𝐴
+.
+𝑀
+𝑁
+𝑃
+𝑄
+A.MNPQ bằng
+Khớp đủ
+Cho khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+=
+6
+SA=6, 
+𝑆
+𝐵
+=
+2
+SB=2, 
+𝑆
+𝐶
+=
+4
+SC=4, 
+𝐴
+𝐵
+=
+2
+10
+AB=2
+10
+	​
+
+ và 
+𝑆
+𝐵
+𝐶
+^
+=
+𝐴
+𝑆
+𝐶
+^
+=
+90
+∘
+SBC
+=
+ASC
+=90
+∘
+. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình chữ nhật với 
+𝐴
+𝐵
+=
+1
+AB=1, 
+𝐴
+𝐷
+=
+10
+AD=
+10
+	​
+
+; 
+𝑆
+𝐴
+=
+𝑆
+𝐵
+SA=SB, 
+𝑆
+𝐶
+=
+𝑆
+𝐷
+SC=SD. Biết hai mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD) cùng vuông góc với nhau và tổng diện tích hai tam giác 
+𝑆
+𝐴
+𝐵
+SAB và 
+𝑆
+𝐶
+𝐷
+SCD bằng 
+2
+2. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông cân đỉnh 
+𝐴
+A, 
+𝐵
+𝐶
+=
+2
+𝑎
+BC=2a, 
+𝑆
+𝐵
+=
+𝑆
+𝐶
+SB=SC, 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a và 
+𝑆
+𝐴
+SA tạo với đáy một góc 
+60
+∘
+60
+∘
+. Biết 
+𝐻
+H là hình chiếu vuông góc của đỉnh 
+𝑆
+S trên mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) thuộc tam giác 
+𝐴
+𝐵
+𝐶
+ABC. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐻
+𝐶
+S.AHC bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình chữ nhật tâm 
+𝑂
+O, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐵
+𝐶
+=
+𝑎
+3
+BC=a
+3
+	​
+
+; tam giác 
+𝑆
+𝑂
+𝐴
+SOA cân tại 
+𝑆
+S và mặt phẳng 
+(
+𝑆
+𝐴
+𝐷
+)
+(SAD) vuông góc với mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD). Biết góc giữa 
+𝑆
+𝐷
+SD và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng 
+60
+∘
+60
+∘
+. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a. Các mặt bên 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB), 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) lần lượt tạo với đáy các góc là 
+60
+∘
+60
+∘
+, 
+30
+∘
+30
+∘
+. Hình chiếu vuông góc của 
+𝑆
+S trên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) nằm trên cạnh 
+𝐵
+𝐶
+BC. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác với 
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+5
+𝑎
+AB=AC=5a, 
+𝐵
+𝐶
+=
+6
+𝑎
+BC=6a và các mặt bên cùng tạo với đáy các góc 
+60
+∘
+60
+∘
+. Hình chiếu vuông góc của 
+𝑆
+S trên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) nằm bên trong tam giác 
+𝐴
+𝐵
+𝐶
+ABC. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình chữ nhật với 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐴
+𝐷
+=
+2
+𝑎
+AD=2a. Hình chiếu vuông góc của 
+𝑆
+S xuống mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) thuộc đoạn 
+𝐵
+𝐷
+BD. Hai mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) và 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD) lần lượt hợp với đáy các góc 
+60
+∘
+60
+∘
+ và 
+30
+∘
+30
+∘
+. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình thoi cạnh 
+𝑎
+a và 
+𝐵
+𝐴
+𝐷
+^
+=
+60
+∘
+BAD
+=60
+∘
+. Các mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB), 
+(
+𝑆
+𝐵
+𝐷
+)
+(SBD) và 
+(
+𝑆
+𝐴
+𝐷
+)
+(SAD) cùng hợp với đáy 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) một góc 
+60
+∘
+60
+∘
+. Biết hình chiếu vuông góc của 
+𝑆
+S trên mặt đáy nằm ngoài tam giác 
+𝐴
+𝐵
+𝐷
+ABD. Thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình chữ nhật với 
+𝐴
+𝐵
+=
+6
+AB=
+6
+	​
+
+, 
+𝐴
+𝐷
+=
+3
+AD=
+3
+	​
+
+, tam giác 
+𝑆
+𝐴
+𝐶
+SAC nhọn và nằm trong mặt phẳng vuông góc với đáy. Biết hai mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) tạo với nhau góc 
+𝛼
+α thỏa mãn 
+tan
+⁡
+𝛼
+=
+3
+4
+tanα=
+4
+3
+	​
+
+; cạnh 
+𝑆
+𝐶
+=
+3
+SC=3. Thể tích khối 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝐴
+𝐶
+=
+𝑎
+3
+AC=a
+3
+	​
+
+, 
+𝑆
+𝐵
+>
+2
+𝑎
+SB>2a và 
+𝐴
+𝐵
+𝐶
+^
+=
+𝐵
+𝐴
+𝑆
+^
+=
+𝐵
+𝐶
+𝑆
+^
+=
+90
+∘
+ABC
+=
+BAS
+=
+BCS
+=90
+∘
+. Sin của góc giữa đường thẳng 
+𝑆
+𝐵
+SB và mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) bằng 
+11
+11
+11
+11
+	​
+
+	​
+
+. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác cân tại 
+𝐴
+A với 
+𝐴
+𝐵
+=
+𝑎
+AB=a và 
+𝐵
+𝐴
+𝐶
+^
+=
+120
+∘
+BAC
+=120
+∘
+, 
+𝑆
+𝐵
+𝐴
+^
+=
+𝑆
+𝐶
+𝐴
+^
+=
+90
+∘
+SBA
+=
+SCA
+=90
+∘
+. Biết góc giữa 
+𝑆
+𝐵
+SB và mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng 
+60
+∘
+60
+∘
+, thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Cạnh bên 
+𝑆
+𝐴
+SA vuông góc với đáy, 
+𝑆
+𝐶
+=
+𝑎
+3
+SC=a
+3
+	​
+
+. Gọi 
+𝑀
+,
+𝑁
+,
+𝑃
+,
+𝑄
+M,N,P,Q lượt là trung điểm của 
+𝑆
+𝐵
+,
+𝑆
+𝐷
+,
+𝐶
+𝐷
+,
+𝐵
+𝐶
+SB,SD,CD,BC. Thể tích của khối chóp 
+𝐴
+.
+𝑀
+𝑁
+𝑃
+𝑄
+A.MNPQ bằng
+A. 
+𝑎
+3
+3
+3
+a
+3
+	​
+
+.
+B. 
+𝑎
+3
+4
+4
+a
+3
+	​
+
+.
+C. 
+𝑎
+3
+8
+8
+a
+3
+	​
+
+.
+D. 
+𝑎
+3
+12
+12
+a
+3
+	​
+
+.
+Đáp số: C
+
+Lời giải theo đề gốc
+
+Gọi 
+𝐼
+=
+𝐴
+𝐶
+∩
+𝑃
+𝑄
+I=AC∩PQ. Ta có 
+{
+𝑀
+𝑁
+∥
+𝑃
+𝑄
+
+
+𝑀
+𝑁
+=
+𝑃
+𝑄
+
+
+𝑁
+𝑃
+⊥
+𝑃
+𝑄
+⇒
+𝑀
+𝑁
+𝑃
+𝑄
+⎩
+⎨
+⎧
+	​
+
+MN∥PQ
+MN=PQ
+NP⊥PQ
+	​
+
+⇒MNPQ là hình chữ nhật nên 
+𝑉
+𝐴
+.
+𝑀
+𝑁
+𝑃
+𝑄
+=
+2
+𝑉
+𝑀
+.
+𝐴
+𝑃
+𝑄
+V
+A.MNPQ
+	​
+
+=2V
+M.APQ
+	​
+
+. Ta có 
+𝑑
+[
+𝑀
+,
+(
+𝐴
+𝑃
+𝑄
+)
+]
+=
+1
+2
+𝑆
+𝐴
+d[M,(APQ)]=
+2
+1
+	​
+
+SA, mà 
+𝑆
+𝐴
+=
+𝑆
+𝐶
+2
+−
+𝐴
+𝐶
+2
+=
+𝑎
+⇒
+𝑑
+[
+𝑀
+,
+(
+𝐴
+𝑃
+𝑄
+)
+]
+=
+1
+2
+𝑆
+𝐴
+=
+𝑎
+2
+SA=
+SC
+2
+−AC
+2
+	​
+
+=a⇒d[M,(APQ)]=
+2
+1
+	​
+
+SA=
+2
+a
+	​
+
+. Tính được 
+𝑆
+Δ
+𝐴
+𝑃
+𝑄
+=
+1
+2
+𝐴
+𝐼
+⋅
+𝑃
+𝑄
+=
+1
+2
+⋅
+3
+4
+⋅
+𝐴
+𝐶
+⋅
+1
+2
+⋅
+𝐵
+𝐷
+=
+3
+𝑎
+2
+8
+S
+ΔAPQ
+	​
+
+=
+2
+1
+	​
+
+AI⋅PQ=
+2
+1
+	​
+
+⋅
+4
+3
+	​
+
+⋅AC⋅
+2
+1
+	​
+
+⋅BD=
+8
+3a
+2
+	​
+
+. Từ đó suy ra 
+𝑉
+𝑀
+.
+𝐴
+𝑃
+𝑄
+=
+𝑎
+3
+16
+V
+M.APQ
+	​
+
+=
+16
+a
+3
+	​
+
+. Vậy 
+𝑉
+𝐴
+.
+𝑀
+𝑁
+𝑃
+𝑄
+=
+2
+𝑉
+𝑀
+.
+𝐴
+𝑃
+𝑄
+=
+𝑎
+3
+8
+V
+A.MNPQ
+	​
+
+=2V
+M.APQ
+	​
+
+=
+8
+a
+3
+	​
+
+. Chọn 
+𝐶
+C.
+
+Nguồn: Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 27, Câu 25
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ sau "bài khác"

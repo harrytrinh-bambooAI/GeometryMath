@@ -1,0 +1,35 @@
+[
+ {
+  "name": "pages",
+  "ok": null,
+  "obs": [
+   {
+    "matched": {
+     "items": 166,
+     "forms": 45
+    },
+    "codes": "cd6-cd244-277 cd6-kn246-41 ck5-t14 ck5-v1 ck5-v11 ck5-v15 ck5-v16 ck5-v17 ck5-v18 ck5-v19 ck5-v2 ck5-v20",
+    "ui": 12,
+    "reply": "[{\"role\":\"assistant\",\"text\":\"Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \\\"bài khác\\\". Thầy cô muốn hình gì?\"}]"
+   },
+   {
+    "matched": {
+     "items": 166,
+     "forms": 45
+    },
+    "codes": "ck5-v21 ck5-v25 ck5-v26 ck5-v27 ck5-v27b ck5-v28 ck5-v29 ck5-v30 ck5-v31 ck5-v33 ck5-v33b ck5-v34",
+    "ui": 12,
+    "reply": "[{\"role\":\"assistant\",\"text\":\"Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \\\"bài khác\\\". Thầy cô muốn hình gì?\"}]"
+   },
+   {
+    "matched": {
+     "items": 166,
+     "forms": 45
+    },
+    "codes": "ck5-v35 ck5-v36 ck5-v40 ck5-v41 ck5-v46 ck5-v47 ck5-v56 l11d3-45 l11d5-101 l11d5-107 l11d6-146 l12d4-14",
+    "ui": 12,
+    "reply": "[{\"role\":\"assistant\",\"text\":\"Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \\\"bài khác\\\". Thầy cô muốn hình gì?\"}]"
+   }
+  ]
+ }
+]

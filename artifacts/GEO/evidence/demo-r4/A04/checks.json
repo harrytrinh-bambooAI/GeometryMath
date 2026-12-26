@@ -1,0 +1,29 @@
+[
+ {
+  "name": "nút \"Sửa lời giải\" hiện kèm nhãn \"Sắp có\"",
+  "ok": true,
+  "obs": "Sửa lời giải Sắp có"
+ },
+ {
+  "name": "\"Sửa lời giải\" khoá (aria-disabled) và có chú giải",
+  "ok": true,
+  "obs": {
+   "ad": "true",
+   "title": "Sắp có: sửa lời giải ngay trên màn này."
+  }
+ },
+ {
+  "name": "bấm cưỡng bức + Enter \"Sửa lời giải\": không đổi màn, không gọi ghi",
+  "ok": true,
+  "obs": {
+   "sameUrl": true,
+   "sameText": true,
+   "reqs": []
+  }
+ },
+ {
+  "name": "không lỗi trắng",
+  "ok": true,
+  "obs": null
+ }
+]

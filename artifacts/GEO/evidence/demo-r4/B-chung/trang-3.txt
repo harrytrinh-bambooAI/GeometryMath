@@ -1,0 +1,964 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Thử nghiệm
+Bài chấm
+Thử nghiệm
+Hàng chờ
+Thử nghiệm
+Thông báo
+Cài đặt
+Giáo viên
+Đang dùng câu trả lời mẫu
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+hình chóp, tính thể tích
+Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ "bài khác". Thầy cô muốn hình gì?
+bài khác
+Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ "bài khác". Thầy cô muốn hình gì?
+xem thêm
+Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ "bài khác". Thầy cô muốn hình gì?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình chóp
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a và 
+𝑆
+𝐵
+𝐴
+^
+=
+𝑆
+𝐶
+𝐴
+^
+=
+90
+∘
+SBA
+=
+SCA
+=90
+∘
+. Biết góc giữa hai mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng 
+60
+∘
+60
+∘
+, thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác cân tại 
+𝐴
+A với 
+𝐴
+𝐵
+=
+𝑎
+AB=a và 
+𝐵
+𝐴
+𝐶
+^
+=
+120
+∘
+BAC
+=120
+∘
+, 
+𝑆
+𝐵
+𝐴
+^
+=
+𝑆
+𝐶
+𝐴
+^
+=
+90
+∘
+SBA
+=
+SCA
+=90
+∘
+. Biết góc 
+𝜑
+φ giữa 
+𝑆
+𝐵
+SB và mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) thỏa mãn 
+sin
+⁡
+𝜑
+=
+3
+8
+sinφ=
+8
+3
+	​
+
+	​
+
+, khoảng cách từ 
+𝑆
+S đến mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) nhỏ hơn 
+2
+𝑎
+2a. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD. Gọi 
+𝐻
+H là hình hộp chữ nhật có bốn đỉnh là bốn trung điểm của các cạnh bên 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD và bốn đỉnh còn lại nằm trong mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) (tham khảo hình vẽ). Biết thể tích khối hộp 
+𝐻
+H là 
+𝑉
+V. Thể tích của khối chóp đã cho bằng
+Khớp đủ
+Cho khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình bình hành 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD. Gọi 
+𝑀
+,
+𝑁
+,
+𝑃
+,
+𝑄
+M,N,P,Q lần lượt là trọng tâm các tam giác 
+𝑆
+𝐴
+𝐵
+,
+𝑆
+𝐵
+𝐶
+,
+𝑆
+𝐶
+𝐷
+,
+𝑆
+𝐷
+𝐴
+SAB,SBC,SCD,SDA. Biết khối chóp 
+𝑆
+.
+𝑀
+𝑁
+𝑃
+𝑄
+S.MNPQ có thể tích là 
+𝑉
+V, khi đó thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+SA vuông góc với mặt đáy. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC. Mặt phẳng 
+(
+𝑃
+)
+(P) đi qua 
+𝐴
+A và vuông góc với 
+𝑆
+𝑀
+SM cắt 
+𝑆
+𝐵
+,
+𝑆
+𝐶
+SB,SC lần lượt tại 
+𝐸
+,
+𝐹
+E,F. Biết 
+𝑉
+𝑆
+𝐴
+𝐸
+𝐹
+=
+1
+4
+𝑉
+𝑆
+𝐴
+𝐵
+𝐶
+V
+SAEF
+	​
+
+=
+4
+1
+	​
+
+V
+SABC
+	​
+
+. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh bằng 
+1
+1, mặt bên 
+𝑆
+𝐴
+𝐵
+SAB là tam giác cân tại 
+𝑆
+S và nằm trong mặt phẳng vuông góc với mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC). Gọi 
+𝐻
+H là hình chiếu vuông góc của 
+𝐴
+A lên 
+𝑆
+𝐶
+SC. Biết 
+𝑉
+𝑆
+.
+𝐴
+𝐵
+𝐻
+𝑉
+𝑆
+.
+𝐴
+𝐵
+𝐶
+=
+16
+19
+V
+S.ABC
+	​
+
+V
+S.ABH
+	​
+
+	​
+
+=
+19
+16
+	​
+
+. Thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông cân đỉnh 
+𝐵
+B, 
+𝐴
+𝐵
+=
+4
+AB=4; 
+𝑆
+𝐴
+=
+𝑆
+𝐵
+=
+𝑆
+𝐶
+=
+12
+SA=SB=SC=12. Gọi 
+𝑀
+,
+𝑁
+M,N lần lượt là trung điểm 
+𝐴
+𝐶
+AC, 
+𝐵
+𝐶
+BC. Trên cạnh 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+SA,SB lần lượt lấy điểm 
+𝐸
+,
+𝐹
+E,F sao cho 
+𝑆
+𝐸
+𝑆
+𝐴
+=
+𝐵
+𝐹
+𝐵
+𝑆
+=
+2
+3
+SA
+SE
+	​
+
+=
+BS
+BF
+	​
+
+=
+3
+2
+	​
+
+. Thể tích khối tứ diện 
+𝑀
+𝑁
+𝐸
+𝐹
+MNEF bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác vuông cân tại 
+𝐶
+C, 
+𝐴
+𝐶
+=
+𝑎
+AC=a. Tam giác 
+𝑆
+𝐴
+𝐶
+SAC đều và nằm trong mặt phẳng vuông góc với đáy. Gọi 
+𝐻
+,
+𝐼
+H,I lần lượt là trung điểm của 
+𝐴
+𝐶
+,
+𝐴
+𝐵
+AC,AB.
+Khớp đủ
+Cho khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+3
+3, 
+𝑆
+𝐴
+SA vuông góc với đáy và khoảng cách từ 
+𝐴
+A đến mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) bằng 
+3
+2
+2
+2
+3
+2
+	​
+
+	​
+
+. Tính thể tích 
+𝑉
+V của khối chóp đã cho.
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy cạnh 
+𝑎
+a và chiều cao 
+𝑆
+𝑂
+=
+2
+𝑎
+SO=2a. Gọi 
+𝑀
+,
+𝑁
+,
+𝑃
+,
+𝑄
+M,N,P,Q lần lượt là trung điểm của 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD. Thể tích khối chóp cụt đều 
+𝐴
+𝐵
+𝐶
+𝐷
+.
+𝑀
+𝑁
+𝑃
+𝑄
+ABCD.MNPQ bằng 
+𝑉
+=
+𝑚
+𝑛
+𝑎
+3
+V=
+n
+m
+	​
+
+a
+3
+ với 
+𝑚
+𝑛
+n
+m
+	​
+
+ là phân số tối giản và 
+𝑚
+,
+𝑛
+∈
+𝑍
+m,n∈Z. Tính giá trị biểu thức 
+𝑇
+=
+𝑚
++
+24
+𝑛
+T=m+24n.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+1
+1, tam giác 
+𝑆
+𝐴
+𝐵
+SAB đều và nằm trong mặt phẳng vuông góc với đáy. Tìm thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD. Kết quả làm tròn đến hàng phần mười.
+Khớp đủ
+Cho hình chóp tam giác đều có cạnh đáy bằng 
+𝑎
+a và đường cao bằng 
+6
+𝑎
+6a. Thể tích khối nón ngoại tiếp hình chóp đó (hình nón ngoại tiếp hình chóp là hình nón có đỉnh trùng với đỉnh hình chóp và có đường tròn đáy ngoại tiếp đa giác đáy hình chóp, khối nón tương ứng gọi là khối nón ngoại tiếp hình chóp) bằng
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a và 
+𝑆
+𝐵
+𝐴
+^
+=
+𝑆
+𝐶
+𝐴
+^
+=
+90
+∘
+SBA
+=
+SCA
+=90
+∘
+. Biết góc giữa hai mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng 
+60
+∘
+60
+∘
+, thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+A. 
+3
+𝑎
+3
+4
+4
+3
+	​
+
+a
+3
+	​
+
+.
+B. 
+3
+𝑎
+3
+6
+6
+3
+	​
+
+a
+3
+	​
+
+.
+C. 
+3
+𝑎
+3
+12
+12
+3
+	​
+
+a
+3
+	​
+
+.
+D. 
+3
+𝑎
+3
+24
+24
+3
+	​
+
+a
+3
+	​
+
+.
+Đáp số: C
+
+Lời giải theo đề gốc
+
+Chọn 
+𝐷
+∈
+(
+𝐴
+𝐵
+𝐶
+)
+D∈(ABC) sao cho 
+𝐷
+𝐵
+𝐴
+^
+=
+𝐷
+𝐶
+𝐴
+^
+=
+90
+∘
+DBA
+=
+DCA
+=90
+∘
+. Ta chứng minh được 
+𝑆
+𝐷
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SD⊥(ABCD). Suy ra 
+60
+∘
+=
+(
+(
+𝑆
+𝐴
+𝐵
+)
+,
+(
+𝐴
+𝐵
+𝐶
+)
+)
+=
+𝑆
+𝐵
+𝐷
+^
+60
+∘
+=((SAB),(ABC))=
+SBD
+. Tính được 
+𝐵
+𝐷
+=
+𝐴
+𝐵
+⋅
+tan
+⁡
+𝐵
+𝐴
+𝐷
+^
+=
+𝑎
+3
+3
+BD=AB⋅tan
+BAD
+=
+3
+a
+3
+	​
+
+	​
+
+ và 
+𝑆
+𝐷
+=
+𝐵
+𝐷
+⋅
+tan
+⁡
+𝑆
+𝐵
+𝐷
+^
+=
+𝑎
+SD=BD⋅tan
+SBD
+=a. Vậy 
+𝑉
+𝑆
+.
+𝐴
+𝐵
+𝐶
+=
+1
+3
+𝑆
+Δ
+𝐴
+𝐵
+𝐶
+⋅
+𝑆
+𝐷
+=
+𝑎
+3
+3
+12
+V
+S.ABC
+	​
+
+=
+3
+1
+	​
+
+S
+ΔABC
+	​
+
+⋅SD=
+12
+a
+3
+3
+	​
+
+	​
+
+. Chọn 
+𝐶
+C.
+
+Nguồn: Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 34, Câu 41
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ sau "xem thêm"

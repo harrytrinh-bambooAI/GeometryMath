@@ -1,0 +1,80 @@
+[
+ {
+  "name": "features",
+  "ok": null,
+  "obs": "{\"gradingEnabled\":false,\"aiGradingEnabled\":false,\"aiMode\":\"mock\"}"
+ },
+ {
+  "name": "máy chủ báo gradingEnabled=false",
+  "ok": true,
+  "obs": "{\"gradingEnabled\":false,\"aiGradingEnabled\":false,\"aiMode\":\"mock\"}"
+ },
+ {
+  "name": "cờ tắt: thanh bên gv ẩn rubric, bai-co-cham, hang-cho",
+  "ok": true,
+  "obs": [
+   "/",
+   "/gv/kho-de",
+   "/gv/theo-doi",
+   "/gv/soan-de",
+   "/gv/de-cua-toi",
+   "/gv/chinh-nhap",
+   "/gv/nhap-tu-tep",
+   "/gv/kho-de-cua-toi",
+   "/gv/bai-luyen",
+   "/gv/xuat-de",
+   "/gv/lop-hoc",
+   "/gv/bo-bai",
+   "/gv/ket-qua-lop",
+   "/gv/tong-quan",
+   "/gv/theo-doi-nhanh",
+   "/gv/giao-an",
+   "/gv/ra-de",
+   "/gv/kho-tri-thuc",
+   "/gv/tro-ly/thong-bao",
+   "/gv/cai-dat"
+  ]
+ },
+ {
+  "name": "cờ tắt: /gv/rubric hiện \"Tính năng chưa bật\", không lỗi",
+  "ok": true,
+  "obs": "áp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nThông báo\nCài đặt\nGiáo viên\nTính năng chưa bật\n\nMáy chủ của trường chưa bật tính năng này."
+ },
+ {
+  "name": "cờ tắt: /gv/bai-co-cham hiện \"Tính năng chưa bật\", không lỗi",
+  "ok": true,
+  "obs": "áp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nThông báo\nCài đặt\nGiáo viên\nTính năng chưa bật\n\nMáy chủ của trường chưa bật tính năng này."
+ },
+ {
+  "name": "cờ tắt: /gv/hang-cho hiện \"Tính năng chưa bật\", không lỗi",
+  "ok": true,
+  "obs": "áp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nThông báo\nCài đặt\nGiáo viên\nTính năng chưa bật\n\nMáy chủ của trường chưa bật tính năng này."
+ },
+ {
+  "name": "cờ tắt: thanh bên hs ẩn nop-bai, ket-qua",
+  "ok": true,
+  "obs": [
+   "/",
+   "/hs",
+   "/hs/bai-cua-em",
+   "/hs/tu-hoc",
+   "/hs/lich-su",
+   "/hs/bai-luyen",
+   "/hs/lop-cua-em",
+   "/hs/bo-bai",
+   "/hs/thong-bao",
+   "/hs/hoi-dap",
+   "/hs/cai-dat"
+  ]
+ },
+ {
+  "name": "cờ tắt: /hs/nop-bai hiện \"Tính năng chưa bật\", không lỗi",
+  "ok": true,
+  "obs": "Tổng quan\nBài của em\nTự học\nLịch sử\nBài luyện\nLớp của em\nBộ bài\nThông báo\nHỏi đáp\nCài đặt\nHọc sinh\nĐang dùng câu trả lời mẫu\nTính năng chưa bật\n\nMáy chủ của trường chưa bật tính năng này."
+ },
+ {
+  "name": "cờ tắt: /hs/ket-qua hiện \"Tính năng chưa bật\", không lỗi",
+  "ok": true,
+  "obs": "Tổng quan\nBài của em\nTự học\nLịch sử\nBài luyện\nLớp của em\nBộ bài\nThông báo\nHỏi đáp\nCài đặt\nHọc sinh\nTính năng chưa bật\n\nMáy chủ của trường chưa bật tính năng này."
+ }
+]

@@ -1,0 +1,177 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/rubrics",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/rubrics",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/practice/problems",
+  "status": 200,
+  "res": "{\"items\":[{\"problemId\":\"00000000-0000-7000-8000-000000000031\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100031\",\"code\":\"HKG-01\",\"title\":\"Hình chóp S.ABCD: tính góc giữa SD và mặt đáy\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"problemKind\":\"space\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000032\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100032\",\"code\":\"HKG-02\",\"title\":\"Hình lập phương: khoảng cách giữa AC và B′D′\",\"statement\":\"Cho hình lập phương ABCD.A′B′C′D′ cạnh a. Tính khoảng cách giữa AC và B′D′.\",\"problemKind\":\"space\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000033\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100033\",\"code\":\"HKG-03\",\"title\":\"Lăng trụ đứng tam giác đều: tính thể tích\",\"statement\":\"Lăng trụ đứng tam giác có đáy là tam giác đều cạnh 4 cm, chiều cao 6 cm. Tính thể tích.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000034\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100034\",\"code\":\"HKG-04\",\"title\":\"Hình nón: diện tích xung quanh và thể tích\",\"statement\":\"Hình nón có bán kính đáy 3 cm, đường sinh 5 cm. Tính diện tích xung quanh và thể tích.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000035\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100035\",\"code\":\"HKG-05\",\"title\":\"Hình trụ: diện tích toàn phần\",\"statement\":\"Hình trụ có chiều cao 10 cm, bán kính đáy 4 cm. Tính diện tích toàn phần.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000036\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100036\",\"code\":\"HKG-06\",\"title\":\"Mặt cầu ngoại tiếp hình lập phương\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\",\"problemKind\":\"space\",\"gradable\":false}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/grading/queue",
+  "status": 200,
+  "res": "{\"state\":\"empty\",\"summary\":{\"waiting\":0,\"processing\":0,\"notSubmitted\":0,\"approved\":0,\"returned\":0},\"summaryLine\":\"0 chờ chấm · 0 chưa nộp · 0 đã duyệt\",\"assignments\":[],\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/submissions/privacy",
+  "status": 200,
+  "res": "{\"version\":\"privacy-s5-1.0\",\"text\":\"Nhớ: không ghi họ tên, số điện thoại lên bài. Ảnh chỉ thầy cô lớp em xem, được xử lý bằng AI để đọc chữ và đề xuất điểm, và bị xoá cuối năm học.\",\"acked\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "name": "/hs hiện trang lối tắt, không mã nội bộ / số màn",
+  "ok": true,
+  "obs": {
+   "codes": null,
+   "o": "Em muốn làm gì?\nBài của em\n\nLàm bài được giao trên hình 3D.\n\nBài luyện\n\nĐiền đáp số, trắc nghiệm, xem kết quả.\n\nLớp của em\n\nXin vào lớp bằng mã lớp.\n\nBộ bài\n\nBộ bài của lớp, có hạn nộp.\n\nThông báo\n\nTin từ thầy cô và lịch mở lời giải.\n\nLịch sử hỏi đáp\n\nXem lại câu em đã hỏi trợ lý."
+  }
+ },
+ {
+  "name": "/hs 6 lối tắt mở được, không màn hỏng",
+  "ok": true,
+  "obs": {
+   "links": [
+    "/hs/bai-cua-em",
+    "/hs/bai-luyen",
+    "/hs/lop-cua-em",
+    "/hs/bo-bai",
+    "/hs/thong-bao",
+    "/hs/lich-su"
+   ],
+   "broken": []
+  }
+ },
+ {
+  "name": "/gv hiện trang lối tắt, không mã nội bộ / số màn",
+  "ok": true,
+  "obs": {
+   "codes": null,
+   "o": "Thầy cô muốn làm gì?\nKho đề\n\nChọn đề mẫu, xem lời giải và giao cho lớp.\n\nTheo dõi bài đã giao\n\nXem tiến độ của từng em.\n\nLớp học\n\nTạo lớp, phát mã, duyệt học sinh.\n\nBộ bài\n\nGhép nhiều bài, hẹn giờ mở lời giải.\n\nKết quả lớp\n\nBảng kết quả theo học sinh và theo bài.\n\nBài luyện\n\nSoạn bài điền đáp số, trắc nghiệm.\n\nKho của tôi\n\nĐề của thầy cô và Kho chung.\n\nĐề của tôi\n\nCác bản nháp đang soạn."
+  }
+ },
+ {
+  "name": "/gv 8 lối tắt mở được, không màn hỏng",
+  "ok": true,
+  "obs": {
+   "links": [
+    "/gv/kho-de",
+    "/gv/theo-doi",
+    "/gv/lop-hoc",
+    "/gv/bo-bai",
+    "/gv/ket-qua-lop",
+    "/gv/bai-luyen",
+    "/gv/kho-de-cua-toi",
+    "/gv/de-cua-toi"
+   ],
+   "broken": []
+  }
+ }
+]

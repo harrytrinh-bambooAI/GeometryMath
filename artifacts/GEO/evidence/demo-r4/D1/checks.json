@@ -1,0 +1,143 @@
+[
+ {
+  "name": "khong-thuc-te gửi",
+  "ok": null,
+  "obs": [
+   "chóp tứ giác đều, không cần bài thực tế",
+   "tính thể tích"
+  ]
+ },
+ {
+  "name": "trả lời",
+  "ok": null,
+  "obs": [
+   "Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \"bài khác\".",
+   null,
+   {
+    "items": 29,
+    "forms": 1
+   }
+  ]
+ },
+ {
+  "name": "5 bài đầu",
+  "ok": null,
+  "obs": [
+   {
+    "code": "ck5-v17",
+    "format": "TN",
+    "real": false,
+    "stem": "Cho hình chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Gọi $M$ là trung điểm $SA"
+   },
+   {
+    "code": "ck5-v2",
+    "format": "TN",
+    "real": false,
+    "stem": "Cho khối chóp tứ giác đều $S.ABCD$, có đáy $ABCD$ là hình vuông cạnh bằng $a$, tâm $O$; cạ"
+   },
+   {
+    "code": "ck5-v40",
+    "format": "TN",
+    "real": false,
+    "stem": "Cho hình chóp tứ giác đều $S.ABCD$. Gọi $H$ là hình hộp chữ nhật có bốn đỉnh là bốn trung "
+   },
+   {
+    "code": "l11d5-107",
+    "format": "TLN",
+    "real": false,
+    "stem": "Cho hình chóp đều $S.ABCD$ có đáy cạnh $a$ và chiều cao $SO=2a$. Gọi $M,N,P,Q$ lần lượt là"
+   },
+   {
+    "code": "l12d4-15",
+    "format": "TN",
+    "real": false,
+    "stem": "Cho hình chóp tứ giác đều $S.ABCD$ có các cạnh đều bằng $2a$. Tính thể tích $V$ của khối n"
+   }
+  ]
+ },
+ {
+  "name": "cả trang: loại",
+  "ok": null,
+  "obs": "ck5-v17:TN ck5-v2:TN ck5-v40:TN l11d5-107:TLN l12d4-15:TN l12d4-16:TN lop11-076:TL lop11c7-kddtt4-p110-c14choh:TL lop11c7-kddtt4-p274-c86choh:TN lop11c7-tt-p98-c16:TN t4-cd1-c18:TLN t4-cd2-c18:TLN"
+ },
+ {
+  "name": "doi-chung-thuc-te gửi",
+  "ok": null,
+  "obs": [
+   "chóp tứ giác đều, tính thể tích, bài thực tế"
+  ]
+ },
+ {
+  "name": "trả lời",
+  "ok": null,
+  "obs": [
+   "Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \"bài khác\".",
+   "Bài có bối cảnh thực tế được xếp lên đầu.",
+   {
+    "items": 29,
+    "forms": 1
+   }
+  ]
+ },
+ {
+  "name": "5 bài đầu",
+  "ok": null,
+  "obs": [
+   {
+    "code": "thithu-2025-ninhbinh2-tln1",
+    "format": "TLN",
+    "real": true,
+    "stem": "Kim tự tháp kính Louvre có dạng hình chóp tứ giác đều cao 20,6 m, góc giữa cạnh bên và mặt"
+   },
+   {
+    "code": "ck5-v17",
+    "format": "TN",
+    "real": false,
+    "stem": "Cho hình chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Gọi $M$ là trung điểm $SA"
+   },
+   {
+    "code": "ck5-v2",
+    "format": "TN",
+    "real": false,
+    "stem": "Cho khối chóp tứ giác đều $S.ABCD$, có đáy $ABCD$ là hình vuông cạnh bằng $a$, tâm $O$; cạ"
+   },
+   {
+    "code": "ck5-v40",
+    "format": "TN",
+    "real": false,
+    "stem": "Cho hình chóp tứ giác đều $S.ABCD$. Gọi $H$ là hình hộp chữ nhật có bốn đỉnh là bốn trung "
+   },
+   {
+    "code": "l11d5-107",
+    "format": "TLN",
+    "real": false,
+    "stem": "Cho hình chóp đều $S.ABCD$ có đáy cạnh $a$ và chiều cao $SO=2a$. Gọi $M,N,P,Q$ lần lượt là"
+   }
+  ]
+ },
+ {
+  "name": "cả trang: loại",
+  "ok": null,
+  "obs": "thithu-2025-ninhbinh2-tln1:TLN ck5-v17:TN ck5-v2:TN ck5-v40:TN l11d5-107:TLN l12d4-15:TN l12d4-16:TN lop11-076:TL lop11c7-kddtt4-p110-c14choh:TL lop11c7-kddtt4-p274-c86choh:TN lop11c7-tt-p98-c16:TN t4-cd1-c18:TLN"
+ },
+ {
+  "name": "đối chứng: khi xin bài thực tế thì bài thực tế đứng đầu",
+  "ok": true,
+  "obs": {
+   "code": "thithu-2025-ninhbinh2-tln1",
+   "format": "TLN",
+   "real": true,
+   "stem": "Kim tự tháp kính Louvre có dạng hình chóp tứ giác đều cao 20,6 m, góc giữa cạnh bên và mặt"
+  }
+ },
+ {
+  "name": "\"không cần bài thực tế\": cả 12 gợi ý không có bài thực tế",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "bài thực tế của đối chứng (Louvre) không nằm ở trang đầu",
+  "ok": true,
+  "obs": "thithu-2025-ninhbinh2-tln1"
+ }
+]

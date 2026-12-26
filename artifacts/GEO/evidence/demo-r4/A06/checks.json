@@ -1,0 +1,17 @@
+[
+ {
+  "name": "câu \"Phần lý thuyết hiện chưa được hỗ trợ\"",
+  "ok": true,
+  "obs": "Phần lý thuyết hiện chưa được hỗ trợ"
+ },
+ {
+  "name": "không còn chữ nội bộ \"chặng\"",
+  "ok": true,
+  "obs": "Phần lý thuyết hiện chưa được hỗ trợ"
+ },
+ {
+  "name": "đoạn lý thuyết không thành mục, không màn hỏng",
+  "ok": true,
+  "obs": "Bài 1. Tam giác ABC có AB = 5, AC = 12, BC = 13; tính góc A.\nBài 2. Tam giác ABC cân tại A, góc A = 40°; tính góc B.\nBài 3. Hình chữ nhật ABCD có AB = 6, AD = 8; tính AC."
+ }
+]

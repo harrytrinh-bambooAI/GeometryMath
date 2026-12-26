@@ -1,0 +1,94 @@
+[
+ {
+  "name": "trước",
+  "ok": null,
+  "obs": [
+   "cd6-cd244-277",
+   "cd6-kn246-41",
+   "ck5-t14",
+   "ck5-v1",
+   "ck5-v11",
+   "ck5-v15",
+   "ck5-v16",
+   "ck5-v17",
+   "ck5-v18",
+   "ck5-v19",
+   "ck5-v2",
+   "ck5-v20"
+  ]
+ },
+ {
+  "name": "sau",
+  "ok": null,
+  "obs": [
+   "ck5-v21",
+   "ck5-v25",
+   "ck5-v26",
+   "ck5-v27",
+   "ck5-v27b",
+   "ck5-v28",
+   "ck5-v29",
+   "ck5-v30",
+   "ck5-v31",
+   "ck5-v33",
+   "ck5-v33b",
+   "ck5-v34"
+  ]
+ },
+ {
+  "name": "màn",
+  "ok": null,
+  "obs": [
+   "ck5-v21",
+   "ck5-v25",
+   "ck5-v26",
+   "ck5-v27",
+   "ck5-v27b",
+   "ck5-v28",
+   "ck5-v29",
+   "ck5-v30",
+   "ck5-v31",
+   "ck5-v33",
+   "ck5-v33b",
+   "ck5-v34"
+  ]
+ },
+ {
+  "name": "matched",
+  "ok": null,
+  "obs": {
+   "items": 166,
+   "forms": 45
+  }
+ },
+ {
+  "name": "\"bài khác\": trả 12 bài kế",
+  "ok": true,
+  "obs": 12
+ },
+ {
+  "name": "\"bài khác\": không trùng trang trước",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "\"bài khác\": danh sách trên màn đổi theo, là các bài của trang mới",
+  "ok": true,
+  "obs": {
+   "ui": [
+    "ck5-v21",
+    "ck5-v25",
+    "ck5-v26",
+    "ck5-v27",
+    "ck5-v27b",
+    "ck5-v28",
+    "ck5-v29",
+    "ck5-v30",
+    "ck5-v31",
+    "ck5-v33",
+    "ck5-v33b",
+    "ck5-v34"
+   ]
+  }
+ }
+]

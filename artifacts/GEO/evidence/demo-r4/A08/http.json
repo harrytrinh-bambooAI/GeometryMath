@@ -1,0 +1,381 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/assignments/todo",
+  "status": 200,
+  "res": "{\"count\":0}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/geometry/templates",
+  "status": 200,
+  "res": "{\"items\":[{\"code\":\"pyramid\",\"name\":\"Hình chóp\",\"solidKind\":\"pyramid\",\"card\":true,\"order\":1,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"prism\",\"name\":\"Lăng trụ\",\"solidKind\":\"prism\",\"card\":true,\"order\":2,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"box\",\"name\":\"Hình hộp\",\"solidKind\":\"box\",\"card\":true,\"order\":3,\"params\":[{\"key\":\"a\",\"label\":\"Chiều dài\",\"default\":3.0},{\"key\":\"b\",\"label\":\"Chiều rộng\",\"default\":2.0},{\"key\":\"c\",\"label\":\"Chiều cao\",\"default\":2.0}]},{\"code\":\"cube\",\"name\":\"Hình lập phương\",\"solidKind\":\"cube\",\"card\":false,\"order\":4,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh\",\"default\":2.0}]},{\"code\":\"cone\",\"name\":\"Hình nón\",\"solidKind\":\"cone\",\"card\":true,\"order\":5,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"cylinder\",\"name\":\"Hình trụ\",\"solidKind\":\"cylinder\",\"card\":true,\"order\":6,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"sphere\",\"name\":\"Hình cầu\",\"solidKind\":\"sphere\",\"card\":true,\"order\":7,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính\",\"default\":2.0}]}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/privacy",
+  "status": 200,
+  "res": "{\"version\":\"1.0\",\"title\":\"Thông báo riêng tư\",\"body\":\"Ứng dụng chỉ thu tên hiển thị, mã người dùng, vai (giáo viên hoặc học sinh), lớp và bài làm. Chúng tôi không thu email, số điện thoại, ngày sinh, trường hay ảnh, và không xác minh phụ huynh.\\nMã người dùng dùng để đăng nhập. Học sinh quên mật khẩu thì dùng mã khôi phục của mình hoặc nhờ giáo viên của lớp đặt lại. Giáo viên mất cả mật khẩu lẫn mã khôi phục thì không lấy lại được tài khoản.\\nBài làm, tiến độ và câu hỏi gửi trợ lý được lưu để thầy cô của lớp theo dõi việc học. Bài làm được giữ tới khi bạn xóa tài khoản. Nhật ký truy cập của máy chủ web (có địa chỉ IP) giữ không quá 7 ngày. Khi bạn xóa tài khoản (Cài đặt > Xóa tài khoản), dữ liệu được xóa trong tối đa 30 ngày.\",\"required\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/assignments?limit=50",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/geometry/templates",
+  "status": 200,
+  "res": "{\"items\":[{\"code\":\"pyramid\",\"name\":\"Hình chóp\",\"solidKind\":\"pyramid\",\"card\":true,\"order\":1,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"prism\",\"name\":\"Lăng trụ\",\"solidKind\":\"prism\",\"card\":true,\"order\":2,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"box\",\"name\":\"Hình hộp\",\"solidKind\":\"box\",\"card\":true,\"order\":3,\"params\":[{\"key\":\"a\",\"label\":\"Chiều dài\",\"default\":3.0},{\"key\":\"b\",\"label\":\"Chiều rộng\",\"default\":2.0},{\"key\":\"c\",\"label\":\"Chiều cao\",\"default\":2.0}]},{\"code\":\"cube\",\"name\":\"Hình lập phương\",\"solidKind\":\"cube\",\"card\":false,\"order\":4,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh\",\"default\":2.0}]},{\"code\":\"cone\",\"name\":\"Hình nón\",\"solidKind\":\"cone\",\"card\":true,\"order\":5,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"cylinder\",\"name\":\"Hình trụ\",\"solidKind\":\"cylinder\",\"card\":true,\"order\":6,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"sphere\",\"name\":\"Hình cầu\",\"solidKind\":\"sphere\",\"card\":true,\"order\":7,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính\",\"default\":2.0}]}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/qa-log",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/lectures/keywords",
+  "status": 200,
+  "res": "{\"items\":[{\"term\":\"khoảng cách giữa hai mặt phẳng song song\",\"slug\":\"khoang-cach-giua-hai-mat-phang-song-song\"},{\"term\":\"tỉ số lượng giác trong tam giác vuông\",\"slug\":\"ti-so-luong-giac-trong-tam-giac-vuong\"},{\"term\":\"đường thẳng vuông góc với mặt phẳng\",\"slug\":\"duong-thang-vuong-goc-voi-mat-phang\"},{\"term\":\"góc giữa đường thẳng và mặt phẳng\",\"slug\":\"goc-giua-duong-thang-va-mat-phang\"},{\"term\":\"khoảng cách giữa hai mặt phẳng\",\"slug\":\"khoang-cach-giua-hai-mat-phang-song-song\"},{\"term\":\"diện tích xung quanh hình nón\",\"slug\":\"dien-tich-xung-quanh-hinh-non\"},{\"term\":\"diện tích toàn phần hình trụ\",\"slug\":\"dien-tich-toan-phan-hinh-tru\"},{\"term\":\"hai đường thẳng chéo nhau\",\"slug\":\"hai-duong-thang-cheo-nhau\"},{\"term\":\"hai mặt phẳng song song\",\"slug\":\"khoang-cach-giua-hai-mat-phang-song-song\"},{\"term\":\"vuông góc với mặt phẳng\",\"slug\":\"duong-thang-vuong-goc-voi-mat-phang\"},{\"term\":\"thể tích khối lăng trụ\",\"slug\":\"the-tich-khoi-lang-tru\"},{\"term\":\"góc giữa đường và mặt\",\"slug\":\"goc-giua-duong-thang-va-mat-phang\"},{\"term\":\"vuông góc với mặt đáy\",\"slug\":\"duong-thang-vuong-goc-voi-mat-phang\"},{\"term\":\"diện tích xung quanh\",\"slug\":\"dien-tich-xung-quanh-hinh-non\"},{\"term\":\"hình chiếu vuông góc\",\"slug\":\"hinh-chieu-vuong-goc\"},{\"term\":\"diện tích toàn phần\",\"slug\":\"dien-tich-toan-phan-hinh-tru\"},{\"term\":\"hai đường chéo nhau\",\"slug\":\"hai-duong-thang-cheo-nhau\"},{\"term\":\"mặt phẳng song song\",\"slug\":\"khoang-cach-giua-hai-mat-phang-song-song\"},{\"term\":\"mặt cầu ngoại tiếp\",\"slug\":\"mat-cau-ngoai-tiep\"},{\"term\":\"thể tích lăng trụ\",\"slug\":\"the-tich-khoi-lang-tru\"},{\"term\":\"tan của góc nhọn\",\"slug\":\"ti-so-luong-giac-trong-tam-giac-vuong\"},{\"term\":\"tỉ số lượng giác\",\"slug\":\"ti-so-luong-giac-trong-tam-giac-vuong\"},{\"term\":\"đường chéo nhau\",\"slug\":\"hai-duong-thang-cheo-nhau\"},{\"term\":\"tam giác vuông\",\"slug\":\"ti-so-luong-giac-trong-tam-giac-vuong\"},{\"term\":\"lăng trụ đứng\",\"slug\":\"the-tich-khoi-lang-tru\"},{\"term\":\"tâm mặt cầu\",\"slug\":\"mat-cau-ngoai-tiep\"},{\"term\":\"hình chiếu\",\"slug\":\"hinh-chieu-vuong-goc\"},{\"term\":\"đường sinh\",\"slug\":\"dien-tich-xung-quanh-hinh-non\"},{\"term\":\"chéo nhau\",\"slug\":\"hai-duong-thang-cheo-nhau\"}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/assignments?limit=50",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/practice-sets",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/notifications/unread-count",
+  "status": 200,
+  "res": "{\"count\":0}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/assignment-sets",
+  "status": 200,
+  "res": "{\"groups\":[],\"serverNow\":\"2026-12-26T04:22:50.634780Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/notifications/unread-count",
+  "status": 200,
+  "res": "{\"count\":0}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/notifications",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/kb-qa/privacy",
+  "status": 200,
+  "res": "{\"version\":\"privacy-qa-s5-1.0\",\"text\":\"Câu em hỏi AI và câu trả lời được lưu tới hết năm học; thầy cô lớp em đọc được để giúp em.\",\"acked\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/submissions/privacy",
+  "status": 200,
+  "res": "{\"version\":\"privacy-s5-1.0\",\"text\":\"Nhớ: không ghi họ tên, số điện thoại lên bài. Ảnh chỉ thầy cô lớp em xem, được xử lý bằng AI để đọc chữ và đề xuất điểm, và bị xoá cuối năm học.\",\"acked\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/geometry/templates",
+  "status": 200,
+  "res": "{\"items\":[{\"code\":\"pyramid\",\"name\":\"Hình chóp\",\"solidKind\":\"pyramid\",\"card\":true,\"order\":1,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"prism\",\"name\":\"Lăng trụ\",\"solidKind\":\"prism\",\"card\":true,\"order\":2,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"box\",\"name\":\"Hình hộp\",\"solidKind\":\"box\",\"card\":true,\"order\":3,\"params\":[{\"key\":\"a\",\"label\":\"Chiều dài\",\"default\":3.0},{\"key\":\"b\",\"label\":\"Chiều rộng\",\"default\":2.0},{\"key\":\"c\",\"label\":\"Chiều cao\",\"default\":2.0}]},{\"code\":\"cube\",\"name\":\"Hình lập phương\",\"solidKind\":\"cube\",\"card\":false,\"order\":4,\"params\":[{\"key\":\"a\",\"label\":\"Cạnh\",\"default\":2.0}]},{\"code\":\"cone\",\"name\":\"Hình nón\",\"solidKind\":\"cone\",\"card\":true,\"order\":5,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"cylinder\",\"name\":\"Hình trụ\",\"solidKind\":\"cylinder\",\"card\":true,\"order\":6,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính đáy\",\"default\":2.0},{\"key\":\"h\",\"label\":\"Chiều cao\",\"default\":3.0}]},{\"code\":\"sphere\",\"name\":\"Hình cầu\",\"solidKind\":\"sphere\",\"card\":true,\"order\":7,\"params\":[{\"key\":\"r\",\"label\":\"Bán kính\",\"default\":2.0}]}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/geometry/templates/sphere/scene",
+  "req": "{\"params\":{\"r\":2}}",
+  "status": 200,
+  "res": "{\"schemaVersion\":1,\"figureType\":\"3d\",\"coordSource\":\"engine\",\"template\":\"sphere\",\"solidKind\":\"sphere\",\"unit\":\"\",\"params\":{\"r\":2.0},\"points\":[{\"name\":\"O\",\"x\":0.0,\"y\":0.0,\"z\":0.0},{\"name\":\"M\",\"x\":2.0,\"y\":0.0,\"z\":0.0}],\"edges\":[[\"O\",\"M\"]],\"faces\":[],\"surfaces\":[{\"kind\":\"sphere\",\"center\":[0.0,0.0,0.0],\"radius\":2.0}],\"chips\":[],\"hiddenMeasures\":[],\"axes\":{\"available\":true,\"origin\":[0.0,0.0,0.0],\"up\":\"z\"},\"verification\":{\"status\":\"verified\",\"label\":\"Đã kiểm chứng\"}}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/student/assignments/00000000-0000-7000-8002-000000000000/plane",
+  "status": 404,
+  "res": "{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy dữ liệu yêu cầu.\",\"requestId\":\"01a2b096-6da4-740a-9820-4d37bc8ed75e\"}"
+ }
+]

@@ -1,0 +1,60 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Thử nghiệm
+Bài chấm
+Thử nghiệm
+Hàng chờ
+Thử nghiệm
+Thông báo
+Cài đặt
+Giáo viên
+Thầy cô muốn làm gì?
+Kho đề
+
+Chọn đề mẫu, xem lời giải và giao cho lớp.
+
+Theo dõi bài đã giao
+
+Xem tiến độ của từng em.
+
+Lớp học
+
+Tạo lớp, phát mã, duyệt học sinh.
+
+Bộ bài
+
+Ghép nhiều bài, hẹn giờ mở lời giải.
+
+Kết quả lớp
+
+Bảng kết quả theo học sinh và theo bài.
+
+Bài luyện
+
+Soạn bài điền đáp số, trắc nghiệm.
+
+Kho của tôi
+
+Đề của thầy cô và Kho chung.
+
+Đề của tôi
+
+Các bản nháp đang soạn.
+
+➘ không có mục Lịch sử hỏi đáp lớp

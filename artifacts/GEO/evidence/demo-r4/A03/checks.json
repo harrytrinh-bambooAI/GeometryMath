@@ -1,0 +1,29 @@
+[
+ {
+  "name": "nút \"Đề xuất vào Kho chung\" hiện kèm nhãn \"Sắp có\"",
+  "ok": true,
+  "obs": "Đề xuất vào Kho chung Sắp có"
+ },
+ {
+  "name": "\"Đề xuất vào Kho chung\" khoá (aria-disabled) và có chú giải",
+  "ok": true,
+  "obs": {
+   "ad": "true",
+   "title": "Sắp có: đề xuất vào Kho chung từ màn này."
+  }
+ },
+ {
+  "name": "bấm cưỡng bức + Enter \"Đề xuất vào Kho chung\": không đổi màn, không gọi ghi",
+  "ok": true,
+  "obs": {
+   "sameUrl": true,
+   "sameText": true,
+   "reqs": []
+  }
+ },
+ {
+  "name": "không lỗi trắng",
+  "ok": true,
+  "obs": null
+ }
+]

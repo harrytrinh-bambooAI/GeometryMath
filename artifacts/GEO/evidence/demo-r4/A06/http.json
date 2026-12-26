@@ -1,0 +1,31 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-imports",
+  "req": "{\"fileName\":\"GiaoAn.docx\",\"sizeBytes\":1089}",
+  "status": 200,
+  "res": "{\"id\":\"01a2b097-61bd-76d0-84a5-856fe904e339\",\"fileName\":\"GiaoAn.docx\",\"status\":\"uploading\",\"sizeBytes\":1089,\"received\":0,\"found\":0,\"notes\":[],\"items\":[],\"created\":0,\"updated\":0,\"skipped\":0}"
+ },
+ {
+  "via": "ui1440",
+  "method": "PUT",
+  "path": "/api/v1/teacher/problem-imports/01a2b097-61bd-76d0-84a5-856fe904e339/file?offset=0&total=1089",
+  "status": 200,
+  "res": "{\"id\":\"01a2b097-61bd-76d0-84a5-856fe904e339\",\"fileName\":\"GiaoAn.docx\",\"fileType\":\"docx\",\"status\":\"parsed\",\"sizeBytes\":1089,\"received\":0,\"found\":3,\"notes\":[\"Phần lý thuyết hiện chưa được hỗ trợ\"],\"items\":[{\"index\":1,\"title\":\"Bài 1\",\"text\":\"Tam giác ABC có AB = 5, AC = 12, BC = 13; tính góc A.\",\"state\":\"new\",\"checked\":true,\"selectable\":true},{\"index\":2,\"title\":\"Bài 2\",\"text\":\"Tam giác ABC cân tại A, góc A = 40°; tính góc B.\",\"state\":\"new\",\"checked\":true,\"selectable\":true},{\"index\":3,\"title\":\"Bài 3\",\"text\":\"Hình chữ nhật ABCD có AB = 6, AD = 8; tính AC.\",\"state\":\"new\",\"checked\":true,\"selectable\":true}],\"created\":0,\"updated\":0,\"skipped\":0}"
+ }
+]

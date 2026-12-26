@@ -1,0 +1,40 @@
+[
+ {
+  "name": "/gv/cham-ai có nhãn \"Thử nghiệm\"",
+  "ok": true,
+  "obs": 1
+ },
+ {
+  "name": "màn chấm có điểm AI, không lỗi",
+  "ok": true,
+  "obs": null
+ },
+ {
+  "name": "liên kết trên Bài chấm",
+  "ok": null,
+  "obs": [
+   "/gv/kho-de",
+   "/gv/theo-doi",
+   "/gv/soan-de",
+   "/gv/de-cua-toi",
+   "/gv/chinh-nhap",
+   "/gv/nhap-tu-tep",
+   "/gv/kho-de-cua-toi",
+   "/gv/bai-luyen",
+   "/gv/xuat-de",
+   "/gv/lop-hoc",
+   "/gv/bo-bai",
+   "/gv/ket-qua-lop",
+   "/gv/tong-quan",
+   "/gv/theo-doi-nhanh",
+   "/gv/giao-an",
+   "/gv/ra-de",
+   "/gv/kho-tri-thuc",
+   "/gv/rubric",
+   "/gv/bai-co-cham",
+   "/gv/hang-cho",
+   "/gv/tro-ly/thong-bao",
+   "/gv/cai-dat"
+  ]
+ }
+]

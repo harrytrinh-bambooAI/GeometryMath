@@ -1,0 +1,21 @@
+[
+ {
+  "name": "thẻ \"Dựng tay\" có nhãn \"Sắp có\"",
+  "ok": true,
+  "obs": "Dựng tay Thầy cô đặt điểm trong trình dựng hình; đề vẫn giữ nhãn \"Cần xem lại\". Sắp có"
+ },
+ {
+  "name": "thẻ khoá (aria-disabled)",
+  "ok": true,
+  "obs": "Sắp có: trình dựng hình bằng tay."
+ },
+ {
+  "name": "bấm cưỡng bức + Enter: không đổi màn, không gọi ghi",
+  "ok": true,
+  "obs": {
+   "sameUrl": true,
+   "sameText": true,
+   "reqs": []
+  }
+ }
+]

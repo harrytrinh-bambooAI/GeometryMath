@@ -1,0 +1,32 @@
+[
+ {
+  "name": "/hs/bo-bai có dòng ghi chú",
+  "ok": true,
+  "obs": "Đây là bộ bài của lớp em đã được duyệt vào. Bài giao theo mã lớp nằm ở mục \"Bài của em\" trên thanh bên."
+ },
+ {
+  "name": "/gv/theo-doi-nhanh có dòng ghi chú",
+  "ok": true,
+  "obs": "Xem nhanh theo bộ bài. Theo dõi từng bài đã giao ở mục \"Theo dõi\"."
+ },
+ {
+  "name": "/gv/theo-doi có dòng ghi chú",
+  "ok": true,
+  "obs": "Theo dõi từng bài đã giao. Xem theo bộ bài ở mục \"Xem nhanh\"."
+ },
+ {
+  "name": "/hs/thong-bao có dòng ghi chú",
+  "ok": true,
+  "obs": "Thông báo em nhận được từ lớp."
+ },
+ {
+  "name": "/gv/tro-ly/thong-bao nội dung",
+  "ok": null,
+  "obs": "Kho đề\nTheo dõi\nSoạn đề\nĐề của tôi\nChỉnh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nRubric\nThử nghiệm\nBài chấm\nThử nghiệm\nHàng chờ\nThử nghiệm\nThông báo\nCài đặt\nGiáo viên\nĐang dùng câu trả lời mẫu\nTrợ lý · Thông báo\n\nNơi thầy cô soạn và gửi thông báo cho lớp.\n\nLớp\nLoại thông báo\nBài\nGhi chú cho trợ lý (không bắt buộc)\nSoạn nháp"
+ },
+ {
+  "name": "/gv/tro-ly/thong-bao (thầy cô soạn thông báo) có một dòng ghi chú phân biệt",
+  "ok": true,
+  "obs": "Kho đề\nTheo dõi\nSoạn đề\nĐề của tôi\nChỉnh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nRubric\nThử nghiệm\nBài chấm\nThử nghiệm\nHàng chờ\nThử nghiệm\nThông báo\nCài đặt\nGiáo viên\nĐang dùng câu trả lời mẫu\nTrợ lý · Thông báo\n\nNơi thầy cô soạn và gửi thông báo cho lớp.\n\nLớp\nLoại thông báo\nBài\nGhi chú cho trợ lý (không bắt buộc)\nSoạn nháp"
+ }
+]

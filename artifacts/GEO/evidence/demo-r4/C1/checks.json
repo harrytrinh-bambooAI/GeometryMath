@@ -1,0 +1,117 @@
+[
+ {
+  "name": "GV1 kiểm đúng",
+  "ok": null,
+  "obs": {
+   "label": "Lời giải của AI — cần thầy cô kiểm lại",
+   "cls": "lg-label ai",
+   "count": "1/3 thầy cô đã kiểm",
+   "lines": "Lời giải của AI — cần thầy cô kiểm lại | 1/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+  }
+ },
+ {
+  "name": "GV2 kiểm đúng",
+  "ok": null,
+  "obs": {
+   "label": "Lời giải của AI — cần thầy cô kiểm lại",
+   "cls": "lg-label ai",
+   "count": "2/3 thầy cô đã kiểm",
+   "lines": "Lời giải của AI — cần thầy cô kiểm lại | 2/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+  }
+ },
+ {
+  "name": "GV3 trước khi báo",
+  "ok": null,
+  "obs": {
+   "label": "Lời giải của AI — cần thầy cô kiểm lại",
+   "cls": "lg-label ai",
+   "count": "2/3 thầy cô đã kiểm",
+   "lines": "Lời giải của AI — cần thầy cô kiểm lại | 2/3 thầy cô đã kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "tiền đề: đã có 2/3",
+  "ok": true,
+  "obs": {
+   "label": "Lời giải của AI — cần thầy cô kiểm lại",
+   "cls": "lg-label ai",
+   "count": "2/3 thầy cô đã kiểm",
+   "lines": "Lời giải của AI — cần thầy cô kiểm lại | 2/3 thầy cô đã kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV3 sau Báo sai",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "count": "0/3 thầy cô đã kiểm",
+   "lines": "Có thầy cô báo sai, cần kiểm lại | 0/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "hiện cảnh báo \"Có thầy cô báo sai\"",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "count": "0/3 thầy cô đã kiểm",
+   "lines": "Có thầy cô báo sai, cần kiểm lại | 0/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "bộ đếm về 0/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "count": "0/3 thầy cô đã kiểm",
+   "lines": "Có thầy cô báo sai, cần kiểm lại | 0/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV3 tải lại",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "count": "0/3 thầy cô đã kiểm",
+   "lines": "Có thầy cô báo sai, cần kiểm lại | 0/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "tải lại vẫn cảnh báo + 0/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "count": "0/3 thầy cô đã kiểm",
+   "lines": "Có thầy cô báo sai, cần kiểm lại | 0/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV1 (đã kiểm trước)",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "count": "0/3 thầy cô đã kiểm",
+   "lines": "Có thầy cô báo sai, cần kiểm lại | 0/3 thầy cô đã kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV khác cũng thấy cảnh báo + 0/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "count": "0/3 thầy cô đã kiểm",
+   "lines": "Có thầy cô báo sai, cần kiểm lại | 0/3 thầy cô đã kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV1 bấm kiểm lại được (lượt cũ thuộc vòng trước)",
+  "ok": true,
+  "obs": "Tôi đã kiểm, đúng"
+ }
+]

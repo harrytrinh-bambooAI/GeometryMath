@@ -1,0 +1,339 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Thử nghiệm
+Bài chấm
+Thử nghiệm
+Hàng chờ
+Thử nghiệm
+Thông báo
+Cài đặt
+Giáo viên
+Đang dùng câu trả lời mẫu
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+
+Kho hiện có 3057 bài
+
+Trao đổi
+Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.
+Mời thầy cô xem bài gợi ý.
+Góc giữa (AHK) và (ABC).
+Chưa có bài khớp đủ. Đây là các bài gần nhất, có ghi chỗ khác.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Đã lưu vào "Kho của tôi"
+Mới, chờ soát
+Đề đã chốt
+
+Đã vào dạng:
+
+Chóp tam giác S.ABC
+đáy tam giác cân
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Góc hai mặt phẳng / góc nhị diện
+
+Chỉ thầy cô và người soát nội dung thấy dạng mới và bài này cho tới khi được soát.
+
+Xem trong Kho của tôi
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác cân tại 
+𝐴
+A, 
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+𝑎
+AB=AC=a, 
+𝐵
+𝐴
+𝐶
+^
+=
+120
+∘
+BAC
+=120
+∘
+, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+2
+SA=
+2
+a
+3
+	​
+
+	​
+
+. Gọi 
+𝐻
+H, 
+𝐾
+K lần lượt là trung điểm của 
+𝑆
+𝐵
+SB, 
+𝑆
+𝐶
+SC.
+a) Gọi 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC. Chứng minh 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM).
+b) Tính góc giữa hai mặt phẳng 
+(
+𝐴
+𝐻
+𝐾
+)
+(AHK) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+Đáp số (máy chưa kiểm): 60°
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Tam giác 
+𝐴
+𝐵
+𝐶
+ABC cân tại 
+𝐴
+A nên trung tuyến 
+𝐴
+𝑀
+AM vuông góc 
+𝐵
+𝐶
+BC; 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC) nên 
+𝑆
+𝐴
+⊥
+𝐵
+𝐶
+SA⊥BC. Vậy 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM).
+𝐻
+𝐾
+HK là đường trung bình của tam giác 
+𝑆
+𝐵
+𝐶
+SBC nên 
+𝐻
+𝐾
+∥
+𝐵
+𝐶
+HK∥BC; giao tuyến của 
+(
+𝐴
+𝐻
+𝐾
+)
+(AHK) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) qua 
+𝐴
+A, song song 
+𝐵
+𝐶
+BC, vuông góc 
+(
+𝑆
+𝐴
+𝑀
+)
+(SAM).
+Gọi 
+𝐼
+I là trung điểm 
+𝐻
+𝐾
+HK thì 
+𝐼
+I là trung điểm 
+𝑆
+𝑀
+SM; góc cần tìm là góc 
+𝐼
+𝐴
+𝑀
+IAM, bằng góc 
+𝐴
+𝑀
+𝑆
+AMS vì 
+𝐴
+𝐼
+=
+𝐼
+𝑀
+AI=IM.
+𝐴
+𝑀
+=
+𝑎
+⋅
+cos
+⁡
+60
+∘
+=
+𝑎
+2
+AM=a⋅cos60
+∘
+=
+2
+a
+	​
+
+; 
+tan
+⁡
+𝐴
+𝑀
+𝑆
+=
+𝑆
+𝐴
+𝐴
+𝑀
+=
+𝑎
+3
+2
+𝑎
+2
+=
+3
+tanAMS=
+AM
+SA
+	​
+
+=
+2
+a
+	​
+
+2
+a
+3
+	​
+
+	​
+
+	​
+
+=
+3
+	​
+
+Vậy góc giữa 
+(
+𝐴
+𝐻
+𝐾
+)
+(AHK) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng 60°.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải
+Sắp có
+Báo sai
+Giao bài
+Sắp có
+Đề xuất vào Kho chung
+Sắp có
+Tạo bài tương tự
+Ra đề mới
+➘ sau khi bấm

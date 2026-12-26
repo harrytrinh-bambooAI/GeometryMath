@@ -1,0 +1,61 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Thử nghiệm
+Bài chấm
+Thử nghiệm
+Hàng chờ
+Thử nghiệm
+Thông báo
+Cài đặt
+Giáo viên
+Bài có chấm
+Tên bài
+Lớp
+Chọn lớp
+11A1
+Đề
+Chọn đề
+DKC-01
+HKG-01
+HKG-02
+HKG-03
+HKG-04
+HKG-05
+HKG-06
+TUAN-11
+TUAN-12
+TUAN-13
+TUAN-14
+TUAN-21
+TUAN-22
+Rubric
+Chọn rubric
+RB-01 · Tính toán – khoảng cách · v1
+Hạn nộp
+Chế độ chấm
+Chấm tay
+Chạy song song
+AI đề xuất
+Cho nộp muộn (có nhãn)
+Điểm và lời giải công bố khi thầy cô bấm Trả bài.
+Giao bài
+Mã	Bài	Lớp	Rubric	Hạn nộp	Chế độ	Trạng thái	Trợ giúp AI
+BC-01	Kiểm tra 15 phút – Khoảng cách	11A1	RB-01 v1	20:00 09/01/2027	AI đề xuất	Đã giao	
+Trợ giúp: Tắt
+Trợ giúp của AI

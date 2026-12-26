@@ -1,0 +1,12 @@
+[
+ {
+  "name": "máy chủ: gradingEnabled=true, aiGradingEnabled=false",
+  "ok": true,
+  "obs": "{\"gradingEnabled\":true,\"aiGradingEnabled\":false,\"aiMode\":\"mock\"}"
+ },
+ {
+  "name": "/gv/cham-ai/:id hiện \"Tính năng chưa bật\" (cần cả hai cờ)",
+  "ok": true,
+  "obs": "của tôi\nChỉnh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nRubric\nThử nghiệm\nBài chấm\nThử nghiệm\nHàng chờ\nThử nghiệm\nThông báo\nCài đặt\nGiáo viên\nĐang dùng câu trả lời mẫu\nTính năng chưa bật\n\nMáy chủ của trường chưa bật tính năng này."
+ }
+]

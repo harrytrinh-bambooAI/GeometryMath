@@ -1,0 +1,235 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"name\":\"11A1\",\"grade\":11,\"academicYear\":\"2026–2027\",\"code\":\"HK-DKL9\",\"status\":\"active\",\"activeCount\":8,\"pendingCount\":0}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/rubrics",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4f9c-757d-9041-2bd0c0c78921\",\"code\":\"RB-01\",\"name\":\"Tính toán – khoảng cách\",\"version\":1,\"versionId\":\"01a2b099-4f9c-757e-89be-69a15fbd4dd6\",\"scale\":10.0}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"code\":\"BC-01\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"classId\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"className\":\"11A1\",\"problemVersionId\":\"00000000-0000-7000-8005-200000000050\",\"rubric\":{\"id\":\"01a2b099-4f9c-757d-9041-2bd0c0c78921\",\"code\":\"RB-01\",\"version\":1,\"versionId\":\"01a2b099-4f9c-757e-89be-69a15fbd4dd6\",\"name\":\"Tính toán – khoảng cách\"},\"scale\":10.0,\"dueAt\":\"2027-01-09T13:00:00Z\",\"allowLate\":true,\"gradingMode\":\"ai_proposal\",\"gradingModeLabel\":\"AI đề xuất\",\"releaseMode\":\"on_return\",\"status\":\"assigned\",\"statusLabel\":\"Đã giao\",\"submissions\":1}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/practice/problems",
+  "status": 200,
+  "res": "{\"items\":[{\"problemId\":\"00000000-0000-7000-8005-000000000050\",\"problemVersionId\":\"00000000-0000-7000-8005-200000000050\",\"code\":\"DKC-01\",\"title\":\"D-KC-01 · Khoảng cách từ A đến (SBC)\",\"statement\":\"Cho hình chóp S.ABCD đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a√2. Tính khoảng cách từ A đến mặt phẳng (SBC).\",\"problemKind\":\"plane\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000031\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100031\",\"code\":\"HKG-01\",\"title\":\"Hình chóp S.ABCD: tính góc giữa SD và mặt đáy\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"problemKind\":\"space\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000032\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100032\",\"code\":\"HKG-02\",\"title\":\"Hình lập phương: khoảng cách giữa AC và B′D′\",\"statement\":\"Cho hình lập phương ABCD.A′B′C′D′ cạnh a. Tính khoảng cách giữa AC và B′D′.\",\"problemKind\":\"space\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000033\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100033\",\"code\":\"HKG-03\",\"title\":\"Lăng trụ đứng tam giác đều: tính thể tích\",\"statement\":\"Lăng trụ đứng tam giác có đáy là tam giác đều cạnh 4 cm, chiều cao 6 cm. Tính thể tích.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000034\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100034\",\"code\":\"HKG-04\",\"title\":\"Hình nón: diện tích xung quanh và thể tích\",\"statement\":\"Hình nón có bán kính đáy 3 cm, đường sinh 5 cm. Tính diện tích xung quanh và thể tích.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000035\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100035\",\"code\":\"HKG-05\",\"title\":\"Hình trụ: diện tích toàn phần\",\"statement\":\"Hình trụ có chiều cao 10 cm, bán kính đáy 4 cm. Tính diện tích toàn phần.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000036\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100036\",\"code\":\"HKG-06\",\"title\":\"Mặt cầu ngoại tiếp hình lập phương\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8003-000000910001\",\"problemVersionId\":\"00000000-0000-7000-8003-000000910101\",\"code\":\"TUAN-11\",\"title\":\"Đề 1 SC-đáy\",\"statement\":\"Cho hình chóp S.ABCD có đáy là hình vuông cạnh 2, SA ⊥ (ABCD), SA = 2√2. Tính góc giữa SC và mặt đáy (độ).\",…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/assignments/01a2b099-4faa-75c1-af95-0052859fcc87/help-level",
+  "status": 200,
+  "res": "{\"assignmentId\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"targetKind\":\"graded\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"helpLevel\":\"off\",\"helpLevelLabel\":\"Tắt\",\"summary\":\"Trợ giúp: Tắt\",\"isDefault\":true,\"knowledgeCodes\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"name\":\"11A1\",\"grade\":11,\"academicYear\":\"2026–2027\",\"code\":\"HK-DKL9\",\"status\":\"active\",\"activeCount\":8,\"pendingCount\":0}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"code\":\"BC-01\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"classId\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"className\":\"11A1\",\"problemVersionId\":\"00000000-0000-7000-8005-200000000050\",\"rubric\":{\"id\":\"01a2b099-4f9c-757d-9041-2bd0c0c78921\",\"code\":\"RB-01\",\"version\":1,\"versionId\":\"01a2b099-4f9c-757e-89be-69a15fbd4dd6\",\"name\":\"Tính toán – khoảng cách\"},\"scale\":10.0,\"dueAt\":\"2027-01-09T13:00:00Z\",\"allowLate\":true,\"gradingMode\":\"ai_proposal\",\"gradingModeLabel\":\"AI đề xuất\",\"releaseMode\":\"on_return\",\"status\":\"assigned\",\"statusLabel\":\"Đã giao\",\"submissions\":1}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/grading/queue",
+  "status": 200,
+  "res": "{\"state\":\"ready\",\"dueAt\":\"2027-01-09T13:00:00Z\",\"assignmentId\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"returnable\":false,\"summary\":{\"waiting\":1,\"processing\":0,\"notSubmitted\":7,\"approved\":0,\"returned\":0},\"summaryLine\":\"1 chờ chấm · 7 chưa nộp · 0 đã duyệt\",\"assignments\":[{\"id\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"code\":\"BC-01\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"classId\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"className\":\"11A1\",\"dueAt\":\"2027-01-09T13:00:00Z\",\"status\":\"assigned\"}],\"items\":[{\"submissionId\":\"01a2b099-4fca-7006-8764-22e826f9cb8b\",\"code\":\"BN-01\",\"assignmentId\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"studentId\":\"01a2b099-4f84-757b-91ec-b46e90c19c06\",\"studentName\":\"Bình An\",\"status\":\"waiting\",\"statusLabel\":\"Chờ chấm\",\"flags\":[],\"submittedAt\":\"2026-12-26T04:26:07.174432Z\",\"pages\":2,\"version\":1,\"ai\":{\"aiDone\":true,\"shadow\":false,\"aiStatus\":\"proposed\",\"aiStatusLabel\":\"AI đề xuất\",\"aiFlags\":[],\"acceptAll\":true}}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"name\":\"11A1\",\"grade\":11,\"academicYear\":\"2026–2027\",\"code\":\"HK-DKL9\",\"status\":\"active\",\"activeCount\":8,\"pendingCount\":0}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"code\":\"BC-01\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"classId\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"className\":\"11A1\",\"problemVersionId\":\"00000000-0000-7000-8005-200000000050\",\"rubric\":{\"id\":\"01a2b099-4f9c-757d-9041-2bd0c0c78921\",\"code\":\"RB-01\",\"version\":1,\"versionId\":\"01a2b099-4f9c-757e-89be-69a15fbd4dd6\",\"name\":\"Tính toán – khoảng cách\"},\"scale\":10.0,\"dueAt\":\"2027-01-09T13:00:00Z\",\"allowLate\":true,\"gradingMode\":\"ai_proposal\",\"gradingModeLabel\":\"AI đề xuất\",\"releaseMode\":\"on_return\",\"status\":\"assigned\",\"statusLabel\":\"Đã giao\",\"submissions\":1}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/grading/queue?assignmentId=01a2b099-4faa-75c1-af95-0052859fcc87",
+  "status": 200,
+  "res": "{\"state\":\"ready\",\"dueAt\":\"2027-01-09T13:00:00Z\",\"assignmentId\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"returnable\":false,\"summary\":{\"waiting\":1,\"processing\":0,\"notSubmitted\":7,\"approved\":0,\"returned\":0},\"summaryLine\":\"1 chờ chấm · 7 chưa nộp · 0 đã duyệt\",\"assignments\":[{\"id\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"code\":\"BC-01\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"classId\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"className\":\"11A1\",\"dueAt\":\"2027-01-09T13:00:00Z\",\"status\":\"assigned\"}],\"items\":[{\"submissionId\":\"01a2b099-4fca-7006-8764-22e826f9cb8b\",\"code\":\"BN-01\",\"assignmentId\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"studentId\":\"01a2b099-4f84-757b-91ec-b46e90c19c06\",\"studentName\":\"Bình An\",\"status\":\"waiting\",\"statusLabel\":\"Chờ chấm\",\"flags\":[],\"submittedAt\":\"2026-12-26T04:26:07.174432Z\",\"pages\":2,\"version\":1,\"ai\":{\"aiDone\":true,\"shadow\":false,\"aiStatus\":\"proposed\",\"aiStatusLabel\":\"AI đề xuất\",\"aiFlags\":[],\"acceptAll\":true}}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments/01a2b099-4faa-75c1-af95-0052859fcc87/return",
+  "status": 200,
+  "res": "{\"assignmentId\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"status\":\"assigned\",\"statusLabel\":\"Đã giao\",\"approved\":0,\"waiting\":1,\"returnedCount\":0,\"canUndo\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/grading/submissions/01a2b099-4fca-7006-8764-22e826f9cb8b",
+  "status": 200,
+  "res": "{\"submissionId\":\"01a2b099-4fca-7006-8764-22e826f9cb8b\",\"code\":\"BN-01\",\"assignmentId\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"studentId\":\"01a2b099-4f84-757b-91ec-b46e90c19c06\",\"studentName\":\"Bình An\",\"status\":\"waiting\",\"statusLabel\":\"Chờ chấm\",\"flags\":[],\"submittedAt\":\"2026-12-26T04:26:07.174432Z\",\"pages\":2,\"version\":1,\"versionId\":\"01a2b099-4fcb-7121-b88b-f7e58d34a014\",\"submissionVersion\":1,\"assignment\":{\"id\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"code\":\"BC-01\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"classId\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"className\":\"11A1\",\"scale\":10.0,\"rubricCode\":\"RB-01\",\"rubricVersion\":1,\"rubricName\":\"Tính toán – khoảng cách\",\"status\":\"assigned\"},\"criteria\":[{\"ord\":1,\"name\":\"Hướng\",\"description\":\"Chọn đúng hướng giải (dựng hình, công thức cần dùng).\",\"maxPoints\":2.0},{\"ord\":2,\"name\":\"Các bước\",\"description\":\"Các bước biến đổi, tính toán đúng theo hướng đã chọn.\",\"maxPoints\":4.0},{\"ord\":3,\"name\":\"Kết quả\",\"description\":\"Đáp số đúng, đơn vị và dạng gọn.\",\"maxPoints\":2.0},{\"ord\":4,\"name\":\"Hình\",\"description\":\"Hình vẽ đúng, đủ yếu tố cần dựng.\",\"maxPoints\":1.0},{\"ord\":5,\"name\":\"Trình bày\",\"description\":\"Trình bày rõ, lập luận có căn cứ.\",\"maxPoints\":1.0}],\"ai\":{\"aiDone\":true,\"shadow\":false,\"aiStatus\":\"proposed\",\"aiStatusLabel\":\"AI đề xuất\",\"aiFlags\":[],\"acceptAll\":true}}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/submissions/01a2b099-4fca-7006-8764-22e826f9cb8b/proposal",
+  "status": 200,
+  "res": "{\"submissionId\":\"01a2b099-4fca-7006-8764-22e826f9cb8b\",\"submissionVersion\":1,\"proposalId\":\"01a2b099-5107-77f9-8fea-3de12ad03b34\",\"status\":\"proposed\",\"statusLabel\":\"AI đề xuất\",\"flags\":[],\"total\":10.00,\"scale\":10.00,\"confidence\":0.860,\"criteria\":[{\"ord\":1,\"name\":\"Hướng\",\"maxPoints\":2.00,\"aiPoints\":2.00,\"points\":2.00,\"reason\":\"Chọn đúng hướng: kẻ AH ⊥ SB, chứng minh AH ⊥ (SBC).\",\"region\":{\"h\":60,\"w\":480,\"x\":40,\"y\":60,\"trang\":1},\"confidence\":0.860,\"adjustments\":[],\"flags\":[]},{\"ord\":2,\"name\":\"Các bước\",\"maxPoints\":4.00,\"aiPoints\":4.00,\"points\":4.00,\"reason\":\"Các bước tính SB, AH theo hệ thức lượng.\",\"region\":{\"h\":60,\"w\":480,\"x\":40,\"y\":140,\"trang\":1},\"confidence\":0.860,\"adjustments\":[],\"flags\":[]},{\"ord\":3,\"name\":\"Kết quả\",\"maxPoints\":2.00,\"aiPoints\":2.00,\"points\":2.00,\"reason\":\"Đáp số cuối của bài.\",\"region\":{\"h\":60,\"w\":480,\"x\":40,\"y\":220,\"trang\":2},\"confidence\":0.860,\"adjustments\":[],\"flags\":[]},{\"ord\":4,\"name\":\"Hình\",\"maxPoints\":1.00,\"aiPoints\":1.00,\"points\":1.00,\"reason\":\"Hình chóp vẽ đủ đường cao SA và AH.\",\"region\":{\"h\":60,\"w\":480,\"x\":40,\"y\":300,\"trang\":2},\"confidence\":0.860,\"adjustments\":[],\"flags\":[]},{\"ord\":5,\"name\":\"Trình bày\",\"maxPoints\":1.00,\"aiPoints\":1.00,\"points\":1.00,\"reason\":\"Trình bày rõ, có căn cứ.\",\"region\":{\"h\":60,\"w\":480,\"x\":40,\"y\":380,\"trang\":2},\"confidence\":0.860,\"adjustments\":[],\"flags\":[]}],\"steps\":[{\"code\":\"B1\",\"points\":1,\"correct\":true,\"aiPoints\":1,\"onFigure\":false,\"dependsOn\":[],\"criterionOrd\":2},{\"code\":\"B2\",\"points\":1,\"correct\":true,\"aiPoints\":1,\"onFigure\":false,\"dependsOn\":[],\"criterionOrd\":2},{\"code\":\"B3\",\"points\":1,\"correct\":true,\"aiPoints\":1,\"onFigure\":false,\"dependsOn\":[],\"criterionOrd\":2},{\"code\":\"B4\",\"points\":1,\"correct\":true,\"aiPoints\":1,\"onFigure\":false,\"dependsOn\":[],\"criterionOrd\":2}],\"engine\":{\"status\":\"not_found\",\"statusLabel\":\"Không tìm thấy\",\"engineAnswer\":\"a√6/3\",\"disagree\":false,\"note\":\"Không thấy đáp số cuối trong bản đọc chữ\"},\"versions\":{\"problemVersionId\":\"00000000-0000-7000-8005-200000000050\",\"rubricVersionId\":\"01a2b099-4f9c-757e-89be-69a15fbd4dd6\",\"rubricVersion\":1,\"submissionVersion\":1,\"ocrVersion\":1,\"task\":\"grade\",\"model\":\"gia-lap-1\",\"promptVersion\":\"grade-v1/p1\",\"attempts\":1,\"tokens\":43589},\"createdAt\":\"2026-12-26T04:26:07.495903Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/submissions/01a2b099-4fcb-7121-b88b-f7e58d34a014/pages/1/url",
+  "status": 200,
+  "res": "{\"url\":\"/api/v1/files/images/01a2b099-4fcd-772b-80a8-7fd399889f08?o=00000000-0000-7000-8002-000000000100&exp=1798259477&sig=0qSW-Bgn8qzvt9vxHYSZzsCstJe0T0FN1rkyendCuQw\",\"expiresAt\":\"2026-12-26T04:31:17Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/submissions/01a2b099-4fcb-7121-b88b-f7e58d34a014/pages/2/url",
+  "status": 200,
+  "res": "{\"url\":\"/api/v1/files/images/01a2b099-4fd5-75fe-9525-1085a3855bb7?o=00000000-0000-7000-8002-000000000100&exp=1798259477&sig=8H5vWec9kwdOSadn6ONUzbaRpzM52avp4GigK_hApkc\",\"expiresAt\":\"2026-12-26T04:31:17Z\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/files/images/01a2b099-4fcd-772b-80a8-7fd399889f08?o=00000000-0000-7000-8002-000000000100&exp=1798259477&sig=0qSW-Bgn8qzvt9vxHYSZzsCstJe0T0FN1rkyendCuQw",
+  "req": "<image>",
+  "status": 200,
+  "res": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000��\u0000C\u0000\u0005\u0003\u0004\u0004\u0004\u0003\u0005\u0004\u0004\u0004\u0005\u0005\u0005\u0006\u0007\f\b\u0007\u0007\u0007\u0007\u000f\u000b\u000b\t\f\u0011\u000f\u0012\u0012\u0011\u000f\u0011\u0011\u0013\u0016\u001c\u0017\u0013\u0014\u001a\u0015\u0011\u0011\u0018!\u0018\u001a\u001d\u001d\u001f\u001f\u001f\u0013\u0017\"$\"\u001e$\u001c\u001e\u001f\u001e��\u0000C\u0001\u0005\u0005\u0005\u0007\u0006\u0007\u000e\b\b\u000e\u001e\u0014\u0011\u0014\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e��\u0000\u0011\b\u0006@\u0004�\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001��\u0000\u001f\u0000\u0000\u0001\u0005\u0001\u0001\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b��\u0000�\u0010\u0000\u0002\u0001\u0003\u0003\u0002\u0004\u0003\u0005\u0005\u0004\u0004\u0000\u0000\u0001}\u0001\u0002\u0003\u0000\u0004\u0011\u0005\u0012!1A\u0006\u0013Qa\u0007\"q\u00142���\b#B��\u0015R��$3br�\t\n\u0016\u0017\u0018\u0019\u001a%&'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz���������������������������������������������������������������������������\u0000\u001f\u0001\u0000\u0003\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b��\u0000�\u0011\u0000\u0002\u0001\u0002\u0004\u0004\u0003\u0004\u0007\u0005\u0004\u0004\u0000\u0001\u0002w\u0000\u0001\u0002\u0003\u0011\u0004\u0005!1\u0006\u0012AQ\u0007aq\u0013\"2�\b\u0014B����\t#3R�\u0015br�\n\u0016$4�%�\u0017\u0018\u0019\u001a&'()*56789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz��������������������������������������������������������������������������\u0000\f\u0003\u0001\u0000\u0002\u0011\u0003\u0011\u0000?\u0000�.�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u000f\u0015��(jfMe�f�d���y\u0004�\u000b\\K�\u0019u9��#�*\u0012aLF��9p\u0007$0~�þ3�o�u�wX�nt��\u001a_���̡�\"YL�����v�9E����\u0000���\u0003�+�c��H\f�Mu2\u0011<���e3Lw\u0006\u0007\r)�\u0006p��T\u0002�E�\t�0�W:\"���Wr�n��2�$�H$�#1w'j����\u0002��<��_\u0011<A\r����\u0005Ʀן�]I?�&Y�]2��\u0015`\u0011\t6$˰:�H��H,OM�����;מ\u000b��\r\u0013W�8���{9a�\u0016Vr�J�\u0007ʙg�\u0006\u0019n\u0000 \u0010G[w�\u0012�Ė�\"��~�jP�?��iD�5�A�p�S�A�\u0000Y�1<:.�\u000bj����\u0000\u0013y����XL�Lp�p\u0007�\u0012.\u0006\u0007\u0019�I \u0018:?�?�|f4\u0015�BZȚ��{�����KXd�6�n$^�y9�v\u0017\u0007�_\u0014����3ZO…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/files/images/01a2b099-4fd5-75fe-9525-1085a3855bb7?o=00000000-0000-7000-8002-000000000100&exp=1798259477&sig=8H5vWec9kwdOSadn6ONUzbaRpzM52avp4GigK_hApkc",
+  "req": "<image>",
+  "status": 200,
+  "res": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000��\u0000C\u0000\u0005\u0003\u0004\u0004\u0004\u0003\u0005\u0004\u0004\u0004\u0005\u0005\u0005\u0006\u0007\f\b\u0007\u0007\u0007\u0007\u000f\u000b\u000b\t\f\u0011\u000f\u0012\u0012\u0011\u000f\u0011\u0011\u0013\u0016\u001c\u0017\u0013\u0014\u001a\u0015\u0011\u0011\u0018!\u0018\u001a\u001d\u001d\u001f\u001f\u001f\u0013\u0017\"$\"\u001e$\u001c\u001e\u001f\u001e��\u0000C\u0001\u0005\u0005\u0005\u0007\u0006\u0007\u000e\b\b\u000e\u001e\u0014\u0011\u0014\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e��\u0000\u0011\b\u0006@\u0004�\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001��\u0000\u001f\u0000\u0000\u0001\u0005\u0001\u0001\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b��\u0000�\u0010\u0000\u0002\u0001\u0003\u0003\u0002\u0004\u0003\u0005\u0005\u0004\u0004\u0000\u0000\u0001}\u0001\u0002\u0003\u0000\u0004\u0011\u0005\u0012!1A\u0006\u0013Qa\u0007\"q\u00142���\b#B��\u0015R��$3br�\t\n\u0016\u0017\u0018\u0019\u001a%&'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz���������������������������������������������������������������������������\u0000\u001f\u0001\u0000\u0003\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b��\u0000�\u0011\u0000\u0002\u0001\u0002\u0004\u0004\u0003\u0004\u0007\u0005\u0004\u0004\u0000\u0001\u0002w\u0000\u0001\u0002\u0003\u0011\u0004\u0005!1\u0006\u0012AQ\u0007aq\u0013\"2�\b\u0014B����\t#3R�\u0015br�\n\u0016$4�%�\u0017\u0018\u0019\u001a&'()*56789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz��������������������������������������������������������������������������\u0000\f\u0003\u0001\u0000\u0002\u0011\u0003\u0011\u0000?\u0000�.�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u0002�(�\u000f\u0015�ϋ�]�X����W�Ӯ�����U����u�\t��h%U,'U�3�ă�\\)\u0000\u0011�xCů\u001e���[U���n���z��h_����8#1\u0011\u001a�v��$\u0005�\u0005o^�;���K�.Ya�K��\u0003{?�>Ь��q��\u0013�y\u0001t\n�;s�\u001c��>\u001e��I.&�K��� �{�ɮ�uL�]�6ѹ�\\�\u0016c�M\u0000a[�����\u0017�'���t��@\"�R�ey\u000e�\u0001�\t%E�E�%�\u0010����?�R𮏩Y�u=[U�Ҡ��壉g��\u0004��1�\b\u0016�V\u0004Ǹ���'��_�4�wJ�L�!i�ddr\u0012W����ѕІVWU`��\b\u0004Vd~\t��~\u001d�@��t����!+{8�9�G��Y����H���GC�\u0000³��x|m�xcR��YM{)������\u0016��`�B�\nDpY��T�x����ڏ�΀u?\u000eE��…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/features",
+  "status": 200,
+  "res": "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/my-classes",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"name\":\"11A1\",\"grade\":11,\"academicYear\":\"2026–2027\",\"code\":\"HK-DKL9\",\"status\":\"active\",\"activeCount\":8,\"pendingCount\":0}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/rubrics",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4f9c-757d-9041-2bd0c0c78921\",\"code\":\"RB-01\",\"name\":\"Tính toán – khoảng cách\",\"version\":1,\"versionId\":\"01a2b099-4f9c-757e-89be-69a15fbd4dd6\",\"scale\":10.0}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/graded-assignments",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"code\":\"BC-01\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"classId\":\"01a2b099-4f82-73b1-88aa-9cc634944f8c\",\"className\":\"11A1\",\"problemVersionId\":\"00000000-0000-7000-8005-200000000050\",\"rubric\":{\"id\":\"01a2b099-4f9c-757d-9041-2bd0c0c78921\",\"code\":\"RB-01\",\"version\":1,\"versionId\":\"01a2b099-4f9c-757e-89be-69a15fbd4dd6\",\"name\":\"Tính toán – khoảng cách\"},\"scale\":10.0,\"dueAt\":\"2027-01-09T13:00:00Z\",\"allowLate\":true,\"gradingMode\":\"ai_proposal\",\"gradingModeLabel\":\"AI đề xuất\",\"releaseMode\":\"on_return\",\"status\":\"assigned\",\"statusLabel\":\"Đã giao\",\"submissions\":1}]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/practice/problems",
+  "status": 200,
+  "res": "{\"items\":[{\"problemId\":\"00000000-0000-7000-8005-000000000050\",\"problemVersionId\":\"00000000-0000-7000-8005-200000000050\",\"code\":\"DKC-01\",\"title\":\"D-KC-01 · Khoảng cách từ A đến (SBC)\",\"statement\":\"Cho hình chóp S.ABCD đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a√2. Tính khoảng cách từ A đến mặt phẳng (SBC).\",\"problemKind\":\"plane\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000031\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100031\",\"code\":\"HKG-01\",\"title\":\"Hình chóp S.ABCD: tính góc giữa SD và mặt đáy\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"problemKind\":\"space\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000032\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100032\",\"code\":\"HKG-02\",\"title\":\"Hình lập phương: khoảng cách giữa AC và B′D′\",\"statement\":\"Cho hình lập phương ABCD.A′B′C′D′ cạnh a. Tính khoảng cách giữa AC và B′D′.\",\"problemKind\":\"space\",\"gradable\":true},{\"problemId\":\"00000000-0000-7000-8000-000000000033\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100033\",\"code\":\"HKG-03\",\"title\":\"Lăng trụ đứng tam giác đều: tính thể tích\",\"statement\":\"Lăng trụ đứng tam giác có đáy là tam giác đều cạnh 4 cm, chiều cao 6 cm. Tính thể tích.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000034\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100034\",\"code\":\"HKG-04\",\"title\":\"Hình nón: diện tích xung quanh và thể tích\",\"statement\":\"Hình nón có bán kính đáy 3 cm, đường sinh 5 cm. Tính diện tích xung quanh và thể tích.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000035\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100035\",\"code\":\"HKG-05\",\"title\":\"Hình trụ: diện tích toàn phần\",\"statement\":\"Hình trụ có chiều cao 10 cm, bán kính đáy 4 cm. Tính diện tích toàn phần.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8000-000000000036\",\"problemVersionId\":\"00000000-0000-7000-8000-000000100036\",\"code\":\"HKG-06\",\"title\":\"Mặt cầu ngoại tiếp hình lập phương\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\",\"problemKind\":\"space\",\"gradable\":false},{\"problemId\":\"00000000-0000-7000-8003-000000910001\",\"problemVersionId\":\"00000000-0000-7000-8003-000000910101\",\"code\":\"TUAN-11\",\"title\":\"Đề 1 SC-đáy\",\"statement\":\"Cho hình chóp S.ABCD có đáy là hình vuông cạnh 2, SA ⊥ (ABCD), SA = 2√2. Tính góc giữa SC và mặt đáy (độ).\",…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/assignments/01a2b099-4faa-75c1-af95-0052859fcc87/help-level",
+  "status": 200,
+  "res": "{\"assignmentId\":\"01a2b099-4faa-75c1-af95-0052859fcc87\",\"targetKind\":\"graded\",\"title\":\"Kiểm tra 15 phút – Khoảng cách\",\"helpLevel\":\"off\",\"helpLevelLabel\":\"Tắt\",\"summary\":\"Trợ giúp: Tắt\",\"isDefault\":true,\"knowledgeCodes\":[]}"
+ }
+]

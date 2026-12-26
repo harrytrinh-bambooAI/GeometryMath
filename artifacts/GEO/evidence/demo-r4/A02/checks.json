@@ -1,0 +1,29 @@
+[
+ {
+  "name": "nút \"Giao bài\" hiện kèm nhãn \"Sắp có\"",
+  "ok": true,
+  "obs": "Giao bài Sắp có"
+ },
+ {
+  "name": "\"Giao bài\" khoá (aria-disabled) và có chú giải",
+  "ok": true,
+  "obs": {
+   "ad": "true",
+   "title": "Sắp có: giao bài ngay từ màn này."
+  }
+ },
+ {
+  "name": "bấm cưỡng bức + Enter \"Giao bài\": không đổi màn, không gọi ghi",
+  "ok": true,
+  "obs": {
+   "sameUrl": true,
+   "sameText": true,
+   "reqs": []
+  }
+ },
+ {
+  "name": "không lỗi trắng",
+  "ok": true,
+  "obs": null
+ }
+]

@@ -1,0 +1,78 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Thử nghiệm
+Bài chấm
+Thử nghiệm
+Hàng chờ
+Thử nghiệm
+Thông báo
+Cài đặt
+Giáo viên
+Đang dùng câu trả lời mẫu
+← Hàng chờ
+Thử nghiệm
+BN-01 · Bình An · Kiểm tra 15 phút – Khoảng cách
+RB-01 v1 · Chờ chấm · Tin cậy 0,86
+Hướng (tối đa 2)
+AI 2
+
+Chọn đúng hướng: kẻ AH ⊥ SB, chứng minh AH ⊥ (SBC).
+
+Nhận
+Sửa
+Bỏ
+Các bước (tối đa 4)
+AI 4
+
+Các bước tính SB, AH theo hệ thức lượng.
+
+Nhận
+Sửa
+Bỏ
+Kết quả (tối đa 2)
+AI 2
+
+Đáp số cuối của bài.
+
+Nhận
+Sửa
+Bỏ
+Hình (tối đa 1)
+AI 1
+
+Hình chóp vẽ đủ đường cao SA và AH.
+
+Nhận
+Sửa
+Bỏ
+Trình bày (tối đa 1)
+AI 1
+
+Trình bày rõ, có căn cứ.
+
+Nhận
+Sửa
+Bỏ
+
+Tổng: 0 / 10
+
+Nhận cả bài
+Duyệt
+Phím tắt: J/K tiêu chí · A nhận · E sửa · X bỏ · Enter duyệt · Shift+A nhận cả bài
+➘ nhãn Thử nghiệm

@@ -1,0 +1,18 @@
+[
+ {
+  "name": "ai_call_log không tăng qua \"bài khác\" + \"xem thêm\"",
+  "ok": true,
+  "obs": {
+   "truoc": "51",
+   "sau": "51"
+  }
+ },
+ {
+  "name": "2 câu trả lời trong trao đổi",
+  "ok": null,
+  "obs": [
+   "[{\"role\":\"assistant\",\"text\":\"Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \\\"bài khác\\\". Thầy cô muốn hình gì?\"}]",
+   "[{\"role\":\"assistant\",\"text\":\"Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \\\"bài khác\\\". Thầy cô muốn hình gì?\"}]"
+  ]
+ }
+]

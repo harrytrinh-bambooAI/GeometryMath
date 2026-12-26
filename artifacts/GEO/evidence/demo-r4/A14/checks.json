@@ -1,0 +1,58 @@
+[
+ {
+  "name": "gv trang đã duyệt",
+  "ok": null,
+  "obs": [
+   "/gv/kho-de",
+   "/gv/theo-doi",
+   "/gv/soan-de",
+   "/gv/de-cua-toi",
+   "/gv/chinh-nhap",
+   "/gv/nhap-tu-tep",
+   "/gv/kho-de-cua-toi",
+   "/gv/bai-luyen",
+   "/gv/xuat-de",
+   "/gv/lop-hoc",
+   "/gv/bo-bai",
+   "/gv/ket-qua-lop",
+   "/gv/tong-quan",
+   "/gv/theo-doi-nhanh",
+   "/gv/giao-an",
+   "/gv/ra-de",
+   "/gv/kho-tri-thuc",
+   "/gv/rubric",
+   "/gv/bai-co-cham",
+   "/gv/hang-cho",
+   "/gv/tro-ly/thong-bao",
+   "/gv/cai-dat",
+   "/gv",
+   "/gv/de/00000000-0000-7000-8000-000000100036",
+   "/gv/giao-bai/00000000-0000-7000-8000-000000100036",
+   "/gv/bai-luyen/bao-cham-sai",
+   "/gv/bo-bai/moi",
+   "/gv/giao-an/moi"
+  ]
+ },
+ {
+  "name": "gv: không liên kết nào dẫn tới \"Lỗi sai của lớp\" (28 trang, 40 liên kết)",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "gõ thẳng đường dẫn (mã giả)",
+  "ok": null,
+  "obs": {
+   "blank": false,
+   "err": false,
+   "text": "Kho đề\nTheo dõi\nSoạn đề\nĐề của tôi\nChỉnh nháp\nNhập tệp\nKho của tôi\nBài luyện\nXuất đề\nLớp học\nBộ bài\nKết quả lớp\nTổng quan\nXem nhanh\nGiáo án\nRa đề\nKho TT\nRubric\nThử nghiệm\nBài chấm\nThử nghiệm\nHàng chờ\nThử nghiệm\nThông báo\nCài đặt\nGiáo viên\nĐang dùng câu trả lời mẫu\nCả lớp hay sai ở đâu\nKhông tìm thấy dữ liệu yêu cầu. (mã yêu cầu: 01a2b094-075b-743f-ad8d-40fa8dcb0259)"
+  }
+ },
+ {
+  "name": "gv: gõ thẳng đường dẫn không ra lỗi trắng",
+  "ok": true,
+  "obs": {
+   "blank": false,
+   "err": false
+  }
+ }
+]
