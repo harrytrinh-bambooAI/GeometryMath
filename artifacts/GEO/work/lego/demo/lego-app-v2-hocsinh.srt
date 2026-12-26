@@ -1,0 +1,99 @@
+1
+00:00:00,076 --> 00:00:04,650
+Chỉ cần tên và mã lớp, em đã thấy bài thầy cô giao.
+
+2
+00:00:05,012 --> 00:00:09,780
+Mỗi bài ghi rõ lời giải đã mở, đang khoá hay mở lúc mấy giờ.
+
+3
+00:00:09,800 --> 00:00:14,734
+Ở mục Tự khám phá, em mở hình chóp và xem như một mô hình.
+
+4
+00:00:16,452 --> 00:00:19,964
+Đổi chiều cao từ ba lên năm, hình vẽ lại ngay.
+
+5
+00:00:19,984 --> 00:00:22,480
+Đổi tiếp cạnh đáy thành bốn.
+
+6
+00:00:22,500 --> 00:00:24,796
+Số đo được đổi bằng ô nhập.
+
+7
+00:00:24,816 --> 00:00:28,803
+Giờ vào bài được giao: đề bên trên, hình ở giữa.
+
+8
+00:00:28,823 --> 00:00:32,917
+Kéo chuột để xoay, cạnh khuất tự chuyển thành nét đứt.
+
+9
+00:00:35,824 --> 00:00:40,422
+Có sẵn góc nhìn từ trên, từ trước, và nút Đặt lại.
+
+10
+00:00:40,963 --> 00:00:44,169
+Lăn chuột để phóng to hay thu nhỏ.
+
+11
+00:00:45,377 --> 00:00:50,669
+Chọn công cụ Điểm, chạm cạnh SC, lấy trung điểm: được điểm M.
+
+12
+00:00:50,689 --> 00:00:56,463
+Chạm ba điểm B, D, M, em có mặt phẳng và các giao tuyến.
+
+13
+00:01:01,463 --> 00:01:04,751
+Nối A với C, rồi B với D.
+
+14
+00:01:04,771 --> 00:01:07,329
+Máy đặt luôn giao điểm N.
+
+15
+00:01:08,110 --> 00:01:11,278
+Đường AM cắt mặt SBD ở đâu?
+
+16
+00:01:11,298 --> 00:01:14,038
+Em tìm ngay trong mặt SAC.
+
+17
+00:01:14,058 --> 00:01:16,985
+Nối A với M, S với N.
+
+18
+00:01:17,005 --> 00:01:19,495
+Hai đoạn cắt nhau tại điểm O.
+
+19
+00:01:19,515 --> 00:01:23,558
+Đo cạnh SD, máy cho kết quả a căn hai.
+
+20
+00:01:23,578 --> 00:01:26,904
+Còn góc mà đề đang hỏi thì máy giữ kín.
+
+21
+00:01:28,810 --> 00:01:32,208
+Bí thì xin gợi ý, mở từng mức một.
+
+22
+00:01:37,485 --> 00:01:39,622
+Hoặc hỏi trợ lý.
+
+23
+00:01:39,642 --> 00:01:43,496
+Câu trả lời đến từ AI, không lộ đáp số.
+
+24
+00:01:45,699 --> 00:01:49,036
+Bài đã mở lời giải thì em bấm xem từng bước.
+
+25
+00:01:49,056 --> 00:01:53,534
+Mỗi bước, hình tô đúng chỗ đang nói tới.

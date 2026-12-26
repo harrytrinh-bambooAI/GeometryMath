@@ -1,41 +1,240 @@
 {
-  "version": "v1.02",
-  "out": "lego-app-demo-v1.04.mp4",
-  "voice": "vi-VN-Chirp3-HD-Charon",
-  "segments": [
-    {"id": "intro", "scene": "mở đầu", "text": "Soạn đề hình học bằng cách trò chuyện. Bản này chạy bằng AI thật, model Sonnet."},
-    {"id": "a1", "scene": "1", "text": "Đây là màn Soạn đề. Thầy cô gõ điều kiện bằng lời thường, như đang nói với đồng nghiệp."},
-    {"id": "a2", "scene": "1", "text": "Hệ thống gắn nhãn cho câu vừa gõ: hình, đáy, quan hệ. Bấm vào thẻ là sửa được."},
-    {"id": "a3", "scene": "1", "text": "Còn thiếu câu hỏi, nên hệ thống hỏi lại và đưa sẵn nút chọn."},
-    {"id": "b1", "scene": "2", "text": "Thử một điều kiện mà kho đã có: chóp đáy hình vuông, tính thể tích."},
-    {"id": "b2", "scene": "2", "text": "Kho trả ngay các bài khớp đủ. Mở một bài: đề, đáp số và công thức hiển thị đầy đủ."},
-    {"id": "b3", "scene": "2", "text": "Nhãn nguồn ghi rõ đây là lời giải theo đề gốc."},
-    {"id": "c1", "scene": "3", "text": "Giờ đến yêu cầu khó hơn: đáy tam giác cân, có trung điểm, hỏi góc giữa hai mặt phẳng."},
-    {"id": "c2", "scene": "3", "text": "Hệ thống nói thẳng là chưa có bài khớp đủ, và đưa các bài gần nhất, khác đáy."},
-    {"id": "c3", "scene": "3", "text": "Bấm Tạo mới với AI. AI đang soạn đề và lời giải, mất khoảng vài chục giây."},
-    {"id": "c4", "scene": "3", "text": "AI vừa soạn một đề mới theo đúng yêu cầu."},
-    {"id": "c5review", "scene": "3", "text": "Máy ghi nhãn Cần xem lại, kèm lý do ngay bên dưới, để thầy cô biết vì sao phải kiểm."},
-    {"id": "c5ok", "scene": "3", "text": "Máy tự tính lại được đáp số, nên ghi nhãn đã kiểm chứng."},
-    {"id": "c6", "scene": "3", "text": "Lời giải được ghi rõ là của AI, thầy cô cần kiểm lại trước khi dùng."},
-    {"id": "d1", "scene": "4", "text": "Muốn đổi số, cứ nói với hệ thống: đổi độ dài cạnh bên thành ba a."},
-    {"id": "d2", "scene": "4", "text": "Đề chưa đổi ngay. Hệ thống đặt bản trước và bản sau để thầy cô so."},
-    {"id": "d3", "scene": "4", "text": "Bấm Nhận. AI đang soạn lại lời giải cho đề mới."},
-    {"id": "d4", "scene": "4", "text": "Đề đã theo số mới, lời giải cũng được soạn lại."},
-    {"id": "d5", "scene": "4", "text": "Thêm một ý hỏi cũng chỉ cần một câu: thêm câu tính thể tích khối chóp."},
-    {"id": "d6", "scene": "4", "text": "Bấm Nhận đề xuất. Lời giải được soạn lại lần nữa."},
-    {"id": "d7", "scene": "4", "text": "Đề giờ có thêm ý mới, lời giải đi kèm cũng được viết lại."},
-    {"id": "d8", "scene": "4", "text": "Đổi ý thì bấm Hoàn tác, bước vừa nhận được gỡ."},
-    {"id": "e1", "scene": "5", "text": "Ưng ý rồi thì bấm Chốt đề."},
-    {"id": "e2", "scene": "5", "text": "Dạng này chưa có, hệ thống tạo dạng mới ở trạng thái chờ soát, rồi lưu bài vào đó."},
-    {"id": "f1", "scene": "6", "text": "Bấm Ra đề mới, gõ lại đúng yêu cầu lúc nãy."},
-    {"id": "f2", "scene": "6", "text": "Lần này khớp đủ: chính là bài thầy cô vừa lưu vào kho."},
-    {"id": "f3", "scene": "6", "text": "Thấy lời giải AI có chỗ sai thì bấm Báo sai. Hệ thống ghi lại, không tính là đã kiểm."},
-    {"id": "g1", "scene": "7", "text": "Có đề trên giấy thì tải ảnh lên. Đây là ảnh cắt từ một trang đề thi thật."},
-    {"id": "g2", "scene": "7", "text": "AI đang đọc chữ trong ảnh."},
-    {"id": "g3", "scene": "7", "text": "AI đọc xong, và đánh dấu một chỗ nghi đề in lỗi. Thầy cô đối chiếu với ảnh rồi xác nhận."},
-    {"id": "g4", "scene": "7", "text": "Từ ảnh, hệ thống cũng gắn nhãn theo từng lớp."},
-    {"id": "g5", "scene": "7", "text": "Và đưa luôn bài tương tự đang có trong kho."},
-    {"id": "h1", "scene": "8", "text": "Thêm một ví dụ: ảnh này cố ý in sai một chữ."},
-    {"id": "h2", "scene": "8", "text": "AI chép đúng như trong ảnh, và đánh dấu chỗ nghi in lỗi để thầy cô soát. Cảm ơn thầy cô đã xem."}
-  ]
+ "version": "v1.03",
+ "out": "lego-app-demo-v1.05.mp4",
+ "shots": "../../../demo/shots-v1",
+ "raw": "10-lego-soan-de",
+ "cues": "lego-cues.json",
+ "voice": "vi-VN-Chirp3-HD-Charon",
+ "segments": [
+  {
+   "id": "v1-c00-s01",
+   "group": "intro",
+   "text": "Soạn đề hình học bằng cách trò chuyện."
+  },
+  {
+   "id": "v1-c00-s02",
+   "group": "intro",
+   "text": "Bản này chạy bằng AI thật, mô hình Sonnet."
+  },
+  {
+   "id": "v1-c01-s01",
+   "group": "a1",
+   "text": "Đây là màn Soạn đề."
+  },
+  {
+   "id": "v1-c01-s02",
+   "group": "a1",
+   "text": "Thầy cô gõ điều kiện bằng lời thường, như đang nói với đồng nghiệp."
+  },
+  {
+   "id": "v1-c01-s03",
+   "group": "a2",
+   "text": "Hệ thống gắn nhãn cho câu vừa gõ: hình, đáy, quan hệ."
+  },
+  {
+   "id": "v1-c01-s04",
+   "group": "a2",
+   "text": "Bấm vào thẻ là sửa được."
+  },
+  {
+   "id": "v1-c01-s05",
+   "group": "a3",
+   "text": "Còn thiếu câu hỏi, nên hệ thống hỏi lại và đưa sẵn nút chọn."
+  },
+  {
+   "id": "v1-c02-s01",
+   "group": "b1",
+   "text": "Thử một điều kiện mà kho đã có: chóp đáy hình vuông, tính thể tích."
+  },
+  {
+   "id": "v1-c02-s02",
+   "group": "b2",
+   "text": "Kho trả ngay các bài khớp đủ."
+  },
+  {
+   "id": "v1-c02-s03",
+   "group": "b2",
+   "text": "Mở một bài: đề, đáp số và công thức hiển thị đầy đủ."
+  },
+  {
+   "id": "v1-c02-s04",
+   "group": "b3",
+   "text": "Nhãn nguồn ghi rõ đây là lời giải theo đề gốc."
+  },
+  {
+   "id": "v1-c03-s01",
+   "group": "c1",
+   "text": "Giờ đến yêu cầu khó hơn: đáy tam giác cân, có trung điểm, hỏi góc giữa hai mặt phẳng."
+  },
+  {
+   "id": "v1-c03-s02",
+   "group": "c2",
+   "text": "Hệ thống nói thẳng là chưa có bài khớp đủ, và đưa các bài gần nhất, khác đáy."
+  },
+  {
+   "id": "v1-c03-s03",
+   "group": "c3",
+   "text": "Bấm Tạo mới với AI."
+  },
+  {
+   "id": "v1-c03-s04",
+   "group": "c3",
+   "text": "AI đang soạn đề và lời giải, mất khoảng vài chục giây."
+  },
+  {
+   "id": "v1-c03-s05",
+   "group": "c4",
+   "text": "AI vừa soạn một đề mới theo đúng yêu cầu."
+  },
+  {
+   "id": "v1-c03-s06",
+   "group": "c5review",
+   "text": "Máy ghi nhãn Cần xem lại, kèm lý do ngay bên dưới, để thầy cô biết vì sao phải kiểm."
+  },
+  {
+   "id": "v1-c03-s07",
+   "group": "c5ok",
+   "text": "Máy tự tính lại được đáp số, nên ghi nhãn đã kiểm chứng."
+  },
+  {
+   "id": "v1-c03-s08",
+   "group": "c6",
+   "text": "Lời giải được ghi rõ là của AI, thầy cô cần kiểm lại trước khi dùng."
+  },
+  {
+   "id": "v1-c04-s01",
+   "group": "d1",
+   "text": "Muốn đổi số, cứ nói với hệ thống: đổi độ dài cạnh bên thành ba a."
+  },
+  {
+   "id": "v1-c04-s02",
+   "group": "d2",
+   "text": "Đề chưa đổi ngay."
+  },
+  {
+   "id": "v1-c04-s03",
+   "group": "d2",
+   "text": "Hệ thống đặt bản trước và bản sau để thầy cô so."
+  },
+  {
+   "id": "v1-c04-s04",
+   "group": "d3",
+   "text": "Bấm Nhận."
+  },
+  {
+   "id": "v1-c04-s05",
+   "group": "d3",
+   "text": "AI đang soạn lại lời giải cho đề mới."
+  },
+  {
+   "id": "v1-c04-s06",
+   "group": "d4",
+   "text": "Đề đã theo số mới, lời giải cũng được soạn lại."
+  },
+  {
+   "id": "v1-c04-s07",
+   "group": "d5",
+   "text": "Thêm một ý hỏi cũng chỉ cần một câu: thêm câu tính thể tích khối chóp."
+  },
+  {
+   "id": "v1-c04-s08",
+   "group": "d6",
+   "text": "Bấm Nhận đề xuất."
+  },
+  {
+   "id": "v1-c04-s09",
+   "group": "d6",
+   "text": "Lời giải được soạn lại lần nữa."
+  },
+  {
+   "id": "v1-c04-s10",
+   "group": "d7",
+   "text": "Đề giờ có thêm ý mới, lời giải đi kèm cũng được viết lại."
+  },
+  {
+   "id": "v1-c04-s11",
+   "group": "d8",
+   "text": "Đổi ý thì bấm Hoàn tác, bước vừa nhận được gỡ."
+  },
+  {
+   "id": "v1-c05-s01",
+   "group": "e1",
+   "text": "Ưng ý rồi thì bấm Chốt đề."
+  },
+  {
+   "id": "v1-c05-s02",
+   "group": "e2",
+   "text": "Dạng này chưa có, hệ thống tạo dạng mới ở trạng thái chờ soát, rồi lưu bài vào đó."
+  },
+  {
+   "id": "v1-c06-s01",
+   "group": "f1",
+   "text": "Bấm Ra đề mới, gõ lại đúng yêu cầu lúc nãy."
+  },
+  {
+   "id": "v1-c06-s02",
+   "group": "f2",
+   "text": "Lần này khớp đủ: chính là bài thầy cô vừa lưu vào kho."
+  },
+  {
+   "id": "v1-c06-s03",
+   "group": "f3",
+   "text": "Thấy lời giải AI có chỗ sai thì bấm Báo sai."
+  },
+  {
+   "id": "v1-c06-s04",
+   "group": "f3",
+   "text": "Hệ thống ghi lại, không tính là đã kiểm."
+  },
+  {
+   "id": "v1-c07-s01",
+   "group": "g1",
+   "text": "Có đề trên giấy thì tải ảnh lên."
+  },
+  {
+   "id": "v1-c07-s02",
+   "group": "g1",
+   "text": "Đây là ảnh cắt từ một trang đề thi thật."
+  },
+  {
+   "id": "v1-c07-s03",
+   "group": "g2",
+   "text": "AI đang đọc chữ trong ảnh."
+  },
+  {
+   "id": "v1-c07-s04",
+   "group": "g3",
+   "text": "AI đọc xong, và đánh dấu một chỗ nghi đề in lỗi."
+  },
+  {
+   "id": "v1-c07-s05",
+   "group": "g3",
+   "text": "Thầy cô đối chiếu với ảnh rồi xác nhận."
+  },
+  {
+   "id": "v1-c07-s06",
+   "group": "g4",
+   "text": "Từ ảnh, hệ thống cũng gắn nhãn theo từng lớp."
+  },
+  {
+   "id": "v1-c07-s07",
+   "group": "g5",
+   "text": "Và đưa luôn bài tương tự đang có trong kho."
+  },
+  {
+   "id": "v1-c08-s01",
+   "group": "h1",
+   "text": "Thêm một ví dụ: ảnh này cố ý in sai một chữ."
+  },
+  {
+   "id": "v1-c08-s02",
+   "group": "h2",
+   "text": "AI chép đúng như trong ảnh, và đánh dấu chỗ nghi in lỗi để thầy cô soát."
+  },
+  {
+   "id": "v1-c08-s03",
+   "group": "h2",
+   "text": "Cảm ơn thầy cô đã xem."
+  }
+ ]
 }

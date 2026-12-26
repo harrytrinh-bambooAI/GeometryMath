@@ -1,0 +1,61 @@
+{
+ "version": "v1.01",
+ "voice": "vi-VN-Chirp3-HD-Charon",
+ "open": [
+  {
+   "id": "chung-open-s01",
+   "text": "Bamboo trình bày Hình Học Không Gian Cùng AI."
+  }
+ ],
+ "product": [
+  {
+   "id": "chung-product-s01",
+   "text": "Hình Học Không Gian Cùng AI dành cho học sinh và giáo viên Toán."
+  },
+  {
+   "id": "chung-product-s02",
+   "text": "Học sinh khám phá hình ba chiều.",
+   "hl": 0
+  },
+  {
+   "id": "chung-product-s03",
+   "text": "Giáo viên soạn đề bằng AI, với kho hơn ba nghìn bài.",
+   "hl": 1
+  },
+  {
+   "id": "chung-product-s04",
+   "text": "Thầy cô giao bài và theo dõi lớp.",
+   "hl": 2
+  },
+  {
+   "id": "chung-product-s05",
+   "text": "Đáp số máy tính lại được thì có dấu đã kiểm, chỗ chưa kiểm ghi rõ.",
+   "hl": "rule"
+  },
+  {
+   "id": "chung-product-s06",
+   "text": "Giáo viên là người quyết cuối.",
+   "hl": "rule"
+  }
+ ],
+ "toc": [
+  {
+   "id": "v3-toc-s01",
+   "text": "Loạt giới thiệu gồm ba video."
+  },
+  {
+   "id": "v3-toc-s02",
+   "text": "Video thứ ba: tương tác giữa thầy cô và học sinh."
+  }
+ ],
+ "end": [
+  {
+   "id": "chung-end-s01",
+   "text": "Cảm ơn thầy cô đã theo dõi."
+  },
+  {
+   "id": "chung-end-s02",
+   "text": "Mọi góp ý, xin liên hệ theo địa chỉ trên màn hình."
+  }
+ ]
+}

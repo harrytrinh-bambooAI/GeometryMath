@@ -20,7 +20,7 @@ const faces = Object.entries(RANGE).flatMap(([s, r]) => [400, 700, 800].map((w) 
 
 const css = `${faces}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1440px;height:900px;overflow:hidden;font-family:BVP,sans-serif;color:#fff;
+body{width:${width}px;height:${height}px;overflow:hidden;font-family:BVP,sans-serif;color:#fff;
   background:linear-gradient(100deg,#1F3D33,#274C42);position:relative}
 .c{position:absolute;border-radius:50%;background:#2F5D4F}
 .logo{position:absolute;left:80px;top:56px;width:210px}
@@ -55,7 +55,7 @@ h2{font-size:52px;line-height:1.22}
 .sum li{list-style:none;display:flex;gap:16px;font-size:23px;font-weight:700;margin-top:20px;line-height:1.45}
 .sum li:before{content:'';width:12px;height:12px;border-radius:50%;background:#C6D936;flex:none;margin-top:11px}
 .next{margin-top:22px;background:#C6D936;color:#1F3D33;border-radius:30px;padding:20px 30px;font-weight:800;font-size:22px;text-align:center}
-.cap{position:absolute;left:0;right:0;bottom:0;height:96px;background:#142A23;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 60px;font-size:24px;font-weight:700;line-height:1.45}
+.cap{position:absolute;left:0;right:0;bottom:0;height:112px;background:#142A23;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 60px;font-size:24px;font-weight:700;line-height:1.45}
 `;
 
 const cards = (list, hl) => `<div class="cards">${list.map((c, i) =>
@@ -64,28 +64,25 @@ const n = video.index;
 const next = brand.series[n]; // video kế tiếp (nếu có)
 
 const SLIDES = {
-  open: () => `<div class="eye">BambooAI presents</div><h1>${esc(brand.product.name)}</h1>
-    <div class="sub">${esc(video.subtitle)}</div><div class="slogan">${esc(brand.slogan)}</div><div class="web">${esc(brand.web)}</div>`,
-  bamboo: (hl) => `<div class="eye">${esc(brand.company.eyebrow)}</div><h2>${esc(brand.slogan)}</h2>
-    <div class="lead">${esc(brand.company.line)}</div>${cards(brand.company.cards, hl)}`,
+  open: () => `<div class="eye">Bamboo trình bày</div><h1>${esc(brand.product.name)}</h1>
+    <div class="sub">${esc(video.subtitle)}</div>`,
   product: (hl) => `<div class="eye">${esc(brand.product.eyebrow)}</div><h2>${esc(brand.product.name)}</h2>
     <div class="lead">${esc(brand.product.audience)}</div>${cards(brand.product.cards, hl)}
     <div class="rule${hl === 'rule' ? ' on' : ''}">${esc(brand.product.rule)}</div>`,
   toc: () => `<div class="eye">Mục lục</div><h2>${esc(brand.series_title)}</h2>${brand.series.map((s, i) =>
     `<div class="row${i + 1 === n ? ' on' : ''}"><div class="num">${i + 1}</div><div><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div>${
       i + 1 === n ? '<div class="badge">Đang xem</div>' : ''}</div>`).join('')}`,
-  end: () => `<div class="two"><div><div class="eye">BambooAI</div><h1>Cảm ơn</h1><div class="sub" style="font-size:54px">Thank you</div>
+  end: () => `<div class="two"><div><div class="eye">Bamboo</div><h1>Cảm ơn</h1><div class="sub" style="font-size:54px">Thank you</div>
     <div class="web" style="display:inline-block;margin-top:42px;font-size:30px">${esc(brand.email)}</div>
-    <div style="font-size:25px;font-weight:700;margin-top:18px">${esc(brand.web)}</div>
-    <div class="slogan">${esc(brand.slogan)}</div></div>
+    <div style="font-size:25px;font-weight:700;margin-top:18px">${esc(brand.web)}</div></div>
     <div><div class="sum"><h3>Trong video này</h3><ul>${video.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
     ${next ? `<div class="next">Video tiếp theo: ${esc(next.title)} →</div>` : ''}</div></div>`,
-  thumb: () => `<div class="eye">BambooAI presents · Video ${n}</div><h1>${esc(brand.product.name)}</h1>
+  thumb: () => `<div class="eye">Bamboo trình bày · Video ${n}</div><h1>${esc(brand.product.name)}</h1>
     <div class="sub" style="font-size:54px">${esc(video.subtitle)}</div><div class="web" style="margin-top:56px">${esc(brand.web)}</div>`,
 };
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({ viewport: { width, height } });
 let failed = false;
 for (const f of frames) {
   const html = `<!doctype html><meta charset="utf-8"><style>${css}</style>
@@ -107,7 +104,7 @@ for (const f of frames) {
     }).map((e) => e.tagName + '.' + e.className).slice(0, 5);
   });
   if (over.length) { console.error(`TRÀN ${f.name}: ${over.join(' ')}`); failed = true; }
-  // viewport cố định 1440x900; video khác cỡ được attach.py co giãn
+  // slide dựng đúng cỡ video thân (khung app 1440x900 + dải phụ đề 112)
   await page.screenshot({ path: join(outDir, `${f.name}.png`) });
 }
 await browser.close();

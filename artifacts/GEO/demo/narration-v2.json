@@ -1,0 +1,135 @@
+{
+ "version": "v1.00",
+ "voice": "vi-VN-Chirp3-HD-Charon",
+ "out": "../work/lego/demo/lego-app-v2-hocsinh.mp4",
+ "raw": "20-v2-hoc-sinh",
+ "cues": "v2-cues.json",
+ "shots": "shots-v2",
+ "segments": [
+  {
+   "id": "v2-c01-s01",
+   "group": "s1",
+   "text": "Chỉ cần tên và mã lớp, em đã thấy bài thầy cô giao."
+  },
+  {
+   "id": "v2-c01-s02",
+   "group": "s1b",
+   "text": "Mỗi bài ghi rõ lời giải đã mở, đang khoá hay mở lúc mấy giờ."
+  },
+  {
+   "id": "v2-c02-s01",
+   "group": "s2",
+   "text": "Ở mục Tự khám phá, em mở hình chóp và xem như một mô hình."
+  },
+  {
+   "id": "v2-c03-s01",
+   "group": "s3a",
+   "text": "Đổi chiều cao từ ba lên năm, hình vẽ lại ngay."
+  },
+  {
+   "id": "v2-c03-s02",
+   "group": "s3b",
+   "text": "Đổi tiếp cạnh đáy thành bốn."
+  },
+  {
+   "id": "v2-c03-s03",
+   "group": "s3b",
+   "text": "Số đo được đổi bằng ô nhập."
+  },
+  {
+   "id": "v2-c04-s01",
+   "group": "s4",
+   "text": "Giờ vào bài được giao: đề bên trên, hình ở giữa."
+  },
+  {
+   "id": "v2-c05-s01",
+   "group": "s5a",
+   "text": "Kéo chuột để xoay, cạnh khuất tự chuyển thành nét đứt."
+  },
+  {
+   "id": "v2-c05-s02",
+   "group": "s5b",
+   "text": "Có sẵn góc nhìn từ trên, từ trước, và nút Đặt lại."
+  },
+  {
+   "id": "v2-c05-s03",
+   "group": "s5c",
+   "text": "Lăn chuột để phóng to hay thu nhỏ."
+  },
+  {
+   "id": "v2-c06-s01",
+   "group": "s6",
+   "text": "Chọn công cụ Điểm, chạm cạnh SC, lấy trung điểm: được điểm M."
+  },
+  {
+   "id": "v2-c07-s01",
+   "group": "s7",
+   "text": "Chạm ba điểm B, D, M, em có mặt phẳng và các giao tuyến."
+  },
+  {
+   "id": "v2-c08-s01",
+   "group": "s8",
+   "text": "Nối A với C, rồi B với D."
+  },
+  {
+   "id": "v2-c08-s02",
+   "group": "s8",
+   "text": "Máy đặt luôn giao điểm N."
+  },
+  {
+   "id": "v2-c09-s01",
+   "group": "s9a",
+   "text": "Đường AM cắt mặt SBD ở đâu?"
+  },
+  {
+   "id": "v2-c09-s02",
+   "group": "s9a",
+   "text": "Em tìm ngay trong mặt SAC."
+  },
+  {
+   "id": "v2-c09-s03",
+   "group": "s9b",
+   "text": "Nối A với M, S với N."
+  },
+  {
+   "id": "v2-c09-s04",
+   "group": "s9b",
+   "text": "Hai đoạn cắt nhau tại điểm O."
+  },
+  {
+   "id": "v2-c10-s01",
+   "group": "s10a",
+   "text": "Đo cạnh SD, máy cho kết quả a căn hai."
+  },
+  {
+   "id": "v2-c10-s02",
+   "group": "s10b",
+   "text": "Còn góc mà đề đang hỏi thì máy giữ kín."
+  },
+  {
+   "id": "v2-c11-s01",
+   "group": "s11a",
+   "text": "Bí thì xin gợi ý, mở từng mức một."
+  },
+  {
+   "id": "v2-c11-s02",
+   "group": "s11b",
+   "text": "Hoặc hỏi trợ lý."
+  },
+  {
+   "id": "v2-c11-s03",
+   "group": "s11b",
+   "text": "Câu trả lời đến từ AI, không lộ đáp số."
+  },
+  {
+   "id": "v2-c12-s01",
+   "group": "s12a",
+   "text": "Bài đã mở lời giải thì em bấm xem từng bước."
+  },
+  {
+   "id": "v2-c12-s02",
+   "group": "s12b",
+   "text": "Mỗi bước, hình tô đúng chỗ đang nói tới."
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+1
+00:00:00,400 --> 00:00:03,381
+Bamboo trình bày Hình Học Không Gian Cùng AI.
+
+2
+00:00:06,400 --> 00:00:10,701
+Hình Học Không Gian Cùng AI dành cho học sinh và giáo viên Toán.
+
+3
+00:00:10,840 --> 00:00:13,173
+Học sinh khám phá hình ba chiều.
+
+4
+00:00:13,320 --> 00:00:17,501
+Giáo viên soạn đề bằng AI, với kho hơn ba nghìn bài.
+
+5
+00:00:17,640 --> 00:00:20,213
+Thầy cô giao bài và theo dõi lớp.
+
+6
+00:00:20,360 --> 00:00:24,349
+Đáp số máy tính lại được thì có dấu đã kiểm, chỗ chưa kiểm ghi rõ.
+
+7
+00:00:24,480 --> 00:00:26,381
+Giáo viên là người quyết cuối.
+
+8
+00:00:27,360 --> 00:00:30,053
+Loạt giới thiệu gồm ba video.
+
+9
+00:00:30,200 --> 00:00:33,661
+Video thứ ba: tương tác giữa thầy cô và học sinh.
+
+10
+00:00:34,255 --> 00:00:36,703
+Bắt đầu từ phía cô Lan.
+
+11
+00:00:36,723 --> 00:00:39,569
+Cô đăng nhập bằng mã của mình.
+
+12
+00:00:40,022 --> 00:00:45,826
+Vào là thấy việc hôm nay: bài đang giao, lời giải khoá, em chờ duyệt.
+
+13
+00:00:45,846 --> 00:00:49,574
+Cô mở bộ bài tuần mười sáu, đang để nháp.
+
+14
+00:00:49,594 --> 00:00:54,552
+Đặt hạn nộp và giờ mở lời giải, rồi giao cho lớp 11A1.
+
+15
+00:00:56,104 --> 00:01:00,990
+Đề còn cần xem lại thì máy nhắc, cô quyết định có giữ không.
+
+16
+00:01:04,884 --> 00:01:09,242
+Bên học sinh, Bình An đăng nhập và thấy thông báo bài mới.
+
+17
+00:01:11,241 --> 00:01:16,079
+Em mở bộ bài, làm đề lăng trụ, gõ đáp số rồi gửi.
+
+18
+00:01:18,357 --> 00:01:20,371
+Máy chấm ngay và báo đúng.
+
+19
+00:01:20,391 --> 00:01:23,717
+Cô Lan mở kết quả bộ tuần mười lăm.
+
+20
+00:01:26,933 --> 00:01:30,559
+Cả lớp nằm trong một bảng, không xếp hạng ai.
+
+21
+00:01:30,579 --> 00:01:35,225
+Bấm một ô, cô thấy em đã gửi gì và gửi mấy lượt.
+
+22
+00:01:42,851 --> 00:01:47,145
+AI tóm tắt theo từng đề, chưa đủ căn cứ thì nói rõ.
+
+23
+00:01:47,165 --> 00:01:51,451
+Lời giải còn khoá thì máy hỏi lại trước khi chiếu.
+
+24
+00:01:51,609 --> 00:01:54,767
+Cô chiếu lời giải từng bước trên lớp.
+
+25
+00:01:56,806 --> 00:02:01,227
+Với bài có hình, cô biết ai đã mở bài và ai đang hỏi gì.
+
+26
+00:02:01,247 --> 00:02:04,573
+Cô có thể mở lời giải ngay cho cả lớp.
+
+27
+00:02:12,144 --> 00:02:17,198
+Soạn đề mới: cô gõ như nói chuyện, máy tìm trong kho.
+
+28
+00:02:18,583 --> 00:02:21,837
+Rồi cô gõ thêm câu hỏi cần tính.
+
+29
+00:02:27,004 --> 00:02:31,602
+Kho chưa có bài khớp đủ, cô bấm tạo mới với AI.
+
+30
+00:02:33,175 --> 00:02:37,533
+AI đang soạn đề và lời giải, mất khoảng vài chục giây.
+
+31
+00:02:53,133 --> 00:02:58,706
+Muốn sửa, cô nói một câu: đổi SA thành a chia hai.
+
+32
+00:02:58,726 --> 00:03:03,300
+Máy đặt bản trước và bản sau để cô so, rồi cô bấm Nhận.
+
+33
+00:03:17,750 --> 00:03:21,556
+Cô kiểm lời giải, rồi chốt đề vào kho.
+
+34
+00:03:23,899 --> 00:03:26,467
+Đề mới nằm trong kho của cô.
+
+35
+00:03:26,487 --> 00:03:29,813
+Bấm Trình chiếu là đem lên lớp được ngay.
+
+36
+00:03:34,160 --> 00:03:36,493
+Cảm ơn thầy cô đã theo dõi.
+
+37
+00:03:36,640 --> 00:03:39,813
+Mọi góp ý, xin liên hệ theo địa chỉ trên màn hình.

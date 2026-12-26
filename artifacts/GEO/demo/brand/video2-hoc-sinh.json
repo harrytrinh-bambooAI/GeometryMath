@@ -1,0 +1,15 @@
+{
+  "index": 2,
+  "body": "../../work/lego/demo/lego-app-v2-hocsinh.mp4",
+  "out": "../GEO-demo-2-hoc-sinh-v1.00.mp4",
+  "thumb": "../GEO-demo-2-thumbnail.png",
+  "check": "../check-v2",
+  "subtitle": "Học sinh thao tác hình không gian",
+  "points": [
+    "Xem hình, đổi số đo, xoay, phóng to",
+    "Thêm điểm, đoạn, mặt phẳng, giao điểm",
+    "Đo đạc, mà đáp số đề hỏi vẫn kín",
+    "Gợi ý, hỏi trợ lý AI, lời giải từng bước"
+  ],
+  "narration": "video2-loi-doc.json"
+}

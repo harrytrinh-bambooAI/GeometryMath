@@ -23,7 +23,7 @@
       {"title": "Giáo viên soạn đề bằng AI", "text": "Kết hợp kho hơn 3.000 bài"},
       {"title": "Giao bài và theo dõi lớp", "text": "Thầy cô giao bài cho lớp và theo dõi việc làm bài"}
     ],
-    "rule": "Hình và đáp số được kiểm bằng tính toán · Giáo viên là người quyết cuối"
+    "rule": "Máy tính lại được thì đánh dấu đã kiểm, chỗ chưa kiểm ghi rõ · Giáo viên quyết cuối"
   },
   "series_title": "Ba video giới thiệu",
   "series": [

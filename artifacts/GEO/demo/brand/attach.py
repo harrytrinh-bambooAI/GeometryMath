@@ -9,8 +9,8 @@ sys.path.insert(0, str(HERE.parents[1] / "work/lego/demo/tools"))
 import narrate  # TTS: cùng giọng, cùng cache, cùng tts_chars.log, cùng cách đọc khoá với phần thân
 
 FPS, LEAD, GAP, TAIL, TARGET_DB = 25, 0.4, 0.25, 0.7, -20.0
-ORDER = ["open", "bamboo", "product", "toc", "end"]
-MIN = {"open": 6.0, "bamboo": 10.0, "product": 15.0, "toc": 7.0, "end": 7.0}
+ORDER = ["open", "product", "toc", "end"]
+MIN = {"open": 6.0, "product": 15.0, "toc": 7.0, "end": 7.0}
 MAX_NEW_CHARS = 1500  # trần ký tự của một bộ lời đọc slide
 
 
@@ -63,7 +63,7 @@ def main():
     for slide in ORDER:
         group = []
         for i, line in enumerate(lines[slide]):
-            mp3 = narrate.tts(line["text"], brand["voice"])
+            mp3 = narrate.tts(line["text"], brand["voice"], line["id"])
             lead = LEAD if i == 0 else 0.0
             group.append({"slide": slide, "name": f"{slide}-{i}", "caption": line["text"], "hl": line.get("hl"),
                           "mp3": mp3, "lead": lead, "speech": narrate.duration(mp3),

@@ -1,9 +1,9 @@
 {
   "index": 1,
-  "body": "../../work/lego/demo/lego-app-demo-v1.04.mp4",
-  "out": "../GEO-demo-1-soan-de-AI-v1.05.mp4",
+  "body": "../../work/lego/demo/lego-app-demo-v1.05.mp4",
+  "out": "../GEO-demo-1-soan-de-AI-v1.06.mp4",
   "thumb": "../GEO-demo-1-thumbnail.png",
-  "check": "../check-v105",
+  "check": "../check-v106",
   "subtitle": "Soạn đề bằng AI cho giáo viên Toán",
   "points": ["Gõ điều kiện bằng lời thường, hoặc đưa ảnh đề", "Tìm trong kho, hoặc tạo đề mới với AI", "Chỉnh đề bằng chat: nhận hoặc hoàn tác", "Máy gắn nhãn kiểm, thầy cô quyết cuối"],
   "narration": "video1-loi-doc.json"

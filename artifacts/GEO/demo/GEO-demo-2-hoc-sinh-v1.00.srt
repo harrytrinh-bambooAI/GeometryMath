@@ -1,0 +1,143 @@
+1
+00:00:00,400 --> 00:00:03,381
+Bamboo trình bày Hình Học Không Gian Cùng AI.
+
+2
+00:00:06,400 --> 00:00:10,701
+Hình Học Không Gian Cùng AI dành cho học sinh và giáo viên Toán.
+
+3
+00:00:10,840 --> 00:00:13,173
+Học sinh khám phá hình ba chiều.
+
+4
+00:00:13,320 --> 00:00:17,501
+Giáo viên soạn đề bằng AI, với kho hơn ba nghìn bài.
+
+5
+00:00:17,640 --> 00:00:20,213
+Thầy cô giao bài và theo dõi lớp.
+
+6
+00:00:20,360 --> 00:00:24,349
+Đáp số máy tính lại được thì có dấu đã kiểm, chỗ chưa kiểm ghi rõ.
+
+7
+00:00:24,480 --> 00:00:26,381
+Giáo viên là người quyết cuối.
+
+8
+00:00:27,360 --> 00:00:29,693
+Loạt giới thiệu gồm ba video.
+
+9
+00:00:29,840 --> 00:00:33,421
+Video thứ hai: học sinh thao tác hình ba chiều.
+
+10
+00:00:34,076 --> 00:00:38,650
+Chỉ cần tên và mã lớp, em đã thấy bài thầy cô giao.
+
+11
+00:00:39,012 --> 00:00:43,780
+Mỗi bài ghi rõ lời giải đã mở, đang khoá hay mở lúc mấy giờ.
+
+12
+00:00:43,800 --> 00:00:48,734
+Ở mục Tự khám phá, em mở hình chóp và xem như một mô hình.
+
+13
+00:00:50,452 --> 00:00:53,964
+Đổi chiều cao từ ba lên năm, hình vẽ lại ngay.
+
+14
+00:00:53,984 --> 00:00:56,480
+Đổi tiếp cạnh đáy thành bốn.
+
+15
+00:00:56,500 --> 00:00:58,796
+Số đo được đổi bằng ô nhập.
+
+16
+00:00:58,816 --> 00:01:02,803
+Giờ vào bài được giao: đề bên trên, hình ở giữa.
+
+17
+00:01:02,823 --> 00:01:06,917
+Kéo chuột để xoay, cạnh khuất tự chuyển thành nét đứt.
+
+18
+00:01:09,824 --> 00:01:14,422
+Có sẵn góc nhìn từ trên, từ trước, và nút Đặt lại.
+
+19
+00:01:14,963 --> 00:01:18,169
+Lăn chuột để phóng to hay thu nhỏ.
+
+20
+00:01:19,377 --> 00:01:24,669
+Chọn công cụ Điểm, chạm cạnh SC, lấy trung điểm: được điểm M.
+
+21
+00:01:24,689 --> 00:01:30,463
+Chạm ba điểm B, D, M, em có mặt phẳng và các giao tuyến.
+
+22
+00:01:35,463 --> 00:01:38,751
+Nối A với C, rồi B với D.
+
+23
+00:01:38,771 --> 00:01:41,329
+Máy đặt luôn giao điểm N.
+
+24
+00:01:42,110 --> 00:01:45,278
+Đường AM cắt mặt SBD ở đâu?
+
+25
+00:01:45,298 --> 00:01:48,038
+Em tìm ngay trong mặt SAC.
+
+26
+00:01:48,058 --> 00:01:50,985
+Nối A với M, S với N.
+
+27
+00:01:51,005 --> 00:01:53,495
+Hai đoạn cắt nhau tại điểm O.
+
+28
+00:01:53,515 --> 00:01:57,558
+Đo cạnh SD, máy cho kết quả a căn hai.
+
+29
+00:01:57,578 --> 00:02:00,904
+Còn góc mà đề đang hỏi thì máy giữ kín.
+
+30
+00:02:02,810 --> 00:02:06,208
+Bí thì xin gợi ý, mở từng mức một.
+
+31
+00:02:11,485 --> 00:02:13,622
+Hoặc hỏi trợ lý.
+
+32
+00:02:13,642 --> 00:02:17,496
+Câu trả lời đến từ AI, không lộ đáp số.
+
+33
+00:02:19,699 --> 00:02:23,036
+Bài đã mở lời giải thì em bấm xem từng bước.
+
+34
+00:02:23,056 --> 00:02:27,534
+Mỗi bước, hình tô đúng chỗ đang nói tới.
+
+35
+00:02:33,080 --> 00:02:35,413
+Cảm ơn thầy cô đã theo dõi.
+
+36
+00:02:35,560 --> 00:02:38,733
+Mọi góp ý, xin liên hệ theo địa chỉ trên màn hình.

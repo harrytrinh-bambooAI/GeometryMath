@@ -1,0 +1,15 @@
+{
+  "index": 3,
+  "body": "../../work/lego/demo/lego-app-v3-thaytro.mp4",
+  "out": "../GEO-demo-3-thay-tro-v1.00.mp4",
+  "thumb": "../GEO-demo-3-thumbnail.png",
+  "check": "../check-v3",
+  "subtitle": "Thầy cô và học sinh cùng làm việc",
+  "points": [
+    "Giao bộ bài, học sinh làm và được chấm",
+    "Xem kết quả cả lớp, chữa chỗ vướng",
+    "Theo dõi ai đã mở bài, ai đang hỏi",
+    "Soạn đề bằng AI rồi trình chiếu"
+  ],
+  "narration": "video3-loi-doc.json"
+}
