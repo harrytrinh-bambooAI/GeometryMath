@@ -1,0 +1,64 @@
+[
+ {
+  "name": "hiểu",
+  "ok": null,
+  "obs": {
+   "q": "lăng trụ đứng đáy tam giác vuông, tính thể tích",
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "calls": "11|30661|3787|89333|0"
+  }
+ },
+ {
+  "name": "đề",
+  "ok": null,
+  "obs": {
+   "stem": "Cho lăng trụ đứng ABC.A′B′C′ có đáy ABC là tam giác vuông tại B, $AB = 3a$, $AC = 5a$ và $A′B = 5a$ (với $a > 0$).",
+   "parts": [
+    "a) Tính độ dài cạnh BC và chiều cao AA′ của lăng trụ theo $a$.",
+    "b) Tính thể tích khối lăng trụ ABC.A′B′C′ theo $a$."
+   ],
+   "answer": "a) BC = 4a, AA′ = 4a; b) 24a³",
+   "solution": "Tam giác ABC vuông tại B nên BC² = AC² − AB² = (5a)² − (3a)² = 16a², suy ra BC = 4a.\nLăng trụ ABC.A′B′C′ là lăng trụ đứng nên AA′ ⊥ (ABC), do đó AA′ ⊥ AB và tam giác A′AB vuông tại A.\nTrong tam giác vuông A′AB: AA′² = A′B² − AB² = (5a)² − (3a)² = 16a², suy ra AA′ = 4a.\nDiện tích đáy là S = AB · BC / 2 = 3a · 4a / 2 = 6a².\nThể tích khối lăng trụ là V = S · AA′ = 6a² · 4a = 24a³.\nVậy BC = 4a, AA′ = 4a và V = 24a³.",
+   "machine": "ok",
+   "refusal": null,
+   "err": null,
+   "calls": "15|37179|5169|105916|0"
+  }
+ },
+ {
+  "name": "có đề + lời giải",
+  "ok": true,
+  "obs": {
+   "err": null
+  }
+ },
+ {
+  "name": "quét ký hiệu",
+  "ok": null,
+  "obs": {
+   "raw": [
+    "Đáp số: a) BC = 4a, AA′ = 4a; b)"
+   ],
+   "italicUnit": [],
+   "under": [],
+   "nTex": 28
+  }
+ },
+ {
+  "name": "không gạch dưới trần",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không đơn vị in nghiêng",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không công thức / phân số viết trần",
+  "ok": false,
+  "obs": [
+   "Đáp số: a) BC = 4a, AA′ = 4a; b)"
+  ]
+ }
+]

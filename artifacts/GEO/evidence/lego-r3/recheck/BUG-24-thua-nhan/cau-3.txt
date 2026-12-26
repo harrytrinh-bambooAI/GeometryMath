@@ -1,0 +1,65 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+vì sao cái kiềng ba chân đứng vững
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Câu hỏi
+Tính chất thừa nhận, cách xác định mặt phẳng
+Bài gợi ý
+Tại các nhà hàng, khách sạn, nhân viên phục vụ bàn thường xuyên phải bưng bê nhiều khay, đĩa đồ ăn khác nhau. Một trong những nguyên tắc nhân viên cần nhớ là khay phải được bưng bằng ít nhất 3 ngón tay. Hãy giải thích tại sao.
+Khớp đủ
+Một số chiếc bàn có thiết kế khung sắt là hai hình chữ nhật có thể xoay quanh một trục, mặt bàn là một tấm gỗ phẳng được đặt lên phần khung như trong Hình 4.6. Tính chất hình học nào giải thích việc mặt bàn có thể được giữ cố định bởi khung sắt? (Giả sử khung sắt chắc chắn và được đặt cân đối).
+Khớp đủ
+Khi trát tường, dụng cụ không thể thiếu của người thợ là thước dẹt dài (Hình 28). Công dụng của thước dẹt này là gì? Giải thích.
+Khớp đủ
+Đề bài
+Khớp đủ
+Tại các nhà hàng, khách sạn, nhân viên phục vụ bàn thường xuyên phải bưng bê nhiều khay, đĩa đồ ăn khác nhau. Một trong những nguyên tắc nhân viên cần nhớ là khay phải được bưng bằng ít nhất 3 ngón tay. Hãy giải thích tại sao.
+Đáp số: Ba ngón tay tạo thành một mặt phẳng cố định chứa mặt khay
+
+Lời giải theo đề gốc
+
+Việc bưng ít nhất 3 ngón tay sẽ tạo thành mặt phẳng cố định chứa mặt khay giúp cố định khay trong quá trình di chuyển.
+
+Nguồn: Chuyên đề toán thực tế quan hệ song song trong không gian (Toán 11), trang 19, Câu 4
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ vì sao cái kiềng ba chân đứng vững

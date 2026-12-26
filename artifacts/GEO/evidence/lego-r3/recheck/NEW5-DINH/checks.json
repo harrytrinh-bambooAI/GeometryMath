@@ -1,0 +1,107 @@
+[
+ {
+  "name": "bài có nút trong kho",
+  "ok": null,
+  "obs": {
+   "node": "E.DINH-VE-THEM",
+   "so": 2,
+   "csdl": "chot|2"
+  }
+ },
+ {
+  "name": "câu 1",
+  "ok": null,
+  "obs": {
+   "q": "bài phải dựng thêm một đỉnh mới tính được",
+   "tags": {
+    "H": "Chưa có",
+    "E": "Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)"
+   },
+   "matched": {
+    "items": 0,
+    "forms": 851
+   },
+   "sug": [],
+   "hit": [],
+   "next": "Thầy cô muốn hình gì?",
+   "reply": "Thầy cô muốn hình gì?",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 1 ra bài đúng nút trong 5 bài đầu",
+  "ok": false,
+  "obs": {
+   "q": "bài phải dựng thêm một đỉnh mới tính được",
+   "sug": []
+  }
+ },
+ {
+  "name": "câu 2",
+  "ok": null,
+  "obs": {
+   "q": "tứ diện đều, dựng thêm một đỉnh",
+   "tags": {
+    "H": "Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)",
+    "D": "Tam giác đều",
+    "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+    "E": "Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)",
+    "C": "Chưa có"
+   },
+   "matched": {
+    "items": 0,
+    "forms": 20
+   },
+   "sug": [],
+   "hit": [],
+   "next": "Hỏi về đại lượng nào?",
+   "reply": "Hỏi về đại lượng nào?",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 2 ra bài đúng nút trong 5 bài đầu",
+  "ok": false,
+  "obs": {
+   "q": "tứ diện đều, dựng thêm một đỉnh",
+   "sug": []
+  }
+ },
+ {
+  "name": "câu 3",
+  "ok": null,
+  "obs": {
+   "q": "bài cần vẽ thêm một điểm để tạo hình bình hành",
+   "tags": {
+    "H": "Chưa có",
+    "E": "Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)"
+   },
+   "matched": {
+    "items": 0,
+    "forms": 851
+   },
+   "sug": [],
+   "hit": [],
+   "next": "Thầy cô muốn hình gì?",
+   "reply": "Thầy cô muốn hình gì?",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 3 ra bài đúng nút trong 5 bài đầu",
+  "ok": false,
+  "obs": {
+   "q": "bài cần vẽ thêm một điểm để tạo hình bình hành",
+   "sug": []
+  }
+ },
+ {
+  "name": "tổng số bài khác nhau đúng nút đã được gợi ý",
+  "ok": null,
+  "obs": [
+   0,
+   2,
+   []
+  ]
+ }
+]

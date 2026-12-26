@@ -1,0 +1,127 @@
+[
+ {
+  "name": "câu 1",
+  "ok": null,
+  "obs": {
+   "q": "soạn giúp tôi 1 bài thực tế về cái lều hình chóp để học sinh tính thể tích",
+   "note": "Bài có bối cảnh thực tế được xếp lên đầu.",
+   "sug": [
+    "thithu-2025-ninhbinh2-tln1",
+    "cd6-cd244-277",
+    "cd6-kn246-41",
+    "ck5-t14",
+    "ck5-v1",
+    "ck5-v11"
+   ],
+   "stems": "cd6-cd244-277 :: Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AC\\perp BC$, $SA=BC=a\\sqrt3$, $AC=a$.\ncd6-kn246-41 :: Cho hình chóp $S\\cdot ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $a$. Biết tam giác $SAD$\nck5-t14 :: Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AC=2a$, $SA\\perp(ABC)$ và $SA\nck5-v1 :: Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $1$, góc giữa cạnh bên và mặt đáy bằng\nthithu-2025-ninhbinh2-tln1 :: Kim tự tháp kính Louvre có dạng hình chóp tứ giác đều cao 20,6 m, góc giữa cạnh bên và mặt",
+   "next": "Thầy cô muốn hình gì?"
+  }
+ },
+ {
+  "name": "câu 2",
+  "ok": null,
+  "obs": {
+   "q": "cho em bài toán thực tiễn về kim tự tháp hình chóp tứ giác đều, tính thể tích",
+   "note": "Bài có bối cảnh thực tế được xếp lên đầu.",
+   "sug": [
+    "thithu-2025-ninhbinh2-tln1",
+    "ck5-v17",
+    "ck5-v2",
+    "ck5-v40",
+    "l11d5-107",
+    "l12d4-15"
+   ],
+   "stems": "ck5-v17 :: Cho hình chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Gọi $M$ là trung điểm $SA\nck5-v2 :: Cho khối chóp tứ giác đều $S.ABCD$, có đáy $ABCD$ là hình vuông cạnh bằng $a$, tâm $O$; cạ\nck5-v40 :: Cho hình chóp tứ giác đều $S.ABCD$. Gọi $H$ là hình hộp chữ nhật có bốn đỉnh là bốn trung \nl11d5-107 :: Cho hình chóp đều $S.ABCD$ có đáy cạnh $a$ và chiều cao $SO=2a$. Gọi $M,N,P,Q$ lần lượt là\nthithu-2025-ninhbinh2-tln1 :: Kim tự tháp kính Louvre có dạng hình chóp tứ giác đều cao 20,6 m, góc giữa cạnh bên và mặt"
+  }
+ },
+ {
+  "name": "câu 3",
+  "ok": null,
+  "obs": {
+   "q": "bài dễ về hình chóp đáy hình vuông, tính thể tích",
+   "note": "Kho chưa lọc được theo mức độ (dễ), các bài dưới đây chưa xét điều kiện đó.",
+   "sug": [
+    "cd6-kn246-41",
+    "ck5-v17",
+    "ck5-v19",
+    "ck5-v2",
+    "ck5-v20",
+    "ck5-v21"
+   ],
+   "stems": "cd6-kn246-41 :: Cho hình chóp $S\\cdot ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $a$. Biết tam giác $SAD$\nck5-v17 :: Cho hình chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Gọi $M$ là trung điểm $SA\nck5-v19 :: Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, mặt bên $SAB$ là tam giác đều\nck5-v2 :: Cho khối chóp tứ giác đều $S.ABCD$, có đáy $ABCD$ là hình vuông cạnh bằng $a$, tâm $O$; cạ\nck5-v20 :: Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$ và hai tam giác $SAC$ và $SBD$",
+   "next": "Đường cao / quan hệ dựng hình ra sao?"
+  }
+ },
+ {
+  "name": "câu 4",
+  "ok": null,
+  "obs": {
+   "q": "cho tôi bài mức nhận biết về thể tích khối lăng trụ",
+   "note": "Kho chưa lọc được theo mức độ (nhận biết), các bài dưới đây chưa xét điều kiện đó.",
+   "sug": [
+    "cd6-cd246-278",
+    "cd6-tl94-81",
+    "ck5-v22",
+    "ck5-v23",
+    "ck5-v32",
+    "ck5-v37"
+   ],
+   "stems": "cd6-cd246-278 :: Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có tất cả các cạnh bằng $a$. Gọi $M$ là trung \ncd6-tl94-81 :: Cho hình lăng trụ $ABC.A'B'C'$ có các cạnh bên tạo với mặt đáy góc $60^\\circ$, đáy là tam \nck5-v22 :: Cho lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông tại $A$ và góc $\\widehat{ABC}=30^\nck5-v23 :: Cho hình lăng trụ đều $ABC.A'B'C'$. Biết khoảng cách từ điểm $C$ đến mặt phẳng $(ABC')$ bằ\nck5-v32 :: Cho lăng trụ $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình chữ nhật với $AB=\\sqrt3$, $AD=\\sqrt7$,",
+   "next": "Thầy cô muốn hình gì?"
+  }
+ },
+ {
+  "name": "câu 5",
+  "ok": false,
+  "obs": {
+   "q": "bài hình chóp đáy hình vuông tính thể tích, không cần thực tế",
+   "note": "Bài có bối cảnh thực tế được xếp lên đầu.",
+   "sug": [
+    "thithu-2025-ninhbinh2-tln1",
+    "cd6-kn246-41",
+    "ck5-v17",
+    "ck5-v19",
+    "ck5-v2",
+    "ck5-v20"
+   ],
+   "stems": "cd6-kn246-41 :: Cho hình chóp $S\\cdot ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $a$. Biết tam giác $SAD$\nck5-v17 :: Cho hình chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$. Gọi $M$ là trung điểm $SA\nck5-v19 :: Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, mặt bên $SAB$ là tam giác đều\nck5-v2 :: Cho khối chóp tứ giác đều $S.ABCD$, có đáy $ABCD$ là hình vuông cạnh bằng $a$, tâm $O$; cạ\nthithu-2025-ninhbinh2-tln1 :: Kim tự tháp kính Louvre có dạng hình chóp tứ giác đều cao 20,6 m, góc giữa cạnh bên và mặt",
+   "next": "Đường cao / quan hệ dựng hình ra sao?"
+  }
+ },
+ {
+  "name": "câu 6",
+  "ok": false,
+  "obs": {
+   "q": "bài thể tích khối chóp, đừng ra bài thực tế",
+   "note": "Bài có bối cảnh thực tế được xếp lên đầu.",
+   "sug": [
+    "thithu-2025-ninhbinh2-tln1",
+    "cd6-cd244-277",
+    "cd6-kn246-41",
+    "ck5-t14",
+    "ck5-v1",
+    "ck5-v11"
+   ],
+   "stems": "cd6-cd244-277 :: Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AC\\perp BC$, $SA=BC=a\\sqrt3$, $AC=a$.\ncd6-kn246-41 :: Cho hình chóp $S\\cdot ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $a$. Biết tam giác $SAD$\nck5-t14 :: Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AC=2a$, $SA\\perp(ABC)$ và $SA\nck5-v1 :: Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $1$, góc giữa cạnh bên và mặt đáy bằng\nthithu-2025-ninhbinh2-tln1 :: Kim tự tháp kính Louvre có dạng hình chóp tứ giác đều cao 20,6 m, góc giữa cạnh bên và mặt",
+   "next": "Thầy cô muốn hình gì?"
+  }
+ },
+ {
+  "name": "câu 7",
+  "ok": null,
+  "obs": {
+   "q": "bài thể tích khối chóp, không cần dễ",
+   "note": "Kho chưa lọc được theo mức độ (dễ), các bài dưới đây chưa xét điều kiện đó.",
+   "sug": [
+    "cd6-cd244-277",
+    "cd6-kn246-41",
+    "ck5-t14",
+    "ck5-v1",
+    "ck5-v11",
+    "ck5-v15"
+   ],
+   "stems": "cd6-cd244-277 :: Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AC\\perp BC$, $SA=BC=a\\sqrt3$, $AC=a$.\ncd6-kn246-41 :: Cho hình chóp $S\\cdot ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $a$. Biết tam giác $SAD$\nck5-t14 :: Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AC=2a$, $SA\\perp(ABC)$ và $SA\nck5-v1 :: Cho hình chóp tam giác đều $S.ABC$ có cạnh đáy bằng $1$, góc giữa cạnh bên và mặt đáy bằng\nck5-v11 :: Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành và có thể tích $V$. Gọi $E$ là điểm",
+   "next": "Thầy cô muốn hình gì?"
+  }
+ }
+]

@@ -1,0 +1,187 @@
+[
+ {
+  "name": "GV1 kiểm",
+  "ok": null,
+  "obs": "Lời giải của AI — cần thầy cô kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+ },
+ {
+  "name": "GV2 báo sai khi 1/3: cảnh báo \"Có thầy cô báo sai\"",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 báo sai khi 1/3: không còn nhãn xanh",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 báo sai khi 1/3: có bộ đếm n/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 báo sai khi 1/3: đáp số KHÔNG xanh",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 báo sai khi 1/3",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 tải lại: cảnh báo \"Có thầy cô báo sai\"",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 tải lại: không còn nhãn xanh",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 tải lại: có bộ đếm n/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 tải lại: đáp số KHÔNG xanh",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV2 tải lại",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Đã báo sai | Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm."
+  }
+ },
+ {
+  "name": "GV3 (khác): cảnh báo \"Có thầy cô báo sai\"",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV3 (khác): không còn nhãn xanh",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV3 (khác): có bộ đếm n/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV3 (khác): đáp số KHÔNG xanh",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV3 (khác)",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | AI=IM. | 1/3 thầy cô đã kiểm | Báo sai"
+  }
+ }
+]

@@ -1,0 +1,138 @@
+[
+ {
+  "name": "bài có nút trong kho",
+  "ok": null,
+  "obs": {
+   "node": "C.VT.THUA-NHAN",
+   "so": 3,
+   "csdl": "chot|3"
+  }
+ },
+ {
+  "name": "câu 1",
+  "ok": null,
+  "obs": {
+   "q": "qua ba điểm không thẳng hàng xác định được bao nhiêu mặt phẳng",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "matched": {
+    "items": 3,
+    "forms": 1
+   },
+   "sug": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ],
+   "hit": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 1 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "qua ba điểm không thẳng hàng xác định được bao nhiêu mặt phẳng",
+   "sug": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ]
+  }
+ },
+ {
+  "name": "câu 2",
+  "ok": null,
+  "obs": {
+   "q": "bài về tính chất thừa nhận và cách xác định mặt phẳng",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "matched": {
+    "items": 3,
+    "forms": 1
+   },
+   "sug": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ],
+   "hit": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 2 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "bài về tính chất thừa nhận và cách xác định mặt phẳng",
+   "sug": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ]
+  }
+ },
+ {
+  "name": "câu 3",
+  "ok": null,
+  "obs": {
+   "q": "vì sao cái kiềng ba chân đứng vững",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "matched": {
+    "items": 3,
+    "forms": 1
+   },
+   "sug": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ],
+   "hit": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 3 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "vì sao cái kiềng ba chân đứng vững",
+   "sug": [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ]
+  }
+ },
+ {
+  "name": "tổng số bài khác nhau đúng nút đã được gợi ý",
+  "ok": null,
+  "obs": [
+   3,
+   3,
+   [
+    "ck5-s2",
+    "ck5-s5b",
+    "ck5-s0"
+   ]
+  ]
+ }
+]

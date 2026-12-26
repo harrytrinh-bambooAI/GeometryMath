@@ -1,0 +1,68 @@
+[
+ {
+  "name": "hiểu",
+  "ok": null,
+  "obs": {
+   "q": "soạn giúp tôi 1 bài thực tế về cái lều hình chóp để học sinh tính thể tích",
+   "reply": "Mời thầy cô xem bài gợi ý. Thầy cô muốn hình gì?",
+   "calls": "1|5874|178|13875|0"
+  }
+ },
+ {
+  "name": "đề",
+  "ok": null,
+  "obs": {
+   "stem": "Một chiếc lều cắm trại có dạng hình chóp tứ giác đều $S.ABCD$, đáy $ABCD$ là hình vuông cạnh $3$ m, $O$ là tâm của đáy. Gọi $M$ là trung điểm của cạnh $BC$, người ta đo được đoạn $SM = 2{,}5$ m.",
+   "parts": [
+    "a) Tính chiều cao $SO$ của chiếc lều.",
+    "b) Tính thể tích phần không gian bên trong lều (coi bề dày của vải lều không đáng kể)."
+   ],
+   "answer": "a) 2 m; b) 6 m³",
+   "solution": "Vì S.ABCD là hình chóp tứ giác đều có tâm đáy O nên SO ⊥ (ABCD), suy ra SO ⊥ OM và SO là chiều cao của lều.\nĐáy ABCD là hình vuông cạnh 3 m, O là tâm và M là trung điểm BC nên OM = AB / 2 = 3 / 2 = 1,5 m.\nTam giác SOM vuông tại O nên SO = √(SM² − OM²) = √(2,5² − 1,5²) = 2 m.\nDiện tích đáy lều là S_ABCD = 3² = 9 m².\nVậy thể tích phần không gian bên trong lều là V = 9 · 2 / 3 = 6 m³.",
+   "machine": "review",
+   "refusal": null,
+   "err": null,
+   "calls": "5|12283|1770|45318|0"
+  }
+ },
+ {
+  "name": "có đề + lời giải",
+  "ok": true,
+  "obs": {
+   "err": null
+  }
+ },
+ {
+  "name": "quét ký hiệu",
+  "ok": null,
+  "obs": {
+   "raw": [
+    "Đáp số (máy chưa kiểm): a) 2 m; b) 6 m³",
+    "Diện tích đáy lều là m².",
+    "Vậy thể tích phần không gian bên trong lều là m³."
+   ],
+   "italicUnit": [],
+   "under": [],
+   "nTex": 23
+  }
+ },
+ {
+  "name": "không gạch dưới trần",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không đơn vị in nghiêng",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không công thức / phân số viết trần",
+  "ok": false,
+  "obs": [
+   "Đáp số (máy chưa kiểm): a) 2 m; b) 6 m³",
+   "Diện tích đáy lều là m².",
+   "Vậy thể tích phần không gian bên trong lều là m³."
+  ]
+ }
+]

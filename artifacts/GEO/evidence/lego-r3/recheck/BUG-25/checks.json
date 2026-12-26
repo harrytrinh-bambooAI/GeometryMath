@@ -1,0 +1,145 @@
+[
+ {
+  "name": "câu",
+  "ok": null,
+  "obs": {
+   "q": "bài toạ độ trong không gian về lực cân bằng",
+   "t": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36",
+    "oxd5-38"
+   ]
+  }
+ },
+ {
+  "name": "\"bài toạ độ trong không gian về lực cân bằng\" → Oxyz",
+  "ok": true,
+  "obs": {
+   "t": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36"
+   ]
+  }
+ },
+ {
+  "name": "câu",
+  "ok": null,
+  "obs": {
+   "q": "tọa độ trong không gian, tính hợp lực của hai lực",
+   "t": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36",
+    "oxd5-38"
+   ]
+  }
+ },
+ {
+  "name": "\"tọa độ trong không gian, tính hợp lực của hai lực\" → Oxyz",
+  "ok": true,
+  "obs": {
+   "t": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36"
+   ]
+  }
+ },
+ {
+  "name": "câu",
+  "ok": null,
+  "obs": {
+   "q": "bài tập toạ độ trong không gian tính công của lực",
+   "t": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36",
+    "oxd5-38"
+   ]
+  }
+ },
+ {
+  "name": "\"bài tập toạ độ trong không gian tính công của lực\" → Oxyz",
+  "ok": true,
+  "obs": {
+   "t": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36"
+   ]
+  }
+ },
+ {
+  "name": "câu",
+  "ok": null,
+  "obs": {
+   "q": "bài hình chóp trong không gian, tính hợp lực bằng vectơ",
+   "t": {
+    "H": "Hình chóp",
+    "C": "Ứng dụng vectơ: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w10",
+    "ck5-w3",
+    "ck5-w4",
+    "ck5-w17",
+    "thithu-2025-namdinhhk2-ds3"
+   ]
+  }
+ },
+ {
+  "name": "\"bài hình chóp trong không gian, tính hợp lực bằng vectơ\" → hình không gian",
+  "ok": true,
+  "obs": {
+   "t": {
+    "H": "Hình chóp",
+    "C": "Ứng dụng vectơ: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w10",
+    "ck5-w3",
+    "ck5-w4",
+    "ck5-w17",
+    "thithu-2025-namdinhhk2-ds3"
+   ]
+  }
+ }
+]

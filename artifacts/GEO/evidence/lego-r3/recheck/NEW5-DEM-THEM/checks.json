@@ -1,0 +1,68 @@
+[
+ {
+  "name": "tứ diện đều, dựng thêm một đỉnh để tính góc",
+  "ok": null,
+  "obs": {
+   "matched": {
+    "items": 12,
+    "forms": 3
+   },
+   "dung_nut": [
+    "cd6-ct200-61"
+   ],
+   "top5": [
+    "cd6-ct200-61",
+    "cd6-tl5-95",
+    "ck5-w35",
+    "lop11c7-cdqhvgtk-p131-c30chot",
+    "lop11c7-pnl-p15-trcnghimc14"
+   ]
+  }
+ },
+ {
+  "name": "hình chóp, dựng thêm điểm ngoài đáy rồi tính khoảng cách",
+  "ok": null,
+  "obs": {
+   "matched": {
+    "items": 208,
+    "forms": 69
+   },
+   "dung_nut": [],
+   "top5": [
+    "cd6-cd153-239",
+    "cd6-cd173-55",
+    "cd6-cd174-56",
+    "cd6-cd244-277",
+    "cd6-ct100-7"
+   ],
+   "next": "Thầy cô muốn hình gì?"
+  }
+ },
+ {
+  "name": "khoảng cách giữa hai đường thẳng song song",
+  "ok": null,
+  "obs": {
+   "matched": {
+    "items": 7,
+    "forms": 6
+   },
+   "dung_nut": [
+    "cd6-cd172-54",
+    "cd6-cd216-50",
+    "cd6-tl87-91",
+    "lop11c7-pnl-p148-vd21",
+    "lop11-180",
+    "lop11c7-pnl-p160-ngsaic16",
+    "lop11c7-pnl-p162-ngsaic20"
+   ],
+   "top5": [
+    "cd6-cd172-54",
+    "cd6-cd216-50",
+    "cd6-tl87-91",
+    "lop11c7-pnl-p148-vd21",
+    "lop11-180"
+   ],
+   "next": "Thầy cô muốn hình gì?"
+  }
+ }
+]

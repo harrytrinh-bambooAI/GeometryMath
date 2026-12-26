@@ -1,0 +1,1298 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+trong không gian Oxyz, tính hợp lực của hai lực
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Miền
+Tọa độ Oxyz (lớp 12)
+O
+Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công
+Bài gợi ý
+Một chiếc máy đo đạc trắc địa được đặt trên một giá đỡ ba chân với điểm đặt 
+𝑆
+(
+0
+;
+0
+;
+4
+)
+S(0;0;4) và các điểm tiếp xúc với mặt đất của ba chân lần lượt là 
+𝐴
+(
+−
+2
+;
+0
+;
+0
+)
+A(−2;0;0), 
+𝐵
+(
+1
+;
+3
+;
+0
+)
+B(1;
+3
+	​
+
+;0), 
+𝐶
+(
+1
+;
+−
+3
+;
+0
+)
+C(1;−
+3
+	​
+
+;0). Biết rằng trọng lực tác dụng lên chiếc máy có độ lớn là 
+30
+𝑁
+30N và được phân bố thành ba lực 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+ có độ lớn bằng nhau như hình dưới. Tính tích vô hướng của 
+𝐹
+⃗
+1
+⋅
+𝐹
+⃗
+2
+F
+1
+	​
+
+⋅
+F
+2
+	​
+
+.
+Khớp đủ
+Một thiết bị thăm dò đáy biển được đẩy bở một lực 
+𝑓
+⃗
+=
+(
+5
+;
+2
+;
+−
+7
+)
+f
+	​
+
+=(5;2;−7) (đơn vị: N) giúp thiết bị thực hiện độ dời 
+𝑎
+⃗
+=
+(
+10
+;
+20
+;
+−
+20
+)
+a
+=(10;20;−20) (đơn vị: m). Gọi 
+𝐴
+A là công sinh bởi lực 
+𝑓
+⃗
+f
+	​
+
+. Giá trị của 
+𝐴
+A là
+Khớp đủ
+Tìm công do lực 
+𝐹
+=
+8
+𝑖
+⃗
+−
+6
+𝑗
+⃗
++
+9
+𝑘
+⃗
+F=8
+i
+−6
+j
+	​
+
++9
+k
+ thực hiện làm di chuyển một vật từ điểm 
+𝐴
+(
+0
+;
+10
+;
+8
+)
+A(0;10;8) đến điểm 
+𝐵
+(
+6
+;
+12
+;
+20
+)
+B(6;12;20) dọc theo một đường thẳng. Khoảng cách được đo bằng mét, lực tính bằng Newton và công tính bằng Jun.
+Khớp đủ
+Khi chuyển động trong không gian, máy bay luôn chịu tác động của bốn lực chính: lực đẩy của động cơ, lực cản của không khí, trọng lực và lực nâng khí động học. Lực cản của không khí ngược hướng với lực đẩy của động cơ và có độ lớn tỉ lệ thuận với bình phương vận tốc máy bay. Một chiếc máy bay tăng vận tốc từ 
+900
+900 km/h lên 
+920
+920 km/h, trong quá trình tăng tốc máy bay giữ nguyên hướng bay. Lực cản của không khí khi máy bay đạt vận tốc 
+900
+900 km/h và 
+920
+920 km/h lần lượt được biểu diễn bởi hai vectơ 
+𝐹
+⃗
+1
+F
+1
+	​
+
+ và 
+𝐹
+⃗
+2
+F
+2
+	​
+
+. Biết 
+𝐹
+⃗
+1
+=
+𝑘
+𝐹
+⃗
+2
+F
+1
+	​
+
+=k
+F
+2
+	​
+
+ với 
+𝑘
+k là một số thực dương nào đó. Tính giá trị của 
+𝑘
+k (làm tròn kết quả đến chữ số thập phân thứ hai).
+Khớp đủ
+Một bình cá cảnh có dạng một chỏm cầu được đặt trên một chân đế (tham khảo hình vẽ). Biết tổng khối lượng bể cá là 
+20
+20kg, ba chân đế là ba cạnh bên của một hình chóp cụt đều có độ dài cạnh bên bằng 
+50
+50cm, hai đáy có độ dài lần lượt là 
+30
+30cm và 
+20
+20cm. Biết gia tốc trọng trường bằng 
+10
+10m/s
+2
+2
+, tính độ lớn lực tác dụng của bể cá lên từng chân đế (Kết quả làm tròn đến chữ số thứ nhất phần thập phân)
+Khớp đủ
+Theo định luật II Newton, gia tốc của một vật có cùng hướng với lực tác dụng lên vật. Độ lớn của gia tốc tỉ lệ thuận với độ lớn của lực và tỉ lệ nghịch với khối lượng của vật: 
+𝐹
+⃗
+=
+𝑚
+⋅
+𝑎
+⃗
+F
+=m⋅
+a
+, trong đó 
+𝑎
+⃗
+a
+ là vectơ gia tốc 
+(
+𝑚
+/
+𝑠
+2
+)
+(m/s
+2
+), 
+𝐹
+⃗
+F
+ là vectơ lực 
+(
+𝑁
+)
+(N) tác dụng lên vật, 
+𝑚
+m (kg) là khối lượng của vật. Muốn truyền cho quả bóng golf có khối lượng 
+0,046
+0,046kg một gia tốc 
+70
+70 m/s
+2
+2
+ thì cần một lực đánh có độ lớn là bao nhiêu?
+Khớp đủ
+Một tấm đèn tròn được treo song song với mặt phẳng nằm ngang bởi ba sợi dây không giãn xuất phát từ điểm 
+𝑂
+O trên trần nhà và lần lượt buộc vào ba điểm 
+𝐴
+,
+𝐵
+,
+𝐶
+A,B,C trên chiếc đèn tròn sao cho các lực căng 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+ lần lượt trên mỗi dây 
+𝑂
+𝐴
+,
+𝑂
+𝐵
+,
+𝑂
+𝐶
+OA,OB,OC đôi một vuông góc với nhau và có độ lớn 
+∣
+𝐹
+⃗
+1
+∣
+=
+∣
+𝐹
+⃗
+2
+∣
+=
+∣
+𝐹
+⃗
+3
+∣
+=
+10
+(
+𝑁
+)
+∣
+F
+1
+	​
+
+∣=∣
+F
+2
+	​
+
+∣=∣
+F
+3
+	​
+
+∣=10(N) (xem hình vẽ). Tính trọng lượng của chiếc đèn tròn đó.
+Khớp đủ
+Tính công (đơn vị N) sinh bởi lực 
+𝐹
+⃗
+(
+6
+;
+8
+;
+−
+10
+)
+F
+(6;8;−10) tạo bởi một drone giao hàng khi thực hiện một độ dịch chuyển 
+𝑑
+⃗
+(
+100
+;
+200
+;
+200
+)
+d
+(100;200;200).
+Khớp đủ
+Một chiếc điện thoại iphone được đặt trên một giá đỡ có ba chân với điểm đặt 
+𝑆
+(
+0
+;
+0
+;
+20
+)
+S(0;0;20) và các điểm chạm mặt đất của ba chân lần lượt là 
+𝐴
+(
+0
+;
+−
+6
+;
+0
+)
+A(0;−6;0), 
+𝐵
+(
+3
+3
+;
+3
+;
+0
+)
+B(3
+3
+	​
+
+;3;0), 
+𝐶
+(
+−
+3
+3
+;
+3
+;
+0
+)
+C(−3
+3
+	​
+
+;3;0) (đơn vị cm). Cho biết điện thoại có trọng lượng là 
+2
+2 N và ba lực tác dụng lên giá đỡ được phân bố như hình vẽ là ba lực 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+ có độ lớn bằng nhau. Biết tọa độ của lực 
+𝐹
+⃗
+1
+=
+(
+𝑎
+;
+𝑏
+;
+𝑐
+)
+F
+1
+	​
+
+=(a;b;c), khi đó 
+𝑇
+=
+2
+𝑎
++
+5
+𝑏
++
+6
+𝑐
+T=2a+5b+6c bằng
+Khớp đủ
+Gia tốc của một vật có cùng hướng với lực tác dụng lên vật. Độ lớn của gia tốc tỉ lệ thuận với độ lớn của lực và tỉ lệ nghịch với khối lượng của vật được tính bởi công thức 
+𝐹
+⃗
+=
+𝑚
+𝑎
+⃗
+F
+=m
+a
+. Trong đó 
+𝑎
+⃗
+a
+ là vectơ gia tốc 
+(
+𝑚
+/
+𝑠
+2
+)
+(m/s
+2
+), 
+𝐹
+⃗
+F
+ là vectơ lực (N) tác dụng lên vật, 
+𝑚
+m(kg) là khối lượng của vật. Muốn truyền cho quả bóng có khối lượng 
+0,5
+0,5 kg một gia tốc 
+50
+50 m/s
+2
+2
+ thì cần một lực đá có độ lớn là bao nhiêu Newton
+Khớp đủ
+Có ba lực cùng tác động vào một cái bàn như hình vẽ. Trong đó hai lực 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+F
+1
+	​
+
+,
+F
+2
+	​
+
+ tạo với nhau một góc 
+110
+∘
+110
+∘
+ và có độ lớn lần lượt là 
+9
+𝑁
+9N và 
+4
+𝑁
+4N, lực 
+𝐹
+⃗
+3
+F
+3
+	​
+
+ vuông góc với mặt phẳng tạo bởi hai lực 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+F
+1
+	​
+
+,
+F
+2
+	​
+
+ và có độ lớn 
+7
+𝑁
+7N. Độ lớn hợp lực của ba lực trên là 
+𝑎
+(
+𝑁
+)
+a(N), tìm giá trị của 
+𝑎
+a (làm tròn đến hàng đơn vị).
+Khớp đủ
+Một đèn chùm trang trí có trọng lượng 
+300
+𝑁
+300N được treo bằng ba sợi dây cáp không co dãn có chiều dài bằng nhau, mỗi dây cáp có một đầu được gắn tại một trong các điểm 
+𝑃
+(
+−
+2
+;
+0
+;
+0
+)
+P(−2;0;0), 
+𝑄
+(
+1
+;
+3
+;
+0
+)
+Q(1;
+3
+	​
+
+;0), 
+𝑅
+(
+1
+;
+−
+3
+;
+0
+)
+R(1;−
+3
+	​
+
+;0) còn đầu kia gắn với vật tại điểm 
+𝑆
+(
+0
+;
+0
+;
+−
+2
+3
+)
+S(0;0;−2
+3
+	​
+
+). Gọi 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+ lần lượt là lực căng trên các sợi dây cáp 
+𝑅
+𝑆
+RS, 
+𝑄
+𝑆
+QS và 
+𝑃
+𝑆
+PS. Tìm độ lớn của lực 
+𝐹
+⃗
+=
+𝐹
+⃗
+1
+−
+𝐹
+⃗
+2
+−
+𝐹
+⃗
+3
+F
+=
+F
+1
+	​
+
+−
+F
+2
+	​
+
+−
+F
+3
+	​
+
+.
+Khớp đủ
+Đề bài
+Khớp đủ
+Một chiếc máy đo đạc trắc địa được đặt trên một giá đỡ ba chân với điểm đặt 
+𝑆
+(
+0
+;
+0
+;
+4
+)
+S(0;0;4) và các điểm tiếp xúc với mặt đất của ba chân lần lượt là 
+𝐴
+(
+−
+2
+;
+0
+;
+0
+)
+A(−2;0;0), 
+𝐵
+(
+1
+;
+3
+;
+0
+)
+B(1;
+3
+	​
+
+;0), 
+𝐶
+(
+1
+;
+−
+3
+;
+0
+)
+C(1;−
+3
+	​
+
+;0). Biết rằng trọng lực tác dụng lên chiếc máy có độ lớn là 
+30
+𝑁
+30N và được phân bố thành ba lực 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+ có độ lớn bằng nhau như hình dưới. Tính tích vô hướng của 
+𝐹
+⃗
+1
+⋅
+𝐹
+⃗
+2
+F
+1
+	​
+
+⋅
+F
+2
+	​
+
+.
+Đáp số: 
+175
+2
+2
+175
+	​
+
+
+Lời giải theo đề gốc
+
+Ta có: 
+𝑆
+𝐴
+→
+=
+(
+−
+2
+;
+0
+;
+−
+4
+)
+SA
+=(−2;0;−4); 
+𝑆
+𝐵
+→
+=
+(
+1
+;
+3
+;
+−
+4
+)
+SB
+=(1;
+3
+	​
+
+;−4); 
+𝑆
+𝐶
+→
+=
+(
+1
+;
+−
+3
+;
+−
+4
+)
+⇒
+𝑆
+𝐴
+=
+𝑆
+𝐵
+=
+𝑆
+𝐶
+=
+20
+SC
+=(1;−
+3
+	​
+
+;−4)⇒SA=SB=SC=
+20
+	​
+
+. Lại có 
+𝐴
+𝐵
+→
+=
+(
+3
+;
+3
+;
+0
+)
+AB
+=(3;
+3
+	​
+
+;0); 
+𝐴
+𝐶
+→
+=
+(
+3
+;
+−
+3
+;
+0
+)
+AC
+=(3;−
+3
+	​
+
+;0); 
+𝐵
+𝐶
+→
+=
+(
+0
+;
+−
+2
+3
+;
+0
+)
+⇒
+𝐴
+𝐵
+=
+𝐴
+𝐶
+=
+𝐵
+𝐶
+=
+12
+BC
+=(0;−2
+3
+	​
+
+;0)⇒AB=AC=BC=
+12
+	​
+
+. Dẫn đến hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC đều có đường cao là 
+𝑆
+𝑂
+=
+4
+SO=4, với 
+𝑂
+(
+0
+;
+0
+;
+0
+)
+O(0;0;0) là trọng tâm tam giác 
+𝐴
+𝐵
+𝐶
+ABC. Mặt khác, 
+𝐹
+⃗
+1
+=
+𝑘
+𝑆
+𝐴
+→
+=
+(
+−
+2
+𝑘
+;
+0
+;
+−
+4
+𝑘
+)
+F
+1
+	​
+
+=k
+SA
+=(−2k;0;−4k), 
+𝐹
+⃗
+2
+=
+𝑘
+𝑆
+𝐵
+→
+=
+(
+𝑘
+;
+3
+𝑘
+;
+−
+4
+𝑘
+)
+F
+2
+	​
+
+=k
+SB
+=(k;
+3
+	​
+
+k;−4k), 
+𝐹
+⃗
+3
+=
+𝑘
+𝑆
+𝐶
+→
+=
+(
+𝑘
+;
+−
+3
+𝑘
+;
+−
+4
+𝑘
+)
+⇒
+𝐹
+⃗
+1
++
+𝐹
+⃗
+2
++
+𝐹
+⃗
+3
+=
+(
+0
+;
+0
+;
+−
+12
+𝑘
+)
+F
+3
+	​
+
+=k
+SC
+=(k;−
+3
+	​
+
+k;−4k)⇒
+F
+1
+	​
+
++
+F
+2
+	​
+
++
+F
+3
+	​
+
+=(0;0;−12k). Mà 
+𝐹
+⃗
+1
++
+𝐹
+⃗
+2
++
+𝐹
+⃗
+3
+=
+𝑃
+⃗
+=
+(
+0
+;
+0
+;
+−
+30
+)
+F
+1
+	​
+
++
+F
+2
+	​
+
++
+F
+3
+	​
+
+=
+P
+=(0;0;−30) nên 
+−
+12
+𝑘
+=
+−
+30
+⇔
+𝑘
+=
+5
+2
+−12k=−30⇔k=
+2
+5
+	​
+
+. Suy ra 
+𝐹
+⃗
+1
+=
+(
+−
+5
+;
+0
+;
+−
+10
+)
+F
+1
+	​
+
+=(−5;0;−10), 
+𝐹
+⃗
+2
+=
+(
+5
+2
+;
+5
+3
+2
+;
+−
+10
+)
+F
+2
+	​
+
+=(
+2
+5
+	​
+
+;
+2
+5
+3
+	​
+
+	​
+
+;−10). Vậy, 
+𝐹
+⃗
+1
+⋅
+𝐹
+⃗
+2
+=
+175
+2
+F
+1
+	​
+
+⋅
+F
+2
+	​
+
+=
+2
+175
+	​
+
+.
+
+Nguồn: Toán thực tế vectơ và hệ trục tọa độ trong không gian (Toán 12), trang 75, Câu 11
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ trong không gian Oxyz, tính hợp lực của hai lực

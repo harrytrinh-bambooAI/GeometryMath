@@ -1,0 +1,72 @@
+[
+ {
+  "name": "GV mới vẫn bấm được \"Tôi đã kiểm, đúng\" trên lời giải bị báo sai",
+  "ok": true,
+  "obs": "Có thầy cô báo sai, cần kiểm lại | 3/3 thầy cô đã kiểm | Báo sai"
+ },
+ {
+  "name": "bộ đếm không vượt ngưỡng (không có 4/3)",
+  "ok": false,
+  "obs": "Có thầy cô báo sai, cần kiểm lại | 4/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+ },
+ {
+  "name": "GV mới sau khi xác nhận: cảnh báo \"Có thầy cô báo sai\"",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | 4/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+  }
+ },
+ {
+  "name": "GV mới sau khi xác nhận: không còn nhãn xanh",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | 4/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+  }
+ },
+ {
+  "name": "GV mới sau khi xác nhận: có bộ đếm n/3",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | 4/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+  }
+ },
+ {
+  "name": "GV mới sau khi xác nhận: đáp số KHÔNG xanh",
+  "ok": true,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | 4/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+  }
+ },
+ {
+  "name": "GV mới sau khi xác nhận",
+  "ok": null,
+  "obs": {
+   "label": "Có thầy cô báo sai, cần kiểm lại",
+   "cls": "lg-label ai",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Có thầy cô báo sai, cần kiểm lại | 4/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+  }
+ }
+]

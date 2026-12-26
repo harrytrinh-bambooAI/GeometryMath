@@ -1,0 +1,366 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+lăng trụ đứng đáy tam giác vuông, tính thể tích
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Lăng trụ tam giác ABC.A'B'C'
+Đáy
+Tam giác vuông (tại X)
+Quan hệ
+Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Đáp số: đã kiểm chứng
+Cho lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐵
+B, 
+𝐴
+𝐵
+=
+3
+𝑎
+AB=3a, 
+𝐴
+𝐶
+=
+5
+𝑎
+AC=5a và 
+𝐴
+′
+𝐵
+=
+5
+𝑎
+A′B=5a (với 
+𝑎
+>
+0
+a>0).
+a) Tính độ dài cạnh BC và chiều cao AA′ của lăng trụ theo 
+𝑎
+a.
+b) Tính thể tích khối lăng trụ ABC.A′B′C′ theo 
+𝑎
+a.
+Đáp số: a) BC = 4a, AA′ = 4a; b) 
+24
+𝑎
+3
+24a
+3
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Tam giác 
+𝐴
+𝐵
+𝐶
+ABC vuông tại 
+𝐵
+B nên 
+𝐵
+𝐶
+2
+=
+𝐴
+𝐶
+2
+−
+𝐴
+𝐵
+2
+=
+(
+5
+𝑎
+)
+2
+−
+(
+3
+𝑎
+)
+2
+=
+16
+𝑎
+2
+BC
+2
+=AC
+2
+−AB
+2
+=(5a)
+2
+−(3a)
+2
+=16a
+2
+, suy ra 
+𝐵
+𝐶
+=
+4
+𝑎
+BC=4a.
+Lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ là lăng trụ đứng nên 
+𝐴
+𝐴
+′
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+AA
+′
+⊥(ABC), do đó 
+𝐴
+𝐴
+′
+⊥
+𝐴
+𝐵
+AA
+′
+⊥AB và tam giác 
+𝐴
+′
+𝐴
+𝐵
+A
+′
+AB vuông tại 
+𝐴
+A.
+Trong tam giác vuông 
+𝐴
+′
+𝐴
+𝐵
+A
+′
+AB: 
+𝐴
+𝐴
+′
+2
+=
+𝐴
+′
+𝐵
+2
+−
+𝐴
+𝐵
+2
+=
+(
+5
+𝑎
+)
+2
+−
+(
+3
+𝑎
+)
+2
+=
+16
+𝑎
+2
+AA
+′2
+=A
+′
+B
+2
+−AB
+2
+=(5a)
+2
+−(3a)
+2
+=16a
+2
+, suy ra 
+𝐴
+𝐴
+′
+=
+4
+𝑎
+AA
+′
+=4a.
+Diện tích đáy là 
+𝑆
+=
+𝐴
+𝐵
+⋅
+𝐵
+𝐶
+2
+=
+3
+𝑎
+⋅
+4
+𝑎
+2
+=
+6
+𝑎
+2
+S=
+2
+AB⋅BC
+	​
+
+=
+2
+3a⋅4a
+	​
+
+=6a
+2
+.
+Thể tích khối lăng trụ là 
+𝑉
+=
+𝑆
+⋅
+𝐴
+𝐴
+′
+=
+6
+𝑎
+2
+⋅
+4
+𝑎
+=
+24
+𝑎
+3
+V=S⋅AA
+′
+=6a
+2
+⋅4a=24a
+3
+.
+Vậy 
+𝐵
+𝐶
+=
+4
+𝑎
+BC=4a, 
+𝐴
+𝐴
+′
+=
+4
+𝑎
+AA
+′
+=4a và 
+𝑉
+=
+24
+𝑎
+3
+V=24a
+3
+.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

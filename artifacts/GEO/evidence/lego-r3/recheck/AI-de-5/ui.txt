@@ -1,0 +1,455 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+chóp tứ giác đều, tính khoảng cách từ tâm đáy đến mặt bên
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Dữ kiện
+Tâm đáy / tâm mặt (giao hai đường chéo)
+Câu hỏi
+Khoảng cách điểm – mặt phẳng
+Bản nháp
+Đáp số: đã kiểm chứng
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+2
+𝑎
+2a, cạnh bên 
+𝑆
+𝐴
+=
+𝑎
+5
+SA=a
+5
+	​
+
+. Gọi 
+𝑂
+O là tâm của đáy.
+a) Tính độ dài đường cao 
+𝑆
+𝑂
+SO của hình chóp theo 
+𝑎
+a.
+b) Tính khoảng cách từ điểm 
+𝑂
+O đến mặt phẳng 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD) theo 
+𝑎
+a.
+Đáp số: a) 
+𝑎
+3
+a
+3
+	​
+
+; b) 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+2
+𝑎
+2a nên 
+𝐴
+𝐶
+=
+2
+𝑎
+2
+AC=2a
+2
+	​
+
+, suy ra 
+𝑂
+𝐴
+=
+𝐴
+𝐶
+2
+=
+𝑎
+2
+OA=
+2
+AC
+	​
+
+=a
+2
+	​
+
+.
+Vì 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp đều nên 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD), do đó 
+𝑆
+𝑂
+⊥
+𝑂
+𝐴
+SO⊥OA. Tam giác 
+𝑆
+𝑂
+𝐴
+SOA vuông tại 
+𝑂
+O nên 
+𝑆
+𝑂
+=
+𝑆
+𝐴
+2
+−
+𝑂
+𝐴
+2
+=
+5
+𝑎
+2
+−
+2
+𝑎
+2
+=
+𝑎
+3
+SO=
+SA
+2
+−OA
+2
+	​
+
+=
+5a
+2
+−2a
+2
+	​
+
+=a
+3
+	​
+
+.
+Gọi 
+𝑀
+M là trung điểm 
+𝐶
+𝐷
+CD. Khi đó 
+𝑂
+𝑀
+⊥
+𝐶
+𝐷
+OM⊥CD và 
+𝑂
+𝑀
+=
+2
+𝑎
+2
+=
+𝑎
+OM=
+2
+2a
+	​
+
+=a.
+Ta có 
+𝐶
+𝐷
+⊥
+𝑂
+𝑀
+CD⊥OM và 
+𝐶
+𝐷
+⊥
+𝑆
+𝑂
+CD⊥SO nên 
+𝐶
+𝐷
+⊥
+(
+𝑆
+𝑂
+𝑀
+)
+CD⊥(SOM), suy ra 
+(
+𝑆
+𝐶
+𝐷
+)
+⊥
+(
+𝑆
+𝑂
+𝑀
+)
+(SCD)⊥(SOM) theo giao tuyến 
+𝑆
+𝑀
+SM.
+Trong mặt phẳng 
+(
+𝑆
+𝑂
+𝑀
+)
+(SOM), kẻ 
+𝑂
+𝐻
+⊥
+𝑆
+𝑀
+OH⊥SM tại 
+𝐻
+H. Khi đó 
+𝑂
+𝐻
+⊥
+(
+𝑆
+𝐶
+𝐷
+)
+OH⊥(SCD), nên d(
+𝑂
+O,
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD)) = 
+𝑂
+𝐻
+OH.
+Tam giác 
+𝑆
+𝑂
+𝑀
+SOM vuông tại 
+𝑂
+O nên 
+𝑆
+𝑀
+=
+𝑆
+𝑂
+2
++
+𝑂
+𝑀
+2
+=
+3
+𝑎
+2
++
+𝑎
+2
+=
+2
+𝑎
+SM=
+SO
+2
++OM
+2
+	​
+
+=
+3a
+2
++a
+2
+	​
+
+=2a.
+Đường cao của tam giác vuông 
+𝑆
+𝑂
+𝑀
+SOM cho 
+𝑂
+𝐻
+=
+𝑆
+𝑂
+⋅
+𝑂
+𝑀
+𝑆
+𝑀
+=
+𝑎
+3
+⋅
+𝑎
+2
+𝑎
+=
+𝑎
+3
+2
+OH=
+SM
+SO⋅OM
+	​
+
+=
+2a
+a
+3
+	​
+
+⋅a
+	​
+
+=
+2
+a
+3
+	​
+
+	​
+
+.
+Vậy 
+𝑆
+𝑂
+=
+𝑎
+3
+SO=a
+3
+	​
+
+ và d(
+𝑂
+O,
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD)) = 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

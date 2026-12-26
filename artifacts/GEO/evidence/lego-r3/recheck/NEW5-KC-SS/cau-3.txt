@@ -1,0 +1,435 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+hình chóp đáy hình vuông, tính khoảng cách hai đường thẳng song song AB và CD
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Câu hỏi
+Khoảng cách hai đường thẳng song song
+Đề bài
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có tất cả các cạnh đều bằng 
+𝑎
+a. Gọi 
+𝑂
+O là giao điểm của 
+𝐴
+𝐶
+AC và 
+𝐵
+𝐷
+BD; 
+𝑀
+,
+𝑁
+M,N lần lượt là trung điểm của 
+𝐴
+𝐵
+AB và 
+𝐵
+𝐶
+BC.
+a) Khoảng cách giữa hai đường thẳng 
+𝐴
+𝐵
+AB và 
+𝐶
+𝐷
+CD bằng 
+𝑎
+2
+a
+2
+	​
+
+.
+b) Khoảng cách giữa hai đường thẳng 
+𝐴
+𝐵
+AB và 
+𝑆
+𝑂
+SO bằng 
+𝑎
+2
+2
+a
+	​
+
+.
+c) Khoảng cách giữa hai đường thẳng 
+𝑂
+𝑁
+ON và 
+𝑆
+𝐵
+SB bằng 
+𝑎
+6
+3
+3
+a
+6
+	​
+
+	​
+
+.
+d) Khoảng cách giữa hai đường thẳng 
+𝐶
+𝑀
+CM và 
+𝑆
+𝐴
+SA bằng 
+𝑎
+22
+11
+11
+a
+22
+	​
+
+	​
+
+.
+Đáp số: a) Sai; b) Đúng; c) Sai; d) Đúng
+
+Lời giải theo đề gốc
+
+a) Sai: 
+𝐴
+𝐷
+⊥
+𝐴
+𝐵
+AD⊥AB, 
+𝐴
+𝐷
+⊥
+𝐶
+𝐷
+AD⊥CD nên 
+𝑑
+(
+𝐴
+𝐵
+;
+𝐶
+𝐷
+)
+=
+𝐴
+𝐷
+=
+𝑎
+d(AB;CD)=AD=a.
+b) Đúng: 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD) nên 
+𝑆
+𝑂
+⊥
+𝑂
+𝑀
+SO⊥OM; 
+𝑂
+𝑀
+⊥
+𝐴
+𝐵
+OM⊥AB nên 
+𝑂
+𝑀
+OM là đoạn vuông góc chung, 
+𝑑
+(
+𝑆
+𝑂
+;
+𝐴
+𝐵
+)
+=
+𝑂
+𝑀
+=
+𝑎
+2
+d(SO;AB)=OM=
+2
+a
+	​
+
+.
+c) Sai: Gọi 
+𝐻
+H là hình chiếu của 
+𝑂
+O lên 
+𝑆
+𝑀
+SM. 
+𝑑
+(
+𝑂
+𝑁
+;
+𝑆
+𝐵
+)
+=
+𝑑
+(
+𝑂
+;
+(
+𝑆
+𝐴
+𝐵
+)
+)
+=
+𝑂
+𝐻
+d(ON;SB)=d(O;(SAB))=OH; 
+𝑂
+𝑆
+=
+𝑎
+2
+2
+OS=
+2
+a
+2
+	​
+
+	​
+
+, 
+𝑂
+𝑀
+=
+𝑎
+2
+OM=
+2
+a
+	​
+
+, 
+1
+𝑂
+𝐻
+2
+=
+1
+𝑂
+𝑆
+2
++
+1
+𝑂
+𝑀
+2
+⇒
+𝑂
+𝐻
+=
+𝑎
+6
+6
+OH
+2
+1
+	​
+
+=
+OS
+2
+1
+	​
+
++
+OM
+2
+1
+	​
+
+⇒OH=
+6
+a
+6
+	​
+
+	​
+
+.
+d) Đúng: Gọi 
+𝐺
+G là trọng tâm 
+△
+𝐴
+𝐷
+𝐶
+△ADC, 
+𝐴
+𝐺
+∥
+𝐶
+𝑀
+AG∥CM, 
+𝑑
+(
+𝐶
+𝑀
+;
+𝑆
+𝐴
+)
+=
+𝑑
+(
+𝐶
+;
+(
+𝑆
+𝐴
+𝐺
+)
+)
+=
+2
+𝑑
+(
+𝑂
+;
+(
+𝑆
+𝐴
+𝐺
+)
+)
+d(CM;SA)=d(C;(SAG))=2d(O;(SAG)). Gọi 
+𝐸
+,
+𝐹
+E,F là hình chiếu của 
+𝑂
+O lên 
+𝐴
+𝐺
+,
+𝑆
+𝐸
+AG,SE; 
+𝑑
+(
+𝐶
+𝑀
+;
+𝑆
+𝐴
+)
+=
+2
+𝑂
+𝐹
+d(CM;SA)=2OF; 
+𝑂
+𝐹
+=
+𝑎
+22
+22
+OF=
+22
+a
+22
+	​
+
+	​
+
+. Vậy 
+𝑑
+(
+𝐶
+𝑀
+;
+𝑆
+𝐴
+)
+=
+𝑎
+22
+11
+d(CM;SA)=
+11
+a
+22
+	​
+
+	​
+
+.
+
+Nguồn: Chuyên đề Quan hệ vuông góc Toán 11 KNTT (Phan Nhật Linh), trang 160, Đúng sai câu 16
+
+Dùng bài này
+Chỉnh đề
+Tạo mới với AI
+➘ hình chóp đáy hình vuông, tính khoảng cách hai đườ

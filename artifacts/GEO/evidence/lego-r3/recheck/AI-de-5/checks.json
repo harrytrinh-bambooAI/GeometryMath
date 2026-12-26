@@ -1,0 +1,60 @@
+[
+ {
+  "name": "hiểu",
+  "ok": null,
+  "obs": {
+   "q": "chóp tứ giác đều, tính khoảng cách từ tâm đáy đến mặt bên",
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "calls": "21|55763|7192|150403|0"
+  }
+ },
+ {
+  "name": "đề",
+  "ok": null,
+  "obs": {
+   "stem": "Cho hình chóp tứ giác đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $2a$, cạnh bên $SA = a\\sqrt{5}$. Gọi $O$ là tâm của đáy.",
+   "parts": [
+    "a) Tính độ dài đường cao $SO$ của hình chóp theo $a$.",
+    "b) Tính khoảng cách từ điểm $O$ đến mặt phẳng $(SCD)$ theo $a$."
+   ],
+   "answer": "a) a√3; b) a√3 / 2",
+   "solution": "Đáy ABCD là hình vuông cạnh 2a nên AC = 2a√2, suy ra OA = AC / 2 = a√2.\nVì S.ABCD là hình chóp đều nên SO ⊥ (ABCD), do đó SO ⊥ OA. Tam giác SOA vuông tại O nên SO = √(SA² − OA²) = √(5a² − 2a²) = a√3.\nGọi M là trung điểm CD. Khi đó OM ⊥ CD và OM = 2a / 2 = a.\nTa có CD ⊥ OM và CD ⊥ SO nên CD ⊥ (SOM), suy ra (SCD) ⊥ (SOM) theo giao tuyến SM.\nTrong mặt phẳng (SOM), kẻ OH ⊥ SM tại H. Khi đó OH ⊥ (SCD), nên d(O,(SCD)) = OH.\nTam giác SOM vuông tại O nên SM = √(SO² + OM²) = √(3a² + a²) = 2a.\nĐường cao của tam giác vuông SOM cho OH = SO · OM / SM = a√3 · a / (2a) = a√3 / 2.\nVậy SO = a√3 và d(O,(SCD)) = a√3 / 2.",
+   "machine": "ok",
+   "refusal": null,
+   "err": null,
+   "calls": "25|62236|8667|167826|0"
+  }
+ },
+ {
+  "name": "có đề + lời giải",
+  "ok": true,
+  "obs": {
+   "err": null
+  }
+ },
+ {
+  "name": "quét ký hiệu",
+  "ok": null,
+  "obs": {
+   "raw": [],
+   "italicUnit": [],
+   "under": [],
+   "nTex": 49
+  }
+ },
+ {
+  "name": "không gạch dưới trần",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không đơn vị in nghiêng",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không công thức / phân số viết trần",
+  "ok": true,
+  "obs": []
+ }
+]

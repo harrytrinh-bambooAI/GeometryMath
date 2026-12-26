@@ -1,0 +1,38 @@
+[
+ {
+  "name": "GV4 không ai báo: nhãn xanh \"đã được 3 thầy cô kiểm\"",
+  "ok": true,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer",
+   "answerBg": "rgb(221, 243, 225)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV4 không ai báo: đáp số  xanh",
+  "ok": true,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer",
+   "answerBg": "rgb(221, 243, 225)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV4 không ai báo",
+  "ok": null,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer",
+   "answerBg": "rgb(221, 243, 225)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  }
+ }
+]

@@ -1,0 +1,91 @@
+[
+ {
+  "name": "GV xác nhận",
+  "ok": null,
+  "obs": "Lời giải của AI — cần thầy cô kiểm lại | 1/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+ },
+ {
+  "name": "GV xác nhận",
+  "ok": null,
+  "obs": "Lời giải của AI — cần thầy cô kiểm lại | 2/3 thầy cô đã kiểm | Thầy cô đã xác nhận | Báo sai"
+ },
+ {
+  "name": "GV xác nhận",
+  "ok": null,
+  "obs": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+ },
+ {
+  "name": "GV4 không ai báo: nhãn xanh \"đã được 3 thầy cô kiểm\"",
+  "ok": true,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV4 không ai báo: đáp số  xanh",
+  "ok": null,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  },
+  "remark": "Kỳ vọng script sai: ô đáp số bản nháp tô theo máy kiểm, không theo lượt thầy cô kiểm. Đáp số xanh theo thầy cô được kiểm ở ca bài kho."
+ },
+ {
+  "name": "GV4 không ai báo",
+  "ok": null,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV4 tải lại: nhãn xanh \"đã được 3 thầy cô kiểm\"",
+  "ok": true,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  }
+ },
+ {
+  "name": "GV4 tải lại: đáp số  xanh",
+  "ok": null,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  },
+  "remark": "Kỳ vọng script sai: ô đáp số bản nháp tô theo máy kiểm, không theo lượt thầy cô kiểm. Đáp số xanh theo thầy cô được kiểm ở ca bài kho."
+ },
+ {
+  "name": "GV4 tải lại",
+  "ok": null,
+  "obs": {
+   "label": "Lời giải đã được 3 thầy cô kiểm",
+   "cls": "lg-label nguoi-dung",
+   "labelColor": "rgb(28, 28, 30)",
+   "answerCls": "lg-answer unchecked",
+   "answerBg": "rgb(255, 239, 194)",
+   "block": "Lời giải đã được 3 thầy cô kiểm | Báo sai"
+  }
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "name": "hiểu",
+  "ok": null,
+  "obs": {
+   "q": "bể cá hình hộp chữ nhật trong thực tế, tính thể tích nước",
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "calls": "16|43074|5535|120047|0"
+  }
+ },
+ {
+  "name": "đề",
+  "ok": null,
+  "obs": {
+   "stem": "Một bể cá có dạng hình hộp chữ nhật $ABCD.A′B′C′D′$, đáy $ABCD$ là hình chữ nhật với $AB = 80$ cm, $AD = 50$ cm và chiều cao $AA′ = 60$ cm. Bể không có nắp, miệng bể là $A′B′C′D′$; bỏ qua bề dày của kính.",
+   "parts": [
+    "a) Người ta đổ nước vào bể đến khi mặt nước cách miệng bể $10$ cm. Tính thể tích nước trong bể theo đơn vị lít.",
+    "b) Sau đó, người ta đặt vào bể một khối đá trang trí chìm hoàn toàn trong nước thì mặt nước dâng lên, cách miệng bể $7$ cm. Tính thể tích của khối đá."
+   ],
+   "answer": "a) 200 lít; b) 12000 cm³",
+   "solution": "Mặt nước cách miệng bể 10 cm nên chiều cao mực nước là h₁ = 60 − 10 = 50 cm.\nNước trong bể có dạng hình hộp chữ nhật nên thể tích nước là V₁ = 80 · 50 · 50 = 200000 cm³.\nVì 1 lít = 1000 cm³ nên V₁ = 200000 / 1000 = 200 lít.\nSau khi đặt khối đá, mặt nước cách miệng bể 7 cm nên chiều cao mực nước là h₂ = 60 − 7 = 53 cm.\nKhối đá chìm hoàn toàn nên thể tích khối đá bằng thể tích phần nước dâng lên: V₂ = 80 · 50 · (53 − 50) = 12000 cm³.\nVậy thể tích nước trong bể là 200 lít và thể tích khối đá là 12000 cm³ (tức 12 lít).",
+   "machine": "review",
+   "refusal": null,
+   "err": null,
+   "calls": "20|49847|6968|137650|0"
+  }
+ },
+ {
+  "name": "có đề + lời giải",
+  "ok": true,
+  "obs": {
+   "err": null
+  }
+ },
+ {
+  "name": "quét ký hiệu",
+  "ok": null,
+  "obs": {
+   "raw": [
+    "Đáp số (máy chưa kiểm): a) 200 lít; b) 12000 cm³",
+    "Nước trong bể có dạng hình hộp chữ nhật nên thể tích nước là V₁ = cm³.",
+    "Vì 1 lít = 1000 cm³ nên V₁ = lít.",
+    "Khối đá chìm hoàn toàn nên thể tích khối đá bằng thể tích phần nước dâng lên: V₂ = cm³.",
+    "Vậy thể tích nước trong bể là 200 lít và thể tích khối đá là 12000 cm³ (tức 12 lít)."
+   ],
+   "italicUnit": [],
+   "under": [],
+   "nTex": 13
+  }
+ },
+ {
+  "name": "không gạch dưới trần",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không đơn vị in nghiêng",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không công thức / phân số viết trần",
+  "ok": false,
+  "obs": [
+   "Đáp số (máy chưa kiểm): a) 200 lít; b) 12000 cm³",
+   "Nước trong bể có dạng hình hộp chữ nhật nên thể tích nước là V₁ = cm³.",
+   "Vì 1 lít = 1000 cm³ nên V₁ = lít.",
+   "Khối đá chìm hoàn toàn nên thể tích khối đá bằng thể tích phần nước dâng lên: V₂ = cm³.",
+   "Vậy thể tích nước trong bể là 200 lít và thể tích khối đá là 12000 cm³ (tức 12 lít)."
+  ]
+ }
+]

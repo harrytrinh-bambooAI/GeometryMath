@@ -1,0 +1,1075 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+bài dễ về hình chóp đáy hình vuông, tính thể tích
+Mời thầy cô xem bài gợi ý. Đường cao / quan hệ dựng hình ra sao?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Quan hệ
+Chưa có
+
+Kho chưa lọc được theo mức độ (dễ), các bài dưới đây chưa xét điều kiện đó.
+
+Bài gợi ý
+Cho hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+𝐷
+S⋅ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+𝑎
+a. Biết tam giác 
+𝑆
+𝐴
+𝐷
+SAD vuông cân tại 
+𝑆
+S và 
+(
+𝑆
+𝐴
+𝐷
+)
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(SAD)⊥(ABCD).
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Gọi 
+𝑀
+M là trung điểm 
+𝑆
+𝐴
+SA. Biết mặt phẳng 
+(
+𝑀
+𝐶
+𝐷
+)
+(MCD) vuông góc với mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB). Thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, mặt bên 
+𝑆
+𝐴
+𝐵
+SAB là tam giác đều, mặt bên 
+𝑆
+𝐶
+𝐷
+SCD là tam giác vuông cân tại 
+𝑆
+S. Gọi 
+𝑀
+M là điểm thuộc đường thẳng 
+𝐶
+𝐷
+CD sao cho 
+𝐵
+𝑀
+BM vuông góc với 
+𝑆
+𝐴
+SA. Thể tích của khối chóp 
+𝑆
+.
+𝐵
+𝐷
+𝑀
+S.BDM bằng
+Khớp đủ
+Cho khối chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+𝑎
+a, tâm 
+𝑂
+O; cạnh bên bằng 
+𝑎
+3
+a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm của 
+𝐶
+𝐷
+CD, 
+𝐻
+H là điểm đối xứng của 
+𝑂
+O qua 
+𝑆
+𝑀
+SM. Thể tích khối đa diện 
+𝐴
+𝐵
+𝐶
+𝐷
+𝑆
+𝐻
+ABCDSH bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a và hai tam giác 
+𝑆
+𝐴
+𝐶
+SAC và 
+𝑆
+𝐵
+𝐷
+SBD là những tam giác đều. Gọi 
+𝐴
+′
+,
+𝐶
+′
+A
+′
+,C
+′
+ lần lượt là trung điểm của 
+𝑆
+𝐴
+SA và 
+𝑆
+𝐶
+SC. Thể tích khối tứ diện 
+𝐴
+′
+𝐵
+𝐶
+′
+𝐷
+A
+′
+BC
+′
+D bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Cạnh bên 
+𝑆
+𝐴
+SA vuông góc với đáy, 
+𝑆
+𝐶
+=
+𝑎
+3
+SC=a
+3
+	​
+
+. Gọi 
+𝑀
+,
+𝑁
+,
+𝑃
+,
+𝑄
+M,N,P,Q lượt là trung điểm của 
+𝑆
+𝐵
+,
+𝑆
+𝐷
+,
+𝐶
+𝐷
+,
+𝐵
+𝐶
+SB,SD,CD,BC. Thể tích của khối chóp 
+𝐴
+.
+𝑀
+𝑁
+𝑃
+𝑄
+A.MNPQ bằng
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD. Gọi 
+𝐻
+H là hình hộp chữ nhật có bốn đỉnh là bốn trung điểm của các cạnh bên 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD và bốn đỉnh còn lại nằm trong mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) (tham khảo hình vẽ). Biết thể tích khối hộp 
+𝐻
+H là 
+𝑉
+V. Thể tích của khối chóp đã cho bằng
+Khớp đủ
+Cho khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+3
+3, 
+𝑆
+𝐴
+SA vuông góc với đáy và khoảng cách từ 
+𝐴
+A đến mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) bằng 
+3
+2
+2
+2
+3
+2
+	​
+
+	​
+
+. Tính thể tích 
+𝑉
+V của khối chóp đã cho.
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy cạnh 
+𝑎
+a và chiều cao 
+𝑆
+𝑂
+=
+2
+𝑎
+SO=2a. Gọi 
+𝑀
+,
+𝑁
+,
+𝑃
+,
+𝑄
+M,N,P,Q lần lượt là trung điểm của 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD. Thể tích khối chóp cụt đều 
+𝐴
+𝐵
+𝐶
+𝐷
+.
+𝑀
+𝑁
+𝑃
+𝑄
+ABCD.MNPQ bằng 
+𝑉
+=
+𝑚
+𝑛
+𝑎
+3
+V=
+n
+m
+	​
+
+a
+3
+ với 
+𝑚
+𝑛
+n
+m
+	​
+
+ là phân số tối giản và 
+𝑚
+,
+𝑛
+∈
+𝑍
+m,n∈Z. Tính giá trị biểu thức 
+𝑇
+=
+𝑚
++
+24
+𝑛
+T=m+24n.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+1
+1, tam giác 
+𝑆
+𝐴
+𝐵
+SAB đều và nằm trong mặt phẳng vuông góc với đáy. Tìm thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD. Kết quả làm tròn đến hàng phần mười.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có các cạnh đều bằng 
+2
+𝑎
+2a. Tính thể tích 
+𝑉
+V của khối nón có đỉnh 
+𝑆
+S và đường tròn đáy là đường tròn nội tiếp tứ giác 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a. Tam giác 
+𝑆
+𝐴
+𝐵
+SAB có diện tích bằng 
+2
+𝑎
+2
+2a
+2
+. Thể tích của khối nón có đỉnh 
+𝑆
+S và đường tròn đáy nội tiếp tứ giác 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+𝐷
+S⋅ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+𝑎
+a. Biết tam giác 
+𝑆
+𝐴
+𝐷
+SAD vuông cân tại 
+𝑆
+S và 
+(
+𝑆
+𝐴
+𝐷
+)
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(SAD)⊥(ABCD).
+a) Tính theo 
+𝑎
+a thề tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD.
+b) Tính theo 
+𝑎
+a khoảng cách giữa hai đường thẳng 
+𝐴
+𝐷
+AD và 
+𝑆
+𝐶
+SC.
+Đáp số: a) 
+𝑎
+3
+6
+6
+a
+3
+	​
+
+; b) 
+𝑎
+5
+5
+5
+a
+5
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+a) Trong 
+(
+𝑆
+𝐴
+𝐷
+)
+(SAD) kẻ 
+𝑆
+𝐸
+⊥
+𝐴
+𝐷
+SE⊥AD Mà 
+(
+𝑆
+𝐴
+𝐷
+)
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+,
+(
+𝑆
+𝐴
+𝐷
+)
+∩
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+=
+𝐴
+𝐷
+⇒
+𝑆
+𝐸
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(SAD)⊥(ABCD),(SAD)∩(ABCD)=AD⇒SE⊥(ABCD) Xét tam giác 
+𝑆
+𝐴
+𝐷
+SAD vuông cân tại 
+𝑆
+S có 
+𝑆
+𝐸
+⊥
+𝐴
+𝐷
+SE⊥AD 
+⇒
+⇒ 
+𝐸
+E là trung điểm của 
+𝐴
+𝐷
+AD 
+⇒
+𝑆
+𝐸
+=
+𝐴
+𝐷
+2
+=
+𝑎
+2
+⇒SE=
+2
+AD
+	​
+
+=
+2
+a
+	​
+
+ Diện tích hình vuông 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là 
+𝑆
+𝐴
+𝐵
+𝐶
+𝐷
+=
+𝑎
+2
+S
+ABCD
+	​
+
+=a
+2
+ Thể tích khối chóp là 
+𝑉
+=
+1
+3
+𝑆
+𝐸
+.
+𝑆
+𝐴
+𝐵
+𝐶
+𝐷
+=
+1
+3
+⋅
+𝑎
+2
+⋅
+𝑎
+2
+=
+𝑎
+3
+6
+V=
+3
+1
+	​
+
+SE.S
+ABCD
+	​
+
+=
+3
+1
+	​
+
+⋅
+2
+a
+	​
+
+⋅a
+2
+=
+6
+a
+3
+	​
+
+b) Trong 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) kẻ 
+𝐸
+𝐹
+EF//
+𝐴
+𝐵
+AB mà 
+𝐴
+𝐵
+⊥
+𝐵
+𝐶
+⇒
+𝐸
+𝐹
+⊥
+𝐵
+𝐶
+AB⊥BC⇒EF⊥BC mà 
+𝑆
+𝐸
+⊥
+𝐵
+𝐶
+⇒
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐸
+𝐹
+)
+;
+𝐵
+𝐶
+⊂
+(
+𝑆
+𝐵
+𝐶
+)
+⇒
+(
+𝑆
+𝐸
+𝐹
+)
+⊥
+(
+𝑆
+𝐵
+𝐶
+)
+SE⊥BC⇒BC⊥(SEF);BC⊂(SBC)⇒(SEF)⊥(SBC) 
+(
+𝑆
+𝐸
+𝐹
+)
+∩
+(
+𝑆
+𝐵
+𝐶
+)
+=
+𝑆
+𝐹
+(SEF)∩(SBC)=SF Trong 
+(
+𝑆
+𝐸
+𝐹
+)
+(SEF) kẻ 
+𝐸
+𝐺
+⊥
+𝑆
+𝐹
+EG⊥SF 
+⇒
+𝐸
+𝐺
+⊥
+(
+𝑆
+𝐵
+𝐶
+)
+⇒EG⊥(SBC) Ta có 
+𝐴
+𝐷
+/
+/
+𝐵
+𝐶
+AD//BC nên 
+𝐴
+𝐷
+/
+/
+(
+𝑆
+𝐵
+𝐶
+)
+AD//(SBC) 
+⇒
+𝑑
+(
+𝐴
+𝐷
+,
+𝑆
+𝐶
+)
+=
+𝑑
+(
+𝐴
+𝐷
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+=
+𝑑
+(
+𝐸
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+=
+𝐸
+𝐺
+⇒d(AD,SC)=d(AD,(SBC))=d(E,(SBC))=EG Vì 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông và 
+𝐸
+𝐹
+/
+/
+𝐴
+𝐵
+EF//AB nên 
+𝐸
+𝐹
+=
+𝐴
+𝐵
+=
+𝑎
+EF=AB=a Xét tam giác 
+𝑆
+𝐸
+𝐹
+SEF vuông tại 
+𝐸
+E có 
+1
+𝐸
+𝐺
+2
+=
+1
+𝑆
+𝐸
+2
++
+1
+𝐸
+𝐹
+2
+=
+1
+(
+𝑎
+2
+)
+2
++
+1
+𝑎
+2
+=
+5
+𝑎
+2
+⇒
+𝐸
+𝐺
+=
+𝑎
+5
+5
+EG
+2
+1
+	​
+
+=
+SE
+2
+1
+	​
+
++
+EF
+2
+1
+	​
+
+=
+(
+2
+a
+	​
+
+)
+2
+1
+	​
+
++
+a
+2
+1
+	​
+
+=
+a
+2
+5
+	​
+
+⇒EG=
+5
+a
+5
+	​
+
+	​
+
+ Vậy 
+𝑑
+(
+𝐴
+𝐷
+,
+𝑆
+𝐶
+)
+=
+𝑎
+5
+5
+d(AD,SC)=
+5
+a
+5
+	​
+
+	​
+
+
+Nguồn: bai giang quan he vuong goc trong khong gian toan 11 knttvcs, trang 246, Bài 7.41
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ bài dễ về hình chóp đáy hình vuông, tính thể tích

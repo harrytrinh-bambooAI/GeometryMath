@@ -1,0 +1,184 @@
+[
+ {
+  "name": "bài có nút trong kho",
+  "ok": null,
+  "obs": {
+   "node": "C.VEC.LUC",
+   "so": 19,
+   "csdl": "chot|19"
+  }
+ },
+ {
+  "name": "câu 1",
+  "ok": null,
+  "obs": {
+   "q": "Cho em bài dùng vectơ tính hợp lực của ba lực trong hình chóp",
+   "tags": {
+    "H": "Hình chóp",
+    "C": "Ứng dụng vectơ: hợp lực, cân bằng, công"
+   },
+   "matched": {
+    "items": 5,
+    "forms": 2
+   },
+   "sug": [
+    "ck5-w10",
+    "ck5-w3",
+    "ck5-w4",
+    "ck5-w17",
+    "thithu-2025-namdinhhk2-ds3"
+   ],
+   "hit": [
+    "ck5-w10",
+    "ck5-w3",
+    "ck5-w4",
+    "ck5-w17",
+    "thithu-2025-namdinhhk2-ds3"
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 1 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "Cho em bài dùng vectơ tính hợp lực của ba lực trong hình chóp",
+   "sug": [
+    "ck5-w10",
+    "ck5-w3",
+    "ck5-w4",
+    "ck5-w17",
+    "thithu-2025-namdinhhk2-ds3"
+   ]
+  }
+ },
+ {
+  "name": "câu 2",
+  "ok": null,
+  "obs": {
+   "q": "bài cân bằng lực: vật treo bằng ba dây, tính lực căng mỗi dây",
+   "tags": {
+    "C": "Ứng dụng vectơ: hợp lực, cân bằng, công"
+   },
+   "matched": {
+    "items": 19,
+    "forms": 5
+   },
+   "sug": [
+    "ck5-w10",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w12b",
+    "ck5-w13",
+    "ck5-w14"
+   ],
+   "hit": [
+    "ck5-w10",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w12b",
+    "ck5-w13",
+    "ck5-w14",
+    "ck5-w3",
+    "ck5-w39",
+    "ck5-w4",
+    "ck5-w5",
+    "ck5-w6",
+    "ck5-w7"
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 2 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "bài cân bằng lực: vật treo bằng ba dây, tính lực căng mỗi dây",
+   "sug": [
+    "ck5-w10",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w12b",
+    "ck5-w13"
+   ]
+  }
+ },
+ {
+  "name": "câu 3",
+  "ok": null,
+  "obs": {
+   "q": "bài tổng hợp lực bằng vectơ",
+   "tags": {
+    "C": "Ứng dụng vectơ: hợp lực, cân bằng, công"
+   },
+   "matched": {
+    "items": 19,
+    "forms": 5
+   },
+   "sug": [
+    "ck5-w10",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w12b",
+    "ck5-w13",
+    "ck5-w14"
+   ],
+   "hit": [
+    "ck5-w10",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w12b",
+    "ck5-w13",
+    "ck5-w14",
+    "ck5-w3",
+    "ck5-w39",
+    "ck5-w4",
+    "ck5-w5",
+    "ck5-w6",
+    "ck5-w7"
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "note": null
+  }
+ },
+ {
+  "name": "câu 3 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "bài tổng hợp lực bằng vectơ",
+   "sug": [
+    "ck5-w10",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w12b",
+    "ck5-w13"
+   ]
+  }
+ },
+ {
+  "name": "tổng số bài khác nhau đúng nút đã được gợi ý",
+  "ok": null,
+  "obs": [
+   14,
+   19,
+   [
+    "ck5-w10",
+    "ck5-w3",
+    "ck5-w4",
+    "ck5-w17",
+    "thithu-2025-namdinhhk2-ds3",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w12b",
+    "ck5-w13",
+    "ck5-w14",
+    "ck5-w39",
+    "ck5-w5",
+    "ck5-w6",
+    "ck5-w7"
+   ]
+  ]
+ }
+]

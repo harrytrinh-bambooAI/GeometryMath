@@ -1,0 +1,682 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.
+Mời thầy cô xem bài gợi ý.
+Góc giữa (AHK) và (ABC).
+Chưa có bài khớp đủ. Đây là các bài gần nhất, có ghi chỗ khác.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tam giác S.ABC
+Đáy
+Tam giác cân
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Dữ kiện
+Trung điểm
+Câu hỏi
+Góc hai mặt phẳng / góc nhị diện
+Chưa có bài khớp đủ. Thiếu: đáy tam giác cân.
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác đều cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝐴
+𝐶
+⊥
+𝐵
+𝐶
+AC⊥BC, 
+𝑆
+𝐴
+=
+𝐵
+𝐶
+=
+𝑎
+3
+SA=BC=a
+3
+	​
+
+, 
+𝐴
+𝐶
+=
+𝑎
+AC=a.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác vuông tại 
+𝐵
+B, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+3
+SA=
+3
+	​
+
+cm, 
+𝐴
+𝐵
+=
+1
+AB=1cm. Mặt bên 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) hợp với mặt đáy góc bằng bao nhiêu?
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a, cạnh bên 
+𝑆
+𝐴
+SA vuông góc với đáy. Khi đó góc giữa hai mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) bằng bao nhiêu độ?
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác vuông cân tại 
+𝐵
+B, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+𝑎
+AB=BC=a, 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Góc giữa hai mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng bao nhiêu độ?
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+1
+SA=1 và đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều với độ dài cạnh bằng 2. Góc giữa mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC). Gọi 
+𝐻
+H là hình chiếu của 
+𝐴
+A trên 
+𝐵
+𝐶
+BC.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a và cạnh bên 
+𝑆
+𝐴
+SA vuông góc với đáy, với 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=
+2
+a
+	​
+
+.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC đáy là tam giác vuông cân tại 
+𝐵
+B, 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+. Tính số đo mỗi góc nhị diện.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a và độ dài cạnh 
+𝑆
+𝐴
+=
+𝑎
+SA=a và vuông góc với 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC). Góc giữa mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) là 
+𝛼
+α. Tính 
+tan
+⁡
+2
+𝛼
+tan
+2
+α.
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác vuông cân tại 
+𝐵
+B, 
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+𝑎
+AB=BC=a. Cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) và 
+𝑆
+𝐴
+=
+𝑎
+SA=a. Gọi 
+𝐼
+I là trung điểm của 
+𝐴
+𝐶
+AC và 
+𝐻
+H là hình chiếu vuông góc của 
+𝐼
+I lên 
+𝑆
+𝐶
+SC. Khi đó:
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có tam giác 
+𝐴
+𝐵
+𝐶
+ABC vuông cân tại 
+𝐵
+B, 
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+𝑎
+AB=BC=a, 
+𝑆
+𝐴
+=
+𝑎
+3
+SA=a
+3
+	​
+
+, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC). Góc nhị diện 
+[
+𝑆
+,
+𝐵
+𝐶
+,
+𝐴
+]
+[S,BC,A] có số đo bằng
+Khác đáy
+Bài gần nhất
+Khác đáy
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình thang vuông tại 
+𝐴
+A và 
+𝐵
+B với 
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+2
+𝑎
+AB=BC=2a, 
+𝐴
+𝐷
+=
+3
+𝑎
+AD=3a. Hình chiếu vuông góc của 
+𝑆
+S lên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là điểm 
+𝐻
+H thuộc 
+𝐴
+𝐵
+AB với 
+𝐴
+𝐻
+=
+𝐻
+𝐵
+AH=HB. Biết góc giữa mặt phẳng 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD) và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng 
+60
+∘
+60
+∘
+.
+a) Tính khoảng cách từ 
+𝐴
+A đến mặt phẳng 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD).
+b) Tính khoảng cách từ 
+𝑂
+O đến mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC).
+c) Tính khoảng cách giữa hai đường thẳng 
+𝐴
+𝐷
+AD và 
+𝑆
+𝐵
+SB.
+d) Tính khoảng cách giữa hai đường thẳng 
+𝐴
+𝐶
+AC và 
+𝑆
+𝐸
+SE với 
+𝐸
+E là điểm thuộc 
+𝐴
+𝐷
+AD sao cho 
+𝐴
+𝐸
+=
+𝑎
+AE=a.
+Đáp số: a) 
+3
+𝑎
+15
+5
+5
+3a
+15
+	​
+
+	​
+
+; b) (nguồn không nêu đáp số cho 
+𝑑
+(
+𝑂
+,
+(
+𝑆
+𝐵
+𝐶
+)
+)
+d(O,(SBC))); c) 
+𝑎
+15
+2
+2
+a
+15
+	​
+
+	​
+
+; d) 
+𝑎
+30
+2
+17
+2
+17
+	​
+
+a
+30
+	​
+
+	​
+
+
+Lời giải đã được 3 thầy cô kiểm
+
+Xem lời giải từng bước
+Lời giải mẫu của dữ liệu thử cho bài cd6-tl97-108: bước 1, bước 2, kết luận.
+Báo sai
+
+Nguồn: tai lieu quan he vuong goc trong khong gian toan 11 ctst, trang 97, Bài 5
+
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện
+➘ đủ 3, không ai báo

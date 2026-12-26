@@ -1,0 +1,360 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+hình chóp đáy hình vuông, SA vuông góc đáy, tính thể tích và góc giữa SC với mặt đáy
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Đáp số: đã kiểm chứng
+Cho hình chóp tứ giác 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng đáy và 
+𝑆
+𝐶
+=
+2
+𝑎
+2
+SC=2a
+2
+	​
+
+.
+a) Tính góc giữa đường thẳng 
+𝑆
+𝐶
+SC và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+b) Từ kết quả câu a), tính thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD theo 
+𝑎
+a.
+Đáp số: a) 60°; b) 
+𝑎
+3
+6
+3
+3
+a
+3
+6
+	​
+
+	​
+
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Vì 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD) nên 
+𝐴
+𝐶
+AC là hình chiếu của 
+𝑆
+𝐶
+SC trên 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD), do đó góc giữa 
+𝑆
+𝐶
+SC và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là góc 
+𝑆
+𝐶
+𝐴
+SCA.
+Đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a nên 
+𝐴
+𝐶
+=
+𝑎
+2
+AC=a
+2
+	​
+
+.
+Tam giác 
+𝑆
+𝐴
+𝐶
+SAC vuông tại 
+𝐴
+A nên 
+cos
+⁡
+𝑆
+𝐶
+𝐴
+=
+𝐴
+𝐶
+𝑆
+𝐶
+=
+𝑎
+2
+2
+𝑎
+2
+=
+1
+2
+cosSCA=
+SC
+AC
+	​
+
+=
+2a
+2
+	​
+
+a
+2
+	​
+
+	​
+
+=
+2
+1
+	​
+
+, suy ra góc 
+𝑆
+𝐶
+𝐴
+=
+60
+∘
+SCA=60
+∘
+.
+Từ góc 
+𝑆
+𝐶
+𝐴
+=
+60
+∘
+SCA=60
+∘
+ ở câu a), ta có 
+𝑆
+𝐴
+=
+𝐴
+𝐶
+⋅
+tan
+⁡
+60
+∘
+=
+𝑎
+2
+⋅
+3
+=
+𝑎
+6
+SA=AC⋅tan60
+∘
+=a
+2
+	​
+
+⋅
+3
+	​
+
+=a
+6
+	​
+
+.
+Diện tích đáy là 
+𝑆
+𝐴
+𝐵
+𝐶
+𝐷
+=
+𝑎
+2
+S
+ABCD
+	​
+
+=a
+2
+.
+Thể tích khối chóp là 
+𝑉
+=
+𝑎
+2
+⋅
+𝑎
+6
+3
+=
+𝑎
+3
+6
+3
+V=
+3
+a
+2
+⋅a
+6
+	​
+
+	​
+
+=
+3
+a
+3
+6
+	​
+
+	​
+
+.
+Vậy
+a) góc giữa 
+𝑆
+𝐶
+SC và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng 60°;
+b) 
+𝑉
+=
+𝑎
+3
+6
+3
+V=
+3
+a
+3
+6
+	​
+
+	​
+
+.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

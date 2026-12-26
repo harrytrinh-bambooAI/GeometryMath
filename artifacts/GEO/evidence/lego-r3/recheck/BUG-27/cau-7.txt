@@ -1,0 +1,1187 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+bài thể tích khối chóp, không cần dễ
+Mời thầy cô xem bài gợi ý. Thầy cô muốn hình gì?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình chóp
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+
+Kho chưa lọc được theo mức độ (dễ), các bài dưới đây chưa xét điều kiện đó.
+
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝐴
+𝐶
+⊥
+𝐵
+𝐶
+AC⊥BC, 
+𝑆
+𝐴
+=
+𝐵
+𝐶
+=
+𝑎
+3
+SA=BC=a
+3
+	​
+
+, 
+𝐴
+𝐶
+=
+𝑎
+AC=a.
+Khớp đủ
+Cho hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+𝐷
+S⋅ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+𝑎
+a. Biết tam giác 
+𝑆
+𝐴
+𝐷
+SAD vuông cân tại 
+𝑆
+S và 
+(
+𝑆
+𝐴
+𝐷
+)
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(SAD)⊥(ABCD).
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác vuông cân tại 
+𝐵
+B, 
+𝐴
+𝐶
+=
+2
+𝑎
+AC=2a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC) và 
+𝑆
+𝐴
+=
+𝑎
+SA=a. Điểm 
+𝐼
+I thuộc cạnh 
+𝑆
+𝐵
+SB sao cho 
+𝑆
+𝐼
+=
+1
+3
+𝑆
+𝐵
+SI=
+3
+1
+	​
+
+SB. Thể tích khối tứ diện 
+𝑆
+𝐴
+𝐼
+𝐶
+SAIC bằng
+Khớp đủ
+Cho hình chóp tam giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh đáy bằng 
+1
+1, góc giữa cạnh bên và mặt đáy bằng 
+60
+∘
+60
+∘
+. Gọi 
+𝐴
+′
+,
+𝐵
+′
+,
+𝐶
+′
+A
+′
+,B
+′
+,C
+′
+ lần lượt là các điểm đối xứng của 
+𝐴
+,
+𝐵
+,
+𝐶
+A,B,C qua 
+𝑆
+S. Thể tích của khối bát diện 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình bình hành và có thể tích 
+𝑉
+V. Gọi 
+𝐸
+E là điểm trên cạnh 
+𝑆
+𝐶
+SC sao cho 
+𝐸
+𝐶
+=
+2
+𝐸
+𝑆
+EC=2ES. Gọi 
+(
+𝛼
+)
+(α) là mặt phẳng chứa đường thẳng 
+𝐴
+𝐸
+AE và song song với đường thẳng 
+𝐵
+𝐷
+BD, 
+(
+𝛼
+)
+(α) cắt hai cạnh 
+𝑆
+𝐵
+,
+𝑆
+𝐷
+SB,SD lần lượt tại hai điểm 
+𝑀
+,
+𝑁
+M,N. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝑀
+𝐸
+𝑁
+S.AMEN bằng
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác đều cạnh 
+𝑎
+a. Gọi 
+𝐸
+,
+𝐹
+E,F lần lượt là trung điểm của các cạnh 
+𝑆
+𝐵
+,
+𝑆
+𝐶
+SB,SC. Biết mặt phẳng 
+(
+𝐴
+𝐸
+𝐹
+)
+(AEF) vuông góc với mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC). Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có cạnh bên bằng 
+𝑎
+a. Gọi 
+𝐸
+,
+𝐹
+E,F lần lượt là trung điểm của các cạnh 
+𝑆
+𝐵
+,
+𝑆
+𝐶
+SB,SC. Biết mặt phẳng 
+(
+𝐴
+𝐸
+𝐹
+)
+(AEF) vuông góc với mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC). Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Gọi 
+𝑀
+M là trung điểm 
+𝑆
+𝐴
+SA. Biết mặt phẳng 
+(
+𝑀
+𝐶
+𝐷
+)
+(MCD) vuông góc với mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB). Thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐵
+B, 
+𝐵
+𝐶
+=
+𝑎
+BC=a. Cạnh bên 
+𝑆
+𝐴
+SA vuông góc với đáy, góc 
+𝐵
+𝑆
+𝐶
+^
+=
+45
+∘
+BSC
+=45
+∘
+, mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) tạo với mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) một góc 
+60
+∘
+60
+∘
+. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, mặt bên 
+𝑆
+𝐴
+𝐵
+SAB là tam giác đều, mặt bên 
+𝑆
+𝐶
+𝐷
+SCD là tam giác vuông cân tại 
+𝑆
+S. Gọi 
+𝑀
+M là điểm thuộc đường thẳng 
+𝐶
+𝐷
+CD sao cho 
+𝐵
+𝑀
+BM vuông góc với 
+𝑆
+𝐴
+SA. Thể tích của khối chóp 
+𝑆
+.
+𝐵
+𝐷
+𝑀
+S.BDM bằng
+Khớp đủ
+Cho khối chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+𝑎
+a, tâm 
+𝑂
+O; cạnh bên bằng 
+𝑎
+3
+a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm của 
+𝐶
+𝐷
+CD, 
+𝐻
+H là điểm đối xứng của 
+𝑂
+O qua 
+𝑆
+𝑀
+SM. Thể tích khối đa diện 
+𝐴
+𝐵
+𝐶
+𝐷
+𝑆
+𝐻
+ABCDSH bằng
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a và hai tam giác 
+𝑆
+𝐴
+𝐶
+SAC và 
+𝑆
+𝐵
+𝐷
+SBD là những tam giác đều. Gọi 
+𝐴
+′
+,
+𝐶
+′
+A
+′
+,C
+′
+ lần lượt là trung điểm của 
+𝑆
+𝐴
+SA và 
+𝑆
+𝐶
+SC. Thể tích khối tứ diện 
+𝐴
+′
+𝐵
+𝐶
+′
+𝐷
+A
+′
+BC
+′
+D bằng
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝐴
+𝐶
+⊥
+𝐵
+𝐶
+AC⊥BC, 
+𝑆
+𝐴
+=
+𝐵
+𝐶
+=
+𝑎
+3
+SA=BC=a
+3
+	​
+
+, 
+𝐴
+𝐶
+=
+𝑎
+AC=a.
+a) Tính góc giữa hai đường thẳng 
+𝑆
+𝐴
+SA và 
+𝐵
+𝐶
+BC.
+b) Tính góc giữa đường thẳng 
+𝑆
+𝐶
+SC và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+c) Tính số đo của góc nhị diện 
+[
+𝐵
+,
+𝑆
+𝐴
+,
+𝐶
+]
+[B,SA,C].
+d) Tính khoảng cách từ 
+𝐵
+B đến mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC).
+e) Tính khoảng cách giữa hai đường thẳng 
+𝑆
+𝐴
+SA và 
+𝐵
+𝐶
+BC.
+g) Tính thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC.
+Đáp số: a) 
+90
+∘
+90
+∘
+; b) 
+60
+∘
+60
+∘
+; c) 
+60
+∘
+60
+∘
+; d) 
+𝑎
+3
+a
+3
+	​
+
+; e) 
+𝑎
+a; g) 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+
+Lời giải theo đề gốc
+
+a) 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+𝑆
+𝐴
+⊥
+𝐵
+𝐶
+⇒
+(
+𝑆
+𝐴
+,
+𝐵
+𝐶
+)
+=
+90
+∘
+SA⊥(ABC)⇒SA⊥BC⇒(SA,BC)=90
+∘
+.
+b) 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+(
+𝑆
+𝐶
+,
+(
+𝐴
+𝐵
+𝐶
+)
+)
+=
+(
+𝑆
+𝐶
+,
+𝐴
+𝐶
+)
+=
+𝑆
+𝐶
+𝐴
+^
+SA⊥(ABC)⇒(SC,(ABC))=(SC,AC)=
+SCA
+ 
+Δ
+𝑆
+𝐴
+𝐶
+ΔSAC vuông tại 
+𝐴
+⇒
+tan
+⁡
+𝑆
+𝐶
+𝐴
+^
+=
+𝑆
+𝐴
+𝐴
+𝐶
+=
+𝑎
+3
+𝑎
+=
+3
+⇒
+𝑆
+𝐶
+𝐴
+^
+=
+60
+∘
+A⇒tan
+SCA
+=
+AC
+SA
+	​
+
+=
+a
+a
+3
+	​
+
+	​
+
+=
+3
+	​
+
+⇒
+SCA
+=60
+∘
+ Vậy 
+(
+𝑆
+𝐶
+,
+(
+𝐴
+𝐵
+𝐶
+)
+)
+=
+60
+∘
+(SC,(ABC))=60
+∘
+.
+c) 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+𝑆
+𝐴
+⊥
+𝐴
+𝐵
+,
+𝑆
+𝐴
+⊥
+𝐴
+𝐶
+SA⊥(ABC)⇒SA⊥AB,SA⊥AC Vậy 
+𝐵
+𝐴
+𝐶
+^
+BAC
+ là góc nhị diện 
+[
+𝐵
+,
+𝑆
+𝐴
+,
+𝐶
+]
+[B,SA,C]. 
+Δ
+𝐴
+𝐵
+𝐶
+ΔABC vuông tại 
+𝐶
+⇒
+tan
+⁡
+𝐵
+𝐴
+𝐶
+^
+=
+𝐵
+𝐶
+𝐴
+𝐶
+=
+𝑎
+3
+𝑎
+=
+3
+⇒
+𝐵
+𝐴
+𝐶
+^
+=
+60
+∘
+C⇒tan
+BAC
+=
+AC
+BC
+	​
+
+=
+a
+a
+3
+	​
+
+	​
+
+=
+3
+	​
+
+⇒
+BAC
+=60
+∘
+.
+d) 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+𝑆
+𝐴
+⊥
+𝐵
+𝐶
+SA⊥(ABC)⇒SA⊥BC 
+𝐴
+𝐶
+⊥
+𝐵
+𝐶
+AC⊥BC 
+⇒
+𝑑
+(
+𝐵
+,
+(
+𝑆
+𝐴
+𝐶
+)
+)
+=
+𝐵
+𝐶
+=
+𝑎
+3
+⇒d(B,(SAC))=BC=a
+3
+	​
+
+e) 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+𝑆
+𝐴
+⊥
+𝐴
+𝐶
+,
+𝐴
+𝐶
+⊥
+𝐵
+𝐶
+SA⊥(ABC)⇒SA⊥AC,AC⊥BC 
+⇒
+𝑑
+(
+𝑆
+𝐴
+,
+𝐵
+𝐶
+)
+=
+𝐴
+𝐶
+=
+𝑎
+⇒d(SA,BC)=AC=a g) 
+𝑆
+Δ
+𝐴
+𝐵
+𝐶
+=
+1
+2
+𝐴
+𝐶
+⋅
+𝐵
+𝐶
+=
+1
+2
+𝑎
+⋅
+𝑎
+3
+=
+𝑎
+2
+3
+2
+S
+ΔABC
+	​
+
+=
+2
+1
+	​
+
+AC⋅BC=
+2
+1
+	​
+
+a⋅a
+3
+	​
+
+=
+2
+a
+2
+3
+	​
+
+	​
+
+ 
+ℎ
+=
+𝑆
+𝐴
+=
+𝑎
+3
+h=SA=a
+3
+	​
+
+ 
+⇒
+𝑉
+𝑆
+.
+𝐴
+𝐵
+𝐶
+=
+1
+3
+⋅
+𝑆
+Δ
+𝐴
+𝐵
+𝐶
+⋅
+𝑆
+𝐴
+=
+1
+3
+⋅
+𝑎
+2
+3
+2
+⋅
+𝑎
+3
+=
+𝑎
+3
+2
+⇒V
+S.ABC
+	​
+
+=
+3
+1
+	​
+
+⋅S
+ΔABC
+	​
+
+⋅SA=
+3
+1
+	​
+
+⋅
+2
+a
+2
+3
+	​
+
+	​
+
+⋅a
+3
+	​
+
+=
+2
+a
+3
+	​
+
+
+Nguồn: quan he vuong goc trong khong gian phep chieu vuong goc toan 11 canh dieu, trang 244, Câu 6
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ bài thể tích khối chóp, không cần dễ

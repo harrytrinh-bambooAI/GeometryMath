@@ -1,0 +1,60 @@
+[
+ {
+  "name": "hiểu",
+  "ok": null,
+  "obs": {
+   "q": "hình chóp đáy hình vuông, SA vuông góc đáy, tính thể tích và góc giữa SC với mặt đáy",
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "calls": "6|18202|2133|59467|0"
+  }
+ },
+ {
+  "name": "đề",
+  "ok": null,
+  "obs": {
+   "stem": "Cho hình chóp tứ giác $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên $SA$ vuông góc với mặt phẳng đáy và $SC = 2a\\sqrt{2}$.",
+   "parts": [
+    "a) Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$.",
+    "b) Từ kết quả câu a), tính thể tích khối chóp $S.ABCD$ theo $a$."
+   ],
+   "answer": "a) 60°; b) a³√6 / 3",
+   "solution": "Vì SA ⊥ (ABCD) nên AC là hình chiếu của SC trên (ABCD), do đó góc giữa SC và (ABCD) là góc SCA.\nĐáy ABCD là hình vuông cạnh a nên AC = a√2.\nTam giác SAC vuông tại A nên cos SCA = AC / SC = a√2 / (2a√2) = 1 / 2, suy ra góc SCA = 60°.\nTừ góc SCA = 60° ở câu a), ta có SA = AC·tan 60° = a√2·√3 = a√6.\nDiện tích đáy là S_ABCD = a².\nThể tích khối chóp là V = a²·a√6 / 3 = a³√6 / 3.\nVậy a) góc giữa SC và (ABCD) bằng 60°; b) V = a³√6 / 3.",
+   "machine": "ok",
+   "refusal": null,
+   "err": null,
+   "calls": "10|24770|3544|76440|0"
+  }
+ },
+ {
+  "name": "có đề + lời giải",
+  "ok": true,
+  "obs": {
+   "err": null
+  }
+ },
+ {
+  "name": "quét ký hiệu",
+  "ok": null,
+  "obs": {
+   "raw": [],
+   "italicUnit": [],
+   "under": [],
+   "nTex": 32
+  }
+ },
+ {
+  "name": "không gạch dưới trần",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không đơn vị in nghiêng",
+  "ok": true,
+  "obs": []
+ },
+ {
+  "name": "không công thức / phân số viết trần",
+  "ok": true,
+  "obs": []
+ }
+]

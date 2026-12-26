@@ -1,0 +1,95 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-84c3-77f6-be34-9654c23556d6\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2afc9-84c3-77f6-be34-9654c23556d6/messages",
+  "req": "{\"text\":\"bài phải dựng thêm một đỉnh mới tính được\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-84c3-77f6-be34-9654c23556d6\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":851},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"bài phải dựng thêm một đỉnh mới tính được\"},{\"role\":\"assistant\",\"text\":\"Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001300",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2afc9-84c3-77f6-be34-9654c23556d6",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-84c3-77f6-be34-9654c23556d6\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":851},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"bài phải dựng thêm một đỉnh mới tính được\"},{\"role\":\"assistant\",\"text\":\"Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-88b8-77eb-92f1-f27a27cd8758\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2afc9-88b8-77eb-92f1-f27a27cd8758/messages",
+  "req": "{\"text\":\"tứ diện đều, dựng thêm một đỉnh\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-88b8-77eb-92f1-f27a27cd8758\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"}]},{\"facet\":\"Q\",\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.KHONG\",\"name\":\"Không cho quan hệ vuông góc (hình tổng quát; chương quan hệ song song)\"},{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":20},\"next\":{\"facet\":\"C\",\"question\":\"Hỏi về đại lượng nào?\",\"options\":[{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\",\"items\":8},{\"code\":\"C.DT.THIET-DIEN\",\"name\":\"Diện tích thiết diện\",\"items\":7},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"items\":6},{\"code\":\"C.TT.CAT\",\"name\":\"Thể tích phần khối bị mặt phẳng chia\",\"items\":5},{\"code\":\"C.TT.TI-SO\",\"name\":\"Tỉ số thể tích\",\"items\":5},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\",\"items\":4},{\"code\":\"C.GT.HINH-GI\",\"name\":\"Một tứ giác / thiết diện là hình gì (hỏi hoặc chứng minh là hình bình hành, hình thang…)\",\"items\":4},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\",\"items\":4}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"tứ diện đều, dựng thêm một đỉnh\"},{\"role\":\"assistant\",\"text\":\"Hỏi về đại lượng nào?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItem…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001400",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2afc9-88b8-77eb-92f1-f27a27cd8758",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-88b8-77eb-92f1-f27a27cd8758\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"}]},{\"facet\":\"Q\",\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.KHONG\",\"name\":\"Không cho quan hệ vuông góc (hình tổng quát; chương quan hệ song song)\"},{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":20},\"next\":{\"facet\":\"C\",\"question\":\"Hỏi về đại lượng nào?\",\"options\":[{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\",\"items\":8},{\"code\":\"C.DT.THIET-DIEN\",\"name\":\"Diện tích thiết diện\",\"items\":7},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"items\":6},{\"code\":\"C.TT.CAT\",\"name\":\"Thể tích phần khối bị mặt phẳng chia\",\"items\":5},{\"code\":\"C.TT.TI-SO\",\"name\":\"Tỉ số thể tích\",\"items\":5},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\",\"items\":4},{\"code\":\"C.GT.HINH-GI\",\"name\":\"Một tứ giác / thiết diện là hình gì (hỏi hoặc chứng minh là hình bình hành, hình thang…)\",\"items\":4},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\",\"items\":4}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"tứ diện đều, dựng thêm một đỉnh\"},{\"role\":\"assistant\",\"text\":\"Hỏi về đại lượng nào?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItem…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-8c9e-748b-9514-d8e8c688dcf3\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2afc9-8c9e-748b-9514-d8e8c688dcf3/messages",
+  "req": "{\"text\":\"bài cần vẽ thêm một điểm để tạo hình bình hành\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-8c9e-748b-9514-d8e8c688dcf3\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":851},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"bài cần vẽ thêm một điểm để tạo hình bình hành\"},{\"role\":\"assistant\",\"text\":\"Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2afc9-8c9e-748b-9514-d8e8c688dcf3",
+  "status": 200,
+  "res": "{\"id\":\"01a2afc9-8c9e-748b-9514-d8e8c688dcf3\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":851},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"bài cần vẽ thêm một điểm để tạo hình bình hành\"},{\"role\":\"assistant\",\"text\":\"Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null,\"suggestionNote\":null,\"catalogItems\":3057}"
+ }
+]

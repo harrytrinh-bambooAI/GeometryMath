@@ -1,0 +1,79 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+
+Kho hiện có 3057 bài
+
+Trao đổi
+Thầy cô muốn ra đề thế nào?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Gõ điều kiện
+
+Viết vào ô "Yêu cầu của thầy cô" như nói với đồng nghiệp: hình gì, đáy gì, vuông góc ở đâu, hỏi gì.
+
+Tạo bài hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC đáy tam giác cân, 
+𝑆
+𝐴
+SA vuông góc đáy, 
+𝐻
+,
+𝐾
+H,K là trung điểm 
+𝑆
+𝐵
+,
+𝑆
+𝐶
+SB,SC.
+
+Dùng câu ví dụ
+Dán chữ / nạp tệp
+Tải ảnh đề
+
+Một ảnh đề bài, JPG hoặc PNG, tối đa 5 MB. Có thể dán ảnh (Ctrl/Cmd+V) hoặc kéo thả ảnh vào đây.
+
+Chỉ chụp đề bài, không chụp bài làm hay tên học sinh.
+
+Chọn ảnh
+Chọn từng tầng
+
+Bắt đầu từ hình; mỗi lượt hệ thống hỏi thêm một câu.
+
+Hình chóp
+Lăng trụ
+Hộp / lập phương
+Trụ, nón, cầu
+➘ tổng số bài

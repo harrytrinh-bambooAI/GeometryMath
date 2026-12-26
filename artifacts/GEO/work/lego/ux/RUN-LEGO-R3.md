@@ -1,7 +1,10 @@
 # Kết quả chạy TC-LEGO, lượt 3 (màn "Soạn đề bằng chat", `/gv/soan-de`)
-Phiên bản: v1.00 · 2026-12-26 · (Tester) Anna · thẻ K-GEOUX37
+Phiên bản: v1.01 · 2026-12-26 · (Tester) Anna · thẻ K-GEOUX37, K-GEOUX40
 
 ## 1. Kết luận
+**v1.01: đã sẵn cho giáo viên dùng thử.** Lỗi chặn duy nhất (BUG-LEGO-23) đã sửa. Còn 3 việc mức Nhẹ, không chặn: công thức còn lẫn chữ thường ở vài dòng (BUG-20), "không cần thực tế" bị hiểu ngược (BUG-27), bộ đếm ra "4/3" (BUG-28). Kết luận áp dụng cho mã ở `8c1139f`. Chi tiết ở mục 8.
+
+**Kết luận v1.00 (trước khi sửa, giữ để đối chiếu):**
 **Chưa nên đưa giáo viên dùng thử. Chặn đúng 1 việc: BUG-LEGO-23 (Nặng).** Lời giải đã bị báo sai vẫn hiện nhãn xanh "Lời giải đã được 3 thầy cô kiểm". Sửa xong và kiểm lại ca này thì dùng thử được; các bug còn lại là Vừa / Nhẹ.
 
 | Phần | Kết quả |
@@ -114,7 +117,43 @@ Tài khoản: giáo viên thử của seed s2e4. "Ví dụ chuẩn" = "Tạo bà
 | 037, R2-09 | Theo hành vi mới của BUG-11 và BUG-14 |
 | 054 | "Sửa lời giải (sắp có)" chỉ có ở lời giải AI chưa đủ người kiểm; thêm ca "Báo sai khi đã đủ 3 người" (BUG-23) |
 
+## 8. Kiểm lại sau sửa (v1.01, thẻ K-GEOUX40)
+**Môi trường.** Mã `8c1139f`, jar và web build từ mã đó; profile dev, CSDL `geo_e2e`, cổng 54329 / 6389 / 8080 / 5173; Chromium không cửa sổ; kho nạp 3.057. Sau 07:37 có phiên khác sửa `app/` trong worktree này (chưa commit); các thay đổi đó **chưa được kiểm**. Đã `make down`, bốn cổng trống. Bằng chứng: `artifacts/GEO/evidence/lego-r3/recheck/<thư mục>/` (ảnh có khung đỏ, `checks.json`, `http.json`; script ở `_env/`).
+
+| Bug | Kết luận | Thấy gì | Bằng chứng |
+|---|---|---|---|
+| 23 | **Đã sửa** | (a) Đủ 3 người kiểm rồi bị báo sai: người báo, giáo viên khác và người đã kiểm đều thấy "Có thầy cô báo sai, cần kiểm lại" + "3/3", không còn xanh, còn đúng sau tải lại. (b) Mới 1/3 đã bị báo: cũng cảnh báo, "1/3". (c) Đáp số bài kho chuyển từ xanh sang vàng. (d) Đủ 3, không ai báo: nhãn và đáp số xanh | `BUG-23-nhap-du3/`, `-nhap-chua-du/`, `-nhap-xanh/`, `-kho-du3-dap-so/`, `-kho-chua-du/`, `-kho-xanh/` |
+| 24 | **Đã sửa** | 3/3 cách nói ra đủ 3 bài `ck5-s0`, `s2`, `s5b` | `BUG-24-thua-nhan/` |
+| 25 | **Đã sửa** | 3/3 câu "toạ / tọa độ trong không gian" ra Oxyz; câu "hình chóp trong không gian" vẫn ra hình không gian | `BUG-25/` |
+| 26 | **Đã sửa** | Dải cảnh báo ghi "Tạo lời giải với AI", đúng tên nút (1440 và 390) | `BUG-26/ui-390-sau-bam.jpg` |
+| 27 | **Một phần** | "thực tế" / "thực tiễn": ghi "Bài có bối cảnh thực tế được xếp lên đầu". "dễ" / "nhận biết": ghi kho chưa lọc theo mức độ. **Còn:** "không cần thực tế" và "đừng ra bài thực tế" vẫn đưa bài thực tế (kim tự tháp Louvre) lên đầu kèm ghi chú trên. "không cần dễ" ghi "chưa lọc được theo mức độ (dễ)", đúng sự thật nhưng không nhận ra ý phủ định | `BUG-27/cau-5.jpg`, `cau-6.jpg`, `cau-7.jpg` |
+| 20 | **Một phần** (nhẹ hơn nhiều) | 5 đề AI thật: gạch dưới trần **0/5**, phân số viết dòng như `1/3` **0/5**, đơn vị in nghiêng **0/5**. Công thức chữ thường lẫn công thức dựng còn **2/5**: đề lăng trụ (ý a, b và ô đáp số "BC = 4a, AA′"), đề bể cá (các dòng h₁, V₁, V₂) | `AI-de-1` … `AI-de-5/ui.jpg` |
+
+**Số bài gợi ý được của 5 dạng mới** (`NEW5-*/`): thừa nhận 3/3; hợp lực hình không gian 19/19; hợp lực Oxyz 24/24; khoảng cách hai đường song song 7/7; đỉnh vẽ thêm **1/2** (ra `cd6-ct200-61` bằng câu "tứ diện đều, dựng thêm một đỉnh để tính góc"; `l11d3-27` không hiện với các câu đã thử). Câu chỉ nói "dựng thêm đỉnh" thì màn hỏi hình gì, giống v1.00.
+
+**Dòng tổng số:** màn ghi "Kho hiện có 3057 bài" ở 1440 và 390, khớp CSDL (`KHO-3057/`).
+
+**Soát toán 5 đề AI thật (tính lại đều đúng).**
+| Đề | Tính lại | Đáp số AI |
+|---|---|---|
+| Lều chóp tứ giác đều, đáy 3 m, SM = 2,5 m | SO = √(6,25 − 2,25) = 2; V = 9·2/3 = 6 | 2 m; 6 m³ |
+| Chóp đáy vuông a, SA ⊥ đáy, SC = 2a√2 | AC = a√2, cos = 1/2; SA = a√6; V = a³√6/3 | 60°; a³√6/3 |
+| Lăng trụ đứng AB = 3a, AC = 5a, A′B = 5a | BC = 4a; AA′ = 4a; V = 6a²·4a | 4a, 4a; 24a³ |
+| Bể 80 × 50 × 60 cm, cách miệng 10 rồi 7 | 80·50·50 = 200 l; 80·50·3 = 12000 cm³ | 200 lít; 12000 cm³ |
+| Chóp tứ giác đều AB = 2a, SA = a√5 | SO = a√3; OM = a; SM = 2a; d = a√3/2 | a√3; a√3/2 |
+
+**Lệnh gọi AI thật:** 25 / 25 (hiểu 5, tạo 5, lời giải 5, hình 10), 0 lỗi, 62.236 token vào, 8.667 token ra, khoảng 0,17 USD (`ai_call_log`).
+
+### BUG-LEGO-28 · Nhẹ · Bộ đếm vượt ngưỡng "4/3 thầy cô đã kiểm"
+- Tái hiện: lời giải đã có 3 lượt đúng và 1 lượt báo sai; giáo viên mới mở cùng đề, bấm "Tôi đã kiểm, đúng".
+- Mong đợi: bộ đếm không vượt ngưỡng (hoặc ghi số người, không ghi "/3"). Thực tế: "Có thầy cô báo sai, cần kiểm lại" + "4/3 thầy cô đã kiểm" (`BUG-28-dem-vuot-nguong/dem.jpg`). Cảnh báo và màu vẫn đúng.
+
+**Ghi chú, không tính bug.**
+- Một lượt báo sai giữ cảnh báo mãi: màn chưa có cách gỡ ("Sửa lời giải" còn "sắp có"). Cần người có quyền quyết trước khi mở rộng dùng thử.
+- Bài kho loại "lời giải AI" không sinh được lời giải bằng AI giả lập. Ca đáp số bài kho dùng 3 dòng dữ liệu thử ghi thẳng vào `lego_ai_solution` của CSDL `geo_e2e` riêng (`_env/fix.mjs`).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-26 | Lượt 3: 12 bug vòng 2, ca chạy lại, 5 dạng mới, kho 3.057, nghi in lỗi, báo sai, AI thật 57 lệnh | (Tester) Anna |
+| v1.01 | 2026-12-26 | Kiểm lại sau sửa (mục 8): 23, 24, 25, 26 đã sửa; 20, 27 một phần; bug mới 28; kết luận: dùng thử được | (Tester) Anna |

@@ -1,0 +1,231 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+soạn giúp tôi 1 bài thực tế về cái lều hình chóp để học sinh tính thể tích
+Mời thầy cô xem bài gợi ý. Thầy cô muốn hình gì?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình chóp
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.
+
+Một chiếc lều cắm trại có dạng hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+3
+3 m, 
+𝑂
+O là tâm của đáy. Gọi 
+𝑀
+M là trung điểm của cạnh 
+𝐵
+𝐶
+BC, người ta đo được đoạn 
+𝑆
+𝑀
+=
+2,5
+SM=2,5 m.
+a) Tính chiều cao 
+𝑆
+𝑂
+SO của chiếc lều.
+b) Tính thể tích phần không gian bên trong lều (coi bề dày của vải lều không đáng kể).
+Đáp số (máy chưa kiểm): a) 2 m; b) 6 m³
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Vì 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp tứ giác đều có tâm đáy 
+𝑂
+O nên 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD), suy ra 
+𝑆
+𝑂
+⊥
+𝑂
+𝑀
+SO⊥OM và 
+𝑆
+𝑂
+SO là chiều cao của lều.
+Đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 3 m, 
+𝑂
+O là tâm và 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC nên 
+𝑂
+𝑀
+=
+𝐴
+𝐵
+2
+=
+3
+2
+=
+1,5
+OM=
+2
+AB
+	​
+
+=
+2
+3
+	​
+
+=1,5 m.
+Tam giác 
+𝑆
+𝑂
+𝑀
+SOM vuông tại 
+𝑂
+O nên 
+𝑆
+𝑂
+=
+𝑆
+𝑀
+2
+−
+𝑂
+𝑀
+2
+=
+2,5
+2
+−
+1,5
+2
+=
+2
+SO=
+SM
+2
+−OM
+2
+	​
+
+=
+2,5
+2
+−1,5
+2
+	​
+
+=2 m.
+Diện tích đáy lều là 
+𝑆
+𝐴
+𝐵
+𝐶
+𝐷
+=
+3
+2
+=
+9
+S
+ABCD
+	​
+
+=3
+2
+=9 m².
+Vậy thể tích phần không gian bên trong lều là 
+𝑉
+=
+9
+⋅
+2
+3
+=
+6
+V=
+3
+9⋅2
+	​
+
+=6 m³.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

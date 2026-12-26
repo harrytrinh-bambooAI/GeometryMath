@@ -1,0 +1,1862 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+
+Kho hiện có 3057 bài
+
+Trao đổi
+cho tôi bài mức nhận biết về thể tích khối lăng trụ
+Mời thầy cô xem bài gợi ý. Thầy cô muốn hình gì?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Lăng trụ
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+
+Kho chưa lọc được theo mức độ (nhận biết), các bài dưới đây chưa xét điều kiện đó.
+
+Bài gợi ý
+Cho hình lăng trụ tam giác đều 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có tất cả các cạnh bằng 
+𝑎
+a. Gọi 
+𝑀
+M là trung điểm của 
+𝐴
+𝐵
+AB.
+Khớp đủ
+Cho hình lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có các cạnh bên tạo với mặt đáy góc 
+60
+∘
+60
+∘
+, đáy là tam giác đều cạnh 
+2
+𝑎
+2a. Hình chiếu của 
+𝐴
+′
+A
+′
+ lên mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) là trọng tâm 
+𝐺
+G của 
+Δ
+𝐴
+𝐵
+𝐶
+ΔABC.
+Khớp đủ
+Cho lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐴
+A và góc 
+𝐴
+𝐵
+𝐶
+^
+=
+30
+∘
+ABC
+=30
+∘
+. Gọi 
+𝑀
+M là trung điểm của 
+𝐴
+𝐵
+AB, tam giác 
+𝑀
+𝐴
+′
+𝐶
+MA
+′
+C đều cạnh 
+𝑎
+a và nằm trong mặt phẳng vuông góc với đáy 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC). Thể tích khối lăng trụ đã cho bằng
+Khớp đủ
+Cho hình lăng trụ đều 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+. Biết khoảng cách từ điểm 
+𝐶
+C đến mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+′
+)
+(ABC
+′
+) bằng 
+𝑎
+a, góc giữa hai mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+′
+)
+(ABC
+′
+) và 
+(
+𝐵
+𝐶
+𝐶
+′
+𝐵
+′
+)
+(BCC
+′
+B
+′
+) bằng 
+𝛼
+α với 
+cos
+⁡
+𝛼
+=
+1
+3
+cosα=
+3
+1
+	​
+
+. Thể tích khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ bằng
+Khớp đủ
+Cho lăng trụ 
+𝐴
+𝐵
+𝐶
+𝐷
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+𝐷
+′
+ABCD.A
+′
+B
+′
+C
+′
+D
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình chữ nhật với 
+𝐴
+𝐵
+=
+3
+AB=
+3
+	​
+
+, 
+𝐴
+𝐷
+=
+7
+AD=
+7
+	​
+
+, cạnh bên bằng 
+1
+1. Hai mặt bên 
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+(ABB
+′
+A
+′
+) và 
+(
+𝐴
+𝐷
+𝐷
+′
+𝐴
+′
+)
+(ADD
+′
+A
+′
+) lần lượt tạo với đáy những góc bằng 
+45
+∘
+45
+∘
+ và 
+60
+∘
+60
+∘
+. Thể tích khối lăng trụ đã cho bằng
+Khớp đủ
+Cho lăng trụ tam giác 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có độ dài cạnh bên bằng 
+4
+4 và khoảng cách từ điểm 
+𝐴
+A đến các đường thẳng 
+𝐵
+𝐵
+′
+BB
+′
+, 
+𝐶
+𝐶
+′
+CC
+′
+ lần lượt bằng 
+1
+1 và 
+2
+2. Biết góc giữa hai mặt phẳng 
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+(ABB
+′
+A
+′
+) và 
+(
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+)
+(ACC
+′
+A
+′
+) bằng 
+60
+∘
+60
+∘
+. Tính thể tích khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+.
+Khớp đủ
+Cho khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+, khoảng cách từ 
+𝐶
+C đến đường thẳng 
+𝐵
+𝐵
+′
+BB
+′
+ bằng 
+2
+2, khoảng cách từ 
+𝐴
+A đến các đường thẳng 
+𝐵
+𝐵
+′
+BB
+′
+ và 
+𝐶
+𝐶
+′
+CC
+′
+ lần lượt bằng 
+1
+1 và 
+3
+3
+	​
+
+. Hình chiếu vuông góc của 
+𝐴
+A lên mặt phẳng 
+(
+𝐴
+′
+𝐵
+′
+𝐶
+′
+)
+(A
+′
+B
+′
+C
+′
+) là trọng tâm 
+𝐺
+′
+G
+′
+ của tam giác 
+𝐴
+′
+𝐵
+′
+𝐶
+′
+A
+′
+B
+′
+C
+′
+ và 
+𝐴
+′
+𝐺
+′
+=
+4
+3
+A
+′
+G
+′
+=
+3
+4
+	​
+
+. Thể tích của khối lăng trụ đã cho bằng
+Khớp đủ
+Cho hình lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có thể tích 
+96
+ 
+𝑐
+𝑚
+3
+96cm
+3
+. Gọi 
+𝐺
+G là trọng tâm của tam giác 
+𝐴
+′
+𝐵
+′
+𝐶
+′
+A
+′
+B
+′
+C
+′
+ và 
+𝐻
+H là trung điểm của 
+𝐵
+𝐶
+BC. Thể tích khối tứ diện 
+𝐵
+′
+𝐺
+𝐴
+𝐻
+B
+′
+GAH bằng
+Khớp đủ
+Cho hình lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có thể tích bằng 
+𝑉
+V. Gọi 
+𝑀
+,
+𝑁
+,
+𝑃
+M,N,P lần lượt là trung điểm của các cạnh 
+𝐴
+𝐵
+AB, 
+𝐴
+′
+𝐶
+′
+A
+′
+C
+′
+, 
+𝐵
+𝐵
+′
+BB
+′
+. Thể tích của khối tứ diện 
+𝐶
+𝑀
+𝑁
+𝑃
+CMNP bằng
+Khớp đủ
+Cho khối lăng trụ tam giác 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy là tam giác đều cạnh 
+𝑎
+a. Độ dài cạnh bên bằng 
+4
+𝑎
+4a. Mặt phẳng 
+(
+𝐵
+𝐶
+𝐶
+′
+𝐵
+′
+)
+(BCC
+′
+B
+′
+) vuông góc với đáy và 
+𝐵
+′
+𝐵
+𝐶
+^
+=
+30
+∘
+B
+′
+BC
+=30
+∘
+. Thể tích khối chóp 
+𝐴
+.
+𝐶
+𝐶
+′
+𝐵
+′
+A.CC
+′
+B
+′
+ bằng
+Khớp đủ
+Cho khối lăng trụ 
+𝐴
+𝐵
+𝐶
+𝐷
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+𝐷
+′
+ABCD.A
+′
+B
+′
+C
+′
+D
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình thoi cạnh 
+𝑎
+a, 
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+ABC
+=60
+∘
+. Chân đường cao hạ từ 
+𝐵
+′
+B
+′
+ trùng với tâm 
+𝑂
+O của đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD, góc giữa mặt phẳng 
+(
+𝐵
+𝐵
+′
+𝐶
+′
+𝐶
+)
+(BB
+′
+C
+′
+C) với đáy bằng 
+60
+∘
+60
+∘
+. Thể tích khối lăng trụ đã cho bằng
+Khớp đủ
+Cho hình lăng trụ tam giác 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐵
+B, 
+𝐴
+𝐵
+=
+3
+𝑎
+,
+𝐴
+𝐶
+=
+5
+𝑎
+AB=3a,AC=5a, hình chiếu của 
+𝐴
+′
+A
+′
+ xuống mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) là trọng tâm tam giác 
+𝐴
+𝐵
+𝐶
+ABC. Biết mặt bên 
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+ACC
+′
+A
+′
+ hợp với mặt đáy 
+𝐴
+′
+𝐵
+′
+𝐶
+′
+A
+′
+B
+′
+C
+′
+ một góc 
+60
+∘
+60
+∘
+, thể tích khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ là
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình lăng trụ tam giác đều 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có tất cả các cạnh bằng 
+𝑎
+a. Gọi 
+𝑀
+M là trung điểm của 
+𝐴
+𝐵
+AB.
+a) Tính góc giữa hai đường thẳng 
+𝐴
+𝐵
+AB và 
+𝐵
+′
+𝐶
+′
+B
+′
+C
+′
+.
+b) Tính góc giữa đường thẳng 
+𝐴
+′
+𝐵
+A
+′
+B và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC).
+c) Tính số đo của góc nhị diện 
+[
+𝐵
+,
+𝐶
+𝐶
+′
+,
+𝑀
+]
+[B,CC
+′
+,M].
+d) Chứng minh rằng 
+𝐶
+𝐶
+′
+∥
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+CC
+′
+∥(ABB
+′
+A
+′
+). Tính khoảng cách giữa đường thẳng 
+𝐶
+𝐶
+′
+CC
+′
+ và mặt phẳng 
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+(ABB
+′
+A
+′
+).
+e) Chứng minh rằng 
+𝐶
+𝑀
+⊥
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+CM⊥(ABB
+′
+A
+′
+). Tính khoảng cách giữa hai đường thẳng 
+𝐶
+𝐶
+′
+CC
+′
+ và 
+𝐴
+′
+𝑀
+A
+′
+M.
+g) Tính thể tích của khối lăng trụ tam giác đều 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ và thể tích khối chóp 
+𝐴
+′
+.
+𝑀
+𝐵
+𝐶
+A
+′
+.MBC.
+Đáp số: a) 
+60
+∘
+60
+∘
+; b) 
+45
+∘
+45
+∘
+; c) 
+30
+∘
+30
+∘
+; d) 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+; e) 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+; g) 
+𝑎
+3
+3
+4
+4
+a
+3
+3
+	​
+
+	​
+
+; 
+𝑎
+3
+3
+24
+24
+a
+3
+3
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+a) 
+𝐵
+𝐶
+𝐶
+′
+𝐵
+′
+BCC
+′
+B
+′
+ là hình chữ nhật 
+⇒
+𝐵
+𝐶
+∥
+𝐵
+′
+𝐶
+′
+⇒BC∥B
+′
+C
+′
+ 
+⇒
+(
+𝐴
+𝐵
+,
+𝐵
+′
+𝐶
+′
+)
+=
+(
+𝐴
+𝐵
+,
+𝐵
+𝐶
+)
+=
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+⇒(AB,B
+′
+C
+′
+)=(AB,BC)=
+ABC
+=60
+∘
+.
+b) 
+Δ
+𝐴
+𝐴
+′
+𝐵
+ΔAA
+′
+B vuông tại 
+𝐴
+⇒
+tan
+⁡
+𝐴
+𝐵
+𝐴
+′
+^
+=
+𝐴
+𝐴
+′
+𝐴
+𝐵
+=
+𝑎
+𝑎
+=
+1
+⇒
+𝐴
+𝐵
+𝐴
+′
+^
+=
+45
+∘
+A⇒tan
+ABA
+′
+=
+AB
+AA
+′
+	​
+
+=
+a
+a
+	​
+
+=1⇒
+ABA
+′
+=45
+∘
+ Vậy 
+(
+𝐴
+′
+𝐵
+,
+(
+𝐴
+𝐵
+𝐶
+)
+)
+=
+45
+∘
+(A
+′
+B,(ABC))=45
+∘
+.
+c) 
+𝐶
+𝐶
+′
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+𝐶
+𝐶
+′
+⊥
+𝐵
+𝐶
+,
+𝐶
+𝐶
+′
+⊥
+𝐶
+𝑀
+CC
+′
+⊥(ABC)⇒CC
+′
+⊥BC,CC
+′
+⊥CM Vậy 
+𝐵
+𝐶
+𝑀
+^
+BCM
+ là góc nhị diện 
+[
+𝐵
+,
+𝐶
+𝐶
+′
+,
+𝑀
+]
+[B,CC
+′
+,M]. 
+Δ
+𝐴
+𝐵
+𝐶
+ΔABC đều 
+⇒
+𝐵
+𝐶
+𝑀
+^
+=
+1
+2
+𝐴
+𝐶
+𝐵
+^
+=
+30
+∘
+⇒
+BCM
+=
+2
+1
+	​
+
+ACB
+=30
+∘
+.
+d) 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+𝑆
+𝐴
+⊥
+𝐶
+𝑀
+SA⊥(ABC)⇒SA⊥CM 
+Δ
+𝐴
+𝐵
+𝐶
+ΔABC đều 
+⇒
+𝐶
+𝑀
+⊥
+𝐴
+𝐵
+⇒CM⊥AB. 
+⇒
+𝐶
+𝑀
+⊥
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+⇒CM⊥(ABB
+′
+A
+′
+) 
+Δ
+𝐴
+𝐵
+𝐶
+ΔABC đều 
+⇒
+𝐶
+𝑀
+=
+𝐴
+𝐵
+3
+2
+=
+𝑎
+3
+2
+⇒CM=
+2
+AB
+3
+	​
+
+	​
+
+=
+2
+a
+3
+	​
+
+	​
+
+. 
+𝐶
+𝐶
+′
+∥
+𝐴
+𝐴
+′
+
+
+𝐴
+𝐴
+′
+⊂
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+}
+⇒
+𝐶
+𝐶
+′
+∥
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+CC
+′
+∥AA
+′
+AA
+′
+⊂(ABB
+′
+A
+′
+)
+	​
+
+}⇒CC
+′
+∥(ABB
+′
+A
+′
+) 
+⇒
+𝑑
+(
+𝐶
+𝐶
+′
+,
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+)
+=
+𝑑
+(
+𝐶
+,
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+)
+=
+𝐶
+𝑀
+=
+𝑎
+3
+2
+⇒d(CC
+′
+,(ABB
+′
+A
+′
+))=d(C,(ABB
+′
+A
+′
+))=CM=
+2
+a
+3
+	​
+
+	​
+
+e) 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+𝑆
+𝐴
+⊥
+𝐶
+𝑀
+SA⊥(ABC)⇒SA⊥CM 
+Δ
+𝐴
+𝐵
+𝐶
+ΔABC đều 
+⇒
+𝐶
+𝑀
+⊥
+𝐴
+𝐵
+⇒CM⊥AB. 
+⇒
+𝐶
+𝑀
+⊥
+(
+𝐴
+𝐵
+𝐵
+′
+𝐴
+′
+)
+⇒
+𝐶
+𝑀
+⊥
+𝐴
+′
+𝑀
+⇒CM⊥(ABB
+′
+A
+′
+)⇒CM⊥A
+′
+M 
+𝐶
+𝐶
+′
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+⇒
+𝐶
+𝐶
+′
+⊥
+𝐶
+𝑀
+CC
+′
+⊥(ABC)⇒CC
+′
+⊥CM 
+⇒
+𝑑
+(
+𝐶
+𝐶
+′
+,
+𝐴
+′
+𝑀
+)
+=
+𝐶
+𝑀
+=
+𝑎
+3
+2
+⇒d(CC
+′
+,A
+′
+M)=CM=
+2
+a
+3
+	​
+
+	​
+
+ g) 
+𝑆
+Δ
+𝐴
+𝐵
+𝐶
+=
+𝐴
+𝐵
+2
+3
+4
+=
+𝑎
+2
+3
+4
+,
+ℎ
+=
+𝐴
+𝐴
+′
+=
+𝑎
+S
+ΔABC
+	​
+
+=
+4
+AB
+2
+3
+	​
+
+	​
+
+=
+4
+a
+2
+3
+	​
+
+	​
+
+,h=AA
+′
+=a 
+⇒
+𝑉
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+=
+𝑆
+Δ
+𝐴
+𝐵
+𝐶
+⋅
+𝐴
+𝐴
+′
+=
+𝑎
+2
+3
+4
+⋅
+𝑎
+=
+𝑎
+3
+3
+4
+⇒V
+ABC.A
+′
+B
+′
+C
+′
+	​
+
+=S
+ΔABC
+	​
+
+⋅AA
+′
+=
+4
+a
+2
+3
+	​
+
+	​
+
+⋅a=
+4
+a
+3
+3
+	​
+
+	​
+
+ 
+𝑆
+Δ
+𝑀
+𝐵
+𝐶
+=
+1
+2
+𝑆
+Δ
+𝐴
+𝐵
+𝐶
+=
+𝑎
+2
+3
+8
+,
+ℎ
+=
+𝐴
+𝐴
+′
+=
+𝑎
+S
+ΔMBC
+	​
+
+=
+2
+1
+	​
+
+S
+ΔABC
+	​
+
+=
+8
+a
+2
+3
+	​
+
+	​
+
+,h=AA
+′
+=a 
+⇒
+𝑉
+𝐴
+′
+.
+𝑀
+𝐵
+𝐶
+=
+1
+3
+𝑆
+Δ
+𝑀
+𝐵
+𝐶
+⋅
+𝐴
+𝐴
+′
+=
+1
+3
+⋅
+𝑎
+2
+3
+8
+⋅
+𝑎
+=
+𝑎
+3
+3
+24
+⇒V
+A
+′
+.MBC
+	​
+
+=
+3
+1
+	​
+
+S
+ΔMBC
+	​
+
+⋅AA
+′
+=
+3
+1
+	​
+
+⋅
+8
+a
+2
+3
+	​
+
+	​
+
+⋅a=
+24
+a
+3
+3
+	​
+
+	​
+
+
+Nguồn: quan he vuong goc trong khong gian phep chieu vuong goc toan 11 canh dieu, trang 246, Câu 7
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ cho tôi bài mức nhận biết về thể tích khối lăng tr
