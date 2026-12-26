@@ -13,7 +13,7 @@
 --   * Đề của bộ: 6 đề kho nền tảng bộ 's3_tuan' (không phải 'main': Kho đề MVP giữ sáu đề), cấp cho "Cộng đồng".
 --     Loại 'plane' (như 830_s2e8): bộ kiểm chứng cả kho E5 chỉ xét đề 'space' (CatalogE5IT đếm 48); không có hình dựng.
 --   * Ô bảng 11A1 (F-S3-051): Đúng = 1 lượt correct; Xem lại = hết 3 lượt wrong; Đang làm = có tiến độ, chưa có lượt;
---     Chưa làm = không có hàng. Giờ hạn/mở lời giải là giờ tuyệt đối theo spec (Sắp mở tới 06/12/2026 08:00 +07).
+--     Chưa làm = không có hàng. Giờ hạn/mở lời giải tính tương đối theo T0 (hạn T0+7 20:00, mở T0+9 08:00 giờ VN).
 
 INSERT INTO catalog_bank_access (org_id, bank) VALUES ('00000000-0000-7000-8002-000000000100', 's3_tuan') ON CONFLICT DO NOTHING;
 

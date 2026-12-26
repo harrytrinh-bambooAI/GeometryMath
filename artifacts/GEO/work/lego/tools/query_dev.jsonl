@@ -78,3 +78,17 @@
 {"q":"phương pháp toạ độ trong không gian, phương trình đường thẳng","expect":{"M":"M.OXYZ"}}
 {"q":"hệ toạ độ Oxyz, phương trình mặt phẳng","expect":{"M":"M.OXYZ"}}
 {"q":"toa do trong khong gian, phuong trinh mat phang","expect":{"M":"M.OXYZ"}}
+{"q":"hình chóp tứ giác đều, không dùng toạ độ, tính thể tích","expect":{"M":"M.KHOI","H":"H.CHOP.TUG","C":"C.TT.KHOI","O":null}}
+{"q":"lăng trụ tam giác, tính khoảng cách, không dùng phương pháp tọa độ","expect":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC","O":null}}
+{"q":"hinh lap phuong tinh goc, khong can toa do","expect":{"M":"M.KHOI","H":"H.HOP.LP","O":null}}
+{"q":"tứ diện đều tính góc, không cần hình vẽ thêm","expect":{"H":"H.TUDIEN","E":[]}}
+{"q":"lăng trụ tam giác, đừng ra bài phải vẽ thêm điểm, tính khoảng cách","expect":{"H":"H.LT.TG","E":[],"C":"C.KC"}}
+{"q":"hình chóp tam giác, không cần đỉnh vẽ thêm, tính thể tích","expect":{"H":"H.CHOP.TG","E":[],"C":"C.TT.KHOI"}}
+{"q":"hình chóp đáy hình vuông, không cần trung điểm, tính thể tích","expect":{"H":"H.CHOP.TUG","E":[],"C":"C.TT.KHOI"}}
+{"q":"lăng trụ đứng, không hỏi góc, tính thể tích","expect":{"H":"H.LT","C":"C.TT.KHOI"}}
+{"q":"hình chóp tam giác, không cần thiết diện, tính diện tích","expect":{"H":"H.CHOP.TG","C":"C.DT"}}
+{"q":"khối chóp, không cần SA vuông góc đáy, tính thể tích","expect":{"H":"H.CHOP","Q":null,"C":"C.TT.KHOI"}}
+{"q":"hình không gian, hai đường thẳng không cắt nhau, tính khoảng cách","expect":{"C":"C.KC"}}
+{"q":"hình chóp đỉnh S đáy hình vuông, SA không vuông góc đáy, khoảng cách trong không gian","expect":{"H":"H.CHOP.TUG","C":"C.KC"}}
+{"q":"lăng trụ tam giác, tính khoảng cách, không dùng oxyz","expect":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC","O":null}}
+{"q":"hình lập phương, đừng dùng hệ tọa độ, tính góc","expect":{"M":"M.KHOI","H":"H.HOP.LP","O":null}}

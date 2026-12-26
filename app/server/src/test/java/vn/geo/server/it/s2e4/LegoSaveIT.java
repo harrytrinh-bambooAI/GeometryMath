@@ -407,13 +407,14 @@ class LegoSaveIT extends AbstractE1IT {
     assertThat(used.path("draft").path("solutionSource").asString()).isEqualTo("nguoi-dung");
     assertThat(used.path("draft").path("confirmed").asInt()).isEqualTo(3);
 
-    // đủ người kiểm vẫn "Báo sai" được: về chờ kiểm lại, bộ đếm giữ các lượt đúng
+    // đủ người kiểm vẫn "Báo sai" được: về chờ kiểm lại, bộ đếm đếm lại từ sau lượt báo
     JsonNode wrong = check(34, "itemCode", code, "sai");
     assertThat(wrong.path("source").asString()).isEqualTo("nguon");
-    assertThat(wrong.path("confirmed").asInt()).isEqualTo(3);
+    assertThat(wrong.path("confirmed").asInt()).isZero();
     // BUG-LEGO-15: màn nhớ lượt của chính mình sau khi tải lại
     assertThat(item(34, code).path("myVerdict").asString()).isEqualTo("sai");
-    assertThat(item(30, code).path("myVerdict").asString()).isEqualTo("dung");
+    // lượt "đúng" trước lần báo sai không còn tính: người đó được kiểm lại
+    assertThat(item(30, code).path("myVerdict").isNull()).isTrue();
     assertThat(item(35, code).path("myVerdict").isNull()).isTrue();
     assertThat(ok(get(BASE + "/sessions/" + id, tk(33))).path("draft").path("myVerdict").isNull())
         .isTrue();
@@ -434,9 +435,55 @@ class LegoSaveIT extends AbstractE1IT {
     JsonNode used = call(33, "/sessions/" + id + "/use", Map.of("itemCode", code));
     assertThat(used.path("draft").path("reported").asBoolean()).isTrue();
     assertThat(used.path("draft").path("myVerdict").isNull()).isTrue();
-    // người báo đổi ý thì hết cờ
-    assertThat(check(32, "itemCode", code, "dung").path("reported").asBoolean(true)).isFalse();
-    assertThat(item(31, code).path("reported").asBoolean(true)).isFalse();
+    // một người báo đổi ý chưa đủ: cần đủ ngưỡng lượt "đúng" sau lần báo sai gần nhất
+    assertThat(check(32, "itemCode", code, "dung").path("reported").asBoolean()).isTrue();
+    assertThat(item(31, code).path("reported").asBoolean()).isTrue();
+  }
+
+  @Test
+  @DisplayName(
+      "K-GEODEMO6 · đủ ngưỡng lượt đúng SAU lần báo sai gần nhất thì hết cờ; đếm không vượt ngưỡng")
+  void enoughConfirmationsAfterTheReportClearIt() throws Exception {
+    String code = solvedItem();
+    for (int tc : new int[] {30, 31, 32, 33}) {
+      assertThat(check(tc, "itemCode", code, "dung").path("confirmed").asInt())
+          .isLessThanOrEqualTo(3);
+    }
+    assertThat(item(30, code).path("confirmed").asInt()).isEqualTo(3); // BUG-LEGO-28: không "4/3"
+    check(34, "itemCode", code, "sai");
+    check(30, "itemCode", code, "dung");
+    JsonNode two = check(31, "itemCode", code, "dung");
+    assertThat(two.path("reported").asBoolean()).isTrue();
+    assertThat(two.path("confirmed").asInt()).isEqualTo(2);
+    assertThat(two.path("source").asString()).isEqualTo("nguon");
+    // lần báo sai mới đặt lại mốc đếm
+    assertThat(check(35, "itemCode", code, "sai").path("confirmed").asInt()).isZero();
+    check(30, "itemCode", code, "dung");
+    check(31, "itemCode", code, "dung");
+    JsonNode cleared = check(32, "itemCode", code, "dung");
+    assertThat(cleared.path("reported").asBoolean(true)).isFalse();
+    assertThat(cleared.path("confirmed").asInt()).isEqualTo(3);
+    assertThat(cleared.path("source").asString()).isEqualTo("nguoi-dung");
+    assertThat(check(33, "itemCode", code, "dung").path("confirmed").asInt()).isEqualTo(3);
+    // lượt báo đã được giải quyết: người báo không còn bị khoá nút
+    assertThat(item(34, code).path("myVerdict").isNull()).isTrue();
+    assertThat(rows("lego_solution_check WHERE reported_at IS NOT NULL"))
+        .isEqualTo(2); // giữ lịch sử
+  }
+
+  @Test
+  @DisplayName("K-GEODEMO6 · lời giải soạn lại thành bản mới: đếm từ 0, không mang cờ báo sai sang")
+  void newSolutionVersionStartsClean() throws Exception {
+    String code = unsolvedItem();
+    makeSolvable(code);
+    call(30, "/items/" + code + "/solve", Map.of());
+    check(30, "itemCode", code, "dung");
+    check(31, "itemCode", code, "sai");
+    jdbc.sql("UPDATE lego_ai_solution SET solution = solution || ' (bản sửa)'").update();
+    JsonNode fresh = item(31, code);
+    assertThat(fresh.path("confirmed").asInt()).isZero();
+    assertThat(fresh.path("reported").asBoolean(true)).isFalse();
+    assertThat(fresh.path("myVerdict").isNull()).isTrue();
   }
 
   @Test

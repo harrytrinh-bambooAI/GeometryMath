@@ -218,7 +218,7 @@ test('BUG-LEGO-14 soạn lại lời giải hỏng: hiện lời giải cũ có 
 test('BUG-LEGO-15 đủ số giáo viên kiểm vẫn "Báo sai" được, tải lại vẫn nhớ lượt của mình', async ({ page, request }, info) => {
   let mine = '';
   // lời giải riêng (đề đã thêm ý) để không đụng bộ đếm của ca TC-LEGO-051
-  // 4 người kiểm: người thứ tư (38) đổi ý thành "sai" vẫn còn đủ 3/3 (BUG-LEGO-23)
+  // 4 người kiểm (đếm dừng ở 3/3, BUG-LEGO-28), rồi người thứ tư (38) đổi ý thành "sai"
   for (const tc of [39, 40, 37, 38]) {
     const t = await tokenFor(request, teacherLib(tc, info), ORG_LIB);
     const s = await createdDraft(request, t);
@@ -233,13 +233,13 @@ test('BUG-LEGO-15 đủ số giáo viên kiểm vẫn "Báo sai" được, tải
   await expect(page.getByTestId('s2e4-lego-check')).toHaveCount(0);
   await click(page, 's2e4-lego-report', '/solutions/check');
   await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
-  // BUG-LEGO-23: nhãn thành cảnh báo (không xanh), bộ đếm vẫn hiện
+  // BUG-LEGO-23: nhãn thành cảnh báo (không xanh); K-GEODEMO6: bộ đếm đếm lại từ sau lượt báo sai
   const expectReported = async () => {
     const label = page.getByTestId('s2e4-lego-source');
     await expect(label).toContainText('Có thầy cô báo sai, cần kiểm lại');
     await expect(label).toHaveClass(/\bai\b/);
     await expect(page.getByTestId('s2e4-lego-solution')).not.toContainText('đã được');
-    await expect(page.getByTestId('s2e4-lego-count')).toHaveText('3/3 thầy cô đã kiểm');
+    await expect(page.getByTestId('s2e4-lego-count')).toHaveText('0/3 thầy cô đã kiểm');
   };
   await expectReported();
   await page.reload();

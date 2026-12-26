@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.04 · 2026-12-26
+Phiên bản: v1.05 · 2026-12-26
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -70,9 +70,26 @@ Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `S
 
 Kèm theo: dòng báo khi nhập tệp đổi thành "Phần lý thuyết hiện chưa được hỗ trợ" (FE: `features/s2e4/logic.ts` `MSG.theory`; e2e: `tests/s2e4/s2e4.ts`).
 
+## 7. Gỡ cảnh báo "Có thầy cô báo sai" và bộ đếm (K-GEODEMO6) · thay nghĩa ở §4, §5
+
+Không thêm, không đổi tên trường. Đổi nghĩa:
+
+| Trường | Nghĩa mới |
+|---|---|
+| `confirmed` | Số lượt "đúng" SAU lần báo sai gần nhất của đúng bản đang xem, không vượt `threshold` (BUG-LEGO-28). Vừa báo sai thì về 0 |
+| `reported` | true khi đã có người báo sai và `confirmed < threshold`. Đủ ngưỡng thì false, nhãn về `nguoi-dung`. Người báo đổi sang "đúng" không tự gỡ cờ, chỉ tính là một lượt "đúng" |
+| `myVerdict` | null nếu lượt đó thuộc vòng trước ("đúng" trước lần báo sai gần nhất, hoặc "sai" đã được gỡ): người đó bấm được lại |
+
+Lời giải đổi chữ (sửa / soạn lại) là bản mới: đếm từ 0, `reported` = false. Lịch sử báo sai vẫn lưu ở máy chủ. Việc của FE: không phải sửa gì.
+
+## 8. Danh sách gợi ý: "bài khác" và lời phủ định (K-GEODEMO6)
+
+Không thêm trường. Giáo viên gõ cả câu "bài khác" / "xem thêm" trong ô trao đổi thì `suggestions` là 12 bài kế (hết thì quay lại đầu); câu trả lời trong trao đổi nhắc cách này khi còn hơn 12 bài khớp. `matched` vẫn đếm cả danh sách. "Không cần / đừng ra bài thực tế" thì bài thực tế xếp sau cùng trong bậc. Việc của FE: không phải sửa; nút "Xem thêm" (gửi tin "bài khác") là tuỳ chọn về sau.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.05 | 2026-12-26 | Thêm §7 (đổi nghĩa `confirmed`, `reported`, `myVerdict`; BUG-LEGO-28), §8 ("bài khác", phủ định) (K-GEODEMO6) | (Dev BE) Justin |
 | v1.04 | 2026-12-26 | Thêm §6: `GET /api/v1/account/features`; đổi dòng báo lý thuyết (K-GEODEMO4) | (Dev BE) Justin |
 | v1.03 | 2026-12-26 | §5: thêm `reported` (BUG-LEGO-23, K-GEOUX39) | (Dev BE) Justin |
 | v1.02 | 2026-12-26 | Thêm §5: `catalogItems`, `suggestionNote` (K-GEOUX39) | (Dev BE) Justin |

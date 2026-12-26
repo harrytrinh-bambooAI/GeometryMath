@@ -29,7 +29,8 @@ import vn.geo.server.content.internal.solution.service.SolutionReviewService;
 /**
  * BE-5 (TECH-LEGO-UX §3(g)): bài đầy đủ (kho và đề đã lưu), nhãn nguồn lời giải và lượt kiểm. Ba
  * nhãn: {@code nguon} (theo đề gốc), {@code ai} (cần kiểm), {@code nguoi-dung} (đủ số giáo viên
- * khác nhau xác nhận CÙNG một bản và không ai báo sai; ngưỡng {@code geo.lego.confirm-threshold}).
+ * khác nhau xác nhận CÙNG một bản SAU lần báo sai gần nhất; ngưỡng {@code
+ * geo.lego.confirm-threshold}). Lời giải đổi chữ là bản mới: đếm lại từ 0.
  */
 @Service
 public class LegoSolutionService {
@@ -47,7 +48,8 @@ public class LegoSolutionService {
   record Loaded(LegoViews.Item view, String base, LegoContributionRepository.Row saved) {}
 
   /**
-   * @param reported đang có ít nhất một giáo viên (bất kỳ) báo bản này sai (BUG-LEGO-23)
+   * @param confirmed lượt "đúng" sau lần báo sai gần nhất, không vượt ngưỡng (BUG-LEGO-28)
+   * @param reported có giáo viên (bất kỳ) báo bản này sai và chưa đủ ngưỡng lượt "đúng" sau đó
    */
   record Label(String source, int confirmed, boolean reported) {}
 
@@ -129,14 +131,29 @@ public class LegoSolutionService {
       return new Label(null, 0, false);
     }
     var tally = repo.tally(hash(statement, solution));
-    boolean agreed = tally.right() >= threshold && tally.wrong() == 0;
-    return new Label(agreed ? "nguoi-dung" : base, tally.right(), tally.wrong() > 0);
+    boolean agreed = tally.right() >= threshold;
+    return new Label(
+        agreed ? "nguoi-dung" : base,
+        Math.min(tally.right(), threshold),
+        !agreed && tally.lastReport() != null);
   }
 
   String myVerdict(UUID userId, String statement, String solution) {
-    return solution == null || solution.isBlank()
-        ? null
-        : repo.myVerdict(userId, hash(statement, solution)).orElse(null);
+    if (solution == null || solution.isBlank()) {
+      return null;
+    }
+    String hash = hash(statement, solution);
+    var mine = repo.myVote(userId, hash).orElse(null);
+    if (mine == null) {
+      return null;
+    }
+    var tally = repo.tally(hash);
+    // lượt của vòng trước không khoá nút nữa: "đúng" trước lần báo sai, "sai" đã được gỡ
+    boolean current =
+        "sai".equals(mine.verdict())
+            ? tally.right() < threshold
+            : tally.lastReport() == null || mine.at().isAfter(tally.lastReport());
+    return current ? mine.verdict() : null;
   }
 
   private static String hash(String statement, String solution) {

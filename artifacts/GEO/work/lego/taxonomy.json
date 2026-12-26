@@ -1,5 +1,5 @@
 {
- "version": "v1.06",
+ "version": "v1.07",
  "date": "2026-12-26",
  "owner": "Jarvis (Delivery Lead)",
  "doc": "artifacts/GEO/work/lego/CATEGORY-TREE.md",
@@ -650,7 +650,7 @@
      [
       "đỉnh vẽ thêm",
       "(vẽ|dựng|lấy) thêm (một )?(đỉnh|điểm)",
-      "(vẽ|dựng) hình bình hành [a-z]{4}\\b"
+      "(vẽ|dựng) hình bình hành ([a-z]['′]?){4}(?![a-z])"
      ]
     ]
    ],
@@ -1672,6 +1672,12 @@
    "v1.06",
    "2026-12-26",
    "K-GEOUX36: +5 node người đọc đề nghị (THIEU-NUT): C.VEC.LUC, O.VEC.LUC, C.KC.DT-SS, C.VT.THUA-NHAN, E.DINH-VE-THEM; chuẩn hoá bỏ \\big, \\Big, \\bigl, \\bigr, \\middle",
+   "(Dev BE) Justin"
+  ],
+  [
+   "v1.07",
+   "2026-12-26",
+   "K-GEODEMO6: E.DINH-VE-THEM nhận \"vẽ / dựng hình bình hành\" với tên đỉnh có dấu phẩy trên (A'C'MI'); không đổi mã node",
    "(Dev BE) Justin"
   ]
  ],

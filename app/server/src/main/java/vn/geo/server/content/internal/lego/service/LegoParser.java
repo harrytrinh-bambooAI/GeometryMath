@@ -200,6 +200,42 @@ public final class LegoParser {
 
   private static final Pattern TOKEN = re("[\\p{L}\\p{Nl}\\p{No}]+|[^\\p{L}\\p{Nl}\\p{No}]+");
 
+  // BUG-LEGO-27: điều giáo viên nói KHÔNG muốn thì bỏ khỏi câu trước khi đọc (khớp parse_query.py).
+  // "không" của hình học (không gian, không vuông góc, không đổi…) giữ nguyên: phải có động từ mong
+  // muốn, chữ "bài / đề", hoặc đối tượng chỉ có nghĩa là yêu cầu (thực tế, toạ độ).
+  private static final String NEG_WORD = "(?<![a-zà-ỹ])(?:không|đừng|chẳng|chả|khỏi)";
+  private static final String NEG_VERB =
+      "(?:(?:cần|muốn|dùng|sử dụng|lấy|ra|cho|yêu cầu|thích|đưa|chọn|làm|hỏi|phải|nên) )";
+  private static final String NEG_FILL =
+      "(?:(?:bài|đề|câu|toán|loại|dạng|phần|gì|về|đến|tới|là|có|các|một|yếu tố|bối cảnh|ý|phải|tính) )*";
+  private static final String NEG_PLAIN =
+      "(?:thực tế|thực tiễn|đời sống|(?:(?:phương pháp|hệ(?: trục)?) )?(?:tọa|toạ) độ|oxyz)";
+  private static final String NEG_OBJ =
+      "(?:"
+          + NEG_PLAIN
+          + "|(?:(?:hình|đỉnh|điểm) )?(?:vẽ|dựng) thêm(?: (?:một )?(?:đỉnh|điểm))?"
+          + "|(?:đỉnh|điểm) (?:vẽ|dựng) thêm"
+          + "|trung điểm|trọng tâm|thể tích|khoảng cách|diện tích|góc|thiết diện|giao tuyến"
+          + "|chứng minh|(?:[a-z]{2} )?vuông góc(?: với)?(?: mặt)? đáy)";
+  static final Pattern NEGATED =
+      re(
+          "(?:"
+              + NEG_WORD
+              + " (?:"
+              + NEG_VERB
+              + "{1,3}"
+              + NEG_FILL
+              + NEG_OBJ
+              + "|(?:bài|đề) "
+              + NEG_FILL
+              + NEG_OBJ
+              + "|"
+              + NEG_PLAIN
+              + ")|(?<![a-zà-ỹ])(?:bỏ|tránh) "
+              + NEG_FILL
+              + NEG_OBJ
+              + ")(?![a-zà-ỹ])");
+
   String clean(String text) {
     String s = LegoText.norm(text);
     boolean plain = s.equals(LegoText.stripAccents(s));
@@ -212,7 +248,7 @@ public final class LegoParser {
     for (Sub x : PHRASE) {
       s = x.pattern().matcher(s).replaceAll(x.replacement());
     }
-    return s;
+    return NEGATED.matcher(s).replaceAll(" ");
   }
 
   private String restore(String s, int[] sizes) {

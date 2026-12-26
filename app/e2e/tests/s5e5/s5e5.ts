@@ -28,7 +28,7 @@ export const switches = (classId: string) => `${API}/api/v1/teacher/my-classes/$
 export const usage = (classId: string, days = 30) => `${API}/api/v1/teacher/my-classes/${classId}/ai-usage?days=${days}`;
 export const KILL = `${API}/api/v1/admin/ai/kill`;
 
-/** BC-01: hạn 20:00 giờ Việt Nam, còn hai tuần kể từ lúc chạy (F-S5-052 ghi 11/12/2026; xem support/dates.ts). */
+/** BC-01: hạn 20:00 giờ Việt Nam, còn hai tuần kể từ lúc chạy (F-S5-052 ghi T0+14; xem support/dates.ts). */
 export const BC01_DUE = daysFromNow(14);
 export const BC01_TITLE = 'Kiểm tra 15 phút – Khoảng cách';
 

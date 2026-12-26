@@ -1978,6 +1978,7 @@ db	lego_solution_check	solution_hash	Màn Soạn đề (chốt đề, kiểm l�
 db	lego_solution_check	item_ref	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_solution_check	verdict	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_solution_check	updated_at	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_solution_check	reported_at	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_ai_solution	item_code	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_ai_solution	statement_key	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_ai_solution	solution	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60

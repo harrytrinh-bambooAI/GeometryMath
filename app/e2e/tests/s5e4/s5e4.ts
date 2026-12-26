@@ -32,7 +32,7 @@ export const GA = `${API}/api/v1/teacher/graded-assignments`;
 export const STUDENT_GA = `${API}/api/v1/student/graded-assignments`;
 export const pageUrl = (submissionId: string, page = 1) => `${API}/api/v1/submissions/${submissionId}/pages/${page}/url`;
 
-/** BC-01: hạn 20:00 giờ Việt Nam, còn hai tuần kể từ lúc chạy (F-S5-052 ghi 11/12/2026; xem support/dates.ts). */
+/** BC-01: hạn 20:00 giờ Việt Nam, còn hai tuần kể từ lúc chạy (F-S5-052 ghi T0+14; xem support/dates.ts). */
 export const BC01_DUE = daysFromNow(14);
 export const BC01_TITLE = 'Kiểm tra 15 phút – Khoảng cách';
 

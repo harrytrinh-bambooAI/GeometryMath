@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Câu gõ tự do của giáo viên -> lớp nhận ra + tầng cần hỏi tiếp + lựa chọn từ kho thật.
-Phiên bản: v1.00 · 2026-12-25 · (BA) Kane
+Phiên bản: v1.01 · 2026-12-26 · (Dev BE) Justin
 Chạy: python3 parse_query.py "câu gõ"
       python3 parse_query.py --eval <tệp.jsonl>   (mỗi dòng {"q": ..., "expect": {lớp: mã}}; --miss để xem câu sai)
 Cần nhãn máy (chạy tag_input.py trước). Chuẩn hoá + mẫu dùng chung taxonomy.json qua tag_input.
 Lịch sử: v1.00 gồm thêm viết tắt chung và đoán đại lượng con (sau khi chạy QUERY-SET lần 1)
+         v1.01 · 2026-12-26 · bỏ điều kiện bị phủ định (BUG-LEGO-27) · Justin
          v1.00 · 2026-12-25 · bản đầu (bỏ dấu, viết tắt vg / tđ / kc) · Kane
 """
 import json, re, sys, unicodedata, collections
@@ -36,6 +37,18 @@ PHRASE = [(r'^(nón|trụ|cầu)\b', r'hình \1'), (r'^hộp\b', 'hình hộp'),
           (r'đáy (là )?tam giác vuông\b', 'đáy là tam giác vuông'),
           (r'hình (chóp )?đỉnh s\b', 'hình chóp đỉnh s'), (r'(mặt )?đáy abcd?\b(?= |,|$)', r'\g<0>'),
           (r'((hình học|phương pháp) )?(tọa|toạ) độ ((trong|trọng) )?không gian', 'oxyz')]  # BUG-LEGO-25 ("trọng": câu không dấu khôi phục ra vậy)
+
+# BUG-LEGO-27: điều giáo viên nói KHÔNG muốn thì bỏ khỏi câu trước khi đọc ("không dùng toạ độ", "đừng ra bài vẽ thêm điểm").
+# "không" của hình học (không gian, không vuông góc, không đổi…) giữ nguyên: phải có động từ mong muốn, chữ "bài / đề",
+# hoặc đối tượng chỉ có nghĩa là yêu cầu (thực tế, toạ độ).
+NEG_WORD = r'(?<![a-zà-ỹ])(?:không|đừng|chẳng|chả|khỏi)'
+NEG_VERB = r'(?:(?:cần|muốn|dùng|sử dụng|lấy|ra|cho|yêu cầu|thích|đưa|chọn|làm|hỏi|phải|nên) )'
+NEG_FILL = r'(?:(?:bài|đề|câu|toán|loại|dạng|phần|gì|về|đến|tới|là|có|các|một|yếu tố|bối cảnh|ý|phải|tính) )*'
+NEG_PLAIN = r'(?:thực tế|thực tiễn|đời sống|(?:(?:phương pháp|hệ(?: trục)?) )?(?:tọa|toạ) độ|oxyz)'
+NEG_OBJ = (r'(?:' + NEG_PLAIN + r'|(?:(?:hình|đỉnh|điểm) )?(?:vẽ|dựng) thêm(?: (?:một )?(?:đỉnh|điểm))?|(?:đỉnh|điểm) (?:vẽ|dựng) thêm'
+           r'|trung điểm|trọng tâm|thể tích|khoảng cách|diện tích|góc|thiết diện|giao tuyến|chứng minh|(?:[a-z]{2} )?vuông góc(?: với)?(?: mặt)? đáy)')
+NEGATED = re.compile(r'(?:' + NEG_WORD + r' (?:' + NEG_VERB + r'{1,3}' + NEG_FILL + NEG_OBJ + r'|(?:bài|đề) ' + NEG_FILL + NEG_OBJ + r'|' + NEG_PLAIN + r')'
+                     r'|(?<![a-zà-ỹ])(?:bỏ|tránh) ' + NEG_FILL + NEG_OBJ + r')(?![a-zà-ỹ])')
 
 def strip_accents(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).replace('đ', 'd')
@@ -77,7 +90,7 @@ def clean(q):
     s = restore(s, (3, 2, 1) if plain else (3, 2))  # câu trộn có / không dấu: chỉ khôi phục cụm từ 2 chữ
     for a, b in PHRASE:
         s = re.sub(a, b, s)
-    return s
+    return NEGATED.sub(' ', s)
 
 ASK = r"\b(hỏi|câu hỏi|yêu cầu|tính|tìm(?! tòi)|chứng minh|cmr|xác định|dựng(?! thêm))\b"
 QTY = r"(?<!biết )(?<!cho )\b(thể tích|khoảng cách|góc giữa|góc nhị diện|diện tích|bán kính|độ dài|(?<!vuông )(?<!lục )góc(?! vuông)|giao tuyến|giao điểm|thiết diện|tỉ số)\b(?![^,;]{0,30}(bằng|=))"

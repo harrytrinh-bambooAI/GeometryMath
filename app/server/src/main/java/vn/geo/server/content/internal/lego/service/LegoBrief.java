@@ -22,6 +22,21 @@ final class LegoBrief {
               + "|vận dụng|khó|nâng cao)(?![\\p{L}])",
           FLAGS);
   private static final Pattern REAL_LIFE = Pattern.compile("thực tế|thực tiễn|đời sống", FLAGS);
+  // nhóm 1: lời phủ định (cùng luật với bộ đọc câu) hoặc "thuần lý thuyết"; nhóm 2: lời muốn thực
+  // tế
+  private static final Pattern REAL_LIFE_MENTION =
+      Pattern.compile(
+          "("
+              + LegoParser.NEGATED.pattern()
+              + "|thuần (?:lý thuyết|hình học|toán))|(thực tế|thực tiễn|đời sống)",
+          FLAGS);
+  private static final Pattern NEGATED_LEVEL =
+      Pattern.compile(
+          "(?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi)(?: (?:cần|muốn|ra|cho|lấy|phải))*"
+              + "(?: (?:bài|đề|câu|loại|mức|độ|quá))* (?:"
+              + LEVEL.pattern()
+              + ")",
+          FLAGS);
 
   private LegoBrief() {}
 
@@ -42,14 +57,25 @@ final class LegoBrief {
     if (!levels.isEmpty()) {
       out.append("\nMức độ: ").append(String.join(", ", levels));
     }
-    if (realLife(said)) {
-      out.append("\nBối cảnh: thực tế");
+    Boolean real = realLife(said);
+    if (real != null) {
+      out.append(real ? "\nBối cảnh: thực tế" : "\nBối cảnh: không dùng bối cảnh thực tế");
     }
     return out.toString();
   }
 
-  static boolean realLife(String said) {
-    return REAL_LIFE.matcher(said).find();
+  /** Lần nhắc sau cùng thắng: true = muốn bài thực tế, false = không muốn, null = chưa nói. */
+  static Boolean realLife(String said) {
+    Boolean wanted = null;
+    var m = REAL_LIFE_MENTION.matcher(said);
+    while (m.find()) {
+      if (m.group(2) != null) {
+        wanted = true;
+      } else if (REAL_LIFE.matcher(m.group()).find() || m.group().startsWith("thuần")) {
+        wanted = false;
+      }
+    }
+    return wanted;
   }
 
   /**
@@ -61,7 +87,7 @@ final class LegoBrief {
       return null;
     }
     List<String> notes = new ArrayList<>();
-    if (realLife(said)) {
+    if (Boolean.TRUE.equals(realLife(said))) {
       long real = shown.stream().filter(realLife::contains).count();
       if (real == 0) {
         notes.add(
@@ -82,7 +108,10 @@ final class LegoBrief {
 
   private static Set<String> levels(String said) {
     Set<String> levels = new LinkedHashSet<>();
-    LEVEL.matcher(said).results().forEach(m -> levels.add(m.group().toLowerCase()));
+    LEVEL
+        .matcher(NEGATED_LEVEL.matcher(said).replaceAll(" "))
+        .results()
+        .forEach(m -> levels.add(m.group().toLowerCase()));
     return levels;
   }
 

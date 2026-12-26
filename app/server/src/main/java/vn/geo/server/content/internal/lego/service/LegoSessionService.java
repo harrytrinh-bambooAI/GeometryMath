@@ -15,6 +15,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -68,6 +69,14 @@ public class LegoSessionService {
   static final int MAX_CHARS = DraftService.MAX_CHARS;
 
   private static final int MAX_SUGGESTIONS = 12;
+
+  /** Cả câu chỉ xin xem tiếp: danh sách gợi ý chuyển sang {@value #MAX_SUGGESTIONS} bài kế. */
+  private static final Pattern MORE =
+      Pattern.compile(
+          "\\s*(?:(?:(?:cho(?: tôi| mình)?|xem|gợi ý|đưa)(?: xem)?(?: thêm)?(?: các| những| vài)? )?"
+              + "(?:bài|đề) khác|(?:cho(?: tôi| mình)? )?xem thêm(?: bài)?)(?: đi| nữa| nhé| nha)*[.!?\\s]*",
+          Pattern.UNICODE_CASE | Pattern.CASE_INSENSITIVE);
+
   private static final int MAX_OPTIONS = 8;
   private static final String PENDING = "pending";
 
@@ -373,7 +382,9 @@ public class LegoSessionService {
   private void understand(UUID id, AuthPrincipal me, String text, boolean record) {
     LegoIndex.Snapshot kho = index.get();
     Map<String, List<String>> read = read(kho.parser().parse(text));
-    Map<String, List<String>> filled = fromAi(kho, text, read);
+    // "bài khác" chỉ là lật trang: không hỏi AI để nhãn đang giữ khỏi đổi
+    Map<String, List<String>> filled =
+        MORE.matcher(text).matches() ? Map.of() : fromAi(kho, text, read);
     change(
         id,
         me,
@@ -492,11 +503,12 @@ public class LegoSessionService {
       return question;
     }
     List<LegoNavigator.Suggestion> found = found(kho, sel, me.userId());
+    String more = found.size() > MAX_SUGGESTIONS ? " Muốn xem tiếp, thầy cô gõ \"bài khác\"." : "";
     String head =
         found.isEmpty()
             ? "Chưa có bài nào gần điều kiện này."
             : found.stream().anyMatch(s -> s.tier() == 1)
-                ? "Mời thầy cô xem bài gợi ý."
+                ? "Mời thầy cô xem bài gợi ý." + more
                 : "Chưa có bài khớp đủ. Đây là các bài gần nhất, có ghi chỗ khác.";
     return question.isEmpty() ? head : head + " " + question;
   }
@@ -1019,20 +1031,32 @@ public class LegoSessionService {
             .filter(m -> "teacher".equals(m.role()))
             .map(LegoSessionRepository.Message::text)
             .collect(Collectors.joining("\n"));
-    List<LegoViews.Suggestion> suggestions =
+    // "bài khác" liên tiếp ở cuối trao đổi = trang thứ mấy của danh sách gợi ý
+    int page = 0;
+    for (int m = messages.size() - 1; m >= 0; m--) {
+      if ("teacher".equals(messages.get(m).role())) {
+        if (!MORE.matcher(messages.get(m).text()).matches()) {
+          break;
+        }
+        page++;
+      }
+    }
+    Boolean realLife = LegoBrief.realLife(said);
+    List<LegoNavigator.Suggestion> ranked =
         empty(sel) || !showSuggestions(sel, step.layer())
             ? List.of()
-            : suggestions(kho, sel, r.ownerId(), LegoBrief.realLife(said));
+            : ranked(kho, sel, r.ownerId(), realLife);
+    List<LegoViews.Suggestion> suggestions = suggestions(kho, ranked, page);
     // bài khớp đủ: của kho, cộng đề chính giáo viên đã lưu
     int exact = 0;
-    if (!suggestions.isEmpty() && suggestions.get(0).tier() == 1) {
+    if (!ranked.isEmpty() && ranked.get(0).tier() == 1) {
       boolean inCatalog =
-          suggestions.stream()
+          ranked.stream()
               .anyMatch(x -> x.tier() == 1 && !x.code().startsWith(LegoSolutionService.OWN));
       exact =
           (inCatalog ? step.items() : 0)
               + (int)
-                  suggestions.stream()
+                  ranked.stream()
                       .filter(x -> x.tier() == 1 && x.code().startsWith(LegoSolutionService.OWN))
                       .count();
     }
@@ -1119,14 +1143,25 @@ public class LegoSessionService {
     return all;
   }
 
-  private List<LegoViews.Suggestion> suggestions(
-      LegoIndex.Snapshot kho, LegoLabels sel, UUID owner, boolean realLife) {
+  /** Toàn bộ bài khớp theo thứ tự gợi ý; màn chỉ nhận một trang. */
+  private List<LegoNavigator.Suggestion> ranked(
+      LegoIndex.Snapshot kho, LegoLabels sel, UUID owner, Boolean realLife) {
     java.util.Comparator<LegoNavigator.Suggestion> order =
         java.util.Comparator.comparingInt(LegoNavigator.Suggestion::tier);
-    if (realLife) { // BUG-LEGO-27: cùng bậc thì bài thực tế trước
-      order = order.thenComparing(x -> !kho.realLife().contains(x.code()));
+    if (realLife != null) { // BUG-LEGO-27: cùng bậc thì bài thực tế trước (không muốn thì sau cùng)
+      order = order.thenComparing(x -> kho.realLife().contains(x.code()) != realLife);
     }
-    var found = found(kho, sel, owner).stream().sorted(order).limit(MAX_SUGGESTIONS).toList();
+    return found(kho, sel, owner).stream().sorted(order).toList();
+  }
+
+  private List<LegoViews.Suggestion> suggestions(
+      LegoIndex.Snapshot kho, List<LegoNavigator.Suggestion> ranked, int page) {
+    int pages = Math.max(1, (ranked.size() + MAX_SUGGESTIONS - 1) / MAX_SUGGESTIONS);
+    var found =
+        ranked.stream()
+            .skip((long) (page % pages) * MAX_SUGGESTIONS)
+            .limit(MAX_SUGGESTIONS)
+            .toList();
     Map<String, LegoCatalogRepository.ItemRow> rows =
         catalog
             .items(

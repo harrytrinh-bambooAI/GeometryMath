@@ -256,7 +256,7 @@
    "class": "F-S5-010",
    "problem": "F-S5-050",
    "rubric": "F-S5-051",
-   "dueAt": "2026-12-11T20:00:00+07:00",
+   "dueAt": "T0+14 ngày 20:00 +07:00",
    "late": "cho phép có nhãn",
    "release": "khi giáo viên bấm Trả bài",
    "seededBy": "T-261128-57"
@@ -292,7 +292,7 @@
    "id": "00000000-0000-7000-8005-000000000056",
    "code": "BN-05",
    "student": "F-S3-024",
-   "submittedAt": "2026-12-11T20:07:00+07:00",
+   "submittedAt": "hạn nộp + 7 phút",
    "lateMinutes": 7,
    "notSubmitted": [
     "F-S3-023"

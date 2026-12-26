@@ -31,11 +31,12 @@ FROM (VALUES (1, 'Hướng', 'Chọn đúng hướng giải (dựng hình, công
              (4, 'Hình', 'Hình vẽ đúng, đủ yếu tố cần dựng.', 1.0, false),
              (5, 'Trình bày', 'Trình bày rõ, lập luận có căn cứ.', 1.0, false)) v(ord, name, descr, pts, dir);
 
--- F-S5-052 BC-01: hạn T6 11/12/2026 20:00 giờ VN, cho nộp muộn có nhãn, công bố khi giáo viên bấm Trả bài, Chấm tay.
+-- F-S5-052 BC-01: hạn ngày T0+14 lúc 20:00 giờ VN (tương đối theo lúc nạp, luôn còn hạn), cho nộp muộn có nhãn, công bố khi giáo viên bấm Trả bài, Chấm tay.
 INSERT INTO graded_assignment (id, org_id, teacher_id, class_id, code, title, problem_version_id, rubric_version_id, scale,
                                due_at, allow_late, grading_mode, release_mode, created_at, updated_at)
 VALUES ('00000000-0000-7000-8005-000000000052', '00000000-0000-7000-8002-000000000100',
         '00000000-0000-7000-8003-000000000001', '00000000-0000-7000-8003-000000000010', 'BC-01',
         'Kiểm tra 15 phút – Khoảng cách', '00000000-0000-7000-8005-200000000050',
-        '00000000-0000-7000-8005-300000000051', 10, '2026-12-11T20:00:00+07:00', true, 'manual', 'on_return',
+        '00000000-0000-7000-8005-300000000051', 10,
+        (((:'t0'::timestamptz AT TIME ZONE 'Asia/Ho_Chi_Minh')::date + 14 + time '20:00') AT TIME ZONE 'Asia/Ho_Chi_Minh'), true, 'manual', 'on_return',
         :'t0'::timestamptz - interval '2 days', :'t0'::timestamptz - interval '2 days');

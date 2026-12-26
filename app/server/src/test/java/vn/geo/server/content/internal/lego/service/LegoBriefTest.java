@@ -18,6 +18,27 @@ class LegoBriefTest {
   }
 
   @Test
+  @DisplayName("BUG-LEGO-27 · phủ định: không muốn thực tế / mức độ; lời nói sau thắng lời trước")
+  void negatedWishes() {
+    for (String no :
+        List.of(
+            "không cần thực tế",
+            "không cần bài thực tế",
+            "không cần bài toán thực tế",
+            "đừng ra bài thực tế",
+            "bài thuần lý thuyết",
+            "bỏ bài thực tế đi",
+            "cho bài thực tế\nthôi, không cần thực tế")) {
+      assertThat(LegoBrief.realLife(no)).as(no).isFalse();
+      assertThat(LegoBrief.wishes(no)).as(no).contains("không dùng bối cảnh thực tế");
+    }
+    assertThat(LegoBrief.realLife("không cần thực tế\nà, cho bài thực tế")).isTrue();
+    assertThat(LegoBrief.realLife("tính thể tích khối chóp")).isNull();
+    assertThat(LegoBrief.wishes("không cần dễ")).isEmpty();
+    assertThat(LegoBrief.wishes("đừng ra câu khó, ra câu dễ")).isEqualTo("\nMức độ: dễ");
+  }
+
+  @Test
   @DisplayName("BUG-LEGO-17 · chỉ coi là lệch khi đề nói trái Hình / Đáy")
   void mismatch() {
     var want = Map.of("H", List.of("H.CHOP.TUG"), "D", List.of("D.TUG.VUONG"));

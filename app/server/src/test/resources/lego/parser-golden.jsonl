@@ -138,6 +138,20 @@
 {"set":"query-dev","q":"phương pháp toạ độ trong không gian, phương trình đường thẳng","layers":{"M":"M.OXYZ","O":"O.DT.PT","A":"A.TINH"}}
 {"set":"query-dev","q":"hệ toạ độ Oxyz, phương trình mặt phẳng","layers":{"M":"M.OXYZ","O":"O.MP.PT","A":"A.TINH"}}
 {"set":"query-dev","q":"toa do trong khong gian, phuong trinh mat phang","layers":{"M":"M.OXYZ","O":"O.MP.PT","A":"A.TINH"}}
+{"set":"query-dev","q":"hình chóp tứ giác đều, không dùng toạ độ, tính thể tích","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"query-dev","q":"lăng trụ tam giác, tính khoảng cách, không dùng phương pháp tọa độ","layers":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC","A":"A.TINH"}}
+{"set":"query-dev","q":"hinh lap phuong tinh goc, khong can toa do","layers":{"M":"M.KHOI","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.GOC","A":"A.TINH"}}
+{"set":"query-dev","q":"tứ diện đều tính góc, không cần hình vẽ thêm","layers":{"M":"M.KHOI","H":"H.TUDIEN","D":"D.TG.DEU","Q":"Q.DEU","C":"C.GOC","A":"A.TINH"}}
+{"set":"query-dev","q":"lăng trụ tam giác, đừng ra bài phải vẽ thêm điểm, tính khoảng cách","layers":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC","A":"A.TINH"}}
+{"set":"query-dev","q":"hình chóp tam giác, không cần đỉnh vẽ thêm, tính thể tích","layers":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"query-dev","q":"hình chóp đáy hình vuông, không cần trung điểm, tính thể tích","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"query-dev","q":"lăng trụ đứng, không hỏi góc, tính thể tích","layers":{"M":"M.KHOI","H":"H.LT","Q":"Q.DUNG","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"query-dev","q":"hình chóp tam giác, không cần thiết diện, tính diện tích","layers":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.DT","A":"A.TINH"}}
+{"set":"query-dev","q":"khối chóp, không cần SA vuông góc đáy, tính thể tích","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"query-dev","q":"hình không gian, hai đường thẳng không cắt nhau, tính khoảng cách","layers":{"C":"C.KC","A":"A.TINH"}}
+{"set":"query-dev","q":"hình chóp đỉnh S đáy hình vuông, SA không vuông góc đáy, khoảng cách trong không gian","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH","C":"C.KC","A":"A.TINH"}}
+{"set":"query-dev","q":"lăng trụ tam giác, tính khoảng cách, không dùng oxyz","layers":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC","A":"A.TINH"}}
+{"set":"query-dev","q":"hình lập phương, đừng dùng hệ tọa độ, tính góc","layers":{"M":"M.KHOI","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.GOC","A":"A.TINH"}}
 {"set":"khong-dau","q":"toi can bai hinh chop s.abc co day la tam giac can tai a, sa vuong goc voi day, h va k lan luot la trung diem cua sb, sc. tinh goc giua mat phang (ahk) va mat phang (abc).","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.CAN","Q":"Q.CHAN.DINH","E":["E.TRUNG-DIEM"],"C":"C.GOC.MP-MP","A":"A.TINH"}}
 {"set":"khong-dau","q":"cho toi bai hinh chop tu giac co day la hinh vuong, canh ben sa vuong goc voi day, tinh the tich khoi chop.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH","C":"C.TT.KHOI","A":"A.TINH"}}
 {"set":"khong-dau","q":"soan giup toi mot bai hinh chop s.abcd day la hinh chu nhat, mat ben sab la tam giac deu nam trong mat phang vuong goc voi day, tinh khoang cach tu a den mat phang (sbd).","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.CN","Q":"Q.CHAN.CANH","C":"C.KC.DIEM-MP","A":"A.TINH"}}
@@ -278,6 +292,20 @@
 {"set":"khong-dau","q":"phuong phap toa do trong khong gian, phuong trinh duong thang","layers":{"M":"M.OXYZ","O":"O.DT.PT","A":"A.TINH"}}
 {"set":"khong-dau","q":"he toa do oxyz, phuong trinh mat phang","layers":{"M":"M.OXYZ","O":"O.MP.PT","A":"A.TINH"}}
 {"set":"khong-dau","q":"toa do trong khong gian, phuong trinh mat phang","layers":{"M":"M.OXYZ","O":"O.MP.PT","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh chop tu giac deu, khong dung toa do, tinh the tich","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.DEU","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"khong-dau","q":"lang tru tam giac, tinh khoang cach, khong dung phuong phap toa do","layers":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh lap phuong tinh goc, khong can toa do","layers":{"M":"M.KHOI","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","C":"C.GOC","A":"A.TINH"}}
+{"set":"khong-dau","q":"tu dien deu tinh goc, khong can hinh ve them","layers":{"M":"M.KHOI","H":"H.TUDIEN","D":"D.TG.DEU","Q":"Q.DEU","C":"C.GOC","A":"A.TINH"}}
+{"set":"khong-dau","q":"lang tru tam giac, dung ra bai phai ve them diem, tinh khoang cach","layers":{"M":"M.KHOI","H":"H.LT.TG","E":["E.DINH-VE-THEM"],"C":"C.KC","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh chop tam giac, khong can dinh ve them, tinh the tich","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.CAN","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh chop day hinh vuong, khong can trung diem, tinh the tich","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","E":["E.TRUNG-DIEM"],"C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"khong-dau","q":"lang tru dung, khong hoi goc, tinh the tich","layers":{"M":"M.KHOI","H":"H.LT","Q":"Q.DUNG","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh chop tam giac, khong can thiet dien, tinh dien tich","layers":{"M":"M.KHOI","H":"H.CHOP.TG","D":"D.TG.CAN","C":"C.DT","A":"A.TINH"}}
+{"set":"khong-dau","q":"khoi chop, khong can sa vuong goc day, tinh the tich","layers":{"M":"M.KHOI","H":"H.CHOP","Q":"Q.CHAN.DINH","C":"C.TT.KHOI","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh khong gian, hai duong thang khong cat nhau, tinh khoang cach","layers":{"C":"C.KC","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh chop dinh s day hinh vuong, sa khong vuong goc day, khoang cach trong khong gian","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH","C":"C.KC","A":"A.TINH"}}
+{"set":"khong-dau","q":"lang tru tam giac, tinh khoang cach, khong dung oxyz","layers":{"M":"M.OXYZ","H":"H.LT.TG","O":"O.KC","A":"A.TINH"}}
+{"set":"khong-dau","q":"hinh lap phuong, dung dung he toa do, tinh goc","layers":{"M":"M.OXYZ","H":"H.HOP.LP","D":"D.TUG.VUONG","Q":"Q.DUNG","O":"O.GOC","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Cho hình lăng trụ đứng $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình thoi. Biết $AC=2$, $AA'=\\sqrt3$. Tính góc giữa hai mặt phẳng $(AB'D')$ và $(CB'D')$.","layers":{"M":"M.KHOI","H":"H.LT.TUG","D":"D.TUG.THOI","Q":"Q.DUNG","C":"C.GOC.MP-MP","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Trong không gian với hệ trục tọa độ $Oxyz$, mặt phẳng $(P): x+2y-z-2=0$ cắt trục hoành tại điểm có tọa độ","layers":{"M":"M.OXYZ","E":["E.GIAO","E.MP-PHU"],"O":"O.VEC.TOADO","A":"A.TINH"}}
 {"set":"de-trong-kho","q":"Cho hình chóp $S.ABCD$ có đáy là hình vuông, $SA$ vuông góc với đáy.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG","Q":"Q.CHAN.DINH"}}

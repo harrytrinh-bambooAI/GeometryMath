@@ -2,6 +2,7 @@ package vn.geo.server.content.internal.lego.repo;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -36,7 +37,13 @@ public class LegoContributionRepository {
   public record Form(
       UUID id, String m, String h, String d, String q, String c, String o, String status) {}
 
-  public record Tally(int right, int wrong) {}
+  /**
+   * @param right lượt "đúng" sau lần báo sai gần nhất
+   * @param lastReport lần báo sai gần nhất của bản này; null = chưa ai báo
+   */
+  public record Tally(int right, OffsetDateTime lastReport) {}
+
+  public record Vote(String verdict, OffsetDateTime at) {}
 
   private static final String COLS =
       "id, owner_user_id, draft_id, doc_id, form_id, origin, base_item_code, labels::text, statement,"
@@ -198,14 +205,21 @@ public class LegoContributionRepository {
 
   // ---------------------------------------------------------------- lượt kiểm, lời giải AI
 
-  /** Mỗi người một lượt cho một bản; bấm lại chỉ đổi ý kiến, không cộng thêm. */
+  /**
+   * Mỗi người một lượt cho một bản; bấm lại chỉ đổi ý kiến, không cộng thêm. {@code reported_at}
+   * giữ lần báo sai gần nhất của người đó kể cả khi đổi sang "đúng".
+   */
   public void vote(UUID userId, String hash, String ref, String verdict) {
     jdbc.sql(
             """
-            INSERT INTO lego_solution_check (id, org_id, user_id, solution_hash, item_ref, verdict)
-            VALUES (:id, :orgId, :user, :hash, :ref, :verdict)
+            INSERT INTO lego_solution_check (id, org_id, user_id, solution_hash, item_ref, verdict,
+              updated_at, reported_at)
+            VALUES (:id, :orgId, :user, :hash, :ref, :verdict, clock_timestamp(),
+              CASE WHEN :verdict = 'sai' THEN clock_timestamp() END)
             ON CONFLICT (org_id, user_id, solution_hash)
-            DO UPDATE SET verdict = EXCLUDED.verdict, item_ref = EXCLUDED.item_ref, updated_at = now()
+            DO UPDATE SET verdict = EXCLUDED.verdict, item_ref = EXCLUDED.item_ref,
+              updated_at = EXCLUDED.updated_at,
+              reported_at = COALESCE(EXCLUDED.reported_at, lego_solution_check.reported_at)
             WHERE lego_solution_check.org_id = :orgId
             """)
         .param("id", Uuid7.next())
@@ -216,28 +230,30 @@ public class LegoContributionRepository {
         .update();
   }
 
-  /** Lượt kiểm của chính người này cho bản đó (dung | sai). */
-  public Optional<String> myVerdict(UUID userId, String hash) {
+  /** Lượt kiểm của chính người này cho bản đó. */
+  public Optional<Vote> myVote(UUID userId, String hash) {
     return jdbc.sql(
-            "SELECT verdict FROM lego_solution_check"
+            "SELECT verdict, updated_at FROM lego_solution_check"
                 + " WHERE org_id = :orgId AND user_id = :user AND solution_hash = :hash")
         .param("user", userId)
         .param("hash", hash)
-        .query(String.class)
+        .query((rs, i) -> new Vote(rs.getString(1), rs.getObject(2, OffsetDateTime.class)))
         .optional();
   }
 
-  /** Đếm gộp mọi trường (§3(g)): chỉ trả con số, không trả người. */
+  /** Đếm gộp mọi trường (§3(g)): chỉ trả con số và mốc báo sai gần nhất, không trả người. */
   public Tally tally(String hash) {
     return shared
         .sql(
             """
-            SELECT count(*) FILTER (WHERE verdict = 'dung'), count(*) FILTER (WHERE verdict = 'sai')
-            FROM lego_solution_check WHERE solution_hash = :hash
+            WITH last AS (SELECT max(reported_at) AS at FROM lego_solution_check WHERE solution_hash = :hash)
+            SELECT count(*) FILTER (WHERE c.verdict = 'dung' AND (last.at IS NULL OR c.updated_at > last.at)),
+              max(last.at)
+            FROM last LEFT JOIN lego_solution_check c ON c.solution_hash = :hash
             -- sqllint:allow=tenant đếm lượt kiểm cùng một bản lời giải của mọi trường, chỉ trả số
             """)
         .param("hash", hash)
-        .query((rs, i) -> new Tally(rs.getInt(1), rs.getInt(2)))
+        .query((rs, i) -> new Tally(rs.getInt(1), rs.getObject(2, OffsetDateTime.class)))
         .single();
   }
 

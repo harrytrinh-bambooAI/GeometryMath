@@ -459,6 +459,58 @@ class LegoChatIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName(
+      "BUG-LEGO-27 · 'đừng ra bài thực tế' thì bài thực tế không lên đầu, không ghi chú 'xếp lên đầu'")
+  void negatedRealLifeIsNotPreferred() throws Exception {
+    JsonNode s = say(36, open(36), "hình chóp tính thể tích, đừng ra bài thực tế");
+    assertThat(s.path("suggestions").isEmpty()).isFalse();
+    assertThat(s.path("suggestionNote").isNull()).isTrue();
+    for (JsonNode x : s.path("suggestions")) {
+      assertThat(
+              jdbc.sql(
+                      "SELECT jsonb_exists(labels->'X', 'X.THUC-TE') FROM lego_item WHERE code = :c")
+                  .param("c", x.path("code").asString())
+                  .query(Boolean.class)
+                  .single())
+          .isFalse();
+    }
+  }
+
+  @Test
+  @DisplayName(
+      "K-GEODEMO6 · 'bài khác' đi tiếp danh sách: bài nào khớp cũng tới lượt, hết thì quay lại")
+  void anotherPageReachesEveryMatch() throws Exception {
+    String id = open(36);
+    JsonNode first = say(36, id, "lăng trụ tam giác, tính thể tích");
+    assertThat(first.path("suggestions")).hasSize(12);
+    assertThat(first.path("messages").get(1).path("text").asString()).contains("bài khác");
+    var start = first.path("suggestions").findValuesAsString("code");
+    var seen = new java.util.HashSet<>(start);
+    List<String> page = List.of();
+    for (int i = 0; i < 200; i++) {
+      JsonNode next = say(36, id, i % 2 == 0 ? "bài khác" : "cho tôi xem thêm bài khác nhé");
+      page = next.path("suggestions").findValuesAsString("code");
+      assertThat(next.path("matched").path("items").asInt())
+          .isEqualTo(first.path("matched").path("items").asInt());
+      if (page.equals(start)) {
+        break;
+      }
+      assertThat(java.util.Collections.disjoint(seen, page)).isTrue();
+      seen.addAll(page);
+    }
+    assertThat(page).isEqualTo(start);
+    assertThat(seen).hasSizeGreaterThanOrEqualTo(first.path("matched").path("items").asInt());
+  }
+
+  @Test
+  @DisplayName("K-GEODEMO6 · l11d3-27: nói đúng chữ của bài (A'C'MI') là thấy")
+  void addedVertexWithPrimesIsRead() throws Exception {
+    JsonNode s =
+        say(36, open(36), "lăng trụ tam giác, vẽ hình bình hành A'C'MI', hỏi hình chiếu song song");
+    assertThat(s.path("layers").findValuesAsString("code")).contains("E.DINH-VE-THEM");
+  }
+
+  @Test
   @DisplayName("K-GEOUX39 · phiên trả tổng số bài của kho, cả khi chưa gõ gì")
   void sessionTellsCatalogSize() throws Exception {
     JsonNode s = ok(get(BASE + "/sessions/" + open(36), tk(36)));
