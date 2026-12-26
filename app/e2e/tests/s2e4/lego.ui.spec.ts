@@ -124,7 +124,7 @@ test('Màn Soạn đề ghi tổng số bài của kho theo máy chủ', async (
   await expect(page.getByTestId('s2e4-lego-catalog')).toHaveText(/^Kho hiện có [\d.]+ bài$/);
 });
 
-test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo máy chủ, không bấm lặp', async ({ page, request }, info) => {
+test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo máy chủ, không bấm lặp, đổi sang đúng được (BUG-LEGO-29)', async ({ page, request }, info) => {
   await open(page, request, 34, info);
   await createDraft(page);
   const solution = page.getByTestId('s2e4-lego-solution');
@@ -143,7 +143,14 @@ test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo m�
   await vote('s2e4-lego-report', 'sai');
   await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
   await expect(page.getByTestId('s2e4-lego-report')).toBeDisabled();
+  await expect(page.getByTestId('s2e4-lego-source')).toContainText('Có thầy cô báo sai, cần kiểm lại');
+  // contract §7: người báo sai đổi sang "đúng" trên màn được; một mình chưa gỡ cảnh báo; rồi lại báo sai được
+  await expect(page.getByTestId('s2e4-lego-check')).toBeEnabled();
+  await vote('s2e4-lego-check', 'dung');
+  await expect(page.getByTestId('s2e4-lego-confirmed')).toHaveText('Thầy cô đã kiểm, đúng.');
+  await expect(page.getByTestId('s2e4-lego-reported')).toHaveCount(0);
   await expect(page.getByTestId('s2e4-lego-check')).toBeDisabled();
+  await expect(page.getByTestId('s2e4-lego-report')).toBeEnabled();
   await expect(page.getByTestId('s2e4-lego-source')).toContainText('Có thầy cô báo sai, cần kiểm lại');
 });
 
@@ -244,7 +251,7 @@ test('BUG-LEGO-15 đủ số giáo viên kiểm vẫn "Báo sai" được, tải
   await expectReported();
   await page.reload();
   await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
-  await expect(page.getByTestId('s2e4-lego-report')).toHaveText('Đã báo sai');
+  await expect(page.getByTestId('s2e4-lego-report')).toHaveText('Thầy cô đã báo sai');
   await expect(page.getByTestId('s2e4-lego-report')).toBeDisabled();
   await expectReported();
 });

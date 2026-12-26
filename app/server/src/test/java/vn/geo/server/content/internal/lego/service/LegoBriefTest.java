@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -36,6 +37,32 @@ class LegoBriefTest {
     assertThat(LegoBrief.realLife("tính thể tích khối chóp")).isNull();
     assertThat(LegoBrief.wishes("không cần dễ")).isEmpty();
     assertThat(LegoBrief.wishes("đừng ra câu khó, ra câu dễ")).isEqualTo("\nMức độ: dễ");
+  }
+
+  @Test
+  @DisplayName(
+      "BUG-LEGO-30 · dạng câu / hình vẽ: muốn hay không, lời sau thắng; ghi chú khi còn lọt")
+  void kindsAndNotes() {
+    assertThat(LegoBrief.kinds("đừng ra bài trắc nghiệm")).containsExactly(Map.entry("TN", false));
+    assertThat(LegoBrief.kinds("không cần trắc nghiệm hay đúng sai"))
+        .containsOnly(Map.entry("TN", false), Map.entry("DS", false));
+    assertThat(LegoBrief.kinds("đừng ra trắc nghiệm\nà, cho bài trắc nghiệm"))
+        .containsExactly(Map.entry("TN", true));
+    var traits = Map.of("a", Set.of("TN"), "b", Set.of("TL"));
+    assertThat(note("đừng ra bài trắc nghiệm", List.of("b"), traits)).isNull();
+    assertThat(note("đừng ra bài trắc nghiệm", List.of("b", "a"), traits))
+        .isEqualTo(
+            "Chưa đủ bài khác khớp điều kiện này nên danh sách dưới đây vẫn còn bài trắc nghiệm.");
+    assertThat(note("cho bài tự luận", List.of("a"), traits)).startsWith("Kho chưa có bài tự luận");
+    assertThat(note("cho bài tự luận", List.of("b", "a"), traits))
+        .isEqualTo("Bài tự luận được xếp lên đầu.");
+    assertThat(note("không hỏi góc, bỏ câu khó", List.of("a"), traits))
+        .contains("không khó")
+        .contains("«không hỏi góc»");
+  }
+
+  private static String note(String said, List<String> shown, Map<String, Set<String>> traits) {
+    return LegoBrief.suggestionNote(said, said, shown, Set.of(), traits);
   }
 
   @Test

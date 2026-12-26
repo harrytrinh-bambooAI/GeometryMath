@@ -477,6 +477,62 @@ class LegoChatIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName("BUG-LEGO-30 · phủ định dạng câu hỏi / hình vẽ: bài loại đó không lên đầu")
+  void negatedKindsSinkToTheEnd() throws Exception {
+    String[][] cases = {
+      {"chóp tứ giác đều, tính thể tích, đừng ra bài trắc nghiệm", "format = 'TN'"},
+      {"chóp tứ giác đều, tính thể tích, không cần tự luận", "format = 'TL'"},
+      {
+        "chóp tứ giác đều, tính thể tích, không cần hình vẽ",
+        "jsonb_exists(labels->'X', 'X.HINH-VE')"
+      }
+    };
+    for (String[] c : cases) {
+      JsonNode s = say(36, open(36), c[0]);
+      assertThat(s.path("suggestions").isEmpty()).as(c[0]).isFalse();
+      assertThat(s.path("suggestionNote").isNull()).as(c[0]).isTrue();
+      for (JsonNode x : s.path("suggestions")) {
+        assertThat(is(x, c[1])).as(c[0] + " " + x.path("code").asString()).isFalse();
+      }
+    }
+    // nói ở tin trước vẫn còn hiệu lực; xin lại thì bài loại đó lên đầu
+    String id = open(36);
+    say(36, id, "dung ra bai trac nghiem");
+    for (JsonNode x : say(36, id, "chóp tứ giác đều, tính thể tích").path("suggestions")) {
+      assertThat(is(x, "format = 'TN'")).isFalse();
+    }
+    assertThat(
+            is(say(36, id, "à, cho bài trắc nghiệm").path("suggestions").get(0), "format = 'TN'"))
+        .isTrue();
+  }
+
+  @Test
+  @DisplayName("BUG-LEGO-30 · điều phủ định chưa lọc được thì nói rõ, không im lặng")
+  void unsupportedNegationsAreDeclared() throws Exception {
+    assertThat(
+            say(36, open(36), "tính thể tích khối chóp, đừng ra câu khó")
+                .path("suggestionNote")
+                .asString())
+        .isEqualTo(
+            "Kho chưa lọc được theo mức độ (không khó), các bài dưới đây chưa xét điều kiện đó.");
+    for (String said :
+        List.of(
+            "hình chóp tính thể tích, không hỏi góc", "hinh chop tinh the tich, khong hoi goc")) {
+      assertThat(say(36, open(36), said).path("suggestionNote").asString())
+          .as(said)
+          .isEqualTo(
+              "Kho chưa lọc bỏ được theo «không hỏi góc», các bài dưới đây chưa xét điều kiện đó.");
+    }
+  }
+
+  private boolean is(JsonNode suggestion, String condition) {
+    return jdbc.sql("SELECT " + condition + " FROM lego_item WHERE code = :c")
+        .param("c", suggestion.path("code").asString())
+        .query(Boolean.class)
+        .single();
+  }
+
+  @Test
   @DisplayName(
       "K-GEODEMO6 · 'bài khác' đi tiếp danh sách: bài nào khớp cũng tới lượt, hết thì quay lại")
   void anotherPageReachesEveryMatch() throws Exception {

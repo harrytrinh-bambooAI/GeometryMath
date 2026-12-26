@@ -26,11 +26,25 @@ class LegoParserTest {
       int[] n = bySet.computeIfAbsent(row.path("set").asString(), s -> new int[2]);
       n[1]++;
       JsonNode got = LegoKho.JSON.valueToTree(parser.parse(row.path("q").asString()));
-      if (got.equals(row.path("layers"))) {
+      JsonNode wish =
+          LegoKho.JSON.valueToTree(
+              LegoBrief.kinds(
+                  row.path("q")
+                      .asString()
+                      .lines()
+                      .map(parser::restored)
+                      .collect(java.util.stream.Collectors.joining("\n"))));
+      if (got.equals(row.path("layers")) && wish.equals(row.path("wish"))) {
         n[0]++;
       } else {
         wrong.add(
-            row.path("q").asString() + "\n  python " + row.path("layers") + "\n  java   " + got);
+            row.path("q").asString()
+                + "\n  python "
+                + row.path("layers")
+                + row.path("wish")
+                + "\n  java   "
+                + got
+                + wish);
       }
     }
     bySet.forEach((set, n) -> System.out.println("LegoParser " + set + ": " + n[0] + "/" + n[1]));

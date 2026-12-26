@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.05 · 2026-12-26
+Phiên bản: v1.06 · 2026-12-26
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -86,9 +86,22 @@ Lời giải đổi chữ (sửa / soạn lại) là bản mới: đếm từ 0,
 
 Không thêm trường. Giáo viên gõ cả câu "bài khác" / "xem thêm" trong ô trao đổi thì `suggestions` là 12 bài kế (hết thì quay lại đầu); câu trả lời trong trao đổi nhắc cách này khi còn hơn 12 bài khớp. `matched` vẫn đếm cả danh sách. "Không cần / đừng ra bài thực tế" thì bài thực tế xếp sau cùng trong bậc. Việc của FE: không phải sửa; nút "Xem thêm" (gửi tin "bài khác") là tuỳ chọn về sau.
 
+## 9. Phủ định dạng câu hỏi và điều chưa lọc được (v1.06, BUG-LEGO-30)
+
+Không thêm trường; chỉ `suggestionNote` có thêm câu và thứ tự `suggestions` đổi.
+
+| Giáo viên nói không muốn (hoặc muốn) | Máy chủ làm | `suggestionNote` |
+|---|---|---|
+| Dạng câu (trắc nghiệm, tự luận, trả lời ngắn, đúng/sai), hình vẽ, toạ độ Oxyz, bối cảnh thực tế | Cùng bậc: bài loại bị loại xếp sau cùng, bài loại được xin xếp trước | Chỉ khi trang đang xem vẫn còn bài loại bị loại, hoặc loại được xin không có / không đủ |
+| Mức độ ("đừng ra câu khó") | Không xếp được (kho không có nhãn) | "Kho chưa lọc được theo mức độ (không khó), …" |
+| Hình, đáy, đại lượng (góc, thể tích…), điểm phụ, vẽ thêm, số đo, tham số, làm tròn, hướng giải | Không lọc bỏ; chỉ không coi là điều kiện muốn | "Kho chưa lọc bỏ được theo «không hỏi góc», …" |
+
+"Trắc nghiệm" hiểu là loại bốn phương án (`TN`); đúng/sai và trả lời ngắn tính riêng. Việc của FE: không phải sửa (đã hiện nguyên câu `suggestionNote`).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.06 | 2026-12-26 | Thêm §9: phủ định dạng câu hỏi / hình vẽ, ghi chú cho điều chưa lọc được (BUG-LEGO-30, K-GEODEMO10) | (Dev BE) Justin |
 | v1.05 | 2026-12-26 | Thêm §7 (đổi nghĩa `confirmed`, `reported`, `myVerdict`; BUG-LEGO-28), §8 ("bài khác", phủ định) (K-GEODEMO6) | (Dev BE) Justin |
 | v1.04 | 2026-12-26 | Thêm §6: `GET /api/v1/account/features`; đổi dòng báo lý thuyết (K-GEODEMO4) | (Dev BE) Justin |
 | v1.03 | 2026-12-26 | §5: thêm `reported` (BUG-LEGO-23, K-GEOUX39) | (Dev BE) Justin |

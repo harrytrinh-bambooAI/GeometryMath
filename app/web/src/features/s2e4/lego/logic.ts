@@ -145,12 +145,15 @@ export function solutionLabel(source: SolutionSource | null, confirmed: number, 
   return { kind: 'nguoi-dung', text: `Lời giải đã được ${confirmed} thầy cô kiểm`, count: null };
 }
 
-/** "Tôi đã kiểm, đúng": chỉ lời giải AI đang hiện, chưa tự xác nhận, không còn đề xuất chờ (DQ-LEGO-02). */
+/**
+ * "Tôi đã kiểm, đúng": lời giải AI hoặc đang bị báo sai, chưa tự xác nhận, không còn đề xuất chờ (DQ-LEGO-02).
+ * Đã báo sai vẫn đổi sang "đúng" được (contract §7, BUG-LEGO-29).
+ */
 export function canConfirm(
-  x: { solution: string | null; solutionSource: SolutionSource | null; proposal?: unknown },
-  mine: boolean,
+  x: { solution: string | null; solutionSource: SolutionSource | null; reported?: boolean; proposal?: unknown },
+  mine: 'dung' | 'sai' | null,
 ): boolean {
-  return !mine && !x.proposal && !!x.solution && x.solutionSource === 'ai';
+  return mine !== 'dung' && !x.proposal && !!x.solution && (x.solutionSource === 'ai' || !!x.reported);
 }
 
 /**

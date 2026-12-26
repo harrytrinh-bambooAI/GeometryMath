@@ -202,21 +202,43 @@ public final class LegoParser {
 
   // BUG-LEGO-27: điều giáo viên nói KHÔNG muốn thì bỏ khỏi câu trước khi đọc (khớp parse_query.py).
   // "không" của hình học (không gian, không vuông góc, không đổi…) giữ nguyên: phải có động từ mong
-  // muốn, chữ "bài / đề", hoặc đối tượng chỉ có nghĩa là yêu cầu (thực tế, toạ độ).
-  private static final String NEG_WORD = "(?<![a-zà-ỹ])(?:không|đừng|chẳng|chả|khỏi)";
+  // muốn, chữ "bài / đề", hoặc đối tượng chỉ có nghĩa là yêu cầu (thực tế, toạ độ, dạng câu hỏi,
+  // hình vẽ).
+  // BUG-LEGO-30: dạng câu hỏi (nhận cả khi khôi phục dấu chưa đúng: "trac nghiệm", "tứ luận").
+  static final String KIND =
+      "(?:(?:tr[aắ]c ngh?i[eệ]m )?(?:đ[uú]ng ?[-/]? ?sai|dung ?[-/]? ?sai|tr[aả] l[oờồ]i ng[aắ]n)"
+          + "|tr[aắ]c ngh?i[eệ]m(?: (?:khách quan|nhiều lựa chọn|nhiều phương án))?|t[uựứ] lu[aậ]n)";
+  private static final String NOT_A_SHAPE =
+      "(?! (?:chóp|chiếu|lăng|hộp|nón|trụ|cầu|vuông|chữ|thoi|bình|thang|lập))";
+  static final String FIGURE =
+      "(?:(?:có |kèm )?hình vẽ(?! thêm)|(?:có|kèm) hình" + NOT_A_SHAPE + ")";
+  static final String OXYZ = "(?:(?:(?:phương pháp|hệ(?: trục)?) )?(?:tọa|toạ) độ|oxyz)";
+  static final String REAL = "(?:thực tế|thực tiễn|đời sống)";
+  private static final String ASKED_SHAPE =
+      "(?:(?:(?:hình|khối) )?(?:chóp|lăng trụ|hộp|lập phương|tứ diện|nón|trụ)"
+          + "(?: (?:đều|đứng|xiên|cụt|tam giác|tứ giác))*"
+          + "|(?:hình|khối|mặt) cầu|(?:đáy (?:là )?)?hình (?:vuông|chữ nhật|thoi|bình hành|thang)"
+          + "|đáy (?:là )?(?:hình )?tam giác(?: (?:đều|cân|vuông cân|vuông))?|lý thuyết|mệnh đề)";
+  private static final String NEG_WORD =
+      "(?:(?<![a-zà-ỹ])(?:không|đừng|chẳng|chả|khỏi)"
+          + "|(?<![a-zà-ỹ])(?<!sử )(?<!áp )(?<!tác )d[uụ]ng(?= (?:ra|cho|lấy) ))";
   private static final String NEG_VERB =
-      "(?:(?:cần|muốn|dùng|sử dụng|lấy|ra|cho|yêu cầu|thích|đưa|chọn|làm|hỏi|phải|nên) )";
+      "(?:(?:cần|cân|muốn|dùng|sử dụng|lấy|ra|cho|yêu cầu|thích|đưa|chọn|làm|hỏi|phải|nên) )";
   private static final String NEG_FILL =
-      "(?:(?:bài|đề|câu|toán|loại|dạng|phần|gì|về|đến|tới|là|có|các|một|yếu tố|bối cảnh|ý|phải|tính) )*";
+      "(?:(?:bài|đề|câu|bai|cau|toán|loại|dạng|phần|gì|về|đến|tới|là|có|các|một|yếu tố|bối cảnh|ý|phải|tính) )*";
+  private static final String KINDS =
+      KIND + "(?: (?:và|hay|hãy|hoặc|lẫn) (?:(?:bài|câu|dạng|loại) )?" + KIND + ")*";
   private static final String NEG_PLAIN =
-      "(?:thực tế|thực tiễn|đời sống|(?:(?:phương pháp|hệ(?: trục)?) )?(?:tọa|toạ) độ|oxyz)";
+      "(?:" + REAL + "|" + OXYZ + "|" + KINDS + "|" + FIGURE + ")";
   private static final String NEG_OBJ =
       "(?:"
           + NEG_PLAIN
           + "|(?:(?:hình|đỉnh|điểm) )?(?:vẽ|dựng) thêm(?: (?:một )?(?:đỉnh|điểm))?"
           + "|(?:đỉnh|điểm) (?:vẽ|dựng) thêm"
           + "|trung điểm|trọng tâm|thể tích|khoảng cách|diện tích|góc|thiết diện|giao tuyến"
-          + "|chứng minh|(?:[a-z]{2} )?vuông góc(?: với)?(?: mặt)? đáy)";
+          + "|chứng minh|(?:[a-z]{2} )?vuông góc(?: với)?(?: mặt)? đáy|"
+          + ASKED_SHAPE
+          + "|mặt bên|mặt đáy|mặt chéo|số đo|số liệu|tham số|làm tròn|hướng giải|vectơ)";
   static final Pattern NEGATED =
       re(
           "(?:"
@@ -231,12 +253,19 @@ public final class LegoParser {
               + NEG_OBJ
               + "|"
               + NEG_PLAIN
-              + ")|(?<![a-zà-ỹ])(?:bỏ|tránh) "
+              + ")|(?<![a-zà-ỹ])(?:đừng|bỏ|tránh|thay vì) "
               + NEG_FILL
               + NEG_OBJ
-              + ")(?![a-zà-ỹ])");
+              + "|(?<![a-zà-ỹ])"
+              + KINDS
+              + " thì (?:không|đừng|khỏi|thôi)(?: (?:cần|lấy|ra))?)(?![a-zà-ỹ])");
 
   String clean(String text) {
+    return NEGATED.matcher(restored(text)).replaceAll(" ");
+  }
+
+  /** Chuẩn hoá, mở viết tắt, khôi phục dấu; còn nguyên lời phủ định. */
+  String restored(String text) {
     String s = LegoText.norm(text);
     boolean plain = s.equals(LegoText.stripAccents(s));
     for (Sub x : ABBR) {
@@ -248,7 +277,7 @@ public final class LegoParser {
     for (Sub x : PHRASE) {
       s = x.pattern().matcher(s).replaceAll(x.replacement());
     }
-    return NEGATED.matcher(s).replaceAll(" ");
+    return s;
   }
 
   private String restore(String s, int[] sizes) {

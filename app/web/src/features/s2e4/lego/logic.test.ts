@@ -107,11 +107,21 @@ test('BUG-LEGO-23: một báo sai đưa lời giải về chờ kiểm lại, kh
 });
 
 test('khi nào cho bấm "Tôi đã kiểm, đúng"', () => {
-  assert.equal(canConfirm(draft(), false), true);
-  assert.equal(canConfirm(draft({ proposal: pending }), false), false);
-  assert.equal(canConfirm(draft(), true), false); // đã xác nhận rồi
-  assert.equal(canConfirm(draft({ solution: null, solutionSource: null }), false), false);
-  assert.equal(canConfirm(draft({ solutionSource: 'nguon' }), false), false);
+  assert.equal(canConfirm(draft(), null), true);
+  assert.equal(canConfirm(draft({ proposal: pending }), null), false);
+  assert.equal(canConfirm(draft(), 'dung'), false); // đã xác nhận rồi
+  assert.equal(canConfirm(draft({ solution: null, solutionSource: null }), null), false);
+  assert.equal(canConfirm(draft({ solutionSource: 'nguon' }), null), false);
+});
+
+test('BUG-LEGO-29: đã báo sai vẫn đổi sang "đúng" được, kể cả lời giải trước đó đã đủ người kiểm', () => {
+  const x = { solution: 'x', solutionSource: 'ai' as const, reported: true };
+  assert.equal(canConfirm(x, 'sai'), true);
+  // màn còn giữ nguồn cũ `nguoi-dung`, lượt báo sai vừa bấm trả `reported`
+  assert.equal(canConfirm({ ...x, solutionSource: 'nguoi-dung' }, 'sai'), true);
+  assert.equal(canConfirm({ ...x, solutionSource: 'nguoi-dung', reported: false }, null), false);
+  assert.equal(canConfirm({ ...x, proposal: {} }, 'sai'), false);
+  assert.equal(canConfirm({ ...x, solution: null }, 'sai'), false);
 });
 
 test('"Chốt đề" chỉ khi đề đủ đáp số, lời giải và không còn đề xuất chờ; "Cần xem lại" vẫn chốt được', () => {

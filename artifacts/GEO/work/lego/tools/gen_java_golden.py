@@ -116,7 +116,7 @@ def main():
     full = [' '.join([i.get('stem') or ''] + [p['text'] for p in i.get('parts') or []]) for _, i in sorted(P.ITEMS.items())]
     units = [t for t in full if 'cm³' in P.T.norm(t)][:10]  # ³ là chữ với Python, không phải với Java: từng lệch
     sets.append(('de-kem-y', units + random.Random(1225).sample(full, 100)))
-    parsed = [{'set': n, 'q': q, 'layers': P.parse(q)} for n, qs in sets for q in qs]
+    parsed = [{'set': n, 'q': q, 'layers': P.parse(q), 'wish': P.wishes(q)} for n, qs in sets for q in qs]
 
     sels = [('harry', {'M': 'M.KHOI', 'H': 'H.CHOP.TG', 'D': 'D.TG.CAN', 'Q': 'Q.CHAN.DINH', 'E': ['E.TRUNG-DIEM'], 'A': 'A.TINH', 'C': 'C.GOC.MP-MP'}),
             ('rong', {})]

@@ -92,3 +92,21 @@
 {"q":"hình chóp đỉnh S đáy hình vuông, SA không vuông góc đáy, khoảng cách trong không gian","expect":{"H":"H.CHOP.TUG","C":"C.KC"}}
 {"q":"lăng trụ tam giác, tính khoảng cách, không dùng oxyz","expect":{"M":"M.KHOI","H":"H.LT.TG","C":"C.KC","O":null}}
 {"q":"hình lập phương, đừng dùng hệ tọa độ, tính góc","expect":{"M":"M.KHOI","H":"H.HOP.LP","O":null}}
+{"q":"đừng ra bài trắc nghiệm","expect":{"wish":{"TN":false},"C":null}}
+{"q":"chóp tứ giác đều, đừng ra bài trắc nghiệm, tính thể tích","expect":{"H":"H.CHOP.TUG","C":"C.TT.KHOI","wish":{"TN":false}}}
+{"q":"hình chóp tính thể tích, không cần tự luận","expect":{"H":"H.CHOP","wish":{"TL":false}}}
+{"q":"lăng trụ đứng, bỏ câu trả lời ngắn, tính thể tích","expect":{"H":"H.LT","C":"C.TT.KHOI","wish":{"TLN":false}}}
+{"q":"hình lập phương, đừng ra bài đúng sai, tính khoảng cách","expect":{"H":"H.HOP.LP","C":"C.KC","A":"A.TINH","wish":{"DS":false}}}
+{"q":"khối chóp, không trắc nghiệm đúng/sai, tính thể tích","expect":{"C":"C.TT.KHOI","A":"A.TINH","wish":{"DS":false}}}
+{"q":"khối chóp, không cần trắc nghiệm hay đúng sai, tính thể tích","expect":{"C":"C.TT.KHOI","A":"A.TINH","wish":{"TN":false,"DS":false}}}
+{"q":"dung ra bai trac nghiem","expect":{"wish":{"TN":false}}}
+{"q":"khong can tu luan, hinh chop tinh the tich","expect":{"C":"C.TT.KHOI","wish":{"TL":false}}}
+{"q":"trắc nghiệm thì thôi, cho tự luận, tính thể tích khối chóp","expect":{"C":"C.TT.KHOI","wish":{"TN":false,"TL":true}}}
+{"q":"cho bài trắc nghiệm tính thể tích khối chóp","expect":{"C":"C.TT.KHOI","wish":{"TN":true}}}
+{"q":"hình chóp, không cần hình vẽ, tính thể tích","expect":{"H":"H.CHOP","C":"C.TT.KHOI","wish":{"X.HINH-VE":false}}}
+{"q":"khối chóp, không có hình vẽ, tính thể tích","expect":{"C":"C.TT.KHOI","wish":{"X.HINH-VE":false}}}
+{"q":"khối chóp có hình vẽ, tính thể tích","expect":{"C":"C.TT.KHOI","wish":{"X.HINH-VE":true}}}
+{"q":"hình không gian, đừng ra hình chóp, tính khoảng cách","expect":{"H":null,"C":"C.KC"}}
+{"q":"không lấy bài lăng trụ, tính thể tích","expect":{"H":null,"C":"C.TT.KHOI"}}
+{"q":"trong oxyz viết phương trình mặt phẳng","expect":{"M":"M.OXYZ","wish":{}}}
+{"q":"chóp tứ giác đều, dung ra bai trac nghiem","expect":{"H":"H.CHOP.TUG","wish":{"TN":false}}}

@@ -1,6 +1,7 @@
 package vn.geo.server.content.internal.lego.service;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -30,9 +31,31 @@ final class LegoBrief {
               + LegoParser.NEGATED.pattern()
               + "|thuần (?:lý thuyết|hình học|toán))|(thực tế|thực tiễn|đời sống)",
           FLAGS);
+  // BUG-LEGO-30 · nhóm 1: lời phủ định; nhóm 2: dạng câu / hình vẽ được nhắc theo nghĩa muốn
+  private static final Pattern KIND_MENTION =
+      Pattern.compile(
+          "("
+              + LegoParser.NEGATED.pattern()
+              + ")|("
+              + LegoParser.KIND
+              + "|(?:có|kèm) hình vẽ(?! thêm)|(?:có|kèm) hình(?! (?:chóp|chiếu|lăng|hộp|nón|trụ|cầu|vuông|chữ|thoi|bình|thang|lập)))(?![a-zà-ỹ])",
+          FLAGS);
+  private static final Pattern KIND_TERM =
+      Pattern.compile(LegoParser.KIND + "|" + LegoParser.FIGURE + "|" + LegoParser.OXYZ, FLAGS);
+
+  /** Mã dạng -> tên trong câu ghi chú. */
+  private static final Map<String, String> KIND_NAMES =
+      Map.of(
+          "TN", "bài trắc nghiệm",
+          "TL", "bài tự luận",
+          "TLN", "bài trả lời ngắn",
+          "DS", "bài đúng/sai",
+          "X.HINH-VE", "bài có hình vẽ",
+          "M.OXYZ", "bài toạ độ Oxyz");
+
   private static final Pattern NEGATED_LEVEL =
       Pattern.compile(
-          "(?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi)(?: (?:cần|muốn|ra|cho|lấy|phải))*"
+          "(?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi|bỏ|tránh)(?: (?:cần|muốn|ra|cho|lấy|phải))*"
               + "(?: (?:bài|đề|câu|loại|mức|độ|quá))* (?:"
               + LEVEL.pattern()
               + ")",
@@ -79,10 +102,61 @@ final class LegoBrief {
   }
 
   /**
-   * BUG-LEGO-27: điều giáo viên nói mà danh sách gợi ý chưa đáp ứng; null = không có gì phải nói.
-   * Kho không có nhãn mức độ; bối cảnh thực tế chỉ xếp ưu tiên, không lọc.
+   * BUG-LEGO-30: dạng câu / hình vẽ / toạ độ -> muốn (true) hay không muốn (false); lần nhắc sau
+   * cùng thắng. {@code read} là các tin đã qua {@link LegoParser#restored} (khớp
+   * parse_query.wishes).
    */
-  static String suggestionNote(String said, List<String> shown, Set<String> realLife) {
+  static Map<String, Boolean> kinds(String read) {
+    Map<String, Boolean> out = new LinkedHashMap<>();
+    var m = KIND_MENTION.matcher(read);
+    while (m.find()) {
+      if (m.group(2) != null) {
+        out.put(kindCode(m.group(2)), true);
+      } else {
+        KIND_TERM.matcher(m.group(1)).results().forEach(t -> out.put(kindCode(t.group()), false));
+      }
+    }
+    return out;
+  }
+
+  private static String kindCode(String term) {
+    if (term.contains("sai")) {
+      return "DS";
+    }
+    if (term.contains("ngắn") || term.contains("ngan")) {
+      return "TLN";
+    }
+    if (term.contains("luận") || term.contains("luân") || term.contains("luan")) {
+      return "TL";
+    }
+    if (term.contains("ngh") || term.contains("ngi")) {
+      return "TN";
+    }
+    return term.contains("hình") ? "X.HINH-VE" : "M.OXYZ";
+  }
+
+  /** Điều bị phủ định mà danh sách gợi ý không xếp lại được (hình, đại lượng, điểm phụ…). */
+  private static Set<String> unsorted(String read) {
+    Set<String> out = new LinkedHashSet<>();
+    LegoParser.NEGATED
+        .matcher(read)
+        .results()
+        .map(m -> m.group().strip())
+        .filter(x -> !KIND_TERM.matcher(x).find() && !REAL_LIFE.matcher(x).find())
+        .forEach(out::add);
+    return out;
+  }
+
+  /**
+   * BUG-LEGO-27: điều giáo viên nói mà danh sách gợi ý chưa đáp ứng; null = không có gì phải nói.
+   * Kho không có nhãn mức độ; bối cảnh thực tế, dạng câu, hình vẽ chỉ xếp thứ tự, không lọc.
+   */
+  static String suggestionNote(
+      String said,
+      String read,
+      List<String> shown,
+      Set<String> realLife,
+      Map<String, Set<String>> traits) {
     if (shown.isEmpty()) {
       return null;
     }
@@ -96,14 +170,50 @@ final class LegoBrief {
         notes.add("Bài có bối cảnh thực tế được xếp lên đầu.");
       }
     }
+    kinds(read)
+        .forEach((kind, wanted) -> {
+          long n =
+              shown.stream().filter(c -> traits.getOrDefault(c, Set.of()).contains(kind)).count();
+          String name = KIND_NAMES.get(kind);
+          if (wanted && n == 0) {
+            notes.add(
+                "Kho chưa có "
+                    + name
+                    + " khớp điều kiện này, các bài dưới đây không thuộc loại đó.");
+          } else if (wanted && n < shown.size()) {
+            notes.add(capital(name) + " được xếp lên đầu.");
+          } else if (!wanted && n > 0) {
+            notes.add(
+                "Chưa đủ bài khác khớp điều kiện này nên danh sách dưới đây vẫn còn " + name + ".");
+          }
+        });
     Set<String> levels = levels(said);
+    NEGATED_LEVEL
+        .matcher(said)
+        .results()
+        .forEach(m ->
+            LEVEL
+                .matcher(m.group())
+                .results()
+                .forEach(l -> levels.add("không " + l.group().toLowerCase())));
     if (!levels.isEmpty()) {
       notes.add(
           "Kho chưa lọc được theo mức độ ("
               + String.join(", ", levels)
               + "), các bài dưới đây chưa xét điều kiện đó.");
     }
+    Set<String> unsorted = unsorted(read);
+    if (!unsorted.isEmpty()) {
+      notes.add(
+          "Kho chưa lọc bỏ được theo «"
+              + String.join("», «", unsorted)
+              + "», các bài dưới đây chưa xét điều kiện đó.");
+    }
     return notes.isEmpty() ? null : String.join(" ", notes);
+  }
+
+  private static String capital(String s) {
+    return Character.toUpperCase(s.charAt(0)) + s.substring(1);
   }
 
   private static Set<String> levels(String said) {

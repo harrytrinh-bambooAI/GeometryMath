@@ -5,7 +5,9 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -15,6 +17,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.ToLongFunction;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -1042,10 +1046,11 @@ public class LegoSessionService {
       }
     }
     Boolean realLife = LegoBrief.realLife(said);
+    String read = said.lines().map(kho.parser()::restored).collect(Collectors.joining("\n"));
     List<LegoNavigator.Suggestion> ranked =
         empty(sel) || !showSuggestions(sel, step.layer())
             ? List.of()
-            : ranked(kho, sel, r.ownerId(), realLife);
+            : ranked(kho, sel, r.ownerId(), realLife, LegoBrief.kinds(read));
     List<LegoViews.Suggestion> suggestions = suggestions(kho, ranked, page);
     // bài khớp đủ: của kho, cộng đề chính giáo viên đã lưu
     int exact = 0;
@@ -1084,7 +1089,11 @@ public class LegoSessionService {
         null,
         saved,
         LegoBrief.suggestionNote(
-            said, suggestions.stream().map(LegoViews.Suggestion::code).toList(), kho.realLife()),
+            said,
+            read,
+            suggestions.stream().map(LegoViews.Suggestion::code).toList(),
+            kho.realLife(),
+            kho.traits()),
         kho.catalogItems());
   }
 
@@ -1143,15 +1152,44 @@ public class LegoSessionService {
     return all;
   }
 
-  /** Toàn bộ bài khớp theo thứ tự gợi ý; màn chỉ nhận một trang. */
+  /**
+   * Toàn bộ bài khớp theo thứ tự gợi ý; màn chỉ nhận một trang. Cùng bậc: bài thuộc loại giáo viên
+   * không muốn xếp sau cùng (BUG-LEGO-27, 30), rồi tới bài đúng loại giáo viên muốn.
+   */
   private List<LegoNavigator.Suggestion> ranked(
-      LegoIndex.Snapshot kho, LegoLabels sel, UUID owner, Boolean realLife) {
-    java.util.Comparator<LegoNavigator.Suggestion> order =
-        java.util.Comparator.comparingInt(LegoNavigator.Suggestion::tier);
-    if (realLife != null) { // BUG-LEGO-27: cùng bậc thì bài thực tế trước (không muốn thì sau cùng)
-      order = order.thenComparing(x -> kho.realLife().contains(x.code()) != realLife);
+      LegoIndex.Snapshot kho,
+      LegoLabels sel,
+      UUID owner,
+      Boolean realLife,
+      Map<String, Boolean> kinds) {
+    Map<String, Boolean> wishes = new HashMap<>(kinds);
+    Function<String, Set<String>> traits =
+        code -> {
+          Set<String> own = new HashSet<>(kho.traits().getOrDefault(code, Set.of()));
+          if (kho.realLife().contains(code)) {
+            own.add("X.THUC-TE");
+          }
+          return own;
+        };
+    if (realLife != null) {
+      wishes.put("X.THUC-TE", realLife);
     }
-    return found(kho, sel, owner).stream().sorted(order).toList();
+    ToLongFunction<LegoNavigator.Suggestion> unwanted =
+        x ->
+            wishes.entrySet().stream()
+                .filter(w -> !w.getValue() && traits.apply(x.code()).contains(w.getKey()))
+                .count();
+    ToLongFunction<LegoNavigator.Suggestion> missed =
+        x ->
+            wishes.entrySet().stream()
+                .filter(w -> w.getValue() && !traits.apply(x.code()).contains(w.getKey()))
+                .count();
+    return found(kho, sel, owner).stream()
+        .sorted(
+            Comparator.comparingInt(LegoNavigator.Suggestion::tier)
+                .thenComparingLong(unwanted)
+                .thenComparingLong(missed))
+        .toList();
   }
 
   private List<LegoViews.Suggestion> suggestions(

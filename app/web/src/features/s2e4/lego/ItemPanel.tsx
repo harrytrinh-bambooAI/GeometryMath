@@ -89,7 +89,8 @@ export function SolutionBlock({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const source = result?.source ?? value.solutionSource;
-  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, result?.reported ?? value.reported);
+  const reported = result?.reported ?? value.reported;
+  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported);
   if (!value.solution || !label) return null;
   const check = (verdict: Verdict) => {
     tried.current = verdict;
@@ -137,9 +138,9 @@ export function SolutionBlock({
           <span className="s2e4-grow" />
           {label.kind === 'ai' && (
             <>
-              <button type="button" className="btn ghost" disabled={busy || !canConfirm(value, mine !== null)} onClick={() => check('dung')} data-testid="s2e4-lego-check">
+              <button type="button" className="btn ghost" disabled={busy || !canConfirm({ ...value, solutionSource: source, reported }, mine)} onClick={() => check('dung')} data-testid="s2e4-lego-check">
                 <Icon name="check" />
-                {mine === 'dung' ? 'Thầy cô đã xác nhận' : 'Tôi đã kiểm, đúng'}
+                {mine === 'dung' ? 'Thầy cô đã kiểm, đúng' : 'Tôi đã kiểm, đúng'}
               </button>
               <SoonButton icon="pencil" hint="Sắp có: sửa lời giải ngay trên màn này." testId="s2e4-lego-edit-solution">
                 Sửa lời giải
@@ -148,13 +149,19 @@ export function SolutionBlock({
           )}
           <button type="button" className="btn ghost" disabled={busy || !canReport(value, mine)} onClick={() => check('sai')} data-testid="s2e4-lego-report">
             <Icon name="warn" />
-            {mine === 'sai' ? 'Đã báo sai' : 'Báo sai'}
+            {mine === 'sai' ? 'Thầy cô đã báo sai' : 'Báo sai'}
           </button>
         </div>
       )}
       {mine === 'sai' && (
         <p className="lg-small" role="status" data-testid="s2e4-lego-reported">
-          Đã ghi báo sai. Lời giải này chưa được tính là đã kiểm.
+          Thầy cô đã báo sai. Lời giải này chưa được tính là đã kiểm.
+          {!locked && ' Nếu kiểm lại thấy đúng, thầy cô bấm "Tôi đã kiểm, đúng"; một lượt chưa đủ để gỡ cảnh báo.'}
+        </p>
+      )}
+      {mine === 'dung' && (
+        <p className="lg-small" role="status" data-testid="s2e4-lego-confirmed">
+          Thầy cô đã kiểm, đúng.
         </p>
       )}
       {error != null && <ErrorNotice error={error} onRetry={() => check(tried.current)} primary={false} />}

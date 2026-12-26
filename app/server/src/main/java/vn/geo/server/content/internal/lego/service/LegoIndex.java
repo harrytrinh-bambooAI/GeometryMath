@@ -1,6 +1,7 @@
 package vn.geo.server.content.internal.lego.service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -21,6 +22,8 @@ public class LegoIndex {
   /**
    * @param names mã nút -> tên hiển thị
    * @param realLife mã bài có bối cảnh thực tế (X.THUC-TE)
+   * @param traits mã bài -> dạng câu (TN, TL, TLN, DS), X.HINH-VE, M.OXYZ: để xếp theo ý muốn /
+   *     không muốn (BUG-LEGO-30)
    * @param catalogItems tổng số bài của kho gợi ý được
    */
   public record Snapshot(
@@ -29,6 +32,7 @@ public class LegoIndex {
       LegoNavigator navigator,
       Map<String, String> names,
       Set<String> realLife,
+      Map<String, Set<String>> traits,
       int catalogItems) {}
 
   private final LegoCatalogRepository repo;
@@ -73,13 +77,27 @@ public class LegoIndex {
             f -> f.path("nodes").forEach(n -> names.put(n.get(0).asString(), n.get(1).asString())));
     List<LegoNavigator.Item> items = new ArrayList<>();
     Set<String> realLife = new HashSet<>();
+    Map<String, String> formats = repo.suggestableFormats();
+    Map<String, Set<String>> traits = new HashMap<>();
     repo.suggestableLabels()
         .forEach((code, json) -> {
           JsonNode labels = mapper.readTree(json);
           items.add(item(code, labels));
-          if (strings(labels.path("X")).contains("X.THUC-TE")) {
+          List<String> x = strings(labels.path("X"));
+          if (x.contains("X.THUC-TE")) {
             realLife.add(code);
           }
+          Set<String> own = new HashSet<>();
+          if (formats.containsKey(code)) {
+            own.add(formats.get(code));
+          }
+          if (x.contains("X.HINH-VE")) {
+            own.add("X.HINH-VE");
+          }
+          if ("M.OXYZ".equals(str(labels, "M"))) {
+            own.add("M.OXYZ");
+          }
+          traits.put(code, own);
         });
     return new Snapshot(
         hash,
@@ -87,6 +105,7 @@ public class LegoIndex {
         new LegoNavigator(items, names.keySet()),
         Map.copyOf(names),
         Set.copyOf(realLife),
+        Map.copyOf(traits),
         items.size());
   }
 

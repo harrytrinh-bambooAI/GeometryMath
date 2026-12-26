@@ -60,6 +60,16 @@ public class LegoCatalogRepository {
     return out;
   }
 
+  /** Mã mục -> dạng câu hỏi (TN, TL, TLN, DS) của các mục được đem gợi ý. */
+  public Map<String, String> suggestableFormats() {
+    Map<String, String> out = new HashMap<>();
+    jdbc.sql(
+            "SELECT code, format FROM lego_item WHERE status = 'chot' -- sqllint:allow=unbounded ~3 000 mục, nạp vào bộ nhớ một lần")
+        .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
+        .list();
+    return out;
+  }
+
   public Optional<String> labels(String code) {
     return jdbc.sql("SELECT labels::text FROM lego_item WHERE code = :code AND status = 'chot'")
         .param("code", code)
