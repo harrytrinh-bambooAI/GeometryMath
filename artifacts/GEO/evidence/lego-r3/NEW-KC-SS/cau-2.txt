@@ -1,0 +1,767 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+khoảng cách giữa hai cạnh bên song song của lăng trụ đứng
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Lăng trụ
+Quan hệ
+Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)
+Câu hỏi
+Khoảng cách hai đường thẳng song song
+Bài gợi ý
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+𝐷
+⋅
+𝐴
+′
+𝐵
+′
+𝐶
+′
+𝐷
+′
+ABCD⋅A
+′
+B
+′
+C
+′
+D
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Góc giưa đường thẳng 
+𝐴
+𝐶
+′
+AC
+′
+ và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng 
+60
+∘
+60
+∘
+.
+Khớp đủ
+Cho hình lăng trụ tam giác đều 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+. Gọi 
+𝑀
+,
+𝑁
+M,N lần lượt là trung điểm của các cạnh 
+𝐴
+′
+𝐶
+′
+A
+′
+C
+′
+ và 
+𝐵
+′
+𝐶
+′
+B
+′
+C
+′
+; 
+𝐺
+G là trọng tâm 
+Δ
+𝐴
+𝐵
+𝐶
+ΔABC, mặt phẳng 
+(
+𝑀
+𝑁
+𝐺
+)
+(MNG) cắt 
+𝐶
+𝐵
+,
+𝐶
+𝐴
+CB,CA lần lượt tại 
+𝑃
+P và 
+𝑄
+Q.
+Khớp đủ
+Cho hình lăng trụ tam giác đều 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có tất cả các cạnh bằng 
+𝑎
+a. Gọi 
+𝑀
+M là trung điểm của 
+𝐴
+𝐴
+′
+AA
+′
+.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+𝐷
+⋅
+𝐴
+′
+𝐵
+′
+𝐶
+′
+𝐷
+′
+ABCD⋅A
+′
+B
+′
+C
+′
+D
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Góc giưa đường thẳng 
+𝐴
+𝐶
+′
+AC
+′
+ và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng 
+60
+∘
+60
+∘
+.
+a) Chứng minh rằng hai mặt phẳng 
+(
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+)
+(ACC
+′
+A
+′
+) và 
+(
+𝐵
+𝐷
+𝐷
+′
+𝐵
+′
+)
+(BDD
+′
+B
+′
+) vuông góc vởi nhau.
+b) Tính khoảng cách giữa hai đường thẳng 
+𝐴
+𝐵
+AB và 
+𝐶
+′
+𝐷
+′
+C
+′
+D
+′
+.
+Đáp số: a) chứng minh; b) 
+𝑎
+7
+a
+7
+	​
+
+
+Lời giải theo đề gốc
+
+a) 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông 
+⇒
+𝐴
+𝐶
+⊥
+𝐵
+𝐷
+⇒AC⊥BD 
+𝐵
+𝐵
+′
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+𝐵
+𝐵
+′
+⊥
+𝐴
+𝐶
+BB
+′
+⊥(ABCD)⇒BB
+′
+⊥AC 
+⇒
+𝐴
+𝐶
+⊥
+(
+𝐵
+𝐷
+𝐷
+′
+𝐵
+′
+)
+
+
+𝐴
+𝐶
+⊂
+(
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+)
+}
+⇒
+(
+𝐴
+𝐶
+𝐶
+′
+𝐴
+′
+)
+⊥
+(
+𝐵
+𝐷
+𝐷
+′
+𝐵
+′
+)
+⇒AC⊥(BDD
+′
+B
+′
+)
+AC⊂(ACC
+′
+A
+′
+)
+	​
+
+}⇒(ACC
+′
+A
+′
+)⊥(BDD
+′
+B
+′
+)
+b) 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông 
+⇒
+𝐴
+𝐵
+∥
+𝐶
+𝐷
+⇒AB∥CD 
+𝐶
+𝐷
+𝐷
+′
+𝐶
+′
+CDD
+′
+C
+′
+ là hình chữ nhật 
+⇒
+𝐶
+𝐷
+∥
+𝐶
+′
+𝐷
+′
+⇒CD∥C
+′
+D
+′
+ 
+⇒
+𝐴
+𝐵
+∥
+𝐶
+′
+𝐷
+′
+⇒
+𝑑
+(
+𝐴
+𝐵
+,
+𝐶
+′
+𝐷
+′
+)
+=
+𝑑
+(
+𝐵
+,
+𝐶
+′
+𝐷
+′
+)
+⇒AB∥C
+′
+D
+′
+⇒d(AB,C
+′
+D
+′
+)=d(B,C
+′
+D
+′
+) 
+𝐴
+′
+𝐵
+′
+𝐶
+′
+𝐷
+′
+A
+′
+B
+′
+C
+′
+D
+′
+ là hình vuông 
+⇒
+𝐶
+′
+𝐷
+′
+⊥
+𝐵
+′
+𝐶
+′
+⇒C
+′
+D
+′
+⊥B
+′
+C
+′
+ 
+𝐶
+𝐷
+𝐷
+′
+𝐶
+′
+CDD
+′
+C
+′
+ là hình chữ nhật 
+⇒
+𝐶
+′
+𝐷
+′
+⊥
+𝐶
+𝐶
+′
+⇒C
+′
+D
+′
+⊥CC
+′
+ 
+⇒
+𝐶
+′
+𝐷
+′
+⊥
+(
+𝐵
+𝐶
+𝐶
+′
+𝐵
+′
+)
+⇒
+𝐶
+′
+𝐷
+′
+⊥
+𝐵
+𝐶
+′
+⇒
+𝑑
+(
+𝐵
+,
+𝐶
+′
+𝐷
+′
+)
+=
+𝐵
+𝐶
+′
+⇒C
+′
+D
+′
+⊥(BCC
+′
+B
+′
+)⇒C
+′
+D
+′
+⊥BC
+′
+⇒d(B,C
+′
+D
+′
+)=BC
+′
+ 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông 
+⇒
+𝐴
+𝐶
+=
+𝐴
+𝐵
+2
++
+𝐵
+𝐶
+2
+=
+𝑎
+2
+⇒AC=
+AB
+2
++BC
+2
+	​
+
+=a
+2
+	​
+
+ 
+𝐶
+𝐶
+′
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+(
+𝐴
+𝐶
+′
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+(
+𝐴
+𝐶
+′
+,
+𝐴
+𝐶
+)
+=
+𝐶
+𝐴
+𝐶
+′
+^
+=
+60
+∘
+CC
+′
+⊥(ABCD)⇒(AC
+′
+,(ABCD))=(AC
+′
+,AC)=
+CAC
+′
+=60
+∘
+ 
+⇒
+𝐶
+𝐶
+′
+=
+𝐴
+𝐶
+⋅
+tan
+⁡
+𝐶
+𝐴
+𝐶
+′
+^
+=
+𝑎
+6
+⇒CC
+′
+=AC⋅tan
+CAC
+′
+=a
+6
+	​
+
+ 
+Δ
+𝐵
+𝐶
+𝐶
+′
+ΔBCC
+′
+ vuông tại C 
+⇒
+𝐵
+𝐶
+′
+2
+=
+𝐵
+𝐶
+2
++
+𝐶
+𝐶
+′
+2
+=
+𝑎
+7
+⇒BC
+′2
+=
+BC
+2
++CC
+′2
+	​
+
+=a
+7
+	​
+
+ Vậy 
+𝑑
+(
+𝐴
+𝐵
+,
+𝐶
+′
+𝐷
+′
+)
+=
+𝑎
+7
+d(AB,C
+′
+D
+′
+)=a
+7
+	​
+
+.
+
+Nguồn: quan he vuong goc trong khong gian phep chieu vuong goc toan 11 canh dieu, trang 216, Bài 3
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ khoảng cách giữa hai cạnh bên song song của lăng t

@@ -1,0 +1,532 @@
+[
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-g1",
+  "status": 200,
+  "res": "{\"code\":\"ck5-g1\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh bằng $2a$. Biết $SA$ vuông góc với mặt phẳng $(ABC)$ và $SA=2a\\\\sqrt2$. Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng\",\"parts\":[],\"choices\":[\"A. $30^\\\\circ$.\",\"B. $45^\\\\circ$.\",\"C. $90^\\\\circ$.\",\"D. $60^\\\\circ$.\"],\"answer\":\"A\",\"solution\":\"Dựng $CH\\\\perp AB$, $H\\\\in AB\\\\Rightarrow\\\\begin{cases}CH\\\\perp AB\\\\\\\\ CH\\\\perp SA\\\\end{cases}\\\\Rightarrow CH\\\\perp(SAB)$. Ta có: $CH\\\\perp(SAB)\\\\Rightarrow SH$ là hình chiếu vuông góc của $SC$ trên mặt phẳng $(SAB)$. Suy ra: $(SC;(SAB))=(SC;SH)=\\\\widehat{HSC}$. Ta có: $HC=\\\\frac{(2a)\\\\sqrt3}{2}=a\\\\sqrt3$; $SC=\\\\sqrt{SA^2+AC^2}=2\\\\sqrt3 a$. Xét tam giác $SCH$ vuông tại $H$: $\\\\sin\\\\widehat{HSC}=\\\\frac{HC}{SC}=\\\\frac12\\\\Rightarrow\\\\widehat{HSC}=30^\\\\circ$. Vậy $(SC;(SAB))=30^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Dạng toán xác định góc giữa đường thẳng và mặt phẳng (Toán 11), trang 5, Câu 2\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-bde7-7105-adb4-b2879711b207\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-bde7-7105-adb4-b2879711b207/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-bde7-7105-adb4-b2879711b207\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"ck5-g1\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh bằng $2a$. Biết $SA$ vuông góc với mặt phẳng $(ABC)$ và $SA=2a\\\\sqrt2$. Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng\",\"parts\":[],\"choices\":[\"A. $30^\\\\circ$.\",\"B. $45^\\\\circ$.\",\"C. $90^\\\\circ$.\",\"D. $60^\\\\circ$.\"],\"answer\":\"A\",\"solution\":\"Dựng $CH\\\\perp AB$, $H\\\\in AB\\\\Rightarrow\\\\begin{cases}CH\\\\perp AB\\\\\\\\ CH\\\\perp SA\\\\end{cases}\\\\Rightarrow CH\\\\perp(SAB)$. Ta có: $CH\\\\perp(SAB)\\\\Rightarrow SH$ là hình chiếu vuông góc của $SC$ trên mặt phẳng $(SAB)$. Suy ra: $(SC;(SAB))=(SC;SH)=\\\\widehat{HSC}$. Ta có: $HC=\\\\frac{(2a)\\\\sqrt3}{2}=a\\\\sqrt3$; $SC=\\\\sqrt{SA^2+AC^2}=2\\\\sqrt3 a$. Xét tam giác $SCH$ vuông tại $H$: $\\\\sin\\\\widehat{HSC}=\\\\frac{HC}{SC}=\\\\frac12\\\\Rightarrow\\\\widehat{HSC}=30^\\\\circ$. Vậy $(SC;(SAB))=30^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Dạng toán xác định góc giữa đường thẳng và mặt phẳng (Toán 11), trang 5, Câu 2\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-bde7-7105-adb4-b2879711b207/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-bde7-7105-adb4-b2879711b207\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"ck5-g1\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh bằng $2a$. Biết $SA$ vuông góc với mặt phẳng $(ABC)$ và $SA=2a\\\\sqrt2$. Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng\",\"parts\":[],\"choices\":[\"A. $30^\\\\circ$.\",\"B. $45^\\\\circ$.\",\"C. $90^\\\\circ$.\",\"D. $60^\\\\circ$.\"],\"answer\":\"A\",\"solution\":\"Dựng $CH\\\\perp AB$, $H\\\\in AB\\\\Rightarrow\\\\begin{cases}CH\\\\perp AB\\\\\\\\ CH\\\\perp SA\\\\end{cases}\\\\Rightarrow CH\\\\perp(SAB)$. Ta có: $CH\\\\perp(SAB)\\\\Rightarrow SH$ là hình chiếu vuông góc của $SC$ trên mặt phẳng $(SAB)$. Suy ra: $(SC;(SAB))=(SC;SH)=\\\\widehat{HSC}$. Ta có: $HC=\\\\frac{(2a)\\\\sqrt3}{2}=a\\\\sqrt3$; $SC=\\\\sqrt{SA^2+AC^2}=2\\\\sqrt3 a$. Xét tam giác $SCH$ vuông tại $H$: $\\\\sin\\\\widehat{HSC}=\\\\frac{HC}{SC}=\\\\frac12\\\\Rightarrow\\\\widehat{HSC}=30^\\\\circ$. Vậy $(SC;(SAB))=30^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Dạng toán xác định góc giữa đường thẳng và mặt phẳng (Toán 11), trang 5, Câu 2\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d4-253",
+  "status": 200,
+  "res": "{\"code\":\"l11d4-253\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với đáy lớn $AB$ đáy nhỏ $CD$. Gọi $M,N$ lần lượt là trung điểm của $SA$ và $SB$. Gọi $P$ là giao điểm của $SC$ và $(AND)$. Gọi $I$ là giao điểm của $AN$ và $DP$. Hỏi tứ giác $SABI$ là hình gì?\",\"parts\":[],\"choices\":[\"A. Hình bình hành.\",\"B. Hình chữ nhật.\",\"C. Hình vuông.\",\"D. Hình thoi.\"],\"answer\":\"A\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"bai tap quan he song song trong khong gian vo cong truong, trang 20, Câu 51\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-c8d1-7353-8f5b-a103c60d41d6\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-c8d1-7353-8f5b-a103c60d41d6/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-c8d1-7353-8f5b-a103c60d41d6\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"l11d4-253\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với đáy lớn $AB$ đáy nhỏ $CD$. Gọi $M,N$ lần lượt là trung điểm của $SA$ và $SB$. Gọi $P$ là giao điểm của $SC$ và $(AND)$. Gọi $I$ là giao điểm của $AN$ và $DP$. Hỏi tứ giác $SABI$ là hình gì?\",\"parts\":[],\"choices\":[\"A. Hình bình hành.\",\"B. Hình chữ nhật.\",\"C. Hình vuông.\",\"D. Hình thoi.\"],\"answer\":\"A\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"bai tap quan he song song trong khong gian vo cong truong, trang 20, Câu 51\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-c8d1-7353-8f5b-a103c60d41d6/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-c8d1-7353-8f5b-a103c60d41d6\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"l11d4-253\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với đáy lớn $AB$ đáy nhỏ $CD$. Gọi $M,N$ lần lượt là trung điểm của $SA$ và $SB$. Gọi $P$ là giao điểm của $SC$ và $(AND)$. Gọi $I$ là giao điểm của $AN$ và $DP$. Hỏi tứ giác $SABI$ là hình gì?\",\"parts\":[],\"choices\":[\"A. Hình bình hành.\",\"B. Hình chữ nhật.\",\"C. Hình vuông.\",\"D. Hình thoi.\"],\"answer\":\"A\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"bai tap quan he song song trong khong gian vo cong truong, trang 20, Câu 51\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d4-207",
+  "status": 200,
+  "res": "{\"code\":\"l11d4-207\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. $M$ là một điểm thuộc đoạn $SB$. Mặt phẳng $(ADM)$ cắt hình chóp $S.ABCD$ theo thiết diện là\",\"parts\":[],\"choices\":[\"A. Hình thang.\",\"B. Hình chữ nhật.\",\"C. Hình bình hành.\",\"D. Tam giác.\"],\"answer\":\"A\",\"solution\":\"Do $BC\\\\parallel AD$ nên mặt phẳng $(ADM)$ và $(SBC)$ có giao tuyến là đường thẳng $MG$ song song với $BC$\\nThiết diện là hình thang $AMGD$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"duong thang va mat phang trong khong gian quan he song song toan 11 cd, trang 254, Câu 72\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-d358-74d4-9e14-2b27879376da\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-d358-74d4-9e14-2b27879376da/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-d358-74d4-9e14-2b27879376da\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"l11d4-207\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. $M$ là một điểm thuộc đoạn $SB$. Mặt phẳng $(ADM)$ cắt hình chóp $S.ABCD$ theo thiết diện là\",\"parts\":[],\"choices\":[\"A. Hình thang.\",\"B. Hình chữ nhật.\",\"C. Hình bình hành.\",\"D. Tam giác.\"],\"answer\":\"A\",\"solution\":\"Do $BC\\\\parallel AD$ nên mặt phẳng $(ADM)$ và $(SBC)$ có giao tuyến là đường thẳng $MG$ song song với $BC$\\nThiết diện là hình thang $AMGD$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"duong thang va mat phang trong khong gian quan he song song toan 11 cd, trang 254, Câu 72\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-d358-74d4-9e14-2b27879376da/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-d358-74d4-9e14-2b27879376da\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"l11d4-207\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. $M$ là một điểm thuộc đoạn $SB$. Mặt phẳng $(ADM)$ cắt hình chóp $S.ABCD$ theo thiết diện là\",\"parts\":[],\"choices\":[\"A. Hình thang.\",\"B. Hình chữ nhật.\",\"C. Hình bình hành.\",\"D. Tam giác.\"],\"answer\":\"A\",\"solution\":\"Do $BC\\\\parallel AD$ nên mặt phẳng $(ADM)$ và $(SBC)$ có giao tuyến là đường thẳng $MG$ song song với $BC$\\nThiết diện là hình thang $AMGD$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"duong thang va mat phang trong khong gian quan he song song toan 11 cd, trang 254, Câu 72\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/t4-cd10-c9",
+  "status": 200,
+  "res": "{\"code\":\"t4-cd10-c9\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$ và cạnh bên $SB$ vuông góc với mặt phẳng đáy. Biết $SB=3a, AB=4a, BC=2a$. Khoảng cách từ $B$ đến mặt phẳng $(SAC)$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{12\\\\sqrt{61}a}{61}$.\",\"B. $\\\\frac{3\\\\sqrt{14}a}{14}$.\",\"C. $\\\\frac{4a}{5}$.\",\"D. $\\\\frac{12\\\\sqrt{29}a}{29}$.\"],\"answer\":\"A\",\"solution\":\"Chọn A. Từ $B$ kẻ $BI\\\\perp AC$ nối $S$ với $I$ và kẻ $BH\\\\perp SI$ dễ thấy $BH$ là khoảng cách từ $B$ đến mặt phẳng $(SAC)$. Ta có $B.SAC$ là tam diện vuông tại $B$ nên: $\\\\frac{1}{BH^2}=\\\\frac{1}{BS^2}+\\\\frac{1}{BC^2}+\\\\frac{1}{BA^2}=\\\\frac{1}{9a^2}+\\\\frac{1}{4a^2}+\\\\frac{1}{16a^2}=\\\\frac{61}{144a^2}\\\\Rightarrow BH=\\\\frac{12\\\\sqrt{61}a}{61}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bộ đề kiểm tra cuối kỳ 2 Toán 11 Cánh diều 2024-2025 (Toán Từ Tâm), đề số 10, trang 30, Câu 9\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-ddc6-7768-b032-494b8e3412c5\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-ddc6-7768-b032-494b8e3412c5/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-ddc6-7768-b032-494b8e3412c5\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"t4-cd10-c9\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$ và cạnh bên $SB$ vuông góc với mặt phẳng đáy. Biết $SB=3a, AB=4a, BC=2a$. Khoảng cách từ $B$ đến mặt phẳng $(SAC)$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{12\\\\sqrt{61}a}{61}$.\",\"B. $\\\\frac{3\\\\sqrt{14}a}{14}$.\",\"C. $\\\\frac{4a}{5}$.\",\"D. $\\\\frac{12\\\\sqrt{29}a}{29}$.\"],\"answer\":\"A\",\"solution\":\"Chọn A. Từ $B$ kẻ $BI\\\\perp AC$ nối $S$ với $I$ và kẻ $BH\\\\perp SI$ dễ thấy $BH$ là khoảng cách từ $B$ đến mặt phẳng $(SAC)$. Ta có $B.SAC$ là tam diện vuông tại $B$ nên: $\\\\frac{1}{BH^2}=\\\\frac{1}{BS^2}+\\\\frac{1}{BC^2}+\\\\frac{1}{BA^2}=\\\\frac{1}{9a^2}+\\\\frac{1}{4a^2}+\\\\frac{1}{16a^2}=\\\\frac{61}{144a^2}\\\\Rightarrow BH=\\\\frac{12\\\\sqrt{61}a}{61}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bộ đề kiểm tra cuối kỳ 2 Toán 11 Cánh diều 2024-2025 (Toán Từ Tâm), đề số 10, trang 30, Câu 9\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-ddc6-7768-b032-494b8e3412c5/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-ddc6-7768-b032-494b8e3412c5\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"t4-cd10-c9\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$ và cạnh bên $SB$ vuông góc với mặt phẳng đáy. Biết $SB=3a, AB=4a, BC=2a$. Khoảng cách từ $B$ đến mặt phẳng $(SAC)$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{12\\\\sqrt{61}a}{61}$.\",\"B. $\\\\frac{3\\\\sqrt{14}a}{14}$.\",\"C. $\\\\frac{4a}{5}$.\",\"D. $\\\\frac{12\\\\sqrt{29}a}{29}$.\"],\"answer\":\"A\",\"solution\":\"Chọn A. Từ $B$ kẻ $BI\\\\perp AC$ nối $S$ với $I$ và kẻ $BH\\\\perp SI$ dễ thấy $BH$ là khoảng cách từ $B$ đến mặt phẳng $(SAC)$. Ta có $B.SAC$ là tam diện vuông tại $B$ nên: $\\\\frac{1}{BH^2}=\\\\frac{1}{BS^2}+\\\\frac{1}{BC^2}+\\\\frac{1}{BA^2}=\\\\frac{1}{9a^2}+\\\\frac{1}{4a^2}+\\\\frac{1}{16a^2}=\\\\frac{61}{144a^2}\\\\Rightarrow BH=\\\\frac{12\\\\sqrt{61}a}{61}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bộ đề kiểm tra cuối kỳ 2 Toán 11 Cánh diều 2024-2025 (Toán Từ Tâm), đề số 10, trang 30, Câu 9\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/ck5-v81",
+  "status": 200,
+  "res": "{\"code\":\"ck5-v81\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $2a$. Tam giác $SAB$ vuông tại $S$ và nằm trong mặt phẳng vuông góc với đáy. Gọi $\\\\varphi$ là góc tạo bởi đường thẳng $SD$ và mặt phẳng $(SBC)$ với $\\\\varphi\\\\le 30^\\\\circ$. Giá trị lớn nhất của thể tích khối chóp $S.ABCD$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{4a^3}{3}$.\",\"B. $\\\\frac{4a^3\\\\sqrt2}{3}$.\",\"C. $\\\\frac{8a^3\\\\sqrt2}{9}$.\",\"D. $\\\\frac{8a^3\\\\sqrt3}{9}$.\"],\"answer\":\"C\",\"solution\":\"Lấy điểm $K$ thỏa mãn $\\\\overrightarrow{SK}=\\\\overrightarrow{AD}$. Ta chứng minh được $SA\\\\perp(SBC)\\\\Rightarrow DK\\\\perp(SBC)$. Do đó $\\\\widehat{SD,(SBC)}=\\\\widehat{KSD}=\\\\widehat{SDA}=\\\\varphi$. Tam giác $SAD$ vuông nên ta có $SA=AD\\\\tan\\\\varphi=2a\\\\tan\\\\varphi$. Trong tam giác vuông $SAB$, có $SA^2=AH\\\\cdot AB\\\\Rightarrow AH=2a\\\\tan^2\\\\varphi$. Suy ra $SH=\\\\sqrt{SA^2-AH^2}=2a\\\\sqrt{\\\\tan^2\\\\varphi(1-\\\\tan^2\\\\varphi)}$. Khi đó $V_{S.ABCD}=\\\\frac13 S_{ABCD}\\\\cdot SH=\\\\frac{8a^3}{3}\\\\sqrt{\\\\tan^2\\\\varphi(1-\\\\tan^2\\\\varphi)}$. Xét hàm $f(x)=-x^4+x^2$ trên $\\\\left(0;\\\\frac{1}{\\\\sqrt3}\\\\right]$, ta được $\\\\max f(x)=f\\\\left(\\\\frac{1}{\\\\sqrt3}\\\\right)=\\\\frac29$. Suy ra $\\\\max V_{S.ABCD}=\\\\frac{8a^3\\\\sqrt2}{9}$. Chọn C.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 60, Câu 18\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-e825-7742-abc1-72ee5618f3ce\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-e825-7742-abc1-72ee5618f3ce/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-e825-7742-abc1-72ee5618f3ce\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"ck5-v81\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $2a$. Tam giác $SAB$ vuông tại $S$ và nằm trong mặt phẳng vuông góc với đáy. Gọi $\\\\varphi$ là góc tạo bởi đường thẳng $SD$ và mặt phẳng $(SBC)$ với $\\\\varphi\\\\le 30^\\\\circ$. Giá trị lớn nhất của thể tích khối chóp $S.ABCD$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{4a^3}{3}$.\",\"B. $\\\\frac{4a^3\\\\sqrt2}{3}$.\",\"C. $\\\\frac{8a^3\\\\sqrt2}{9}$.\",\"D. $\\\\frac{8a^3\\\\sqrt3}{9}$.\"],\"answer\":\"C\",\"solution\":\"Lấy điểm $K$ thỏa mãn $\\\\overrightarrow{SK}=\\\\overrightarrow{AD}$. Ta chứng minh được $SA\\\\perp(SBC)\\\\Rightarrow DK\\\\perp(SBC)$. Do đó $\\\\widehat{SD,(SBC)}=\\\\widehat{KSD}=\\\\widehat{SDA}=\\\\varphi$. Tam giác $SAD$ vuông nên ta có $SA=AD\\\\tan\\\\varphi=2a\\\\tan\\\\varphi$. Trong tam giác vuông $SAB$, có $SA^2=AH\\\\cdot AB\\\\Rightarrow AH=2a\\\\tan^2\\\\varphi$. Suy ra $SH=\\\\sqrt{SA^2-AH^2}=2a\\\\sqrt{\\\\tan^2\\\\varphi(1-\\\\tan^2\\\\varphi)}$. Khi đó $V_{S.ABCD}=\\\\frac13 S_{ABCD}\\\\cdot SH=\\\\frac{8a^3}{3}\\\\sqrt{\\\\tan^2\\\\varphi(1-\\\\tan^2\\\\varphi)}$. Xét hàm $f(x)=-x^4+x^2$ trên $\\\\left(0;\\\\frac{1}{\\\\sqrt3}\\\\right]$, ta được $\\\\max f(x)=f\\\\left(\\\\frac{1}{\\\\sqrt3}\\\\right)=\\\\frac29$. Suy ra $\\\\max V_{S.ABCD}=\\\\frac{8a^3\\\\sqrt2}{9}$. Chọn C.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 60, Câu 18\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-e825-7742-abc1-72ee5618f3ce/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-e825-7742-abc1-72ee5618f3ce\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"ck5-v81\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $2a$. Tam giác $SAB$ vuông tại $S$ và nằm trong mặt phẳng vuông góc với đáy. Gọi $\\\\varphi$ là góc tạo bởi đường thẳng $SD$ và mặt phẳng $(SBC)$ với $\\\\varphi\\\\le 30^\\\\circ$. Giá trị lớn nhất của thể tích khối chóp $S.ABCD$ bằng\",\"parts\":[],\"choices\":[\"A. $\\\\frac{4a^3}{3}$.\",\"B. $\\\\frac{4a^3\\\\sqrt2}{3}$.\",\"C. $\\\\frac{8a^3\\\\sqrt2}{9}$.\",\"D. $\\\\frac{8a^3\\\\sqrt3}{9}$.\"],\"answer\":\"C\",\"solution\":\"Lấy điểm $K$ thỏa mãn $\\\\overrightarrow{SK}=\\\\overrightarrow{AD}$. Ta chứng minh được $SA\\\\perp(SBC)\\\\Rightarrow DK\\\\perp(SBC)$. Do đó $\\\\widehat{SD,(SBC)}=\\\\widehat{KSD}=\\\\widehat{SDA}=\\\\varphi$. Tam giác $SAD$ vuông nên ta có $SA=AD\\\\tan\\\\varphi=2a\\\\tan\\\\varphi$. Trong tam giác vuông $SAB$, có $SA^2=AH\\\\cdot AB\\\\Rightarrow AH=2a\\\\tan^2\\\\varphi$. Suy ra $SH=\\\\sqrt{SA^2-AH^2}=2a\\\\sqrt{\\\\tan^2\\\\varphi(1-\\\\tan^2\\\\varphi)}$. Khi đó $V_{S.ABCD}=\\\\frac13 S_{ABCD}\\\\cdot SH=\\\\frac{8a^3}{3}\\\\sqrt{\\\\tan^2\\\\varphi(1-\\\\tan^2\\\\varphi)}$. Xét hàm $f(x)=-x^4+x^2$ trên $\\\\left(0;\\\\frac{1}{\\\\sqrt3}\\\\right]$, ta được $\\\\max f(x)=f\\\\left(\\\\frac{1}{\\\\sqrt3}\\\\right)=\\\\frac29$. Suy ra $\\\\max V_{S.ABCD}=\\\\frac{8a^3\\\\sqrt2}{9}$. Chọn C.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 60, Câu 18\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d5-24",
+  "status": 200,
+  "res": "{\"code\":\"l11d5-24\",\"stem\":\"Cho khối hộp chữ nhật $ABCD.A'B'C'D'$ có đáy là hình vuông, $BD=2a$, góc phẳng nhị diện $[A',BD,A]$ bằng $30^\\\\circ$. Tính độ dài cạnh $AA'$.\",\"parts\":[],\"choices\":[\"A. $\\\\dfrac{2a\\\\sqrt3}{3}$.\",\"B. $\\\\dfrac a3$.\",\"C. $\\\\dfrac{a\\\\sqrt3}{6}$.\",\"D. $\\\\dfrac{a\\\\sqrt3}{3}$.\"],\"answer\":\"D\",\"solution\":\"Gọi $O$ là tâm của hình vuông $ABCD$. Ta có: $BD\\\\perp AO$, $BD\\\\perp AA'$ $\\\\Rightarrow BC\\\\perp(A'AO)\\\\Rightarrow BD\\\\perp A'O$. Khi đó: $(A'BD)\\\\cap(ABD)=BD$, $A'O\\\\perp BD$, $AO\\\\perp BD$ $\\\\Rightarrow[A',BD,A]=\\\\widehat{A'OA}=30^\\\\circ$.\\nXét $\\\\triangle A'AO$ vuông tại $A$, ta có: $\\\\tan\\\\widehat{A'OA}=\\\\dfrac{AA'}{AO}\\\\Rightarrow AA'=\\\\dfrac1{\\\\sqrt3}\\\\cdot a=\\\\dfrac{a\\\\sqrt3}{3}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"bai giang quan he vuong goc trong khong gian toan 11 ctst, trang 240, Câu 57\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-f2ca-720d-84be-aa246e657f27\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-f2ca-720d-84be-aa246e657f27/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-f2ca-720d-84be-aa246e657f27\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"l11d5-24\",\"stem\":\"Cho khối hộp chữ nhật $ABCD.A'B'C'D'$ có đáy là hình vuông, $BD=2a$, góc phẳng nhị diện $[A',BD,A]$ bằng $30^\\\\circ$. Tính độ dài cạnh $AA'$.\",\"parts\":[],\"choices\":[\"A. $\\\\dfrac{2a\\\\sqrt3}{3}$.\",\"B. $\\\\dfrac a3$.\",\"C. $\\\\dfrac{a\\\\sqrt3}{6}$.\",\"D. $\\\\dfrac{a\\\\sqrt3}{3}$.\"],\"answer\":\"D\",\"solution\":\"Gọi $O$ là tâm của hình vuông $ABCD$. Ta có: $BD\\\\perp AO$, $BD\\\\perp AA'$ $\\\\Rightarrow BC\\\\perp(A'AO)\\\\Rightarrow BD\\\\perp A'O$. Khi đó: $(A'BD)\\\\cap(ABD)=BD$, $A'O\\\\perp BD$, $AO\\\\perp BD$ $\\\\Rightarrow[A',BD,A]=\\\\widehat{A'OA}=30^\\\\circ$.\\nXét $\\\\triangle A'AO$ vuông tại $A$, ta có: $\\\\tan\\\\widehat{A'OA}=\\\\dfrac{AA'}{AO}\\\\Rightarrow AA'=\\\\dfrac1{\\\\sqrt3}\\\\cdot a=\\\\dfrac{a\\\\sqrt3}{3}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"bai giang quan he vuong goc trong khong gian toan 11 ctst, trang 240, Câu 57\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-f2ca-720d-84be-aa246e657f27/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-f2ca-720d-84be-aa246e657f27\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"l11d5-24\",\"stem\":\"Cho khối hộp chữ nhật $ABCD.A'B'C'D'$ có đáy là hình vuông, $BD=2a$, góc phẳng nhị diện $[A',BD,A]$ bằng $30^\\\\circ$. Tính độ dài cạnh $AA'$.\",\"parts\":[],\"choices\":[\"A. $\\\\dfrac{2a\\\\sqrt3}{3}$.\",\"B. $\\\\dfrac a3$.\",\"C. $\\\\dfrac{a\\\\sqrt3}{6}$.\",\"D. $\\\\dfrac{a\\\\sqrt3}{3}$.\"],\"answer\":\"D\",\"solution\":\"Gọi $O$ là tâm của hình vuông $ABCD$. Ta có: $BD\\\\perp AO$, $BD\\\\perp AA'$ $\\\\Rightarrow BC\\\\perp(A'AO)\\\\Rightarrow BD\\\\perp A'O$. Khi đó: $(A'BD)\\\\cap(ABD)=BD$, $A'O\\\\perp BD$, $AO\\\\perp BD$ $\\\\Rightarrow[A',BD,A]=\\\\widehat{A'OA}=30^\\\\circ$.\\nXét $\\\\triangle A'AO$ vuông tại $A$, ta có: $\\\\tan\\\\widehat{A'OA}=\\\\dfrac{AA'}{AO}\\\\Rightarrow AA'=\\\\dfrac1{\\\\sqrt3}\\\\cdot a=\\\\dfrac{a\\\\sqrt3}{3}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"bai giang quan he vuong goc trong khong gian toan 11 ctst, trang 240, Câu 57\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/t4-td7-tn3",
+  "status": 200,
+  "res": "{\"code\":\"t4-td7-tn3\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$, cho đường thẳng $\\\\Delta$ đi qua điểm $M(2;0;-1)$ và có vectơ chỉ phương $\\\\vec{a}=(4;-6;2)$. Phương trình tham số của $\\\\Delta$ là\",\"parts\":[],\"choices\":[\"A. $x=-2+2t, y=-3t, z=1+t$.\",\"B. $x=2+2t, y=-3t, z=-1+t$.\",\"C. $x=4+2t, y=-6-3t, z=2+t$.\",\"D. $x=-2+4t, y=-6t, z=1+2t$.\"],\"answer\":\"B\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"Đề ôn tập cuối HK2 Toán 12 2025-2026, THPT Thủ Đức (TP.HCM), đề 7, trang 19, Câu 3\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-fda0-700d-b980-8bde8ccf3f5a\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-fda0-700d-b980-8bde8ccf3f5a/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-fda0-700d-b980-8bde8ccf3f5a\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"t4-td7-tn3\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$, cho đường thẳng $\\\\Delta$ đi qua điểm $M(2;0;-1)$ và có vectơ chỉ phương $\\\\vec{a}=(4;-6;2)$. Phương trình tham số của $\\\\Delta$ là\",\"parts\":[],\"choices\":[\"A. $x=-2+2t, y=-3t, z=1+t$.\",\"B. $x=2+2t, y=-3t, z=-1+t$.\",\"C. $x=4+2t, y=-6-3t, z=2+t$.\",\"D. $x=-2+4t, y=-6t, z=1+2t$.\"],\"answer\":\"B\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"Đề ôn tập cuối HK2 Toán 12 2025-2026, THPT Thủ Đức (TP.HCM), đề 7, trang 19, Câu 3\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af98-fda0-700d-b980-8bde8ccf3f5a/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af98-fda0-700d-b980-8bde8ccf3f5a\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"t4-td7-tn3\",\"stem\":\"Trong không gian với hệ tọa độ $Oxyz$, cho đường thẳng $\\\\Delta$ đi qua điểm $M(2;0;-1)$ và có vectơ chỉ phương $\\\\vec{a}=(4;-6;2)$. Phương trình tham số của $\\\\Delta$ là\",\"parts\":[],\"choices\":[\"A. $x=-2+2t, y=-3t, z=1+t$.\",\"B. $x=2+2t, y=-3t, z=-1+t$.\",\"C. $x=4+2t, y=-6-3t, z=2+t$.\",\"D. $x=-2+4t, y=-6t, z=1+2t$.\"],\"answer\":\"B\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"Đề ôn tập cuối HK2 Toán 12 2025-2026, THPT Thủ Đức (TP.HCM), đề 7, trang 19, Câu 3\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d5-95",
+  "status": 200,
+  "res": "{\"code\":\"l11d5-95\",\"stem\":\"Cho khối lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông cân tại $A$, cạnh bên $AA'=2a$, góc giữa hai mặt phẳng $(A'BC)$ và $(ABC)$ bằng $30^\\\\circ$. Thể tích của khối lăng trụ đã cho bằng:\",\"parts\":[],\"choices\":[\"A. $24a^3$.\",\"B. $\\\\dfrac83a^3$.\",\"C. $8a^3$.\",\"D. $\\\\dfrac89a^3$.\"],\"answer\":\"A\",\"solution\":\"Gọi $M$ là trung điểm của $BC$. Khi đó, $AM\\\\perp BC$ mà $BC\\\\perp AA'$ nên $BC\\\\perp(A'AM)$. Do đó, góc giữa hai mặt phẳng $(A'BC)$ và $(ABC)$ là góc $\\\\widehat{A'MA}$ nên $\\\\widehat{A'MA}=30^\\\\circ$. Ta có: $AM=\\\\dfrac{A'A}{\\\\tan30^\\\\circ}=2a\\\\sqrt3$; $BC=2AM=4a\\\\sqrt3$ suy ra $S_{ABC}=\\\\dfrac12AM\\\\cdot BC=12a^2$. Vậy $V_{ABC.A'B'C'}=AA'\\\\cdot S_{ABC}=24a^3$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de quan he vuong goc trong khong gian toan 11 ctst, trang 472, Câu 11\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-0823-76ba-aaf5-3cd8cca3723c\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af99-0823-76ba-aaf5-3cd8cca3723c/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-0823-76ba-aaf5-3cd8cca3723c\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"l11d5-95\",\"stem\":\"Cho khối lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông cân tại $A$, cạnh bên $AA'=2a$, góc giữa hai mặt phẳng $(A'BC)$ và $(ABC)$ bằng $30^\\\\circ$. Thể tích của khối lăng trụ đã cho bằng:\",\"parts\":[],\"choices\":[\"A. $24a^3$.\",\"B. $\\\\dfrac83a^3$.\",\"C. $8a^3$.\",\"D. $\\\\dfrac89a^3$.\"],\"answer\":\"A\",\"solution\":\"Gọi $M$ là trung điểm của $BC$. Khi đó, $AM\\\\perp BC$ mà $BC\\\\perp AA'$ nên $BC\\\\perp(A'AM)$. Do đó, góc giữa hai mặt phẳng $(A'BC)$ và $(ABC)$ là góc $\\\\widehat{A'MA}$ nên $\\\\widehat{A'MA}=30^\\\\circ$. Ta có: $AM=\\\\dfrac{A'A}{\\\\tan30^\\\\circ}=2a\\\\sqrt3$; $BC=2AM=4a\\\\sqrt3$ suy ra $S_{ABC}=\\\\dfrac12AM\\\\cdot BC=12a^2$. Vậy $V_{ABC.A'B'C'}=AA'\\\\cdot S_{ABC}=24a^3$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de quan he vuong goc trong khong gian toan 11 ctst, trang 472, Câu 11\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af99-0823-76ba-aaf5-3cd8cca3723c/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-0823-76ba-aaf5-3cd8cca3723c\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"l11d5-95\",\"stem\":\"Cho khối lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông cân tại $A$, cạnh bên $AA'=2a$, góc giữa hai mặt phẳng $(A'BC)$ và $(ABC)$ bằng $30^\\\\circ$. Thể tích của khối lăng trụ đã cho bằng:\",\"parts\":[],\"choices\":[\"A. $24a^3$.\",\"B. $\\\\dfrac83a^3$.\",\"C. $8a^3$.\",\"D. $\\\\dfrac89a^3$.\"],\"answer\":\"A\",\"solution\":\"Gọi $M$ là trung điểm của $BC$. Khi đó, $AM\\\\perp BC$ mà $BC\\\\perp AA'$ nên $BC\\\\perp(A'AM)$. Do đó, góc giữa hai mặt phẳng $(A'BC)$ và $(ABC)$ là góc $\\\\widehat{A'MA}$ nên $\\\\widehat{A'MA}=30^\\\\circ$. Ta có: $AM=\\\\dfrac{A'A}{\\\\tan30^\\\\circ}=2a\\\\sqrt3$; $BC=2AM=4a\\\\sqrt3$ suy ra $S_{ABC}=\\\\dfrac12AM\\\\cdot BC=12a^2$. Vậy $V_{ABC.A'B'C'}=AA'\\\\cdot S_{ABC}=24a^3$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de quan he vuong goc trong khong gian toan 11 ctst, trang 472, Câu 11\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/oxd3-28",
+  "status": 200,
+  "res": "{\"code\":\"oxd3-28\",\"stem\":\"Trong không gian $Oxyz$, cho đường thẳng $\\\\Delta: y=1-2t, z=-3+2t$ (phương trình $x$ bị cắt ở nguồn) và $M(1;1;2), N(-2;3;-2)$.\",\"parts\":[\"a) $\\\\Delta$ có VTCP $\\\\vec u=(1;-2;2)$.\",\"b) Phương trình chính tắc của $MN$ là $\\\\dfrac{x-1}{3}=\\\\dfrac{y-1}{-2}=\\\\dfrac{z-2}{4}$.\",\"c) Mặt cầu tâm $M$ bán kính $MN$: $(x-1)^2+(y-1)^2+(z-2)^2=21$.\",\"d) Côsin góc giữa $\\\\Delta$ và $MN$ bằng $\\\\dfrac{5\\\\sqrt{21}}{7}$.\"],\"choices\":null,\"answer\":\"a) Đúng b) Đúng c) Sai d) Sai\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"de cuoi ki 2 toan 12 nam 2024 2025 truong thpt che lan vien quang tri, trang 3, Câu 2\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-12db-70d0-b4a7-63b7fd57d29d\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af99-12db-70d0-b4a7-63b7fd57d29d/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-12db-70d0-b4a7-63b7fd57d29d\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"oxd3-28\",\"stem\":\"Trong không gian $Oxyz$, cho đường thẳng $\\\\Delta: y=1-2t, z=-3+2t$ (phương trình $x$ bị cắt ở nguồn) và $M(1;1;2), N(-2;3;-2)$.\",\"parts\":[\"a) $\\\\Delta$ có VTCP $\\\\vec u=(1;-2;2)$.\",\"b) Phương trình chính tắc của $MN$ là $\\\\dfrac{x-1}{3}=\\\\dfrac{y-1}{-2}=\\\\dfrac{z-2}{4}$.\",\"c) Mặt cầu tâm $M$ bán kính $MN$: $(x-1)^2+(y-1)^2+(z-2)^2=21$.\",\"d) Côsin góc giữa $\\\\Delta$ và $MN$ bằng $\\\\dfrac{5\\\\sqrt{21}}{7}$.\"],\"choices\":null,\"answer\":\"a) Đúng b) Đúng c) Sai d) Sai\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"de cuoi ki 2 toan 12 nam 2024 2025 truong thpt che lan vien quang tri, trang 3, Câu 2\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af99-12db-70d0-b4a7-63b7fd57d29d/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-12db-70d0-b4a7-63b7fd57d29d\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"oxd3-28\",\"stem\":\"Trong không gian $Oxyz$, cho đường thẳng $\\\\Delta: y=1-2t, z=-3+2t$ (phương trình $x$ bị cắt ở nguồn) và $M(1;1;2), N(-2;3;-2)$.\",\"parts\":[\"a) $\\\\Delta$ có VTCP $\\\\vec u=(1;-2;2)$.\",\"b) Phương trình chính tắc của $MN$ là $\\\\dfrac{x-1}{3}=\\\\dfrac{y-1}{-2}=\\\\dfrac{z-2}{4}$.\",\"c) Mặt cầu tâm $M$ bán kính $MN$: $(x-1)^2+(y-1)^2+(z-2)^2=21$.\",\"d) Côsin góc giữa $\\\\Delta$ và $MN$ bằng $\\\\dfrac{5\\\\sqrt{21}}{7}$.\"],\"choices\":null,\"answer\":\"a) Đúng b) Đúng c) Sai d) Sai\",\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"source\":\"de cuoi ki 2 toan 12 nam 2024 2025 truong thpt che lan vien quang tri, trang 3, Câu 2\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l12d4-6",
+  "status": 200,
+  "res": "{\"code\":\"l12d4-6\",\"stem\":\"Cho hình nón có thiết diện qua trục của hình nón là tam giác vuông cân có cạnh góc vuông bằng $a\\\\sqrt2$. Diện tích xung quanh của hình nón bằng:\",\"parts\":[],\"choices\":[\"A. $\\\\dfrac{\\\\pi a^2\\\\sqrt2}{3}$.\",\"B. $\\\\dfrac{\\\\pi a^2\\\\sqrt2}{2}$.\",\"C. $2\\\\sqrt2\\\\pi a^2$.\",\"D. $\\\\sqrt2\\\\pi a^2$.\"],\"answer\":\"D\",\"solution\":\"Tam giác $SAB$ vuông cân tại $S$ nên $\\\\widehat{ASO}=45^\\\\circ$. Suy ra tam giác $SAO$ vuông cân tại $O$.\\nKhi đó: $AO=\\\\dfrac{SA}{\\\\sqrt2}=a$.\\nDiện tích xung quanh của hình nón: $S=\\\\pi\\\\cdot OA\\\\cdot SA=\\\\pi\\\\cdot a\\\\cdot a\\\\sqrt2=\\\\sqrt2\\\\pi a^2$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de mat non mat tru mat cau dang viet dong, trang 10, Câu 68\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-1d4f-7415-8bd0-b94251d08d70\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af99-1d4f-7415-8bd0-b94251d08d70/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-1d4f-7415-8bd0-b94251d08d70\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"l12d4-6\",\"stem\":\"Cho hình nón có thiết diện qua trục của hình nón là tam giác vuông cân có cạnh góc vuông bằng $a\\\\sqrt2$. Diện tích xung quanh của hình nón bằng:\",\"parts\":[],\"choices\":[\"A. $\\\\dfrac{\\\\pi a^2\\\\sqrt2}{3}$.\",\"B. $\\\\dfrac{\\\\pi a^2\\\\sqrt2}{2}$.\",\"C. $2\\\\sqrt2\\\\pi a^2$.\",\"D. $\\\\sqrt2\\\\pi a^2$.\"],\"answer\":\"D\",\"solution\":\"Tam giác $SAB$ vuông cân tại $S$ nên $\\\\widehat{ASO}=45^\\\\circ$. Suy ra tam giác $SAO$ vuông cân tại $O$.\\nKhi đó: $AO=\\\\dfrac{SA}{\\\\sqrt2}=a$.\\nDiện tích xung quanh của hình nón: $S=\\\\pi\\\\cdot OA\\\\cdot SA=\\\\pi\\\\cdot a\\\\cdot a\\\\sqrt2=\\\\sqrt2\\\\pi a^2$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de mat non mat tru mat cau dang viet dong, trang 10, Câu 68\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af99-1d4f-7415-8bd0-b94251d08d70/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af99-1d4f-7415-8bd0-b94251d08d70\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"l12d4-6\",\"stem\":\"Cho hình nón có thiết diện qua trục của hình nón là tam giác vuông cân có cạnh góc vuông bằng $a\\\\sqrt2$. Diện tích xung quanh của hình nón bằng:\",\"parts\":[],\"choices\":[\"A. $\\\\dfrac{\\\\pi a^2\\\\sqrt2}{3}$.\",\"B. $\\\\dfrac{\\\\pi a^2\\\\sqrt2}{2}$.\",\"C. $2\\\\sqrt2\\\\pi a^2$.\",\"D. $\\\\sqrt2\\\\pi a^2$.\"],\"answer\":\"D\",\"solution\":\"Tam giác $SAB$ vuông cân tại $S$ nên $\\\\widehat{ASO}=45^\\\\circ$. Suy ra tam giác $SAO$ vuông cân tại $O$.\\nKhi đó: $AO=\\\\dfrac{SA}{\\\\sqrt2}=a$.\\nDiện tích xung quanh của hình nón: $S=\\\\pi\\\\cdot OA\\\\cdot SA=\\\\pi\\\\cdot a\\\\cdot a\\\\sqrt2=\\\\sqrt2\\\\pi a^2$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de mat non mat tru mat cau dang viet dong, trang 10, Câu 68\",\"myVerdict\":null}"
+ }
+]

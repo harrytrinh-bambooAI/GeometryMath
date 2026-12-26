@@ -1,0 +1,173 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+soạn giúp tôi 1 bài thực tế về cái lều hình chóp để học sinh tính thể tích
+Mời thầy cô xem bài gợi ý. Thầy cô muốn hình gì?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình chóp
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được đáp số vì hình do AI tự đặt toạ độ (chỉ kiểm được quan hệ, không kiểm được số đo). Thầy cô kiểm đáp số trước khi chốt.
+
+Một chiếc lều cắm trại có dạng hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+3
+3 m. Gọi 
+𝑂
+O là tâm của đáy và 
+𝑀
+M là trung điểm của cạnh 
+𝐵
+𝐶
+BC. Người ta đo được khoảng cách từ đỉnh lều 
+𝑆
+S đến điểm 
+𝑀
+M là 
+𝑆
+𝑀
+=
+2,5
+SM=2,5 m.
+a) Tính chiều cao 
+𝑆
+𝑂
+SO của lều.
+b) Tính thể tích không khí bên trong lều (bỏ qua độ dày của vải và khung lều).
+c) Để đủ thoáng khí khi ngủ, mỗi người cần ít nhất 
+1,4
+1,4 
+𝑚
+3
+m
+3
+ không khí trong lều. Hỏi lều đó chứa được tối đa bao nhiêu người ngủ (bỏ qua thể tích cơ thể người và đồ đạc)?
+Đáp số (máy chưa kiểm): a) 2 m; b) 6 
+𝑚
+3
+m
+3
+; c) 4 người
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Vì S.ABCD là hình chóp tứ giác đều, O là tâm đáy nên SO ⊥ (ABCD), suy ra SO ⊥ OM và tam giác SOM vuông tại O.
+Trong tam giác BCD, O là trung điểm BD và M là trung điểm BC nên OM là đường trung bình, do đó OM = 
+𝐶
+𝐷
+2
+2
+CD
+	​
+
+ = 3 / 2 = 1,5 m.
+a) Theo định lí Pythagore trong tam giác SOM vuông tại O: SO = 
+𝑆
+𝑀
+2
+−
+𝑂
+𝑀
+2
+SM
+2
+−OM
+2
+	​
+
+ = 
+2,5
+2
+−
+1,5
+2
+2,5
+2
+−1,5
+2
+	​
+
+ = 
+4
+4
+	​
+
+ = 2 m.
+b) Diện tích đáy là S(ABCD) = 
+3
+2
+3
+2
+ = 9 
+𝑚
+2
+m
+2
+, nên thể tích không khí trong lều là V = 9 · 2 / 3 = 6 
+𝑚
+3
+m
+3
+.
+c) Gọi n là số người ngủ trong lều (n là số tự nhiên), ta cần 1,4 · n ≤ 6, tức là n ≤ 6 / 1,4 = 30 / 7 ≈ 4,29.
+Vậy SO = 2 m, V = 6 
+𝑚
+3
+m
+3
+ và lều chứa được tối đa 4 người.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

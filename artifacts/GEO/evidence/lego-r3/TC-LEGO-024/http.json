@@ -1,0 +1,380 @@
+[
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61b7-72dc-b4be-e97602925ff6\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61b7-72dc-b4be-e97602925ff6/use",
+  "req": "{\"itemCode\":\"l11d3-69\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61b7-72dc-b4be-e97602925ff6\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61bb-733e-af6c-e5e206f7a15d\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\\\perp(ABCD)$.\",\"parts\":[\"a) Chứng minh $(SAC)\\\\perp(SBD)$.\",\"b) Tính số đo góc nhị diện $[C,SA,D]$.\"],\"answer\":\"a) chứng minh; b) $45^\\\\circ$\",\"solution\":\"a) $BD\\\\subset(SBD)$, $BD\\\\perp SA$, $BD\\\\perp AC$ $\\\\Rightarrow BD\\\\perp(SAC)\\\\Rightarrow(SAC)\\\\perp(SBD)$.\\nb) Vì $SA\\\\perp(ABCD)$ nên $SA\\\\perp AC$; $SA\\\\perp AD$. Suy ra $\\\\widehat{SCA}$ là góc phẳng nhị diện của góc nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\\\widehat{CAD}=45^\\\\circ$. Vậy số đo của góc nhị diện $[C,SA,D]=45^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61c0-70f1-b64c-b27a570489c9\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61c0-70f1-b64c-b27a570489c9/use",
+  "req": "{\"itemCode\":\"lop11-001\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61c0-70f1-b64c-b27a570489c9\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61c3-74c1-8557-18621868393b\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\\\perp(ABCD)$ và $SA=a\\\\sqrt2$.\",\"parts\":[\"a) Chứng minh $BC\\\\perp(SAB)$.\",\"b) Tính khoảng cách từ điểm $B$ đến mặt phẳng $(SCD)$.\"],\"answer\":\"a) chứng minh; b) $\\\\dfrac{a\\\\sqrt6}{3}$\",\"solution\":\"a) [hình vẽ trong nguồn]\\nChứng minh: $BC\\\\perp(SAB)$\\n$\\\\begin{cases}BC\\\\perp SA\\\\ (SA\\\\perp(ABCD))\\\\\\\\ BC\\\\perp AB\\\\ (\\\\text{hv }ABCD)\\\\\\\\ \\\\text{Trong }(SAB), SA\\\\cap AB=A\\\\end{cases}\\\\Rightarrow BC\\\\perp(SAB)$\\nb) Tính $d[B,(SCD)]$\\nTa có $\\\\begin{cases}CD\\\\perp SA\\\\ (SA\\\\perp(ABCD))\\\\\\\\ CD\\\\perp AD\\\\ (\\\\text{hv }ABCD)\\\\\\\\ \\\\text{Trong }(SAD), SA\\\\cap AD=A\\\\end{cases}\\\\Rightarrow CD\\\\perp(SAD)$\\nKẻ $AH\\\\perp SD$ tại $H$\\nmà $AH\\\\perp CD$ (do $CD\\\\perp(SAD)$ chứa $AH$)\\n$\\\\Rightarrow AH\\\\perp(SCD)$ tại $H\\\\Rightarrow d[A,(SCD)]=AH$\\nXét $\\\\Delta SAD$ vuông tại $A$, $AH$ là đường cao\\n$\\\\dfrac{1}{AH^2}=\\\\dfrac{1}{SA^2}+\\\\dfrac{1}{AD^2}\\\\Rightarrow AH=\\\\dfrac{a\\\\sqrt2.a}{\\\\sqrt{2a^2+a^2}}=\\\\dfrac{a\\\\sqrt6}{3}$\\n$d[B,(SCD)]=d[A,(SCD)]=\\\\dfrac{a\\\\sqrt6}{3}$ vì $AB//(SCD)$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61c8-730f-b088-647dc6441fef\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61c8-730f-b088-647dc6441fef/use",
+  "req": "{\"itemCode\":\"lop11-004\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61c8-730f-b088-647dc6441fef\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61cb-7362-8ba8-8ddd4aecdf91\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AC=2$, $SA$ vuông góc với đáy và $SA=\\\\sqrt2$.\",\"parts\":[\"a) Tính thể tích khối chóp $S.ABC$.\",\"b) Tính số đo góc nhị diện $[A,SC,B]$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61cf-70a4-b23c-86b00524a8e9\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61cf-70a4-b23c-86b00524a8e9/use",
+  "req": "{\"itemCode\":\"l11d3-70\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61cf-70a4-b23c-86b00524a8e9\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61d2-72c9-9059-50c0fb4ad251\",\"stem\":\"Cho hình chóp $S.ABCD$ đáy vuông cạnh $2a$, $SA\\\\perp(ABCD)$, $SA=2\\\\sqrt2a$, $H$ là hình chiếu của $A$ lên $SB$.\",\"parts\":[\"a) Góc giữa $SD$ và $(ABCD)$ là $\\\\widehat{SDA}$.\",\"b) $BC\\\\perp(SCD)$.\",\"c) Khoảng cách từ $A$ đến $(SBC)$ bằng $\\\\dfrac{2\\\\sqrt6a}{3}$.\",\"d) Góc nhị diện $[S,BC,A]$ bằng $60^\\\\circ$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61d5-729b-9c7a-1452193eea86\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61d5-729b-9c7a-1452193eea86/use",
+  "req": "{\"itemCode\":\"l11d3-71\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61d5-729b-9c7a-1452193eea86\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61d8-7624-a804-746123a430d5\",\"stem\":\"Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA\\\\perp(ABCD)$, $SA=\\\\sqrt3a$, $H$ là hình chiếu của $A$ lên $SB$.\",\"parts\":[\"a) Góc giữa $SC$ và $(ABCD)$ là $\\\\widehat{SCA}$.\",\"b) $AH\\\\perp(SBC)$.\",\"c) Góc nhị diện $[S,BC,A]$ bằng $60^\\\\circ$.\",\"d) Khoảng cách từ $A$ đến $(SBC)$ bằng $\\\\dfrac{\\\\sqrt6a}{3}$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61db-750d-a1be-6333fcd12e34\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61db-750d-a1be-6333fcd12e34/use",
+  "req": "{\"itemCode\":\"l11d3-52\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61db-750d-a1be-6333fcd12e34\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61de-76bf-84ec-cec19946778e\",\"stem\":\"Cho hình chóp $S.ABC$ có $ABC$ là tam giác đều cạnh $a$, $SA$ vuông góc đáy, $SA=\\\\dfrac a2$.\",\"parts\":[\"a) Diện tích đáy là $\\\\dfrac{a^2\\\\sqrt3}{4}$.\",\"b) Thể tích khối chóp bằng $\\\\dfrac{a^3\\\\sqrt3}{8}$.\",\"c) Góc giữa $(SBC)$ và $(ABC)$ bằng $60^\\\\circ$.\",\"d) $P,Q$ là trung điểm $SB, SC$; thể tích khối chóp $A.BCQP$ bằng $\\\\dfrac{a^3\\\\sqrt3}{12}$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61e3-76bf-a5ae-6b906ee41592\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61e3-76bf-a5ae-6b906ee41592/use",
+  "req": "{\"itemCode\":\"l11d3-56\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61e3-76bf-a5ae-6b906ee41592\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61e6-76f4-9bee-27da9f9f1a89\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy vuông cân tại $A$, $BC=a\\\\sqrt2$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. $H$ là hình chiếu của $A$ trên $BC$, $K$ là hình chiếu của $A$ trên $SC$.\",\"parts\":[\"a) $(SAC)\\\\perp(ABC)$.\",\"b) $(SAH)\\\\perp(SBC)$.\",\"c) $AK\\\\perp(SBC)$.\",\"d) $((ABC),(SBC))=60^\\\\circ$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61e9-72c8-999e-799a2f1ac6f0\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61e9-72c8-999e-799a2f1ac6f0/use",
+  "req": "{\"itemCode\":\"l11d3-62\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61e9-72c8-999e-799a2f1ac6f0\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61eb-74ec-bd26-feedb2c0c1f1\",\"stem\":\"Cho hình chóp $S.ABC$ đáy vuông tại $A$, $AB=a$, $AC=a\\\\sqrt3$, $SA=2a$, $SA$ vuông góc đáy. Gọi $\\\\alpha$ là góc giữa $(SBC)$ và $(ABC)$.\",\"parts\":[\"a) $\\\\tan\\\\alpha=\\\\dfrac{2\\\\sqrt3}{3}$.\",\"b) Góc giữa $SC$ và $(ABC)$ bằng $45^\\\\circ$.\",\"c) Thể tích khối chóp bằng $\\\\dfrac{2\\\\sqrt3a^3}{3}$.\",\"d) $SB\\\\perp AC$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61ee-7149-ae94-48a064bce406\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61ee-7149-ae94-48a064bce406/use",
+  "req": "{\"itemCode\":\"l11d3-68\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61ee-7149-ae94-48a064bce406\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61f0-7123-a801-b31138c6d20e\",\"stem\":\"Cho hình chóp $S.ABC$ đáy đều cạnh $a$, $SA=\\\\dfrac{3a}{2}$, $SA$ vuông góc đáy. $M$ trung điểm $BC$, $H$ là hình chiếu của $A$ lên $SM$.\",\"parts\":[\"a) $BC\\\\perp(SAM)$.\",\"b) $SH$ là hình chiếu của $SA$ lên $(SBC)$.\",\"c) Góc giữa $(SBC)$ và $(ABC)$ là $\\\\widehat{ASM}$.\",\"d) Góc phẳng nhị diện $[S;BC;A]$ bằng $60^\\\\circ$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61f3-7745-a084-02b8531f34ae\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61f3-7745-a084-02b8531f34ae/use",
+  "req": "{\"itemCode\":\"l11d3-134\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61f3-7745-a084-02b8531f34ae\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61f6-72d2-a0db-39bcb32bb9c2\",\"stem\":\"Cho hình chóp $S.ABC$ có $SA\\\\perp(ABC)$, $SA=\\\\dfrac{a\\\\sqrt3}{2}$, tam giác $ABC$ đều cạnh $a$.\",\"parts\":[\"a) $\\\\widehat{SBA}$ là góc phẳng nhị diện $[S,BC,A]$.\",\"b) Số đo nhị diện $[S,BC,A]$ bằng $45^\\\\circ$.\",\"c) $\\\\widehat{SBC}$ là góc phẳng nhị diện $[S,AB,C]$.\",\"d) Số đo nhị diện $[B,AC,S]$ bằng $60^\\\\circ$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61f8-76d7-b4bd-49215d75b9fb\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61f8-76d7-b4bd-49215d75b9fb/use",
+  "req": "{\"itemCode\":\"l11d3-138\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61f8-76d7-b4bd-49215d75b9fb\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-61fb-73cf-b02a-6d0d5a7955d5\",\"stem\":\"Cho hình chóp $S.ABC$ đáy vuông cân tại $B$, $AB=BC=a$, $SA=a\\\\sqrt3$, $SA\\\\perp(ABC)$. Xét đúng sai về số đo góc phẳng nhị diện $[S,BC,A]$.\",\"parts\":[\"a) Số đo là $90^\\\\circ$.\",\"b) Số đo là $30^\\\\circ$.\",\"c) Số đo là $60^\\\\circ$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61fe-7779-a177-090293a87c63\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61fe-7779-a177-090293a87c63/use",
+  "req": "{\"itemCode\":\"lop11-075\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61fe-7779-a177-090293a87c63\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-6200-772d-82e8-fddb985d8f0e\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"answer\":\"a) $60^\\\\circ$; b) $\\\\approx63{,}43^\\\\circ$; c) $\\\\dfrac{a\\\\sqrt{15}}{5}$\",\"solution\":\"[hình vẽ trong nguồn]\\na) $AB$ là hình chiếu của $SB$ trên $(ABC)$ nên góc cần tìm là $\\\\widehat{SBA}$. $\\\\tan\\\\widehat{SBA}=\\\\dfrac{SA}{AB}=\\\\sqrt3$, suy ra $\\\\widehat{SBA}=60^\\\\circ$.\\nb) Tam giác $ABC$ đều nên $AM\\\\perp BC$; lại có $SA\\\\perp BC$ nên $BC\\\\perp(SAM)$, suy ra $SM\\\\perp BC$.\\nDo đó góc phẳng nhị diện là $\\\\widehat{SMA}$. $AM=\\\\dfrac{a\\\\sqrt3}{2}$, $\\\\tan\\\\widehat{SMA}=\\\\dfrac{SA}{AM}=2$, suy ra $\\\\widehat{SMA}\\\\approx63{,}43^\\\\circ$.\\nc) Kẻ $AH\\\\perp SM$ tại $H$.\\nVì $BC\\\\perp(SAM)$ nên $BC\\\\perp AH$, suy ra $AH\\\\perp(SBC)$.\\nTrong tam giác $SAM$ vuông tại $A$: $AH=\\\\dfrac{SA\\\\cdot AM}{\\\\sqrt{SA^2+AM^2}}=\\\\dfrac{a\\\\sqrt3\\\\cdot\\\\dfrac{a\\\\sqrt3}{2}}{\\\\sqrt{3a^2+\\\\dfrac{3a^2}{4}}}=\\\\dfrac{a\\\\sqrt{15}}{5}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6204-74f0-800f-513f1f11cd32\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-6204-74f0-800f-513f1f11cd32/use",
+  "req": "{\"itemCode\":\"lop11-169\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6204-74f0-800f-513f1f11cd32\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-6206-770a-ad08-915b7ecac9ba\",\"stem\":\"Cho hình chóp $S.ABC$ đáy là tam giác vuông cân tại $B$, $AB=a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Tính số đo mỗi góc nhị diện.\",\"parts\":[\"a) $[B,SA,C]$.\",\"b) $[A,BC,S]$.\"],\"answer\":\"a) $45^\\\\circ$; b) $60^\\\\circ$\",\"solution\":\"a) Vì $SA\\\\perp(ABC)$ nên $SA\\\\perp AB$, $SA\\\\perp AC$. Do đó, góc $BAC$ là góc phẳng nhị diện của góc nhị diện $[B,SA,C]$. Do tam giác $ABC$ vuông cân tại $B$ nên $\\\\widehat{BAC}=45^\\\\circ$. Vậy số đo của góc nhị diện $[B,SA,C]$ bằng $45^\\\\circ$.\\nb) Vì $SA\\\\perp(ABC)$ nên $SA\\\\perp BC$. Như vậy $BC$ vuông góc với hai đường thẳng $AB$ và $SB$, suy ra góc $SBA$ là góc phẳng nhị diện của góc nhị diện $[A,BC,S]$.\\nTrong tam giác vuông $SAB$, ta có:\\n$\\\\tan\\\\widehat{SBA}=\\\\dfrac{SA}{AB}=\\\\dfrac{a\\\\sqrt3}{a}=\\\\sqrt3$\\nSuy ra $\\\\widehat{SBA}=60^\\\\circ$. Vậy số đo của góc nhị diện $[A,BC,S]$ bằng $60^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-620a-7694-ba66-3b2baab58f1b\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-620a-7694-ba66-3b2baab58f1b/use",
+  "req": "{\"itemCode\":\"oxyz-073\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-620a-7694-ba66-3b2baab58f1b\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-620c-7567-abaa-9d44cbf42033\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$ và độ dài cạnh $SA=a$ và vuông góc với $(ABC)$. Góc giữa mặt phẳng $(SAB)$ và mặt phẳng $(SBC)$ là $\\\\alpha$. Tính $\\\\tan^2\\\\alpha$.\",\"parts\":[],\"answer\":\"$6$\",\"solution\":\"[hình vẽ trong nguồn]\\nGắn hệ tọa độ $Oxyz$ như hình vẽ:\\nTa có: $H(0;0;0)$, $C\\\\left(\\\\dfrac a2;0;0\\\\right)$, $B\\\\left(-\\\\dfrac a2;0;0\\\\right)$, $A\\\\left(0;\\\\dfrac{a\\\\sqrt3}2;0\\\\right)$, $S\\\\left(0;\\\\dfrac{a\\\\sqrt3}2;a\\\\right)$\\nSuy ra $\\\\vec n_{(SAB)}=\\\\left[\\\\overrightarrow{AB},\\\\overrightarrow{AS}\\\\right]=\\\\left(-\\\\dfrac{a^2\\\\sqrt3}2;\\\\dfrac{a^2}2;0\\\\right)$, $\\\\vec n_{(SBC)}=\\\\left[\\\\overrightarrow{BS},\\\\overrightarrow{BC}\\\\right]=\\\\left(0;a^2;-\\\\dfrac{a^2\\\\sqrt3}2\\\\right)$\\n$\\\\cos\\\\alpha=\\\\dfrac{\\\\left|\\\\vec n_{(SAB)}\\\\cdot\\\\vec n_{(SBC)}\\\\right|}{\\\\left|\\\\vec n_{(SAB)}\\\\right|\\\\cdot\\\\left|\\\\vec n_{(SBC)}\\\\right|}=\\\\dfrac{\\\\dfrac{a^4}2}{\\\\sqrt{\\\\dfrac{3a^4}4+\\\\dfrac{a^4}4}\\\\cdot\\\\sqrt{a^4+\\\\dfrac{3a^4}4}}=\\\\dfrac1{\\\\sqrt7}$.\\nVậy $\\\\tan\\\\alpha=\\\\sqrt{\\\\dfrac1{\\\\cos^2\\\\alpha}-1}=\\\\sqrt6\\\\Rightarrow\\\\tan^2\\\\alpha=6$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6210-765a-a81c-4abb21ec5113\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-6210-765a-a81c-4abb21ec5113/use",
+  "req": "{\"itemCode\":\"official-2024-tn24-101-tn35\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6210-765a-a81c-4abb21ec5113\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-6213-735c-bd8a-6ab83d04f068\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $A$, $BC=2a$, cạnh bên $SA$ vuông góc với mặt phẳng đáy và $SA=\\\\sqrt3a$. Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ bằng\\nA. $60^\\\\circ$\\nB. $90^\\\\circ$\\nC. $30^\\\\circ$\\nD. $45^\\\\circ$\",\"parts\":[],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6216-756d-9573-388cac26720f\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-6216-756d-9573-388cac26720f/use",
+  "req": "{\"itemCode\":\"thithu-2025-hue-tn9\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6216-756d-9573-388cac26720f\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-6218-7422-be49-b7220727864f\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác $ABC$ vuông cân tại $B$, $SA\\\\perp(ABC)$. Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ là\\nA. $\\\\widehat{SBA}$\\nB. $\\\\widehat{ASC}$\\nC. $\\\\widehat{SCA}$\\nD. $\\\\widehat{ASB}$\",\"parts\":[],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-621b-749c-8058-9dbd87d297d4\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-621b-749c-8058-9dbd87d297d4/use",
+  "req": "{\"itemCode\":\"lop11-289\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-621b-749c-8058-9dbd87d297d4\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-621e-76a7-bd2c-acea4794f9ab\",\"stem\":\"Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Gọi $O=AC \\\\cap BD$ và $O'=A'C' \\\\cap B'D'$. Điểm $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$. Qua phép chiếu song song theo phương $AO'$ lên mặt phẳng $(ABCD)$ thì hình chiếu của tam giác $C'MN$ là\\nA. Đoạn thẳng $MN$\\nB. Điểm $O$\\nC. Tam giác $CMN$\\nD. Đoạn thẳng $BD$\",\"parts\":[],\"answer\":\"A\",\"solution\":\"[hình vẽ trong nguồn]\\nTa có: $O'C'=AO$ và $O'C'\\\\parallel AO$ nên tứ giác $O'C'OA$ là hình bình hành $\\\\Rightarrow O'A\\\\parallel C'O$.\\nDo đó hình chiếu của điểm $O'$ qua phép chiếu song song theo phương $O'A$ lên mặt phẳng $(ABCD)$ là điểm $O$.\\nMặt khác điểm $M$ và $N$ thuộc mặt phẳng $(ABCD)$ nên hình chiếu của $M$ và $N$ qua phép chiếu song song theo phương $O'A$ lên mặt phẳng $(ABCD)$ lần lượt là điểm $M$ và $N$.\\nVậy qua phép chiếu song song theo phương $AO'$ lên mặt phẳng $(ABCD)$ thì hình chiếu của tam giác $C'MN$ là đoạn thẳng $MN$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6222-7569-a983-6fd56a6c8fac\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-6222-7569-a983-6fd56a6c8fac/use",
+  "req": "{\"itemCode\":\"lop11-002\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6222-7569-a983-6fd56a6c8fac\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-6225-7784-8841-2c4bc761c72f\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA\\\\perp(ABCD)$, góc giữa $SB$ và $(ABCD)$ bằng $60^\\\\circ$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính thể tích khối chóp $S.ABCD$.\",\"b) Tính khoảng cách từ $AB$ đến $(SCD)$.\",\"c) Tính côsin của góc nhị diện $[S,DM,A]$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6227-72d6-ae08-eafa9d56e474\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-6227-72d6-ae08-eafa9d56e474/use",
+  "req": "{\"itemCode\":\"lop11-003\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6227-72d6-ae08-eafa9d56e474\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-622a-75b0-a761-94d9676dd037\",\"stem\":\"Cho lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác đều cạnh $a$, cạnh bên bằng $a\\\\sqrt2$.\",\"parts\":[\"a) Tính thể tích khối lăng trụ.\",\"b) Tính góc giữa $AC'$ và mặt bên $(BCC'B')$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-622c-707f-b212-68b163216e5a\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-622c-707f-b212-68b163216e5a/use",
+  "req": "{\"itemCode\":\"lop11-005\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-622c-707f-b212-68b163216e5a\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9d-622f-740c-bb41-05bb0a93b61e\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA\\\\perp(ABCD)$, $SA=a\\\\sqrt3$.\",\"parts\":[\"a) Chứng minh $(SBC)\\\\perp(SAB)$.\",\"b) Xác định đoạn vuông góc chung và tính khoảng cách giữa hai đường thẳng $BD$ và $SC$.\"],\"answer\":\"a) chứng minh; b) $\\\\dfrac{a\\\\sqrt{30}}{10}$\",\"solution\":\"[hình vẽ trong nguồn]\\na) Chứng minh được $BC\\\\perp(SAB)$\\nlập luận $BC\\\\subset(SBC)\\\\Rightarrow(SBC)\\\\perp(SAB)$\\nb) Xác định đường vuông góc chung và tính khoảng cách giữa $BD$ và $SC$.\\nKẻ $OH\\\\perp SC$\\nChứng minh được $OH\\\\perp BD$\\nCM được $\\\\Delta SAC\\\\sim\\\\Delta OHC\\\\Rightarrow\\\\dfrac{OH}{SA}=\\\\dfrac{OC}{SC}$\\n$\\\\Rightarrow OH=\\\\dfrac{OC.SA}{SC}=\\\\dfrac{a\\\\sqrt{30}}{10}$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-6233-728b-b286-0d0ae46e4596\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-6233-728b-b286-0d0ae46e4596/use",
+  "req": "{\"itemCode\":\"lop11-006\"}",
+  "status": 429,
+  "res": "{\"code\":\"RATE_LIMITED\",\"message\":\"Bạn thêm đề hơi nhanh, thử lại sau\",\"requestId\":\"01a2af9d-6234-7447-bbf0-636417029d5c\"}"
+ }
+]

@@ -1,0 +1,223 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+lăng trụ đứng đáy tam giác vuông, hỏi thể tích, loại dễ cho học sinh trung bình
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Lăng trụ tam giác ABC.A'B'C'
+Đáy
+Tam giác vuông (tại X)
+Quan hệ
+Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Đáp số: đã kiểm chứng
+Cho lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A′B′C′ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông tại 
+𝐴
+A, 
+𝐴
+𝐵
+=
+3
+𝑎
+AB=3a, 
+𝐵
+𝐶
+=
+5
+𝑎
+BC=5a và 
+𝐴
+𝐴
+′
+=
+4
+𝑎
+AA′=4a (với 
+𝑎
+>
+0
+a>0).
+a) Tính diện tích tam giác 
+𝐴
+𝐵
+𝐶
+ABC.
+b) Tính thể tích khối lăng trụ 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A′B′C′.
+Đáp số: a) 
+6
+𝑎
+2
+6a
+2
+; b) 
+24
+𝑎
+3
+24a
+3
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Tam giác ABC vuông tại A nên theo định lí Pythagore: 
+𝐴
+𝐶
+2
+AC
+2
+ = 
+𝐵
+𝐶
+2
+BC
+2
+ − 
+𝐴
+𝐵
+2
+AB
+2
+ = 
+(
+5
+𝑎
+)
+2
+(5a)
+2
+ − 
+(
+3
+𝑎
+)
+2
+(3a)
+2
+ = 
+16
+𝑎
+2
+16a
+2
+, suy ra AC = 4a.
+Diện tích tam giác ABC là: S = AB · 
+𝐴
+𝐶
+2
+2
+AC
+	​
+
+ = 3a · 
+4
+𝑎
+2
+2
+4a
+	​
+
+ = 
+6
+𝑎
+2
+6a
+2
+.
+Vì ABC.A′B′C′ là lăng trụ đứng nên AA′ ⊥ (ABC), do đó chiều cao của lăng trụ là h = AA′ = 4a.
+Thể tích khối lăng trụ là: V = S · h = 
+6
+𝑎
+2
+⋅
+4
+𝑎
+6a
+2
+⋅4a = 
+24
+𝑎
+3
+24a
+3
+.
+Vậy S = 
+6
+𝑎
+2
+6a
+2
+ và V = 
+24
+𝑎
+3
+24a
+3
+.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

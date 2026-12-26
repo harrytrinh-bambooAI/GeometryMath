@@ -1,0 +1,153 @@
+[
+ {
+  "name": "lần 1",
+  "ok": null,
+  "obs": {
+   "q": "lăng trụ đứng đáy tam giác vuông, hỏi thể tích, loại dễ cho học sinh trung bình",
+   "t": {
+    "H": "Lăng trụ tam giác ABC.A'B'C'",
+    "D": "Tam giác vuông (tại X)",
+    "Q": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)",
+    "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "sug": [
+    {
+     "code": "l11d4-168",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d4-169",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "lop11c7-cdqhvgtk-p523-c74choh",
+     "tier": "Khớp đủ"
+    }
+   ]
+  }
+ },
+ {
+  "name": "de-1",
+  "ok": null,
+  "obs": {
+   "ms": 11526,
+   "refusal": null,
+   "err": null,
+   "stem": "Cho lăng trụ đứng $ABC.A′B′C′$ có đáy $ABC$ là tam giác vuông tại $A$, $AB = 3a$, $BC = 5a$ và $AA′ = 4a$ (với $a > 0$).",
+   "parts": [
+    "a) Tính diện tích tam giác $ABC$.",
+    "b) Tính thể tích khối lăng trụ $ABC.A′B′C′$."
+   ],
+   "answer": "a) 6a²; b) 24a³",
+   "solution": "Tam giác ABC vuông tại A nên theo định lí Pythagore: AC² = BC² − AB² = (5a)² − (3a)² = 16a², suy ra AC = 4a.\nDiện tích tam giác ABC là: S = AB · AC / 2 = 3a · 4a / 2 = 6a².\nVì ABC.A′B′C′ là lăng trụ đứng nên AA′ ⊥ (ABC), do đó chiều cao của lăng trụ là h = AA′ = 4a.\nThể tích khối lăng trụ là: V = S · h = 6a² · 4a = 24a³.\nVậy S = 6a² và V = 24a³.",
+   "machine": "ok",
+   "calls": "35 | 88196 | 14123 | 251122 | 0"
+  }
+ },
+ {
+  "name": "de-1 chữ trần trên màn",
+  "ok": null,
+  "obs": []
+ },
+ {
+  "name": "lần 1: mức dễ: tối đa 2 ý, không nhị diện / khoảng cách chéo nhau",
+  "ok": true,
+  "obs": {
+   "stem": "Cho lăng trụ đứng $ABC.A′B′C′$ có đáy $ABC$ là tam giác vuông tại $A$, $AB = 3a$, $BC = 5a$ và $AA′ = 4a$ (với $a > 0$).",
+   "parts": [
+    "a) Tính diện tích tam giác $ABC$.",
+    "b) Tính thể tích khối lăng trụ $ABC.A′B′C′$."
+   ]
+  }
+ },
+ {
+  "name": "lần 2",
+  "ok": null,
+  "obs": {
+   "q": "hình chóp đáy hình vuông, SA vuông góc đáy, câu cơ bản, mức nhận biết",
+   "t": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình vuông",
+    "Q": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)",
+    "C": "Chưa có"
+   },
+   "reply": "Hỏi về đại lượng nào?",
+   "sug": []
+  }
+ },
+ {
+  "name": "không có nút Tạo mới",
+  "ok": null,
+  "obs": "Soạn đề\n1 · Tìm đề\n2 · Chỉnh đề\n3 · Chốt đề\nRa đề mới\nTrao đổi\nhình chóp đáy hình vuông, SA vuông góc đáy, câu cơ bản, mức nhận biết\nHỏi về đại lượng nào?\nYêu cầu của thầy cô\nỞ đây chỉ ra đề hình học\nGửi\nTôi hiểu là\nBấm vào thẻ để sửa\nHình\nChóp tứ giác S.ABCD\nĐáy\nHình vuông\nQuan hệ\nChân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\nCâu hỏi\nChưa có\n\nHỏi về đại lượng nào?\n\nĐường thẳng vuông góc mặt phẳng\nGóc đường thẳng – mặt phẳng\nKhoảng cách hai đường thẳng chéo nhau\nKhoảng cách điểm – mặt phẳng\n\nHoặc gõ câu trả lời vào ô trao đổi."
+ },
+ {
+  "name": "lần 2: mức dễ: tối đa 2 ý, không nhị diện / khoảng cách chéo nhau",
+  "ok": false,
+  "obs": "không tạo được"
+ },
+ {
+  "name": "lần 3",
+  "ok": null,
+  "obs": {
+   "q": "hình lập phương, hỏi góc giữa hai đường thẳng, bài dễ",
+   "t": {
+    "H": "Hình lập phương",
+    "D": "Hình vuông",
+    "Q": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)",
+    "C": "Góc đường thẳng – đường thẳng"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "sug": [
+    {
+     "code": "l11d5-39",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d5-41",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d5-42",
+     "tier": "Khớp đủ"
+    }
+   ]
+  }
+ },
+ {
+  "name": "de-3",
+  "ok": null,
+  "obs": {
+   "ms": 14440,
+   "refusal": null,
+   "err": null,
+   "stem": "Cho hình lập phương $ABCD.A′B′C′D′$ có đáy $ABCD$ là hình vuông, cạnh bằng $a$.",
+   "parts": [
+    "a) Chứng tỏ $A′C′ \\parallel AC$, từ đó tính góc giữa hai đường thẳng $A′C′$ và $AD$.",
+    "b) Tính góc giữa hai đường thẳng $A′C′$ và $AD′$."
+   ],
+   "answer": "a) 45°; b) 60°",
+   "solution": "Ta có AA′ ∥ CC′ và AA′ = CC′ (cùng song song và bằng BB′) nên ACC′A′ là hình bình hành, suy ra A′C′ ∥ AC.\nVì A′C′ ∥ AC nên góc giữa A′C′ và AD bằng góc giữa AC và AD, tức là góc CAD.\nTam giác ACD vuông tại D có CD = AD = a, nên tan CAD = CD / AD = a / a = 1, suy ra CAD = 45°.\nTương tự, góc giữa A′C′ và AD′ bằng góc giữa AC và AD′, được xác định qua góc CAD′ của tam giác ACD′.\nAC, AD′, CD′ là đường chéo của các mặt hình vuông cạnh a nên AC = a√2, AD′ = a√2, CD′ = a√2.\nDo đó tam giác ACD′ đều, suy ra CAD′ = 60°.\nVậy góc giữa A′C′ và AD bằng 45°, góc giữa A′C′ và AD′ bằng 60°.",
+   "machine": "review",
+   "calls": "41 | 106427 | 16317 | 296613 | 0"
+  }
+ },
+ {
+  "name": "de-3 chữ trần trên màn",
+  "ok": null,
+  "obs": [
+   "Tam giác ACD vuông tại D có CD = AD = a, nên tan CAD = CD / AD = a / a = 1, suy ra CAD = 45°."
+  ]
+ },
+ {
+  "name": "lần 3: mức dễ: tối đa 2 ý, không nhị diện / khoảng cách chéo nhau",
+  "ok": true,
+  "obs": {
+   "stem": "Cho hình lập phương $ABCD.A′B′C′D′$ có đáy $ABCD$ là hình vuông, cạnh bằng $a$.",
+   "parts": [
+    "a) Chứng tỏ $A′C′ \\parallel AC$, từ đó tính góc giữa hai đường thẳng $A′C′$ và $AD$.",
+    "b) Tính góc giữa hai đường thẳng $A′C′$ và $AD′$."
+   ]
+  }
+ }
+]

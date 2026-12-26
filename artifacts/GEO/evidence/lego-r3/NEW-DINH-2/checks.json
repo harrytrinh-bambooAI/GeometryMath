@@ -1,0 +1,63 @@
+[
+ {
+  "name": "tứ diện đều, dựng thêm một đỉnh để tính góc",
+  "ok": null,
+  "obs": {
+   "layers": [
+    "H:Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)",
+    "D:Tam giác đều",
+    "Q:Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+    "E:Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)",
+    "C:Góc"
+   ],
+   "sug": [
+    "cd6-ct200-61",
+    "cd6-tl5-95",
+    "ck5-w35",
+    "lop11c7-cdqhvgtk-p131-c30chot",
+    "lop11c7-pnl-p15-trcnghimc14",
+    "lop11c7-tt-p17-c40",
+    "lop11c7-tt-p9-vd22",
+    "t4-ct1-c17"
+   ],
+   "vi_tri": 0,
+   "matched": {
+    "items": 12,
+    "forms": 3
+   }
+  }
+ },
+ {
+  "name": "cd6-ct200-61 trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "tứ diện đều, dựng thêm một đỉnh để tính góc",
+   "vi_tri": 0
+  }
+ },
+ {
+  "name": "hình lăng trụ tam giác, vẽ thêm một đỉnh để tạo hình bình hành",
+  "ok": null,
+  "obs": {
+   "layers": [
+    "H:Lăng trụ tam giác ABC.A'B'C'",
+    "E:Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)"
+   ],
+   "sug": [],
+   "vi_tri": -1,
+   "matched": {
+    "items": 0,
+    "forms": 114
+   },
+   "next": "Hỏi về đại lượng nào?"
+  }
+ },
+ {
+  "name": "l11d3-27 trong 5 bài đầu",
+  "ok": false,
+  "obs": {
+   "q": "hình lăng trụ tam giác, vẽ thêm một đỉnh để tạo hình bình hành",
+   "vi_tri": -1
+  }
+ }
+]

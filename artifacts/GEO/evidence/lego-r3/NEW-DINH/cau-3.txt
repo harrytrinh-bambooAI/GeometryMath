@@ -1,0 +1,671 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+hình chóp, dựng thêm điểm ngoài đáy rồi tính khoảng cách
+Mời thầy cô xem bài gợi ý. Thầy cô muốn hình gì?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình chóp
+Dữ kiện
+Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)
+Câu hỏi
+Khoảng cách
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, gọi 
+𝑂
+O là giao điểm của 
+𝐴
+𝐶
+AC và 
+𝐵
+𝐷
+BD, 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD), 
+𝑆
+𝑂
+=
+𝑎
+SO=a. Tính:
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+,
+𝑆
+𝐴
+=
+𝑎
+a,SA=a (Hình 78).
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+,
+𝑆
+𝐴
+=
+𝑎
+a,SA=a. Hãy:
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝐴
+𝐶
+⊥
+𝐵
+𝐶
+AC⊥BC, 
+𝑆
+𝐴
+=
+𝐵
+𝐶
+=
+𝑎
+3
+SA=BC=a
+3
+	​
+
+, 
+𝐴
+𝐶
+=
+𝑎
+AC=a.
+Khớp đủ
+Cho hình chóp 
+𝑂
+.
+𝐴
+𝐵
+𝐶
+O.ABC có đáy là tam giác đều cạnh 
+𝑎
+a và 
+𝑂
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+OA⊥(ABC). Cho biết 
+𝑂
+𝐴
+=
+𝑎
+OA=a.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a. Biết 
+𝑆
+𝐴
+=
+𝑎
+SA=a và 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD). Cho biế 
+𝑂
+𝐴
+=
+𝑎
+OA=a.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác 
+𝐴
+𝐵
+𝐶
+ABC có 
+𝐴
+𝐵
+=
+3
+𝑎
+,
+𝐵
+𝐶
+=
+2
+𝑎
+,
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+AB=3a,BC=2a,
+ABC
+=60
+∘
+. Biết 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC).
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình thang vuông tại 
+𝐴
+A và 
+𝐵
+B có 
+𝐴
+𝐷
+=
+3
+𝑎
+,
+𝐴
+𝐵
+=
+𝐵
+𝐶
+=
+2
+𝑎
+AD=3a,AB=BC=2a. Biết 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD).
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình chữ nhật với 
+𝐴
+𝐵
+=
+𝑎
+,
+𝐴
+𝐷
+=
+𝑎
+3
+AB=a,AD=a
+3
+	​
+
+. Tam giác 
+𝑆
+𝐴
+𝐵
+SAB cân tại 
+𝑆
+S và thuộc mặt phẳng vuông góc với đáy. Gọi 
+𝐻
+H là trung điểm của 
+𝐴
+𝐵
+AB.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+=
+𝑆
+𝐵
+=
+𝑆
+𝐶
+=
+𝑆
+𝐷
+=
+𝑎
+2
+SA=SB=SC=SD=a
+2
+	​
+
+. Gọi 
+𝐼
+,
+𝐽
+I,J lần lượt là trung điểm của 
+𝐴
+𝐵
+AB và 
+𝐶
+𝐷
+CD.
+Khớp đủ
+Cho hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+𝐷
+S⋅ABCD có đáy là hình vuông cạnh 
+𝑎
+,
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+,
+𝑆
+𝐴
+=
+𝑎
+2
+a,SA⊥(ABCD),SA=a
+2
+	​
+
+.
+Khớp đủ
+Cho hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+𝐷
+S⋅ABCD có đáy là một hình vuông cạnh 
+𝑎
+a, mặt bên 
+𝑆
+𝐴
+𝐷
+SAD là một tam giác đều và 
+(
+𝑆
+𝐴
+𝐷
+)
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(SAD)⊥(ABCD).
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, gọi 
+𝑂
+O là giao điểm của 
+𝐴
+𝐶
+AC và 
+𝐵
+𝐷
+BD, 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD), 
+𝑆
+𝑂
+=
+𝑎
+SO=a. Tính:
+a) Khoảng cách từ điểm 
+𝑆
+S đến mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+b) Khoảng cách từ điểm 
+𝐵
+B đến mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC).
+Đáp số: a) 
+𝑎
+a; b) 
+𝑎
+2
+2
+2
+a
+2
+	​
+
+	​
+
+
+Lời giải theo đề gốc
+
+a) Ta có: 
+𝑂
+∈
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+,
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+O∈(ABCD),SO⊥(ABCD). Suy ra khoảng cách từ điểm 
+𝑆
+S đến mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là 
+𝑆
+𝑂
+=
+𝑎
+SO=a.
+b) Do 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+,
+𝐵
+𝑂
+⊂
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD),BO⊂(ABCD) nên 
+𝑆
+𝑂
+⊥
+𝐵
+𝑂
+SO⊥BO. Vì 
+𝐵
+𝑜
+Bo vuông góc với hai đường thẳng 
+𝐴
+𝐶
+AC và 
+𝑆
+𝑂
+SO cắt nhau trong 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) nên 
+𝐵
+𝑂
+⊥
+(
+𝑆
+𝐴
+𝐶
+)
+BO⊥(SAC). Do 
+𝑂
+∈
+(
+𝑆
+𝐴
+𝐶
+)
+,
+𝐵
+𝑂
+⊥
+(
+𝑆
+𝐴
+𝐶
+)
+O∈(SAC),BO⊥(SAC) nên khoảng cách từ điểm 
+𝐵
+B đến mặt phẳng 
+(
+𝑆
+𝐴
+𝐶
+)
+(SAC) là 
+𝐵
+𝑂
+=
+𝑎
+2
+2
+BO=
+2
+a
+2
+	​
+
+	​
+
+.
+
+Nguồn: quan he vuong goc trong khong gian phep chieu vuong goc toan 11 canh dieu, trang 153, Ví dụ 2
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ hình chóp, dựng thêm điểm ngoài đáy rồi tính khoản

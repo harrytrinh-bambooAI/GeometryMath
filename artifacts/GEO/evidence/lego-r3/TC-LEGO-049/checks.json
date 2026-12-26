@@ -1,0 +1,27 @@
+[
+ {
+  "name": "tải",
+  "ok": null,
+  "obs": 200
+ },
+ {
+  "name": "draftId",
+  "ok": null,
+  "obs": "01a2af9d-cec4-75f8-9dfb-cdca8e999ae4"
+ },
+ {
+  "name": "GV-B đọc nháp: 404",
+  "ok": true,
+  "obs": 404
+ },
+ {
+  "name": "GV-B mở phiên trên nháp: 404",
+  "ok": true,
+  "obs": 404
+ },
+ {
+  "name": "chủ đọc được, phản hồi không chứa GPS",
+  "ok": true,
+  "obs": 200
+ }
+]

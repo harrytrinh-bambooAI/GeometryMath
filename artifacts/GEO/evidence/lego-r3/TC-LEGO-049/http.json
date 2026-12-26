@@ -1,0 +1,45 @@
+[
+ {
+  "via": "api",
+  "who": "TEACHER:861001800",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts",
+  "req": "{\"source\":\"image\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-cec4-75f8-9dfb-cdca8e999ae4\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T23:51:24.612381Z\",\"maxChars\":4000}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001800",
+  "method": "PUT",
+  "path": "/api/v1/teacher/problem-drafts/01a2af9d-cec4-75f8-9dfb-cdca8e999ae4/image?offset=0&total=143",
+  "req": "<143 bytes>",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-cec4-75f8-9dfb-cdca8e999ae4\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\widehat{BAC} = 120^\\\\circ$, $SA\\\\perp(ABC)$, SA = a√3/2 ? Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$. Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.\",\"cells\":[{\"index\":0,\"text\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\widehat{BAC} = 120^\\\\circ$,\",\"confidence\":0.97,\"state\":\"ok\"},{\"index\":1,\"text\":\"$SA\\\\perp(ABC)$, SA = a√3/2 ?\",\"confidence\":0.6,\"state\":\"unsure\"},{\"index\":2,\"text\":\"Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$.\",\"confidence\":0.95,\"state\":\"ok\"},{\"index\":3,\"text\":\"Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.\",\"confidence\":0.96,\"state\":\"ok\"}],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":true,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T23:51:24.612381Z\",\"maxChars\":4000}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001900",
+  "method": "GET",
+  "path": "/api/v1/teacher/problem-drafts/01a2af9d-cec4-75f8-9dfb-cdca8e999ae4",
+  "status": 404,
+  "res": "{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy dữ liệu yêu cầu.\",\"requestId\":\"01a2af9d-cec7-734e-a24e-bd65c2c087a6\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001900",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{\"draftId\":\"01a2af9d-cec4-75f8-9dfb-cdca8e999ae4\"}",
+  "status": 404,
+  "res": "{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy dữ liệu yêu cầu.\",\"requestId\":\"01a2af9d-cec8-7753-a234-bdcde19c5cb9\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001800",
+  "method": "GET",
+  "path": "/api/v1/teacher/problem-drafts/01a2af9d-cec4-75f8-9dfb-cdca8e999ae4",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-cec4-75f8-9dfb-cdca8e999ae4\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\widehat{BAC} = 120^\\\\circ$, $SA\\\\perp(ABC)$, SA = a√3/2 ? Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$. Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.\",\"cells\":[{\"index\":0,\"text\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\widehat{BAC} = 120^\\\\circ$,\",\"confidence\":0.97,\"state\":\"ok\"},{\"index\":1,\"text\":\"$SA\\\\perp(ABC)$, SA = a√3/2 ?\",\"confidence\":0.6,\"state\":\"unsure\"},{\"index\":2,\"text\":\"Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$.\",\"confidence\":0.95,\"state\":\"ok\"},{\"index\":3,\"text\":\"Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.\",\"confidence\":0.96,\"state\":\"ok\"}],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":true,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-25T23:51:24.612381Z\",\"maxChars\":4000}"
+ }
+]

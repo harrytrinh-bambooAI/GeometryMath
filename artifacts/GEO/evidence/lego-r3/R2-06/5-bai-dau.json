@@ -1,0 +1,43 @@
+[
+ {
+  "code": "lop11-075",
+  "tier": 2,
+  "stem": "Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\perp(ABC)$, $SA=a\\sqrt3$. Gọi $M$ là trung điểm $BC$.",
+  "parts": [
+   "a) Tính góc giữa $SB$ và $(ABC)$.",
+   "b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).",
+   "c) Tính khoảng cách từ $A$ đến $(SBC)$."
+  ]
+ },
+ {
+  "code": "cd6-cd244-277",
+  "tier": 2,
+  "stem": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AC\\perp BC$, $SA=BC=a\\sqrt3$, $AC=a$.",
+  "parts": [
+   "a) Tính góc giữa hai đường thẳng $SA$ và $BC$.",
+   "b) Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$.",
+   "c) Tính số đo của góc nhị diện $[B,SA,C]$.",
+   "d) Tính khoảng cách từ $B$ đến mặt phẳng $(SAC)$.",
+   "e) Tính khoảng cách giữa hai đường thẳng $SA$ và $BC$.",
+   "g) Tính thể tích của khối chóp $S.ABC$."
+  ]
+ },
+ {
+  "code": "l11d6-132",
+  "tier": 2,
+  "stem": "Cho hình chóp $S.ABC$ có đáy là tam giác vuông tại $B$, $SA\\perp(ABC)$, $SA=\\sqrt3$cm, $AB=1$cm. Mặt bên $(SBC)$ hợp với mặt đáy góc bằng bao nhiêu?",
+  "parts": []
+ },
+ {
+  "code": "l11d6-162",
+  "tier": 2,
+  "stem": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, cạnh bên $SA$ vuông góc với đáy. Khi đó góc giữa hai mặt phẳng $(SAB)$ và $(SAC)$ bằng bao nhiêu độ?",
+  "parts": []
+ },
+ {
+  "code": "l11d6-164",
+  "tier": 2,
+  "stem": "Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $SA\\perp(ABC)$, $AB=BC=a$, $SA=a\\sqrt3$. Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ bằng bao nhiêu độ?",
+  "parts": []
+ }
+]

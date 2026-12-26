@@ -1,0 +1,95 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-8b51-7141-8f86-7f80daf1fbad\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts",
+  "req": "{\"source\":\"image\",\"statement\":\"\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-8b99-76a1-b949-8e56378a7a90\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T00:00:57.241688Z\",\"maxChars\":4000}"
+ },
+ {
+  "via": "ui1440",
+  "method": "PUT",
+  "path": "/api/v1/teacher/problem-drafts/01a2afa6-8b99-76a1-b949-8e56378a7a90/image?offset=0&total=84245",
+  "req": "<image>",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-8b99-76a1-b949-8e56378a7a90\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"Câu 16. Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh bằng $2$. Cạnh bên $SA = 2\\\\sqrt{2}$. Hình chiếu vuông góc của đỉnh $S$ trên mặt phẳng $(ABCD)$ là điểm $I$ của thuộc đoạn $AC$ thỏa $AC = 4AI$. Khoảng cách giữa đường thẳng $AD$ và $SB$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\",\"cells\":[{\"index\":0,\"text\":\"Câu 16. Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh bằng $2$. Cạnh bên $SA = 2\\\\sqrt{2}$.\",\"confidence\":0.99,\"state\":\"ok\"},{\"index\":1,\"text\":\"Hình chiếu vuông góc của đỉnh $S$ trên mặt phẳng $(ABCD)$ là điểm $I$ của thuộc đoạn $AC$ thỏa $AC = 4AI$.\",\"confidence\":0.98,\"state\":\"unsure\",\"suspect\":\"điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn)\"},{\"index\":2,\"text\":\"Khoảng cách giữa đường thẳng $AD$ và $SB$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\",\"confidence\":0.99,\"state\":\"ok\"}],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":true,\"notice\":\"Chỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn).\",\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T00:00:57.241688Z\",\"maxChars\":4000}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-9d8b-7016-b838-7bcd3a3211f1\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts",
+  "req": "{\"source\":\"image\",\"statement\":\"\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-9dd7-721d-9290-48cd4fdf57be\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T00:01:01.911487Z\",\"maxChars\":4000}"
+ },
+ {
+  "via": "ui1440",
+  "method": "PUT",
+  "path": "/api/v1/teacher/problem-drafts/01a2afa6-9dd7-721d-9290-48cd4fdf57be/image?offset=0&total=84245",
+  "req": "<image>",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-9dd7-721d-9290-48cd4fdf57be\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"Câu 16. Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh bằng $2$. Cạnh bên $SA = 2\\\\sqrt{2}$. Hình chiếu vuông góc của đỉnh $S$ trên mặt phẳng $(ABCD)$ là điểm $I$ của thuộc đoạn $AC$ thỏa $AC = 4AI$. Khoảng cách giữa đường thẳng $AD$ và $SB$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\",\"cells\":[{\"index\":0,\"text\":\"Câu 16. Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh bằng $2$. Cạnh bên $SA = 2\\\\sqrt{2}$.\",\"confidence\":0.99,\"state\":\"ok\"},{\"index\":1,\"text\":\"Hình chiếu vuông góc của đỉnh $S$ trên mặt phẳng $(ABCD)$ là điểm $I$ của thuộc đoạn $AC$ thỏa $AC = 4AI$.\",\"confidence\":0.99,\"state\":\"unsure\",\"suspect\":\"điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn)\"},{\"index\":2,\"text\":\"Khoảng cách giữa đường thẳng $AD$ và $SB$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\",\"confidence\":0.99,\"state\":\"ok\"}],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":true,\"notice\":\"Chỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn).\",\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T00:01:01.911487Z\",\"maxChars\":4000}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-b246-756e-b963-0bca9c2708fe\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":false,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/problem-drafts",
+  "req": "{\"source\":\"image\",\"statement\":\"\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-b291-76e1-bd24-09a09d74a5ba\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"\",\"cells\":[],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":false,\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T00:01:07.217972Z\",\"maxChars\":4000}"
+ },
+ {
+  "via": "ui1440",
+  "method": "PUT",
+  "path": "/api/v1/teacher/problem-drafts/01a2afa6-b291-76e1-bd24-09a09d74a5ba/image?offset=0&total=84245",
+  "req": "<image>",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa6-b291-76e1-bd24-09a09d74a5ba\",\"source\":\"image\",\"status\":\"editing\",\"statusLabel\":\"Đang soạn\",\"statement\":\"Câu 16. Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh bằng $2$. Cạnh bên $SA=2\\\\sqrt{2}$. Hình chiếu vuông góc của đỉnh $S$ trên mặt phẳng $(ABCD)$ là điểm $I$ của thuộc đoạn $AC$ thỏa $AC=4AI$. Khoảng cách giữa đường thẳng $AD$ và $SB$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\",\"cells\":[{\"index\":0,\"text\":\"Câu 16. Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình vuông cạnh bằng $2$. Cạnh bên $SA=2\\\\sqrt{2}$.\",\"confidence\":0.99,\"state\":\"ok\"},{\"index\":1,\"text\":\"Hình chiếu vuông góc của đỉnh $S$ trên mặt phẳng $(ABCD)$ là điểm $I$ của thuộc đoạn $AC$ thỏa $AC=4AI$.\",\"confidence\":0.99,\"state\":\"unsure\",\"suspect\":\"điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn)\"},{\"index\":2,\"text\":\"Khoảng cách giữa đường thẳng $AD$ và $SB$ bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\",\"confidence\":0.99,\"state\":\"ok\"}],\"textConfirmed\":false,\"canConfirmText\":false,\"hasImage\":true,\"notice\":\"Chỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn).\",\"machineLabel\":\"Cần xem lại\",\"inMyShelf\":false,\"assignable\":false,\"assignNote\":\"chưa dựng xong\",\"assignConfirmed\":false,\"createdAt\":\"2026-12-26T00:01:07.217972Z\",\"maxChars\":4000}"
+ }
+]

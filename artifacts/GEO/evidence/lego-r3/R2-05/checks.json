@@ -1,0 +1,26 @@
+[
+ {
+  "name": "nháp",
+  "ok": null,
+  "obs": {
+   "stem": "Cho hình chóp S.ABC có đáy ABC là tam giác đều cạnh a. Gọi M là trung điểm BC, SA vuông góc đáy.",
+   "parts": [
+    "a. Chứng minh BC vuông góc (SAM).",
+    "b. Tính góc giữa SM và mặt đáy."
+   ]
+  }
+ },
+ {
+  "name": "tách đúng 2 ý a. b.",
+  "ok": true,
+  "obs": [
+   "a. Chứng minh BC vuông góc (SAM).",
+   "b. Tính góc giữa SM và mặt đáy."
+  ]
+ },
+ {
+  "name": "\"cạnh a. Gọi\" không bị tách",
+  "ok": true,
+  "obs": "Cho hình chóp S.ABC có đáy ABC là tam giác đều cạnh a. Gọi M là trung điểm BC, SA vuông góc đáy."
+ }
+]

@@ -1,0 +1,175 @@
+[
+ {
+  "name": "bài có nút trong kho",
+  "ok": null,
+  "obs": {
+   "node": "O.VEC.LUC",
+   "so": 24
+  }
+ },
+ {
+  "name": "câu 1",
+  "ok": null,
+  "obs": {
+   "q": "trong không gian Oxyz, tính hợp lực của hai lực",
+   "tags": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36",
+    "oxd5-38"
+   ],
+   "hit": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36",
+    "oxd5-38"
+   ],
+   "matched": {
+    "items": 24,
+    "forms": 1
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 1 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "trong không gian Oxyz, tính hợp lực của hai lực",
+   "tags": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 1 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "trong không gian Oxyz, tính hợp lực của hai lực",
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36"
+   ]
+  }
+ },
+ {
+  "name": "câu 2",
+  "ok": null,
+  "obs": {
+   "q": "Oxyz: tính công sinh ra của lực làm vật di chuyển từ A đến B",
+   "tags": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36",
+    "oxd5-38"
+   ],
+   "hit": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36",
+    "oxd5-38"
+   ],
+   "matched": {
+    "items": 24,
+    "forms": 1
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 2 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "Oxyz: tính công sinh ra của lực làm vật di chuyển từ A đến B",
+   "tags": {
+    "M": "Tọa độ Oxyz (lớp 12)",
+    "O": "Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 2 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "Oxyz: tính công sinh ra của lực làm vật di chuyển từ A đến B",
+   "sug": [
+    "ck5-w33",
+    "oxd5-30",
+    "oxd5-32",
+    "oxd5-34",
+    "oxd5-36"
+   ]
+  }
+ },
+ {
+  "name": "câu 3",
+  "ok": null,
+  "obs": {
+   "q": "bài toạ độ trong không gian về lực cân bằng",
+   "tags": {
+    "C": "Ứng dụng vectơ: hợp lực, cân bằng, công"
+   },
+   "sug": [
+    "ck5-w10",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w3",
+    "ck5-w39",
+    "ck5-w4"
+   ],
+   "hit": [],
+   "matched": {
+    "items": 10,
+    "forms": 5
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 3 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "bài toạ độ trong không gian về lực cân bằng",
+   "tags": {
+    "C": "Ứng dụng vectơ: hợp lực, cân bằng, công"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 3 ra bài đúng nút trong 5 bài đầu",
+  "ok": false,
+  "obs": {
+   "q": "bài toạ độ trong không gian về lực cân bằng",
+   "sug": [
+    "ck5-w10",
+    "ck5-w11",
+    "ck5-w12",
+    "ck5-w3",
+    "ck5-w39"
+   ]
+  }
+ }
+]

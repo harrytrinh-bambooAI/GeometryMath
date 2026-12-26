@@ -1,0 +1,129 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+bài gắn với đời sống: bể cá hình hộp chữ nhật, tính thể tích nước
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình hộp chữ nhật
+Đáy
+Hình chữ nhật
+Quan hệ
+Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.
+
+Một bể cá bằng kính có dạng hình hộp chữ nhật 
+𝐴
+𝐵
+𝐶
+𝐷
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+𝐷
+′
+ABCD.A′B′C′D′, đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình chữ nhật với 
+𝐴
+𝐵
+=
+80
+AB=80 cm, 
+𝐴
+𝐷
+=
+40
+AD=40 cm và chiều cao 
+𝐴
+𝐴
+′
+=
+50
+AA′=50 cm. Ban đầu, người ta đổ nước vào bể sao cho mực nước cách miệng bể 
+10
+10 cm. Bỏ qua độ dày của kính.
+a) Tính thể tích nước trong bể theo đơn vị lít.
+b) Sau đó, người ta đặt một hòn non bộ bằng đá đặc, không thấm nước vào bể thì hòn đá ngập hoàn toàn và mực nước dâng thêm 
+2,5
+2,5 cm. Tính thể tích của hòn đá theo đơn vị lít.
+Đáp số (máy chưa kiểm): a) 128 lít; b) 8 lít
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Mực nước cách miệng bể 10 cm nên chiều cao mực nước ban đầu là h = 50 - 10 = 40 cm.
+a) Nước trong bể có dạng hình hộp chữ nhật nên thể tích nước là V = 80 · 40 · 40 = 128000 
+𝑐
+𝑚
+3
+cm
+3
+.
+Đổi đơn vị: 128000 
+𝑐
+𝑚
+3
+cm
+3
+ = 128000 / 1000 = 128 lít.
+b) Mực nước sau khi đặt hòn đá là 40 + 2,5 = 42,5 cm, nhỏ hơn 50 cm nên nước không tràn ra ngoài.
+Hòn đá ngập hoàn toàn và không thấm nước nên thể tích hòn đá bằng thể tích phần nước dâng lên: V = 80 · 40 · 2,5 = 8000 
+𝑐
+𝑚
+3
+cm
+3
+.
+Vậy thể tích nước là 128 lít và thể tích hòn đá là 8000 / 1000 = 8 lít.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

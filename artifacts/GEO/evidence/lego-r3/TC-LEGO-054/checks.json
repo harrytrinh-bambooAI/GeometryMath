@@ -1,0 +1,35 @@
+[
+ {
+  "name": "nháp",
+  "ok": null,
+  "obs": {
+   "src": "nguoi-dung",
+   "sol": true,
+   "id": "01a2af9e-edd5-75cd-b37e-aa19b0277956",
+   "keys": [
+    "id",
+    "phase",
+    "layers",
+    "matched",
+    "next",
+    "suggestions",
+    "actions",
+    "messages",
+    "aiMock",
+    "draft",
+    "refusal",
+    "duplicate",
+    "saved"
+   ]
+  }
+ },
+ {
+  "name": "nút",
+  "ok": null,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nTam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến của (AHK) và (ABC) qua A, song song BC, vuông góc (SAM).\nGọi I là trung điểm HK thì I là trung điểm SM; góc cần tìm là góc IAM, bằng góc AMS vì AI = IM.\nAM = a·cos 60° = \n𝑎\n2\n2\na\n\t​\n\n; tan AMS = SA / AM = \n𝑎\n3\n2\n𝑎\n2\n2\na\n\t​\n\n2\na\n3\n\t​\n\n\t​\n\n\t​\n\n = \n3\n3\n\t​\n\nVậy góc giữa (AHK) và (ABC) bằng 60°.\nBáo sai"
+ },
+ {
+  "name": "Báo sai có phản hồi",
+  "ok": true
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "name": "\"chân đường cao ở đỉnh đáy\" hiểu Quan hệ",
+  "ok": true,
+  "obs": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)"
+ },
+ {
+  "name": "\"chân đường cao tại đỉnh đáy\" hiểu Quan hệ",
+  "ok": true,
+  "obs": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)"
+ },
+ {
+  "name": "\"chân đường cao trùng với một đỉnh của đáy\" hiểu Quan hệ",
+  "ok": true,
+  "obs": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)"
+ },
+ {
+  "name": "\"chân đường cao là một đỉnh của đáy\" hiểu Quan hệ",
+  "ok": true,
+  "obs": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)"
+ }
+]

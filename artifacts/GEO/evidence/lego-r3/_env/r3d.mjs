@@ -1,0 +1,9 @@
+import * as h from './lib.mjs';
+const {run,check,note,api,open,say,act,gv,L,T,vis,txt,mark}=h;
+await run('NEW-BAOSAI-DU',async()=>{ const us=[26,27,28,29].map(n=>gv(n,h.ORG2)); const ds=[];
+ for(const u of us){ const s=await open(u); await say(u,s.id,h.EX); await say(u,s.id,h.ASK); const r=(await act(u,s.id,'create')).j; await say(u,r.id,'đổi SA = a/2'); await act(u,r.id,'accept',{}); ds.push(r.id); }
+ for(let i=0;i<3;i++){ const p=await h.ui(us[i],1440,'/gv/soan-de?p='+ds[i]); await T(p,'s2e4-lego-solution').waitFor(); if(await T(p,'s2e4-lego-check').count()) { await T(p,'s2e4-lego-check').click(); await p.waitForTimeout(900); } note('GV'+(i+1),(await txt(p,'s2e4-lego-solution')).slice(0,80)); await h.closeAll(); }
+ const p=await h.ui(us[3],1440,'/gv/soan-de?p='+ds[3]); await T(p,'s2e4-lego-solution').waitFor(); const t=await txt(p,'s2e4-lego-solution'); check('GV4 thấy "đã được 3 thầy cô kiểm" + nút Báo sai',/3 thầy cô kiểm/.test(t)&&await T(p,'s2e4-lego-report').isEnabled(),t.slice(0,200)); await mark(p,'s2e4-lego-report','ui-truoc','đủ 3 người kiểm, vẫn còn Báo sai');
+ await T(p,'s2e4-lego-report').click(); await p.waitForTimeout(1200); const t2=await txt(p,'s2e4-lego-solution'); check('sau Báo sai: nhãn về AI, "Đã ghi báo sai"',/AI/.test(t2)&&!/đã được 3 thầy cô kiểm/.test(t2)&&await vis(p,'s2e4-lego-reported'),t2.slice(0,200));
+ await p.reload(); await T(p,'s2e4-lego-solution').waitFor(); await p.waitForTimeout(800); const t3=await txt(p,'s2e4-lego-solution'); const b=T(p,'s2e4-lego-report'); check('tải lại: vẫn "Đã báo sai" (khoá), nhãn AI',/Đã báo sai/.test(await b.innerText())&&await b.isDisabled()&&await vis(p,'s2e4-lego-reported')&&!/đã được 3 thầy cô kiểm/.test(t3),t3.slice(0,200)); await mark(p,'s2e4-lego-report','ui-tai-lai','sau tải lại'); });
+await h.quit();

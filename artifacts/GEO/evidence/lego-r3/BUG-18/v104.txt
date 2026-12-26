@@ -1,0 +1,80 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+Thầy cô muốn ra đề thế nào?
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Ảnh đã tải
+
+Bấm vào ảnh để phóng to.
+
+Đề tôi đọc được
+1 chỗ chưa chắc
+Chỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): đáy bàng tam giác (có thể là: đáy là tam giác).
+ĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp
+
+Nghi in lỗi 1
+Câu 5. Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy bàng tam giác đều cạnh 
+𝑎
+a, cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng đáy và 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a. Tính thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC.
+Sửa chữ ô này
+đúng
+
+Đề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn "Nghi in lỗi":
+đáy bàng tam giác (có thể là: đáy là tam giác)
+
+Ô vàng là chỗ AI chưa chắc. Nhãn "Cần xem lại" giữ nguyên đến khi máy kiểm lại đạt.
+
+Đúng, tìm bài
+Sửa chữ
+Tải ảnh khác
+Còn 1 chỗ cần soát
+➘ ảnh lỗi in v1.04

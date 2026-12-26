@@ -1,0 +1,792 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+soạn bài về hình chóp đều tứ giác cạnh đáy a, góc giữa mặt bên và đáy
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Góc hai mặt phẳng / góc nhị diện
+Bài gợi ý
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑂
+O là tâm của đáy và có tất cả các cạnh bằng nhau.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng đáy 
+2
+𝑎
+2a, đường cao bằng 
+𝑎
+2
+a
+2
+	​
+
+. Tính 
+tan
+⁡
+𝜑
+tanφ của góc giữa mặt phẳng 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD) và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD). Kết quả làm tròn đến hàng phần mười.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy 
+𝑎
+a, cạnh bên 
+𝑆
+𝐴
+=
+𝑎
+5
+2
+SA=
+2
+a
+5
+	​
+
+	​
+
+. Gọi 
+𝑆
+𝑀
+SM, 
+𝑆
+𝑁
+SN lần lượt là đường cao của tam giác 
+𝑆
+𝐴
+𝐷
+SAD và 
+𝑆
+𝐵
+𝐶
+SBC.
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑆
+𝐴
+=
+𝐴
+𝐵
+=
+𝑎
+SA=AB=a.
+Khớp đủ
+Bảo tàng hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD cạnh đáy 180 m, khoảng cách từ đỉnh đến cạnh đáy 133 m.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy 
+2
+𝑎
+2a, đường cao 
+𝑆
+𝑂
+=
+𝑎
+3
+SO=a
+3
+	​
+
+. Gọi 
+𝐼
+I là trung điểm 
+𝑆
+𝑂
+SO.
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a, chiều cao bằng 
+3
+𝑎
+6
+6
+3
+	​
+
+a
+	​
+
+. Góc giữa mặt phẳng 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD) và mặt phẳng đáy bằng
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a, tâm của đáy là 
+𝑂
+O với 
+𝑆
+𝑂
+=
+𝑎
+3
+2
+SO=
+2
+a
+3
+	​
+
+	​
+
+. Gọi 
+𝑀
+,
+𝑁
+M,N lần lượt là trung điểm cạnh 
+𝐴
+𝐷
+AD và 
+𝐵
+𝐶
+BC. Khi đó:
+Khớp đủ
+Cho khối chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝑆
+𝐴
+=
+𝑎
+6
+3
+SA=
+3
+a
+6
+	​
+
+	​
+
+.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD. Phát biểu nào sau đây đúng?
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a, tâm 
+𝑂
+O. Gọi 
+𝑀
+,
+𝑁
+M,N lần lượt là trung điểm của 
+𝑆
+𝐴
+SA và 
+𝐵
+𝐶
+BC. Biết góc giữa 
+𝑀
+𝑁
+MN và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng 
+60
+∘
+60
+∘
+.
+Khớp đủ
+Cho khối chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝐴
+𝐵
+=
+𝑎
+AB=a, 
+𝑆
+𝐴
+=
+𝑎
+6
+3
+SA=
+3
+a
+6
+	​
+
+	​
+
+. Xét tính đúng sai.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑂
+O là tâm của đáy và có tất cả các cạnh bằng nhau.
+a) Tìm góc giữa đường thẳng 
+𝑆
+𝐴
+SA và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+b) Tìm góc phẳng nhị diện 
+[
+𝐴
+,
+𝑆
+𝑂
+,
+𝐵
+]
+,
+[
+𝑆
+,
+𝐴
+𝐵
+,
+𝑂
+]
+[A,SO,B],[S,AB,O].
+Đáp số: a) 
+45
+∘
+45
+∘
+; b) 
+90
+∘
+90
+∘
+; 
+≈
+54,7
+∘
+≈54,7
+∘
+
+Lời giải theo đề gốc
+
+a) 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp tứ giác đều có 
+𝑂
+O là tâm của đáy 
+⇒
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+(
+𝑆
+𝐴
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+(
+𝑆
+𝐴
+,
+𝑂
+𝐴
+)
+=
+𝑆
+𝐴
+𝑂
+^
+⇒SO⊥(ABCD)⇒(SA,(ABCD))=(SA,OA)=
+SAO
+ Giả sử hình chóp tứ giác đều có tất cả các cạnh bằng 
+𝑎
+a. 
+𝐴
+𝐶
+=
+𝐴
+𝐵
+2
++
+𝐵
+𝐶
+2
+=
+𝑎
+2
+⇒
+𝐴
+𝑂
+=
+1
+2
+𝐴
+𝐶
+=
+𝑎
+2
+2
+AC=
+AB
+2
++BC
+2
+	​
+
+=a
+2
+	​
+
+⇒AO=
+2
+1
+	​
+
+AC=
+2
+a
+2
+	​
+
+	​
+
+ 
+cos
+⁡
+𝑆
+𝐴
+𝑂
+^
+=
+𝐴
+𝑂
+𝑆
+𝐴
+=
+2
+2
+⇒
+𝑆
+𝐴
+𝑂
+^
+=
+45
+∘
+cos
+SAO
+=
+SA
+AO
+	​
+
+=
+2
+2
+	​
+
+	​
+
+⇒
+SAO
+=45
+∘
+ Vậy 
+(
+𝑆
+𝐴
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+45
+∘
+(SA,(ABCD))=45
+∘
+b) Gọi 
+𝐼
+I là trung điểm của 
+𝐴
+𝐵
+AB 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+𝑆
+𝑂
+⊥
+𝐴
+𝑂
+,
+𝑆
+𝑂
+⊥
+𝐵
+𝑂
+SO⊥(ABCD)⇒SO⊥AO,SO⊥BO Vậy 
+𝐴
+𝑂
+𝐵
+^
+AOB
+ là góc phẳng nhị diện 
+[
+𝐴
+,
+𝑆
+𝑂
+,
+𝐵
+]
+[A,SO,B]. 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông 
+⇒
+𝐴
+𝑂
+𝐵
+^
+=
+90
+∘
+⇒
+AOB
+=90
+∘
+ 
+Δ
+𝑆
+𝐴
+𝐵
+ΔSAB đều 
+⇒
+𝑆
+𝐼
+⊥
+𝐴
+𝐵
+⇒SI⊥AB 
+Δ
+𝑂
+𝐴
+𝐵
+ΔOAB vuông cân tại 
+𝑂
+⇒
+𝑂
+𝐼
+⊥
+𝐴
+𝐵
+O⇒OI⊥AB Vậy 
+𝑆
+𝐼
+𝑂
+^
+SIO
+ là góc phẳng nhị diện 
+[
+𝑆
+,
+𝐴
+𝐵
+,
+𝑂
+]
+[S,AB,O]. Ta có: 
+𝑂
+O là trung điểm của 
+𝐵
+𝐷
+BD 
+𝐼
+I là trung điểm của 
+𝐴
+𝐵
+AB 
+⇒
+𝑂
+𝐼
+⇒OI là đường trung bình của 
+Δ
+𝐴
+𝐵
+𝐷
+ΔABD 
+⇒
+𝑂
+𝐼
+=
+1
+2
+𝐴
+𝐷
+=
+𝑎
+2
+⇒OI=
+2
+1
+	​
+
+AD=
+2
+a
+	​
+
+ 
+𝑆
+𝑂
+=
+𝑆
+𝐴
+2
+−
+𝐴
+𝑂
+2
+=
+𝑎
+2
+2
+SO=
+SA
+2
+−AO
+2
+	​
+
+=
+2
+a
+2
+	​
+
+	​
+
+ 
+tan
+⁡
+𝑆
+𝐼
+𝑂
+^
+=
+𝑆
+𝑂
+𝑂
+𝐼
+=
+2
+⇒
+𝑆
+𝐼
+𝑂
+^
+≈
+54
+,
+7
+∘
+tan
+SIO
+=
+OI
+SO
+	​
+
+=
+2
+	​
+
+⇒
+SIO
+≈54,7
+∘
+
+Nguồn: bai giang quan he vuong goc trong khong gian toan 11 ctst, trang 201, Bài 2
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ soạn bài về hình chóp đều tứ giác cạnh đáy a, góc

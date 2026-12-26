@@ -1,0 +1,229 @@
+[
+ {
+  "name": "lần 1",
+  "ok": null,
+  "obs": {
+   "q": "bài nào có hình chóp đều tứ giác rồi hỏi góc giữa cạnh bên với đáy không",
+   "t": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình vuông",
+    "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+    "C": "Góc đường thẳng – mặt phẳng"
+   },
+   "it": [
+    {
+     "code": "cd6-ct201-62",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d6-168",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "lop11c7-pnl-p67-c17",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "lop11c7-pnl-p70-c20",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "lop11c7-pnl-p73-c25",
+     "tier": "Khớp đủ"
+    }
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "lần 1: hiểu chóp tứ giác + đáy vuông",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": "Hình vuông",
+   "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+   "C": "Góc đường thẳng – mặt phẳng"
+  }
+ },
+ {
+  "name": "de-1",
+  "ok": null,
+  "obs": {
+   "ms": 19072,
+   "refusal": null,
+   "err": null,
+   "stem": "Cho hình chóp tứ giác đều $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, cạnh $AB = a\\sqrt{2}$, cạnh bên $SA = 2a$.",
+   "parts": [
+    "a) Tính góc giữa cạnh bên $SA$ và mặt phẳng $(ABCD)$.",
+    "b) Gọi $M$ là trung điểm của $SC$. Tính góc giữa đường thẳng $AM$ và mặt phẳng $(ABCD)$."
+   ],
+   "answer": "a) 60°; b) 30°",
+   "solution": "Đáy ABCD là hình vuông cạnh a√2 nên AC = a√2 · √2 = 2a, suy ra AO = AC / 2 = a.\nVì S.ABCD là hình chóp đều nên SO ⊥ (ABCD), do đó AO là hình chiếu của SA trên (ABCD) và góc giữa SA với (ABCD) là góc SAO.\nTam giác SAO vuông tại O có cos SAO = AO / SA = a / (2a) = 1 / 2, suy ra góc SAO = 60°.\nTam giác SAO vuông tại O nên SO = √((2a)² - a²) = a√3.\nGọi H là trung điểm của OC, khi đó MH là đường trung bình của tam giác SOC nên MH ∥ SO và MH = SO / 2 = a√3 / 2.\nDo MH ⊥ (ABCD) nên AH là hình chiếu của AM trên (ABCD), suy ra góc giữa AM với (ABCD) là góc MAH, với AH = AO + OH = a + a / 2 = 3a / 2.\nTam giác MAH vuông tại H có tan MAH = MH / AH = (a√3 / 2) / (3a / 2) = √3 / 3, suy ra góc MAH = 30°.\nVậy góc giữa SA và (ABCD) bằng 60°, góc giữa AM và (ABCD) bằng 30°.",
+   "machine": "review",
+   "calls": "5 | 12913 | 2621 | 55088 | 0"
+  }
+ },
+ {
+  "name": "de-1 chữ trần trên màn",
+  "ok": null,
+  "obs": [
+   "Tam giác SAO vuông tại O có cos SAO = AO / SA = a / (2a) = 1 / 2, suy ra góc SAO = 60°.",
+   "Tam giác MAH vuông tại H có tan MAH = MH / AH = = , suy ra góc MAH = 30°."
+  ]
+ },
+ {
+  "name": "lần 1: đề AI là chóp tứ giác đều, đáy vuông",
+  "ok": true,
+  "obs": "Cho hình chóp tứ giác đều $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, cạnh $AB = a\\sqrt{2}$, cạnh bên $SA = 2a$."
+ },
+ {
+  "name": "lần 2",
+  "ok": null,
+  "obs": {
+   "q": "cho em câu chóp tứ giác đều, tính thể tích",
+   "t": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình vuông",
+    "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+    "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+   },
+   "it": [
+    {
+     "code": "ck5-v17",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "ck5-v2",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "ck5-v40",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d5-107",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l12d4-15",
+     "tier": "Khớp đủ"
+    }
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "lần 2: hiểu chóp tứ giác + đáy vuông",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": "Hình vuông",
+   "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+   "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+  }
+ },
+ {
+  "name": "de-2",
+  "ok": null,
+  "obs": {
+   "ms": 12126,
+   "refusal": null,
+   "err": null,
+   "stem": "Cho hình chóp tứ giác đều $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, cạnh đáy $AB = 2a$, cạnh bên $SA = a\\sqrt{6}$.",
+   "parts": [
+    "a) Tính độ dài đường cao $SO$ của hình chóp theo $a$.",
+    "b) Tính thể tích khối chóp $S.ABCD$ theo $a$."
+   ],
+   "answer": "a) 2a; b) 8a³ / 3",
+   "solution": "Vì S.ABCD là hình chóp tứ giác đều và O là tâm của đáy nên SO ⊥ (ABCD), do đó SO là đường cao và SO ⊥ OA.\nĐáy ABCD là hình vuông cạnh 2a nên AC = 2a√2, suy ra OA = AC / 2 = a√2.\nTam giác SOA vuông tại O nên SO = √(SA² - OA²) = √(6a² - 2a²) = 2a.\nDiện tích đáy là S(ABCD) = (2a)² = 4a².\nThể tích khối chóp là V = 4a²·2a / 3 = 8a³ / 3.\nVậy SO = 2a và V = 8a³ / 3.",
+   "machine": "ok",
+   "calls": "10 | 25191 | 4034 | 82182 | 0"
+  }
+ },
+ {
+  "name": "de-2 chữ trần trên màn",
+  "ok": null,
+  "obs": []
+ },
+ {
+  "name": "lần 2: đề AI là chóp tứ giác đều, đáy vuông",
+  "ok": true,
+  "obs": "Cho hình chóp tứ giác đều $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, cạnh đáy $AB = 2a$, cạnh bên $SA = a\\sqrt{6}$."
+ },
+ {
+  "name": "lần 3",
+  "ok": null,
+  "obs": {
+   "q": "soạn bài về hình chóp đều tứ giác cạnh đáy a, góc giữa mặt bên và đáy",
+   "t": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình vuông",
+    "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+    "C": "Góc hai mặt phẳng / góc nhị diện"
+   },
+   "it": [
+    {
+     "code": "cd6-ct201-62",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d6-163",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "lop11-076",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "lop11-098",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d3-88",
+     "tier": "Khớp đủ"
+    }
+   ],
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "lần 3: hiểu chóp tứ giác + đáy vuông",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": "Hình vuông",
+   "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+   "C": "Góc hai mặt phẳng / góc nhị diện"
+  }
+ },
+ {
+  "name": "de-3",
+  "ok": null,
+  "obs": {
+   "ms": 19421,
+   "refusal": null,
+   "err": null,
+   "stem": "Cho hình chóp tứ giác đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên bằng $\\dfrac{a\\sqrt{5}}{2}$. Gọi $O$ là tâm của đáy và $M$ là trung điểm của $CD$.",
+   "parts": [
+    "a) Tính góc giữa mặt bên $(SCD)$ và mặt đáy $(ABCD)$.",
+    "b) Từ kết quả câu a), tính góc giữa hai mặt phẳng $(SAB)$ và $(SCD)$."
+   ],
+   "answer": "a) 60°; b) 60°",
+   "solution": "Vì S.ABCD là hình chóp tứ giác đều nên SO ⊥ (ABCD) và AC = a√2, suy ra OC = a√2 / 2. Tam giác SOC vuông tại O nên SO = √((a√5 / 2)² − (a√2 / 2)²) = a√3 / 2.\nTa có (SCD) ∩ (ABCD) = CD. M là trung điểm CD nên OM ⊥ CD, và SC = SD nên SM ⊥ CD. Do đó góc giữa (SCD) và (ABCD) là góc SMO.\nTrong tam giác SOM vuông tại O có OM = a / 2 và tan SMO = SO / OM = (a√3 / 2) / (a / 2) = √3. Suy ra góc SMO = 60°.\nGọi N là trung điểm AB. Hai mặt phẳng (SAB) và (SCD) có điểm chung S và AB ∥ CD, nên giao tuyến của chúng là đường thẳng d đi qua S, song song với AB và CD.\nVì SN ⊥ AB và SM ⊥ CD nên SN ⊥ d và SM ⊥ d. Do đó góc giữa (SAB) và (SCD) là góc giữa hai đường thẳng SN và SM.\nTheo câu a, góc SMN = 60°, mà tam giác SMN cân tại S (SM = SN) nên là tam giác đều. Suy ra góc MSN = 60°.\nVậy a) góc giữa (SCD) và (ABCD) bằng 60°; b) góc giữa (SAB) và (SCD) bằng 60°.",
+   "machine": "review",
+   "calls": "15 | 37600 | 6788 | 122948 | 0"
+  }
+ },
+ {
+  "name": "de-3 chữ trần trên màn",
+  "ok": null,
+  "obs": [
+   "Trong tam giác SOM vuông tại O có OM = và tan SMO = SO / OM = = . Suy ra góc SMO = 60°."
+  ]
+ },
+ {
+  "name": "lần 3: đề AI là chóp tứ giác đều, đáy vuông",
+  "ok": true,
+  "obs": "Cho hình chóp tứ giác đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên bằng $\\dfrac{a\\sqrt{5}}{2}$. Gọi $O$ là tâm của đáy và $M$ là trung điểm của $CD$."
+ }
+]

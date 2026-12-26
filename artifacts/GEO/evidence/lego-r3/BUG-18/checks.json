@@ -1,0 +1,83 @@
+[
+ {
+  "name": "lần 1",
+  "ok": null,
+  "obs": {
+   "ms": 5066,
+   "t": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): bàng (có thể là: bằng).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bàng \n𝑎\n6\n11\na\n11\n6\n\t​\n\n\t​\n\n . Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC .\nSửa chữ ô này\nđúng\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nbàng (có thể là: bằng)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt.",
+   "calls": "42 | 107931 | 16668 | 303660 | 0"
+  }
+ },
+ {
+  "name": "lần 1: giữ chữ in sai \"bàng\"",
+  "ok": true,
+  "obs": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): bàng (có thể là: bằng).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bàng \n𝑎\n6\n1"
+ },
+ {
+  "name": "lần 1: ô có nhãn chữ \"Nghi in lỗi\"",
+  "ok": true,
+  "obs": "Đề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nbàng (có thể là: bằng)"
+ },
+ {
+  "name": "sửa được ô nghi lỗi: chữ đổi thành \"bằng\"",
+  "ok": true,
+  "obs": "Đề tôi đọc được\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bằng \n𝑎\n6\n11\na\n11\n6\n\t​\n\n\t​\n\n . Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC .\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nbàng (có thể là: bằng)"
+ },
+ {
+  "name": "lần 2",
+  "ok": null,
+  "obs": {
+   "ms": 4550,
+   "t": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): bàng (có thể là: bằng).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bàng \n𝑎\n6\n11\na\n11\n6\n\t​\n\n\t​\n\n . Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC .\nSửa chữ ô này\nđúng\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nbàng (có thể là: bằng)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt.",
+   "calls": "43 | 109435 | 17038 | 308360 | 0"
+  }
+ },
+ {
+  "name": "lần 2: giữ chữ in sai \"bàng\"",
+  "ok": true,
+  "obs": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): bàng (có thể là: bằng).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bàng \n𝑎\n6\n1"
+ },
+ {
+  "name": "lần 2: ô có nhãn chữ \"Nghi in lỗi\"",
+  "ok": true,
+  "obs": "Đề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nbàng (có thể là: bằng)"
+ },
+ {
+  "name": "lần 3",
+  "ok": null,
+  "obs": {
+   "ms": 4040,
+   "t": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): bàng (có thể là: bằng).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bàng \n𝑎\n6\n11\na\n11\n6\n\t​\n\n\t​\n\n. Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC.\nSửa chữ ô này\nđúng\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nbàng (có thể là: bằng)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt.",
+   "calls": "44 | 110939 | 17340 | 312380 | 0"
+  }
+ },
+ {
+  "name": "lần 3: giữ chữ in sai \"bàng\"",
+  "ok": true,
+  "obs": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): bàng (có thể là: bằng).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 37 (1.0 điểm): Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC) và \n𝐴\n𝐵\n𝐶\nABC là tam giác đều cạnh bằng \n𝑎\na. Biết khoảng cách từ điểm \n𝐴\nA đến mặt phẳng \n(\n𝑆\n𝐵\n𝐶\n)\n(SBC) bàng \n𝑎\n6\n1"
+ },
+ {
+  "name": "lần 3: ô có nhãn chữ \"Nghi in lỗi\"",
+  "ok": true,
+  "obs": "Đề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nbàng (có thể là: bằng)"
+ },
+ {
+  "name": "ảnh v104",
+  "ok": null,
+  "obs": {
+   "ms": 3563,
+   "t": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): đáy bàng tam giác (có thể là: đáy là tam giác).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 5. Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có đáy bàng tam giác đều cạnh \n𝑎\na, cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng đáy và \n𝑆\n𝐴\n=\n2\n𝑎\nSA=2a. Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC.\nSửa chữ ô này\nđúng\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđáy bàng tam giác (có thể là: đáy là tam giác)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt.",
+   "calls": "45 | 112415 | 17569 | 315614 | 0"
+  }
+ },
+ {
+  "name": "nghi",
+  "ok": null,
+  "obs": "Đề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđáy bàng tam giác (có thể là: đáy là tam giác)"
+ },
+ {
+  "name": "ảnh v104: có nhãn \"Nghi in lỗi\"",
+  "ok": true,
+  "obs": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): đáy bàng tam giác (có thể là: đáy là tam giác).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nNghi in lỗi 1\nCâu 5. Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có đáy bàng tam giác đều cạnh \n𝑎\na, cạnh bên \n𝑆\n𝐴\nSA vuông góc với mặt phẳng đáy và \n𝑆\n𝐴\n=\n2\n𝑎\nSA=2a. Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC.\nSửa chữ ô này\nđúng\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđáy bàng tam giác (có thể là: đáy là tam giác)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến kh"
+ }
+]

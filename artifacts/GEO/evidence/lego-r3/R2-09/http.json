@@ -1,0 +1,81 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-1b39-7249-9ff5-0bc59d1427db\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001200",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-1b56-715f-9f77-c687c1af3621\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001200",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9b-1b56-715f-9f77-c687c1af3621/use",
+  "req": "{\"itemCode\":\"l11d3-69\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-1b56-715f-9f77-c687c1af3621\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9b-1b5b-711a-8a28-86331ee90535\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\\\perp(ABCD)$.\",\"parts\":[\"a) Chứng minh $(SAC)\\\\perp(SBD)$.\",\"b) Tính số đo góc nhị diện $[C,SA,D]$.\"],\"answer\":\"a) chứng minh; b) $45^\\\\circ$\",\"solution\":\"a) $BD\\\\subset(SBD)$, $BD\\\\perp SA$, $BD\\\\perp AC$ $\\\\Rightarrow BD\\\\perp(SAC)\\\\Rightarrow(SAC)\\\\perp(SBD)$.\\nb) Vì $SA\\\\perp(ABCD)$ nên $SA\\\\perp AC$; $SA\\\\perp AD$. Suy ra $\\\\widehat{SCA}$ là góc phẳng nhị diện của góc nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\\\widehat{CAD}=45^\\\\circ$. Vậy số đo của góc nhị diện $[C,SA,D]=45^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9b-1b56-715f-9f77-c687c1af3621",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-1b56-715f-9f77-c687c1af3621\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9b-1b5b-711a-8a28-86331ee90535\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\\\perp(ABCD)$.\",\"parts\":[\"a) Chứng minh $(SAC)\\\\perp(SBD)$.\",\"b) Tính số đo góc nhị diện $[C,SA,D]$.\"],\"answer\":\"a) chứng minh; b) $45^\\\\circ$\",\"solution\":\"a) $BD\\\\subset(SBD)$, $BD\\\\perp SA$, $BD\\\\perp AC$ $\\\\Rightarrow BD\\\\perp(SAC)\\\\Rightarrow(SAC)\\\\perp(SBD)$.\\nb) Vì $SA\\\\perp(ABCD)$ nên $SA\\\\perp AC$; $SA\\\\perp AD$. Suy ra $\\\\widehat{SCA}$ là góc phẳng nhị diện của góc nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\\\widehat{CAD}=45^\\\\circ$. Vậy số đo của góc nhị diện $[C,SA,D]=45^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001200",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9b-1b56-715f-9f77-c687c1af3621",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-1b56-715f-9f77-c687c1af3621\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9b-1b5b-711a-8a28-86331ee90535\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\\\perp(ABCD)$.\",\"parts\":[\"a) Chứng minh $(SAC)\\\\perp(SBD)$.\",\"b) Tính số đo góc nhị diện $[C,SA,D]$.\"],\"answer\":\"a) chứng minh; b) $45^\\\\circ$\",\"solution\":\"a) $BD\\\\subset(SBD)$, $BD\\\\perp SA$, $BD\\\\perp AC$ $\\\\Rightarrow BD\\\\perp(SAC)\\\\Rightarrow(SAC)\\\\perp(SBD)$.\\nb) Vì $SA\\\\perp(ABCD)$ nên $SA\\\\perp AC$; $SA\\\\perp AD$. Suy ra $\\\\widehat{SCA}$ là góc phẳng nhị diện của góc nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\\\widehat{CAD}=45^\\\\circ$. Vậy số đo của góc nhị diện $[C,SA,D]=45^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":null,\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9b-1b56-715f-9f77-c687c1af3621/messages",
+  "req": "{\"text\":\"thêm câu tính thể tích\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-1b56-715f-9f77-c687c1af3621\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[],\"messages\":[{\"role\":\"teacher\",\"text\":\"thêm câu tính thể tích\"},{\"role\":\"assistant\",\"text\":\"Tôi đề xuất một thay đổi, thầy cô xem trước và sau.\"}],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9b-1b5b-711a-8a28-86331ee90535\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\\\perp(ABCD)$.\",\"parts\":[\"a) Chứng minh $(SAC)\\\\perp(SBD)$.\",\"b) Tính số đo góc nhị diện $[C,SA,D]$.\"],\"answer\":\"a) chứng minh; b) $45^\\\\circ$\",\"solution\":\"a) $BD\\\\subset(SBD)$, $BD\\\\perp SA$, $BD\\\\perp AC$ $\\\\Rightarrow BD\\\\perp(SAC)\\\\Rightarrow(SAC)\\\\perp(SBD)$.\\nb) Vì $SA\\\\perp(ABCD)$ nên $SA\\\\perp AC$; $SA\\\\perp AD$. Suy ra $\\\\widehat{SCA}$ là góc phẳng nhị diện của góc nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\\\widehat{CAD}=45^\\\\circ$. Vậy số đo của góc nhị diện $[C,SA,D]=45^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"machine\":\"unchecked\",\"machineNote\":null,\"proposal\":{\"target\":\"append\",\"before\":\"\",\"after\":\"c) Tính thể tích khối chóp $S.ABCD$.\",\"source\":\"nháp hiện tại\",\"unsure\":null,\"state\":\"pending\",\"note\":null,\"solution\":null,\"warning\":null},\"undoSteps\":0,\"solutionStale\":false,\"staleSolution\":null,\"staleAnswer\":null,\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9b-1b56-715f-9f77-c687c1af3621/accept",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-1b56-715f-9f77-c687c1af3621\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[],\"messages\":[{\"role\":\"teacher\",\"text\":\"thêm câu tính thể tích\"},{\"role\":\"assistant\",\"text\":\"Tôi đề xuất một thay đổi, thầy cô xem trước và sau.\"}],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9b-1b5b-711a-8a28-86331ee90535\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\\\perp(ABCD)$.\",\"parts\":[\"a) Chứng minh $(SAC)\\\\perp(SBD)$.\",\"b) Tính số đo góc nhị diện $[C,SA,D]$.\",\"c) Tính thể tích khối chóp $S.ABCD$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"review\",\"machineNote\":\"Lời giải chưa cập nhật theo đề mới\",\"proposal\":null,\"undoSteps\":1,\"solutionStale\":true,\"staleSolution\":\"a) $BD\\\\subset(SBD)$, $BD\\\\perp SA$, $BD\\\\perp AC$ $\\\\Rightarrow BD\\\\perp(SAC)\\\\Rightarrow(SAC)\\\\perp(SBD)$.\\nb) Vì $SA\\\\perp(ABCD)$ nên $SA\\\\perp AC$; $SA\\\\perp AD$. Suy ra $\\\\widehat{SCA}$ là góc phẳng nhị diện của góc nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\\\widehat{CAD}=45^\\\\circ$. Vậy số đo của góc nhị diện $[C,SA,D]=45^\\\\circ$.\",\"staleAnswer\":\"a) chứng minh; b) $45^\\\\circ$\",\"myVerdict\":null},\"refusal\":\"Đã nhận đề xuất nhưng chưa soạn lại được lời giải. Lời giải cũ vẫn được giữ, chưa cập nhật theo đề mới. Thầy cô bấm \\\"Tạo lời giải với AI\\\" để thử lại, hoặc \\\"Hoàn tác\\\".\",\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:862001200",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9b-1b56-715f-9f77-c687c1af3621",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-1b56-715f-9f77-c687c1af3621\",\"phase\":\"chinh-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[],\"messages\":[{\"role\":\"teacher\",\"text\":\"thêm câu tính thể tích\"},{\"role\":\"assistant\",\"text\":\"Tôi đề xuất một thay đổi, thầy cô xem trước và sau.\"}],\"aiMock\":true,\"draft\":{\"id\":\"01a2af9b-1b5b-711a-8a28-86331ee90535\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ và $SA\\\\perp(ABCD)$.\",\"parts\":[\"a) Chứng minh $(SAC)\\\\perp(SBD)$.\",\"b) Tính số đo góc nhị diện $[C,SA,D]$.\",\"c) Tính thể tích khối chóp $S.ABCD$.\"],\"answer\":null,\"solution\":null,\"solutionSource\":null,\"confirmed\":0,\"threshold\":3,\"machine\":\"review\",\"machineNote\":\"Lời giải chưa cập nhật theo đề mới\",\"proposal\":null,\"undoSteps\":1,\"solutionStale\":true,\"staleSolution\":\"a) $BD\\\\subset(SBD)$, $BD\\\\perp SA$, $BD\\\\perp AC$ $\\\\Rightarrow BD\\\\perp(SAC)\\\\Rightarrow(SAC)\\\\perp(SBD)$.\\nb) Vì $SA\\\\perp(ABCD)$ nên $SA\\\\perp AC$; $SA\\\\perp AD$. Suy ra $\\\\widehat{SCA}$ là góc phẳng nhị diện của góc nhị diện $[C,SA,D]$. Do $ABCD$ là hình vuông nên $\\\\widehat{CAD}=45^\\\\circ$. Vậy số đo của góc nhị diện $[C,SA,D]=45^\\\\circ$.\",\"staleAnswer\":\"a) chứng minh; b) $45^\\\\circ$\",\"myVerdict\":null},\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ }
+]

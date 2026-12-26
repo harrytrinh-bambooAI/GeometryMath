@@ -1,0 +1,22 @@
+[
+ {
+  "name": "proposal",
+  "ok": null,
+  "obs": {
+   "target": "append",
+   "before": "",
+   "after": "c) Tính thể tích khối chóp $S.ABC$.",
+   "source": "nháp hiện tại",
+   "unsure": null,
+   "state": "pending",
+   "note": null,
+   "solution": "Gọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của (AHK) và (ABC) qua A, song song BC; góc cần tìm bằng góc AMS.\nAM = a/2; tan AMS = SA / AM = √3\nVậy góc giữa (AHK) và (ABC) bằng 60°.\nDiện tích ABC = a²√3/4, thể tích V = SA · diện tích / 3 = a³/8.",
+   "warning": null
+  }
+ },
+ {
+  "name": "ô TRƯỚC không để trống (ẩn hoặc \"(thêm mới)\")",
+  "ok": true,
+  "obs": "K là trung điểm SB, SC.\nMời thầy cô xem bài gợi ý.\nGóc giữa (AHK) và (ABC).\nChưa có bài khớp đủ. Đây là các bài gần nhất, có ghi chỗ khác.\nthêm câu tính thể tích\nTôi đề xuất một thay đổi, thầy cô xem trước và sau.\nYêu cầu của thầy cô\nỞ đây chỉ ra đề hình học\nGửi\nTôi hiểu là\nBấm vào thẻ để sửa\nHình\nChóp tam giác S.ABC\nĐáy\nTam giác cân\nQuan hệ\nChân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\nDữ kiện\nTrung điểm\nCâu hỏi\nGóc hai mặt phẳng / góc nhị diện\nBản nháp đang có\nCần xem lại\nAI soạn (giả lập)\n\nMáy "
+ }
+]

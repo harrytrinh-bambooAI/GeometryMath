@@ -1,0 +1,984 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+bài cân bằng lực: vật treo bằng ba dây, tính lực căng mỗi dây
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Câu hỏi
+Ứng dụng vectơ: hợp lực, cân bằng, công
+Bài gợi ý
+Một chiếc đèn chùm có khối lượng 
+𝑚
+=
+10
+(
+𝑘
+𝑔
+)
+m=10(kg) được thiết kế với đĩa đèn được giữ bởi bốn đoạn cáp 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD cùng chất liệu và không đàn hồi sao cho 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp tứ giác đều (xem hình vẽ). Biết rằng gia tốc rơi tự do là 
+𝑔
+=
+10
+(
+𝑚
+/
+𝑠
+2
+)
+g=10(m/s
+2
+). Tìm độ lớn của lực căng (đơn vị 
+(
+𝑁
+)
+(N)) của mỗi sợi dây cáp.
+Khớp đủ
+Một chiếc ô tô được đặt trên mặt đáy dưới một khung sắt có dạng hình hộp chữ nhật với đáy trên là hình chữ nhật 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD, mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) song song với mặt mặt phẳng nằm ngang. Khung sắt đó được buộc vào móc 
+𝐸
+E của chiến cần cẩu sao cho các đoạn dây cáp 
+𝐸
+𝐴
+,
+𝐸
+𝐵
+,
+𝐸
+𝐶
+,
+𝐸
+𝐷
+EA,EB,EC,ED có độ dài bằng nhau và cùng tạo với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) một góc 
+60
+∘
+60
+∘
+ (như hình vẽ). Chiếc cần cẩu kéo khung sắt lên theo phương thẳng đứng. Biết lực căng 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+,
+𝐹
+⃗
+4
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+,
+F
+4
+	​
+
+ đều có cường độ 
+500
+(
+𝑁
+)
+500(N) và trọng lượng khung sắt là 
+200
+(
+𝑁
+)
+200(N). Tính trọng lượng của chiếc xe ô tô (đơn vị 
+(
+𝑁
+)
+(N)), kết quả làm tròn đến hàng đơn vị?
+Khớp đủ
+Một chiếc ô tô được đặt trên mặt đáy dưới của một khung sắt có dạng hình hộp chữ nhật với đáy trên là hình chữ nhật 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD, mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) song song với mặt phẳng nằm ngang. Khung sắt đó được buộc vào móc 
+𝐸
+E của chiếc cần cẩu sao cho các đoạn dây cáp 
+𝐸
+𝐴
+EA, 
+𝐸
+𝐵
+EB, 
+𝐸
+𝐶
+EC, 
+𝐸
+𝐷
+ED có độ dài bằng nhau và cùng tạo với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) một góc bằng 
+60
+∘
+60
+∘
+ (Hình 16). Chiếc cần cẩu kéo khung sắt lên theo phương thẳng đứng. Tính trọng lượng của chiếc xe ô tô (làm tròn đến hàng đơn vị), biết rằng các lực căng 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+,
+𝐹
+⃗
+4
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+,
+F
+4
+	​
+
+ đều có cường độ là 
+4700
+𝑁
+4700N và trọng lượng của khung sắt là 
+3000
+𝑁
+3000N.
+Khớp đủ
+Một chiếc đèn chùm treo có khối lượng 
+𝑚
+=
+5
+m=5kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD sao cho 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp tứ giác đều có 
+𝐴
+𝑆
+𝐶
+^
+=
+60
+∘
+ASC
+=60
+∘
+. Gọi 
+𝑔
+⃗
+g
+	​
+
+ là vectơ gia tốc rơi tự do có độ lớn 
+10
+𝑚
+/
+𝑠
+2
+10m/s
+2
+. Tìm độ lớn của lực căng cho mỗi sợi xích.
+Khớp đủ
+Một đồ chơi có dạng hình tứ diện đều làm bằng thủy tinh có cạnh bằng 
+10
+𝑐
+𝑚
+10cm. Bên trong đặt một đèn nhỏ. Đèn đặt trên đường nối từ đỉnh của tứ diện xuống tâm của đường tròn ngoại tiếp đa giác đáy và cách đỉnh một khoảng là 
+5
+6
+2
+𝑐
+𝑚
+2
+5
+6
+	​
+
+	​
+
+cm. Đèn được nối bởi hai dây qua hai đỉnh của tứ diện như hình vẽ. Cường độ lực tổng hợp của hai dây tác động lên đèn là bao nhiêu?
+Khớp đủ
+Một chiếc cân đòn tay đang cân một vật có khối lượng 
+𝑚
+=
+3
+m=3kg được thiết kế với đĩa cân được giữ bởi bốn đoạn xích 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD sao cho 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp tứ giác đều có 
+𝐴
+𝑆
+𝐶
+^
+=
+90
+∘
+ASC
+=90
+∘
+. Biết độ lớn của lực căng cho mỗi sợi xích có dạng 
+𝑎
+2
+4
+4
+a
+2
+	​
+
+	​
+
+. Lấy 
+𝑔
+=
+10
+𝑚
+/
+𝑠
+2
+g=10m/s
+2
+, khi đó giá trị của 
+𝑎
+a bằng bao nhiêu?
+Khớp đủ
+Một chiếc ô tô được đặt trên mặt đáy dưới của một khung sắt dạng hình hộp chữ nhật với đáy trên là hình chữ nhật 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD, mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) song song với mặt phẳng nằm ngang. Khung sắt đó được đặt vào móc 
+𝐸
+E của chiếc cần cẩu sao cho các đoạn dây cáp 
+𝐸
+𝐴
+;
+𝐸
+𝐵
+;
+𝐸
+𝐶
+;
+𝐸
+𝐷
+EA;EB;EC;ED bằng nhau và cùng tạo với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) một góc 
+𝛼
+α. Chiếc cần cẩu kéo khung sắt lên theo phương thẳng đứng. Biết các lực căng 
+𝐹
+⃗
+1
+;
+𝐹
+⃗
+2
+;
+𝐹
+⃗
+3
+;
+𝐹
+⃗
+4
+F
+1
+	​
+
+;
+F
+2
+	​
+
+;
+F
+3
+	​
+
+;
+F
+4
+	​
+
+ đều có cường độ là 
+4800
+𝑁
+4800N, trọng lượng của cả khung sắt chứa xe ô tô là 
+7200
+6
+ 
+𝑁
+7200
+6
+	​
+
+N. Tính 
+sin
+⁡
+𝛼
+sinα (làm tròn kết quả đến hàng phần trăm).
+Khớp đủ
+Một chiếc đĩa kim loại khối lượng 4,5 (kg) được treo bởi ba sợi dây không dãn 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+SA,SB,SC sao cho 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC là hình chóp đều có 
+𝐴
+𝑆
+𝐵
+^
+=
+60
+∘
+ASB
+=60
+∘
+ (hình vẽ). Khối lượng dây không đáng kể; lực căng của mỗi sợi dây 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+SA,SB,SC đặt tại điểm 
+𝑆
+S tương ứng là 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+ có độ lớn bằng nhau. Lấy độ lớn của gia tốc trọng trường 
+∣
+𝑔
+⃗
+∣
+=
+9,8
+(
+𝑚
+/
+𝑠
+2
+)
+∣
+g
+	​
+
+∣=9,8(m/s
+2
+).
+Khớp đủ
+Một chiếc đèn tròn được treo song song với mặt phẳng nằm ngang bởi ba sợi dây không dãn xuất phát từ điểm 
+𝑂
+O trên trần nhà lần lượt buộc vào ba điểm 
+𝐴
+,
+𝐵
+,
+𝐶
+A,B,C trên đèn tròn sao cho tam giác 
+𝐴
+𝐵
+𝐶
+ABC đều. Độ dài của ba đoạn dây 
+𝑂
+𝐴
+,
+𝑂
+𝐵
+,
+𝑂
+𝐶
+OA,OB,OC đều bằng 
+𝐿
+L. Trọng lượng của chiếc đèn là 
+27
+𝑁
+27N và bán kính của chiếc đèn là 
+0,5
+𝑚
+0,5m. Tìm chiều dài tối thiểu của mỗi sợi dây, biết rằng mỗi sợi dây đó được thiết kế để chịu được lực căng tối đa là 
+12
+𝑁
+12N. (Chiều dài tính theo đơn vị cm và làm tròn đến 1 số sau phần thập phân)
+Khớp đủ
+Một chiếc đèn chùm treo có khối lượng 
+𝑚
+=
+6
+m=6 kg gồm đĩa đèn được giữ bởi bốn đoạn xích 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD sao cho 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp tứ giác đều có 
+𝐴
+𝑆
+𝐶
+^
+=
+60
+∘
+ASC
+=60
+∘
+. Biết 
+𝑃
+⃗
+=
+𝑚
+𝑔
+⃗
+P
+=m
+g
+	​
+
+, 
+𝑔
+⃗
+g
+	​
+
+ là vectơ gia tốc rơi tự do có độ lớn 10 
+𝑚
+𝑠
+2
+s
+2
+m
+	​
+
+, 
+𝑃
+⃗
+P
+ là trọng lực (đơn vị N). Khi đó:
+Khớp đủ
+Đề bài
+Khớp đủ
+Một chiếc đèn chùm có khối lượng 
+𝑚
+=
+10
+(
+𝑘
+𝑔
+)
+m=10(kg) được thiết kế với đĩa đèn được giữ bởi bốn đoạn cáp 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD cùng chất liệu và không đàn hồi sao cho 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp tứ giác đều (xem hình vẽ). Biết rằng gia tốc rơi tự do là 
+𝑔
+=
+10
+(
+𝑚
+/
+𝑠
+2
+)
+g=10(m/s
+2
+). Tìm độ lớn của lực căng (đơn vị 
+(
+𝑁
+)
+(N)) của mỗi sợi dây cáp.
+Đáp số: 25 N
+
+Lời giải theo đề gốc
+
+Ta có độ lớn của trọng lực 
+𝑃
+⃗
+P
+ tác động lên chiếc đèn chùm là 
+∣
+𝑃
+⃗
+∣
+=
+𝑚
+⋅
+𝑔
+=
+100
+𝑁
+∣
+P
+∣=m⋅g=100N. Gọi O là tâm hình chữ nhật 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD. Theo bài toán thì là hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đường cao là 
+𝑆
+𝑂
+SO. Gọi 
+𝐹
+⃗
+1
+,
+𝐹
+⃗
+2
+,
+𝐹
+⃗
+3
+,
+𝐹
+⃗
+4
+F
+1
+	​
+
+,
+F
+2
+	​
+
+,
+F
+3
+	​
+
+,
+F
+4
+	​
+
+ lần lượt là lực căng trên các dây 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD. Theo quy tắc hình bình hành: 
+𝐹
+⃗
+1
++
+𝐹
+⃗
+3
+=
+2
+𝑆
+𝑂
+→
+F
+1
+	​
+
++
+F
+3
+	​
+
+=2
+SO
+; 
+𝐹
+⃗
+2
++
+𝐹
+⃗
+4
+=
+2
+𝑆
+𝑂
+→
+⇒
+𝐹
+⃗
+1
++
+𝐹
+⃗
+3
++
+𝐹
+⃗
+2
++
+𝐹
+⃗
+4
+=
+4
+𝑆
+𝑂
+→
+F
+2
+	​
+
++
+F
+4
+	​
+
+=2
+SO
+⇒
+F
+1
+	​
+
++
+F
+3
+	​
+
++
+F
+2
+	​
+
++
+F
+4
+	​
+
+=4
+SO
+. Vì chiếc đèn ở vị trí cân bằng nên: 
+𝑃
+⃗
+=
+𝐹
+⃗
+1
++
+𝐹
+⃗
+2
++
+𝐹
+⃗
+3
++
+𝐹
+⃗
+4
+=
+4
+𝑆
+𝑂
+→
+P
+=
+F
+1
+	​
+
++
+F
+2
+	​
+
++
+F
+3
+	​
+
++
+F
+4
+	​
+
+=4
+SO
+. Độ lớn của lực căng trên mỗi dây bằng nhau và bằng 
+∣
+𝐹
+⃗
+1
+∣
+=
+∣
+𝑃
+⃗
+∣
+4
+∣
+F
+1
+	​
+
+∣=
+4
+∣
+P
+∣
+	​
+
+. Suy ra 
+∣
+𝐹
+⃗
+1
+∣
+=
+∣
+𝑃
+⃗
+∣
+4
+=
+25
+𝑁
+∣
+F
+1
+	​
+
+∣=
+4
+∣
+P
+∣
+	​
+
+=25N
+
+Nguồn: Toán thực tế vectơ và hệ trục tọa độ trong không gian (Toán 12), trang 26, Câu 14
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ bài cân bằng lực: vật treo bằng ba dây, tính lực c

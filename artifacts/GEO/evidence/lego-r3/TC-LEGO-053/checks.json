@@ -1,0 +1,19 @@
+[
+ {
+  "name": "bản đang 2/3",
+  "ok": true,
+  "obs": {
+   "source": "ai",
+   "confirmed": 2,
+   "threshold": 3
+  }
+ },
+ {
+  "name": "bản mới confirmed=0, ngưỡng 3",
+  "ok": true,
+  "obs": {
+   "c": 0,
+   "t": 3
+  }
+ }
+]

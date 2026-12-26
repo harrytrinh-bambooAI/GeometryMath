@@ -1,0 +1,53 @@
+[
+ {
+  "name": "30 tin được trả lời, tin 31 bị từ chối",
+  "ok": true,
+  "obs": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   409
+  ]
+ },
+ {
+  "name": "tin 31",
+  "ok": null,
+  "obs": "{\"code\":\"CONFLICT\",\"message\":\"Nháp này đã đủ 30 lượt chat, hãy duyệt hoặc tạo nháp mới\",\"requestId\":\"01a2af9d-9714-7060-baf3-41c730176bf6\"}"
+ },
+ {
+  "name": "kèm thông báo hết lượt",
+  "ok": true,
+  "obs": "{\"code\":\"CONFLICT\",\"message\":\"Nháp này đã đủ 30 lượt chat, hãy duyệt hoặc tạo nháp mới\",\"requestId\":\"01a2af9d-9714-7060-baf3-41c730176bf6\"}"
+ },
+ {
+  "name": "đề không đổi",
+  "ok": true
+ }
+]

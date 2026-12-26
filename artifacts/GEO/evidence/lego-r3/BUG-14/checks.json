@@ -1,0 +1,106 @@
+[
+ {
+  "name": "trước",
+  "ok": null,
+  "obs": {
+   "sol": true,
+   "ans": "a) chứng minh; b) $45^\\circ$"
+  }
+ },
+ {
+  "name": "khối lời giải cũ",
+  "ok": null,
+  "obs": "Lời giải cũ, chưa cập nhật theo đề mới\n\nTạo lại lời giải cho đề mới rồi mới chốt được đề.\n\nĐáp số cũ:\na) chứng minh;\nb) \n45\n∘\n45\n∘\na) \n𝐵\n𝐷\n⊂\n(\n𝑆\n𝐵\n𝐷\n)\nBD⊂(SBD), \n𝐵\n𝐷\n⊥\n𝑆\n𝐴\nBD⊥SA, \n𝐵\n𝐷\n⊥\n𝐴\n𝐶\nBD⊥AC \n⇒\n𝐵\n𝐷\n⊥\n(\n𝑆\n𝐴\n𝐶\n)\n⇒\n(\n𝑆\n𝐴\n𝐶\n)\n⊥\n(\n𝑆\n𝐵\n𝐷\n)\n⇒BD⊥(SAC)⇒(SAC)⊥(SBD).\nb) Vì \n𝑆\n𝐴\n⊥\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nSA⊥(ABCD) nên \n𝑆\n𝐴\n⊥\n𝐴\n𝐶\nSA⊥AC; \n𝑆\n𝐴\n⊥\n𝐴\n𝐷\nSA⊥AD. Suy ra \n𝑆\n𝐶\n𝐴\n^\nSCA\n là góc phẳng nhị diện của góc nhị diện \n[\n𝐶\n,\n𝑆\n𝐴\n,\n𝐷\n]\n[C,SA,D]. Do \n𝐴\n𝐵\n𝐶\n𝐷\nABCD là hình vuông nên \n𝐶\n𝐴\n𝐷\n^\n=\n45\n∘\nCAD\n=45\n∘\n. Vậy số đo của góc nhị diện \n[\n𝐶\n,\n𝑆\n𝐴\n,\n𝐷\n]\n=\n45\n∘\n[C,SA,D]=45\n∘\n.\nTạo lại lời giải"
+ },
+ {
+  "name": "1440 có \"Lời giải cũ, chưa cập nhật theo đề mới\"",
+  "ok": true,
+  "obs": "Lời giải cũ, chưa cập nhật theo đề mới\n\nTạo lại lời giải cho đề mới rồi mới chốt được đề.\n\nĐáp số cũ:\na) chứng minh;\nb) \n45\n∘\n45\n∘\na) \n𝐵\n𝐷\n⊂\n(\n𝑆\n𝐵\n𝐷\n)\nBD⊂(SBD), \n𝐵\n𝐷\n⊥\n𝑆\n𝐴\nBD⊥SA, \n𝐵\n𝐷\n⊥\n𝐴\n𝐶\nBD⊥AC \n⇒\n𝐵\n𝐷\n⊥\n(\n𝑆\n𝐴\n𝐶\n)\n⇒\n(\n𝑆\n𝐴\n𝐶\n)\n⊥\n(\n𝑆\n𝐵\n𝐷\n)\n⇒BD⊥(SAC)⇒(SAC)⊥(SBD).\nb) Vì \n𝑆\n𝐴\n⊥"
+ },
+ {
+  "name": "1440 còn chữ lời giải cũ",
+  "ok": true
+ },
+ {
+  "name": "1440 có nút tạo lại lời giải",
+  "ok": true,
+  "obs": "Tạo lại lời giải"
+ },
+ {
+  "name": "1440 \"Chốt đề\" mờ",
+  "ok": true
+ },
+ {
+  "name": "1440 API save cũng chặn (4xx)",
+  "ok": true,
+  "obs": [
+   400,
+   "{\"code\":\"VALIDATION_FAILED\",\"message\":\"Thầy cô chọn hình trước khi chốt đề\",\"requestId\":\"01a2af9b-fcc7-764d-b1ed-ca407598bbdd\",\"details\":[{\"field\":\"layers\",\"message\":\"Thầy cô chọn hình trước khi chốt đề\"}]}"
+  ]
+ },
+ {
+  "name": "1440 bấm tạo lại (giả lập hỏng)",
+  "ok": null,
+  "obs": {
+   "err": "AI giả lập không có lời giải mẫu cho đề này; chạy với AI thật để tạo lời giải (mã yêu cầu: 01a2af9b-fdde-7788-a53d-248931f2129e) \nThử lại",
+   "stale": true,
+   "finalizeOff": true
+  }
+ },
+ {
+  "name": "1440 tải lại vẫn hiện lời giải cũ",
+  "ok": true
+ },
+ {
+  "name": "trước",
+  "ok": null,
+  "obs": {
+   "sol": true,
+   "ans": "a) chứng minh; b) $45^\\circ$"
+  }
+ },
+ {
+  "name": "khối lời giải cũ",
+  "ok": null,
+  "obs": "Lời giải cũ, chưa cập nhật theo đề mới\n\nTạo lại lời giải cho đề mới rồi mới chốt được đề.\n\nĐáp số cũ:\na) chứng minh;\nb) \n45\n∘\n45\n∘\na) \n𝐵\n𝐷\n⊂\n(\n𝑆\n𝐵\n𝐷\n)\nBD⊂(SBD), \n𝐵\n𝐷\n⊥\n𝑆\n𝐴\nBD⊥SA, \n𝐵\n𝐷\n⊥\n𝐴\n𝐶\nBD⊥AC \n⇒\n𝐵\n𝐷\n⊥\n(\n𝑆\n𝐴\n𝐶\n)\n⇒\n(\n𝑆\n𝐴\n𝐶\n)\n⊥\n(\n𝑆\n𝐵\n𝐷\n)\n⇒BD⊥(SAC)⇒(SAC)⊥(SBD).\nb) Vì \n𝑆\n𝐴\n⊥\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nSA⊥(ABCD) nên \n𝑆\n𝐴\n⊥\n𝐴\n𝐶\nSA⊥AC; \n𝑆\n𝐴\n⊥\n𝐴\n𝐷\nSA⊥AD. Suy ra \n𝑆\n𝐶\n𝐴\n^\nSCA\n là góc phẳng nhị diện của góc nhị diện \n[\n𝐶\n,\n𝑆\n𝐴\n,\n𝐷\n]\n[C,SA,D]. Do \n𝐴\n𝐵\n𝐶\n𝐷\nABCD là hình vuông nên \n𝐶\n𝐴\n𝐷\n^\n=\n45\n∘\nCAD\n=45\n∘\n. Vậy số đo của góc nhị diện \n[\n𝐶\n,\n𝑆\n𝐴\n,\n𝐷\n]\n=\n45\n∘\n[C,SA,D]=45\n∘\n.\nTạo lại lời giải"
+ },
+ {
+  "name": "390 có \"Lời giải cũ, chưa cập nhật theo đề mới\"",
+  "ok": true,
+  "obs": "Lời giải cũ, chưa cập nhật theo đề mới\n\nTạo lại lời giải cho đề mới rồi mới chốt được đề.\n\nĐáp số cũ:\na) chứng minh;\nb) \n45\n∘\n45\n∘\na) \n𝐵\n𝐷\n⊂\n(\n𝑆\n𝐵\n𝐷\n)\nBD⊂(SBD), \n𝐵\n𝐷\n⊥\n𝑆\n𝐴\nBD⊥SA, \n𝐵\n𝐷\n⊥\n𝐴\n𝐶\nBD⊥AC \n⇒\n𝐵\n𝐷\n⊥\n(\n𝑆\n𝐴\n𝐶\n)\n⇒\n(\n𝑆\n𝐴\n𝐶\n)\n⊥\n(\n𝑆\n𝐵\n𝐷\n)\n⇒BD⊥(SAC)⇒(SAC)⊥(SBD).\nb) Vì \n𝑆\n𝐴\n⊥"
+ },
+ {
+  "name": "390 còn chữ lời giải cũ",
+  "ok": true
+ },
+ {
+  "name": "390 có nút tạo lại lời giải",
+  "ok": true,
+  "obs": "Tạo lại lời giải"
+ },
+ {
+  "name": "390 \"Chốt đề\" mờ",
+  "ok": true
+ },
+ {
+  "name": "390 API save cũng chặn (4xx)",
+  "ok": true,
+  "obs": [
+   400,
+   "{\"code\":\"VALIDATION_FAILED\",\"message\":\"Thầy cô chọn hình trước khi chốt đề\",\"requestId\":\"01a2af9c-1695-7148-996d-f56afad958a3\",\"details\":[{\"field\":\"layers\",\"message\":\"Thầy cô chọn hình trước khi chốt đề\"}]}"
+  ]
+ },
+ {
+  "name": "390 bấm tạo lại (giả lập hỏng)",
+  "ok": null,
+  "obs": {
+   "err": "AI giả lập không có lời giải mẫu cho đề này; chạy với AI thật để tạo lời giải (mã yêu cầu: 01a2af9c-1765-771f-99d7-2f74c40e099d) \nThử lại",
+   "stale": true,
+   "finalizeOff": true
+  }
+ },
+ {
+  "name": "390 tải lại vẫn hiện lời giải cũ",
+  "ok": true
+ }
+]

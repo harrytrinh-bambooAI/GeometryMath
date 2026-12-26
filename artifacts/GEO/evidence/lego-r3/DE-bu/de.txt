@@ -1,0 +1,196 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+hình chóp đáy hình vuông, SA vuông góc đáy, tính thể tích, câu cơ bản mức nhận biết
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Đáp số: đã kiểm chứng
+Cho hình chóp tứ giác 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+3
+𝑎
+3a, cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) và 
+𝑆
+𝐵
+=
+5
+𝑎
+SB=5a.
+a) Tính độ dài cạnh 
+𝑆
+𝐴
+SA theo 
+𝑎
+a.
+b) Tính thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD theo 
+𝑎
+a.
+Đáp số: a) 4a; b) 
+12
+𝑎
+3
+12a
+3
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Vì SA ⊥ (ABCD) và AB ⊂ (ABCD) nên SA ⊥ AB, do đó tam giác SAB vuông tại A.
+Đáy ABCD là hình vuông cạnh 3a nên AB = 3a.
+Áp dụng định lí Pythagore trong tam giác vuông SAB: SA = 
+𝑆
+𝐵
+2
+−
+𝐴
+𝐵
+2
+SB
+2
+−AB
+2
+	​
+
+ = 
+(
+5
+𝑎
+)
+2
+−
+(
+3
+𝑎
+)
+2
+(5a)
+2
+−(3a)
+2
+	​
+
+ = 
+16
+𝑎
+2
+16a
+2
+	​
+
+ = 4a.
+Diện tích đáy là S_ABCD = 
+(
+3
+𝑎
+)
+2
+(3a)
+2
+ = 
+9
+𝑎
+2
+9a
+2
+.
+Thể tích khối chóp là V = 1/3 · S_ABCD · SA = 1/
+3
+⋅
+9
+𝑎
+2
+⋅
+4
+𝑎
+3⋅9a
+2
+⋅4a = 
+12
+𝑎
+3
+12a
+3
+.
+Vậy SA = 4a và V = 
+12
+𝑎
+3
+12a
+3
+.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

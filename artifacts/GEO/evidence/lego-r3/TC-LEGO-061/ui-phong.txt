@@ -1,0 +1,326 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.
+Mời thầy cô xem bài gợi ý.
+Ẳ Ẫ Ệ ưỡng Đề đã chốt
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tam giác S.ABC
+Đáy
+Tam giác cân
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Dữ kiện
+Trung điểm
+Bài gợi ý
+Cho hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+S⋅ABC có đáy là tam giác cân tại 
+𝐴
+A và 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC). Gọi 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC. Chứng minh rằng:
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác cân tại 
+𝐵
+B, cạnh bên 
+𝑆
+𝐴
+SA vuông góc với đáy, 
+𝐼
+I là trung điểm 
+𝐴
+𝐶
+AC, 
+𝐻
+H là hình chiếu của 
+𝐼
+I lên 
+𝑆
+𝐶
+SC. Khẳng định nào sau đây đúng?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác cân tại 
+𝐴
+A, 
+𝑆
+𝐴
+SA vuông góc với đáy, 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC, 
+𝐽
+J là trung điểm của 
+𝐵
+𝑀
+BM. Khẳng định nào sau đây đúng?
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+S.ABC có đáy là tam giác cân tại 
+𝐴
+A, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC), 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+S⋅ABC có đáy là tam giác cân tại 
+𝐴
+A và 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC). Gọi 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC. Chứng minh rằng:
+a) 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM);
+b) Tam giác 
+𝑆
+𝐵
+𝐶
+SBC cân tại 
+𝑆
+S.
+Đáp số: a) chứng minh; b) chứng minh
+
+Lời giải theo đề gốc
+
+a) Ta có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+)
+SA⊥(ABC) và 
+𝐴
+𝑀
+AM là đường trung bình trong tam giác đều 
+𝐴
+𝐵
+𝐶
+ABC, nên 
+𝐴
+𝑀
+⊥
+𝐵
+𝐶
+AM⊥BC và 
+𝐴
+𝑀
+AM là đường cao của tam giác 
+𝑆
+𝐵
+𝐶
+SBC. Khi đó, ta có 
+𝐵
+𝐶
+⊥
+(
+𝑆
+𝐴
+𝑀
+)
+BC⊥(SAM) vì 
+𝐵
+𝐶
+⊥
+𝐴
+𝑀
+BC⊥AM.
+b) Ta có 
+𝑆
+𝐵
+𝐶
+^
+=
+180
+∘
+−
+𝐴
+𝐵
+𝐶
+^
+=
+180
+∘
+−
+𝐵
+𝐴
+𝐶
+^
+=
+𝑆
+𝐴
+𝐶
+^
+SBC
+=180
+∘
+−
+ABC
+=180
+∘
+−
+BAC
+=
+SAC
+. Mặt khác, ta có 
+𝑆
+𝐴
+=
+𝑆
+𝐶
+SA=SC vì 
+𝑆
+S là đỉnh của hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+S⋅ABC và 
+𝐴
+𝐶
+AC là đường bờ của đáy 
+𝐴
+𝐵
+𝐶
+ABC, vì 
+𝐴
+𝐵
+𝐶
+ABC là tam giác cân tại 
+𝐴
+A nên 
+𝐴
+𝐶
+AC là đường trung trực của, suy ra 
+𝑆
+𝐶
+=
+𝑆
+𝐴
+SC=SA. Vậy 
+𝑆
+𝐵
+𝐶
+SBC là tam giác cân tại 
+𝑆
+S.
+
+Nguồn: bai giang quan he vuong goc trong khong gian toan 11 knttvcs, trang 36, Bài 7.5
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI

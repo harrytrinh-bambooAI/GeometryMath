@@ -1,0 +1,32 @@
+[
+ {
+  "name": "GV1",
+  "ok": null,
+  "obs": "Lời giải của AI — cần thầy cô kiểm lại\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ "
+ },
+ {
+  "name": "GV2",
+  "ok": null,
+  "obs": "Lời giải của AI — cần thầy cô kiểm lại\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ "
+ },
+ {
+  "name": "GV3",
+  "ok": null,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên "
+ },
+ {
+  "name": "GV4 thấy \"đã được 3 thầy cô kiểm\" + nút Báo sai",
+  "ok": true,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của (AHK) và (ABC) qua A, song song BC; góc cần tìm bằng góc AMS.\nAM = \n𝑎\n2\n2\na\n\t​\n\n"
+ },
+ {
+  "name": "sau Báo sai: nhãn về AI, \"Đã ghi báo sai\"",
+  "ok": false,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của (AHK) và (ABC) qua A, song song BC; góc cần tìm bằng góc AMS.\nAM = \n𝑎\n2\n2\na\n\t​\n\n"
+ },
+ {
+  "name": "tải lại: vẫn \"Đã báo sai\" (khoá), nhãn AI",
+  "ok": false,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của (AHK) và (ABC) qua A, song song BC; góc cần tìm bằng góc AMS.\nAM = \n𝑎\n2\n2\na\n\t​\n\n"
+ }
+]

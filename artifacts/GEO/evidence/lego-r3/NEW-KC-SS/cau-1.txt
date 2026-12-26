@@ -1,0 +1,341 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+tính khoảng cách giữa hai đường thẳng song song trong hình lập phương
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình lập phương
+Đáy
+Hình vuông
+Quan hệ
+Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)
+Câu hỏi
+Khoảng cách hai đường thẳng song song
+Đề bài
+Khớp đủ
+Cho hình lập phương 
+𝐴
+𝐵
+𝐶
+𝐷
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+𝐷
+′
+ABCD.A
+′
+B
+′
+C
+′
+D
+′
+ có cạnh bằng 
+𝑎
+a.
+a) Tính khoảng cách giữa cạnh 
+𝐴
+′
+𝐷
+′
+A
+′
+D
+′
+ với cạnh 
+𝐵
+𝐶
+BC
+b) Tính khoảng cách giữa cạnh 
+𝐴
+𝐴
+′
+AA
+′
+ với mặt phẳng 
+(
+𝐵
+𝐷
+𝐷
+′
+𝐵
+′
+)
+(BDD
+′
+B
+′
+)
+c) Tính khoảng cách giữa mặ phẳng 
+(
+𝐴
+𝐷
+𝐷
+′
+𝐴
+′
+)
+(ADD
+′
+A
+′
+) với 
+(
+𝐵
+𝐶
+𝐶
+′
+𝐵
+′
+)
+(BCC
+′
+B
+′
+)
+Đáp số: a) 
+𝑎
+2
+a
+2
+	​
+
+; b) 
+𝑎
+2
+2
+2
+a
+2
+	​
+
+	​
+
+; c) 
+𝑎
+a
+
+Lời giải theo đề gốc
+
+a) 
+𝐴
+′
+𝐷
+′
+∥
+𝐵
+𝐶
+⇒
+𝑑
+(
+𝐴
+′
+𝐷
+′
+,
+𝐵
+𝐶
+)
+=
+𝑑
+(
+𝐴
+′
+,
+𝐵
+𝐶
+)
+=
+𝐴
+′
+𝐵
+=
+𝑎
+2
+A
+′
+D
+′
+∥BC⇒d(A
+′
+D
+′
+,BC)=d(A
+′
+,BC)=A
+′
+B=a
+2
+	​
+
+.
+b) 
+𝐴
+𝐴
+′
+∥
+𝐵
+𝐵
+′
+⇒
+𝐴
+𝐴
+′
+∥
+(
+𝐵
+𝐷
+𝐷
+′
+𝐵
+′
+)
+⇒
+𝑑
+=
+𝑑
+(
+𝐴
+,
+(
+𝐵
+𝐷
+𝐷
+′
+𝐵
+′
+)
+)
+=
+1
+2
+𝐴
+𝐶
+=
+𝑎
+2
+2
+AA
+′
+∥BB
+′
+⇒AA
+′
+∥(BDD
+′
+B
+′
+)⇒d=d(A,(BDD
+′
+B
+′
+))=
+2
+1
+	​
+
+AC=
+2
+a
+2
+	​
+
+	​
+
+.
+c) 
+(
+𝐴
+𝐷
+𝐷
+′
+𝐴
+′
+)
+∥
+(
+𝐵
+𝐶
+𝐶
+′
+𝐵
+′
+)
+⇒
+𝑑
+=
+𝑑
+(
+𝐴
+,
+(
+𝐵
+𝐶
+𝐶
+′
+𝐵
+′
+)
+)
+=
+𝐴
+𝐵
+=
+𝑎
+(ADD
+′
+A
+′
+)∥(BCC
+′
+B
+′
+)⇒d=d(A,(BCC
+′
+B
+′
+))=AB=a.
+
+Nguồn: Chuyên đề Quan hệ vuông góc Toán 11 KNTT (Phan Nhật Linh), trang 148, Ví dụ 21
+
+Dùng bài này
+Chỉnh đề
+Tạo mới với AI
+➘ tính khoảng cách giữa hai đường thẳng song song tr

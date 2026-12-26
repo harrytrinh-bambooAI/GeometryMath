@@ -1,0 +1,61 @@
+[
+ {
+  "name": "gợi ý",
+  "ok": null,
+  "obs": [
+   {
+    "code": "lop11-075",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "cd6-cd244-277",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "l11d6-132",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "l11d6-162",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "l11d6-164",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "l11d6-169",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "l11d6-45",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "l11d6-69",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "lop11-169",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "oxyz-073",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "t4-cd1-c14",
+    "tier": "Khác đáy"
+   },
+   {
+    "code": "t4-cd10-c12",
+    "tier": "Khác đáy"
+   }
+  ]
+ },
+ {
+  "name": "SCRIPT-ERROR",
+  "ok": false,
+  "obs": "locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('s2e4-lego-solve').first()\u001b[22m\n"
+ }
+]

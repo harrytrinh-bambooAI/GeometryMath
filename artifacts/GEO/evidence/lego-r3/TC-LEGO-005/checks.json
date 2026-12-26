@@ -1,0 +1,58 @@
+[
+ {
+  "name": "390 4 thẻ đúng",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": "Hình vuông",
+   "Q": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)",
+   "C": "Góc hai mặt phẳng / góc nhị diện"
+  }
+ },
+ {
+  "name": "390 có bài Khớp đủ",
+  "ok": true,
+  "obs": [
+   {
+    "code": "l11d3-69",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "l11d3-74",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "l11d3-75",
+    "tier": "Khớp đủ"
+   }
+  ]
+ },
+ {
+  "name": "1440 4 thẻ đúng",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": "Hình vuông",
+   "Q": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)",
+   "C": "Góc hai mặt phẳng / góc nhị diện"
+  }
+ },
+ {
+  "name": "1440 có bài Khớp đủ",
+  "ok": true,
+  "obs": [
+   {
+    "code": "l11d3-69",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "l11d3-74",
+    "tier": "Khớp đủ"
+   },
+   {
+    "code": "l11d3-75",
+    "tier": "Khớp đủ"
+   }
+  ]
+ }
+]

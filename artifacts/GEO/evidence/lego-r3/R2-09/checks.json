@@ -1,0 +1,42 @@
+[
+ {
+  "name": "trước",
+  "ok": null,
+  "obs": {
+   "sol": true,
+   "src": "nguon"
+  }
+ },
+ {
+  "name": "có đề xuất",
+  "ok": true,
+  "obs": "thêm câu tính thể tích\nTôi đề xuất một thay đổi, thầy cô xem trước và sau."
+ },
+ {
+  "name": "sau Nhận",
+  "ok": null,
+  "obs": {
+   "parts": 3,
+   "src": null,
+   "ans": null,
+   "err": null,
+   "machine": [
+    "review",
+    "Lời giải chưa cập nhật theo đề mới"
+   ]
+  }
+ },
+ {
+  "name": "bài kho: sau Nhận vẫn còn lời giải",
+  "ok": false,
+  "obs": {
+   "sol": null,
+   "note": "Lời giải chưa cập nhật theo đề mới"
+  }
+ },
+ {
+  "name": "mất lời giải thì có nút \"Tạo lời giải\" và nói lý do",
+  "ok": true,
+  "obs": "Bản nháp\nCần xem lại\nAI soạn (giả lập)\n\nLời giải chưa cập nhật theo đề mới\n\nCho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\n𝐷\nS.ABCD có đáy là hình vuông cạnh \n𝑎\na và \n𝑆\n𝐴\n⊥\n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\nSA⊥(ABCD).\na) Chứng minh \n(\n𝑆\n𝐴\n𝐶\n)\n⊥\n(\n𝑆\n𝐵\n𝐷\n)\n(SAC)⊥(SBD).\nb) Tính số đo góc nhị diện \n[\n𝐶\n,\n𝑆\n𝐴\n,\n𝐷\n]\n[C,SA,D].\nc) Tính thể tích khối chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\n𝐷\nS.ABCD.\n\nBản nháp chưa có lời giải cho đề này.\n\nKiểm tra lại\nChốt đề\nChỉnh đề\nThêm ý hỏi\nTạo bản khác\nBỏ\nHoàn tác"
+ }
+]

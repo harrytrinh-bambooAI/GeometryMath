@@ -1,0 +1,129 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+hình chóp đáy hình vuông, SA vuông góc đáy, tính thể tích, câu cơ bản mức nhận biết
+Mời thầy cô xem bài gợi ý.
+thêm câu tính góc giữa SC và mặt đáy
+Tôi đề xuất một thay đổi, thầy cô xem trước và sau.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp đang có
+Đáp số: đã kiểm chứng
+Cho hình chóp tứ giác 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+3
+𝑎
+3a, cạnh bên 
+𝑆
+𝐴
+SA vuông góc với mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) và 
+𝑆
+𝐵
+=
+5
+𝑎
+SB=5a.
+a) Tính độ dài cạnh 
+𝑆
+𝐴
+SA theo 
+𝑎
+a.
+b) Tính thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD theo 
+𝑎
+a.
+Đáp số: a) 4a; b) 
+12
+𝑎
+3
+12a
+3
+Đề xuất của AI · so sánh trước / sau
+Máy chưa kiểm
+TRƯỚC · bản nháp hiện tại
+(thêm mới)
+SAU · đề xuất
+c) Tính góc giữa đường thẳng 
+𝑆
+𝐶
+SC và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) (làm tròn đến độ).
+
+Nguồn: nháp hiện tại
+
+Chưa chắc: Với dữ kiện hiện tại, góc này không phải góc đặc biệt nên tôi ghi thêm yêu cầu làm tròn đến độ. Nếu lớp chưa dùng máy tính cho dạng này, thầy/cô có thể đổi dữ kiện hoặc yêu cầu tính tan của góc.
+
+Nhận
+Sửa tay
+Bác
+Hoàn tác
+Chưa có gì được lưu cho tới khi cô bấm Nhận
+➘ đề xuất AI thật

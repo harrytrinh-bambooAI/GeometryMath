@@ -1,0 +1,27 @@
+[
+ {
+  "name": "máy",
+  "ok": null,
+  "obs": {
+   "chip": "Cần xem lại",
+   "n": "Máy không tính lại được đáp số vì hình do AI tự đặt toạ độ (chỉ kiểm được quan hệ, không kiểm được số đo). Thầy cô kiểm đáp số trước khi chốt.",
+   "api": [
+    "review",
+    "Máy không tính lại được đáp số vì hình do AI tự đặt toạ độ (chỉ kiểm được quan hệ, không kiểm được số đo). Thầy cô kiểm đáp số trước khi chốt."
+   ]
+  }
+ },
+ {
+  "name": "\"Cần xem lại\" có dòng lý do dưới nhãn",
+  "ok": true,
+  "obs": {
+   "chip": "Cần xem lại",
+   "n": "Máy không tính lại được đáp số vì hình do AI tự đặt toạ độ (chỉ kiểm được quan hệ, không kiểm được số đo). Thầy cô kiểm đáp số trước khi chốt."
+  }
+ },
+ {
+  "name": "sau chốt: có dòng lý do?",
+  "ok": null,
+  "obs": false
+ }
+]

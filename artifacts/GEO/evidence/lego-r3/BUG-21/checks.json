@@ -1,0 +1,59 @@
+[
+ {
+  "name": "lần 1",
+  "ok": null,
+  "obs": {
+   "ms": 4051,
+   "t": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nCâu 16. Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\n𝐷\nS.ABCD, đáy \n𝐴\n𝐵\n𝐶\n𝐷\nABCD là hình vuông cạnh bằng \n2\n2. Cạnh bên \n𝑆\n𝐴\n=\n2\n2\nSA=2\n2\n\t​\n\n. \nNghi in lỗi 1\nHình chiếu vuông góc của đỉnh \n𝑆\nS trên mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) là điểm \n𝐼\nI của thuộc đoạn \n𝐴\n𝐶\nAC thỏa \n𝐴\n𝐶\n=\n4\n𝐴\n𝐼\nAC=4AI.\nSửa chữ ô này\nđúng\nKhoảng cách giữa đường thẳng \n𝐴\n𝐷\nAD và \n𝑆\n𝐵\nSB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt.",
+   "calls": "46 | 114144 | 17884 | 320214 | 0"
+  }
+ },
+ {
+  "name": "lần 1: không lọt \"Điền đáp số\"",
+  "ok": true,
+  "obs": "\udc35\nSB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt."
+ },
+ {
+  "name": "lần 1: vẫn đủ câu hỏi (làm tròn … phần trăm)",
+  "ok": true,
+  "obs": "trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt."
+ },
+ {
+  "name": "lần 2",
+  "ok": null,
+  "obs": {
+   "ms": 4578,
+   "t": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nCâu 16. Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\n𝐷\nS.ABCD, đáy \n𝐴\n𝐵\n𝐶\n𝐷\nABCD là hình vuông cạnh bằng \n2\n2. Cạnh bên \n𝑆\n𝐴\n=\n2\n2\nSA=2\n2\n\t​\n\n. \nNghi in lỗi 1\nHình chiếu vuông góc của đỉnh \n𝑆\nS trên mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) là điểm \n𝐼\nI của thuộc đoạn \n𝐴\n𝐶\nAC thỏa \n𝐴\n𝐶\n=\n4\n𝐴\n𝐼\nAC=4AI.\nSửa chữ ô này\nđúng\nKhoảng cách giữa đường thẳng \n𝐴\n𝐷\nAD và \n𝑆\n𝐵\nSB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt.",
+   "calls": "47 | 115873 | 18278 | 325604 | 0"
+  }
+ },
+ {
+  "name": "lần 2: không lọt \"Điền đáp số\"",
+  "ok": true,
+  "obs": "\udc35\nSB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt."
+ },
+ {
+  "name": "lần 2: vẫn đủ câu hỏi (làm tròn … phần trăm)",
+  "ok": true,
+  "obs": "trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt."
+ },
+ {
+  "name": "lần 3",
+  "ok": null,
+  "obs": {
+   "ms": 4554,
+   "t": "Đề tôi đọc được\n1 chỗ chưa chắc\nChỗ nghi đề in lỗi (máy giữ nguyên chữ trong ảnh): điểm $I$ của thuộc đoạn (có thể là: điểm $I$ thuộc đoạn).\nĐỀ ĐÃ CHÉP LẠI · sửa trực tiếp\n\nCâu 16. Cho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\n𝐷\nS.ABCD, đáy \n𝐴\n𝐵\n𝐶\n𝐷\nABCD là hình vuông cạnh bằng \n2\n2. Cạnh bên \n𝑆\n𝐴\n=\n2\n2\nSA=2\n2\n\t​\n\n. \nNghi in lỗi 1\nHình chiếu vuông góc của đỉnh \n𝑆\nS trên mặt phẳng \n(\n𝐴\n𝐵\n𝐶\n𝐷\n)\n(ABCD) là điểm \n𝐼\nI của thuộc đoạn \n𝐴\n𝐶\nAC thỏa \n𝐴\n𝐶\n=\n4\n𝐴\n𝐼\nAC=4AI.\nSửa chữ ô này\nđúng\nKhoảng cách giữa đường thẳng \n𝐴\n𝐷\nAD và \n𝑆\n𝐵\nSB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt.",
+   "calls": "48 | 117602 | 18673 | 331004 | 0"
+  }
+ },
+ {
+  "name": "lần 3: không lọt \"Điền đáp số\"",
+  "ok": true,
+  "obs": "\udc35\nSB bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?\n\nĐề in có thể sai, máy vẫn chép đúng như trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt."
+ },
+ {
+  "name": "lần 3: vẫn đủ câu hỏi (làm tròn … phần trăm)",
+  "ok": true,
+  "obs": "trong ảnh. Thầy cô soát các chỗ có nhãn \"Nghi in lỗi\":\nđiểm \n𝐼\nI của thuộc đoạn (có thể là: điểm \n𝐼\nI thuộc đoạn)\n\nÔ vàng là chỗ AI chưa chắc. Nhãn \"Cần xem lại\" giữ nguyên đến khi máy kiểm lại đạt."
+ }
+]

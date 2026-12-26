@@ -1,0 +1,288 @@
+Bài gần nhất
+Khác đáy
+Cho khối lăng trụ đứng 
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+ABC.A
+′
+B
+′
+C
+′
+ có đáy 
+𝐴
+𝐵
+𝐶
+ABC là tam giác vuông cân tại 
+𝐴
+A, cạnh bên 
+𝐴
+𝐴
+′
+=
+2
+𝑎
+AA
+′
+=2a, góc giữa hai mặt phẳng 
+(
+𝐴
+′
+𝐵
+𝐶
+)
+(A
+′
+BC) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng 
+30
+∘
+30
+∘
+. Thể tích của khối lăng trụ đã cho bằng:
+A. 
+24
+𝑎
+3
+24a
+3
+.
+B. 
+8
+3
+𝑎
+3
+3
+8
+	​
+
+a
+3
+.
+C. 
+8
+𝑎
+3
+8a
+3
+.
+D. 
+8
+9
+𝑎
+3
+9
+8
+	​
+
+a
+3
+.
+Đáp số: A
+
+Lời giải theo đề gốc
+
+Xem lời giải từng bước
+Gọi 
+𝑀
+M là trung điểm của 
+𝐵
+𝐶
+BC. Khi đó, 
+𝐴
+𝑀
+⊥
+𝐵
+𝐶
+AM⊥BC mà 
+𝐵
+𝐶
+⊥
+𝐴
+𝐴
+′
+BC⊥AA
+′
+ nên 
+𝐵
+𝐶
+⊥
+(
+𝐴
+′
+𝐴
+𝑀
+)
+BC⊥(A
+′
+AM). Do đó, góc giữa hai mặt phẳng 
+(
+𝐴
+′
+𝐵
+𝐶
+)
+(A
+′
+BC) và 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) là góc 
+𝐴
+′
+𝑀
+𝐴
+^
+A
+′
+MA
+ nên 
+𝐴
+′
+𝑀
+𝐴
+^
+=
+30
+∘
+A
+′
+MA
+=30
+∘
+. Ta có: 
+𝐴
+𝑀
+=
+𝐴
+′
+𝐴
+tan
+⁡
+30
+∘
+=
+2
+𝑎
+3
+AM=
+tan30
+∘
+A
+′
+A
+	​
+
+=2a
+3
+	​
+
+; 
+𝐵
+𝐶
+=
+2
+𝐴
+𝑀
+=
+4
+𝑎
+3
+BC=2AM=4a
+3
+	​
+
+ suy ra 
+𝑆
+𝐴
+𝐵
+𝐶
+=
+1
+2
+𝐴
+𝑀
+⋅
+𝐵
+𝐶
+=
+12
+𝑎
+2
+S
+ABC
+	​
+
+=
+2
+1
+	​
+
+AM⋅BC=12a
+2
+. Vậy 
+𝑉
+𝐴
+𝐵
+𝐶
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+=
+𝐴
+𝐴
+′
+⋅
+𝑆
+𝐴
+𝐵
+𝐶
+=
+24
+𝑎
+3
+V
+ABC.A
+′
+B
+′
+C
+′
+	​
+
+=AA
+′
+⋅S
+ABC
+	​
+
+=24a
+3
+.
+
+Nguồn: chuyen de quan he vuong goc trong khong gian toan 11 ctst, trang 472, Câu 11
+
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện

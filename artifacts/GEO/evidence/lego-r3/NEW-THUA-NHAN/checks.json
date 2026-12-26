@@ -1,0 +1,118 @@
+[
+ {
+  "name": "bài có nút trong kho",
+  "ok": null,
+  "obs": {
+   "node": "C.VT.THUA-NHAN",
+   "so": 3
+  }
+ },
+ {
+  "name": "câu 1",
+  "ok": null,
+  "obs": {
+   "q": "qua ba điểm không thẳng hàng xác định được bao nhiêu mặt phẳng",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "sug": [],
+   "hit": [],
+   "matched": {
+    "items": 0,
+    "forms": 0
+   },
+   "reply": "Chưa có bài nào gần điều kiện này."
+  }
+ },
+ {
+  "name": "câu 1 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "qua ba điểm không thẳng hàng xác định được bao nhiêu mặt phẳng",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "reply": "Chưa có bài nào gần điều kiện này."
+  }
+ },
+ {
+  "name": "câu 1 ra bài đúng nút trong 5 bài đầu",
+  "ok": false,
+  "obs": {
+   "q": "qua ba điểm không thẳng hàng xác định được bao nhiêu mặt phẳng",
+   "sug": []
+  }
+ },
+ {
+  "name": "câu 2",
+  "ok": null,
+  "obs": {
+   "q": "bài về tính chất thừa nhận và cách xác định mặt phẳng",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "sug": [],
+   "hit": [],
+   "matched": {
+    "items": 0,
+    "forms": 0
+   },
+   "reply": "Chưa có bài nào gần điều kiện này."
+  }
+ },
+ {
+  "name": "câu 2 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "bài về tính chất thừa nhận và cách xác định mặt phẳng",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "reply": "Chưa có bài nào gần điều kiện này."
+  }
+ },
+ {
+  "name": "câu 2 ra bài đúng nút trong 5 bài đầu",
+  "ok": false,
+  "obs": {
+   "q": "bài về tính chất thừa nhận và cách xác định mặt phẳng",
+   "sug": []
+  }
+ },
+ {
+  "name": "câu 3",
+  "ok": null,
+  "obs": {
+   "q": "vì sao cái kiềng ba chân đứng vững",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "sug": [],
+   "hit": [],
+   "matched": {
+    "items": 0,
+    "forms": 0
+   },
+   "reply": "Chưa có bài nào gần điều kiện này."
+  }
+ },
+ {
+  "name": "câu 3 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "vì sao cái kiềng ba chân đứng vững",
+   "tags": {
+    "C": "Tính chất thừa nhận, cách xác định mặt phẳng"
+   },
+   "reply": "Chưa có bài nào gần điều kiện này."
+  }
+ },
+ {
+  "name": "câu 3 ra bài đúng nút trong 5 bài đầu",
+  "ok": false,
+  "obs": {
+   "q": "vì sao cái kiềng ba chân đứng vững",
+   "sug": []
+  }
+ }
+]

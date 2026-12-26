@@ -1,0 +1,92 @@
+[
+ {
+  "name": "390 \"Tôi chưa nhận ra hình nào\"",
+  "ok": true
+ },
+ {
+  "name": "390 không thẻ, không bài",
+  "ok": true
+ },
+ {
+  "name": "390 4 nút đều viền (BUG-06)",
+  "ok": true,
+  "obs": [
+   [
+    "Chóp tứ giác S.ABCD",
+    "btn ghost"
+   ],
+   [
+    "Lăng trụ tam giác ABC.A'B'C'",
+    "btn ghost"
+   ],
+   [
+    "Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)",
+    "btn ghost"
+   ],
+   [
+    "Chóp tam giác S.ABC",
+    "btn ghost"
+   ]
+  ]
+ },
+ {
+  "name": "1024 \"Tôi chưa nhận ra hình nào\"",
+  "ok": true
+ },
+ {
+  "name": "1024 không thẻ, không bài",
+  "ok": true
+ },
+ {
+  "name": "1024 4 nút đều viền (BUG-06)",
+  "ok": true,
+  "obs": [
+   [
+    "Chóp tứ giác S.ABCD",
+    "btn ghost"
+   ],
+   [
+    "Lăng trụ tam giác ABC.A'B'C'",
+    "btn ghost"
+   ],
+   [
+    "Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)",
+    "btn ghost"
+   ],
+   [
+    "Chóp tam giác S.ABC",
+    "btn ghost"
+   ]
+  ]
+ },
+ {
+  "name": "1440 \"Tôi chưa nhận ra hình nào\"",
+  "ok": true
+ },
+ {
+  "name": "1440 không thẻ, không bài",
+  "ok": true
+ },
+ {
+  "name": "1440 4 nút đều viền (BUG-06)",
+  "ok": true,
+  "obs": [
+   [
+    "Chóp tứ giác S.ABCD",
+    "btn ghost"
+   ],
+   [
+    "Lăng trụ tam giác ABC.A'B'C'",
+    "btn ghost"
+   ],
+   [
+    "Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)",
+    "btn ghost"
+   ],
+   [
+    "Chóp tam giác S.ABC",
+    "btn ghost"
+   ]
+  ]
+ }
+]

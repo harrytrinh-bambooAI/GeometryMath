@@ -1,0 +1,16 @@
+[
+ {
+  "name": "API draft của GV thứ 5 (cùng đề, đã có 3 đúng + 1 sai)",
+  "ok": null,
+  "obs": {
+   "src": "ai",
+   "confirmed": 3,
+   "threshold": 3
+  }
+ },
+ {
+  "name": "GV khác KHÔNG thấy \"đã được 3 thầy cô kiểm\" sau khi có người báo sai",
+  "ok": false,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nGọi M là trung điểm BC. AM ⊥ BC và SA ⊥ BC nên BC ⊥ (SAM).\nHK ∥ BC nên giao tuyến của ("
+ }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "name": "câu hỏi + số bài theo lựa chọn",
+  "ok": null,
+  "obs": {
+   "facet": "H",
+   "question": "Thầy cô muốn hình gì?",
+   "options": [
+    {
+     "code": "H.CHOP.TUG",
+     "name": "Chóp tứ giác S.ABCD",
+     "items": 648
+    },
+    {
+     "code": "H.CHOP.TG",
+     "name": "Chóp tam giác S.ABC",
+     "items": 284
+    },
+    {
+     "code": "H.CHOP",
+     "name": "Hình chóp",
+     "items": 14
+    }
+   ]
+  }
+ },
+ {
+  "name": "matched",
+  "ok": null,
+  "obs": {
+   "items": 0,
+   "forms": 407
+  }
+ },
+ {
+  "name": "chữ trên màn",
+  "ok": null,
+  "obs": "Soạn đề\n1 · Tìm đề\n2 · Chỉnh đề\n3 · Chốt đề\nAI giả lập\nRa đề mới\nTrao đổi\nTôi muốn tạo bài tập với hình chóp\nThầy cô muốn hình gì?\nYêu cầu của thầy cô\nỞ đây chỉ ra đề hình học\nGửi\nTôi hiểu là\nBấm vào thẻ để sửa\nHình\nHình chóp\n\nThầy cô muốn hình gì?\n\nChóp tứ giác S.ABCD\nChóp tam giác S.ABC\nHình chóp\n\nHoặc gõ câu trả lời vào ô trao đổi."
+ },
+ {
+  "name": "gợi ý có bài lô l11d6-",
+  "ok": true,
+  "obs": [
+   "l11d6-165",
+   "l11d6-38"
+  ]
+ },
+ {
+  "name": "l11d6- mở được l11d6-165",
+  "ok": true,
+  "obs": 200
+ },
+ {
+  "name": "gợi ý có bài lô cd6-",
+  "ok": true,
+  "obs": [
+   "cd6-cd244-277",
+   "cd6-ct100-7",
+   "cd6-ct115-11",
+   "cd6-kn245-40",
+   "cd6-tl97-106",
+   "cd6-cd246-278",
+   "cd6-tl94-81",
+   "cd6-cd78-48"
+  ]
+ },
+ {
+  "name": "cd6- mở được cd6-cd244-277",
+  "ok": true,
+  "obs": 200
+ },
+ {
+  "name": "item lô mới mở trên màn",
+  "ok": null,
+  "obs": {
+   "code": "l11d6-165",
+   "tier": "Khớp đủ"
+  }
+ }
+]

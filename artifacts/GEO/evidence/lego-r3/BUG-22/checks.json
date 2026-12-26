@@ -1,0 +1,26 @@
+[
+ {
+  "name": "parts",
+  "ok": null,
+  "obs": [
+   "a) Tính góc giữa hai đường thẳng $SA$ và $BC$.",
+   "b) Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$.",
+   "c) Tính số đo của góc nhị diện $[B,SA,C]$.",
+   "d) Tính khoảng cách từ $B$ đến mặt phẳng $(SAC)$.",
+   "e) Tính khoảng cách giữa hai đường thẳng $SA$ và $BC$.",
+   "g) Tính thể tích của khối chóp $S.ABC$."
+  ]
+ },
+ {
+  "name": "cd6-cd244-277: ý không còn dính \"g|\"",
+  "ok": true,
+  "obs": [
+   "a) Tính góc giữa hai đường thẳng $SA$ và $BC$.",
+   "b) Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$.",
+   "c) Tính số đo của góc nhị diện $[B,SA,C]$.",
+   "d) Tính khoảng cách từ $B$ đến mặt phẳng $(SAC)$.",
+   "e) Tính khoảng cách giữa hai đường thẳng $SA$ và $BC$.",
+   "g) Tính thể tích của khối chóp $S.ABC$."
+  ]
+ }
+]

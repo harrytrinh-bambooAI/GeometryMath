@@ -1,0 +1,228 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+soạn bài về hình chóp đều tứ giác cạnh đáy a, góc giữa mặt bên và đáy
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Góc hai mặt phẳng / góc nhị diện
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.
+
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a, cạnh bên bằng 
+𝑎
+5
+2
+2
+a
+5
+	​
+
+	​
+
+. Gọi 
+𝑂
+O là tâm của đáy và 
+𝑀
+M là trung điểm của 
+𝐶
+𝐷
+CD.
+a) Tính góc giữa mặt bên 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD) và mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+b) Từ kết quả câu a), tính góc giữa hai mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) và 
+(
+𝑆
+𝐶
+𝐷
+)
+(SCD).
+Đáp số (máy chưa kiểm): a) 60°; b) 60°
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Vì S.ABCD là hình chóp tứ giác đều nên SO ⊥ (ABCD) và AC = 
+𝑎
+2
+a
+2
+	​
+
+, suy ra OC = 
+𝑎
+2
+2
+2
+a
+2
+	​
+
+	​
+
+. Tam giác SOC vuông tại O nên SO = 
+(
+𝑎
+5
+2
+)
+2
+−
+(
+𝑎
+2
+2
+)
+2
+(
+2
+a
+5
+	​
+
+	​
+
+)
+2
+−(
+2
+a
+2
+	​
+
+	​
+
+)
+2
+	​
+
+ = 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+.
+Ta có (SCD) ∩ (ABCD) = CD. M là trung điểm CD nên OM ⊥ CD, và SC = SD nên SM ⊥ CD. Do đó góc giữa (SCD) và (ABCD) là góc SMO.
+Trong tam giác SOM vuông tại O có OM = 
+𝑎
+2
+2
+a
+	​
+
+ và tan SMO = SO / OM = 
+𝑎
+3
+2
+𝑎
+2
+2
+a
+	​
+
+2
+a
+3
+	​
+
+	​
+
+	​
+
+ = 
+3
+3
+	​
+
+. Suy ra góc SMO = 60°.
+Gọi N là trung điểm AB. Hai mặt phẳng (SAB) và (SCD) có điểm chung S và AB ∥ CD, nên giao tuyến của chúng là đường thẳng d đi qua S, song song với AB và CD.
+Vì SN ⊥ AB và SM ⊥ CD nên SN ⊥ d và SM ⊥ d. Do đó góc giữa (SAB) và (SCD) là góc giữa hai đường thẳng SN và SM.
+Theo câu a, góc SMN = 60°, mà tam giác SMN cân tại S (SM = SN) nên là tam giác đều. Suy ra góc MSN = 60°.
+Vậy
+a) góc giữa (SCD) và (ABCD) bằng 60°;
+b) góc giữa (SAB) và (SCD) bằng 60°.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

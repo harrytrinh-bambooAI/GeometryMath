@@ -1,0 +1,760 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+cho em câu chóp tứ giác đều, tính thể tích
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bài gợi ý
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Gọi 
+𝑀
+M là trung điểm 
+𝑆
+𝐴
+SA. Biết mặt phẳng 
+(
+𝑀
+𝐶
+𝐷
+)
+(MCD) vuông góc với mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB). Thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+Khớp đủ
+Cho khối chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+𝑎
+a, tâm 
+𝑂
+O; cạnh bên bằng 
+𝑎
+3
+a
+3
+	​
+
+. Gọi 
+𝑀
+M là trung điểm của 
+𝐶
+𝐷
+CD, 
+𝐻
+H là điểm đối xứng của 
+𝑂
+O qua 
+𝑆
+𝑀
+SM. Thể tích khối đa diện 
+𝐴
+𝐵
+𝐶
+𝐷
+𝑆
+𝐻
+ABCDSH bằng
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD. Gọi 
+𝐻
+H là hình hộp chữ nhật có bốn đỉnh là bốn trung điểm của các cạnh bên 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD và bốn đỉnh còn lại nằm trong mặt đáy 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) (tham khảo hình vẽ). Biết thể tích khối hộp 
+𝐻
+H là 
+𝑉
+V. Thể tích của khối chóp đã cho bằng
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy cạnh 
+𝑎
+a và chiều cao 
+𝑆
+𝑂
+=
+2
+𝑎
+SO=2a. Gọi 
+𝑀
+,
+𝑁
+,
+𝑃
+,
+𝑄
+M,N,P,Q lần lượt là trung điểm của 
+𝑆
+𝐴
+,
+𝑆
+𝐵
+,
+𝑆
+𝐶
+,
+𝑆
+𝐷
+SA,SB,SC,SD. Thể tích khối chóp cụt đều 
+𝐴
+𝐵
+𝐶
+𝐷
+.
+𝑀
+𝑁
+𝑃
+𝑄
+ABCD.MNPQ bằng 
+𝑉
+=
+𝑚
+𝑛
+𝑎
+3
+V=
+n
+m
+	​
+
+a
+3
+ với 
+𝑚
+𝑛
+n
+m
+	​
+
+ là phân số tối giản và 
+𝑚
+,
+𝑛
+∈
+𝑍
+m,n∈Z. Tính giá trị biểu thức 
+𝑇
+=
+𝑚
++
+24
+𝑛
+T=m+24n.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có các cạnh đều bằng 
+2
+𝑎
+2a. Tính thể tích 
+𝑉
+V của khối nón có đỉnh 
+𝑆
+S và đường tròn đáy là đường tròn nội tiếp tứ giác 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a. Tam giác 
+𝑆
+𝐴
+𝐵
+SAB có diện tích bằng 
+2
+𝑎
+2
+2a
+2
+. Thể tích của khối nón có đỉnh 
+𝑆
+S và đường tròn đáy nội tiếp tứ giác 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy 
+𝑎
+a, cạnh bên 
+𝑆
+𝐴
+=
+𝑎
+5
+2
+SA=
+2
+a
+5
+	​
+
+	​
+
+. Gọi 
+𝑆
+𝑀
+SM, 
+𝑆
+𝑁
+SN lần lượt là đường cao của tam giác 
+𝑆
+𝐴
+𝐷
+SAD và 
+𝑆
+𝐵
+𝐶
+SBC.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a. Khoảng cách từ trọng tâm 
+𝐺
+G của tam giác 
+𝑆
+𝐴
+𝐶
+SAC đến mặt phẳng 
+(
+𝑆
+𝐵
+𝐶
+)
+(SBC) bằng 
+𝑎
+6
+9
+9
+a
+6
+	​
+
+	​
+
+. Tính thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD.
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh 
+𝐴
+𝐵
+=
+𝑎
+AB=a, góc giữa đường thẳng 
+𝑆
+𝐴
+SA và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+)
+(ABC) bằng 
+45
+∘
+45
+∘
+. Thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là
+Khớp đủ
+Cho khối chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a. Biết 
+𝐴
+𝑆
+𝐶
+^
+=
+90
+∘
+ASC
+=90
+∘
+, tính thể tích 
+𝑉
+V của khối chóp đó.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh bằng 
+6
+6
+	​
+
+, cạnh bên tạo với đáy một góc bằng 
+60
+∘
+60
+∘
+. Thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng bao nhiêu?
+Khớp đủ
+Cho khối chóp tứ giác đều có tất cả các cạnh bằng 
+3
+2
+3
+2
+	​
+
+. Tính thể tích của khối chóp đã cho.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông cạnh 
+𝑎
+a. Gọi 
+𝑀
+M là trung điểm 
+𝑆
+𝐴
+SA. Biết mặt phẳng 
+(
+𝑀
+𝐶
+𝐷
+)
+(MCD) vuông góc với mặt phẳng 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB). Thể tích của khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD bằng
+A. 
+𝑎
+3
+3
+3
+	​
+
+a
+3
+	​
+
+.
+B. 
+𝑎
+3
+5
+2
+2
+a
+3
+5
+	​
+
+	​
+
+.
+C. 
+𝑎
+3
+3
+6
+6
+a
+3
+3
+	​
+
+	​
+
+.
+D. 
+𝑎
+3
+5
+6
+6
+a
+3
+5
+	​
+
+	​
+
+.
+Đáp số: C
+
+Lời giải theo đề gốc
+
+Gọi 
+𝑁
+=
+(
+𝑀
+𝐶
+𝐷
+)
+∩
+𝑆
+𝐵
+N=(MCD)∩SB, suy ra 
+𝑁
+N là trung điểm 
+𝑆
+𝐵
+SB. Gọi 
+𝑃
+,
+𝑄
+,
+𝑅
+P,Q,R lần lượt là trung điểm 
+𝑀
+𝑁
+,
+𝐶
+𝐷
+,
+𝐴
+𝐵
+⇒
+{
+𝑆
+𝑃
+⊥
+𝑀
+𝑁
+
+
+𝑄
+𝑃
+⊥
+𝑀
+𝑁
+MN,CD,AB⇒{
+SP⊥MN
+QP⊥MN
+	​
+
+ nên 
+90
+∘
+=
+(
+(
+𝑀
+𝐶
+𝐷
+)
+,
+(
+𝑆
+𝐴
+𝐵
+)
+)
+=
+𝑄
+𝑃
+𝑆
+^
+90
+∘
+=((MCD),(SAB))=
+QPS
+	​
+
+. Xét tam giác 
+𝑆
+𝑄
+𝑅
+SQR, có 
+𝑄
+𝑃
+QP là đường trung tuyến và cũng là đường cao nên tam giác 
+𝑆
+𝑄
+𝑅
+SQR cân tại 
+𝑄
+⇒
+𝑆
+𝑄
+=
+𝑄
+𝑅
+=
+𝑎
+Q⇒SQ=QR=a. Tam giác vuông 
+𝑆
+𝑄
+𝑂
+SQO, có 
+𝑆
+𝑂
+=
+𝑆
+𝑄
+2
+−
+𝑄
+𝑂
+2
+=
+𝑎
+3
+2
+SO=
+SQ
+2
+−QO
+2
+	​
+
+=
+2
+a
+3
+	​
+
+	​
+
+. Vậy 
+𝑉
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+=
+1
+3
+𝑆
+𝐴
+𝐵
+𝐶
+𝐷
+⋅
+𝑆
+𝑂
+=
+𝑎
+3
+3
+6
+V
+S.ABCD
+	​
+
+=
+3
+1
+	​
+
+S
+ABCD
+	​
+
+⋅SO=
+6
+a
+3
+3
+	​
+
+	​
+
+. Chọn C.
+
+Nguồn: Bài tập trắc nghiệm thể tích khối đa diện vận dụng cao, trang 25, Câu 21
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ cho em câu chóp tứ giác đều, tính thể tích

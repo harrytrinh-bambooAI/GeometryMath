@@ -1,0 +1,48 @@
+[
+ {
+  "via": "ui390",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui390",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-d408-7188-ad36-224db61a88a8\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui390",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9b-d408-7188-ad36-224db61a88a8/messages",
+  "req": "{\"text\":\"hình trụ, khoảng cách giữa hai đường thẳng chéo nhau\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-d408-7188-ad36-224db61a88a8\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.TRU\",\"name\":\"Hình trụ\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.TRU\",\"name\":\"Hình trụ\"}]},{\"facet\":\"C\",\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.DT.XQ-TP\",\"name\":\"Diện tích xung quanh / toàn phần\"},{\"code\":\"C.DT.THIET-DIEN\",\"name\":\"Diện tích thiết diện\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.TT.CAT\",\"name\":\"Thể tích phần khối bị mặt phẳng chia\"}]}],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"hình trụ, khoảng cách giữa hai đường thẳng chéo nhau\"},{\"role\":\"assistant\",\"text\":\"Chưa có bài nào gần điều kiện này.\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-d74a-719b-84ad-b8c9bd893894\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9b-d74a-719b-84ad-b8c9bd893894/messages",
+  "req": "{\"text\":\"hình trụ, khoảng cách giữa hai đường thẳng chéo nhau\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9b-d74a-719b-84ad-b8c9bd893894\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.TRU\",\"name\":\"Hình trụ\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.TRU\",\"name\":\"Hình trụ\"}]},{\"facet\":\"C\",\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.DT.XQ-TP\",\"name\":\"Diện tích xung quanh / toàn phần\"},{\"code\":\"C.DT.THIET-DIEN\",\"name\":\"Diện tích thiết diện\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.TT.CAT\",\"name\":\"Thể tích phần khối bị mặt phẳng chia\"}]}],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"hình trụ, khoảng cách giữa hai đường thẳng chéo nhau\"},{\"role\":\"assistant\",\"text\":\"Chưa có bài nào gần điều kiện này.\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ }
+]

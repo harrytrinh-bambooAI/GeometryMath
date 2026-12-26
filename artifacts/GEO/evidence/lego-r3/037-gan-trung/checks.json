@@ -1,0 +1,43 @@
+[
+ {
+  "name": "đề sau sửa rất ít",
+  "ok": null,
+  "obs": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\widehat{BAC} = 120^\\circ$, $SA\\perp(ABC)$, SA = a√3/2 .. Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$."
+ },
+ {
+  "name": "gần trùng",
+  "ok": null,
+  "obs": {
+   "dup": false,
+   "saved": null
+  }
+ },
+ {
+  "name": "(gần y hệt) hiện thẻ so hai đề, chưa lưu",
+  "ok": true
+ },
+ {
+  "name": "\"Vẫn lưu bài mới\" sinh đúng một bản",
+  "ok": true,
+  "obs": {
+   "n0": [
+    "gv-01a2afa2-0ec6-704e-a378-b4d1b03aa341"
+   ],
+   "n1": [
+    "gv-01a2afa2-0ec6-704e-a378-b4d1b03aa341",
+    "gv-01a2afa2-2672-754c-821f-2d75c29d7f12"
+   ],
+   "saved": {
+    "docId": "01a2afa2-1d78-77f2-b3c9-cfe232143e28",
+    "added": true,
+    "form": {
+     "id": "cca6aa8e-7bdb-3e9b-b423-b5e53b409db3",
+     "name": "Chóp tam giác S.ABC · đáy tam giác cân · Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy) · Góc hai mặt phẳng / góc nhị diện",
+     "isNew": false,
+     "status": "moi-cho-soat"
+    },
+    "solutionLabel": "ai"
+   }
+  }
+ }
+]

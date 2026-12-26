@@ -1,0 +1,198 @@
+[
+ {
+  "name": "lần 1",
+  "ok": null,
+  "obs": {
+   "q": "soạn giúp tôi 1 bài thực tế về cái lều hình chóp để học sinh tính thể tích",
+   "t": {
+    "H": "Hình chóp",
+    "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý. Thầy cô muốn hình gì?",
+   "sug": [
+    {
+     "code": "cd6-cd244-277",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "cd6-kn246-41",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "ck5-t14",
+     "tier": "Khớp đủ"
+    }
+   ]
+  }
+ },
+ {
+  "name": "de-1",
+  "ok": null,
+  "obs": {
+   "ms": 18659,
+   "refusal": null,
+   "err": null,
+   "stem": "Một chiếc lều cắm trại có dạng hình chóp tứ giác đều $S.ABCD$, đáy $ABCD$ là hình vuông cạnh $3$ m. Gọi $O$ là tâm của đáy và $M$ là trung điểm của cạnh $BC$. Người ta đo được khoảng cách từ đỉnh lều $S$ đến điểm $M$ là $SM = 2{,}5$ m.",
+   "parts": [
+    "a) Tính chiều cao $SO$ của lều.",
+    "b) Tính thể tích không khí bên trong lều (bỏ qua độ dày của vải và khung lều).",
+    "c) Để đủ thoáng khí khi ngủ, mỗi người cần ít nhất $1{,}4$ m³ không khí trong lều. Hỏi lều đó chứa được tối đa bao nhiêu người ngủ (bỏ qua thể tích cơ thể người và đồ đạc)?"
+   ],
+   "answer": "a) 2 m; b) 6 m³; c) 4 người",
+   "solution": "Vì S.ABCD là hình chóp tứ giác đều, O là tâm đáy nên SO ⊥ (ABCD), suy ra SO ⊥ OM và tam giác SOM vuông tại O.\nTrong tam giác BCD, O là trung điểm BD và M là trung điểm BC nên OM là đường trung bình, do đó OM = CD / 2 = 3 / 2 = 1,5 m.\na) Theo định lí Pythagore trong tam giác SOM vuông tại O: SO = √(SM² − OM²) = √(2,5² − 1,5²) = √4 = 2 m.\nb) Diện tích đáy là S(ABCD) = 3² = 9 m², nên thể tích không khí trong lều là V = 9 · 2 / 3 = 6 m³.\nc) Gọi n là số người ngủ trong lều (n là số tự nhiên), ta cần 1,4 · n ≤ 6, tức là n ≤ 6 / 1,4 = 30 / 7 ≈ 4,29.\nVậy SO = 2 m, V = 6 m³ và lều chứa được tối đa 4 người.",
+   "machine": "review",
+   "calls": "20 | 50694 | 9202 | 161684 | 0"
+  }
+ },
+ {
+  "name": "de-1 chữ trần trên màn",
+  "ok": null,
+  "obs": [
+   "Trong tam giác BCD, O là trung điểm BD và M là trung điểm BC nên OM là đường trung bình, do đó OM = = 3 / 2 = 1,5 m.",
+   "b) Diện tích đáy là S(ABCD) = = 9 , nên thể tích không khí trong lều là V = 9 · 2 / 3 = 6 .",
+   "c) Gọi n là số người ngủ trong lều (n là số tự nhiên), ta cần 1,4 · n ≤ 6, tức là n ≤ 6 / 1,4 = 30 / 7 ≈ 4,29."
+  ]
+ },
+ {
+  "name": "lần 1: đề có bối cảnh thật + đơn vị",
+  "ok": true,
+  "obs": {
+   "stem": "Một chiếc lều cắm trại có dạng hình chóp tứ giác đều $S.ABCD$, đáy $ABCD$ là hình vuông cạnh $3$ m. Gọi $O$ là tâm của đáy và $M$ là trung điểm của cạnh $BC$. Người ta đo được khoảng cách từ đỉnh lều $S$ đến điểm $M$ là $SM = 2{,}5$ m.",
+   "parts": [
+    "a) Tính chiều cao $SO$ của lều.",
+    "b) Tính thể tích không khí bên trong lều (bỏ qua độ dày của vải và khung lều).",
+    "c) Để đủ thoáng khí khi ngủ, mỗi người cần ít nhất $1{,}4$ m³ không khí trong lều. Hỏi lều đó chứa được tối đa bao nhiêu người ngủ (bỏ qua thể tích cơ thể người và đồ đạc)?"
+   ]
+  }
+ },
+ {
+  "name": "lần 2",
+  "ok": null,
+  "obs": {
+   "q": "cho em bài toán thực tiễn về kim tự tháp hình chóp tứ giác đều, tính thể tích",
+   "t": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình vuông",
+    "Q": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau",
+    "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "sug": [
+    {
+     "code": "ck5-v17",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "ck5-v2",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "ck5-v40",
+     "tier": "Khớp đủ"
+    }
+   ]
+  }
+ },
+ {
+  "name": "de-2",
+  "ok": null,
+  "obs": {
+   "ms": 14894,
+   "refusal": null,
+   "err": null,
+   "stem": "Một công trình trưng bày có dạng kim tự tháp là hình chóp tứ giác đều $S.ABCD$, đáy $ABCD$ là hình vuông tâm $O$. Người ta đo được đường chéo của nền là $AC = 24$ m và mỗi cạnh bên dài $20$ m.",
+   "parts": [
+    "a) Tính chiều cao $SO$ của kim tự tháp.",
+    "b) Tính thể tích phần không gian bên trong kim tự tháp (bỏ qua độ dày của các mặt)."
+   ],
+   "answer": "a) 16 m; b) 1536 m³",
+   "solution": "Vì S.ABCD là hình chóp tứ giác đều có đáy tâm O nên SO ⊥ (ABCD), suy ra SO là chiều cao và SO ⊥ AC.\nO là trung điểm của AC nên AO = AC / 2 = 24 / 2 = 12 m.\nTam giác SOA vuông tại O nên SO = √(SA² − AO²) = √(20² − 12²) = √256 = 16 m.\nĐáy ABCD là hình vuông có đường chéo AC = 24 m nên diện tích đáy là S_ABCD = AC² / 2 = 24² / 2 = 288 m².\nThể tích bên trong kim tự tháp là V = S_ABCD · SO / 3 = 288 · 16 / 3 = 1536 m³.\nVậy chiều cao SO = 16 m và thể tích V = 1536 m³.",
+   "machine": "review",
+   "calls": "25 | 63121 | 10984 | 192766 | 0"
+  }
+ },
+ {
+  "name": "de-2 chữ trần trên màn",
+  "ok": null,
+  "obs": [
+   "O là trung điểm của AC nên AO = = 24 / 2 = 12 m.",
+   "Thể tích bên trong kim tự tháp là V = S_ABCD · = 288 · 16 / 3 = 1536 ."
+  ]
+ },
+ {
+  "name": "lần 2: đề có bối cảnh thật + đơn vị",
+  "ok": true,
+  "obs": {
+   "stem": "Một công trình trưng bày có dạng kim tự tháp là hình chóp tứ giác đều $S.ABCD$, đáy $ABCD$ là hình vuông tâm $O$. Người ta đo được đường chéo của nền là $AC = 24$ m và mỗi cạnh bên dài $20$ m.",
+   "parts": [
+    "a) Tính chiều cao $SO$ của kim tự tháp.",
+    "b) Tính thể tích phần không gian bên trong kim tự tháp (bỏ qua độ dày của các mặt)."
+   ]
+  }
+ },
+ {
+  "name": "lần 3",
+  "ok": null,
+  "obs": {
+   "q": "bài gắn với đời sống: bể cá hình hộp chữ nhật, tính thể tích nước",
+   "t": {
+    "H": "Hình hộp chữ nhật",
+    "D": "Hình chữ nhật",
+    "Q": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)",
+    "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý.",
+   "sug": [
+    {
+     "code": "ck5-v3",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d5-29",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d5-5",
+     "tier": "Khớp đủ"
+    }
+   ]
+  }
+ },
+ {
+  "name": "de-3",
+  "ok": null,
+  "obs": {
+   "ms": 13673,
+   "refusal": null,
+   "err": null,
+   "stem": "Một bể cá bằng kính có dạng hình hộp chữ nhật $ABCD.A′B′C′D′$, đáy $ABCD$ là hình chữ nhật với $AB = 80$ cm, $AD = 40$ cm và chiều cao $AA′ = 50$ cm. Ban đầu, người ta đổ nước vào bể sao cho mực nước cách miệng bể $10$ cm. Bỏ qua độ dày của kính.",
+   "parts": [
+    "a) Tính thể tích nước trong bể theo đơn vị lít.",
+    "b) Sau đó, người ta đặt một hòn non bộ bằng đá đặc, không thấm nước vào bể thì hòn đá ngập hoàn toàn và mực nước dâng thêm $2{,}5$ cm. Tính thể tích của hòn đá theo đơn vị lít."
+   ],
+   "answer": "a) 128 lít; b) 8 lít",
+   "solution": "Mực nước cách miệng bể 10 cm nên chiều cao mực nước ban đầu là h = 50 - 10 = 40 cm.\na) Nước trong bể có dạng hình hộp chữ nhật nên thể tích nước là V = 80 · 40 · 40 = 128000 cm³.\nĐổi đơn vị: 128000 cm³ = 128000 / 1000 = 128 lít.\nb) Mực nước sau khi đặt hòn đá là 40 + 2,5 = 42,5 cm, nhỏ hơn 50 cm nên nước không tràn ra ngoài.\nHòn đá ngập hoàn toàn và không thấm nước nên thể tích hòn đá bằng thể tích phần nước dâng lên: V = 80 · 40 · 2,5 = 8000 cm³.\nVậy thể tích nước là 128 lít và thể tích hòn đá là 8000 / 1000 = 8 lít.",
+   "machine": "review",
+   "calls": "30 | 75820 | 12764 | 224372 | 0"
+  }
+ },
+ {
+  "name": "de-3 chữ trần trên màn",
+  "ok": null,
+  "obs": [
+   "Đổi đơn vị: 128000 = 128000 / 1000 = 128 lít.",
+   "Vậy thể tích nước là 128 lít và thể tích hòn đá là 8000 / 1000 = 8 lít."
+  ]
+ },
+ {
+  "name": "lần 3: đề có bối cảnh thật + đơn vị",
+  "ok": true,
+  "obs": {
+   "stem": "Một bể cá bằng kính có dạng hình hộp chữ nhật $ABCD.A′B′C′D′$, đáy $ABCD$ là hình chữ nhật với $AB = 80$ cm, $AD = 40$ cm và chiều cao $AA′ = 50$ cm. Ban đầu, người ta đổ nước vào bể sao cho mực nước cách miệng bể $10$ cm. Bỏ qua độ dày của kính.",
+   "parts": [
+    "a) Tính thể tích nước trong bể theo đơn vị lít.",
+    "b) Sau đó, người ta đặt một hòn non bộ bằng đá đặc, không thấm nước vào bể thì hòn đá ngập hoàn toàn và mực nước dâng thêm $2{,}5$ cm. Tính thể tích của hòn đá theo đơn vị lít."
+   ]
+  }
+ }
+]

@@ -1,0 +1,221 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+cho em câu chóp tứ giác đều, tính thể tích
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Đáp số: đã kiểm chứng
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông tâm 
+𝑂
+O, cạnh đáy 
+𝐴
+𝐵
+=
+2
+𝑎
+AB=2a, cạnh bên 
+𝑆
+𝐴
+=
+𝑎
+6
+SA=a
+6
+	​
+
+.
+a) Tính độ dài đường cao 
+𝑆
+𝑂
+SO của hình chóp theo 
+𝑎
+a.
+b) Tính thể tích khối chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD theo 
+𝑎
+a.
+Đáp số: a) 2a; b) 
+8
+𝑎
+3
+3
+3
+8a
+3
+	​
+
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Vì S.ABCD là hình chóp tứ giác đều và O là tâm của đáy nên SO ⊥ (ABCD), do đó SO là đường cao và SO ⊥ OA.
+Đáy ABCD là hình vuông cạnh 2a nên AC = 
+2
+𝑎
+2
+2a
+2
+	​
+
+, suy ra OA = 
+𝐴
+𝐶
+2
+2
+AC
+	​
+
+ = 
+𝑎
+2
+a
+2
+	​
+
+.
+Tam giác SOA vuông tại O nên SO = 
+𝑆
+𝐴
+2
+−
+𝑂
+𝐴
+2
+SA
+2
+−OA
+2
+	​
+
+ = 
+6
+𝑎
+2
+−
+2
+𝑎
+2
+6a
+2
+−2a
+2
+	​
+
+ = 2a.
+Diện tích đáy là S(ABCD) = 
+(
+2
+𝑎
+)
+2
+(2a)
+2
+ = 
+4
+𝑎
+2
+4a
+2
+.
+Thể tích khối chóp là V = 
+4
+𝑎
+2
+⋅
+2
+𝑎
+3
+3
+4a
+2
+⋅2a
+	​
+
+ = 
+8
+𝑎
+3
+3
+3
+8a
+3
+	​
+
+.
+Vậy SO = 2a và V = 
+8
+𝑎
+3
+3
+3
+8a
+3
+	​
+
+.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

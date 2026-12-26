@@ -1,0 +1,35 @@
+[
+ {
+  "name": "thẻ",
+  "ok": null,
+  "obs": " không tính lại được đáp số vì hình do AI tự đặt toạ độ (chỉ kiểm được quan hệ, không kiểm được số đo). Thầy cô kiểm đáp số trước khi chốt.\n\nCho hình chóp \n𝑆\n.\n𝐴\n𝐵\n𝐶\nS.ABC có đáy \n𝐴\n𝐵\n𝐶\nABC là tam giác cân tại \n𝐴\nA, \n𝐴\n𝐵\n=\n𝐴\n𝐶\n=\n𝑎\nAB=AC=a, \n𝐵\n𝐴\n𝐶\n^\n=\n120\n∘\nBAC\n=120\n∘\n, \n𝑆\n𝐴\n⊥\n(\n𝐴\n𝐵\n𝐶\n)\nSA⊥(ABC), SA = \n𝑎\n3\n2\n2\na\n3\n\t​\n\n\t​\n\n. Gọi \n𝐻\nH, \n𝐾\nK lần lượt là trung điểm của \n𝑆\n𝐵\nSB, \n𝑆\n𝐶\nSC.\na) Gọi \n𝑀\nM là trung điểm của \n𝐵\n𝐶\nBC. Chứng minh \n𝐵\n𝐶\n⊥\n(\n𝑆\n𝐴\n𝑀\n)\nBC⊥(SAM).\nb) Tính góc giữa hai mặt phẳng \n(\n𝐴\n𝐻\n𝐾\n)\n(AHK) và \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC).\nĐáp số (máy chưa kiểm): 60°"
+ },
+ {
+  "name": "có cảnh báo nêu ý a",
+  "ok": true,
+  "obs": "⊥\n(\n𝐴\n𝐵\n𝐶\n)\nSA⊥(ABC), SA = \n𝑎\n3\n2\n2\na\n3\n\t​\n\n\t​\n\n. Gọi \n𝐻\nH, \n𝐾\nK lần lượt là trung điểm của \n𝑆\n𝐵\nSB, \n𝑆\n𝐶\nSC.\na) Gọi \n𝑀\nM là trung điểm của \n𝐵\n𝐶\nBC. Chứng minh \n𝐵\n𝐶\n⊥\n(\n𝑆\n𝐴\n𝑀\n)\nBC⊥(SAM).\nb) Tính góc giữa hai mặt phẳng \n(\n𝐴\n𝐻\n𝐾\n)\n(AHK) và \n(\n𝐴\n𝐵\n𝐶\n)\n(ABC).\nĐáp số (máy chưa kiểm): 60°\n\nBỏ ý này? a) Gọi \n𝑀\nM là trung điểm của \n𝐵\n𝐶\nBC. Chứng minh \n𝐵\n𝐶\n⊥\n(\n𝑆\n𝐴\n𝑀\n)\nBC⊥(SAM).\n\nCác ý sau có thể đang dùng kết quả ý a, bỏ thì học sinh mất gợi ý. Đề chưa đổi.\n\nGiữ lại\nVẫn bỏ"
+ },
+ {
+  "name": "Giữ lại: còn 2 ý",
+  "ok": true,
+  "obs": [
+   "a) Gọi $M$ là trung điểm của $BC$. Chứng minh $BC\\perp(SAM)$.",
+   "b) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$."
+  ]
+ },
+ {
+  "name": "Vẫn bỏ: còn 1 ý",
+  "ok": true,
+  "obs": [
+   "b) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$."
+  ]
+ },
+ {
+  "name": "lời giải trống + \"Tạo lời giải với AI\"",
+  "ok": false,
+  "obs": {
+   "sol": "Tam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến của (AHK) và (ABC) qua A, song song BC, vuông góc (SAM).\nGọi I là trung điểm HK thì I là trung điểm SM; góc cần tìm là góc IAM, bằng góc AMS vì AI = IM.\nAM = a·cos 60° = a/2; tan AMS = SA / AM = (a√3/2) / (a/2) = √3\nVậy góc giữa (AHK) và (ABC) bằng 60°.",
+   "ans": "60°"
+  }
+ }
+]

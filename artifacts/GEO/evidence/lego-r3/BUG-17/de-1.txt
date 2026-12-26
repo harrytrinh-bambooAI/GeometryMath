@@ -1,0 +1,242 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+bài nào có hình chóp đều tứ giác rồi hỏi góc giữa cạnh bên với đáy không
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Góc đường thẳng – mặt phẳng
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được đáp số vì hình do AI tự đặt toạ độ (chỉ kiểm được quan hệ, không kiểm được số đo). Thầy cô kiểm đáp số trước khi chốt.
+
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông tâm 
+𝑂
+O, cạnh 
+𝐴
+𝐵
+=
+𝑎
+2
+AB=a
+2
+	​
+
+, cạnh bên 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a.
+a) Tính góc giữa cạnh bên 
+𝑆
+𝐴
+SA và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+b) Gọi 
+𝑀
+M là trung điểm của 
+𝑆
+𝐶
+SC. Tính góc giữa đường thẳng 
+𝐴
+𝑀
+AM và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+Đáp số (máy chưa kiểm): a) 60°; b) 30°
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Đáy ABCD là hình vuông cạnh 
+𝑎
+2
+a
+2
+	​
+
+ nên AC = 
+𝑎
+2
+⋅
+2
+a
+2
+	​
+
+⋅
+2
+	​
+
+ = 2a, suy ra AO = 
+𝐴
+𝐶
+2
+2
+AC
+	​
+
+ = a.
+Vì S.ABCD là hình chóp đều nên SO ⊥ (ABCD), do đó AO là hình chiếu của SA trên (ABCD) và góc giữa SA với (ABCD) là góc SAO.
+Tam giác SAO vuông tại O có cos SAO = AO / SA = a / (2a) = 1 / 2, suy ra góc SAO = 60°.
+Tam giác SAO vuông tại O nên SO = 
+(
+2
+𝑎
+)
+2
+−
+𝑎
+2
+(2a)
+2
+−a
+2
+	​
+
+ = 
+𝑎
+3
+a
+3
+	​
+
+.
+Gọi H là trung điểm của OC, khi đó MH là đường trung bình của tam giác SOC nên MH ∥ SO và MH = 
+𝑆
+𝑂
+2
+2
+SO
+	​
+
+ = 
+𝑎
+3
+2
+2
+a
+3
+	​
+
+	​
+
+.
+Do MH ⊥ (ABCD) nên AH là hình chiếu của AM trên (ABCD), suy ra góc giữa AM với (ABCD) là góc MAH, với AH = AO + OH = a + 
+𝑎
+2
+2
+a
+	​
+
+ = 
+3
+𝑎
+2
+2
+3a
+	​
+
+.
+Tam giác MAH vuông tại H có tan MAH = MH / AH = 
+𝑎
+3
+2
+3
+𝑎
+2
+2
+3a
+	​
+
+2
+a
+3
+	​
+
+	​
+
+	​
+
+ = 
+3
+3
+3
+3
+	​
+
+	​
+
+, suy ra góc MAH = 30°.
+Vậy góc giữa SA và (ABCD) bằng 60°, góc giữa AM và (ABCD) bằng 30°.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

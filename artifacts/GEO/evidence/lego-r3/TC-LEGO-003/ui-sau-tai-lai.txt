@@ -1,0 +1,814 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+AI giả lập
+Ra đề mới
+Trao đổi
+Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.
+Mời thầy cô xem bài gợi ý.
+Góc giữa (AHK) và (ABC).
+Chưa có bài khớp đủ. Đây là các bài gần nhất, có ghi chỗ khác.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Dữ kiện
+Trung điểm
+Câu hỏi
+Góc hai mặt phẳng / góc nhị diện
+P
+Chưa có
+Bài gợi ý
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông, hai đường thẳng 
+𝐴
+𝐶
+AC và 
+𝐵
+𝐷
+BD cắt nhau tại 
+𝑂
+,
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+O,SO⊥(ABCD), tam giác 
+𝑆
+𝐴
+𝐶
+SAC là tam giác đều.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐵
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SB⊥(ABCD), 
+𝑆
+𝐵
+=
+𝑎
+3
+SB=a
+3
+	​
+
+. 
+𝑀
+M là trung điểm 
+𝐴
+𝐵
+AB.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD đáy vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐶
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SC⊥(ABCD), 
+𝑆
+𝐶
+=
+𝑎
+2
+SC=a
+2
+	​
+
+. 
+𝑁
+N là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+2
+𝑎
+2a, 
+𝑆
+𝐴
+SA vuông góc với đáy, 
+𝑆
+𝐴
+=
+𝑎
+2
+SA=a
+2
+	​
+
+. Gọi 
+𝐼
+,
+𝐾
+I,K là trung điểm 
+𝐵
+𝐶
+BC, 
+𝐶
+𝐷
+CD.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông cạnh 
+𝑎
+a, 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), góc giữa 
+𝑆
+𝐵
+SB và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng 
+60
+∘
+60
+∘
+. Gọi 
+𝑀
+M là trung điểm 
+𝐵
+𝐶
+BC.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình vuông, mặt bên 
+𝑆
+𝐴
+𝐵
+SAB là tam giác vuông cân tại 
+𝑆
+S với 
+𝑆
+𝐴
+=
+𝑎
+SA=a, 
+(
+𝑆
+𝐴
+𝐵
+)
+(SAB) vuông góc với đáy. Gọi 
+𝐻
+H là trung điểm 
+𝐴
+𝐵
+AB.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy 
+2
+𝑎
+2a, đường cao 
+𝑆
+𝑂
+=
+𝑎
+3
+SO=a
+3
+	​
+
+. Gọi 
+𝐼
+I là trung điểm 
+𝑆
+𝑂
+SO.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình thoi cạnh 
+𝑎
+a, 
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+ABC
+=60
+∘
+, tam giác 
+𝑆
+𝐴
+𝐵
+SAB đều nằm trong mặt phẳng vuông góc với đáy. Gọi 
+𝐻
+,
+𝑀
+,
+𝑁
+H,M,N là trung điểm 
+𝐴
+𝐵
+AB, 
+𝑆
+𝐴
+SA, 
+𝐶
+𝐷
+CD.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy là hình thoi cạnh 
+𝑎
+a, 
+𝐴
+𝐵
+𝐶
+^
+=
+60
+∘
+ABC
+=60
+∘
+, mặt bên 
+𝑆
+𝐴
+𝐵
+SAB là tam giác đều nằm trong mặt phẳng vuông góc với đáy. Gọi 
+𝐻
+H là trung điểm 
+𝐴
+𝐵
+AB.
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình thoi cạnh 
+𝑎
+a và 
+𝐴
+𝐶
+=
+𝑎
+AC=a.
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑂
+O là tâm của đáy và có tất cả các cạnh bằng nhau.
+Khớp đủ
+Cho hình chóp 
+𝑆
+⋅
+𝐴
+𝐵
+𝐶
+𝐷
+S⋅ABCD có 
+𝑆
+𝐴
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SA⊥(ABCD), đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình thoi có cạnh bằng 
+𝑎
+,
+𝐴
+𝐶
+=
+𝑎
+,
+𝑆
+𝐴
+=
+1
+2
+𝑎
+a,AC=a,SA=
+2
+1
+	​
+
+a. Gọi 
+𝑂
+O là giao điểm của hai đường chéo hình thoi 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD và 
+𝐻
+H là hình chiếu của 
+𝑂
+O trên 
+𝑆
+𝐶
+SC.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông, hai đường thẳng 
+𝐴
+𝐶
+AC và 
+𝐵
+𝐷
+BD cắt nhau tại 
+𝑂
+,
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+O,SO⊥(ABCD), tam giác 
+𝑆
+𝐴
+𝐶
+SAC là tam giác đều.
+a) Tính số đo của góc giữa đường thẳng 
+𝑆
+𝐴
+SA và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+b) Chứng minh rằng 
+𝐴
+𝐶
+⊥
+(
+𝑆
+𝐵
+𝐷
+)
+AC⊥(SBD). Tính số đo của góc giữa đường thẳng 
+𝑆
+𝐴
+SA và mặt phẳng 
+(
+𝑆
+𝐵
+𝐷
+)
+(SBD).
+c) Gọi 
+𝑀
+M là trung điểm của cạnh 
+𝐴
+𝐵
+AB. Tính số đo của góc nhị diện 
+[
+𝑀
+,
+𝑆
+𝑂
+,
+𝐷
+]
+[M,SO,D].
+Đáp số: a) 
+60
+∘
+60
+∘
+; b) 
+30
+∘
+30
+∘
+; c) 
+135
+∘
+135
+∘
+
+Lời giải theo đề gốc
+
+a) 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD) => 
+(
+𝑆
+𝐴
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+(
+𝑆
+𝐴
+,
+𝑂
+𝐴
+)
+=
+𝑆
+𝐴
+𝑂
+^
+(SA,(ABCD))=(SA,OA)=
+SAO
+ Tam giác SAC là tam giác đều => 
+𝑆
+𝐴
+𝑂
+^
+=
+60
+∘
+SAO
+=60
+∘
+ 
+⇒
+(
+𝑆
+𝐴
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+60
+0
+⇒(SA,(ABCD))=60
+0
+b) ABCD là hình vuông => 
+𝐴
+𝐶
+⊥
+𝐵
+𝐷
+AC⊥BD 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD) => 
+𝑆
+𝑂
+⊥
+𝐴
+𝐶
+SO⊥AC 
+⇒
+𝐴
+𝐶
+⊥
+(
+𝑆
+𝐵
+𝐷
+)
+⇒AC⊥(SBD) => 
+(
+𝑆
+𝐴
+,
+(
+𝑆
+𝐵
+𝐷
+)
+)
+=
+(
+𝑆
+𝐴
+,
+𝑆
+𝑂
+)
+=
+𝐴
+𝑆
+𝑂
+^
+=
+1
+2
+𝐴
+𝑆
+𝐶
+^
+=
+30
+∘
+(SA,(SBD))=(SA,SO)=
+ASO
+=
+2
+1
+	​
+
+ASC
+=30
+∘
+c) 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+SO⊥(ABCD) => 
+𝑆
+𝑂
+⊥
+𝑀
+𝑂
+,
+𝑆
+𝑂
+⊥
+𝐷
+𝑂
+SO⊥MO,SO⊥DO => 
+𝑀
+𝑂
+𝐷
+^
+MOD
+ là góc phẳng nhị diện của góc nhị diện 
+[
+𝑀
+,
+𝑆
+𝑂
+,
+𝐷
+]
+[M,SO,D] Có 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông => 
+𝐴
+𝑂
+𝐷
+^
+=
+90
+∘
+AOD
+=90
+∘
+ Tam giác AMO vuông cân tại M 
+=
+𝐴
+𝑂
+𝑀
+^
+=
+45
+∘
+=
+AOM
+=45
+∘
+ 
+⇒
+𝑀
+𝑂
+𝐷
+^
+=
+𝐴
+𝑂
+𝑀
+^
++
+𝐴
+𝑂
+𝐷
+^
+=
+45
+∘
++
+90
+∘
+=
+135
+∘
+⇒
+MOD
+=
+AOM
++
+AOD
+=45
+∘
++90
+∘
+=135
+∘
+
+Nguồn: quan he vuong goc trong khong gian phep chieu vuong goc toan 11 canh dieu, trang 79, Bài 2
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ sau tải lại

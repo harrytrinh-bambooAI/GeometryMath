@@ -1,0 +1,94 @@
+[
+ {
+  "name": "lần",
+  "ok": null,
+  "obs": {
+   "t": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình vuông",
+    "Q": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)",
+    "C": "Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "de",
+  "ok": null,
+  "obs": {
+   "ms": 11981,
+   "refusal": null,
+   "err": null,
+   "stem": "Cho hình chóp tứ giác $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $3a$, cạnh bên $SA$ vuông góc với mặt phẳng $(ABCD)$ và $SB = 5a$.",
+   "parts": [
+    "a) Tính độ dài cạnh $SA$ theo $a$.",
+    "b) Tính thể tích khối chóp $S.ABCD$ theo $a$."
+   ],
+   "answer": "a) 4a; b) 12a³",
+   "solution": "Vì SA ⊥ (ABCD) và AB ⊂ (ABCD) nên SA ⊥ AB, do đó tam giác SAB vuông tại A.\nĐáy ABCD là hình vuông cạnh 3a nên AB = 3a.\nÁp dụng định lí Pythagore trong tam giác vuông SAB: SA = √(SB² − AB²) = √((5a)² − (3a)²) = √(16a²) = 4a.\nDiện tích đáy là S_ABCD = (3a)² = 9a².\nThể tích khối chóp là V = 1/3 · S_ABCD · SA = 1/3 · 9a² · 4a = 12a³.\nVậy SA = 4a và V = 12a³.",
+   "machine": "ok",
+   "calls": "53 | 129983 | 20088 | 358324 | 0"
+  }
+ },
+ {
+  "name": "de chữ trần trên màn",
+  "ok": null,
+  "obs": [
+   "Thể tích khối chóp là V = 1/3 · S_ABCD · SA = 1/ = ."
+  ]
+ },
+ {
+  "name": "mức nhận biết: tối đa 2 ý, không nhị diện / chéo nhau",
+  "ok": true,
+  "obs": {
+   "stem": "Cho hình chóp tứ giác $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $3a$, cạnh bên $SA$ vuông góc với mặt phẳng $(ABCD)$ và $SB = 5a$.",
+   "parts": [
+    "a) Tính độ dài cạnh $SA$ theo $a$.",
+    "b) Tính thể tích khối chóp $S.ABCD$ theo $a$."
+   ]
+  }
+ },
+ {
+  "name": "đề xuất",
+  "ok": null,
+  "obs": {
+   "target": "append",
+   "before": "",
+   "after": "c) Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ (làm tròn đến độ).",
+   "source": "nháp hiện tại",
+   "unsure": "Với dữ kiện hiện tại, góc này không phải góc đặc biệt nên tôi ghi thêm yêu cầu làm tròn đến độ. Nếu lớp chưa dùng máy tính cho dạng này, thầy/cô có thể đổi dữ kiện hoặc yêu cầu tính tan của góc.",
+   "state": "pending",
+   "note": null,
+   "solution": null,
+   "warning": null
+  }
+ },
+ {
+  "name": "AI thật: ô TRƯỚC ghi \"(thêm mới)\" hoặc ẩn",
+  "ok": true,
+  "obs": "append"
+ },
+ {
+  "name": "sau Nhận",
+  "ok": null,
+  "obs": {
+   "stem": "Cho hình chóp tứ giác $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $3a$, cạnh bên $SA$ vuông góc với mặt phẳng $(ABCD)$ và $SB = 5a$.",
+   "parts": [
+    "a) Tính độ dài cạnh $SA$ theo $a$.",
+    "b) Tính thể tích khối chóp $S.ABCD$ theo $a$.",
+    "c) Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ (làm tròn đến độ)."
+   ],
+   "answer": "a) 4a; b) 12a³; c) 43°",
+   "solution": "Vì SA ⊥ (ABCD) nên SA ⊥ AB, suy ra tam giác SAB vuông tại A.\nTheo định lí Pythagore: SA = √((5a)² - (3a)²) = √(16a²) = 4a.\nDiện tích đáy là S ABCD = (3a)² = 9a².\nThể tích khối chóp: V = 9a²·4a / 3 = 12a³.\nVì SA ⊥ (ABCD) nên AC là hình chiếu của SC trên (ABCD), do đó góc giữa SC và (ABCD) là góc SCA.\nABCD là hình vuông cạnh 3a nên AC = 3a√2.\nTam giác SAC vuông tại A có tan SCA = SA / AC = 4a / (3a√2) = 2√2 / 3, suy ra góc SCA ≈ 43°.\nVậy SA = 4a; V = 12a³; góc giữa SC và (ABCD) ≈ 43°.",
+   "machine": "review",
+   "calls": "57 | 136625 | 21430 | 377106 | 0"
+  }
+ },
+ {
+  "name": "sau Nhận chữ trần trên màn",
+  "ok": null,
+  "obs": [
+   "Tam giác SAC vuông tại A có tan SCA = SA / AC = = , suy ra góc SCA ≈ 43°."
+  ]
+ }
+]

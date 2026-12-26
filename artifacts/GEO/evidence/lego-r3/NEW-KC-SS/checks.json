@@ -1,0 +1,156 @@
+[
+ {
+  "name": "bài có nút trong kho",
+  "ok": null,
+  "obs": {
+   "node": "C.KC.DT-SS",
+   "so": 7
+  }
+ },
+ {
+  "name": "câu 1",
+  "ok": null,
+  "obs": {
+   "q": "tính khoảng cách giữa hai đường thẳng song song trong hình lập phương",
+   "tags": {
+    "H": "Hình lập phương",
+    "D": "Hình vuông",
+    "Q": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)",
+    "C": "Khoảng cách hai đường thẳng song song"
+   },
+   "sug": [
+    "lop11c7-pnl-p148-vd21"
+   ],
+   "hit": [
+    "lop11c7-pnl-p148-vd21"
+   ],
+   "matched": {
+    "items": 1,
+    "forms": 1
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 1 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "tính khoảng cách giữa hai đường thẳng song song trong hình lập phương",
+   "tags": {
+    "H": "Hình lập phương",
+    "D": "Hình vuông",
+    "Q": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)",
+    "C": "Khoảng cách hai đường thẳng song song"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 1 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "tính khoảng cách giữa hai đường thẳng song song trong hình lập phương",
+   "sug": [
+    "lop11c7-pnl-p148-vd21"
+   ]
+  }
+ },
+ {
+  "name": "câu 2",
+  "ok": null,
+  "obs": {
+   "q": "khoảng cách giữa hai cạnh bên song song của lăng trụ đứng",
+   "tags": {
+    "H": "Lăng trụ",
+    "Q": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)",
+    "C": "Khoảng cách hai đường thẳng song song"
+   },
+   "sug": [
+    "cd6-cd216-50",
+    "cd6-tl87-91",
+    "lop11c7-pnl-p162-ngsaic20"
+   ],
+   "hit": [
+    "cd6-cd216-50",
+    "cd6-tl87-91",
+    "lop11c7-pnl-p162-ngsaic20"
+   ],
+   "matched": {
+    "items": 3,
+    "forms": 2
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 2 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "khoảng cách giữa hai cạnh bên song song của lăng trụ đứng",
+   "tags": {
+    "H": "Lăng trụ",
+    "Q": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)",
+    "C": "Khoảng cách hai đường thẳng song song"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 2 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "khoảng cách giữa hai cạnh bên song song của lăng trụ đứng",
+   "sug": [
+    "cd6-cd216-50",
+    "cd6-tl87-91",
+    "lop11c7-pnl-p162-ngsaic20"
+   ]
+  }
+ },
+ {
+  "name": "câu 3",
+  "ok": null,
+  "obs": {
+   "q": "hình chóp đáy hình vuông, tính khoảng cách hai đường thẳng song song AB và CD",
+   "tags": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình vuông",
+    "C": "Khoảng cách hai đường thẳng song song"
+   },
+   "sug": [
+    "lop11c7-pnl-p160-ngsaic16"
+   ],
+   "hit": [
+    "lop11c7-pnl-p160-ngsaic16"
+   ],
+   "matched": {
+    "items": 1,
+    "forms": 1
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 3 hiểu đúng dạng",
+  "ok": true,
+  "obs": {
+   "q": "hình chóp đáy hình vuông, tính khoảng cách hai đường thẳng song song AB và CD",
+   "tags": {
+    "H": "Chóp tứ giác S.ABCD",
+    "D": "Hình vuông",
+    "C": "Khoảng cách hai đường thẳng song song"
+   },
+   "reply": "Mời thầy cô xem bài gợi ý."
+  }
+ },
+ {
+  "name": "câu 3 ra bài đúng nút trong 5 bài đầu",
+  "ok": true,
+  "obs": {
+   "q": "hình chóp đáy hình vuông, tính khoảng cách hai đường thẳng song song AB và CD",
+   "sug": [
+    "lop11c7-pnl-p160-ngsaic16"
+   ]
+  }
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "name": "\"chóp đều tứ giác\" hiểu là chóp tứ giác, đáy vuông",
+  "ok": true,
+  "obs": {
+   "H": "Chóp tứ giác S.ABCD",
+   "D": "Hình vuông",
+   "top": [
+    {
+     "code": "cd6-ct201-62",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "l11d6-168",
+     "tier": "Khớp đủ"
+    },
+    {
+     "code": "lop11c7-pnl-p67-c17",
+     "tier": "Khớp đủ"
+    }
+   ]
+  }
+ }
+]

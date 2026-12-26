@@ -1,0 +1,132 @@
+Bài gần nhất
+Khác đáy
+Trong không gian với hệ tọa độ 
+𝑂
+𝑥
+𝑦
+𝑧
+Oxyz, cho đường thẳng 
+Δ
+Δ đi qua điểm 
+𝑀
+(
+2
+;
+0
+;
+−
+1
+)
+M(2;0;−1) và có vectơ chỉ phương 
+𝑎
+⃗
+=
+(
+4
+;
+−
+6
+;
+2
+)
+a
+=(4;−6;2). Phương trình tham số của 
+Δ
+Δ là
+A. 
+𝑥
+=
+−
+2
++
+2
+𝑡
+,
+𝑦
+=
+−
+3
+𝑡
+,
+𝑧
+=
+1
++
+𝑡
+x=−2+2t,y=−3t,z=1+t.
+B. 
+𝑥
+=
+2
++
+2
+𝑡
+,
+𝑦
+=
+−
+3
+𝑡
+,
+𝑧
+=
+−
+1
++
+𝑡
+x=2+2t,y=−3t,z=−1+t.
+C. 
+𝑥
+=
+4
++
+2
+𝑡
+,
+𝑦
+=
+−
+6
+−
+3
+𝑡
+,
+𝑧
+=
+2
++
+𝑡
+x=4+2t,y=−6−3t,z=2+t.
+D. 
+𝑥
+=
+−
+2
++
+4
+𝑡
+,
+𝑦
+=
+−
+6
+𝑡
+,
+𝑧
+=
+1
++
+2
+𝑡
+x=−2+4t,y=−6t,z=1+2t.
+Đáp số (máy chưa kiểm): B
+
+Bài này trong kho chưa có lời giải.
+
+Nguồn: Đề ôn tập cuối HK2 Toán 12 2025-2026, THPT Thủ Đức (TP.HCM), đề 7, trang 19, Câu 3
+
+Tạo lời giải với AI
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện

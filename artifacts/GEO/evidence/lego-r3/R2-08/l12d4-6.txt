@@ -1,0 +1,150 @@
+Bài gần nhất
+Khác đáy
+Cho hình nón có thiết diện qua trục của hình nón là tam giác vuông cân có cạnh góc vuông bằng 
+𝑎
+2
+a
+2
+	​
+
+. Diện tích xung quanh của hình nón bằng:
+A. 
+𝜋
+𝑎
+2
+2
+3
+3
+πa
+2
+2
+	​
+
+	​
+
+.
+B. 
+𝜋
+𝑎
+2
+2
+2
+2
+πa
+2
+2
+	​
+
+	​
+
+.
+C. 
+2
+2
+𝜋
+𝑎
+2
+2
+2
+	​
+
+πa
+2
+.
+D. 
+2
+𝜋
+𝑎
+2
+2
+	​
+
+πa
+2
+.
+Đáp số: D
+
+Lời giải theo đề gốc
+
+Xem lời giải từng bước
+Tam giác 
+𝑆
+𝐴
+𝐵
+SAB vuông cân tại 
+𝑆
+S nên 
+𝐴
+𝑆
+𝑂
+^
+=
+45
+∘
+ASO
+=45
+∘
+. Suy ra tam giác 
+𝑆
+𝐴
+𝑂
+SAO vuông cân tại 
+𝑂
+O.
+Khi đó: 
+𝐴
+𝑂
+=
+𝑆
+𝐴
+2
+=
+𝑎
+AO=
+2
+	​
+
+SA
+	​
+
+=a.
+Diện tích xung quanh của hình nón: 
+𝑆
+=
+𝜋
+⋅
+𝑂
+𝐴
+⋅
+𝑆
+𝐴
+=
+𝜋
+⋅
+𝑎
+⋅
+𝑎
+2
+=
+2
+𝜋
+𝑎
+2
+S=π⋅OA⋅SA=π⋅a⋅a
+2
+	​
+
+=
+2
+	​
+
+πa
+2
+.
+
+Nguồn: chuyen de mat non mat tru mat cau dang viet dong, trang 10, Câu 68
+
+Tạo mới với AI
+Dùng bài gần nhất
+Xem bài khác cùng dạng
+Đổi điều kiện

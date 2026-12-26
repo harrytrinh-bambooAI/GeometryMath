@@ -1,0 +1,182 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+cho em bài toán thực tiễn về kim tự tháp hình chóp tứ giác đều, tính thể tích
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.
+
+Một công trình trưng bày có dạng kim tự tháp là hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông tâm 
+𝑂
+O. Người ta đo được đường chéo của nền là 
+𝐴
+𝐶
+=
+24
+AC=24 m và mỗi cạnh bên dài 
+20
+20 m.
+a) Tính chiều cao 
+𝑆
+𝑂
+SO của kim tự tháp.
+b) Tính thể tích phần không gian bên trong kim tự tháp (bỏ qua độ dày của các mặt).
+Đáp số (máy chưa kiểm): a) 16 m; b) 1536 
+𝑚
+3
+m
+3
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Vì S.ABCD là hình chóp tứ giác đều có đáy tâm O nên SO ⊥ (ABCD), suy ra SO là chiều cao và SO ⊥ AC.
+O là trung điểm của AC nên AO = 
+𝐴
+𝐶
+2
+2
+AC
+	​
+
+ = 24 / 2 = 12 m.
+Tam giác SOA vuông tại O nên SO = 
+𝑆
+𝐴
+2
+−
+𝐴
+𝑂
+2
+SA
+2
+−AO
+2
+	​
+
+ = 
+20
+2
+−
+12
+2
+20
+2
+−12
+2
+	​
+
+ = 
+256
+256
+	​
+
+ = 16 m.
+Đáy ABCD là hình vuông có đường chéo AC = 24 m nên diện tích đáy là S_ABCD = 
+𝐴
+𝐶
+2
+2
+2
+AC
+2
+	​
+
+ = 
+24
+2
+2
+2
+24
+2
+	​
+
+ = 288 
+𝑚
+2
+m
+2
+.
+Thể tích bên trong kim tự tháp là V = S_ABCD · 
+𝑆
+𝑂
+3
+3
+SO
+	​
+
+ = 288 · 16 / 3 = 1536 
+𝑚
+3
+m
+3
+.
+Vậy chiều cao SO = 16 m và thể tích V = 1536 
+𝑚
+3
+m
+3
+.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai
+➘ cho em bài toán thực tiễn về kim tự tháp hình chóp

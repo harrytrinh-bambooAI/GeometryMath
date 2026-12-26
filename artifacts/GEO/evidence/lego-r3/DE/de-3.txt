@@ -1,0 +1,140 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+hình lập phương, hỏi góc giữa hai đường thẳng, bài dễ
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Hình lập phương
+Đáy
+Hình vuông
+Quan hệ
+Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)
+Câu hỏi
+Góc đường thẳng – đường thẳng
+Bản nháp
+Cần xem lại
+
+Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.
+
+Cho hình lập phương 
+𝐴
+𝐵
+𝐶
+𝐷
+.
+𝐴
+′
+𝐵
+′
+𝐶
+′
+𝐷
+′
+ABCD.A′B′C′D′ có đáy 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông, cạnh bằng 
+𝑎
+a.
+a) Chứng tỏ 
+𝐴
+′
+𝐶
+′
+∥
+𝐴
+𝐶
+A′C′∥AC, từ đó tính góc giữa hai đường thẳng 
+𝐴
+′
+𝐶
+′
+A′C′ và 
+𝐴
+𝐷
+AD.
+b) Tính góc giữa hai đường thẳng 
+𝐴
+′
+𝐶
+′
+A′C′ và 
+𝐴
+𝐷
+′
+AD′.
+Đáp số (máy chưa kiểm): a) 45°; b) 60°
+Chốt đề
+Chỉnh đề
+Thêm ý hỏi
+Tạo bản khác
+Bỏ
+Hoàn tác
+
+Lời giải của AI — cần thầy cô kiểm lại
+
+Ta có AA′ ∥ CC′ và AA′ = CC′ (cùng song song và bằng BB′) nên ACC′A′ là hình bình hành, suy ra A′C′ ∥ AC.
+Vì A′C′ ∥ AC nên góc giữa A′C′ và AD bằng góc giữa AC và AD, tức là góc CAD.
+Tam giác ACD vuông tại D có CD = AD = a, nên tan CAD = CD / AD = a / a = 1, suy ra CAD = 45°.
+Tương tự, góc giữa A′C′ và AD′ bằng góc giữa AC và AD′, được xác định qua góc CAD′ của tam giác ACD′.
+AC, AD′, CD′ là đường chéo của các mặt hình vuông cạnh a nên AC = 
+𝑎
+2
+a
+2
+	​
+
+, AD′ = 
+𝑎
+2
+a
+2
+	​
+
+, CD′ = 
+𝑎
+2
+a
+2
+	​
+
+.
+Do đó tam giác ACD′ đều, suy ra CAD′ = 60°.
+Vậy góc giữa A′C′ và AD bằng 45°, góc giữa A′C′ và AD′ bằng 60°.
+0/3 thầy cô đã kiểm
+Tôi đã kiểm, đúng
+Sửa lời giải (sắp có)
+Báo sai

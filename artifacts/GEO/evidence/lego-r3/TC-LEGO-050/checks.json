@@ -1,0 +1,34 @@
+[
+ {
+  "name": "người 1: 1/3, vẫn nhãn AI",
+  "ok": true,
+  "obs": "Lời giải của AI — cần thầy cô kiểm lại\n\nTam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến của (AHK) và (ABC) qua A, song song BC, vuông góc (SAM).\nGọi I là trung điểm HK thì I là trung điểm "
+ },
+ {
+  "name": "người 2: 2/3, vẫn ai",
+  "ok": true,
+  "obs": {
+   "source": "ai",
+   "confirmed": 2,
+   "threshold": 3
+  }
+ },
+ {
+  "name": "người 3: nguoi-dung",
+  "ok": true,
+  "obs": {
+   "source": "nguoi-dung",
+   "confirmed": 3,
+   "threshold": 3
+  }
+ },
+ {
+  "name": "GV-D thấy \"đã được 3 thầy cô kiểm\"",
+  "ok": true,
+  "obs": "Lời giải đã được 3 thầy cô kiểm\n\nTam giác ABC cân tại A nên trung tuyến AM vuông góc BC; SA ⊥ (ABC) nên SA ⊥ BC. Vậy BC ⊥ (SAM).\nHK là đường trung bình của tam giác SBC nên HK ∥ BC; giao tuyến của (AHK) và (ABC) qua A, song song BC, vuông góc (SAM).\nGọi I là trung điểm HK thì I là trung điểm SM; góc"
+ },
+ {
+  "name": "phản hồi không chứa tên người kiểm",
+  "ok": true
+ }
+]

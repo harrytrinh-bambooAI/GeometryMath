@@ -1,0 +1,55 @@
+[
+ {
+  "via": "api",
+  "who": "TEACHER:861000800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-619c-7163-a3e3-71ea036ac1c9\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-619c-7163-a3e3-71ea036ac1c9/create",
+  "req": "{}",
+  "status": 409,
+  "res": "{\"code\":\"CONFLICT\",\"message\":\"Thầy cô chọn hình hoặc gõ điều kiện trước\",\"requestId\":\"01a2af9d-61a3-70ff-b5f7-9b1d30638fa4\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61a6-7348-9a4d-ea76a46a7a80\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61a6-7348-9a4d-ea76a46a7a80/messages",
+  "req": "{\"text\":\"phương trình mặt phẳng trong không gian Oxyz\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61a6-7348-9a4d-ea76a46a7a80\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"M\",\"code\":\"M.OXYZ\",\"name\":\"Tọa độ Oxyz (lớp 12)\",\"by\":\"luat\",\"choices\":[{\"code\":\"M.OXYZ\",\"name\":\"Tọa độ Oxyz (lớp 12)\"},{\"code\":\"M.KHOI\",\"name\":\"Hình khối đa diện cụ thể (chóp, lăng trụ, tứ diện, hộp)\"},{\"code\":\"M.LY-THUYET\",\"name\":\"Lý thuyết / mệnh đề không có hình cụ thể\"},{\"code\":\"M.TRON-XOAY\",\"name\":\"Khối tròn xoay (trụ, nón, cầu) không gắn đa diện\"}]},{\"facet\":\"O\",\"code\":\"O.MP.PT\",\"name\":\"Viết phương trình mặt phẳng (qua điểm + VTPT, 3 điểm, song song / vuông góc, trung trực, đoạn chắn)\",\"by\":\"luat\",\"choices\":[{\"code\":\"O.MP.PT\",\"name\":\"Viết phương trình mặt phẳng (qua điểm + VTPT, 3 điểm, song song / vuông góc, trung trực, đoạn chắn)\"},{\"code\":\"O.VEC.TOADO\",\"name\":\"Tọa độ điểm / vectơ, trung điểm, trọng tâm, hình bình hành\"},{\"code\":\"O.VTTD\",\"name\":\"Vị trí tương đối, giao điểm, tiếp xúc\"},{\"code\":\"O.CUC-TRI\",\"name\":\"Cực trị hình học Oxyz\"},{\"code\":\"O.DT.PT\",\"name\":\"Viết phương trình đường thẳng (tham số, chính tắc, giao tuyến, vuông góc mặt)\"},{\"code\":\"O.KC\",\"name\":\"Khoảng cách (điểm–mặt, điểm–đường, hai mặt song song, chéo nhau)\"},{\"code\":\"O.VEC.TVH\",\"name\":\"Tích vô hướng, độ dài, góc hai vectơ\"},{\"code\":\"O.MC.PT\",\"name\":\"Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc)\"},{\"code\":\"O.DT.VTCP\",\"name\":\"Đọc vectơ chỉ phương / điểm thuộc đường thẳng\"},{\"code\":\"O.GOC\",\"name\":\"Góc (đường–đường, đường–mặt, mặt–mặt) bằng tọa độ\"},{\"code\":\"O.MP.VTPT\",\"name\":\"Đọc vectơ pháp tuyến / điểm thuộc mặt phẳng\"},{\"code\":\"O.MC.DOC\",\"name\":\"Đọc tâm, bán kính; điều kiện là mặt cầu\"},{\"code\":\"O.HC-DX\",\"name\":\"Hình chiếu vuông góc, điểm đối xứng\"},{\"code\":\"O.VEC.TCH\",\"name\":\"Tích có hướng, diện tích, thể tích bằng tọa độ\"},{\"code\":\"O.VEC.LUC\",\"name\":\"Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công\"},{\"code\":\"O.VEC\",\"name\":\"Điểm – vectơ\"},{\"code\":\"O.MC\",\"name\":\"Mặt cầu\"}]}],\"matched\":{\"items\":90,\"forms\":1},\"next\":null,\"suggestions\":[{\"code\":\"ck5-o3\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Trên thiết kế đồ họa 3D của một cánh đồng điện mặt trời trong không gian $Oxyz$, một tấm pin nằm trên mặt phẳng $(P):x+2y+3z+2=0$; một tấm pin khác nằm trên mặt phẳng $(Q)$ đi qua điểm $M(1;2;3)$ và song song với mặt phẳng $(P)$. Biết rằng phương trình mặt phẳng $(Q)$ có dạng $ax+2y+bz+c=0$. Khi đó giá trị $a+b+c$ bằng bao nhiêu?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"ck5-o6\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Hai đứa trẻ đang chơi với một quả bóng. Bé gái ném quả bóng cho bé trai. Quả …"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61a6-7348-9a4d-ea76a46a7a80/create",
+  "req": "{}",
+  "status": 409,
+  "res": "{\"code\":\"CONFLICT\",\"message\":\"Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề\",\"requestId\":\"01a2af9d-61b1-778a-bea7-d70127e4d92e\"}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861000800",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9d-61a6-7348-9a4d-ea76a46a7a80",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9d-61a6-7348-9a4d-ea76a46a7a80\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"M\",\"code\":\"M.OXYZ\",\"name\":\"Tọa độ Oxyz (lớp 12)\",\"by\":\"luat\",\"choices\":[{\"code\":\"M.OXYZ\",\"name\":\"Tọa độ Oxyz (lớp 12)\"},{\"code\":\"M.KHOI\",\"name\":\"Hình khối đa diện cụ thể (chóp, lăng trụ, tứ diện, hộp)\"},{\"code\":\"M.LY-THUYET\",\"name\":\"Lý thuyết / mệnh đề không có hình cụ thể\"},{\"code\":\"M.TRON-XOAY\",\"name\":\"Khối tròn xoay (trụ, nón, cầu) không gắn đa diện\"}]},{\"facet\":\"O\",\"code\":\"O.MP.PT\",\"name\":\"Viết phương trình mặt phẳng (qua điểm + VTPT, 3 điểm, song song / vuông góc, trung trực, đoạn chắn)\",\"by\":\"luat\",\"choices\":[{\"code\":\"O.MP.PT\",\"name\":\"Viết phương trình mặt phẳng (qua điểm + VTPT, 3 điểm, song song / vuông góc, trung trực, đoạn chắn)\"},{\"code\":\"O.VEC.TOADO\",\"name\":\"Tọa độ điểm / vectơ, trung điểm, trọng tâm, hình bình hành\"},{\"code\":\"O.VTTD\",\"name\":\"Vị trí tương đối, giao điểm, tiếp xúc\"},{\"code\":\"O.CUC-TRI\",\"name\":\"Cực trị hình học Oxyz\"},{\"code\":\"O.DT.PT\",\"name\":\"Viết phương trình đường thẳng (tham số, chính tắc, giao tuyến, vuông góc mặt)\"},{\"code\":\"O.KC\",\"name\":\"Khoảng cách (điểm–mặt, điểm–đường, hai mặt song song, chéo nhau)\"},{\"code\":\"O.VEC.TVH\",\"name\":\"Tích vô hướng, độ dài, góc hai vectơ\"},{\"code\":\"O.MC.PT\",\"name\":\"Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc)\"},{\"code\":\"O.DT.VTCP\",\"name\":\"Đọc vectơ chỉ phương / điểm thuộc đường thẳng\"},{\"code\":\"O.GOC\",\"name\":\"Góc (đường–đường, đường–mặt, mặt–mặt) bằng tọa độ\"},{\"code\":\"O.MP.VTPT\",\"name\":\"Đọc vectơ pháp tuyến / điểm thuộc mặt phẳng\"},{\"code\":\"O.MC.DOC\",\"name\":\"Đọc tâm, bán kính; điều kiện là mặt cầu\"},{\"code\":\"O.HC-DX\",\"name\":\"Hình chiếu vuông góc, điểm đối xứng\"},{\"code\":\"O.VEC.TCH\",\"name\":\"Tích có hướng, diện tích, thể tích bằng tọa độ\"},{\"code\":\"O.VEC.LUC\",\"name\":\"Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công\"},{\"code\":\"O.VEC\",\"name\":\"Điểm – vectơ\"},{\"code\":\"O.MC\",\"name\":\"Mặt cầu\"}]}],\"matched\":{\"items\":90,\"forms\":1},\"next\":null,\"suggestions\":[{\"code\":\"ck5-o3\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Trên thiết kế đồ họa 3D của một cánh đồng điện mặt trời trong không gian $Oxyz$, một tấm pin nằm trên mặt phẳng $(P):x+2y+3z+2=0$; một tấm pin khác nằm trên mặt phẳng $(Q)$ đi qua điểm $M(1;2;3)$ và song song với mặt phẳng $(P)$. Biết rằng phương trình mặt phẳng $(Q)$ có dạng $ax+2y+bz+c=0$. Khi đó giá trị $a+b+c$ bằng bao nhiêu?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"ck5-o6\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Hai đứa trẻ đang chơi với một quả bóng. Bé gái ném quả bóng cho bé trai. Quả …"
+ }
+]

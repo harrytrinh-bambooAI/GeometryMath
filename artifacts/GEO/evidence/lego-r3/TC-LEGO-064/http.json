@@ -1,0 +1,96 @@
+[
+ {
+  "via": "api",
+  "who": "TEACHER:861003800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9e-2337-751b-aad3-5988b6957184\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861003800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9e-2337-751b-aad3-5988b6957184/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9e-2337-751b-aad3-5988b6957184\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861003800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9e-2337-751b-aad3-5988b6957184/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9e-2337-751b-aad3-5988b6957184\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861003800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9e-2337-751b-aad3-5988b6957184/create",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9e-2337-751b-aad3-5988b6957184\",\"phase\":\"chinh-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"solu…"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861003800",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9e-2337-751b-aad3-5988b6957184/save",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9e-2337-751b-aad3-5988b6957184\",\"phase\":\"chinh-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":1,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"gv-01a2af9e-23c9-715a-bc5e-a00b0426d970\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\widehat{BAC} = 120^\\\\circ$, $SA\\\\perp(ABC)$, SA = a√3/2. Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$.\",\"parts\":[\"a) Gọi $M$ là trung điểm của $BC$. Chứng minh $BC\\\\perp(SAM)…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/classes",
+  "status": 200,
+  "res": "{\"items\":[]}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/account/privacy",
+  "status": 200,
+  "res": "{\"version\":\"1.0\",\"title\":\"Thông báo riêng tư\",\"body\":\"Ứng dụng chỉ thu tên hiển thị, mã người dùng, vai (giáo viên hoặc học sinh), lớp và bài làm. Chúng tôi không thu email, số điện thoại, ngày sinh, trường hay ảnh, và không xác minh phụ huynh.\\nMã người dùng dùng để đăng nhập. Học sinh quên mật khẩu thì dùng mã khôi phục của mình hoặc nhờ giáo viên của lớp đặt lại. Giáo viên mất cả mật khẩu lẫn mã khôi phục thì không lấy lại được tài khoản.\\nBài làm, tiến độ và câu hỏi gửi trợ lý được lưu để thầy cô của lớp theo dõi việc học. Bài làm được giữ tới khi bạn xóa tài khoản. Nhật ký truy cập của máy chủ web (có địa chỉ IP) giữ không quá 7 ngày. Khi bạn xóa tài khoản (Cài đặt > Xóa tài khoản), dữ liệu được xóa trong tối đa 30 ngày.\",\"required\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/catalog/problems",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"00000000-0000-7000-8000-000000000031\",\"code\":\"HKG-01\",\"level\":\"thpt\",\"solidKind\":\"pyramid\",\"topic\":\"Góc\",\"topicSlug\":\"angle\",\"versionId\":\"00000000-0000-7000-8000-000000100031\",\"statement\":\"Cho hình chóp S.ABCD, đáy là hình vuông cạnh a, SA ⊥ (ABCD), SA = a. Tính góc giữa SD và mặt đáy.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":3},{\"id\":\"00000000-0000-7000-8000-000000000032\",\"code\":\"HKG-02\",\"level\":\"thpt\",\"solidKind\":\"cube\",\"topic\":\"Khoảng cách\",\"topicSlug\":\"distance\",\"versionId\":\"00000000-0000-7000-8000-000000100032\",\"statement\":\"Cho hình lập phương ABCD.A′B′C′D′ cạnh a. Tính khoảng cách giữa AC và B′D′.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":2},{\"id\":\"00000000-0000-7000-8000-000000000033\",\"code\":\"HKG-03\",\"level\":\"thcs\",\"solidKind\":\"prism\",\"topic\":\"Thể tích\",\"topicSlug\":\"volume\",\"versionId\":\"00000000-0000-7000-8000-000000100033\",\"statement\":\"Lăng trụ đứng tam giác có đáy là tam giác đều cạnh 4 cm, chiều cao 6 cm. Tính thể tích.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":2},{\"id\":\"00000000-0000-7000-8000-000000000034\",\"code\":\"HKG-04\",\"level\":\"thcs\",\"solidKind\":\"cone\",\"topic\":\"Thể tích\",\"topicSlug\":\"volume\",\"versionId\":\"00000000-0000-7000-8000-000000100034\",\"statement\":\"Hình nón có bán kính đáy 3 cm, đường sinh 5 cm. Tính diện tích xung quanh và thể tích.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":2},{\"id\":\"00000000-0000-7000-8000-000000000035\",\"code\":\"HKG-05\",\"level\":\"thcs\",\"solidKind\":\"cylinder\",\"topic\":\"Diện tích\",\"topicSlug\":\"area\",\"versionId\":\"00000000-0000-7000-8000-000000100035\",\"statement\":\"Hình trụ có chiều cao 10 cm, bán kính đáy 4 cm. Tính diện tích toàn phần.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":1},{\"id\":\"00000000-0000-7000-8000-000000000036\",\"code\":\"HKG-06\",\"level\":\"thpt\",\"solidKind\":\"sphere\",\"topic\":\"Mặt cầu\",\"topicSlug\":\"sphere\",\"versionId\":\"00000000-0000-7000-8000-000000100036\",\"statement\":\"Mặt cầu ngoại tiếp hình lập phương cạnh a. Tính bán kính và thể tích khối cầu.\",\"verifyStatus\":\"verified\",\"label\":\"Đã kiểm chứng\",\"aiAuthored\":true,\"stepCount\":2}],\"hasMore\":false}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/catalog/summary",
+  "status": 200,
+  "res": "{\"total\":6,\"verified\":6,\"author\":\"Giáo viên mẫu\",\"mvpMet\":false,\"mvp\":\"chưa đạt (cần ≥ 40 đề đã kiểm chứng, kho 40 đến 100 đề)\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/library?shelf=mine&kind=all&limit=20",
+  "status": 200,
+  "res": "{\"items\":[{\"id\":\"01a2af9e-234c-70a6-baec-ad73e36b0a4f\",\"shelf\":\"mine\",\"title\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\wid…\",\"kind\":\"space\",\"kindLabel\":\"Không gian\",\"machineLabel\":\"Cần xem lại\",\"humanLabel\":\"AI soạn\",\"status\":\"mine\",\"statusLabel\":\"Của tôi\",\"createdAt\":\"2026-12-25T23:51:46.252998Z\",\"preview\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $A$, $AB = AC = a$, $\\\\widehat{BAC} = 120^\\\\circ$, $SA\\\\perp(ABC)$, SA = a√3/2. Gọi $H$, $K$ lần lượt là trung điểm của $SB$, $SC$.\\na) Gọi $M$ là trung điểm của $BC$. Chứng minh $BC\\\\perp(SAM)$.\\nb) Tính góc giữa hai mặt phẳng $(AHK)$ và $(ABC)$.\"}],\"reviewer\":false}"
+ }
+]

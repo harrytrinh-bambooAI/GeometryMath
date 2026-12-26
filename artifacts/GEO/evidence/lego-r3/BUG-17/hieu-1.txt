@@ -1,0 +1,787 @@
+Kho đề
+Theo dõi
+Soạn đề
+Đề của tôi
+Chỉnh nháp
+Nhập tệp
+Kho của tôi
+Bài luyện
+Xuất đề
+Lớp học
+Bộ bài
+Kết quả lớp
+Tổng quan
+Xem nhanh
+Giáo án
+Ra đề
+Kho TT
+Rubric
+Bài chấm
+Hàng chờ
+Thông báo
+Cài đặt
+Giáo viên
+Soạn đề
+1 · Tìm đề
+2 · Chỉnh đề
+3 · Chốt đề
+Ra đề mới
+Trao đổi
+bài nào có hình chóp đều tứ giác rồi hỏi góc giữa cạnh bên với đáy không
+Mời thầy cô xem bài gợi ý.
+Yêu cầu của thầy cô
+Ở đây chỉ ra đề hình học
+Gửi
+Tôi hiểu là
+Bấm vào thẻ để sửa
+Hình
+Chóp tứ giác S.ABCD
+Đáy
+Hình vuông
+Quan hệ
+Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau
+Câu hỏi
+Góc đường thẳng – mặt phẳng
+Bài gợi ý
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑂
+O là tâm của đáy và có tất cả các cạnh bằng nhau.
+Khớp đủ
+Kim tự tháp Kheops ở Ai Cập có dạng là hình chóp tứ giác đều có cạnh đáy dài 
+262
+(
+𝑚
+)
+262(m) cạnh bên dài 
+230
+(
+𝑚
+)
+230(m). Tính góc được tạo bởi các cạnh bên và mặt đáy (làm tròn đến hàng đơn vị của độ).
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có tất cả các cạnh bằng 
+𝑎
+a. Gọi 
+𝑀
+M là điểm nằm trên cạnh 
+𝑆
+𝐷
+SD sao cho 
+𝑆
+𝑀
+=
+2
+𝑀
+𝐷
+SM=2MD. Tính giá trị tan của góc giữa đường thẳng 
+𝐵
+𝑀
+BM và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD)
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD có cạnh đáy bằng 
+𝑎
+a, 
+𝑂
+O là tâm của đáy và 
+𝑆
+𝑂
+=
+𝑎
+SO=a. Gọi 
+𝛼
+α là góc giữa 
+𝑆
+𝐴
+SA và mặt phẳng 
+(
+𝑆
+𝐷
+𝐶
+)
+(SDC). Tính 
+sin
+⁡
+𝛼
+sinα
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a tâm 
+𝑂
+O. Gọi 
+𝑀
+,
+𝑁
+M,N lần lượt là trung điểm của 
+𝑆
+𝐴
+SA và 
+𝐵
+𝐶
+BC. Góc giữa đường thẳng 
+𝑀
+𝑁
+MN và mặt phẳng 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD bằng 
+60
+∘
+60
+∘
+. Tính tan góc giữa đường thẳng 
+𝑀
+𝑁
+MN và mặt phẳng 
+(
+𝑆
+𝐵
+𝐷
+)
+(SBD)?
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có tất cả các cạnh bằng 
+𝑎
+a. Gọi 
+𝑀
+M là trung điểm của 
+𝑆
+𝐷
+SD. Tang của góc giữa đường thẳng 
+𝐵
+𝑀
+BM và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh 
+𝐴
+𝐵
+=
+𝑎
+AB=a và 
+𝑆
+𝐴
+=
+2
+𝑎
+SA=2a. Tính tan của góc giữa đường thẳng 
+𝑆
+𝐴
+SA và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh đáy bằng 
+𝑎
+a, cạnh bên bằng 
+𝑎
+2
+a
+2
+	​
+
+. Độ lớn góc giữa đường thẳng 
+𝑆
+𝐴
+SA và mặt phẳng đáy bằng
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD, gọi 
+𝑂
+O là tâm của đa giác đáy (tham khảo hình vẽ). Góc giữa đường thẳng 
+𝑆
+𝐵
+SB và mặt phẳng 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) bằng góc nào sau đây?
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑂
+O là tâm của đáy. Khi đó góc giữa 
+𝑆
+𝐶
+SC và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD) là
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có tất cả các cạnh bằng nhau. Gọi 
+𝐸
+,
+𝑀
+E,M lần lượt là trung điểm của các cạnh 
+𝐵
+𝐶
+BC và 
+𝑆
+𝐴
+SA, 
+𝛼
+α là góc tạo bởi đường thẳng 
+𝐸
+𝑀
+EM và mặt phẳng 
+(
+𝑆
+𝐵
+𝐷
+)
+(SBD). Giá trị của 
+tan
+⁡
+𝛼
+tanα bằng
+Khớp đủ
+Cho hình chóp đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có cạnh bên bằng 
+26
+26, cạnh đáy bằng 
+27
+27. Gọi 
+𝑂
+O là giao điểm của 
+𝐴
+𝐶
+AC và 
+𝐵
+𝐷
+BD.
+Khớp đủ
+Đề bài
+Khớp đủ
+Cho hình chóp tứ giác đều 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD có 
+𝑂
+O là tâm của đáy và có tất cả các cạnh bằng nhau.
+a) Tìm góc giữa đường thẳng 
+𝑆
+𝐴
+SA và 
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+(ABCD).
+b) Tìm góc phẳng nhị diện 
+[
+𝐴
+,
+𝑆
+𝑂
+,
+𝐵
+]
+,
+[
+𝑆
+,
+𝐴
+𝐵
+,
+𝑂
+]
+[A,SO,B],[S,AB,O].
+Đáp số: a) 
+45
+∘
+45
+∘
+; b) 
+90
+∘
+90
+∘
+; 
+≈
+54,7
+∘
+≈54,7
+∘
+
+Lời giải theo đề gốc
+
+a) 
+𝑆
+.
+𝐴
+𝐵
+𝐶
+𝐷
+S.ABCD là hình chóp tứ giác đều có 
+𝑂
+O là tâm của đáy 
+⇒
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+(
+𝑆
+𝐴
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+(
+𝑆
+𝐴
+,
+𝑂
+𝐴
+)
+=
+𝑆
+𝐴
+𝑂
+^
+⇒SO⊥(ABCD)⇒(SA,(ABCD))=(SA,OA)=
+SAO
+ Giả sử hình chóp tứ giác đều có tất cả các cạnh bằng 
+𝑎
+a. 
+𝐴
+𝐶
+=
+𝐴
+𝐵
+2
++
+𝐵
+𝐶
+2
+=
+𝑎
+2
+⇒
+𝐴
+𝑂
+=
+1
+2
+𝐴
+𝐶
+=
+𝑎
+2
+2
+AC=
+AB
+2
++BC
+2
+	​
+
+=a
+2
+	​
+
+⇒AO=
+2
+1
+	​
+
+AC=
+2
+a
+2
+	​
+
+	​
+
+ 
+cos
+⁡
+𝑆
+𝐴
+𝑂
+^
+=
+𝐴
+𝑂
+𝑆
+𝐴
+=
+2
+2
+⇒
+𝑆
+𝐴
+𝑂
+^
+=
+45
+∘
+cos
+SAO
+=
+SA
+AO
+	​
+
+=
+2
+2
+	​
+
+	​
+
+⇒
+SAO
+=45
+∘
+ Vậy 
+(
+𝑆
+𝐴
+,
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+)
+=
+45
+∘
+(SA,(ABCD))=45
+∘
+b) Gọi 
+𝐼
+I là trung điểm của 
+𝐴
+𝐵
+AB 
+𝑆
+𝑂
+⊥
+(
+𝐴
+𝐵
+𝐶
+𝐷
+)
+⇒
+𝑆
+𝑂
+⊥
+𝐴
+𝑂
+,
+𝑆
+𝑂
+⊥
+𝐵
+𝑂
+SO⊥(ABCD)⇒SO⊥AO,SO⊥BO Vậy 
+𝐴
+𝑂
+𝐵
+^
+AOB
+ là góc phẳng nhị diện 
+[
+𝐴
+,
+𝑆
+𝑂
+,
+𝐵
+]
+[A,SO,B]. 
+𝐴
+𝐵
+𝐶
+𝐷
+ABCD là hình vuông 
+⇒
+𝐴
+𝑂
+𝐵
+^
+=
+90
+∘
+⇒
+AOB
+=90
+∘
+ 
+Δ
+𝑆
+𝐴
+𝐵
+ΔSAB đều 
+⇒
+𝑆
+𝐼
+⊥
+𝐴
+𝐵
+⇒SI⊥AB 
+Δ
+𝑂
+𝐴
+𝐵
+ΔOAB vuông cân tại 
+𝑂
+⇒
+𝑂
+𝐼
+⊥
+𝐴
+𝐵
+O⇒OI⊥AB Vậy 
+𝑆
+𝐼
+𝑂
+^
+SIO
+ là góc phẳng nhị diện 
+[
+𝑆
+,
+𝐴
+𝐵
+,
+𝑂
+]
+[S,AB,O]. Ta có: 
+𝑂
+O là trung điểm của 
+𝐵
+𝐷
+BD 
+𝐼
+I là trung điểm của 
+𝐴
+𝐵
+AB 
+⇒
+𝑂
+𝐼
+⇒OI là đường trung bình của 
+Δ
+𝐴
+𝐵
+𝐷
+ΔABD 
+⇒
+𝑂
+𝐼
+=
+1
+2
+𝐴
+𝐷
+=
+𝑎
+2
+⇒OI=
+2
+1
+	​
+
+AD=
+2
+a
+	​
+
+ 
+𝑆
+𝑂
+=
+𝑆
+𝐴
+2
+−
+𝐴
+𝑂
+2
+=
+𝑎
+2
+2
+SO=
+SA
+2
+−AO
+2
+	​
+
+=
+2
+a
+2
+	​
+
+	​
+
+ 
+tan
+⁡
+𝑆
+𝐼
+𝑂
+^
+=
+𝑆
+𝑂
+𝑂
+𝐼
+=
+2
+⇒
+𝑆
+𝐼
+𝑂
+^
+≈
+54
+,
+7
+∘
+tan
+SIO
+=
+OI
+SO
+	​
+
+=
+2
+	​
+
+⇒
+SIO
+≈54,7
+∘
+
+Nguồn: bai giang quan he vuong goc trong khong gian toan 11 ctst, trang 201, Bài 2
+
+Dùng bài này
+Chỉnh đề
+Xem bài khác cùng dạng
+Tạo mới với AI
+➘ bài nào có hình chóp đều tứ giác rồi hỏi góc giữa

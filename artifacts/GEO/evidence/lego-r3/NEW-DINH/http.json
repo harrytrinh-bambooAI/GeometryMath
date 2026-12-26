@@ -1,0 +1,102 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-3dc5-7110-8ee6-bcc387de7f8e\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2afa0-3dc5-7110-8ee6-bcc387de7f8e/messages",
+  "req": "{\"text\":\"bài phải dựng thêm một đỉnh mới tính được\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-3dc5-7110-8ee6-bcc387de7f8e\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":846},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"bài phải dựng thêm một đỉnh mới tính được\"},{\"role\":\"assistant\",\"text\":\"Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001400",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2afa0-3dc5-7110-8ee6-bcc387de7f8e",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-3dc5-7110-8ee6-bcc387de7f8e\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":846},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"bài phải dựng thêm một đỉnh mới tính được\"},{\"role\":\"assistant\",\"text\":\"Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-41f7-7268-93a0-81524fefe60c\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2afa0-41f7-7268-93a0-81524fefe60c/messages",
+  "req": "{\"text\":\"bài cần vẽ thêm một điểm để tạo hình bình hành\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-41f7-7268-93a0-81524fefe60c\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":846},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"bài cần vẽ thêm một điểm để tạo hình bình hành\"},{\"role\":\"assistant\",\"text\":\"Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001500",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2afa0-41f7-7268-93a0-81524fefe60c",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-41f7-7268-93a0-81524fefe60c\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"}],\"matched\":{\"items\":0,\"forms\":846},\"next\":{\"facet\":\"H\",\"question\":\"Thầy cô muốn hình gì?\",\"options\":[{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\",\"items\":648},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\",\"items\":355},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\",\"items\":287},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"items\":284},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\",\"items\":179},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\",\"items\":113},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\",\"items\":92},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\",\"items\":45}]},\"suggestions\":[],\"actions\":[\"tao-moi\"],\"messages\":[{\"role\":\"teacher\",\"text\":\"bài cần vẽ thêm một điểm để tạo hình bình hành\"},{\"role\":\"assistant\",\"text\":\"Thầy cô muốn hình gì?\"}],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-4646-755b-ab03-7e8a8550d7e8\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2afa0-4646-755b-ab03-7e8a8550d7e8/messages",
+  "req": "{\"text\":\"hình chóp, dựng thêm điểm ngoài đáy rồi tính khoảng cách\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-4646-755b-ab03-7e8a8550d7e8\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP\",\"name\":\"Hình chóp\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"}]},{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.KC\",\"name\":\"Khoảng cách\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.KC\",\"name\":\"Khoảng cách\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.GT.TUYEN\",\"name\":\"Giao tuyến hai mặt phẳng\"},{\"code\":\"C.GT.DIEM\",\"name\":\"Giao điểm đường thẳng – mặt phẳng\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.GT.HINH-GI\",\"name\":\"Một tứ giác / thiết diện là hình gì (hỏi hoặc chứng minh là hình bình hành, hình thang…)\"},{\"code\":\"C.SS.DT-MP\",\"name\":\"Đường thẳng song song mặt phẳng\"},{\"code\":\"C.GT.THIET-DIEN\",\"name\":\"Thiết diện (dựng, hình dạng)\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.TT.TI-SO\",\"name\":\"Tỉ số thể tích\"},{\"code\":\"C.GT.HINH-CHIEU\",\"name\":\"Hình chiếu / ảnh qua phép chiếu song song; quỹ tích\"},{\"code\":\"C.SS.MP-MP\",\"name\":\"Hai mặt phẳng song song\"},{\"code\":\"C.DT.THIET-DIEN\",\"name\":\"Diện tích thiết diện\"},{\"code\":\"C.GT.DONG-QUY\",\"name\":\"Đồng quy / thẳng hàng / cố định\"},{\"code\":\"C.KC.DIEM-DT\",\"name\":\"Khoảng cách điểm – đường thẳng\"},{\"code\":\"C.SS.DT-DT\",\"name\":\"Hai đường thẳng song song\"},{\"code\":\"C.DT.TG\",\"name\":\"Diện tích tam giác / tứ giác trong hình\"},{\"code\":\"C.VT\",\"name\":\"Vị trí tương đối / hình biểu diễ…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-cd153-239",
+  "status": 200,
+  "res": "{\"code\":\"cd6-cd153-239\",\"stem\":\"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, gọi $O$ là giao điểm của $AC$ và $BD$, $SO\\\\perp(ABCD)$, $SO=a$. Tính:\",\"parts\":[\"a) Khoảng cách từ điểm $S$ đến mặt phẳng $(ABCD)$.\",\"b) Khoảng cách từ điểm $B$ đến mặt phẳng $(SAC)$.\"],\"choices\":null,\"answer\":\"a) $a$; b) $\\\\dfrac{a\\\\sqrt2}{2}$\",\"solution\":\"a) Ta có: $O\\\\in(ABCD),SO\\\\perp(ABCD)$. Suy ra khoảng cách từ điểm $S$ đến mặt phẳng $(ABCD)$ là $SO=a$. b) Do $SO\\\\perp(ABCD),BO\\\\subset(ABCD)$ nên $SO\\\\perp BO$. Vì $Bo$ vuông góc với hai đường thẳng $AC$ và $SO$ cắt nhau trong $(SAC)$ nên $BO\\\\perp(SAC)$. Do $O\\\\in(SAC),BO\\\\perp(SAC)$ nên khoảng cách từ điểm $B$ đến mặt phẳng $(SAC)$ là $BO=\\\\frac{a\\\\sqrt2}2$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"quan he vuong goc trong khong gian phep chieu vuong goc toan 11 canh dieu, trang 153, Ví dụ 2\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "TEACHER:861001600",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/sessions/01a2afa0-4646-755b-ab03-7e8a8550d7e8",
+  "status": 200,
+  "res": "{\"id\":\"01a2afa0-4646-755b-ab03-7e8a8550d7e8\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP\",\"name\":\"Hình chóp\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"}]},{\"facet\":\"E\",\"code\":\"E.DINH-VE-THEM\",\"name\":\"Đỉnh vẽ thêm (điểm dựng ngoài hình đã cho)\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.KC\",\"name\":\"Khoảng cách\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.KC\",\"name\":\"Khoảng cách\"},{\"code\":\"C.GOC.DT-MP\",\"name\":\"Góc đường thẳng – mặt phẳng\"},{\"code\":\"C.TT.KHOI\",\"name\":\"Thể tích khối (chóp, lăng trụ, hộp, tròn xoay)\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.KC.DIEM-MP\",\"name\":\"Khoảng cách điểm – mặt phẳng\"},{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.KC.CHEO\",\"name\":\"Khoảng cách hai đường thẳng chéo nhau\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"},{\"code\":\"C.VG.DT-DT\",\"name\":\"Hai đường thẳng vuông góc\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.GT.TUYEN\",\"name\":\"Giao tuyến hai mặt phẳng\"},{\"code\":\"C.GT.DIEM\",\"name\":\"Giao điểm đường thẳng – mặt phẳng\"},{\"code\":\"C.GOC.DT-DT\",\"name\":\"Góc đường thẳng – đường thẳng\"},{\"code\":\"C.GT.HINH-GI\",\"name\":\"Một tứ giác / thiết diện là hình gì (hỏi hoặc chứng minh là hình bình hành, hình thang…)\"},{\"code\":\"C.SS.DT-MP\",\"name\":\"Đường thẳng song song mặt phẳng\"},{\"code\":\"C.GT.THIET-DIEN\",\"name\":\"Thiết diện (dựng, hình dạng)\"},{\"code\":\"C.MC.NGOAI\",\"name\":\"Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích)\"},{\"code\":\"C.TT.TI-SO\",\"name\":\"Tỉ số thể tích\"},{\"code\":\"C.GT.HINH-CHIEU\",\"name\":\"Hình chiếu / ảnh qua phép chiếu song song; quỹ tích\"},{\"code\":\"C.SS.MP-MP\",\"name\":\"Hai mặt phẳng song song\"},{\"code\":\"C.DT.THIET-DIEN\",\"name\":\"Diện tích thiết diện\"},{\"code\":\"C.GT.DONG-QUY\",\"name\":\"Đồng quy / thẳng hàng / cố định\"},{\"code\":\"C.KC.DIEM-DT\",\"name\":\"Khoảng cách điểm – đường thẳng\"},{\"code\":\"C.SS.DT-DT\",\"name\":\"Hai đường thẳng song song\"},{\"code\":\"C.DT.TG\",\"name\":\"Diện tích tam giác / tứ giác trong hình\"},{\"code\":\"C.VT\",\"name\":\"Vị trí tương đối / hình biểu diễ…"
+ }
+]

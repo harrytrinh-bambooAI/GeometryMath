@@ -1,0 +1,133 @@
+[
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "res": "{\"theme\":\"c\"}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions",
+  "req": "{}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9e-f5f7-75f9-b648-62fb56735eb4\",\"phase\":\"tim-de\",\"layers\":[],\"matched\":{\"items\":0,\"forms\":0},\"next\":null,\"suggestions\":[],\"actions\":[],\"messages\":[],\"aiMock\":true,\"draft\":null,\"refusal\":null,\"duplicate\":null,\"saved\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9e-f5f7-75f9-b648-62fb56735eb4/messages",
+  "req": "{\"text\":\"Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC.\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9e-f5f7-75f9-b648-62fb56735eb4\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.LT\",\"name\":\"Lăng trụ\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.LT.NG\",\"name\":\"Lăng trụ lục giác\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.KHAC\",\"name\":\"Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"}],\"matched\":{\"items\":4,\"forms\":3},\"next\":null,\"suggestions\":[{\"code\":\"cd6-kn36-43\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"solutionSource\":\"nguon\"},{\"code\":\"t4-on4-tn5\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác cân tại $B$, cạnh bên $SA$ vuông góc với đáy, $I$ là trung điểm $AC$, $H$ là hình chiếu của $I$ lên $SC$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":\"nguon\"},{\"code\":\"l11d6-48\",\"tier\":1,\"tierLabel\":\"Khớp đủ\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác cân tại $A$, $SA$ vuông góc với đáy, $M$ là trung điểm của $BC$, $J$ là trung điểm của $BM$. Khẳng định nào sau đây đúng?\",\"parts\":[],\"solutionSource\":null},{\"code\":\"lop11-125\",\"ti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-kn36-43",
+  "status": 200,
+  "res": "{\"code\":\"cd6-kn36-43\",\"stem\":\"Cho hình chóp $S\\\\cdot ABC$ có đáy là tam giác cân tại $A$ và $SA\\\\perp(ABC)$. Gọi $M$ là trung điểm của $BC$. Chứng minh rằng:\",\"parts\":[\"a) $BC\\\\perp(SAM)$;\",\"b) Tam giác $SBC$ cân tại $S$.\"],\"choices\":null,\"answer\":\"a) chứng minh; b) chứng minh\",\"solution\":\"a) Ta có $SA\\\\perp(ABC)$ và $AM$ là đường trung bình trong tam giác đều $ABC$, nên $AM\\\\perp BC$ và $AM$ là đường cao của tam giác $SBC$. Khi đó, ta có $BC\\\\perp(SAM)$ vì $BC\\\\perp AM$. b) Ta có $\\\\widehat{SBC}=180^\\\\circ-\\\\widehat{ABC}=180^\\\\circ-\\\\widehat{BAC}=\\\\widehat{SAC}$. Mặt khác, ta có $SA=SC$ vì $S$ là đỉnh của hình chóp $S\\\\cdot ABC$ và $AC$ là đường bờ của đáy $ABC$, vì $ABC$ là tam giác cân tại $A$ nên $AC$ là đường trung trực của, suy ra $SC=SA$. Vậy $SBC$ là tam giác cân tại $S$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"bai giang quan he vuong goc trong khong gian toan 11 knttvcs, trang 36, Bài 7.5\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "POST",
+  "path": "/api/v1/teacher/lego/sessions/01a2af9e-f5f7-75f9-b648-62fb56735eb4/messages",
+  "req": "{\"text\":\"Góc giữa (AHK) và (ABC).\"}",
+  "status": 200,
+  "res": "{\"id\":\"01a2af9e-f5f7-75f9-b648-62fb56735eb4\",\"phase\":\"tim-de\",\"layers\":[{\"facet\":\"H\",\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\",\"by\":\"luat\",\"choices\":[{\"code\":\"H.CHOP.TG\",\"name\":\"Chóp tam giác S.ABC\"},{\"code\":\"H.CHOP.TUG\",\"name\":\"Chóp tứ giác S.ABCD\"},{\"code\":\"H.LT.TG\",\"name\":\"Lăng trụ tam giác ABC.A'B'C'\"},{\"code\":\"H.HOP.LP\",\"name\":\"Hình lập phương\"},{\"code\":\"H.TUDIEN\",\"name\":\"Tứ diện ABCD (đồng cấu chóp tam giác, không có đỉnh ưu tiên)\"},{\"code\":\"H.HOP.CN\",\"name\":\"Hình hộp chữ nhật\"},{\"code\":\"H.LT.TUG\",\"name\":\"Lăng trụ tứ giác ABCD.A'B'C'D'\"},{\"code\":\"H.CHOP-CUT\",\"name\":\"Chóp cụt\"},{\"code\":\"H.GHEP\",\"name\":\"Vật thể ghép / thực tế nhiều khối\"},{\"code\":\"H.CHOP\",\"name\":\"Hình chóp\"},{\"code\":\"H.HOP\",\"name\":\"Hình hộp (thường)\"}]},{\"facet\":\"D\",\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\",\"by\":\"luat\",\"choices\":[{\"code\":\"D.TG.CAN\",\"name\":\"Tam giác cân\"},{\"code\":\"D.TG.DEU\",\"name\":\"Tam giác đều\"},{\"code\":\"D.TG.VUONG-CAN\",\"name\":\"Tam giác vuông cân\"},{\"code\":\"D.TG.THUONG\",\"name\":\"Tam giác thường (cho cạnh / góc)\"},{\"code\":\"D.TG.VUONG\",\"name\":\"Tam giác vuông (tại X)\"}]},{\"facet\":\"Q\",\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\",\"by\":\"luat\",\"choices\":[{\"code\":\"Q.CHAN.DINH\",\"name\":\"Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)\"},{\"code\":\"Q.DEU\",\"name\":\"Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau\"},{\"code\":\"Q.CHAN.CANH\",\"name\":\"Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)\"},{\"code\":\"Q.CB-BANG\",\"name\":\"Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)\"},{\"code\":\"Q.CHAN.TRONG\",\"name\":\"Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)\"}]},{\"facet\":\"E\",\"code\":\"E.TRUNG-DIEM\",\"name\":\"Trung điểm\",\"by\":\"luat\"},{\"facet\":\"C\",\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\",\"by\":\"luat\",\"choices\":[{\"code\":\"C.GOC.MP-MP\",\"name\":\"Góc hai mặt phẳng / góc nhị diện\"},{\"code\":\"C.VG.DT-MP\",\"name\":\"Đường thẳng vuông góc mặt phẳng\"},{\"code\":\"C.DAI\",\"name\":\"Độ dài đoạn / tỉ số độ dài\"},{\"code\":\"C.VG.MP-MP\",\"name\":\"Hai mặt phẳng vuông góc\"}]}],\"matched\":{\"items\":0,\"forms\":4},\"next\":null,\"suggestions\":[{\"code\":\"lop11-075\",\"tier\":2,\"tierLabel\":\"Khác đáy\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"soluti…"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-075",
+  "status": 200,
+  "res": "{\"code\":\"lop11-075\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác đều cạnh $a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Gọi $M$ là trung điểm $BC$.\",\"parts\":[\"a) Tính góc giữa $SB$ và $(ABC)$.\",\"b) Tính số đo góc nhị diện $[S,BC,A]$ (làm tròn đến hàng phần trăm của độ).\",\"c) Tính khoảng cách từ $A$ đến $(SBC)$.\"],\"choices\":null,\"answer\":\"a) $60^\\\\circ$; b) $\\\\approx63{,}43^\\\\circ$; c) $\\\\dfrac{a\\\\sqrt{15}}{5}$\",\"solution\":\"[hình vẽ trong nguồn]\\na) $AB$ là hình chiếu của $SB$ trên $(ABC)$ nên góc cần tìm là $\\\\widehat{SBA}$. $\\\\tan\\\\widehat{SBA}=\\\\dfrac{SA}{AB}=\\\\sqrt3$, suy ra $\\\\widehat{SBA}=60^\\\\circ$.\\nb) Tam giác $ABC$ đều nên $AM\\\\perp BC$; lại có $SA\\\\perp BC$ nên $BC\\\\perp(SAM)$, suy ra $SM\\\\perp BC$.\\nDo đó góc phẳng nhị diện là $\\\\widehat{SMA}$. $AM=\\\\dfrac{a\\\\sqrt3}{2}$, $\\\\tan\\\\widehat{SMA}=\\\\dfrac{SA}{AM}=2$, suy ra $\\\\widehat{SMA}\\\\approx63{,}43^\\\\circ$.\\nc) Kẻ $AH\\\\perp SM$ tại $H$.\\nVì $BC\\\\perp(SAM)$ nên $BC\\\\perp AH$, suy ra $AH\\\\perp(SBC)$.\\nTrong tam giác $SAM$ vuông tại $A$: $AH=\\\\dfrac{SA\\\\cdot AM}{\\\\sqrt{SA^2+AM^2}}=\\\\dfrac{a\\\\sqrt3\\\\cdot\\\\dfrac{a\\\\sqrt3}{2}}{\\\\sqrt{3a^2+\\\\dfrac{3a^2}{4}}}=\\\\dfrac{a\\\\sqrt{15}}{5}$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"bo de on tap giua ki 2 toan 11 nam 2026 2027 theo cau truc cong van 7991, Câu 3, trang 107\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/cd6-cd244-277",
+  "status": 200,
+  "res": "{\"code\":\"cd6-cd244-277\",\"stem\":\"Cho hình chóp $S.ABC$ có $SA\\\\perp(ABC)$, $AC\\\\perp BC$, $SA=BC=a\\\\sqrt3$, $AC=a$.\",\"parts\":[\"a) Tính góc giữa hai đường thẳng $SA$ và $BC$.\",\"b) Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$.\",\"c) Tính số đo của góc nhị diện $[B,SA,C]$.\",\"d) Tính khoảng cách từ $B$ đến mặt phẳng $(SAC)$.\",\"e) Tính khoảng cách giữa hai đường thẳng $SA$ và $BC$.\",\"g) Tính thể tích của khối chóp $S.ABC$.\"],\"choices\":null,\"answer\":\"a) $90^\\\\circ$; b) $60^\\\\circ$; c) $60^\\\\circ$; d) $a\\\\sqrt3$; e) $a$; g) $\\\\dfrac{a^3}{2}$\",\"solution\":\"a) $SA\\\\perp(ABC)\\\\Rightarrow SA\\\\perp BC\\\\Rightarrow(SA,BC)=90^\\\\circ$. b) $SA\\\\perp(ABC)\\\\Rightarrow(SC,(ABC))=(SC,AC)=\\\\widehat{SCA}$ $\\\\Delta SAC$ vuông tại $A\\\\Rightarrow\\\\tan\\\\widehat{SCA}=\\\\frac{SA}{AC}=\\\\frac{a\\\\sqrt3}a=\\\\sqrt3\\\\Rightarrow\\\\widehat{SCA}=60^\\\\circ$ Vậy $(SC,(ABC))=60^\\\\circ$. c) $SA\\\\perp(ABC)\\\\Rightarrow SA\\\\perp AB,SA\\\\perp AC$ Vậy $\\\\widehat{BAC}$ là góc nhị diện $[B,SA,C]$. $\\\\Delta ABC$ vuông tại $C\\\\Rightarrow\\\\tan\\\\widehat{BAC}=\\\\frac{BC}{AC}=\\\\frac{a\\\\sqrt3}a=\\\\sqrt3\\\\Rightarrow\\\\widehat{BAC}=60^\\\\circ$. d) $SA\\\\perp(ABC)\\\\Rightarrow SA\\\\perp BC$ $AC\\\\perp BC$ $\\\\Rightarrow d(B,(SAC))=BC=a\\\\sqrt3$ e) $SA\\\\perp(ABC)\\\\Rightarrow SA\\\\perp AC,AC\\\\perp BC$ $\\\\Rightarrow d(SA,BC)=AC=a$ g) $S_{\\\\Delta ABC}=\\\\frac12AC\\\\cdot BC=\\\\frac12a\\\\cdot a\\\\sqrt3=\\\\frac{a^2\\\\sqrt3}2$ $h=SA=a\\\\sqrt3$ $\\\\Rightarrow V_{S.ABC}=\\\\frac13\\\\cdot S_{\\\\Delta ABC}\\\\cdot SA=\\\\frac13\\\\cdot\\\\frac{a^2\\\\sqrt3}2\\\\cdot a\\\\sqrt3=\\\\frac{a^3}2$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"quan he vuong goc trong khong gian phep chieu vuong goc toan 11 canh dieu, trang 244, Câu 6\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d6-132",
+  "status": 200,
+  "res": "{\"code\":\"l11d6-132\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác vuông tại $B$, $SA\\\\perp(ABC)$, $SA=\\\\sqrt3$cm, $AB=1$cm. Mặt bên $(SBC)$ hợp với mặt đáy góc bằng bao nhiêu?\",\"parts\":[],\"choices\":null,\"answer\":\"$60^\\\\circ$\",\"solution\":\"Ta có $SA\\\\perp(ABC)$ nên $SA\\\\perp BC$ mà $AB\\\\perp BC$.\\n$\\\\Rightarrow BC\\\\perp(SAB)\\\\Rightarrow SB\\\\perp BC$.\\n$\\\\begin{cases}(SBC)\\\\cap(ABC)=BC\\\\\\\\AB\\\\perp BC\\\\\\\\SB\\\\perp BC\\\\end{cases}\\\\Rightarrow((SBC),(ABC))=SBA$.\\n$\\\\tan SBA=\\\\dfrac{SA}{AB}=\\\\dfrac{\\\\sqrt3}{1}=\\\\sqrt3\\\\Rightarrow SBA=60^\\\\circ$.\\nVậy góc giữa $(SBC)$ và mặt đáy $(ABC)$ bằng $60^0$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de quan he vuong goc trong khong gian toan 11 le minh tam, trang 112, Ví dụ 2.3\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d6-162",
+  "status": 200,
+  "res": "{\"code\":\"l11d6-162\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$, cạnh bên $SA$ vuông góc với đáy. Khi đó góc giữa hai mặt phẳng $(SAB)$ và $(SAC)$ bằng bao nhiêu độ?\",\"parts\":[],\"choices\":null,\"answer\":\"60\",\"solution\":\"Ta có: $(SAB)\\\\cap(SAC)=SA$\\nTrong $(SAB)$ có $AB\\\\perp SA$\\nTrong $(SAC)$ có $AC\\\\perp SA$\\nKhi đó góc giữa hai mặt phẳng $(SAB)$ và $(SAC)$ là $\\\\widehat{BAC}$.\\nDo tam giác $ABC$ đều nên $\\\\widehat{BAC}=60^\\\\circ$.\\nVậy số đo góc giữa hai mặt phẳng $(SAB)$ và $(SAC)$ là $60^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de qhvg toan 11 362tr, trang 241, Câu 36\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d6-164",
+  "status": 200,
+  "res": "{\"code\":\"l11d6-164\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $SA\\\\perp(ABC)$, $AB=BC=a$, $SA=a\\\\sqrt3$. Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ bằng bao nhiêu độ?\",\"parts\":[],\"choices\":null,\"answer\":\"60\",\"solution\":\"Ta có: $\\\\begin{cases}SA\\\\perp BC(\\\\text{ do }SA\\\\perp(ABC))\\\\\\\\AB\\\\perp BC(gt)\\\\end{cases}$\\n$\\\\Rightarrow BC\\\\perp(SAB)\\\\Rightarrow BC\\\\perp SB$\\nXét 2 mặt phẳng $(SBC)$ và $(ABC)$ ta có:\\n$\\\\begin{cases}(SBC)\\\\cap(ABC)=BC\\\\\\\\SB\\\\perp BC,SB\\\\subset(SBC)\\\\\\\\AB\\\\perp BC,AB\\\\subset(ABC)\\\\\\\\SB\\\\cap AB=\\\\{B\\\\}\\\\end{cases}\\\\Rightarrow((SBC),(ABC))=(SB,AB)=\\\\widehat{SBA}$.\\nXét tam giác $SAB$ vuông tại $A$, có $\\\\tan\\\\widehat{SBA}=\\\\dfrac{SA}{AB}=\\\\sqrt3\\\\Rightarrow\\\\widehat{SBA}=60^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de qhvg toan 11 362tr, trang 242, Câu 38\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d6-169",
+  "status": 200,
+  "res": "{\"code\":\"l11d6-169\",\"stem\":\"Cho hình chóp $S.ABC$ có $SA\\\\perp(ABC)$, $SA=1$ và đáy $ABC$ là tam giác đều với độ dài cạnh bằng 2. Góc giữa mặt phẳng $(SBC)$ và mặt phẳng $(ABC)$.\",\"parts\":[],\"choices\":null,\"answer\":\"30\",\"solution\":\"Gọi $I$ là trung điểm của $BC$.\\nKhi đó, ta có $\\\\left.\\\\begin{matrix}BC\\\\perp SA\\\\\\\\BC\\\\perp AI\\\\end{matrix}\\\\right\\\\}\\\\Rightarrow BC\\\\perp(SIA)\\\\Rightarrow BC\\\\perp SI$\\nTa có $\\\\begin{cases}(SBC)\\\\cap(ABC)=BC\\\\\\\\SI\\\\perp BC\\\\\\\\AI\\\\perp BC\\\\\\\\SI\\\\subset(SBC);AI\\\\subset(ABC)\\\\end{cases}\\\\Rightarrow((SBC),(ABC))=(SI,AI)=\\\\widehat{SIA}$\\n$\\\\tan\\\\widehat{SIA}=\\\\dfrac{SA}{IA}=\\\\dfrac{1}{\\\\sqrt3}$. Suy ra $\\\\widehat{SIA}=30^\\\\circ$ nên $\\\\widehat{((SBC),(ABC))}=30^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"chuyen de qhvg toan 11 362tr, trang 246, Câu 44\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d6-45",
+  "status": 200,
+  "res": "{\"code\":\"l11d6-45\",\"stem\":\"Cho hình chóp $S.ABC$ có $SA\\\\perp(ABC)$. Gọi $H$ là hình chiếu của $A$ trên $BC$.\",\"parts\":[\"a) Chứng minh rằng $(SAB)\\\\perp(ABC)$ và $(SAH)\\\\perp(SBC)$.\",\"b) Giả sử tam giác $ABC$ vuông tại $A$, $\\\\widehat{ABC}=30^\\\\circ$, $AC=a$, $SA=\\\\dfrac{a\\\\sqrt3}{2}$. Tính số đo của góc nhị diện $[S,BC,A]$.\"],\"choices\":null,\"answer\":\"b) $45^\\\\circ$\",\"solution\":\"a) $SA\\\\perp(ABC);SA\\\\subset(SAB)\\\\Rightarrow(SAB)\\\\perp(ABC)$\\n$\\\\left.\\\\begin{matrix}AH\\\\perp BC\\\\\\\\SA\\\\perp BC(SA\\\\perp(ABC))\\\\\\\\AH\\\\cap SA=\\\\{A\\\\}\\\\end{matrix}\\\\right\\\\}\\\\Rightarrow BC\\\\perp(SAH);BC\\\\subset(SBC)\\\\Rightarrow(SAH)\\\\perp(SBC)$\\nb) Ta có $AH\\\\perp BC,BC\\\\perp SH(BC\\\\perp(SAH))\\\\Rightarrow[S,BC,A]=(SH,AH)=\\\\widehat{SHA}$\\nXét tam giác $ABC$ vuông tại $A$ có $\\\\widehat{ABC}=30^\\\\circ\\\\Rightarrow\\\\widehat{ACH}=60^0$\\nXét tam giác ACH vuông tại H có $\\\\sin\\\\widehat{ACH}=\\\\dfrac{AH}{AC}\\\\Rightarrow AH=a\\\\cdot\\\\sin60^\\\\circ=\\\\dfrac{a\\\\sqrt3}{2}$\\nXét tam giác SHA vuông tại A có $\\\\tan\\\\widehat{SHA}=\\\\dfrac{SA}{AH}=\\\\dfrac{a\\\\sqrt3}{2}:\\\\dfrac{a\\\\sqrt3}{2}=1\\\\Rightarrow\\\\widehat{SHA}=45^0$\\nVậy $[S,BC,A]=45^0$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"kntt phan nhat linh qhvg 11, trang 391, Câu 1\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/l11d6-69",
+  "status": 200,
+  "res": "{\"code\":\"l11d6-69\",\"stem\":\"Cho hình chóp $S.ABC$ có $ABC$ là tam giác đều cạnh $a$ và cạnh bên $SA$ vuông góc với đáy, với $SA=\\\\dfrac a2$.\",\"parts\":[\"a) Diện tích đáy của hình chóp $S.ABC$ là $\\\\dfrac{a^2\\\\sqrt3}{4}$.\",\"b) Thể tích của khối chóp $S.ABC$ bằng $\\\\dfrac{a^3\\\\sqrt3}{8}$.\",\"c) Góc tạo bởi mặt phẳng $(SBC)$ và mặt phẳng $(ABC)$ bằng $60^\\\\circ$.\",\"d) Gọi $P,Q$ lần lượt là trung điểm $SB,SC$. Thể tích khối chóp $A.BCQP$ bằng $\\\\dfrac{a^3\\\\sqrt3}{12}$.\"],\"choices\":null,\"answer\":\"a) Đ, b) S, c) S, d) S\",\"solution\":\"a) Đúng : Diện tích đáy của hình chóp $S.ABC$ là $S_{\\\\triangle ABC}=\\\\dfrac{AB^2\\\\sqrt3}{4}=\\\\dfrac{a^2\\\\sqrt3}{4}$.\\nb) Sai : Thể tích của khối chóp $S.ABC$ là $V_{S.ABC}=\\\\dfrac13SA.S_{ABC}=\\\\dfrac13.\\\\dfrac a2.\\\\dfrac{a^2\\\\sqrt3}{4}=\\\\dfrac{a^3\\\\sqrt3}{24}$.\\nc) Sai : Gọi $M$ là trung điểm của cạnh $BC$.\\nTa có : $BC\\\\perp AM$ ($AM$ là đường trung tuyến của $\\\\triangle ABC$ đều)\\n$BC\\\\perp SA(SA\\\\perp(ABC))$\\nDo đó: $BC\\\\perp(SAM)\\\\Rightarrow BC\\\\perp SM$\\nTa có: $\\\\begin{cases}(SBC)\\\\cap(ABC)=BC\\\\\\\\SM\\\\perp BC,SM\\\\subset(SBC)\\\\\\\\AM\\\\perp BC,AM\\\\subset(ABC)\\\\end{cases}$\\nDo đó: góc tạo bởi mặt phẳng $(SBC)$ và mặt phẳng $(ABC)$ là góc $\\\\widehat{SMA}$\\nXét tam giác đều $ABC$ : $AM=\\\\dfrac{a\\\\sqrt3}{2}$\\nXét tam giác vuông $SMA$ có: $\\\\tan\\\\widehat{SMA}=\\\\dfrac{SA}{AM}=\\\\dfrac{\\\\dfrac a2}{\\\\dfrac{a\\\\sqrt3}{2}}=\\\\dfrac{\\\\sqrt3}{3}$\\nSuy ra: $\\\\widehat{SMA}=30^0$\\nVậy góc tạo bởi mặt phẳng $(SBC)$ và mặt phẳng $(ABC)$ bằng $30^0$.\\nd) Sai: Ta có: $\\\\dfrac{V_{S.APQ}}{V_{S.ABC}}=\\\\dfrac{SA}{SA}.\\\\dfrac{SP}{SB}.\\\\dfrac{SQ}{SC}=1.\\\\dfrac12.\\\\dfrac12=\\\\dfrac14$\\nSuy ra $V_{S.APQ}=\\\\dfrac14V_{S.ABC}=\\\\dfrac14.\\\\dfrac{a^3\\\\sqrt3}{24}=\\\\dfrac{a^3\\\\sqrt3}{96}$\\nDo đó: $V_{A.BCQP}=V_{S.ABC}-V_{S.APQ}=\\\\dfrac{a^3\\\\sqrt3}{24}-\\\\dfrac{a^3\\\\sqrt3}{96}=\\\\dfrac{a^3\\\\sqrt3}{32}$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"kntt phan nhat linh qhvg 11, trang 591, Câu 17\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/lop11-169",
+  "status": 200,
+  "res": "{\"code\":\"lop11-169\",\"stem\":\"Cho hình chóp $S.ABC$ đáy là tam giác vuông cân tại $B$, $AB=a$, $SA\\\\perp(ABC)$, $SA=a\\\\sqrt3$. Tính số đo mỗi góc nhị diện.\",\"parts\":[\"a) $[B,SA,C]$.\",\"b) $[A,BC,S]$.\"],\"choices\":null,\"answer\":\"a) $45^\\\\circ$; b) $60^\\\\circ$\",\"solution\":\"a) Vì $SA\\\\perp(ABC)$ nên $SA\\\\perp AB$, $SA\\\\perp AC$. Do đó, góc $BAC$ là góc phẳng nhị diện của góc nhị diện $[B,SA,C]$. Do tam giác $ABC$ vuông cân tại $B$ nên $\\\\widehat{BAC}=45^\\\\circ$. Vậy số đo của góc nhị diện $[B,SA,C]$ bằng $45^\\\\circ$.\\nb) Vì $SA\\\\perp(ABC)$ nên $SA\\\\perp BC$. Như vậy $BC$ vuông góc với hai đường thẳng $AB$ và $SB$, suy ra góc $SBA$ là góc phẳng nhị diện của góc nhị diện $[A,BC,S]$.\\nTrong tam giác vuông $SAB$, ta có:\\n$\\\\tan\\\\widehat{SBA}=\\\\dfrac{SA}{AB}=\\\\dfrac{a\\\\sqrt3}{a}=\\\\sqrt3$\\nSuy ra $\\\\widehat{SBA}=60^\\\\circ$. Vậy số đo của góc nhị diện $[A,BC,S]$ bằng $60^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"quan he vuong goc trong khong gian phep chieu vuong goc toan 11 canh dieu, Ví dụ 5, trang 63\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/oxyz-073",
+  "status": 200,
+  "res": "{\"code\":\"oxyz-073\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$ và độ dài cạnh $SA=a$ và vuông góc với $(ABC)$. Góc giữa mặt phẳng $(SAB)$ và mặt phẳng $(SBC)$ là $\\\\alpha$. Tính $\\\\tan^2\\\\alpha$.\",\"parts\":[],\"choices\":null,\"answer\":\"$6$\",\"solution\":\"[hình vẽ trong nguồn]\\nGắn hệ tọa độ $Oxyz$ như hình vẽ:\\nTa có: $H(0;0;0)$, $C\\\\left(\\\\dfrac a2;0;0\\\\right)$, $B\\\\left(-\\\\dfrac a2;0;0\\\\right)$, $A\\\\left(0;\\\\dfrac{a\\\\sqrt3}2;0\\\\right)$, $S\\\\left(0;\\\\dfrac{a\\\\sqrt3}2;a\\\\right)$\\nSuy ra $\\\\vec n_{(SAB)}=\\\\left[\\\\overrightarrow{AB},\\\\overrightarrow{AS}\\\\right]=\\\\left(-\\\\dfrac{a^2\\\\sqrt3}2;\\\\dfrac{a^2}2;0\\\\right)$, $\\\\vec n_{(SBC)}=\\\\left[\\\\overrightarrow{BS},\\\\overrightarrow{BC}\\\\right]=\\\\left(0;a^2;-\\\\dfrac{a^2\\\\sqrt3}2\\\\right)$\\n$\\\\cos\\\\alpha=\\\\dfrac{\\\\left|\\\\vec n_{(SAB)}\\\\cdot\\\\vec n_{(SBC)}\\\\right|}{\\\\left|\\\\vec n_{(SAB)}\\\\right|\\\\cdot\\\\left|\\\\vec n_{(SBC)}\\\\right|}=\\\\dfrac{\\\\dfrac{a^4}2}{\\\\sqrt{\\\\dfrac{3a^4}4+\\\\dfrac{a^4}4}\\\\cdot\\\\sqrt{a^4+\\\\dfrac{3a^4}4}}=\\\\dfrac1{\\\\sqrt7}$.\\nVậy $\\\\tan\\\\alpha=\\\\sqrt{\\\\dfrac1{\\\\cos^2\\\\alpha}-1}=\\\\sqrt6\\\\Rightarrow\\\\tan^2\\\\alpha=6$\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"tu luan va trac nghiem phuong phap toa do trong khong gian toan 12 knttvcs, Bài 11, trang 482\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/t4-cd1-c14",
+  "status": 200,
+  "res": "{\"code\":\"t4-cd1-c14\",\"stem\":\"Cho hình chóp $S.ABC$ có đáy là tam giác vuông cân tại $B$, $AB=BC=a$. Cạnh bên $SA$ vuông góc với mặt phẳng đáy $(ABC)$ và $SA=a$. Gọi $I$ là trung điểm của $AC$ và $H$ là hình chiếu vuông góc của $I$ lên $SC$. Khi đó:\",\"parts\":[\"a) Đường thẳng $SC$ vuông góc với đường thẳng $BH$\",\"b) Khoảng cách từ $B$ đến mp$(SAC)$ bằng $3a$\",\"c) Góc phẳng nhị diện $[A;SC;B]$ bằng $60^\\\\circ$.\",\"d) Thể tích khối chóp $S.ABI=\\\\frac{a^3\\\\sqrt{2}}{12}$.\"],\"choices\":null,\"answer\":\"a) Đúng, b) Sai, c) Đúng, d) Sai\",\"solution\":\"(a) Ta có $SA\\\\perp(ABC)\\\\Rightarrow(SAC)\\\\perp(ABC)$. Có $BI\\\\perp AC\\\\Rightarrow BI\\\\perp(SAC)\\\\Rightarrow BI\\\\perp SC$ (1). Mà $IH\\\\perp SC$ (2). Từ (1) và (2) ta có $(BIH)\\\\perp SC\\\\Rightarrow SC\\\\perp BH$. Chọn ĐÚNG.\\n(b) Ta có: $BI\\\\perp AC\\\\Rightarrow BI\\\\perp(SAC)\\\\Rightarrow d(B,(SAC))=BI=\\\\frac12 AC=\\\\frac{a\\\\sqrt2}{2}$. Chọn SAI.\\n(c) $(SAC)\\\\cap(BIH)=IH$; $(SBC)\\\\cap(BIH)=BH$. Do đó $[A;SC;B]=\\\\widehat{BHI}$.\\nXét tam giác $SBC$ có $\\\\widehat{CBS}=90^\\\\circ$ (vì $BC\\\\perp BA\\\\Rightarrow BC\\\\perp SB$).\\n$BC=a$; $SB=\\\\sqrt{SA^2+AB^2}=a\\\\sqrt2$; $BH\\\\perp SC\\\\Rightarrow\\\\frac{1}{BH^2}=\\\\frac{1}{BS^2}+\\\\frac{1}{BC^2}\\\\Rightarrow BH=\\\\frac{a\\\\sqrt6}{3}$.\\nXét tam giác $BHI$ có $BI\\\\perp HI$; $BI=\\\\frac12 AC=\\\\frac{a\\\\sqrt2}{2}$; $BH=\\\\frac{a\\\\sqrt6}{3}$\\n$\\\\Rightarrow\\\\sin\\\\widehat{BHI}=\\\\frac{BI}{BH}=\\\\frac{\\\\sqrt3}{2}\\\\Rightarrow\\\\widehat{BHI}=60^\\\\circ$. Vậy $[A;SC;B]=\\\\widehat{BHI}=60^\\\\circ$. Chọn ĐÚNG.\\n(d) $V_{S.ABI}=\\\\frac13 SA\\\\cdot S_{ABI}=\\\\frac13\\\\cdot a\\\\cdot\\\\frac12 S_{ABC}=\\\\frac13\\\\cdot a\\\\cdot\\\\frac12\\\\cdot\\\\frac12\\\\cdot AB\\\\cdot BC=\\\\frac{1}{12}a^3$. Chọn SAI.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bộ đề kiểm tra cuối kỳ 2 Toán 11 Cánh diều 2024-2025 (Toán Từ Tâm), đề số 1, trang 3, Câu 14\",\"myVerdict\":null}"
+ },
+ {
+  "via": "ui1440",
+  "method": "GET",
+  "path": "/api/v1/teacher/lego/items/t4-cd10-c12",
+  "status": 200,
+  "res": "{\"code\":\"t4-cd10-c12\",\"stem\":\"Cho hình chóp $S.ABC$ có tam giác $ABC$ vuông cân tại $B$, $AB=BC=a$, $SA=a\\\\sqrt{3}$, $SA\\\\perp(ABC)$. Góc nhị diện $[S,BC,A]$ có số đo bằng\",\"parts\":[],\"choices\":[\"A. $45^\\\\circ$.\",\"B. $60^\\\\circ$.\",\"C. $90^\\\\circ$.\",\"D. $30^\\\\circ$.\"],\"answer\":\"B\",\"solution\":\"Chọn B. Vì $\\\\begin{cases}BC\\\\perp BA\\\\\\\\ BC\\\\perp SA\\\\end{cases}\\\\Rightarrow BC\\\\perp(SAB)$ chứa $SB$ nên $BC\\\\perp SB$. Ta có: $BA\\\\subset(ABC)$ và $BS\\\\subset(SBC)$ cùng vuông góc với $BC$. Suy ra $\\\\widehat{SBA}$ là góc phẳng nhị diện của góc nhị diện $[S,BC,A]$.\\nXét tam giác $SAB$ vuông tại $B$, $\\\\tan\\\\widehat{SBA}=\\\\frac{SA}{AB}=\\\\frac{a\\\\sqrt3}{a}=\\\\sqrt3\\\\Rightarrow\\\\widehat{SBA}=60^\\\\circ$.\",\"solutionSource\":\"nguon\",\"confirmed\":0,\"threshold\":3,\"source\":\"Bộ đề kiểm tra cuối kỳ 2 Toán 11 Cánh diều 2024-2025 (Toán Từ Tâm), đề số 10, trang 31, Câu 12\",\"myVerdict\":null}"
+ },
+ {
+  "via": "api",
+  "who": "-",
+  "method": "POST",
+  "path": "/test-hooks/ai",
+  "req": "{\"userId\":\"00000000-0000-7000-8002-000861003700\",\"mode\":\"error\"}",
+  "status": 200,
+  "res": "{\"timeoutMs\":60000,\"model\":\"gia-lap-1\"}"
+ }
+]
