@@ -1,0 +1,16 @@
+{
+  "open": [{"text": "BambooAI giới thiệu Hình Học Không Gian Cùng AI."}],
+  "bamboo": [
+    {"text": "BambooAI phát triển sản phẩm trọn gói: ứng dụng web, ứng dụng di động, kỹ thuật AI và thiết kế trải nghiệm."},
+    {"text": "AI rất mạnh, nhưng tư duy vẫn là của con người."}
+  ],
+  "product": [
+    {"text": "Hình Học Không Gian Cùng AI dành cho học sinh và giáo viên Toán."},
+    {"text": "Học sinh khám phá hình ba chiều.", "hl": 0},
+    {"text": "Giáo viên soạn đề bằng AI, với kho hơn ba nghìn bài.", "hl": 1},
+    {"text": "Thầy cô giao bài và theo dõi lớp.", "hl": 2},
+    {"text": "Hình và đáp số được kiểm bằng tính toán, giáo viên là người quyết cuối.", "hl": "rule"}
+  ],
+  "toc": [{"text": "Loạt giới thiệu gồm ba video. Video đầu tiên: soạn đề bằng AI."}],
+  "end": [{"text": "Cảm ơn thầy cô đã theo dõi. Mọi góp ý, xin liên hệ qua email trên màn hình."}]
+}

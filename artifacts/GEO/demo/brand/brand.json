@@ -1,0 +1,34 @@
+{
+  "version": "v1.00",
+  "voice": "vi-VN-Chirp3-HD-Charon",
+  "slogan": "AI is powerful. But thinking is still human.",
+  "web": "bamboox.ai",
+  "email": "contact@bamboox.ai",
+  "company": {
+    "eyebrow": "Về BambooAI",
+    "line": "BambooAI — AI-powered outsourcing, senior-only, human-led.",
+    "cards": [
+      {"title": "Fullstack Web Application", "text": "Phát triển ứng dụng web trọn gói"},
+      {"title": "AI Engineering", "text": "Kỹ thuật AI, đưa ý tưởng dựa trên dữ liệu vào sản phẩm"},
+      {"title": "Mobile App Development", "text": "Ứng dụng di động iOS và Android"},
+      {"title": "UI/UX Product Design", "text": "Thiết kế giao diện và trải nghiệm sản phẩm"}
+    ]
+  },
+  "product": {
+    "eyebrow": "Giới thiệu sản phẩm",
+    "name": "Hình Học Không Gian Cùng\u00a0AI",
+    "audience": "Nền tảng học hình học không gian cho học sinh và giáo viên Toán",
+    "cards": [
+      {"title": "Học sinh khám phá hình\u00a03D", "text": "Nhìn, thử và hiểu hình trong không gian"},
+      {"title": "Giáo viên soạn đề bằng AI", "text": "Kết hợp kho hơn 3.000 bài"},
+      {"title": "Giao bài và theo dõi lớp", "text": "Thầy cô giao bài cho lớp và theo dõi việc làm bài"}
+    ],
+    "rule": "Hình và đáp số được kiểm bằng tính toán · Giáo viên là người quyết cuối"
+  },
+  "series_title": "Ba video giới thiệu",
+  "series": [
+    {"title": "Soạn đề bằng AI", "text": "Giáo viên gõ điều kiện, tìm trong kho hoặc soạn mới"},
+    {"title": "Học sinh thao tác hình 3D", "text": "Khám phá hình không gian"},
+    {"title": "Tương tác thầy cô và học sinh", "text": "Giao bài và theo dõi lớp"}
+  ]
+}

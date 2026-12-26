@@ -1,0 +1,171 @@
+1
+00:00:00,400 --> 00:00:04,029
+BambooAI giới thiệu Hình Học Không Gian Cùng AI.
+
+2
+00:00:06,400 --> 00:00:13,413
+BambooAI phát triển sản phẩm trọn gói: ứng dụng web, ứng dụng di động, kỹ thuật AI và thiết kế trải nghiệm.
+
+3
+00:00:13,560 --> 00:00:17,069
+AI rất mạnh, nhưng tư duy vẫn là của con người.
+
+4
+00:00:18,080 --> 00:00:22,333
+Hình Học Không Gian Cùng AI dành cho học sinh và giáo viên Toán.
+
+5
+00:00:22,480 --> 00:00:24,861
+Học sinh khám phá hình ba chiều.
+
+6
+00:00:25,000 --> 00:00:28,893
+Giáo viên soạn đề bằng AI, với kho hơn ba nghìn bài.
+
+7
+00:00:29,040 --> 00:00:31,253
+Thầy cô giao bài và theo dõi lớp.
+
+8
+00:00:31,400 --> 00:00:35,821
+Hình và đáp số được kiểm bằng tính toán, giáo viên là người quyết cuối.
+
+9
+00:00:36,800 --> 00:00:45,109
+Loạt giới thiệu gồm ba video. Video đầu tiên: soạn đề bằng AI.
+
+10
+00:00:46,020 --> 00:00:52,876
+Soạn đề hình học bằng cách trò chuyện. Bản này chạy bằng AI thật, model Sonnet.
+
+11
+00:00:53,002 --> 00:00:59,906
+Đây là màn Soạn đề. Thầy cô gõ điều kiện bằng lời thường, như đang nói với đồng nghiệp.
+
+12
+00:01:06,817 --> 00:01:14,513
+Hệ thống gắn nhãn cho câu vừa gõ: hình, đáy, quan hệ. Bấm vào thẻ là sửa được.
+
+13
+00:01:15,907 --> 00:01:20,620
+Còn thiếu câu hỏi, nên hệ thống hỏi lại và đưa sẵn nút chọn.
+
+14
+00:01:20,670 --> 00:01:26,134
+Thử một điều kiện mà kho đã có: chóp đáy hình vuông, tính thể tích.
+
+15
+00:01:33,554 --> 00:01:41,058
+Kho trả ngay các bài khớp đủ. Mở một bài: đề, đáp số và công thức hiển thị đầy đủ.
+
+16
+00:01:42,463 --> 00:01:46,172
+Nhãn nguồn ghi rõ đây là lời giải theo đề gốc.
+
+17
+00:01:46,222 --> 00:01:53,198
+Giờ đến yêu cầu khó hơn: đáy tam giác cân, có trung điểm, hỏi góc giữa hai mặt phẳng.
+
+18
+00:02:05,148 --> 00:02:11,716
+Hệ thống nói thẳng là chưa có bài khớp đủ, và đưa các bài gần nhất, khác đáy.
+
+19
+00:02:12,753 --> 00:02:20,089
+Bấm Tạo mới với AI. AI đang soạn đề và lời giải, mất khoảng vài chục giây.
+
+20
+00:02:32,715 --> 00:02:36,523
+AI vừa soạn một đề mới theo đúng yêu cầu.
+
+21
+00:02:37,830 --> 00:02:44,254
+Máy ghi nhãn Cần xem lại, kèm lý do ngay bên dưới, để thầy cô biết vì sao phải kiểm.
+
+22
+00:02:45,687 --> 00:02:50,315
+Lời giải được ghi rõ là của AI, thầy cô cần kiểm lại trước khi dùng.
+
+23
+00:02:50,365 --> 00:02:56,021
+Muốn đổi số, cứ nói với hệ thống: đổi độ dài cạnh bên thành ba a.
+
+24
+00:03:03,099 --> 00:03:09,787
+Đề chưa đổi ngay. Hệ thống đặt bản trước và bản sau để thầy cô so.
+
+25
+00:03:10,823 --> 00:03:15,711
+Bấm Nhận. AI đang soạn lại lời giải cho đề mới.
+
+26
+00:03:26,135 --> 00:03:29,946
+Đề đã theo số mới, lời giải cũng được soạn lại.
+
+27
+00:03:29,996 --> 00:03:35,532
+Thêm một ý hỏi cũng chỉ cần một câu: thêm câu tính thể tích khối chóp.
+
+28
+00:03:42,048 --> 00:03:46,504
+Bấm Nhận đề xuất. Lời giải được soạn lại lần nữa.
+
+29
+00:03:55,859 --> 00:04:00,435
+Đề giờ có thêm ý mới, lời giải đi kèm cũng được viết lại.
+
+30
+00:04:02,271 --> 00:04:06,247
+Đổi ý thì bấm Hoàn tác, bước vừa nhận được gỡ.
+
+31
+00:04:06,747 --> 00:04:10,123
+Ưng ý rồi thì bấm Chốt đề.
+
+32
+00:04:12,091 --> 00:04:18,539
+Dạng này chưa có, hệ thống tạo dạng mới ở trạng thái chờ soát, rồi lưu bài vào đó.
+
+33
+00:04:20,127 --> 00:04:23,983
+Bấm Ra đề mới, gõ lại đúng yêu cầu lúc nãy.
+
+34
+00:04:36,947 --> 00:04:41,811
+Lần này khớp đủ: chính là bài thầy cô vừa lưu vào kho.
+
+35
+00:04:43,928 --> 00:04:52,392
+Thấy lời giải AI có chỗ sai thì bấm Báo sai. Hệ thống ghi lại, không tính là đã kiểm.
+
+36
+00:04:53,803 --> 00:04:58,534
+Có đề trên giấy thì tải ảnh lên. Đây là ảnh cắt từ một trang đề thi thật.
+
+37
+00:04:58,584 --> 00:05:02,248
+AI đang đọc chữ trong ảnh.
+
+38
+00:05:02,813 --> 00:05:10,749
+AI đọc xong, và đánh dấu một chỗ nghi đề in lỗi. Thầy cô đối chiếu với ảnh rồi xác nhận.
+
+39
+00:05:17,487 --> 00:05:21,391
+Từ ảnh, hệ thống cũng gắn nhãn theo từng lớp.
+
+40
+00:05:22,175 --> 00:05:26,271
+Và đưa luôn bài tương tự đang có trong kho.
+
+41
+00:05:26,795 --> 00:05:31,299
+Thêm một ví dụ: ảnh này cố ý in sai một chữ.
+
+42
+00:05:36,228 --> 00:05:46,084
+AI chép đúng như trong ảnh, và đánh dấu chỗ nghi in lỗi để thầy cô soát. Cảm ơn thầy cô đã xem.
+
+43
+00:05:47,400 --> 00:05:52,301
+Cảm ơn thầy cô đã theo dõi. Mọi góp ý, xin liên hệ qua email trên màn hình.
