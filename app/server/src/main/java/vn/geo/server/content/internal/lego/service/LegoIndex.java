@@ -1,9 +1,11 @@
 package vn.geo.server.content.internal.lego.service;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -18,9 +20,16 @@ public class LegoIndex {
 
   /**
    * @param names mã nút -> tên hiển thị
+   * @param realLife mã bài có bối cảnh thực tế (X.THUC-TE)
+   * @param catalogItems tổng số bài của kho gợi ý được
    */
   public record Snapshot(
-      String hash, LegoParser parser, LegoNavigator navigator, Map<String, String> names) {}
+      String hash,
+      LegoParser parser,
+      LegoNavigator navigator,
+      Map<String, String> names,
+      Set<String> realLife,
+      int catalogItems) {}
 
   private final LegoCatalogRepository repo;
   private final JsonMapper mapper;
@@ -63,13 +72,22 @@ public class LegoIndex {
         .forEach(
             f -> f.path("nodes").forEach(n -> names.put(n.get(0).asString(), n.get(1).asString())));
     List<LegoNavigator.Item> items = new ArrayList<>();
+    Set<String> realLife = new HashSet<>();
     repo.suggestableLabels()
-        .forEach((code, labels) -> items.add(item(code, mapper.readTree(labels))));
+        .forEach((code, json) -> {
+          JsonNode labels = mapper.readTree(json);
+          items.add(item(code, labels));
+          if (strings(labels.path("X")).contains("X.THUC-TE")) {
+            realLife.add(code);
+          }
+        });
     return new Snapshot(
         hash,
         new LegoParser(taxonomy, vocab),
         new LegoNavigator(items, names.keySet()),
-        Map.copyOf(names));
+        Map.copyOf(names),
+        Set.copyOf(realLife),
+        items.size());
   }
 
   /** Một mục từ nhãn chốt (cột {@code lego_item.labels}). */

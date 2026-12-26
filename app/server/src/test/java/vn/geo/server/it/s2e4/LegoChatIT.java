@@ -406,4 +406,78 @@ class LegoChatIT extends AbstractE1IT {
     JsonNode solved = act(36, s.path("id").asString(), "solve");
     assertThat(solved.path("draft").path("answer").asString()).isEqualTo("60°");
   }
+
+  @Test
+  @DisplayName("BUG-LEGO-24 · bài kho đã chốt lô thì gợi ý được: dạng tính chất thừa nhận ra 3 bài")
+  void acceptedFactsAreSuggested() throws Exception {
+    for (String text :
+        List.of(
+            "bài về tính chất thừa nhận và cách xác định mặt phẳng",
+            "qua ba điểm không thẳng hàng xác định được bao nhiêu mặt phẳng",
+            "vì sao cái kiềng ba chân đứng vững")) {
+      JsonNode s = say(36, open(36), text);
+      assertThat(s.path("suggestions").findValuesAsString("code"))
+          .as(text)
+          .contains("ck5-s0", "ck5-s2", "ck5-s5b");
+    }
+  }
+
+  @Test
+  @DisplayName("BUG-LEGO-25 · 'toạ độ trong không gian' là Oxyz")
+  void coordinatesInSpaceMeanOxyz() throws Exception {
+    JsonNode s = say(36, open(36), "bài toạ độ trong không gian về lực cân bằng");
+    assertThat(code(s, "M")).isEqualTo("M.OXYZ");
+    assertThat(code(s, "O")).isEqualTo("O.VEC.LUC");
+    assertThat(s.path("suggestions").isEmpty()).isFalse();
+  }
+
+  @Test
+  @DisplayName("BUG-LEGO-27 · ý 'thực tế' được xếp lên đầu, ý 'dễ' chưa lọc được thì nói rõ")
+  void wishesAreAppliedOrDeclared() throws Exception {
+    JsonNode real =
+        say(36, open(36), "soạn giúp tôi 1 bài thực tế về cái lều hình chóp để tính thể tích");
+    String first = real.path("suggestions").get(0).path("code").asString();
+    assertThat(
+            jdbc.sql("SELECT jsonb_exists(labels->'X', 'X.THUC-TE') FROM lego_item WHERE code = :c")
+                .param("c", first)
+                .query(Boolean.class)
+                .single())
+        .as(first)
+        .isTrue();
+
+    JsonNode easy = say(36, open(36), "bài dễ tính thể tích khối chóp");
+    assertThat(easy.path("suggestions").isEmpty()).isFalse();
+    assertThat(easy.path("suggestionNote").asString())
+        .isEqualTo("Kho chưa lọc được theo mức độ (dễ), các bài dưới đây chưa xét điều kiện đó.");
+
+    JsonNode none = say(36, open(36), "bài thực tế về tính chất thừa nhận");
+    assertThat(none.path("suggestions").isEmpty()).isFalse();
+    assertThat(none.path("suggestionNote").isNull()).isFalse();
+
+    JsonNode plain = say(36, open(36), "tính thể tích khối chóp");
+    assertThat(plain.path("suggestionNote").isNull()).isTrue();
+  }
+
+  @Test
+  @DisplayName("K-GEOUX39 · phiên trả tổng số bài của kho, cả khi chưa gõ gì")
+  void sessionTellsCatalogSize() throws Exception {
+    JsonNode s = ok(get(BASE + "/sessions/" + open(36), tk(36)));
+    long items =
+        jdbc.sql("SELECT count(*) FROM lego_item WHERE status = 'chot'").query(Long.class).single();
+    assertThat(items).isPositive();
+    assertThat(s.path("catalogItems").asLong()).isEqualTo(items);
+  }
+
+  @Test
+  @DisplayName(
+      "TC-LEGO-012 · bài chưa có lời giải l11d3-139 vẫn tới được: ví dụ chuẩn, đổi Đáy sang tam giác thường")
+  void unsolvedSampleStillReachable() throws Exception {
+    String id = open(36);
+    JsonNode s = say(36, id, EXAMPLE);
+    java.util.Map<String, String> keep = new java.util.LinkedHashMap<>();
+    s.path("layers").forEach(l -> keep.put(l.path("facet").asString(), l.path("code").asString()));
+    keep.put("D", "D.TG.THUONG");
+    assertThat(layers(36, id, keep).path("suggestions").findValuesAsString("code"))
+        .contains("l11d3-139");
+  }
 }

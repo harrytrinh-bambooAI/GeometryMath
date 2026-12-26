@@ -55,6 +55,11 @@ export function Suggestions({
 
   return (
     <>
+      {session.suggestionNote && (
+        <p className="lg-small" role="status" data-testid="s2e4-lego-suggestion-note">
+          {session.suggestionNote}
+        </p>
+      )}
       {!exact && (
         <section className="card s2e4-card">
           <div className="lg-miss" role="status" data-testid="s2e4-lego-miss">

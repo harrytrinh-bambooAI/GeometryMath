@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { latexToPlain, looksLikeBareLatex, splitMath, typesetEquation, typesetPlain } from './math.ts';
+import { latexToPlain, looksLikeBareLatex, splitMath, typesetEquation, typesetPlain, typesetSolution } from './math.ts';
 
 // T-261128-74 · npm test (node --test).
 test('tách $...$ trong câu văn', () => {
@@ -81,4 +81,31 @@ test('typesetEquation: đẳng thức ngắn thành công thức, câu chữ gi�
   assert.equal(typesetEquation('SA = a√3'), '$SA = a\\sqrt{3}$');
   assert.equal(typesetEquation('cạnh bên SA = 3a'), 'cạnh bên SA = 3a');
   assert.equal(typesetEquation('d) Tính thể tích.'), 'd) Tính thể tích.');
+});
+
+// BUG-LEGO-20 vòng 3: chuỗi thật AI trả (evidence/lego-r3 DE-bu, THUC-TE, BUG-17, BUG-19).
+test('typesetPlain: S_ABCD, hệ số 1/3, đơn vị đo không in nghiêng, "3 / 2" thành phân số', () => {
+  assert.equal(typesetPlain('V = 1/3 · S_ABCD · SA'), 'V = $\\dfrac{1}{3} \\cdot S_{ABCD} \\cdot SA$');
+  assert.equal(typesetPlain('Diện tích đáy là S_ABCD = (3a)² = 9a².'), 'Diện tích đáy là $S_{ABCD}$ = $(3a)^{2}$ = $9a^{2}$.');
+  assert.equal(typesetPlain('OM = CD / 2 = 3 / 2 = 1,5 m'), 'OM = $\\dfrac{CD}{2}$ = $\\dfrac{3}{2}$ = 1,5 m');
+  for (const same of ['S = 9 m², V = 6 m³', '1,4 m³/người, V = 128000 cm³', 'SO = 2 m.', 'lớp 12A/2 và 1/2'])
+    assert.equal(typesetPlain(same), same);
+});
+
+test('typesetSolution: đẳng thức, tên góc, mặt phẳng cùng một kiểu công thức; câu chữ giữ nguyên', () => {
+  const cases: Array<[string, string]> = [
+    ['AM = AB·cos 60° = 2a·1/2 = a.', '$AM = AB \\cdot \\cos 60^{\\circ} = 2a \\cdot \\dfrac{1}{2} = a$.'],
+    ['cos SAO = AO / SA = a / (2a) = 1 / 2, suy ra góc SAO = 60°.', '$\\cos SAO = \\dfrac{AO}{SA} = \\dfrac{a}{2a} = \\dfrac{1}{2}$, suy ra góc $SAO = 60^{\\circ}$.'],
+    ['Vì S.ABCD là hình chóp đều nên SO ⊥ (ABCD), do đó MH ∥ SO.', 'Vì $S.ABCD$ là hình chóp đều nên $SO \\perp (ABCD)$, do đó $MH \\parallel SO$.'],
+    ['Thể tích V = 1/3 · S_ABCD · SA = 12a³.', 'Thể tích $V = \\dfrac{1}{3} \\cdot S_{ABCD} \\cdot SA = 12a^{3}$.'],
+    ['Diện tích đáy là S(ABCD) = 3² = 9 m², nên V = 9 · 2 / 3 = 6 m³.', 'Diện tích đáy là $S(ABCD) = 3^{2} = 9$ m², nên $V = \\dfrac{9 \\cdot 2}{3} = 6$ m³.'],
+    ['Diện tích đáy là S ABCD = (3a)² = 9a².', 'Diện tích đáy là $S_{ABCD} = (3a)^{2} = 9a^{2}$.'],
+    ['b) Thể tích lăng trụ ABC.A′B′C′ bằng 24a³ (cạnh a, M là trung điểm).', "b) Thể tích lăng trụ $ABC.A'B'C'$ bằng $24a^{3}$ (cạnh $a$, $M$ là trung điểm)."],
+    ['SO = √(SA² − AO²) = √(20² − 12²) = √256 = 16 m.', '$SO = \\sqrt{SA^{2} − AO^{2}} = \\sqrt{20^{2} − 12^{2}} = \\sqrt{256} = 16$ m.'],
+  ];
+  for (const [from, to] of cases) assert.equal(typesetSolution(from), to, from);
+  for (const same of ['Do đó tam giác vuông, suy ra góc bằng 60°.', 'a) chứng minh; b) chứng minh', 'Đã có $SA\\perp(ABC)$ rồi', 'Đổi đơn vị sang lít.'])
+    assert.equal(typesetSolution(same), same);
+  // chế độ lời giải không rò sang chỗ khác
+  assert.equal(typesetPlain('SB/SC của (ABC)'), 'SB/SC của (ABC)');
 });

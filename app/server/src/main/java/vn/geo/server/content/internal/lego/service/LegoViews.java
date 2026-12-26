@@ -69,7 +69,8 @@ public final class LegoViews {
       boolean solutionStale,
       String staleSolution,
       String staleAnswer,
-      String myVerdict) {}
+      String myVerdict,
+      boolean reported) {}
 
   /** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
   /** {@code exact}: trùng y hệt đề đã lưu, không lưu thêm được (đừng đưa nút "Vẫn lưu"). */
@@ -81,7 +82,7 @@ public final class LegoViews {
   /** temp4: {@code added} false = bài lấy nguyên từ kho. */
   public record Saved(UUID docId, boolean added, Form form, String solutionLabel) {}
 
-  public record CheckResult(String source, int confirmed, int threshold) {}
+  public record CheckResult(String source, int confirmed, int threshold, boolean reported) {}
 
   @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
   public record Session(
@@ -97,7 +98,9 @@ public final class LegoViews {
       Draft draft,
       String refusal,
       Duplicate duplicate,
-      Saved saved) {
+      Saved saved,
+      String suggestionNote,
+      int catalogItems) {
 
     Session withDuplicate(Duplicate found) {
       return new Session(
@@ -113,7 +116,9 @@ public final class LegoViews {
           draft,
           refusal,
           found,
-          saved);
+          saved,
+          suggestionNote,
+          catalogItems);
     }
   }
 
@@ -129,5 +134,6 @@ public final class LegoViews {
       int confirmed,
       int threshold,
       String source,
-      String myVerdict) {}
+      String myVerdict,
+      boolean reported) {}
 }

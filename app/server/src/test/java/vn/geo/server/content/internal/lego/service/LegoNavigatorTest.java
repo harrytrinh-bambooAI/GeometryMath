@@ -23,7 +23,6 @@ class LegoNavigatorTest {
     navigator =
         new LegoNavigator(
             LegoKho.lots("final").stream()
-                .filter(r -> r.path("M").isString())
                 .map(r -> LegoIndex.item(r.path("id").asString(), r))
                 .toList(),
             nodes);

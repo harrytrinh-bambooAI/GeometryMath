@@ -1,5 +1,5 @@
 # TECH-LEGO-UX: đưa Lego, chat ra đề và nhận diện ảnh vào app thật
-Phiên bản: v1.00 · 2026-12-25 · (Tech Lead) Ben · thẻ K-GEOUX1
+Phiên bản: v1.01 · 2026-12-26 · (Tech Lead) Ben, (Dev BE) Justin · thẻ K-GEOUX1
 
 Nguồn: `artifacts/GEO/work/lego/BAI-TOAN-PHAN-LOAI.md` v1.03 (§3, §8, §9, §10), `artifacts/GEO/work/lego/CATEGORY-TREE.md` v1.08 (§12), code `app/` của nhánh `worktree-geo-input-lego` (commit b5a4371) và nhánh `worktree-mvp-wave0` (commit 5637e43), tài liệu Vision của Anthropic (đọc 25/12/2026).
 
@@ -124,7 +124,7 @@ Vị trí code mới:
 | `lego_pack` | `version`, `content_hash`, `taxonomy` jsonb, `vocab` jsonb, `report` jsonb | `vocab` là bảng khôi phục dấu tiếng Việt, tính lúc nạp |
 | `lego_node` | `code`, `facet`, `name`, `parent`, `status` (`chot`, `moi-cho-soat`), `proposed_org` | Nút danh mục |
 | `lego_form` | `id`, `m`, `h`, `d`, `q`, `c`, `o`, `status`, `proposed_org` | Dạng. `UNIQUE NULLS NOT DISTINCT (m,h,d,q,c,o)` |
-| `lego_item` | `code`, `stem`, `parts`, `choices`, `answer`, `solution`, `solution_source`, `labels` jsonb, `source_label`, `status`, `content_hash` | 9 mục thiếu Miền ghi `status = cho-soat`, không đem gợi ý |
+| `lego_item` | `code`, `stem`, `parts`, `choices`, `answer`, `solution`, `solution_source`, `labels` jsonb, `source_label`, `status`, `content_hash` | Mọi mục của lô đã chốt ghi `status = chot` và được gợi ý, kể cả mục thiếu Miền (chỉ bị loại khi lựa chọn có Miền); `cho-soat` không còn do bộ nạp sinh ra |
 | `lego_item_part` | `item_code`, `part_id`, `form_id`, `a`, `c`, `o`, `p` | Khoá tìm theo ý hỏi |
 
 - `lego_item.solution` và `answer` **không cấp SELECT cho `geo_app`**; đọc qua hàm `fn_lego_solution_teacher`, theo mẫu `fn_library_steps_teacher` trong `app/server/src/main/resources/db/migration/V230__s2e6_library_shelf.sql`. Đây là chốt chặn học sinh xem đáp án.
@@ -364,4 +364,5 @@ Dùng lại bộ quay có sẵn, chạy headless, 1920 × 1080:
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-26 | BUG-LEGO-24: bỏ trạng thái chờ soát của bài kho (K-GEOUX39) | (Dev BE) Justin |
 | v1.00 | 2026-12-25 | Tạo: hiện trạng, cổng AI, thiết kế 7 phần, chia story, cách chạy và quay demo | (Tech Lead) Ben |

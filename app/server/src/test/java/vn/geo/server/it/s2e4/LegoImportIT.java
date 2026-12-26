@@ -63,26 +63,24 @@ class LegoImportIT extends AbstractIT {
 
   @Test
   @DisplayName(
-      "BE-2 · nạp đủ kho của các lô đã chốt: số mục, ý, chờ soát, dạng, nút, nguồn lời giải")
+      "BE-2 · nạp đủ kho của các lô đã chốt: số mục, ý, thiếu Miền, dạng, nút, nguồn lời giải")
   void importsWholeCatalog() throws IOException {
     Expected e = expected();
     Report r = importer.run(dir);
     assertThat(r.items()).isEqualTo(e.items()).isPositive();
     assertThat(r.parts()).isEqualTo(e.parts());
-    assertThat(r.pending()).isEqualTo(e.pending());
+    assertThat(r.noDomain()).isEqualTo(e.noDomain());
     assertThat(count("lego_item")).isEqualTo(e.items());
     assertThat(count("lego_item_part")).isEqualTo(e.parts());
     assertThat(count("lego_node")).isEqualTo(e.nodes());
     assertThat(count("lego_form")).isEqualTo(e.forms());
     assertThat(count("lego_pack")).isEqualTo(1);
-    assertThat(count("lego_item WHERE status = 'cho-soat'")).isEqualTo(e.pending());
+    // BUG-LEGO-24: mọi mục của lô đã chốt đều gợi ý được
+    assertThat(count("lego_item WHERE status = 'cho-soat'")).isZero();
     assertThat(count("lego_item WHERE solution_source = 'nguon'")).isEqualTo(e.fromSource());
     assertThat(count("lego_item WHERE solution_source = 'ai'"))
         .isEqualTo(e.items() - e.fromSource());
-    assertThat(count("lego_item_part WHERE form_id IS NULL"))
-        .isEqualTo(
-            count(
-                "lego_item_part p JOIN lego_item i ON i.code = p.item_code WHERE i.status = 'cho-soat'"));
+    assertThat(count("lego_item_part WHERE form_id IS NULL")).isZero();
     assertThat(count("lego_node WHERE code = 'H.CHOP.TG' AND parent = 'H.CHOP' AND facet = 'H'"))
         .isEqualTo(1);
     assertThat(text("SELECT vocab->>'hinh chop' FROM lego_pack")).isEqualTo("hình chóp");
@@ -203,13 +201,13 @@ class LegoImportIT extends AbstractIT {
   }
 
   private record Expected(
-      int items, int parts, int pending, int forms, int nodes, int fromSource) {}
+      int items, int parts, int noDomain, int forms, int nodes, int fromSource) {}
 
   /** Đếm lại độc lập với bộ nạp: các lô có tệp trong final/, đề ở items/ cùng tên. */
   private Expected expected() throws IOException {
     int items = 0;
     int parts = 0;
-    int pending = 0;
+    int noDomain = 0;
     int fromSource = 0;
     Set<List<String>> forms = new HashSet<>();
     List<Path> lots;
@@ -233,8 +231,7 @@ class LegoImportIT extends AbstractIT {
         parts += label.path("parts").size();
         fromSource += "nguon".equals(label.path("solution_source").asString()) ? 1 : 0;
         if (!label.path("M").isString()) {
-          pending++;
-          continue;
+          noDomain++;
         }
         for (JsonNode p : label.path("parts")) {
           forms.add(
@@ -258,7 +255,7 @@ class LegoImportIT extends AbstractIT {
             .path("facets")) {
       nodes += f.path("nodes").size();
     }
-    return new Expected(items, parts, pending, forms.size(), nodes, fromSource);
+    return new Expected(items, parts, noDomain, forms.size(), nodes, fromSource);
   }
 
   private long count(String from) {

@@ -34,7 +34,8 @@ ABBR = [(r'\b(vg|v\.g)\b', 'vuông góc'), (r'\b(tđ|td)\b(?! ?= )', 'trung đi�
 PHRASE = [(r'^(nón|trụ|cầu)\b', r'hình \1'), (r'^hộp\b', 'hình hộp'), (r'(?<!hình )(?<!khối )\bchóp\b', 'hình chóp'), (r'đáy (là )?(?=(vuông|chữ nhật|thoi|bình hành|thang)\b)', 'đáy là hình '),
           (r'đáy (là )?(tam giác )?(đều|cân|vuông cân)\b', r'đáy là tam giác \3'),
           (r'đáy (là )?tam giác vuông\b', 'đáy là tam giác vuông'),
-          (r'hình (chóp )?đỉnh s\b', 'hình chóp đỉnh s'), (r'(mặt )?đáy abcd?\b(?= |,|$)', r'\g<0>')]
+          (r'hình (chóp )?đỉnh s\b', 'hình chóp đỉnh s'), (r'(mặt )?đáy abcd?\b(?= |,|$)', r'\g<0>'),
+          (r'((hình học|phương pháp) )?(tọa|toạ) độ ((trong|trọng) )?không gian', 'oxyz')]  # BUG-LEGO-25 ("trọng": câu không dấu khôi phục ra vậy)
 
 def strip_accents(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).replace('đ', 'd')

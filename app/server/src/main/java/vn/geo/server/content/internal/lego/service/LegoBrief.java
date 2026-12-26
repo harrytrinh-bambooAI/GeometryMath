@@ -1,5 +1,6 @@
 package vn.geo.server.content.internal.lego.service;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -37,15 +38,52 @@ final class LegoBrief {
 
   static String wishes(String said) {
     StringBuilder out = new StringBuilder();
-    Set<String> levels = new LinkedHashSet<>();
-    LEVEL.matcher(said).results().forEach(m -> levels.add(m.group().toLowerCase()));
+    Set<String> levels = levels(said);
     if (!levels.isEmpty()) {
       out.append("\nMức độ: ").append(String.join(", ", levels));
     }
-    if (REAL_LIFE.matcher(said).find()) {
+    if (realLife(said)) {
       out.append("\nBối cảnh: thực tế");
     }
     return out.toString();
+  }
+
+  static boolean realLife(String said) {
+    return REAL_LIFE.matcher(said).find();
+  }
+
+  /**
+   * BUG-LEGO-27: điều giáo viên nói mà danh sách gợi ý chưa đáp ứng; null = không có gì phải nói.
+   * Kho không có nhãn mức độ; bối cảnh thực tế chỉ xếp ưu tiên, không lọc.
+   */
+  static String suggestionNote(String said, List<String> shown, Set<String> realLife) {
+    if (shown.isEmpty()) {
+      return null;
+    }
+    List<String> notes = new ArrayList<>();
+    if (realLife(said)) {
+      long real = shown.stream().filter(realLife::contains).count();
+      if (real == 0) {
+        notes.add(
+            "Kho chưa có bài thực tế khớp điều kiện này, các bài dưới đây chưa xét bối cảnh thực tế.");
+      } else if (real < shown.size()) {
+        notes.add("Bài có bối cảnh thực tế được xếp lên đầu.");
+      }
+    }
+    Set<String> levels = levels(said);
+    if (!levels.isEmpty()) {
+      notes.add(
+          "Kho chưa lọc được theo mức độ ("
+              + String.join(", ", levels)
+              + "), các bài dưới đây chưa xét điều kiện đó.");
+    }
+    return notes.isEmpty() ? null : String.join(" ", notes);
+  }
+
+  private static Set<String> levels(String said) {
+    Set<String> levels = new LinkedHashSet<>();
+    LEVEL.matcher(said).results().forEach(m -> levels.add(m.group().toLowerCase()));
+    return levels;
   }
 
   /** null = đề không trái Hình / Đáy đã xác nhận (đề không nói rõ thì không coi là trái). */

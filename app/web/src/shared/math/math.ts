@@ -160,12 +160,55 @@ const MATH_SPAN = /(\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]
 type Plain = { tex: string; need: boolean; end: number; fraction?: [string, string] };
 
 const NUMBER = /\d+(?:,\d+)?/y;
-const LETTERS = /[a-zA-Z]+/y;
+/** Trọn một từ (kèm dấu phẩy trên), để không cắt "Do", "Vậy" thành tên điểm. */
+const WORD = /(?:\p{L}['′]*)+/uy;
+/** Từ được coi là toán: tên điểm in hoa (A′B′C′), một biến thường, hàm lượng giác, hệ trục. */
+const MATH_WORD = /^(?:(?:[A-Z]['′]*)+|[a-z]|sin|cos|tan|cot|arctan|Oxyz?)$/;
+const SUBSCRIPT = /_\{?([A-Za-z0-9]+)\}?| (?=[A-Z]{3,4}(?![\p{L}\p{N}]))([A-Z]+)/uy;
+const UNIT = /^(?:mm|cm|dm|km|m)$/;
+const RELATION = /^ ?([=≈≠≤≥<>⊥∥∩⊂∈⇒+−-]) ?/;
+const RELATION_TEX: Record<string, string> = {
+  '≈': '\\approx', '≠': '\\ne', '≤': '\\le', '≥': '\\ge', '⊥': '\\perp', '∥': '\\parallel', '∩': '\\cap',
+  '⊂': '\\subset', '∈': '\\in', '⇒': '\\Rightarrow',
+};
+/** Đang sắp chữ thân lời giải (typesetSolution): mọi gạch chia là phân số, cả đẳng thức là một công thức. */
+let prose = false;
 const SUPERSCRIPT = new RegExp(`[${SUPS}]+`, 'y');
 
 function match(re: RegExp, s: string, at: number): string | null {
   re.lastIndex = at;
   return re.exec(s)?.[0] ?? null;
+}
+
+/** Từ toán tại `at`: tên điểm / biến (kèm chỉ số), "S(ABCD)", "d(A, (SBD))", "cos SAO". */
+function name(s: string, at: number): { tex: string; end: number } | null {
+  const word = match(WORD, s, at);
+  if (!word || !MATH_WORD.test(word) || (UNIT.test(word) && /\d $/.test(s.slice(0, at)))) return null;
+  let tex = word.replace(/′/g, "'");
+  let end = at + word.length;
+  if (/^(sin|cos|tan|cot|arctan)$/.test(word)) {
+    const arg = factor(s, s[end] === ' ' ? end + 1 : end);
+    return arg ? { tex: `\\${word} ${arg.tex}`, end: arg.end } : null;
+  }
+  if (!/^[A-Z]/.test(word)) return { tex, end };
+  // "S.ABCD", "ABC.A′B′C′"
+  const rest = /^\.((?:[A-Z]['′]*){2,})(?!\p{L})/u.exec(s.slice(end));
+  if (rest) [tex, end] = [`${tex}.${rest[1]!.replace(/′/g, "'")}`, end + rest[0].length];
+  SUBSCRIPT.lastIndex = end;
+  const low = SUBSCRIPT.exec(s);
+  if (low && (low[1] || /^[SV]$/.test(word))) [tex, end] = [`${tex}_{${low[1] ?? low[2]}}`, end + low[0].length];
+  if (/^[SVd]$/.test(word) && s[end] === '(') {
+    const args: string[] = [];
+    for (let i = end + 1; ; ) {
+      const q = quotient(s, i);
+      if (!q) break;
+      args.push(q.tex);
+      if (s[q.end] === ')') return { tex: `${tex}(${args.join(', ')})`, end: q.end + 1 };
+      if (!s.startsWith(', ', q.end)) break;
+      i = q.end + 2;
+    }
+  }
+  return { tex, end };
 }
 
 /** Thừa số: số, cụm chữ Latin, π, căn, (tổng); kèm số mũ / dấu độ. */
@@ -175,9 +218,14 @@ function factor(s: string, at: number): Plain | null {
   let end: number;
   let fraction: Plain['fraction'];
   const num = match(NUMBER, s, at);
-  const word = num ? null : match(LETTERS, s, at);
-  if (num) [tex, end] = [num.replace(',', '{,}'), at + num.length];
-  else if (word) [tex, end] = [word.replace(/sin|cos|tan|cot/g, '\\$& '), at + word.length];
+  const word = num ? null : name(s, at);
+  if (num) {
+    [tex, end] = [num.replace(',', '{,}'), at + num.length];
+    // hệ số phân số trong tích ("1/3 · S", "2a·1/2")
+    const den = /^\/(\d+)(?![\d\p{L}√π⁰¹²³⁴⁵⁶⁷⁸⁹])/u.exec(s.slice(end));
+    if (den && (/· ?$/.test(s.slice(0, at)) || /^ ?·/.test(s.slice(end + den[0].length))))
+      [tex, need, end] = [`\\dfrac{${tex}}{${den[1]}}`, true, end + den[0].length];
+  } else if (word) [tex, end, need] = [word.tex, word.end, word.tex.includes('_{')];
   else if (s[at] === 'π') [tex, end] = ['\\pi ', at + 1];
   else if (s[at] === '√') {
     const radicand = s[at + 1] === '(' ? group(s, at + 1) : null;
@@ -230,10 +278,12 @@ function quotient(s: string, at: number): Plain | null {
   const bottom = term(s, from);
   if (!bottom || /[\p{L}\p{N}√/]/u.test(s[bottom.end] ?? '')) return top;
   const den = s.slice(from, bottom.end);
-  if (slash === '/' && !/^(\d+(√(\d+|[a-zA-Z]|\([^()]*\)))?|√(\d+|[a-zA-Z]|\([^()]*\))|[a-zA-Z][⁰¹²³⁴⁵⁶⁷⁸⁹]*|\(.*\))$/.test(den)) return top;
+  if (!prose && slash === '/' && !/^(\d+(√(\d+|[a-zA-Z]|\([^()]*\)))?|√(\d+|[a-zA-Z]|\([^()]*\))|[a-zA-Z][⁰¹²³⁴⁵⁶⁷⁸⁹]*|\(.*\))$/.test(den)) return top;
   // Không có căn / mũ: chỉ coi là phân số khi tử là biến hoặc đoạn thẳng và mẫu là số ("a / 2", "SM / 2"); "SB/SC", "1/2" giữ.
   const simple = /^(\d*[a-z]|[A-Z]{2})(·(\d*[a-z]|[A-Z]{2}))*$/.test(s.slice(at, top.end)) && /^\d+$/.test(den);
-  const need = top.need || bottom.need || simple;
+  // "3 / 2" (hai số, gạch có khoảng trắng) cũng là phân số; trong lời giải thì mọi gạch chia đều là phân số
+  const numbers = slash !== '/' && /^\d+(,\d+)?$/.test(s.slice(at, top.end)) && /^\d+(,\d+)?$/.test(den);
+  const need = prose || top.need || bottom.need || simple || numbers;
   const tex = `\\dfrac{${top.bare}}{${bottom.bare}}`;
   return { tex, need, end: bottom.end, fraction: [top.bare, bottom.bare] };
 }
@@ -259,6 +309,23 @@ function group(s: string, at: number): Plain | null {
   return s[i] === ')' ? { tex, need, end: i + 1, fraction } : null;
 }
 
+/** "a = b = c", "SO ⊥ (ABCD)": một chuỗi quan hệ thành một công thức. */
+function chain(s: string, at: number): Plain | null {
+  const first = quotient(s, at);
+  if (!first) return null;
+  let { tex, need, end } = first;
+  for (;;) {
+    const op = RELATION.exec(s.slice(end, end + 3));
+    const next = op && quotient(s, end + op[0].length);
+    if (!next) break;
+    tex += ` ${RELATION_TEX[op[1]!] ?? op[1]} ${next.tex}`;
+    [need, end] = [true, next.end];
+  }
+  // tên điểm đứng một mình; "cạnh a", "cạnh 2a" (biến lẻ khác có thể là nhãn ý "a)")
+  need ||= /[A-Z]/.test(tex) || (/^[\d{},]*[a-z]$/.test(tex) && /cạnh $/.test(s.slice(0, at)));
+  return { tex, need, end };
+}
+
 function typesetChunk(chunk: string): string {
   let out = '';
   let copied = 0;
@@ -266,7 +333,7 @@ function typesetChunk(chunk: string): string {
     const c = chunk[i]!;
     // không bắt đầu giữa một từ ("đa²")
     if (c !== '(' && /[\p{L}\p{N}]/u.test(chunk[i - 1] ?? '') && !(c === '√')) continue;
-    const q = quotient(chunk, i);
+    const q = prose ? chain(chunk, i) : quotient(chunk, i);
     if (!q || !q.need || /[\p{L}\p{N}]/u.test(chunk[q.end] ?? '')) continue;
     out += `${chunk.slice(copied, i)}$${q.tex}$`;
     copied = q.end;
@@ -298,4 +365,14 @@ export function typesetPlain(input: string | null | undefined): string {
     .split(MATH_SPAN)
     .map((chunk, i) => (i % 2 || /[$\\]/.test(chunk) ? chunk : typesetChunk(chunk)))
     .join('');
+}
+
+/** Thân đề / lời giải chữ trần: như `typesetPlain`, thêm tên điểm, mặt phẳng và cả đẳng thức cùng một kiểu công thức. */
+export function typesetSolution(input: string | null | undefined): string {
+  prose = true;
+  try {
+    return typesetPlain(input);
+  } finally {
+    prose = false;
+  }
 }

@@ -53,6 +53,8 @@ export interface Item {
   solutionSource: SolutionSource | null;
   confirmed: number;
   threshold: number;
+  /** Đang có giáo viên (bất kỳ) báo bản lời giải này sai: thắng mọi bộ đếm (BUG-LEGO-23). */
+  reported: boolean;
   source?: string;
   myVerdict?: 'dung' | 'sai' | null;
 }
@@ -91,6 +93,8 @@ export interface Draft {
   solutionSource: SolutionSource | null;
   confirmed: number;
   threshold: number;
+  /** Đang có giáo viên (bất kỳ) báo bản lời giải này sai: thắng mọi bộ đếm (BUG-LEGO-23). */
+  reported: boolean;
   machine: 'ok' | 'review' | 'unchecked';
   myVerdict?: 'dung' | 'sai' | null;
   /** Đề đã đổi mà chưa soạn lại được lời giải (BUG-LEGO-14): `solution` null, bản đề cũ ở `stale*`. */
@@ -125,6 +129,8 @@ export interface CheckResult {
   source: SolutionSource;
   confirmed: number;
   threshold: number;
+  /** Đang có giáo viên (bất kỳ) báo bản lời giải này sai: thắng mọi bộ đếm (BUG-LEGO-23). */
+  reported: boolean;
 }
 
 /** Chữ đọc từ ảnh (nháp nguồn ảnh, chưa /confirm-text). */
@@ -153,6 +159,10 @@ export interface Session {
   refusal?: string | null;
   duplicate?: Duplicate | null;
   saved?: SaveResult | null;
+  /** Lời nói thêm về gợi ý (ý "thực tế" / "dễ" có được xét không, BUG-LEGO-27). */
+  suggestionNote?: string | null;
+  /** Tổng số bài của kho gợi ý được. */
+  catalogItems?: number;
 }
 
 /** Thân PUT /sessions/{id}/layers: toàn bộ nhãn đang giữ, theo tầng. */

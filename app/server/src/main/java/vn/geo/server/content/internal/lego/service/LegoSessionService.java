@@ -998,7 +998,8 @@ public class LegoSessionService {
               choices));
     }
 
-    boolean started = !empty(sel) || !repo.messages(r.id()).isEmpty();
+    var messages = repo.messages(r.id());
+    boolean started = !empty(sel) || !messages.isEmpty();
     var step = kho.navigator().next(sel, s.asked);
     LegoViews.NextQuestion next = null;
     if (started && step.layer() != null) {
@@ -1013,10 +1014,15 @@ public class LegoSessionService {
                           o.code(), kho.names().getOrDefault(o.code(), o.code()), o.items()))
                   .toList());
     }
+    String said =
+        messages.stream()
+            .filter(m -> "teacher".equals(m.role()))
+            .map(LegoSessionRepository.Message::text)
+            .collect(Collectors.joining("\n"));
     List<LegoViews.Suggestion> suggestions =
         empty(sel) || !showSuggestions(sel, step.layer())
             ? List.of()
-            : suggestions(kho, sel, r.ownerId());
+            : suggestions(kho, sel, r.ownerId(), LegoBrief.realLife(said));
     // bài khớp đủ: của kho, cộng đề chính giáo viên đã lưu
     int exact = 0;
     if (!suggestions.isEmpty() && suggestions.get(0).tier() == 1) {
@@ -1047,12 +1053,15 @@ public class LegoSessionService {
         next,
         suggestions,
         empty(sel) ? List.of() : List.of("tao-moi"),
-        repo.messages(r.id()).stream().map(m -> new LegoViews.Message(m.role(), m.text())).toList(),
+        messages.stream().map(m -> new LegoViews.Message(m.role(), m.text())).toList(),
         "mock".equals(ai.provider()),
         draft,
         refusal,
         null,
-        saved);
+        saved,
+        LegoBrief.suggestionNote(
+            said, suggestions.stream().map(LegoViews.Suggestion::code).toList(), kho.realLife()),
+        kho.catalogItems());
   }
 
   /** Kết quả chốt còn đúng khi chữ đề chưa đổi từ lúc lưu. */
@@ -1111,8 +1120,13 @@ public class LegoSessionService {
   }
 
   private List<LegoViews.Suggestion> suggestions(
-      LegoIndex.Snapshot kho, LegoLabels sel, UUID owner) {
-    var found = found(kho, sel, owner).stream().limit(MAX_SUGGESTIONS).toList();
+      LegoIndex.Snapshot kho, LegoLabels sel, UUID owner, boolean realLife) {
+    java.util.Comparator<LegoNavigator.Suggestion> order =
+        java.util.Comparator.comparingInt(LegoNavigator.Suggestion::tier);
+    if (realLife) { // BUG-LEGO-27: cùng bậc thì bài thực tế trước
+      order = order.thenComparing(x -> !kho.realLife().contains(x.code()));
+    }
+    var found = found(kho, sel, owner).stream().sorted(order).limit(MAX_SUGGESTIONS).toList();
     Map<String, LegoCatalogRepository.ItemRow> rows =
         catalog
             .items(
@@ -1229,6 +1243,7 @@ public class LegoSessionService {
         staleText != null,
         staleText,
         staleAnswer,
-        solution.myVerdict(r.ownerId(), d.statement(), text_));
+        solution.myVerdict(r.ownerId(), d.statement(), text_),
+        label.reported());
   }
 }

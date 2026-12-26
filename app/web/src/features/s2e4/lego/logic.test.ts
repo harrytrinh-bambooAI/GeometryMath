@@ -79,6 +79,7 @@ const draft = (over: Partial<Draft> = {}): Draft => ({
   solutionSource: 'ai',
   confirmed: 0,
   threshold: 3,
+  reported: false,
   machine: 'ok',
   proposal: null,
   undoSteps: 0,
@@ -89,9 +90,20 @@ const pending = { target: 'statement' as const, before: 'a', after: 'b', source:
 test('nhãn nguồn lời giải: đúng một nhãn, theo số xác nhận và ngưỡng', () => {
   assert.deepEqual(solutionLabel('nguon', 0, 3), { kind: 'nguon', text: 'Lời giải theo đề gốc', count: null });
   assert.deepEqual(solutionLabel('ai', 2, 3), { kind: 'ai', text: 'Lời giải của AI — cần thầy cô kiểm lại', count: '2/3 thầy cô đã kiểm' });
-  assert.deepEqual(solutionLabel('ai', 3, 3), { kind: 'nguoi-dung', text: 'Lời giải đã được 3 thầy cô kiểm', count: null });
   assert.equal(solutionLabel('nguoi-dung', 4, 3)?.text, 'Lời giải đã được 4 thầy cô kiểm');
   assert.equal(solutionLabel(null, 0, 3), null);
+});
+
+test('BUG-LEGO-23: một báo sai đưa lời giải về chờ kiểm lại, không bao giờ nhãn xanh, bộ đếm vẫn hiện', () => {
+  const reported = { kind: 'ai', text: 'Có thầy cô báo sai, cần kiểm lại', count: '3/3 thầy cô đã kiểm' };
+  assert.deepEqual(solutionLabel('ai', 3, 3, true), reported);
+  // người KHÁC báo khi chưa đủ ngưỡng: máy chủ chỉ đặt `reported`
+  assert.deepEqual(solutionLabel('ai', 1, 3, true), { ...reported, count: '1/3 thầy cô đã kiểm' });
+  // `reported` thắng cả khi nguồn còn ghi đã kiểm
+  assert.deepEqual(solutionLabel('nguoi-dung', 3, 3, true), reported);
+  assert.equal(solutionLabel('ai', 1, 3, false)?.text, 'Lời giải của AI — cần thầy cô kiểm lại');
+  assert.equal(answerChecked({ solutionSource: 'nguoi-dung', confirmed: 3, threshold: 3, reported: true }), false);
+  assert.equal(answerChecked({ solutionSource: 'nguoi-dung', confirmed: 3, threshold: 3, reported: false }), true);
 });
 
 test('khi nào cho bấm "Tôi đã kiểm, đúng"', () => {
@@ -212,7 +224,7 @@ test('BUG-LEGO-03: đáp số bài kho chỉ coi là đã kiểm khi lời giả
   const x = (solutionSource: 'nguon' | 'ai' | 'nguoi-dung' | null, confirmed = 0) => answerChecked({ solutionSource, confirmed, threshold: 3 });
   assert.equal(x('nguon'), true);
   assert.equal(x('nguoi-dung', 3), true);
-  assert.equal(x('ai', 3), true);
+  assert.equal(x('ai', 3), false); // BUG-LEGO-23: màn không tự nâng theo bộ đếm
   assert.equal(x('ai', 0), false);
   assert.equal(x('ai', 2), false);
   assert.equal(x(null), false);
@@ -285,10 +297,10 @@ test('Báo sai: chỉ lời giải AI đang hiện, chưa tự báo, không có 
   assert.equal(canReport({ ...x, solution: null }, null), false);
 });
 
-test('Báo sai: mã bài và id nháp đi đúng trường, verdict "sai"; đủ ngưỡng rồi bị báo thì về nhãn AI', () => {
+test('Báo sai: mã bài và id nháp đi đúng trường, verdict "sai"; đủ ngưỡng rồi bị báo thì về nhãn cảnh báo', () => {
   assert.deepEqual(checkBody('l11d3-1', 'sai'), { itemCode: 'l11d3-1', verdict: 'sai' });
   assert.equal(solutionLabel('ai', 2, 3)!.count, '2/3 thầy cô đã kiểm');
-  assert.equal(solutionLabel('ai', 3, 3)!.kind, 'nguoi-dung');
+  assert.equal(solutionLabel('ai', 3, 3, true)!.kind, 'ai');
 });
 
 test('BUG-LEGO-15 / báo sai: lời giải đủ số giáo viên kiểm vẫn báo sai được, lời giải đề gốc thì không', () => {

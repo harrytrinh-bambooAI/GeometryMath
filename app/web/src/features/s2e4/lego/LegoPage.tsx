@@ -473,6 +473,11 @@ export function LegoPage() {
           </button>
         )}
       </header>
+      {!!session.catalogItems && (
+        <p className="lg-small" data-testid="s2e4-lego-catalog">
+          Kho hiện có {session.catalogItems} bài
+        </p>
+      )}
       <div className="lg-cols">{narrow ? [work, chat] : [chat, work]}</div>
     </div>
   );

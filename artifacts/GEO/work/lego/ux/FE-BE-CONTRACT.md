@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.01 · 2026-12-26
+Phiên bản: v1.03 · 2026-12-26
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -46,8 +46,18 @@ Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `S
 `create` có thể trả 503 "AI đã ra đề hai lần vẫn sai điều kiện (…)": hiện nguyên câu, cho bấm lại.
 "Báo sai" máy chủ luôn nhận, kể cả khi đã đủ số giáo viên kiểm (nhãn về `ai` / `nguon`, `confirmed` giữ các lượt đúng): FE vẫn hiện nút khi `solutionSource = nguoi-dung`.
 
+## 5. Trường mới sau RUN-LEGO-R3 (K-GEOUX39) · việc của FE
+
+| Trường | Ở đâu | Ý nghĩa | FE cần làm |
+|---|---|---|---|
+| `catalogItems` (số, luôn có) | `Session` | Tổng số bài của kho gợi ý được (nay 3057), có ngay từ lúc mở phiên | Hiện "Kho hiện có N bài" |
+| `suggestionNote` (chuỗi / null) | `Session` | Điều giáo viên nói mà danh sách gợi ý chưa đáp ứng: mức độ (kho chưa lọc được), bối cảnh thực tế (chỉ xếp lên đầu, hoặc không có bài nào) | Khác null thì hiện nguyên câu ngay trên danh sách bài gợi ý. Câu trả lời trong trao đổi không nhắc lại |
+| `reported` (true / false, luôn có) | `Item`, `Session.draft`, kết quả `/solutions/check` | Đang có ít nhất một giáo viên (kể cả người khác, chưa đủ ngưỡng, khác trường) báo bản lời giải này sai; người báo đổi sang "đúng" thì hết. Chưa có lời giải thì false (BUG-LEGO-23) | true thì hiện "Có thầy cô báo sai, cần kiểm lại", không hiện nhãn "đã được kiểm" dù `confirmed >= threshold` |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-26 | §5: thêm `reported` (BUG-LEGO-23, K-GEOUX39) | (Dev BE) Justin |
+| v1.02 | 2026-12-26 | Thêm §5: `catalogItems`, `suggestionNote` (K-GEOUX39) | (Dev BE) Justin |
 | v1.01 | 2026-12-26 | Thêm §4: trường mới sau RUN-LEGO-R2 (K-GEOUX33) | (Dev BE) Justin |
 | v1.00 | 2026-12-26 | Tạo khi nối API thật (K-GEOUX21) | (Dev FE) Will |

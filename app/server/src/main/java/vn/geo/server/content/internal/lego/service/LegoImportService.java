@@ -44,7 +44,7 @@ public class LegoImportService {
       int forms,
       int items,
       int parts,
-      int pending,
+      int noDomain,
       int added,
       int changed,
       int unchanged,
@@ -138,7 +138,7 @@ public class LegoImportService {
     List<String> texts = new ArrayList<>();
     List<String> hashes = new ArrayList<>();
     int parts = 0;
-    int pending = 0;
+    int noDomain = 0;
     int added = 0;
     int applied = 0;
     for (JsonNode it : items) {
@@ -153,28 +153,26 @@ public class LegoImportService {
       }
       texts.add(text.toString());
 
-      boolean waiting = str(label, "M") == null;
-      if (waiting) {
-        pending++;
+      // BUG-LEGO-24: lô đã chốt thì gợi ý được, kể cả mục không xếp được Miền (lọc theo M mới bỏ
+      // nó)
+      if (str(label, "M") == null) {
+        noDomain++;
       }
       ITEM_FACETS.forEach(f -> known(facetOf, f, str(label, f), code));
       List<Map<String, Object>> mine = new ArrayList<>();
       for (JsonNode p : label.path("parts")) {
         PART_FACETS.forEach(f -> known(facetOf, f, str(p, f), code));
-        UUID form = null;
-        if (!waiting) {
-          Map<String, Object> key =
-              row(
-                  "m", str(label, "M"),
-                  "h", str(label, "H"),
-                  "d", str(label, "D"),
-                  "q", str(label, "Q"),
-                  "c", str(p, "C"),
-                  "o", str(p, "O"));
-          form = formId(key);
-          key.put("id", form);
-          forms.put(form, key);
-        }
+        Map<String, Object> key =
+            row(
+                "m", str(label, "M"),
+                "h", str(label, "H"),
+                "d", str(label, "D"),
+                "q", str(label, "Q"),
+                "c", str(p, "C"),
+                "o", str(p, "O"));
+        UUID form = formId(key);
+        key.put("id", form);
+        forms.put(form, key);
         mine.add(
             row(
                 "item", code,
@@ -207,7 +205,7 @@ public class LegoImportService {
               "source", label.path("solution_source").asString(),
               "labels", label.toString(),
               "sourceLabel", it.path("source_label").asString(),
-              "status", waiting ? "cho-soat" : "chot");
+              "status", "chot");
       String hash = sha256(mapper.writeValueAsString(item));
       item.put("hash", hash);
       hashes.add(hash);
@@ -235,7 +233,7 @@ public class LegoImportService {
             forms.size(),
             items.size(),
             parts,
-            pending,
+            noDomain,
             added,
             changed,
             items.size() - dirty.size(),

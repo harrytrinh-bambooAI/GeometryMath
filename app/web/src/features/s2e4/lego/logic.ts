@@ -128,17 +128,20 @@ export function missingCondition(s: Session): string | null {
 export interface SolutionLabel {
   kind: SolutionSource;
   text: string;
-  /** "n/3 thầy cô đã kiểm", chỉ với lời giải AI chưa đủ ngưỡng. */
+  /** "n/3 thầy cô đã kiểm", chỉ với lời giải AI (chưa đủ ngưỡng hoặc bị báo sai). */
   count: string | null;
 }
 
-/** §3(g): đúng một nhãn nguồn; đủ ngưỡng xác nhận thì lời giải AI thành "đã được N thầy cô kiểm". */
-export function solutionLabel(source: SolutionSource | null, confirmed: number, threshold: number): SolutionLabel | null {
+/**
+ * §3(g): đúng một nhãn nguồn. Máy chủ quyết định "đã kiểm" (`nguoi-dung`) và `reported`; màn không tự nâng theo bộ đếm.
+ * Đã bị báo sai (bởi bất kỳ ai) thì luôn là cảnh báo, không xanh (BUG-LEGO-23).
+ */
+export function solutionLabel(source: SolutionSource | null, confirmed: number, threshold: number, reported = false): SolutionLabel | null {
   if (source === null) return null;
+  const count = `${confirmed}/${threshold} thầy cô đã kiểm`;
+  if (reported) return { kind: 'ai', text: 'Có thầy cô báo sai, cần kiểm lại', count };
   if (source === 'nguon') return { kind: 'nguon', text: 'Lời giải theo đề gốc', count: null };
-  if (source === 'ai' && confirmed < threshold) {
-    return { kind: 'ai', text: 'Lời giải của AI — cần thầy cô kiểm lại', count: `${confirmed}/${threshold} thầy cô đã kiểm` };
-  }
+  if (source === 'ai') return { kind: 'ai', text: 'Lời giải của AI — cần thầy cô kiểm lại', count };
   return { kind: 'nguoi-dung', text: `Lời giải đã được ${confirmed} thầy cô kiểm`, count: null };
 }
 
@@ -188,8 +191,8 @@ export const statementCells = (count: number, statement: string) =>
   Array.from({ length: count }, (_, i) => ({ text: i === 0 ? statement : '', state: 'confirmed' }));
 
 /** Đáp số bài kho chỉ tô xanh khi lời giải từ đề gốc hoặc đủ ngưỡng giáo viên kiểm; còn lại là bản chưa kiểm. */
-export function answerChecked(x: { solutionSource: SolutionSource | null; confirmed: number; threshold: number }): boolean {
-  const kind = solutionLabel(x.solutionSource, x.confirmed, x.threshold)?.kind;
+export function answerChecked(x: { solutionSource: SolutionSource | null; confirmed: number; threshold: number; reported?: boolean }): boolean {
+  const kind = solutionLabel(x.solutionSource, x.confirmed, x.threshold, x.reported)?.kind;
   return kind === 'nguon' || kind === 'nguoi-dung';
 }
 

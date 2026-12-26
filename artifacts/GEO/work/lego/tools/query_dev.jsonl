@@ -72,3 +72,9 @@
 {"q":"lăng trụ có đỉnh vẽ thêm, tính góc giữa hai đường thẳng","expect":{"H":"H.LT","E":["E.DINH-VE-THEM"],"C":"C.GOC.DT-DT"}}
 {"q":"chóp S.ABC, tính $d\\big(B,(SAC)\\big)$","expect":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.KC.DIEM-MP","A":"A.TINH"}}
 {"q":"chóp S.ABC, tính $d\\Bigl(A,(SBC)\\Bigr)$","expect":{"M":"M.KHOI","H":"H.CHOP.TG","C":"C.KC.DIEM-MP"}}
+{"q":"bài toạ độ trong không gian về lực cân bằng","expect":{"M":"M.OXYZ","O":"O.VEC.LUC"}}
+{"q":"hệ trục toạ độ, viết phương trình mặt phẳng","expect":{"M":"M.OXYZ"}}
+{"q":"hình học toạ độ không gian, phương trình mặt cầu","expect":{"M":"M.OXYZ"}}
+{"q":"phương pháp toạ độ trong không gian, phương trình đường thẳng","expect":{"M":"M.OXYZ"}}
+{"q":"hệ toạ độ Oxyz, phương trình mặt phẳng","expect":{"M":"M.OXYZ"}}
+{"q":"toa do trong khong gian, phuong trinh mat phang","expect":{"M":"M.OXYZ"}}

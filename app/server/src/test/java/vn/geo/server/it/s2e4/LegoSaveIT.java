@@ -423,6 +423,23 @@ class LegoSaveIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName("BUG-LEGO-23 · một người báo sai thì ai xem cùng bản lời giải cũng thấy reported")
+  void anyReportIsVisibleToEveryone() throws Exception {
+    String code = solvedItem();
+    assertThat(item(31, code).path("reported").asBoolean(true)).isFalse();
+    assertThat(check(30, "itemCode", code, "dung").path("reported").asBoolean(true)).isFalse();
+    assertThat(check(32, "itemCode", code, "sai").path("reported").asBoolean()).isTrue();
+    assertThat(item(31, code).path("reported").asBoolean()).isTrue();
+    String id = open(33);
+    JsonNode used = call(33, "/sessions/" + id + "/use", Map.of("itemCode", code));
+    assertThat(used.path("draft").path("reported").asBoolean()).isTrue();
+    assertThat(used.path("draft").path("myVerdict").isNull()).isTrue();
+    // người báo đổi ý thì hết cờ
+    assertThat(check(32, "itemCode", code, "dung").path("reported").asBoolean(true)).isFalse();
+    assertThat(item(31, code).path("reported").asBoolean(true)).isFalse();
+  }
+
+  @Test
   @DisplayName("BE-5 · bài kho chưa có lời giải: sinh một lần, mọi người kiểm cùng một bản")
   void generatedSolutionIsShared() throws Exception {
     String code =

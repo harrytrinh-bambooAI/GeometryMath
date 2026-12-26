@@ -110,6 +110,11 @@ test('@TC-LEGO-033 @TC-LEGO-034 lưu vào dạng chưa có: chờ soát, tìm l�
   await expect(page.getByTestId('s2e4-lego-miss')).toHaveCount(0);
 });
 
+test('Màn Soạn đề ghi tổng số bài của kho theo máy chủ', async ({ page, request }, info) => {
+  await open(page, request, 33, info);
+  await expect(page.getByTestId('s2e4-lego-catalog')).toHaveText(/^Kho hiện có [\d.]+ bài$/);
+});
+
 test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo máy chủ, không bấm lặp', async ({ page, request }, info) => {
   await open(page, request, 34, info);
   await createDraft(page);
@@ -130,7 +135,7 @@ test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo m�
   await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
   await expect(page.getByTestId('s2e4-lego-report')).toBeDisabled();
   await expect(page.getByTestId('s2e4-lego-check')).toBeDisabled();
-  await expect(page.getByTestId('s2e4-lego-source')).toContainText('Lời giải của AI');
+  await expect(page.getByTestId('s2e4-lego-source')).toContainText('Có thầy cô báo sai, cần kiểm lại');
 });
 
 test('BUG-LEGO-13 "Kho của tôi": tiêu đề bài vừa chốt dựng công thức, không hiện LaTeX thô', async ({ page, request }, info) => {
@@ -190,7 +195,9 @@ test('BUG-LEGO-14 soạn lại lời giải hỏng: hiện lời giải cũ có 
   await expect(stale).toContainText('Lời giải cũ, chưa cập nhật theo đề mới');
   await expect(page.getByTestId('s2e4-lego-stale-solution')).toBeVisible();
   expect(used.draft!.solution).toBeTruthy();
-  await expect(stale.getByTestId('s2e4-lego-solve')).toHaveText('Tạo lại lời giải');
+  await expect(stale.getByTestId('s2e4-lego-solve')).toHaveText('Tạo lời giải với AI');
+  // BUG-LEGO-26: dải cảnh báo gọi đúng tên nút đang có trên màn
+  await expect(page.getByTestId('s2e4-lego-refusal')).toContainText('"Tạo lời giải với AI"');
   await expect(page.getByTestId('s2e4-lego-solve')).toHaveCount(1);
   await expect(page.getByTestId('s2e4-lego-finalize')).toBeDisabled();
   await expect(page.getByTestId('s2e4-lego-refusal')).toContainText('chưa soạn lại được lời giải');
@@ -202,7 +209,8 @@ test('BUG-LEGO-14 soạn lại lời giải hỏng: hiện lời giải cũ có 
 test('BUG-LEGO-15 đủ số giáo viên kiểm vẫn "Báo sai" được, tải lại vẫn nhớ lượt của mình', async ({ page, request }, info) => {
   let mine = '';
   // lời giải riêng (đề đã thêm ý) để không đụng bộ đếm của ca TC-LEGO-051
-  for (const tc of [39, 40, 38]) {
+  // 4 người kiểm: người thứ tư (38) đổi ý thành "sai" vẫn còn đủ 3/3 (BUG-LEGO-23)
+  for (const tc of [39, 40, 37, 38]) {
     const t = await tokenFor(request, teacherLib(tc, info), ORG_LIB);
     const s = await createdDraft(request, t);
     await apiSay(request, t, s.id, 'thêm câu tính thể tích');
@@ -216,10 +224,40 @@ test('BUG-LEGO-15 đủ số giáo viên kiểm vẫn "Báo sai" được, tải
   await expect(page.getByTestId('s2e4-lego-check')).toHaveCount(0);
   await click(page, 's2e4-lego-report', '/solutions/check');
   await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
+  // BUG-LEGO-23: nhãn thành cảnh báo (không xanh), bộ đếm vẫn hiện
+  const expectReported = async () => {
+    const label = page.getByTestId('s2e4-lego-source');
+    await expect(label).toContainText('Có thầy cô báo sai, cần kiểm lại');
+    await expect(label).toHaveClass(/\bai\b/);
+    await expect(page.getByTestId('s2e4-lego-solution')).not.toContainText('đã được');
+    await expect(page.getByTestId('s2e4-lego-solution').locator('.chip')).toHaveText('3/3 thầy cô đã kiểm');
+  };
+  await expectReported();
   await page.reload();
   await expect(page.getByTestId('s2e4-lego-reported')).toBeVisible();
   await expect(page.getByTestId('s2e4-lego-report')).toHaveText('Đã báo sai');
   await expect(page.getByTestId('s2e4-lego-report')).toBeDisabled();
+  await expectReported();
+});
+
+test('BUG-LEGO-23 người KHÁC báo sai, chưa đủ ngưỡng: vẫn cảnh báo, không xanh', async ({ page, request }, info) => {
+  // đề riêng: hai người cùng thêm một ý, người đầu báo sai, người sau chỉ mở ra xem
+  const make = async (tc: number) => {
+    const t = await tokenFor(request, teacherLib(tc, info), ORG_LIB);
+    const s = await createdDraft(request, t);
+    await apiSay(request, t, s.id, 'thêm câu tính khoảng cách từ A đến (SBC)');
+    return { t, id: s.id, done: await act(request, t, s.id, 'accept') };
+  };
+  const first = await make(36);
+  const r = await request.post(`${BASE}/solutions/check`, { headers: bearer(first.t), data: { docId: first.done.draft!.id, verdict: 'sai' } });
+  expect(r.status(), await r.text()).toBe(200);
+  const other = await make(35);
+  await resume(page, request, 35, info, other.id);
+  const label = page.getByTestId('s2e4-lego-source');
+  await expect(label).toContainText('Có thầy cô báo sai, cần kiểm lại');
+  await expect(label).toHaveClass(/\bai\b/);
+  await expect(page.getByTestId('s2e4-lego-solution').locator('.chip')).toHaveText(/^\d\/3 thầy cô đã kiểm$/);
+  await expect(page.getByTestId('s2e4-lego-reported')).toHaveCount(0);
 });
 
 test('BUG-LEGO-18 đọc ảnh: chỗ nghi đề in lỗi có nhãn chữ và chú giải, chữ giữ nguyên', async ({ page, request }, info) => {

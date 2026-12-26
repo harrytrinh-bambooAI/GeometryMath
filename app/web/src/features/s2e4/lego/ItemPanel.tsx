@@ -3,7 +3,7 @@
  * (mock v1.01 s3, s4, s5, s5b, c1, m*, n1, r2; REVIEW-DOM §6: DQ-LEGO-22, 23, 24).
  */
 import { useEffect, useRef, useState } from 'react';
-import { typesetEquation, typesetPlain } from '../../../shared/math/math.ts';
+import { typesetEquation, typesetPlain, typesetSolution } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
@@ -17,7 +17,7 @@ export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
 /** Đề / lời giải: dấu giữ chỗ hình của tài liệu gốc hiện thành ghi chú mờ, không phải chữ của bài. */
 function FigureText({ text }: { text: string }) {
   const segments = splitFigureNotes(text);
-  if (!segments.some((s) => 'note' in s)) return <MathText text={typesetPlain(text)} as="div" />;
+  if (!segments.some((s) => 'note' in s)) return <MathText text={typesetSolution(text)} as="div" />;
   return segments.map((s, i) =>
     'note' in s ? (
       <div key={i}>
@@ -25,7 +25,7 @@ function FigureText({ text }: { text: string }) {
         <em className="lg-fignote">{FIGURE_NOTE}</em>
       </div>
     ) : s.text.trim() ? (
-      <MathText key={i} text={typesetPlain(s.text.trim())} as="div" />
+      <MathText key={i} text={typesetSolution(s.text.trim())} as="div" />
     ) : null,
   );
 }
@@ -64,10 +64,23 @@ interface Solved {
   solutionSource: SolutionSource | null;
   confirmed: number;
   threshold: number;
+  reported: boolean;
 }
 
 /** Nhãn nguồn + lời giải + mời kiểm (lời giải luôn đứng trước nút kiểm). */
-export function SolutionBlock({ value, checkRef, locked = false, collapsed = false }: { value: Solved; checkRef: string; locked?: boolean; collapsed?: boolean }) {
+export function SolutionBlock({
+  value,
+  checkRef,
+  locked = false,
+  collapsed = false,
+  onChecked,
+}: {
+  value: Solved;
+  checkRef: string;
+  locked?: boolean;
+  collapsed?: boolean;
+  onChecked?: (r: CheckResult) => void;
+}) {
   const [result, setResult] = useState<CheckResult | null>(null);
   /** Lượt của chính thầy cô: máy chủ trả `myVerdict` (nếu có) nên tải lại trang vẫn nhớ. */
   const [mine, setMine] = useState<Verdict | null>(value.myVerdict ?? null);
@@ -75,7 +88,7 @@ export function SolutionBlock({ value, checkRef, locked = false, collapsed = fal
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const source = result?.source ?? value.solutionSource;
-  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold);
+  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, result?.reported ?? value.reported);
   if (!value.solution || !label) return null;
   const check = (verdict: Verdict) => {
     tried.current = verdict;
@@ -86,6 +99,7 @@ export function SolutionBlock({ value, checkRef, locked = false, collapsed = fal
       .then((r) => {
         setResult(r);
         setMine(verdict);
+        onChecked?.(r);
       })
       .catch(setError)
       .finally(() => setBusy(false));
@@ -231,7 +245,14 @@ export function ItemPanel({
           Bài này trong kho chưa có lời giải.
         </p>
       )}
-      {item && <SolutionBlock key={item.code} value={item} checkRef={item.code} collapsed={!exact} />}
+      {item && <SolutionBlock
+          key={item.code}
+          value={item}
+          checkRef={item.code}
+          collapsed={!exact}
+          // đáp số phía trên đổi màu theo lượt vừa kiểm, không đợi tải lại
+          onChecked={(r) => setItem({ ...item, solutionSource: r.source, confirmed: r.confirmed, reported: r.reported })}
+        />}
       {item?.source && <p className="lg-small">Nguồn: {item.source}</p>}
       <div className="s2e4-row">
         {missing && (
@@ -397,7 +418,7 @@ export function DraftPanel({
           <div className="s2e4-row">
             <button type="button" className={btn(primary === 'solve')} disabled={busy} onClick={onSolve} data-testid="s2e4-lego-solve">
               <Icon name="spark" />
-              Tạo lại lời giải
+              Tạo lời giải với AI
             </button>
           </div>
         </section>
@@ -433,7 +454,7 @@ export function DraftPanel({
           extra={undo}
           format={typesetEquation}
         >
-          {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai' }} checkRef={draft.id} locked collapsed />}
+          {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai', confirmed: 0, reported: false, myVerdict: null }} checkRef={draft.id} locked collapsed />}
           {waiting}
         </ProposalPanel>
       ) : (

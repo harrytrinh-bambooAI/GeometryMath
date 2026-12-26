@@ -59,7 +59,7 @@ public final class LegoNavigator {
   private final List<String> nodes;
 
   /**
-   * @param items bài được gợi ý (bài chờ soát, thiếu Miền, đã loại trước)
+   * @param items bài được gợi ý (bài không có Miền chỉ bị loại khi lựa chọn có Miền)
    * @param nodes mọi mã trong danh mục
    */
   public LegoNavigator(Collection<Item> items, Collection<String> nodes) {

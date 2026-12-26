@@ -5,7 +5,7 @@ Chạy: python3 gen_java_golden.py  -> app/server/src/test/resources/lego/{parse
 
 Dùng lại parse_query.parse / match / under và nav_sim.entropy / NEED (đọc bằng ast vì nav_sim chạy là ghi NAV-SIM.md).
 Phần luật điều hướng / ba bậc lùi mà hai tool không có sẵn hàm (TECH-LEGO-UX §3(b)-(c), demo/index.html) viết ở đây;
-LegoNavigator.java phải khớp đúng tệp này. Nhãn: materials/input/final, bỏ mục chờ soát (M rỗng).
+LegoNavigator.java phải khớp đúng tệp này. Nhãn: materials/input/final, mọi mục của lô đã chốt.
 Lịch sử: v1.00 · 2026-12-25 · bản đầu · Justin
 """
 import ast, collections, json, math, random, sys
@@ -26,7 +26,6 @@ exec(compile(ast.Module(body=keep, type_ignores=[]), 'nav_sim', 'exec'), NS)
 
 ITEMS = sorted((json.loads(l) for f in (HERE.parents[2] / 'materials/input/final').glob('*.jsonl')
                 for l in f.read_text().splitlines() if l.strip()), key=lambda r: r['id'])
-ITEMS = [r for r in ITEMS if r.get('M')]
 NAMES = {n[0] for f in P.T.TAX['facets'] for n in f['nodes']}
 TIERS = [[], ['D'], ['D', 'Q']]
 MAX_ASK, MAX_FORMS, MIN_ITEMS = 4, 5, 3

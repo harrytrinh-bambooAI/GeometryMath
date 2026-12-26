@@ -195,7 +195,8 @@ public final class LegoParser {
           sub("đáy (là )?(tam giác )?(đều|cân|vuông cân)\\b", "đáy là tam giác $3"),
           sub("đáy (là )?tam giác vuông\\b", "đáy là tam giác vuông"),
           sub("hình (chóp )?đỉnh s\\b", "hình chóp đỉnh s"),
-          sub("(mặt )?đáy abcd?\\b(?= |,|$)", "$0"));
+          sub("(mặt )?đáy abcd?\\b(?= |,|$)", "$0"),
+          sub("((hình học|phương pháp) )?(tọa|toạ) độ ((trong|trọng) )?không gian", "oxyz"));
 
   private static final Pattern TOKEN = re("[\\p{L}\\p{Nl}\\p{No}]+|[^\\p{L}\\p{Nl}\\p{No}]+");
 

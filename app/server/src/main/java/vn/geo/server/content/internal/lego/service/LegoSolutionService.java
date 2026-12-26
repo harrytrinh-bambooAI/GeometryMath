@@ -46,7 +46,10 @@ public class LegoSolutionService {
    */
   record Loaded(LegoViews.Item view, String base, LegoContributionRepository.Row saved) {}
 
-  record Label(String source, int confirmed) {}
+  /**
+   * @param reported đang có ít nhất một giáo viên (bất kỳ) báo bản này sai (BUG-LEGO-23)
+   */
+  record Label(String source, int confirmed, boolean reported) {}
 
   private final LegoContributionRepository repo;
   private final LegoCatalogRepository catalog;
@@ -123,11 +126,11 @@ public class LegoSolutionService {
 
   Label label(String base, String statement, String solution) {
     if (solution == null || solution.isBlank() || base == null) {
-      return new Label(null, 0);
+      return new Label(null, 0, false);
     }
     var tally = repo.tally(hash(statement, solution));
     boolean agreed = tally.right() >= threshold && tally.wrong() == 0;
-    return new Label(agreed ? "nguoi-dung" : base, tally.right());
+    return new Label(agreed ? "nguoi-dung" : base, tally.right(), tally.wrong() > 0);
   }
 
   String myVerdict(UUID userId, String statement, String solution) {
@@ -172,7 +175,8 @@ public class LegoSolutionService {
             0,
             threshold,
             i.sourceLabel(),
-            null);
+            null,
+            false);
     // bài nhóm "ai" chưa có lời giải trong kho (§3(g)): dùng bản đã sinh trước đó nếu có
     if ("nguon".equals(i.solutionSource()) && secret != null && secret.solution() != null) {
       return solved(view, me, "nguon", secret.solution(), null);
@@ -201,7 +205,8 @@ public class LegoSolutionService {
             0,
             threshold,
             OWN_SOURCE,
-            null);
+            null,
+            false);
     String solution = savedSolution(r);
     return solution == null
         ? generated(view, me, r)
@@ -242,7 +247,8 @@ public class LegoSolutionService {
             l.confirmed(),
             threshold,
             i.source(),
-            myVerdict(me.userId(), statementOf(i), solution)),
+            myVerdict(me.userId(), statementOf(i), solution),
+            l.reported()),
         base,
         saved);
   }
@@ -304,7 +310,7 @@ public class LegoSolutionService {
     }
     repo.vote(me.userId(), hash(t.statement(), t.solution()), ref, verdict);
     Label l = label(t.base(), t.statement(), t.solution());
-    return new LegoViews.CheckResult(l.source(), l.confirmed(), threshold);
+    return new LegoViews.CheckResult(l.source(), l.confirmed(), threshold, l.reported());
   }
 
   private Target target(String ref, AuthPrincipal me) {
