@@ -1,204 +1,165 @@
-Phiên bản: v1.00 · 2026-12-26
+Phiên bản: v1.01 · 2026-12-26
 
-# Hướng dẫn sử dụng · Hình Học Không Gian Cùng AI
+# Hướng dẫn tính năng · Hình Học Không Gian Cùng AI
+
+## Tóm tắt
+
+| Trạng thái | Số tính năng | Nghĩa |
+|---|---|---|
+| Dùng được | 52 | Có lối vào trên màn, dùng được (hạn chế nếu có ghi ở cột "Làm được gì") |
+| Thử nghiệm | 5 | Dùng được nhưng còn đang thử; chỉ hiện khi nhà trường bật chấm bài |
+| Sắp có | 12 | Chưa dùng được: nút đang khoá, chưa hỗ trợ, hoặc màn đang ẩn. Chưa hẹn ngày |
+| Tổng | 69 | |
+
+Cách đếm khác v1.00 (tách và gộp một số dòng), nên không so trực tiếp với con số 61 trước đây.
 
 ## Đọc trước
 
 - Trang chủ có hai cửa: **Giáo viên** và **Học sinh**.
-- Có hai cách vào:
-  - Vào nhanh: học sinh gõ tên và mã lớp (trang Vào lớp); thầy cô gõ mã giáo viên.
-  - Tài khoản riêng (mã người dùng và mật khẩu): cần cho lớp có duyệt, bộ bài, kết quả lớp. Mở địa chỉ `/hs/dang-nhap-ma` hoặc `/gv/dang-nhap-ma`; chưa có nút dẫn từ trang đăng nhập.
-- Câu trả lời của AI cần được kiểm lại. Nhãn trên màn cho biết bài đã được kiểm hay chưa.
-- Mục nào ghi "thử nghiệm" bên dưới: chỉ bật khi nhà trường bật tính năng chấm bài.
+- Vào nhanh: học sinh gõ tên và mã lớp; thầy cô gõ mã giáo viên.
+- Tài khoản riêng: bấm "Đăng nhập bằng mã người dùng" trên màn đăng nhập.
+- Câu trả lời của AI cần được kiểm lại. Bản dùng thử (dev) chạy AI thật (Claude Sonnet).
+- Lời giải có ba nguồn, mỗi lời giải mang đúng một nhãn:
+  - "Lời giải theo đề gốc".
+  - "Lời giải của AI — cần thầy cô kiểm lại".
+  - "Lời giải đã được N thầy cô kiểm" (đủ ngưỡng giáo viên kiểm).
+- Khi có người bấm "Báo sai", lời giải hiện "Có thầy cô báo sai, cần kiểm lại". Đủ 3 lượt "đã kiểm, đúng" sau lần báo sai gần nhất thì cảnh báo được gỡ. Lời giải sửa hoặc soạn lại được đếm lại từ 0.
+- Phụ huynh, quản trị: chưa có màn hình nào.
+
+## Cách làm nhanh
+
+- **Học sinh làm bài:** Bài của em → bấm làm bài. Kéo để xoay, lăn chuột hoặc chụm hai ngón để phóng. Chọn **Điểm**, **Đường**, **Mặt phẳng**, **Mở rộng** để vẽ thêm; **Đo dài**, **Đo góc** để đo; **Xóa hết** để xoá phần vẽ.
+- **Thầy cô giao bài:** Kho đề → lọc → mở đề → giao → chọn lớp, đặt giờ mở.
+- **Thầy cô soạn đề:** Soạn đề → gõ điều kiện → chọn bài hoặc "Tạo mới" → chat để chỉnh → kiểm lời giải → chốt đề.
+
+## Vào và tài khoản
+
+| Tính năng | Ai dùng | Vào từ đâu | Làm được gì | Trạng thái |
+|---|---|---|---|---|
+| Vào lớp bằng tên và mã lớp | Học sinh | Trang chủ → Học sinh | Gõ tên, mã lớp để thấy bài được giao. Gõ đúng tên cũ thì giữ được bài đã làm | Dùng được |
+| Đăng nhập bằng mã giáo viên | Giáo viên | Trang chủ → Giáo viên | Vào vùng giáo viên | Dùng được |
+| Tài khoản riêng: đăng ký, đăng nhập, khôi phục | Giáo viên, học sinh | Liên kết "Đăng nhập bằng mã người dùng" trên màn Vào lớp và màn đăng nhập giáo viên | Tạo tài khoản, đăng nhập, lấy lại mật khẩu. Lớp có duyệt, bộ bài, kết quả lớp cần tài khoản này | Dùng được |
+| Trang đầu có lối tắt | Giáo viên, học sinh | Mục **Tổng quan** | Bấm thẻ để mở nhanh việc hay làm. Giáo viên còn thấy tình hình lớp | Dùng được |
+| Cài đặt | Giáo viên, học sinh | Mục **Cài đặt** | Đổi giao diện, xem thông báo riêng tư, xoá tài khoản | Dùng được |
+| Dòng "Đang dùng câu trả lời mẫu" | Giáo viên, học sinh | Đầu các màn có AI | Chỉ hiện khi máy chủ chạy AI giả lập, để không nhầm với AI thật | Dùng được |
 
 ## Học sinh
 
-### Vào lớp
-- Dùng để: vào lớp và thấy bài thầy cô giao.
-- Vào đâu: Học sinh, trang Vào lớp.
-- Các bước: gõ tên, gõ mã lớp, bấm vào lớp.
-- Lưu ý: gõ đúng tên cũ thì giữ được bài đã làm.
-- Lớp có duyệt: đăng nhập tài khoản riêng, mở **Lớp của em**, gõ mã lớp, chờ thầy cô duyệt.
-
-### Bài của em và làm bài trên hình 3D
-- Dùng để: đọc đề, xem hình, vẽ thêm, xem gợi ý và lời giải.
-- Vào đâu: **Bài của em**, bấm làm bài.
-
-| Muốn làm | Cách làm |
-|---|---|
-| Xoay hình | Kéo chuột hoặc kéo một ngón |
-| Phóng to, thu nhỏ | Lăn chuột hoặc chụm hai ngón |
-| Nhìn thẳng | Bấm "Nhìn từ trước" hoặc "Nhìn từ trên"; "Đặt lại" để về góc đầu |
-| Thêm điểm | Chọn **Điểm**, chạm một cạnh, chọn "Trung điểm", "Chia tỉ lệ" hoặc "Điểm tự do" |
-| Nối hai điểm | Chọn **Đường**, chạm hai điểm |
-| Tìm giao điểm hai đường | Chọn **Đường**, chạm lần lượt hai đường |
-| Thêm mặt phẳng, xem giao tuyến | Chọn **Mặt phẳng**, chạm ba điểm |
-| Kéo dài cạnh, mở rộng mặt | Chọn **Mở rộng**, chạm cạnh hoặc mặt |
-| Đo | **Đo dài** hoặc **Đo góc** (góc cần ba điểm, đỉnh góc ở giữa) |
-| Xem trục toạ độ | Bấm **Oxyz** |
-| Xoá phần vẽ thêm | Bấm **Xóa hết** |
-
-- Lưu ý: phần vẽ thêm không được lưu lại; đại lượng đề đang hỏi bị ẩn tới khi lời giải mở.
-
-### Gợi ý, lời giải, hỏi trợ lý
-- **Gợi ý**: hai mức, mở lần lượt.
-- **Lời giải**: mở theo giờ thầy cô đặt; bấm từng bước thì hình tô đúng chỗ.
-- **Hỏi**: gõ câu hỏi; trợ lý không đưa đáp số khi bài còn khoá.
-- Từ khoá được đánh dấu: bấm để xem bài giảng ngắn.
-- **Lịch sử**: xem lại câu đã hỏi.
-
-### Tự khám phá và Tự học
-- Tự khám phá (ở cuối Bài của em): chọn hình mẫu, đổi số đo trong ô, hình vẽ lại ngay.
-- Tự học: dán đề hoặc chụp ảnh đề, sửa chữ đã đọc, bấm dựng hình, xin gợi ý.
-- Lưu ý: số đo đổi bằng ô số; chưa kéo tay được đỉnh hình.
-
-### Bộ bài và bài luyện
-- **Bộ bài**: xem bài theo lớp, hạn nộp, giờ mở lời giải.
-- **Bài luyện**: gõ đáp số bằng bàn phím toán hoặc chọn đáp án, gửi, xem kết quả.
-- Nghĩ rằng máy chấm sai: bấm báo để thầy cô xem.
-- **Thông báo**: bài mới, lời giải đã mở.
-
-### Hỏi đáp theo tài liệu, nộp bài viết tay
-- **Hỏi đáp**: câu trả lời kèm nguồn tài liệu của lớp; bấm nguồn để đọc.
-- **Nộp bài** (thử nghiệm): chụp từng trang, xếp thứ tự, nộp.
-- **Kết quả** (thử nghiệm): xem điểm và nhận xét sau khi thầy cô trả bài.
-
-## Giáo viên
-
-### Kho đề và giao một bài
-- Vào đâu: **Kho đề**.
-- Các bước: lọc theo cấp học, loại hình; mở đề để xem hình và lời giải; bấm giao; chọn lớp, bật tắt gợi ý và hỏi đáp, đặt giờ mở.
-- Lưu ý: có thể "xem như học sinh" trước khi giao; công tắc không đổi được sau khi giao.
-- **Theo dõi**: xem em nào đã mở bài, hỏi gì; bấm "Mở ngay" hoặc "Đổi giờ" cho lời giải.
-
-### Soạn đề
-- Vào đâu: **Soạn đề**.
-- Các bước: gõ điều kiện đề; trả lời câu hỏi lại; chọn bài trong kho hoặc "Tạo mới"; chỉnh bằng câu chat, nhận hoặc bác; kiểm lời giải; chốt đề.
-- Kết quả: đề vào **Kho của tôi**.
-- Lưu ý: giao bài và đề xuất vào Kho chung chưa làm được từ màn này.
-
-### Đề của tôi, chỉnh nháp, nhập tệp
-- **Đề của tôi**: các bản nháp.
-- **Chỉnh nháp**: chat để sửa, so bản trước và sau bằng chữ, hoàn tác.
-- **Nhập tệp**: nạp docx hoặc pdf, tích bài cần lấy.
-- **Soát lời giải**: sửa từng bước thành phiên bản mới rồi duyệt.
-
-### Kho của tôi, trình chiếu, xuất đề
-- **Kho của tôi**: đề của mình và Kho chung; sao chép đề chung về; đề xuất đề vào Kho chung.
-- Mở một đề, bấm **Trình chiếu**: hiện đề, hình, lời giải từng bước bằng phím mũi tên.
-- **Xuất đề**: xuất PDF, ảnh, tạo biến thể, tạo liên kết chỉ xem.
-
-### Lớp học
-- Tạo lớp, đưa mã lớp hoặc trang in cho học sinh.
-- Duyệt em xin vào; đặt lại mật khẩu; lưu trữ lớp cuối năm.
-
-### Bộ bài và kết quả
-- **Bộ bài**: chọn nhiều đề, đặt hạn, đặt giờ mở lời giải, giao.
-- **Kết quả lớp**: bảng từng em theo từng bài; bấm ô để xem em đã gửi gì; xuất bảng.
-- "Cả lớp vướng ở đâu": nhóm chỗ sai chung; bấm "Chữa bài này" để chiếu.
-- **Tổng quan**, **Xem nhanh**: em chưa mở bài, mở lời giải ngay.
-- **Bài luyện**: soạn bài điền đáp số hoặc trắc nghiệm, giao, xem báo chấm sai.
-
-### Công cụ soạn bài
-| Mục | Dùng để |
-|---|---|
-| Giáo án | Soạn giáo án theo tiết, sửa bằng chat, xuất tệp |
-| Ra đề | Lắp đề theo ma trận, thay câu, duyệt, xuất |
-| Kho TT | Thêm tài liệu, duyệt, gắn cho lớp để học sinh hỏi đáp |
-| Thông báo | Trợ lý soạn thông báo lớp, thầy cô sửa rồi gửi |
-
-### Chấm bài viết tay (thử nghiệm)
-- Soạn **Rubric**, tạo **Bài chấm**.
-- **Hàng chờ**: mở bài, chấm từng tiêu chí, ghi nhận xét, trả bài hoặc thu hồi.
-- AI đề xuất điểm: chỉ để tham khảo, thầy cô quyết định.
-
-## Vai khác
-
-- **Người soát nội dung** (giáo viên được cấp thêm quyền): vào Kho của tôi, mở hàng đợi soát, duyệt hoặc trả lại đề xin vào Kho chung.
-- Phụ huynh, quản trị: chưa có màn hình nào.
-
-## Cài đặt
-- Đổi giao diện, xem lại thông báo riêng tư, xoá tài khoản.
-
-## Trạng thái tính năng
-
-- Tổng: 61 tính năng. Sẵn sàng: 32. Dùng được, còn hạn chế: 24. Chưa sẵn sàng: 5.
-
-- "Sẵn sàng": có giao diện, máy chủ và ca kiểm đầu cuối. Ca kiểm được dẫn theo tên, **chưa chạy lại** trong lượt rà này.
-- Đường mã tính từ `app/web/src/features/` (trừ đường bắt đầu `app/`); đường ca kiểm tính từ `app/e2e/tests/`.
-
-| Tính năng | Vai | Trạng thái | Hạn chế | Bằng chứng (mã giao diện · ca kiểm) |
+| Tính năng | Ai dùng | Vào từ đâu | Làm được gì | Trạng thái |
 |---|---|---|---|---|
-| Vào lớp bằng tên và mã lớp | Học sinh | Sẵn sàng | — | `e1/JoinClassPage.tsx:1` · `e1/student-join.ui.spec.ts TC-GEO-0100` |
-| Bài của em (ba trạng thái lời giải) | Học sinh | Sẵn sàng | — | `e6/AssignmentCards.tsx:102` · `e6/mine.ui.spec.ts TC-GEO-0639` |
-| Xem, xoay, phóng to hình 3D | Học sinh | Sẵn sàng | — | `app/web/src/shared/viewer/Figure3DViewer.tsx:240` · `e3/view.ui.spec.ts TC-GEO-0300` |
-| Vẽ thêm: điểm, đoạn, mặt phẳng, giao điểm, giao tuyến, kéo dài | Học sinh | Dùng được, còn hạn chế | Không lưu hình đã vẽ; không hoàn tác từng bước | `app/web/src/shared/viewer/Figure3DViewer.tsx:68` · `e3/draw.ui.spec.ts TC-GEO-0319` |
-| Đo độ dài, đo góc (ẩn đại lượng đề hỏi) | Học sinh | Sẵn sàng | — | `app/web/src/shared/viewer/Figure3DViewer.tsx:71` · `e3/measure.ui.spec.ts TC-GEO-0336` |
-| Gợi ý hai mức | Học sinh | Sẵn sàng | — | `e4/HintTab.tsx:1` · `e4/hints.ui.spec.ts TC-GEO-0419` |
-| Lời giải từng bước tô trên hình, khoá theo giờ | Học sinh | Sẵn sàng | — | `e4/SolutionTab.tsx:1` · `e4/solution.ui.spec.ts TC-GEO-0441` |
-| Hỏi trợ lý trong bài | Học sinh | Dùng được, còn hạn chế | Ca kiểm dùng AI giả lập | `e4/AskTab.tsx:1` · `e4/qa.ui.spec.ts TC-GEO-0456` |
-| Bài giảng ngắn khi bấm từ khoá | Học sinh | Sẵn sàng | — | `e4/Lecture.tsx:1` · `e4/qa.ui.spec.ts TC-GEO-0469` |
-| Lịch sử hỏi đáp | Học sinh | Sẵn sàng | — | `e4/HistoryPage.tsx:1` · `e4/qa.ui.spec.ts TC-GEO-0463` |
-| Tự khám phá hình mẫu, đổi số đo | Học sinh | Sẵn sàng | — | `e4/Explore.tsx:48` · `e4/selfstudy.ui.spec.ts` |
-| Tự học: dán đề, dựng hình | Học sinh | Dùng được, còn hạn chế | Đề lạ cần AI thật; khung hình đơn giản (xoay, đo dài), muốn đủ công cụ bấm sang màn làm bài | `e2/SelfStudyPage.tsx:1` · `e4/selfstudy.ui.spec.ts TC-GEO-0400` |
-| Tự học: chụp ảnh đề | Học sinh | Dùng được, còn hạn chế | Đọc ảnh cần AI thật | `e2/SelfStudyPage.tsx:124` · `e4/selfstudy.ui.spec.ts TC-GEO-0410` |
-| Làm bài hình phẳng (2D) | Học sinh | Dùng được, còn hạn chế | Không có nút nào dẫn tới, chỉ mở bằng địa chỉ | `s2e2/PlaneWorkPage.tsx:1` · `s2e2/plane.ui.spec.ts TC-S2E2-022` |
-| Bài luyện điền đáp số, trắc nghiệm, bàn phím toán | Học sinh | Sẵn sàng | — | `s2e8/PracticeRunner.tsx:1` · `s2e8/play.p0m.ui.spec.ts` |
-| Kết quả bài luyện, báo chấm sai | Học sinh | Sẵn sàng | — | `s2e8/StudentPages.tsx:144` · `s2e8/result.p0m.ui.spec.ts TC-S2E8-075` |
-| Lớp của em: xin vào lớp bằng mã | Học sinh | Sẵn sàng | — | `s3e1/JoinPage.tsx:1` · `s3e1/classes.ui.spec.ts` |
-| Bộ bài theo lớp, hạn và giờ mở | Học sinh | Sẵn sàng | — | `s3e2/StudentSets.tsx:1` · `s3e2/student.ui.spec.ts TC-S3E2-29` |
-| Thông báo trong ứng dụng | Học sinh | Sẵn sàng | — | `s3e4/Notifications.tsx:1` · `s3e4/notify.ui.spec.ts TC-S3E4-28` |
-| Hỏi đáp theo kho tài liệu của lớp | Học sinh | Dùng được, còn hạn chế | Ca kiểm dùng AI giả lập | `s5e3/QaPage.tsx:1` · `s5e3/qa.ui.spec.ts TC-S5E3-13` |
-| Nộp bài viết tay bằng ảnh | Học sinh | Dùng được, còn hạn chế | Bật ở bản thử, tắt mặc định ở bản thật | `s5e4/submit/SubmitPage.tsx:1` · `s5e4/submit/submit.ui.spec.ts TC-S5E4-12` |
-| Xem kết quả chấm đã trả | Học sinh | Dùng được, còn hạn chế | Bật ở bản thử, tắt mặc định ở bản thật | `s5e4/return/ResultPage.tsx:1` · `s5e4/review/review.ui.spec.ts` |
-| Trang "Tổng quan" của học sinh | Học sinh | Chưa sẵn sàng | Chỉ liệt kê mã phần việc nội bộ | `app/web/src/app/AreaLayout.tsx:81` · `không có` |
-| Đăng nhập bằng mã giáo viên | Giáo viên | Sẵn sàng | — | `e1/TeacherLoginPage.tsx:1` · `e1/teacher-login.ui.spec.ts TC-GEO-0111` |
-| Đăng ký, đăng nhập bằng mã người dùng, khôi phục | Chung | Dùng được, còn hạn chế | Màn đăng nhập mặc định không có liên kết sang đây | `s2e1/CodeLoginPage.tsx:1` · `s2e1/login.ui.spec.ts TC-S2E1-019` |
-| Cài đặt giao diện, thông báo riêng tư, xoá tài khoản | Chung | Sẵn sàng | — | `s3e5/SettingsWithDelete.tsx:1` · `s3e5/account.ui.spec.ts TC-S3E5-53` |
-| Kho đề mẫu: lọc, xem thẻ | Giáo viên | Sẵn sàng | — | `e5/KhoDePage.tsx:1` · `e5/catalog.ui.spec.ts TC-GEO-0500` |
-| Chi tiết đề: hình, đáp số, lời giải | Giáo viên | Sẵn sàng | — | `e5/ProblemDetailPage.tsx:81` · `e5/detail.ui.spec.ts TC-GEO-0515` |
-| Giao một bài: lớp, công tắc trợ giúp, giờ mở | Giáo viên | Sẵn sàng | — | `e6/AssignPage.tsx:1` · `e6/assign.ui.spec.ts TC-GEO-0606` |
-| Xem như học sinh trước khi giao | Giáo viên | Sẵn sàng | — | `e6/PreviewPage.tsx:1` · `e6/preview.ui.spec.ts TC-GEO-0651` |
-| Theo dõi lớp: bài đã giao, từng em, Mở ngay, Đổi giờ | Giáo viên | Sẵn sàng | — | `e7/MonitorPage.tsx:1` · `e7/monitor.ui.spec.ts TC-GEO-0700` |
-| Soạn đề bằng chat từ kho bài | Giáo viên | Dùng được, còn hạn chế | Giao bài, đề xuất Kho chung, sửa lời giải chưa có; còn lỗi nhẹ | `s2e4/lego/LegoPage.tsx:1` · `s2e4/lego.ui.spec.ts TC-LEGO-001` |
-| Thêm đề bằng chữ hoặc ảnh (màn cũ) | Giáo viên | Dùng được, còn hạn chế | Cần AI thật; chưa có trình dựng hình bằng tay | `s2e3/AddProblemPage.tsx:1` · `s2e3/paste.ui.spec.ts TC-S2E3-001` |
-| Đề của tôi (bản nháp) | Giáo viên | Sẵn sàng | — | `s2e6/MyDraftsPage.tsx:1` · `s2e6/uat79.ui.spec.ts UAT-15` |
-| Chỉnh nháp bằng chat, so trước và sau, hoàn tác | Giáo viên | Dùng được, còn hạn chế | So sánh bằng chữ, không có hình trước và sau | `s2e4/ChatPage.tsx:1` · `s2e4/chat.ui.spec.ts TC-S2E4-001` |
-| Nhập đề từ tệp docx, pdf | Giáo viên | Dùng được, còn hạn chế | Phần lý thuyết chưa hỗ trợ | `s2e4/ImportPage.tsx:1` · `s2e4/import.ui.spec.ts TC-S2E4-012` |
-| Soát, sửa, duyệt lời giải có phiên bản | Giáo viên | Dùng được, còn hạn chế | Vào từ màn đề; không có mục riêng trên thanh bên | `s2e5/SolutionReviewPage.tsx:1` · `s2e5/versions.ui.spec.ts TC-S2E5-001` |
-| Kho của tôi và Kho chung | Giáo viên | Sẵn sàng | — | `s2e6/LibraryPage.tsx:1` · `s2e6/library.ui.spec.ts TC-S2E6-001` |
-| Hàng đợi soát đề vào Kho chung | Người soát nội dung | Sẵn sàng | — | `s2e6/QueuePage.tsx:1` · `s2e6/library.ui.spec.ts` |
-| Trình chiếu trên lớp, hiện lời giải từng bước | Giáo viên | Sẵn sàng | — | `s2e7/PresentPage.tsx:1` · `s2e7/present.ui.spec.ts TC-S2E7-001` |
-| Soạn và giao bài luyện đáp số, trắc nghiệm | Giáo viên | Sẵn sàng | — | `s2e8/ComposePage.tsx:1` · `s2e8/compose.ui.spec.ts TC-S2E8-088` |
-| Biến thể đề, xuất ảnh và PDF, liên kết chỉ xem | Giáo viên | Dùng được, còn hạn chế | Biến thể cần AI thật | `s2e9/DocToolsPage.tsx:1` · `s2e9/variant-export.ui.spec.ts TC-S2E9-003` |
-| Lớp học: tạo lớp, mã, duyệt học sinh, đặt lại mật khẩu, in mã | Giáo viên | Sẵn sàng | — | `s3e1/ClassDetailPage.tsx:1` · `s3e1/classes.ui.spec.ts TC-S3E1-01` |
-| Lưu trữ lớp | Giáo viên | Sẵn sàng | — | `s3e6/ClassDetailWithArchive.tsx:1` · `s3e6/archive.ui.spec.ts TC-S3E6-15` |
-| Bộ bài: soạn, hẹn giờ mở lời giải, giao | Giáo viên | Sẵn sàng | — | `s3e2/ComposeSet.tsx:1` · `s3e2/compose.ui.spec.ts TC-S3E2-01` |
-| Kết quả lớp: bảng học sinh theo bài, mở bài làm, xuất | Giáo viên | Sẵn sàng | — | `s3e3/ResultsPage.tsx:1` · `s3e3/board.p0m.ui.spec.ts TC-S3E3-01` |
-| Cả lớp vướng ở đâu | Giáo viên | Dùng được, còn hạn chế | Gộp nhận định bằng AI; ca kiểm dùng AI giả lập | `s3e3/StuckPanel.tsx:1` · `s3e3/stuck-edge.ui.spec.ts TC-S3E3-48` |
-| Chữa bài sang Trình chiếu | Giáo viên | Sẵn sàng | — | `s3e6/PresentFromResultsPage.tsx:1` · `s3e6/present.ui.spec.ts TC-S3E6-01` |
-| Tổng quan và Xem nhanh | Giáo viên | Sẵn sàng | — | `s3e4/OverviewPage.tsx:1` · `s3e4/overview.ui.spec.ts TC-S3E4-01` |
-| Soạn giáo án, vá bằng chat, xuất | Giáo viên | Dùng được, còn hạn chế | Ca kiểm dùng AI giả lập | `s5e1/NewLessonPage.tsx:1` · `s5e1/lesson.ui.spec.ts TC-S5E1-01` |
-| Ra đề theo ma trận, thay câu, xuất | Giáo viên | Dùng được, còn hạn chế | Phụ thuộc số đề có trong kho; phần soạn từ tài liệu không có nút dẫn tới | `s5e2/ExamFormPage.tsx:1` · `s5e2/exam.ui.spec.ts TC-S5E2-05` |
-| Kho tri thức: thêm, duyệt, gắn lớp tài liệu | Giáo viên | Dùng được, còn hạn chế | Chỉ có ca kiểm ở tầng máy chủ cho kho; không có ca thao tác trên màn này | `s5e3/KbPage.tsx:1` · `s5e3/kb.api.spec.ts` |
-| Rubric và bài có chấm | Giáo viên | Dùng được, còn hạn chế | Bật ở bản thử, tắt mặc định ở bản thật | `s5e4/rubric/RubricPage.tsx:1` · `s5e4/rubric.ui.spec.ts TC-S5E4-03` |
-| Hàng chờ chấm, chấm tay, nhận xét, trả bài | Giáo viên | Dùng được, còn hạn chế | Bật ở bản thử, tắt mặc định ở bản thật | `s5e4/review/ReviewPage.tsx:1` · `s5e4/review/review.ui.spec.ts TC-S5E4-27` |
-| AI đề xuất điểm, giáo viên duyệt | Giáo viên | Dùng được, còn hạn chế | Cờ riêng, tắt mặc định; ca kiểm dùng AI giả lập | `s5e6/review/AiReviewPage.tsx:1` · `s5e6/review.ui.spec.ts TC-S5E6-18` |
-| Thông báo lớp do trợ lý soạn, hạn mức AI | Giáo viên | Dùng được, còn hạn chế | Ca kiểm dùng AI giả lập | `s5e5/NoticePage.tsx:1` · `s5e5/notice.ui.spec.ts TC-S5E5-01` |
-| Lỗi sai của lớp trên bài có chấm | Giáo viên | Dùng được, còn hạn chế | Không có nút dẫn tới | `s5e5/insights/ClassErrorsPage.tsx:1` · `s5e5/insights.ui.spec.ts TC-S5E5-10` |
-| Giao bài ngay từ màn Soạn đề | Giáo viên | Chưa sẵn sàng | Nút ghi sắp có | `s2e4/lego/SavePanel.tsx:78` · `không có` |
-| Đề xuất vào Kho chung từ màn Soạn đề | Giáo viên | Chưa sẵn sàng | Nút ghi sắp có | `s2e4/lego/SavePanel.tsx:82` · `không có` |
-| Sửa lời giải trên màn Soạn đề | Giáo viên | Chưa sẵn sàng | Nút ghi sắp có | `s2e4/lego/ItemPanel.tsx:141` · `không có` |
-| Dựng hình bằng tay khi AI không dựng được | Giáo viên | Chưa sẵn sàng | Chỉ có câu hẹn bản sau | `s2e3/Unbuildable.tsx:55` · `không có` |
+| Bài của em | Học sinh | Mục **Bài của em** | Xem bài được giao và trạng thái lời giải | Dùng được |
+| Xem hình 3D | Học sinh | Bài của em → làm bài | Xoay, phóng to, nhìn từ trước hoặc trên | Dùng được |
+| Vẽ thêm trên hình | Học sinh | Màn làm bài | Thêm điểm, đoạn, mặt phẳng, giao điểm, giao tuyến, kéo dài. Phần vẽ không được lưu | Dùng được |
+| Đo độ dài, đo góc | Học sinh | Màn làm bài | Đo trên hình; đại lượng đề đang hỏi bị ẩn tới khi mở lời giải | Dùng được |
+| Gợi ý hai mức | Học sinh | Màn làm bài → Gợi ý | Mở gợi ý lần lượt | Dùng được |
+| Lời giải từng bước | Học sinh | Màn làm bài → Lời giải | Mở theo giờ thầy cô đặt; bấm từng bước thì hình tô đúng chỗ | Dùng được |
+| Hỏi trợ lý trong bài | Học sinh | Màn làm bài → Hỏi | Gõ câu hỏi; trợ lý không đưa đáp số khi bài còn khoá | Dùng được |
+| Bài giảng ngắn theo từ khoá | Học sinh | Màn làm bài, bấm từ được đánh dấu | Đọc giải thích ngắn | Dùng được |
+| Lịch sử hỏi đáp | Học sinh | Mục **Lịch sử** | Xem lại câu đã hỏi | Dùng được |
+| Tự khám phá hình mẫu | Học sinh | Cuối trang Bài của em | Chọn hình mẫu, đổi số đo trong ô, hình vẽ lại | Dùng được |
+| Tự học: dán đề, dựng hình | Học sinh | Mục **Tự học** | Dán đề, dựng hình, xin gợi ý. Đề lạ cần AI thật | Dùng được |
+| Tự học: chụp ảnh đề | Học sinh | Mục **Tự học** | Đọc chữ từ ảnh, sửa lại rồi dựng hình. Cần AI thật | Dùng được |
+| Lớp của em | Học sinh | Mục **Lớp của em** | Gõ mã lớp để xin vào, chờ thầy cô duyệt | Dùng được |
+| Bộ bài của lớp | Học sinh | Mục **Bộ bài** | Xem hạn nộp và giờ mở lời giải | Dùng được |
+| Bài luyện | Học sinh | Mục **Bài luyện** | Gõ đáp số hoặc chọn đáp án, xem kết quả, báo nếu máy chấm sai | Dùng được |
+| Thông báo nhận từ lớp | Học sinh | Mục **Thông báo** | Biết bài mới, lời giải đã mở | Dùng được |
+| Hỏi đáp theo tài liệu của lớp | Học sinh | Mục **Hỏi đáp** | Câu trả lời kèm nguồn; bấm nguồn để đọc | Dùng được |
+| Nộp bài viết tay | Học sinh | Mục **Nộp bài** | Chụp từng trang, xếp thứ tự, nộp | Thử nghiệm |
+| Xem kết quả chấm | Học sinh | Mục **Kết quả** | Xem điểm và nhận xét sau khi thầy cô trả bài | Thử nghiệm |
+| Làm bài hình phẳng (2D) | Học sinh | Chưa có nút dẫn tới | Màn làm bài hình phẳng; thẻ bài giao hiện mở màn 3D | Sắp có |
 
-## Sắp có
+## Giáo viên: kho đề và giao bài
 
-- Giao bài ngay từ màn Soạn đề.
-- Đề xuất vào Kho chung từ màn Soạn đề.
-- Sửa lời giải trên màn Soạn đề.
-- Dựng hình bằng tay.
+| Tính năng | Ai dùng | Vào từ đâu | Làm được gì | Trạng thái |
+|---|---|---|---|---|
+| Kho đề mẫu | Giáo viên | Mục **Kho đề** | Lọc theo cấp học, loại hình; xem hình, đáp số, lời giải. Kho có 3.057 bài | Dùng được |
+| Giao một bài | Giáo viên | Kho đề → mở đề | Chọn lớp, bật tắt gợi ý và hỏi đáp, đặt giờ mở (công tắc không đổi được sau khi giao) | Dùng được |
+| Xem như học sinh | Giáo viên | Lúc giao bài | Thấy đúng những gì học sinh thấy trước khi giao | Dùng được |
+| Theo dõi bài đã giao | Giáo viên | Mục **Theo dõi** | Xem từng em; bấm "Mở ngay" hoặc "Đổi giờ" cho lời giải | Dùng được |
+| Xem nhanh | Giáo viên | Mục **Xem nhanh** | Thấy em chưa mở bài, mở lời giải ngay | Dùng được |
 
-## Chưa có (chưa hứa ngày)
+## Giáo viên: soạn đề
+
+| Tính năng | Ai dùng | Vào từ đâu | Làm được gì | Trạng thái |
+|---|---|---|---|---|
+| Soạn đề bằng chat từ kho bài | Giáo viên | Mục **Soạn đề** | Gõ điều kiện, trả lời câu hỏi lại, chọn bài gợi ý hoặc "Tạo mới", chỉnh bằng chat, kiểm lời giải, chốt đề vào Kho của tôi | Dùng được |
+| Xem thêm bài gợi ý, hiểu câu phủ định | Giáo viên | Ô trao đổi trong Soạn đề | Gõ "bài khác" hoặc "xem thêm" để xem 12 bài kế (hết thì quay lại đầu). Câu như "không cần bài thực tế" đẩy bài thực tế xuống cuối | Dùng được |
+| Kiểm lời giải, báo sai | Giáo viên | Soạn đề → lời giải | Bấm "Tôi đã kiểm, đúng" hoặc "Báo sai" | Dùng được |
+| Tạo bài tương tự | Giáo viên | Soạn đề, sau khi chốt đề | Ra thêm bài cùng dạng | Dùng được |
+| Giao bài ngay từ Soạn đề | Giáo viên | Nút "Giao bài" sau khi chốt đề | Nút đang khoá. Giao bài qua Kho đề | Sắp có |
+| Đề xuất vào Kho chung từ Soạn đề | Giáo viên | Nút "Đề xuất vào Kho chung" | Nút đang khoá. Đề xuất qua Kho của tôi | Sắp có |
+| Sửa lời giải ngay trên Soạn đề | Giáo viên | Nút "Sửa lời giải" | Nút đang khoá | Sắp có |
+| Đề mới: thêm đề bằng chữ hoặc ảnh | Giáo viên | Mục **Đề mới** | Dán đề hoặc chụp ảnh, máy dựng hình. Cần AI thật | Dùng được |
+| Dựng hình bằng tay | Giáo viên | Thẻ "Dựng tay" khi máy không dựng được | Thẻ đang khoá. Hiện chỉ có cách bổ sung điều kiện cho đề | Sắp có |
+| Đề của tôi | Giáo viên | Mục **Đề của tôi** | Xem các bản nháp | Dùng được |
+| Chỉnh nháp bằng chat | Giáo viên | Mục **Chỉnh nháp** | Sửa bằng chat, so trước và sau bằng chữ, hoàn tác | Dùng được |
+| Nhập đề từ tệp docx, pdf | Giáo viên | Mục **Nhập tệp** | Nạp tệp, tích bài cần lấy | Dùng được |
+| Tách phần lý thuyết khi nhập tệp | Giáo viên | Mục **Nhập tệp** | Chưa hỗ trợ; màn có câu báo rõ | Sắp có |
+| Soát lời giải có phiên bản | Giáo viên | Mở từng đề → soát lời giải | Sửa từng bước thành phiên bản mới rồi duyệt | Dùng được |
+| Danh sách soát lời giải (mọi đề một chỗ) | Giáo viên | Chưa có mục trên thanh bên | Hiện vào từ từng đề | Sắp có |
+| Kho của tôi và Kho chung | Giáo viên | Mục **Kho của tôi** | Sao chép đề chung về, đề xuất đề của mình vào Kho chung | Dùng được |
+| Hàng đợi soát đề vào Kho chung | Người soát nội dung | Kho của tôi → hàng đợi soát | Duyệt hoặc trả lại đề xin vào Kho chung | Dùng được |
+| Trình chiếu | Giáo viên | Mở một đề → **Trình chiếu** | Chiếu đề, hình, lời giải từng bước bằng phím mũi tên | Dùng được |
+| Xuất đề, biến thể, liên kết chỉ xem | Giáo viên | Mục **Xuất đề** | Xuất PDF, ảnh; tạo biến thể (cần AI thật); tạo liên kết chỉ xem | Dùng được |
+| Soạn đề từ một tài liệu | Giáo viên | Chưa có nút dẫn tới | Đang ẩn | Sắp có |
+
+## Giáo viên: lớp, bộ bài, kết quả
+
+| Tính năng | Ai dùng | Vào từ đâu | Làm được gì | Trạng thái |
+|---|---|---|---|---|
+| Lớp học | Giáo viên | Mục **Lớp học** | Tạo lớp, đưa mã hoặc trang in, duyệt học sinh, đặt lại mật khẩu | Dùng được |
+| Lưu trữ lớp | Giáo viên | Lớp học → mở lớp | Cất lớp cuối năm | Dùng được |
+| Bộ bài | Giáo viên | Mục **Bộ bài** | Chọn nhiều đề, đặt hạn và giờ mở lời giải, giao | Dùng được |
+| Bài luyện | Giáo viên | Mục **Bài luyện** | Soạn bài điền đáp số hoặc trắc nghiệm, giao, xem báo chấm sai | Dùng được |
+| Kết quả lớp | Giáo viên | Mục **Kết quả lớp** | Bảng từng em theo từng bài, mở bài làm, xuất bảng | Dùng được |
+| Cả lớp vướng ở đâu | Giáo viên | Trong Kết quả lớp | Nhóm chỗ sai chung bằng AI | Dùng được |
+| Chữa bài trên lớp | Giáo viên | Kết quả lớp → "Chữa bài này" | Mở luôn màn trình chiếu | Dùng được |
+| Lịch sử hỏi đáp của lớp | Giáo viên | Chưa có nút dẫn tới | Đang ẩn | Sắp có |
+
+## Giáo viên: công cụ soạn bài và chấm bài
+
+| Tính năng | Ai dùng | Vào từ đâu | Làm được gì | Trạng thái |
+|---|---|---|---|---|
+| Giáo án | Giáo viên | Mục **Giáo án** | Soạn theo tiết, sửa bằng chat, xuất tệp | Dùng được |
+| Ra đề theo ma trận | Giáo viên | Mục **Ra đề** | Lắp đề, thay câu, duyệt, xuất. Phụ thuộc số đề trong kho | Dùng được |
+| Kho tri thức | Giáo viên | Mục **Kho TT** | Thêm tài liệu, duyệt, gắn cho lớp để học sinh hỏi đáp | Dùng được |
+| Soạn thông báo lớp | Giáo viên | Mục **Thông báo** | Trợ lý soạn, thầy cô sửa rồi gửi | Dùng được |
+| Rubric và bài có chấm | Giáo viên | Mục **Rubric**, **Bài chấm** | Soạn tiêu chí chấm, tạo bài chấm | Thử nghiệm |
+| Hàng chờ chấm | Giáo viên | Mục **Hàng chờ** | Chấm từng tiêu chí, nhận xét, trả bài hoặc thu hồi | Thử nghiệm |
+| AI đề xuất điểm | Giáo viên | Hàng chờ → bài có đề xuất của AI | Điểm AI chỉ để tham khảo, thầy cô quyết định | Thử nghiệm |
+| Lỗi sai của lớp trên bài có chấm | Giáo viên | Chưa có nút dẫn tới | Đang ẩn | Sắp có |
+
+## Màn đang ẩn khác
+
+| Tính năng | Ai dùng | Vào từ đâu | Làm được gì | Trạng thái |
+|---|---|---|---|---|
+| Trang hình mẫu riêng | Giáo viên, học sinh | Chưa có nút dẫn tới | Đang ẩn; học sinh dùng Tự khám phá | Sắp có |
+| Trang nhãn lời giải riêng | Học sinh | Chưa có nút dẫn tới | Đang ẩn | Sắp có |
+
+## Đối chiếu 18 mục đã khoá hoặc gắn nhãn (NOT-READY v1.02)
+
+| # | Mục | Dòng ở bảng trên | Trạng thái | Trên màn |
+|---|---|---|---|---|
+| 1 | Tổng quan, trang đầu | Trang đầu có lối tắt | Dùng được | Bỏ mã nội bộ, thay bằng lối tắt lời thường |
+| 2 | Nút Giao bài ở Soạn đề | Giao bài ngay từ Soạn đề | Sắp có | Gắn "Sắp có", khoá |
+| 3 | Nút Đề xuất vào Kho chung ở Soạn đề | Đề xuất vào Kho chung từ Soạn đề | Sắp có | Gắn "Sắp có", khoá |
+| 4 | Nút Sửa lời giải ở Soạn đề | Sửa lời giải ngay trên Soạn đề | Sắp có | Gắn "Sắp có", khoá |
+| 5 | Thẻ Dựng tay | Dựng hình bằng tay | Sắp có | Gắn "Sắp có", khoá |
+| 6 | Phần lý thuyết khi nhập tệp | Tách phần lý thuyết khi nhập tệp | Sắp có | Giữ câu báo chưa hỗ trợ (không có nhãn) |
+| 7 | Đăng nhập bằng mã người dùng | Tài khoản riêng: đăng ký, đăng nhập, khôi phục | Dùng được | Đã thêm liên kết |
+| 8 | Bài hình phẳng | Làm bài hình phẳng (2D) | Sắp có | Chưa có lối vào (không có nhãn) |
+| 9 | Trang hình mẫu | Trang hình mẫu riêng | Sắp có | Ẩn |
+| 10 | Trang nhãn lời giải | Trang nhãn lời giải riêng | Sắp có | Ẩn |
+| 11 | Danh sách soát lời giải | Danh sách soát lời giải (mọi đề một chỗ) | Sắp có | Không có mục; soát từng đề vẫn dùng được |
+| 12 | Lịch sử hỏi đáp của lớp | Lịch sử hỏi đáp của lớp | Sắp có | Ẩn |
+| 13 | Soạn đề từ tài liệu | Soạn đề từ một tài liệu | Sắp có | Ẩn |
+| 14 | Lỗi sai của lớp | Lỗi sai của lớp trên bài có chấm | Sắp có | Ẩn |
+| 15 | Rubric, Bài chấm, Hàng chờ, Nộp bài, Kết quả | Rubric và bài có chấm; Hàng chờ chấm; Nộp bài viết tay; Xem kết quả chấm | Thử nghiệm | Nhãn "Thử nghiệm" khi bật; tắt thì ẩn mục |
+| 16 | AI đề xuất điểm | AI đề xuất điểm | Thử nghiệm | Nhãn "Thử nghiệm"; cần bật cả chấm bài và AI chấm |
+| 17 | AI giả lập | Dòng "Đang dùng câu trả lời mẫu" | Dùng được | Hiện dòng báo ở mọi màn có AI |
+| 18 | Lối đi song song (Bài của em / Bộ bài; Theo dõi / Xem nhanh; hai mục Thông báo) | Bài của em; Bộ bài của lớp; Theo dõi bài đã giao; Xem nhanh; Thông báo nhận từ lớp; Soạn thông báo lớp | Dùng được | Giữ, thêm một dòng ghi chú trên màn |
+
+## Chưa có (chưa hứa ngày, không tính vào bảng tóm tắt)
 
 - Kéo tay đỉnh để co giãn hình.
 - Xem trước hình sau khi sửa, trước khi nhận.
@@ -209,4 +170,5 @@ Phiên bản: v1.00 · 2026-12-26
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-26 | Theo nhãn "Sắp có" / "Thử nghiệm" và 18 mục NOT-READY v1.02; ba trạng thái; thêm "bài khác", phủ định, gỡ cảnh báo báo sai; bỏ cột mã nguồn và ca kiểm (xem v1.00 trong git) | (BA) Celine |
 | v1.00 | 2026-12-26 | Bản đầu, rà từ mã nguồn | (BA) Celine |
