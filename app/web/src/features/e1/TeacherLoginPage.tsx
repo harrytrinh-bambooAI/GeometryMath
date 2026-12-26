@@ -67,6 +67,9 @@ export function TeacherLoginPage() {
         <button type="submit" className="btn e1-wide" disabled={busy} data-testid={tid('e1', 'teacher-login', 'submit')}><Icon name="login" />
           Vào
         </button>
+        <Link to="/gv/dang-nhap-ma" className="e1-link" data-testid={tid('e1', 'teacher-login', 'code-link')}>
+          Đăng nhập bằng mã người dùng
+        </Link>
         <Link to="/hs/vao-lop" className="e1-link" data-testid={tid('e1', 'teacher-login', 'student-link')}>
           Tôi là học sinh
         </Link>

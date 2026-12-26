@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Icon } from '../../shared/ui/Icon.tsx';
+import { StatusTag } from '../../shared/ui/Soon.tsx';
+import { soonProps } from '../../shared/ui/status.ts';
 import { saveTextOnly, supplement, type DraftView } from './api.ts';
 import { MSG } from './logic.ts';
 
-type Way = 'more' | 'manual' | 'text';
+type Way = 'more' | 'text';
 
 /**
  * Engine không dựng được hình (US-S2E3-04-SC1, BR-S2E3-15; Design c2-02-engine-khong-dung): đề lưu với "Cần xem lại ·
@@ -33,7 +35,14 @@ export function Unbuildable({ draft, busy, act }: { draft: DraftView; busy: bool
       </span>
       <h2 className="s2e3-h">Chọn cách đi tiếp</h2>
       {opt('more', 'Bổ sung điều kiện', 'Thêm điều kiện để máy dựng được, ví dụ SM = 2·MD', 'pencil')}
-      {opt('manual', 'Dựng tay', 'Thầy cô đặt điểm trong trình dựng hình; máy kiểm tra giúp', 'cube')}
+      <button type="button" className="s2e3-opt soon" data-testid="s2e3-way-manual" {...soonProps('Sắp có: trình dựng hình bằng tay.')}>
+        <Icon name="cube" />
+        <span>
+          <b>Dựng tay</b>
+          <span className="s2e3-sub muted"> Thầy cô đặt điểm trong trình dựng hình; đề vẫn giữ nhãn "Cần xem lại".</span>
+        </span>
+        <StatusTag kind="soon" />
+      </button>
       {opt('text', 'Lưu bản nháp chữ', 'Chưa có hình, mang nhãn "Cần xem lại", chưa giao được cho học sinh', 'file')}
       {way === 'more' && (
         <form
@@ -49,11 +58,6 @@ export function Unbuildable({ draft, busy, act }: { draft: DraftView; busy: bool
             Dựng lại
           </button>
         </form>
-      )}
-      {way === 'manual' && (
-        <p className="s2e3-sub muted" data-testid="s2e3-manual-note">
-          Trình dựng tay mở từ "Của tôi" ở bản sau; đề vẫn giữ nhãn "Cần xem lại".
-        </p>
       )}
       {way === 'text' && (
         <button type="button" className="btn" disabled={busy} onClick={() => act(() => saveTextOnly(draft.id), 'Đã lưu bản nháp chữ. Bản nháp chữ chưa giao được.')} data-testid="s2e3-save-text-only">

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { APIRequestContext } from '@playwright/test';
 import { expect } from '../../support/fixtures.ts';
 import { API, bearer, hook, world, type ClassSpec, type Person, type World } from '../s3e1/s3e1.ts';
+import { daysFromNow } from '../../support/dates.ts';
 
 /**
  * Tiện ích E2E S5-E4 (T-261128-57): rubric có phiên bản (US-S5E4-01), bài có chấm (US-S5E4-02), kho ảnh bài làm
@@ -31,8 +32,8 @@ export const GA = `${API}/api/v1/teacher/graded-assignments`;
 export const STUDENT_GA = `${API}/api/v1/student/graded-assignments`;
 export const pageUrl = (submissionId: string, page = 1) => `${API}/api/v1/submissions/${submissionId}/pages/${page}/url`;
 
-/** BC-01: hạn T6 11/12/2026 20:00 giờ Việt Nam (F-S5-052). */
-export const BC01_DUE = '2026-12-11T13:00:00Z';
+/** BC-01: hạn 20:00 giờ Việt Nam, còn hai tuần kể từ lúc chạy (F-S5-052 ghi 11/12/2026; xem support/dates.ts). */
+export const BC01_DUE = daysFromNow(14);
 export const BC01_TITLE = 'Kiểm tra 15 phút – Khoảng cách';
 
 export const MSG = {

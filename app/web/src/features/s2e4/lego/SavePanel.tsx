@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
+import { SoonButton } from '../../../shared/ui/Soon.tsx';
 import { btn, SolutionBlock, Statement } from './ItemPanel.tsx';
 import { savedPlace, type Primary } from './logic.ts';
 import type { Draft, Duplicate, SaveResult } from './types.ts';
@@ -12,8 +13,6 @@ export function SavePanel({
   draft,
   primary,
   busy,
-  onAssign,
-  onShare,
   onSimilar,
   onNew,
 }: {
@@ -21,8 +20,6 @@ export function SavePanel({
   draft: Draft;
   primary: Primary;
   busy: boolean;
-  onAssign: () => void;
-  onShare: () => void;
   onSimilar: () => void;
   onNew: () => void;
 }) {
@@ -73,15 +70,13 @@ export function SavePanel({
         <SolutionBlock value={draft} checkRef={saved.docId} />
       </section>
       <div className="s2e4-row">
-        <button type="button" className={btn(primary === 'assign')} disabled={busy} onClick={onAssign} data-testid="s2e4-lego-assign">
-          <Icon name="file" />
-          Giao bài (sắp có)
-        </button>
-        <button type="button" className="btn ghost" disabled={busy} onClick={onShare} data-testid="s2e4-lego-share">
-          <Icon name="send" />
-          Đề xuất vào Kho chung (sắp có)
-        </button>
-        <button type="button" className="btn ghost" disabled={busy} onClick={onSimilar} data-testid="s2e4-lego-similar">
+        <SoonButton icon="file" hint="Sắp có: giao bài ngay từ màn này." testId="s2e4-lego-assign">
+          Giao bài
+        </SoonButton>
+        <SoonButton icon="send" hint="Sắp có: đề xuất vào Kho chung từ màn này." testId="s2e4-lego-share">
+          Đề xuất vào Kho chung
+        </SoonButton>
+        <button type="button" className={btn(primary === 'similar')} disabled={busy} onClick={onSimilar} data-testid="s2e4-lego-similar">
           <Icon name="spark" />
           Tạo bài tương tự
         </button>

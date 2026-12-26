@@ -5,6 +5,7 @@ import { comparison, grade, pageUrl, proposal, retry, review, type Comparison, t
 import { canApprove, keyAction, msg49, pointsOf, regionBox, total, vn, type Act, type CritState } from './logic.ts';
 import './review.css';
 import { MathText } from '../../../shared/math/MathText.tsx';
+import { StatusTag } from '../../../shared/ui/Soon.tsx';
 
 /**
  * S5-E6b · màn chấm có đề xuất AI C5-05 (US-S5E6-04; T-261128-62). Bấm tiêu chí → khoanh vùng ảnh; Nhận / Sửa / Bỏ từng
@@ -157,6 +158,7 @@ function AiReviewScreen({ id }: { id: string }) {
         <Link to={view ? `/gv/hang-cho?assignmentId=${view.assignmentId}` : '/gv/hang-cho'} data-testid="s5e6-review-back">
           ← Hàng chờ
         </Link>
+        <StatusTag kind="trial" />
         {view && (
           <h1 className="s5e6-title" data-testid="s5e6-review-title">
             {view.code} · {view.studentName} · <MathText text={view.assignment.title} inline />

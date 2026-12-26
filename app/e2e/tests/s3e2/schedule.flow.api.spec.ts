@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, test } from '../../support/fixtures.ts';
 import { captureFinalState } from '../../support/final-state.ts';
 import { assigned, assignRaw, bearer, draft, home, S, sandbox, T, teacherPage, teacherSet, walk } from './s3e2.ts';
+import { daysFromNow } from '../../support/dates.ts';
 
 /**
  * S3-E2 · C3-03, ca LOẠI B của `schedule.ui.spec.ts` (DECISIONS 27/11 "Chiến lược E2E"): chỉ kiểm giờ mở / giao / lưu
@@ -9,16 +10,15 @@ import { assigned, assignRaw, bearer, draft, home, S, sandbox, T, teacherPage, t
  * 21, 32 giữ. Cuối luồng mở trang bộ bài (không click), chụp 1 ảnh. Mã TC giữ nguyên trong tiêu đề.
  */
 
-const DUE = '2026-12-11T13:00:00Z'; // 11/12/2026 20:00 giờ Việt Nam
-const vn = (d: string, hm: string) => new Date(`${d}T${hm}:00+07:00`).toISOString();
+const DUE = daysFromNow(14); // 20:00 giờ Việt Nam, còn hai tuần
 const ms = (iso: string | null | undefined) => (iso ? new Date(iso).getTime() : null);
 
 test('@TC-S3E2-16 @loai-B giờ mở riêng của Đề 3 ghi đè giờ của bộ, học sinh thấy đúng giờ từng đề', async ({ request, browser }, testInfo) => {
   const sb = await sandbox(request);
   // Bước "chế độ Từng bài + giờ riêng Đề 3 + Lưu nháp" = tạo/lưu nháp với giờ mở riêng của đề 3
-  const d = await draft(request, sb, { items: [1, 2, 3, 4], dueAt: DUE, releaseAt: vn('2026-12-13', '08:00'), itemReleases: { 3: vn('2026-12-14', '08:00') } });
+  const d = await draft(request, sb, { items: [1, 2, 3, 4], dueAt: DUE, releaseAt: daysFromNow(16, '08:00'), itemReleases: { 3: daysFromNow(17, '08:00') } });
   const set = await teacherSet(request, sb.teacher.token, d.id);
-  const want = [vn('2026-12-13', '08:00'), vn('2026-12-13', '08:00'), vn('2026-12-14', '08:00'), vn('2026-12-13', '08:00')].map(ms);
+  const want = [daysFromNow(16, '08:00'), daysFromNow(16, '08:00'), daysFromNow(17, '08:00'), daysFromNow(16, '08:00')].map(ms);
   expect(set.items.map((i) => ms(i.releaseAt))).toEqual(want);
   const a = await request.post(`${T}/${d.id}/assign`, { headers: bearer(sb.teacher.token), data: { requestKey: randomUUID() } });
   expect(a.status(), await a.text()).toBe(200);
@@ -32,7 +32,7 @@ test('@TC-S3E2-16 @loai-B giờ mở riêng của Đề 3 ghi đè giờ của b
 
 test('@TC-S3E2-22 @loai-B chọn "Giữ giờ mở sớm" thì giao được với giờ mở đã đặt', async ({ request, browser }, testInfo) => {
   const sb = await sandbox(request);
-  const early = vn('2026-12-10', '08:00');
+  const early = daysFromNow(13, '08:00');
   const d = await draft(request, sb, { items: [1, 2, 4, 5], dueAt: DUE, releaseAt: early });
   expect((await teacherSet(request, sb.teacher.token, d.id)).releaseBeforeDue).toBe(true); // banner MSG-S3-21 hiện ở ca A 20
   const a = await assignRaw(request, sb.teacher.token, d.id); // bước "Giữ giờ mở sớm" + Giao
@@ -50,7 +50,7 @@ test('@TC-S3E2-22 @loai-B chọn "Giữ giờ mở sớm" thì giao được v�
 
 test('@TC-S3E2-33 @loai-B "Vẫn giao": bộ giao đủ 4 đề, Đề 3 giữ nhãn ở Kho đề, học sinh không thấy nhãn', async ({ request, browser }, testInfo) => {
   const sb = await sandbox(request);
-  const d = await draft(request, sb, { dueAt: DUE, releaseAt: vn('2026-12-13', '08:00') });
+  const d = await draft(request, sb, { dueAt: DUE, releaseAt: daysFromNow(16, '08:00') });
   const a = await assignRaw(request, sb.teacher.token, d.id); // bước "Vẫn giao" + xác nhận
   expect(a.status(), await a.text()).toBe(200);
   const set = await teacherSet(request, sb.teacher.token, d.id);

@@ -11,7 +11,7 @@ test('trang chủ mở, máy chủ sẵn sàng, giờ Việt Nam, vào vùng Gi�
   await page.getByTestId('home-role-teacher').click();
   await expect(page).toHaveURL(/\/gv$/);
   await expect(page.getByTestId('gv-title')).toHaveText('Giáo viên');
-  for (const e of ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7']) {
-    await expect(page.getByTestId(`gv-overview-${e}`)).toBeVisible();
-  }
+  // K-GEODEMO3: trang đầu là lối tắt bằng lời thường, không còn mã nội bộ / số màn
+  await expect(page.getByTestId('gv-overview-kho-de')).toContainText('Kho đề');
+  await expect(page.getByTestId('gv-overview')).not.toContainText(/\bE[1-7]\b|S\d-?E\d|\d+ màn/);
 });

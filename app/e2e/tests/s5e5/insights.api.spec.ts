@@ -2,7 +2,7 @@ import { expect, test } from '../../support/fixtures.ts';
 import { aiCalls, bearer, hook } from '../s3e1/s3e1.ts';
 import { GA, rb01, problemVersion, s5e4World } from '../s5e4/s5e4.ts';
 import { tl01 } from '../s5e3/kb.ts';
-import { EIGHT, switches } from './s5e5.ts';
+import { BC01_DUE, EIGHT, switches } from './s5e5.ts';
 import { MSG, SIX, bank, kcBank, errorPrompts, errorRuns, graded, suggestions, summary, summaryUrl, type Summary } from './insights.ts';
 
 /**
@@ -114,7 +114,7 @@ test('Học sinh không xem được tổng hợp lỗi @TC-S5E5-15', async ({ r
   const pv = await problemVersion(request, lan);
   const r = await request.post(GA, {
     headers: bearer(lan.token),
-    data: { title: 'BC-01', classId: w.classes['11A1']!.id, problemVersionId: pv, rubricId: rb.id, dueAt: '2026-12-11T13:00:00Z', allowLate: true, gradingMode: 'manual', releaseMode: 'on_return' },
+    data: { title: 'BC-01', classId: w.classes['11A1']!.id, problemVersionId: pv, rubricId: rb.id, dueAt: BC01_DUE, allowLate: true, gradingMode: 'manual', releaseMode: 'on_return' },
   });
   expect(r.status(), await r.text()).toBe(201);
   const bc = (await r.json()) as { id: string };
@@ -163,7 +163,7 @@ test('Kho không có câu cùng dạng thì nói rõ @TC-S5E5-18', async ({ requ
   const pv = await problemVersion(request, lan, 'TUAN-13');
   const r = await request.post(GA, {
     headers: bearer(lan.token),
-    data: { title: 'Kiểm tra góc', classId: c11.id, problemVersionId: pv, rubricId: rb.id, dueAt: '2026-12-11T13:00:00Z', allowLate: true, gradingMode: 'manual', releaseMode: 'on_return' },
+    data: { title: 'Kiểm tra góc', classId: c11.id, problemVersionId: pv, rubricId: rb.id, dueAt: BC01_DUE, allowLate: true, gradingMode: 'manual', releaseMode: 'on_return' },
   });
   expect(r.status(), await r.text()).toBe(201);
   const bc = (await r.json()) as { id: string };

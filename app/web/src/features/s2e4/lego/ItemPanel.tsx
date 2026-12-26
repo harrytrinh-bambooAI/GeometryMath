@@ -7,6 +7,7 @@ import { typesetEquation, typesetPlain, typesetSolution } from '../../../shared/
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
+import { SoonButton } from '../../../shared/ui/Soon.tsx';
 import { ProposalPanel } from '../ProposalPanel.tsx';
 import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, FIGURE_NOTE, machineHint, plainFigureNotes, solutionLabel, splitFigureNotes, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
@@ -128,7 +129,11 @@ export function SolutionBlock({
       )}
       {label.kind !== 'nguon' && !locked && (
         <div className="s2e4-row">
-          {label.count && <span className="chip yel">{label.count}</span>}
+          {label.count && (
+            <span className="chip yel" data-testid="s2e4-lego-count">
+              {label.count}
+            </span>
+          )}
           <span className="s2e4-grow" />
           {label.kind === 'ai' && (
             <>
@@ -136,10 +141,9 @@ export function SolutionBlock({
                 <Icon name="check" />
                 {mine === 'dung' ? 'Thầy cô đã xác nhận' : 'Tôi đã kiểm, đúng'}
               </button>
-              <button type="button" className="btn ghost" disabled>
-                <Icon name="pencil" />
-                Sửa lời giải (sắp có)
-              </button>
+              <SoonButton icon="pencil" hint="Sắp có: sửa lời giải ngay trên màn này." testId="s2e4-lego-edit-solution">
+                Sửa lời giải
+              </SoonButton>
             </>
           )}
           <button type="button" className="btn ghost" disabled={busy || !canReport(value, mine)} onClick={() => check('sai')} data-testid="s2e4-lego-report">

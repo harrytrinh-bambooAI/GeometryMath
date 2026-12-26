@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { APIRequestContext } from '@playwright/test';
 import { expect } from '../../support/fixtures.ts';
 import { API, bearer, hook, world, type ClassSpec, type Person, type World } from '../s3e1/s3e1.ts';
+import { daysFromNow } from '../../support/dates.ts';
 
 /**
  * Tiện ích E2E S5-E5 (T-261128-55): công tắc / hạn mức AI của lớp (US-S5E5-04) và nháp thông báo trợ lý soạn
@@ -27,8 +28,8 @@ export const switches = (classId: string) => `${API}/api/v1/teacher/my-classes/$
 export const usage = (classId: string, days = 30) => `${API}/api/v1/teacher/my-classes/${classId}/ai-usage?days=${days}`;
 export const KILL = `${API}/api/v1/admin/ai/kill`;
 
-/** BC-01: hạn T6 11/12/2026 20:00 giờ Việt Nam (F-S5-052). */
-export const BC01_DUE = '2026-12-11T13:00:00Z';
+/** BC-01: hạn 20:00 giờ Việt Nam, còn hai tuần kể từ lúc chạy (F-S5-052 ghi 11/12/2026; xem support/dates.ts). */
+export const BC01_DUE = daysFromNow(14);
 export const BC01_TITLE = 'Kiểm tra 15 phút – Khoảng cách';
 
 export const MSG = {

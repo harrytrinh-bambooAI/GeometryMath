@@ -1,10 +1,15 @@
 import { useEffect, useRef } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import type { NavItem } from '../features/index.ts';
 import { UNAUTHENTICATED_EVENT } from '../shared/auth/session.ts';
 import { tid } from '../shared/testid.ts';
 import { syncAccountTheme } from '../shared/theme/theme.ts';
 import { Icon } from '../shared/ui/Icon.tsx';
+import { StatusTag } from '../shared/ui/Soon.tsx';
+import { MOCK_AI_NOTE, UNREADY } from '../shared/ui/status.ts';
+import { isAiScreen, visibleNav } from '../shared/flags/flags.ts';
+import { useFeatures } from '../shared/flags/useFeatures.tsx';
+import { SHORTCUTS } from './shortcuts.ts';
 
 /**
  * Khung một vùng (Giáo viên `gv` / Học sinh `hs`): rail bên trái + vùng nội dung.
@@ -22,6 +27,7 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
 
   // T-261126-50: theme theo tài khoản (một lần mỗi thẻ; chạy lại theo điều hướng để bắt kịp lúc vừa đăng nhập)
   const { pathname } = useLocation();
+  const features = useFeatures();
   useEffect(() => {
     void syncAccountTheme();
   }, [pathname]);
@@ -51,10 +57,11 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
             Tổng quan
           </NavLink>
         ) : null}
-        {nav.map((n) => (
-          <NavLink key={n.to} to={`/${area}/${n.to}`} data-testid={n.testId}>
+        {visibleNav(nav, features).map((n) => (
+          <NavLink key={n.to} to={`/${area}/${n.to}`} data-testid={n.testId} title={n.status ? UNREADY[n.status].hint : undefined}>
             <Icon name={n.icon ?? 'layers'} />
             {n.label}
+            {n.status ? <StatusTag kind={n.status} compact /> : null}
           </NavLink>
         ))}
         <NavLink to={`/${area}/cai-dat`} className="rail-end" data-testid={tid(area, 'nav', 'settings')}>
@@ -65,6 +72,11 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
       <div className="main">
         <header className="top">
           <h2 data-testid={tid(area, 'title')}>{title}</h2>
+          {features?.aiMode === 'mock' && isAiScreen(pathname) ? (
+            <span className="small muted" data-testid={tid(area, 'mock-ai')}>
+              {MOCK_AI_NOTE}
+            </span>
+          ) : null}
         </header>
         <main className="body">
           <Outlet />
@@ -74,19 +86,22 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
   );
 }
 
-/** Trang tổng quan khi epic chưa cắm màn nào. */
-export function AreaOverview({ area, items }: { area: 'gv' | 'hs'; items: Array<{ id: string; title: string; screens: number }> }) {
+/** Trang đầu của một vùng: lối tắt tới các tính năng dùng được, viết bằng lời thường. */
+export function AreaOverview({ area }: { area: 'gv' | 'hs' }) {
   return (
-    <div className="card" data-testid={tid(area, 'overview')}>
-      <h3>Các phần sẽ có</h3>
-      <ul>
-        {items.map((it) => (
-          <li key={it.id} data-testid={tid(area, 'overview', it.id)}>
-            <b>{it.id.toUpperCase()}</b> — {it.title}{' '}
-            <span className="chip">{it.screens > 0 ? `${it.screens} màn` : 'chưa có màn'}</span>
-          </li>
+    <div data-testid={tid(area, 'overview')}>
+      <h3>{area === 'gv' ? 'Thầy cô muốn làm gì?' : 'Em muốn làm gì?'}</h3>
+      <div className="grid2">
+        {SHORTCUTS[area].map((s) => (
+          <Link key={s.to} to={`/${area}/${s.to}`} className="card" data-testid={tid(area, 'overview', s.to)}>
+            <h4>
+              <Icon name={s.icon} inline />
+              {s.title}
+            </h4>
+            <p className="muted">{s.note}</p>
+          </Link>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

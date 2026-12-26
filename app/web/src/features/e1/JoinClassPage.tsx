@@ -97,6 +97,9 @@ export function JoinClassPage() {
         <button type="submit" className="btn e1-wide" disabled={busy} data-testid={tid('e1', 'join', 'submit')}><Icon name="login" />
           Vào lớp
         </button>
+        <Link to="/hs/dang-nhap-ma" className="e1-link" data-testid={tid('e1', 'join', 'code-link')}>
+          Đăng nhập bằng mã người dùng
+        </Link>
         <Link to="/gv/dang-nhap" className="e1-link" data-testid={tid('e1', 'join', 'teacher-link')}>
           Tôi là giáo viên
         </Link>

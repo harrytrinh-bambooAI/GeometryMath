@@ -343,8 +343,6 @@ export function LegoPage() {
           draft={d}
           primary={primary}
           busy={!!busy}
-          onAssign={() => setNotice('Giao bài từ màn này sắp có.')}
-          onShare={() => setNotice('Đề xuất vào Kho chung từ màn này sắp có.')}
           onSimilar={create}
           onNew={open}
         />

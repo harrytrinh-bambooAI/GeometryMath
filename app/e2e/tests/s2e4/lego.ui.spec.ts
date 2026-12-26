@@ -64,6 +64,9 @@ test('@TC-LEGO-019 tạo mới với AI: đề mới, nhãn lời giải AI, kh�
   await expect(page.getByTestId('s2e4-lego-machine-note')).toContainText('AI tự đặt toạ độ');
   await expect(page.getByTestId('s2e4-lego-answer')).toHaveClass(/unchecked/);
   await expect(page.getByTestId('s2e4-lego-ai-mock')).toBeVisible();
+  await expect(page.getByTestId('gv-mock-ai')).toHaveText('Đang dùng câu trả lời mẫu');
+  await expect(page.getByTestId('s2e4-lego-edit-solution')).toBeDisabled();
+  await expect(page.getByTestId('s2e4-lego-edit-solution')).toContainText('Sắp có');
 });
 
 test('@TC-LEGO-041 tải ảnh mẫu: sửa ô vàng rồi ra nhãn và bài tương tự', async ({ page, request }, info) => {
@@ -102,6 +105,12 @@ test('@TC-LEGO-033 @TC-LEGO-034 lưu vào dạng chưa có: chờ soát, tìm l�
   await click(page, 's2e4-lego-finalize', '/save');
   await expect(page.getByTestId('s2e4-lego-saved')).toContainText('chờ soát');
   await expect(page.getByTestId('s2e4-lego-form')).toBeVisible();
+  // K-GEODEMO3: hai việc chưa có thì nhãn "Sắp có" và không bấm được
+  for (const id of ['s2e4-lego-assign', 's2e4-lego-share']) {
+    await expect(page.getByTestId(id)).toBeDisabled();
+    await expect(page.getByTestId(id)).toContainText('Sắp có');
+    await expect(page.getByTestId(id)).toHaveAttribute('title', /^Sắp có/);
+  }
   await page.getByTestId('s2e4-lego-new').first().click();
   await expect(page.getByTestId('s2e4-lego-start')).toBeVisible();
   await say(page, EXAMPLE);
@@ -128,7 +137,7 @@ test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo m�
     expect(r.request().postDataJSON().verdict).toBe(verdict);
     const body = (await r.json()) as { source: string; confirmed: number; threshold: number };
     expect(body.source).toBe('ai');
-    await expect(solution.locator('.chip')).toHaveText(`${body.confirmed}/${body.threshold} thầy cô đã kiểm`);
+    await expect(page.getByTestId('s2e4-lego-count')).toHaveText(`${body.confirmed}/${body.threshold} thầy cô đã kiểm`);
   };
   await vote('s2e4-lego-check', 'dung');
   await vote('s2e4-lego-report', 'sai');
@@ -230,7 +239,7 @@ test('BUG-LEGO-15 đủ số giáo viên kiểm vẫn "Báo sai" được, tải
     await expect(label).toContainText('Có thầy cô báo sai, cần kiểm lại');
     await expect(label).toHaveClass(/\bai\b/);
     await expect(page.getByTestId('s2e4-lego-solution')).not.toContainText('đã được');
-    await expect(page.getByTestId('s2e4-lego-solution').locator('.chip')).toHaveText('3/3 thầy cô đã kiểm');
+    await expect(page.getByTestId('s2e4-lego-count')).toHaveText('3/3 thầy cô đã kiểm');
   };
   await expectReported();
   await page.reload();
@@ -256,7 +265,7 @@ test('BUG-LEGO-23 người KHÁC báo sai, chưa đủ ngưỡng: vẫn cảnh b
   const label = page.getByTestId('s2e4-lego-source');
   await expect(label).toContainText('Có thầy cô báo sai, cần kiểm lại');
   await expect(label).toHaveClass(/\bai\b/);
-  await expect(page.getByTestId('s2e4-lego-solution').locator('.chip')).toHaveText(/^\d\/3 thầy cô đã kiểm$/);
+  await expect(page.getByTestId('s2e4-lego-count')).toHaveText(/^\d\/3 thầy cô đã kiểm$/);
   await expect(page.getByTestId('s2e4-lego-reported')).toHaveCount(0);
 });
 

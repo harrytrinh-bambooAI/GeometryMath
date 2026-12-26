@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router';
+import type { Need } from '../shared/flags/flags.ts';
 import type { IconName } from '../shared/ui/icons.ts';
 
 /** Mục trên thanh dọc (rail) của vùng Giáo viên / Học sinh. */
@@ -11,6 +12,10 @@ export interface NavItem {
   testId: string;
   /** Icon trên thanh dọc (tên trong shared/ui/icons.ts); bỏ trống = icon chung 'layers'. */
   icon?: IconName;
+  /** Tính năng chưa sẵn sàng hẳn: gắn nhãn dưới mục (shared/ui/status.ts). */
+  status?: 'trial';
+  /** Chỉ hiện khi máy chủ bật cờ (shared/flags). */
+  needs?: Need;
 }
 
 /** Mã feature: MVP e1…e7; chặng 2 s2e1…s2e9; chặng 3 s3e1…s3e6 (chỗ cắm do T-261126-41 tạo sẵn); chặng 5 s5e1…s5e6 (T-261128-51). */

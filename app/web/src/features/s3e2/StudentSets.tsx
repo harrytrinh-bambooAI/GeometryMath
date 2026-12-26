@@ -48,6 +48,9 @@ export function StudentHomePage() {
   return (
     <div className="s3e2-page" data-testid="s3e2-home">
       <h1 className="s3e2-title">Bài của em</h1>
+      <p className="muted small" data-testid="s3e2-two-lists-note">
+        Đây là bộ bài của lớp em đã được duyệt vào. Bài giao theo mã lớp nằm ở mục "Bài của em" trên thanh bên.
+      </p>
       {groups.length === 0 ? (
         <p className="empty" data-testid="s3e2-empty">
           {MSG.s27}

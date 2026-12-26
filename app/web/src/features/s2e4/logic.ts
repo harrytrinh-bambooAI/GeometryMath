@@ -14,7 +14,7 @@ export const MSG = {
   onlyDocxPdf: 'Chỉ nhận docx và pdf',
   fileTooBig: 'Tệp tối đa 10 MB',
   oneFile: 'Mỗi lần tải một tệp',
-  theory: 'Phần lý thuyết chưa hỗ trợ ở chặng này',
+  theory: 'Phần lý thuyết hiện chưa được hỗ trợ',
   exists: 'đã có trong kho',
   update: 'cập nhật khi lưu',
   generic: 'Có lỗi, vui lòng thử lại.',

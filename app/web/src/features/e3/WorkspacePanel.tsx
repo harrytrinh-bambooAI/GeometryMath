@@ -63,9 +63,9 @@ export function WorkspacePanel(props: {
         {tab === 'hint' && (props.slots?.hint ?? <HintTab id={props.assignmentId} hints={props.hints} onHints={props.onHints} />)}
         {tab === 'solution' &&
           (props.slots?.solution ?? (
-            <p className="muted">{props.lock === 'locked' ? <Icon name="lock" inline /> : null}{props.lock === 'locked' ? 'Lời giải sẽ hiện khi đến giờ mở.' : 'Lời giải từng bước (E4).'}</p>
+            <p className="muted">{props.lock === 'locked' ? <Icon name="lock" inline /> : null}{props.lock === 'locked' ? 'Lời giải sẽ hiện khi đến giờ mở.' : 'Lời giải từng bước.'}</p>
           ))}
-        {tab === 'ask' && (props.slots?.ask ?? <p className="muted">Hỏi trợ lý về bài này (E4).</p>)}
+        {tab === 'ask' && (props.slots?.ask ?? <p className="muted">Hỏi trợ lý về bài này.</p>)}
       </div>
     </section>
   );

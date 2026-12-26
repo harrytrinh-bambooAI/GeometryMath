@@ -2,14 +2,14 @@ import type { Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '../../support/fixtures.ts';
 import { assigned, bearer, CODE, draft, home, localValue, S, sandbox, T, teacherPage, teacherSet, walk, type Sandbox } from './s3e2.ts';
+import { daysFromNow } from '../../support/dates.ts';
 
 /**
  * S3-E2 · C3-03 lịch mở lời giải (Cả bộ / Từng bài), cảnh báo giờ mở sớm hơn hạn (MSG-S3-21), đề "Cần xem lại" trước
  * khi giao (MSG-S3-22), lưu trữ bộ Đã đóng (ui-chromium, ui-webkit iPad).
  */
 
-const DUE = '2026-12-11T13:00:00Z'; // 11/12/2026 20:00 giờ Việt Nam
-const vn = (d: string, hm: string) => new Date(`${d}T${hm}:00+07:00`).toISOString();
+const DUE = daysFromNow(14); // 20:00 giờ Việt Nam, còn hai tuần
 const MSG21 = 'Giờ mở lời giải sớm hơn hạn làm. Em sẽ thấy lời giải trước khi hết hạn.';
 const MSG22 = 'Bộ có đề đang ở trạng thái Cần xem lại. Thầy cô xem lại trước khi giao.';
 const ms = (iso: string | null | undefined) => (iso ? new Date(iso).getTime() : null);
@@ -33,12 +33,12 @@ test('@TC-S3E2-15 đặt giờ mở cho cả bộ: bốn đề cùng giờ, khô
   const d = await draft(request, sb, { dueAt: DUE });
   await openSet(page, sb, d.id);
   await page.getByTestId('s3e2-mode-set').check();
-  await setRelease(page, vn('2026-12-13', '08:00'));
+  await setRelease(page, daysFromNow(16, '08:00'));
   await expect(page.getByTestId('s3e2-warn-early')).toHaveCount(0);
   await page.getByTestId('s3e2-save').click();
   await expect(page.getByTestId('s3e2-note')).toHaveText('Đã lưu nháp');
   const set = await teacherSet(request, sb.teacher.token, d.id);
-  expect(set.items.map((i) => ms(i.releaseAt))).toEqual(Array(4).fill(ms(vn('2026-12-13', '08:00'))));
+  expect(set.items.map((i) => ms(i.releaseAt))).toEqual(Array(4).fill(ms(daysFromNow(16, '08:00'))));
   expect(set.releaseBeforeDue).toBe(false);
 });
 
@@ -46,7 +46,7 @@ test('@TC-S3E2-20 giờ mở sớm hơn hạn: banner đỏ MSG-S3-21 với hai 
   const sb = await sandbox(request);
   const d = await draft(request, sb, { items: [1, 2, 4, 5], dueAt: DUE });
   await openSet(page, sb, d.id);
-  await setRelease(page, vn('2026-12-10', '08:00'));
+  await setRelease(page, daysFromNow(13, '08:00'));
   const warn = page.getByTestId('s3e2-warn-early');
   await expect(warn).toContainText(MSG21);
   await expect(page.getByTestId('s3e2-fix-later')).toHaveText('Dời giờ mở sau hạn');
@@ -61,15 +61,15 @@ test('@TC-S3E2-21 biên cảnh báo: giờ mở bằng đúng hạn không cản
   const sb = await sandbox(request);
   const d = await draft(request, sb, { dueAt: DUE });
   await openSet(page, sb, d.id);
-  await setRelease(page, vn('2026-12-11', '20:00'));
+  await setRelease(page, daysFromNow(14, '20:00'));
   await expect(page.getByTestId('s3e2-warn-early')).toHaveCount(0);
-  await setRelease(page, vn('2026-12-11', '19:59'));
+  await setRelease(page, daysFromNow(14, '19:59'));
   await expect(page.getByTestId('s3e2-warn-early')).toContainText(MSG21);
 });
 
 test('@TC-S3E2-32 màn Giao liệt kê đúng một đề "Cần xem lại", chưa chọn thì bộ chưa giao', async ({ page, request }) => {
   const sb = await sandbox(request);
-  const d = await draft(request, sb, { dueAt: DUE, releaseAt: vn('2026-12-13', '08:00') });
+  const d = await draft(request, sb, { dueAt: DUE, releaseAt: daysFromNow(16, '08:00') });
   await openSet(page, sb, d.id);
   await page.getByTestId('s3e2-assign').click();
   const banner = page.getByTestId('s3e2-review-banner');

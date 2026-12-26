@@ -1,3 +1,4 @@
+import { FeatureGate } from '../../shared/flags/useFeatures.tsx';
 import type { FeatureModule } from '../types.ts';
 import { AiReviewPage } from './review/AiReviewPage.tsx';
 
@@ -10,7 +11,7 @@ import { AiReviewPage } from './review/AiReviewPage.tsx';
 export const feature: FeatureModule = {
   id: 's5e6',
   title: 'AI đề xuất điểm theo rubric, chạy song song, giáo viên duyệt',
-  teacherRoutes: [{ path: 'cham-ai/:id', element: <AiReviewPage /> }],
+  teacherRoutes: [{ path: 'cham-ai/:id', element: <FeatureGate need="aiGrading"><AiReviewPage /></FeatureGate> }],
   studentRoutes: [],
   teacherNav: [],
   studentNav: [],

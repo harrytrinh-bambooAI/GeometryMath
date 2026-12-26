@@ -68,7 +68,7 @@ export const asBusyTurn = (error: unknown, stopped: boolean): unknown =>
 export const canRecheck = (d: Draft) => !d.solution && !d.proposal;
 
 export type ViewKind = 'start' | 'unrecognized' | 'ask' | 'matched' | 'near';
-export type Primary = 'send' | 'retry' | 'option' | 'use' | 'create' | 'solve' | 'accept' | 'finalize' | 'assign' | 'use-existing' | 'image' | 'confirm-image';
+export type Primary = 'send' | 'retry' | 'option' | 'use' | 'create' | 'solve' | 'accept' | 'finalize' | 'similar' | 'use-existing' | 'image' | 'confirm-image';
 
 export const FACET_NAMES: Record<string, string> = { M: 'Miền', H: 'Hình', D: 'Đáy', Q: 'Quan hệ', E: 'Dữ kiện', C: 'Câu hỏi' };
 export const facetName = (facet: string) => FACET_NAMES[facet] ?? facet;
@@ -83,7 +83,7 @@ export function viewKind(s: Session): ViewKind {
 export function primaryAction(s: Session, ui: { busy: boolean; failed: boolean; typing: boolean }): Primary {
   if (ui.busy || ui.typing) return 'send';
   if (ui.failed) return 'retry';
-  if (s.saved) return 'assign';
+  if (s.saved) return 'similar'; // "Giao bài" từ màn này chưa có: nút chính là việc làm được tiếp
   if (s.duplicate) return 'use-existing';
   if (s.draft) {
     if (s.draft.proposal) return 'accept';

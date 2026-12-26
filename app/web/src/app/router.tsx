@@ -5,7 +5,7 @@ import { SettingsPage } from '../features/settings/SettingsPage.tsx';
 import { HomePage } from '../pages/HomePage.tsx';
 import { tid } from '../shared/testid.ts';
 import { AreaLayout, AreaOverview } from './AreaLayout.tsx';
-import { liveCounts, mergeRoutes, replaceNav } from './routeMerge.ts';
+import { mergeRoutes, replaceNav } from './routeMerge.ts';
 
 /**
  * Bản đồ đường dẫn:
@@ -50,12 +50,6 @@ const childRoutes = (pick: 'teacherRoutes' | 'studentRoutes'): RouteObject[] =>
 /** "Soạn đề" là cửa chính của thêm đề; màn cũ /gv/them-de vào bằng liên kết trên màn mới (DQ-LEGO-10). */
 const teacherNav = replaceNav(features.flatMap((f) => f.teacherNav ?? []), { 'soan-de': 'them-de' });
 
-/** Số màn của từng epic: chỉ tính màn còn dùng (màn bị epic sau thay không tính, FIX4b m8). */
-const overview = (pick: 'teacherRoutes' | 'studentRoutes') => {
-  const counts = liveCounts<RouteObject>(features.map((f) => f[pick] ?? []));
-  return features.map((f, i) => ({ id: f.id, title: f.title, screens: counts[i] ?? 0 }));
-};
-
 export const routes: RouteObject[] = [
   { path: '/', element: <HomePage />, errorElement: <RouteError /> },
   {
@@ -63,7 +57,7 @@ export const routes: RouteObject[] = [
     element: <AreaLayout area="gv" title="Giáo viên" nav={teacherNav} />,
     errorElement: <RouteError />,
     children: [
-      { index: true, element: <AreaOverview area="gv" items={overview('teacherRoutes')} /> },
+      { index: true, element: <AreaOverview area="gv" /> },
       ...childRoutes('teacherRoutes'),
       { path: 'cai-dat', element: <SettingsPage area="gv" /> }, // T-261126-50: chọn giao diện
     ],
@@ -73,7 +67,7 @@ export const routes: RouteObject[] = [
     element: <AreaLayout area="hs" title="Học sinh" nav={features.flatMap((f) => f.studentNav ?? [])} />,
     errorElement: <RouteError />,
     children: [
-      { index: true, element: <AreaOverview area="hs" items={overview('studentRoutes')} /> },
+      { index: true, element: <AreaOverview area="hs" /> },
       ...childRoutes('studentRoutes'),
       { path: 'cai-dat', element: <SettingsPage area="hs" /> }, // T-261126-50: chọn giao diện
     ],

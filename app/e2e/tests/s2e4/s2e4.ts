@@ -39,7 +39,7 @@ export const MSG = {
   needsReview: 'Cần xem lại',
   ai: 'AI soạn',
   approved: 'Giáo viên đã duyệt',
-  theory: 'Phần lý thuyết chưa hỗ trợ ở chặng này',
+  theory: 'Phần lý thuyết hiện chưa được hỗ trợ',
   noTextLayer: 'Tệp không có lớp chữ. Hãy dùng Tải ảnh cho từng trang',
   broken: 'Không mở được tệp',
   password: 'Tệp đặt mật khẩu, hãy bỏ mật khẩu rồi tải lại',

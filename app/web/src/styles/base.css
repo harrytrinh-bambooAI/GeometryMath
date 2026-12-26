@@ -203,6 +203,31 @@ h3 {
   border-color: transparent;
 }
 
+/* Trạng thái chưa sẵn sàng (K-GEODEMO3, shared/ui/Soon.tsx). Không làm mờ cả khối để giữ tương phản chữ. */
+.btn.soon,
+.btn.ghost.soon {
+  background: var(--soft);
+  color: var(--muted);
+  border: 1.5px dashed var(--line-strong);
+}
+.btn.soon:hover,
+.soon[aria-disabled='true'] {
+  filter: none;
+  cursor: not-allowed;
+}
+.soon[aria-disabled='true'] .chip {
+  background: var(--panel);
+}
+.rail .tag-rail {
+  padding: 1px 3px;
+  font-size: 11px;
+  gap: 2px;
+}
+.tag-rail::before {
+  content: '◆';
+  font-size: 8px;
+}
+
 .empty {
   border: 1.5px dashed var(--line);
   border-radius: var(--r);

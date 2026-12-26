@@ -1,24 +1,24 @@
 import { expect, test } from '../../support/fixtures.ts';
 import { submit } from '../s2e8/s2e8.ts';
 import { API, assigned, attempt, home, hours, noHorizontalScroll, sandbox, studentPage } from './s3e2.ts';
+import { daysFromNow } from '../../support/dates.ts';
+import { dueLabel } from '../s3e4/s3e4.ts';
 
 /** S3-E2 · C3-08 Bài của em theo bộ (học sinh trên iPad / trình duyệt): hạn, tiến độ, giờ mở, quá hạn, hai lớp, chưa có bài. */
 
 test('@TC-S3E2-29 Bài của em hiện theo lớp → bộ với hạn, tiến độ 2 / 4, giờ mở và Sắp mở', async ({ page, request }) => {
   const sb = await sandbox(request);
-  const set = await assigned(request, sb, {
-    title: 'Bộ bài tuần 15',
-    dueAt: '2026-12-04T13:00:00Z',
-    releaseAt: '2026-12-06T01:00:00Z',
-  });
+  const dueAt = daysFromNow(6); // còn hạn
+  const releaseAt = daysFromNow(8, '08:00'); // chưa tới giờ mở, sau hạn
+  const set = await assigned(request, sb, { title: 'Bộ bài tuần 15', dueAt, releaseAt });
   const an = sb.classes[0]!.students['Bình An']!;
   for (const [k, ans] of [[0, '45'], [1, '12/5']] as const) expect((await attempt(request, an.token, set.items[k]!.assignmentId!, ans)).status()).toBe(200);
   await studentPage(page, an, 'Bình An', '/hs/bo-bai');
   const group = page.getByTestId('s3e2-group-11A1');
   await expect(group).toContainText('Bộ bài tuần 15');
-  await expect(page.getByTestId(`s3e2-due-${set.id}`)).toHaveText('Hạn T6 04/12/2026 20:00');
+  await expect(page.getByTestId(`s3e2-due-${set.id}`)).toHaveText(`Hạn ${dueLabel(dueAt)}`);
   await expect(page.getByTestId(`s3e2-progress-${set.id}`)).toHaveText('2 / 4');
-  await expect(page.getByTestId(`s3e2-release-${set.id}`)).toContainText('06/12/2026 08:00');
+  await expect(page.getByTestId(`s3e2-release-${set.id}`)).toContainText(dueLabel(releaseAt).replace(/^\S+ /, ''));
   await expect(page.getByTestId(`s3e2-release-${set.id}`)).toContainText('Sắp mở');
   await page.getByTestId(`s3e2-hs-open-${set.id}`).click();
   await expect(page.getByTestId('s3e2-hs-items').locator('> li')).toHaveCount(4);

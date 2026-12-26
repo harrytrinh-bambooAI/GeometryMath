@@ -111,7 +111,8 @@ test('Không có tìm kiếm, Thêm đề, soạn, import, Thiết diện @TC-GE
   await expect(bank.locator('input')).toHaveCount(0);
   await expect(page.getByRole('searchbox')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Thêm đề|Soạn|Import|Nhập đề/i })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /Thêm đề|Soạn|Import|Nhập đề/i })).toHaveCount(0);
+  // trong nội dung màn kho đề; thanh dọc có mục "Soạn đề" (cửa chính thêm đề từ S2-E4, DQ-LEGO-10) là chủ ý
+  await expect(page.getByRole('main').getByRole('link', { name: /Thêm đề|Soạn|Import|Nhập đề/i })).toHaveCount(0);
   await expect(page.getByTestId('e5-filter-topic')).not.toContainText('Thiết diện');
   await expect(page.getByTestId('e5-filter-topic')).not.toContainText('Độ dài');
   await expect(page.getByTestId('e5-filter-topic').getByRole('button')).toHaveText(['Tất cả', 'Góc', 'Khoảng cách', 'Thể tích', 'Diện tích', 'Mặt cầu']);

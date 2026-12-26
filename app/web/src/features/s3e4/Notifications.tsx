@@ -90,6 +90,9 @@ export function NotificationsPage() {
           Đánh dấu tất cả đã đọc
         </button>
       </div>
+      <p className="muted small" data-testid="s3e4-inbox-note">
+        Thông báo em nhận được từ lớp.
+      </p>
       {failed ? (
         <p className="alert" role="alert">
           Chưa thực hiện được. Em thử lại nhé.

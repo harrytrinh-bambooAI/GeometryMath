@@ -84,6 +84,8 @@ test('@TC-S2E3-030 engine không dựng thì lưu "Cần xem lại · hình do A
   await expect(page.getByTestId('s2e3-ai-figure')).toHaveText(MSG.aiFigure);
   await expect(page.getByTestId('s2e3-way-more')).toContainText('Bổ sung điều kiện');
   await expect(page.getByTestId('s2e3-way-manual')).toContainText('Dựng tay');
+  await expect(page.getByTestId('s2e3-way-manual')).toContainText('Sắp có');
+  await expect(page.getByTestId('s2e3-way-manual')).toBeDisabled();
   await expect(page.getByTestId('s2e3-way-text')).toContainText('Lưu bản nháp chữ');
 });
 

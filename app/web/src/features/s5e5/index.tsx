@@ -1,3 +1,4 @@
+import { FeatureGate } from '../../shared/flags/useFeatures.tsx';
 import type { FeatureModule } from '../types.ts';
 import { NoticePage } from './NoticePage.tsx';
 import { ClassErrorsPage } from './insights/ClassErrorsPage.tsx';
@@ -15,7 +16,7 @@ export const feature: FeatureModule = {
   title: 'Thông báo do trợ lý soạn, lỗi sai của lớp, công tắc và hạn mức AI',
   teacherRoutes: [
     { path: 'tro-ly/thong-bao', element: <NoticePage /> },
-    { path: 'bai-co-cham/:id/loi-cua-lop', element: <ClassErrorsPage /> },
+    { path: 'bai-co-cham/:id/loi-cua-lop', element: <FeatureGate need="grading"><ClassErrorsPage /></FeatureGate> },
   ],
   studentRoutes: [],
   teacherNav: [{ to: 'tro-ly/thong-bao', label: 'Thông báo', testId: 's5e5-nav-thong-bao', icon: 'send' }],

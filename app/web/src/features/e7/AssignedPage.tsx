@@ -36,6 +36,9 @@ export function AssignedPage() {
   return (
     <div className="e7-assigned" data-testid={tid('e7', 'assigned')}>
       <h1>Theo dõi</h1>
+      <p className="muted small" data-testid="e7-two-follow-note">
+        Theo dõi từng bài đã giao. Xem theo bộ bài ở mục "Xem nhanh".
+      </p>
       {error ? (
         <p className="alert" role="alert" data-testid={tid('e7', 'assigned', 'error')}>
           {errorText(error)}

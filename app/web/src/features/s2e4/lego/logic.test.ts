@@ -129,7 +129,7 @@ test('nút chính theo trạng thái nháp, sau chốt, trùng bài', () => {
   assert.equal(primaryAction(s({ draft: draft({ solution: null }) }), idle), 'solve');
   assert.equal(primaryAction(s({ draft: draft() }), { ...idle, failed: true }), 'retry');
   assert.equal(primaryAction(s({ draft: draft() }), { ...idle, typing: true }), 'send');
-  assert.equal(primaryAction(s({ saved: { docId: 'x', added: true, form: { id: 'f', name: 'n', isNew: true, status: 'moi-cho-soat' }, solutionLabel: 'ai' } }), idle), 'assign');
+  assert.equal(primaryAction(s({ saved: { docId: 'x', added: true, form: { id: 'f', name: 'n', isNew: true, status: 'moi-cho-soat' }, solutionLabel: 'ai' } }), idle), 'similar');
   assert.equal(primaryAction(s({ draft: draft(), duplicate: { code: 'c', stem: 's', parts: [] } }), idle), 'use-existing');
 });
 

@@ -103,6 +103,9 @@ export function NoticePage() {
   return (
     <section className="s5e5-page" data-testid="s5e5-notice-page">
       <h1 className="s5e5-title">Trợ lý · Thông báo</h1>
+      <p className="muted small" data-testid="s5e5-compose-note">
+        Nơi thầy cô soạn và gửi thông báo cho lớp.
+      </p>
       {toast && (
         <p className="s5e5-toast" role="status" data-testid="s5e5-toast">
           <Icon name="check" /> {toast}

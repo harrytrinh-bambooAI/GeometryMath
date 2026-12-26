@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { expect, test } from '../../support/fixtures.ts';
 import { assigned as s2e8Assigned, attempt as s2e8Attempt, result as s2e8Result, sandbox as s2e8Sandbox, student as s2e8Student } from '../s2e8/s2e8.ts';
 import { assigned, assignRaw, attempt, bearer, body, createRaw, draft, home, hours, releaseIn, S, sandbox, T, teacherSet, V, walk } from './s3e2.ts';
+import { daysFromNow } from '../../support/dates.ts';
 
 /** S3-E2 · ca API: biên 1–20 đề, quyền, giao lặp, lịch mở lời giải, Bài của em, đóng và lưu trữ bộ. */
 
@@ -124,8 +125,9 @@ test('@TC-S3E2-23 giờ thiết bị bị bỏ qua: tiêu đề giờ tương la
   const sb = await sandbox(request);
   const set = await assigned(request, sb);
   const an = sb.classes[0]!.students['Bình An']!.token;
+  const device = daysFromNow(30, '08:00'); // đồng hồ thiết bị chạy trước, đã qua giờ mở của bộ
   const r = await request.get(`${S}/${set.id}/items/1/solution`, {
-    headers: { ...bearer(an), 'X-Device-Time': '2026-12-10T08:00:00+07:00', Date: 'Thu, 10 Dec 2026 01:00:00 GMT' },
+    headers: { ...bearer(an), 'X-Device-Time': device, Date: new Date(device).toUTCString() },
   });
   const v = (await r.json()) as Record<string, unknown>;
   expect(v.releaseState).toBe('upcoming');

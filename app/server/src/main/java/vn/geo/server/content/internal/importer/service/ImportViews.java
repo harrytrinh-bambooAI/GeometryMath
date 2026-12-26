@@ -12,7 +12,7 @@ public final class ImportViews {
   public static final int MAX_BYTES = 10 * 1024 * 1024;
 
   public static final String TOO_BIG = "Tệp tối đa 10 MB";
-  public static final String THEORY = "Phần lý thuyết chưa hỗ trợ ở chặng này";
+  public static final String THEORY = "Phần lý thuyết hiện chưa được hỗ trợ";
   public static final String NO_EXERCISE =
       "Không tìm thấy bài tập nào trong tệp (mỗi bài cần mở đầu bằng \"Bài 1.\", \"Câu 1.\"…)";
   public static final String TOO_LONG = "Bài dài quá 2000 ký tự, hãy nhập tay";

@@ -1,6 +1,7 @@
 import { expect, test } from '../../support/fixtures.ts';
 import { captureFinalState } from '../../support/final-state.ts';
 import { assignRaw, bearer, CODE, draft, home, hours, sandbox, T, teacherPage, teacherSet, V } from './s3e2.ts';
+import { daysFromNow } from '../../support/dates.ts';
 
 /**
  * S3-E2 · C3-03, ca LOẠI B của `compose.ui.spec.ts` (DECISIONS 27/11 "Chiến lược E2E"): ca đã có ca loại A cùng màn
@@ -8,12 +9,11 @@ import { assignRaw, bearer, CODE, draft, home, hours, sandbox, T, teacherPage, t
  * bước, cuối luồng mở trang bộ bài (không click) và chụp 1 ảnh. Mã TC giữ nguyên trong tiêu đề.
  */
 
-const DUE = '2026-12-11T13:00:00Z'; // 11/12/2026 20:00 giờ Việt Nam
-const vn = (d: string, hm: string) => new Date(`${d}T${hm}:00+07:00`).toISOString();
+const DUE = daysFromNow(14); // 20:00 giờ Việt Nam, còn hai tuần
 
 test('@TC-S3E2-04 @loai-B giao bộ: học sinh Đang học thấy, em Chờ duyệt không thấy', async ({ request, browser }, testInfo) => {
   const sb = await sandbox(request);
-  const d = await draft(request, sb, { items: [1, 2, 4, 5], dueAt: DUE, releaseAt: vn('2026-12-13', '08:00') });
+  const d = await draft(request, sb, { items: [1, 2, 4, 5], dueAt: DUE, releaseAt: daysFromNow(16, '08:00') });
   const a = await assignRaw(request, sb.teacher.token, d.id);
   expect(a.status(), await a.text()).toBe(200);
   for (const name of ['Bình An', 'Chi Mai', 'Đức Huy']) {

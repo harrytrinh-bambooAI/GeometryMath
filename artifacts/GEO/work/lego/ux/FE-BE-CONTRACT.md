@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.03 · 2026-12-26
+Phiên bản: v1.04 · 2026-12-26
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -54,9 +54,26 @@ Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `S
 | `suggestionNote` (chuỗi / null) | `Session` | Điều giáo viên nói mà danh sách gợi ý chưa đáp ứng: mức độ (kho chưa lọc được), bối cảnh thực tế (chỉ xếp lên đầu, hoặc không có bài nào) | Khác null thì hiện nguyên câu ngay trên danh sách bài gợi ý. Câu trả lời trong trao đổi không nhắc lại |
 | `reported` (true / false, luôn có) | `Item`, `Session.draft`, kết quả `/solutions/check` | Đang có ít nhất một giáo viên (kể cả người khác, chưa đủ ngưỡng, khác trường) báo bản lời giải này sai; người báo đổi sang "đúng" thì hết. Chưa có lời giải thì false (BUG-LEGO-23) | true thì hiện "Có thầy cô báo sai, cần kiểm lại", không hiện nhãn "đã được kiểm" dù `confirmed >= threshold` |
 
+## 6. Cờ tính năng và chế độ AI cho toàn giao diện (K-GEODEMO4) · việc của FE
+
+`GET /api/v1/account/features` · mọi vai đã đăng nhập (chưa đăng nhập: 401; cổng riêng tư không chặn). Gọi một lần sau đăng nhập; giá trị chỉ đổi khi máy chủ khởi động lại.
+
+```json
+{"gradingEnabled": false, "aiGradingEnabled": false, "aiMode": "mock"}
+```
+
+| Trường | Ý nghĩa | FE cần làm |
+|---|---|---|
+| `gradingEnabled` (true / false) | Cờ `s5.grading.enabled`: Rubric, Bài chấm, Hàng chờ, Nộp bài, Kết quả | false thì khoá / gắn nhãn các mục đó, không gọi API của chúng (404) |
+| `aiGradingEnabled` (true / false) | Cờ `s5.ai-grading.enabled`: AI đề xuất điểm (giá trị thô của cờ) | Chỉ hiện khi cả `gradingEnabled` và `aiGradingEnabled` là true |
+| `aiMode` (`"mock"` / `"real"`) | AI giả lập hay AI thật, áp cho mọi chỗ dùng AI | `"mock"` thì hiện nhãn "đang dùng AI giả lập" ở mọi chỗ dùng AI |
+
+Kèm theo: dòng báo khi nhập tệp đổi thành "Phần lý thuyết hiện chưa được hỗ trợ" (FE: `features/s2e4/logic.ts` `MSG.theory`; e2e: `tests/s2e4/s2e4.ts`).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-26 | Thêm §6: `GET /api/v1/account/features`; đổi dòng báo lý thuyết (K-GEODEMO4) | (Dev BE) Justin |
 | v1.03 | 2026-12-26 | §5: thêm `reported` (BUG-LEGO-23, K-GEOUX39) | (Dev BE) Justin |
 | v1.02 | 2026-12-26 | Thêm §5: `catalogItems`, `suggestionNote` (K-GEOUX39) | (Dev BE) Justin |
 | v1.01 | 2026-12-26 | Thêm §4: trường mới sau RUN-LEGO-R2 (K-GEOUX33) | (Dev BE) Justin |

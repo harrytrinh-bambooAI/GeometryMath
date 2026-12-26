@@ -1,14 +1,14 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
 import { assignRaw, bearer, CODE, draft, home, hours, localValue, noHorizontalScroll, S, sandbox, T, teacherPage, teacherSet, V, type Sandbox } from './s3e2.ts';
+import { daysFromNow } from '../../support/dates.ts';
 
 /**
  * S3-E2 · C3-03 soạn bộ bài trên web (ui-chromium, ui-webkit iPad): tạo nháp, kéo thả, xem trước như học sinh, giao,
  * lịch mở lời giải và cảnh báo giờ mở sớm hơn hạn, đề "Cần xem lại" trước khi giao.
  */
 
-const DUE = '2026-12-11T13:00:00Z'; // 11/12/2026 20:00 giờ Việt Nam
-const vn = (d: string, hm: string) => new Date(`${d}T${hm}:00+07:00`).toISOString();
+const DUE = daysFromNow(14); // 20:00 giờ Việt Nam, còn hai tuần
 
 async function openSet(page: Page, sb: Sandbox, id: string) {
   await teacherPage(page, sb, `/gv/bo-bai/${id}`);

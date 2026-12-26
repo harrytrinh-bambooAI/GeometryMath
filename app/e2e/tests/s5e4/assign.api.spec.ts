@@ -17,6 +17,7 @@ import {
   type Graded,
   type Rubric,
 } from './s5e4.ts';
+import { addDays } from '../../support/dates.ts';
 
 /** US-S5E4-02 — giao bài có chấm: đề, rubric, chế độ chấm, hạn nộp, nộp muộn, lịch công bố (máy chủ thật, AI giả lập). */
 
@@ -55,14 +56,14 @@ test('Kéo dài hạn nộp sau khi đã có bài nộp @TC-S5E4-08', async ({ r
   const { w, lan, bc } = await setup(request);
   const an = w.people['Bình An']!;
   await submitImage(request, w, bc.id, an);
-  const r = await request.patch(`${GA}/${bc.id}`, { headers: bearer(lan.token), data: { dueAt: '2026-12-12T13:00:00Z' } });
+  const r = await request.patch(`${GA}/${bc.id}`, { headers: bearer(lan.token), data: { dueAt: addDays(BC01_DUE, 1) } });
   expect(r.status(), await r.text()).toBe(200);
   const g = (await r.json()) as Graded;
-  expect(g.dueAt).toBe('2026-12-12T13:00:00Z');
+  expect(g.dueAt).toBe(addDays(BC01_DUE, 1));
   expect(g.submissions).toBe(1);
   // hạn mới hiện cho học sinh
   const { items } = await studentItems(request, an.token);
-  expect(items[0]!.dueAt).toBe('2026-12-12T13:00:00Z');
+  expect(items[0]!.dueAt).toBe(addDays(BC01_DUE, 1));
 });
 
 test('Chọn "AI đề xuất" khi lớp chưa đạt cổng bị từ chối @TC-S5E4-09', async ({ request }) => {
@@ -89,7 +90,7 @@ test('Rút ngắn hạn hoặc đổi rubric sau khi có bài nộp bị từ ch
   const { w, lan, rb, bc } = await setup(request);
   await submitImage(request, w, bc.id, w.people['Bình An']!);
   // 1) hạn sớm hơn 1 ngày
-  const r1 = await request.patch(`${GA}/${bc.id}`, { headers: bearer(lan.token), data: { dueAt: '2026-12-10T13:00:00Z' } });
+  const r1 = await request.patch(`${GA}/${bc.id}`, { headers: bearer(lan.token), data: { dueAt: addDays(BC01_DUE, -1) } });
   expect(r1.status()).toBe(409);
   expect(((await r1.json()) as Err).code).toBe('CONFLICT');
   // 2) RB-01 v2 (sửa rubric đã giao tạo v2) rồi đổi bài sang v2

@@ -183,7 +183,7 @@ class AuthoringImportS2E4IT extends AbstractE1IT {
     assertThat(v.path("items")).hasSize(3);
     List<String> notes = new ArrayList<>();
     v.path("notes").forEach(n -> notes.add(n.asString()));
-    assertThat(notes).contains("Tệp có macro, đã bỏ qua", "Phần lý thuyết chưa hỗ trợ ở chặng này");
+    assertThat(notes).contains("Tệp có macro, đã bỏ qua", "Phần lý thuyết hiện chưa được hỗ trợ");
     // tệp được đọc như văn bản: không có chữ nào của macro lọt vào mục, tệp gốc không còn giữ
     assertThat(v.toString()).doesNotContain("AutoOpen").doesNotContain("Shell");
     assertThat(

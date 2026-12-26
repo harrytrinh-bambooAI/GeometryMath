@@ -31,6 +31,9 @@ export function FollowPage() {
   return (
     <div className="s3e4-page" data-testid="s3e4-follow">
       <h1 className="s3e4-title">Theo dõi nhanh</h1>
+      <p className="muted small" data-testid="s3e4-two-follow-note">
+        Xem nhanh theo bộ bài. Theo dõi từng bài đã giao ở mục "Theo dõi".
+      </p>
       {!current ? (
         <p className="empty" data-testid="s3e4-follow-empty">
           Chưa có bộ nào đang giao.
