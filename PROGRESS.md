@@ -1,21 +1,18 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 26/12/2026 11:55
-Mục tiêu hiện tại: bộ demo 26/12 — 3 video quay trên app thật + FEATURE-GUIDE + nhãn "Sắp có". ĐÃ GIAO Harry, chờ Harry nghe lời đọc.
+# PROGRESS · GeometryMath (GEO) · cập nhật 28/12/2026 03:2x
+Mục tiêu hiện tại: DATA-10K — mọi dạng đề có ≥ 10 câu hỏi; tổng để số thật, không làm tròn (Harry 28/12 02:46–02:5x). Thước đo: `python3 artifacts/GEO/work/lego/tools/coverage_dang.py` (v1.01, danh mục cố định `artifacts/GEO/work/lego/DANG-BASE.jsonl` 814 dạng; dạng mới vào danh mục khi ≥ 3 câu).
 
-Đã xong (nhánh worktree-geo-input-lego, CHƯA push — chờ H-01):
-- 4a569ac ba video: `artifacts/GEO/demo/GEO-demo-1-soan-de-AI-v1.06.mp4` (5:30), `GEO-demo-2-hoc-sinh-v1.00.mp4` (2:40), `GEO-demo-3-thay-tro-v1.00.mp4` (3:41), README v1.00. Theo lời Harry 26/12 10:2x: lời đọc mỗi câu một tệp tiếng, bảng phát âm `artifacts/GEO/demo/pronunciation.json` ("AI" → "ây ai"), bỏ giới thiệu Bamboo là gì, phụ đề ở dải riêng dưới khung.
-- 0b48b90 sửa BUG-LEGO-30 (phủ định dạng câu hỏi), BUG-LEGO-29 (đổi lượt báo sai ↔ đúng trên màn), stack-up.sh nạp kho. Kiểm: 426 đơn vị + 351 tích hợp, web 201, e2e 1.242/1.242.
-- 4d9d865 Tester Anna RUN-DEMO-R4 v1.00: 25/26 đạt trên app thật (AI giả lập, Chromium).
-- 9f654bf Justin K-GEODEMO6: quy tắc gỡ cảnh báo báo sai, lệnh chat "bài khác" (tạm), câu phủ định, hạn nộp mẫu tương đối. Kiểm: 425 đơn vị + 349 tích hợp, e2e 1.242/1.242.
-- 991ea87 Celine: FEATURE-GUIDE v1.01 (52 dùng được / 5 thử nghiệm / 12 sắp có).
-- 10449dc nhãn "Sắp có" / "Thử nghiệm", khoá 18 mục.
+Số (script, 28/12 03:1x, không tính lop11d9 đang gõ): 3.221 bài · 5.115 câu · 816 dạng trong danh mục · còn thiếu 5.210 câu (mốc đầu 5.326) · tổng tối thiểu khi đủ ~10.325.
 
-Sửa lời đọc một câu: sửa `text` trong narration*.json → `python3 tools/narrate.py tts <tệp>` (ở `artifacts/GEO/work/lego/demo`) → ghép lại bằng `artifacts/GEO/demo/brand/attach.py` (xem README). Thân video thô `artifacts/GEO/work/lego/demo/lego-app-*.mp4` chỉ có trên đĩa, không trong git.
+Đã xong (nhánh worktree-geo-input-lego, CHƯA push — H-01):
+- d1d916c coverage_dang.py + GAP-DANG.jsonl + chia 85 tệp chưa tách (data10k/BATCH1-*.txt).
+- e954edf Kane lop11d8 64 bài (chưa soát); DANG-BASE.
+- 8d6ccd3 Celine lop11d7 100 bài / 185 câu (chưa soát; ~40 mục từ ảnh quét).
+- Trước đó: bộ demo 3 video + FEATURE-GUIDE + BUG-LEGO-29/30 (0b48b90, a346315).
 
-Còn lại:
-- Lời đọc chưa ai nghe lại (máy không có mô hình nhận dạng tiếng) → Harry nghe, câu nào sai thì sửa bảng phát âm.
-- Hai bug vừa sửa (29, 30) chưa bấm lại trên app thật sau khi sửa; video 1 quay trước khi đổi nhãn nút báo sai.
-- Video: chờ AI ~20 giây mỗi lượt chưa cắt; logo slide "BambooX" còn lời đọc "Bamboo"; cảnh nhận xét bài viết tay bỏ (không có dữ liệu thật).
-- Lời giải AI lẫn chữ thường 2/5 đề; QC sửa kỳ vọng ca TC-LEGO cũ; chỗ hở dữ liệu (72 bài trắc nghiệm trống đáp án, 147 bài không lời giải nguồn, 8 bài nghi sai đáp án, 56 lời giải chưa soát).
-Thẻ Harry mở (.claude/boards/OWNER.md): H-01 push, H-03 ngưỡng kiểm, H-06 lưu ảnh, H-07 nguồn đề, H-08 thao tác hình chưa có.
-Quyết định: .claude/DECISIONS.md repo chính (mới nhất 26/12 10:21 bốn điểm sửa video; 10:12 giữ tạm "bài khác"). Bài học L-01 ở .claude/LESSONS.md.
-Bước tiếp theo: sửa theo phản hồi nghe của Harry; Tester bấm lại BUG-LEGO-29, 30 trên app thật.
+Đang chạy (queue.md repo chính): K-GEODATA22 Kane lop11d9 · K-GEODATA23 Tiara soát lop11d8 · K-GEODATA24 Celine lop11d10 (2 tệp đề thử 179/191 trang có lời giải) · K-GEODATA25 Helen soát lop11d7.
+Cách tách (DECISIONS 28/12 03:00): lọc dạng trước khi gõ; ≤ 12 tệp/lượt; đáp án/lời giải chỉ chép nguyên văn nguồn.
+
+Bước tiếp theo: khi mỗi agent xong → chạy check_input + check_tags + coverage_dang → commit → giao lượt kế; lỗi QC → BA sửa. Nguồn còn: phần chưa tách của 256 tệp đã dùng; 39 tệp oxyz chưa tách (Oxyz gần đủ, ưu tiên thấp).
+Chờ Harry (.claude/boards/OWNER.md): H-09 (đề thật hay bù bài AI tạo cho dạng hiếm; mặc định: tiếp đề thật), H-01, H-03, H-06, H-07, H-08.
+Còn từ bộ demo: Harry nghe lời đọc 3 video; Tester bấm lại BUG-LEGO-29/30 trên app thật.
+Rủi ro: chi phí ~5.000 token / câu lấp được; nhiều dạng hiếm có thể không đủ 10 câu đề thật.
