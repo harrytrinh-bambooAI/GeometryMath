@@ -1,7 +1,33 @@
 # Kiểm kê bài đã gõ / đã soạn chưa có trong bộ đề (GEO)
-Phiên bản: v1.00 · 2026-12-29 · (BA) Kane · K-GEOSOL103
+Phiên bản: v1.01 · 2026-12-29 · (BA) Kane · K-GEOSOL103, K-GEOSOL108
 
-## Kết quả
+## K-GEOSOL108: soát lại 128 bài chờ với tài liệu gốc (Harry 29/12)
+| Nhóm | Số bài | Đang nằm ở đâu |
+|---|---|---|
+| 1. Tài liệu CÓ lời giải: chép nguyên văn, đã tách bước | 21 | `items/bosung2.jsonl` + `solutions/source/cu-bosung2.jsonl` |
+| 2. Tài liệu chỉ có ĐÁP ÁN (`has_answer: true`) | 87 | `cho/CHO-LOI-GIAI.jsonl`, chờ AI giải |
+| 3. Không đáp án, không lời giải (`has_answer: false`) | 13 | `cho/CHO-LOI-GIAI.jsonl`, chờ AI giải |
+| Trùng thật, loại | 7 | không đưa vào |
+| Cộng | 128 | |
+
+- Đáp án mới tìm được ở bảng khoá mà đợt trước ghi "không có": 15 bài (cho-75, cho-76, cho-77, cho-78, cho-80, cho-81, cho-82, cho-83, cho-47, cho-48, cho-49, cho-50, cho-46, cho-62, cho-86). Cộng thêm cho-79, cho-84, cho-88, cho-89 có lời giải (đợt trước để trống đáp án).
+- Trùng (bài chờ = bài giữ): cho-3 = l11d5-61, cho-4 = l11d5-62, cho-20 = t4-kn3-c4, cho-24 = l11d3-56, cho-28 = l11d6-69, cho-55 = cho-69, cho-87 = thithu-2025-hatinh-tn12. 22 bài giống từ 0,6 đã đọc tay; khác dạng TN / TLN thì giữ (theo tiền lệ QC K-GEOSOL107: cho-50, cho-64).
+- Nghi đáp án nguồn sai, giữ nguyên đáp án đề, gắn cờ `nghi-dap-an-nguon-sai`: bs2-7 (cho-111, lời giải phải ra phương án C), bs2-17 (cho-121, lời giải ra phương án D).
+- cho-49, cho-50 thuộc mã đề 100 (đợt trước ghi 101): đã sửa `source_label`.
+- Nhóm 1: cho-79 → bs2-0, cho-84 → bs2-1, cho-85 → bs2-2, cho-88 → bs2-3, cho-89 → bs2-4, cho-109 → bs2-5, cho-110 → bs2-6, cho-111 → bs2-7, cho-112 → bs2-8, cho-113 → bs2-9, cho-114 → bs2-10, cho-115 → bs2-11, cho-116 → bs2-12, cho-117 → bs2-13, cho-118 → bs2-14, cho-119 → bs2-15, cho-120 → bs2-16, cho-121 → bs2-17, cho-122 → bs2-18, cho-124 → bs2-19, cho-125 → bs2-20.
+
+### Cho đợt AI (BA Celine)
+- Danh sách: `solutions/worklist/ai-bs2.jsonl` (100 bài) và bản mù `solutions/worklist/ai-bs2.blind.jsonl` (không đáp án). Id dạng `bs2-N`; `cho/` giữ `cho_id` để truy ngược.
+- Bài trong `cho/` CHƯA nằm trong `items/`, nên KHÔNG chạy `make_batch.py` cho chúng; dùng thẳng hai tệp trên.
+- Khi có lời giải: ghi `solutions/ai/bosung2.jsonl`; đồng thời nối dòng tương ứng từ `cho/` (bỏ `cho_id`) vào `items/bosung2.jsonl`, cập nhật `manifest/bosung2.csv`, chạy `tag_input.py` (chỉ giữ thay đổi của `tags/bosung2.jsonl`). Bài không đáp án thì AI giải cả đáp án.
+
+### Việc còn lại
+- QC: soát độc lập 21 lời giải vừa chép với trang PDF, gắn nhãn người đọc cho bosung2, rồi mới chốt lô (cùng bosung1).
+- `grade/GRADE.jsonl` chưa có bài của bosung1 (64) và bosung2 (21): cần một thẻ gắn lớp.
+- Lô bosung1 sau soát QC còn 64 bài (rút bs1-1, bs1-10, bs1-64).
+
+
+## Kết quả đợt v1.00 (K-GEOSOL103, số liệu lúc đó)
 - Tìm thấy **203 bài** đã gõ nhưng không có trong `items/`, cộng 2 bài lẻ. Không soạn mới, không gõ thêm từ PDF.
 - **Đưa vào đợt này: 67 bài = 84 câu hỏi** (lô `bosung1`, mọi bài có lời giải chép từ nguồn; 65 bài có đáp án).
 - Kho `items/`: 3.466 → **3.533 bài** (5.446 → 5.530 câu hỏi). App **chưa nạp** `bosung1` vì lô chưa chốt nhãn (xem "Việc còn lại").
@@ -62,4 +88,5 @@ Máy: 6-gram của đề + ý, cùng dãy số. Lần hai: độ giống chữ �
 3. Tệp tạm trong `/tmp` sẽ mất khi máy dọn; bài đủ điều kiện đã nằm trong `items/`, bài chờ đã nằm trong `cho/`.
 
 ## Lịch sử
+- v1.01 · 2026-12-29 · (BA) Kane · K-GEOSOL108: soát lại 128 bài, lô `bosung2` 21 bài, danh sách AI, áp REVIEW-BOSUNG1.
 - v1.00 · 2026-12-29 · (BA) Kane · bản đầu: kiểm kê, đưa 67 bài vào lô `bosung1`.
