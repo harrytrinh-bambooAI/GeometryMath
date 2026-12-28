@@ -128,14 +128,17 @@ public final class LegoViews {
   @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
   public record SolutionResult(String origin, String value, String text, boolean flagged) {}
 
-  /** {@code answerMatch}, {@code answer} thuộc SOL-S2 (đang là null). */
+  /**
+   * SOL-S2: {@code answerMatch}, {@code answer} (đáp án của đề), PO-106 {@code aiChangedAnswer}.
+   */
   @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
   public record SolutionPart(
       String part,
       List<SolutionStep> steps,
       SolutionResult result,
       String answerMatch,
-      String answer) {}
+      String answer,
+      boolean aiChangedAnswer) {}
 
   /** SOL-S3 (đang luôn rỗng). */
   public record MyReport(UUID id, String part, String target, String kind, String note) {}
@@ -159,6 +162,7 @@ public final class LegoViews {
       Integer sourcePage,
       List<SolutionPart> solutionParts,
       String flag,
+      List<String> warnings,
       boolean problemReported,
       List<MyReport> myReports) {
 
@@ -173,7 +177,7 @@ public final class LegoViews {
         String source) {
       return new Item(
           code, stem, parts, choices, answer, null, null, 0, threshold, source, null, false, null,
-          null, null, null, null, false, List.of());
+          null, null, null, null, List.of(), false, List.of());
     }
 
     /** Lời giải chia bước: {@code solution} là chuỗi ghép các bước, chưa tính nhãn và lượt kiểm. */
@@ -183,7 +187,8 @@ public final class LegoViews {
         String solutionOrigin,
         Integer sourcePage,
         List<SolutionPart> solutionParts,
-        String flag) {
+        String flag,
+        List<String> warnings) {
       return new Item(
           code,
           stem,
@@ -202,6 +207,7 @@ public final class LegoViews {
           sourcePage,
           solutionParts,
           flag,
+          warnings,
           false,
           List.of());
     }
@@ -225,6 +231,7 @@ public final class LegoViews {
           sourcePage,
           solutionParts,
           flag,
+          warnings,
           problemReported,
           myReports);
     }

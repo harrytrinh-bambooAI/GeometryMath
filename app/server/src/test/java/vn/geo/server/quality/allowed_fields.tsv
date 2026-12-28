@@ -653,6 +653,7 @@ api	api	allowQa	Khóa JSON của API (gặp đầu ở AssignmentController#mine
 api	api	allowed	Khóa JSON của API (gặp đầu ở ReviewInboxController#dismiss)	PO-65
 api	api	answer	Khóa JSON của API (gặp đầu ở PracticeSetController#previewCheck)	PO-65
 api	api	answerKind	Khóa JSON của API (gặp đầu ở PracticeSetController#one)	PO-65
+api	api	aiChangedAnswer	Cờ có/không: AI đã đổi đáp án ý này sau khi xem đáp án của đề (SOL-S2, PO-106, K-GEOSOL90)	PO-65
 api	api	answerMatch	Khóa JSON của API (gặp đầu ở CatalogController#detail)	PO-65
 api	api	answerSource	Khóa JSON của API (gặp đầu ở VariantController#ofDoc)	PO-65
 api	api	answers	Khóa JSON của API (gặp đầu ở DraftChatController#send)	PO-65

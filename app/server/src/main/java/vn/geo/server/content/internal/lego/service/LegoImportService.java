@@ -247,7 +247,12 @@ public class LegoImportService {
     repo.deleteItems(gone);
     LegoStepSolutions.Scan scan =
         LegoStepSolutions.scan(dir, allItems, statements.keySet(), mapper);
-    Loaded sol = solutions(scan, oldSolutions, statements);
+    Map<String, JsonNode> byCode =
+        items.stream().collect(Collectors.toMap(it -> it.path("id").asString(), it -> it));
+    var matched =
+        LegoAnswerMatch.apply(
+            scan.solutions(), byCode, dataPath().resolve("solutions/check_solutions.py"), mapper);
+    Loaded sol = solutions(scan, matched, oldSolutions, statements);
     scan.notInApp().stream()
         .collect(Collectors.groupingBy(lotOf::get, TreeMap::new, Collectors.counting()))
         .forEach((lot, n) ->
@@ -291,31 +296,33 @@ public class LegoImportService {
 
   /** Ghi lời giải chia bước đã đổi, gỡ lời giải không còn ở nguồn, cập nhật thẻ gợi ý. */
   private Loaded solutions(
-      LegoStepSolutions.Scan scan, Map<String, String> old, Map<String, String> statements) {
+      LegoStepSolutions.Scan scan,
+      Map<String, LegoStepSolutions.Solution> solutions,
+      Map<String, String> old,
+      Map<String, String> statements) {
     List<Map<String, Object>> rows = new ArrayList<>();
-    scan.solutions()
-        .forEach((code, s) -> {
-          Map<String, Object> row =
-              row(
-                  "item", code,
-                  "origin", s.origin(),
-                  "page", s.sourcePage(),
-                  "parts", mapper.writeValueAsString(s.parts()),
-                  "final", s.finalValue(),
-                  "firstFinal", s.firstFinal(),
-                  "flag", s.flag(),
-                  "confidence", s.confidence(),
-                  "provenance", mapper.writeValueAsString(s.provenance()),
-                  "versionKey", versionKey(statements.get(code), s.parts()),
-                  "textKey",
-                      LegoSolutionService.hash(
-                          statements.get(code), LegoStepSolutions.join(s.parts())));
-          String hash = sha256(mapper.writeValueAsString(row));
-          row.put("hash", hash);
-          if (!hash.equals(old.get(code))) {
-            rows.add(row);
-          }
-        });
+    solutions.forEach((code, s) -> {
+      Map<String, Object> row =
+          row(
+              "item", code,
+              "origin", s.origin(),
+              "page", s.sourcePage(),
+              "parts", mapper.writeValueAsString(s.parts()),
+              "final", s.finalValue(),
+              "firstFinal", s.firstFinal(),
+              "flag", s.flag(),
+              "confidence", s.confidence(),
+              "provenance", mapper.writeValueAsString(s.provenance()),
+              "versionKey", versionKey(statements.get(code), s.parts()),
+              "textKey",
+                  LegoSolutionService.hash(
+                      statements.get(code), LegoStepSolutions.join(s.parts())));
+      String hash = sha256(mapper.writeValueAsString(row));
+      row.put("hash", hash);
+      if (!hash.equals(old.get(code))) {
+        rows.add(row);
+      }
+    });
     // bài đã rời kho thì lời giải đi theo (ON DELETE CASCADE), vẫn tính là gỡ
     List<String> gone =
         old.keySet().stream()

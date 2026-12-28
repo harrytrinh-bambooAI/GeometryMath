@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -188,9 +189,14 @@ public class LegoSolutionService {
             .map(s -> new LegoViews.SolutionStep(s.sid(), s.origin(), s.text(), false))
             .toList(),
         r == null ? null : new LegoViews.SolutionResult(r.origin(), r.value(), r.text(), false),
-        null,
-        null);
+        p.answerMatch(),
+        p.answer(),
+        Boolean.TRUE.equals(p.aiChangedAnswer()));
   }
+
+  /** BR-S2-04: cờ cảnh báo hiện một lần cho cả bài, không đổi trạng thái so khớp. */
+  private static final Set<String> WARNINGS =
+      Set.of("nghi-dap-an-nguon-sai", "nhieu-dap-an", "de-mau-thuan", "phu-thuoc-lam-tron");
 
   // ---------------------------------------------------------------- bài đầy đủ
 
@@ -300,7 +306,14 @@ public class LegoSolutionService {
     String base = "source".equals(s.origin()) ? "nguon" : "ai";
     Label l = labelOf(base, s.versionKey());
     return new Loaded(
-        view.withSteps(solution, s.versionKey(), s.origin(), s.sourcePage(), parts, s.flag())
+        view.withSteps(
+                solution,
+                s.versionKey(),
+                s.origin(),
+                s.sourcePage(),
+                parts,
+                s.flag(),
+                s.flag() != null && WARNINGS.contains(s.flag()) ? List.of(s.flag()) : List.of())
             .labelled(
                 solution,
                 l.source(),

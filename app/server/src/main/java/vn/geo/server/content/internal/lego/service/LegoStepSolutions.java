@@ -33,8 +33,17 @@ public final class LegoStepSolutions {
 
   record Result(String origin, String value, String text) {}
 
-  /** {@code answerMatch}, {@code answer} để trống đến SOL-S2. */
-  record Part(String part, List<Step> steps, Result result, String answerMatch, String answer) {}
+  /**
+   * {@code answerMatch}, {@code answer}, {@code aiChangedAnswer} do {@link LegoAnswerMatch} điền
+   * (SOL-S2). {@code Boolean}: dòng nạp trước S2 chưa có trường này.
+   */
+  record Part(
+      String part,
+      List<Step> steps,
+      Result result,
+      String answerMatch,
+      String answer,
+      Boolean aiChangedAnswer) {}
 
   /**
    * @param origin source | ai | mixed
@@ -48,7 +57,13 @@ public final class LegoStepSolutions {
       String firstFinal,
       String flag,
       Double confidence,
-      Map<String, Object> provenance) {}
+      Map<String, Object> provenance) {
+
+    Solution withParts(List<Part> filled) {
+      return new Solution(
+          origin, sourcePage, filled, finalValue, firstFinal, flag, confidence, provenance);
+    }
+  }
 
   /**
    * @param solutions mã bài -> lời giải đã gộp (chỉ bài có trong app)
@@ -79,6 +94,10 @@ public final class LegoStepSolutions {
   /** Ba cờ không được hiện kết quả như đáp số (BR-S2-03). */
   private static final Set<String> NO_ANSWER =
       Set.of("de-thieu-du-kien", "can-hinh", "khong-giai-duoc");
+
+  static boolean blocksAnswer(String flag) {
+    return flag != null && NO_ANSWER.contains(flag);
+  }
 
   /** README v1.04, v1.05: các cờ cho phép result.value = null. */
   private static final Set<String> NULL_VALUE =
@@ -278,11 +297,11 @@ public final class LegoStepSolutions {
       String flag = string(line, "flag");
       Result result = null;
       // ý không có bước, hoặc cờ chặn (BR-S2-03): không có kết quả, kể cả khi dòng ghi value
-      if (!steps.isEmpty() && (flag == null || !NO_ANSWER.contains(flag))) {
+      if (!steps.isEmpty() && !blocksAnswer(flag)) {
         result = new Result(string(r, "origin"), value, r.path("text").asString("").strip());
         origins.add(result.origin());
       }
-      parts.add(new Part(p.path("part").asString(), steps, result, null, null));
+      parts.add(new Part(p.path("part").asString(), steps, result, null, null, false));
     }
     if (parts.stream().allMatch(p -> p.steps().isEmpty())) {
       return null;

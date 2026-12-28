@@ -112,8 +112,8 @@ class LegoStepSolutionIT extends AbstractE1IT {
     }
     assertThat(part.path("result").path("origin").asString()).isEqualTo("source");
     assertThat(part.path("result").path("value").asString()).isEqualTo("C");
-    assertThat(part.path("answerMatch").isNull()).isTrue();
-    assertThat(part.path("answer").isNull()).isTrue();
+    assertThat(part.path("answerMatch").asString()).isEqualTo("khop"); // SOL-S2
+    assertThat(part.path("answer").asString()).isEqualTo("C");
     assertThat(i.path("solution").asString()).startsWith("Chép bước 1\nChép bước 2");
     assertThat(i.path("versionKey").asString()).hasSize(64);
     assertThat(i.path("problemReported").asBoolean(true)).isFalse();
@@ -674,6 +674,253 @@ class LegoStepSolutionIT extends AbstractE1IT {
         .singleElement()
         .satisfies(x -> assertThat(x.reason()).contains("by.page"));
     assertThat(r.solutionsLoaded()).isEqualTo(1);
+  }
+
+  // ---------------------------------------------------------------- SOL-S2: so khớp đáp án của đề
+
+  private static final String D4 = "thithu-2025-haugiang1-ds2";
+  private static final String D5 = "thithu-2025-thaibinh-ds1";
+  private static final String D6 = "thithu-2025-thaibinh-tln1";
+  private static final String D7 = "thithu3-83";
+  private static final String FXS2 = "lop11c7-htt-p8-c13";
+
+  @Test
+  @DisplayName("AC-SOL-S2-01 · D1, D2: khop, đáp án đề C; không tự thành 'đã kiểm'")
+  void matchingAnswer() throws Exception {
+    write("source/lop.jsonl", d1());
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    for (String code : List.of(D1, D2)) {
+      JsonNode i = item(code);
+      JsonNode part = i.path("solutionParts").get(0);
+      assertThat(part.path("answerMatch").asString()).as(code).isEqualTo("khop");
+      assertThat(part.path("answer").asString()).as(code).isEqualTo("C");
+      assertThat(i.path("warnings").isArray()).isTrue();
+      assertThat(i.path("warnings").size()).isZero();
+      assertThat(part.path("aiChangedAnswer").asBoolean(true)).isFalse();
+      assertThat(i.path("confirmed").asInt()).isZero();
+    }
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S2-02 · D4 chỉ ý b lech (Đ · S) kèm cờ; D7 lech (D · C)")
+  void aiMismatchPerPart() throws Exception {
+    // đáp án kho đã được sửa theo PO-92 sau khi viết story: đặt lại đúng ca D4…D7 trong bản sao
+    sourceAnswer(D4, "ĐSSĐ");
+    sourceAnswer(D7, "C");
+    Map<String, Object> ds = ds(D4, "ai", "claude-test", "ĐĐSĐ");
+    ds.put("flag", "nghi-dap-an-nguon-sai");
+    Map<String, Object> d7 = line(D7, "ai", "claude-test", "D", part("", "ai", "x", 2, "D"));
+    write("ai/b1.jsonl", ds);
+    write("ai/b2.jsonl", d7);
+    assertThat(importer.run(dir).solutionsRejected()).isEmpty();
+    JsonNode i = item(D4);
+    assertThat(matches(i)).containsExactly("khop", "lech", "khop", "khop");
+    assertThat(i.path("solutionParts").get(1).path("result").path("value").asString())
+        .isEqualTo("Đ");
+    assertThat(i.path("solutionParts").get(1).path("answer").asString()).isEqualTo("S");
+    assertThat(i.path("warnings").toString()).isEqualTo("[\"nghi-dap-an-nguon-sai\"]");
+    JsonNode seven = item(D7).path("solutionParts").get(0);
+    assertThat(seven.path("answerMatch").asString()).isEqualTo("lech");
+    assertThat(seven.path("result").path("value").asString()).isEqualTo("D");
+    assertThat(seven.path("answer").asString()).isEqualTo("C");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S2-03 · tài liệu tự lệch: D5 chỉ ý d; D6 0,57 · 0,58")
+  void documentDisagreesWithItself() throws Exception {
+    sourceAnswer(D5, "ĐĐSS");
+    sourceAnswer(D6, "0,58");
+    write("source/a.jsonl", ds(D5, "source", byFile(1), "ĐĐSĐ"));
+    write(
+        "source/b.jsonl",
+        line(D6, "source", byFile(2), "0,57", part("", "source", "x", 2, "0,57")));
+    assertThat(importer.run(dir).solutionsRejected()).isEmpty();
+    assertThat(matches(item(D5))).containsExactly("khop", "khop", "khop", "lech");
+    assertThat(item(D5).path("solutionParts").get(3).path("answer").asString()).isEqualTo("S");
+    JsonNode six = item(D6).path("solutionParts").get(0);
+    assertThat(six.path("answerMatch").asString()).isEqualTo("lech");
+    assertThat(six.path("answer").asString()).isEqualTo("0,58");
+    assertThat(six.path("result").path("origin").asString()).isEqualTo("source");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S2-04 · không có đáp án (FX-S2) và tự luận (D8): không chỗ nào khop")
+  void noAnswerAndEssay() throws Exception {
+    write("ai/b1.jsonl", line(FXS2, "ai", "claude-test", "A", part("", "ai", "x", 2, "A")));
+    write("ai/b2.jsonl", d8Ai());
+    assertThat(importer.run(dir).solutionsRejected()).isEmpty();
+    JsonNode none = item(FXS2).path("solutionParts").get(0);
+    assertThat(none.path("answerMatch").asString()).isEqualTo("khong-co-dap-an-nguon");
+    assertThat(none.path("answer").isNull()).isTrue();
+    assertThat(matches(item(D8))).containsExactly("tl-khong-so-may", "tl-khong-so-may");
+    assertThat(item(D8).path("solutionParts").get(0).path("answer").isNull()).isTrue();
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S2-05 · ba cờ chặn: answerMatch, answer, result đều null; flag là lý do")
+  void blockingFlagsHaveNoMatch() throws Exception {
+    for (String flag : List.of("can-hinh", "de-thieu-du-kien", "khong-giai-duoc")) {
+      Map<String, Object> l = d2();
+      l.put("flag", flag);
+      l.put("note", "x");
+      write("ai/b1.jsonl", l);
+      assertThat(importer.run(dir).solutionsRejected()).isEmpty();
+      JsonNode i = item(D2);
+      JsonNode part = i.path("solutionParts").get(0);
+      assertThat(i.path("flag").asString()).isEqualTo(flag);
+      assertThat(part.path("answerMatch").isNull()).as(flag).isTrue();
+      assertThat(part.path("answer").isNull()).as(flag).isTrue();
+      assertThat(part.path("result").isNull()).as(flag).isTrue();
+      assertThat(part.path("steps").size()).isEqualTo(3);
+      assertThat(i.path("warnings").size()).isZero();
+    }
+  }
+
+  @Test
+  @DisplayName("BR-S2-04 · bốn cờ cảnh báo: có trong warnings, không đổi answerMatch")
+  void warningFlags() throws Exception {
+    for (String flag :
+        List.of("nghi-dap-an-nguon-sai", "nhieu-dap-an", "de-mau-thuan", "phu-thuoc-lam-tron")) {
+      Map<String, Object> l = d2();
+      l.put("flag", flag);
+      write("ai/b1.jsonl", l);
+      importer.run(dir);
+      JsonNode i = item(D2);
+      assertThat(i.path("warnings").toString()).isEqualTo("[\"" + flag + "\"]");
+      assertThat(matches(i)).as(flag).containsExactly("khop");
+    }
+  }
+
+  @Test
+  @DisplayName(
+      "PO-106 · first_final: aiChangedAnswer chỉ ở ý đã đổi và đang khop; không trả giá trị")
+  void changedAfterSeeingTheAnswer() throws Exception {
+    sourceAnswer(D4, "ĐSSĐ");
+    sourceAnswer(D5, "ĐĐSS");
+    Map<String, Object> one = d2();
+    one.put("first_final", "A");
+    Map<String, Object> ds = ds(D4, "ai", "claude-test", "ĐĐSĐ"); // đề ĐSSĐ: ý b lech
+    ds.put("first_final", "SSSĐ"); // đổi ý a (đang khop) và ý b (đang lech)
+    Map<String, Object> unsplit = ds(D5, "ai", "claude-test", "ĐĐSĐ"); // đề ĐĐSS: ý d lech
+    unsplit.put("first_final", "khác");
+    write("ai/b1.jsonl", one);
+    write("ai/b2.jsonl", ds);
+    write("ai/b3.jsonl", unsplit);
+    assertThat(importer.run(dir).solutionsRejected()).isEmpty();
+    HttpResponse<String> res = get(BASE + "/items/" + D2, teacher());
+    assertThat(res.body()).doesNotContain("first_final", "firstFinal");
+    assertThat(changed(json(res))).containsExactly(true);
+    assertThat(changed(item(D4))).containsExactly(true, false, false, false);
+    assertThat(changed(item(D5))).containsExactly(true, true, true, false);
+  }
+
+  private static List<Boolean> changed(JsonNode item) {
+    List<Boolean> out = new ArrayList<>();
+    item.path("solutionParts").forEach(p -> out.add(p.path("aiChangedAnswer").asBoolean()));
+    return out;
+  }
+
+  @Test
+  @DisplayName(
+      "AC-SOL-S2-06 · toàn kho thật: trạng thái ghép của từng bài trùng check_solutions.py")
+  void sameRuleAsTheCheckingTool() throws Exception {
+    Path real = importer.dataPath();
+    Path copy = dir.resolve("tool");
+    for (String sub : List.of("items", "solutions")) {
+      try (var walk = Files.walk(real.resolve(sub))) {
+        for (Path f : walk.toList()) {
+          if (!f.toString().contains("__pycache__")) {
+            Path to = copy.resolve(real.relativize(f).toString());
+            if (Files.isDirectory(f)) {
+              Files.createDirectories(to);
+            } else {
+              Files.copy(f, to);
+            }
+          }
+        }
+      }
+    }
+    Process tool =
+        new ProcessBuilder("python3", "-B", "check_solutions.py")
+            .directory(copy.resolve("solutions").toFile())
+            .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+            .redirectError(ProcessBuilder.Redirect.INHERIT)
+            .start();
+    assertThat(tool.waitFor()).isZero();
+    Map<String, String> expected = new LinkedHashMap<>();
+    for (String line : Files.readAllLines(copy.resolve("solutions/COMPARE.jsonl"))) {
+      JsonNode n = mapper.readTree(line);
+      expected.put(n.path("id").asString(), n.path("status").asString());
+    }
+
+    Report r = importer.run();
+    assertThat(r.solutionsRejected()).isEmpty();
+    List<String> differ = new ArrayList<>();
+    Map<String, Integer> byStatus = new java.util.TreeMap<>();
+    int[] compared = {0};
+    jdbc.sql(
+            "SELECT item_code, parts::text, flag FROM lego_item_solution -- sqllint:allow=unbounded ca kiểm")
+        .query((rs, n) -> {
+          JsonNode parts = mapper.readTree(rs.getString(2));
+          List<String> got = new ArrayList<>();
+          parts.forEach(p -> {
+            String m = p.path("answerMatch").asString("null");
+            got.add(m);
+            byStatus.merge(m, 1, Integer::sum);
+          });
+          if (!List.of("de-thieu-du-kien", "can-hinh", "khong-giai-duoc")
+              .contains(String.valueOf(rs.getString(3)))) {
+            compared[0]++;
+            String whole =
+                java.util.stream.Stream.of("lech", "khong-chuan-hoa-duoc", "khop")
+                    .filter(got::contains)
+                    .findFirst()
+                    .orElse(got.get(0));
+            if (!whole.equals(expected.get(rs.getString(1)))) {
+              differ.add(rs.getString(1) + " " + whole + " != " + expected.get(rs.getString(1)));
+            }
+          }
+          return 0;
+        })
+        .list();
+    System.out.println(
+        "AC-SOL-S2-06 so " + compared[0] + " bài, khác " + differ.size() + "; theo ý " + byStatus);
+    assertThat(compared[0]).isGreaterThan(3000);
+    assertThat(differ).isEmpty();
+  }
+
+  /** Đổi đáp án của đề trong bản sao items/ của ca kiểm. */
+  private void sourceAnswer(String id, String answer) throws IOException {
+    Path file = dir.resolve("items/" + lotOf(id));
+    StringBuilder out = new StringBuilder();
+    for (String line : Files.readAllLines(file)) {
+      if (!line.isBlank()) {
+        var n = (tools.jackson.databind.node.ObjectNode) mapper.readTree(line);
+        if (id.equals(n.path("id").asString())) {
+          n.put("answer", answer);
+        }
+        out.append(mapper.writeValueAsString(n)).append('\n');
+      }
+    }
+    Files.writeString(file, out);
+  }
+
+  private static List<String> matches(JsonNode item) {
+    List<String> out = new ArrayList<>();
+    item.path("solutionParts").forEach(p -> out.add(p.path("answerMatch").asString("null")));
+    return out;
+  }
+
+  /** Bài đúng/sai bốn ý: mỗi ký tự của {@code fin} là kết quả một ý. */
+  @SuppressWarnings("unchecked")
+  private static Map<String, Object> ds(String id, String origin, Object by, String fin) {
+    Map<String, Object>[] parts = new Map[4];
+    for (int k = 0; k < 4; k++) {
+      parts[k] =
+          part(String.valueOf("abcd".charAt(k)), origin, "x", 2, String.valueOf(fin.charAt(k)));
+    }
+    return line(id, origin, by, fin, parts);
   }
 
   // ---------------------------------------------------------------- tệp mẫu
