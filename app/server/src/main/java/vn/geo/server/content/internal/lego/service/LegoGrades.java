@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -179,7 +180,9 @@ final class LegoGrades {
   private static final Tag NONE = new Tag(List.of(), false);
 
   // pom.xml chép artifacts/GEO/work/lego/GRADE-MAP.json vào classpath: một nguồn duy nhất
-  private static final JsonNode MAP = map();
+  private static final String MAP_PATH = "/lego/GRADE-MAP.json";
+
+  private static final JsonNode MAP = map(MAP_PATH);
 
   private static final Pattern COORDINATES =
       Pattern.compile(
@@ -206,10 +209,16 @@ final class LegoGrades {
   private static final Pattern SPHERE = Pattern.compile("(khối|mặt|quả)\\s+cầu", FLAGS);
   private static final Pattern CIRCUMSCRIBED = Pattern.compile("(ngoại|nội)\\s+tiếp", FLAGS);
 
-  private static JsonNode map() {
-    try (InputStream in = LegoGrades.class.getResourceAsStream("/lego/GRADE-MAP.json")) {
+  /** Gọi lúc khởi động: bản dựng thiếu bảng lớp thì máy chủ dừng ngay, không để phiên trả 500. */
+  static void requireMap() {
+    Objects.requireNonNull(MAP);
+  }
+
+  static JsonNode map(String path) {
+    try (InputStream in = LegoGrades.class.getResourceAsStream(path)) {
       if (in == null) {
-        throw new IllegalStateException("thiếu lego/GRADE-MAP.json trên classpath");
+        throw new IllegalStateException(
+            "Máy chủ không khởi động được: thiếu " + path.substring(1) + " trên classpath");
       }
       return JsonMapper.builder().build().readTree(in.readAllBytes());
     } catch (IOException e) {

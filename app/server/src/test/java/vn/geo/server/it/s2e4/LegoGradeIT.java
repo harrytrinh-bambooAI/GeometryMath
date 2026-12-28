@@ -39,6 +39,8 @@ class LegoGradeIT extends AbstractE1IT {
   private static final String EXAMPLE =
       "Hình chóp S.ABC, đáy tam giác cân, SA ⊥ (ABC). H là trung điểm SB, K là trung điểm SC. "
           + "Tính góc giữa (AHK) và (ABC).";
+  private static final String NO_TEN =
+      "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11.";
   private static final String MC = "mặt cầu ngoại tiếp hình chóp, khối 11";
 
   @Autowired LegoImportService importer;
@@ -641,14 +643,110 @@ class LegoGradeIT extends AbstractE1IT {
     for (String text :
         List.of(
             "tìm bài lớp 10",
+            "tim bai lop 10",
             "bài tập lớp 10",
             "hình học lớp 10",
             "đề thi lớp 10",
-            "không lấy bài lớp 10")) {
+            "không lấy bài lớp 10",
+            "khong lay bai lop 10")) {
       JsonNode s = say(5, id, text);
       assertThat(s.path("suggestions")).as(text).isEqualTo(before.path("suggestions"));
       assertThat(s.path("layers")).as(text).isEqualTo(before.path("layers"));
+      // BUG-S4-05: so đúng chuỗi, không chỉ thẻ và danh sách
+      assertThat(lastMessage(s)).as(text).isEqualTo(NO_TEN);
+      assertThat(s.path("gradeNotice").asString("")).as(text).isEqualTo(NO_TEN);
     }
+  }
+
+  /**
+   * "câu đặt trước &gt; câu gõ => thẻ lớp | gradeNotice | câu trả lời" ("-" là không có); mỗi hàng
+   * một phiên mới.
+   */
+  private void replies(int tc, String... rows) throws Exception {
+    List<String> got = new ArrayList<>();
+    for (String row : rows) {
+      String asked = row.substring(0, row.indexOf(" => "));
+      String id = open(tc);
+      JsonNode s = null;
+      for (String text : asked.split(" > ")) {
+        s = say(tc, id, text);
+      }
+      String card = code(s, "G");
+      String shape = code(s, "H");
+      got.add(
+          asked
+              + " => "
+              + (card == null ? "-" : card)
+              + " "
+              + (shape == null ? "-" : shape)
+              + " | "
+              + s.path("gradeNotice").asString("-")
+              + " | "
+              + lastMessage(s));
+    }
+    assertThat(got).containsExactly(rows);
+  }
+
+  @Test
+  @DisplayName("PO-118 vd 1 · mỗi câu loại / chọn lớp: thẻ và đúng chuỗi trả về")
+  void repliesExcluding() throws Exception {
+    replies(
+        9,
+        "thể tích khối chóp, không lấy các bài lớp 12 => G.11 H.CHOP | - | Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \"bài khác\". Thầy cô muốn hình gì?",
+        "the tich khoi chop, khong lay cac bai lop 12 => G.11 H.CHOP | - | Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ \"bài khác\". Thầy cô muốn hình gì?",
+        "không phải là lớp 12 => G.11 - | - | Thầy cô muốn hình gì?",
+        "khong phai la lop 12 => G.11 - | - | Thầy cô muốn hình gì?",
+        "không lấy lớp 12, lớp 11 thôi => G.11 - | - | Thầy cô muốn hình gì?",
+        "khong lay lop 12, lop 11 thoi => G.11 - | - | Thầy cô muốn hình gì?",
+        "lớp 12 > bỏ lớp 12 => - - | Thầy cô muốn hình gì? | Thầy cô muốn hình gì?",
+        "lớp 12 > bo lop 12 => - - | Thầy cô muốn hình gì? | Thầy cô muốn hình gì?",
+        "lớp 12 > bỏ các bài lớp 12 => G.11 - | - | Thầy cô muốn hình gì?",
+        "lớp 12 > bo cac bai lop 12 => G.11 - | - | Thầy cô muốn hình gì?",
+        "các loại bài lớp 12 => G.12 - | - | Thầy cô muốn hình gì?",
+        "cac loai bai lop 12 => G.12 - | - | Thầy cô muốn hình gì?");
+  }
+
+  @Test
+  @DisplayName("PO-118 vd 2 · 'bỏ lọc lớp': thẻ và đúng chuỗi trả về")
+  void repliesDropping() throws Exception {
+    replies(
+        10,
+        "lớp 11 > bỏ lọc lớp và tìm hình trụ => - H.TRU | - | Hỏi về đại lượng nào?",
+        "lớp 11 > bo loc lop va tim hinh tru => - H.TRU | - | Hỏi về đại lượng nào?",
+        "lớp 11 > không lọc lớp nữa => - - | Thầy cô muốn hình gì? | Thầy cô muốn hình gì?",
+        "lớp 11 > bo loc lop di => - - | Thầy cô muốn hình gì? | Thầy cô muốn hình gì?");
+  }
+
+  @Test
+  @DisplayName("PO-118 vd 3 · 'tru' không dấu: thẻ và đúng chuỗi trả về")
+  void repliesPrism() throws Exception {
+    replies(
+        17,
+        "lang tru lop 11 => G.11 H.LT | - | Thầy cô muốn hình gì?",
+        "lăng trụ lớp 11 => G.11 H.LT | - | Thầy cô muốn hình gì?",
+        "the tich khoi lang tru lop 12 => G.12 H.LT | - | Chưa có bài lớp 12 khớp các điều kiện này.",
+        "thể tích khối lăng trụ lớp 12 => G.12 H.LT | - | Chưa có bài lớp 12 khớp các điều kiện này.",
+        "hinh tru lop 12 => G.12 H.TRU | - | Hỏi về đại lượng nào?",
+        "hình trụ lớp 12 => G.12 H.TRU | - | Hỏi về đại lượng nào?",
+        "tru lop 12 => G.11 - | - | Thầy cô muốn hình gì?",
+        "trừ lớp 12 => G.11 - | - | Thầy cô muốn hình gì?",
+        "tim bai tru lop 12 => G.11 - | - | Thầy cô muốn hình gì?",
+        "tìm bài trừ lớp 12 => G.11 - | - | Thầy cô muốn hình gì?",
+        "lang tru, tru lop 12 => G.11 H.LT | - | Thầy cô muốn hình gì?",
+        "lăng trụ, trừ lớp 12 => G.11 H.LT | - | Thầy cô muốn hình gì?");
+  }
+
+  @Test
+  @DisplayName("PO-110, PO-116 · 'lớp 11 và 12', 'Chưa có bài lớp 11': đúng chuỗi, có và không dấu")
+  void repliesBothAndEmpty() throws Exception {
+    replies(
+        18,
+        "lớp 11 và 12 => - - | Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp. | Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp. Thầy cô muốn hình gì?",
+        "lop 11 va 12 => - - | Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp. | Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp. Thầy cô muốn hình gì?",
+        "mặt cầu ngoại tiếp hình chóp, khối 11 => G.11 H.CHOP | - | Chưa có bài lớp 11 khớp các điều kiện này.",
+        "mat cau ngoai tiep hinh chop, khoi 11 => G.11 H.CHOP | - | Chưa có bài lớp 11 khớp các điều kiện này.",
+        "mặt cầu ngoại tiếp hình chóp, không lấy lớp 12 => G.11 H.CHOP | - | Chưa có bài lớp 11 khớp các điều kiện này.",
+        "mat cau ngoai tiep hinh chop, khong lay lop 12 => G.11 H.CHOP | - | Chưa có bài lớp 11 khớp các điều kiện này.");
   }
 
   @Test
@@ -681,6 +779,86 @@ class LegoGradeIT extends AbstractE1IT {
     picked.put("G", "G.12");
     assertThat(layers(7, id, picked).path("draft").path("gradeWarning").asString())
         .isEqualTo(warning);
+  }
+
+  @Test
+  @DisplayName(
+      "AC-S4-93 · đang mở bài kho lớp 11, AI tạo trả đúng chữ đề đó: không ghi dấu AI soạn")
+  void sameAsOpenCatalogItemIsNotComposed() throws Exception {
+    String probe = open(19);
+    say(19, probe, EXAMPLE);
+    String made = act(19, probe, "create").path("draft").path("stem").asString();
+    JsonNode draft = ok(get(BASE + "/sessions/" + probe, tk(19))).path("draft");
+    for (JsonNode part : draft.path("parts")) {
+      made += "\n" + part.asString();
+    }
+    Map<String, String> wanted = Map.of("H", "H.CHOP", "D", "D.TG.CAN", "G", "G.11");
+    // đối chứng: đang mở bài kho chữ khác thì đề tạo ra vẫn là AI soạn
+    String other = open(19);
+    call(19, "/sessions/" + other + "/use", Map.of("itemCode", "cd6-tl126-85"));
+    layers(19, other, wanted);
+    assertThat(composed(act(19, other, "create"))).isTrue();
+
+    // cho một bài kho đúng chữ mà AI giả lập sẽ trả
+    int changed = 0;
+    try (var files = Files.list(dir.resolve("items"))) {
+      for (Path f : files.toList()) {
+        var lines = new ArrayList<>(Files.readAllLines(f));
+        for (int i = 0; i < lines.size(); i++) {
+          if (lines.get(i).contains("\"cd6-tl126-85\"")) {
+            var item = (tools.jackson.databind.node.ObjectNode) mapper.readTree(lines.get(i));
+            item.put("stem", made).putArray("parts");
+            lines.set(i, mapper.writeValueAsString(item));
+            Files.write(f, lines);
+            changed++;
+          }
+        }
+      }
+    }
+    assertThat(changed).isEqualTo(1);
+    importer.run(dir);
+
+    String id = open(19);
+    call(19, "/sessions/" + id + "/use", Map.of("itemCode", "cd6-tl126-85"));
+    layers(19, id, wanted);
+    assertThat(composed(act(19, id, "create"))).isFalse();
+  }
+
+  @Test
+  @DisplayName("AC-S4-94 · đề AI không tính được lớp từ nhãn, chữ đề đọc ra lớp 12: báo và bản lưu")
+  void gradeReadFromStatement() throws Exception {
+    String id = open(20);
+    say(20, id, EXAMPLE + " lớp 11");
+    String draftId = act(20, id, "create").path("draft").path("id").asString();
+    // chỉ còn đáy + lớp: nhãn đang giữ không có hình
+    JsonNode s = layers(20, id, Map.of("D", "D.TG.CAN", "G", "G.11"));
+    ok(
+        put(
+            DRAFTS + "/" + draftId,
+            20,
+            "application/json",
+            mapper.writeValueAsBytes(
+                Map.of(
+                    "statement",
+                    "Cho hình nón có bán kính đáy a.\n"
+                        + "a) Tính diện tích xung quanh.\nb) Tính thể tích khối nón."))));
+    s = ok(get(BASE + "/sessions/" + id, tk(20)));
+    assertThat(code(s, "H")).isNull();
+    assertThat(s.path("draft").path("gradeWarning").asString())
+        .isEqualTo(
+            "Đề vừa tạo được xếp lớp 12, không phải lớp 11 đang lọc. Thầy cô kiểm lại trước khi"
+                + " dùng.");
+    Map<String, String> chosen = shown(s);
+    chosen.put("H", "H.CHOP");
+    JsonNode saved = call(20, "/sessions/" + id + "/save", Map.of("layers", chosen, "force", true));
+    UUID docId = UUID.fromString(saved.path("saved").path("docId").asString());
+    String own =
+        "gv-"
+            + jdbc.sql("SELECT id FROM lego_contribution WHERE doc_id = :d OR draft_id = :d")
+                .param("d", docId)
+                .query(String.class)
+                .single();
+    assertThat(item(20, own).path("grades").toString()).isEqualTo("[12]");
   }
 
   // ----------------------------------------------------------------

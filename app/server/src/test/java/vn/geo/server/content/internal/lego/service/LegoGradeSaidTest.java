@@ -1,6 +1,7 @@
 package vn.geo.server.content.internal.lego.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +26,15 @@ class LegoGradeSaidTest {
       got.add(q + " => " + (p.g() == null ? "-" : p.g()) + " | " + h);
     }
     assertThat(got).containsExactly(rows);
+  }
+
+  @Test
+  @DisplayName("NX-05 · thiếu bảng lớp: dừng lúc khởi động, báo rõ tên tệp")
+  void missingGradeMapStops() {
+    assertThatThrownBy(() -> LegoGrades.map("/lego/khong-co.json"))
+        .isInstanceOf(IllegalStateException.class)
+        .hasMessageContaining("thiếu lego/khong-co.json trên classpath");
+    LegoGrades.requireMap();
   }
 
   @Test

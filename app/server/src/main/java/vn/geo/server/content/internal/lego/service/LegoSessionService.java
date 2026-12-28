@@ -161,6 +161,7 @@ public class LegoSessionService {
       LegoSolutionService solution,
       LegoContributionRepository saves,
       @Value("${geo.lego.build-wait-ms:120000}") long buildWaitMs) {
+    LegoGrades.requireMap();
     this.repo = repo;
     this.catalog = catalog;
     this.index = index;
@@ -502,7 +503,8 @@ public class LegoSessionService {
             repo.addMessage(id, "teacher", text);
             LegoLabels now = labels(next);
             String answer;
-            if (grade.chosen().contains(10)) {
+            // "không lấy bài lớp 10" cũng chỉ nói lớp 10: cùng câu báo (PO-118 điểm 4)
+            if (grade.chosen().contains(10) || onlyTen(grade)) {
               answer = notice[0] = LegoGrades.NO_GRADE_10;
             } else {
               // câu chỉ nói lớp không bao giờ bị trả "chưa nhận ra hình nào" (PO-116)
