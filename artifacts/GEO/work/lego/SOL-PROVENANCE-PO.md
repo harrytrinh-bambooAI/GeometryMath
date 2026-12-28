@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.03 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.04 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -235,9 +235,24 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Lý do: "khớp đáp án của đề" với đáp án đã sửa không phải so độc lập, và dòng "nghi sai" khiến thầy cô tưởng đáp án đang hiện bị nghi.
 - OUT: bản đã lưu, bản nháp và màn học sinh không có dòng này; người dùng thấy đáp án như hiện nay.
 
+### PO-108 · Bài mang cờ chặn đáp số mà đề có đáp án: giữ ô, đổi nhãn (lỗi Tester BUG-S2-01; tin cậy vừa)
+- Ba cờ chặn: đề thiếu dữ kiện, đề cần hình vẽ, chưa giải được.
+- Câu hiện ở ô trên khối lời giải: "Đáp án in của đề (chưa có lời giải xác nhận): <đáp án>". Thay "Đáp số:" và "Đáp số (máy chưa kiểm):". Màu cảnh báo, không thêm câu nào khác.
+- Luật: áp cho mọi bài trong kho có một trong ba cờ và có đáp án đề. Nếu bài có bản ghi đáp án in của PO-107 (đáp án đã đổi) thì nhãn là "Đáp án tính lại (chưa có lời giải xác nhận):". Dòng lý do ở từng ý giữ nguyên; BR-S2-03 và AC-SOL-S2-05 nói về kết quả của lời giải, không phải đáp án của đề.
+- Lý do: đề thật có in đáp án, và thiếu dữ kiện có thể do bản gõ thiếu; thầy cô cần đáp án để đối chiếu, nhưng không được tưởng đó là đáp số đã giải ra.
+- Dev FE: đổi nhãn ở `ItemPanel.tsx` theo cờ đang có trong dữ liệu bài; thêm ca kiểm `oxd3-6`. Dev BE: không đổi. Việc dữ liệu (BA): đối chiếu đề `oxd3-6` với ảnh trang in xem có gõ thiếu không.
+- OUT: màn lưu đề và bản nháp giữ nhãn cũ.
+
+### PO-109 · "Kho của tôi" và "Soát lời giải" chưa hiện cảnh báo báo sai: NGOÀI phạm vi đợt này, ghi nợ (lỗi Tester BUG-S2-02; tin cậy vừa)
+- Quyết định: chọn (b). Đợt này không đổi hai màn đó, kể cả nút "Duyệt lời giải này". Dev FE, Dev BE: không làm gì.
+- Căn cứ: hai màn này chưa từng hiện cảnh báo (trong mã web chỉ màn Soạn đề có chữ "báo sai"), nên đây không phải lỗi do S2 hay do chuyển lượt kiểm. Câu "bản đã lưu giữ nguyên cảnh báo" ở PO-104 được hiểu là: nơi nào trước đây hiện cảnh báo thì vẫn hiện.
+- Người dùng thấy: ở hai màn đó vẫn chỉ có "Cần xem lại", "AI soạn"; thầy cô vẫn duyệt được lời giải đang bị báo sai.
+- Nợ, ưu tiên High, cho story thư viện: hai màn hiện "Có thầy cô báo sai"; trước khi duyệt thì nhắc, không khoá nút. Đây là rủi ro an toàn còn mở, cần làm trước khi mở cho người ngoài đội.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-28 | Thêm PO-108 (nhãn đáp án đề ở bài cờ chặn), PO-109 (hai màn thư viện: ngoài phạm vi, ghi nợ) theo TEST-SOL-S2 v1.00 (K-GEOSOL89) | (PO) Mia |
 | v1.03 | 2026-12-28 | Thêm PO-107: bài đã đổi đáp án theo tính lại hiện đáp án in, không gọi là "đáp án của đề" (K-GEOSOL89) | (PO) Mia |
 | v1.02 | 2026-12-28 | PO-101 viết lại theo Harry 28/12 22:29 (chuyển lượt kiểm khi chữ trùng); thêm PO-104 (lỗi CR-S1-01), PO-105 (lỗi CR-S1-05), PO-106 (câu chữ S2) (K-GEOSOL89) | (PO) Mia |
 | v1.01 | 2026-12-28 | Thêm PO-99…PO-103: dòng đầu khối, băng bài trộn, lượt kiểm cũ, `first_final`, duyệt G2 / G3 (K-GEOSOL69) | (PO) Mia |
