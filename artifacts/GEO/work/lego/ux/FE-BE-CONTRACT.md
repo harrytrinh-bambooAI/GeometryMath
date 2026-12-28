@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.12 · 2026-12-29
+Phiên bản: v1.13 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -197,9 +197,58 @@ Có ở:
 {"suggestions":[{"code":"…","tier":1,"tierLabel":"…","stem":"…","parts":[],"solutionSource":null,"grades":[12],"gradesLegacy":true}]}
 ```
 
+## 14. Lớp lọc `G` và dấu "AI soạn 100%" (PO-110, PO-111, K-GEOSOL112) · việc của FE
+
+FE coi mọi trường dưới đây là tuỳ chọn. Màn giáo viên.
+
+### 14.1 Lớp lọc trong `Session`
+
+- Thẻ: `layers` có thêm một phần tử `facet: "G"`, đứng cuối, đi như mọi thẻ khác. Đổi / bỏ bằng `PUT …/layers` (gửi đủ các thẻ như hiện nay; không gửi `G` = bỏ lọc). `POST …/save` gửi kèm `G` hay không đều được (máy chủ bỏ qua).
+
+```json
+{"facet":"G","code":"G.11","name":"Lớp 11","by":"luat","choices":[{"code":"G.11","name":"Lớp 11"},{"code":"G.12","name":"Lớp 12"}]}
+```
+
+- `gradeOptions`: hai nút ở hàng riêng cạnh lựa chọn bước tiếp. `[]` khi đã có thẻ `G` hoặc chưa bắt đầu; lớp không có bài nào thì không có nút. Bấm = `PUT …/layers` với các thẻ đang có + `"G":"G.11"`. Không tính vào 4 câu hỏi.
+
+```json
+{"gradeOptions":[{"code":"G.11","name":"Lớp 11","items":128},{"code":"G.12","name":"Lớp 12","items":40}]}
+```
+
+- `gradeEmpty`: `null`, hoặc trạng thái 0 bài khi đang lọc lớp (`suggestions` = `[]`, thẻ `G` vẫn còn). Câu chữ lấy từ `message`; ba nút theo `actions`, đúng thứ tự.
+
+```json
+{"gradeEmpty":{"grade":11,"message":"Chưa có bài lớp 11 khớp các điều kiện này.","actions":["bo-loc-lop","doi-dieu-kien","tao-moi"]}}
+```
+
+| `actions` | Nhãn nút | FE làm |
+|---|---|---|
+| `bo-loc-lop` | "Bỏ lọc lớp" | `PUT …/layers` không gửi `G` |
+| `doi-dieu-kien` | "Đổi điều kiện" | đưa con trỏ về ô trao đổi (không gọi API) |
+| `tao-moi` | "Tạo mới với AI" | `POST …/create` như nút hiện có (lớp đã chọn tự đi kèm). Không có trong `actions` khi là bài toạ độ Oxyz |
+
+- Gõ "lớp 10" (`POST …/messages`): tin trợ lý cuối là "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11."; không có thẻ lớp 10; các thẻ và danh sách giữ nguyên. Không có trường riêng, FE hiện tin như thường.
+- Gõ cả "lớp 11 và 12": thẻ `G` bị bỏ.
+
+### 14.2 `aiComposed`
+
+`Draft.aiComposed` (`session.draft`) và `Item.aiComposed` (`GET …/items/{code}`): boolean, luôn có. `true` thì đầu khối lời giải ghi "AI soạn 100%" (thay dòng "AI soạn"); `false` theo các dòng hiện nay. FE không tự suy. `Suggestion` không có trường này.
+
+```json
+{"draft":{"id":"…","stem":"…","solution":"…","solutionSource":"ai","aiComposed":true}}
+{"code":"gv-…","solutionSource":"ai","grades":[11],"gradesLegacy":false,"aiComposed":false}
+```
+
+`true` chỉ khi đề do "Tạo mới với AI" sinh ra, đang đúng chữ đó, lời giải và đáp số do AI sinh, chưa có lần sửa nào được nhận. Nhận đề xuất chỉnh đề hoặc đáp số (kể cả không sửa tay) thì `false`; hoàn tác đổi đề về đúng chữ AI đã sinh thì `true` lại (đổi đáp số thì không lại). Bài kho chung, đề gõ tay, đề từ ảnh, bản chốt trước đợt này: `false`.
+
+### 14.3 Lớp của bài tự lưu (đổi nghĩa §13)
+
+Bài "Kho của tôi" (`gv-…`) nay có `grades` / `gradesLegacy` do máy chủ tính từ nhãn của bài theo `GRADE-MAP.json`; không tính được thì `[]`.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.13 | 2026-12-29 | Thêm §14: lớp lọc `G`, `gradeOptions`, `gradeEmpty`, `aiComposed`, lớp của bài tự lưu (PO-110, PO-111, K-GEOSOL112) | (Dev BE) Justin |
 | v1.12 | 2026-12-29 | Thêm §13: `grades`, `gradesLegacy` (PO-110, K-GEOSOL106) | (Dev BE) Justin |
 | v1.11 | 2026-12-28 | Thêm §12: `answerPrinted`, `answerRevised` (PO-107, K-GEOSOL94) | (Dev BE) Justin |
 | v1.10 | 2026-12-28 | PO-106: `aiChangedAnswer` chuyển xuống từng ý (chỉ ý `khop`); `warnings` giữ ở mức bài | (Dev BE) Justin |
