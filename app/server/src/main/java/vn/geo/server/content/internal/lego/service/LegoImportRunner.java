@@ -37,6 +37,6 @@ public class LegoImportRunner implements ApplicationRunner {
 
   /** Có dòng lời giải bị từ chối thì thoát mã 1 (lỗi phải thấy được); dòng tốt đã ghi. */
   public static int exitCode(LegoImportService.Report report) {
-    return report.solutionsRejected().isEmpty() ? 0 : 1;
+    return report.solutionsRejected().isEmpty() && report.answerPrintedRejected().isEmpty() ? 0 : 1;
   }
 }

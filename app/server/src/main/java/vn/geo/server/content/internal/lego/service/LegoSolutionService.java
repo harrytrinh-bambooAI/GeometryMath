@@ -208,7 +208,8 @@ public class LegoSolutionService {
         r == null ? null : new LegoViews.SolutionResult(r.origin(), r.value(), r.text(), false),
         p.answerMatch(),
         p.answer(),
-        Boolean.TRUE.equals(p.aiChangedAnswer()));
+        Boolean.TRUE.equals(p.aiChangedAnswer()),
+        false);
   }
 
   /** BR-S2-04: cờ cảnh báo hiện một lần cho cả bài, không đổi trạng thái so khớp. */
@@ -229,6 +230,20 @@ public class LegoSolutionService {
   }
 
   private Loaded kho(String code, AuthPrincipal me) {
+    Loaded loaded = stored(code, me);
+    var printed = catalog.printed(me.orgId(), me.userId(), code).orElse(null);
+    if (printed == null) {
+      return loaded;
+    }
+    List<String> revised = List.of(mapper.readValue(printed.parts(), String[].class));
+    return new Loaded(
+        loaded.view().withPrinted(printed.printed(), revised),
+        loaded.base(),
+        loaded.saved(),
+        loaded.checkKey());
+  }
+
+  private Loaded stored(String code, AuthPrincipal me) {
     var i =
         catalog.items(List.of(code)).stream()
             .findFirst()

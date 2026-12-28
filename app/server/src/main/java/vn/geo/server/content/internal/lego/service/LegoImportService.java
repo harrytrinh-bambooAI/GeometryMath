@@ -10,11 +10,13 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -62,7 +64,9 @@ public class LegoImportService {
       List<LegoStepSolutions.Rejected> solutionsRejected,
       List<String> checksMoved,
       List<String> checksWarningOnly,
-      List<String> checksNotMoved) {}
+      List<String> checksNotMoved,
+      int answerPrintedLoaded,
+      List<LegoStepSolutions.Rejected> answerPrintedRejected) {}
 
   private record Loaded(int loaded, int unchanged, int removed) {}
 
@@ -274,6 +278,7 @@ public class LegoImportService {
     newBlocks.forEach(
         (code, block) -> documentBlocks.computeIfAbsent(code, k -> new ArrayList<>()).add(block));
     Carry carried = carry(documentBlocks, statements);
+    Printed printed = printedAnswers(dir.resolve("solfix").resolve(PRINTED), allItems, statements);
     scan.notInApp().stream()
         .collect(Collectors.groupingBy(lotOf::get, TreeMap::new, Collectors.counting()))
         .forEach((lot, n) ->
@@ -307,7 +312,9 @@ public class LegoImportService {
             scan.rejected(),
             carried.moved(),
             carried.warningOnly(),
-            carried.notMoved());
+            carried.notMoved(),
+            printed.loaded(),
+            printed.rejected());
     texts.addAll(names.values());
     repo.upsertPack(
         version,
@@ -376,6 +383,72 @@ public class LegoImportService {
               : Arrays.asList(r.origin(), r.value(), LegoSolutionService.squash(r.text())));
     }
     return sha256(mapper.writeValueAsString(out));
+  }
+
+  private static final String PRINTED = "ANSWER-PRINTED.jsonl";
+
+  private record Printed(int loaded, List<LegoStepSolutions.Rejected> rejected) {}
+
+  /**
+   * PO-107: đáp án in của bài đã đổi đáp án. Dòng lỗi được báo và giữ bản đã nạp; chỉ gỡ bản vắng
+   * mặt khi có tệp và mọi dòng đều đọc được mã bài.
+   */
+  private Printed printedAnswers(
+      Path file, Map<String, List<String>> items, Map<String, String> statements) {
+    List<LegoStepSolutions.Rejected> rejected = new ArrayList<>();
+    if (!Files.exists(file)) {
+      return new Printed(0, rejected);
+    }
+    Map<String, Map<String, Object>> rows = new LinkedHashMap<>();
+    Set<String> keep = new HashSet<>();
+    boolean mayRemove = true;
+    int number = 0;
+    for (String line : read(file).split("\n")) {
+      number++;
+      if (line.isBlank()) {
+        continue;
+      }
+      String id = null;
+      String reason = null;
+      try {
+        JsonNode n = mapper.readTree(line);
+        id = str(n, "id");
+        String text = str(n, "printed");
+        List<String> parts = new ArrayList<>();
+        n.path("parts").forEach(p -> parts.add(p.isString() ? p.asString() : null));
+        if (id == null || text == null || text.isBlank() || parts.isEmpty()) {
+          reason = "cần id, printed, parts";
+        } else if (!statements.containsKey(id)) {
+          reason = "id không có trong kho";
+        } else if (!items.get(id).containsAll(parts)) {
+          reason = "parts có ý không thuộc bài";
+        } else if (rows.containsKey(id)) {
+          reason = "trùng id";
+        } else {
+          rows.put(id, row("item", id, "printed", text, "parts", mapper.writeValueAsString(parts)));
+        }
+      } catch (JacksonException e) {
+        reason = "JSON không đọc được";
+      }
+      if (reason != null) {
+        rejected.add(new LegoStepSolutions.Rejected("solfix/" + PRINTED, number, id, reason));
+        if (id == null) {
+          mayRemove = false;
+        } else {
+          keep.add(id);
+        }
+      }
+    }
+    repo.upsertPrinted(List.copyOf(rows.values()));
+    if (mayRemove) {
+      keep.addAll(rows.keySet());
+      repo.deleteOtherPrinted(keep);
+    }
+    rejected.forEach(x ->
+        log.warn(
+            "kho Lego: từ chối đáp án in {}:{} {} ({})", x.file(), x.line(), x.id(), x.reason()));
+    log.info("kho Lego: nạp {} bản ghi đáp án in", rows.size());
+    return new Printed(rows.size(), rejected);
   }
 
   private record Carry(List<String> moved, List<String> warningOnly, List<String> notMoved) {}
@@ -502,6 +575,9 @@ public class LegoImportService {
     int bad = 0;
     if (Files.isDirectory(dir)) {
       for (Path f : jsonlFiles(dir)) {
+        if (f.endsWith(PRINTED)) {
+          continue; // đọc riêng ở printedAnswers
+        }
         for (String line : read(f).split("\n")) {
           if (line.isBlank()) {
             continue;

@@ -138,7 +138,8 @@ public final class LegoViews {
       SolutionResult result,
       String answerMatch,
       String answer,
-      boolean aiChangedAnswer) {}
+      boolean aiChangedAnswer,
+      boolean answerRevised) {}
 
   /** SOL-S3 (đang luôn rỗng). */
   public record MyReport(UUID id, String part, String target, String kind, String note) {}
@@ -163,6 +164,7 @@ public final class LegoViews {
       List<SolutionPart> solutionParts,
       String flag,
       List<String> warnings,
+      String answerPrinted,
       boolean problemReported,
       List<MyReport> myReports) {
 
@@ -177,7 +179,7 @@ public final class LegoViews {
         String source) {
       return new Item(
           code, stem, parts, choices, answer, null, null, 0, threshold, source, null, false, null,
-          null, null, null, null, List.of(), false, List.of());
+          null, null, null, null, List.of(), null, false, List.of());
     }
 
     /** Lời giải chia bước: {@code solution} là chuỗi ghép các bước, chưa tính nhãn và lượt kiểm. */
@@ -208,8 +210,47 @@ public final class LegoViews {
           solutionParts,
           flag,
           warnings,
+          null,
           false,
           List.of());
+    }
+
+    /** PO-107: đáp án in của bài và ý nào đã đổi đáp án theo tính lại. */
+    Item withPrinted(String printed, List<String> revised) {
+      return new Item(
+          code,
+          stem,
+          parts,
+          choices,
+          answer,
+          solution,
+          solutionSource,
+          confirmed,
+          threshold,
+          source,
+          myVerdict,
+          reported,
+          versionKey,
+          solutionOrigin,
+          sourcePage,
+          solutionParts == null
+              ? null
+              : solutionParts.stream()
+                  .map(p ->
+                      new SolutionPart(
+                          p.part(),
+                          p.steps(),
+                          p.result(),
+                          p.answerMatch(),
+                          p.answer(),
+                          p.aiChangedAnswer(),
+                          revised.contains(p.part())))
+                  .toList(),
+          flag,
+          warnings,
+          printed,
+          problemReported,
+          myReports);
     }
 
     Item labelled(String solution, String label, int confirmed, String verdict, boolean reported) {
@@ -232,6 +273,7 @@ public final class LegoViews {
           solutionParts,
           flag,
           warnings,
+          answerPrinted,
           problemReported,
           myReports);
     }

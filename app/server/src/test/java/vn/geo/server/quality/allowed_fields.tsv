@@ -655,6 +655,10 @@ api	api	answer	Khóa JSON của API (gặp đầu ở PracticeSetController#prev
 api	api	answerKind	Khóa JSON của API (gặp đầu ở PracticeSetController#one)	PO-65
 api	api	aiChangedAnswer	Cờ có/không: AI đã đổi đáp án ý này sau khi xem đáp án của đề (SOL-S2, PO-106, K-GEOSOL90)	PO-65
 api	api	answerMatch	Khóa JSON của API (gặp đầu ở CatalogController#detail)	PO-65
+api	api	answerPrinted	Đáp án in trong tài liệu của bài đã đổi đáp án (PO-107, K-GEOSOL94), chỉ giáo viên	PO-65
+api	api	answerPrintedLoaded	Báo cáo nạp: số bản ghi đáp án in (PO-107)	PO-65
+api	api	answerPrintedRejected	Báo cáo nạp: dòng đáp án in bị từ chối (PO-107)	PO-65
+api	api	answerRevised	Cờ có/không: ý đã đổi đáp án theo tính lại (PO-107, K-GEOSOL94)	PO-65
 api	api	answerSource	Khóa JSON của API (gặp đầu ở VariantController#ofDoc)	PO-65
 api	api	answers	Khóa JSON của API (gặp đầu ở DraftChatController#send)	PO-65
 api	api	apex	Khóa JSON của API (gặp đầu ở CatalogController#detail)	PO-65

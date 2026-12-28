@@ -231,6 +231,38 @@ public class LegoCatalogRepository {
         .update();
   }
 
+  /** Ghi bản đổi, cùng nội dung thì không đụng tới. */
+  public void upsertPrinted(List<Map<String, Object>> rows) {
+    batch(
+        """
+        INSERT INTO lego_answer_printed (item_code, printed, parts)
+        VALUES (:item, :printed, CAST(:parts AS jsonb))
+        ON CONFLICT (item_code) DO UPDATE SET printed = EXCLUDED.printed, parts = EXCLUDED.parts
+        WHERE (lego_answer_printed.printed, lego_answer_printed.parts)
+          IS DISTINCT FROM (EXCLUDED.printed, EXCLUDED.parts)
+        """,
+        rows);
+  }
+
+  public void deleteOtherPrinted(Set<String> keep) {
+    jdbc.sql("DELETE FROM lego_answer_printed WHERE NOT (item_code = ANY(:keep))")
+        .param("keep", keep.toArray(String[]::new))
+        .update();
+  }
+
+  /** {@code parts} là JSON mảng mã ý đã đổi. */
+  public record Printed(String printed, String parts) {}
+
+  public Optional<Printed> printed(UUID orgId, UUID userId, String code) {
+    return jdbc.sql(
+            "SELECT printed, parts::text FROM fn_lego_answer_printed_teacher(:org, :user, :code)")
+        .param("org", orgId)
+        .param("user", userId)
+        .param("code", code)
+        .query((rs, i) -> new Printed(rs.getString(1), rs.getString(2)))
+        .optional();
+  }
+
   public void markCarried(List<String> codes) {
     batch(
         "INSERT INTO lego_check_carried (item_code) VALUES (:code) ON CONFLICT DO NOTHING",

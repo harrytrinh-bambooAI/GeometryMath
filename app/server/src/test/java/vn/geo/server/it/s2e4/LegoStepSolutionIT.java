@@ -84,6 +84,7 @@ class LegoStepSolutionIT extends AbstractE1IT {
             "DELETE FROM lego_solution_key",
             "DELETE FROM lego_check_carried",
             "DELETE FROM lego_doc_check",
+            "DELETE FROM lego_answer_printed",
             "UPDATE lego_item SET step_source = NULL")) {
       jdbc.sql(sql).update();
     }
@@ -1122,6 +1123,80 @@ class LegoStepSolutionIT extends AbstractE1IT {
       }
     }
     Files.writeString(path, out);
+  }
+
+  // ---------------------------------------------------------------- PO-107: đáp án in
+
+  private static final String L56 = "lop11-056";
+
+  private static Map<String, Object> l56() {
+    return line(
+        L56, "ai", "claude-test", "y", part("a", "ai", "a", 2, "x"), part("b", "ai", "b", 2, "y"));
+  }
+
+  private void printedFile(String content) throws IOException {
+    Files.createDirectories(dir.resolve("solfix"));
+    Files.writeString(dir.resolve("solfix/ANSWER-PRINTED.jsonl"), content);
+  }
+
+  private static List<Boolean> revised(JsonNode item) {
+    List<Boolean> out = new ArrayList<>();
+    item.path("solutionParts").forEach(p -> out.add(p.path("answerRevised").asBoolean()));
+    return out;
+  }
+
+  @Test
+  @DisplayName(
+      "PO-107 · tệp thật 29 dòng: lop11-056 chỉ ý b; bài mang cờ không bản ghi: null/false")
+  void printedAnswers() throws Exception {
+    printedFile(Files.readString(importer.dataPath().resolve("solfix/ANSWER-PRINTED.jsonl")));
+    write("ai/b1.jsonl", l56());
+    Map<String, Object> flagged = d2();
+    flagged.put("flag", "nghi-dap-an-nguon-sai");
+    flagged.put("note", "x");
+    write("ai/b2.jsonl", flagged);
+    Report r = importer.run(dir);
+    assertThat(r.answerPrintedRejected()).isEmpty();
+    assertThat(r.answerPrintedLoaded()).isEqualTo(29);
+    JsonNode i = item(L56);
+    assertThat(i.path("answerPrinted").asString()).startsWith("a) chứng minh; b) ");
+    assertThat(revised(i)).containsExactly(false, true);
+    JsonNode other = item(D2);
+    assertThat(other.path("answerPrinted").isNull()).isTrue();
+    assertThat(revised(other)).containsExactly(false);
+
+    String rows = "SELECT string_agg(xmin::text, ',' ORDER BY item_code) FROM lego_answer_printed";
+    String before = text(rows);
+    assertThat(importer.run(dir).answerPrintedLoaded()).isEqualTo(29);
+    assertThat(text(rows)).isEqualTo(before);
+    assertThat(get(BASE + "/items/" + L56, token(ORG, TEACHER, Role.STUDENT)).statusCode())
+        .isEqualTo(403);
+    assertThat(use(L56).has("answerPrinted")).isFalse();
+  }
+
+  @Test
+  @DisplayName("PO-107 · dòng hỏng, id lạ, ý lạ: báo trong báo cáo, lượt nạp vẫn xong, giữ bản cũ")
+  void badPrintedLines() throws Exception {
+    String good = "{\"id\":\"lop11-056\",\"printed\":\"b) x\",\"parts\":[\"b\"]}\n";
+    printedFile(good);
+    write("ai/b1.jsonl", l56());
+    importer.run(dir);
+    printedFile(
+        "{\"id\":\"lop11-056\",\"printed\":\n"
+            + "{\"id\":\"khong-co-bai-nay\",\"printed\":\"x\",\"parts\":[\"\"]}\n"
+            + "{\"id\":\""
+            + D2
+            + "\",\"printed\":\"x\",\"parts\":[\"z\"]}\n");
+    Report r = importer.run(dir);
+    assertThat(r.answerPrintedRejected()).extracting(x -> x.line()).containsExactly(1, 2, 3);
+    assertThat(r.solfixBadLines()).isZero();
+    assertThat(r.solutionsLoaded() + r.solutionsUnchanged()).isEqualTo(1);
+    assertThat(LegoImportRunner.exitCode(r)).isEqualTo(1);
+    assertThat(item(L56).path("answerPrinted").asString()).isEqualTo("b) x");
+    printedFile("");
+    importer.run(dir);
+    assertThat(item(L56).path("answerPrinted").isNull()).isTrue();
+    assertThat(revised(item(L56))).containsExactly(false, false);
   }
 
   // ---------------------------------------------------------------- tệp mẫu
