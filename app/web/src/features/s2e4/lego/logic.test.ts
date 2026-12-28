@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons, gradeTenReply } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -318,4 +318,34 @@ test('BUG-LEGO-15 / báo sai: lời giải đủ số giáo viên kiểm vẫn b
   assert.equal(canReport(x, null), true);
   assert.equal(canReport(x, 'sai'), false);
   assert.equal(canReport({ solution: 'x', solutionSource: 'nguon' }, null), false);
+});
+
+const gradeEmpty = { grade: 11, message: 'Chưa có bài lớp 11 khớp các điều kiện này.', actions: ['bo-loc-lop', 'doi-dieu-kien', 'tao-moi'] };
+
+test('PO-110: thẻ lớp mang tên tầng "Lớp", bỏ lớp là không gửi G', () => {
+  assert.equal(facetName('G'), 'Lớp');
+  const layers = [layer('H', 'H.CHOP'), layer('G', 'G.11')];
+  assert.deepEqual(layerRequest(layers, 'G', 'G.12'), { layers: { H: 'H.CHOP', G: 'G.12' } });
+  assert.deepEqual(layerRequest(layers, 'G', null), { layers: { H: 'H.CHOP' } });
+});
+
+test('PO-110: lọc lớp mà 0 bài là trạng thái riêng, thắng câu hỏi kế; đúng một nút chính', () => {
+  const s = session({ layers: [layer('G', 'G.11')], next: ask, gradeEmpty });
+  assert.equal(viewKind(s), 'grade-empty');
+  assert.equal(primaryAction(s, idle), 'create');
+  assert.equal(primaryAction({ ...s, gradeEmpty: { ...gradeEmpty, actions: ['bo-loc-lop', 'doi-dieu-kien'] } }, idle), 'drop-grade');
+  assert.equal(viewKind(session({ layers: [layer('G', 'G.11')], next: ask, gradeEmpty: null })), 'ask');
+});
+
+test('PO-110: ba nút của trạng thái 0 bài theo đúng actions của máy chủ; việc lạ thì bỏ qua', () => {
+  assert.deepEqual(gradeEmptyButtons(gradeEmpty.actions).map((b) => b.label), ['Bỏ lọc lớp', 'Đổi điều kiện', 'Tạo mới với AI']);
+  assert.deepEqual(gradeEmptyButtons(['doi-dieu-kien', 'la']).map((b) => b.action), ['doi-dieu-kien']);
+});
+
+test('PO-110: câu trả lời "lớp 10" chỉ tính khi là tin cuối của trợ lý', () => {
+  const reply = { role: 'assistant' as const, text: 'Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11.' };
+  assert.equal(gradeTenReply([...said, reply]), reply.text);
+  assert.equal(gradeTenReply([reply, ...said]), null);
+  assert.equal(gradeTenReply([...said, { role: 'assistant', text: 'Thầy cô muốn hỏi gì?' }]), null);
+  assert.equal(gradeTenReply([]), null);
 });

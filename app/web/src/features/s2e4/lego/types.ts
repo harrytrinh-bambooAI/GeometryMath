@@ -188,6 +188,13 @@ export interface ImageRead {
   maxChars?: number | null;
 }
 
+/** PO-110 (FE-BE-CONTRACT §14.1): đang lọc lớp mà 0 bài. `actions` = bo-loc-lop | doi-dieu-kien | tao-moi. */
+export interface GradeEmpty {
+  grade: number;
+  message: string;
+  actions: string[];
+}
+
 /** temp1 */
 export interface Session {
   id: string;
@@ -208,6 +215,9 @@ export interface Session {
   suggestionNote?: string | null;
   /** Tổng số bài của kho gợi ý được. */
   catalogItems?: number;
+  /** PO-110: nút lớp khi chưa lọc; `[]` khi đã có thẻ `G` hoặc chưa bắt đầu. */
+  gradeOptions?: Choice[] | null;
+  gradeEmpty?: GradeEmpty | null;
 }
 
 /** Thân PUT /sessions/{id}/layers: toàn bộ nhãn đang giữ, theo tầng. */

@@ -531,8 +531,25 @@
 .lg-solsteps li + li {
   margin-top: 8px;
 }
-.lg-solsteps li::marker {
+/* Số thứ tự, icon và chữ chung một đường chân chữ, kể cả khi dòng đầu là công thức cao. */
+.lg-solsteps ol {
+  counter-reset: lg-step;
+}
+/* `li` là flex nên không còn số `list-item` của trình duyệt: tự đếm. */
+.lg-solsteps li {
+  counter-increment: lg-step;
+  display: flex;
+  align-items: baseline;
+  margin-left: -1.6em;
+}
+.lg-solsteps li::before {
+  content: counter(lg-step) '.';
+  flex: 0 0 1.6em;
   font-weight: 700;
+}
+.lg-solsteps li > div {
+  flex: 1;
+  min-width: 0;
 }
 /* PO-112: icon nổi bên trái; khối chữ (cuộn ngang) tự nằm cạnh icon, không xuống dòng riêng. */
 .lg-page .chip.lg-origin-ic {
@@ -546,13 +563,8 @@
   flex: none;
 }
 .lg-solsteps li > .lg-origin-ic {
-  float: left;
-  margin: 0.3em 8px 0 0;
-}
-.lg-solsteps li::after {
-  content: '';
-  display: block;
-  clear: both;
+  flex: none;
+  margin-right: 8px;
 }
 .lg-legend {
   display: flex;

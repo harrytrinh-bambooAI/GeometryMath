@@ -6,6 +6,7 @@ import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { charCount } from '../logic.ts';
+import { GradeEmptyCard, GradeRow, GradeTenNote } from './GradeFilter.tsx';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
@@ -300,6 +301,8 @@ export function LegoPage() {
     </section>
   );
 
+  const grades = !busy && <GradeRow options={session.gradeOptions} busy={!!busy} onPick={(code) => edit('G', code)} />;
+
   const searching = () => (
     <>
       {kind === 'start' && !busy && (
@@ -320,6 +323,7 @@ export function LegoPage() {
             </p>
           )}
           {options}
+          {grades}
         </section>
       )}
       {!busy && kind === 'ask' && next && (
@@ -328,9 +332,12 @@ export function LegoPage() {
             <MathText text={next.question} inline />
           </p>
           {options}
+          {grades}
           <p className="lg-small">Hoặc gõ câu trả lời vào ô trao đổi.</p>
         </section>
       )}
+      {!busy && <GradeEmptyCard session={session} primary={primary} onDrop={() => edit('G', null)} onAction={act} />}
+      {(kind === 'matched' || kind === 'near') && grades}
       {!busy && (kind === 'matched' || kind === 'near') && <Suggestions session={session} primary={primary} busy={!!busy} hasDraft={hasDraft} onAction={act} />}
     </>
   );
@@ -438,6 +445,7 @@ export function LegoPage() {
       ) : (
         searching()
       )}
+      {narrow && !busy && <GradeTenNote messages={session.messages} />}
       {notice && (
         <p className="lg-small" role="status" data-testid="s2e4-lego-notice">
           {notice}
