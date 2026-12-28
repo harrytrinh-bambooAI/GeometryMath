@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_solutions.py · Phiên bản: v1.00 · 2026-12-28 · (QC) Tiara
+"""check_solutions.py · Phiên bản: v1.01 · 2026-12-28 · (QC) Tiara
 
 Kiểm lời giải từng bước (README.md cùng thư mục) và so `final` với đáp án nguồn trong items/.
 
@@ -12,7 +12,8 @@ import ast, collections as C, contextlib, datetime, glob, importlib.util, io, js
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ITEMS_DIR = os.path.join(HERE, '..', 'items')
-FLAGS = {'de-thieu-du-kien', 'can-hinh', 'nghi-dap-an-nguon-sai', 'nhieu-dap-an', 'khong-giai-duoc'}
+FLAGS = {'de-thieu-du-kien', 'can-hinh', 'nghi-dap-an-nguon-sai', 'nhieu-dap-an', 'khong-giai-duoc',
+         'nguon-giai-mot-phan', 'de-mau-thuan', 'phu-thuoc-lam-tron'}  # v1.01: +3 cờ theo README v1.02
 NO_FINAL_FLAGS = {'khong-giai-duoc', 'de-thieu-du-kien'}
 STATUSES = ['khop', 'lech', 'khong-co-dap-an-nguon', 'tl-khong-so-may', 'khong-chuan-hoa-duoc']
 NUM = re.compile(r'^-?\d+(,\d+)?$')
