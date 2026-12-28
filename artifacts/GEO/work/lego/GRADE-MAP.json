@@ -1,0 +1,414 @@
+{
+ "version": "v1.00",
+ "date": "2026-12-28",
+ "owner": "(BA) Celine",
+ "note": "Theo PO-110 (SOL-PROVENANCE-PO.md v1.05, TẠM). Chỉ xét nội dung câu đang hỏi, kiến thức dùng kèm lớp dưới không tính. Gắn theo NỘI DUNG, không theo tên tệp nguồn. Căn cứ ghi theo tên mạch / chủ đề của chương trình.",
+ "C": {
+  "C.DAI": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: thể tích khối chóp, lăng trụ, chóp cụt đều; đại lượng trên hình chóp / lăng trụ"
+  },
+  "C.DT.TG": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: thể tích khối chóp, lăng trụ, chóp cụt đều; đại lượng trên hình chóp / lăng trụ"
+  },
+  "C.DT.THIET-DIEN": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.DT.XQ-TP": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: thể tích khối chóp, lăng trụ, chóp cụt đều; đại lượng trên hình chóp / lăng trụ"
+  },
+  "C.GOC.DT-DT": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.GOC.DT-MP": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.GOC.MP-MP": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.GT.DIEM": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.GT.DONG-QUY": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.GT.HINH-CHIEU": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc trong không gian (đường, mặt vuông góc)"
+  },
+  "C.GT.HINH-GI": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.GT.THIET-DIEN": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.GT.TUYEN": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.KC.CHEO": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.KC.DIEM-DT": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.KC.DIEM-MP": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.KC.DT-SS": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.KC.SS": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.MC.NGOAI": {
+   "grades": [
+    12
+   ],
+   "sure": false,
+   "basis": "CT 2006 (cũ), Hình học 12 chương II: mặt nón, mặt trụ, mặt cầu; CT 2018 không còn mặt cầu ngoại / nội tiếp như một chủ đề"
+  },
+  "C.MC.NOI": {
+   "grades": [
+    12
+   ],
+   "sure": false,
+   "basis": "CT 2006 (cũ), Hình học 12 chương II: mặt nón, mặt trụ, mặt cầu; CT 2018 không còn mặt cầu ngoại / nội tiếp như một chủ đề"
+  },
+  "C.SS.DT-DT": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.SS.DT-MP": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.SS.MP-MP": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.TT.CAT": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: thể tích khối chóp, lăng trụ, chóp cụt đều; đại lượng trên hình chóp / lăng trụ"
+  },
+  "C.TT.KHOI": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: thể tích khối chóp, lăng trụ, chóp cụt đều; đại lượng trên hình chóp / lăng trụ"
+  },
+  "C.TT.TI-SO": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: thể tích khối chóp, lăng trụ, chóp cụt đều; đại lượng trên hình chóp / lăng trụ"
+  },
+  "C.VEC": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Vectơ trong không gian"
+  },
+  "C.VEC.LUC": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Vectơ trong không gian"
+  },
+  "C.VG.DT-DT": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc trong không gian (đường, mặt vuông góc)"
+  },
+  "C.VG.DT-MP": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc trong không gian (đường, mặt vuông góc)"
+  },
+  "C.VG.MP-MP": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc trong không gian (đường, mặt vuông góc)"
+  },
+  "C.VT": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.VT.THUA-NHAN": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  }
+ },
+ "O": {
+  "O.CUC-TRI": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.DT.PT": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.DT.VTCP": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.GOC": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.HC-DX": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.KC": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.MC": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.MC.DOC": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.MC.PT": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.MP.PT": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.MP.VTPT": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.VEC": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.VEC.LUC": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.VEC.TCH": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.VEC.TOADO": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.VEC.TVH": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.VTTD": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  }
+ },
+ "rules": {
+  "TRON-XOAY": {
+   "grades": [
+    12
+   ],
+   "sure": false,
+   "basis": "CT 2006 (cũ), Hình học 12 chương II: mặt nón, mặt trụ, mặt cầu (CT 2018: hình trụ, nón, cầu dạng cơ bản ở lớp 9)",
+   "why": "nội dung chỉ học đầy đủ ở chương trình cũ; PO quyết"
+  },
+  "VEC-PHANG": {
+   "grades": [
+    12
+   ],
+   "sure": false,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12 theo PO-110; về chương trình, tích vô hướng và công của lực trong mặt phẳng đã có ở lớp 10",
+   "why": "ứng viên lớp 10: lực / vectơ chỉ trong một mặt phẳng; theo PO-110 (kho không gắn lớp 10) và sách lớp 12 đang xếp ở chương vectơ; PO chốt"
+  },
+  "OXYZ-KHONG-TOA-DO": {
+   "grades": [
+    11
+   ],
+   "sure": false,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: góc, khoảng cách, độ dài trên hình khối (đề không có toạ độ / vectơ)",
+   "why": "nhãn dạng Oxyz (đề nằm trong chương toạ độ) nhưng câu chữ là hình không gian thuần; PO quyết"
+  },
+  "OXYZ-KHONG-HINH-KHOI": {
+   "grades": [
+    12
+   ],
+   "sure": false,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)",
+   "why": "đề không ghi toạ độ / vectơ, cũng không có hình khối; lời giải phải tự đặt hệ trục; PO quyết"
+  },
+  "CO-VECTO-TOA-DO": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Vectơ trong không gian (đề nhắc vectơ / Oxyz)"
+  },
+  "CHUA-CO-NHAN": {
+   "grades": [],
+   "sure": false,
+   "basis": "bài chưa có nhãn dạng: để rỗng, không đoán (PO-110); check_grade báo lỗi cho đến khi gắn nhãn",
+   "why": "chờ gắn nhãn dạng"
+  },
+  "OXYZ-Y-CHUA-NHAN": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu) (ý chưa có mã O, đề cho trong Oxyz)"
+  }
+ }
+}
