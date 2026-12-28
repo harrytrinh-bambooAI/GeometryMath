@@ -329,6 +329,13 @@ public class LegoCatalogRepository {
     return Arrays.stream(written).sum();
   }
 
+  public List<String> gradedItems() {
+    return jdbc.sql(
+            "SELECT item_code FROM lego_item_grade -- sqllint:allow=unbounded ~3 650 mục, chỉ dùng khi nạp kho")
+        .query(String.class)
+        .list();
+  }
+
   public void deleteOtherGrades(Set<String> keep) {
     jdbc.sql("DELETE FROM lego_item_grade WHERE NOT (item_code = ANY(:keep))")
         .param("keep", keep.toArray(String[]::new))

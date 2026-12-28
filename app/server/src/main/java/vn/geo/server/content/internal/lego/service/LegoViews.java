@@ -76,7 +76,9 @@ public final class LegoViews {
       String staleAnswer,
       String myVerdict,
       boolean reported,
-      boolean aiComposed) {}
+      boolean aiComposed,
+      String solutionOrigin,
+      String gradeWarning) {}
 
   /** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
   /** {@code exact}: trùng y hệt đề đã lưu, không lưu thêm được (đừng đưa nút "Vẫn lưu"). */

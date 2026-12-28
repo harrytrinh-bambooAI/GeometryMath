@@ -406,9 +406,25 @@ public class LegoImportService {
               "tệp tag lớp vắng hoặc rỗng trong khi kho có " + items.size() + " bài: giữ lớp cũ"));
     }
     int written = rows.isEmpty() ? 0 : repo.upsertGrades(List.copyOf(rows.values()));
-    if (mayRemove && !rows.isEmpty()) {
-      keep.addAll(rows.keySet());
-      repo.deleteOtherGrades(keep);
+    if (!rows.isEmpty()) {
+      // CR-S4-22: thiếu dòng không bao giờ gỡ lớp; bài đang có lớp mà tệp không nói tới thì báo
+      Set<String> silent = new HashSet<>(repo.gradedItems());
+      silent.retainAll(items);
+      silent.removeAll(rows.keySet());
+      silent.removeAll(keep);
+      if (!silent.isEmpty()) {
+        rejected.add(
+            new LegoStepSolutions.Rejected(
+                "grade/" + GRADE,
+                0,
+                null,
+                silent.size() + " bài của kho không có dòng lớp trong tệp: giữ lớp cũ"));
+      }
+      if (mayRemove) {
+        // chỉ còn gỡ lớp của bài không còn trong kho
+        keep.addAll(items);
+        repo.deleteOtherGrades(keep);
+      }
     }
     rejected.forEach(x ->
         log.warn(

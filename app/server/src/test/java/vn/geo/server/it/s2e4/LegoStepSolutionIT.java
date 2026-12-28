@@ -544,7 +544,7 @@ class LegoStepSolutionIT extends AbstractE1IT {
 
     write("source/lop.jsonl", fxS1()); // lượt nạp sau: s9 là của AI
     importer.run(dir);
-    assertThat(suggestionOf(D1).path("solutionSource").isNull()).isTrue();
+    assertThat(suggestionOf(D1).path("solutionSource").asString()).isEqualTo("ai");
     assertThat(use(D1).path("solutionSource").asString()).isEqualTo("ai");
   }
 
@@ -1241,9 +1241,11 @@ class LegoStepSolutionIT extends AbstractE1IT {
       assertThat(i.path("solutionSource").asString()).as(code).isEqualTo(e.getValue());
       assertThat(suggestionOf(code).path("solutionSource").asString(""))
           .as(code)
-          .isEqualTo("nguon".equals(e.getValue()) ? "nguon" : "");
+          .isEqualTo(e.getValue());
       String id = open();
       JsonNode used = call("/sessions/" + id + "/use", Map.of("itemCode", code));
+      String origin = code.equals(document) ? "source" : code.equals(ai) ? "ai" : "mixed";
+      assertThat(used.path("draft").path("solutionOrigin").asString()).as(code).isEqualTo(origin);
       assertThat(used.path("draft").path("solutionSource").asString())
           .as(code)
           .isEqualTo(e.getValue());
@@ -1321,7 +1323,7 @@ class LegoStepSolutionIT extends AbstractE1IT {
 
   @Test
   @DisplayName(
-      "PO-110 · nạp lần hai không ghi gì; đổi một dòng chỉ ghi dòng đó; bỏ dòng thì gỡ tag")
+      "PO-110 · nạp lần hai không ghi gì; đổi một dòng chỉ ghi dòng đó; thiếu dòng thì giữ lớp cũ")
   void gradesTwice() throws Exception {
     gradeFile(grade(D1, "[11]", false) + grade(D2, "[12]", true));
     importer.run(dir);
@@ -1336,15 +1338,36 @@ class LegoStepSolutionIT extends AbstractE1IT {
     Report changed = importer.run(dir);
     assertThat(changed.gradesLoaded()).isEqualTo(1);
     assertGrades(item(D1), false, 11, 12);
-    assertGrades(item(D2), false);
+    // CR-S4-22: thiếu dòng không gỡ lớp
+    assertGrades(item(D2), true, 12);
+    assertThat(LegoImportRunner.exitCode(changed)).isEqualTo(1);
 
     // tệp vắng mặt: giữ bản đã nạp, báo từ chối (CR-S4-14)
     Files.delete(dir.resolve("grade/GRADE.jsonl"));
     Report absent = importer.run(dir);
     assertThat(absent.gradesLoaded() + absent.gradesUnchanged()).isZero();
     assertThat(LegoImportRunner.exitCode(absent)).isEqualTo(1);
-    assertThat(absent.itemsWithoutGrade()).isEqualTo(absent.items() - 1);
+    assertThat(absent.itemsWithoutGrade()).isEqualTo(absent.items() - 2);
     assertGrades(item(D1), false, 11, 12);
+  }
+
+  @Test
+  @DisplayName("CR-S4-22 · tệp lớp cắt cụt còn 10 dòng: giữ lớp cũ, báo số bài, thoát mã 1")
+  void truncatedGradeFileKeepsGrades() throws Exception {
+    var codes =
+        jdbc.sql("SELECT code FROM lego_item ORDER BY code LIMIT 25").query(String.class).list();
+    StringBuilder all = new StringBuilder();
+    codes.forEach(c -> all.append(grade(c, "[11]", false)));
+    gradeFile(all.toString());
+    assertThat(importer.run(dir).gradesRejected()).isEmpty();
+
+    StringBuilder cut = new StringBuilder();
+    codes.subList(0, 10).forEach(c -> cut.append(grade(c, "[11]", false)));
+    gradeFile(cut.toString());
+    Report r = importer.run(dir);
+    assertThat(r.gradesRejected()).singleElement().asString().contains("15 bài");
+    assertThat(LegoImportRunner.exitCode(r)).isEqualTo(1);
+    assertThat(text("SELECT count(*)::text FROM lego_item_grade")).isEqualTo("25");
   }
 
   @Test
