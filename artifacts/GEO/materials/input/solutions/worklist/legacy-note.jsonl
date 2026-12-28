@@ -36,3 +36,4 @@
 {"id": "oxyz-068", "note": "QC nêu: ý a từ x²+5=9 suy ra x=±2 (nguồn và đáp án kho ghi ±1)"}
 {"id": "bs2-7", "flag": "nghi-dap-an-nguon-sai", "note": "nghi đáp án nguồn sai: S_ABC = 4√3 nên S_ABMN = 3√3 và V = 3√3 (phương án C); đáp án A giữ nguyên theo đề"}
 {"id": "bs2-17", "flag": "nghi-dap-an-nguon-sai", "note": "nghi đáp án nguồn sai: lời giải ra a³√15/6 (phương án D), sách ghi Chọn A; đáp án giữ nguyên theo đề"}
+{"id": "bs2-6", "flag": "nghi-dap-an-nguon-sai", "note": "nghi đáp án nguồn sai: đề cho cạnh huyền a√2 nên đáy B = a²/2 và h = 8a (phương án B); lời giải tài liệu lấy ½(√2a)² làm diện tích đáy nên ra h = 4a, tài liệu in Chọn D; đáp án D giữ nguyên theo đề"}

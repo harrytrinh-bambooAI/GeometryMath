@@ -35,7 +35,6 @@
 {"id": "bs2-34", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-CHEO"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
 {"id": "bs2-35", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
 {"id": "bs2-36", "E": [["E.TAM", "S.MAT-DAY"], ["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
-{"id": "bs2-37", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
 {"id": "bs2-38", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
 {"id": "bs2-39", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
 {"id": "bs2-40", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
