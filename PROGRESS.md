@@ -12,13 +12,15 @@ App: `artifacts/GEO/work/lego/SOL-PROVENANCE-PO.md` v1.00 (PO-86…91) + `SOL-ST
 
 Đang chạy (queue repo chính `.claude/queue.md`, tiến độ `.claude/progress/`):
 - K-GEOSOL19 (BA) Celine · Fable · b4 120 bài → solutions/ai/b4.jsonl · ba-celine-sol19.md
+- K-GEOSOL20 (QC) Helen · Sonnet · soát bước lời giải AI b3 (13 bắt buộc + 30 mẫu, worklist/qc-ai-r2.ids.json) → REVIEW-AI2.md + solutions/fix/REVIEW-AI2.jsonl · qc-helen-sol20.md
+- K-GEOSOL21 (QC) Tiara · Sonnet · rà đề bị cắt / sai dạng lô oxyzd3 (81 bài) → REVIEW-OXD3.md + solfix/REVIEW-OXD3.jsonl (CHƯA áp; áp xong thì AI giải lại các bài bị ảnh hưởng) · qc-tiara-sol21.md
 
 Vòng lặp khi một đợt AI xong (làm tới khi make_batch báo còn 0):
 1. `python3 artifacts/GEO/materials/input/solutions/check_solutions.py` (lỗi 0) → `git add solutions/ai/b<N>.jsonl` → commit.
 2. `python3 artifacts/GEO/materials/input/solutions/worklist/make_batch.py b<N+1> 120 ALL --pool-all` (hết bài có đáp án thì thêm `--no-answer-ok`).
 3. `queue.py … add K-GEOSOL<n> …` + `--agent Celine set … running` (check: `cd <worktree> && python3 …check_solutions.py`) → Agent `(BA) Celine`, model fable, brief như K-GEOSOL19 (đổi số đợt, tệp, thành phần lô).
 4. Mỗi 2 đợt: (QC) Helen soát bài có cờ / first_final / lệch + 40 mẫu (brief như K-GEOSOL16) → REVIEW-AI<k>.md.
-Song song (2 chỗ Sonnet đang trống): inbox SOL-ALL việc con 13 (PO Mia quyết bài nguồn / đề tự sai + 3 câu hỏi BA), 16 (QC rà lô oxyzd3 đề bị cắt), 17 (áp vá REVIEW-AI1), 18 (danh sách nghi đáp án đề sai cho giáo viên).
+Việc Sonnet kế tiếp khi trống chỗ: inbox SOL-ALL việc con 13 (PO Mia quyết bài nguồn / đề tự sai + 3 câu hỏi BA), 16 (QC rà lô oxyzd3 đề bị cắt), 17 (áp vá REVIEW-AI1), 18 (danh sách nghi đáp án đề sai cho giáo viên).
 
 Đã xong (nhánh worktree-geo-input-lego, CHƯA push — H-01): 0ccde63 → 5864a4e (SOL-ALL: quy ước, 3 đợt AI, 4 đợt chép nguồn, 6 lượt soát, story app).
 Chờ Harry (repo chính `.claude/boards/OWNER.md` v1.12): H-11 (code phần app: S1 / S1–S3 / chưa), H-10 (lời giải chép nguyên văn có cho người ngoài đội xem), H-09, H-01, H-03, H-06, H-07, H-08; cách đóng thẻ K-GEOSOL1–8, 10 còn [running] dù đã nghiệm thu (LESSONS L-03).
