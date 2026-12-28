@@ -81,6 +81,9 @@ class LegoStepSolutionIT extends AbstractE1IT {
             "UPDATE lego_session SET saved = NULL",
             "DELETE FROM lego_solution_check",
             "DELETE FROM lego_item_solution",
+            "DELETE FROM lego_solution_key",
+            "DELETE FROM lego_check_carried",
+            "DELETE FROM lego_doc_check",
             "UPDATE lego_item SET step_source = NULL")) {
       jdbc.sql(sql).update();
     }
@@ -892,18 +895,7 @@ class LegoStepSolutionIT extends AbstractE1IT {
 
   /** Đổi đáp án của đề trong bản sao items/ của ca kiểm. */
   private void sourceAnswer(String id, String answer) throws IOException {
-    Path file = dir.resolve("items/" + lotOf(id));
-    StringBuilder out = new StringBuilder();
-    for (String line : Files.readAllLines(file)) {
-      if (!line.isBlank()) {
-        var n = (tools.jackson.databind.node.ObjectNode) mapper.readTree(line);
-        if (id.equals(n.path("id").asString())) {
-          n.put("answer", answer);
-        }
-        out.append(mapper.writeValueAsString(n)).append('\n');
-      }
-    }
-    Files.writeString(file, out);
+    edit("items/" + lotOf(id), id, "answer", answer);
   }
 
   private static List<String> matches(JsonNode item) {
@@ -921,6 +913,215 @@ class LegoStepSolutionIT extends AbstractE1IT {
           part(String.valueOf("abcd".charAt(k)), origin, "x", 2, String.valueOf(fin.charAt(k)));
     }
     return line(id, origin, by, fin, parts);
+  }
+
+  // ---------------------------------------------------------------- PO-101, PO-104, PO-105
+
+  /** Đề D1…: bản một khối của tài liệu (solution_source = nguon) trong bản sao items/ + final/. */
+  private void blockSolution(String id, String solution) throws IOException {
+    edit("items/" + lotOf(id), id, "solution", solution);
+    edit("final/" + lotOf(id), id, "solution_source", "nguon");
+  }
+
+  private static String d1Block() {
+    return java.util.stream.IntStream.rangeClosed(1, 9)
+        .mapToObj(n -> "Chép bước " + n)
+        .collect(java.util.stream.Collectors.joining("  \n\n"));
+  }
+
+  private JsonNode vote(int tc, String ref, String verdict) throws Exception {
+    Map<String, Object> body =
+        map(
+            ref.length() == 36 && ref.charAt(8) == '-' ? "docId" : "itemCode",
+            ref,
+            "verdict",
+            verdict);
+    return ok(
+        postJson(
+            BASE + "/solutions/check",
+            token(ORG, teacher(tc), Role.TEACHER),
+            mapper.writeValueAsString(body)));
+  }
+
+  private static UUID teacher(int tc) {
+    return UUID.fromString(String.format("00000000-0000-7000-8002-%012d", 841000000L + tc * 100L));
+  }
+
+  private JsonNode itemAs(int tc, String code) throws Exception {
+    return ok(get(BASE + "/items/" + code, token(ORG, teacher(tc), Role.TEACHER)));
+  }
+
+  private String votes() {
+    return text(
+        "SELECT coalesce(string_agg(concat_ws('|', user_id, solution_hash, verdict, updated_at,"
+            + " reported_at), ';' ORDER BY user_id, solution_hash), '') FROM lego_solution_check");
+  }
+
+  @Test
+  @DisplayName(
+      "PO-101 (a)(c)(f) · chữ trùng: chuyển mọi lượt; nạp lại không nhân đôi, không ghi đè")
+  void votesFollowTheSameText() throws Exception {
+    blockSolution(D1, d1Block());
+    importer.run(dir);
+    vote(35, D1, "dung");
+    vote(36, D1, "dung");
+    vote(37, D1, "sai");
+    vote(38, D1, "dung");
+    write("source/lop.jsonl", d1());
+    Report r = importer.run(dir);
+    assertThat(r.checksMoved()).containsExactly(D1);
+    assertThat(r.checksWarningOnly()).isEmpty();
+    assertThat(r.checksNotMoved()).isEmpty();
+    JsonNode i = itemAs(37, D1);
+    assertThat(i.path("confirmed").asInt()).isEqualTo(1);
+    assertThat(i.path("reported").asBoolean()).isTrue();
+    assertThat(i.path("myVerdict").asString()).isEqualTo("sai");
+    assertThat(itemAs(38, D1).path("myVerdict").asString()).isEqualTo("dung");
+
+    vote(37, D1, "dung"); // lượt mới trên bản mới
+    String after = votes();
+    Report again = importer.run(dir);
+    assertThat(again.checksMoved()).isEmpty();
+    assertThat(votes()).isEqualTo(after);
+    assertThat(itemAs(37, D1).path("myVerdict").asString()).isEqualTo("dung");
+
+    JsonNode cleared = vote(39, D1, "dung"); // đúng sau báo sai: 38, 37, 39
+    assertThat(cleared.path("reported").asBoolean()).isFalse();
+    assertThat(cleared.path("confirmed").asInt()).isEqualTo(3);
+  }
+
+  @Test
+  @DisplayName(
+      "PO-101 (b)(f) · không trùng: lượt đúng về 0, cảnh báo của tài liệu vẫn còn, gỡ được")
+  void onlyTheWarningFollowsChangedText() throws Exception {
+    blockSolution(D1, "Một khối chữ khác");
+    blockSolution(D2, "Khối của bài hai");
+    importer.run(dir);
+    vote(35, D1, "dung");
+    vote(36, D1, "sai");
+    vote(35, D2, "dung");
+    write("source/lop.jsonl", d1());
+    write("ai/b1.jsonl", d2());
+    Report r = importer.run(dir);
+    assertThat(r.checksMoved()).isEmpty();
+    assertThat(r.checksWarningOnly()).containsExactly(D1);
+    assertThat(r.checksNotMoved()).containsExactly(D2);
+    assertThat(itemAs(35, D1).path("confirmed").asInt()).isZero();
+    assertThat(itemAs(35, D1).path("myVerdict").isNull()).isTrue();
+    assertThat(itemAs(35, D1).path("reported").asBoolean()).isTrue();
+    assertThat(itemAs(35, D2).path("reported").asBoolean()).isFalse();
+    vote(35, D1, "dung");
+    vote(37, D1, "dung");
+    JsonNode cleared = vote(38, D1, "dung");
+    assertThat(cleared.path("reported").asBoolean()).isFalse();
+    assertThat(cleared.path("confirmed").asInt()).isEqualTo(3);
+  }
+
+  @Test
+  @DisplayName("PO-101 · có kết quả AI soạn là KHÔNG trùng dù chữ bước trùng")
+  void anAiResultIsNewText() throws Exception {
+    blockSolution(D1, d1Block());
+    importer.run(dir);
+    vote(35, D1, "dung");
+    Map<String, Object> l = fxS1();
+    step(l, 0, 8).put("origin", "source");
+    result(l, 0).put("origin", "ai");
+    write("source/lop.jsonl", l);
+    Report r = importer.run(dir);
+    assertThat(r.checksMoved()).isEmpty();
+    assertThat(r.checksNotMoved()).containsExactly(D1);
+    assertThat(item(D1).path("confirmed").asInt()).isZero();
+  }
+
+  @Test
+  @DisplayName("PO-104 (d) · kho đổi: bản nháp giữ cảnh báo, bài kho đếm từ 0; đổi nhãn thì chung")
+  void draftKeepsItsOwnVotes() throws Exception {
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    String session = open();
+    String doc =
+        call("/sessions/" + session + "/use", Map.of("itemCode", D2))
+            .path("draft")
+            .path("id")
+            .asString();
+    vote(35, D2, "dung");
+    vote(36, D2, "sai");
+
+    Map<String, Object> relabelled = d2(); // chỉ đổi chữ của kết quả thì là bản mới
+    result(relabelled, 0).put("value", "D");
+    relabelled.put("final", "D");
+    write("ai/b1.jsonl", relabelled);
+    importer.run(dir);
+    assertThat(item(D2).path("reported").asBoolean()).isFalse();
+    assertThat(draft(session).path("reported").asBoolean()).isTrue();
+
+    Map<String, Object> changed = d2();
+    step(changed, 0, 1).put("text", "Bước đã sửa chữ");
+    write("ai/b1.jsonl", changed);
+    importer.run(dir);
+    assertThat(item(D2).path("confirmed").asInt()).isZero();
+    assertThat(item(D2).path("reported").asBoolean()).isFalse();
+    JsonNode kept = draft(session);
+    assertThat(kept.path("reported").asBoolean()).isTrue();
+    assertThat(kept.path("confirmed").asInt()).isZero(); // lượt đúng trước lần báo sai
+    vote(35, doc, "dung"); // nháp là của giáo viên 35
+    assertThat(draft(session).path("confirmed").asInt()).isEqualTo(1);
+    assertThat(item(D2).path("confirmed").asInt()).isZero();
+  }
+
+  @Test
+  @DisplayName("PO-104 · chữ và kết quả như cũ, chỉ đổi mã/nhãn bước: kho dùng chung lượt kiểm")
+  void sameTextSharesVotes() throws Exception {
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    vote(35, D1, "dung");
+    String key = item(D1).path("versionKey").asString();
+    write("source/lop.jsonl", fxS1()); // s9 đổi nhãn sang ai
+    importer.run(dir);
+    assertThat(item(D1).path("versionKey").asString()).isNotEqualTo(key);
+    assertThat(itemAs(35, D1).path("confirmed").asInt()).isEqualTo(1);
+    assertThat(itemAs(35, D1).path("myVerdict").asString()).isEqualTo("dung");
+  }
+
+  @Test
+  @DisplayName("PO-105 (e) · 'Dùng bài' nhiều lần cùng chữ chỉ thêm tối đa một phiên bản")
+  void useDoesNotDuplicateVersions() throws Exception {
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    String session = open();
+    Map<String, String> body = Map.of("itemCode", D2);
+    String draftId =
+        call("/sessions/" + session + "/use", body).path("draft").path("id").asString();
+    Map<String, Object> changed = d2();
+    step(changed, 0, 1).put("text", "Bước đã sửa chữ");
+    write("ai/b1.jsonl", changed);
+    importer.run(dir);
+    for (int n = 0; n < 3; n++) {
+      call("/sessions/" + session + "/use", body);
+    }
+    assertThat(
+            text(
+                "SELECT latest_version::text FROM solution_doc WHERE draft_id = '" + draftId + "'"))
+        .isEqualTo("2");
+  }
+
+  private JsonNode draft(String session) throws Exception {
+    return ok(get(BASE + "/sessions/" + session, teacher())).path("draft");
+  }
+
+  private void edit(String file, String id, String field, String value) throws IOException {
+    Path path = dir.resolve(file);
+    StringBuilder out = new StringBuilder();
+    for (String line : Files.readAllLines(path)) {
+      if (!line.isBlank()) {
+        var n = (tools.jackson.databind.node.ObjectNode) mapper.readTree(line);
+        if (id.equals(n.path("id").asString())) {
+          n.put(field, value);
+        }
+        out.append(mapper.writeValueAsString(n)).append('\n');
+      }
+    }
+    Files.writeString(path, out);
   }
 
   // ---------------------------------------------------------------- tệp mẫu

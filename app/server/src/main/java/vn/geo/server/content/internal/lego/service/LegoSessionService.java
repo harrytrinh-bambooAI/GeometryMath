@@ -539,13 +539,12 @@ public class LegoSessionService {
             put(map, d.statement(), d.docId(), own.solutionVersion(), i.answer(), loaded.base());
           } else if (i.solution() != null) {
             UUID docId = d.docId() != null ? d.docId() : newDoc(d, me, i);
-            // phiên bản 1 = lời giải gốc; phiên bản sau có thể thuộc chữ đề đã đổi rồi hoàn tác.
-            // SOL-S1: kho nạp lời giải mới thì sổ cũ còn chữ cũ; thêm phiên bản, không gắn nhãn
-            // của bản mới cho chữ cũ
-            int version =
-                i.versionKey() == null || solutions.stepsOf(docId, 1).equals(steps(i.solution()))
-                    ? 1
-                    : addVersion(docId, steps(i.solution()));
+            // PO-105: chữ này đã có ở một phiên bản thì trỏ lại bản mới nhất; chưa có mới thêm
+            int version = d.docId() == null ? 1 : versionWith(docId, loaded);
+            // PO-104: nháp giữ khoá lượt kiểm của đúng bản kho lúc này
+            if (i.versionKey() != null) {
+              saves.bindKey(docId, version, loaded.checkKey());
+            }
             put(map, d.statement(), docId, version, i.answer(), loaded.base());
           } else {
             keep(r, d.statement(), map);
@@ -563,6 +562,27 @@ public class LegoSessionService {
           saves.setSaved(id, null);
         });
     return view(id);
+  }
+
+  /**
+   * Phiên bản mới nhất đúng chữ lời giải hiện hành (bỏ khác biệt khoảng trắng) VÀ cùng khoá lượt
+   * kiểm (cùng chữ mà kết quả đã đổi là lời giải khác, PO-104); không có thì thêm một phiên bản.
+   */
+  private int versionWith(UUID docId, LegoSolutionService.Loaded loaded) {
+    List<String> wanted = steps(loaded.view().solution());
+    String text = LegoSolutionService.squash(String.join("\n", wanted));
+    for (int v = solutionRepo.doc(docId).orElseThrow().latestVersion(); v >= 1; v--) {
+      String stored = String.join("\n", solutions.stepsOf(docId, v));
+      if (LegoSolutionService.squash(stored).equals(text)
+          && loaded
+              .checkKey()
+              .equals(
+                  solution.checkKey(
+                      LegoSolutionService.statementOf(loaded.view()), stored, docId, v))) {
+        return v;
+      }
+    }
+    return addVersion(docId, wanted);
   }
 
   /**
@@ -1254,12 +1274,14 @@ public class LegoSessionService {
     String source = null;
     String machine = "ai_figure".equals(d.status()) ? "review" : "unchecked";
     String note = null;
+    String checkKey = null;
     if (entry.isObject()) {
       UUID docId = UUID.fromString(entry.path("docId").asString());
       int version = entry.path("version").asInt();
       text_ = String.join("\n", solutions.stepsOf(docId, version));
       answer = entry.hasNonNull("answer") ? entry.get("answer").asString() : null;
       source = entry.path("source").asString();
+      checkKey = solution.checkKey(d.statement(), text_, docId, version);
       var v = solutionRepo.version(docId, version).orElse(null);
       if (v != null && v.checkedAt() != null) {
         machine = "verified".equals(v.machineStatus()) ? "ok" : "review";
@@ -1272,7 +1294,7 @@ public class LegoSessionService {
               .map(doc -> SolutionViews.reviewReason(doc.figureSource()))
               .orElse(null);
     }
-    var label = solution.label(source, d.statement(), text_);
+    var label = solution.label(source, checkKey);
     // đề đổi mà chưa có lời giải mới: trả bản cũ riêng ra, không coi là lời giải của đề này
     String staleText = null;
     String staleAnswer = null;
@@ -1325,7 +1347,7 @@ public class LegoSessionService {
         staleText != null,
         staleText,
         staleAnswer,
-        solution.myVerdict(r.ownerId(), d.statement(), text_),
+        solution.myVerdict(r.ownerId(), checkKey),
         label.reported());
   }
 }

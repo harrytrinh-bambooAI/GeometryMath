@@ -280,6 +280,28 @@ public class LegoContributionRepository {
         .update();
   }
 
+  /** PO-104: khoá lượt kiểm mà phiên bản này trong sổ lời giải đã gắn. */
+  public Optional<String> boundKey(UUID docId, int version) {
+    return jdbc.sql(
+            "SELECT check_key FROM lego_doc_check"
+                + " WHERE org_id = :orgId AND doc_id = :doc AND version = :version")
+        .param("doc", docId)
+        .param("version", version)
+        .query(String.class)
+        .optional();
+  }
+
+  /** Gắn một lần: phiên bản đã có khoá thì giữ nguyên. */
+  public void bindKey(UUID docId, int version, String checkKey) {
+    jdbc.sql(
+            "INSERT INTO lego_doc_check (org_id, doc_id, version, check_key)"
+                + " VALUES (:orgId, :doc, :version, :key) ON CONFLICT DO NOTHING")
+        .param("doc", docId)
+        .param("version", version)
+        .param("key", checkKey)
+        .update();
+  }
+
   // ---------------------------------------------------------------- phiên
 
   public Optional<String> saved(UUID sessionId) {

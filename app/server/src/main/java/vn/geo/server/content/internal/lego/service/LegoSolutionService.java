@@ -46,7 +46,8 @@ public class LegoSolutionService {
    * @param base nguồn gốc của lời giải (nguon | ai), chưa tính lượt kiểm; null khi chưa có
    * @param saved bản ghi đã lưu khi là đề của giáo viên
    */
-  record Loaded(LegoViews.Item view, String base, LegoContributionRepository.Row saved) {}
+  record Loaded(
+      LegoViews.Item view, String base, LegoContributionRepository.Row saved, String checkKey) {}
 
   /**
    * @param confirmed lượt "đúng" sau lần báo sai gần nhất, không vượt ngưỡng (BUG-LEGO-28)
@@ -131,11 +132,8 @@ public class LegoSolutionService {
 
   // ---------------------------------------------------------------- nhãn nguồn
 
-  Label label(String base, String statement, String solution) {
-    if (solution == null || solution.isBlank() || base == null) {
-      return new Label(null, 0, false);
-    }
-    return labelOf(base, versionOf(statement, solution));
+  Label label(String base, String checkKey) {
+    return checkKey == null || base == null ? new Label(null, 0, false) : labelOf(base, checkKey);
   }
 
   private Label labelOf(String base, String version) {
@@ -147,11 +145,8 @@ public class LegoSolutionService {
         !agreed && tally.lastReport() != null);
   }
 
-  String myVerdict(UUID userId, String statement, String solution) {
-    if (solution == null || solution.isBlank()) {
-      return null;
-    }
-    return verdictOf(userId, versionOf(statement, solution));
+  String myVerdict(UUID userId, String checkKey) {
+    return checkKey == null ? null : verdictOf(userId, checkKey);
   }
 
   private String verdictOf(UUID userId, String hash) {
@@ -173,12 +168,34 @@ public class LegoSolutionService {
   }
 
   /**
-   * Khoá gắn lượt kiểm của một chuỗi: đúng chữ của một lời giải chia bước thì là versionKey của nó
-   * (bản nháp chỉ giữ chuỗi), còn lại giữ cách băm cũ.
+   * Khoá gắn lượt kiểm của một chuỗi (PO-104: theo chữ thầy cô đang xem). Phiên bản sổ tạo từ "Dùng
+   * bài" giữ khoá lúc đó; chuỗi đúng chữ một lời giải chia bước đã nạp thì dùng khoá của nó; còn
+   * lại băm chữ.
+   *
+   * @param docId, version phiên bản trong sổ chứa chuỗi này; null khi không có
    */
-  private String versionOf(String statement, String solution) {
+  String checkKey(String statement, String solution, UUID docId, Integer version) {
+    if (solution == null || solution.isBlank()) {
+      return null;
+    }
+    if (docId != null && version != null) {
+      var bound = repo.boundKey(docId, version);
+      if (bound.isPresent()) {
+        return bound.get();
+      }
+    }
     String text = hash(statement, solution);
-    return catalog.solutionVersion(text).orElse(text);
+    var known = catalog.solutionKey(text).orElse(null);
+    if (known == null) {
+      return text;
+    }
+    if (!known.carried()) {
+      var own = repo.tally(text);
+      if (own.right() > 0 || own.lastReport() != null) {
+        return text;
+      }
+    }
+    return known.checkKey();
   }
 
   private static LegoViews.SolutionPart part(LegoStepSolutions.Part p) {
@@ -275,7 +292,7 @@ public class LegoSolutionService {
         repo.aiSolution(me.orgId(), me.userId(), view.code(), key(statementOf(view)));
     return kept.isPresent()
         ? solved(view, me, "ai", kept.get(), saved)
-        : new Loaded(view, null, saved);
+        : new Loaded(view, null, saved, null);
   }
 
   private Loaded solved(
@@ -284,16 +301,18 @@ public class LegoSolutionService {
       String base,
       String solution,
       LegoContributionRepository.Row saved) {
-    Label l = label(base, statementOf(i), solution);
-    return new Loaded(
-        i.labelled(
+    String key =
+        checkKey(
+            statementOf(i),
             solution,
-            l.source(),
-            l.confirmed(),
-            myVerdict(me.userId(), statementOf(i), solution),
-            l.reported()),
+            saved == null ? null : saved.docId(),
+            saved == null ? null : saved.solutionVersion());
+    Label l = label(base, key);
+    return new Loaded(
+        i.labelled(solution, l.source(), l.confirmed(), myVerdict(me.userId(), key), l.reported()),
         base,
-        saved);
+        saved,
+        key);
   }
 
   /** SOL-S1: nguồn gốc nguon chỉ khi mọi bước và kết quả của tài liệu; lượt kiểm gắn versionKey. */
@@ -304,7 +323,7 @@ public class LegoSolutionService {
     List<LegoViews.SolutionPart> parts = stored.stream().map(LegoSolutionService::part).toList();
     String solution = LegoStepSolutions.join(stored);
     String base = "source".equals(s.origin()) ? "nguon" : "ai";
-    Label l = labelOf(base, s.versionKey());
+    Label l = labelOf(base, s.checkKey());
     return new Loaded(
         view.withSteps(
                 solution,
@@ -318,10 +337,11 @@ public class LegoSolutionService {
                 solution,
                 l.source(),
                 l.confirmed(),
-                verdictOf(me.userId(), s.versionKey()),
+                verdictOf(me.userId(), s.checkKey()),
                 l.reported()),
         base,
-        null);
+        null,
+        s.checkKey());
   }
 
   /**
@@ -368,10 +388,15 @@ public class LegoSolutionService {
   // ---------------------------------------------------------------- kiểm lời giải
 
   /** {@code version} khác null: lời giải chia bước, lượt kiểm gắn vào versionKey. */
-  private record Target(String statement, String solution, String base, String version) {
-    Target(String statement, String solution, String base) {
-      this(statement, solution, base, null);
-    }
+  private record Target(String statement, String solution, String base, String checkKey) {}
+
+  private Target savedTarget(String statement, LegoContributionRepository.Row r) {
+    String solution = savedSolution(r);
+    return new Target(
+        statement,
+        solution,
+        r.solutionSource(),
+        checkKey(statement, solution, r.docId(), r.solutionVersion()));
   }
 
   /** {@code ref} = mã bài (kho hoặc đã lưu), id nháp, hoặc id tài liệu của đề đã lưu. */
@@ -384,7 +409,7 @@ public class LegoSolutionService {
     if (t.solution() == null || t.solution().isBlank()) {
       throw new AppException(ErrorCode.CONFLICT, "Bài chưa có lời giải để kiểm");
     }
-    String version = t.version() != null ? t.version() : versionOf(t.statement(), t.solution());
+    String version = t.checkKey();
     repo.vote(me.userId(), version, ref, verdict);
     Label l = t.base() == null ? new Label(null, 0, false) : labelOf(t.base(), version);
     return new LegoViews.CheckResult(l.source(), l.confirmed(), threshold, l.reported());
@@ -396,8 +421,7 @@ public class LegoSolutionService {
       id = UUID.fromString(ref == null ? "" : ref);
     } catch (IllegalArgumentException e) {
       Loaded l = load(ref, me);
-      return new Target(
-          statementOf(l.view()), l.view().solution(), l.base(), l.view().versionKey());
+      return new Target(statementOf(l.view()), l.view().solution(), l.base(), l.checkKey());
     }
     Optional<DraftRow> draft = drafts.draft(id).filter(d -> d.ownerId().equals(me.userId()));
     if (draft.isPresent()) {
@@ -410,18 +434,20 @@ public class LegoSolutionService {
         // phiên này không giữ lời giải: đề đã chốt đúng chữ này thì dùng bản đã lưu
         var kept = repo.byKey(me.userId(), key(statement)).orElse(null);
         return kept == null
-            ? new Target(statement, null, null)
-            : new Target(statement, savedSolution(kept), kept.solutionSource());
+            ? new Target(statement, null, null, null)
+            : savedTarget(statement, kept);
       }
-      String steps =
-          String.join(
-              "\n",
-              solutions.stepsOf(
-                  UUID.fromString(entry.path("docId").asString()), entry.path("version").asInt()));
-      return new Target(statement, steps, entry.path("source").asString());
+      UUID docId = UUID.fromString(entry.path("docId").asString());
+      int version = entry.path("version").asInt();
+      String steps = String.join("\n", solutions.stepsOf(docId, version));
+      return new Target(
+          statement,
+          steps,
+          entry.path("source").asString(),
+          checkKey(statement, steps, docId, version));
     }
     var saved =
         repo.byDoc(me.userId(), id).orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
-    return new Target(saved.statement(), savedSolution(saved), saved.solutionSource());
+    return savedTarget(saved.statement(), saved);
   }
 }

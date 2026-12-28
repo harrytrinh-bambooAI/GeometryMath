@@ -27,6 +27,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.content.internal.lego.repo.LegoCatalogRepository;
+import vn.geo.server.content.internal.lego.repo.LegoContributionRepository;
 
 /**
  * Lệnh nạp kho Lego (BE-2, TECH-LEGO-UX §3(a)): đọc {@code materials/input} (chỉ đọc): đề (items),
@@ -58,13 +59,18 @@ public class LegoImportService {
       int solutionsUnchanged,
       int solutionsRemoved,
       int solutionsNotInApp,
-      List<LegoStepSolutions.Rejected> solutionsRejected) {}
+      List<LegoStepSolutions.Rejected> solutionsRejected,
+      List<String> checksMoved,
+      List<String> checksWarningOnly,
+      List<String> checksNotMoved) {}
 
   private record Loaded(int loaded, int unchanged, int removed) {}
 
   private record Solfix(Map<String, String> solutions, int badLines) {}
 
   private final LegoCatalogRepository repo;
+  private final LegoContributionRepository contributions;
+  private final int threshold;
   private final JsonMapper mapper;
   private final TransactionTemplate tx;
   private final String dataDir;
@@ -72,11 +78,15 @@ public class LegoImportService {
 
   public LegoImportService(
       LegoCatalogRepository repo,
+      LegoContributionRepository contributions,
+      @Value("${geo.lego.confirm-threshold:3}") int threshold,
       JsonMapper mapper,
       TransactionTemplate tx,
       @Value("${geo.lego.data-dir:artifacts/GEO/materials/input}") String dataDir,
       @Value("${geo.lego.taxonomy:artifacts/GEO/work/lego/taxonomy.json}") String taxonomyFile) {
     this.repo = repo;
+    this.contributions = contributions;
+    this.threshold = threshold;
     this.mapper = mapper;
     this.tx = tx;
     this.dataDir = dataDir;
@@ -155,6 +165,7 @@ public class LegoImportService {
     List<String> dirty = new ArrayList<>();
     List<String> texts = new ArrayList<>();
     List<String> hashes = new ArrayList<>();
+    Map<String, String> newBlocks = new HashMap<>();
     int parts = 0;
     int noDomain = 0;
     int added = 0;
@@ -225,6 +236,9 @@ public class LegoImportService {
               "labels", label.toString(),
               "sourceLabel", it.path("source_label").asString(),
               "status", "chot");
+      if ("nguon".equals(label.path("solution_source").asString()) && solution != null) {
+        newBlocks.put(code, solution);
+      }
       String hash = sha256(mapper.writeValueAsString(item));
       item.put("hash", hash);
       hashes.add(hash);
@@ -239,6 +253,10 @@ public class LegoImportService {
     int changed = dirty.size() - added;
     List<String> gone = List.copyOf(old.keySet());
 
+    Map<String, List<String>> documentBlocks = new HashMap<>();
+    repo.documentSolutions()
+        .forEach((code, block) ->
+            documentBlocks.computeIfAbsent(code, k -> new ArrayList<>()).add(block));
     repo.upsertNodes(nodes);
     repo.deleteOtherNodes(List.copyOf(facetOf.keySet()));
     repo.insertForms(List.copyOf(forms.values()));
@@ -253,6 +271,9 @@ public class LegoImportService {
         LegoAnswerMatch.apply(
             scan.solutions(), byCode, dataPath().resolve("solutions/check_solutions.py"), mapper);
     Loaded sol = solutions(scan, matched, oldSolutions, statements);
+    newBlocks.forEach(
+        (code, block) -> documentBlocks.computeIfAbsent(code, k -> new ArrayList<>()).add(block));
+    Carry carried = carry(documentBlocks, statements);
     scan.notInApp().stream()
         .collect(Collectors.groupingBy(lotOf::get, TreeMap::new, Collectors.counting()))
         .forEach((lot, n) ->
@@ -283,7 +304,10 @@ public class LegoImportService {
             sol.unchanged(),
             sol.removed(),
             scan.notInApp().size(),
-            scan.rejected());
+            scan.rejected(),
+            carried.moved(),
+            carried.warningOnly(),
+            carried.notMoved());
     texts.addAll(names.values());
     repo.upsertPack(
         version,
@@ -315,8 +339,11 @@ public class LegoImportService {
               "provenance", mapper.writeValueAsString(s.provenance()),
               "versionKey", versionKey(statements.get(code), s.parts()),
               "textKey",
-                  LegoSolutionService.hash(
-                      statements.get(code), LegoStepSolutions.join(s.parts())));
+                  LegoSolutionService.hash(statements.get(code), LegoStepSolutions.join(s.parts())),
+              "resultKey", resultKey(s.parts()),
+              "carried",
+                  s.parts().stream()
+                      .noneMatch(p -> p.result() != null && "ai".equals(p.result().origin())));
       String hash = sha256(mapper.writeValueAsString(row));
       row.put("hash", hash);
       if (!hash.equals(old.get(code))) {
@@ -336,6 +363,80 @@ public class LegoImportService {
     repo.deleteSolutions(gone);
     repo.refreshStepSources();
     return new Loaded(rows.size(), scan.solutions().size() - rows.size(), gone.size());
+  }
+
+  /** Giá trị, chữ, nhãn của kết quả từng ý (PO-104: khác kết quả là bản khác). */
+  private String resultKey(List<LegoStepSolutions.Part> parts) {
+    List<Object> out = new ArrayList<>();
+    for (var p : parts) {
+      var r = p.result();
+      out.add(
+          r == null
+              ? List.of()
+              : Arrays.asList(r.origin(), r.value(), LegoSolutionService.squash(r.text())));
+    }
+    return sha256(mapper.writeValueAsString(out));
+  }
+
+  private record Carry(List<String> moved, List<String> warningOnly, List<String> notMoved) {}
+
+  /**
+   * PO-101: lần chia bước đầu tiên của mỗi bài, lượt kiểm trên bản một khối trùng chữ chuyển trọn
+   * sang bản chia bước; không trùng thì chỉ cảnh báo đang bật của bản một khối CỦA TÀI LIỆU.
+   *
+   * @param documentBlocks mã bài -> các bản một khối của tài liệu (đang lưu và vừa đọc)
+   */
+  private Carry carry(Map<String, List<String>> documentBlocks, Map<String, String> statements) {
+    Carry out = new Carry(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+    var pending = repo.uncarriedSolutions();
+    var voted = repo.votedHashes();
+    Map<String, List<String>> byRef = new HashMap<>();
+    voted.forEach((hash, refs) ->
+        refs.forEach(ref -> byRef.computeIfAbsent(ref, k -> new ArrayList<>()).add(hash)));
+    for (var s : pending) {
+      List<String> document =
+          documentBlocks.getOrDefault(s.code(), List.of()).stream()
+              .map(block -> LegoSolutionService.hash(statements.get(s.code()), block))
+              .distinct()
+              .filter(voted::containsKey)
+              .toList();
+      boolean moved = !s.aiResult() && voted.containsKey(s.textKey());
+      if (moved) {
+        repo.copyVotes(s.textKey(), s.checkKey(), false);
+      }
+      boolean warned = false;
+      for (String hash : document) {
+        var tally = contributions.tally(hash);
+        if (!(moved && hash.equals(s.textKey()))
+            && tally.lastReport() != null
+            && tally.right() < threshold) {
+          repo.copyVotes(hash, s.checkKey(), true);
+          warned = true;
+        }
+      }
+      boolean hadOld =
+          !document.isEmpty()
+              || voted.containsKey(s.textKey())
+              || byRef.getOrDefault(s.code(), List.of()).stream()
+                  .anyMatch(h -> !h.equals(s.checkKey()));
+      if (moved) {
+        out.moved().add(s.code());
+      } else if (warned) {
+        out.warningOnly().add(s.code());
+      } else if (hadOld) {
+        out.notMoved().add(s.code());
+      }
+    }
+    repo.markCarried(pending.stream().map(LegoCatalogRepository.Uncarried::code).toList());
+    log.info(
+        "kho Lego: lượt kiểm chuyển trọn {} bài {}, chỉ chuyển cảnh báo {} bài {}, có lượt cũ không chuyển {} bài {}",
+        out.moved().size(),
+        out.moved(),
+        out.warningOnly().size(),
+        out.warningOnly(),
+        out.notMoved().size(),
+        out.notMoved());
+    return out;
   }
 
   /** Chữ đề đúng như màn xem bài ghép (phần dẫn, các ý, phương án). */

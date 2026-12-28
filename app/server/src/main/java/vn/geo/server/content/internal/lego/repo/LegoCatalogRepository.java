@@ -2,9 +2,11 @@ package vn.geo.server.content.internal.lego.repo;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -121,11 +123,16 @@ public class LegoCatalogRepository {
 
   /** Lời giải chia bước: chỉ qua hàm của CSDL, như {@link #secret}. {@code parts} là JSON. */
   public record StepSolution(
-      String origin, Integer sourcePage, String parts, String flag, String versionKey) {}
+      String origin,
+      Integer sourcePage,
+      String parts,
+      String flag,
+      String versionKey,
+      String checkKey) {}
 
   public Optional<StepSolution> stepSolution(UUID orgId, UUID userId, String code) {
     return jdbc.sql(
-            "SELECT origin, source_page, parts::text, flag, version_key"
+            "SELECT origin, source_page, parts::text, flag, version_key, check_key"
                 + " FROM fn_lego_item_solution_teacher(:org, :user, :code)")
         .param("org", orgId)
         .param("user", userId)
@@ -136,16 +143,98 @@ public class LegoCatalogRepository {
                 rs.getObject(2, Integer.class),
                 rs.getString(3),
                 rs.getString(4),
-                rs.getString(5)))
+                rs.getString(5),
+                rs.getString(6)))
         .optional();
   }
 
-  /** versionKey của lời giải chia bước có đúng chữ đề + chuỗi này. */
-  public Optional<String> solutionVersion(String textKey) {
-    return jdbc.sql("SELECT version_key FROM fn_lego_solution_version(:k)")
+  /**
+   * @param checkKey khoá gắn lượt kiểm
+   * @param carried false: lượt của bản một khối trùng chữ không chuyển sang khoá này (PO-101)
+   */
+  public record SolutionKey(String checkKey, boolean carried) {}
+
+  /** Khoá đầu tiên từng gắn với đúng chữ đề + chuỗi này (PO-104: không mất khi kho đổi). */
+  public Optional<SolutionKey> solutionKey(String textKey) {
+    return jdbc.sql(
+            "SELECT check_key, carried FROM lego_solution_key WHERE text_key = :k"
+                + " ORDER BY created_at, check_key LIMIT 1")
         .param("k", textKey)
-        .query(String.class)
+        .query((rs, i) -> new SolutionKey(rs.getString(1), rs.getBoolean(2)))
         .optional();
+  }
+
+  // ---------------------------------------------------------------- chuyển lượt kiểm (lệnh nạp)
+
+  /** Lời giải chia bước chưa qua lượt chuyển. {@code aiResult}: có kết quả "AI soạn". */
+  public record Uncarried(String code, String checkKey, String textKey, boolean aiResult) {}
+
+  public List<Uncarried> uncarriedSolutions() {
+    return jdbc.sql(
+            """
+            SELECT s.item_code, COALESCE(s.check_key, s.version_key), s.text_key,
+              EXISTS (SELECT 1 FROM jsonb_array_elements(s.parts) p WHERE p -> 'result' ->> 'origin' = 'ai')
+            FROM lego_item_solution s
+            WHERE NOT EXISTS (SELECT 1 FROM lego_check_carried c WHERE c.item_code = s.item_code)
+            ORDER BY s.item_code -- sqllint:allow=unbounded ~3 500 mục, chỉ lệnh nạp
+            """)
+        .query((rs, i) ->
+            new Uncarried(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4)))
+        .list();
+  }
+
+  /** Mọi bản đang có lượt kiểm: khoá -> các mã / id người kiểm đã bấm. */
+  public Map<String, Set<String>> votedHashes() {
+    Map<String, Set<String>> out = new HashMap<>();
+    jdbc.sql(
+            "SELECT DISTINCT solution_hash, item_ref FROM lego_solution_check"
+                + " -- sqllint:allow=unbounded,tenant chỉ lệnh nạp, chỉ mã băm và mã bài")
+        .query((rs, i) ->
+            out.computeIfAbsent(rs.getString(1), k -> new HashSet<>()).add(rs.getString(2)))
+        .list();
+    return out;
+  }
+
+  /** Bản một khối của tài liệu đang lưu, trước lượt ghi này. */
+  public Map<String, String> documentSolutions() {
+    Map<String, String> out = new HashMap<>();
+    jdbc.sql(
+            "SELECT code, solution FROM lego_item WHERE solution_source = 'nguon' AND solution IS NOT NULL"
+                + " -- sqllint:allow=unbounded ~3 500 mục, chỉ lệnh nạp")
+        .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
+        .list();
+    return out;
+  }
+
+  /**
+   * Chép lượt kiểm sang khoá mới, giữ thời điểm bấm, không xoá lượt cũ. Người đã bấm trên bản mới
+   * thì giữ nguyên lượt của họ, chỉ nhận thêm mốc báo sai. {@code warningOnly}: chỉ mang cảnh báo,
+   * không bao giờ thành lượt "đúng".
+   */
+  public void copyVotes(String from, String to, boolean warningOnly) {
+    jdbc.sql(
+            """
+            INSERT INTO lego_solution_check (id, org_id, user_id, solution_hash, item_ref, verdict,
+              updated_at, reported_at)
+            SELECT gen_random_uuid(), org_id, user_id, :to, item_ref,
+              CASE WHEN :warning THEN 'sai' ELSE verdict END,
+              CASE WHEN :warning THEN reported_at ELSE updated_at END, reported_at
+            FROM lego_solution_check
+            WHERE solution_hash = :from AND (NOT :warning OR reported_at IS NOT NULL)
+            ON CONFLICT (org_id, user_id, solution_hash)
+            DO UPDATE SET reported_at = GREATEST(lego_solution_check.reported_at, EXCLUDED.reported_at)
+            -- sqllint:allow=tenant giữ nguyên org_id của từng lượt
+            """)
+        .param("from", from)
+        .param("to", to)
+        .param("warning", warningOnly)
+        .update();
+  }
+
+  public void markCarried(List<String> codes) {
+    batch(
+        "INSERT INTO lego_check_carried (item_code) VALUES (:code) ON CONFLICT DO NOTHING",
+        codes.stream().map(c -> Map.<String, Object>of("code", c)).toList());
   }
 
   /** Mã mục -> băm dòng lời giải đang lưu (chỉ lệnh nạp). */
@@ -161,14 +250,19 @@ public class LegoCatalogRepository {
   public void upsertSolutions(List<Map<String, Object>> rows) {
     batch(
         """
+        WITH k AS (
+          INSERT INTO lego_solution_key (text_key, result_key, check_key, carried)
+          VALUES (:textKey, :resultKey, :versionKey, :carried)
+          ON CONFLICT (text_key, result_key) DO UPDATE SET check_key = lego_solution_key.check_key
+          RETURNING check_key)
         INSERT INTO lego_item_solution (item_code, origin, source_page, parts, final, first_final, flag, confidence,
-                                        provenance, version_key, text_key, content_hash)
+                                        provenance, version_key, text_key, content_hash, check_key)
         VALUES (:item, :origin, :page, CAST(:parts AS jsonb), :final, :firstFinal, :flag, :confidence,
-                CAST(:provenance AS jsonb), :versionKey, :textKey, :hash)
+                CAST(:provenance AS jsonb), :versionKey, :textKey, :hash, (SELECT check_key FROM k))
         ON CONFLICT (item_code) DO UPDATE SET origin = EXCLUDED.origin, source_page = EXCLUDED.source_page,
           parts = EXCLUDED.parts, final = EXCLUDED.final, first_final = EXCLUDED.first_final, flag = EXCLUDED.flag,
           confidence = EXCLUDED.confidence, provenance = EXCLUDED.provenance, version_key = EXCLUDED.version_key,
-          text_key = EXCLUDED.text_key,
+          text_key = EXCLUDED.text_key, check_key = EXCLUDED.check_key,
           content_hash = EXCLUDED.content_hash, loaded_at = now()
         """,
         rows);

@@ -709,6 +709,9 @@ api	api	center	Khóa JSON của API (gặp đầu ở CatalogController#detail)	
 api	api	check	Khóa JSON của API (gặp đầu ở ReviewInboxController#dismiss)	PO-65
 api	api	checkLabel	Khóa JSON của API (gặp đầu ở ReviewInboxController#dismiss)	PO-65
 api	api	checked	Khóa JSON của API (gặp đầu ở ImportController#drafts)	PO-65
+api	api	checksMoved	Báo cáo nạp: mã bài chuyển trọn lượt kiểm (PO-101)	PO-65
+api	api	checksNotMoved	Báo cáo nạp: mã bài có lượt cũ không chuyển (PO-101)	PO-65
+api	api	checksWarningOnly	Báo cáo nạp: mã bài chỉ chuyển cảnh báo (PO-101)	PO-65
 api	api	chips	Khóa JSON của API (gặp đầu ở CatalogController#detail)	PO-65
 api	api	choiceId	Khóa JSON của API (gặp đầu ở ChoiceController#attempt)	PO-65
 api	api	chosen	Khóa JSON của API (gặp đầu ở ChoiceController#forStudent)	PO-65
