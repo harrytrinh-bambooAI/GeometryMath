@@ -90,3 +90,20 @@ test('chuỗi cũ: không tách bước; đầu khối theo nhãn hiện có, kh
   assert.equal(solutionHead(head({ solutionSource: 'nguoi-dung' })), 'AI soạn');
   assert.equal(solutionHead(head({})), null);
 });
+
+test('kết quả: value và text nói cùng một thứ thì chỉ hiện một lần, kèm thẻ nguồn', () => {
+  const shown = (value: string | null, text: string) => solutionGroups([part('', ['source'], { origin: 'source', value, text, flagged: false })])[0]!.result;
+  const once = (value: string | null, text: string | null) => ({ origin: 'source', value, text });
+  assert.deepEqual(shown('chứng minh', 'chứng minh'), once('chứng minh', null));
+  assert.deepEqual(shown('$a^3$', '$ a^{3} $'.replace(/[{}]/g, '')), once('$a^3$', null)); // khác khoảng trắng
+  assert.deepEqual(shown('chứng minh', 'chứng  minh.'), once('chứng minh', null)); // khác dấu chấm cuối
+  assert.deepEqual(shown('$a^3$', 'a^3'), once('$a^3$', null));
+  assert.deepEqual(shown('a^3', '$a^3$.'), once(null, '$a^3$.')); // giữ bản có $ để dựng công thức
+  // text dài hơn, chứa value trong câu; hoặc hai công thức khác nhau: hiện cả hai như cũ
+  assert.deepEqual(shown('6', 'Vậy thể tích bằng 6'), once('6', 'Vậy thể tích bằng 6'));
+  assert.deepEqual(shown('$a$', '$a$ và $b$'), once('$a$', '$a$ và $b$'));
+  assert.deepEqual(shown('C', ''), once('C', null));
+  assert.deepEqual(shown(null, '$x=1$'), once(null, '$x=1$'));
+  // cả hai rỗng (ý tài liệu không giải): không dựng dòng "Kết quả" trống
+  assert.equal(shown(null, ''), null);
+});

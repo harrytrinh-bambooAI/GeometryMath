@@ -31,7 +31,34 @@ export function mixedAiParts(parts: SolutionPart[] | null | undefined): string[]
   return parts!.filter((p) => p.part && origins(p).includes('ai')).map((p) => p.part);
 }
 
-export interface SolutionGroup extends Pick<SolutionPart, 'part' | 'steps' | 'result'> {
+/** So "cùng một thứ": bỏ khoảng trắng, dấu chấm cuối và cặp `$…$` bao ngoài. */
+const bare = (s: string) =>
+  s
+    .trim()
+    .replace(/\.+$/, '')
+    .replace(/^\$+([^$]*)\$+$/, '$1')
+    .replace(/\s+|\.+$/g, '');
+
+export interface ShownResult {
+  origin: StepOrigin;
+  value: string | null;
+  text: string | null;
+}
+
+/** Dòng "Kết quả" hiện gì: trùng thì một lần (giữ bản có `$`), không còn gì thì không có dòng. */
+function shownResult(result: SolutionPart['result']): ShownResult | null {
+  if (!result) return null;
+  let value = result.value || null;
+  let text = result.text || null;
+  if (value && text && bare(value) === bare(text)) {
+    if (!value.includes('$') && text.includes('$')) value = null;
+    else text = null;
+  }
+  return value || text ? { origin: result.origin, value, text } : null;
+}
+
+export interface SolutionGroup extends Pick<SolutionPart, 'part' | 'steps'> {
+  result: ShownResult | null;
   /** null = bài một ý: không có tên ý. */
   name: string | null;
   /** Không có bước nào (BR-S1-05): hiện `NOT_SOLVED`. */
@@ -43,7 +70,7 @@ export function solutionGroups(parts: SolutionPart[] | null | undefined): Soluti
     part,
     name: part ? `Ý ${part}` : null,
     steps,
-    result,
+    result: shownResult(result),
     unsolved: steps.length === 0,
   }));
 }

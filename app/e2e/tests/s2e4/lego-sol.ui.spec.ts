@@ -12,6 +12,8 @@ const D1 = 'lop11c7-ttsv-p15-vd16';
 const D2 = 'thithu-2025-haugiang1-tn4';
 const MIXED = 'l11d4-15';
 const D3 = 'thithu-2025-ninhbinh2-tln3';
+/** Ý a: kết quả có `value` và `text` cùng là "chứng minh". */
+const SAME = 'cd6-kn33-22';
 
 test.beforeEach(async ({ request }) => {
   await importCatalog(request);
@@ -95,6 +97,14 @@ test('@AC-SOL-S1-05 kết quả theo đáp số chốt; phản hồi không có 
   const item = await openItem(page, request, 36, info, [D3]);
   await expect(page.getByTestId('s2e4-lego-result')).toContainText('Kết quả: 6');
   expect(JSON.stringify(item)).not.toMatch(/first_?final|"confidence"|"note"|"check"/i);
+});
+
+test('kết quả có value trùng text chỉ hiện một lần', async ({ page, request }, info) => {
+  await openItem(page, request, 36, info, [SAME]);
+  const result = page.getByTestId('s2e4-lego-part-a').getByTestId('s2e4-lego-result');
+  await expect(result).toContainText('Kết quả: chứng minh');
+  await expect(result).not.toContainText(/chứng minh.*chứng minh|·/);
+  await expect(result.getByTestId('s2e4-lego-step-origin')).toHaveText('Từ tài liệu');
 });
 
 test('@AC-SOL-S1-11 thẻ gợi ý không ghi nguồn; "Dùng bài": tài liệu giữ nhãn đề gốc, bài trộn thành lời giải AI', async ({ page, request }, info) => {
