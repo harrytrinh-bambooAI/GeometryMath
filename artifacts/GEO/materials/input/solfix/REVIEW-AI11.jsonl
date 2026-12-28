@@ -1,0 +1,2 @@
+{"id": "lop11-119", "field": "answer", "value": "a) $HA$, $HB$, $HC$; b) chứng minh", "page": 36, "status": "fix", "evidence": "REVIEW-AI11.jsonl; lời giải solutions/ai/cu-lop11.jsonl"}
+{"id": "lop11-119", "field": "note", "value": "Lời giải nguồn: hình chiếu là AD, BE, CF; đáp án cũ lấy từ lời giải tài liệu đã rút (REVIEW-CU1); đổi theo lời giải AI đã được QC soát (REVIEW-AI11)", "page": 36, "status": "fix", "evidence": "REVIEW-AI11.jsonl; lời giải solutions/ai/cu-lop11.jsonl"}
