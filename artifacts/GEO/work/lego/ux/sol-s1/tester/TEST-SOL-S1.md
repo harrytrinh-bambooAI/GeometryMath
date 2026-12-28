@@ -1,5 +1,5 @@
 # TEST-SOL-S1 · Bấm thử màn lời giải chia bước trên app thật
-Phiên bản: v1.00 · 2026-12-28 · (Tester) Anna · thẻ K-GEOSOL77
+Phiên bản: v1.01 · 2026-12-28 · (Tester) Anna · thẻ K-GEOSOL77, K-GEOSOL83
 
 ## Cách chạy
 - App chạy cục bộ (`app/scripts/e2e.sh`, CSDL e2e, nạp kho: 3.466 bài, 3.465 lời giải, 0 dòng bị từ chối), worktree `geo-input-lego`, HEAD lúc chạy `c1e2765`/`e5dff52`.
@@ -70,7 +70,45 @@ Nên xử lý trước khi phát hành (NX-01…04): thẻ "Từ tài liệu" v�
 - Nút "Tôi đã kiểm, đúng", "Báo sai", "Dùng bài này"; điện thoại (iPhone, Pixel); thẻ gợi ý.
 - 18 bài còn lại chưa chạy trên WebKit.
 
+## Kiểm lại 28/12 (K-GEOSOL83, HEAD `e5c6a32`, nạp 3.466/3.466 lời giải, 0 dòng bị từ chối)
+Ảnh: `retest/<mã bài>.png` (chromium), `retest/oxyz-027-webkit.png`. 13 bài (đề bài ghi 12, danh sách có 13). Số bước theo thẻ nguồn, thẻ kết quả khớp dữ liệu ở cả 13 bài.
+
+| Mục | Bài | Phán quyết | Ghi chú |
+|--|--|--|--|
+| BUG-S1-01 | lop11-119 | **Đóng** | Đáp số `HA, HB, HC`, không còn ghi chú |
+| BUG-S1-02 | lop11-180, lop11c7-tt-p103-c43, cd6-tl90-79 | **Đóng** | Cả 3 không còn ghi chú trong ô đáp số (nhưng xem BUG-S1-06) |
+| BUG-S1-02 | cd6-bgss57-173 | **Còn, đã biết** | Đội để chờ QC; không mở trên màn, xem trong dữ liệu. Quét lại cả kho: chỉ còn bài này (`lop11-249` khớp chữ "QC" là đoạn thẳng, không phải ghi chú) |
+| BUG-S1-03 | lop11c7-cdqhvgtk-p124-c21chot | **Đóng** | `… trang 124, Câu 21 · lời giải ở trang 125`; quét kho: 0 nhãn cụt |
+| BUG-S1-04 | oxyz-027 | **Đóng** | Hai phân số trong hệ tách rõ, cả chromium và webkit |
+| NX-01 | lop11-056 ý b | **Đóng** | Bước 10 "AI soạn" tính lại. Bước 8, 9 của tài liệu vẫn in √2, không nói thẳng là sai |
+| NX-02 | oxyz-064 | **Đóng** | "Đáp án: 6,9" không còn là bước; bước 7 (≈ 6,9, tài liệu) rồi bước 8 "AI soạn" tính lại 6,5 |
+| NX-03 | l11d6-89 | **Đóng** | Bước 2, 3 tài liệu chọn B; bước 4–7 "AI soạn" kiểm lại, kết quả C |
+| NX-04 | oxyz-033 | Như cũ (chờ S2) | Bước 8 ý a, b vẫn khác dòng kết quả, cùng thẻ "Từ tài liệu" |
+| Bài mới | oxyz-042 | Đạt | Toàn AI, ý a 5 bước, ý b 4 bước; không có ô Đáp số (dữ liệu để trống) |
+| Bài mới | l11d14-5 | Đạt, có NX-11 | Trộn 1 + 1 |
+| Bài mới | lop11-110 | Đạt, có NX-11 | Trộn, ý a, b, c đều có bước AI |
+
+Dòng Kết quả và băng (chép từ màn, công thức viết lại bằng chữ):
+- lop11-056: băng `Có phần AI soạn (ý a, b) — thầy cô kiểm lại các bước gắn thẻ "AI soạn"`; ý a `Kết quả: chứng minh · SA⊥BC` [AI soạn]; ý b `Kết quả: 8a√22/33 · d1+d2=4OK=8a√22/33` [AI soạn].
+- oxyz-064: băng `Có phần AI soạn — thầy cô kiểm lại các bước gắn thẻ "AI soạn"`; `Kết quả: 6,5 · PQ''+Q'Q''=2+2√5≈6,5 (m)` [AI soạn].
+- l11d6-89: băng `Có phần AI soạn — thầy cô kiểm lại các bước gắn thẻ "AI soạn"`; `Kết quả: C · 2 (chỉ khẳng định b và c đúng)` [AI soạn].
+
+Còn hiểu nhầm được không (3 bài NX-01…03): nguy cơ thấp. Kết quả, ô đáp số (vàng, "máy chưa kiểm") và băng cùng một phía. Chỗ còn yếu: không bước nào nói thẳng "tài liệu sai ở bước N", thầy cô đọc lướt phần xanh vẫn thấy số cũ.
+
+### Lỗi mới
+| Mã | Mức | Bài · ảnh | Mô tả | Kỳ vọng | Trạng thái |
+|--|--|--|--|--|--|
+| BUG-S1-05 | vừa | cd6-tl90-79 ý a bước 5 · `retest/cd6-tl90-79.png` | Công thức dài tràn khỏi khung và bị cắt, mất đoạn cuối `= a√2` (đo: rộng 743 px trong khung 680 px, không cuộn được). Chính đoạn bị mất cho thấy đáp số sai | mục 4 brief (không tràn, không cắt) | Mở, Dev FE |
+| BUG-S1-06 | **nặng** | cd6-tl90-79 ý a · cùng ảnh | Đáp số và kết quả `2a` (xanh, "Lời giải theo đề gốc") sai: đáy vuông cạnh a√2 nên d(BC,SD) = CD = a√2. Bước 4 (tài liệu) ghi CD = 2a, bước 5 ghi a√2. Trước đây đáp số có ghi chú "(theo nguồn)", nay gỡ ghi chú nên không còn dấu hiệu nào | đáp số đúng; PO-86 | Mở, đội dữ liệu / QC xác nhận |
+
+### Nhận xét mới
+- NX-11 l11d14-5 và lop11-110 ý b: bước tài liệu lập luận sai (dùng công thức thể tích cho diện tích; `AC = CA' = a/√2`, `MN = ½a² + ½a²a²`) vẫn gắn "Từ tài liệu", bước AI mở đầu bằng "Cách lập luận đầy đủ" nên đọc như bổ sung cho lập luận đúng; dòng kết quả mang thẻ "Từ tài liệu". Thầy cô có thể chép nguyên phần sai. Đề xuất câu mở đầu nói rõ bước tài liệu sai. Thêm: ô đáp số lop11-110 chỉ có ý a, b, thiếu ý c.
+
+### Chưa kiểm lại
+NX-05…10; 8 bài khác có bước AI chèn theo REVIEW-AI11 (chỉ mở l11d14-5, lop11-110, lop11-056, l11d6-89); webkit ngoài oxyz-027; nút bấm, điện thoại; đối chiếu PDF gốc. Lỗi tràn khung mới chỉ đo ở cd6-tl90-79, chưa quét cả kho.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |--|--|--|--|
+| v1.01 | 2026-12-28 | Kiểm lại 13 bài sau khi sửa: BUG-S1-01, 03, 04 và NX-01…03 đóng; thêm BUG-S1-05, 06, NX-11 | (Tester) Anna |
 | v1.00 | 2026-12-28 | Tạo: 18 bài + 2 bài xem thêm, 4 lỗi, 10 nhận xét | (Tester) Anna |
