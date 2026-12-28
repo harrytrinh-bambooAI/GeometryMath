@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.05 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.06 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -250,8 +250,12 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Nợ, ưu tiên High, cho story thư viện: hai màn hiện "Có thầy cô báo sai"; trước khi duyệt thì nhắc, không khoá nút. Đây là rủi ro an toàn còn mở, cần làm trước khi mở cho người ngoài đội.
 
 ## 8. Quyết định cho yêu cầu mới của Harry (K-GEOSOL102, 28/12; TẠM)
-### PO-110 · Tag lớp 10 / 11 / 12 cho từng bài (tin cậy vừa)
-- Gắn theo **nội dung câu đang hỏi, chương trình 2018**, không theo tên nguồn, tên lô hay loại đề. Kiến thức dùng kèm của lớp dưới không tính (bài toạ độ Oxyz có dùng khoảng cách vẫn chỉ là lớp 12).
+### PO-110 · Lớp 10 / 11 / 12: thẻ trên bài và LỚP LỌC khi tìm bài — Harry quyết 29/12 (cách lọc); chi tiết TẠM
+- Harry 29/12: "Cách gắn tag lớp như các filter category khác, dạng chuyên đề toán hay dạng input, có thể filter những chủ đề kiến thức đấy thuộc lớp 11 hoặc 12 để khi filter sẽ tốt hơn." Lọc làm NGAY, thay ý "để sau" của bản v1.05.
+
+**Gắn lớp (giữ v1.05; ngoại lệ ở PO-113; tin cậy vừa)**
+- Gắn theo **nội dung câu đang hỏi, chương trình 2018**, không theo tên nguồn, tên lô hay loại đề. Kiến thức dùng kèm của lớp dưới không tính.
+
 | Nội dung đang hỏi | Lớp | Thẻ trên màn |
 |---|---|---|
 | Quan hệ song song, vuông góc; góc; khoảng cách; thể tích chóp, lăng trụ, chóp cụt | 11 | "Lớp 11" |
@@ -259,30 +263,67 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 | Khối nón, trụ, cầu; mặt cầu ngoại tiếp / nội tiếp (không dùng toạ độ) | 12 | "Lớp 12 · chương trình cũ" |
 | Bài có cả hai phần thuộc hai lớp | 11 và 12 | "Lớp 11, 12" |
 | Chưa xác định được | (rỗng) | không có thẻ, không đoán |
-- Bài nhiều câu hỏi: ghi mọi lớp của các ý, không lấy riêng lớp cao nhất. Đề tốt nghiệp / thi thử: gắn từng bài theo nội dung, không gắn cả đề là lớp 12.
-- Lớp 10 không học hình học không gian: dự kiến 0 bài, không gắn gượng. Đợt này không có ô hay câu nào nhắc lớp 10 trên màn.
-- Trường cho Dev (tên tạm): `grades` = mảng số mức bài, tăng dần, không lặp, ví dụ `[11]`, `[11,12]`, `[]`; kèm `gradesLegacy` = true/false cho chữ "chương trình cũ" (bật khi bài chỉ có lớp 12 nhờ nội dung chương trình cũ). Cột `grade` đang có (một số 11 / 12, lấy từ tệp nguồn, màn chưa dùng) giữ nguyên, KHÔNG dùng để hiện thẻ.
-- Bảng dạng → lớp do BA lập (K-GEOSOL104) theo bảng trên. Ô nào BA thấy chương trình nói khác thì ghi vào sổ của BA và PO chốt lại.
-- Phạm vi đợt này (nhỏ nhất): lưu `grades`; hiện thẻ trung tính (không phải màu cảnh báo) ở màn `/gv/soan-de`, hai chỗ: đầu khối đề cạnh nhãn khớp, và mỗi dòng danh sách gợi ý. Màn 390 px thẻ xuống dòng, không đẩy tràn ngang.
-- Để sau (OUT): lọc theo lớp bằng câu gõ trong chat (người dùng thấy: gõ "lớp 11" vẫn tìm như hiện nay, có thể ra bài lớp 12); câu "Kho chưa có bài lớp 10 vì lớp 10 không học hình học không gian" (làm cùng lọc); thẻ ở "Kho của tôi", "Soát lời giải", màn học sinh; thầy cô tự sửa lớp.
-- Lý do: thầy cô soạn đề theo lớp đang dạy và chương trình đang dạy; tên nguồn hay trộn lớp. Chỉ hiện thẻ đã đủ giá trị và không đụng tìm kiếm.
-- Hoàn tác: ẩn thẻ ở FE; `grades` là trường thêm, không đổi dữ liệu cũ.
-- Cần Harry: anh nêu lớp 10 / 11 / 12 nhưng kho hình không gian không có nội dung lớp 10 — mặc định: lớp 10 là 0 bài; khối nón, trụ, cầu gắn "Lớp 12 · chương trình cũ" (chương trình 2018 chỉ giới thiệu cơ bản ở lớp 9).
 
-### PO-111 · Dấu "AI soạn 100%" (tin cậy vừa; thay câu "AI soạn" ở đầu khối của PO-86, PO-99, BR-S1-02, BR-S1-06)
-- Harry 28/12: "Mark AI soạn 100%". PO hiểu tạm: đánh dấu riêng lời giải mà mọi bước và mọi kết quả đều do AI soạn.
-| Loại lời giải | Đầu khối lời giải |
+- Trường: `grades` = mảng số mức bài (`[11]`, `[11,12]`, `[]`), `gradesLegacy` = true/false. Cột `grade` cũ (lấy từ tệp nguồn) không dùng. Đo v1.00 (GRADE-REPORT): 2.362 bài lớp 11, 1.104 bài lớp 12, lớp 10 là 0.
+- Bài thầy cô chốt mới và bài AI tạo: máy chủ tính `grades` từ nhãn của chính bài đó theo cùng bảng `GRADE-MAP.json` (cả chủ đề lẫn quy tắc khối tròn xoay), không hỏi thầy cô, không lấy lớp đang lọc để gán. Không tính được thì `[]`.
+- Thẻ lớp hiện như v1.05: đầu khối đề và mỗi dòng gợi ý, màu trung tính; màn 390 px thẻ xuống dòng.
+
+**Lọc theo lớp ở màn soạn đề `/gv/soan-de` (tin cậy vừa)**
+
+| Chỗ | Luật |
 |---|---|
-| Toàn AI (chia bước mà mọi bước và kết quả là `ai`; chuỗi AI không chia bước; AI sinh lúc bấm). Kho đo được 1.076 bài lời giải toàn AI | MỘT dấu "AI soạn 100%" |
-| Trộn (75 bài) | như cũ: "Từ tài liệu: … · có bước AI bổ sung" và băng PO-100; KHÔNG ghi phần trăm |
-| Toàn tài liệu (2.315 bài) | như cũ: "Từ tài liệu: …"; không ghi "0% AI" |
-- Câu chữ đúng: "AI soạn 100%". Vị trí: đầu khối lời giải, đúng chỗ dòng "AI soạn" hiện nay (thay dòng đó, không thêm dòng thứ hai). Màu: chip vàng cảnh báo đang dùng cho "AI soạn" (`chip yel`), kèm icon AI của PO-112.
-- Băng trạng thái ("Lời giải của AI — cần thầy cô kiểm lại", "Có thầy cô báo sai…", "đã được N thầy cô kiểm") và bộ đếm x/3 giữ nguyên, đứng dưới dấu: dấu nói ai viết, băng nói đã kiểm hay chưa. Thầy cô kiểm xong dấu vẫn còn.
-- Đề do AI tạo (hiện chưa có bài nào): sau này dùng cùng dấu, đặt cạnh tiêu đề "Đề bài". Đợt này không làm gì cho đề.
-- Lý do: chỉ "toàn AI" là nói được chắc. Phần trăm của bài trộn phụ thuộc cách đếm (theo bước, theo ý hay theo chữ), dễ bị hiểu là độ đúng.
-- Để sau (OUT): phần trăm AI cho bài trộn (người dùng thấy: bài trộn chỉ biết có phần AI và ý nào); dấu ở thẻ gợi ý, bản nháp, đề đã chốt, hai màn thư viện, màn học sinh.
-- Hoàn tác: đổi lại chữ "AI soạn" ở một chỗ FE; không đụng dữ liệu.
-- Cần Harry: "Mark AI soạn 100%" là chỉ đánh dấu bài toàn AI (mặc định), hay bài nào cũng ghi tỉ lệ AI (bài trộn "AI soạn 20%", toàn tài liệu "0%") — phương án sau cần chốt thêm cách đếm (PO đề xuất theo số bước).
+| Gõ trong ô trao đổi | "lớp 11", "toán 11", "khối 11" (tương tự 12; không phân biệt hoa thường, có hoặc không dấu) thành thẻ lọc "Lớp 11" trong "Tôi hiểu là". Gõ chung với điều kiện khác thì nhận cả hai. Số 11 / 12 đứng một mình hay trong số đo không phải lớp |
+| Đổi, bỏ | Một lần một lớp: gõ lớp khác thì thay. Bấm thẻ: chọn "Lớp 11" / "Lớp 12" / bỏ, như các thẻ nhãn khác. Gõ cả hai ("lớp 11 và 12") thì không lọc lớp |
+| Lựa chọn bước tiếp | Chưa có thẻ lớp thì có thêm hai nút "Lớp 11", "Lớp 12" cạnh các lựa chọn, ở một hàng riêng. Không thay câu hỏi đang hỏi, không tính vào giới hạn 4 câu |
+| Gợi ý bài | **LỌC CỨNG**: chỉ còn bài có lớp đã chọn trong `grades`. Khi nới điều kiện (khác đáy, khác quan hệ) vẫn KHÔNG nới lớp. Bài `[]` bị loại khi đang lọc. Bài "chương trình cũ" vẫn nằm trong lớp 12 |
+| Lựa chọn chủ đề và các nhãn khác | Tính trên các bài còn lại sau lọc lớp, nên chọn lớp thì chỉ còn chủ đề của lớp đó; không hiện lựa chọn 0 bài. `grades` của bài đã gắn theo `GRADE-MAP.json` nên không cần bảng thứ hai ở FE |
+| 0 bài | Giữ thẻ, không tự bỏ lọc: "Chưa có bài lớp N khớp các điều kiện này." Nút: "Bỏ lọc lớp", "Đổi điều kiện", "Tạo mới với AI" (đề tạo ra theo các điều kiện kèm lớp đã chọn) |
+| Lớp 10 | KHÔNG có nút "Lớp 10", không tạo thẻ. Gõ "lớp 10" thì trả lời một dòng "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11.", các điều kiện khác giữ nguyên |
+
+- Lý do lọc cứng: thầy cô chọn lớp để không thấy bài của lớp khác; xếp hạng vẫn để lọt bài lớp 12 vào đề lớp 11. Phương án đã cân: chỉ xếp hạng (ít khi trống, nhưng không đúng nghĩa "filter").
+- Tên nhãn tạm cho Dev: thêm lớp lọc `G` = `G.11` / `G.12`, đi cùng đường với các thẻ nhãn khác.
+
+**Ví dụ nghiệm thu (Dev BE, Dev FE, Tester dùng thẳng)**
+1. Gõ "lớp 11" (chưa có gì khác) → thấy thẻ "Lớp 11" và câu hỏi tiếp; không thấy "Tôi chưa nhận ra hình nào"; các lựa chọn đều có bài lớp 11.
+2. Gõ "thể tích khối chóp lớp 11" → thấy thẻ "Lớp 11" cùng thẻ chủ đề; mọi dòng gợi ý có "Lớp 11".
+3. Gõ "toán 12" → thấy thẻ "Lớp 12"; lựa chọn chủ đề không còn chủ đề chỉ của lớp 11 (ví dụ góc giữa hai mặt phẳng trên hình chóp).
+4. Gõ "mặt cầu ngoại tiếp hình chóp, khối 11" → thấy "Chưa có bài lớp 11 khớp các điều kiện này." và ba nút; không thấy bài lớp 12 nào.
+5. Ở ví dụ 4 bấm "Bỏ lọc lớp" → thẻ lớp mất, thấy bài gợi ý "Lớp 12 · chương trình cũ", các thẻ khác giữ nguyên.
+6. Đang có thẻ "Lớp 11", gõ "lớp 12" → chỉ còn thẻ "Lớp 12", danh sách đổi theo.
+7. Gõ "lớp 10" → thấy câu "Kho chưa có bài lớp 10…", không có thẻ "Lớp 10", danh sách không đổi.
+8. Gõ "hình chóp đáy hình vuông cạnh 12" → không có thẻ lớp.
+9. Bấm "Tạo mới với AI" khi đang lọc "Lớp 11", chốt bài → bài lưu có lớp tính từ nhãn của nó; tìm lại với "lớp 12" không ra bài đó nếu nó là `[11]`.
+
+- Để sau (OUT): lọc lớp ở "Kho của tôi", "Soát lời giải" và màn học sinh (các màn đó chưa có thẻ lớp); chọn nhiều lớp cùng lúc; thầy cô tự sửa lớp; lớp 10.
+- Hoàn tác: tắt lớp lọc `G` và ẩn nút; `grades` là trường thêm, không đổi dữ liệu cũ.
+
+### PO-111 · Dấu "AI soạn 100%" — Harry quyết 29/12 (định nghĩa); câu chữ, vị trí, tên trường TẠM (tin cậy vừa)
+- Harry 29/12: "Có nghĩa là AI soạn từ đầu đến cuối, cả đề bài lẫn lời giải và đáp án. Có những bài tập AI chỉ bổ sung thêm lời giải ở giữa và có sẵn đề bài và đáp án rồi, thì nó không được gọi là AI soạn 100%."
+- Vậy "100%" chỉ khi ĐỀ, ĐÁP ÁN và LỜI GIẢI đều do AI soạn. Hôm nay chỉ có: bài sinh từ nút "Tạo mới với AI" ở `/gv/soan-de` và bản đã chốt của nó. Kho chung chưa có bài nào như vậy. Thay bản v1.05 (1.076 bài lời giải toàn AI): các bài đó có đề thật nên đầu khối trở về "AI soạn", KHÔNG có "100%".
+
+**Ba nguồn của một bài và màn hiện gì (đầu khối lời giải; icon từng bước theo PO-112)**
+
+| Đề | Đáp án | Lời giải | Đầu khối | Ghi thêm |
+|---|---|---|---|---|
+| tài liệu | tài liệu | tài liệu | "Từ tài liệu: <tên>, trang N" | |
+| tài liệu | tài liệu | trộn | "Từ tài liệu: <tên>, trang N · có bước AI bổ sung" | băng PO-100 |
+| tài liệu | tài liệu | AI | "AI soạn" | đáp án vẫn gọi "đáp án của đề", so khớp như PO-87 |
+| tài liệu | không có (AI giải ra) | AI | "AI soạn" | kết quả mang icon AI; không dòng nào gọi là "đáp án của đề", không báo "khớp" |
+| tài liệu | không có (AI giải ra) | trộn | như dòng trộn | kết quả mang icon theo nguồn thật |
+| AI | AI | AI | "AI soạn 100%" | chỉ dòng này |
+| AI, thầy cô đã sửa tay đề, đáp án hoặc lời giải | | | "AI soạn" | không còn "từ đầu đến cuối" (TẠM) |
+
+- Đề có đáp án thì GIỮ đáp án đó, AI chỉ giải (Harry 29/12, bài nguồn không có lời giải: tài liệu có lời giải thì chép và chia bước; không có thì AI giải).
+- Vị trí: đúng chỗ dòng "AI soạn" ở đầu khối lời giải, thay dòng đó, không thêm dòng thứ hai; không đặt thêm cạnh đề. Màu: chip vàng cảnh báo (`chip yel`) kèm icon AI. Câu chữ đúng: "AI soạn 100%".
+- Băng trạng thái ("Lời giải của AI — cần thầy cô kiểm lại", "Có thầy cô báo sai…", "đã được N thầy cô kiểm") và bộ đếm x/3 giữ nguyên, đứng dưới dấu. Thầy cô kiểm xong dấu vẫn còn.
+- **Trường cho Dev (tên tạm): `aiComposed`** = true / false, mức bài (bản nháp và bản đã chốt), do máy chủ quyết; FE không tự suy.
+  - true khi ĐỦ: đề do "Tạo mới với AI" sinh ra, đáp án và lời giải do AI sinh, chưa ai sửa tay phần nào.
+  - false cho mọi bài kho chung và mọi bài có đề từ tài liệu, ảnh hay do thầy cô gõ; không xác định được thì false.
+  - Lưu cùng bản đã chốt. Bản chốt cũ không chứng minh được đề do AI sinh thì false.
+  - FE: `aiComposed` true thì đầu khối ghi "AI soạn 100%"; false thì theo các dòng trên.
+- Không có phần trăm cho bất kỳ bài nào khác ("0%", "20%" đều không).
+- Để sau (OUT): dấu ở thẻ gợi ý, hai màn thư viện, màn học sinh.
+- Hoàn tác: đổi lại chữ "AI soạn" ở một chỗ FE; `aiComposed` là trường thêm.
 
 ### PO-112 · Icon AI ở từng bước thay chữ (tin cậy cao phần icon AI, vừa phần icon tài liệu; thay "thẻ chữ" ở PO-86 và BR-S1-01)
 - Harry 28/12: "Ở các steps, hãy dùng icon AI thay vì dòng nào step nào cũng ghi text ai soạn". Giữ yêu cầu gốc: nhìn là phân biệt được bước của tài liệu và bước của AI.
@@ -305,9 +346,17 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Để sau (OUT): icon ở bản nháp, đề đã chốt, hai màn thư viện, màn học sinh (các chỗ đó giữ như hiện nay).
 - Hoàn tác: chỉ đổi `OriginTag` trong `SolutionSteps.tsx`, dòng chú giải và một câu; không đụng dữ liệu, máy chủ.
 
+### PO-113 · Chốt 5 điểm BA / QC nêu (29/12; tất cả TẠM)
+1. 8 bài công / độ lớn lực trong một mặt phẳng (ck5-w16, oxd5-38, 48, 50, 54, 59, 81, 82): **giữ lớp 12**. Lý do: tài liệu xếp ở phần vectơ lớp 12, và Harry 29/12 chỉ nói lớp 11 hoặc 12; gắn 10 thì không lọc nào ra được. Tin cậy thấp.
+2. 2 bài đề tốt nghiệp 2025 (official-2025-tn25-101-tln6, 102-tln1) và nhóm cắt khối cầu (chỏm cầu, TT.CAT của khối cầu): **bỏ chữ "chương trình cũ"**, vẫn lớp 12 (`gradesLegacy` = false). Lý do: đang ra trong đề thi hiện hành, lớp 12 có thể tích khối tròn xoay bằng tích phân. Nón, trụ, mặt cầu ngoại tiếp khác giữ chữ này. Tin cậy vừa.
+3. 80 bài lớp 11 có ý cực trị: **không thêm lớp 12**. Lý do: nội dung hỏi là hình khối lớp 11; thêm 12 sẽ trộn bài hình chóp vào danh sách lớp 12. Tin cậy vừa.
+4. 20 bài hình khối nằm trong chương toạ độ (đề không có toạ độ, vectơ): **lớp 11**. Lý do: gắn theo nội dung câu hỏi, không theo chương của tài liệu. Tin cậy vừa.
+5. Bài bs1-40 (tài liệu ghi lời giải do "AI & TOANMATH" làm): các bước và kết quả lấy từ lời giải đó mang icon AI (`origin` = ai); đầu khối ghi **"AI soạn · in trong tài liệu: <tên>, trang N"**; trạng thái như lời giải AI, cần thầy cô kiểm; `aiComposed` = false. Lý do: người dùng phải biết là AI viết, và vẫn tra được trang. Tin cậy vừa.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.06 | 2026-12-29 | Theo Harry 29/12: PO-111 viết lại ("AI soạn 100%" chỉ khi đề, đáp án, lời giải đều do AI; trường `aiComposed`); PO-110 viết lại (lớp là lớp lọc, lọc cứng, làm ngay); thêm PO-113 chốt 5 điểm BA / QC (K-GEOSOL109) | (PO) Mia |
 | v1.05 | 2026-12-28 | Thêm PO-110 (tag lớp cho từng bài), PO-111 (dấu "AI soạn 100%"), PO-112 (icon nguồn ở từng bước thay chữ) theo yêu cầu Harry (K-GEOSOL102) | (PO) Mia |
 | v1.04 | 2026-12-28 | Thêm PO-108 (nhãn đáp án đề ở bài cờ chặn), PO-109 (hai màn thư viện: ngoài phạm vi, ghi nợ) theo TEST-SOL-S2 v1.00 (K-GEOSOL89) | (PO) Mia |
 | v1.03 | 2026-12-28 | Thêm PO-107: bài đã đổi đáp án theo tính lại hiện đáp án in, không gọi là "đáp án của đề" (K-GEOSOL89) | (PO) Mia |
