@@ -14,6 +14,11 @@ const MIXED = 'l11d4-15';
 const D3 = 'thithu-2025-ninhbinh2-tln3';
 /** Ý a: kết quả có `value` và `text` cùng là "chứng minh". */
 const SAME = 'cd6-kn33-22';
+/** BUG-S1-05: các bài có một công thức `$…$` dài trong lời giải (dài hơn 120 ký tự). */
+const LONG = [
+  'cd6-tl90-79', 'ck5-w4', 'ck5-w17', 'ck5-v87', 'l11d14-30', 'oxyz-084', 'oxd5-24', 'ck5-v62b',
+  't4-cd4-c14', 'ck5-o34', 'oxd3-89', 'oxyz-077', 'ck5-w39', 'oxyz-019', 'l11d12-39',
+];
 
 test.beforeEach(async ({ request }) => {
   await importCatalog(request);
@@ -120,6 +125,78 @@ test('BUG-S1-04: hệ phương trình có phân số, các dòng không đè nha
     return Math.min(...gaps);
   });
   expect(gap).toBeGreaterThanOrEqual(4);
+});
+
+/**
+ * Công thức nào cũng đọc được: nằm trọn trong bước (kết quả, khối đề) của nó, hoặc trong vùng cuộn ngang nằm trong
+ * chính khối đó. `clipped` = chỗ bị cắt; `scrolls` = số chỗ phải cuộn; `vertical` = khối bị sinh thanh cuộn dọc.
+ */
+const audit = (page: Page) =>
+  page.getByTestId('s2e4-lego-detail').evaluate((root) => {
+    const blocks = root.querySelectorAll('[data-testid="s2e4-lego-step"], [data-testid="s2e4-lego-result"], .lg-text');
+    const clipped: string[] = [];
+    const vertical: string[] = [];
+    let scrolls = 0;
+    let formulas = 0;
+    for (const block of blocks) {
+      const scrollers = [block, ...block.querySelectorAll('*')].filter((e) => !e.closest('.katex') && getComputedStyle(e).overflowX === 'auto');
+      for (const s of scrollers) if (s.scrollHeight > s.clientHeight + 1) vertical.push(s.textContent!.slice(0, 60));
+      for (const f of block.querySelectorAll('.katex-html')) {
+        formulas += 1;
+        const scroller = scrollers.find((s) => s.contains(f));
+        const right = Math.max(...[...f.children].map((c) => c.getBoundingClientRect().right));
+        if (right <= (scroller ?? block).getBoundingClientRect().right + 1) continue;
+        if (scroller && scroller.scrollWidth > scroller.clientWidth) scrolls += 1;
+        else clipped.push(f.textContent!.slice(0, 60));
+      }
+    }
+    return { clipped, vertical, scrolls, formulas };
+  });
+
+test('BUG-S1-05: công thức dài không bao giờ bị cắt (cuộn ngang trong chính bước đó)', async ({ page, request }, info) => {
+  test.slow();
+  let code = LONG[0]!;
+  await openItem(page, request, 37, info, [code]);
+  await page.route('**/api/v1/teacher/lego/sessions', async (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    const response = await route.fetch();
+    const suggestions = [{ code, tier: 1, stem: `Bài ${code}`, parts: [], solutionSource: null }];
+    await route.fulfill({ response, json: { ...((await response.json()) as object), suggestions } });
+  });
+  const bad: Record<string, unknown> = {};
+  let scrolls = 0;
+  for (code of LONG) {
+    await page.goto('/gv/soan-de');
+    await expect(page.getByTestId('s2e4-lego-steps')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const r = await audit(page);
+    expect(r.formulas, code).toBeGreaterThan(0);
+    scrolls += r.scrolls;
+    if (r.clipped.length || r.vertical.length) bad[code] = r;
+    if (code === LONG[0]) {
+      await shot(page, info, 'sol-s1-cong-thuc-dai');
+      // cuộn hết sang phải thì đoạn cuối "= a√2" (chỗ BUG-S1-05 bị mất) nằm trong bước
+      const step = page.getByTestId('s2e4-lego-part-a').getByTestId('s2e4-lego-step').nth(4);
+      const hidden = await step.evaluate((li) => {
+        const box = [...li.querySelectorAll<HTMLElement>(':scope > div')].find((d) => d.scrollWidth > d.clientWidth)!;
+        box.scrollLeft = box.scrollWidth;
+        const end = [...box.querySelectorAll('.katex-html > *')].at(-1)!.getBoundingClientRect().right;
+        return end - box.getBoundingClientRect().right;
+      });
+      expect(hidden).toBeLessThanOrEqual(1);
+      const dir = process.env.GEO_SOL_SHOTS;
+      if (dir) await step.screenshot({ path: `${dir}/cuoi-${info.project.name}.png` });
+    }
+  }
+  expect(bad).toEqual({});
+  // có công thức thật sự rộng hơn khung thì phép đo mới có nghĩa
+  expect(scrolls).toBeGreaterThan(0);
+  // điện thoại: bài trong BUG-S1-05 cũng không mất chữ
+  await page.setViewportSize({ width: 390, height: 800 });
+  code = LONG[0]!;
+  await page.goto('/gv/soan-de');
+  await expect(page.getByTestId('s2e4-lego-steps')).toBeVisible();
+  expect(await audit(page)).toMatchObject({ clipped: [], vertical: [] });
 });
 
 test('@AC-SOL-S1-11 thẻ gợi ý không ghi nguồn; "Dùng bài": tài liệu giữ nhãn đề gốc, bài trộn thành lời giải AI', async ({ page, request }, info) => {
