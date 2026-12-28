@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.15 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.16 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -613,9 +613,25 @@ Lỗi: "Dùng bài" `lop11-056` cho đầu khối "Từ tài liệu · có bư�
 | Người bấm thử | Lọc lớp một đề tạo trong app có ý "Tính bán kính mặt cầu"; CR-S4-28 với `lop11-056`; NG-9 nếu có AI thật |
 | Người triển khai | NG-10 (a) |
 
+### PO-123 · Bản thầy cô lưu từ bài kho: ba điểm đội tự quyết khi sửa CR-S4-27, 28 (29/12; K-GEOSOL152; tất cả TẠM; lời Harry thắng)
+
+Cả 3 điểm NHẬN hành vi đang có (máy chủ bc8a71b, web 7cd5230). Không ai phải sửa mã.
+
+| # · điểm | Quyết định (TẠM) · tin cậy | Lý do | Người dùng thấy gì | Ai làm gì |
+|---|---|---|---|---|
+| 1 · bài gốc bị gỡ khỏi kho rồi thầy cô mới chốt (CR-S4-27) | NHẬN: lưu như "đề thầy cô đã chỉnh" (`chinh-sua`), giữ mã bài gốc. Mở bản lưu thì đầu khối và băng theo nguồn đã ghi lúc lưu, không tra từng bước: bài gốc toàn tài liệu là "Từ tài liệu" / "Lời giải theo đề gốc"; bài gốc trộn hoặc AI là "AI soạn" / "Lời giải của AI — cần thầy cô kiểm lại". Vừa | Không còn bài gốc để đối chiếu thì không nói "có bước AI bổ sung"; bài trộn nghiêng về phía phải kiểm | Đầu khối và băng như cột trước, không kèm tên tài liệu, số trang; cuối khối "Nguồn: Đề thầy cô đã lưu"; không có dòng báo hình. Báo sai và đủ lượt kiểm vẫn thắng như PO-121 | Dev BE, Dev FE: không. BA: thêm tiêu chí (kiểm ở tầng API) |
+| 2 · thầy cô đổi đáp số, chữ lời giải không đổi (CR-S4-28) | NHẬN: nguồn lời giải vẫn theo bài kho. Vừa | Đầu khối nói nguồn của CHỮ LỜI GIẢI, chữ không đổi thì nguồn không đổi (PO-120 điểm 4); đáp số mới đã mang nhãn "máy chưa kiểm", không được gọi là đáp án của đề. PO-114 điểm 1 chỉ quyết dấu "AI soạn 100%" | Đáp số mới ở dòng "Đáp số (máy chưa kiểm)", đầu khối "Từ tài liệu" hoặc "Từ tài liệu · có bước AI bổ sung" như cũ. Chưa có lời nhắc khi đáp số mới lệch kết quả cuối trong lời giải: **NỢ-SOL-S4-15**, Low | Dev BE, Dev FE: không. BA: thêm tiêu chí, ghi NỢ-SOL-S4-15. NỢ-SOL-S4-02 giữ nguyên |
+| 3 · băng và đầu khối của bản lưu `gv-…` ở "Tìm đề" | NHẬN: dùng bảng băng và đầu khối của PO-121, không dùng câu PO-100; giữ dòng "Nguồn: Đề thầy cô đã lưu". Vừa | Bản lưu là chữ liền, không có biểu tượng AI để chỉ; PO-121 đã định nghĩa bản nháp là khối lời giải không mở từ bài kho nên bản lưu thuộc loại đó | Bản trộn: "Từ tài liệu · có bước AI bổ sung" / "Có bước AI soạn — thầy cô kiểm lại cả lời giải", không kèm tên nguồn ở đầu khối | Dev FE: không. BA: thêm tiêu chí; ghi NỢ-SOL-S4-06 gồm cả bản lưu `gv-…` |
+
+**Ví dụ nghiệm thu**
+- 1: "Dùng bài" `lop11-056`, nạp kho không còn `lop11-056`, rồi chốt → mở bản lưu thấy "AI soạn" / "Lời giải của AI — cần thầy cô kiểm lại". Cùng cách với `lop11c7-ttsv-p15-vd16` → "Từ tài liệu" / "Lời giải theo đề gốc". (Suy từ mã, chưa chạy.)
+- 2: "Dùng bài" `lop11-056`, chỉ đổi đáp số ý b ở "Soạn đề", chốt → bản lưu hiện đáp số mới "(máy chưa kiểm)", đầu khối vẫn "Từ tài liệu · có bước AI bổ sung".
+- 3: "Dùng bài" `lop11-056`, chốt nguyên văn, mở bản lưu ở "Tìm đề" → hai dòng như ảnh `ux/sol-s4/that-ban-luu-tu-bai-tron.png`, không có chữ "biểu tượng AI".
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.16 | 2026-12-29 | Thêm PO-123: nhận ba điểm đội tự quyết về bản lưu từ bài kho (bài gốc bị gỡ, đổi đáp số, băng của bản `gv-…`); ghi nợ NỢ-SOL-S4-15; không đổi mã (K-GEOSOL152) | (PO) Mia |
 | v1.15 | 2026-12-29 | Thêm PO-122: lớp cho 5 mã câu hỏi cha và luật chung cho mã thêm sau; phân xử bản soát lần 3 (sửa ngay CR-S4-27, 28; ghi nợ NỢ-SOL-S4-07…14); "Báo sai" gộp theo đề + lời giải là chủ ý (K-GEOSOL146) | (PO) Mia |
 | v1.14 | 2026-12-29 | Thêm PO-121: băng cảnh báo trên bản nháp đi cùng chiều đầu khối (câu mới cho bản trộn), bài kho giữ PO-100, icon từng bước trên bản nháp ghi nợ NỢ-SOL-S4-06; thay một phần PO-100, PO-111, PO-115 điểm 6 cho bản nháp (K-GEOSOL142) | (PO) Mia |
 | v1.13 | 2026-12-29 | Thêm PO-120 chốt 6 điểm sau đợt sửa máy chủ và story v1.04 (K-GEOSOL139): nhận "bo de" là "bộ đề", "loại bỏ lớp N", cách đếm khi nạp kho, nguồn lời giải bản tự lưu, dòng báo hình hiện lại khi hoàn tác; đính chính ví dụ PO-116 điểm 3 | (PO) Mia |
