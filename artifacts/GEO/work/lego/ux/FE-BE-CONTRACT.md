@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.13 · 2026-12-29
+Phiên bản: v1.14 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -227,8 +227,26 @@ FE coi mọi trường dưới đây là tuỳ chọn. Màn giáo viên.
 | `doi-dieu-kien` | "Đổi điều kiện" | đưa con trỏ về ô trao đổi (không gọi API) |
 | `tao-moi` | "Tạo mới với AI" | `POST …/create` như nút hiện có (lớp đã chọn tự đi kèm). Không có trong `actions` khi là bài toạ độ Oxyz |
 
-- Gõ "lớp 10" (`POST …/messages`): tin trợ lý cuối là "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11."; không có thẻ lớp 10; các thẻ và danh sách giữ nguyên. Không có trường riêng, FE hiện tin như thường.
-- Gõ cả "lớp 11 và 12": thẻ `G` bị bỏ.
+- **`gradeNotice`** (trường mới của `Session`, `string | null`): câu báo về lớp của LƯỢT VỪA GỬI. Chỉ có ở phản hồi của `POST …/sessions/{id}/messages` khi phiên chưa có bản nháp; `GET`, `PUT …/layers` và mọi lượt khác là `null`. `gradeNotice` khác `null` thì FE: không hiện thẻ "Tôi chưa nhận ra hình nào", bày câu này ra ngoài khối đang gấp ở màn hẹp; không so chữ tin nhắn.
+
+| Lượt gõ | `gradeNotice` | Tin trợ lý cuối |
+|---|---|---|
+| nói "lớp 10" | "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11." | đúng câu đó |
+| nêu cả 11 và 12 ("lớp 11 và 12", "lớp 11 với 12") | "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp." | câu đó, rồi câu hỏi / câu trả lời kế |
+| chỉ bỏ / loại lớp mà sau lượt đó không có thẻ nào (ví dụ phiên mới gõ "bỏ lọc lớp") | câu hỏi về hình | đúng câu đó |
+
+```json
+{"gradeNotice":"Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp.","layers":[],"next":{"facet":"H","question":"…","options":[]}}
+```
+
+- "lớp 10": không có thẻ lớp; các thẻ, danh sách gợi ý và trang đang xem giữ nguyên. "lớp 10.", "tìm bài lớp 10" xử lý y như "lớp 10".
+- Bỏ lọc và phủ định lớp (PO-116 điểm 1; "lớp / toán / khối", có hoặc không dấu): "bỏ lọc lớp", "bỏ lớp", "thôi / không / đừng / không cần lọc lớp [N]" gỡ thẻ `G`. "không lấy / đừng lấy / không cần / không phải / bỏ bài / tránh / trừ / ngoại trừ [bài] lớp N" lọc lớp CÒN LẠI (thẻ `G` của lớp đó); loại cả 11 và 12 thì không lọc; loại lớp 10 thì không đổi gì. Câu vừa chọn vừa loại theo lớp được chọn.
+  - "không lấy bài lớp 12" → `G.11`; "trừ lớp 11" → `G.12`; "không phải lớp 11 mà lớp 12" → `G.12`; "bỏ lọc lớp 11" → không có `G`.
+- "lớp 11 và 12", "lớp 11 với / đến / tới / lẫn / + 12": nêu cả hai lớp, thẻ `G` bị bỏ.
+- Số đếm sau "khối" không phải lớp: "khối 12 mặt / cạnh / đỉnh / lít".
+- Bấm nút lớp hoặc "Bỏ lọc lớp" không tính là trả lời câu đang hỏi: `next` còn nguyên câu hỏi đó.
+- `gradeOptions[].items`: đếm trên cùng tập với danh sách gợi ý, gồm bài kho VÀ bài thầy cô tự lưu; nút có mặt khi bấm vào ra ít nhất 1 bài.
+- Đề "Tạo mới với AI" có lớp khác lớp đang lọc (máy tính được lớp và không có lớp N): `messages` có thêm một tin trợ lý thường "Đề vừa tạo được xếp lớp M, không phải lớp N đang lọc. Thầy cô kiểm lại trước khi dùng." FE không làm gì thêm. **Mã theo luật này từ K-GEOSOL127.**
 
 ### 14.2 `aiComposed`
 
@@ -239,7 +257,14 @@ FE coi mọi trường dưới đây là tuỳ chọn. Màn giáo viên.
 {"code":"gv-…","solutionSource":"ai","grades":[11],"gradesLegacy":false,"aiComposed":false}
 ```
 
-`true` chỉ khi đề do "Tạo mới với AI" sinh ra, đang đúng chữ đó, lời giải và đáp số do AI sinh, chưa có lần sửa nào được nhận. Nhận đề xuất chỉnh đề hoặc đáp số (kể cả không sửa tay) thì `false`; hoàn tác đổi đề về đúng chữ AI đã sinh thì `true` lại (đổi đáp số thì không lại). Bài kho chung, đề gõ tay, đề từ ảnh, bản chốt trước đợt này: `false`.
+`true` chỉ khi máy chủ chứng minh được đề, đáp án, lời giải của bản đang hiện đều là nguyên bản AI (PO-111, PO-114 điểm 1, PO-115 điểm 2, PO-116 điểm 5); không chứng minh được thì `false`. **Mã theo luật này từ K-GEOSOL127.**
+
+- Đề do "Tạo mới với AI" sinh ra, lời giải và đáp số do AI sinh, chưa ai sửa tay: `true`.
+- Nhận NGUYÊN VĂN đề xuất chỉnh đề do AI viết: giữ giá trị trước đó (đang `true` vẫn `true`, đang `false` không thành `true`).
+- Đổi đáp số, hoặc thầy cô sửa chữ đề xuất rồi mới nhận: `false`.
+- Hoàn tác: cờ đi theo bản đang hiện; về lại đúng bản AI nguyên bản thì `true` (kể cả sau khi đã sửa tay đề); hoàn tác đổi đáp số vẫn `false`.
+- Thầy cô gõ / dán đề vào ô trao đổi mà AI trả lại đúng chữ đó (bỏ khác biệt khoảng trắng, hoa thường, dấu chấm cuối): `false` ở cả bản nháp và bản chốt.
+- Bài kho chung, đề gõ tay, đề từ ảnh, bản chốt trước đợt này: `false`.
 
 ### 14.3 Lớp của bài tự lưu (đổi nghĩa §13)
 
@@ -248,6 +273,7 @@ Bài "Kho của tôi" (`gv-…`) nay có `grades` / `gradesLegacy` do máy chủ
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.14 | 2026-12-29 | §14: trường `gradeNotice`; luật bỏ / phủ định lớp và "lớp 11 và 12"; `gradeOptions` đếm cả bài tự lưu; dòng báo đề AI khác lớp; viết lại luật `aiComposed` (PO-115, PO-116, K-GEOSOL126; hai mục sau cùng mã ở K-GEOSOL127) | (Dev BE) Justin |
 | v1.13 | 2026-12-29 | Thêm §14: lớp lọc `G`, `gradeOptions`, `gradeEmpty`, `aiComposed`, lớp của bài tự lưu (PO-110, PO-111, K-GEOSOL112) | (Dev BE) Justin |
 | v1.12 | 2026-12-29 | Thêm §13: `grades`, `gradesLegacy` (PO-110, K-GEOSOL106) | (Dev BE) Justin |
 | v1.11 | 2026-12-28 | Thêm §12: `answerPrinted`, `answerRevised` (PO-107, K-GEOSOL94) | (Dev BE) Justin |
