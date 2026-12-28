@@ -6,7 +6,7 @@ import { importCatalog } from './lego.ts';
 /**
  * SOL-S2 (SOL-STORIES.md; FE-BE-CONTRACT §11): trạng thái so khớp đáp án của đề và dòng cảnh báo. Ca "@giả lập" lấy
  * bài thật của kho rồi ghi đè trường S2 đúng hình hợp đồng; ca "@dữ liệu thật" không ghi đè gì.
- * `GEO_SOL_SHOTS=<thư mục>`: lưu ảnh từng trạng thái.
+ * `GEO_SOL2_SHOTS=<thư mục>`: lưu ảnh từng trạng thái.
  */
 const D1 = 'lop11c7-ttsv-p15-vd16';
 const D2 = 'thithu-2025-haugiang1-tn4';
@@ -73,7 +73,7 @@ const SOURCE_OFF = 'Lời giải và đáp án trong tài liệu không khớp n
 const CHANGED = 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem';
 
 async function shot(page: Page, info: TestInfo, name: string) {
-  const dir = process.env.GEO_SOL_SHOTS;
+  const dir = process.env.GEO_SOL2_SHOTS;
   if (!dir || info.project.name !== 'ui-chromium') return;
   await page.getByTestId('s2e4-lego-solution').screenshot({ path: `${dir}/${name}.png`, animations: 'disabled' });
 }
@@ -171,4 +171,37 @@ test('@giả lập màn hẹp 390 px: hai đáp án công thức dài đọc đ�
   expect(box.right).toBeLessThanOrEqual(390);
   expect(box.page).toBeLessThanOrEqual(390);
   await shot(page, info, 'hep-390-lech-cong-thuc-dai');
+});
+
+// Dữ liệu 28/12 không còn ý nào "lech" (đáp án mẫu D4–D7 đã được sửa): ca lệch chỉ có ở phần giả lập phía trên.
+test('@dữ liệu thật đúng/sai 4 ý khớp nhưng có cờ: dòng nghi đáp án đứng kèm, một lần cho cả bài', async ({ page, request }, info) => {
+  const item = await openItem(page, request, info, DS);
+  expect(item.solutionParts!.map((p) => p.answerMatch)).toEqual(['khop', 'khop', 'khop', 'khop']);
+  await expect(matches(page).filter({ hasText: 'Khớp đáp án của đề' })).toHaveCount(4);
+  await expect(flags(page)).toHaveText(['Nghi đáp án của đề sai']);
+  await shot(page, info, 'that-ds-khop-co-nghi-dap-an');
+});
+
+test('@dữ liệu thật oxyz-033: ba ý, một dòng cờ nghi đáp án cho cả bài, mỗi ý đúng trạng thái máy chủ trả', async ({ page, request }, info) => {
+  const item = await openItem(page, request, info, 'oxyz-033');
+  expect(item.flag).toBe('nghi-dap-an-nguon-sai');
+  const text: Record<string, string> = {
+    khop: 'Khớp đáp án của đề',
+    'tl-khong-so-may': 'Chưa so bằng máy',
+    'khong-chuan-hoa-duoc': 'Chưa so bằng máy',
+    'khong-co-dap-an-nguon': 'Đề không có đáp án để so',
+  };
+  const states = item.solutionParts!.map((p) => p.answerMatch!);
+  expect(states).toHaveLength(3);
+  for (const [n, state] of states.entries()) await expect(matches(page).nth(n)).toContainText(state === 'lech' ? SOURCE_OFF : text[state]!);
+  await expect(flags(page)).toHaveText(['Nghi đáp án của đề sai']);
+  console.log(`oxyz-033 answerMatch: ${states.join(', ')}`);
+  await shot(page, info, 'that-oxyz-033-co-nghi-dap-an');
+});
+
+test('@dữ liệu thật @AC-SOL-S2-01 bài khớp', async ({ page, request }, info) => {
+  await openItem(page, request, info, D2);
+  await expect(matches(page)).toHaveText(['Khớp đáp án của đề']);
+  await expect(flags(page)).toHaveCount(0);
+  await shot(page, info, 'that-khop');
 });
