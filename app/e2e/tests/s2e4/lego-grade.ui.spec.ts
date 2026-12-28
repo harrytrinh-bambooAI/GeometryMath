@@ -237,6 +237,16 @@ for (const [first, reply, tc] of [
   });
 }
 
+test('BUG-S4-11 (AC-S4-64): màn rộng, "lớp 11 và 12" thì câu hỏi về hình chỉ hiện một lần, trong thẻ câu hỏi', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, request, 40, info);
+  const asked = await say(page, 'lớp 11 và 12');
+  const question = asked.next!.question;
+  await expect(page.getByTestId('s2e4-lego-question')).toContainText(question);
+  await expect(page.getByTestId('s2e4-lego-thread').locator('li.assistant').last()).toHaveText(LESSON_11_12);
+  await expect(page.getByText(question).filter({ visible: true })).toHaveCount(1);
+});
+
 test('PO-116 điểm 1: "không lấy bài lớp 12" ra thẻ "Lớp 11"; "bỏ lọc lớp" thì thẻ lớp mất', async ({ page, request }, info) => {
   await open(page, request, 37, info);
   const only = await say(page, 'hình chóp, không lấy bài lớp 12');

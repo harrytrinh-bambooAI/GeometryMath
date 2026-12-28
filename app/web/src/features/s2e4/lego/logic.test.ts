@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons, noticeLine } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons, noticeLine, bubbleText } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -359,4 +359,25 @@ test('PO-115, PO-116 (CR-S4-11): lượt có `gradeNotice` mà chưa có thẻ t
   assert.equal(viewKind(session({ messages: said, next, gradeNotice })), 'ask');
   assert.equal(viewKind(session({ messages: said, next, gradeNotice: null })), 'unrecognized');
   assert.equal(primaryAction(session({ messages: said, next, gradeNotice }), idle), 'option');
+});
+
+test('BUG-S4-11 (PO-118 điểm 12): bong bóng bỏ câu hỏi nối ở cuối khi thẻ đang hỏi đúng câu đó', () => {
+  const Q = 'Thầy cô muốn hình gì?';
+  const next = { facet: 'H', question: Q, options: [] };
+  const BOTH = 'Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp.';
+  const s = session({ messages: [{ role: 'teacher', text: 'lớp 11 và 12' }], next, gradeNotice: BOTH });
+  const said = (text: string) => ({ role: 'assistant' as const, text });
+  assert.equal(bubbleText(s, said(`${BOTH} ${Q}`)), BOTH);
+  // thẻ "chưa nhận ra" cũng bày câu hỏi
+  const unknown = session({ messages: s.messages, next });
+  assert.equal(bubbleText(unknown, said(`Tôi chưa nhận ra hình nào. ${Q}`)), 'Tôi chưa nhận ra hình nào.');
+  // chỉ có câu hỏi, không chứa câu hỏi, câu hỏi cũ: giữ nguyên
+  assert.equal(bubbleText(s, said(Q)), Q);
+  assert.equal(bubbleText(s, said(BOTH)), BOTH);
+  assert.equal(bubbleText(s, said(`${BOTH} Đáy là hình gì?`)), `${BOTH} Đáy là hình gì?`);
+  // thẻ câu hỏi không hiện (đang có bản nháp, hoặc đang bày bài gợi ý)
+  assert.equal(bubbleText({ ...s, draft: {} as never }, said(`${BOTH} ${Q}`)), `${BOTH} ${Q}`);
+  assert.equal(bubbleText({ ...s, suggestions: [{ tier: 1 }] as never }, said(`${BOTH} ${Q}`)), `${BOTH} ${Q}`);
+  // chữ thầy cô gõ không bao giờ bị cắt
+  assert.equal(bubbleText(s, { role: 'teacher', text: `${BOTH} ${Q}` }), `${BOTH} ${Q}`);
 });

@@ -85,6 +85,17 @@ export function viewKind(s: Session): ViewKind {
 export const noticeLine = (s: Session): string | null =>
   !s.draft && viewKind(s) === 'ask' && s.gradeNotice === s.next?.question ? null : (s.gradeNotice ?? null);
 
+/**
+ * PO-118 điểm 12 (BUG-S4-11): câu trả lời = câu báo + câu hỏi của thẻ thì bong bóng chỉ giữ câu báo, câu hỏi để thẻ bày.
+ * Câu trả lời chỉ là câu hỏi thì giữ (bong bóng không được rỗng).
+ */
+export function bubbleText(s: Session, m: Session['messages'][number]): string {
+  const kind = viewKind(s);
+  const asked = !s.draft && (kind === 'ask' || kind === 'unrecognized') ? s.next?.question : undefined;
+  if (m.role !== 'assistant' || !asked || !m.text.endsWith(` ${asked}`)) return m.text;
+  return m.text.slice(0, -asked.length).trimEnd();
+}
+
 /** DQ-LEGO-06, 07: mỗi màn đúng một nút tô đậm. Đang gõ hoặc đang chờ thì là "Gửi". */
 export function primaryAction(s: Session, ui: { busy: boolean; failed: boolean; typing: boolean }): Primary {
   if (ui.busy || ui.typing) return 'send';

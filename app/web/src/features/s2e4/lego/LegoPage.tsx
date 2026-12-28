@@ -10,7 +10,7 @@ import { GradeEmptyCard, GradeNotice, GradeRow } from './GradeFilter.tsx';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
-import { ACCEPT_BUSY, asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, noticeLine, primaryAction, viewKind, type Primary } from './logic.ts';
+import { ACCEPT_BUSY, asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, noticeLine, bubbleText, primaryAction, viewKind, type Primary } from './logic.ts';
 import { prepareImage } from './prepareImage.ts';
 import { redrawOnCanvas } from './redrawOnCanvas.ts';
 import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
@@ -237,7 +237,8 @@ export function LegoPage() {
           {session.messages.map((m, i) => (
             <li key={i} className={`s2e4-bubble ${m.role}`}>
               <span data-math>
-                <MathText text={typesetPlain(m.text)} />
+                {/* màn hẹp: khung trao đổi gấp, giữ nguyên chữ */}
+                <MathText text={typesetPlain(narrow ? m.text : bubbleText(session, m))} />
               </span>
             </li>
           ))}
