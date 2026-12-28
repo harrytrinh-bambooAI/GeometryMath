@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.09 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.10 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -384,14 +384,20 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 | 5 · nháp "Tạo mới với AI" chưa chia bước | GIỮ: chỉ dấu đầu khối ("AI soạn 100%" hoặc "AI soạn" theo `aiComposed`), không icon từng bước, không tự cắt đoạn văn thành bước. Tin cậy vừa | PO-112 đã để icon ở bản nháp và đề đã chốt là "Để sau (OUT)"; cả khối do AI viết nên dấu đầu khối nói đủ nguồn; không mở tính năng mới | Không ai |
 | 6 · nhãn nguồn mức bài lệch nguồn thật của các bước | NGUỒN CỦA CÁC BƯỚC đang hiện thắng. Có bước: toàn tài liệu = nguồn; toàn AI hoặc trộn = AI, cần kiểm (trộn giữ câu "có bước AI bổ sung" và băng PO-100). Chỉ khi chưa có bước mới dùng `solution_source`. Áp cho đầu khối, dấu, băng, thẻ gợi ý, nhãn khi lưu vào kho thầy cô, sắp xếp và lọc. Tin cậy cao | Harry: từng bước ghi rõ nguồn tài liệu hay AI. `solution_source` chỉ nói tài liệu có lời giải đầy đủ hay không, không nói chữ đang hiện do ai viết. Nối BR-S1-04 | Dev BE: mọi chỗ đọc `solution_source` (nạp chỉ mục, xếp hạng gợi ý, lưu bài) lấy nguồn các bước trước, rà và thêm ca kiểm. BA: không sửa tệp nhãn. Dev FE: không |
 
-Lý do không sửa dữ liệu ở điểm 6: đối chiếu 29/12 01:33 có 398 bài nhãn `ai` mà bước chỉ ở tài liệu, 4 bài nhãn `nguon` mà bước chỉ do AI (`lop11-278`, `bs1-40`, `oxyz-119`, `ck5-o33`); một luật ở máy chủ đúng cho cả bài nạp sau này.
+Lý do không sửa dữ liệu ở điểm 6 (đính chính v1.10): đếm lại 29/12 trên 3.650 bài theo `origin` của TỪNG BƯỚC, không theo thư mục tệp lời giải (một dòng trong `solutions/source/` vẫn có thể chứa bước của AI).
+- Nhãn mức bài `solution_source` khớp: 3.210 bài (nhãn `nguon`, mọi bước tài liệu: 2.038; nhãn `ai`, mọi bước AI: 1.172).
+- Nhãn trái với mọi bước: 362 bài = 358 bài nhãn `ai` mà mọi bước là tài liệu (ví dụ `lop11-011`, `lop11-014`, `lop11-020`, `lop11-021`) + 4 bài nhãn `nguon` mà mọi bước là AI (`lop11-278`, `bs1-40`, `oxyz-119`, `ck5-o33`).
+- Bài trộn (có cả bước tài liệu lẫn bước AI), nhãn hai giá trị không tả được: 78 bài (40 nhãn `ai`, ví dụ `lop11-008`, `lop11-009`; 38 nhãn `nguon`, ví dụ `lop11-056`, `thithu3-27`).
+
+Một luật ở máy chủ đúng cho cả ba nhóm và cả bài nạp sau này.
 
 **Ví dụ nghiệm thu**
 - Điểm 2a: "Tạo mới với AI" → nhận nguyên văn một đề xuất sửa đề → bấm hoàn tác → thấy "AI soạn 100%" trước và sau hoàn tác.
 - Điểm 2b: "Tạo mới với AI" → đổi đáp số → bấm hoàn tác → thấy "AI soạn", không có "100%".
 - Điểm 3: mở `/gv/soan-de` mới, gõ "lớp 10" → thấy câu "Kho chưa có bài lớp 10…", không thấy "Tôi chưa nhận ra hình nào", không có thẻ lớp; gõ tiếp "hình chóp" → tìm bài như thường.
-- Điểm 6a: mở `lop11-008` (nhãn `ai`, bước ở tài liệu) → thấy "Từ tài liệu…", không có băng "cần thầy cô kiểm"; lưu vào kho của tôi → nhãn vẫn là tài liệu.
+- Điểm 6a (đính chính v1.10): mở `lop11c7-ttsv-p15-vd16` (nhãn `ai`, cả 9 bước từ tài liệu) → thấy "Từ tài liệu…", không có băng "cần thầy cô kiểm"; lưu vào kho của tôi → nhãn vẫn là tài liệu.
 - Điểm 6b: mở `lop11-278` (nhãn `nguon`, bước do AI) → thấy "AI soạn" và băng cần kiểm; lưu vào kho của tôi → nhãn vẫn là AI.
+- Điểm 6c (thêm ở v1.10, bài trộn): mở `lop11-056` (nhãn `nguon`, 9 bước tài liệu và 5 bước AI) → thấy câu "có bước AI bổ sung" và băng cần kiểm (PO-100); lưu vào kho của tôi → nhãn là AI.
 
 ### PO-116 · Chốt 6 chỗ đặc tả chưa nói mà bản soát mã nêu (29/12; K-GEOSOL124; REVIEW-CODE-S4 v1.00; tất cả TẠM; lời Harry thắng)
 | # · điểm | Quyết định (TẠM) | Lí do | Ai phải đổi gì |
@@ -417,9 +423,28 @@ Lý do không sửa dữ liệu ở điểm 6: đối chiếu 29/12 01:33 có 39
 - Điểm 5: dán nguyên một đề vào ô trao đổi, bấm "Tạo mới với AI" (AI giả lập trả lại đúng đề đó) → thấy "AI soạn", không có "100%".
 - Điểm 6: điều kiện chỉ còn bài lớp 11 do thầy cô tự lưu (không còn bài kho lớp 11) → thấy nút "Lớp 11"; bấm vào → thấy bài tự lưu đó.
 
+### PO-117 · Nhận hay đổi các điểm đội đã quyết TẠM ở đợt sửa lọc lớp (29/12; K-GEOSOL128; story v1.02, hợp đồng v1.14; tất cả TẠM; lời Harry thắng)
+| # · điểm | Quyết định (TẠM) | Lí do | Ai phải đổi gì |
+|---|---|---|---|
+| 1 · "lớp 11 với 12" (AC-S4-65) | NHẬN: nêu cả hai lớp, không lọc, trả lời như "lớp 11 và 12". Tin cậy cao | "Với" ở đây cùng nghĩa với "và"; PO-110: nêu cả hai thì không lọc | Không ai |
+| 2 · "khối 12 mặt / cạnh" (AC-S4-66; hợp đồng thêm "đỉnh", "lít") | NHẬN: số đếm sau "khối" không phải lớp. Tin cậy cao | PO-110: số đo, số đếm không phải lớp | Không ai |
+| 3 · câu chỉ bỏ / loại lớp mà không còn thẻ nào | NHẬN: `gradeNotice` mang câu hỏi về hình, màn không hiện "Tôi chưa nhận ra hình nào". Tin cậy cao | PO-116 điểm 1: câu loại này không bao giờ trả câu "chưa nhận ra" | Không ai |
+| 4 · "bỏ lớp" không kèm số | NHẬN: chỉ tính là bỏ lọc khi đứng cuối câu hoặc trước dấu câu. Tin cậy vừa | Tránh bỏ lọc nhầm ở câu như "bỏ lớp sơn". Câu như "bỏ lớp đi" không được hiểu, nhưng thẻ lớp vẫn trên màn, thầy cô bấm bỏ được | Dev BE: ghi điều kiện này vào hợp đồng §14.1 ở lần sửa kế. Mã: không |
+| 5 · "khối 12 mặt cầu / nón / trụ / phẳng" | NHẬN: "khối 12" vẫn là lớp 12. Tin cậy vừa | Thầy cô nói "khối 12" để chỉ lớp, rồi nêu hình; nếu hiểu sai thì thẻ "Lớp 12" hiện ra, bấm bỏ được | Dev BE: ghi ngoại lệ này vào hợp đồng §14.1 ở lần sửa kế. Mã: không |
+| 6 · câu chỉ nói lớp là câu đầu tiên, rồi TẢI LẠI TRANG thì thẻ "Tôi chưa nhận ra hình nào" hiện lại | NHẬN là hạn chế đã biết, không bắt buộc sửa, không chặn nghiệm thu; Dev BE đã sửa gọn được thì giữ. Áp cho mọi câu dùng `gradeNotice` ("lớp 10", "lớp 11 và 12", "bỏ lọc lớp"). PO-115 điểm 3 và PO-116 điểm 2 được hiểu là đúng ở lượt vừa gửi. Tin cậy vừa | Lúc gõ, thầy cô đã được trả lời đúng và câu đó còn trong ô trao đổi; chỉ xảy ra khi tải lại ngay sau câu đầu; gõ một hình là đi tiếp. Sửa triệt để phải lưu thêm trạng thái, không đáng ở đợt này | Không ai phải làm thêm. QC / Tester: ghi là hạn chế đã biết, không mở lỗi |
+
+**Ví dụ nghiệm thu**
+- Điểm 1: phiên mới, gõ "lớp 11 với 12" → thấy "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp.", không có thẻ lớp.
+- Điểm 2: phiên mới, gõ "khối 12 mặt đều" → không thấy thẻ lớp.
+- Điểm 3: phiên mới, gõ "bỏ lọc lớp" → thấy câu hỏi về hình, không thấy "Tôi chưa nhận ra hình nào".
+- Điểm 4: đang có thẻ "Lớp 11", gõ "hình trụ, bỏ lớp" → thẻ lớp mất; làm lại từ đầu, gõ "bỏ lớp sơn trên hình trụ" → thẻ "Lớp 11" còn nguyên.
+- Điểm 5: phiên mới, gõ "khối 12 mặt cầu" → thấy thẻ "Lớp 12".
+- Điểm 6: phiên mới, gõ "lớp 10" rồi tải lại trang → câu "Kho chưa có bài lớp 10…" còn trong ô trao đổi; thẻ "chưa nhận ra" có thể hiện lại (chấp nhận); gõ "hình chóp" → tìm bài như thường.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.10 | 2026-12-29 | Đính chính số liệu và ví dụ 6a ở PO-115 điểm 6 (đếm theo nguồn từng bước), thêm ví dụ 6c cho bài trộn; thêm PO-117 chốt 6 điểm đội quyết TẠM ở đợt sửa lọc lớp (K-GEOSOL128) | (PO) Mia |
 | v1.09 | 2026-12-29 | Thêm PO-116 chốt 6 chỗ bản soát mã nêu: câu bỏ lọc / phủ định lớp, "lớp 11 và 12", đề AI khác lớp đang lọc, bản lưu nguyên văn giữ lớp gốc, đề thầy cô dán, tập đếm hai nút lớp; sửa 3 câu ở PO-110 (K-GEOSOL124) | (PO) Mia |
 | v1.08 | 2026-12-29 | Thêm PO-115 chốt 6 điểm: 0 bài Oxyz, `aiComposed` khi hoàn tác, "lớp 10" câu đầu, ba điểm Dev FE, nháp chưa chia bước, nhãn nguồn theo các bước; sửa 2 câu ở PO-110, 1 câu ở PO-114 (K-GEOSOL122) | (PO) Mia |
 | v1.07 | 2026-12-29 | Thêm PO-114 chốt 7 điểm Dev / QC / BA nêu: `aiComposed` sau đề xuất chat, câu nói lớp, `bs2-74` / `75` / `118`, lớp 3 bài, `bs1-40` (K-GEOSOL117) | (PO) Mia |
