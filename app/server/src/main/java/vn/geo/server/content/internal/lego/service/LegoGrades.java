@@ -28,18 +28,52 @@ final class LegoGrades {
   private static final String WORD = "(?:l[ớo]p|to[áa]n|kh[ốo]i)";
   private static final String UNIT = "(?:cm|mm|dm|m(?![\\p{L}])|°|√|mặt đều|mat deu)";
 
+  // số đếm sau "khối" (mặt, cạnh, đỉnh, lít) không phải lớp; "mặt cầu / nón / trụ / phẳng" không
+  // phải số đếm
+  private static final String COUNT =
+      "(?:mặt(?!\\s+(?:cầu|nón|trụ|phẳng|đáy|bên))|mat(?!\\s+(?:cau|non|tru|phang|day|ben))"
+          + "|cạnh|canh|đỉnh|dinh|lít|lit)";
+
+  private static final String HEAD =
+      "(?:l[ớo]p|to[áa]n|kh[ốo]i(?!\\s*1[012]\\s*" + COUNT + "(?!\\p{L})))";
+
   /** Số đứng sau "lớp / toán / khối", kèm các số nối tiếp ("lớp 11 và 12"). Số đo không tính. */
-  private static final Pattern MENTION =
+  private static final String LIST =
+      HEAD
+          + "\\s*1[012](?![\\p{L}\\p{N}])(?![.,]\\d|\\s*"
+          + UNIT
+          + ")(?:\\s*(?:,|/|-|–|&|\\+|và|va|hoặc|hoac|hay|với|voi|đến|den|tới|toi|lẫn|lan)\\s*(?:"
+          + WORD
+          + "\\s*)?1[012](?![\\p{L}\\p{N}])(?![.,]\\d|\\s*(?:"
+          + UNIT
+          + "|bài|bai|câu|cau|đề)))*";
+
+  private static final Pattern MENTION = Pattern.compile("(?<![\\p{L}\\p{N}])" + LIST, FLAGS);
+
+  // PO-116 điểm 1: (a) bỏ lọc; (b) loại lớp N. Giống parse_query.py
+  private static final Pattern DROP =
       Pattern.compile(
-          "(?<![\\p{L}\\p{N}])"
-              + WORD
-              + "\\s*1[012](?![\\p{L}\\p{N}])(?![.,]\\d|\\s*"
-              + UNIT
-              + ")(?:\\s*(?:,|/|-|–|&|và|va|hoặc|hoac|hay)\\s*(?:"
-              + WORD
-              + "\\s*)?1[012](?![\\p{L}\\p{N}])(?![.,]\\d|\\s*(?:"
-              + UNIT
-              + "|bài|bai|câu|cau|đề)))*",
+          "(?<!\\p{L})(?:(?:bỏ lọc|bo loc|thôi lọc|thoi loc|không lọc|khong loc|đừng lọc|dung loc"
+              + "|không cần lọc|khong can loc|bỏ|bo)\\s+(?:"
+              + LIST
+              + "|l[ớo]p(?![\\p{L}\\p{N}])(?=\\s*(?:$|[,.;!?]|đi\\b|nhé\\b))))",
+          FLAGS);
+  private static final Pattern EXCLUDE =
+      Pattern.compile(
+          "(?<!\\p{L})(?:không lấy|khong lay|đừng lấy|dung lay|không cần|khong can|không phải"
+              + "|khong phai|(?:bỏ|bo)(?= (?:bài|bai) )|tránh|tranh|ngoại trừ|ngoai tru|trừ"
+              // "khoi tru lop 12" gõ không dấu là khối trụ, không phải "trừ"
+              + "|(?<!khoi )(?<!hinh )(?<!mat )(?<!khối )(?<!hình )(?<!mặt )tru)"
+              + "(?:\\s+(?:bài|bai))?\\s+"
+              + LIST,
+          FLAGS);
+
+  // chữ đệm của câu chỉ nói lớp ("tìm bài lớp 10."): không có điều kiện nào cho AI đọc
+  private static final Pattern FILLER =
+      Pattern.compile(
+          "(?:[\\s\\p{P}+]|(?<!\\p{L})(?:tìm|tim|cho|tôi|toi|mình|minh|em|thầy|thay|cô|co|cần|can|muốn"
+              + "|muon|xem|lấy|lay|bài|bai|đề|de|toán|toan|hình|hinh|các|cac|với|voi|ạ|nhé|nhe|đi|di"
+              + "|giúp|giup|chọn|chon|lọc|loc|chỉ|chi|thôi|thoi|kho|có|không|khong|nào|nao)(?!\\p{L}))*",
           FLAGS);
 
   private static final Pattern NUMBER = Pattern.compile("1[012]");
@@ -47,25 +81,70 @@ final class LegoGrades {
   static final String NO_GRADE_10 =
       "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11.";
 
-  /** Các số lớp (10, 11, 12) câu nhắc tới. */
-  static Set<Integer> mentioned(String text) {
+  static final String BOTH_GRADES = "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp.";
+
+  /**
+   * Điều một câu gõ nói về lớp.
+   *
+   * @param chosen các số lớp được chọn
+   * @param excluded các số lớp bị loại ("không lấy lớp 12")
+   * @param dropped có lời bỏ lọc lớp
+   * @param rest câu sau khi cắt hết phần nói về lớp
+   */
+  record Said(Set<Integer> chosen, Set<Integer> excluded, boolean dropped, String rest) {
+
+    boolean about() {
+      return dropped || !chosen.isEmpty() || !excluded.isEmpty();
+    }
+
+    /** Câu chỉ nói về lớp. */
+    boolean only() {
+      return about() && FILLER.matcher(rest).matches();
+    }
+
+    boolean both() {
+      return chosen.contains(11) && chosen.contains(12);
+    }
+
+    /** G.11 / G.12 cần lọc; null: câu không đặt lớp lọc nào. Lớp được chọn thắng lời loại. */
+    String filter() {
+      boolean eleven = chosen.contains(11);
+      if (eleven || chosen.contains(12)) {
+        return both() ? null : eleven ? "G.11" : "G.12";
+      }
+      boolean not11 = excluded.contains(11);
+      return dropped || not11 == excluded.contains(12) ? null : not11 ? "G.12" : "G.11";
+    }
+
+    /** Câu bảo bỏ lớp lọc đang có. */
+    boolean clears() {
+      return filter() == null
+          && (dropped || both() || (excluded.contains(11) && excluded.contains(12)));
+    }
+  }
+
+  static Said said(String text) {
+    String s = Normalizer.normalize(text, Normalizer.Form.NFC);
+    // đọc và cắt lời bỏ / loại TRƯỚC, kẻo số lớp trong đó bị đọc thành chọn lớp
+    Matcher drop = DROP.matcher(s);
+    boolean dropped = drop.find();
+    s = DROP.matcher(s).replaceAll(" ");
+    Set<Integer> excluded = numbers(EXCLUDE, s);
+    s = EXCLUDE.matcher(s).replaceAll(" ");
+    Set<Integer> chosen = numbers(MENTION, s);
+    return new Said(chosen, excluded, dropped, MENTION.matcher(s).replaceAll(" "));
+  }
+
+  private static Set<Integer> numbers(Pattern phrase, String s) {
     Set<Integer> out = new TreeSet<>();
-    Matcher m = MENTION.matcher(Normalizer.normalize(text, Normalizer.Form.NFC));
+    Matcher m = phrase.matcher(s);
     while (m.find()) {
-      NUMBER.matcher(m.group()).results().forEach(n -> out.add(Integer.parseInt(n.group())));
+      Matcher n = NUMBER.matcher(m.group());
+      while (n.find()) {
+        out.add(Integer.parseInt(n.group()));
+      }
     }
     return out;
-  }
-
-  /** Câu bỏ phần nhắc lớp, để số lớp không bị đọc thành số đo. */
-  static String strip(String text) {
-    return MENTION.matcher(Normalizer.normalize(text, Normalizer.Form.NFC)).replaceAll(" ");
-  }
-
-  /** G.11 / G.12 khi câu nhắc đúng một trong hai lớp; cả hai hoặc không lớp nào: null. */
-  static String filter(Set<Integer> mentioned) {
-    boolean eleven = mentioned.contains(11);
-    return eleven == mentioned.contains(12) ? null : eleven ? "G.11" : "G.12";
   }
 
   static int number(String code) {

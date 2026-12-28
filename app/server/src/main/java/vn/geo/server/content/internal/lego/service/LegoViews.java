@@ -108,7 +108,9 @@ public final class LegoViews {
       String suggestionNote,
       int catalogItems,
       List<Option> gradeOptions,
-      GradeEmpty gradeEmpty) {
+      GradeEmpty gradeEmpty,
+      /* câu báo về lớp của lượt vừa gửi (PO-115, PO-116); null ở mọi lượt khác */
+      String gradeNotice) {
 
     Session withDuplicate(Duplicate found) {
       return new Session(
@@ -128,7 +130,8 @@ public final class LegoViews {
           suggestionNote,
           catalogItems,
           gradeOptions,
-          gradeEmpty);
+          gradeEmpty,
+          gradeNotice);
     }
   }
 

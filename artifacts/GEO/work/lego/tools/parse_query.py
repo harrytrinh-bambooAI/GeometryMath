@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Câu gõ tự do của giáo viên -> lớp nhận ra + tầng cần hỏi tiếp + lựa chọn từ kho thật.
-Phiên bản: v1.03 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.04 · 2026-12-29 · (Dev BE) Justin
 Chạy: python3 parse_query.py "câu gõ"
       python3 parse_query.py --eval <tệp.jsonl>   (mỗi dòng {"q": ..., "expect": {lớp: mã}}; --miss để xem câu sai)
 Cần nhãn máy (chạy tag_input.py trước). Chuẩn hoá + mẫu dùng chung taxonomy.json qua tag_input.
 Lịch sử: v1.00 gồm thêm viết tắt chung và đoán đại lượng con (sau khi chạy QUERY-SET lần 1)
+         v1.04 · 2026-12-29 · bỏ lọc / phủ định lớp, "với / đến", số đếm sau "khối" (PO-116) · Justin
          v1.03 · 2026-12-29 · lớp lọc G: "lớp / toán / khối 11, 12" (PO-110) · Justin
          v1.02 · 2026-12-26 · phủ định dạng câu hỏi / hình vẽ / hình; wishes() (BUG-LEGO-30) · Justin
          v1.01 · 2026-12-26 · bỏ điều kiện bị phủ định (BUG-LEGO-27) · Justin
@@ -150,15 +151,40 @@ SOLID_ROUND = ('H.TRU', 'H.NON', 'H.CAU')
 # PO-110 · "lớp 11 / toán 11 / khối 11" (và số nối tiếp) là lớp lọc G; số đo không phải lớp. Giống LegoGrades.java
 _WORD = r'(?:l[ớo]p|to[áa]n|kh[ốo]i)'
 _UNIT = r'(?:cm|mm|dm|m(?![^\W\d_])|°|√|mặt đều|mat deu)'
-MENTION = re.compile(r'(?<![^\W_])' + _WORD + r'\s*1[012](?![^\W_])(?![.,]\d|\s*' + _UNIT + r')'
-                     r'(?:\s*(?:,|/|-|–|&|và|va|hoặc|hoac|hay)\s*(?:' + _WORD + r'\s*)?1[012](?![^\W_])(?![.,]\d|\s*(?:' + _UNIT + r'|bài|bai|câu|cau|đề)))*', re.I)
+# số đếm sau "khối" (mặt, cạnh, đỉnh, lít) không phải lớp; "mặt cầu / nón / trụ / phẳng" thì không phải số đếm
+_COUNT = r'(?:mặt(?!\s+(?:cầu|nón|trụ|phẳng|đáy|bên))|mat(?!\s+(?:cau|non|tru|phang|day|ben))|cạnh|canh|đỉnh|dinh|lít|lit)'
+_HEAD = r'(?:l[ớo]p|to[áa]n|kh[ốo]i(?!\s*1[012]\s*' + _COUNT + r'(?![^\W\d_])))'
+_LIST = (_HEAD + r'\s*1[012](?![^\W_])(?![.,]\d|\s*' + _UNIT + r')'
+         r'(?:\s*(?:,|/|-|–|&|\+|và|va|hoặc|hoac|hay|với|voi|đến|den|tới|toi|lẫn|lan)\s*(?:' + _WORD + r'\s*)?1[012](?![^\W_])(?![.,]\d|\s*(?:' + _UNIT + r'|bài|bai|câu|cau|đề)))*')
+MENTION = re.compile(r'(?<![^\W_])' + _LIST, re.I)
+# PO-116 điểm 1: (a) bỏ lọc; (b) loại lớp N. Giống LegoGrades.java
+DROP = re.compile(r'(?<![^\W\d_])(?:(?:bỏ lọc|bo loc|thôi lọc|thoi loc|không lọc|khong loc|đừng lọc|dung loc|không cần lọc|khong can loc|bỏ|bo)\s+'
+                  r'(?:' + _LIST + r'|l[ớo]p(?![^\W_])(?=\s*(?:$|[,.;!?]|đi\b|nhé\b))))', re.I)
+EXCLUDE = re.compile(r'(?<![^\W\d_])(?:không lấy|khong lay|đừng lấy|dung lay|không cần|khong can|không phải|khong phai|(?:bỏ|bo)(?= (?:bài|bai) )|tránh|tranh|ngoại trừ|ngoai tru|trừ'
+                     r'|(?<!khoi )(?<!hinh )(?<!mat )(?<!khối )(?<!hình )(?<!mặt )tru)(?:\s+(?:bài|bai))?\s+' + _LIST, re.I)
 
-def grades_mentioned(q):
-    return {int(n) for m in MENTION.finditer(unicodedata.normalize('NFC', q)) for n in re.findall('1[012]', m.group())}
+def grade_said(q):
+    '''(lớp được chọn, lớp bị loại, có bỏ lọc, phần còn lại của câu)'''
+    s = unicodedata.normalize('NFC', q)
+    s, dropped = DROP.subn(' ', s)
+    excluded = {int(n) for m in EXCLUDE.finditer(s) for n in re.findall('1[012]', m.group())}
+    s = EXCLUDE.sub(' ', s)
+    chosen = {int(n) for m in MENTION.finditer(s) for n in re.findall('1[012]', m.group())}
+    return chosen, excluded, bool(dropped), MENTION.sub(' ', s)
+
+def grade_filter(chosen, excluded, dropped):
+    if chosen & {11, 12}:
+        picked = chosen & {11, 12}
+    elif not dropped and len(excluded & {11, 12}) == 1:
+        picked = {11, 12} - excluded
+    else:
+        return None
+    return f'G.{picked.pop()}' if len(picked) == 1 else None
 
 def parse(q):
-    g = grades_mentioned(q)
-    s = clean(MENTION.sub(' ', unicodedata.normalize('NFC', q)))
+    chosen, excluded, dropped, rest = grade_said(q)
+    g = bool(chosen or excluded or dropped)
+    s = clean(rest)
     given, ask = split(s)
     r = {}
     oxyz = T.first('M.OXYZ', s) is not None
@@ -213,8 +239,8 @@ def parse(q):
             r['C'] = k
     if a or r.get('C') or r.get('O'):
         r['A'] = a or 'A.TINH'
-    if (11 in g) != (12 in g):
-        r['G'] = 'G.11' if 11 in g else 'G.12'
+    if grade_filter(chosen, excluded, dropped):
+        r['G'] = grade_filter(chosen, excluded, dropped)
     return r
 
 def wishes(q):

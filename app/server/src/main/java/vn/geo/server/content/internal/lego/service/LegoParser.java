@@ -57,8 +57,9 @@ public final class LegoParser {
   }
 
   public LegoLabels parse(String text) {
-    String grade = LegoGrades.filter(LegoGrades.mentioned(text));
-    String s = clean(LegoGrades.strip(text));
+    LegoGrades.Said said = LegoGrades.said(text);
+    String grade = said.filter();
+    String s = clean(said.rest());
     int at = splitAt(s);
     String given = s;
     String ask = "";
@@ -135,7 +136,7 @@ public final class LegoParser {
       }
     }
     // PO-110 vd 4: câu nói lớp mà không có động từ hỏi, tên mặt cầu ngoại / nội tiếp là điều kiện
-    if (!oxyz && c == null && ask.isEmpty() && !LegoGrades.mentioned(text).isEmpty()) {
+    if (!oxyz && c == null && ask.isEmpty() && said.about()) {
       for (String k : List.of("C.MC.NGOAI", "C.MC.NOI")) {
         if (c == null && first(k, s) >= 0) {
           c = k;

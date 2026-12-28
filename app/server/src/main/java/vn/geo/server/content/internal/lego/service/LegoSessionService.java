@@ -199,8 +199,8 @@ public class LegoSessionService {
     }
     Row row = owned(id, me, false);
     if (row.draftId() == null) {
-      understand(id, me, t, true);
-      return view(id);
+      String notice = understand(id, me, t, true);
+      return render(owned(id, me, false), null, notice);
     }
     List<vn.geo.server.content.internal.authoring.service.AuthoringViews.MessageView> messages =
         chat.send(row.draftId(), t, MAX_CHARS).messages();
@@ -243,7 +243,12 @@ public class LegoSessionService {
           var asked = new LinkedHashSet<>(s.asked);
           String pending =
               s.labels.isEmpty() ? "H" : kho.navigator().next(labels(s.labels), s.asked).layer();
-          if (pending != null && next.containsKey(pending)) {
+          // bấm nút lớp / "Bỏ lọc lớp" gửi lại thẻ cũ: chưa phải trả lời câu đang hỏi (AC-S4-18)
+          boolean gradeOnly =
+              pending != null
+                  && !Objects.equals(next.get("G"), s.labels.get("G"))
+                  && Objects.equals(next.get(pending), s.labels.get(pending));
+          if (pending != null && next.containsKey(pending) && !gradeOnly) {
             asked.add(pending);
           }
           Map<String, List<String>> merged = new LinkedHashMap<>(next);
@@ -396,17 +401,19 @@ public class LegoSessionService {
   }
 
   /** Luật đọc trước, AI điền chỗ trống; ghép vào nhãn đang giữ (nhãn giáo viên bấm thắng). */
-  private void understand(UUID id, AuthPrincipal me, String text, boolean record) {
+  /**
+   * @return câu báo về lớp của lượt này ({@code gradeNotice}); null khi không có
+   */
+  private String understand(UUID id, AuthPrincipal me, String text, boolean record) {
     LegoIndex.Snapshot kho = index.get();
     Map<String, List<String>> read = read(kho.parser().parse(text));
-    Set<Integer> grades = LegoGrades.mentioned(text);
+    LegoGrades.Said grade = LegoGrades.said(text);
+    String[] notice = {null};
     if (!record) {
       read.remove("G"); // chữ đề từ ảnh không phải lời giáo viên chọn lớp
     }
     // "bài khác" chỉ là lật trang; câu chỉ nói lớp thì không còn gì để AI đọc: nhãn khỏi đổi
-    boolean nothing =
-        MORE.matcher(text).matches()
-            || (!grades.isEmpty() && LegoGrades.strip(text).strip().isEmpty());
+    boolean nothing = MORE.matcher(text).matches() || grade.only();
     Map<String, List<String>> filled = nothing ? Map.of() : fromAi(kho, text, read);
     change(
         id,
@@ -432,7 +439,7 @@ public class LegoSessionService {
           if (changed(s.labels, next, "C") && !read.containsKey("P")) {
             next.remove("P");
           }
-          if (record && grades.contains(11) && grades.contains(12)) {
+          if (record && grade.clears()) {
             next.remove("G");
           }
           filled.forEach((f, v) -> {
@@ -451,14 +458,27 @@ public class LegoSessionService {
           save(r, next, by, new ArrayList<>(asked));
           if (record) {
             repo.addMessage(id, "teacher", text);
-            repo.addMessage(
-                id,
-                "assistant",
-                grades.contains(10)
-                    ? LegoGrades.NO_GRADE_10
-                    : reply(kho, labels(next), new ArrayList<>(asked), me));
+            LegoLabels now = labels(next);
+            String answer;
+            if (grade.chosen().contains(10)) {
+              answer = notice[0] = LegoGrades.NO_GRADE_10;
+            } else {
+              // câu chỉ nói lớp không bao giờ bị trả "chưa nhận ra hình nào" (PO-116)
+              answer =
+                  grade.about() && empty(now) && (grade.both() || grade.only())
+                      ? ASKING.get("H")
+                      : reply(kho, now, new ArrayList<>(asked), me);
+              if (grade.both()) {
+                answer = (LegoGrades.BOTH_GRADES + " " + answer).strip();
+                notice[0] = LegoGrades.BOTH_GRADES;
+              } else if (grade.only() && empty(now)) {
+                notice[0] = answer;
+              }
+            }
+            repo.addMessage(id, "assistant", answer);
           }
         });
+    return notice[0];
   }
 
   private static Map<String, List<String>> read(LegoLabels p) {
@@ -1078,6 +1098,10 @@ public class LegoSessionService {
   }
 
   private LegoViews.Session render(Row r, String refusal) {
+    return render(r, refusal, null);
+  }
+
+  private LegoViews.Session render(Row r, String refusal, String gradeNotice) {
     LegoIndex.Snapshot kho = index.get();
     State s = state(r);
     LegoLabels sel = labels(s.labels);
@@ -1139,6 +1163,10 @@ public class LegoSessionService {
     for (int m = messages.size() - 1; m >= 0; m--) {
       if ("teacher".equals(messages.get(m).role())) {
         if (!MORE.matcher(messages.get(m).text()).matches()) {
+          LegoGrades.Said g = LegoGrades.said(messages.get(m).text());
+          if (g.only() && g.chosen().equals(Set.of(10))) {
+            continue; // "lớp 10" không đổi gì, kể cả trang đang xem (AC-S4-13)
+          }
           break;
         }
         page++;
@@ -1167,8 +1195,11 @@ public class LegoSessionService {
 
     List<LegoViews.Option> gradeOptions = new ArrayList<>();
     if (started && sel.g() == null) {
+      LegoNavigator own = mine(kho, r.ownerId());
       for (String g : GRADES) {
-        int items = kho.navigator().next(withGrade(s.labels, g), s.asked).items();
+        LegoLabels with = withGrade(s.labels, g);
+        // cùng tập với danh sách gợi ý: bài kho và đề tự lưu (PO-116 điểm 6)
+        int items = kho.navigator().next(with, s.asked).items() + own.next(with, s.asked).items();
         if (items > 0) {
           gradeOptions.add(new LegoViews.Option(g, LegoGrades.name(g), items));
         }
@@ -1215,7 +1246,8 @@ public class LegoSessionService {
             kho.traits()),
         kho.catalogItems(),
         gradeOptions,
-        gradeEmpty);
+        gradeEmpty,
+        gradeNotice);
   }
 
   private static LegoLabels withGrade(Map<String, List<String>> held, String g) {
@@ -1259,23 +1291,25 @@ public class LegoSessionService {
     return labels(l);
   }
 
+  /** Đề chính giáo viên đã lưu, điều hướng như bài kho. */
+  private LegoNavigator mine(LegoIndex.Snapshot kho, UUID owner) {
+    return new LegoNavigator(
+        saves.mine(owner).stream()
+            .map(c ->
+                LegoIndex.item(
+                    LegoSolutionService.OWN + c.id(),
+                    mapper.readTree(c.labels()),
+                    solution.gradeTag(c).grades()))
+            .toList(),
+        kho.names().keySet());
+  }
+
   /**
    * Bài kho và đề chính giáo viên đã lưu (PO-LEGO-01: người khác không thấy), bậc khớp trước, trong
    * cùng bậc thì đề của mình trước. Đọc thẳng bảng mỗi lần nên vừa lưu là thấy.
    */
   private List<LegoNavigator.Suggestion> found(LegoIndex.Snapshot kho, LegoLabels sel, UUID owner) {
-    var own =
-        new LegoNavigator(
-                saves.mine(owner).stream()
-                    .map(c ->
-                        LegoIndex.item(
-                            LegoSolutionService.OWN + c.id(),
-                            mapper.readTree(c.labels()),
-                            solution.gradeTag(c).grades()))
-                    .toList(),
-                kho.names().keySet())
-            .suggest(sel);
-    List<LegoNavigator.Suggestion> all = new ArrayList<>(own);
+    List<LegoNavigator.Suggestion> all = new ArrayList<>(mine(kho, owner).suggest(sel));
     all.addAll(kho.navigator().suggest(sel));
     all.sort(java.util.Comparator.comparingInt(LegoNavigator.Suggestion::tier));
     return all;

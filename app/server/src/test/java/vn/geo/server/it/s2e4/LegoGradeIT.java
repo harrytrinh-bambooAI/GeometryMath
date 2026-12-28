@@ -214,6 +214,126 @@ class LegoGradeIT extends AbstractE1IT {
     assertThat(codes(say(26, open(26), "góc giữa hai mặt phẳng lớp 12"))).doesNotContain(code);
   }
 
+  // ---------------------------------------------------------------- PO-116 và bản soát mã S4
+
+  @Test
+  @DisplayName(
+      "CR-S4-01 · bấm nút lớp, 'Bỏ lọc lớp': câu đang hỏi còn nguyên, không tính đã trả lời")
+  void gradeButtonKeepsQuestion() throws Exception {
+    String id = open(31);
+    JsonNode s = say(31, id, "hình chóp");
+    String facet = s.path("next").path("facet").asString();
+    Map<String, String> held = shown(s);
+    Map<String, String> filtered = new java.util.LinkedHashMap<>(held);
+    filtered.put("G", "G.11");
+    assertThat(layers(31, id, filtered).path("next").path("facet").asString()).isEqualTo(facet);
+    assertThat(layers(31, id, held).path("next").path("facet").asString()).isEqualTo(facet);
+    assertThat(s.path("gradeNotice").isNull()).isTrue();
+  }
+
+  @Test
+  @DisplayName("PO-116 điểm 1 · bỏ lọc và phủ định lớp")
+  void negatedGrade() throws Exception {
+    String id = open(32);
+    JsonNode s = say(32, id, "thể tích khối chóp, không lấy bài lớp 12");
+    assertThat(code(s, "G")).isEqualTo("G.11");
+    assertThat(code(s, "C")).isNotNull();
+    assertAllGrade(s, 11);
+    assertThat(code(say(32, id, "trừ lớp 11"), "G")).isEqualTo("G.12");
+    assertThat(code(say(32, id, "không phải lớp 11 mà lớp 12"), "G")).isEqualTo("G.12");
+    assertThat(code(say(32, id, "không lấy lớp 10"), "G")).isEqualTo("G.12");
+    s = say(32, id, "bỏ lọc lớp 12");
+    assertThat(code(s, "G")).isNull();
+    assertThat(code(s, "C")).isNotNull();
+    say(32, id, "lớp 11");
+    assertThat(code(say(32, id, "không lấy lớp 11 và 12"), "G")).isNull();
+
+    s = say(32, open(32), "bỏ lọc lớp");
+    assertThat(lastMessage(s)).doesNotContain("Tôi chưa nhận ra");
+    assertThat(s.path("gradeNotice").asString()).isEqualTo(lastMessage(s));
+  }
+
+  @Test
+  @DisplayName("PO-116 điểm 2, PO-115 điểm 3 · tin đầu 'lớp 11 và 12', 'lớp 10': có gradeNotice")
+  void gradeNotice() throws Exception {
+    String both = "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp.";
+    String ten = "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11.";
+    String id = open(33);
+    JsonNode s = say(33, id, "lớp 11 và 12");
+    assertThat(s.path("gradeNotice").asString()).isEqualTo(both);
+    assertThat(lastMessage(s)).startsWith(both + " ").doesNotContain("Tôi chưa nhận ra");
+    assertThat(code(s, "G")).isNull();
+    assertThat(s.path("next").path("facet").asString()).isEqualTo("H");
+    assertThat(ok(get(BASE + "/sessions/" + id, tk(33))).path("gradeNotice").isNull()).isTrue();
+    assertThat(say(33, id, "hình chóp").path("gradeNotice").isNull()).isTrue();
+
+    s = say(33, open(33), "lớp 10");
+    assertThat(s.path("gradeNotice").asString()).isEqualTo(ten);
+    assertThat(lastMessage(s)).isEqualTo(ten);
+    assertThat(s.path("layers").size()).isZero();
+  }
+
+  @Test
+  @DisplayName(
+      "CR-S4-12, NG-1 · đang ở trang 2 gõ 'lớp 10.', 'tìm bài lớp 10': danh sách giữ nguyên")
+  void gradeTenKeepsPage() throws Exception {
+    String id = open(34);
+    say(34, id, "thể tích khối chóp");
+    JsonNode before = say(34, id, "bài khác");
+    for (String text : List.of("lớp 10", "lớp 10.", "tìm bài lớp 10")) {
+      JsonNode s = say(34, id, text);
+      assertThat(s.path("suggestions")).as(text).isEqualTo(before.path("suggestions"));
+      assertThat(s.path("layers")).as(text).isEqualTo(before.path("layers"));
+    }
+  }
+
+  @Test
+  @DisplayName("CR-S4-05 a b · bài không có lớp bị loại; bậc lùi vẫn lọc lớp")
+  void noGradeExcludedAndFallbackFiltered() throws Exception {
+    String query = EXAMPLE + " lớp 11";
+    JsonNode s = say(35, open(35), query);
+    assertThat(s.path("suggestions").findValuesAsString("tier")).contains("2");
+    List<String> first = codes(s);
+    String none = first.get(0);
+    List<String> moved = first.subList(1, 1 + first.size() / 2);
+    Path file = dir.resolve("grade/GRADE.jsonl");
+    var lines = new ArrayList<String>();
+    for (String line : Files.readAllLines(file)) {
+      String id = mapper.readTree(line).path("id").asString();
+      if (id.equals(none)) {
+        line = "{\"id\":\"" + id + "\",\"grades\":[],\"gradesLegacy\":false}";
+      } else if (moved.contains(id)) {
+        line = "{\"id\":\"" + id + "\",\"grades\":[12],\"gradesLegacy\":false}";
+      }
+      lines.add(line);
+    }
+    Files.write(file, lines);
+    assertThat(importer.run(dir).gradesRejected()).isEmpty();
+
+    String id = open(35);
+    s = say(35, id, query);
+    assertAllGrade(s, 11);
+    assertThat(codes(s)).doesNotContain(none).doesNotContainAnyElementsOf(moved);
+  }
+
+  @Test
+  @DisplayName("CR-S4-13 · hai nút lớp đếm cả bài tự lưu")
+  void gradeOptionsCountOwn() throws Exception {
+    String id = open(36);
+    say(36, id, EXAMPLE);
+    saveOwn(36, id, act(36, id, "create"));
+    Path file = dir.resolve("grade/GRADE.jsonl");
+    Files.writeString(file, Files.readString(file).replace("\"grades\":[11]", "\"grades\":[12]"));
+    assertThat(importer.run(dir).gradesRejected()).isEmpty();
+
+    String other = open(36);
+    JsonNode s = say(36, other, "góc giữa hai mặt phẳng");
+    assertThat(s.path("gradeOptions").toString()).contains("G.11");
+    Map<String, String> picked = shown(s);
+    picked.put("G", "G.11");
+    assertThat(codes(layers(36, other, picked))).isNotEmpty().allMatch(c -> c.startsWith("gv-"));
+  }
+
   // ---------------------------------------------------------------- PO-111
 
   @Test
@@ -366,6 +486,14 @@ class LegoGradeIT extends AbstractE1IT {
       }
     }
     return null;
+  }
+
+  private static Map<String, String> shown(JsonNode session) {
+    Map<String, String> shown = new java.util.LinkedHashMap<>();
+    session
+        .path("layers")
+        .forEach(l -> shown.put(l.path("facet").asString(), l.path("code").asString()));
+    return shown;
   }
 
   private static String lastMessage(JsonNode session) {

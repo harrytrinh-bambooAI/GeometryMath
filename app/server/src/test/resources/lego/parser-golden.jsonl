@@ -767,3 +767,25 @@
 {"set":"lop","q":"khối 12 mặt đều","layers":{},"wish":{}}
 {"set":"lop","q":"thể tích khối 12,5","layers":{"C":"C.TT.KHOI","A":"A.TINH"},"wish":{}}
 {"set":"lop","q":"lớp 11A có 12 bạn","layers":{},"wish":{}}
+{"set":"lop","q":"không lấy bài lớp 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"thể tích khối chóp, không lấy bài lớp 12","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.TT.KHOI","A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"trừ lớp 11","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"khong lay lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"không phải lớp 11 mà lớp 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"bỏ lọc lớp 11","layers":{},"wish":{}}
+{"set":"lop","q":"bỏ lớp","layers":{},"wish":{}}
+{"set":"lop","q":"không phải lớp 10","layers":{},"wish":{}}
+{"set":"lop","q":"không lấy lớp 11 và 12","layers":{},"wish":{}}
+{"set":"lop","q":"lớp 11 với 12","layers":{},"wish":{}}
+{"set":"lop","q":"lớp 11 đến 12","layers":{},"wish":{}}
+{"set":"lop","q":"lớp 11 tới 12","layers":{},"wish":{}}
+{"set":"lop","q":"lớp 11 lẫn 12","layers":{},"wish":{}}
+{"set":"lop","q":"lớp 11 + 12","layers":{},"wish":{}}
+{"set":"lop","q":"khối 12 mặt","layers":{},"wish":{}}
+{"set":"lop","q":"khối 12 cạnh","layers":{},"wish":{}}
+{"set":"lop","q":"thể tích khối 12 lít","layers":{"C":"C.TT.KHOI","A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"khối 10 mặt","layers":{},"wish":{}}
+{"set":"lop","q":"khối 12 mặt cầu ngoại tiếp","layers":{"M":"M.TRON-XOAY","H":"H.CAU","C":"C.MC.NGOAI","A":"A.TINH","G":"G.12"},"wish":{}}
+{"set":"lop","q":"thể tích khối trụ lớp 12","layers":{"M":"M.TRON-XOAY","H":"H.TRU","C":"C.TT.KHOI","A":"A.TINH","G":"G.12"},"wish":{}}
+{"set":"lop","q":"lớp 10.","layers":{},"wish":{}}
+{"set":"lop","q":"tìm bài lớp 10","layers":{"A":"A.TINH"},"wish":{}}

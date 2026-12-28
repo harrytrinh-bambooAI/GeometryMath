@@ -107,7 +107,13 @@ def suggest(sel):
 # PO-110: câu nói lớp (và số đo không phải lớp)
 GRADE_QUERIES = ['lớp 11', 'toán 12', 'khối 11', 'LỚP 12', 'lop 11', 'toan 12', 'khoi 11', 'thể tích khối chóp lớp 11',
                  'mặt cầu ngoại tiếp hình chóp, khối 11', 'lớp 11 và 12', 'toán 11, 12', 'lớp 10',
-                 'hình chóp đáy hình vuông cạnh 12', 'cạnh bằng 11', 'khối 12 mặt đều', 'thể tích khối 12,5', 'lớp 11A có 12 bạn']
+                 'hình chóp đáy hình vuông cạnh 12', 'cạnh bằng 11', 'khối 12 mặt đều', 'thể tích khối 12,5', 'lớp 11A có 12 bạn',
+                 # PO-116 điểm 1 (bỏ lọc / phủ định), CR-S4-06, 07, NG-1
+                 'không lấy bài lớp 12', 'thể tích khối chóp, không lấy bài lớp 12', 'trừ lớp 11', 'khong lay lop 12',
+                 'không phải lớp 11 mà lớp 12', 'bỏ lọc lớp 11', 'bỏ lớp', 'không phải lớp 10', 'không lấy lớp 11 và 12',
+                 'lớp 11 với 12', 'lớp 11 đến 12', 'lớp 11 tới 12', 'lớp 11 lẫn 12', 'lớp 11 + 12',
+                 'khối 12 mặt', 'khối 12 cạnh', 'thể tích khối 12 lít', 'khối 10 mặt', 'khối 12 mặt cầu ngoại tiếp',
+                 'thể tích khối trụ lớp 12', 'lớp 10.', 'tìm bài lớp 10']
 
 def jsonl(path):
     return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip().startswith('{')]
