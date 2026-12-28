@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.10 · 2026-12-28
+Phiên bản: v1.11 · 2026-12-28
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -165,9 +165,24 @@ Bài cờ chặn:
  "solutionParts":[{"part":"","steps":[…],"result":null,"answerMatch":null,"answer":null,"aiChangedAnswer":false}]}
 ```
 
+## 12. Đáp án in trong tài liệu (PO-107, K-GEOSOL94)
+
+`GET /api/v1/teacher/lego/items/{code}` (và `…/solve`), chỉ bài trong kho. Học sinh 403; bản đã lưu: `null` / `false`; bản nháp và màn học sinh không có.
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| `answerPrinted` | string / null | mức bài: đáp án in trong tài liệu, khi đáp án đang dùng là đáp án tính lại. Nguồn `solfix/ANSWER-PRINTED.jsonl` |
+| `solutionParts[].answerRevised` | boolean (luôn có) | ý này đã đổi đáp án theo tính lại (không phụ thuộc cờ cảnh báo) |
+
+```json
+{"code":"lop11-056","answerPrinted":"a) chứng minh; b) $\\dfrac{8a\\sqrt2}{33}$",
+ "solutionParts":[{"part":"a","answerRevised":false,"…":"…"},{"part":"b","answerRevised":true,"…":"…"}]}
+```
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.11 | 2026-12-28 | Thêm §12: `answerPrinted`, `answerRevised` (PO-107, K-GEOSOL94) | (Dev BE) Justin |
 | v1.10 | 2026-12-28 | PO-106: `aiChangedAnswer` chuyển xuống từng ý (chỉ ý `khop`); `warnings` giữ ở mức bài | (Dev BE) Justin |
 | v1.09 | 2026-12-28 | Thêm §11: `answerMatch`, `answer`, `warnings`, `aiChangedAnswer` (SOL-S2, K-GEOSOL90) | (Dev BE) Justin |
 | v1.08 | 2026-12-28 | §10: `result` null dưới ba cờ chặn kể cả khi dữ liệu ghi `value` (CR-S1-02, K-GEOSOL88) | (Dev BE) Justin |
