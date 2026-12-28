@@ -151,7 +151,14 @@ export interface SolutionLabel {
  * §3(g): đúng một nhãn nguồn. Máy chủ quyết định "đã kiểm" (`nguoi-dung`) và `reported`; màn không tự nâng theo bộ đếm.
  * Đã bị báo sai (bởi bất kỳ ai) thì luôn là cảnh báo, không xanh (BUG-LEGO-23).
  */
-export function solutionLabel(source: SolutionSource | null, confirmed: number, threshold: number, reported = false, aiParts: string[] | null = null): SolutionLabel | null {
+export function solutionLabel(
+  source: SolutionSource | null,
+  confirmed: number,
+  threshold: number,
+  reported = false,
+  aiParts: string[] | null = null,
+  mixedDraft = false,
+): SolutionLabel | null {
   if (source === null) return null;
   const count = `${confirmed}/${threshold} thầy cô đã kiểm`;
   if (reported) return { kind: 'ai', text: 'Có thầy cô báo sai, cần kiểm lại', count };
@@ -159,7 +166,8 @@ export function solutionLabel(source: SolutionSource | null, confirmed: number, 
   if (source === 'ai') {
     // PO-100: bài trộn nêu đúng phần AI (`mixedAiParts`).
     const which = aiParts?.length ? ` (ý ${aiParts.join(', ')})` : '';
-    const text = aiParts ? `Có phần AI soạn${which} — thầy cô kiểm lại các bước có biểu tượng AI` : 'Lời giải của AI — cần thầy cô kiểm lại';
+    const plain = mixedDraft ? 'Có bước AI soạn — thầy cô kiểm lại cả lời giải' : 'Lời giải của AI — cần thầy cô kiểm lại'; // PO-121: bản nháp trộn là chữ liền
+    const text = aiParts ? `Có phần AI soạn${which} — thầy cô kiểm lại các bước có biểu tượng AI` : plain;
     return { kind: 'ai', text, count };
   }
   return { kind: 'nguoi-dung', text: `Lời giải đã được ${confirmed} thầy cô kiểm`, count: null };

@@ -93,7 +93,7 @@ export function SolutionBlock({
   const [error, setError] = useState<unknown>(null);
   const source = result?.source ?? value.solutionSource;
   const reported = result?.reported ?? value.reported;
-  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported, mixedAiParts(item?.solutionParts));
+  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported, mixedAiParts(item?.solutionParts), !item && !value.aiComposed && value.solutionOrigin === 'mixed');
   const groups = solutionGroups(item?.solutionParts, item?.flag);
   const head = item ? solutionHead({ ...item, solutionSource: source }) : draftHead(source, value.aiComposed, value.solutionOrigin);
   if ((!value.solution && !groups.length) || !label) return null;

@@ -278,3 +278,18 @@ test('PO-118 điểm 11: đầu khối bản nháp theo nguồn các bước, kh
   assert.equal(draftHead('nguoi-dung', false, 'mixed'), 'Từ tài liệu · có bước AI bổ sung');
   assert.equal(draftHead('ai', false, null), 'AI soạn');
 });
+
+test('PO-121: băng của bản nháp trộn đi cùng chiều đầu khối; báo sai > đủ lượt kiểm > câu theo đầu khối', () => {
+  const MIXED = 'Có bước AI soạn — thầy cô kiểm lại cả lời giải';
+  const draft = (source: 'nguon' | 'ai' | 'nguoi-dung', mixed: boolean, confirmed = 0, reported = false) =>
+    solutionLabel(source, confirmed, 3, reported, null, mixed)!;
+  assert.deepEqual(draft('nguon', false), { kind: 'nguon', text: 'Lời giải theo đề gốc', count: null });
+  assert.deepEqual(draft('ai', true, 1), { kind: 'ai', text: MIXED, count: '1/3 thầy cô đã kiểm' });
+  // "AI soạn" và "AI soạn 100%" giữ câu cũ
+  assert.equal(draft('ai', false).text, 'Lời giải của AI — cần thầy cô kiểm lại');
+  for (const mixed of [true, false]) {
+    assert.equal(draft('ai', mixed, 3, true).text, 'Có thầy cô báo sai, cần kiểm lại');
+    assert.equal(draft('nguoi-dung', mixed, 3, true).text, 'Có thầy cô báo sai, cần kiểm lại');
+    assert.equal(draft('nguoi-dung', mixed, 3).text, 'Lời giải đã được 3 thầy cô kiểm');
+  }
+});

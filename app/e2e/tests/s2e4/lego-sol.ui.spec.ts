@@ -31,6 +31,8 @@ interface Item {
   solution: string;
 }
 
+const MIXED_DRAFT = 'Có bước AI soạn — thầy cô kiểm lại cả lời giải';
+
 /** Mở màn với đúng các bài `codes` trong danh sách gợi ý (bài đầu đang được xem); trả bài máy chủ gửi về. */
 async function openItem(page: Page, request: APIRequestContext, tc: number, info: TestInfo, codes: string[]): Promise<Item> {
   await signIn(page, request, teacherLib(tc, info), '/gv/soan-de', ORG_LIB);
@@ -113,9 +115,13 @@ test('@AC-SOL-S1-03 @AC-SOL-S1-04 bài trộn nhiều ý: ý a–c từ tài li�
 
   // điện thoại 390 px: icon cùng hàng với đầu bước, trang không tràn ngang
   await page.setViewportSize({ width: 390, height: 844 });
-  const first = steps(page).first();
-  const icon = (await first.getByTestId('s2e4-lego-step-origin').boundingBox())!;
-  const body = (await first.locator(':scope > div').boundingBox())!;
+  // màn đổi thứ tự chat / kết quả chậm một nhịp render sau khi đổi bề rộng (DQ-LEGO-16): chờ đổi xong, rồi đo cả hai
+  // hộp trong cùng một khung hình
+  await expect(page.locator('.lg-cols > :first-child')).not.toHaveClass(/lg-chat/);
+  const { icon, body } = await steps(page).first().evaluate((li) => ({
+    icon: li.querySelector('[data-testid="s2e4-lego-step-origin"]')!.getBoundingClientRect().toJSON() as DOMRect,
+    body: li.querySelector(':scope > div')!.getBoundingClientRect().toJSON() as DOMRect,
+  }));
   expect(icon.x + icon.width).toBeLessThanOrEqual(body.x);
   expect(Math.abs(icon.y - body.y)).toBeLessThan(16);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
@@ -273,8 +279,8 @@ test('@AC-SOL-S1-11 thẻ gợi ý không ghi nguồn; "Dùng bài": tài liệu
     return draft.solutionSource;
   };
   expect(await use(D1, [D2], /^Lời giải theo đề gốc$/)).toBe('nguon');
-  // bản nháp chưa có thẻ từng bước (S5, S6) nên vẫn là câu chung của lời giải AI
-  expect(await use(MIXED, [D2], /Lời giải của AI/)).toBe('ai');
+  // bản nháp chưa có thẻ từng bước (S5, S6): bài trộn nói "cả lời giải" (PO-121)
+  expect(await use(MIXED, [D2], new RegExp(`^${MIXED_DRAFT}$`))).toBe('ai');
 });
 
 test('@AC-SOL-S1-12 không phải giáo viên thì không đọc được lời giải', async ({ request }, info) => {
@@ -290,11 +296,13 @@ test('@AC-SOL-S1-12 không phải giáo viên thì không đọc được lời 
 });
 
 test('PO-118 ví dụ 11 (CR-S4-23): đầu khối bản nháp từ bài kho ghi nguồn theo bước, không tên tài liệu và trang', async ({ page, request }, info) => {
-  for (const [code, origin, head] of [
-    ['lop11-056', 'mixed', 'Từ tài liệu · có bước AI bổ sung'],
-    [D1, 'source', 'Từ tài liệu'],
+  for (const [code, origin, head, banner] of [
+    ['lop11-056', 'mixed', 'Từ tài liệu · có bước AI bổ sung', MIXED_DRAFT],
+    [D1, 'source', 'Từ tài liệu', 'Lời giải theo đề gốc'],
   ] as const) {
     await openItem(page, request, 37, info, [code, D2]);
+    // PO-121 ví dụ 5 (đối chứng): băng của bài kho trộn giữ câu PO-100
+    if (origin === 'mixed') await expect(page.getByTestId('s2e4-lego-source')).toHaveText(/^Có phần AI soạn.*thầy cô kiểm lại các bước có biểu tượng AI$/);
     const done = page.waitForResponse((r) => r.url().endsWith('/use'));
     await page.getByTestId('s2e4-lego-use').click();
     const r = await done;
@@ -302,12 +310,45 @@ test('PO-118 ví dụ 11 (CR-S4-23): đầu khối bản nháp từ bài kho ghi
     expect(((await r.json()) as { draft: { solutionOrigin: string } }).draft.solutionOrigin).toBe(origin);
     await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
     await expect(page.getByTestId('s2e4-lego-origin').last()).toHaveText(head);
+    const label = page.getByTestId('s2e4-lego-source').last();
+    await expect(label).toHaveText(banner);
     await page.unrouteAll({ behavior: 'wait' });
-    const shots = process.env.GEO_LOC_SHOTS;
-    if (shots && origin === 'mixed' && info.project.name === 'ui-chromium') {
-      await page.screenshot({ path: `${shots}/that-nhap-tu-bai-tron.png`, animations: 'disabled', fullPage: true });
-    }
+    if (origin !== 'mixed') continue;
+    await expect(label).toHaveClass(/\bai\b/);
+    await expect(page.getByTestId('s2e4-lego-draft')).not.toContainText('Lời giải của AI');
+    await figureShot(page, info, 'that-nhap-tu-bai-tron');
+    // PO-121 ví dụ 1 ở 390 px: câu băng được xuống dòng, trang không tràn ngang
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.lg-cols > :first-child')).not.toHaveClass(/lg-chat/);
+    await expect(label).toBeVisible();
+    await expect(label).toHaveText(banner);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await figureShot(page, info, 'that-nhap-tu-bai-tron-390');
+    await page.setViewportSize({ width: 1280, height: 720 });
   }
+});
+
+/**
+ * Lượt báo sai tính chung mọi trường theo chữ lời giải và còn lại đến lượt nạp seed sau: mỗi trình duyệt báo một bài trộn
+ * riêng, không ca nào khác đọc băng của các bài này.
+ */
+const REPORTED: Record<string, string> = { 'ui-chromium': 'l11d7-62', 'ui-webkit': 'ck5-o58', 'ui-iphone': 'ck5-o61' };
+
+test('PO-121 ví dụ 4: "Báo sai" trên bản nháp trộn thì băng báo sai thắng, đầu khối giữ nguyên', async ({ page, request }, info) => {
+  await openItem(page, request, 38, info, [REPORTED[info.project.name]!, D2]);
+  let response = page.waitForResponse((r) => r.url().endsWith('/use'));
+  await page.getByTestId('s2e4-lego-use').click();
+  expect((await response).status()).toBe(200);
+  await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
+  const source = page.getByTestId('s2e4-lego-source').last();
+  const head = page.getByTestId('s2e4-lego-origin').last();
+  await expect(source).toHaveText(MIXED_DRAFT);
+  await expect(head).toHaveText('Từ tài liệu · có bước AI bổ sung');
+  response = page.waitForResponse((r) => r.url().endsWith('/solutions/check'));
+  await page.getByTestId('s2e4-lego-report').last().click();
+  expect((await response).status()).toBe(200);
+  await expect(source).toHaveText('Có thầy cô báo sai, cần kiểm lại');
+  await expect(head).toHaveText('Từ tài liệu · có bước AI bổ sung');
 });
 
 const FIGURE = 'Đề gốc có hình vẽ; app chưa hiện hình của tài liệu.';
