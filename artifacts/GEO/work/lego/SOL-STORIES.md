@@ -1,4 +1,4 @@
-Phiên bản: v1.05 · 2026-12-29
+Phiên bản: v1.06 · 2026-12-29
 # SOL-ALL — Lời giải có nhãn nguồn và báo sai từng phần: story Dev-Ready (SOL-S1, S2, S3, S4)
 
 > Chủ sở hữu: (BA) Kane · thẻ K-GEOSOL5. Nguồn: `SOL-PROVENANCE-PO.md` v1.00 (PO-86…91, TẠM) · `materials/input/solutions/README.md` v1.02 · `check_solutions.py` v1.01 · `ux/FE-BE-CONTRACT.md` v1.06 · `.claude/DECISIONS.md` 26/12/2026 07:45 · code tại commit d01244a. Số đếm dữ liệu là ảnh chụp 28/12 12:5x, dữ liệu còn đang được ghi thêm.
@@ -7,6 +7,7 @@ Phiên bản: v1.05 · 2026-12-29
 > v1.03 (29/12, (BA) Celine, thẻ K-GEOSOL134): S4 theo PO-117, PO-118; S4 có 96 tiêu chí (AC-S4-01…96) và bảng "Hạn chế đã biết và nợ". Nguồn thêm: `SOL-PROVENANCE-PO.md` v1.11.
 > v1.04 (29/12, (BA) Celine, thẻ K-GEOSOL136): S4 theo PO-119; S4 có 104 tiêu chí (AC-S4-01…104). Nguồn thêm: `SOL-PROVENANCE-PO.md` v1.12 · `ux/sol-s4/tester/TEST-SOL-S4.md` v1.00.
 > v1.05 (29/12, (BA) Celine, thẻ K-GEOSOL141): S4 theo PO-120 và lượt thử lại 36 mục; S4 có 108 tiêu chí (AC-S4-01…108). Nguồn thêm: `SOL-PROVENANCE-PO.md` v1.13 · `ux/sol-s4/tester/TEST-SOL-S4.md` v1.01 · `ux/FE-BE-CONTRACT.md` v1.19.
+> v1.06 (29/12, (BA) Celine, thẻ K-GEOSOL144): S4 theo PO-121 (băng cảnh báo trên bản nháp); S4 có 117 tiêu chí (AC-S4-01…117). Nguồn thêm: `SOL-PROVENANCE-PO.md` v1.14.
 > **Trạng thái: ready cho Dev BE / Dev FE** · S1, S2, S3, S4 đều High.
 
 ## 0. Đọc trước
@@ -269,7 +270,7 @@ Ca mà dữ liệu thật hiện **không có** (bài trộn, nguồn giải m�
 > Mã S4 ở đây khác "SOL-S4 · Danh sách phần bị báo để sửa" trong bảng story sơ bộ của tệp PO (chưa refine).
 
 - **Story:** Là giáo viên đang soạn đề, tôi muốn lọc bài theo lớp 11 / 12, thấy lớp của từng bài và phân biệt được bài AI soạn trọn (đề, đáp án, lời giải) với bài chỉ được AI giải, để không đưa bài sai lớp vào đề và biết bài nào phải kiểm kỹ từ đầu. · UI + Data · High
-- **Nguồn:** PO-110, PO-111, PO-112, PO-113, PO-114, PO-115, PO-116, PO-117, PO-118, PO-119 (mọi quyết định TẠM trừ phần Harry quyết 29/12); PO-100, PO-102, PO-107; contract §13, §14
+- **Nguồn:** PO-110, PO-111, PO-112, PO-113, PO-114, PO-115, PO-116, PO-117, PO-118, PO-119, PO-120, PO-121 (mọi quyết định TẠM trừ phần Harry quyết 29/12); PO-100, PO-102, PO-107; contract §13, §14
 - **Góc nhìn người vận hành:** giáo viên gõ điều kiện vào ô trao đổi ở `/gv/soan-de`, có khi gõ "toán 11" không dấu; ca đáng kể là 0 bài sau khi lọc, đổi lớp giữa chừng, và số đo có chữ số 11 / 12.
 - **Phạm vi:** màn soạn đề `/gv/soan-de`: thẻ lớp ở đầu khối đề và dòng gợi ý, lớp lọc `G`, đầu khối lời giải, icon nguồn ở bước và kết quả.
 
@@ -288,11 +289,12 @@ Ca mà dữ liệu thật hiện **không có** (bài trộn, nguồn giải m�
 | BR-S4-09 | Bỏ lọc lớp: gỡ thẻ, không lọc, dù câu có nêu số lớp hay không: "bỏ lọc lớp (N)", "bỏ lớp (N)", "thôi lọc lớp (N)", "không lọc lớp (N)", "đừng lọc lớp (N)", "không cần lọc lớp (N)". Có chữ "lọc" thì gỡ thẻ ở mọi vị trí trong câu, phần còn lại hiểu như thường; cụm trần "bỏ lớp" (không số) chỉ tính khi đứng cuối câu hoặc trước dấu câu. Loại lớp N (lọc lớp còn lại): từ phủ định (không lấy, không cần, không muốn, không phải, đừng lấy, loại, bỏ, tránh, trừ, ngoại trừ) + tối đa ba cụm đệm (lấy, chọn, các, những, bài, bài tập, đề, đề thi, câu, câu hỏi, là) + "lớp / toán / khối N", có dấu hay không dấu như nhau. Ngoại lệ: "bỏ lớp N" không từ đệm là BỎ LỌC; "loại" đứng sau "các, những, mấy, một, phân, thể, dạng" là danh từ. Vừa loại lớp này vừa nêu lớp kia thì lọc lớp được nêu. Loại cả 11 và 12: không lọc. Loại lớp 10: không đổi thẻ, danh sách, chỉ hiện câu "Kho chưa có bài lớp 10…". Câu vừa chọn vừa loại theo lớp được chọn. Câu chỉ có các cụm này không trả "Tôi chưa nhận ra hình nào" (sửa v1.03) Ngoại lệ không dấu: "bo de / bo cau hoi / bo bai tap lop N" là "bộ …" nên LỌC lớp N; "loại bỏ lớp N" là LOẠI lớp N (v1.05, PO-120 điểm 1, 2). | PO-116 điểm 1, PO-117 điểm 4; PO-118 điểm 1, 2, 4 |
 | BR-S4-10 | Bản lưu có chữ đề trùng bài kho (bỏ khác biệt khoảng trắng) giữ `grades`, `gradesLegacy` của bài gốc, kể cả bản đã lưu trước đây; đã sửa chữ đề thì tính lại theo nhãn. Đề AI tạo có lớp tính được mà không chứa lớp đang lọc: vẫn nhận đề, thêm một dòng báo trong trao đổi và một dòng cùng chữ trên bản nháp (dưới tiêu đề thẻ bản nháp, trên chữ đề, màu cảnh báo, mọi cỡ màn); không tạo lại, không chặn Lớp đề AI tạo tính như lúc lưu, thiếu hình thì đọc từ chữ đề (sửa v1.03) | PO-116 điểm 3, 4, PO-118 điểm 13, 15 |
 | BR-S4-11 | Hai nút "Lớp 11" / "Lớp 12" đếm trên đúng tập của danh sách gợi ý (bài kho và bài thầy cô tự lưu), chỉ ở bước 1 "Tìm đề". 0 bài: ba nút, riêng bài toạ độ Oxyz hai nút "Bỏ lọc lớp", "Đổi điều kiện"; không hỏi câu kế | PO-115 điểm 1, 4; PO-116 điểm 6 |
-| BR-S4-12 | Nhãn nguồn mức bài theo nguồn của các bước đang hiện: toàn tài liệu = nguồn; toàn AI hoặc trộn = AI, cần kiểm. Chỉ khi chưa có bước mới dùng `solution_source`. Áp cho đầu khối, dấu, băng, thẻ gợi ý, nhãn khi lưu, sắp xếp và lọc | PO-115 điểm 6 (nối BR-S1-04) |
+| BR-S4-12 | Nhãn nguồn mức bài theo nguồn của các bước đang hiện: toàn tài liệu = nguồn; toàn AI hoặc trộn = AI, cần kiểm. Chỉ khi chưa có bước mới dùng `solution_source`. Áp cho đầu khối, dấu, băng, thẻ gợi ý, nhãn khi lưu, sắp xếp và lọc | PO-115 điểm 6 (nối BR-S1-04). Chữ băng trên bản nháp theo BR-S4-17 (PO-121) |
 | BR-S4-13 | Nháp "Tạo mới với AI" chưa chia bước: chỉ dấu đầu khối ("AI soạn 100%" hoặc "AI soạn" theo `aiComposed`), không icon từng bước, không tự cắt đoạn văn thành bước | PO-115 điểm 5 |
 | BR-S4-14 | Câu hỏi về hình chỉ hiện một lần, trong thẻ câu hỏi | PO-118 điểm 12 |
 | BR-S4-15 | Nạp kho không gỡ lớp vì tệp lớp thiếu dòng: bài không có dòng giữ lớp cũ, báo số bài, thoát mã 1; bài có dòng cập nhật theo dòng (kể cả dòng ghi không có lớp); tệp vắng / rỗng như đang làm Số báo chỉ đếm bài ĐANG có lớp mà tệp thiếu dòng (v1.05, PO-120 điểm 3). | PO-118 điểm 14 |
 | BR-S4-16 | Mọi bài kho có cờ "đề gốc có hình" hiện đúng chữ "Đề gốc có hình vẽ; app chưa hiện hình của tài liệu." ngay trên chữ đề, khi mở bài và trên bản nháp "Dùng bài" còn giữ nguyên chữ đề đó. Không phân loại bài "dựa vào hình" / "tham khảo"; không thêm vào thẻ gợi ý; không hiện ảnh (v1.04) | PO-119 điểm 1 |
+| BR-S4-17 | Chữ băng của khối lời giải trên bản nháp (khối không mở từ bài kho), khi chưa đủ lượt kiểm và chưa bị báo sai, đi theo đầu khối: "Từ tài liệu" → "Lời giải theo đề gốc" (xanh như hiện nay); "Từ tài liệu · có bước AI bổ sung" → "Có bước AI soạn — thầy cô kiểm lại cả lời giải" (vàng); "AI soạn" và "AI soạn 100%" → "Lời giải của AI — cần thầy cô kiểm lại" (vàng). Thứ tự thắng với mọi đầu khối: bị báo sai ("Có thầy cô báo sai, cần kiểm lại") > đủ lượt kiểm ("Lời giải đã được N thầy cô kiểm") > bảng này. Đầu khối không đổi theo báo sai hay lượt kiểm. Bộ đếm "x/3 thầy cô đã kiểm", "Tôi đã kiểm, đúng", "Báo sai" tính như hiện nay. Băng của bài kho không đổi (PO-100, PO-112). Không đổi máy chủ, hợp đồng: web đọc `solutionOrigin` = "mixed" cho bản trộn | PO-121 |
 
 ### Dữ liệu mẫu (E1…E11)
 
@@ -513,7 +515,21 @@ Cờ "đề gốc có hình" là `has_figure` = true trong kho (597 bài, PO đ�
 - **AC-S4-107 (SC, PO-120 điểm 4)** — Given: đề thầy cô tự lưu từ bài kho `lop11-056` (lời giải trộn), lời giải còn đúng của bài kho (bỏ qua khác biệt khoảng trắng); When: mở bản lưu; Then: nguồn hiện theo bài kho: "Từ tài liệu · có bước AI bổ sung".
 - **AC-S4-108 (FC, PO-120 điểm 4)** — Given: như AC-S4-107 nhưng lời giải của bản lưu đã sửa; When: mở bản lưu; Then: nguồn hiện theo lời giải mới ("ai" hoặc "source" của chính bản đó), không còn "Từ tài liệu · có bước AI bổ sung".
 
-### Hạn chế đã biết và nợ (v1.04)
+**Băng cảnh báo trên bản nháp (v1.06, PO-121)**
+
+Bản nháp ở các tiêu chí này: bấm "Dùng bài" ở "Tìm đề" (trừ AC-S4-113), đọc hai dòng đầu khối lời giải dưới "Bản nháp". Trừ khi Given nói khác: chưa đủ lượt kiểm, chưa bị báo sai.
+
+- **AC-S4-109 (SC, PO-121 ví dụ 1)** — Given: bài kho `lop11-056` (trộn); When: bấm "Dùng bài"; Then: đầu khối "Từ tài liệu · có bước AI bổ sung", băng vàng "Có bước AI soạn — thầy cô kiểm lại cả lời giải"; không còn chữ "Lời giải của AI".
+- **AC-S4-110 (SC, PO-121 ví dụ 1)** — Given: bản nháp của AC-S4-109 trên màn 390 px; When: xem khối lời giải; Then: đọc được trọn câu "Có bước AI soạn — thầy cô kiểm lại cả lời giải" (được xuống dòng).
+- **AC-S4-111 (SC, PO-121 ví dụ 2)** — Given: bài kho `lop11c7-ttsv-p15-vd16` (mọi bước từ tài liệu); When: bấm "Dùng bài"; Then: đầu khối "Từ tài liệu", băng xanh "Lời giải theo đề gốc".
+- **AC-S4-112 (SC, PO-121 ví dụ 3)** — Given: bài kho `thithu-2025-haugiang1-tn4` (AI); When: bấm "Dùng bài"; Then: đầu khối "AI soạn", băng vàng "Lời giải của AI — cần thầy cô kiểm lại".
+- **AC-S4-113 (SC, PO-121 bảng)** — Given: FX-S10; When: xem khối lời giải; Then: đầu khối "AI soạn 100%", băng vàng "Lời giải của AI — cần thầy cô kiểm lại".
+- **AC-S4-114 (FC, PO-121 ví dụ 4)** — Given: bản nháp của AC-S4-109; When: bấm "Báo sai" và gửi; Then: đầu khối giữ nguyên, băng đổi thành "Có thầy cô báo sai, cần kiểm lại".
+- **AC-S4-115 (SC, PO-121 thứ tự thắng)** — Given: bản nháp trộn đã đủ lượt kiểm, chưa bị báo sai; When: xem khối lời giải; Then: đầu khối giữ nguyên, băng "Lời giải đã được N thầy cô kiểm" thay câu của bảng.
+- **AC-S4-116 (FC, PO-121 thứ tự thắng)** — Given: bản nháp đã đủ lượt kiểm và bị báo sai; When: xem khối lời giải; Then: băng "Có thầy cô báo sai, cần kiểm lại", không phải "Lời giải đã được N thầy cô kiểm".
+- **AC-S4-117 (FC, PO-121 ví dụ 5, đối chứng bài kho)** — Given: bài kho `lop11-056`; When: mở bài ở "Tìm đề"; Then: băng vẫn là "Có phần AI soạn … thầy cô kiểm lại các bước có biểu tượng AI" (PO-100, câu theo PO-112), không phải câu của bản nháp.
+
+### Hạn chế đã biết và nợ (v1.06)
 
 Các dòng dưới đây: QC / Tester ghi nhận, **không mở lỗi**.
 
@@ -524,6 +540,7 @@ Các dòng dưới đây: QC / Tester ghi nhận, **không mở lỗi**.
 | NỢ-SOL-S4-03 (PO-119 điểm 1) | mở bài có cờ "đề gốc có hình" | chỉ có dòng báo, không thấy hình của tài liệu | chờ Harry trả lời "Cho hiện / Chưa"; mặc định chưa hiện, giữ dòng báo |
 | NỢ-SOL-S4-04 (PO-119 điểm 1) | thầy cô tự lưu một bản từ bài có hình, rồi mở bản lưu | bản lưu chưa mang dòng báo | nợ, không mở lỗi |
 | NỢ-SOL-S4-05 (nợ dữ liệu; Delivery Lead rà bằng script 29/12 03:36) | mở bài có đề nhắc tới hình nhưng chưa mang cờ `has_figure` (24 bài; 1 bài viết "như hình vẽ": `lop11c7-kda-p56-dng6c10`) | không có dòng báo | BA soát tay ở đợt kế; chưa mở lỗi |
+| NỢ-SOL-S4-06 (PO-121 điểm 3) · **High**, PIC PO xếp vào đợt kế | "Dùng bài" một bài kho trộn, xem lời giải trên bản nháp | lời giải dạng chữ liền, chưa có icon AI ở từng bước, không biết bước nào của AI; muốn xem icon từng bước thì mở bài gốc ở "Tìm đề" | nợ, không làm đợt này, không mở lỗi |
 | Hạn chế PO-119 điểm 4 | đang lọc "Lớp 11" còn 0 bài, bấm "Bỏ lọc lớp" | tin cũ "Chưa có bài lớp 11 …" vẫn nằm trong phần trao đổi (danh sách đã có bài, thẻ lớp đã mất) | nhận như vậy, không mở lỗi |
 | Hạn chế PO-118 điểm 7 | đề A, nhận nguyên văn đề B, đổi đáp số, hoàn tác hai lần | đề A ghi "AI soạn" (sai về phía an toàn) | chấp nhận, không mở lỗi |
 | Hạn chế PO-117 điểm 6 | phiên mới gõ "lớp 10" rồi tải lại trang (cả "lớp 11 và 12", "bỏ lọc lớp") | câu trả lời còn trong ô trao đổi; thẻ "Tôi chưa nhận ra hình nào" có thể hiện lại; gõ "hình chóp" tìm bài như thường | chấp nhận, không mở lỗi |
@@ -541,7 +558,7 @@ Các dòng dưới đây: QC / Tester ghi nhận, **không mở lỗi**.
 
 - Lọc lớp và thẻ lớp ở "Kho của tôi", "Soát lời giải", màn học sinh; chọn nhiều lớp cùng lúc; thầy cô tự sửa lớp; lớp 10.
 - Dấu "AI soạn 100%" ở thẻ gợi ý, hai màn thư viện, màn học sinh.
-- Icon nguồn ở bản nháp, đề đã chốt, hai màn thư viện, màn học sinh.
+- Icon nguồn ở bản nháp (NỢ-SOL-S4-06, PO-121), đề đã chốt, hai màn thư viện, màn học sinh.
 
 ## Hợp đồng dữ liệu
 
@@ -655,6 +672,7 @@ Ghi chú cho đội dữ liệu (không phải câu hỏi PO): README v1.01 cho 
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.06 | 2026-12-29 | S4 theo PO-121: thêm BR-S4-17, AC-S4-109…117 (băng cảnh báo trên bản nháp); ghi chú PO-121 ở BR-S4-12; thêm NỢ-SOL-S4-06. S4 có 117 tiêu chí (K-GEOSOL144) | (BA) Celine |
 | v1.05 | 2026-12-29 | S4 theo PO-120: sửa AC-S4-92, 100 và BR-S4-09, 15; dẫn ngoại lệ ở AC-S4-59; thêm AC-S4-105…108; viết rõ AC-S4-83; ghi chú cách dựng ca từ lượt thử lại ở AC-S4-85, 86, 87, 92, 93, 94. S4 có 108 tiêu chí (K-GEOSOL141) | (BA) Celine |
 | v1.04 | 2026-12-29 | S4 theo PO-119: thêm BR-S4-16, AC-S4-97…104 (dòng báo bài có hình); sửa AC-S4-44; ghi chú "chưa kiểm trên màn" ở AC-S4-21, 68, 71, 72; nợ NỢ-SOL-S4-02 lên High, thêm NỢ-SOL-S4-03, 04, 05 và hạn chế PO-119 điểm 4. S4 có 104 tiêu chí (K-GEOSOL136) | (BA) Celine |
 | v1.03 | 2026-12-29 | S4 theo PO-117, PO-118: sửa AC-S4-12, 13, 15, 32…34, 47…50, 58, 59, 62, 64…68 và BR-S4-02, 04…07, 09, 10; thêm AC-S4-77…96, BR-S4-14, 15, bảng "Hạn chế đã biết và nợ" (K-GEOSOL134) | (BA) Celine |
