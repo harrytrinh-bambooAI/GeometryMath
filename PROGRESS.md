@@ -1,20 +1,13 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 28/12/2026 08:30
-Mục tiêu hiện tại: DATA-10K — mọi dạng đề có ≥ 10 câu hỏi; tổng để số thật, không làm tròn (Harry 28/12 02:46–02:5x). Thước đo: `python3 artifacts/GEO/work/lego/tools/coverage_dang.py` (v1.01, danh mục cố định `artifacts/GEO/work/lego/DANG-BASE.jsonl` 814 dạng; dạng mới vào danh mục khi ≥ 3 câu).
+# PROGRESS · GeometryMath (GEO) · cập nhật 28/12/2026 09:2x
+Mục tiêu hiện tại: DATA-10K — mọi dạng đề có ≥ 10 câu hỏi; tổng để số thật (Harry 28/12). Thước đo `python3 artifacts/GEO/work/lego/tools/coverage_dang.py` (danh mục cố định DANG-BASE 814 dạng); kiểm lô: check_input · check_tags · `tools/lint_noans.py --lot <lô>`.
 
-Số (script, 28/12 08:28): 3.251 bài · 5.160 câu · có đáp án 2.808 bài · 816 dạng trong danh mục · còn thiếu 5.176 câu (mốc đầu 5.326).
-Hiệu quả: đề trường + 2 tệp đề thử gần cạn dạng thiếu (lô d9 26 bài, d10 4 bài; ~8.000 token/câu lấp). Harry chọn: tách tiếp nguồn chuyên đề.
+Số (script 09:20): 3.466 bài · 5.428 câu · có đáp án 2.998 bài · còn thiếu 4.933 câu (đầu ngày 5.326; +409 bài, 8 lô lop11d7–d14).
+Trần đề thật: Kane quét 444/444 PDF đã tải → còn lấp thêm ~500–600 câu (10–20 % phần thiếu).
+TẠM DỪNG mở lô tách đề thật mới (DECISIONS 28/12 09:20) cho tới khi Harry quyết H-09 (A chỉ đề thật · B thêm bài AI tạo cho dạng hiếm · C hạ mốc).
 
-Đã xong (nhánh worktree-geo-input-lego, CHƯA push — H-01):
-- d1d916c coverage_dang.py + GAP-DANG.jsonl + chia 85 tệp chưa tách (data10k/BATCH1-*.txt).
-- e954edf Kane lop11d8 64 bài (chưa soát); DANG-BASE.
-- 8d6ccd3 Celine lop11d7 100 bài / 185 câu (chưa soát; ~40 mục từ ảnh quét).
-- Trước đó: bộ demo 3 video + FEATURE-GUIDE + BUG-LEGO-29/30 (0b48b90, a346315).
+Đã xong (nhánh worktree-geo-input-lego, CHƯA push — H-01): d1d916c → eb84236 (lô d7–d14, REVIEW-D7, D8, D9-11, D12, D13, NOANS-R1 + các tệp vá đã áp). Mỗi lô đã soát độc lập trừ d14.
+Đang chạy: K-GEODATA34 Tiara soát lop11d14 → áp vá `solfix/REVIEW-D14.jsonl` (kiểm trường status) → commit.
 
-Đã commit thêm: e2890e1 Kane lop11d9 · c0eeb81 Celine lop11d10 + REVIEW-D7 (Helen) + NOANS-R1 (Tiara, áp 70/70 dòng vá đáp án).
-Đang chạy: K-GEODATA27 Kane sửa 18 lỗi REVIEW-D7 + lô lop11d11 nguồn chuyên đề.
-Cách tách (DECISIONS 28/12 03:00): lọc dạng trước khi gõ; ≤ 12 tệp/lượt; đáp án/lời giải chỉ chép nguyên văn nguồn.
-
-Bước tiếp theo: khi mỗi agent xong → chạy check_input + check_tags + coverage_dang → commit → giao lượt kế; lỗi QC → BA sửa. Nguồn còn: phần chưa tách của 256 tệp đã dùng; 39 tệp oxyz chưa tách (Oxyz gần đủ, ưu tiên thấp).
-Chờ Harry (.claude/boards/OWNER.md): H-09 (đề thật hay bù bài AI tạo cho dạng hiếm; mặc định: tiếp đề thật), H-01, H-03, H-06, H-07, H-08.
-Còn từ bộ demo: Harry nghe lời đọc 3 video; Tester bấm lại BUG-LEGO-29/30 trên app thật.
-Rủi ro: chi phí ~5.000 token / câu lấp được; nhiều dạng hiếm có thể không đủ 10 câu đề thật.
+Inbox (.claude/inbox.md): cờ máy cho đáp án nguồn sai (~200 mục, cần Dev BE + seed); gộp nhãn QC lần hai vào final/ cho lô d7–d14.
+Chờ Harry (.claude/boards/OWNER.md): H-09, H-01, H-03, H-06, H-07, H-08. Bộ demo: Harry nghe lời đọc 3 video; Tester bấm lại BUG-LEGO-29/30.
+Bước tiếp theo: Harry trả lời H-09 → (B) thử 50 bài AI tạo cho dạng hiếm (Sonnet, máy tính lại đáp số, nhãn "AI tạo · chờ giáo viên kiểm") rồi đo; (A) tách nốt ~500–600 câu đề thật còn lại.
