@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm input đề thật. Phiên bản: v1.07 (thêm lô cd6) · trước v1.06 (thêm lô lop11d6) · trước v1.05 (thêm lô lop11d5, lop12d5, oxyzd5) · trước v1.04 (lô lop11d4, lop12d4) · v1.03 · 2026-12-26 (v1.03: thêm lô thithu4; v1.02: thêm lô thithu3, lop11d3, oxyzd3; v1.01: thêm đếm trùng nội dung).
+"""Kiểm input đề thật. Phiên bản: v1.08 (thêm lô lop11d12) · trước v1.07 (thêm lô cd6) · trước v1.06 (thêm lô lop11d6) · trước v1.05 (thêm lô lop11d5, lop12d5, oxyzd5) · trước v1.04 (lô lop11d4, lop12d4) · v1.03 · 2026-12-26 (v1.03: thêm lô thithu4; v1.02: thêm lô thithu3, lop11d3, oxyzd3; v1.01: thêm đếm trùng nội dung).
 exit 0: mọi dòng items/*.jsonl hợp lệ, mọi tệp gốc trong manifest tồn tại + khớp sha256.
 In thống kê theo lô / topic / format / năm."""
 import csv, glob, hashlib, json, os, re, sys
@@ -7,7 +7,7 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.environ.get("GEO_INPUT_RAW", "/Users/harry/IdeaProjects/GeometryMathSupport/artifacts/GEO/materials/input-raw")
-LOTS = {"official", "thithu", "lop11", "oxyz", "lop11c7", "thithu3", "lop11d3", "oxyzd3", "thithu4", "lop11d4", "lop12d4", "cuoikyd5", "lop11d5", "lop12d5", "oxyzd5", "lop11d6", "cd6", "lop11d7", "lop11d8", "lop11d9", "lop11d10", "lop11d11"}
+LOTS = {"official", "thithu", "lop11", "oxyz", "lop11c7", "thithu3", "lop11d3", "oxyzd3", "thithu4", "lop11d4", "lop12d4", "cuoikyd5", "lop11d5", "lop12d5", "oxyzd5", "lop11d6", "cd6", "lop11d7", "lop11d8", "lop11d9", "lop11d10", "lop11d11", "lop11d12"}
 REQ = ["id", "lot", "file", "source_label", "grade", "topic", "format", "stem", "answer", "has_figure", "extract"]
 TOPIC = {"hhkg", "oxyz"}
 FMT = {"TN", "DS", "TLN", "TL"}
