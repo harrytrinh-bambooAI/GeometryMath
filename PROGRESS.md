@@ -10,15 +10,15 @@ QUY ƯỚC SỐ (L-10): "N câu hỏi (M bài)" từ `python3 artifacts/GEO/work
 - Web (Will): icon bước, thẻ lớp, dấu "AI soạn 100%" (8a20902); màn lọc lớp: thẻ lọc, hai nút lớp, 0 bài ba nút, câu lớp 10 (5a926ef; theo Will đơn vị 235/235, e2e s2e4 132 passed, phiên chính CHƯA tự chạy lại). Ảnh màn thật: `artifacts/GEO/work/lego/ux/sol-s4/that-*.png` (phiên chính đã xem 5 ảnh).
 
 - PO: thêm PO-115, PO-116 (SOL-PROVENANCE-PO v1.09, c0f8a43): 12 điểm đội từng quyết tạm hoặc đặc tả chưa nói nay có luật + ví dụ "làm … → thấy …".
+- BA Celine: SOL-STORIES v1.02 (9fdf212): SOL-S4 có 76 tiêu chí AC-S4-01…76 khớp PO v1.09, bài mẫu thật của hai lô mới.
 - Soát code độc lập (Tech Lead Ben): `artifacts/GEO/work/lego/REVIEW-CODE-S4.md` v1.00 (70bdc84): nặng 0, vừa 5, nhẹ 9, nghi ngờ 4. K-GEOSOL116 (Justin): mã đã commit (9b6d3c9, LegoGrades khớp luật BA 3650/3650) nhưng thẻ CHƯA đóng vì `make verify` đỏ 1 ca (tệp đối chiếu điều hướng cũ, CR-S4-03).
 
-ĐANG CHẠY (giao 01:5x, 3 Sonnet):
+ĐANG CHẠY (giao 01:5x, 2 Sonnet):
 - K-GEOSOL126 (Dev BE) Justin: A sinh lại tệp đối chiếu (`gen_java_golden.py`) + đóng thẻ 116; B hợp đồng v1.14 (trường riêng cho câu báo lớp, luật phủ định, chữ luật `aiComposed`); C sửa CR-S4-01, 02, 05 a b d, 06, 07, 10, 11, 12 b, 13, NG-1; `make verify`.
 - K-GEOSOL123 (Dev FE) Will, ĐỢT 1: CR-S4-04, tin đầu chỉ nói lớp, CR-S4-10 theo hợp đồng v1.14, ca màn mới (chưa chạy), ô nhập 390 px; báo giữa chừng rồi dừng, thẻ chưa đóng. ĐỢT 2: phiên chính nhắn lại ĐÚNG agent đó (SendMessage) sau khi 126 + 127 đóng: chạy e2e, chụp ảnh, đóng thẻ.
-- K-GEOSOL125 (BA) Celine: SOL-STORIES v1.02 theo PO-115 + PO-116.
 
 KẾ TIẾP (phiên chính; thẻ kế: K-GEOSOL127):
-1. Sau 126: thẻ 127 (Dev BE) Justin — `aiComposed` theo PO-114.1 + PO-115.2 + PO-116 (giữ nhiều mã băm; bảng "Phạm vi sửa" trong REVIEW-CODE-S4), CR-S4-09, NG-2, dòng báo đề AI khác lớp đang lọc, CR-S4-08 (bản lưu nguyên văn giữ lớp bài gốc, áp cả bản đã lưu), CR-S4-14 (nạp kho báo bài thiếu lớp, từ chối tệp lớp rỗng), PO-115.6 (rà `solution_source`: 402 bài nhãn thô lệch nguồn thật của bước; ca API lop11-008, bs1-40), `make lego-import` ×2, `make verify`.
+1. Sau 126: thẻ 127 (Dev BE) Justin — `aiComposed` theo PO-114.1 + PO-115.2 + PO-116 (giữ nhiều mã băm; bảng "Phạm vi sửa" trong REVIEW-CODE-S4), CR-S4-09, NG-2, dòng báo đề AI khác lớp đang lọc, CR-S4-08 (bản lưu nguyên văn giữ lớp bài gốc, áp cả bản đã lưu), CR-S4-14 (nạp kho báo bài thiếu lớp, từ chối tệp lớp rỗng), PO-115.6 (rà `solution_source`; đếm theo `origin` từng bước lúc 01:53: nhãn mức bài trái với mọi bước ở 362 bài = 358 nhãn ai mà mọi bước là tài liệu, ví dụ lop11-011 + 4 nhãn nguon mà mọi bước là AI gồm bs1-40; 78 bài trộn; số 402 trước đó sai, xem LESSONS L-12; ca API lop11-011, bs1-40), `make lego-import` ×2, `make verify`.
 2. Sau 127: nhắn Will chạy đợt 2; song song thẻ 128 (Tech Lead) Ben, Opus, soát lại diff sửa `70bdc84..HEAD -- app`.
 3. Thẻ 129 (Tester) Anna bấm thử theo SOL-STORIES v1.02 trên app thật → `artifacts/GEO/work/lego/ux/sol-s4/tester/TEST-SOL-S4.md` (mẫu: `ux/sol-s2/tester/TEST-SOL-S2.md`): lọc lớp (9 ví dụ PO-110 + phủ định + tin đầu nói lớp), dấu, icon, thẻ lớp, bài hai lô mới (bs1-40, bs2-6, bs2-74, bs2-75, bs2-118, hình bs2-57 / bs2-63), màn 390 px.
 4. Lượt kiểm cuối ở phiên chính với `env -u GEO_AI_API_KEY`: `cd app && make web-build && make verify && make lego-import` (×2), `scripts/e2e.sh tests/s2e4`, `make down`; bộ kiểm dữ liệu; `git worktree list` sạch; báo Harry bảng tiêu chí + dòng result. Hoãn có ghi tên: CR-S4-12 (a) (phân trang sau "bài khác", có từ trước), NG-3.
