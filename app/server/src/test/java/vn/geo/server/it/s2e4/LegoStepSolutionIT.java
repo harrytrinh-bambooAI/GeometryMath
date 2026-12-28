@@ -622,6 +622,60 @@ class LegoStepSolutionIT extends AbstractE1IT {
         .isZero();
   }
 
+  @Test
+  @DisplayName("CR-S1-02 · ba cờ chặn mà value khác null: vẫn không trả kết quả (BR-S2-03)")
+  void blockingFlagsHideAResultThatHasAValue() throws Exception {
+    for (String flag : List.of("de-thieu-du-kien", "can-hinh", "khong-giai-duoc")) {
+      Map<String, Object> l = d2();
+      l.put("flag", flag);
+      write("ai/b1.jsonl", l);
+      assertThat(importer.run(dir).solutionsRejected()).as(flag).isEmpty();
+      JsonNode part = item(D2).path("solutionParts").get(0);
+      assertThat(part.path("steps").size()).as(flag).isEqualTo(3);
+      assertThat(part.path("result").isNull()).as(flag).isTrue();
+    }
+  }
+
+  @Test
+  @DisplayName("CR-S1-06 · ý không có bước mà value khác null: result null (hợp đồng §10)")
+  void partWithoutStepsHasNoResult() throws Exception {
+    Map<String, Object> l = fxS6Source();
+    result(l, 1).put("value", "5");
+    write("source/lop.jsonl", l);
+    assertThat(importer.run(dir).solutionsRejected()).isEmpty();
+    assertThat(item(D8).path("solutionParts").get(1).path("result").isNull()).isTrue();
+  }
+
+  @Test
+  @DisplayName("CR-S1-03 · dòng ai/ hỏng không chặn dòng source/ hợp lệ cùng id")
+  void badAiLineDoesNotBlockSource() throws Exception {
+    write("source/lop.jsonl", d1());
+    Map<String, Object> ai = d2();
+    ai.put("id", D1);
+    ai.remove("check");
+    write("ai/b1.jsonl", ai);
+    Report r = importer.run(dir);
+    assertThat(r.solutionsRejected())
+        .singleElement()
+        .satisfies(x -> assertThat(x.file()).isEqualTo("ai/b1.jsonl"));
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+    assertThat(item(D1).path("solutionOrigin").asString()).isEqualTo("source");
+  }
+
+  @Test
+  @DisplayName("CR-S1-04 · by.page vượt int: từ chối một dòng, các dòng khác vẫn nạp")
+  void hugePageIsOneRejectedLine() throws Exception {
+    Map<String, Object> l = d1();
+    l.put("by", map("file", "x.pdf", "page", 3_000_000_000L));
+    write("source/lop.jsonl", l);
+    write("ai/b1.jsonl", d2());
+    Report r = importer.run(dir);
+    assertThat(r.solutionsRejected())
+        .singleElement()
+        .satisfies(x -> assertThat(x.reason()).contains("by.page"));
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+  }
+
   // ---------------------------------------------------------------- tệp mẫu
 
   private static Map<String, Object> d1() {

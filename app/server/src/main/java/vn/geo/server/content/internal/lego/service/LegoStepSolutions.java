@@ -110,6 +110,8 @@ public final class LegoStepSolutions {
     Map<String, Map<String, JsonNode>> accepted = new LinkedHashMap<>();
     List<Rejected> rejected = new ArrayList<>();
     Set<String> keep = new HashSet<>();
+    // dòng ai/ lỗi chỉ giữ bài khi không có dòng source/ hợp lệ (source ưu tiên, BR-S1-04)
+    Set<String> badAi = new HashSet<>();
     Set<String> notInApp = new HashSet<>();
     int files = 0;
     boolean readable = true;
@@ -117,6 +119,7 @@ public final class LegoStepSolutions {
       Map<String, JsonNode> lines = new LinkedHashMap<>();
       accepted.put(origin, lines);
       Set<String> seen = new HashSet<>();
+      Set<String> bad = "source".equals(origin) ? keep : badAi;
       for (Path f : jsonl(dir.resolve("solutions").resolve(origin))) {
         files++;
         String name = origin + "/" + f.getFileName();
@@ -137,7 +140,7 @@ public final class LegoStepSolutions {
             Matcher m = ID.matcher(line);
             String id = m.find() ? m.group(1) : null;
             if (id != null) {
-              keep.add(id);
+              bad.add(id);
             }
             rejected.add(new Rejected(name, number, id, "JSON không đọc được"));
             continue;
@@ -152,13 +155,15 @@ public final class LegoStepSolutions {
             lines.put(id, n);
           } catch (Invalid e) {
             if (id != null) {
-              keep.add(id);
+              bad.add(id);
             }
             rejected.add(new Rejected(name, number, id, e.getMessage()));
           }
         }
       }
     }
+
+    badAi.stream().filter(id -> !accepted.get("source").containsKey(id)).forEach(keep::add);
 
     Map<String, Solution> out = new LinkedHashMap<>();
     Set<String> ids = new java.util.LinkedHashSet<>(accepted.get("source").keySet());
@@ -196,7 +201,9 @@ public final class LegoStepSolutions {
     require(folder.equals(string(n, "origin")), "origin không khớp thư mục " + folder + "/");
     if ("source".equals(folder)) {
       JsonNode page = n.path("by").path("page");
-      require(page.isIntegralNumber() && page.asInt() >= 1, "by.page phải là số nguyên từ 1");
+      require(
+          page.isIntegralNumber() && page.canConvertToInt() && page.asInt() >= 1,
+          "by.page phải là số nguyên từ 1");
     } else {
       require(string(n, "by") != null, "by phải là mã model");
     }
@@ -270,7 +277,8 @@ public final class LegoStepSolutions {
       String value = string(r, "value");
       String flag = string(line, "flag");
       Result result = null;
-      if (value != null || (!steps.isEmpty() && (flag == null || !NO_ANSWER.contains(flag)))) {
+      // ý không có bước, hoặc cờ chặn (BR-S2-03): không có kết quả, kể cả khi dòng ghi value
+      if (!steps.isEmpty() && (flag == null || !NO_ANSWER.contains(flag))) {
         result = new Result(string(r, "origin"), value, r.path("text").asString("").strip());
         origins.add(result.origin());
       }

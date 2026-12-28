@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.07 · 2026-12-28
+Phiên bản: v1.08 · 2026-12-28
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -109,7 +109,7 @@ Không thêm lời gọi. `GET /api/v1/teacher/lego/items/{code}` (và `POST …
 | `sourcePage` | int / null | có khi có nội dung `source`; đầu khối ghép với `source` (nhãn nguồn của đề) |
 | `solutionParts` | mảng / null | `[{part, steps[], result, answerMatch, answer}]`; `part` = `""` cho bài một ý |
 | `solutionParts[].steps[]` | `{sid, origin, text, flagged}` | `origin` = `source` / `ai`; `flagged` luôn `false` đến S3 |
-| `solutionParts[].result` | `{origin, value, text, flagged}` / null | null: cờ `de-thieu-du-kien` / `can-hinh` / `khong-giai-duoc` chưa ra đáp số, hoặc ý không có bước. `value` có thể `null` khi `de-mau-thuan` / `nhieu-dap-an` (các giá trị ở `text`) |
+| `solutionParts[].result` | `{origin, value, text, flagged}` / null | null: khi có cờ `de-thieu-du-kien` / `can-hinh` / `khong-giai-duoc` (kể cả khi dữ liệu ghi `value`), hoặc ý không có bước. `value` có thể `null` khi `de-mau-thuan` / `nhieu-dap-an` (các giá trị ở `text`) |
 | `steps` = `[]` | | tài liệu không giải ý này và chưa có bản AI: hiện "Tài liệu không giải ý này" |
 | `answerMatch`, `answer` (theo ý) | null | S2 |
 | `flag` | string / null | cờ của lời giải (chữ hiện thuộc S2) |
@@ -135,6 +135,7 @@ Ví dụ (rút gọn):
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.08 | 2026-12-28 | §10: `result` null dưới ba cờ chặn kể cả khi dữ liệu ghi `value` (CR-S1-02, K-GEOSOL88) | (Dev BE) Justin |
 | v1.07 | 2026-12-28 | Thêm §10: lời giải chia bước có nhãn nguồn (SOL-S1, K-GEOSOL57) | (Dev BE) Justin |
 | v1.06 | 2026-12-26 | Thêm §9: phủ định dạng câu hỏi / hình vẽ, ghi chú cho điều chưa lọc được (BUG-LEGO-30, K-GEODEMO10) | (Dev BE) Justin |
 | v1.05 | 2026-12-26 | Thêm §7 (đổi nghĩa `confirmed`, `reported`, `myVerdict`; BUG-LEGO-28), §8 ("bài khác", phủ định) (K-GEODEMO6) | (Dev BE) Justin |
