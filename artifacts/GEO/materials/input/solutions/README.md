@@ -1,5 +1,5 @@
 # Lời giải từng bước cho kho đề (SOL-ALL)
-Phiên bản: v1.05 · 2026-12-28 · Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
+Phiên bản: v1.06 · 2026-12-28 · (BA) Kane, trước đó Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
 
 ## Mục tiêu (Harry 28/12 09:43)
 Mọi bài trong `items/*.jsonl` có: các bước giải + kết quả + nhãn nguồn của TỪNG bước và của kết quả
@@ -70,6 +70,13 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 3. Bài hình không gian: nêu rõ dựng gì, vì sao vuông góc / song song trước khi tính.
 4. Không tải mạng. Không sửa items. Đề lỗi / thiếu dữ kiện: không đoán, ghi `flag`.
 
+## Lời giải cũ tách bước (v1.06)
+- `source/cu-<lô>.jsonl`: chuỗi cũ hiệu lực (`items.solution`, chồng `solfix/` như app) được `split_legacy.py` CẮT thành bước, không sửa một ký tự. `check.method: "copy"`, `note` ghi cách tạo.
+- Bất biến (`split_legacy.py --check`): các bước (+ `result.text` khi `text_src` là `cut-head` / `cut-tail`), ghép theo thứ tự ý (hoặc theo `thu_tu_nguon` nếu nguồn trình bày ý khác thứ tự), bằng chuỗi cũ sau khi bỏ khoảng trắng và đúng các mẫu khai trong script (`REMOVE`: tiền tố "[Lời giải của nguồn…]", "[hình vẽ trong nguồn]", ghi chú vẽ hình, tiêu đề "Lời giải", dòng tóm tắt đúng/sai; `GAP_ONLY`: nhãn ý, kết luận trơ của ý không có lập luận).
+- `result.text_src`: `cut-head` / `cut-tail` = câu kết luận của nguồn ("Chọn C.") tách khỏi bước · `step` = chép lại một bước · `answer` = sinh từ đáp án kho / chữ phương án theo quy ước (không tính vào phép ghép).
+- 9 bài chép từ trang PDF gốc (`worklist/legacy-chep.jsonl`) không so với chuỗi cũ (chuỗi cũ là bản rút gọn / chữ thô).
+- Ranh giới đặt tay: `worklist/legacy-cuts.jsonl`. `worklist/legacy-ai.jsonl`: bài (`scope: toan-bai`) hoặc ý (`thieu-y`) chờ AI soạn, kèm `reason`. `worklist/legacy-todo.jsonl`: chuỗi cũ vỡ công thức do pdftotext, nên chép lại từ PDF trước khi giao AI.
+
 ## Kiểm bằng máy
 `python3 artifacts/GEO/materials/input/solutions/check_solutions.py` → exit 0 khi: JSON hợp lệ, `id` có trong items và không trùng,
 đủ trường, `sid` liên tục, số ý khớp items, `final` đúng định dạng theo `format`; ghi `COMPARE.jsonl` + `REPORT.md`
@@ -84,3 +91,4 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 | v1.03 | 2026-12-28 | Bài `nguon-giai-mot-phan` còn ý rỗng: `final: null` (khớp check_solutions v1.02) | Jarvis (theo báo cáo QC Tiara K-GEOSOL17) |
 | v1.04 | 2026-12-28 | Không phương án nào đúng / không phân định được: `final: null` thay vì phương án gần nhất (khớp check_solutions v1.04) | Jarvis (theo báo cáo BA Celine K-GEOSOL41, QC Helen REVIEW-AI5H) |
 | v1.05 | 2026-12-28 | Bài trả lời ngắn mà đề hỏi từ hai đáp số trở lên: `final` null + cờ `nhieu-dap-an`, các giá trị ghi ở `result.text` và `note` | Jarvis (theo QC Tiara REVIEW-FIXR2) |
+| v1.06 | 2026-12-28 | Mục "Lời giải cũ tách bước": tệp `source/cu-<lô>.jsonl`, bất biến nguyên văn, `text_src`, `thu_tu_nguon`, `worklist/legacy-*.jsonl` | (BA) Kane (K-GEOSOL56) |
