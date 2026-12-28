@@ -34,3 +34,4 @@
 {"id": "lop11-023", "reason": "2 bước; ý b chỉ ghi 'Xác định khoảng cách và tính được d=2a√21/7'"}
 {"id": "lop11-110", "reason": "BA Celine nêu (K-GEOSOL62): ý b của nguồn còn sơ lược, cần AI chèn bước bổ sung", "parts": ["b"]}
 {"id": "lop11c7-tt-p15-c30", "reason": "BA Celine nêu (K-GEOSOL62): ý b, d của nguồn còn sơ lược, cần AI chèn bước bổ sung", "parts": ["b", "d"]}
+{"id": "cd6-tl97-108", "reason": "ý b hỏi d(O,(SBC)) nhưng nguồn dừng ở d(D,(SBC)), không kết luận; kho không có đáp số ý b (K-GEOSOL82)", "parts": ["b"]}
