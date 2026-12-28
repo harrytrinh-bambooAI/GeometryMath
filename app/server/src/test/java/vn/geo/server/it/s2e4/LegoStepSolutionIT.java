@@ -26,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 import vn.geo.server.common.security.Role;
 import vn.geo.server.content.internal.lego.service.LegoImportRunner;
 import vn.geo.server.content.internal.lego.service.LegoImportService;
@@ -1232,10 +1233,11 @@ class LegoStepSolutionIT extends AbstractE1IT {
     String document = "lop11-011"; // nhãn thô ai, mọi bước là tài liệu
     String ai = "bs1-40"; // nhãn thô nguon, mọi bước là AI
     String mixed = "lop11-008"; // trộn
-    realSolutions(document, ai, mixed);
+    String example = "lop11-056"; // trộn, ví dụ của AC-S4-107
+    realSolutions(document, ai, mixed, example);
     importer.run(dir);
 
-    for (var e : Map.of(document, "nguon", ai, "ai", mixed, "ai").entrySet()) {
+    for (var e : Map.of(document, "nguon", ai, "ai", mixed, "ai", example, "ai").entrySet()) {
       String code = e.getKey();
       JsonNode i = item(code);
       assertThat(i.path("solutionSource").asString()).as(code).isEqualTo(e.getValue());
@@ -1254,6 +1256,9 @@ class LegoStepSolutionIT extends AbstractE1IT {
       assertThat(saved.path("saved").path("solutionLabel").asString())
           .as(code)
           .isEqualTo(e.getValue());
+      // AC-S4-107: mở bản lưu thì nguồn vẫn theo bài kho
+      String own = "gv-" + savedRow(saved);
+      assertThat(item(own).path("solutionOrigin").asString("")).as(code).isEqualTo(origin);
     }
     // xếp hạng trong cùng bậc: bài có bước tài liệu đứng trước bài có bước AI
     var order =
@@ -1267,6 +1272,41 @@ class LegoStepSolutionIT extends AbstractE1IT {
             .map(x -> x.code())
             .toList();
     assertThat(order.indexOf(document)).isNotNegative().isLessThan(order.indexOf(ai));
+  }
+
+  @Test
+  @DisplayName("AC-S4-108 · lời giải bản lưu khác lời giải bài kho thì không mượn nguồn của bài")
+  void differentSavedSolutionHasOwnOrigin() throws Exception {
+    String code = "lop11-021";
+    realSolutions(code);
+    importer.run(dir);
+    String id = open();
+    call("/sessions/" + id + "/use", Map.of("itemCode", code));
+    String own = saveOwn(id);
+    assertThat(item(own).path("solutionOrigin").asString("")).isEqualTo("source");
+
+    // hai lời giải tách nhau (ở đây lời giải bài kho đổi sau khi chốt): bản lưu theo chữ của nó
+    Path file = dir.resolve("solutions/source/that.jsonl");
+    var line = (ObjectNode) mapper.readTree(Files.readString(file).strip());
+    ((ObjectNode) line.path("parts").get(0).path("steps").get(0)).put("text", "Bước đã viết lại.");
+    Files.writeString(file, mapper.writeValueAsString(line) + "\n");
+    importer.run(dir);
+
+    JsonNode kept = item(own);
+    assertThat(kept.path("solutionOrigin").isNull()).as(kept.toString()).isTrue();
+  }
+
+  private String saveOwn(String id) throws Exception {
+    JsonNode saved =
+        call("/sessions/" + id + "/save", Map.of("layers", Map.of("H", "H.CHOP"), "force", true));
+    return "gv-" + savedRow(saved);
+  }
+
+  private String savedRow(JsonNode saved) {
+    return text(
+        "SELECT id::text FROM lego_contribution WHERE doc_id = '"
+            + saved.path("saved").path("docId").asString()
+            + "' ORDER BY id DESC LIMIT 1");
   }
 
   // ---------------------------------------------------------------- PO-110: tag lớp

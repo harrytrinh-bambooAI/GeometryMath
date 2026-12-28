@@ -671,7 +671,7 @@ public class LegoSessionService {
             keep(r, d.statement(), map);
           }
           if (map.path(hash(d.statement())) instanceof ObjectNode entry) {
-            String origin = originOf(loaded, me);
+            String origin = loaded.view().solutionOrigin();
             if (origin != null) {
               entry.put("origin", origin);
             }
@@ -689,28 +689,6 @@ public class LegoSessionService {
           saves.setSaved(id, null);
         });
     return view(id);
-  }
-
-  /** Nguồn theo bước của bài "Dùng bài"; đề tự lưu giữ đúng lời giải bài kho thì theo bài đó. */
-  private String originOf(LegoSolutionService.Loaded loaded, AuthPrincipal me) {
-    var view = loaded.view();
-    var own = loaded.saved();
-    if (view.solutionOrigin() != null) {
-      return view.solutionOrigin();
-    }
-    if (own == null || own.baseItemCode() == null || view.solution() == null) {
-      return null;
-    }
-    return catalog
-        .stepSolution(me.orgId(), me.userId(), own.baseItemCode())
-        .filter(k -> {
-          var parts = mapper.readValue(k.parts(), LegoStepSolutions.Part[].class);
-          String joined = String.join("\n", steps(LegoStepSolutions.join(List.of(parts))));
-          return LegoSolutionService.squash(joined)
-              .equals(LegoSolutionService.squash(view.solution()));
-        })
-        .map(LegoCatalogRepository.StepSolution::origin)
-        .orElse(null);
   }
 
   /**
@@ -752,7 +730,7 @@ public class LegoSessionService {
   }
 
   /** Lời giải chia theo giới hạn bước của sổ. */
-  private static List<String> steps(String text) {
+  static List<String> steps(String text) {
     List<String> steps = new ArrayList<>();
     StringBuilder step = new StringBuilder();
     for (String line : text.split("\\R")) {
@@ -1620,6 +1598,10 @@ public class LegoSessionService {
    */
   private String figureNotice(Row r, DraftRow d) {
     if (r.baseItemCode() == null || r.baseItemCode().startsWith(LegoSolutionService.OWN)) {
+      return null;
+    }
+    // CR-S4-27: lần nạp kho sau có thể gỡ bài gốc; phiên vẫn phải mở được
+    if (!solution.present(r.baseItemCode())) {
       return null;
     }
     var item = solution.item(r.baseItemCode());

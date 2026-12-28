@@ -100,6 +100,45 @@ class LegoFigureIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName("CR-S4-27 · bài gốc bị gỡ khỏi kho: phiên vẫn xem, nhắn, nhận, hoàn tác, chốt được")
+  void removedBaseKeepsSession() throws Exception {
+    String id = open(5);
+    use(5, id, "bs2-63");
+    remove("bs2-63");
+    assertThat(get(BASE + "/items/bs2-63", tk(5)).statusCode()).isEqualTo(404);
+
+    JsonNode seen = ok(get(BASE + "/sessions/" + id, tk(5)));
+    assertThat(seen.path("draft").has("figureNotice")).isTrue();
+    assertThat(seen.path("draft").path("figureNotice").isNull()).isTrue();
+    call(5, "/sessions/" + id + "/messages", Map.of("text", "thêm câu tính thể tích"));
+    JsonNode edited = call(5, "/sessions/" + id + "/accept", Map.of());
+    assertThat(edited.path("draft").path("parts").size()).isPositive();
+    JsonNode back = call(5, "/sessions/" + id + "/undo", Map.of());
+    assertThat(back.path("draft").path("figureNotice").isNull()).isTrue();
+    JsonNode saved =
+        call(
+            5, "/sessions/" + id + "/save", Map.of("layers", Map.of("H", "H.CHOP"), "force", true));
+    assertThat(saved.path("saved").isNull()).as(saved.toString()).isFalse();
+  }
+
+  private void remove(String code) throws IOException {
+    for (String sub : List.of("items", "final")) {
+      try (var files = Files.list(dir.resolve(sub))) {
+        for (Path f : files.filter(p -> p.toString().endsWith(".jsonl")).toList()) {
+          List<String> kept = new java.util.ArrayList<>();
+          for (String line : Files.readAllLines(f)) {
+            if (line.isBlank() || !code.equals(mapper.readTree(line).path("id").asString())) {
+              kept.add(line);
+            }
+          }
+          Files.write(f, kept);
+        }
+      }
+    }
+    importer.run(dir);
+  }
+
+  @Test
   @DisplayName("PO-119 · nạp kho ghi cờ hình, đếm đúng; nạp lần hai không đổi")
   void importKeepsFigureFlag() throws IOException {
     long flagged = 0;

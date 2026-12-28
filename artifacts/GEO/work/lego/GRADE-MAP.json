@@ -1,8 +1,8 @@
 {
- "version": "v1.02",
+ "version": "v1.03",
  "date": "2026-12-29",
- "owner": "(BA) Celine; v1.01–v1.02 (BA) Kane",
- "note": "Theo PO-110 (SOL-PROVENANCE-PO.md v1.05, TẠM). Chỉ xét nội dung câu đang hỏi, kiến thức dùng kèm lớp dưới không tính. Gắn theo NỘI DUNG, không theo tên tệp nguồn. Căn cứ ghi theo tên mạch / chủ đề của chương trình. v1.01: thêm mã cha C.DT, C.GOC, C.KC, C.SS, C.VG (nhãn máy lô mới dùng) và rules.KHONG-MA-CAU; không đổi cấu trúc khoá. v1.02: thêm khoá overrides {id bài: {grades, legacy, basis}} cho bài PO chốt tay, thắng mọi luật (PO-114 mục 6).",
+ "owner": "(BA) Celine; v1.01–v1.02 (BA) Kane; v1.03 (Dev BE) Justin",
+ "note": "Theo PO-110 (SOL-PROVENANCE-PO.md v1.05, TẠM). Chỉ xét nội dung câu đang hỏi, kiến thức dùng kèm lớp dưới không tính. Gắn theo NỘI DUNG, không theo tên tệp nguồn. Căn cứ ghi theo tên mạch / chủ đề của chương trình. v1.01: thêm mã cha C.DT, C.GOC, C.KC, C.SS, C.VG (nhãn máy lô mới dùng) và rules.KHONG-MA-CAU; không đổi cấu trúc khoá. v1.02: thêm khoá overrides {id bài: {grades, legacy, basis}} cho bài PO chốt tay, thắng mọi luật (PO-114 mục 6). v1.03: thêm 5 mã cha C.GT, C.MC, C.TT, O.DT, O.MP, chép grades / sure / basis từ mã con (PO-122).",
  "C": {
   "C.DAI": {
    "grades": [
@@ -66,6 +66,13 @@
    ],
    "sure": true,
    "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
+  },
+  "C.GT": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
   },
   "C.GT.DIEM": {
    "grades": [
@@ -151,6 +158,13 @@
    "sure": true,
    "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Quan hệ vuông góc: góc, khoảng cách trong không gian"
   },
+  "C.MC": {
+   "grades": [
+    12
+   ],
+   "sure": false,
+   "basis": "CT 2006 (cũ), Hình học 12 chương II: mặt nón, mặt trụ, mặt cầu; CT 2018 không còn mặt cầu ngoại / nội tiếp như một chủ đề"
+  },
   "C.MC.NGOAI": {
    "grades": [
     12
@@ -192,6 +206,13 @@
    ],
    "sure": true,
    "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: Đường thẳng và mặt phẳng trong không gian; Quan hệ song song"
+  },
+  "C.TT": {
+   "grades": [
+    11
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: thể tích khối chóp, lăng trụ, chóp cụt đều; đại lượng trên hình chóp / lăng trụ"
   },
   "C.TT.CAT": {
    "grades": [
@@ -279,6 +300,13 @@
    "sure": true,
    "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
   },
+  "O.DT": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
   "O.DT.PT": {
    "grades": [
     12
@@ -329,6 +357,13 @@
    "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
   },
   "O.MC.PT": {
+   "grades": [
+    12
+   ],
+   "sure": true,
+   "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 12: Phương pháp toạ độ trong không gian (vectơ, mặt phẳng, đường thẳng, mặt cầu)"
+  },
+  "O.MP": {
    "grades": [
     12
    ],

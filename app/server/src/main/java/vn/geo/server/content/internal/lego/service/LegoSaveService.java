@@ -143,7 +143,9 @@ public class LegoSaveService {
     }
 
     LegoViews.Item base =
-        row.baseItemCode() == null ? null : solution.load(row.baseItemCode(), me).view();
+        row.baseItemCode() == null || !solution.present(row.baseItemCode())
+            ? null // CR-S4-27: bài gốc đã bị gỡ khỏi kho thì chốt như đề của thầy cô
+            : solution.load(row.baseItemCode(), me).view();
     boolean verbatim =
         base != null
             && Dedup.normalize(statement)

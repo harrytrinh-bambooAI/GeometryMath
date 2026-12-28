@@ -5,8 +5,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
 
 /**
  * Kết quả mong đợi viết TAY (PO-118): tệp đối chiếu sinh từ Python nên lỗi có ở cả hai bên thì ca
@@ -112,5 +115,45 @@ class LegoGradeSaidTest {
             "không lấy bài lớp 10")) {
       assertThat(LegoGrades.said(q).only()).as(q).isTrue();
     }
+  }
+
+  @Test
+  @DisplayName("PO-122 (a) · mọi mã C.*, O.* của taxonomy.json có một dòng trong bảng tính lớp")
+  void everyQuestionCodeHasAGradeRow() {
+    JsonNode map =
+        LegoKho.JSON.readTree(LegoKho.repo("artifacts/GEO/work/lego/GRADE-MAP.json").toFile());
+    Set<String> codes = new TreeSet<>();
+    collectCodes(LegoKho.taxonomy().path("facets"), codes);
+    assertThat(codes).contains("C.GT", "C.MC.NOI", "O.MP", "O.VEC.TCH");
+    assertThat(codes.stream().filter(c -> !map.path(c.substring(0, 1)).has(c))).isEmpty();
+  }
+
+  private static void collectCodes(JsonNode node, Set<String> out) {
+    if (node.isString() && node.asString().matches("[CO](\\.[A-Z0-9-]+)+")) {
+      out.add(node.asString());
+    }
+    node.forEach(child -> collectCodes(child, out));
+  }
+
+  @Test
+  @DisplayName("PO-122 · mã câu hỏi cha trần lấy lớp chung của các mã con")
+  void bareParentCodes() {
+    String pyramid = "Cho hình chóp S.ABCD. Trả lời câu hỏi.";
+    String space = "Trong không gian Oxyz cho điểm A(1;2;3). Viết phương trình.";
+    assertThat(graded("C.GT", "M.KG", "H.CHOP", pyramid)).isEqualTo("[11] false");
+    assertThat(graded("C.TT", "M.KG", "H.CHOP", pyramid)).isEqualTo("[11] false");
+    assertThat(graded("C.TT", "M.TRON-XOAY", "H.TRU", "Cho hình trụ. Tính thể tích."))
+        .isEqualTo("[12] true");
+    assertThat(graded("C.MC", "M.KG", "H.CHOP", "Cho hình chóp S.ABCD. Tính bán kính mặt cầu."))
+        .isEqualTo("[12] true");
+    assertThat(graded("O.MP", "M.OXYZ", "", space)).isEqualTo("[12] false");
+    assertThat(graded("O.DT", "M.OXYZ", "", space)).isEqualTo("[12] false");
+  }
+
+  private static String graded(String code, String m, String h, String statement) {
+    var labels = LegoKho.JSON.createObjectNode().put("M", m).put("H", h);
+    labels.putArray("parts").addObject().put("id", "").put(code.substring(0, 1), code);
+    var tag = LegoGrades.of(labels, statement);
+    return tag.grades() + " " + tag.legacy();
   }
 }

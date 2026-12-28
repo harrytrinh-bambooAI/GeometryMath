@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.19 · 2026-12-29
+Phiên bản: v1.20 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -281,6 +281,8 @@ Bài "Kho của tôi" (`gv-…`) nay có `grades` / `gradesLegacy` do máy chủ
 
 `solutionSource` (bài, thẻ gợi ý, bản nháp) và `solutionLabel` (kết quả lưu) theo nguồn của các bước đang hiện: mọi bước và kết quả của tài liệu thì `nguon`; toàn AI hoặc trộn thì `ai` (thẻ gợi ý trả đúng như vậy từ K-GEOSOL131; trước đó trả `null`). Chỉ khi bài chưa có bước mới theo nhãn thô của kho (không có nhãn thì `null`). Thứ tự gợi ý trong cùng bậc cũng theo nguồn này. Không đổi hình dạng trường.
 
+**Bản lưu `gv-…` (v1.20, PO-120 điểm 4, CR-S4-28):** `Item.solutionOrigin` không còn luôn `null`. Bản lưu còn giữ đúng lời giải chia bước của bài kho gốc (bỏ khác biệt khoảng trắng) thì mang `source` / `mixed` / `ai` theo bài đó; đã sửa lời giải thì `null` (theo `solutionSource` như trước). `sourcePage`, `solutionParts` vẫn `null`; `source` vẫn là "Đề thầy cô đã lưu". **FE cần sửa:** `solutionHead` đang ghép `source` vào đầu khối ("Từ tài liệu: Đề thầy cô đã lưu"), AC-S4-107 đòi "Từ tài liệu · có bước AI bổ sung".
+
 ### 14.5 Hai trường mới của bản nháp `session.draft` (PO-118 điểm 11, 13; K-GEOSOL131)
 
 Cả hai cùng đối tượng với `aiComposed`, luôn có mặt trong phản hồi (có thể `null`). FE coi là tuỳ chọn. **Mã đã trả hai trường này (K-GEOSOL131).**
@@ -340,6 +342,7 @@ Cả hai cùng đối tượng với `aiComposed`, luôn có mặt trong phản 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.20 | 2026-12-29 | §14.4: `Item.solutionOrigin` của bản lưu `gv-…` theo bài kho gốc khi lời giải còn đúng (CR-S4-28); bài gốc bị gỡ khỏi kho thì `draft.figureNotice` = `null`, phiên vẫn mở (CR-S4-27) (K-GEOSOL147) | (Dev BE) Justin |
 | v1.19 | 2026-12-29 | §14.1 ghi hai điểm PO-120 nhận (câu không dấu "bo de … lop N" là lọc; "loại bỏ lớp N" là loại); chỉ tài liệu, mã không đổi (K-GEOSOL137) | (Dev BE) Justin |
 | v1.18 | 2026-12-29 | Thêm §14.7: `Item.figureNotice`, `draft.figureNotice` (PO-119 điểm 1; K-GEOSOL137) | (Dev BE) Justin |
 | v1.17 | 2026-12-29 | §14.1 luật bỏ / loại lớp theo PO-118 và câu chỉ nói lớp 10; §8 đổi thẻ thì về trang đầu; §14.2 đáp số khi hoàn tác / tạo lại, đề trùng chữ thầy cô; §14.4 thẻ gợi ý trả `ai`; thêm §14.6 nạp tag lớp (K-GEOSOL131) | (Dev BE) Justin |

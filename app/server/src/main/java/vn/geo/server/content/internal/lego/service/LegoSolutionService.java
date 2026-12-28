@@ -306,9 +306,34 @@ public class LegoSolutionService {
     var tag = gradeTag(r);
     view = view.graded(tag.grades(), tag.legacy());
     String solution = savedSolution(r);
-    return solution == null
-        ? generated(view, me, r)
-        : solved(view.composed(r.aiComposed()), me, r.solutionSource(), solution, r);
+    Loaded loaded =
+        solution == null
+            ? generated(view, me, r)
+            : solved(view.composed(r.aiComposed()), me, r.solutionSource(), solution, r);
+    String origin = baseOrigin(me, r.baseItemCode(), loaded.view().solution());
+    return new Loaded(loaded.view().origin(origin), loaded.base(), r, loaded.checkKey());
+  }
+
+  /** PO-120 điểm 4: đề tự lưu còn đúng lời giải chia bước của bài kho thì nguồn theo bài đó. */
+  private String baseOrigin(AuthPrincipal me, String baseCode, String solution) {
+    if (baseCode == null || solution == null) {
+      return null;
+    }
+    return catalog
+        .stepSolution(me.orgId(), me.userId(), baseCode)
+        .filter(k -> {
+          var parts = mapper.readValue(k.parts(), LegoStepSolutions.Part[].class);
+          String joined =
+              String.join("\n", LegoSessionService.steps(LegoStepSolutions.join(List.of(parts))));
+          return squash(joined).equals(squash(solution));
+        })
+        .map(LegoCatalogRepository.StepSolution::origin)
+        .orElse(null);
+  }
+
+  /** Bài còn để mở: đề đã lưu, hoặc bài kho chưa bị lần nạp sau gỡ (CR-S4-27). */
+  boolean present(String code) {
+    return code.startsWith(OWN) || !catalog.items(List.of(code)).isEmpty();
   }
 
   /** PO-110: lớp của bài tự lưu tính từ nhãn và chữ đề của chính bài. */

@@ -242,6 +242,36 @@ public final class LegoViews {
           figureNotice);
     }
 
+    /** Nguồn theo bước của bản lưu: không có thẻ từng bước, chỉ đổi dòng đầu khối. */
+    Item origin(String solutionOrigin) {
+      return new Item(
+          code,
+          stem,
+          parts,
+          choices,
+          answer,
+          solution,
+          solutionSource,
+          confirmed,
+          threshold,
+          source,
+          myVerdict,
+          reported,
+          versionKey,
+          solutionOrigin,
+          sourcePage,
+          solutionParts,
+          flag,
+          warnings,
+          answerPrinted,
+          problemReported,
+          myReports,
+          grades,
+          gradesLegacy,
+          aiComposed,
+          figureNotice);
+    }
+
     /** PO-111: chỉ bản đã chốt chứng minh được là AI soạn cả đề, đáp án, lời giải. */
     Item composed(boolean aiComposed) {
       return new Item(
