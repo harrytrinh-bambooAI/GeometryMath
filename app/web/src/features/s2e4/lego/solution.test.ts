@@ -293,3 +293,14 @@ test('PO-121: băng của bản nháp trộn đi cùng chiều đầu khối; b�
     assert.equal(draft('nguoi-dung', mixed, 3).text, 'Lời giải đã được 3 thầy cô kiểm');
   }
 });
+
+test('CR-S4-28 (AC-S4-107, 108): bản lưu của thầy cô (gv-…) không ghép tên nguồn, trang vào đầu khối', () => {
+  const saved = (solutionOrigin: 'source' | 'mixed' | 'ai' | null, solutionSource: 'nguon' | 'ai') =>
+    solutionHead(head({ code: 'gv-x', source: 'Đề thầy cô đã lưu', solutionOrigin, solutionSource }));
+  assert.equal(saved('mixed', 'ai'), 'Từ tài liệu · có bước AI bổ sung');
+  assert.equal(saved('source', 'nguon'), 'Từ tài liệu');
+  assert.equal(saved('ai', 'ai'), 'AI soạn');
+  // lời giải đã sửa: máy chủ trả `solutionOrigin` null, theo `solutionSource`
+  assert.equal(saved(null, 'nguon'), 'Từ tài liệu');
+  assert.equal(saved(null, 'ai'), 'AI soạn');
+});

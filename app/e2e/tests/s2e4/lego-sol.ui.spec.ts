@@ -351,6 +351,40 @@ test('PO-121 ví dụ 4: "Báo sai" trên bản nháp trộn thì băng báo sai
   await expect(head).toHaveText('Từ tài liệu · có bước AI bổ sung');
 });
 
+test('CR-S4-28 (AC-S4-107, 136): bản lưu từ bài trộn ghi nguồn theo bước, không tên nguồn; "Dùng bài" trên bản lưu giữ đầu khối', async ({ page, request }, info) => {
+  const HEAD = 'Từ tài liệu · có bước AI bổ sung';
+  const done = (path: string) => page.waitForResponse((r) => r.url().endsWith(path));
+  // "Dùng bài" `lop11-056` rồi "Chốt đề"; lượt chốt thứ hai cùng chữ đề trả mã `gv-…` của bản đã lưu (`duplicate.code`)
+  const finalize = async () => {
+    await openItem(page, request, 39, info, ['lop11-056', D2]);
+    const used = done('/use');
+    await page.getByTestId('s2e4-lego-use').click();
+    expect((await used).status()).toBe(200);
+    const saved = done('/save');
+    await page.getByTestId('s2e4-lego-finalize').click();
+    const session = (await (await saved).json()) as { duplicate?: { code: string } | null };
+    await page.unrouteAll({ behavior: 'wait' });
+    return session.duplicate?.code;
+  };
+  const code = (await finalize()) ?? (await finalize())!;
+  expect(code).toMatch(/^gv-/);
+
+  await openItem(page, request, 39, info, [code, D2]);
+  const head = page.getByTestId('s2e4-lego-origin');
+  const source = page.getByTestId('s2e4-lego-source');
+  await expect(head).toHaveText(HEAD);
+  // bản lưu là chữ liền, không icon từng bước: băng theo PO-121
+  await expect(page.getByTestId('s2e4-lego-step-origin')).toHaveCount(0);
+  await expect(source).toHaveText(MIXED_DRAFT);
+  await figureShot(page, info, 'that-ban-luu-tu-bai-tron');
+  const response = done('/use');
+  await page.getByTestId('s2e4-lego-use').click();
+  expect((await response).status()).toBe(200);
+  await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
+  await expect(head.last()).toHaveText(HEAD);
+  await expect(source.last()).toHaveText(MIXED_DRAFT);
+});
+
 const FIGURE = 'Đề gốc có hình vẽ; app chưa hiện hình của tài liệu.';
 
 /** Dòng báo đứng ngay trên chữ đề trong thẻ `card`, không có ảnh của tài liệu (AC-S4-97, 99, 102). */

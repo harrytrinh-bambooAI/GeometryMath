@@ -11,14 +11,16 @@ const WITH_AI = ' · có bước AI bổ sung';
 
 export const NOT_SOLVED = 'Tài liệu không giải ý này';
 
-type Head = Pick<Item, 'solutionOrigin' | 'solutionSource' | 'source' | 'sourcePage' | 'aiComposed'>;
+type Head = Partial<Pick<Item, 'code'>> & Pick<Item, 'solutionOrigin' | 'solutionSource' | 'source' | 'sourcePage' | 'aiComposed'>;
 
 /**
  * Đầu khối (BR-S1-02, BR-S1-06). Chuỗi cũ (`solutionOrigin` null) theo nhãn hiện có và không có trang;
  * 'nguoi-dung' chỉ đến từ lời giải AI đã đủ lượt kiểm.
  */
-export function solutionHead({ solutionOrigin, solutionSource, source, sourcePage, aiComposed }: Head): string | null {
+export function solutionHead({ code, solutionOrigin, solutionSource, source, sourcePage, aiComposed }: Head): string | null {
   if (aiComposed) return AI_FULL;
+  // CR-S4-28: bản lưu của thầy cô (`gv-…`) không có tài liệu gốc để nêu tên, trang: ghi như bản nháp
+  if (code?.startsWith('gv-')) return draftHead(solutionSource, false, solutionOrigin ?? (solutionSource === 'nguon' ? 'source' : null));
   const origin = solutionOrigin ?? (solutionSource === 'nguon' ? 'source' : solutionSource && 'ai');
   if (!origin) return null;
   if (origin === 'ai') return ORIGIN_TEXT.ai;
