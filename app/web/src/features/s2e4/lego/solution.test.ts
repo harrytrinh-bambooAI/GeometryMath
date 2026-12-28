@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { solutionLabel } from './logic.ts';
-import { mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead } from './solution.ts';
+import { flagWarning, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead } from './solution.ts';
 import type { Item, SolutionPart, StepOrigin } from './types.ts';
 
 const step = (sid: string, origin: StepOrigin) => ({ sid, origin, text: `bước ${sid}`, flagged: false });
@@ -106,4 +106,70 @@ test('kết quả: value và text nói cùng một thứ thì chỉ hiện một
   assert.deepEqual(shown(null, '$x=1$'), once(null, '$x=1$'));
   // cả hai rỗng (ý tài liệu không giải): không dựng dòng "Kết quả" trống
   assert.equal(shown(null, ''), null);
+});
+
+const judged = (answerMatch: SolutionPart['answerMatch'], over: Partial<SolutionPart> = {}, origin: StepOrigin = 'ai'): SolutionPart => ({
+  ...part('', [origin], result(origin)),
+  answerMatch,
+  answer: 'S',
+  ...over,
+});
+
+test('@AC-SOL-S2-01 khớp: câu trung tính, không kèm hai đáp án, không có chữ "đã kiểm"', () => {
+  assert.deepEqual(matchLine(judged('khop'), null), { kind: 'plain', text: 'Khớp đáp án của đề', pair: null });
+});
+
+test('@AC-SOL-S2-02 AI lệch: cảnh báo kèm "Lời giải" · "Đề"; value null thì lấy text', () => {
+  assert.deepEqual(matchLine(judged('lech'), null), {
+    kind: 'warn',
+    text: 'AI ra khác đáp án của đề — cần thầy cô xem',
+    pair: { solution: 'C', answer: 'S' },
+  });
+  assert.equal(matchLine(judged('lech', { result: result('ai', null) }), null)!.pair!.solution, '$k$');
+});
+
+test('@AC-SOL-S2-03 tài liệu tự lệch: câu riêng theo nguồn của KẾT QUẢ', () => {
+  assert.equal(matchLine(judged('lech', {}, 'source'), null)!.text, 'Lời giải và đáp án trong tài liệu không khớp nhau');
+});
+
+test('@AC-SOL-S2-04 không có đáp án, tự luận, không đọc được: không chỗ nào "Khớp"', () => {
+  const text = (m: SolutionPart['answerMatch']) => matchLine(judged(m), null)!.text;
+  assert.equal(text('khong-co-dap-an-nguon'), 'Đề không có đáp án để so');
+  assert.equal(text('tl-khong-so-may'), 'Chưa so bằng máy');
+  assert.equal(text('khong-chuan-hoa-duoc'), 'Chưa so bằng máy');
+  assert.equal(matchLine(judged(null), null), null);
+});
+
+test('@AC-SOL-S2-05 ba cờ chặn đáp số: lý do thay cho đáp số, kể cả khi máy chủ còn gửi kết quả', () => {
+  for (const [flag, reason] of [
+    ['de-thieu-du-kien', 'Đề thiếu dữ kiện, chưa ra được đáp số'],
+    ['can-hinh', 'Đề cần hình vẽ, chưa ra được đáp số'],
+    ['khong-giai-duoc', 'Chưa giải được bài này'],
+  ] as const) {
+    assert.deepEqual(matchLine(judged('khop'), flag), { kind: 'blocked', text: reason, pair: null });
+    const [g] = solutionGroups([judged('lech')], flag);
+    assert.equal(g!.result, null);
+    assert.equal(g!.match!.text, reason);
+    assert.equal(g!.steps.length, 1);
+    assert.equal(flagWarning(flag), null);
+  }
+});
+
+test('BR-S2-04: cờ khác là một dòng cảnh báo, không đổi trạng thái', () => {
+  assert.equal(flagWarning('nghi-dap-an-nguon-sai'), 'Nghi đáp án của đề sai');
+  assert.equal(flagWarning('nhieu-dap-an'), 'Đề có thể có nhiều đáp án');
+  assert.equal(flagWarning('de-mau-thuan'), 'Đề tự mâu thuẫn');
+  assert.equal(flagWarning('phu-thuoc-lam-tron'), 'Đáp án tuỳ cách làm tròn');
+  assert.equal(flagWarning('nguon-giai-mot-phan'), null);
+  assert.equal(flagWarning(null), null);
+  assert.equal(matchLine(judged('khop'), 'nhieu-dap-an')!.text, 'Khớp đáp án của đề');
+});
+
+test('PO-102: AI đổi đáp án sau khi xem đáp án thì không báo "Khớp"; còn lệch thì giữ câu lệch', () => {
+  assert.deepEqual(matchLine(judged('khop', { answerRevised: true }), null), {
+    kind: 'warn',
+    text: 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem',
+    pair: null,
+  });
+  assert.equal(matchLine(judged('lech', { answerRevised: true }), null)!.text, 'AI ra khác đáp án của đề — cần thầy cô xem');
 });

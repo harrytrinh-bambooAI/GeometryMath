@@ -542,16 +542,33 @@
  * BUG-S1-05: một công thức dài hơn khung (KaTeX không tự xuống dòng) thì cuộn ngang ngay trong bước / dòng kết quả đó,
  * không bao giờ bị cắt. Đệm dưới để thanh cuộn không che chữ; thanh cuộn luôn hiện để thầy cô biết còn phần bên phải.
  */
-.lg-page :is(.lg-solsteps li > div, .lg-result) {
+.lg-page :is(.lg-solsteps li > div, .lg-result, .lg-match) {
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
   padding-block: 2px 6px;
 }
-.lg-page :is(.lg-solsteps li > div, .lg-result, .lg-text)::-webkit-scrollbar {
+.lg-page :is(.lg-solsteps li > div, .lg-result, .lg-match, .lg-text)::-webkit-scrollbar {
   height: 6px;
 }
-.lg-page :is(.lg-solsteps li > div, .lg-result, .lg-text)::-webkit-scrollbar-thumb {
+.lg-page :is(.lg-solsteps li > div, .lg-result, .lg-match, .lg-text)::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: var(--muted);
+}
+/* SOL-S2: trạng thái so khớp. Trung tính cố ý (không xanh "đã kiểm"); lệch / cờ thì viền cảnh báo. */
+.lg-match {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+.lg-match.plain {
+  color: var(--muted);
+}
+.lg-match.warn,
+.lg-match.blocked {
+  padding-left: 10px;
+  border-left: 4px solid var(--org);
+  font-weight: 700;
+}
+.lg-pair-answers {
+  font-weight: 400;
 }

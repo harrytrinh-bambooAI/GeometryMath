@@ -12,8 +12,8 @@ import { ProposalPanel } from '../ProposalPanel.tsx';
 import { FigureText } from './FigureText.tsx';
 import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
-import { mixedAiParts, solutionGroups, solutionHead } from './solution.ts';
-import { SolutionSteps } from './SolutionSteps.tsx';
+import { flagWarning, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead } from './solution.ts';
+import { Match, SolutionSteps } from './SolutionSteps.tsx';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
 export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
@@ -81,7 +81,7 @@ export function SolutionBlock({
   const source = result?.source ?? value.solutionSource;
   const reported = result?.reported ?? value.reported;
   const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported, mixedAiParts(item?.solutionParts));
-  const groups = solutionGroups(item?.solutionParts);
+  const groups = solutionGroups(item?.solutionParts, item?.flag);
   const head = item && solutionHead({ ...item, solutionSource: source });
   if ((!value.solution && !groups.length) || !label) return null;
   const check = (verdict: Verdict) => {
@@ -99,11 +99,15 @@ export function SolutionBlock({
       .finally(() => setBusy(false));
   };
   const text = groups.length ? (
-    <SolutionSteps groups={groups} />
+    <SolutionSteps groups={groups} warning={flagWarning(item?.flag)} />
   ) : (
-    <div className="lg-sol" data-math>
-      <FigureText text={value.solution ?? ''} />
-    </div>
+    <>
+      <div className="lg-sol" data-math>
+        <FigureText text={value.solution ?? ''} />
+      </div>
+      {/* BR-S2-05: bài kho còn chuỗi cũ hoặc AI sinh lúc bấm */}
+      {item && <Match match={{ kind: 'plain', text: NOT_COMPARED, pair: null }} />}
+    </>
   );
   return (
     <div className="lg-solution" data-testid="s2e4-lego-solution">

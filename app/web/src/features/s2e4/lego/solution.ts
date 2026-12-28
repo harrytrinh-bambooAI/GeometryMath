@@ -31,6 +31,57 @@ export function mixedAiParts(parts: SolutionPart[] | null | undefined): string[]
   return parts!.filter((p) => p.part && origins(p).includes('ai')).map((p) => p.part);
 }
 
+/** BR-S2-03: ba cờ chặn đáp số, hiện lý do thay cho đáp số. */
+const BLOCKED: Record<string, string> = {
+  'de-thieu-du-kien': 'Đề thiếu dữ kiện, chưa ra được đáp số',
+  'can-hinh': 'Đề cần hình vẽ, chưa ra được đáp số',
+  'khong-giai-duoc': 'Chưa giải được bài này',
+};
+
+/** BR-S2-04: cờ khác thêm một dòng cảnh báo, không đổi trạng thái so khớp. */
+const WARNINGS: Record<string, string> = {
+  'nghi-dap-an-nguon-sai': 'Nghi đáp án của đề sai',
+  'nhieu-dap-an': 'Đề có thể có nhiều đáp án',
+  'de-mau-thuan': 'Đề tự mâu thuẫn',
+  'phu-thuoc-lam-tron': 'Đáp án tuỳ cách làm tròn',
+};
+
+export const flagWarning = (flag: string | null | undefined): string | null => WARNINGS[flag ?? ''] ?? null;
+
+/** Chuỗi cũ và AI sinh lúc bấm không có kết quả tách riêng (BR-S2-05). */
+export const NOT_COMPARED = 'Chưa so bằng máy';
+
+export interface MatchLine {
+  /** `plain` trung tính (không phải "đã kiểm"), `warn` cần thầy cô xem, `blocked` lý do thay cho đáp số. */
+  kind: 'plain' | 'warn' | 'blocked';
+  text: string;
+  /** "Lời giải: … · Đề: …", chỉ khi lệch. */
+  pair: { solution: string; answer: string } | null;
+}
+
+/** Dòng trạng thái so khớp của một ý (bảng trạng thái SOL-S2, PO-87, PO-102). null = không có gì để nói. */
+export function matchLine({ answerMatch, answer, result, answerRevised }: SolutionPart, flag: string | null | undefined): MatchLine | null {
+  const line = (kind: MatchLine['kind'], text: string, pair: MatchLine['pair'] = null) => ({ kind, text, pair });
+  const blocked = BLOCKED[flag ?? ''];
+  if (blocked) return line('blocked', blocked);
+  switch (answerMatch) {
+    case 'khop':
+      return answerRevised ? line('warn', 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem') : line('plain', 'Khớp đáp án của đề');
+    case 'lech': {
+      const solution = result?.value || result?.text;
+      const text = result?.origin === 'source' ? 'Lời giải và đáp án trong tài liệu không khớp nhau' : 'AI ra khác đáp án của đề — cần thầy cô xem';
+      return line('warn', text, solution && answer ? { solution, answer } : null);
+    }
+    case 'khong-co-dap-an-nguon':
+      return line('plain', 'Đề không có đáp án để so');
+    case 'tl-khong-so-may':
+    case 'khong-chuan-hoa-duoc':
+      return line('plain', NOT_COMPARED);
+    default:
+      return null;
+  }
+}
+
 /** So "cùng một thứ": bỏ khoảng trắng, dấu chấm cuối và cặp `$…$` bao ngoài. */
 const bare = (s: string) =>
   s
@@ -59,18 +110,25 @@ function shownResult(result: SolutionPart['result']): ShownResult | null {
 
 export interface SolutionGroup extends Pick<SolutionPart, 'part' | 'steps'> {
   result: ShownResult | null;
+  /** SOL-S2. */
+  match: MatchLine | null;
   /** null = bài một ý: không có tên ý. */
   name: string | null;
   /** Không có bước nào (BR-S1-05): hiện `NOT_SOLVED`. */
   unsolved: boolean;
 }
 
-export function solutionGroups(parts: SolutionPart[] | null | undefined): SolutionGroup[] {
-  return (parts ?? []).map(({ part, steps, result }) => ({
-    part,
-    name: part ? `Ý ${part}` : null,
-    steps,
-    result: shownResult(result),
-    unsolved: steps.length === 0,
-  }));
+export function solutionGroups(parts: SolutionPart[] | null | undefined, flag: string | null = null): SolutionGroup[] {
+  return (parts ?? []).map((p) => {
+    const match = matchLine(p, flag);
+    return {
+      part: p.part,
+      name: p.part ? `Ý ${p.part}` : null,
+      steps: p.steps,
+      // BR-S2-03: cờ chặn thì không hiện đáp số, dù máy chủ còn gửi
+      result: match?.kind === 'blocked' ? null : shownResult(p.result),
+      match,
+      unsolved: p.steps.length === 0,
+    };
+  });
 }

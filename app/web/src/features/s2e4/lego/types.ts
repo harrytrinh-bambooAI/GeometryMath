@@ -43,6 +43,9 @@ export type SolutionSource = 'nguon' | 'ai' | 'nguoi-dung';
 
 export type StepOrigin = 'source' | 'ai';
 
+/** SOL-S2: máy chủ tự so kết quả của từng ý với đáp án của đề. */
+export type AnswerMatch = 'khop' | 'lech' | 'khong-co-dap-an-nguon' | 'tl-khong-so-may' | 'khong-chuan-hoa-duoc';
+
 /** SOL-S1 (FE-BE-CONTRACT §10): một ý của lời giải chia bước. `steps` rỗng = tài liệu không giải ý này. */
 export interface SolutionPart {
   /** "" = bài một ý. */
@@ -51,9 +54,12 @@ export interface SolutionPart {
   steps: Array<{ sid: string; origin: StepOrigin; text: string; flagged: boolean }>;
   /** null = chưa ra đáp số, hoặc ý không có bước; `value` null khi đề nhiều đáp án (các giá trị ở `text`). */
   result: { origin: StepOrigin; value: string | null; text: string; flagged: boolean } | null;
-  /** S2. */
-  answerMatch: string | null;
+  /** SOL-S2. */
+  answerMatch: AnswerMatch | null;
+  /** Đáp án của đề cho riêng ý này. */
   answer: string | null;
+  /** PO-102: AI đã đổi đáp án sau khi xem đáp án của đề (chỉ có/không, không có giá trị cũ). */
+  answerRevised?: boolean;
 }
 
 /** temp3 = GET /items/{code}. FE thêm: `source` (dòng nguồn của bài kho). */
@@ -77,7 +83,7 @@ export interface Item {
   sourcePage: number | null;
   versionKey: string | null;
   solutionParts: SolutionPart[] | null;
-  /** Cờ của lời giải và phần báo sai: S2 / S3, chưa dựng giao diện. */
+  /** Cờ của lời giải (SOL-S2) và phần báo sai (S3, chưa dựng giao diện). */
   flag: string | null;
   problemReported: boolean;
   myReports: unknown[];

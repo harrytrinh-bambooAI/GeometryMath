@@ -3,7 +3,7 @@ import { typesetPlain, typesetSolution } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { FigureText } from './FigureText.tsx';
-import { NOT_SOLVED, ORIGIN_TEXT, type SolutionGroup } from './solution.ts';
+import { NOT_SOLVED, ORIGIN_TEXT, type MatchLine, type SolutionGroup } from './solution.ts';
 import type { StepOrigin } from './types.ts';
 
 function OriginTag({ origin }: { origin: StepOrigin }) {
@@ -15,7 +15,22 @@ function OriginTag({ origin }: { origin: StepOrigin }) {
   );
 }
 
-export function SolutionSteps({ groups }: { groups: SolutionGroup[] }) {
+/** SOL-S2: trạng thái so khớp ở chỗ dòng kết quả. Không tô xanh, không nói "đã kiểm". */
+export function Match({ match: { kind, text, pair } }: { match: MatchLine }) {
+  return (
+    <div className={`lg-match ${kind}`} data-testid="s2e4-lego-match" data-kind={kind}>
+      {kind !== 'plain' && <Icon name="warn" inline />}
+      {text}
+      {pair && (
+        <div className="lg-pair-answers" data-testid="s2e4-lego-match-pair">
+          Lời giải: <MathText text={typesetPlain(pair.solution)} inline /> · Đề: <MathText text={typesetPlain(pair.answer)} inline />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function SolutionSteps({ groups, warning }: { groups: SolutionGroup[]; warning?: string | null }) {
   return (
     <div className="lg-sol lg-solsteps" data-math data-testid="s2e4-lego-steps">
       {groups.map((g) => (
@@ -41,8 +56,15 @@ export function SolutionSteps({ groups }: { groups: SolutionGroup[] }) {
               {g.result.text && <MathText text={typesetSolution(g.result.text)} inline />} <OriginTag origin={g.result.origin} />
             </div>
           )}
+          {g.match && <Match match={g.match} />}
         </section>
       ))}
+      {warning && (
+        <p className="lg-match warn" data-testid="s2e4-lego-flag">
+          <Icon name="warn" inline />
+          {warning}
+        </p>
+      )}
     </div>
   );
 }
