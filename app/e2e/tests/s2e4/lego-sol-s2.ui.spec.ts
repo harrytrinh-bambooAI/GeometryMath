@@ -72,6 +72,7 @@ const flags = (page: Page) => page.getByTestId('s2e4-lego-flag');
 const pairs = (page: Page) => page.getByTestId('s2e4-lego-match-pair');
 const AI_OFF = 'AI ra khác đáp án của đề — cần thầy cô xem';
 const SOURCE_OFF = 'Lời giải và đáp án trong tài liệu không khớp nhau';
+const PRINTED_TAIL = 'Đang dùng đáp án tính lại — thầy cô kiểm lại.';
 const CHANGED = 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem';
 
 /** Cảnh báo mức bài nằm ngay dưới băng tiêu đề, trước bước đầu tiên. */
@@ -191,12 +192,45 @@ test('@giả lập màn hẹp 390 px: hai đáp án công thức dài đọc đ�
 });
 
 // Dữ liệu 28/12 không còn ý nào "lech" (đáp án mẫu D4–D7 đã được sửa): ca lệch chỉ có ở phần giả lập phía trên.
-test('@dữ liệu thật đúng/sai 4 ý khớp nhưng có cờ: dòng nghi đáp án đứng kèm, một lần cho cả bài', async ({ page, request }, info) => {
+test('@dữ liệu thật PO-107 đúng/sai 4 ý: chỉ ý b "Khớp đáp án tính lại", dòng đáp án in thay dòng nghi', async ({ page, request }, info) => {
   const item = await openItem(page, request, info, DS);
-  expect(item.solutionParts!.map((p) => p.answerMatch)).toEqual(['khop', 'khop', 'khop', 'khop']);
-  await expect(matches(page).filter({ hasText: 'Khớp đáp án của đề' })).toHaveCount(4);
-  await expect(flags(page)).toHaveText(['Nghi đáp án của đề sai']);
-  await shot(page, info, 'that-ds-khop-co-nghi-dap-an');
+  expect(item.solutionParts!.map((p) => [p.answerMatch, p.answerRevised])).toEqual([['khop', false], ['khop', true], ['khop', false], ['khop', false]]);
+  await expect(matches(page).filter({ hasText: 'Khớp' })).toHaveText(['Khớp đáp án của đề', 'Khớp đáp án tính lại', 'Khớp đáp án của đề', 'Khớp đáp án của đề']);
+  await expect(flags(page)).toHaveText([`Đáp án in trong tài liệu: ${item.answerPrinted}. ${PRINTED_TAIL}`]);
+  await expect(page.getByTestId('s2e4-lego-solution')).not.toContainText('Nghi đáp án');
+  await atHead(page);
+  await shot(page, info, 'that-po107-ds-khop-tinh-lai');
+});
+
+test('@dữ liệu thật PO-107 lop11-056 (tự luận): dòng đáp án in ở đầu khối, ý b đã đổi vẫn "Chưa so bằng máy"', async ({ page, request }, info) => {
+  const item = await openItem(page, request, info, 'lop11-056');
+  expect(item.solutionParts!.map((p) => p.answerRevised)).toEqual([false, true]);
+  expect(item.answerPrinted).toContain('8a\\sqrt2');
+  await expect(flags(page)).toHaveCount(1);
+  await expect(flags(page)).toContainText('Đáp án in trong tài liệu: a) chứng minh; b)');
+  await expect(flags(page)).toContainText(PRINTED_TAIL);
+  await expect(flags(page).locator('.katex').first()).toBeVisible();
+  await expect(matches(page).filter({ hasText: 'Chưa so bằng máy' })).toHaveCount(2);
+  await expect(page.getByTestId('s2e4-lego-solution')).not.toContainText(/Khớp|Nghi đáp án/);
+  await atHead(page);
+  await shot(page, info, 'that-po107-lop11-056');
+});
+
+test('@dữ liệu thật PO-107 cd6-tl90-79 ở 390 px: đáp án in nhiều công thức không tràn ngang', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openItem(page, request, info, 'cd6-tl90-79');
+  await expect(flags(page).filter({ hasText: 'Đáp án in trong tài liệu' })).toHaveCount(1);
+  await expect(flags(page).locator('.katex')).not.toHaveCount(0);
+  await atHead(page);
+  const box = await flags(page).first().evaluate((e) => ({
+    right: e.getBoundingClientRect().right,
+    overflowX: getComputedStyle(e).overflowX,
+    page: document.documentElement.scrollWidth,
+  }));
+  expect(box.overflowX).toBe('auto');
+  expect(box.right).toBeLessThanOrEqual(390);
+  expect(box.page).toBeLessThanOrEqual(390);
+  await shot(page, info, 'that-po107-hep-390-cd6-tl90-79');
 });
 
 test('@dữ liệu thật oxyz-033: ba ý, một dòng cờ nghi đáp án cho cả bài, mỗi ý đúng trạng thái máy chủ trả', async ({ page, request }, info) => {
@@ -223,8 +257,6 @@ test('@dữ liệu thật @AC-SOL-S2-01 bài khớp', async ({ page, request }, 
   await expect(flags(page)).toHaveCount(0);
   await shot(page, info, 'that-khop');
 });
-
-const PRINTED_TAIL = 'Đang dùng đáp án tính lại — thầy cô kiểm lại.';
 
 test('@giả lập PO-107: ý đã đổi "Khớp đáp án tính lại", dòng đáp án in ở đầu khối thay dòng nghi; lệch thì "Tính lại:"', async ({ page, request }, info) => {
   await openItem(page, request, info, DS, (i) => {
