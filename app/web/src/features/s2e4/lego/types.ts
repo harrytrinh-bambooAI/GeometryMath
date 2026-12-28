@@ -90,6 +90,8 @@ export interface Item {
   grades?: number[] | null;
   gradesLegacy?: boolean | null;
   aiComposed?: boolean;
+  /** PO-119 điểm 1: đề gốc có hình mà app chưa hiện (§14.7). */
+  figureNotice?: string | null;
   versionKey: string | null;
   solutionParts: SolutionPart[] | null;
   /** Cờ của lời giải (SOL-S2) và phần báo sai (S3, chưa dựng giao diện). */
@@ -149,6 +151,8 @@ export interface Draft {
   /** PO-118 điểm 11, 13 (FE-BE-CONTRACT §14.5). */
   solutionOrigin?: StepOrigin | 'mixed' | null;
   gradeWarning?: string | null;
+  /** PO-119 điểm 1 (§14.7). */
+  figureNotice?: string | null;
   /** Vì sao máy để "Cần xem lại" (vd. toạ độ do AI tự đặt); null = không có lý do riêng. */
   machineNote?: string | null;
   proposal: Proposal | null;

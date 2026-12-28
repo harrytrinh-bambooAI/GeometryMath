@@ -20,20 +20,28 @@ import type { CheckResult, Draft, Item, SolutionSource, Suggestion } from './typ
 
 export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
 
-export function Statement({ stem, parts }: { stem: string; parts: string[] }) {
+export function Statement({ stem, parts, figureNotice }: { stem: string; parts: string[]; figureNotice?: string | null }) {
   return (
-    <div className="lg-text" data-math>
-      <FigureText text={stem} />
-      {parts.length > 0 && (
-        <ul className="lg-parts">
-          {parts.map((p, i) => (
-            <li key={i}>
-              <MathText text={typesetPlain(plainFigureNotes(p))} inline />
-            </li>
-          ))}
-        </ul>
+    <>
+      {figureNotice && (
+        <p className="lg-small" data-testid="s2e4-lego-figure-notice">
+          <Icon name="info" inline />
+          {figureNotice}
+        </p>
       )}
-    </div>
+      <div className="lg-text" data-math>
+        <FigureText text={stem} />
+        {parts.length > 0 && (
+          <ul className="lg-parts">
+            {parts.map((p, i) => (
+              <li key={i}>
+                <MathText text={typesetPlain(plainFigureNotes(p))} inline />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -261,7 +269,7 @@ export function ItemPanel({
         <GradeChip of={item?.grades ? item : preview} />
         {chips}
       </div>
-      <Statement stem={item?.stem ?? preview.stem} parts={[...(item?.parts ?? preview.parts), ...(item?.choices ?? [])]} />
+      <Statement stem={item?.stem ?? preview.stem} parts={[...(item?.parts ?? preview.parts), ...(item?.choices ?? [])]} figureNotice={item?.figureNotice} />
       {!item && !failed && (
         <p className="lg-small" aria-busy="true">
           Đang mở bài…
@@ -396,7 +404,7 @@ export function DraftPanel({
             {hint}
           </p>
         )}
-        <Statement stem={draft.stem} parts={draft.parts} />
+        <Statement stem={draft.stem} parts={draft.parts} figureNotice={draft.figureNotice} />
         {draft.answer && <Answer answer={draft.answer} checked={draft.machine === 'ok'} />}
         {!draft.solution && <p className="lg-small">Bản nháp chưa có lời giải cho đề này.</p>}
         {!p && (

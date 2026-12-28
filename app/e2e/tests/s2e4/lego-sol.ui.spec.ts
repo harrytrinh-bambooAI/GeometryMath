@@ -309,3 +309,74 @@ test('PO-118 ví dụ 11 (CR-S4-23): đầu khối bản nháp từ bài kho ghi
     }
   }
 });
+
+const FIGURE = 'Đề gốc có hình vẽ; app chưa hiện hình của tài liệu.';
+
+/** Dòng báo đứng ngay trên chữ đề trong thẻ `card`, không có ảnh của tài liệu (AC-S4-97, 99, 102). */
+async function expectFigureNotice(card: Locator) {
+  const line = card.getByTestId('s2e4-lego-figure-notice');
+  await expect(line).toHaveText(FIGURE);
+  await expect(line).toBeVisible();
+  const above = (await line.boundingBox())!;
+  const statement = (await card.locator('.lg-text').first().boundingBox())!;
+  expect(above.y + above.height).toBeLessThanOrEqual(statement.y);
+  await expect(card.locator('img')).toHaveCount(0);
+}
+
+async function figureShot(page: Page, info: TestInfo, name: string) {
+  const dir = process.env.GEO_LOC_SHOTS;
+  if (dir && info.project.name === 'ui-chromium') await page.screenshot({ path: `${dir}/${name}.png`, animations: 'disabled', fullPage: true });
+}
+
+test('PO-119 điểm 1 (AC-S4-97, 99…102): bài có hình báo trên chữ đề ở bài đang mở và bản nháp; sửa đề thì mất, hoàn tác thì hiện lại', async ({ page, request }, info) => {
+  await openItem(page, request, 36, info, ['bs2-63', D2]);
+  const detail = page.getByTestId('s2e4-lego-detail');
+  await expectFigureNotice(detail);
+  await expect(page.getByTestId('s2e4-lego-item-bs2-63')).not.toContainText(FIGURE);
+  await figureShot(page, info, 'that-dong-bao-hinh');
+  const done = (path: string) => page.waitForResponse((r) => r.url().endsWith(path));
+  let response = done('/use');
+  await page.getByTestId('s2e4-lego-use').click();
+  expect((await response).status()).toBe(200);
+  const draft = page.getByTestId('s2e4-lego-draft');
+  await expectFigureNotice(draft);
+
+  await page.getByTestId('s2e4-lego-input').fill('thêm câu tính thể tích');
+  response = done('/messages');
+  await page.getByTestId('s2e4-lego-send').click();
+  expect((await response).status()).toBe(200);
+  response = done('/accept');
+  await page.getByTestId('s2e4-accept').click();
+  expect((await response).status()).toBe(200);
+  await expect(draft).toContainText('Tính thể tích');
+  await expect(draft.getByTestId('s2e4-lego-figure-notice')).toHaveCount(0);
+
+  response = done('/undo');
+  await page.getByTestId('s2e4-lego-undo').click();
+  expect((await response).status()).toBe(200);
+  await expectFigureNotice(draft);
+});
+
+test('PO-119 điểm 1 (AC-S4-98): lop11-056 không có cờ thì không có dòng báo hình', async ({ page, request }, info) => {
+  await openItem(page, request, 36, info, ['lop11-056', D2]);
+  await expect(page.getByTestId('s2e4-lego-figure-notice')).toHaveCount(0);
+  const response = page.waitForResponse((r) => r.url().endsWith('/use'));
+  await page.getByTestId('s2e4-lego-use').click();
+  expect((await response).status()).toBe(200);
+  await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
+  await expect(page.getByTestId('s2e4-lego-figure-notice')).toHaveCount(0);
+});
+
+test('PO-119 điểm 1 (AC-S4-103): 390 px, dòng báo hình thấy ngay, không tràn ngang', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openItem(page, request, 36, info, ['bs2-63', D2]);
+  const noOverflow = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await expectFigureNotice(page.getByTestId('s2e4-lego-detail'));
+  await noOverflow();
+  await figureShot(page, info, 'that-dong-bao-hinh-390');
+  const response = page.waitForResponse((r) => r.url().endsWith('/use'));
+  await page.getByTestId('s2e4-lego-use').click();
+  expect((await response).status()).toBe(200);
+  await expectFigureNotice(page.getByTestId('s2e4-lego-draft'));
+  await noOverflow();
+});
