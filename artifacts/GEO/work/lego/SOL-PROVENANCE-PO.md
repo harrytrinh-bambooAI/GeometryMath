@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.00 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4 · mọi quyết định của PO là TẠM
+Phiên bản: v1.01 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69 · mọi quyết định của PO là TẠM
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -143,7 +143,49 @@ Thứ tự: S1 → S2 → S3 → S4 → S5 → S6. S2, S3 làm song song đượ
 
 Ngưỡng số giáo viên kiểm: đã có thẻ H-03, đang dùng 3, không hỏi lại.
 
+## 6. Quyết định bổ sung sau khi chạy trên dữ liệu thật (K-GEOSOL69, 28/12; mọi quyết định TẠM)
+Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài liệu + 38 trộn (cả 38 là AI làm trọn một số ý) + 1.072 toàn AI. Trong 2.394 bài có trang lời giải: 2.015 nhãn đã ghi đúng trang đó, 63 nhãn ghi trang khác, 316 nhãn không có trang. 4 bài có `first_final`.
+
+### PO-99 · Dòng đầu khối: chỉ ghi trang lời giải khi nhãn chưa nói (tin cậy cao; thay câu chữ ở PO-86 và BR-S1-02)
+| Trường hợp | Câu hiện |
+|---|---|
+| Nhãn đã có "trang N" trùng trang lời giải | "Từ tài liệu: <source_label>" |
+| Nhãn chưa có trang | "Từ tài liệu: <source_label> · lời giải ở trang N" |
+| Nhãn có trang khác trang lời giải | "Từ tài liệu: <source_label> · lời giải ở trang N" |
+- Bài trộn thêm đuôi như cũ: " · có bước AI bổ sung". Toàn AI vẫn là "AI soạn". Chuỗi cũ giữ nguyên (không có trang).
+- Lý do: hết lặp trang, và hai số khác nhau được nói rõ số nào là của lời giải.
+- Dev FE: chỉ đổi hàm ghép dòng đầu khối (`app/web/src/features/s2e4/lego`): bỏ đuôi khi `source_label` khớp `trang\s*N(?!\d)` (không phân biệt hoa thường), còn lại nối " · lời giải ở trang N"; sửa spec e2e S1. Dev BE: không đổi.
+- Ghi nhận, ngoài lượt này: nhãn nguồn là tên tệp không dấu cần đội dữ liệu viết lại (trái ý "không hiện tên tệp").
+
+### PO-100 · Băng cảnh báo của bài trộn nêu đúng phần AI (tin cậy vừa; thay câu chữ của G1 cho bài trộn, giữ cách tính của G1)
+- Câu hiện, bài nhiều ý: "Có phần AI soạn (ý d) — thầy cô kiểm lại các bước gắn thẻ \"AI soạn\"". Nhiều ý thì liệt kê "(ý b, d)".
+- Câu hiện, bài một ý: "Có phần AI soạn — thầy cô kiểm lại các bước gắn thẻ \"AI soạn\"".
+- Bài toàn AI giữ "Lời giải của AI — cần thầy cô kiểm lại". Vẫn màu cảnh báo.
+- "x/3 thầy cô đã kiểm" và "Tôi đã kiểm, đúng" giữ như G1: tính cho cả lời giải. Các câu "đã được N thầy cô kiểm" và "Có thầy cô báo sai" không đổi và vẫn thay băng này như hiện nay.
+- Lý do: câu cũ làm thầy cô tưởng các ý lấy từ tài liệu cũng do AI viết.
+- Dev FE: tại `logic.ts` (nhánh `source === 'ai'`), khi lời giải chia bước có cả `source` và `ai` thì dùng câu mới, lấy tên ý có bước hoặc kết quả `ai` từ `parts`; thêm spec e2e bài trộn. Dev BE: không đổi (`solutionSource` vẫn là `ai`).
+
+### PO-101 · Lượt kiểm trên bản một khối không chuyển sang bản chia bước (tin cậy vừa; cần chủ sản phẩm xem)
+- Câu hiện trên bản mới: "0/3 thầy cô đã kiểm" (bài toàn tài liệu: "Lời giải theo đề gốc"). Không thêm thông báo.
+- Áp đúng luật 26/12 07:45: bản mới đếm lại từ 0, không mang cảnh báo cũ. Lịch sử lượt kiểm giữ trong kho.
+- Lý do: chưa có người dùng ngoài đội, và viết việc chuyển lượt kiểm tốn hơn giá trị giữ được.
+- Dev BE: không viết chuyển đổi. Trước khi nạp bản chia bước lên môi trường có lượt kiểm, chạy một truy vấn chỉ đọc liệt kê các lượt `sai` (mã bài) trong `lego_solution_check` và giao đội dữ liệu, vì tách bước không sửa được chỗ sai và cảnh báo cũ sẽ tắt. Dev FE: không đổi.
+- Phương án còn lại nếu chủ sản phẩm muốn giữ: chuyển lượt kiểm sang `versionKey` mới khi chữ ghép lại trùng khớp (bỏ khác biệt khoảng trắng).
+
+### PO-102 · `first_final`: không được báo "khớp" như thể AI tự làm ra (tin cậy vừa; trả lời Q2, thay phần `first_final` của G6)
+- Câu hiện ở dòng so khớp (S2): "AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem". Thay cho "Khớp đáp án của đề", màu cảnh báo. Nếu vẫn lệch thì dùng câu lệch của PO-87.
+- Không hiện giá trị `first_final` (AC-SOL-S1-05 giữ nguyên). S1 không đổi.
+- Lý do: khớp sau khi đã xem đáp án không phải là bằng chứng đúng, mà thầy cô là người quyết cuối.
+- Dev BE (S2): trả một cờ có/không cho FE, không trả giá trị. Dev FE (S2): thêm câu này. Hiện 4 bài.
+
+### PO-103 · Duyệt G2 và G3 (tin cậy vừa; trả lời Q3, cho story S3)
+- G2 duyệt: đích `all` chỉ cho bài còn chuỗi cũ, chữ hiện "Lời giải sai"; `s0` cho thiếu bước đầu, chữ hiện "Thiếu bước".
+- G3 duyệt: rút báo không gỡ cảnh báo cả bài. Khi cảnh báo còn, hiện "Đã rút báo. Cảnh báo của bài vẫn giữ đến khi đủ 3 lượt thầy cô kiểm đúng."
+- Lý do: giữ luật 26/12 07:45 và không để người rút tưởng nút bị lỗi.
+- Dev BE: theo BR-S3-08 như BA viết. Dev FE (S3): thêm câu sau khi rút.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-28 | Thêm PO-99…PO-103: dòng đầu khối, băng bài trộn, lượt kiểm cũ, `first_final`, duyệt G2 / G3 (K-GEOSOL69) | (PO) Mia |
 | v1.00 | 2026-12-28 | Tạo: hiện trạng app, PO-86…PO-91, 6 story sơ bộ, 1 câu cho Harry | (PO) Mia |
