@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Câu gõ tự do của giáo viên -> lớp nhận ra + tầng cần hỏi tiếp + lựa chọn từ kho thật.
-Phiên bản: v1.04 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.05 · 2026-12-29 · (Dev BE) Justin
 Chạy: python3 parse_query.py "câu gõ"
       python3 parse_query.py --eval <tệp.jsonl>   (mỗi dòng {"q": ..., "expect": {lớp: mã}}; --miss để xem câu sai)
 Cần nhãn máy (chạy tag_input.py trước). Chuẩn hoá + mẫu dùng chung taxonomy.json qua tag_input.
 Lịch sử: v1.00 gồm thêm viết tắt chung và đoán đại lượng con (sau khi chạy QUERY-SET lần 1)
+         v1.05 · 2026-12-29 · không dấu "lang tru", thêm cách viết loại lớp, "bỏ lọc lớp" giữa câu (PO-118) · Justin
          v1.04 · 2026-12-29 · bỏ lọc / phủ định lớp, "với / đến", số đếm sau "khối" (PO-116) · Justin
          v1.03 · 2026-12-29 · lớp lọc G: "lớp / toán / khối 11, 12" (PO-110) · Justin
          v1.02 · 2026-12-26 · phủ định dạng câu hỏi / hình vẽ / hình; wishes() (BUG-LEGO-30) · Justin
@@ -157,15 +158,24 @@ _HEAD = r'(?:l[ớo]p|to[áa]n|kh[ốo]i(?!\s*1[012]\s*' + _COUNT + r'(?![^\W\d_
 _LIST = (_HEAD + r'\s*1[012](?![^\W_])(?![.,]\d|\s*' + _UNIT + r')'
          r'(?:\s*(?:,|/|-|–|&|\+|và|va|hoặc|hoac|hay|với|voi|đến|den|tới|toi|lẫn|lan)\s*(?:' + _WORD + r'\s*)?1[012](?![^\W_])(?![.,]\d|\s*(?:' + _UNIT + r'|bài|bai|câu|cau|đề)))*')
 MENTION = re.compile(r'(?<![^\W_])' + _LIST, re.I)
-# PO-116 điểm 1: (a) bỏ lọc; (b) loại lớp N. Giống LegoGrades.java
-DROP = re.compile(r'(?<![^\W\d_])(?:(?:bỏ lọc|bo loc|thôi lọc|thoi loc|không lọc|khong loc|đừng lọc|dung loc|không cần lọc|khong can loc|bỏ|bo)\s+'
-                  r'(?:' + _LIST + r'|l[ớo]p(?![^\W_])(?=\s*(?:$|[,.;!?]|đi\b|nhé\b))))', re.I)
-EXCLUDE = re.compile(r'(?<![^\W\d_])(?:không lấy|khong lay|đừng lấy|dung lay|không cần|khong can|không phải|khong phai|(?:bỏ|bo)(?= (?:bài|bai) )|tránh|tranh|ngoại trừ|ngoai tru|trừ'
-                     r'|(?<!khoi )(?<!hinh )(?<!mat )(?<!khối )(?<!hình )(?<!mặt )tru)(?:\s+(?:bài|bai))?\s+' + _LIST, re.I)
+# PO-116 điểm 1, PO-118 điểm 1-3: (a) bỏ lọc; (b) loại lớp N. Giống LegoGrades.java
+_GRADE_WORD = r'l[ớo]p(?![^\W_])'
+DROP = re.compile(r'(?<![^\W\d_])(?:(?:bỏ|bo|thôi|thoi|không|khong|đừng|dung|không cần|khong can)\s+(?:lọc|loc)\s+(?:' + _LIST + r'|' + _GRADE_WORD + r')'
+                  r'|(?<!loại )(?<!loai )(?:bỏ|bo)\s+(?:' + _LIST + r'|' + _GRADE_WORD + r'(?=\s*(?:$|[,.;!?]|đi\b|nhé\b))))', re.I)
+EXCLUDE = re.compile(r'(?<![^\W\d_])(?:không lấy|khong lay|đừng lấy|dung lay|không cần|khong can|không muốn|khong muon|không phải|khong phai|tránh|tranh|ngoại trừ|ngoai tru|trừ|loại bỏ|loai bo|bỏ'
+                     # "các loại bài lớp 12": "loại" là danh từ
+                     r'|(?<!các )(?<!cac )(?<!những )(?<!nhung )(?<!mấy )(?<!may )(?<!một )(?<!mot )(?<!phân )(?<!phan )(?<!thể )(?<!the )(?<!dạng )(?<!dang )(?:loại|loai)'
+                     # không dấu "bo de / bo cau hoi / bo bai tap" là "bộ ..."
+                     r'|bo(?!\s+(?:de|cau|bai tap)(?![^\W\d_]))'
+                     # gõ không dấu: "lang / khoi / hinh / mat tru" là trụ
+                     r'|(?<!lang )(?<!lăng )(?<!khoi )(?<!hinh )(?<!mat )(?<!khối )(?<!hình )(?<!mặt )tru)'
+                     r'(?:\s+(?:lấy|lay|chọn|chon|các|cac|những|nhung|bài tập|bai tap|bài|bai|đề thi|de thi|đề|de|câu hỏi|cau hoi|câu|cau|là|la)(?![^\W\d_])){0,3}\s+' + _LIST, re.I)
+# "không lấy lớp 12, lớp 11 thôi": lớp đứng trước "thôi" là lớp được chọn, không thuộc lời loại
+ONLY_THAT = re.compile(r',(?=\s*' + _WORD + r'\s*1[012]\s*(?:thôi|thoi)(?![^\W\d_]))', re.I)
 
 def grade_said(q):
     '''(lớp được chọn, lớp bị loại, có bỏ lọc, phần còn lại của câu)'''
-    s = unicodedata.normalize('NFC', q)
+    s = ONLY_THAT.sub(';', unicodedata.normalize('NFC', q))
     s, dropped = DROP.subn(' ', s)
     excluded = {int(n) for m in EXCLUDE.finditer(s) for n in re.findall('1[012]', m.group())}
     s = EXCLUDE.sub(' ', s)

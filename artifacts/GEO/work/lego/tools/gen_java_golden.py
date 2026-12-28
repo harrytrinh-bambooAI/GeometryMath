@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Sinh tệp đối chiếu cho LegoParserTest / LegoNavigatorTest (BE-3) từ bản Python.
-Phiên bản: v1.02 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.03 · 2026-12-29 · (Dev BE) Justin
 Chạy: python3 gen_java_golden.py  -> app/server/src/test/resources/lego/{parser,navigator}-golden.jsonl
 
 Dùng lại parse_query.parse / match / under và nav_sim.entropy / NEED (đọc bằng ast vì nav_sim chạy là ghi NAV-SIM.md).
 Phần luật điều hướng / ba bậc lùi mà hai tool không có sẵn hàm (TECH-LEGO-UX §3(b)-(c), demo/index.html) viết ở đây;
 LegoNavigator.java phải khớp đúng tệp này. Nhãn: materials/input/final, mọi mục của lô đã chốt.
-Lịch sử: v1.02 · 2026-12-29 · bộ "lop" không vào ca điều hướng · Justin ‖ v1.01 · 2026-12-29 · bộ câu "lop" (lớp lọc, PO-110) · Justin ‖ v1.00 · 2026-12-25 · bản đầu · Justin
+Lịch sử: v1.03 · 2026-12-29 · bộ "lop" thêm bản không dấu và câu PO-118 · Justin ‖ v1.02 · 2026-12-29 · bộ "lop" không vào ca điều hướng · Justin ‖ v1.01 · 2026-12-29 · bộ câu "lop" (lớp lọc, PO-110) · Justin ‖ v1.00 · 2026-12-25 · bản đầu · Justin
 """
 import ast, collections, json, math, random, sys
 from pathlib import Path
@@ -113,7 +113,18 @@ GRADE_QUERIES = ['lớp 11', 'toán 12', 'khối 11', 'LỚP 12', 'lop 11', 'toa
                  'không phải lớp 11 mà lớp 12', 'bỏ lọc lớp 11', 'bỏ lớp', 'không phải lớp 10', 'không lấy lớp 11 và 12',
                  'lớp 11 với 12', 'lớp 11 đến 12', 'lớp 11 tới 12', 'lớp 11 lẫn 12', 'lớp 11 + 12',
                  'khối 12 mặt', 'khối 12 cạnh', 'thể tích khối 12 lít', 'khối 10 mặt', 'khối 12 mặt cầu ngoại tiếp',
-                 'thể tích khối trụ lớp 12', 'lớp 10.', 'tìm bài lớp 10']
+                 'thể tích khối trụ lớp 12', 'lớp 10.', 'tìm bài lớp 10',
+                 # PO-118 điểm 1-4 (CR-S4-15, 18, 19, 20)
+                 'lăng trụ lớp 11', 'thể tích khối lăng trụ lớp 12', 'hình trụ lớp 12', 'trừ lớp 12', 'tìm bài trừ lớp 12',
+                 'lăng trụ, trừ lớp 12', 'tru lop 12', 'tim bai tru lop 12',
+                 'không lấy các bài lớp 12', 'không lấy đề lớp 12', 'không phải là lớp 12', 'loại lớp 12', 'loại bỏ lớp 12',
+                 'bỏ các bài lớp 12', 'bỏ lớp 12', 'không muốn lấy bài tập lớp 11', 'đừng lấy đề thi khối 12', 'tránh chọn câu hỏi toán 11',
+                 'các loại bài lớp 12', 'bộ đề lớp 12', 'thể tích khối chóp, không lấy các bài lớp 12',
+                 'không lấy lớp 12, lớp 11 thôi', 'bỏ lọc lớp và tìm hình trụ', 'không lọc lớp nữa', 'bỏ lọc lớp giúp tôi',
+                 'đừng lọc lớp', 'không cần lọc lớp nhé', 'bỏ lớp sơn trên hình trụ', 'bài tập lớp 10', 'hình học lớp 10',
+                 'đề thi lớp 10', 'không lấy bài lớp 10']
+# CR-S4-15: mỗi câu có dấu có thêm bản không dấu
+GRADE_QUERIES = list(dict.fromkeys(GRADE_QUERIES + [P.strip_accents(q.lower()) for q in GRADE_QUERIES]))
 
 def jsonl(path):
     return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip().startswith('{')]

@@ -50,30 +50,47 @@ final class LegoGrades {
 
   private static final Pattern MENTION = Pattern.compile("(?<![\\p{L}\\p{N}])" + LIST, FLAGS);
 
-  // PO-116 điểm 1: (a) bỏ lọc; (b) loại lớp N. Giống parse_query.py
+  // PO-116 điểm 1, PO-118 điểm 1-3: (a) bỏ lọc; (b) loại lớp N. Giống parse_query.py
+  private static final String GRADE_WORD = "l[ớo]p(?![\\p{L}\\p{N}])";
   private static final Pattern DROP =
       Pattern.compile(
-          "(?<!\\p{L})(?:(?:bỏ lọc|bo loc|thôi lọc|thoi loc|không lọc|khong loc|đừng lọc|dung loc"
-              + "|không cần lọc|khong can loc|bỏ|bo)\\s+(?:"
+          "(?<!\\p{L})(?:(?:bỏ|bo|thôi|thoi|không|khong|đừng|dung|không cần|khong can)\\s+(?:lọc|loc)"
+              + "\\s+(?:"
               + LIST
-              + "|l[ớo]p(?![\\p{L}\\p{N}])(?=\\s*(?:$|[,.;!?]|đi\\b|nhé\\b))))",
+              + "|"
+              + GRADE_WORD
+              + ")|(?<!loại )(?<!loai )(?:bỏ|bo)\\s+(?:"
+              + LIST
+              + "|"
+              + GRADE_WORD
+              + "(?=\\s*(?:$|[,.;!?]|đi\\b|nhé\\b))))",
           FLAGS);
   private static final Pattern EXCLUDE =
       Pattern.compile(
-          "(?<!\\p{L})(?:không lấy|khong lay|đừng lấy|dung lay|không cần|khong can|không phải"
-              + "|khong phai|(?:bỏ|bo)(?= (?:bài|bai) )|tránh|tranh|ngoại trừ|ngoai tru|trừ"
-              // "khoi tru lop 12" gõ không dấu là khối trụ, không phải "trừ"
-              + "|(?<!khoi )(?<!hinh )(?<!mat )(?<!khối )(?<!hình )(?<!mặt )tru)"
-              + "(?:\\s+(?:bài|bai))?\\s+"
+          "(?<!\\p{L})(?:không lấy|khong lay|đừng lấy|dung lay|không cần|khong can|không muốn|khong muon"
+              + "|không phải|khong phai|tránh|tranh|ngoại trừ|ngoai tru|trừ|loại bỏ|loai bo|bỏ"
+              // "các loại bài lớp 12": "loại" là danh từ
+              + "|(?<!các )(?<!cac )(?<!những )(?<!nhung )(?<!mấy )(?<!may )(?<!một )(?<!mot )"
+              + "(?<!phân )(?<!phan )(?<!thể )(?<!the )(?<!dạng )(?<!dang )(?:loại|loai)"
+              // không dấu "bo de / bo cau hoi / bo bai tap" là "bộ ..."
+              + "|bo(?!\\s+(?:de|cau|bai tap)(?!\\p{L}))"
+              // gõ không dấu: "lang / khoi / hinh / mat tru" là trụ
+              + "|(?<!lang )(?<!lăng )(?<!khoi )(?<!hinh )(?<!mat )(?<!khối )(?<!hình )(?<!mặt )tru)"
+              + "(?:\\s+(?:lấy|lay|chọn|chon|các|cac|những|nhung|bài tập|bai tap|bài|bai|đề thi|de thi"
+              + "|đề|de|câu hỏi|cau hoi|câu|cau|là|la)(?!\\p{L})){0,3}\\s+"
               + LIST,
           FLAGS);
+  // "không lấy lớp 12, lớp 11 thôi": lớp đứng trước "thôi" là lớp được chọn, không thuộc lời loại
+  private static final Pattern ONLY_THAT =
+      Pattern.compile(",(?=\\s*" + WORD + "\\s*1[012]\\s*(?:thôi|thoi)(?!\\p{L}))", FLAGS);
 
   // chữ đệm của câu chỉ nói lớp ("tìm bài lớp 10."): không có điều kiện nào cho AI đọc
   private static final Pattern FILLER =
       Pattern.compile(
           "(?:[\\s\\p{P}+]|(?<!\\p{L})(?:tìm|tim|cho|tôi|toi|mình|minh|em|thầy|thay|cô|co|cần|can|muốn"
               + "|muon|xem|lấy|lay|bài|bai|đề|de|toán|toan|hình|hinh|các|cac|với|voi|ạ|nhé|nhe|đi|di"
-              + "|giúp|giup|chọn|chon|lọc|loc|chỉ|chi|thôi|thoi|kho|có|không|khong|nào|nao)(?!\\p{L}))*",
+              + "|giúp|giup|chọn|chon|lọc|loc|chỉ|chi|thôi|thoi|kho|có|không|khong|nào|nao|tập|tap|học|hoc|thi"
+              + "|câu|cau|hỏi|hoi|nữa|nua)(?!\\p{L}))*",
           FLAGS);
 
   private static final Pattern NUMBER = Pattern.compile("1[012]");
@@ -124,7 +141,7 @@ final class LegoGrades {
   }
 
   static Said said(String text) {
-    String s = Normalizer.normalize(text, Normalizer.Form.NFC);
+    String s = ONLY_THAT.matcher(nfc(text)).replaceAll(";");
     // đọc và cắt lời bỏ / loại TRƯỚC, kẻo số lớp trong đó bị đọc thành chọn lớp
     Matcher drop = DROP.matcher(s);
     boolean dropped = drop.find();

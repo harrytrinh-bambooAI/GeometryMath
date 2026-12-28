@@ -789,3 +789,95 @@
 {"set":"lop","q":"thể tích khối trụ lớp 12","layers":{"M":"M.TRON-XOAY","H":"H.TRU","C":"C.TT.KHOI","A":"A.TINH","G":"G.12"},"wish":{}}
 {"set":"lop","q":"lớp 10.","layers":{},"wish":{}}
 {"set":"lop","q":"tìm bài lớp 10","layers":{"A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"lăng trụ lớp 11","layers":{"M":"M.KHOI","H":"H.LT","G":"G.11"},"wish":{}}
+{"set":"lop","q":"thể tích khối lăng trụ lớp 12","layers":{"M":"M.KHOI","H":"H.LT","C":"C.TT.KHOI","A":"A.TINH","G":"G.12"},"wish":{}}
+{"set":"lop","q":"hình trụ lớp 12","layers":{"M":"M.TRON-XOAY","H":"H.TRU","G":"G.12"},"wish":{}}
+{"set":"lop","q":"trừ lớp 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"tìm bài trừ lớp 12","layers":{"A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"lăng trụ, trừ lớp 12","layers":{"M":"M.KHOI","H":"H.LT","G":"G.11"},"wish":{}}
+{"set":"lop","q":"tru lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"tim bai tru lop 12","layers":{"A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"không lấy các bài lớp 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"không lấy đề lớp 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"không phải là lớp 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"loại lớp 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"loại bỏ lớp 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"bỏ các bài lớp 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"bỏ lớp 12","layers":{},"wish":{}}
+{"set":"lop","q":"không muốn lấy bài tập lớp 11","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"đừng lấy đề thi khối 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"tránh chọn câu hỏi toán 11","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"các loại bài lớp 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"bộ đề lớp 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"thể tích khối chóp, không lấy các bài lớp 12","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.TT.KHOI","A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"không lấy lớp 12, lớp 11 thôi","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"bỏ lọc lớp và tìm hình trụ","layers":{"M":"M.TRON-XOAY","H":"H.TRU","A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"không lọc lớp nữa","layers":{},"wish":{}}
+{"set":"lop","q":"bỏ lọc lớp giúp tôi","layers":{},"wish":{}}
+{"set":"lop","q":"đừng lọc lớp","layers":{},"wish":{}}
+{"set":"lop","q":"không cần lọc lớp nhé","layers":{},"wish":{}}
+{"set":"lop","q":"bỏ lớp sơn trên hình trụ","layers":{"M":"M.TRON-XOAY","H":"H.TRU"},"wish":{}}
+{"set":"lop","q":"bài tập lớp 10","layers":{},"wish":{}}
+{"set":"lop","q":"hình học lớp 10","layers":{},"wish":{}}
+{"set":"lop","q":"đề thi lớp 10","layers":{},"wish":{}}
+{"set":"lop","q":"không lấy bài lớp 10","layers":{},"wish":{}}
+{"set":"lop","q":"lop 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"the tich khoi chop lop 11","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.TT.KHOI","A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"mat cau ngoai tiep hinh chop, khoi 11","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.MC.NGOAI","A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"lop 11 va 12","layers":{},"wish":{}}
+{"set":"lop","q":"toan 11, 12","layers":{},"wish":{}}
+{"set":"lop","q":"lop 10","layers":{},"wish":{}}
+{"set":"lop","q":"hinh chop day hinh vuong canh 12","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG"},"wish":{}}
+{"set":"lop","q":"canh bang 11","layers":{},"wish":{}}
+{"set":"lop","q":"khoi 12 mat deu","layers":{},"wish":{}}
+{"set":"lop","q":"the tich khoi 12,5","layers":{"C":"C.TT.KHOI","A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"lop 11a co 12 ban","layers":{},"wish":{}}
+{"set":"lop","q":"khong lay bai lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"the tich khoi chop, khong lay bai lop 12","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.TT.KHOI","A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"tru lop 11","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"khong phai lop 11 ma lop 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"bo loc lop 11","layers":{},"wish":{}}
+{"set":"lop","q":"bo lop","layers":{},"wish":{}}
+{"set":"lop","q":"khong phai lop 10","layers":{},"wish":{}}
+{"set":"lop","q":"khong lay lop 11 va 12","layers":{},"wish":{}}
+{"set":"lop","q":"lop 11 voi 12","layers":{},"wish":{}}
+{"set":"lop","q":"lop 11 den 12","layers":{},"wish":{}}
+{"set":"lop","q":"lop 11 toi 12","layers":{},"wish":{}}
+{"set":"lop","q":"lop 11 lan 12","layers":{},"wish":{}}
+{"set":"lop","q":"lop 11 + 12","layers":{},"wish":{}}
+{"set":"lop","q":"khoi 12 mat","layers":{},"wish":{}}
+{"set":"lop","q":"khoi 12 canh","layers":{},"wish":{}}
+{"set":"lop","q":"the tich khoi 12 lit","layers":{"C":"C.TT.KHOI","A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"khoi 10 mat","layers":{},"wish":{}}
+{"set":"lop","q":"khoi 12 mat cau ngoai tiep","layers":{"M":"M.TRON-XOAY","H":"H.CAU","C":"C.MC.NGOAI","A":"A.TINH","G":"G.12"},"wish":{}}
+{"set":"lop","q":"the tich khoi tru lop 12","layers":{"M":"M.TRON-XOAY","H":"H.TRU","C":"C.TT.KHOI","A":"A.TINH","G":"G.12"},"wish":{}}
+{"set":"lop","q":"lop 10.","layers":{},"wish":{}}
+{"set":"lop","q":"tim bai lop 10","layers":{"A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"lang tru lop 11","layers":{"M":"M.KHOI","H":"H.LT","G":"G.11"},"wish":{}}
+{"set":"lop","q":"the tich khoi lang tru lop 12","layers":{"M":"M.KHOI","H":"H.LT","C":"C.TT.KHOI","A":"A.TINH","G":"G.12"},"wish":{}}
+{"set":"lop","q":"hinh tru lop 12","layers":{"M":"M.TRON-XOAY","H":"H.TRU","G":"G.12"},"wish":{}}
+{"set":"lop","q":"lang tru, tru lop 12","layers":{"M":"M.KHOI","H":"H.LT","G":"G.11"},"wish":{}}
+{"set":"lop","q":"khong lay cac bai lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"khong lay de lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"khong phai la lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"loai lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"loai bo lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"bo cac bai lop 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"bo lop 12","layers":{},"wish":{}}
+{"set":"lop","q":"khong muon lay bai tap lop 11","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"dung lay de thi khoi 12","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"tranh chon cau hoi toan 11","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"cac loai bai lop 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"bo de lop 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"the tich khoi chop, khong lay cac bai lop 12","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.TT.KHOI","A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"khong lay lop 12, lop 11 thoi","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"bo loc lop va tim hinh tru","layers":{"M":"M.TRON-XOAY","H":"H.TRU","A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"khong loc lop nua","layers":{},"wish":{}}
+{"set":"lop","q":"bo loc lop giup toi","layers":{},"wish":{}}
+{"set":"lop","q":"dung loc lop","layers":{},"wish":{}}
+{"set":"lop","q":"khong can loc lop nhe","layers":{},"wish":{}}
+{"set":"lop","q":"bo lop son tren hinh tru","layers":{"M":"M.TRON-XOAY","H":"H.TRU"},"wish":{}}
+{"set":"lop","q":"bai tap lop 10","layers":{},"wish":{}}
+{"set":"lop","q":"hinh hoc lop 10","layers":{},"wish":{}}
+{"set":"lop","q":"de thi lop 10","layers":{},"wish":{}}
+{"set":"lop","q":"khong lay bai lop 10","layers":{},"wish":{}}
