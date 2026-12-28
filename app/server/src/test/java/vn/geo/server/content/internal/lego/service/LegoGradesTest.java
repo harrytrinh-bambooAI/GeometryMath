@@ -40,8 +40,7 @@ class LegoGradesTest {
     Map<String, JsonNode> labels = byId("tags");
     labels.putAll(byId("final")); // nhãn chốt ghi đè nhãn máy, như coverage_dang.load()
     Map<String, JsonNode> wish = byId("grade");
-    // bài nào trong kho cũng phải có dòng lớp; dòng thừa của bài đã gỡ là việc của check_grade.py
-    assertThat(wish.keySet()).containsAll(items.keySet());
+    assertThat(wish.keySet()).containsExactlyInAnyOrderElementsOf(items.keySet());
 
     List<String> wrong = new ArrayList<>();
     items.forEach((id, item) -> {

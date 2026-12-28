@@ -145,6 +145,13 @@ final class LegoGrades {
 
   /** Bài trong tệp kho {@code items/*.jsonl}: đề, các ý theo id và lựa chọn trắc nghiệm. */
   static Tag of(JsonNode labels, JsonNode item) {
+    // PO chốt tay cho đúng bài này (GRADE-MAP overrides), thắng mọi luật
+    JsonNode fixed = MAP.path("overrides").path(item.path("id").asString(""));
+    if (fixed.isObject()) {
+      List<Integer> grades = new ArrayList<>();
+      fixed.path("grades").forEach(g -> grades.add(g.asInt()));
+      return new Tag(grades, fixed.path("legacy").asBoolean());
+    }
     Map<String, String> parts = new LinkedHashMap<>();
     item.path("parts")
         .forEach(p -> parts.put(p.path("id").asString(""), p.path("text").asString("")));
