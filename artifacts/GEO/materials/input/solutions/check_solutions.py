@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""check_solutions.py · Phiên bản: v1.02 · 2026-12-28 · (QC) Tiara
+"""check_solutions.py · Phiên bản: v1.03 · 2026-12-28 · (QC) Tiara; v1.03 Jarvis
+v1.03: cờ can-hinh được để final / result.value null (khớp README v1.03).
 v1.02: ý nguồn không giải (steps rỗng + value null) hợp lệ khi có cờ nguon-giai-mot-phan; kiểm first_final, khớp lần đầu; REPORT thêm bảng AI, danh sách cờ, dòng NOSOL.
 
 Kiểm lời giải từng bước (README.md cùng thư mục) và so `final` với đáp án nguồn trong items/.
@@ -15,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ITEMS_DIR = os.path.join(HERE, '..', 'items')
 FLAGS = {'de-thieu-du-kien', 'can-hinh', 'nghi-dap-an-nguon-sai', 'nhieu-dap-an', 'khong-giai-duoc',
          'nguon-giai-mot-phan', 'de-mau-thuan', 'phu-thuoc-lam-tron'}  # v1.01: +3 cờ theo README v1.02
-NO_FINAL_FLAGS = {'khong-giai-duoc', 'de-thieu-du-kien'}
+NO_FINAL_FLAGS = {'khong-giai-duoc', 'de-thieu-du-kien', 'can-hinh'}
 PARTIAL_FLAG = 'nguon-giai-mot-phan'
 STATUSES = ['khop', 'lech', 'khong-co-dap-an-nguon', 'tl-khong-so-may', 'khong-chuan-hoa-duoc']
 NUM = re.compile(r'^-?\d+(,\d+)?$')
