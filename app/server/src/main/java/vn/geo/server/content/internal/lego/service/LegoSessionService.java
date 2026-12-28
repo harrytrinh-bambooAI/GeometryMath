@@ -12,6 +12,7 @@ import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -84,7 +85,10 @@ public class LegoSessionService {
   private static final int MAX_OPTIONS = 8;
   private static final String PENDING = "pending";
 
-  /** Băm chữ đề do "Tạo mới với AI" sinh ra (PO-111). */
+  /**
+   * Băm các chữ đề còn là nguyên bản AI: đề "Tạo mới với AI" và các đề nhận nguyên văn đề xuất từ
+   * nó (PO-111, PO-114 điểm 1). Phiên cũ ghi một chuỗi. Đổi đáp số thì xoá hết.
+   */
   private static final String AI_STATEMENT = "aiStatement";
 
   /** Băm chữ đề còn giữ lời giải gần nhất, khi đề đã đổi mà lời giải mới chưa có (BUG-LEGO-14). */
@@ -605,7 +609,7 @@ public class LegoSessionService {
             // đề đã lưu, nháp còn nguyên: trỏ lại đúng phiên bản đã chốt
             put(map, d.statement(), d.docId(), own.solutionVersion(), i.answer(), loaded.base());
             if (own.aiComposed()) {
-              map.put(AI_STATEMENT, hash(d.statement()));
+              markComposed(map, hash(d.statement()));
             }
           } else if (i.solution() != null) {
             UUID docId = d.docId() != null ? d.docId() : newDoc(d, me, i);
@@ -755,6 +759,14 @@ public class LegoSessionService {
             .map(LegoSessionRepository.Message::text)
             .collect(Collectors.joining("\n"));
     String extra = note == null || note.isBlank() ? "" : "\nGhi chú: " + note.strip();
+    // chữ thầy cô đã gõ / dán trong phiên, kể cả đề đang mở khi đề đó không do AI tạo (PO-116)
+    String typed =
+        said
+            + extra
+            + (row.draftId() == null
+                    || mapper.readTree(row.solutions()).path("aiCreated").asBoolean(false)
+                ? ""
+                : "\n" + ownedDraft(row.draftId(), me).statement());
     JsonNode r =
         askCreate(
             "Điều kiện:\n"
@@ -775,7 +787,17 @@ public class LegoSessionService {
           ObjectNode map = mapper.createObjectNode().put("aiCreated", true);
           String made = ownedDraft(draftId, me).statement();
           keep(cur, made, map);
-          map.put(AI_STATEMENT, hash(made));
+          String key = hash(made);
+          JsonNode old = mapper.readTree(cur.solutions());
+          // đề này đã có trong phiên mà không còn dấu (đã đổi đáp số, NG-3): không dựng lại dấu
+          boolean lost = old.path(key).isObject() && !composed(old).contains(key);
+          if (!lost && !plain(typed).contains(plain(made))) {
+            markComposed(map, key);
+          }
+          String warning = gradeWarning(s.labels, made);
+          if (warning != null) {
+            repo.addMessage(id, "assistant", warning);
+          }
           repo.update(
               new Row(
                   cur.id(),
@@ -793,6 +815,36 @@ public class LegoSessionService {
     // thuộc một chữ đề khác (đã đổi rồi hoàn tác)
     build(id, me, ownedDraft(draftId, me));
     return view(id);
+  }
+
+  /** PO-116 điểm 3: đề vừa tạo được xếp lớp khác lớp đang lọc thì báo, không chặn. */
+  private String gradeWarning(Map<String, List<String>> layers, String statement) {
+    String wanted = one(layers, "G");
+    if (wanted == null) {
+      return null;
+    }
+    var parser = index.get().parser();
+    Map<String, List<String>> held = new LinkedHashMap<>(layers);
+    held.remove("G");
+    read(parser.parse(statement))
+        .forEach((f, v) -> {
+          if (f.equals("M") || f.equals("H")) {
+            held.putIfAbsent(f, v);
+          }
+        });
+    var labels = LegoSaveService.itemLabels(mapper, parser, held, statement);
+    if (labels == null) {
+      return null;
+    }
+    List<Integer> grades = solution.grade(labels, statement).grades();
+    if (grades.isEmpty() || grades.contains(LegoGrades.number(wanted))) {
+      return null;
+    }
+    return "Đề vừa tạo được xếp lớp "
+        + grades.stream().map(String::valueOf).collect(Collectors.joining(", "))
+        + ", không phải lớp "
+        + LegoGrades.number(wanted)
+        + " đang lọc. Thầy cô kiểm lại trước khi dùng.";
   }
 
   /**
@@ -840,15 +892,37 @@ public class LegoSessionService {
     }
   }
 
+  private static Set<String> composed(JsonNode map) {
+    JsonNode marks = map.path(AI_STATEMENT);
+    Set<String> out = new LinkedHashSet<>();
+    if (marks.isString()) {
+      out.add(marks.asString());
+    } else {
+      marks.forEach(x -> out.add(x.asString()));
+    }
+    return out;
+  }
+
+  private static void markComposed(ObjectNode map, String hash) {
+    Set<String> marks = composed(map);
+    marks.add(hash);
+    marks.forEach(map.putArray(AI_STATEMENT)::add);
+  }
+
+  /** So "đúng chữ đó": bỏ khác biệt khoảng trắng, hoa thường, dấu chấm cuối (PO-116 điểm 5). */
+  private static String plain(String text) {
+    return LegoGrades.textKey(text).toLowerCase(Locale.ROOT).replaceAll("[.\\s]+$", "");
+  }
+
   /**
-   * PO-111: true khi đề đang đúng chữ "Tạo mới với AI" sinh ra, lời giải và đáp số do AI, chưa có
-   * lần sửa nào được nhận. Không chứng minh được thì false.
+   * PO-111: true khi đề đang hiện là nguyên bản AI ({@link #AI_STATEMENT}), lời giải và đáp số do
+   * AI. Không chứng minh được thì false.
    */
   boolean aiComposed(Row r, DraftRow d) {
     JsonNode map = mapper.readTree(r.solutions());
     String hash = hash(d.statement());
     JsonNode entry = map.path(hash);
-    return hash.equals(map.path(AI_STATEMENT).asString(""))
+    return composed(map).contains(hash)
         && "ai".equals(entry.path("source").asString(""))
         && solutionRepo
             .version(UUID.fromString(entry.path("docId").asString()), entry.path("version").asInt())
@@ -1014,21 +1088,28 @@ public class LegoSessionService {
     chat.accept(draftId, proposal.id(), after);
     // sửa tay khác đề xuất thì lời giải AI đề xuất không còn đúng cho đề mới
     boolean asProposed =
-        after == null || after.isBlank() || after.strip().equals(p.path("after").asString());
+        after == null
+            || after.isBlank()
+            || after.strip().equals(p.path("after").asString().strip());
     change(
         id,
         me,
         r -> {
           DraftRow d = ownedDraft(draftId, me);
+          ObjectNode map = (ObjectNode) mapper.readTree(r.solutions());
+          // PO-114 điểm 1: đổi đáp số thì không còn "AI soạn 100%", kể cả khi hoàn tác; nhận nguyên
+          // văn đề xuất chỉnh đề thì đề mới theo đề trước; sửa tay thì đề mới không có dấu
+          boolean answerOnly = "answer".equals(p.path("target").asString());
+          if (answerOnly) {
+            map.remove(AI_STATEMENT);
+          } else if (asProposed && composed(map).contains(was)) {
+            markComposed(map, hash(d.statement()));
+          }
           if (d.docId() == null) {
+            repo.update(withSolutions(r, map));
             return;
           }
-          ObjectNode map = (ObjectNode) mapper.readTree(r.solutions());
-          // PO-111: đổi đáp số (chữ đề giữ nguyên) hoặc sửa tay thì không còn "AI soạn 100%"
-          if ("answer".equals(p.path("target").asString()) || !asProposed) {
-            map.remove(AI_STATEMENT);
-          }
-          if ("answer".equals(p.path("target").asString())) {
+          if (answerOnly) {
             if (map.path(hash(d.statement())) instanceof ObjectNode entry) {
               entry.put("answer", solutionRepo.doc(d.docId()).orElseThrow().statedAnswer());
             }
@@ -1299,7 +1380,8 @@ public class LegoSessionService {
                 LegoIndex.item(
                     LegoSolutionService.OWN + c.id(),
                     mapper.readTree(c.labels()),
-                    solution.gradeTag(c).grades()))
+                    solution.gradeTag(c).grades(),
+                    c.solutionSource()))
             .toList(),
         kho.names().keySet());
   }

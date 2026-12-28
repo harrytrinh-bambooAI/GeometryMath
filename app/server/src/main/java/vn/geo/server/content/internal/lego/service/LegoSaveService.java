@@ -266,6 +266,18 @@ public class LegoSaveService {
       });
     }
     propose(me, newNodes, l);
+    ObjectNode out = itemLabels(mapper, kho.parser(), l, statement);
+    if (out == null) {
+      throw AppException.invalidField("layers", "Thầy cô chọn hình trước khi chốt đề");
+    }
+    return out;
+  }
+
+  /**
+   * Nhãn hình dạng {@code lego_item.labels} từ các lớp đang giữ; null khi không xác định được Miền.
+   */
+  static ObjectNode itemLabels(
+      JsonMapper mapper, LegoParser parser, Map<String, List<String>> l, String statement) {
     String h = one(l, "H");
     String m = one(l, "M");
     if (one(l, "O") != null) {
@@ -275,7 +287,7 @@ public class LegoSaveService {
       m = round ? "M.TRON-XOAY" : "M.KHOI";
     }
     if (m == null) {
-      throw AppException.invalidField("layers", "Thầy cô chọn hình trước khi chốt đề");
+      return null;
     }
     ObjectNode out = mapper.createObjectNode();
     out.put("M", m).put("H", h).put("D", one(l, "D")).put("Q", one(l, "Q"));
@@ -290,7 +302,7 @@ public class LegoSaveService {
     List<String> seen = new ArrayList<>(Arrays.asList(c));
     List<String> texts = LegoSolutionService.split(statement);
     for (String text : texts.subList(1, texts.size())) {
-      LegoLabels read = kho.parser().parse(text);
+      LegoLabels read = parser.parse(text);
       if (texts.size() > 2 && read.c() != null && !seen.contains(read.c())) {
         seen.add(read.c());
         parts.addObject().put("A", read.a()).put("C", read.c()).put("O", read.o()).putArray("P");

@@ -57,6 +57,7 @@ public class LegoSolutionService {
   record Label(String source, int confirmed, boolean reported) {}
 
   private final LegoContributionRepository repo;
+  private final LegoIndex index;
   private final LegoCatalogRepository catalog;
   private final DraftRepository drafts;
   private final SolutionReviewService solutions;
@@ -71,6 +72,7 @@ public class LegoSolutionService {
       SolutionReviewService solutions,
       AiGateway ai,
       JsonMapper mapper,
+      LegoIndex index,
       @Value("${geo.lego.confirm-threshold:3}") int threshold) {
     this.repo = repo;
     this.catalog = catalog;
@@ -78,6 +80,7 @@ public class LegoSolutionService {
     this.solutions = solutions;
     this.ai = ai;
     this.mapper = mapper;
+    this.index = index;
     this.threshold = threshold;
   }
 
@@ -309,7 +312,12 @@ public class LegoSolutionService {
 
   /** PO-110: lớp của bài tự lưu tính từ nhãn và chữ đề của chính bài. */
   LegoGrades.Tag gradeTag(LegoContributionRepository.Row r) {
-    return LegoGrades.of(mapper.readTree(r.labels()), r.statement());
+    return grade(mapper.readTree(r.labels()), r.statement());
+  }
+
+  /** Đề trùng nguyên văn bài kho thì lấy lớp của bài đó (PO-116 điểm 4), không thì theo nhãn. */
+  LegoGrades.Tag grade(JsonNode labels, String statement) {
+    return LegoGrades.saved(labels, statement, index.get().statementGrades());
   }
 
   String savedSolution(LegoContributionRepository.Row r) {

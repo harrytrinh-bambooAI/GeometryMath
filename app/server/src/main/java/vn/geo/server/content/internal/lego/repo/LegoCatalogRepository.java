@@ -75,6 +75,42 @@ public class LegoCatalogRepository {
     return out;
   }
 
+  /** Mã bài -> nguồn theo các bước ({@code nguon} / {@code ai}); bài chưa có bước thì vắng. */
+  public Map<String, String> stepSources() {
+    Map<String, String> out = new HashMap<>();
+    jdbc.sql(
+            "SELECT code, step_source FROM lego_item WHERE step_source IS NOT NULL -- sqllint:allow=unbounded ~3 650 mục, nạp vào bộ nhớ một lần")
+        .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
+        .list();
+    return out;
+  }
+
+  /** Đề và tag lớp của một bài kho. */
+  public record GradedText(
+      String stem, String parts, String choices, List<Integer> grades, boolean legacy) {}
+
+  public List<GradedText> gradedTexts() {
+    return jdbc.sql(
+            "SELECT i.stem, i.parts::text, i.choices::text, g.grades, g.legacy FROM lego_item i"
+                + " JOIN lego_item_grade g ON g.item_code = i.code ORDER BY i.code -- sqllint:allow=unbounded ~3 650 mục, nạp vào bộ nhớ một lần")
+        .query((rs, i) ->
+            new GradedText(
+                rs.getString(1),
+                rs.getString(2),
+                rs.getString(3),
+                grades(rs.getArray(4)),
+                rs.getBoolean(5)))
+        .list();
+  }
+
+  public int itemsWithoutGrade() {
+    return jdbc.sql(
+            "SELECT count(*) FROM lego_item i WHERE NOT EXISTS (SELECT 1 FROM lego_item_grade g"
+                + " WHERE g.item_code = i.code AND cardinality(g.grades) > 0)")
+        .query(Integer.class)
+        .single();
+  }
+
   /** Mã bài -> tag lớp (PO-110). */
   public Map<String, List<Integer>> itemGrades() {
     Map<String, List<Integer>> out = new HashMap<>();

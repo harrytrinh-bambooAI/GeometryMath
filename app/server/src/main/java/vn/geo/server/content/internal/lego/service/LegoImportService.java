@@ -69,7 +69,8 @@ public class LegoImportService {
       List<LegoStepSolutions.Rejected> answerPrintedRejected,
       int gradesLoaded,
       int gradesUnchanged,
-      List<LegoStepSolutions.Rejected> gradesRejected) {}
+      List<LegoStepSolutions.Rejected> gradesRejected,
+      int itemsWithoutGrade) {}
 
   private record Loaded(int loaded, int unchanged, int removed) {}
 
@@ -324,13 +325,21 @@ public class LegoImportService {
             printed.rejected(),
             graded.loaded(),
             graded.unchanged(),
-            graded.rejected());
+            graded.rejected(),
+            repo.itemsWithoutGrade());
+    if (r.itemsWithoutGrade() > 0) {
+      log.warn("kho Lego: {} bài chưa có lớp (bị loại khi lọc theo lớp)", r.itemsWithoutGrade());
+    }
     texts.addAll(names.values());
     repo.upsertPack(
         version,
         // tag lớp đổi cũng phải làm kho trong bộ nhớ dựng lại (PO-110)
+        // nguồn theo bước đổi cũng đổi thứ tự gợi ý (PO-115 điểm 6)
         sha256(
-            taxonomy + String.join(",", hashes) + (Files.exists(gradePath) ? read(gradePath) : "")),
+            taxonomy
+                + String.join(",", hashes)
+                + (Files.exists(gradePath) ? read(gradePath) : "")
+                + new TreeMap<>(repo.stepSources())),
         taxonomy,
         mapper.writeValueAsString(LegoText.vocab(texts)),
         mapper.writeValueAsString(r));
@@ -348,14 +357,11 @@ public class LegoImportService {
    */
   private Grades grades(Path file, Set<String> items) {
     List<LegoStepSolutions.Rejected> rejected = new ArrayList<>();
-    if (!Files.exists(file)) {
-      return new Grades(0, 0, rejected);
-    }
     Map<String, Map<String, Object>> rows = new LinkedHashMap<>();
     Set<String> keep = new HashSet<>();
     boolean mayRemove = true;
     int number = 0;
-    for (String line : read(file).split("\n")) {
+    for (String line : Files.exists(file) ? read(file).split("\n") : new String[0]) {
       number++;
       if (line.isBlank()) {
         continue;
@@ -390,8 +396,17 @@ public class LegoImportService {
         }
       }
     }
-    int written = repo.upsertGrades(List.copyOf(rows.values()));
-    if (mayRemove) {
+    // CR-S4-14: không dòng nào đọc được thì không gỡ lớp của cả kho; tệp vắng / rỗng là lỗi
+    if (rows.isEmpty() && rejected.isEmpty()) {
+      rejected.add(
+          new LegoStepSolutions.Rejected(
+              "grade/" + GRADE,
+              0,
+              null,
+              "tệp tag lớp vắng hoặc rỗng trong khi kho có " + items.size() + " bài: giữ lớp cũ"));
+    }
+    int written = rows.isEmpty() ? 0 : repo.upsertGrades(List.copyOf(rows.values()));
+    if (mayRemove && !rows.isEmpty()) {
       keep.addAll(rows.keySet());
       repo.deleteOtherGrades(keep);
     }
@@ -630,7 +645,7 @@ public class LegoImportService {
   }
 
   /** Chữ đề đúng như màn xem bài ghép (phần dẫn, các ý, phương án). */
-  private static String statement(JsonNode item) {
+  static String statement(JsonNode item) {
     List<String> lines = new ArrayList<>();
     lines.add(item.path("stem").asString());
     item.path("parts")

@@ -338,30 +338,151 @@ class LegoGradeIT extends AbstractE1IT {
 
   @Test
   @DisplayName(
-      "PO-111 · AI tạo chưa sửa: true ở bản nháp và bản chốt; sửa tay hay nhận đề xuất: false")
+      "PO-114 điểm 1, PO-115 điểm 2 · nhận nguyên văn giữ true; sửa tay rồi nhận false, hoàn tác true")
   void composedByAi() throws Exception {
     String id = open(27);
     say(27, id, EXAMPLE);
     JsonNode s = act(27, id, "create");
-    assertThat(s.path("draft").path("aiComposed").asBoolean()).isTrue();
+    assertThat(composed(s)).isTrue();
     String code = saveOwn(27, id, s);
     assertThat(item(27, code).path("aiComposed").asBoolean()).isTrue();
-    assertThat(
-            call(27, "/sessions/" + open(27) + "/use", Map.of("itemCode", code))
-                .path("draft")
-                .path("aiComposed")
-                .asBoolean())
+    assertThat(composed(call(27, "/sessions/" + open(27) + "/use", Map.of("itemCode", code))))
         .isTrue();
 
     say(27, id, "đổi SA = a/2");
-    assertThat(act(27, id, "accept").path("draft").path("aiComposed").asBoolean(true)).isFalse();
-    assertThat(act(27, id, "undo").path("draft").path("aiComposed").asBoolean()).isTrue();
+    s = act(27, id, "accept");
+    assertThat(composed(s)).as("nhận nguyên văn").isTrue();
+    assertThat(item(27, saveOwn(27, id, s)).path("aiComposed").asBoolean()).isTrue();
+    assertThat(composed(act(27, id, "undo"))).as("hoàn tác bản nhận nguyên văn").isTrue();
 
     say(27, id, "đổi SA = a/2");
     JsonNode edited = call(27, "/sessions/" + id + "/accept", Map.of("after", "SA = a/3"));
-    assertThat(edited.path("draft").path("aiComposed").asBoolean(true)).isFalse();
-    // bản chốt sau khi sửa tay cũng false
+    assertThat(composed(edited)).as("sửa tay").isFalse();
     assertThat(item(27, saveOwn(27, id, edited)).path("aiComposed").asBoolean(true)).isFalse();
+    // bản đang false nhận nguyên văn vẫn false (AC-S4-35)
+    say(27, id, "thêm câu tính thể tích");
+    assertThat(composed(act(27, id, "accept"))).as("false nhận nguyên văn").isFalse();
+    act(27, id, "undo");
+    assertThat(composed(act(27, id, "undo"))).as("hoàn tác về bản AI (CR-S4-09)").isTrue();
+  }
+
+  @Test
+  @DisplayName(
+      "PO-115 điểm 2b · đổi đáp số: false; hoàn tác vẫn false; 'Tạo' lại đúng đề vẫn false")
+  void changedAnswerNeverComposedAgain() throws Exception {
+    String id = open(37);
+    say(37, id, EXAMPLE);
+    assertThat(composed(act(37, id, "create"))).isTrue();
+    say(37, id, "sửa đáp số thành 80°");
+    assertThat(composed(act(37, id, "accept"))).isFalse();
+    assertThat(composed(act(37, id, "undo"))).isFalse();
+    say(37, id, "sửa đáp số thành 80°");
+    act(37, id, "accept");
+    // NG-3: AI ra đúng đề cũ, đáp số đã đổi còn đó: không được thành "100%" lại
+    assertThat(composed(act(37, id, "create"))).isFalse();
+    assertThat(composed(act(37, id, "create"))).isFalse();
+  }
+
+  @Test
+  @DisplayName("PO-111 · phiên cũ ghi dấu dạng một chuỗi vẫn đọc được")
+  void oldMarkShape() throws Exception {
+    String id = open(38);
+    say(38, id, EXAMPLE);
+    assertThat(composed(act(38, id, "create"))).isTrue();
+    assertThat(
+            jdbc.sql(
+                    "UPDATE lego_session SET solutions = jsonb_set(solutions, '{aiStatement}',"
+                        + " solutions->'aiStatement'->0) WHERE id = CAST(:id AS uuid)")
+                .param("id", id)
+                .update())
+        .isEqualTo(1);
+    assertThat(composed(ok(get(BASE + "/sessions/" + id, tk(38))))).isTrue();
+    say(38, id, "đổi SA = a/2");
+    assertThat(composed(act(38, id, "accept"))).isTrue();
+  }
+
+  @Test
+  @DisplayName("PO-116 điểm 5 · thầy cô dán đề, AI trả lại đúng chữ đó: false ở nháp và bản chốt")
+  void pastedStatementIsNotComposed() throws Exception {
+    String probe = open(11);
+    say(11, probe, EXAMPLE);
+    String made = act(11, probe, "create").path("draft").path("stem").asString();
+    JsonNode draft = ok(get(BASE + "/sessions/" + probe, tk(11))).path("draft");
+    String whole = made;
+    for (JsonNode part : draft.path("parts")) {
+      whole += "\n" + part.asString();
+    }
+
+    String id = open(12);
+    say(
+        12,
+        id,
+        "Cô cần đề này: " + whole.replaceAll("\\.$", "").toUpperCase(java.util.Locale.ROOT));
+    say(12, id, "hình chóp đáy tam giác cân");
+    String again = open(13);
+    say(13, again, whole.replaceAll("\\.$", "").replace(" ", "  "));
+    JsonNode s = act(13, again, "create");
+    assertThat(composed(s)).isFalse();
+    assertThat(item(13, saveOwn(13, again, s)).path("aiComposed").asBoolean(true)).isFalse();
+    assertThat(composed(act(12, id, "create"))).isFalse();
+  }
+
+  @Test
+  @DisplayName("PO-116 điểm 3 · đề AI khác lớp đang lọc: thêm một dòng báo; đúng lớp thì không")
+  void warnsWhenMadeGradeDiffers() throws Exception {
+    String warning =
+        "Đề vừa tạo được xếp lớp 11, không phải lớp 12 đang lọc. Thầy cô kiểm lại trước khi dùng.";
+    String id = open(14);
+    say(14, id, EXAMPLE);
+    say(14, id, "lớp 12");
+    JsonNode s = act(14, id, "create");
+    assertThat(lastMessage(s)).isEqualTo(warning);
+    assertThat(composed(s)).isTrue();
+
+    String same = open(15);
+    say(15, same, EXAMPLE);
+    say(15, same, "lớp 11");
+    assertThat(act(15, same, "create").path("messages").toString()).doesNotContain("Đề vừa tạo");
+  }
+
+  @Test
+  @DisplayName("CR-S4-08, PO-116 điểm 4 · lấy nguyên bài kho rồi lưu: giữ lớp của bài gốc")
+  void verbatimKeepsCatalogGrade() throws Exception {
+    Path file = dir.resolve("grade/GRADE.jsonl");
+    var lines = new ArrayList<String>();
+    for (String line : Files.readAllLines(file)) {
+      String code = mapper.readTree(line).path("id").asString();
+      if (code.equals("cd6-tl126-85")) {
+        line = "{\"id\":\"cd6-tl126-85\",\"grades\":[11],\"gradesLegacy\":false}";
+      } else if (code.equals("l11d14-40")) {
+        line = "{\"id\":\"l11d14-40\",\"grades\":[12],\"gradesLegacy\":true}";
+      }
+      lines.add(line);
+    }
+    Files.write(file, lines);
+    assertThat(importer.run(dir).gradesRejected()).isEmpty();
+
+    for (var wanted : Map.of("cd6-tl126-85", "[11]false", "l11d14-40", "[12]true").entrySet()) {
+      String id = open(16);
+      JsonNode s = call(16, "/sessions/" + id + "/use", Map.of("itemCode", wanted.getKey()));
+      JsonNode saved =
+          call(
+              16,
+              "/sessions/" + id + "/save",
+              Map.of("layers", Map.of("H", "H.CHOP"), "force", true));
+      assertThat(saved.path("saved").isNull()).as(s.toString()).isFalse();
+      UUID docId = UUID.fromString(saved.path("saved").path("docId").asString());
+      String own =
+          "gv-"
+              + jdbc.sql("SELECT id FROM lego_contribution WHERE doc_id = :d OR draft_id = :d")
+                  .param("d", docId)
+                  .query(String.class)
+                  .single();
+      JsonNode item = item(16, own);
+      assertThat(item.path("grades").toString() + item.path("gradesLegacy").asBoolean())
+          .as(wanted.getKey())
+          .isEqualTo(wanted.getValue());
+    }
   }
 
   @Test
@@ -477,6 +598,10 @@ class LegoGradeIT extends AbstractE1IT {
             .query(String.class)
             .list()
             .getLast();
+  }
+
+  private static boolean composed(JsonNode session) {
+    return session.path("draft").path("aiComposed").asBoolean();
   }
 
   private static String code(JsonNode session, String facet) {

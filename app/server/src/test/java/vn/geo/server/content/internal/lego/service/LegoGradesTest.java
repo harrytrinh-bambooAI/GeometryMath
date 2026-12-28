@@ -61,4 +61,33 @@ class LegoGradesTest {
     System.out.println("LegoGrades: " + (items.size() - wrong.size()) + "/" + items.size());
     assertThat(wrong).isEmpty();
   }
+
+  @Test
+  @DisplayName("CR-S4-08 · đường chữ đề: bản tự lưu nguyên văn của mọi bài trong kho giữ đúng lớp")
+  void savedStatementKeepsCatalogGrade() throws IOException {
+    Map<String, JsonNode> items = byId("items");
+    Map<String, JsonNode> labels = byId("final");
+    Map<String, JsonNode> wish = byId("grade");
+    Map<String, LegoGrades.Tag> kho = new LinkedHashMap<>();
+    items.forEach((id, item) -> {
+      List<Integer> grades = new ArrayList<>();
+      wish.get(id).path("grades").forEach(g -> grades.add(g.asInt()));
+      kho.put(
+          LegoGrades.textKey(LegoImportService.statement(item)),
+          new LegoGrades.Tag(grades, wish.get(id).path("gradesLegacy").asBoolean()));
+    });
+
+    List<String> wrong = new ArrayList<>();
+    items.forEach((id, item) -> {
+      // bỏ khác biệt khoảng trắng vẫn là "nguyên"
+      String saved = " " + LegoImportService.statement(item).replace("\n", " \n\n ");
+      var tag =
+          LegoGrades.saved(labels.getOrDefault(id, LegoKho.JSON.createObjectNode()), saved, kho);
+      var want = kho.get(LegoGrades.textKey(LegoImportService.statement(item)));
+      if (!tag.equals(want)) {
+        wrong.add(id + " " + want + " " + tag);
+      }
+    });
+    assertThat(wrong).isEmpty();
+  }
 }

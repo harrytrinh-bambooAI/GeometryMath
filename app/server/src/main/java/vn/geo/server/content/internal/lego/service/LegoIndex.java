@@ -33,7 +33,8 @@ public class LegoIndex {
       Map<String, String> names,
       Set<String> realLife,
       Map<String, Set<String>> traits,
-      int catalogItems) {}
+      int catalogItems,
+      Map<String, LegoGrades.Tag> statementGrades) {}
 
   private final LegoCatalogRepository repo;
   private final JsonMapper mapper;
@@ -80,10 +81,13 @@ public class LegoIndex {
     Map<String, String> formats = repo.suggestableFormats();
     Map<String, List<Integer>> grades = repo.itemGrades();
     Map<String, Set<String>> traits = new HashMap<>();
+    Map<String, String> stepSources = repo.stepSources();
     repo.suggestableLabels()
         .forEach((code, json) -> {
           JsonNode labels = mapper.readTree(json);
-          items.add(item(code, labels, grades.getOrDefault(code, List.of())));
+          // PO-115 điểm 6: nguồn các bước thắng solution_source của nhãn
+          items.add(
+              item(code, labels, grades.getOrDefault(code, List.of()), stepSources.get(code)));
           List<String> x = strings(labels.path("X"));
           if (x.contains("X.THUC-TE")) {
             realLife.add(code);
@@ -107,11 +111,32 @@ public class LegoIndex {
         Map.copyOf(names),
         Set.copyOf(realLife),
         Map.copyOf(traits),
-        items.size());
+        items.size(),
+        statementGrades());
+  }
+
+  /** Khoá chữ đề của bài kho -> lớp: bản tự lưu nguyên văn giữ lớp bài gốc (PO-116 điểm 4). */
+  private Map<String, LegoGrades.Tag> statementGrades() {
+    Map<String, LegoGrades.Tag> out = new HashMap<>();
+    for (var t : repo.gradedTexts()) {
+      var item = mapper.createObjectNode().put("stem", t.stem());
+      item.set("parts", mapper.readTree(t.parts() == null ? "[]" : t.parts()));
+      item.set("choices", mapper.readTree(t.choices() == null ? "[]" : t.choices()));
+      out.putIfAbsent(
+          LegoGrades.textKey(LegoImportService.statement(item)),
+          new LegoGrades.Tag(t.grades(), t.legacy()));
+    }
+    return Map.copyOf(out);
   }
 
   /** Một mục từ nhãn chốt (cột {@code lego_item.labels}). */
   static LegoNavigator.Item item(String code, JsonNode labels, List<Integer> grades) {
+    return item(code, labels, grades, null);
+  }
+
+  /** {@code source} khác null thay {@code solution_source} của nhãn. */
+  static LegoNavigator.Item item(
+      String code, JsonNode labels, List<Integer> grades, String source) {
     List<LegoNavigator.Part> parts = new ArrayList<>();
     for (JsonNode p : labels.path("parts")) {
       parts.add(
@@ -128,7 +153,7 @@ public class LegoIndex {
         str(labels, "Q"),
         extras,
         strings(labels.path("K")),
-        str(labels, "solution_source"),
+        source != null ? source : str(labels, "solution_source"),
         parts,
         grades);
   }

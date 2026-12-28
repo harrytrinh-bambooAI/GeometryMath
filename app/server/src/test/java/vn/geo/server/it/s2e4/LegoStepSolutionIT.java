@@ -30,6 +30,8 @@ import vn.geo.server.common.security.Role;
 import vn.geo.server.content.internal.lego.service.LegoImportRunner;
 import vn.geo.server.content.internal.lego.service.LegoImportService;
 import vn.geo.server.content.internal.lego.service.LegoImportService.Report;
+import vn.geo.server.content.internal.lego.service.LegoIndex;
+import vn.geo.server.content.internal.lego.service.LegoLabels;
 import vn.geo.server.it.e1.AbstractE1IT;
 
 /**
@@ -53,6 +55,7 @@ class LegoStepSolutionIT extends AbstractE1IT {
   private static final JsonMapper RAW = JsonMapper.builder().build();
 
   @Autowired LegoImportService importer;
+  @Autowired LegoIndex index;
   @Autowired JdbcClient jdbc;
   @Autowired DataSource dataSource;
   @TempDir Path dir;
@@ -464,6 +467,7 @@ class LegoStepSolutionIT extends AbstractE1IT {
             part("b", "ai", "b", 2, "y"));
     write("source/lop.jsonl", d1());
     write("ai/b1.jsonl", l);
+    gradeFile(grade(D1, "[11]", false));
     Report r = importer.run(dir);
     assertThat(r.solutionsNotInApp()).isEqualTo(1);
     assertThat(r.solutionsLoaded()).isEqualTo(1);
@@ -1200,6 +1204,69 @@ class LegoStepSolutionIT extends AbstractE1IT {
     assertThat(revised(item(L56))).containsExactly(false, false);
   }
 
+  // ---------------------------------------------------------------- PO-115 điểm 6: nguồn theo bước
+
+  /** Chép đúng dòng thật của các bài vào tệp lời giải của ca. */
+  private void realSolutions(String... codes) throws IOException {
+    for (String sub : List.of("source", "ai")) {
+      StringBuilder out = new StringBuilder();
+      try (var files = Files.list(importer.dataPath().resolve("solutions/" + sub))) {
+        for (Path f : files.filter(p -> p.toString().endsWith(".jsonl")).sorted().toList()) {
+          for (String line : Files.readAllLines(f)) {
+            for (String code : codes) {
+              if (line.contains("\"" + code + "\"")
+                  && code.equals(mapper.readTree(line).path("id").asString())) {
+                out.append(line).append('\n');
+              }
+            }
+          }
+        }
+      }
+      Files.writeString(dir.resolve("solutions/" + sub + "/that.jsonl"), out);
+    }
+  }
+
+  @Test
+  @DisplayName("PO-115 điểm 6 · nguồn theo các bước, không theo solution_source của final/")
+  void sourceFollowsSteps() throws Exception {
+    String document = "lop11-011"; // nhãn thô ai, mọi bước là tài liệu
+    String ai = "bs1-40"; // nhãn thô nguon, mọi bước là AI
+    String mixed = "lop11-008"; // trộn
+    realSolutions(document, ai, mixed);
+    importer.run(dir);
+
+    for (var e : Map.of(document, "nguon", ai, "ai", mixed, "ai").entrySet()) {
+      String code = e.getKey();
+      JsonNode i = item(code);
+      assertThat(i.path("solutionSource").asString()).as(code).isEqualTo(e.getValue());
+      assertThat(suggestionOf(code).path("solutionSource").asString(""))
+          .as(code)
+          .isEqualTo("nguon".equals(e.getValue()) ? "nguon" : "");
+      String id = open();
+      JsonNode used = call("/sessions/" + id + "/use", Map.of("itemCode", code));
+      assertThat(used.path("draft").path("solutionSource").asString())
+          .as(code)
+          .isEqualTo(e.getValue());
+      JsonNode saved =
+          call("/sessions/" + id + "/save", Map.of("layers", Map.of("H", "H.CHOP"), "force", true));
+      assertThat(saved.path("saved").path("solutionLabel").asString())
+          .as(code)
+          .isEqualTo(e.getValue());
+    }
+    // xếp hạng trong cùng bậc: bài có bước tài liệu đứng trước bài có bước AI
+    var order =
+        index
+            .get()
+            .navigator()
+            .suggest(
+                new LegoLabels(
+                    null, "H.CHOP", null, null, null, null, null, null, null, null, null))
+            .stream()
+            .map(x -> x.code())
+            .toList();
+    assertThat(order.indexOf(document)).isNotNegative().isLessThan(order.indexOf(ai));
+  }
+
   // ---------------------------------------------------------------- PO-110: tag lớp
 
   private void gradeFile(String content) throws IOException {
@@ -1242,9 +1309,14 @@ class LegoStepSolutionIT extends AbstractE1IT {
     assertGrades(item(D8), false);
     assertGrades(suggestionOf(D1), false, 11);
     assertGrades(suggestionOf(D2), true, 12);
+    // CR-S4-14: tệp rỗng trong khi kho có bài: từ chối, không gỡ lớp
     gradeFile("");
-    importer.run(dir);
-    assertGrades(suggestionOf(D1), false);
+    Report empty = importer.run(dir);
+    assertThat(empty.gradesRejected())
+        .extracting(x -> x.file())
+        .containsExactly("grade/GRADE.jsonl");
+    assertThat(LegoImportRunner.exitCode(empty)).isEqualTo(1);
+    assertGrades(suggestionOf(D1), false, 11);
   }
 
   @Test
@@ -1266,10 +1338,12 @@ class LegoStepSolutionIT extends AbstractE1IT {
     assertGrades(item(D1), false, 11, 12);
     assertGrades(item(D2), false);
 
-    // tệp vắng mặt: lượt nạp vẫn xong, giữ bản đã nạp
+    // tệp vắng mặt: giữ bản đã nạp, báo từ chối (CR-S4-14)
     Files.delete(dir.resolve("grade/GRADE.jsonl"));
     Report absent = importer.run(dir);
     assertThat(absent.gradesLoaded() + absent.gradesUnchanged()).isZero();
+    assertThat(LegoImportRunner.exitCode(absent)).isEqualTo(1);
+    assertThat(absent.itemsWithoutGrade()).isEqualTo(absent.items() - 1);
     assertGrades(item(D1), false, 11, 12);
   }
 
@@ -1633,7 +1707,12 @@ class LegoStepSolutionIT extends AbstractE1IT {
 
   /** Thẻ gợi ý của bài: nói đúng đề của bài rồi xin "bài khác" tới khi thấy. */
   private JsonNode suggestionOf(String code) throws Exception {
-    String stem = item(code).path("stem").asString();
+    JsonNode item = item(code);
+    String stem = item.path("stem").asString();
+    // đề có ý hỏi thì gõ cả ý, để đủ điều kiện ra danh sách
+    for (JsonNode part : item.path("parts")) {
+      stem += " " + part.asString();
+    }
     String id = open();
     JsonNode s = call("/sessions/" + id + "/messages", Map.of("text", stem));
     for (int page = 0; page < 30; page++) {

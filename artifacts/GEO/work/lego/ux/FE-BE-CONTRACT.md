@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.14 · 2026-12-29
+Phiên bản: v1.15 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -241,9 +241,10 @@ FE coi mọi trường dưới đây là tuỳ chọn. Màn giáo viên.
 
 - "lớp 10": không có thẻ lớp; các thẻ, danh sách gợi ý và trang đang xem giữ nguyên. "lớp 10.", "tìm bài lớp 10" xử lý y như "lớp 10".
 - Bỏ lọc và phủ định lớp (PO-116 điểm 1; "lớp / toán / khối", có hoặc không dấu): "bỏ lọc lớp", "bỏ lớp", "thôi / không / đừng / không cần lọc lớp [N]" gỡ thẻ `G`. "không lấy / đừng lấy / không cần / không phải / bỏ bài / tránh / trừ / ngoại trừ [bài] lớp N" lọc lớp CÒN LẠI (thẻ `G` của lớp đó); loại cả 11 và 12 thì không lọc; loại lớp 10 thì không đổi gì. Câu vừa chọn vừa loại theo lớp được chọn.
+  - Câu bỏ lọc KHÔNG kèm số ("bỏ lớp", "bỏ lọc lớp", "không lọc lớp" …) chỉ tính khi "lớp" ở cuối câu, trước dấu câu, hoặc trước "đi / nhé" (PO-117).
   - "không lấy bài lớp 12" → `G.11`; "trừ lớp 11" → `G.12`; "không phải lớp 11 mà lớp 12" → `G.12`; "bỏ lọc lớp 11" → không có `G`.
 - "lớp 11 và 12", "lớp 11 với / đến / tới / lẫn / + 12": nêu cả hai lớp, thẻ `G` bị bỏ.
-- Số đếm sau "khối" không phải lớp: "khối 12 mặt / cạnh / đỉnh / lít".
+- Số đếm sau "khối" không phải lớp: "khối 12 mặt / cạnh / đỉnh / lít". Ngoại lệ vẫn là lớp 12: "khối 12 mặt cầu / mặt nón / mặt trụ / mặt phẳng" (cũng vậy với "mặt đáy", "mặt bên") (PO-117).
 - Bấm nút lớp hoặc "Bỏ lọc lớp" không tính là trả lời câu đang hỏi: `next` còn nguyên câu hỏi đó.
 - `gradeOptions[].items`: đếm trên cùng tập với danh sách gợi ý, gồm bài kho VÀ bài thầy cô tự lưu; nút có mặt khi bấm vào ra ít nhất 1 bài.
 - Đề "Tạo mới với AI" có lớp khác lớp đang lọc (máy tính được lớp và không có lớp N): `messages` có thêm một tin trợ lý thường "Đề vừa tạo được xếp lớp M, không phải lớp N đang lọc. Thầy cô kiểm lại trước khi dùng." FE không làm gì thêm. **Mã theo luật này từ K-GEOSOL127.**
@@ -262,17 +263,22 @@ FE coi mọi trường dưới đây là tuỳ chọn. Màn giáo viên.
 - Đề do "Tạo mới với AI" sinh ra, lời giải và đáp số do AI sinh, chưa ai sửa tay: `true`.
 - Nhận NGUYÊN VĂN đề xuất chỉnh đề do AI viết: giữ giá trị trước đó (đang `true` vẫn `true`, đang `false` không thành `true`).
 - Đổi đáp số, hoặc thầy cô sửa chữ đề xuất rồi mới nhận: `false`.
-- Hoàn tác: cờ đi theo bản đang hiện; về lại đúng bản AI nguyên bản thì `true` (kể cả sau khi đã sửa tay đề); hoàn tác đổi đáp số vẫn `false`.
+- Hoàn tác: cờ đi theo bản đang hiện; về lại đúng bản AI nguyên bản thì `true` (kể cả sau khi đã sửa tay đề); hoàn tác đổi đáp số vẫn `false`. "Tạo mới" lại mà ra đúng đề đã đổi đáp số trong phiên cũng `false`.
 - Thầy cô gõ / dán đề vào ô trao đổi mà AI trả lại đúng chữ đó (bỏ khác biệt khoảng trắng, hoa thường, dấu chấm cuối): `false` ở cả bản nháp và bản chốt.
 - Bài kho chung, đề gõ tay, đề từ ảnh, bản chốt trước đợt này: `false`.
 
 ### 14.3 Lớp của bài tự lưu (đổi nghĩa §13)
 
-Bài "Kho của tôi" (`gv-…`) nay có `grades` / `gradesLegacy` do máy chủ tính từ nhãn của bài theo `GRADE-MAP.json`; không tính được thì `[]`.
+Bài "Kho của tôi" (`gv-…`) nay có `grades` / `gradesLegacy` do máy chủ tính từ nhãn của bài theo `GRADE-MAP.json`; không tính được thì `[]`. Bản lưu có chữ đề trùng một bài kho (bỏ khác biệt khoảng trắng) thì lấy `grades` / `gradesLegacy` của bài kho đó, áp cả bản đã lưu trước đây (PO-116 điểm 4).
+
+### 14.4 Nguồn lời giải (PO-115 điểm 6)
+
+`solutionSource` (bài, thẻ gợi ý, bản nháp) và `solutionLabel` (kết quả lưu) theo nguồn của các bước đang hiện: mọi bước và kết quả của tài liệu thì `nguon`; toàn AI hoặc trộn thì `ai`. Chỉ khi bài chưa có bước mới theo nhãn thô của kho. Thứ tự gợi ý trong cùng bậc cũng theo nguồn này. Không đổi hình dạng trường.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.15 | 2026-12-29 | §14.1: điều kiện của "bỏ lớp" không kèm số, ngoại lệ "khối 12 mặt cầu / nón / trụ / phẳng" (PO-117); §14.3 bản lưu nguyên văn giữ lớp bài kho; thêm §14.4 nguồn lời giải theo bước (K-GEOSOL127) | (Dev BE) Justin |
 | v1.14 | 2026-12-29 | §14: trường `gradeNotice`; luật bỏ / phủ định lớp và "lớp 11 và 12"; `gradeOptions` đếm cả bài tự lưu; dòng báo đề AI khác lớp; viết lại luật `aiComposed` (PO-115, PO-116, K-GEOSOL126; hai mục sau cùng mã ở K-GEOSOL127) | (Dev BE) Justin |
 | v1.13 | 2026-12-29 | Thêm §14: lớp lọc `G`, `gradeOptions`, `gradeEmpty`, `aiComposed`, lớp của bài tự lưu (PO-110, PO-111, K-GEOSOL112) | (Dev BE) Justin |
 | v1.12 | 2026-12-29 | Thêm §13: `grades`, `gradesLegacy` (PO-110, K-GEOSOL106) | (Dev BE) Justin |

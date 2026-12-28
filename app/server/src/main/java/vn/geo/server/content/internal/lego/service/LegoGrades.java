@@ -222,6 +222,17 @@ final class LegoGrades {
     return of(labels, statement, Map.of(), List.of());
   }
 
+  /** Khoá so "nguyên văn": bỏ khác biệt khoảng trắng. */
+  static String textKey(String statement) {
+    return LegoSolutionService.squash(nfc(statement));
+  }
+
+  /** Bài tự lưu: trùng nguyên văn một bài kho ({@code kho}) thì giữ lớp của bài đó. */
+  static Tag saved(JsonNode labels, String statement, Map<String, Tag> kho) {
+    Tag original = kho.get(textKey(statement));
+    return original != null ? original : of(labels, statement);
+  }
+
   /** Bài trong tệp kho {@code items/*.jsonl}: đề, các ý theo id và lựa chọn trắc nghiệm. */
   static Tag of(JsonNode labels, JsonNode item) {
     // PO chốt tay cho đúng bài này (GRADE-MAP overrides), thắng mọi luật
