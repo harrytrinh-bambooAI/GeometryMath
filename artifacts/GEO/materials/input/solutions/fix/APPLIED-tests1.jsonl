@@ -8,3 +8,4 @@
 {"id": "cd6-bgss139-184", "type": "ghi-chu-noi-bo", "status": "applied", "how": "result.value / result.text / final theo items.answer đã dọn (K-GEOSOL80); bước không đổi"}
 {"id": "cd6-bgss57-173", "type": "ghi-chu-noi-bo", "status": "skip", "why": "items.answer còn để nguyên (chờ QC phân xử MNCD / NBCM)"}
 {"id": "oxyz-064", "type": "buoc-rac", "status": "applied", "how": "“Đáp án: 6,9” → chep_de (legacy-rac.jsonl), đánh lại sid; bước và result ai không đổi chữ"}
+{"id": "cd6-tl90-79", "target": "cd6-tl90-79#a", "type": "dap-an-nguon-sai", "status": "applied", "how": "items.answer ý a 2a → a√2 (solfix/REVIEW-PO92.jsonl); result + final theo đáp án mới; chữ bước giữ nguyên; note"}
