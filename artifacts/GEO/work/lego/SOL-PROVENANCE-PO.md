@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.06 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.07 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -317,7 +317,7 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Vị trí: đúng chỗ dòng "AI soạn" ở đầu khối lời giải, thay dòng đó, không thêm dòng thứ hai; không đặt thêm cạnh đề. Màu: chip vàng cảnh báo (`chip yel`) kèm icon AI. Câu chữ đúng: "AI soạn 100%".
 - Băng trạng thái ("Lời giải của AI — cần thầy cô kiểm lại", "Có thầy cô báo sai…", "đã được N thầy cô kiểm") và bộ đếm x/3 giữ nguyên, đứng dưới dấu. Thầy cô kiểm xong dấu vẫn còn.
 - **Trường cho Dev (tên tạm): `aiComposed`** = true / false, mức bài (bản nháp và bản đã chốt), do máy chủ quyết; FE không tự suy.
-  - true khi ĐỦ: đề do "Tạo mới với AI" sinh ra, đáp án và lời giải do AI sinh, chưa ai sửa tay phần nào.
+  - true khi ĐỦ: đề do "Tạo mới với AI" sinh ra, đáp án và lời giải do AI sinh, chưa ai sửa tay phần nào. Nhận đề xuất chat: xem PO-114 điểm 1.
   - false cho mọi bài kho chung và mọi bài có đề từ tài liệu, ảnh hay do thầy cô gõ; không xác định được thì false.
   - Lưu cùng bản đã chốt. Bản chốt cũ không chứng minh được đề do AI sinh thì false.
   - FE: `aiComposed` true thì đầu khối ghi "AI soạn 100%"; false thì theo các dòng trên.
@@ -351,11 +351,33 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 2. 2 bài đề tốt nghiệp 2025 (official-2025-tn25-101-tln6, 102-tln1) và nhóm cắt khối cầu (chỏm cầu, TT.CAT của khối cầu): **bỏ chữ "chương trình cũ"**, vẫn lớp 12 (`gradesLegacy` = false). Lý do: đang ra trong đề thi hiện hành, lớp 12 có thể tích khối tròn xoay bằng tích phân. Nón, trụ, mặt cầu ngoại tiếp khác giữ chữ này. Tin cậy vừa.
 3. 80 bài lớp 11 có ý cực trị: **không thêm lớp 12**. Lý do: nội dung hỏi là hình khối lớp 11; thêm 12 sẽ trộn bài hình chóp vào danh sách lớp 12. Tin cậy vừa.
 4. 20 bài hình khối nằm trong chương toạ độ (đề không có toạ độ, vectơ): **lớp 11**. Lý do: gắn theo nội dung câu hỏi, không theo chương của tài liệu. Tin cậy vừa.
-5. Bài bs1-40 (tài liệu ghi lời giải do "AI & TOANMATH" làm): các bước và kết quả lấy từ lời giải đó mang icon AI (`origin` = ai); đầu khối ghi **"AI soạn · in trong tài liệu: <tên>, trang N"**; trạng thái như lời giải AI, cần thầy cô kiểm; `aiComposed` = false. Lý do: người dùng phải biết là AI viết, và vẫn tra được trang. Tin cậy vừa.
+5. Bài bs1-40 (tài liệu ghi lời giải do "AI & TOANMATH" làm): các bước và kết quả lấy từ lời giải đó mang icon AI (`origin` = ai); đầu khối ghi **"AI soạn · in trong tài liệu: <tên>, trang N"**; trạng thái như lời giải AI, cần thầy cô kiểm; `aiComposed` = false. Lý do: người dùng phải biết là AI viết, và vẫn tra được trang. Tin cậy vừa. *(Câu đầu khối được thay ở PO-114 điểm 7.)*
+
+### PO-114 · Chốt 7 điểm Dev / QC / BA nêu sau khi làm (29/12; K-GEOSOL117; lời Harry 29/12 thắng)
+1. **Nhận đề xuất chat và `aiComposed` — ĐỔI một phần (TẠM).** Nhận NGUYÊN VĂN đề xuất chỉnh ĐỀ do AI viết thì cờ giữ giá trị trước đó (đang true vẫn true, đang false không thành true). Đổi đáp số, hoặc thầy cô sửa chữ đề xuất rồi mới nhận, thì false; hoàn tác như Justin đang cài.
+   - Lý do: Harry định nghĩa theo ai SOẠN, bấm nhận không phải soạn; dấu vàng còn thì thầy cô vẫn được nhắc kiểm. Đổi đáp số giữ false vì máy chủ không biết con số do thầy cô đọc hay AI tự ra.
+   - Làm tiếp: Dev BE (chuyển dấu "đề AI sinh" sang chữ đề mới, sửa câu §14.2 của hợp đồng, thêm ca kiểm). Dev FE: không.
+2. **Câu có nói lớp, không có động từ hỏi — GIỮ cách của Justin (TẠM).** "Mặt cầu ngoại / nội tiếp" là điều kiện, nên ví dụ 4 của PO-110 ra 0 bài; lớp nói ở tin trước thì vẫn hỏi tiếp.
+   - Lý do: đúng ví dụ nghiệm thu đã chốt; trạng thái 0 bài có ba nút nên không kẹt. Làm tiếp: không ai.
+3. **`bs2-75` — GIỮ như hiện tại (TẠM): đáp án đề 8 và cờ nghi đáp án nguồn sai; lời giải AI vẫn ra 24.** Không dùng đường "đáp án in" của PO-107, không rút bài; đề nghị vá `answer` = 24 của QC không áp.
+   - Lý do: Harry 29/12 "giữ nguyên đáp án của đề bài đưa ra nếu có", lời này mới hơn và thắng PO-92 cho bài AI giải vì tài liệu không có lời giải (PO-92, PO-107 vẫn áp cho các bài đã đổi trước đó). Màn đã cảnh báo như 42 bài cùng cờ. Làm tiếp: không ai.
+   - **Cần Harry:** bài tính thể tích lăng trụ này, tài liệu in đáp án 8 nhưng đúng là 24 (AI và QC cùng tính). Anh trả lời "giữ 8 kèm cảnh báo" hay "sửa thành 24, ghi rõ tài liệu in 8". Không trả lời thì giữ 8 kèm cảnh báo.
+4. **`bs2-74` — NHẬN đề nghị của QC (TẠM).** Kết quả lời giải ghi 0,21, `first_final` 0,2, thay cờ nghi đáp án sai bằng `phu-thuoc-lam-tron`, thêm câu của QC: đáp án đề 0,21 là hai chữ số thập phân, làm tròn đúng một chữ số như câu hỏi thì được 0,2.
+   - Lý do: giá trị 0,21 không sai, đáp án đề giữ nguyên; câu giải thích và dòng của PO-102 (AI đổi đáp án sau khi xem) vẫn cho thầy cô thấy chỗ lệch. Làm tiếp: BA áp tệp vá.
+5. **`bs2-118` — GIỮ bài kèm cờ nhiều đáp án (TẠM).** Không sửa đề, không rút; `final` và `result.value` để null, giữ cả hai đáp số trong `result.text` và ghi chú.
+   - Lý do: đề không có đáp án nên Harry yêu cầu AI giải cả đáp án; hai trường hợp đều đúng, tự thêm "góc nhọn" là đổi đề của tài liệu. Làm tiếp: BA áp tệp vá.
+6. **Ba bài chưa chắc lớp (TẠM, tin cậy thấp).**
+   - `c17choh`: giữ **11** (hỏi góc và thể tích tứ diện; hình trụ chỉ là bối cảnh).
+   - `l11d14-40`: đổi sang **12, chương trình cũ** (xếp viên phấn hình trụ; không dùng kiến thức nào của lớp 11, theo bảng PO-110 là khối trụ).
+   - `ck5-w19`: giữ **12** (bài vị trí theo hướng và độ cao trong chương toạ độ).
+   - Làm tiếp: BA sửa `l11d14-40` rồi chạy lại `check_grade.py`. Dev BE: không.
+7. **`bs1-40` — chỉ đổi `origin` của các bước và kết quả sang `ai` (TẠM); thay câu đầu khối ở PO-113 điểm 5.** Đầu khối dùng câu sẵn có "AI soạn"; không thêm câu "in trong tài liệu". Tên tài liệu và trang vẫn ở nguồn của đề; `aiComposed` = false.
+   - Lý do: trường và màn đã có đủ, một bài không đáng thêm kiểu nhãn. Làm tiếp: BA (dữ liệu, chạy lại `check_solutions.py`). Dev: không.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.07 | 2026-12-29 | Thêm PO-114 chốt 7 điểm Dev / QC / BA nêu: `aiComposed` sau đề xuất chat, câu nói lớp, `bs2-74` / `75` / `118`, lớp 3 bài, `bs1-40` (K-GEOSOL117) | (PO) Mia |
 | v1.06 | 2026-12-29 | Theo Harry 29/12: PO-111 viết lại ("AI soạn 100%" chỉ khi đề, đáp án, lời giải đều do AI; trường `aiComposed`); PO-110 viết lại (lớp là lớp lọc, lọc cứng, làm ngay); thêm PO-113 chốt 5 điểm BA / QC (K-GEOSOL109) | (PO) Mia |
 | v1.05 | 2026-12-28 | Thêm PO-110 (tag lớp cho từng bài), PO-111 (dấu "AI soạn 100%"), PO-112 (icon nguồn ở từng bước thay chữ) theo yêu cầu Harry (K-GEOSOL102) | (PO) Mia |
 | v1.04 | 2026-12-28 | Thêm PO-108 (nhãn đáp án đề ở bài cờ chặn), PO-109 (hai màn thư viện: ngoài phạm vi, ghi nợ) theo TEST-SOL-S2 v1.00 (K-GEOSOL89) | (PO) Mia |
