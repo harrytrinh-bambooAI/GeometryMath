@@ -1,5 +1,5 @@
 # TEST-SOL-S4 · Lọc theo lớp, dấu "AI soạn", icon nguồn và hai lô bài mới trên app thật
-Phiên bản: v1.00 · 2026-12-29 · (Tester) Anna · thẻ K-GEOSOL132
+Phiên bản: v1.01 · 2026-12-29 · (Tester) Anna · thẻ K-GEOSOL132 (lượt đầu), K-GEOSOL138 (thử lại lần 1, mục G)
 
 ## Cách chạy
 - Bản đóng băng: jar `anna-app/geo-server-0.1.0-SNAPSHOT.jar` (máy chủ tại `8168773`), web `anna-app/dist-e2e` (`5da3493`). Không dựng lại.
@@ -141,8 +141,68 @@ Mỗi bài: đề, hình, thẻ lớp, đáp án, lời giải, cảnh báo. 6 b
 | F2 | CR-S4-26: nháp AI, đổi đáp số ở "Chỉnh nháp", quay lại "Soạn đề" | **Tái hiện được**: Soạn đề vẫn 60° và "AI soạn 100%", chốt theo 60° (thử ở "Chỉnh nháp"; "Soát lời giải" chưa thử) | **Lỗi** BUG-S4-02 | F2a-chinh-nhap, BUG-S4-02-soan-de-van-60-100, F2c-sau-chot |
 | F3 | CR-S4-12 a: "bài khác" rồi bấm "Lớp 11" | **Tái hiện được**: danh sách trùng đúng trang 2 của "… lớp 11" (bs1-58…), bỏ qua 12 bài khớp nhất | **Lỗi** BUG-S4-03 | BUG-S4-03-nut-lop-ra-trang-2 |
 
+## G. Thử lại lần 1 (máy chủ 38037e2 + web 3fcdf38)
+Cách chạy: như trên, bản đóng băng HEAD `3954b76` (md5 6d70b063…), kho 3650 bài, 0 dòng bị từ chối, AI giả lập, Chromium ẩn 1280 / 390 px.
+
+**Lưu ý bản dựng (NX-05):** jar đóng băng thiếu `lego/GRADE-MAP.json` nên mọi `POST /lego/sessions` trả 500 (`ExceptionInInitializerError` ở `LegoGrades`), màn "Soạn đề" không dùng được. Đã thử trên BẢN CHÉP jar được thêm đúng tệp đó lấy từ commit `3954b76` (mã không đổi); jar gốc không sửa. `pom.xml` có khai tệp này, nên nghi do lúc dựng (chưa xác định); cần dựng lại và kiểm trước khi giao bản này đi.
+
+Tổng thử lại: 36 mục · Đạt 33 · Lỗi 1 · TBD 2
+
+### G-A. Hai lỗi cũ (2 mục)
+| Mục | Thử gì | Thấy gì | Phán quyết | Ảnh (.png) |
+|--|--|--|--|--|
+| BUG-S4-01 | đáp số 60°, "sửa đáp số thành 80°", Nhận, Hoàn tác, Chốt đề | màn và API về 60°, `aiComposed` false, đầu khối "AI soạn"; chốt được (giáo viên tổ chức kho rỗng để không vướng "trùng"), màn sau chốt ghi 60° | Đạt | R1-BUG-S4-01-hoan-tac, R1-BUG-S4-01-sau-chot |
+| BUG-S4-03 | "thể tích khối chóp", "bài khác", bấm "Lớp 11" | danh sách trùng đúng trang đầu của phiên mới "thể tích khối chóp lớp 11" (bs1-0, bs1-2, …) | Đạt | R1-AC84-nut |
+
+### G-B. Tiêu chí mới AC-S4-77…96 (20 mục)
+| Mục | Thử gì | Thấy gì | Phán quyết | Ảnh (.png) |
+|--|--|--|--|--|
+| AC77 | "thể tích khối chóp, không lấy các bài lớp 12" + không dấu | thẻ Lớp 11 + Hình chóp + Thể tích; 12/12 dòng lớp 11 | Đạt | R1-AC77, R1-AC77b |
+| AC78 | "không phải là lớp 12"; "không lấy lớp 12, lớp 11 thôi" | thẻ Lớp 11 | Đạt | R1-AC78, R1-AC78b |
+| AC79 | từ thẻ Lớp 12: "bỏ lớp 12"; "bỏ các bài lớp 12" | mất thẻ lớp; thẻ Lớp 11 | Đạt | R1-AC79, R1-AC79b |
+| AC80 | "các loại bài lớp 12" + không dấu | thẻ Lớp 12 | Đạt | R1-AC80, R1-AC80b |
+| AC81 | "bỏ lọc lớp và tìm hình trụ" + không dấu; "không lọc lớp nữa"; "bo loc lop di" | 4/4 mất thẻ lớp; hai câu đầu có thẻ Hình trụ | Đạt | R1-AC81, b, c, d |
+| AC82 | 6 câu "tru" / "lang tru" không dấu | 6/6 đúng thẻ như tiêu chí | Đạt | R1-AC82-1…6 |
+| AC83 | trang 2, "tìm bài lớp 10" / "tim bai lop 10" / "không lấy bài lớp 10" | thẻ, 12 bài, trang giữ nguyên cả 3; hai câu đầu có "Kho chưa có bài lớp 10…"; câu "không lấy bài lớp 10" **không có câu này** | **Lỗi** BUG-S4-05 | R1-AC83, R1-AC83b, R1-AC83c, R1-BUG-S4-05-khong-co-cau-lop-10 |
+| AC84 | trang 2, bấm nút "Lớp 11" / gõ "lớp 11" / "lop 11" | 3/3 danh sách ở trang đầu | Đạt | R1-AC84-nut, -go, -khongdau |
+| AC85 | nháp AI, đổi đáp số 80°, nhận, "Tạo bản khác" ra lại đúng đề (lặp: Bỏ rồi "Tạo mới") | 60°, "AI soạn 100%". Nhánh "lượt giải hỏng" không dựng được với AI giả lập (chỉ kiểm nhánh giải được) | Đạt | R1-AC85-tao-lai |
+| AC86 | AI giả lập không dựng đề xuất từ "thay đề bằng: …" (trả câu hỏi lại). Thử cùng luật: gõ trọn đề đích kèm "đổi SA thành a/2", nhận nguyên văn | đề bằng đúng chữ đã gõ; `aiComposed` false | Đạt | R1-AC86-de-thay-co-go |
+| AC87 | "sửa đáp số thành 80°", nhận, Hoàn tác, chốt | 60°, "AI soạn", chốt 60°. Câu không dấu "sua dap so thanh 80°": AI giả lập không hiểu (chỉ nhận chữ có dấu), chưa kiểm được | Đạt | R1-BUG-S4-01-hoan-tac, -sau-chot |
+| AC88 | "Dùng bài" `lop11-056`, E1, E2 | "Từ tài liệu · có bước AI bổ sung"; "Từ tài liệu"; "AI soạn"; `solutionOrigin` mixed / source / ai; bản nháp không có tên tài liệu, trang | Đạt | R1-AC88-tron, -tailieu, -ai |
+| AC89 | 390 px, "bỏ lọc lớp" + "bo loc lop" | câu hỏi hình hiện đúng 1 lần; không "chưa nhận ra" | Đạt | R1-AC89-390, R1-AC89b-390 |
+| AC90 | lọc Lớp 12, "Tạo mới với AI" (ra đề lớp 11), 1280 và 390 | đúng câu "Đề vừa tạo được xếp lớp 11, không phải lớp 12 đang lọc. Thầy cô kiểm lại trước khi dùng.", dưới tiêu đề "Bản nháp", trên chữ đề, màu cảnh báo, không cần mở trao đổi; bản nháp không có thẻ lớp | Đạt | R1-AC90-canh-bao-1280, -390 |
+| AC91 | tải lại; bỏ thẻ lớp; đổi thẻ cho khớp (Lớp 11); bỏ nháp | còn sau tải lại (cả hai cỡ); ba cách đều mất dòng; tin trong trao đổi còn | Đạt | R1-AC91-sau-tai-lai-*, R1-AC91-mat-* |
+| AC92 | nạp kho với tệp lớp 10 dòng (bản sao ở thư mục tạm), chạy bằng jar `--geo.lego.import=true` vào `geo_e2e` thay `make lego-import` (cấm maven) | thoát mã 1, "3640 bài của kho không có dòng lớp trong tệp: giữ lớp cũ"; lọc Lớp 11 vẫn 12/12 dòng lớp 11 | Đạt | R1-AC92-loc-lop11-sau-nap |
+| AC93 | đang mở bài kho lớp 11, AI tạo trả đúng chữ đề đó | AI giả lập không trả được chữ đề của bài kho nào; chưa thấy ca tự động mang tên này. Người gỡ: Dev BE thêm kịch bản giả lập / ca API | TBD | — |
+| AC94 | đề AI không tính được lớp từ nhãn, chữ đề đọc ra lớp 12 | AI giả lập chỉ dựng đề lớp 11 từ nhãn; chưa thấy ca tự động mang tên này. Người gỡ: Dev BE | TBD | — |
+| AC95 | "hình trụ, bỏ lớp"; "bỏ lớp sơn trên hình trụ" | mất thẻ lớp; thẻ Lớp 11 còn | Đạt | R1-AC95, R1-AC95b |
+| AC96 | "khối 12 mặt cầu" | thẻ Lớp 12, 12 gợi ý | Đạt | R1-AC96 |
+
+### G-C. PO-120, PO-119 điểm 3 (4 mục)
+| Mục | Thử gì | Thấy gì | Phán quyết | Ảnh (.png) |
+|--|--|--|--|--|
+| PO-120.1a | "bo de lop 12" | thẻ Lớp 12 | Đạt | R1-C-bode12 |
+| PO-120.1b | "bo cau hoi lop 11" | thẻ Lớp 11 | Đạt | R1-C-bocauhoi11 |
+| PO-120.2 | đang Lớp 12, "loại bỏ lớp 12" | thẻ Lớp 11 | Đạt | R1-C-loaibo |
+| AC44 | mở `bs2-118` | "Chưa so bằng máy", "nhiều đáp án"; không "Đề không có đáp án để so", không khớp đáp án | Đạt | R1-C-D-bs2-118 |
+
+### G-D. Hồi quy (10 mục)
+| Mục | Thử gì | Thấy gì | Phán quyết | Ảnh (.png) |
+|--|--|--|--|--|
+| AC07 | "lớp 11" | thẻ Lớp 11 + câu hỏi hình | Đạt | R1-D-lop11 |
+| AC13 | "thể tích khối chóp lớp 11" rồi "lớp 10" | đúng câu; thẻ, danh sách giữ | Đạt | R1-D-lop10 |
+| AC17 | "lớp 11" rồi "lớp 11 và 12" | gỡ thẻ, "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp." | Đạt | R1-D-11va12 |
+| AC30 | "Tạo mới với AI" | "AI soạn 100%", `aiComposed` true | Đạt | R1-D-ai-soan-100 |
+| AC33 | nhận nguyên văn "đổi SA thành a/2" | vẫn "AI soạn 100%" | Đạt | R1-D-sua-de-ai-soan |
+| AC37 | `ck5-t1`: icon từng bước | 3 icon AI, 2 icon tài liệu; không lỗi công thức | Đạt | R1-C-D-ck5-t1 |
+| AC01 | thẻ lớp trên bài E1 | "Lớp 11" | Đạt | R1-C-D-lop11c7-ttsv-p15-vd16 |
+| bosung1 | `bs1-47` | Lớp 11; lời giải theo đề gốc; khớp đáp án | Đạt | R1-C-D-bs1-47 |
+| bosung2 | `bs2-6` | Lớp 11; khớp + "Nghi đáp án của đề sai" | Đạt | R1-C-D-bs2-6 |
+| E1 | ô nhập ở 390 px | ô nhập và nút Gửi trong màn đầu; rộng trang 390 | Đạt | R1-D-o-nhap-390 |
+
 ## Lỗi
 ### BUG-S4-01 (vừa) · Hoàn tác đổi đáp số không đưa đáp số cũ về (= CR-S4-17)
+- **Trạng thái (thử lại lần 1): Đã sửa, thử lại Đạt** (mục G-A).
 - Bước: Soạn đề → gõ "Tạo bài hình chóp S.ABC đáy tam giác cân, SA vuông góc đáy, H, K là trung điểm SB, SC." → "Góc giữa (AHK) và (ABC)." → "Tạo mới với AI" (đáp số 60°) → gõ "sửa đáp số thành 80°" → "Nhận" → "Hoàn tác" → "Chốt đề".
 - Thấy: sau hoàn tác màn và API vẫn 80°, nút Hoàn tác mờ (hết bước) nên không lấy lại được 60°; chốt xong đề lưu 80°. Lời giải bên dưới vẫn kết luận 60°.
 - Đúng ra: về đáp số 60° (PO-115 điểm 2: hoàn tác là về bản trước).
@@ -157,6 +217,7 @@ Mỗi bài: đề, hình, thẻ lớp, đáp án, lời giải, cảnh báo. 6 b
 - Ảnh: `F2a-chinh-nhap.png`, `BUG-S4-02-soan-de-van-60-100.png`.
 
 ### BUG-S4-03 (nhẹ) · Bấm nút "Lớp 11" sau "bài khác" thì ra trang 2 (= CR-S4-12 a)
+- **Trạng thái (thử lại lần 1): Đã sửa, thử lại Đạt** (mục G-A).
 - Bước: "thể tích khối chóp" → "bài khác" → bấm nút "Lớp 11".
 - Thấy: danh sách bắt đầu từ bs1-58, trùng trang 2 của "thể tích khối chóp lớp 11"; 12 bài khớp nhất (bs1-0, bs1-2, …) không thấy.
 - Đúng ra: đổi điều kiện lọc thì về trang đầu.
@@ -169,6 +230,13 @@ Mỗi bài: đề, hình, thẻ lớp, đáp án, lời giải, cảnh báo. 6 b
 - Đúng ra: hiện hình, hoặc báo bài cần hình chưa hiện được.
 - Tiêu chí bị trái: không có trong SOL-S4. Màn Soạn đề chưa có chức năng hiện hình cho bất kỳ bài kho nào (không phải do đợt này); kho có 597 bài đánh dấu `has_figure`, chưa đếm bài nào có tệp hình.
 - Ảnh: `BUG-S4-04-bs2-63-khong-co-hinh.png`.
+
+### BUG-S4-05 (nhẹ, lỗi MÁY CHỦ) · "không lấy bài lớp 10" không được trả câu "Kho chưa có bài lớp 10…"
+- Bước: "thể tích khối chóp lớp 11" (hoặc "chứng minh đường thẳng vuông góc với mặt phẳng hình chóp" rồi "bài khác") → gõ "không lấy bài lớp 10" (hoặc "khong lay bai lop 10").
+- Thấy: thẻ, danh sách, trang giữ nguyên (đúng), nhưng trả lời là `Mời thầy cô xem bài gợi ý. Muốn xem tiếp, thầy cô gõ "bài khác". Thầy cô muốn hình gì?`. Phản hồi `POST …/messages` (200) mang đúng câu đó ở tin `assistant`, nên lỗi ở máy chủ, không phải màn.
+- Đúng ra: "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11." ("tìm bài lớp 10" thì có).
+- Tiêu chí bị trái: AC-S4-62, AC-S4-83 (PO-118 điểm 4, ví dụ 4). Lượt v1.00 ghi AC62 Đạt do chỉ so thẻ và danh sách, chưa so câu trả lời. Ca `gradeTenKeepsActionAndPage` trong `LegoGradeIT` cũng chỉ so thẻ và danh sách.
+- Ảnh: `R1-BUG-S4-05-khong-co-cau-lop-10.png`.
 
 Lỗi đã biết (CR-S4-15, 18–25): không mở lại; trong các câu đã thử không gặp.
 
@@ -188,3 +256,4 @@ Lỗi đã biết (CR-S4-15, 18–25): không mở lại; trong các câu đã t
 | Phiên bản | Ngày | Thay đổi | Ai |
 |--|--|--|--|
 | v1.00 | 2026-12-29 | Tạo: 103 mục, Đạt 93, Lỗi 6, TBD 4; 4 lỗi, 4 nhận xét | (Tester) Anna |
+| v1.01 | 2026-12-29 | Thử lại lần 1 (mục G): 36 mục, Đạt 33, Lỗi 1 (BUG-S4-05), TBD 2 (AC93, AC94); BUG-S4-01, 03 đã sửa; NX-05 jar thiếu GRADE-MAP.json (K-GEOSOL138) | (Tester) Anna |
