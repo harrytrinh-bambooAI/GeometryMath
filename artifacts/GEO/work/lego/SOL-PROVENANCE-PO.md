@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.11 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.12 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -479,9 +479,28 @@ Một luật ở máy chủ đúng cho cả ba nhóm và cả bài nạp sau nà
 - 14: nạp kho với tệp lớp còn 10 dòng → báo số bài giữ lớp cũ, thoát mã 1; lọc "Lớp 11" vẫn ra bài như trước.
 - 15: đang mở bài kho lớp 11, AI tạo trả lại đúng chữ đề đó → "AI soạn", không có "100%".
 
+### PO-119 · Chốt 5 điểm còn lại sau lượt bấm thử đầu SOL-S4 (29/12; K-GEOSOL135; TEST-SOL-S4 v1.00; tất cả TẠM; lời Harry thắng)
+Đếm lại 29/12 trên `materials/input/items/*.jsonl`: 3.650 bài; `has_figure` 597; có `figure_file` 128.
+
+| # · điểm | Quyết định (TẠM) · tin cậy | Lí do | Ai làm gì |
+|---|---|---|---|
+| 1 · bài có hình của tài liệu mà app không hiện (BUG-S4-04) | **Hướng B**, làm ngay trong giai đoạn 4 (khác mặc định A của Delivery Lead). Mọi bài kho `has_figure` = true hiện đúng chữ **"Đề gốc có hình vẽ; app chưa hiện hình của tài liệu."** ngay trên chữ đề, khi mở bài và trên bản nháp "Dùng bài" còn giữ nguyên chữ đề đó. Không phân loại bài "dựa vào hình" / "tham khảo"; không thêm vào thẻ danh sách; không hiện ảnh. Quá 60 phút thì dừng, chuyển về A và ghi nợ. Không rút bài (bỏ hướng C). **NỢ-SOL-S4-03:** hiện hình của tài liệu, chờ Harry. **NỢ-SOL-S4-04:** bản thầy cô tự lưu từ bài có hình chưa mang dòng báo. Vừa | Thầy cô đang thấy đề hỏi "trong hình vẽ" kèm lời giải và đáp án "khớp" mà không có hình, không có lời nào báo. Dòng này đúng với cả bài chỉ "tham khảo", và còn đúng dù Harry trả lời thế nào cho tới khi hình được hiện. A để nguyên chỗ gây hiểu sai; C bắt đọc tay và mất bài | Dev BE: trả cờ "đề gốc có hình" (kho hiện chỉ lưu `figure_file`, phải lưu thêm từ `has_figure` và nạp lại), hợp đồng, ca kiểm. Dev FE: hiện dòng, ca kiểm 390 px. BA: thêm tiêu chí. Tester: thử lại |
+| 2 · đổi đáp số ở "Chỉnh nháp" không sang "Soạn đề" (BUG-S4-02 = CR-S4-26) | **Vẫn là nợ NỢ-SOL-S4-02**, không sửa trong giai đoạn 4. Ưu tiên **High**: việc đầu của đợt kế; nêu rõ trong danh sách hạn chế khi demo. Vừa | Đã tái hiện: thay đổi đã nhận không vào đề chốt. "Soạn đề" vẫn hiện đúng đáp số sẽ lưu trước khi chốt (khác CR-S4-17, hoàn tác là lỗi phải sửa). Đồng bộ hai màn cần thiết kế, không vá nhanh được | Delivery Lead: ghi danh sách nợ, mức High. BA: ghi vào bảng hạn chế |
+| 3 · bs2-118: AC-S4-44 lệch BR-S2-01 (NX-02) | **Màn đúng.** Bài tự luận ghi "Chưa so bằng máy"; sửa tiêu chí. Vẫn giữ "Đề có thể có nhiều đáp án", nêu cả hai đáp số, không "Khớp". Cao | BR-S2-01 xét tự luận trước "không có đáp án"; một luật cho mọi bài | BA: sửa AC-S4-44. Tester: không mở lỗi |
+| 4 · tin "Chưa có bài lớp 11 …" còn sau "Bỏ lọc lớp" (NX-04) | **Nhận như hiện tại**, không thêm tin. Vừa | Phần trao đổi là lịch sử; thẻ lớp đã mất và danh sách có bài nên trạng thái hiện tại đọc được | Không ai |
+| 5 · AC-S4-21, 68, 71, 72 chưa thử trên màn | **Nhận "đã kiểm ở tầng API, chưa kiểm trên màn"**; không chặn đóng giai đoạn 4; không dựng dữ liệu riêng. Trạng thái trong bảng giữ TBD. Cao | Kho thật và AI giả lập không dựng được; đã có ca tự động tầng API cho cả bốn | Tester: ghi vào mục "Chưa kiểm", kèm tên ca API. BA: không |
+
+**Ví dụ nghiệm thu**
+- 1: mở `bs2-63` (hoặc `bs2-57`) → thấy "Đề gốc có hình vẽ; app chưa hiện hình của tài liệu." trên chữ đề; "Dùng bài" → bản nháp cũng có dòng đó. Mở `lop11-056` → không có dòng.
+- 3: mở `bs2-118` → "Chưa so bằng máy", không có "Đề không có đáp án để so", không có "Khớp".
+- 4: đang lọc "Lớp 11" còn 0 bài, bấm "Bỏ lọc lớp" → danh sách có bài, mất thẻ lớp; tin cũ vẫn nằm trong trao đổi.
+
+**Câu cho Harry (Delivery Lead đưa lên bảng):** "Kho có 597 bài mà đề gốc có hình vẽ; app chưa hiện hình nào, trước mắt chỉ ghi một dòng báo. Anh có cho app hiện hình chụp từ tài liệu không? Tốn gì: mới có tệp hình cho 128 bài (469 bài phải cắt thêm), ảnh phải để ngoài kho mã công khai, và anh chịu phần quyền dùng ảnh. Anh được gì: thầy cô làm và kiểm được những bài đề dựa vào hình. Cần anh trả lời: Cho hiện / Chưa. Không trả lời thì mặc định: chưa hiện, giữ dòng báo."
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.12 | 2026-12-29 | Thêm PO-119 chốt 5 điểm sau lượt bấm thử đầu SOL-S4 (K-GEOSOL135): dòng báo cho bài có hình, CR-S4-26 vẫn là nợ mức High, sửa AC-S4-44, nhận tin cũ và 4 mục chỉ kiểm tầng API; ghi nợ NỢ-SOL-S4-03, 04 | (PO) Mia |
 | v1.11 | 2026-12-29 | Thêm PO-118 chốt 15 điểm từ bản soát lại phần sửa (K-GEOSOL130): đổi mặc định ở câu loại lớp, đầu khối bản nháp từ bài kho, dòng báo lệch lớp trên bản nháp; ghi nợ NỢ-SOL-S4-01, 02 | (PO) Mia |
 | v1.10 | 2026-12-29 | Đính chính số liệu và ví dụ 6a ở PO-115 điểm 6 (đếm theo nguồn từng bước), thêm ví dụ 6c cho bài trộn; thêm PO-117 chốt 6 điểm đội quyết TẠM ở đợt sửa lọc lớp (K-GEOSOL128) | (PO) Mia |
 | v1.09 | 2026-12-29 | Thêm PO-116 chốt 6 chỗ bản soát mã nêu: câu bỏ lọc / phủ định lớp, "lớp 11 và 12", đề AI khác lớp đang lọc, bản lưu nguyên văn giữ lớp gốc, đề thầy cô dán, tập đếm hai nút lớp; sửa 3 câu ở PO-110 (K-GEOSOL124) | (PO) Mia |
