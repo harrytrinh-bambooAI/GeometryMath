@@ -11,3 +11,13 @@ lop11/de-tham-khao-cuoi-ki-2-toan-11-cd-nam-2023-2024-truong-thpt-si-ma-cai-1-la
 lop11/de-tham-khao-cuoi-ki-2-toan-11-knttvcs-nam-2023-2024-thpt-bao-yen-2-lao-cai.pdf	xong (6 câu hình đều thuộc dạng đủ)
 lop11/de-cuoi-ky-2-toan-11-nam-2024-2025-truong-chuyen-nguyen-tat-thanh-kon-tum.pdf	xong mã 111
 lop11/de-cuoi-ky-2-toan-11-nam-2024-2025-truong-thpt-pham-phu-thu-da-nang.pdf	xong mã 951
+# lượt K-GEODATA27 (lop11d11)
+lop11/500-bai-tap-chon-loc-the-tich-khoi-da-dien-le-minh-tam.pdf	một phần (trang 67,71,81,85,98,99,101,108,128,130,140,141,144,159,184,187,190,193,207,278 có mục giữ)
+lop11/chuyen-de-quan-he-vuong-goc-trong-khong-gian-toan-11-ctst.pdf	một phần (trang 175 có mục giữ)
+lop11c7/khoi-da-dien-the-tich-443.pdf	một phần (trang 373,382,392,397,398,406,429,431 có mục giữ)
+lop11c7/kntt-phan-nhat-linh-qhvg-11.pdf	một phần (trang 242,243,244,347,429,430,431,557,558 có mục giữ)
+# K-GEODATA27 trang đã gõ (kể cả mục bị loại) 500-bài: 66,67,71,81,85,98,99,101,108,128,130,140,141,144,159,184,187,190,193,207,278
+# K-GEODATA27 trang đã gõ (kể cả mục bị loại) 443: 373,376,382,388,392,397,398,402,403,406,429,431
+# K-GEODATA27 trang đã gõ (kể cả mục bị loại) PNL: 242,243,244,347,348,429,430,431,432,433,557,558,559
+# K-GEODATA27 trang đã gõ (kể cả mục bị loại) CTST: 175,683
+# K-GEODATA27 bổ sung: 500-bài trang 109 (câu 139, 140)
