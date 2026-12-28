@@ -1,5 +1,4 @@
 {"id": "bs1-0", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "a", "C": "C.TT.KHOI", "P": []}, {"id": "b", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
-{"id": "bs1-1", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "bs1-2", "E": [], "parts": [{"id": "a", "C": "C.TT.KHOI", "P": []}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
 {"id": "bs1-3", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "a", "C": "C.TT.KHOI", "P": []}, {"id": "b", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "day-du", "note": ""}
 {"id": "bs1-4", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
@@ -8,7 +7,6 @@
 {"id": "bs1-7", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "bs1-8", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "bs1-9", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TI-SO", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
-{"id": "bs1-10", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "so-luoc", "note": "lời giải dừng ở diện tích đáy; phương án B trùng C"}
 {"id": "bs1-11", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "bs1-12", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "bs1-13", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
@@ -62,6 +60,5 @@
 {"id": "bs1-61", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
 {"id": "bs1-62", "E": [["E.HINH-CHIEU", "S.CANH-DAY"], ["E.HINH-CHIEU", "S.CANH-BEN"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
 {"id": "bs1-63", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
-{"id": "bs1-64", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "day-du", "note": ""}
 {"id": "bs1-65", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
 {"id": "bs1-66", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "day-du", "note": "đề ghi MNPBCD (nguồn in sai, đúng là MNPABC)"}
