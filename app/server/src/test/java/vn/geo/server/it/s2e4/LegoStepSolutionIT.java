@@ -1296,6 +1296,93 @@ class LegoStepSolutionIT extends AbstractE1IT {
     assertThat(kept.path("solutionOrigin").isNull()).as(kept.toString()).isTrue();
   }
 
+  @Test
+  @DisplayName(
+      "PO-123 ví dụ 1 · bài gốc bị gỡ rồi mới chốt: nguồn theo lúc lưu, không tra từng bước")
+  void savedAfterBaseRemovedKeepsRecordedSource() throws Exception {
+    String mixed = "lop11-056";
+    String document = "lop11c7-ttsv-p15-vd16";
+    realSolutions(mixed, document);
+    importer.run(dir);
+    forgetSaved();
+
+    // web: 'ai' + không có nguồn bước -> "AI soạn"; 'nguon' -> "Từ tài liệu"
+    for (var e : Map.of(mixed, "ai", document, "nguon").entrySet()) {
+      String code = e.getKey();
+      String id = open();
+      call("/sessions/" + id + "/use", Map.of("itemCode", code));
+      remove(code);
+      JsonNode saved =
+          call("/sessions/" + id + "/save", Map.of("layers", Map.of("H", "H.CHOP"), "force", true));
+      String row = savedRow(saved);
+      JsonNode own = item("gv-" + row);
+      assertThat(own.path("solutionSource").asString()).as(code).isEqualTo(e.getValue());
+      assertThat(own.path("solutionOrigin").isNull()).as(own.toString()).isTrue();
+      assertThat(own.path("aiComposed").asBoolean(true)).as(code).isFalse();
+      assertThat(own.path("figureNotice").isNull()).as(code).isTrue();
+      assertThat(
+              text(
+                  "SELECT origin || ' ' || base_item_code FROM lego_contribution WHERE id = '"
+                      + row
+                      + "'"))
+          .isEqualTo("chinh-sua " + code);
+    }
+  }
+
+  @Test
+  @DisplayName("PO-123 ví dụ 2 · chỉ đổi đáp số: nguồn vẫn theo bài kho, đáp số máy chưa kiểm")
+  void changedAnswerKeepsOriginOfItem() throws Exception {
+    String mixed = "lop11-056";
+    realSolutions(mixed);
+    importer.run(dir);
+    forgetSaved();
+    String id = open();
+    String before =
+        call("/sessions/" + id + "/use", Map.of("itemCode", mixed))
+            .path("draft")
+            .path("solution")
+            .asString();
+    call("/sessions/" + id + "/messages", Map.of("text", "sửa đáp số thành 80°"));
+    JsonNode draft = call("/sessions/" + id + "/accept", Map.of()).path("draft");
+    assertThat(draft.path("machine").asString()).isEqualTo("unchecked");
+
+    JsonNode own = item(saveOwn(id));
+    assertThat(own.path("answer").asString()).isEqualTo("80°");
+    assertThat(own.path("solution").asString()).isEqualTo(before);
+    assertThat(own.path("solutionOrigin").asString("")).isEqualTo("mixed");
+    // web coi đáp số là "máy chưa kiểm" khi nhãn không phải 'nguon' và chưa đủ lượt kiểm
+    assertThat(own.path("solutionSource").asString()).isEqualTo("ai");
+    assertThat(own.path("confirmed").asInt()).isZero();
+  }
+
+  /** Bản đã lưu không bị dọn giữa các ca, mà một chữ đề chỉ lưu được một bản. */
+  private void forgetSaved() {
+    jdbc.sql("DELETE FROM lego_contribution WHERE owner_user_id = :t").param("t", TEACHER).update();
+  }
+
+  private void remove(String code) throws IOException {
+    for (String sub : List.of("items", "final")) {
+      try (var files = Files.list(dir.resolve(sub))) {
+        for (Path f : files.filter(p -> p.toString().endsWith(".jsonl")).toList()) {
+          List<String> kept = new java.util.ArrayList<>();
+          for (String line : Files.readAllLines(f)) {
+            if (line.isBlank() || !code.equals(mapper.readTree(line).path("id").asString())) {
+              kept.add(line);
+            }
+          }
+          Files.write(f, kept);
+        }
+      }
+    }
+    importer.run(dir);
+    assertThat(
+            text(
+                "SELECT count(*)::text FROM lego_item WHERE status = 'chot' AND code = '"
+                    + code
+                    + "'"))
+        .isEqualTo("0");
+  }
+
   private String saveOwn(String id) throws Exception {
     JsonNode saved =
         call("/sessions/" + id + "/save", Map.of("layers", Map.of("H", "H.CHOP"), "force", true));
