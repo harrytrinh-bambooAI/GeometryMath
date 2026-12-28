@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.02 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.03 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -219,9 +219,26 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Lý do: câu đã duyệt đủ dùng; chỉ lấp chỗ story còn thiếu để Dev không phải hỏi.
 - Dev BE: như story, thêm cờ có / không của PO-102. Dev FE: như story, thêm câu PO-102 và màu dòng cờ. Tin cậy vừa.
 
+### PO-107 · Bài đã đổi đáp án theo tính lại: nói rõ đáp án in, không gọi là "đáp án của đề" (tin cậy vừa; theo mặc định (a) của thẻ H-12 mục 1, chủ sản phẩm chưa trả lời; sửa PO-106 cho các bài này)
+- Bài thuộc diện này: bài trong kho mà đáp án đang dùng khác đáp án in trong tài liệu do tính lại (PO-92, PO-95). Xét theo bản ghi đáp án in dưới đây, KHÔNG theo cờ `nghi-dap-an-nguon-sai` (có bài đã đổi mà không mang cờ).
+| Chỗ | Câu hiện |
+|---|---|
+| Ý đã đổi đáp án, so ra khớp | "Khớp đáp án tính lại" (trung tính) thay "Khớp đáp án của đề" |
+| Ý đã đổi đáp án, so ra lệch | câu lệch giữ nguyên, nhãn "Đề:" đổi thành "Tính lại:" (hiện nay không có ca nào) |
+| Ý không đổi trong cùng bài | như cũ |
+| Dòng cảnh báo của bài | "Đáp án in trong tài liệu: <đáp án in>. Đang dùng đáp án tính lại — thầy cô kiểm lại." thay dòng "Nghi đáp án của đề sai" |
+- Dòng cảnh báo hiện một lần, màu cảnh báo, kể cả khi ý đó "Chưa so bằng máy". Câu PO-102 (AI đổi đáp án sau khi xem) vẫn thắng ở dòng trạng thái.
+- Bài mang cờ nghi mà vẫn giữ đáp án in: giữ nguyên "Nghi đáp án của đề sai", vì đáp án đang hiện đúng là đáp án bị nghi.
+- Nguồn "đáp án in" (việc dữ liệu cho BA, giao cùng đợt S2): tệp mới `artifacts/GEO/materials/input/solfix/ANSWER-PRINTED.jsonl`, mỗi bài một dòng `{"id": "...", "printed": "a) Đúng, b) Sai, ...", "parts": ["b"]}`. `printed` là đáp án in viết đọc được (không viết tắt ĐSSĐ); `parts` là các ý đã đổi, bài một ý để `[""]`. BA lấy từ dòng `field: note` của `solfix/REVIEW-PO92.jsonl` (29 bài), đọc tay từng dòng; bài nguồn không in đáp án thì không ghi. BA soát thêm các bài mang cờ còn lại xem có bài nào đã đổi đáp án ở sổ soát khác.
+- Dev BE: nạp tệp này trong `make lego-import`, trả đáp án in (cả bài) và cờ "đã đổi" theo từng ý. Không tự đọc chữ tự do ở dòng `note`. Dòng sai định dạng hoặc `id` lạ thì báo trong báo cáo nạp. Ca kiểm: `lop11-056` chỉ ý b đổi câu; một bài mang cờ không có bản ghi giữ câu cũ.
+- Dev FE: thêm câu "Khớp đáp án tính lại", dòng đáp án in và nhãn "Tính lại:"; chữ công thức trong đáp án in dựng như đáp án.
+- Lý do: "khớp đáp án của đề" với đáp án đã sửa không phải so độc lập, và dòng "nghi sai" khiến thầy cô tưởng đáp án đang hiện bị nghi.
+- OUT: bản đã lưu, bản nháp và màn học sinh không có dòng này; người dùng thấy đáp án như hiện nay.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-28 | Thêm PO-107: bài đã đổi đáp án theo tính lại hiện đáp án in, không gọi là "đáp án của đề" (K-GEOSOL89) | (PO) Mia |
 | v1.02 | 2026-12-28 | PO-101 viết lại theo Harry 28/12 22:29 (chuyển lượt kiểm khi chữ trùng); thêm PO-104 (lỗi CR-S1-01), PO-105 (lỗi CR-S1-05), PO-106 (câu chữ S2) (K-GEOSOL89) | (PO) Mia |
 | v1.01 | 2026-12-28 | Thêm PO-99…PO-103: dòng đầu khối, băng bài trộn, lượt kiểm cũ, `first_final`, duyệt G2 / G3 (K-GEOSOL69) | (PO) Mia |
 | v1.00 | 2026-12-28 | Tạo: hiện trạng app, PO-86…PO-91, 6 story sơ bộ, 1 câu cho Harry | (PO) Mia |
