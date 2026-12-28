@@ -1,4 +1,4 @@
-# Phiên bản: v1.6 · 2026-12-26 (v1.6: khóa /account/features K-GEODEMO4; v1.5: catalogItems, suggestionNote K-GEOUX39; v1.4: khóa màn "Soạn đề" K-GEOUX33; v1.3: gộp v1.2 của T-261128-52 và T-261128-53; v1.2: bảng exam_* và khóa form ra đề S5-E2 — runner-T-261128-52 / khóa/cột S5-E1 giáo án — runner-T-261128-53; v1.1: thêm api aiOff, PO-85; hasPassword, PO-72 — runner-fix-po27) · US-S3E5-03 danh sách trường dữ liệu được phép thu (BR-S3E5-30).
+# Phiên bản: v1.7 · 2026-12-28 (v1.7: 15 cột V889–V891 và khóa SOL-S2 K-GEOSOL101; v1.6: khóa /account/features K-GEODEMO4; v1.5: catalogItems, suggestionNote K-GEOUX39; v1.4: khóa màn "Soạn đề" K-GEOUX33; v1.3: gộp v1.2 của T-261128-52 và T-261128-53; v1.2: bảng exam_* và khóa form ra đề S5-E2 — runner-T-261128-52 / khóa/cột S5-E1 giáo án — runner-T-261128-53; v1.1: thêm api aiOff, PO-85; hasPassword, PO-72 — runner-fix-po27) · US-S3E5-03 danh sách trường dữ liệu được phép thu (BR-S3E5-30).
 # Mỗi dòng: loại<TAB>thực thể<TAB>trường<TAB>lý do<TAB>mã quyết định. loại db = bảng.cột; api = khóa JSON.
 # Tên khớp mẫu cấm chỉ được có khi lý do bắt đầu bằng "NGOẠI LỆ". Thêm trường mới: thêm dòng ở đây, có lý do và mã PO-nn.
 # Test: quality/AllowedFieldsTest (quét tĩnh API), it/s3e5/AllowedFieldsS3E5IT (cột CSDL, gọi API thật).
@@ -2019,6 +2019,21 @@ db	lego_item_solution	text_key	Băm chữ đề + lời giải (nối bản nhá
 db	lego_item_solution	content_hash	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
 db	lego_item_solution	loaded_at	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
 db	lego_item	step_source	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_answer_printed	item_code	Kho bài Lego dùng chung: đáp án in trong tài liệu của bài đã đổi đáp án, chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-107
+db	lego_answer_printed	printed	Kho bài Lego dùng chung: đáp án in trong tài liệu của bài đã đổi đáp án, chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-107
+db	lego_answer_printed	parts	Kho bài Lego dùng chung: đáp án in trong tài liệu của bài đã đổi đáp án, chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-107
+db	lego_check_carried	item_code	Sổ lệnh nạp: bài đã chuyển lượt kiểm sang bản chia bước (mã bài, thời điểm nạp); không chứa dữ liệu cá nhân	PO-101
+db	lego_check_carried	carried_at	Sổ lệnh nạp: bài đã chuyển lượt kiểm sang bản chia bước (mã bài, thời điểm nạp); không chứa dữ liệu cá nhân	PO-101
+db	lego_item_solution	check_key	Khoá lượt kiểm theo chữ lời giải: chỉ mã băm, mã bản và mốc ghi; không gắn người, không gắn trường; không chứa dữ liệu cá nhân	PO-104
+db	lego_solution_key	text_key	Khoá lượt kiểm theo chữ lời giải: chỉ mã băm, mã bản và mốc ghi; không gắn người, không gắn trường; không chứa dữ liệu cá nhân	PO-104
+db	lego_solution_key	result_key	Khoá lượt kiểm theo chữ lời giải: chỉ mã băm, mã bản và mốc ghi; không gắn người, không gắn trường; không chứa dữ liệu cá nhân	PO-104
+db	lego_solution_key	check_key	Khoá lượt kiểm theo chữ lời giải: chỉ mã băm, mã bản và mốc ghi; không gắn người, không gắn trường; không chứa dữ liệu cá nhân	PO-104
+db	lego_solution_key	carried	Khoá lượt kiểm theo chữ lời giải: chỉ mã băm, mã bản và mốc ghi; không gắn người, không gắn trường; không chứa dữ liệu cá nhân	PO-104
+db	lego_solution_key	created_at	Khoá lượt kiểm theo chữ lời giải: chỉ mã băm, mã bản và mốc ghi; không gắn người, không gắn trường; không chứa dữ liệu cá nhân	PO-104
+db	lego_doc_check	org_id	Màn Soạn đề của giáo viên: phiên bản sổ lời giải gắn khoá lượt kiểm, theo trường; tài liệu thuộc một giáo viên (nối gián tiếp qua solution_doc), không lưu mã người; không thu dữ liệu học sinh	PO-104
+db	lego_doc_check	doc_id	Màn Soạn đề của giáo viên: phiên bản sổ lời giải gắn khoá lượt kiểm, theo trường; tài liệu thuộc một giáo viên (nối gián tiếp qua solution_doc), không lưu mã người; không thu dữ liệu học sinh	PO-104
+db	lego_doc_check	version	Màn Soạn đề của giáo viên: phiên bản sổ lời giải gắn khoá lượt kiểm, theo trường; tài liệu thuộc một giáo viên (nối gián tiếp qua solution_doc), không lưu mã người; không thu dữ liệu học sinh	PO-104
+db	lego_doc_check	check_key	Màn Soạn đề của giáo viên: phiên bản sổ lời giải gắn khoá lượt kiểm, theo trường; tài liệu thuộc một giáo viên (nối gián tiếp qua solution_doc), không lưu mã người; không thu dữ liệu học sinh	PO-104
 api	api	flag	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
 api	api	flagged	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
 api	api	myReports	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
