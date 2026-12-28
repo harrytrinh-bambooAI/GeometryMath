@@ -1,6 +1,6 @@
 # Soát code app SOL-S4: lớp, lọc lớp, "AI soạn 100%", icon nguồn (K-GEOSOL121) · (Tech Lead) Ben
 
-Phiên bản: v1.02 · 2026-12-29
+Phiên bản: v1.03 · 2026-12-29
 
 Phạm vi: `git diff 19f667a..43fccc0 -- app` (commit app cuối: `1efa162`). Commit `9b6d3c9` (Justin, đọc `overrides`) vào sau lúc bắt đầu soát: chỉ đọc diff. Số dòng theo `43fccc0`. Chỉ báo lỗi, không sửa.
 
@@ -284,9 +284,49 @@ Dấu "AI soạn 100%" còn dựa vào mã băm chữ đề, chỉ bỏ khoảng
 - Không đối chiếu `parse_query.py` với Java từng dòng; chỉ dựa vào GOLD và SAID.
 - Hành vi của AI thật (CR-S4-31, NG-9).
 
+## Soát lần 4 (v1.03)
+
+Phạm vi: `git diff e7e6807..HEAD -- app/web/src app/server/src/main` (11 tệp, +190 −45; `dd61ff3`, `bc8a71b`, `7cd5230`, `71fce67`, `fd14cf2`). Tiêu chí: PO v1.17 (PO-121, 123, 124), story v1.08 (BR-S4-14, 19, 20; AC-S4-64, 65, 137…160), hợp đồng v1.20 §14.4, hai quyết định tạm (i), (ii) của phiên điều phối. Chỉ đọc mã và ca, không chạy gì. `S` = `app/server/src/main/java/vn/geo/server/content/internal/lego/service`, `W` = `app/web/src/features/s2e4/lego`.
+
+**Tổng: CR-S4-27, 28 sửa đúng · lỗi mới: cao 0 · vừa 0 · thấp 2 · nghi ngờ 3.**
+
+### Bản sửa của lần 3
+
+| Mã | Trạng thái | Tệp:dòng | Ca khoá (suy từ nội dung ca) |
+|---|---|---|---|
+| CR-S4-27 | ĐÃ SỬA ĐÚNG | `S/LegoSolutionService.java` `present` (dòng 334); `S/LegoSaveService.java:146`; `S/LegoSessionService.java:1604`. Hai nơi gọi bài gốc theo mã của phiên đều đã chặn | `LegoFigureIT.removedBaseKeepsSession` (xem, nhắn, nhận, hoàn tác, chốt); `LegoStepSolutionIT.savedAfterBaseRemovedKeepsRecordedSource` |
+| CR-S4-28 | ĐÃ SỬA ĐÚNG | `S/LegoSolutionService.java` `own`, `baseOrigin`; `S/LegoSessionService.java:674` đọc lại từ đó; `W/solution.ts` nhánh `gv-` | `LegoStepSolutionIT.differentSavedSolutionHasOwnOrigin`, `changedAnswerKeepsOriginOfItem`; `solution.test.ts` |
+
+### Lỗi mới
+
+| Mã | Mức | Tệp:dòng | Mô tả | Kịch bản tái hiện | Hướng sửa |
+|---|---|---|---|---|---|
+| CR-S4-33 | thấp (chỉ AI giả lập) | `W/logic.ts` `mockTag`; `S/LegoSessionService.java:658-660` | Thẻ "AI soạn (giả lập)" dựa vào `aiComposed` (AI soạn 100%), không phải "bản nháp do Tạo mới tạo ra" (quyết định (i), AC-S4-160). Sai cả hai chiều | (a) "Tạo mới với AI" → "Chốt đề" → mở bản lưu `gv-…` → "Dùng bài": bản nháp từ bản lưu vẫn có thẻ vàng. (b) "Tạo mới với AI" → nhắn "sửa đáp số thành 80°" → nhận: thẻ vàng mất dù đề, lời giải vẫn là mẫu giả lập | Máy chủ trả cờ "nháp này do Tạo mới" (`aiCreated` hiện tính theo phiên và không xoá khi "Dùng bài", nên phải kèm `baseItemCode` rỗng) |
+| CR-S4-34 | thấp | `W/logic.ts` `canFinalize`; `W/ItemPanel.tsx:417` | Bài cờ `de-thieu-du-kien` không có đáp số chung nay chốt được, bản nháp không còn dòng cờ mà ghi "thầy cô xem kết quả trong lời giải". Trước đây nút mờ. 7 mã: `l11d3-5`, `l11d3-103`, `l11d4-37`, `l11d4-110`, `oxd3-6`, `oxd3-77`, `oxd5-116` | "Dùng bài" `oxd5-116` → câu trên hiện, "Chốt đề" bật → chốt được một đề thiếu toạ độ; lời giải ghi "Không xác định được", không có cảnh báo nào ở nháp, màn đã chốt, bản lưu | PO chọn: chặn chốt, hay mang dòng cờ sang nháp (PO-124 điểm 1 chưa xét nhóm này) |
+
+### Nghi ngờ (chưa chứng minh)
+
+| Mã | Tệp:dòng | Nội dung | Cách thử trên màn |
+|---|---|---|---|
+| NG-12 | `W/logic.ts` `bubbleText`; `S/LegoSessionService.java:618` | Câu trả lời CHỈ là câu hỏi thì bong bóng giữ nguyên (chủ ý trong mã), nên câu hỏi hiện ở cả bong bóng và thẻ; BR-S4-14 viết "đúng một lần". PO-124 điểm 5 chỉ nêu ví dụ có câu báo | Phiên mới, gõ một câu chỉ nhận ra hình mà chưa đủ để gợi ý; đếm số lần câu hỏi hiện ở màn rộng và 390 px mở khung trao đổi |
+| NG-13 | `W/logic.ts` `bubbleText` | Cắt mọi bong bóng cũ có đuôi trùng câu hỏi đang hiện, không chỉ bong bóng cuối: lịch sử trao đổi đổi theo thẻ | Trả lời hai lượt cùng được hỏi một câu, xem bong bóng lượt đầu; rồi qua câu hỏi khác xem nó có hiện lại câu cũ không |
+| NG-14 | `W/ItemPanel.tsx:417` | Bản nháp mở từ bản lưu lấy nhãn đáp số theo trạng thái máy kiểm của phiên bản lời giải; nếu phiên bản đó "đã kiểm" mà thầy cô đã tự đổi đáp số thì có thể ghi "Đáp số:" | "Tạo mới với AI" → đổi đáp số → nhận → xem nhãn; chốt → mở bản lưu → "Dùng bài" → xem nhãn |
+
+Lỗi có từ trước (không tính): `S/LegoSaveService.java:119-139`: "Dùng bài" một bản lưu, chỉ đổi đáp số rồi "Chốt đề" thì chữ đề trùng khoá cũ, máy trả bản cũ và không ghi đáp số mới, trong khi màn đã chốt hiện đáp số mới. Nên thử trên màn cùng lượt PO-124 điểm 2.
+
+### Đã soát, không thấy lỗi
+- `canFinalize` và máy chủ: `lego_contribution.answer` cho phép null; máy chủ không đòi đáp số; đề xuất chờ vẫn bị 409. `NoAnswer` có ở màn nháp và màn sau chốt, không hiện khi chưa có lời giải.
+- `answerChecked` với `gv-`: chỉ một nơi gọi (ô đáp số ở "Tìm đề"); bản lưu không đáp số không có ô (quyết định (ii)).
+- Băng và đầu khối PO-121 cho bản nháp trộn và bản lưu trộn: `mixedDraft` không lan sang bài kho mở từng bước; "báo sai" và đủ lượt kiểm vẫn thắng.
+- `LegoViews.Item.origin` chép đủ trường, đúng thứ tự. `steps` chỉ đổi phạm vi truy cập.
+
+### Phần chưa soát
+- Không chạy ca, không dựng máy chủ, không mở trình duyệt. Không soát tệp ca mới ngoài việc đọc ca khoá CR-S4-27, 28. "Kho của tôi" (s2e6) chỉ grep, không đọc màn chi tiết; in, xuất không đụng trong dải.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-29 | Soát lần 4, mã chạy `e7e6807..HEAD`: CR-S4-27, 28 sửa đúng; lỗi mới CR-S4-33, 34 (thấp), NG-12…14 (K-GEOSOL159). Nội dung cũ giữ nguyên | (Tech Lead) Ben |
 | v1.02 | 2026-12-29 | Soát lần 3, phần đổi `8168773..e7e6807`: 18 mục cũ (14 đúng, 2 chưa đủ, 2 chưa sửa do PO nhận); lỗi mới CR-S4-27…32, NG-7…11; ý kiến về 5 mã cha, dừng lúc khởi động, phép so chữ đề (K-GEOSOL145). Nội dung v1.00, v1.01 giữ nguyên | (Tech Lead) Ben |
 | v1.01 | 2026-12-29 | Soát lại phần sửa tới `8168773`: 21 đúng, 3 chưa đủ, 1 chưa sửa, 1 không còn áp dụng; lỗi mới CR-S4-15…26, NG-5, NG-6 (K-GEOSOL129). Nội dung v1.00 giữ nguyên | (Tech Lead) Ben |
 | v1.00 | 2026-12-29 | Bản đầu, soát tới `43fccc0` | (Tech Lead) Ben |
