@@ -1,0 +1,9 @@
+{"id": "l11d6-89", "target": "l11d6-89#/result", "type": "dap-an-sai", "status": "applied", "how": "dòng cu-: câu kết 'Chọn đáp án B' của tài liệu thành bước source s3 (nguyên văn), 4 bước AI s4–s7 tính lại, result nhãn ai = C, final C, giữ cờ nghi-dap-an-nguon-sai; đáp án kho (items / solfix) do BA Kane đổi (3a30231)"}
+{"id": "l11d14-5", "target": "l11d14-5#/s1", "type": "lap-luan-sai", "status": "applied", "how": "chèn 1 bước AI sau s1 (S = 4πR², tỉ số 4, chọn C); không cờ; chữ tài liệu giữ nguyên"}
+{"id": "lop11-110", "target": "lop11-110#b/s5", "type": "lap-luan-sai", "status": "applied", "how": "chèn 1 bước AI sau s5 của ý b (BD ⊥ AC, BD ⊥ AA' nên BD ⊥ (ACC'A')); không cờ; chữ tài liệu giữ nguyên"}
+{"id": "lop11-119", "target": "lop11-119#/result", "type": "dap-an-kho-cu", "status": "ba-kane", "how": "sửa answer trong items: việc của BA Kane (BA Celine không đụng items)"}
+{"id": "ck5-t2", "target": "ck5-t2#/s2", "type": "loi-go-de", "status": "skip", "how": "chữ x thừa là chữ đề: giữ theo bản in; note của dòng cu- đã ghi 'hiểu MB/BB' = 1/2'"}
+{"id": "lop11-008", "target": "lop11-008#b/s2", "type": "loi-go-tai-lieu", "status": "applied", "how": "chèn 1 bước AI ngắn sau s2 của ý b: đường vuông góc là A'I; chữ tài liệu giữ nguyên"}
+{"id": "lop11-009", "target": "lop11-009#a/s2", "type": "loi-go-tai-lieu", "status": "applied", "how": "chèn 1 bước AI ngắn sau s2 của ý a: h = a√34/2; chữ tài liệu giữ nguyên"}
+{"id": "l11d3-11", "target": "l11d3-11#b/s1", "type": "loi-go-tai-lieu", "status": "applied", "how": "chèn 1 bước AI sau s1 của ý b: AO = CO = SO; chữ tài liệu giữ nguyên"}
+{"id": "t4-on8-ds2", "target": "t4-on8-ds2#b/s1", "type": "loi-go-tai-lieu", "status": "applied", "how": "chèn 1 bước AI sau s1 của ý b: AO = CO = SO; chữ tài liệu giữ nguyên"}

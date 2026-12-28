@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""merge_ai_parts.py · Phiên bản: v1.02 · 2026-12-28 · (BA) Celine · K-GEOSOL62, K-GEOSOL71
+"""merge_ai_parts.py · Phiên bản: v1.04 · 2026-12-28 · (BA) Celine · K-GEOSOL62, K-GEOSOL71, K-GEOSOL78
 
 Chèn phần do AI soạn (worklist/ai-cu<N>.out.jsonl) vào đúng dòng source/cu-<lô>.jsonl.
 
@@ -8,12 +8,19 @@ Chèn phần do AI soạn (worklist/ai-cu<N>.out.jsonl) vào đúng dòng source
   python3 merge_ai_parts.py --write         # ghi source/cu-*.jsonl và gỡ bài đã đủ ý khỏi worklist/legacy-ai.jsonl
   python3 merge_ai_parts.py --out TỆP ...   # tệp đầu vào khác (ví dụ worklist/ai-cu1.out.jsonl)
 
-Ba kiểu dòng đầu vào (trường "kind"; không có thì coi là "y-thieu"):
+Bốn kiểu dòng đầu vào (trường "kind"; không có thì coi là "y-thieu"):
 - "y-thieu": {id, part, steps:[{text}], result:{value,text}, check:{method,note}, confidence?, note?, hold?, flag?, flag_note?}
   Chỉ chèn vào ý đang rỗng (steps: [] và result.value: null). Bước mới s1, s2… nhãn "ai"; result nhãn "ai".
 - "bo-sung": {id, part, insert:[{before_first:true | after_sid:"sN", anchor?, text}], check, confidence?, note?, own?, src?}
   Thêm bước nhãn "ai" vào TRƯỚC bước đầu hoặc ngay SAU bước sN (sN tính theo các bước đang có trước khi chèn; "anchor" = đoạn đầu
-  của bước sN để chắc đúng chỗ). Nhiều bước cùng chỗ giữ thứ tự khai. Đánh lại sid liên tục. KHÔNG đụng result.
+  của bước sN để chắc đúng chỗ). Nhiều bước cùng chỗ giữ thứ tự khai. Đánh lại sid liên tục. KHÔNG đụng result,
+  trừ khi dòng có "set_value": "X" (đáp án đã được QC / PO cho đổi): chỉ đổi result.value của ý đó và ghép lại final,
+  chữ result.text giữ nguyên; chỉ nhận khi bài đang mang cờ nghi-dap-an-nguon-sai (cờ được giữ).
+- "ket-qua-ai": {id, part, steps:[{text}], result:{value,text}, check, confidence?, note?}: ý mà kết quả tài liệu in đã được
+  tính lại ra giá trị khác (bài phải đang mang cờ nghi-dap-an-nguon-sai, cờ được giữ). Câu kết luận của tài liệu đang nằm ở
+  result.text (text_src cut-head / cut-tail) được chuyển thành BƯỚC nhãn source, nguyên văn, ở đầu / ngay sau bước source cuối
+  (đúng vị trí trong chuỗi gốc, nên phép ghép nguyên văn không đổi); các bước AI trong "steps" chưa có thì nối vào cuối ý;
+  result thành {origin: "ai", value, text} (không còn text_src). sid được đánh lại.
 - "skip": {id, part?, reason, own?, src?, flag?, flag_note?}: không chèn gì; chỉ gắn cờ / note nếu có.
 Luật chung:
 - Chữ và thứ tự của bước nhãn source, result nhãn source, chep_de: không đổi (script tự so trước khi ghi). Bước nhãn ai có từ trước: không đổi chữ.
@@ -27,6 +34,8 @@ Luật chung:
   Ghi bằng tệp tạm rồi đổi tên.
 
 Lịch sử:
+  v1.04 · 2026-12-28 · kiểu "ket-qua-ai": câu kết của tài liệu thành bước source, kết quả tính lại nhãn ai · (BA) Celine
+  v1.03 · 2026-12-28 · "set_value" cho dòng bo-sung (đổi result.value theo QC, giữ chữ và cờ) · (BA) Celine
   v1.02 · 2026-12-28 · kiểu "bo-sung" (chèn bước giữa các bước nguồn) và "skip"; đọc lại tệp lúc ghi; mặc định đợt cu2 · (BA) Celine
   v1.01 · 2026-12-28 · thêm flag / flag_note ở dòng đầu vào (bài lệch đáp án kho, giữ kết quả) · (BA) Celine
   v1.00 · 2026-12-28 · tạo cho đợt cu1 (40 ý của 37 bài) · (BA) Celine
@@ -57,11 +66,26 @@ def write_atomic(path, lines):
     os.replace(tmp, path)
 
 
-def source_view(row):
-    """Phần nhãn source của một dòng: chữ + thứ tự bước, kết quả, chep_de (không kể sid)."""
-    return [(p['part'], [s['text'] for s in p['steps'] if s.get('origin') == 'source'],
-             p['result'] if p['result'].get('origin') == 'source' and p['result'].get('value') is not None else None,
-             p.get('chep_de')) for p in row['parts']]
+def source_view(row, free=None):
+    """Phần nhãn source của một dòng: dãy chữ nguồn theo thứ tự ghép (câu kết cut-head + bước source + câu kết cut-tail),
+    kết quả, chep_de (không kể sid). free: {ý: 'value'} = được đổi result.value (set_value);
+    {ý: 'all'} = result chuyển sang nhãn ai (ket-qua-ai), khi đó chỉ so dãy chữ nguồn."""
+    free = free or {}
+    out = []
+    for p in row['parts']:
+        r = p['result']
+        src = r.get('origin') == 'source'
+        pieces = [s['text'] for s in p['steps'] if s.get('origin') == 'source']
+        if src and r.get('text_src') == 'cut-head':
+            pieces = [r['text']] + pieces
+        if src and r.get('text_src') == 'cut-tail':
+            pieces = pieces + [r['text']]
+        how = free.get(p['part'])
+        res = None
+        if src and r.get('value') is not None and how != 'all':
+            res = {k: v for k, v in r.items() if not (k == 'value' and how == 'value')}
+        out.append((p['part'], pieces, res, p.get('chep_de')))
+    return out
 
 
 def is_empty(p):
@@ -99,6 +123,7 @@ def merge_row(row, adds, fmt):
     new, err = copy.deepcopy(row), []
     parts = {p['part']: p for p in new['parts']}
     done, same, sup = [], [], []                    # ý thiếu vừa chèn · đã có từ trước · bổ sung vừa chèn (kèm sid mới)
+    free, redo = {}, []                             # ý được đổi result · ý vừa đổi sang kết quả AI
     for a in adds:
         kind = a.get('kind', 'y-thieu')
         if kind == 'skip':
@@ -107,6 +132,26 @@ def merge_row(row, adds, fmt):
         p = parts.get(a['part'])
         if p is None:
             err.append('không có ý %r' % a['part'])
+        elif kind == 'ket-qua-ai':
+            r, want = p['result'], {'origin': 'ai', 'value': a['result']['value'], 'text': a['result']['text']}
+            have = {s['text'] for s in p['steps'] if s['origin'] == 'ai'}
+            more = [s['text'] for s in a.get('steps', []) if s['text'] not in have]
+            if r == want and not more:
+                same.append(a)
+            elif r.get('origin') != 'source' or new.get('flag') != 'nghi-dap-an-nguon-sai':
+                err.append('ý %r: ket-qua-ai cần result nhãn source và cờ nghi-dap-an-nguon-sai' % a['part'])
+            else:
+                steps = [dict(s) for s in p['steps']]
+                if r.get('text_src') == 'cut-head':
+                    steps.insert(0, {'sid': '', 'origin': 'source', 'text': r['text']})
+                elif r.get('text_src') == 'cut-tail':
+                    last = max([k for k, s in enumerate(steps) if s['origin'] == 'source'], default=-1)
+                    steps.insert(last + 1, {'sid': '', 'origin': 'source', 'text': r['text']})
+                steps += [{'sid': '', 'origin': 'ai', 'text': t} for t in more]
+                p['steps'] = renum(steps)
+                p['result'] = want
+                free[a['part']] = 'all'
+                redo.append((a, [s['sid'] for s in p['steps'] if s['origin'] == 'ai' and s['text'] in more]))
         elif kind == 'bo-sung':
             texts = [x['text'] for x in a['insert']]
             have = [s for s in p['steps'] if s['origin'] == 'ai' and s['text'] in texts]
@@ -142,15 +187,27 @@ def merge_row(row, adds, fmt):
                 same.append(a)
             else:
                 err.append('ý %r đã có lời giải (nguồn hoặc AI khác): không chèn' % a['part'])
+    for a in adds:
+        if 'set_value' in a and not err and free.get(a['part']) != 'all' and parts[a['part']]['result'].get('origin') == 'source':
+            p = parts[a['part']]
+            if p['result'].get('value') != a['set_value']:
+                if new.get('flag') != 'nghi-dap-an-nguon-sai':
+                    err.append('ý %r: set_value chỉ nhận khi bài mang cờ nghi-dap-an-nguon-sai' % a['part'])
+                else:
+                    p['result']['value'] = a['set_value']
+                    free[a['part']] = 'value'
     if err:
         return None, err, 0, 0
     complete = not any(is_empty(p) for p in new['parts'])
     notes = []
     if done:
         notes.append('ý %s do AI soạn (%s)' % (', '.join(a['part'] for a in done), DATE))
+    for a, sids in redo:
+        notes.append('%skết quả do AI tính lại (%s)%s' % ('ý %s: ' % a['part'] if a['part'] else '', DATE,
+                                                       ', thêm bước %s' % ', '.join(sids) if sids else ''))
     for a, sids in sup:
         notes.append('%sbước %s do AI bổ sung (%s)' % ('ý %s: ' % a['part'] if a['part'] else '', ', '.join(sids), DATE))
-    notes += ['%s%s' % ('ý %s: ' % a['part'] if a['part'] else '', a['note']) for a in done + [x for x, _ in sup] if a.get('note')]
+    notes += ['%s%s' % ('ý %s: ' % a['part'] if a['part'] else '', a['note']) for a in done + [x for x, _ in sup + redo] if a.get('note')]
     flags = [a for a in adds if a.get('flag')] if complete else []
     if flags:
         if new.get('flag') in (None, PARTIAL):
@@ -161,12 +218,12 @@ def merge_row(row, adds, fmt):
     notes = [n for n in notes if n not in (new.get('note') or '')]
     if notes:
         new['note'] = '; '.join(([new['note']] if new.get('note') else []) + notes)
-    worked = done + [x for x, _ in sup]
+    worked = done + [x for x, _ in sup + redo]
     if worked:
         chk = dict(new.get('check') or {})
         prev = chk.get('ai') or {}
         cn = ([prev['note']] if prev.get('note') else []) + [
-            '%s (%s): %s' % (('ý %s' % a['part'] if a['part'] else 'bài') + (' bổ sung' if a.get('kind') == 'bo-sung' else ''),
+            '%s (%s): %s' % (('ý %s' % a['part'] if a['part'] else 'bài') + (' bổ sung' if a.get('kind') == 'bo-sung' else ' tính lại' if a.get('kind') == 'ket-qua-ai' else ''),
                              a['check']['method'], a['check'].get('note', '')) for a in worked]
         ms = ([prev['method']] if prev.get('method') else []) + [a['check']['method'] for a in worked]
         cf = ([prev['confidence']] if 'confidence' in prev else []) + [a['confidence'] for a in worked if 'confidence' in a]
@@ -174,7 +231,7 @@ def merge_row(row, adds, fmt):
         if cf:
             chk['ai']['confidence'] = min(cf)
         new['check'] = chk
-    if complete and done:
+    if complete and (done or free):
         values = [p['result']['value'] for p in new['parts']]
         ids = [p['part'] for p in new['parts']]
         if fmt == 'DS' or (fmt is None and all(v in ('Đ', 'S') for v in values)):
@@ -185,14 +242,14 @@ def merge_row(row, adds, fmt):
             new['final'] = '; '.join('%s) %s' % z for z in zip(ids, values))
     if new == row:
         return None, [], 0, 0
-    if source_view(new) != source_view(row):
+    if source_view(new, free) != source_view(row, free):
         return None, ['phần nhãn source bị đổi'], 0, 0
     old_ai = [[s['text'] for s in p['steps'] if s['origin'] == 'ai'] for p in row['parts']]
-    ins_t = {x['text'] for a, _ in sup for x in a['insert']}
+    ins_t = {x['text'] for a, _ in sup for x in a['insert']} | {s['text'] for a, sids in redo for s in parts[a['part']]['steps'] if s['sid'] in sids}
     now_ai = [[s['text'] for s in p['steps'] if s['origin'] == 'ai' and s['text'] not in ins_t] for p in new['parts']]
     if any(o and o != n for o, n in zip(old_ai, now_ai)):
         return None, ['bước nhãn ai có từ trước bị đổi'], 0, 0
-    return new, [], len(done), len(sup)
+    return new, [], len(done), len(sup) + len(redo)
 
 
 def main(argv):
