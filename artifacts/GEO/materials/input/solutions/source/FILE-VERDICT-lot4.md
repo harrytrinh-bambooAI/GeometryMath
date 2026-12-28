@@ -1,0 +1,53 @@
+Phiên bản: v1.00 · 2026-12-28
+
+# Kết luận theo tệp, đợt 4 (BA Kane, K-GEOSOL13)
+
+| Tệp | Số bài | Lời giải từng bước? | Trang đã xem ảnh | Kết luận |
+|---|---|---|---|---|
+| oxyz/luyen-ky-nang-toan-12-vector-va-he-truc-toa-do-trong-khong-gian.pdf | 71 | Không | 1-38 (ảnh) | NOSOL cả tệp: tài liệu luyện kỹ năng chỉ có đề trắc nghiệm, đáp án gạch chân trong phương án; bìa ghi đáp án chi tiết phải liên hệ tác giả |
+| oxyz/luyen-ky-nang-ung-dung-thuc-te-vector-va-he-truc-toa-do-trong-khong-gian.pdf | 58 | Không | 1-22 (ảnh) | NOSOL cả tệp: tài liệu ứng dụng thực tế chỉ có đề trắc nghiệm, đáp án gạch chân; không có bước giải, bìa ghi đáp án chi tiết phải liên hệ tác giả |
+| oxyz/luyen-ky-nang-trac-nghiem-dung-sai-vector-va-he-truc-toa-do-trong-khong-gian.pdf | 14 | Không | 1-34 (ảnh) | NOSOL cả tệp: tài liệu đúng/sai chỉ có đề, không có bảng đáp án hay bước giải; bìa ghi đáp án chi tiết phải liên hệ tác giả |
+| oxyz/luyen-tap-chung-toan-12-vector-va-he-truc-toa-do-trong-khong-gian.pdf | 4 | Không | 1-34 (ảnh) | NOSOL cả tệp: tài liệu "luyện tập chung" chỉ có đề (TN, đúng/sai, trả lời ngắn), đáp án TN gạch chân; không có bước giải, bìa ghi đáp án chi tiết phải liên hệ tác giả |
+| lop11c7/le-van-doan-mat-non-tru-cau.pdf | 38 | Một phần (chỉ ví dụ mẫu, không trùng 38 bài) | 1-12, 25-72 (ảnh) | NOSOL cả 38 bài: chỉ một số ví dụ mẫu đầu mỗi dạng (tr.1, 3, 5, 8, 28, 30, 37, 39-41, 43) có lời giải, không ví dụ nào trùng đề với 38 bài này; các bài này nằm ở phần mặt cầu ngoại tiếp (tr.47-52, ô giải để trống) và đề rèn luyện (tr.53-72, chỉ bảng đáp án) |
+| lop11/bo-de-danh-gia-chat-luong-toan-11-chu-de-quan-he-song-song-trong-khong-gian.pdf | 26 | Không | 1-63 (ảnh) | NOSOL cả tệp: bộ đề không có phần lời giải; chữ "Lời giải" ở tr.6 và tr.25 chỉ là nhãn để trống, sau mỗi đề là "Hết", không có đáp án hay bước giải |
+| lop11/de-cuoi-hoc-ky-2-toan-11-nam-2023-2024-truong-thpt-tran-cao-van-quang-nam.pdf | 10 | Có nhưng chỉ tự luận, không trùng bài | 1-4, 11-16 (ảnh/chữ) | NOSOL cả tệp: hướng dẫn chấm (tr.11-16) chỉ giải phần tự luận (tiếp tuyến, xác suất, khoảng cách, thể tích); 10 bài này là trắc nghiệm, không có bước giải |
+| lop11/de-cuoi-hoc-ky-2-toan-11-nam-2023-2024-truong-thpt-thi-xa-quang-tri.pdf | 7 | Có nhưng chỉ tự luận, không trùng bài | 5-7 (ảnh) | NOSOL cả tệp: đáp án tr.5-6: bảng đáp án trắc nghiệm và lời giải tự luận câu 31-35; 7 bài này là trắc nghiệm, chỉ có chữ cái đáp án |
+| thithu/de-thi-thu-tot-nghiep-thpt-nam-2025-mon-toan-so-gddt-lam-dong.pdf | 7 | Không | 5 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ là bảng đáp án theo mã đề |
+| thithu/de-thi-thu-tot-nghiep-thpt-2025-lan-1-mon-toan-so-gddt-nam-dinh.pdf | 7 | Không | 5-6 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ là bảng đáp án theo mã đề |
+| thithu/de-thi-thu-tot-nghiep-thpt-nam-2025-mon-toan-so-gddt-soc-trang.pdf | 7 | Không | 5-6 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ là bảng đáp án theo mã đề |
+| thithu/de-thi-thu-tot-nghiep-thpt-2025-lan-2-mon-toan-so-gddt-bac-giang.pdf | 7 | Không | 5-8 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ là bảng đáp án theo mã đề |
+| thithu/de-khao-sat-chat-luong-toan-12-nam-2024-2025-so-gddt-ha-noi.pdf | 7 | Có | 1, 9-16 (ảnh) | chép 7/7 từ "Đáp án chi tiết" mã đề 0101 (cùng số liệu, đảo phương án so với đề mã 0110 ở tr.1) |
+| lop11/de-kiem-tra-cuoi-hoc-ki-2-toan-11-nam-2023-2024-so-gddt-bac-giang.pdf | 5 | Không | 9-10 (ảnh) | NOSOL cả tệp: đáp án và hướng dẫn chấm chỉ là bảng đáp án theo mã đề |
+| lop11/de-giua-ky-2-toan-11-nam-2025-2026-truong-chuyen-luong-the-vinh-dong-nai.pdf | 4 | Có nhưng chỉ tự luận, không trùng bài | 17-19 (ảnh) | NOSOL cả tệp: đáp án tr.17 là bảng đáp án theo mã đề; hướng dẫn chấm tr.18-19 chỉ giải phần tự luận (phương trình mũ, logarit, chóp S.ABCD câu 3), 4 bài này không nằm trong đó |
+| lop11/de-giua-hoc-ki-2-toan-11-nam-2025-2026-truong-thpt-tran-nguyen-han-tp-hcm.pdf | 3 | Không | 3-8 (ảnh) | NOSOL cả tệp: tệp chỉ có đề các mã và bảng đáp án (tr.7); không có lời giải cho đề đúng/sai hay tự luận |
+| lop11/de-tham-khao-cuoi-ki-2-toan-11-canh-dieu-nam-2023-2024-so-gddt-ninh-binh.pdf | 3 | Có nhưng chỉ tự luận, không trùng bài | 14-16 (ảnh) | NOSOL cả tệp: đáp án tr.14-15: bảng đáp án trắc nghiệm và lời giải 3 bài tự luận (bất phương trình, tiếp tuyến, thể tích lớn nhất); 3 bài này là trắc nghiệm, không có bước giải |
+| lop11/de-cuoi-ky-2-toan-11-nam-2024-2025-truong-thpt-huong-hoa-quang-tri.pdf | 2 | Có (tự luận) | 7-14 (ảnh) | chép 2/2: hướng dẫn chấm đề lẻ câu 2 (tr.8-9), đề chẵn câu 2 (tr.11) |
+| lop11/de-giua-hoc-ki-2-toan-11-nam-2025-2026-truong-thpt-thieu-hoa-thanh-hoa.pdf | 2 | Có nhưng chỉ tự luận, không trùng bài | 6-11 (ảnh) | NOSOL cả tệp: tr.7 là bảng đáp án; hướng dẫn giải tr.8-11 chỉ giải phần tự luận (phương trình, tham số, trả góp, mô hình chóp-hộp); 2 bài đúng/sai này không có bước giải |
+| lop11/de-cuoi-ky-2-toan-11-nam-2023-2024-truong-thpt-que-son-quang-nam.pdf | 2 | Có nhưng chỉ tự luận, không trùng bài | 12-22 (ảnh) | NOSOL cả tệp: hướng dẫn chấm tr.12-13 chỉ giải 4 câu tự luận (logarit, thể tích chóp đều, xác suất, chuyển động); 2 bài trắc nghiệm này không nằm trong đó |
+| lop11/de-cuoi-hoc-ky-2-toan-11-nam-2025-2026-truong-thpt-ngo-gia-tu-1-dak-lak.pdf | 2 | Có nhưng chỉ tự luận, không trùng bài | 9-13 (ảnh) | NOSOL cả tệp: đáp án: bảng trắc nghiệm/đúng sai/trả lời ngắn và lời giải 3 câu tự luận (vận tốc, xác suất, lăng trụ); câu trắc nghiệm và câu trả lời ngắn tháp không có bước giải |
+| oxyz/de-cuoi-ki-2-toan-12-nam-2025-2026-truong-thpt-vinh-linh-quang-tri.pdf | 2 | Không | 9-11 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ là bảng đáp án theo mã đề |
+| lop11/de-cuoi-ki-2-toan-11-nam-2023-2024-truong-thpt-le-hong-phong-dak-lak.pdf | 1 | Có (tự luận câu 31) nhưng khác số liệu | 1-13 (ảnh/chữ) | NOSOL cả tệp: câu 31 trong đề (tr.4) và lời giải (tr.11-12) cho SA = a√15/2, còn items lop11-046 ghi SA = a/2: khác số liệu nên không chép; NGHI ITEMS GÕ SAI đề |
+| lop11/de-cuoi-hoc-ki-2-toan-11-nam-2025-2026-truong-thpt-giao-thuy-ninh-binh.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 5-9 (ảnh) | NOSOL cả tệp: tr.5-6 bảng đáp án; tự luận tr.6-9 giải chóp đáy chữ nhật, hàm số, chóp đáy thoi; không có lời giải cho câu đúng/sai chóp đáy vuông SA = a√3 |
+| lop11/de-hoc-ki-2-toan-11-nam-2024-2025-truong-thpt-nguyen-huu-huan-tp-hcm.pdf | 1 | Có (tự luận) | 8-15 (ảnh) | chép 1/1: đáp án tự luận câu 2 (tr.14) |
+| lop11/de-cuoi-hoc-ki-2-toan-11-nam-2025-2026-truong-thpt-kien-an-hai-phong.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 9-10 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ giải 3 câu tự luận (tiếp tuyến, xác suất, khoảng cách chóp); câu đúng/sai hình lập phương không có bước giải |
+| lop11/de-cuoi-hoc-ki-2-toan-11-nam-2025-2026-truong-thpt-tran-nguyen-han-tp-hcm.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 8-9 (ảnh) | NOSOL cả tệp: bảng đáp án và lời giải tự luận (phương trình mũ, tiếp tuyến, chóp S.ABC); câu đúng/sai hộp phấn không có bước giải |
+| lop11/de-cuoi-ki-2-toan-11-nam-2024-2025-truong-thpt-luong-ngoc-quyen-thai-nguyen.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 12-16 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ phần tự luận (đạo hàm, chóp, chóp cụt); câu đúng/sai này không có bước giải |
+| lop11/de-cuoi-ki-2-toan-11-nam-2024-2025-truong-thpt-pham-thanh-trung-tien-giang.pdf | 1 | Không | 3-7 (ảnh) | NOSOL cả tệp: tệp chỉ có đề, không có đáp án hay hướng dẫn chấm |
+| lop11/de-cuoi-ky-2-toan-11-nam-2024-2025-truong-thpt-que-son-quang-nam.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 7-15 (ảnh) | NOSOL cả tệp: bảng đáp án theo mã đề, tự luận (tiếp tuyến, xác suất, thể tích chóp) và ma trận đề; câu đúng/sai này không có bước giải |
+| lop11/de-giua-hoc-ky-2-toan-11-nam-2025-2026-truong-thpt-hung-vuong-da-nang.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 7-13 (ảnh) | NOSOL cả tệp: bảng đáp án và lời giải tự luận (mũ, logarit, góc đường-mặt chóp S.ABC); câu đúng/sai hình hộp không có bước giải |
+| lop11/de-giua-ki-2-toan-11-nam-2025-2026-truong-thpt-so-2-an-nhon-gia-lai.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 7-19 (ảnh) | NOSOL cả tệp: bảng đáp án và lời giải tự luận (tr.7-9), còn lại là ma trận đề; câu đúng/sai chóp đều không có bước giải |
+| lop11/de-giua-ky-2-toan-11-nam-2025-2026-truong-thpt-vinh-linh-quang-tri.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 9-15 (ảnh) | NOSOL cả tệp: đáp án và hướng dẫn chấm tự luận (nhị diện, logarit, lăng trụ, tăng trưởng người dùng); không có bài bảo tàng hình chóp |
+| lop11/de-tham-khao-cuoi-ki-2-toan-11-cd-nam-2023-2024-truong-thpt-si-ma-cai-1-lao-cai.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 12-15 (ảnh) | NOSOL cả tệp: bảng đáp án trắc nghiệm, lời giải câu 32, câu 35 và tự luận; câu 35 là lăng trụ AB = a tính d(C',(AB'C)), không phải câu AB = 4 tính d(C,(ABB'A')) |
+| lop11/de-cuoi-ky-2-toan-11-nam-2024-2025-truong-chuyen-nguyen-tat-thanh-kon-tum.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 3-9 (ảnh) | NOSOL cả tệp: bảng đáp án; phần giải chỉ có tự luận, đúng/sai và trả lời ngắn mã 111, câu trắc nghiệm thể tích lăng trụ này chỉ có chữ cái đáp án |
+| oxyz/05-de-thi-thu-cuoi-hoc-ki-2-mon-toan-12-nam-hoc-2024-2025-co-dap-an.pdf | 1 | Không | 24-25 (ảnh) | NOSOL cả tệp: chỉ có bảng đáp án; tr.25 ghi lời giải chi tiết phải liên hệ tác giả |
+| oxyz/de-cuoi-hoc-ky-2-toan-12-nam-2024-2025-so-gddt-kien-giang.pdf | 1 | Không | 5-6 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ là bảng đáp án |
+| oxyz/de-cuoi-hoc-ky-2-toan-12-nam-2024-2025-truong-thpt-ho-nghinh-quang-nam.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 12-21 (ảnh) | NOSOL cả tệp: đáp án chỉ giải tự luận (thể tích, xác suất, máy bay); câu đúng/sai sân vận động không có bước giải |
+| oxyz/de-cuoi-ky-2-toan-12-nam-2024-2025-truong-thpt-huong-hoa-quang-tri.pdf | 1 | Không | 13-15 (ảnh) | NOSOL cả tệp: hướng dẫn chấm chỉ là bảng đáp án theo mã đề |
+| oxyz/de-cuoi-ky-2-toan-12-nam-2024-2025-truong-thpt-ngo-gia-tu-phu-yen.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 17-22 (ảnh) | NOSOL cả tệp: bảng đáp án trắc nghiệm, đúng/sai và lời giải phần trả lời ngắn; câu đúng/sai này không có bước giải |
+| oxyz/de-cuoi-ky-2-toan-12-nam-2024-2025-truong-thpt-ngu-hanh-son-da-nang.pdf | 1 | Có nhưng chỉ tự luận, không trùng bài | 4 (ảnh) | NOSOL cả tệp: bảng đáp án và lời giải tự luận; câu đúng/sai này không có bước giải |
+| thithu/de-khao-sat-chat-luong-toan-12-lan-2-nam-2024-2025-so-gddt-thanh-hoa.pdf | 1 | Có | 12-15 (ảnh) | bài QC báo sót: chép 1/1 vào thithu2.jsonl (ngoài 41 tệp còn nghi) |
+
+## Lịch sử
+| Phiên bản | Ngày | Thay đổi | Ai |
+|---|---|---|---|
+| v1.00 | 2026-12-28 | Tạo: kết luận 41 tệp còn nghi + tệp Thanh Hoá (bài QC báo sót) | (BA) Kane |
