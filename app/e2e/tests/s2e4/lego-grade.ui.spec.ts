@@ -257,6 +257,15 @@ test('PO-124 điểm 5: 390 px, mở khung trao đổi sau "lớp 11 và 12" th�
   await expect(page.getByText(question).filter({ visible: true })).toHaveCount(1);
 });
 
+test('NG-13 (PO-125 điểm 6): hai lượt "lớp 11 và 12", bong bóng lượt đầu nguyên chữ, bong bóng cuối không lặp câu hỏi', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, request, 26, info);
+  const asked = await say(page, 'lớp 11 và 12');
+  await say(page, 'lớp 11 và 12');
+  const bubbles = page.getByTestId('s2e4-lego-thread').locator('li.assistant');
+  await expect(bubbles).toHaveText([`${LESSON_11_12} ${asked.next!.question}`, LESSON_11_12]);
+});
+
 test('PO-116 điểm 1: "không lấy bài lớp 12" ra thẻ "Lớp 11"; "bỏ lọc lớp" thì thẻ lớp mất', async ({ page, request }, info) => {
   await open(page, request, 37, info);
   const only = await say(page, 'hình chóp, không lấy bài lớp 12');

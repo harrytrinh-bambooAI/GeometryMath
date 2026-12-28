@@ -2,6 +2,7 @@ import type { APIRequestContext, Locator, Page, TestInfo } from '@playwright/tes
 import { expect, test } from '../../support/fixtures.ts';
 import { bearer, ORG_LIB, signIn, teacherLib, tokenFor } from './s2e4.ts';
 import { BASE, importCatalog } from './lego.ts';
+import { draftFlags } from '../../../web/src/features/s2e4/lego/solution.ts';
 
 /**
  * SOL-S1 (artifacts/GEO/work/lego/SOL-STORIES.md): lời giải chia bước, icon nguồn (PO-112) ở từng bước và kết quả, trên dữ
@@ -431,6 +432,83 @@ test('PO-124 điểm 2: đáp số của bản lưu nguyên văn bài tài liệ
   await openItem(page, request, 32, info, [D1, D2]);
   await expect(answer).not.toContainText('máy chưa kiểm');
   await expect(answer).not.toHaveClass(/unchecked/);
+});
+
+/** Chữ cờ lấy từ bảng của màn (`solution.ts`). */
+const flagText = (code: string) => draftFlags({ warnings: [code] }).lines[0]!;
+const NOT_STORED = 'Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.';
+
+async function useItem(page: Page, request: APIRequestContext, tc: number, info: TestInfo, code: string) {
+  await openItem(page, request, tc, info, [code, D2]);
+  const used = page.waitForResponse((r) => r.url().endsWith('/use'));
+  await page.getByTestId('s2e4-lego-use').click();
+  expect((await used).status()).toBe(200);
+  await page.unrouteAll({ behavior: 'wait' });
+  await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
+}
+
+/** Nhờ chat đổi đáp số của bản nháp rồi nhận đề xuất. */
+async function changeAnswer(page: Page, value: string) {
+  const done = (path: string) => page.waitForResponse((r) => r.url().endsWith(path));
+  let response = done('/messages');
+  await page.getByTestId('s2e4-lego-input').fill(`sửa đáp số thành ${value}`);
+  await page.getByTestId('s2e4-lego-send').click();
+  expect((await response).status()).toBe(200);
+  response = done('/accept');
+  await page.getByTestId('s2e4-accept').click();
+  expect((await response).status()).toBe(200);
+  await expect(page.getByTestId('s2e4-lego-draft').getByTestId('s2e4-lego-answer')).toContainText(value);
+}
+
+async function finalizeDraft(page: Page): Promise<number> {
+  const saved = page.waitForResponse((r) => r.url().endsWith('/save'));
+  await page.getByTestId('s2e4-lego-finalize').click();
+  return (await saved).status();
+}
+
+for (const [code, flag, noAnswerLine, tc] of [
+  ['oxd5-116', 'de-thieu-du-kien', false, 30],
+  ['l11d4-108', 'de-mau-thuan', true, 29],
+] as const) {
+  test(`PO-125 điểm 1 (CR-S4-34): bản nháp ${code} và màn sau chốt mang dòng cờ "${flag}"`, async ({ page, request }, info) => {
+    await useItem(page, request, tc, info, code);
+    const flags = page.getByTestId('s2e4-lego-draft-flags');
+    await expect(flags).toHaveText(flagText(flag));
+    await expect(page.getByTestId('s2e4-lego-no-answer')).toHaveCount(noAnswerLine ? 1 : 0);
+    expect(await finalizeDraft(page)).toBe(200);
+    await expect(page.getByTestId('s2e4-lego-saved')).toBeVisible();
+    await expect(flags).toHaveText(flagText(flag));
+    await expect(page.getByTestId('s2e4-lego-no-answer')).toHaveCount(noAnswerLine ? 1 : 0);
+  });
+}
+
+test('PO-125 điểm 1: bài không mang cờ thì bản nháp không có dòng cờ', async ({ page, request }, info) => {
+  await useItem(page, request, 28, info, 'lop11-056');
+  await expect(page.getByTestId('s2e4-lego-draft-flags')).toHaveCount(0);
+});
+
+test('PO-125 điểm 2, 6 (BUG-S4-12, NG-14): bản lưu của mình chỉ đổi đáp số rồi chốt thì báo chưa lưu, vẫn ở bản nháp', async ({ page, request }, info) => {
+  test.slow();
+  // lượt đầu lưu bản có đáp số 80°; lượt hai y hệt (không gì khác bản lưu) trả mã `gv-…` (`duplicate.code`)
+  const saveOwn = async () => {
+    await useItem(page, request, 27, info, 'lop11-021');
+    await changeAnswer(page, '80°');
+    const saved = page.waitForResponse((r) => r.url().endsWith('/save'));
+    await page.getByTestId('s2e4-lego-finalize').click();
+    return ((await (await saved).json()) as { duplicate?: { code: string } | null }).duplicate?.code;
+  };
+  const code = (await saveOwn()) ?? (await saveOwn());
+  expect(code).toMatch(/^gv-/);
+
+  await useItem(page, request, 27, info, code!);
+  const answer = page.getByTestId('s2e4-lego-draft').getByTestId('s2e4-lego-answer');
+  await expect(answer).toContainText('Đáp số (máy chưa kiểm):');
+  await changeAnswer(page, '70°');
+  expect(await finalizeDraft(page)).toBe(409);
+  await expect(page.getByTestId('s2e4-lego-error')).toContainText(NOT_STORED);
+  await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
+  await expect(answer).toContainText('70°');
+  await expect(page.getByTestId('s2e4-lego-saved')).toHaveCount(0);
 });
 
 const FIGURE = 'Đề gốc có hình vẽ; app chưa hiện hình của tài liệu.';

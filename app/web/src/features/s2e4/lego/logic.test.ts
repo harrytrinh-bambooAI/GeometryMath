@@ -366,18 +366,22 @@ test('BUG-S4-11 (PO-118 điểm 12): bong bóng bỏ câu hỏi nối ở cuối
   const next = { facet: 'H', question: Q, options: [] };
   const BOTH = 'Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp.';
   const s = session({ messages: [{ role: 'teacher', text: 'lớp 11 và 12' }], next, gradeNotice: BOTH });
-  const said = (text: string) => ({ role: 'assistant' as const, text });
-  assert.equal(bubbleText(s, said(`${BOTH} ${Q}`)), BOTH);
+  /** Tin trả lời `text` là tin cuối của phiên `x`. */
+  const last = (x: typeof s, text: string) => {
+    const m = { role: 'assistant' as const, text };
+    return bubbleText({ ...x, messages: [...x.messages, m] }, m);
+  };
+  assert.equal(last(s, `${BOTH} ${Q}`), BOTH);
   // thẻ "chưa nhận ra" cũng bày câu hỏi
   const unknown = session({ messages: s.messages, next });
-  assert.equal(bubbleText(unknown, said(`Tôi chưa nhận ra hình nào. ${Q}`)), 'Tôi chưa nhận ra hình nào.');
+  assert.equal(last(unknown, `Tôi chưa nhận ra hình nào. ${Q}`), 'Tôi chưa nhận ra hình nào.');
   // chỉ có câu hỏi, không chứa câu hỏi, câu hỏi cũ: giữ nguyên
-  assert.equal(bubbleText(s, said(Q)), Q);
-  assert.equal(bubbleText(s, said(BOTH)), BOTH);
-  assert.equal(bubbleText(s, said(`${BOTH} Đáy là hình gì?`)), `${BOTH} Đáy là hình gì?`);
+  assert.equal(last(s, Q), Q);
+  assert.equal(last(s, BOTH), BOTH);
+  assert.equal(last(s, `${BOTH} Đáy là hình gì?`), `${BOTH} Đáy là hình gì?`);
   // thẻ câu hỏi không hiện (đang có bản nháp, hoặc đang bày bài gợi ý)
-  assert.equal(bubbleText({ ...s, draft: {} as never }, said(`${BOTH} ${Q}`)), `${BOTH} ${Q}`);
-  assert.equal(bubbleText({ ...s, suggestions: [{ tier: 1 }] as never }, said(`${BOTH} ${Q}`)), `${BOTH} ${Q}`);
+  assert.equal(last({ ...s, draft: {} as never }, `${BOTH} ${Q}`), `${BOTH} ${Q}`);
+  assert.equal(last({ ...s, suggestions: [{ tier: 1 }] as never }, `${BOTH} ${Q}`), `${BOTH} ${Q}`);
   // chữ thầy cô gõ không bao giờ bị cắt
   assert.equal(bubbleText(s, { role: 'teacher', text: `${BOTH} ${Q}` }), `${BOTH} ${Q}`);
 });
@@ -403,4 +407,22 @@ test('thẻ "AI soạn (giả lập)" chỉ ở bản nháp do "Tạo mới vớ
   assert.equal(mockTag(true, { aiComposed: false }), false);
   assert.equal(mockTag(true, {}), false);
   assert.equal(mockTag(false, { aiComposed: true }), false);
+});
+
+test('NG-13 (PO-125 điểm 6): chỉ cắt câu hỏi ở bong bóng trả lời cuối, bong bóng cũ nguyên chữ', () => {
+  const Q = 'Thầy cô muốn hình gì?';
+  const BOTH = 'Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp.';
+  const first = { role: 'assistant' as const, text: `${BOTH} ${Q}` };
+  const second = { role: 'assistant' as const, text: `${BOTH} ${Q}` };
+  const messages = [{ role: 'teacher' as const, text: 'lớp 11 và 12' }, first, { role: 'teacher' as const, text: 'lớp 11 với 12' }, second];
+  const s = session({ messages, next: { facet: 'H', question: Q, options: [] }, gradeNotice: BOTH });
+  assert.equal(bubbleText(s, first), first.text);
+  assert.equal(bubbleText(s, second), BOTH);
+});
+
+test('BUG-S4-12: câu 409 của "Chốt đề" giữ nguyên văn, không nút "Thử lại"', () => {
+  const message = 'Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.';
+  const error = asBusyTurn(asRetryable(new ApiError({ code: 'CONFLICT', status: 409, message })), false) as ApiError;
+  assert.equal(error.message, message);
+  assert.equal(error.retryable, false);
 });

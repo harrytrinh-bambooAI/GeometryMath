@@ -153,6 +153,10 @@ export interface Draft {
   gradeWarning?: string | null;
   /** PO-119 điểm 1 (§14.7). */
   figureNotice?: string | null;
+  /** PO-125 điểm 1: cờ của bài gốc khi chữ đề còn nguyên (cùng nghĩa như `Item`). */
+  flag?: string | null;
+  warnings?: string[] | null;
+  answerPrinted?: string | null;
   /** Vì sao máy để "Cần xem lại" (vd. toạ độ do AI tự đặt); null = không có lý do riêng. */
   machineNote?: string | null;
   proposal: Proposal | null;

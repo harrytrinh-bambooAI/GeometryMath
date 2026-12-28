@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { solutionLabel } from './logic.ts';
-import { AI_FULL, answerBox, draftHead, gradeLabel, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, usedOrigins, warningLines } from './solution.ts';
+import { AI_FULL, answerBox, draftHead, gradeLabel, draftFlags, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, usedOrigins, warningLines } from './solution.ts';
 import type { Item, SolutionPart, StepOrigin } from './types.ts';
 
 const step = (sid: string, origin: StepOrigin) => ({ sid, origin, text: `bước ${sid}`, flagged: false });
@@ -303,4 +303,14 @@ test('CR-S4-28 (AC-S4-107, 108): bản lưu của thầy cô (gv-…) không gh�
   // lời giải đã sửa: máy chủ trả `solutionOrigin` null, theo `solutionSource`
   assert.equal(saved(null, 'nguon'), 'Từ tài liệu');
   assert.equal(saved(null, 'ai'), 'AI soạn');
+});
+
+test('PO-125 điểm 1 (CR-S4-34): bản nháp mang đủ dòng cờ của bài gốc; cờ chặn thì thay câu "không có đáp số chung"', () => {
+  assert.deepEqual(draftFlags({}), { lines: [], blocked: false });
+  assert.deepEqual(draftFlags({ warnings: null, answerPrinted: null }), { lines: [], blocked: false });
+  assert.deepEqual(draftFlags({ warnings: ['de-mau-thuan'] }), { lines: ['Đề tự mâu thuẫn'], blocked: false });
+  assert.deepEqual(draftFlags({ warnings: ['de-thieu-du-kien'] }), { lines: ['Đề thiếu dữ kiện, chưa ra được đáp số'], blocked: true });
+  // cờ chặn gửi ở trường `flag` (như bài kho) hay trong `warnings` đều hiện, một lần
+  assert.deepEqual(draftFlags({ flag: 'can-hinh', warnings: ['can-hinh'] }), { lines: ['Đề cần hình vẽ, chưa ra được đáp số'], blocked: true });
+  assert.deepEqual(draftFlags({ warnings: ['nghi-dap-an-nguon-sai'], answerPrinted: '5.' }).lines, warningLines(['nghi-dap-an-nguon-sai'], '5.'));
 });

@@ -81,6 +81,16 @@ export function warningLines(codes: string[] | null | undefined, printed?: strin
   return [line, ...list.filter((c) => c !== 'nghi-dap-an-nguon-sai').flatMap((c) => WARNINGS[c] ?? [])];
 }
 
+/**
+ * PO-125 điểm 1: các dòng cờ của bài gốc trên bản nháp và màn sau chốt, cùng chữ với bài kho. `blocked`: có cờ chặn
+ * (nhận ở `flag` như bài kho, hoặc trong `warnings`).
+ */
+export function draftFlags({ flag, warnings, answerPrinted }: { flag?: string | null; warnings?: string[] | null; answerPrinted?: string | null }) {
+  const codes = [...new Set([flag ?? '', ...(warnings ?? [])])];
+  const reasons = codes.flatMap((c) => BLOCKED[c] ?? []);
+  return { lines: [...reasons, ...warningLines(codes, answerPrinted)], blocked: reasons.length > 0 };
+}
+
 /** Chuỗi cũ và AI sinh lúc bấm không có kết quả tách riêng (BR-S2-05). */
 export const NOT_COMPARED = 'Chưa so bằng máy';
 

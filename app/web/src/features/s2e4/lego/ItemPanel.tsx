@@ -14,6 +14,7 @@ import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineH
 import { legoClient } from './client.ts';
 import { AI_FULL, answerBox, draftHead, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
 import { GradeChip } from './GradeChip.tsx';
+import { Answer, DraftAnswer } from './DraftAnswer.tsx';
 import { OriginGlyph } from './OriginIcon.tsx';
 import { Match, SolutionSteps, Warnings } from './SolutionSteps.tsx';
 import type { CheckResult, Draft, Item, SolutionSource, Suggestion } from './types.ts';
@@ -42,23 +43,6 @@ export function Statement({ stem, parts, figureNotice }: { stem: string; parts: 
         )}
       </div>
     </>
-  );
-}
-
-function Answer({ answer, checked, label = checked ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):' }: { answer: string; checked: boolean; label?: string }) {
-  return (
-    <div className={`lg-answer${checked ? '' : ' unchecked'}`} data-testid="s2e4-lego-answer">
-      <b>{label}</b> <MathText text={typesetPlain(answer)} inline />
-    </div>
-  );
-}
-
-/** PO-124 điểm 1: bản nháp có lời giải mà không có đáp số chung thì nói ở đúng chỗ ô đáp số. */
-export function NoAnswer() {
-  return (
-    <div className="lg-answer unchecked" data-testid="s2e4-lego-no-answer">
-      Bài không có đáp số chung — thầy cô xem kết quả trong lời giải.
-    </div>
   );
 }
 
@@ -414,7 +398,7 @@ export function DraftPanel({
           </p>
         )}
         <Statement stem={draft.stem} parts={draft.parts} figureNotice={draft.figureNotice} />
-        {draft.answer ? <Answer answer={draft.answer} checked={draft.machine === 'ok'} /> : draft.solution && <NoAnswer />}
+        <DraftAnswer draft={draft} />
         {!draft.solution && <p className="lg-small">Bản nháp chưa có lời giải cho đề này.</p>}
         {!p && (
           <div className="s2e4-row">

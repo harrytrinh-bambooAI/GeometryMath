@@ -90,9 +90,11 @@ export const noticeLine = (s: Session): string | null =>
  * Câu trả lời chỉ là câu hỏi thì giữ (bong bóng không được rỗng).
  */
 export function bubbleText(s: Session, m: Session['messages'][number]): string {
+  // NG-13 (PO-125 điểm 6): bong bóng cũ luôn nguyên chữ, lịch sử trao đổi không đổi theo thẻ
+  if (m !== [...s.messages].reverse().find((x) => x.role === 'assistant')) return m.text;
   const kind = viewKind(s);
   const asked = !s.draft && (kind === 'ask' || kind === 'unrecognized') ? s.next?.question : undefined;
-  if (m.role !== 'assistant' || !asked || !m.text.endsWith(` ${asked}`)) return m.text;
+  if (!asked || !m.text.endsWith(` ${asked}`)) return m.text;
   return m.text.slice(0, -asked.length).trimEnd();
 }
 
