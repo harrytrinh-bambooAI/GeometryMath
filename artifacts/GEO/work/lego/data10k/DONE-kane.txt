@@ -39,3 +39,6 @@ lop11/tai-lieu-chuyen-de-khoi-da-dien-va-the-tich-khoi-da-dien.pdf	một phần 
 lop11/tai-lieu-quan-he-song-song-trong-khong-gian-toan-11-ctst.pdf	một phần (trang 26)
 lop11/tai-lieu-quan-he-vuong-goc-trong-khong-gian-toan-11-ctst.pdf	một phần (trang 32)
 lop11c7/cac-dang-bai-tap-vdc-mat-cau-khoi-cau.pdf	một phần (trang 4)
+# lượt K-GEODATA30 (lop11d13)
+lop11c7/chuyen-de-mat-non-mat-tru-mat-cau-dang-viet-dong.pdf	một phần (trang 228,230,231,233,234,238,240,241,244 có mục giữ; câu đã xét: CANDIDATES-d13.csv)
+lop11c7/ti-so-the-tich-trac-nghiem.pdf	một phần (trang 4,6,8,9,10,11,13,16,17,21,23,24,29,34 có mục giữ; câu đã xét: CANDIDATES-d13.csv)
