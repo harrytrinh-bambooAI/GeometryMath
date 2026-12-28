@@ -200,7 +200,9 @@ class ProfileGuardTest {
                     "GEO_AUTH_SECRET=" + SECRET,
                     "GEO_AUTH_CODE_PEPPER=" + PEPPER,
                     "GEO_CURSOR_KEY=" + CURSOR)
-                .run())
+                // đối số dòng lệnh thắng biến môi trường: máy chạy kiểm thử có đặt khóa thì ca vẫn
+                // là "thiếu khóa"
+                .run("--geo.ai.api-key="))
         .isInstanceOf(IllegalStateException.class)
         .hasMessageContaining("GEO_AI_API_KEY")
         .hasMessageNotContaining("geo.ai.provider=mock");
