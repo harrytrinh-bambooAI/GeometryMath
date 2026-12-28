@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.04 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.05 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -249,9 +249,30 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Người dùng thấy: ở hai màn đó vẫn chỉ có "Cần xem lại", "AI soạn"; thầy cô vẫn duyệt được lời giải đang bị báo sai.
 - Nợ, ưu tiên High, cho story thư viện: hai màn hiện "Có thầy cô báo sai"; trước khi duyệt thì nhắc, không khoá nút. Đây là rủi ro an toàn còn mở, cần làm trước khi mở cho người ngoài đội.
 
+## 8. Quyết định cho yêu cầu mới của Harry (K-GEOSOL102, 28/12; TẠM)
+### PO-110 · Tag lớp 10 / 11 / 12 cho từng bài (tin cậy vừa)
+- Gắn theo **nội dung câu đang hỏi, chương trình 2018**, không theo tên nguồn, tên lô hay loại đề. Kiến thức dùng kèm của lớp dưới không tính (bài toạ độ Oxyz có dùng khoảng cách vẫn chỉ là lớp 12).
+| Nội dung đang hỏi | Lớp | Thẻ trên màn |
+|---|---|---|
+| Quan hệ song song, vuông góc; góc; khoảng cách; thể tích chóp, lăng trụ, chóp cụt | 11 | "Lớp 11" |
+| Vectơ trong không gian; toạ độ Oxyz (kể cả phương trình mặt cầu) | 12 | "Lớp 12" |
+| Khối nón, trụ, cầu; mặt cầu ngoại tiếp / nội tiếp (không dùng toạ độ) | 12 | "Lớp 12 · chương trình cũ" |
+| Bài có cả hai phần thuộc hai lớp | 11 và 12 | "Lớp 11, 12" |
+| Chưa xác định được | (rỗng) | không có thẻ, không đoán |
+- Bài nhiều câu hỏi: ghi mọi lớp của các ý, không lấy riêng lớp cao nhất. Đề tốt nghiệp / thi thử: gắn từng bài theo nội dung, không gắn cả đề là lớp 12.
+- Lớp 10 không học hình học không gian: dự kiến 0 bài, không gắn gượng. Đợt này không có ô hay câu nào nhắc lớp 10 trên màn.
+- Trường cho Dev (tên tạm): `grades` = mảng số mức bài, tăng dần, không lặp, ví dụ `[11]`, `[11,12]`, `[]`; kèm `gradesLegacy` = true/false cho chữ "chương trình cũ" (bật khi bài chỉ có lớp 12 nhờ nội dung chương trình cũ). Cột `grade` đang có (một số 11 / 12, lấy từ tệp nguồn, màn chưa dùng) giữ nguyên, KHÔNG dùng để hiện thẻ.
+- Bảng dạng → lớp do BA lập (K-GEOSOL104) theo bảng trên. Ô nào BA thấy chương trình nói khác thì ghi vào sổ của BA và PO chốt lại.
+- Phạm vi đợt này (nhỏ nhất): lưu `grades`; hiện thẻ trung tính (không phải màu cảnh báo) ở màn `/gv/soan-de`, hai chỗ: đầu khối đề cạnh nhãn khớp, và mỗi dòng danh sách gợi ý. Màn 390 px thẻ xuống dòng, không đẩy tràn ngang.
+- Để sau (OUT): lọc theo lớp bằng câu gõ trong chat (người dùng thấy: gõ "lớp 11" vẫn tìm như hiện nay, có thể ra bài lớp 12); câu "Kho chưa có bài lớp 10 vì lớp 10 không học hình học không gian" (làm cùng lọc); thẻ ở "Kho của tôi", "Soát lời giải", màn học sinh; thầy cô tự sửa lớp.
+- Lý do: thầy cô soạn đề theo lớp đang dạy và chương trình đang dạy; tên nguồn hay trộn lớp. Chỉ hiện thẻ đã đủ giá trị và không đụng tìm kiếm.
+- Hoàn tác: ẩn thẻ ở FE; `grades` là trường thêm, không đổi dữ liệu cũ.
+- Cần Harry: anh nêu lớp 10 / 11 / 12 nhưng kho hình không gian không có nội dung lớp 10 — mặc định: lớp 10 là 0 bài; khối nón, trụ, cầu gắn "Lớp 12 · chương trình cũ" (chương trình 2018 chỉ giới thiệu cơ bản ở lớp 9).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.05 | 2026-12-28 | Thêm PO-110 (tag lớp cho từng bài) (K-GEOSOL102) | (PO) Mia |
 | v1.04 | 2026-12-28 | Thêm PO-108 (nhãn đáp án đề ở bài cờ chặn), PO-109 (hai màn thư viện: ngoài phạm vi, ghi nợ) theo TEST-SOL-S2 v1.00 (K-GEOSOL89) | (PO) Mia |
 | v1.03 | 2026-12-28 | Thêm PO-107: bài đã đổi đáp án theo tính lại hiện đáp án in, không gọi là "đáp án của đề" (K-GEOSOL89) | (PO) Mia |
 | v1.02 | 2026-12-28 | PO-101 viết lại theo Harry 28/12 22:29 (chuyển lượt kiểm khi chữ trùng); thêm PO-104 (lỗi CR-S1-01), PO-105 (lỗi CR-S1-05), PO-106 (câu chữ S2) (K-GEOSOL89) | (PO) Mia |
