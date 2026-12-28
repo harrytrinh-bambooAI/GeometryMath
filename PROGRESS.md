@@ -5,7 +5,7 @@ Số (script 28/12): kho 3.466 bài · 5.428 câu · đáp án nguồn 2.998 bà
 
 Quy ước: `artifacts/GEO/materials/input/solutions/README.md` v1.00 (source/ = chép nguồn, ai/ = AI soạn, mỗi bước có sid + origin; không sửa items). Danh sách việc: `solutions/worklist/` (build_worklist.py, make_batch.py).
 
-Đã có (script 28/12 12:53, `python3 artifacts/GEO/materials/input/solutions/check_solutions.py` lỗi 0): 270 bài lời giải chép từ tài liệu (official 130 + official2 5, thithu 61 + thithu2 1, lop 37, lop2 10) + 200 bài AI Fable đã nghiệm thu (b1 80, b2 120; lần giải đầu khớp đáp án đề 193/200) + b3 đang ghi. NOSOL (nguồn không có lời giải, chuyển AI): 441. Việc chép nguồn ĐÃ HẾT danh sách (còn 2 bài sót: l11d4-15, lop11-046). QC: REVIEW-SOL1…SOL5 (đợt 2–4: NOSOL sai 1/52, 1/83, 0 tệp/41). App: SOL-PROVENANCE-PO v1.00 (PO-86…91) + SOL-STORIES v1.00 (S1…S3, 30 AC) — CHƯA code, chờ H-11.
+Đã có (script 28/12 12:53, `python3 artifacts/GEO/materials/input/solutions/check_solutions.py` lỗi 0): 244 bài lời giải chép từ tài liệu (official 130 + official2 5, thithu 61 + thithu2 1, lop 37, lop2 10; số 259 báo lúc 12:47 là SAI vì cộng nhầm 15 dòng b3 đang ghi) + 200 bài AI Fable đã nghiệm thu (b1 80, b2 120; lần giải đầu khớp đáp án đề 193/200) + b3 đang ghi. NOSOL (nguồn không có lời giải, chuyển AI): 441. Việc chép nguồn ĐÃ HẾT danh sách (còn 2 bài sót: l11d4-15, lop11-046). QC: REVIEW-SOL1…SOL5 (đợt 2–4: NOSOL sai 1/52, 1/83, 0 tệp/41). App: SOL-PROVENANCE-PO v1.00 (PO-86…91) + SOL-STORIES v1.00 (S1…S3, 30 AC) — CHƯA code, chờ H-11.
 
 Harry 28/12 (~12:38): CHẠY HẾT bài chưa có lời giải (1 Fable + 2 Sonnet cùng lúc, gồm QC soát); KHÔNG tách bước 2.168 lời giải cũ đợt này. Code app là phạm vi MỚI → hỏi H-11 trước khi giao Dev.
 
