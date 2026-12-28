@@ -1,5 +1,5 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 28/12/2026 16:13
-Mục tiêu hiện tại: SOL-ALL (Harry 28/12 09:43) — mọi bài trong kho có lời giải từng bước + kết quả + nhãn nguồn từng bước (tài liệu / AI); người dùng báo sai được từng phần. Harry 28/12 12:39: chạy hết bài chưa có lời giải; KHÔNG tách bước lời giải cũ đợt này. → PHẦN DỮ LIỆU ĐÃ XONG (commit e20720a); phần app chờ H-11. Nền DATA-10K giữ nguyên (H-09).
+# PROGRESS · GeometryMath (GEO) · cập nhật 28/12/2026 18:40
+Mục tiêu hiện tại: SOL-ALL GIAI ĐOẠN 2 (Harry 28/12 18:28: "Xử lí lời giải từng bước, lưu ý tách bước mà đó thuộc tài liệu thì ghi rõ, bước đó thuộc AI cũng ghi rõ. Sau đó nạp vào dữ liệu hệ thống") — (1) tách bước 2.159 lời giải cũ, nhãn tài liệu / AI từng bước; (2) nạp toàn bộ lời giải từng bước vào dữ liệu app (story SOL-S1). Cách làm: DECISIONS 28/12 18:33. Giai đoạn 1 (1.307 bài có lời giải từng bước) đã xong, commit e20720a.
 
 Số (script 28/12 16:11; chạy trong worktree: `python3 artifacts/GEO/materials/input/solutions/check_solutions.py` v1.04 → "dòng 1307 · lỗi 0 · cảnh báo 0 · khop 989 · lech 0 · khong-co-dap-an-nguon 219 · tl-khong-so-may 86 · khong-chuan-hoa-duoc 13 · khop-lan-dau 770/774"; `--selftest` 64/64; `python3 artifacts/GEO/materials/input/check_input.py` v1.10 → lỗi 0; `python3 artifacts/GEO/work/lego/tools/lint_noans.py` v1.01 → 0 bài nghi):
 - Kho 3.466 bài. 1.307 bài có lời giải TỪNG BƯỚC có nhãn nguồn (đầu phiên: 0) = 242 chép từ tài liệu (solutions/source/) + 1.065 AI Fable (solutions/ai/: b1 80, b2 120, b3 111, b4 120, b5 120, b6 115, b7 120, b8 119, b9 115, b10 24, redo1 9, redo2 10, redo3 2). 2.127 ý, 6.256 bước (1.006 nhãn tài liệu, 5.250 nhãn AI), 0 bước thiếu mã / nhãn.
@@ -13,11 +13,15 @@ Số (script 28/12 16:11; chạy trong worktree: `python3 artifacts/GEO/material
 Quy ước + công cụ (trong `artifacts/GEO/materials/input/`): solutions/README.md v1.05 · solutions/check_solutions.py v1.04 · check_input.py v1.10 · solutions/worklist/make_batch.py v1.01 (nguồn cắt đã về 0) · solfix/apply_review.py v1.00 (KEY2 áp SAU KEY1, không chạy lại KEY1) · solutions/fix/APPLIED-r2.jsonl, APPLIED-r3.jsonl (log sửa bước).
 App: `artifacts/GEO/work/lego/SOL-PROVENANCE-PO.md` v1.00 (PO-86…91), `SOL-STORIES.md` v1.00 (S1…S3, 30 AC), `SOL-EXCEPTIONS-PO.md` v1.00 (PO-92…98 TẠM) — CHƯA code, chờ H-11.
 
-Đang chạy: không có agent nào. Thẻ K-GEOSOL52…55 đã done.
+Đang chạy (giao 18:38, đều Sonnet, cùng worktree, tiến độ ở repo chính `.claude/progress/`):
+- K-GEOSOL56 (BA) Kane: `solutions/split_legacy.py` cắt nguyên văn chuỗi cũ (items.solution chồng solfix) thành bước nhãn tài liệu → `solutions/source/cu-<lô>.jsonl`; bài nguồn chỉ có đáp án / thiếu ý → `solutions/worklist/legacy-ai.jsonl`. KHÔNG tự commit. Tiến độ: kane-sol56.md.
+- K-GEOSOL57 (Dev BE) Justin: SOL-S1 máy chủ (migration sau V887, lệnh nạp `make lego-import` đọc solutions/, hàm đọc giáo viên, trường Item / Suggestion, FE-BE-CONTRACT §10 v1.07). Tự commit riêng đường dẫn app/. Tiến độ: justin-sol57.md.
+- K-GEOSOL58 (QC) Helen: nhãn người đọc lô 13 (lop11d7…d14, 409 bài) → `read/read13.jsonl` → `merge_labels.py` chốt 8 lô vào `final/` (app chỉ nạp lô có final/; hiện 3.057/3.466 bài). KHÔNG tự commit. Tiến độ: helen-sol58.md.
+Nghiệm thu khi agent về: chạy lại lệnh "Xong khi" trong brief (split_legacy --check, check_solutions, check_input, check_read, merge_labels, check_tags, make verify, make lego-import), commit theo đường dẫn (`git commit … -- <đường dẫn>`), đóng thẻ + grep lại.
+Kế tiếp (mở khi có chỗ trống; trần 3 Sonnet, hoặc 1 Fable + 2 Sonnet): (a) QC Tiara: lệnh kiểm nguyên văn độc lập + soát mẫu ~100 bài tách bước; (b) BA Celine (Fable): soạn bước nhãn AI cho `legacy-ai.jsonl`; (c) Dev FE Will: SOL-S1 giao diện (thẻ "Từ tài liệu" / "AI soạn" từng bước) sau khi Justin xong; (d) nạp lại toàn bộ + Tester bấm thử.
 
-Việc kế (khi Harry trả lời; không tự mở):
-1. H-11 "S1" / "S1–S3": mở lại SOL-STORIES (BA Kane) với 2 ghi nhớ — trường `note` và `check.note` là sổ nội bộ, không hiện nguyên văn (32 bài AI còn câu kiểu "Máy báo LỆCH…"); cảnh báo cho người dùng sinh từ `flag`. Rồi Dev BE + Dev FE theo story.
-2. Tách bước 2.159 lời giải cũ (Sonnet chép + gắn nhãn tài liệu; ước ~18 đợt 120 bài) — cần Harry duyệt phạm vi + ngân sách.
+Việc cũ còn treo (không tự mở):
+1. H-11 thu hẹp: S2 (trạng thái khớp đáp án trên màn), S3 (báo sai từng phần) chờ Harry. Ghi nhớ cho S1 FE: `note`, `check.note` là sổ nội bộ, không hiện.
 3. H-09: tách thêm đề thi thật vào kho.
 4. Nợ nhỏ: `check_input.py` thêm cảnh báo "TL có đáp án Đ/S" (L-04); 83 bài đúng/sai lop11d3 chưa đối ảnh; cờ has_figure lô lop11d3 không đáng tin; tệp Marie Curie gạch chân sai Câu 3 ý b; `confidence` của 18 bài để trống đáp án giữ số cũ (README chưa định nghĩa).
 
