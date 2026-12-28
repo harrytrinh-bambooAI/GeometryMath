@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.17 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.18 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -663,9 +663,58 @@ Cả 3 điểm NHẬN hành vi đang có (máy chủ bc8a71b, web 7cd5230). Khô
 
 Không có điểm nào cần chủ sản phẩm.
 
+### PO-125 · Phân loại các điểm sau PO-124: bản soát mã lần 4 và câu hỏi của phiên điều phối (29/12; K-GEOSOL162; REVIEW-CODE-S4 v1.03, story v1.08; tất cả TẠM; lời Harry thắng)
+
+Số liệu điểm 1: phiên điều phối đếm từ CSDL dev 29/12 06:25. Chưa điểm nào dưới đây PO thấy trên màn; người bấm đang thử.
+
+**1 · CR-S4-34, bài có cờ chốt được mà bản nháp mất dòng cảnh báo: SỬA NGAY** (Medium; tin cậy vừa)
+- Lý do: Harry 28/12 bài nghi sai thì "làm cảnh báo", không chặn; vậy giữ cho chốt và cảnh báo phải đi theo bài.
+- Hành vi mới: áp cho CẢ 95 bài có cờ (18 bài không đáp số và 77 bài có đáp số). Bản nháp "Dùng bài này" còn đúng chữ đề bài kho (bỏ khác biệt khoảng trắng), và màn sau khi chốt, hiện các dòng cảnh báo của cờ NGUYÊN VĂN như bài kho đang hiện: "Đề thiếu dữ kiện, chưa ra được đáp số" · "Nghi đáp án của đề sai" · "Đề có thể có nhiều đáp án" · "Đề tự mâu thuẫn" · "Đáp án tuỳ cách làm tròn" (cờ chặn khác dùng câu sẵn có của nó; bài có đáp án tính lại thì dùng dòng "Đáp án in trong tài liệu: …" của PO-107 như bài kho). Màu vàng, gần ô đáp số. Đề đã sửa thì mất dòng, như dòng báo hình. Khi đã hiện câu của cờ chặn (ví dụ "Đề thiếu dữ kiện…") thì KHÔNG hiện "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." (thay phần đó ở PO-124 điểm 1); các cờ còn lại vẫn hiện cả hai.
+- Ai làm gì: Dev BE: bản nháp trả cờ của bài gốc theo cách của `figureNotice`. Dev FE: hiện bằng bảng câu sẵn có. BA: thêm tiêu chí. Người bấm: ví dụ dưới; nếu bản nháp của bài có đáp số đã hiện sẵn dòng cờ thì không làm trùng. Quá 60 phút thì dừng, chuyển thành nợ cùng NỢ-SOL-S4-18 và nêu trong hạn chế khi demo.
+- Đợt kế: **NỢ-SOL-S4-18** (Medium): bản lưu `gv-…` mở ở "Tìm đề" chưa mang dòng cờ.
+- Ví dụ: "Dùng bài" `oxd5-116` → thấy "Đề thiếu dữ kiện, chưa ra được đáp số", không có câu "không có đáp số chung", chốt được, màn sau chốt vẫn có dòng. `l11d4-108` → "Đề tự mâu thuẫn" cùng câu "không có đáp số chung". `bs2-118` → "Đề có thể có nhiều đáp án".
+
+**2 · BUG-S4-12, chốt lại từ bản lưu của mình thì đáp số / lời giải mới bị bỏ không báo: SỬA NGAY, hướng B** (High; tin cậy vừa)
+- Lý do: màn báo đã chốt với số mới mà bản lưu giữ số cũ là làm thầy cô tin sai; báo rõ là cách sửa nhỏ nhất, ghi đè kéo theo lượt kiểm, nhãn nguồn, phiên bản lời giải, chưa làm an toàn được ở giai đoạn chốt.
+- Hành vi mới: mọi trường hợp máy định trả bản lưu cũ mà không ghi gì, nếu đáp số hoặc chữ lời giải (bỏ khác biệt khoảng trắng) KHÁC bản cũ thì không chốt, hiện nguyên văn: **"Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt."** Bản nháp giữ nguyên, không hiện màn "đã chốt". Không khác gì thì chốt như hiện nay. Đường "Dùng bài này" lại bài kho không đổi.
+- Ai làm gì: Dev BE: trả lỗi xung đột kèm câu trên, ca kiểm. Dev FE: chỉ sửa nếu câu không hiện nguyên văn. BA: thêm tiêu chí. Người bấm: ví dụ dưới.
+- Đợt kế: **NỢ-SOL-S4-19** (Medium): ghi đè bản lưu (phương án A), phải quyết cùng lúc lượt "đã kiểm" và nhãn nguồn.
+- Ví dụ: chốt `lop11-021` thành bản lưu; mở bản lưu → "Dùng bài" → chỉ đổi đáp số → "Chốt đề" → thấy câu trên, mở lại bản lưu vẫn số cũ. Không đổi gì → chốt như cũ.
+
+**3 · CR-S4-33, thẻ "AI soạn (giả lập)": NHẬN** (Low; tin cậy vừa)
+- Lý do: thẻ là dạng giả lập của dấu "AI soạn 100%", khớp định nghĩa Harry 29/12; chỉ có khi chạy AI giả lập.
+- Người dùng: bản nháp từ bản lưu của đề AI soạn có thẻ; đề AI đã đổi đáp số thì mất thẻ (dòng "AI giả lập" đầu màn vẫn còn). AI thật: không có thẻ.
+- Ai làm gì: BA sửa AC-S4-160 thành "thẻ hiện khi và chỉ khi bản nháp đang là 'AI soạn 100%'". Không sửa mã. Ví dụ: "Dùng bài" `lop11-056` → không có thẻ.
+
+**4 · Bản lưu không có đáp số chung ở "Tìm đề": NHẬN** (Low; tin cậy vừa)
+- Lý do: giống bài kho không đáp số, không thêm câu mới ở giai đoạn chốt.
+- Người dùng: không có ô đáp số; "Đáp số (máy chưa kiểm):" chỉ khi có đáp số; câu "Bài không có đáp số chung …" chỉ ở bản nháp và màn sau chốt.
+- Ai làm gì: không ai. Ví dụ: bản lưu từ `bs1-0` mở ở "Tìm đề" → không có ô đáp số.
+
+**5 · AC-S4-87 gõ không dấu "sua dap so thanh 80°": GHI NỢ NỢ-SOL-S4-20** (Low; tin cậy cao)
+- Lý do: AI giả lập chỉ đọc câu có dấu, AI thật chưa được chủ sản phẩm cho chạy.
+- Người dùng: chưa biết với AI thật; bản có dấu đã đúng. Giữ TBD "cần AI thật". Đây là cách xử lý chữ "không có ca thì mở lại" ở PO-124 điểm 3.
+- Ai làm gì: người bấm thử cùng lượt AI thật đầu tiên. Ví dụ: đề AI mới, gõ "sua dap so thanh 80°".
+
+**6 · Ba nghi ngờ (quyết trước, áp khi người bấm xác nhận đúng như mô tả)**
+
+| Mục | Phân loại (mức) | Lý do | Hành vi | Ai làm gì | Ví dụ |
+|---|---|---|---|---|---|
+| NG-12 · câu trả lời chỉ là câu hỏi hiện ở cả bong bóng và thẻ | NHẬN (Low) | Cắt đi thì bong bóng rỗng, mất lượt trả lời | Hiện cả hai; "đúng một lần" chỉ áp khi câu trả lời có câu báo đứng trước (thay phần đó ở PO-124 điểm 5) | BA sửa BR-S4-14 | phiên mới, gõ "hình chóp" khi máy chỉ hỏi lại: câu hỏi ở bong bóng và thẻ |
+| NG-13 · bong bóng cũ bị cắt câu hỏi rồi hiện lại | SỬA NGAY (Low) | Lịch sử trao đổi không được đổi theo thẻ; sửa một chỗ | Chỉ cắt ở bong bóng trả lời CUỐI CÙNG; bong bóng cũ luôn hiện nguyên chữ. Không câu mới | Dev FE | hai phiên lượt "lớp 11 và 12": bong bóng lượt đầu giữ nguyên câu hỏi |
+| NG-14 · bản nháp ghi "Đáp số:" cho số thầy cô tự gõ | SỬA NGAY (Medium) | Cùng lý do PO-124 điểm 2: số tự gõ không đứng như số của tài liệu | Bản nháp mở từ bản lưu `gv-…`, và màn sau chốt của nó, LUÔN "Đáp số (máy chưa kiểm):". Đề "Tạo mới với AI" đã đổi đáp số mà máy chưa kiểm số mới: cũng câu đó | Dev BE (trạng thái kiểm của bản nháp); BA thêm tiêu chí | "Dùng bài" bản lưu từ `lop11-021` → "Đáp số (máy chưa kiểm):" |
+
+**7 · Gõ lại nguyên chữ đề mà bản lưu không lên gợi ý: GHI NỢ NỢ-SOL-S4-21** (Medium; tin cậy thấp, chưa điều tra)
+- Lý do: tách khỏi NỢ-SOL-S4-17 vì chưa biết cùng nguyên nhân; bản lưu vẫn mở được bằng thẻ nên không chặn.
+- Người dùng: gõ lại đề của mình mà có lúc không thấy bản lưu trong "Bài gợi ý"; chọn thẻ thì thấy.
+- Ai làm gì: người bấm ghi mã bản lưu và chữ đã gõ; Dev BE tìm nguyên nhân đợt kế, nếu đúng là thiếu nhãn hình thì gộp vào NỢ-SOL-S4-17. Ví dụ: bản lưu từ `lop11-056`, gõ lại nguyên đề.
+
+Không có điểm nào cần chủ sản phẩm.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.18 | 2026-12-29 | Thêm PO-125: sửa ngay cảnh báo cờ trên bản nháp, BUG-S4-12 (báo chưa lưu), NG-13, NG-14; nhận thẻ giả lập, bản lưu không đáp số, NG-12; ghi nợ NỢ-SOL-S4-18…21 (K-GEOSOL162) | (PO) Mia |
 | v1.17 | 2026-12-29 | Thêm PO-124: sửa ngay BUG-S4-06 (chốt được bài không có đáp số chung) và nhãn đáp số của bản lưu (thay một phần PO-123 điểm 2); nhận mục chỉ kiểm tầng API; ghi nợ NỢ-SOL-S4-16, 17 (K-GEOSOL155) | (PO) Mia |
 | v1.16 | 2026-12-29 | Thêm PO-123: nhận ba điểm đội tự quyết về bản lưu từ bài kho (bài gốc bị gỡ, đổi đáp số, băng của bản `gv-…`); ghi nợ NỢ-SOL-S4-15; không đổi mã (K-GEOSOL152) | (PO) Mia |
 | v1.15 | 2026-12-29 | Thêm PO-122: lớp cho 5 mã câu hỏi cha và luật chung cho mã thêm sau; phân xử bản soát lần 3 (sửa ngay CR-S4-27, 28; ghi nợ NỢ-SOL-S4-07…14); "Báo sai" gộp theo đề + lời giải là chủ ý (K-GEOSOL146) | (PO) Mia |
