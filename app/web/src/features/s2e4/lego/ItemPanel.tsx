@@ -12,7 +12,7 @@ import { ProposalPanel } from '../ProposalPanel.tsx';
 import { FigureText } from './FigureText.tsx';
 import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
-import { flagWarning, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead } from './solution.ts';
+import { mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
 import { Match, SolutionSteps } from './SolutionSteps.tsx';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
@@ -99,7 +99,7 @@ export function SolutionBlock({
       .finally(() => setBusy(false));
   };
   const text = groups.length ? (
-    <SolutionSteps groups={groups} warning={flagWarning(item?.flag)} />
+    <SolutionSteps groups={groups} warnings={warningLines(item?.warnings)} />
   ) : (
     <>
       <div className="lg-sol" data-math>

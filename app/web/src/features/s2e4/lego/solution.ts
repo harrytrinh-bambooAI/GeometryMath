@@ -46,7 +46,7 @@ const WARNINGS: Record<string, string> = {
   'phu-thuoc-lam-tron': 'Đáp án tuỳ cách làm tròn',
 };
 
-export const flagWarning = (flag: string | null | undefined): string | null => WARNINGS[flag ?? ''] ?? null;
+export const warningLines = (codes: string[] | null | undefined): string[] => (codes ?? []).flatMap((c) => WARNINGS[c] ?? []);
 
 /** Chuỗi cũ và AI sinh lúc bấm không có kết quả tách riêng (BR-S2-05). */
 export const NOT_COMPARED = 'Chưa so bằng máy';
@@ -60,13 +60,13 @@ export interface MatchLine {
 }
 
 /** Dòng trạng thái so khớp của một ý (bảng trạng thái SOL-S2, PO-87, PO-102). null = không có gì để nói. */
-export function matchLine({ answerMatch, answer, result, answerRevised }: SolutionPart, flag: string | null | undefined): MatchLine | null {
+export function matchLine({ answerMatch, answer, result, aiChangedAnswer }: SolutionPart, flag: string | null | undefined): MatchLine | null {
   const line = (kind: MatchLine['kind'], text: string, pair: MatchLine['pair'] = null) => ({ kind, text, pair });
   const blocked = BLOCKED[flag ?? ''];
   if (blocked) return line('blocked', blocked);
   switch (answerMatch) {
     case 'khop':
-      return answerRevised ? line('warn', 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem') : line('plain', 'Khớp đáp án của đề');
+      return aiChangedAnswer ? line('warn', 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem') : line('plain', 'Khớp đáp án của đề');
     case 'lech': {
       const solution = result?.value || result?.text;
       const text = result?.origin === 'source' ? 'Lời giải và đáp án trong tài liệu không khớp nhau' : 'AI ra khác đáp án của đề — cần thầy cô xem';

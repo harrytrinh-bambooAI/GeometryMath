@@ -30,7 +30,7 @@ export function Match({ match: { kind, text, pair } }: { match: MatchLine }) {
   );
 }
 
-export function SolutionSteps({ groups, warning }: { groups: SolutionGroup[]; warning?: string | null }) {
+export function SolutionSteps({ groups, warnings = [] }: { groups: SolutionGroup[]; warnings?: string[] }) {
   return (
     <div className="lg-sol lg-solsteps" data-math data-testid="s2e4-lego-steps">
       {groups.map((g) => (
@@ -59,12 +59,12 @@ export function SolutionSteps({ groups, warning }: { groups: SolutionGroup[]; wa
           {g.match && <Match match={g.match} />}
         </section>
       ))}
-      {warning && (
-        <p className="lg-match warn" data-testid="s2e4-lego-flag">
+      {warnings.map((w) => (
+        <p key={w} className="lg-match warn" data-testid="s2e4-lego-flag">
           <Icon name="warn" inline />
-          {warning}
+          {w}
         </p>
-      )}
+      ))}
     </div>
   );
 }

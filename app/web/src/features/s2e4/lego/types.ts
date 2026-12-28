@@ -58,8 +58,8 @@ export interface SolutionPart {
   answerMatch: AnswerMatch | null;
   /** Đáp án của đề cho riêng ý này. */
   answer: string | null;
-  /** PO-102: AI đã đổi đáp án sau khi xem đáp án của đề (chỉ có/không, không có giá trị cũ). */
-  answerRevised?: boolean;
+  /** PO-102, PO-106: AI đã đổi đáp án ý này sau khi xem đáp án của đề (chỉ có/không, không có giá trị cũ). */
+  aiChangedAnswer: boolean;
 }
 
 /** temp3 = GET /items/{code}. FE thêm: `source` (dòng nguồn của bài kho). */
@@ -85,6 +85,8 @@ export interface Item {
   solutionParts: SolutionPart[] | null;
   /** Cờ của lời giải (SOL-S2) và phần báo sai (S3, chưa dựng giao diện). */
   flag: string | null;
+  /** SOL-S2 (§11): các cờ chỉ cảnh báo, không đổi trạng thái so khớp. */
+  warnings: string[];
   problemReported: boolean;
   myReports: unknown[];
 }

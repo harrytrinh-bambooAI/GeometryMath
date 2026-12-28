@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { solutionLabel } from './logic.ts';
-import { flagWarning, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead } from './solution.ts';
+import { matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, warningLines } from './solution.ts';
 import type { Item, SolutionPart, StepOrigin } from './types.ts';
 
 const step = (sid: string, origin: StepOrigin) => ({ sid, origin, text: `bước ${sid}`, flagged: false });
@@ -11,6 +11,7 @@ const part = (name: string, origins: StepOrigin[], result: SolutionPart['result'
   result,
   answerMatch: null,
   answer: null,
+  aiChangedAnswer: false,
 });
 const result = (origin: StepOrigin, value: string | null = 'C') => ({ origin, value, text: '$k$', flagged: false });
 type Head = Parameters<typeof solutionHead>[0];
@@ -151,25 +152,38 @@ test('@AC-SOL-S2-05 ba cờ chặn đáp số: lý do thay cho đáp số, kể 
     assert.equal(g!.result, null);
     assert.equal(g!.match!.text, reason);
     assert.equal(g!.steps.length, 1);
-    assert.equal(flagWarning(flag), null);
+    assert.deepEqual(warningLines([flag]), []);
   }
 });
 
-test('BR-S2-04: cờ khác là một dòng cảnh báo, không đổi trạng thái', () => {
-  assert.equal(flagWarning('nghi-dap-an-nguon-sai'), 'Nghi đáp án của đề sai');
-  assert.equal(flagWarning('nhieu-dap-an'), 'Đề có thể có nhiều đáp án');
-  assert.equal(flagWarning('de-mau-thuan'), 'Đề tự mâu thuẫn');
-  assert.equal(flagWarning('phu-thuoc-lam-tron'), 'Đáp án tuỳ cách làm tròn');
-  assert.equal(flagWarning('nguon-giai-mot-phan'), null);
-  assert.equal(flagWarning(null), null);
+test('BR-S2-04: cờ khác là một dòng cảnh báo cho mỗi mã, không đổi trạng thái', () => {
+  assert.deepEqual(warningLines(['nghi-dap-an-nguon-sai', 'nhieu-dap-an', 'de-mau-thuan', 'phu-thuoc-lam-tron']), [
+    'Nghi đáp án của đề sai',
+    'Đề có thể có nhiều đáp án',
+    'Đề tự mâu thuẫn',
+    'Đáp án tuỳ cách làm tròn',
+  ]);
+  assert.deepEqual(warningLines(['nguon-giai-mot-phan']), []);
+  assert.deepEqual(warningLines(undefined), []);
   assert.equal(matchLine(judged('khop'), 'nhieu-dap-an')!.text, 'Khớp đáp án của đề');
 });
 
 test('PO-102: AI đổi đáp án sau khi xem đáp án thì không báo "Khớp"; còn lệch thì giữ câu lệch', () => {
-  assert.deepEqual(matchLine(judged('khop', { answerRevised: true }), null), {
+  assert.deepEqual(matchLine(judged('khop', { aiChangedAnswer: true }), null), {
     kind: 'warn',
     text: 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem',
     pair: null,
   });
-  assert.equal(matchLine(judged('lech', { answerRevised: true }), null)!.text, 'AI ra khác đáp án của đề — cần thầy cô xem');
+  assert.equal(matchLine(judged('lech', { aiChangedAnswer: true }), null)!.text, 'AI ra khác đáp án của đề — cần thầy cô xem');
+});
+
+test('PO-106: bài nhiều ý, câu "AI đã đổi đáp án" chỉ ở đúng ý máy chủ bật cờ; dòng cờ không thay trạng thái', () => {
+  const groups = solutionGroups([judged('khop', { aiChangedAnswer: true }), judged('lech'), judged('khop')], 'nghi-dap-an-nguon-sai');
+  assert.deepEqual(groups.map((g) => g.match!.text), [
+    'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem',
+    'AI ra khác đáp án của đề — cần thầy cô xem',
+    'Khớp đáp án của đề',
+  ]);
+  // một dòng cho mỗi mã của cả bài (không theo ý)
+  assert.deepEqual(warningLines(['nghi-dap-an-nguon-sai']), ['Nghi đáp án của đề sai']);
 });
