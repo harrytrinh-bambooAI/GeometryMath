@@ -12,3 +12,5 @@
 {"id": "l11d4-58", "field": "note", "value": "gõ lại từ ảnh trang PDF; nguồn không có lời giải; Đáp án in: B; QC tính lại 28/12/2026 ra D (PO-92, TẠM)", "page": 32, "status": "fix", "evidence": "REVIEW-AI2.md, nhóm bắt buộc: QC tính D (2a)"}
 {"id": "oxd3-3", "field": "answer", "value": "a) Sai b) Đúng c) Đúng d) Đúng", "page": 27, "status": "fix", "evidence": "REVIEW-AI2.md, nhóm bắt buộc: QC tính SĐĐĐ"}
 {"id": "oxd3-3", "field": "note", "value": "gõ lại từ ảnh trang PDF; chép đáp án từ tệp gốc; nguồn không có lời giải; đáp án theo bảng đáp án cuối bộ đề của nguồn; Đáp án in: ĐĐĐĐ; QC tính lại 28/12/2026 ra SĐĐĐ (PO-92, TẠM)", "page": 27, "status": "fix", "evidence": "REVIEW-AI2.md, nhóm bắt buộc: QC tính SĐĐĐ"}
+{"id": "thithu-2025-thaibinh-ds1", "field": "answer", "value": "a) Đúng, b) Đúng, c) Sai, d) Đúng", "page": 2, "status": "fix", "evidence": "REVIEW-FIX1.md, bảng PO-95: khoá in tr.4 ĐĐSS, QC tính ĐĐSĐ (PO-92)"}
+{"id": "thithu-2025-thaibinh-ds1", "field": "note", "value": "Đáp án in: ĐĐSS; QC tính lại 28/12/2026 ra ĐĐSĐ (PO-92, TẠM)", "page": 2, "status": "fix", "evidence": "REVIEW-FIX1.md, bảng PO-95: khoá in tr.4 ĐĐSS, QC tính ĐĐSĐ (PO-92)"}
