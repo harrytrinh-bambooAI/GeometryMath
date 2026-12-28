@@ -46,7 +46,13 @@ const WARNINGS: Record<string, string> = {
   'phu-thuoc-lam-tron': 'Đáp án tuỳ cách làm tròn',
 };
 
-export const warningLines = (codes: string[] | null | undefined): string[] => (codes ?? []).flatMap((c) => WARNINGS[c] ?? []);
+export function warningLines(codes: string[] | null | undefined, printed?: string | null): string[] {
+  const list = codes ?? [];
+  if (!printed) return list.flatMap((c) => WARNINGS[c] ?? []);
+  // PO-107: đáp án đang hiện không còn là đáp án bị nghi, nên dòng đáp án in thay dòng nghi
+  const line = `Đáp án in trong tài liệu: ${printed.replace(/\.\s*$/, '')}. Đang dùng đáp án tính lại — thầy cô kiểm lại.`;
+  return [line, ...list.filter((c) => c !== 'nghi-dap-an-nguon-sai').flatMap((c) => WARNINGS[c] ?? [])];
+}
 
 /** Chuỗi cũ và AI sinh lúc bấm không có kết quả tách riêng (BR-S2-05). */
 export const NOT_COMPARED = 'Chưa so bằng máy';
@@ -55,22 +61,23 @@ export interface MatchLine {
   /** `plain` trung tính (không phải "đã kiểm"), `warn` cần thầy cô xem, `blocked` lý do thay cho đáp số. */
   kind: 'plain' | 'warn' | 'blocked';
   text: string;
-  /** "Lời giải: … · Đề: …", chỉ khi lệch. */
-  pair: { solution: string; answer: string } | null;
+  /** "Lời giải: … · Đề: …", chỉ khi lệch; "Tính lại:" khi ý đã đổi đáp án (PO-107). */
+  pair: { solution: string; answer: string; label: 'Đề' | 'Tính lại' } | null;
 }
 
 /** Dòng trạng thái so khớp của một ý (bảng trạng thái SOL-S2, PO-87, PO-102). null = không có gì để nói. */
-export function matchLine({ answerMatch, answer, result, aiChangedAnswer }: SolutionPart, flag: string | null | undefined): MatchLine | null {
+export function matchLine({ answerMatch, answer, result, aiChangedAnswer, answerRevised }: SolutionPart, flag: string | null | undefined): MatchLine | null {
   const line = (kind: MatchLine['kind'], text: string, pair: MatchLine['pair'] = null) => ({ kind, text, pair });
   const blocked = BLOCKED[flag ?? ''];
   if (blocked) return line('blocked', blocked);
   switch (answerMatch) {
     case 'khop':
-      return aiChangedAnswer ? line('warn', 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem') : line('plain', 'Khớp đáp án của đề');
+      if (aiChangedAnswer) return line('warn', 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem');
+      return line('plain', answerRevised ? 'Khớp đáp án tính lại' : 'Khớp đáp án của đề');
     case 'lech': {
       const solution = result?.value || result?.text;
       const text = result?.origin === 'source' ? 'Lời giải và đáp án trong tài liệu không khớp nhau' : 'AI ra khác đáp án của đề — cần thầy cô xem';
-      return line('warn', text, solution && answer ? { solution, answer } : null);
+      return line('warn', text, solution && answer ? { solution, answer, label: answerRevised ? 'Tính lại' : 'Đề' } : null);
     }
     case 'khong-co-dap-an-nguon':
       return line('plain', 'Đề không có đáp án để so');

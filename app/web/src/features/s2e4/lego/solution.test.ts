@@ -12,6 +12,7 @@ const part = (name: string, origins: StepOrigin[], result: SolutionPart['result'
   answerMatch: null,
   answer: null,
   aiChangedAnswer: false,
+  answerRevised: false,
 });
 const result = (origin: StepOrigin, value: string | null = 'C') => ({ origin, value, text: '$k$', flagged: false });
 type Head = Parameters<typeof solutionHead>[0];
@@ -124,7 +125,7 @@ test('@AC-SOL-S2-02 AI lệch: cảnh báo kèm "Lời giải" · "Đề"; value
   assert.deepEqual(matchLine(judged('lech'), null), {
     kind: 'warn',
     text: 'AI ra khác đáp án của đề — cần thầy cô xem',
-    pair: { solution: 'C', answer: 'S' },
+    pair: { solution: 'C', answer: 'S', label: 'Đề' },
   });
   assert.equal(matchLine(judged('lech', { result: result('ai', null) }), null)!.pair!.solution, '$k$');
 });
@@ -186,4 +187,24 @@ test('PO-106: bài nhiều ý, câu "AI đã đổi đáp án" chỉ ở đúng 
   ]);
   // một dòng cho mỗi mã của cả bài (không theo ý)
   assert.deepEqual(warningLines(['nghi-dap-an-nguon-sai']), ['Nghi đáp án của đề sai']);
+});
+
+test('PO-107: ý đã đổi đáp án mà khớp thì "Khớp đáp án tính lại"; ý không đổi như cũ; PO-102 vẫn thắng', () => {
+  assert.deepEqual(matchLine(judged('khop', { answerRevised: true }), null), { kind: 'plain', text: 'Khớp đáp án tính lại', pair: null });
+  assert.equal(matchLine(judged('khop'), null)!.text, 'Khớp đáp án của đề');
+  assert.equal(matchLine(judged('khop', { answerRevised: true, aiChangedAnswer: true }), null)!.text, 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem');
+});
+
+test('PO-107: ý đã đổi mà lệch giữ câu lệch, nhãn "Đề" thành "Tính lại"', () => {
+  const line = matchLine(judged('lech', { answerRevised: true }), null)!;
+  assert.equal(line.text, 'AI ra khác đáp án của đề — cần thầy cô xem');
+  assert.deepEqual(line.pair, { solution: 'C', answer: 'S', label: 'Tính lại' });
+});
+
+test('PO-107: dòng đáp án in thay dòng "Nghi đáp án của đề sai"; không có đáp án in thì giữ câu cũ', () => {
+  const printed = 'Đáp án in trong tài liệu: b) $\\dfrac{1}{2}$. Đang dùng đáp án tính lại — thầy cô kiểm lại.';
+  assert.deepEqual(warningLines(['nghi-dap-an-nguon-sai', 'nhieu-dap-an'], 'b) $\\dfrac{1}{2}$'), [printed, 'Đề có thể có nhiều đáp án']);
+  // bài đã đổi mà không mang cờ nghi vẫn có dòng đáp án in; dấu chấm cuối không lặp
+  assert.deepEqual(warningLines([], 'b) $\\dfrac{1}{2}$.'), [printed]);
+  assert.deepEqual(warningLines(['nghi-dap-an-nguon-sai'], null), ['Nghi đáp án của đề sai']);
 });

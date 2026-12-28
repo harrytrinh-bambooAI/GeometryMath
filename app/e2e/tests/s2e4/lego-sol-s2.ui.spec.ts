@@ -22,10 +22,12 @@ interface Part {
   answerMatch: string | null;
   answer: string | null;
   aiChangedAnswer: boolean;
+  answerRevised: boolean;
 }
 interface Item {
   flag: string | null;
   warnings: string[];
+  answerPrinted: string | null;
   solutionOrigin: string | null;
   solutionParts: Part[] | null;
 }
@@ -43,8 +45,8 @@ async function openItem(page: Page, request: APIRequestContext, info: TestInfo, 
     await page.route(`**/api/v1/teacher/lego/items/${code}`, async (route) => {
       const response = await route.fetch();
       const item = (await response.json()) as Item;
-      Object.assign(item, { flag: null, warnings: [] });
-      item.solutionParts?.forEach((p) => Object.assign(p, { aiChangedAnswer: false }));
+      Object.assign(item, { flag: null, warnings: [], answerPrinted: null });
+      item.solutionParts?.forEach((p) => Object.assign(p, { aiChangedAnswer: false, answerRevised: false }));
       patch(item);
       await route.fulfill({ response, json: item });
     });
@@ -71,6 +73,19 @@ const pairs = (page: Page) => page.getByTestId('s2e4-lego-match-pair');
 const AI_OFF = 'AI ra khác đáp án của đề — cần thầy cô xem';
 const SOURCE_OFF = 'Lời giải và đáp án trong tài liệu không khớp nhau';
 const CHANGED = 'AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem';
+
+/** Cảnh báo mức bài nằm ngay dưới băng tiêu đề, trước bước đầu tiên. */
+const atHead = async (page: Page) => {
+  const before = await page.getByTestId('s2e4-lego-solution').evaluate((root) => {
+    const step = root.querySelector('[data-testid="s2e4-lego-step"]')!;
+    const banner = root.querySelector('[data-testid="s2e4-lego-source"]')!;
+    return [...root.querySelectorAll('[data-testid="s2e4-lego-flag"]')].map(
+      (f) => !!(f.compareDocumentPosition(step) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(banner.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING),
+    );
+  });
+  expect(before.length).toBeGreaterThan(0);
+  expect(before).not.toContain(false);
+};
 
 async function shot(page: Page, info: TestInfo, name: string) {
   const dir = process.env.GEO_SOL2_SHOTS;
@@ -102,6 +117,7 @@ test('@giả lập @AC-SOL-S2-02 đúng/sai lệch một ý: chỉ ý b cảnh b
   });
   await expect(matches(page)).toHaveText(['Khớp đáp án của đề', `${AI_OFF}Lời giải: Đ · Đề: S`, 'Khớp đáp án của đề', 'Khớp đáp án của đề']);
   await expect(flags(page)).toHaveText(['Nghi đáp án của đề sai']);
+  await atHead(page);
   await expect(page.getByTestId('s2e4-lego-use')).toBeEnabled();
   await expect(page.getByTestId('s2e4-lego-check')).toBeEnabled();
   await shot(page, info, 'ai-lech-y-b-va-co-nghi-dap-an');
@@ -163,6 +179,7 @@ test('@giả lập màn hẹp 390 px: hai đáp án công thức dài đọc đ�
     i.warnings = ['phu-thuoc-lam-tron', 'nhieu-dap-an'];
   });
   await expect(flags(page)).toHaveText(['Đáp án tuỳ cách làm tròn', 'Đề có thể có nhiều đáp án']);
+  await atHead(page);
   const box = await matches(page).first().evaluate((e) => {
     const r = e.getBoundingClientRect();
     return { right: r.right, overflowX: getComputedStyle(e).overflowX, page: document.documentElement.scrollWidth };
@@ -195,6 +212,7 @@ test('@dữ liệu thật oxyz-033: ba ý, một dòng cờ nghi đáp án cho c
   expect(states).toHaveLength(3);
   for (const [n, state] of states.entries()) await expect(matches(page).nth(n)).toContainText(state === 'lech' ? SOURCE_OFF : text[state]!);
   await expect(flags(page)).toHaveText(['Nghi đáp án của đề sai']);
+  await atHead(page);
   console.log(`oxyz-033 answerMatch: ${states.join(', ')}`);
   await shot(page, info, 'that-oxyz-033-co-nghi-dap-an');
 });
@@ -204,4 +222,41 @@ test('@dữ liệu thật @AC-SOL-S2-01 bài khớp', async ({ page, request }, 
   await expect(matches(page)).toHaveText(['Khớp đáp án của đề']);
   await expect(flags(page)).toHaveCount(0);
   await shot(page, info, 'that-khop');
+});
+
+const PRINTED_TAIL = 'Đang dùng đáp án tính lại — thầy cô kiểm lại.';
+
+test('@giả lập PO-107: ý đã đổi "Khớp đáp án tính lại", dòng đáp án in ở đầu khối thay dòng nghi; lệch thì "Tính lại:"', async ({ page, request }, info) => {
+  await openItem(page, request, info, DS, (i) => {
+    judge(i, [['khop', 'Đ', 'Đ'], ['khop', 'Đ', 'Đ'], ['lech', 'Đ', 'S', 'ai'], ['tl-khong-so-may', null, null]]);
+    i.solutionParts![1]!.answerRevised = true;
+    i.solutionParts![2]!.answerRevised = true;
+    Object.assign(i, { warnings: ['nghi-dap-an-nguon-sai'], answerPrinted: 'a) Đúng, b) Sai, c) Sai, d) Đúng' });
+  });
+  await expect(flags(page)).toHaveText([`Đáp án in trong tài liệu: a) Đúng, b) Sai, c) Sai, d) Đúng. ${PRINTED_TAIL}`]);
+  await expect(flags(page)).toHaveClass(/warn/);
+  await atHead(page);
+  await expect(matches(page).filter({ hasText: /Khớp|khác|Chưa so/ })).toHaveText(['Khớp đáp án của đề', 'Khớp đáp án tính lại', `${AI_OFF}Lời giải: Đ · Tính lại: S`, 'Chưa so bằng máy']);
+  await expect(page.getByTestId('s2e4-lego-solution')).not.toContainText('Nghi đáp án');
+  await shot(page, info, 'po107-dap-an-in');
+});
+
+test('@giả lập PO-107 màn hẹp 390 px: đáp án in có công thức dài dựng bằng bộ toán, không tràn trang', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openItem(page, request, info, D2, (i) => {
+    judge(i, [['khop', 'C', 'C']]);
+    i.solutionParts![0]!.answerRevised = true;
+    i.answerPrinted = 'a) chứng minh; b) $\\dfrac{8a\\sqrt2}{33}+\\dfrac{a^3\\sqrt{3}}{12}+\\dfrac{a^3\\sqrt{5}}{24}+\\dfrac{a^3\\sqrt{7}}{36}$';
+  });
+  await expect(flags(page).locator('.katex').first()).toBeVisible();
+  await atHead(page);
+  const box = await flags(page).evaluate((e) => ({
+    right: e.getBoundingClientRect().right,
+    overflowX: getComputedStyle(e).overflowX,
+    page: document.documentElement.scrollWidth,
+  }));
+  expect(box.overflowX).toBe('auto');
+  expect(box.right).toBeLessThanOrEqual(390);
+  expect(box.page).toBeLessThanOrEqual(390);
+  await shot(page, info, 'po107-hep-390-dap-an-in');
 });

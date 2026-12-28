@@ -60,6 +60,8 @@ export interface SolutionPart {
   answer: string | null;
   /** PO-102, PO-106: AI đã đổi đáp án ý này sau khi xem đáp án của đề (chỉ có/không, không có giá trị cũ). */
   aiChangedAnswer: boolean;
+  /** PO-107: ý này đang dùng đáp án tính lại, khác đáp án in. */
+  answerRevised: boolean;
 }
 
 /** temp3 = GET /items/{code}. FE thêm: `source` (dòng nguồn của bài kho). */
@@ -87,6 +89,8 @@ export interface Item {
   flag: string | null;
   /** SOL-S2 (§11): các cờ chỉ cảnh báo, không đổi trạng thái so khớp. */
   warnings: string[];
+  /** PO-107: đáp án in trong tài liệu (viết đọc được) khi bài dùng đáp án tính lại; null = bài không đổi. */
+  answerPrinted: string | null;
   problemReported: boolean;
   myReports: unknown[];
 }

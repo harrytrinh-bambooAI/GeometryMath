@@ -23,14 +23,24 @@ export function Match({ match: { kind, text, pair } }: { match: MatchLine }) {
       {text}
       {pair && (
         <div className="lg-pair-answers" data-testid="s2e4-lego-match-pair">
-          Lời giải: <MathText text={typesetPlain(pair.solution)} inline /> · Đề: <MathText text={typesetPlain(pair.answer)} inline />
+          Lời giải: <MathText text={typesetPlain(pair.solution)} inline /> · {pair.label}: <MathText text={typesetPlain(pair.answer)} inline />
         </div>
       )}
     </div>
   );
 }
 
-export function SolutionSteps({ groups, warnings = [] }: { groups: SolutionGroup[]; warnings?: string[] }) {
+/** Cảnh báo mức bài (BR-S2-04, PO-107): một lần cho cả bài, ở đầu khối lời giải. */
+export function Warnings({ lines }: { lines: string[] }) {
+  return lines.map((w) => (
+    <p key={w} className="lg-match warn" data-testid="s2e4-lego-flag">
+      <Icon name="warn" inline />
+      <MathText text={typesetPlain(w)} inline />
+    </p>
+  ));
+}
+
+export function SolutionSteps({ groups }: { groups: SolutionGroup[] }) {
   return (
     <div className="lg-sol lg-solsteps" data-math data-testid="s2e4-lego-steps">
       {groups.map((g) => (
@@ -58,12 +68,6 @@ export function SolutionSteps({ groups, warnings = [] }: { groups: SolutionGroup
           )}
           {g.match && <Match match={g.match} />}
         </section>
-      ))}
-      {warnings.map((w) => (
-        <p key={w} className="lg-match warn" data-testid="s2e4-lego-flag">
-          <Icon name="warn" inline />
-          {w}
-        </p>
       ))}
     </div>
   );

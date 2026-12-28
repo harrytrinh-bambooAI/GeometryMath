@@ -13,7 +13,7 @@ import { FigureText } from './FigureText.tsx';
 import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
 import { mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
-import { Match, SolutionSteps } from './SolutionSteps.tsx';
+import { Match, SolutionSteps, Warnings } from './SolutionSteps.tsx';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
 export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
@@ -99,7 +99,7 @@ export function SolutionBlock({
       .finally(() => setBusy(false));
   };
   const text = groups.length ? (
-    <SolutionSteps groups={groups} warnings={warningLines(item?.warnings)} />
+    <SolutionSteps groups={groups} />
   ) : (
     <>
       <div className="lg-sol" data-math>
@@ -120,6 +120,7 @@ export function SolutionBlock({
         <Icon name={label.kind === 'ai' ? 'warn' : 'file'} inline />
         {label.text}
       </p>
+      <Warnings lines={warningLines(item?.warnings, item?.answerPrinted)} />
       {collapsed ? (
         <details>
           <summary className="lg-link">
