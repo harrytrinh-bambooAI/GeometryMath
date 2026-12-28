@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""check_solutions.py · Phiên bản: v1.01 · 2026-12-28 · (QC) Tiara
+"""check_solutions.py · Phiên bản: v1.02 · 2026-12-28 · (QC) Tiara
+v1.02: ý nguồn không giải (steps rỗng + value null) hợp lệ khi có cờ nguon-giai-mot-phan; kiểm first_final, khớp lần đầu; REPORT thêm bảng AI, danh sách cờ, dòng NOSOL.
 
 Kiểm lời giải từng bước (README.md cùng thư mục) và so `final` với đáp án nguồn trong items/.
 
@@ -15,6 +16,7 @@ ITEMS_DIR = os.path.join(HERE, '..', 'items')
 FLAGS = {'de-thieu-du-kien', 'can-hinh', 'nghi-dap-an-nguon-sai', 'nhieu-dap-an', 'khong-giai-duoc',
          'nguon-giai-mot-phan', 'de-mau-thuan', 'phu-thuoc-lam-tron'}  # v1.01: +3 cờ theo README v1.02
 NO_FINAL_FLAGS = {'khong-giai-duoc', 'de-thieu-du-kien'}
+PARTIAL_FLAG = 'nguon-giai-mot-phan'
 STATUSES = ['khop', 'lech', 'khong-co-dap-an-nguon', 'tl-khong-so-may', 'khong-chuan-hoa-duoc']
 NUM = re.compile(r'^-?\d+(,\d+)?$')
 SAMPLES = [dict(a=1.3, x=0.7, y=-1.9, z=2.3), dict(a=2.1, x=-3.1, y=0.4, z=1.1), dict(a=0.6, x=2.9, y=1.7, z=-0.8),
@@ -269,6 +271,29 @@ def filled(v):
     return isinstance(v, str) and v.strip() != ''
 
 
+def check_final(v, item, n_parts, name='final'):
+    """Định dạng của final / first_final theo format của bài -> (lỗi[], cảnh báo[])."""
+    fmt = item.get('format')
+    if fmt == 'TN':
+        if v not in ('A', 'B', 'C', 'D'):
+            return ['%s TN phải là A–D, đang %r' % (name, v)], []
+    elif fmt == 'DS':
+        if not (isinstance(v, str) and re.fullmatch('[ĐS]{%d}' % n_parts, v)):
+            return ['%s đúng/sai phải là %d ký tự Đ/S, đang %r' % (name, n_parts, v)], []
+    elif fmt == 'TLN':
+        if not (isinstance(v, str) and NUM.match(v)):
+            src = item.get('answer')
+            msg = '%s trả lời ngắn phải là số, dấu phẩy thập phân, đang %r' % (name, v)
+            # đề có đáp án nguồn là biểu thức/phương trình thì không ép thành số
+            if isinstance(src, str) and NUM.match(src.strip()) or not filled(v) or norm_tln(v) is None \
+                    or re.fullmatch(r'-?\d+\.\d+', v):
+                return [msg], []
+            return [], [msg]
+    elif not (filled(v) or (isinstance(v, dict) and v)):
+        return ['%s tự luận phải là chuỗi hoặc object không rỗng' % name], []
+    return [], []
+
+
 def check_row(r, item, folder):
     """-> (lỗi[], cảnh báo[])."""
     E, W = [], []
@@ -311,10 +336,15 @@ def check_row(r, item, folder):
         got = [p.get('part') for p in parts]
         if got != want:
             E.append('parts[].part = %s, items cần %s' % (got, want))
-    values = []
+    values, unsolved = [], 0
     for p in parts:
         tag = 'ý %r' % p.get('part')
         steps = p.get('steps')
+        res = p.get('result')
+        if flag == PARTIAL_FLAG and steps == [] and isinstance(res, dict) and 'value' in res and res['value'] is None:
+            unsolved += 1          # ý nguồn không giải
+            values.append(None)
+            continue
         if not isinstance(steps, list) or not steps or not all(isinstance(s, dict) for s in steps):
             E.append('%s: steps rỗng hoặc sai kiểu' % tag)
         else:
@@ -328,7 +358,6 @@ def check_row(r, item, folder):
                     W.append('%s %s: bài AI nhưng bước ghi origin=source' % (tag, s.get('sid')))
                 if not filled(s.get('text')):
                     E.append('%s %s: text rỗng' % (tag, s.get('sid')))
-        res = p.get('result')
         if not isinstance(res, dict):
             E.append('%s: thiếu result' % tag)
             values.append(None)
@@ -348,33 +377,28 @@ def check_row(r, item, folder):
         elif not filled(v):
             E.append('%s: result.value rỗng hoặc không phải chuỗi' % tag)
 
-    if final in (None, '') and str(flag) in NO_FINAL_FLAGS:
+    if unsolved and unsolved == len(parts):
+        E.append('cờ %s nhưng mọi ý đều rỗng, cần ít nhất một ý có bước' % PARTIAL_FLAG)
+    first = r.get('first_final')
+    if first is not None:
+        fe, fw = check_final(first, item, len(want), 'first_final')
+        E += fe
+        W += fw
+        if first == final:
+            E.append('first_final trùng final (chỉ ghi khi đã đổi đáp án)')
+
+    # còn ý chưa giải thì không ghép được final
+    if final in (None, '') and (str(flag) in NO_FINAL_FLAGS or unsolved):
         return E, W
-    if fmt == 'TN':
-        if final not in ('A', 'B', 'C', 'D'):
-            E.append('final TN phải là A–D, đang %r' % (final,))
-        elif values and values != [final]:
-            E.append('final khác result.value')
-    elif fmt == 'DS':
-        if not (isinstance(final, str) and re.fullmatch('[ĐS]{%d}' % len(want), final)):
-            E.append('final đúng/sai phải là %d ký tự Đ/S, đang %r' % (len(want), final))
-        elif values and values != list(final):
-            E.append('final không khớp result.value từng ý')
-    elif fmt == 'TLN':
-        if not (isinstance(final, str) and NUM.match(final)):
-            src = item.get('answer')
-            msg = 'final trả lời ngắn phải là số, dấu phẩy thập phân, đang %r' % (final,)
-            # đề có đáp án nguồn là biểu thức/phương trình thì không ép thành số
-            if isinstance(src, str) and NUM.match(src.strip()) or not filled(final) or norm_tln(final) is None \
-                    or re.fullmatch(r'-?\d+\.\d+', final):
-                E.append(msg)
-            else:
-                W.append(msg)
-        if values and filled(final) and values != [final]:
-            E.append('final khác result.value')
-    else:
-        if not (filled(final) or (isinstance(final, dict) and final)):
-            E.append('final tự luận phải là chuỗi hoặc object không rỗng')
+    fe, fw = check_final(final, item, len(want))
+    E += fe
+    W += fw
+    if fmt == 'TN' and not fe and values and values != [final]:
+        E.append('final khác result.value')
+    elif fmt == 'DS' and not fe and values and values != list(final):
+        E.append('final không khớp result.value từng ý')
+    elif fmt == 'TLN' and values and filled(final) and values != [final]:
+        E.append('final khác result.value')
     return E, W
 
 
@@ -418,12 +442,26 @@ def run(items, soldir):
     for folder, name, r in rows:
         it = items[r['id']]
         st, note = compare(it.get('format'), r.get('final'), it.get('answer'))
+        first = r.get('first_final')
+        st1 = st if first is None else compare(it.get('format'), first, it.get('answer'))[0]
         c = {'id': r['id'], 'origin': folder, 'format': it.get('format'), 'final': r.get('final'),
-             'answer_nguon': it.get('answer'), 'status': st}
+             'answer_nguon': it.get('answer'), 'status': st, 'status_first': st1}
         if note:
             c['note'] = 'không chuẩn hoá được: ' + note
         comp.append(c)
-    return {'errors': errors, 'warns': warns, 'comp': comp, 'have': have, 'nosol': set(nosol)}
+    return {'errors': errors, 'warns': warns, 'comp': comp, 'rows': rows, 'have': have, 'nosol': set(nosol)}
+
+
+def first_match(comp):
+    """(khớp ở lần giải đầu, số bài AI máy so được ở lần đầu)."""
+    st = [c['status_first'] for c in comp if c['origin'] == 'ai']
+    return st.count('khop'), st.count('khop') + st.count('lech')
+
+
+def ai_bucket(c):
+    if c['status_first'] == 'khop':
+        return 0
+    return {'khop': 1, 'lech': 2}.get(c['status'], 3)
 
 
 def question_counter():
@@ -449,7 +487,7 @@ def table(head, rows):
 def report(items, res, q):
     have, comp = res['have'], res['comp']
     L = ['# Báo cáo lời giải từng bước',
-         'Phiên bản: v1.00 · %s · sinh tự động bởi check_solutions.py (ghi đè mỗi lần chạy)'
+         'Phiên bản: v1.02 · %s (giờ chạy) · sinh tự động bởi check_solutions.py (ghi đè mỗi lần chạy)'
          % datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), '',
          'Lỗi định dạng: %d · cảnh báo: %d · dòng đã so: %d · NOSOL: %d'
          % (len(res['errors']), len(res['warns']), len(comp), len(res['nosol'])), '',
@@ -465,9 +503,32 @@ def report(items, res, q):
         nq[g] += (q or {}).get(i, 0)
     rows = [(g, n[g], nq[g] if q else '—') for g, _ in groups]
     rows.append(('**Tổng**', len(items), sum(nq.values()) if q else '—'))
+    wait = [i for i in res['nosol'] if i not in have['ai']]
+    rows.append(('Trong đó (đã đếm ở trên): NOSOL (nguồn không có lời giải, chờ AI)', len(wait),
+                 sum(q.get(i, 0) for i in wait) if q else '—'))
     L += table(['Nhóm', 'Số bài', 'Số câu hỏi (ý đã gắn nhãn)'], rows)
     L += ['', 'Bài có cả source/ lẫn ai/: %d (tính vào nhóm source/).' % len(have['source'] & have['ai']),
-          '', '## So với đáp án nguồn (lô × dạng)', '']
+          '', '## AI: khớp đáp án nguồn theo đợt', '',
+          'Khớp lần đầu (tỉ lệ chính thức): %d/%d bài máy so được. Mỗi bài đúng một cột; "khớp lần đầu" tính theo '
+          '`first_final` nếu có, không thì `final`.' % first_match(comp), '']
+    batch = C.defaultdict(lambda: [0, 0, 0, 0])
+    for (folder, name, r), c in zip(res['rows'], comp):
+        if folder == 'ai':
+            batch[name][ai_bucket(c)] += 1
+    rows = [[k] + v + [sum(v)] for k, v in sorted(batch.items())]
+    total = [sum(v[j] for v in batch.values()) for j in range(4)]
+    rows.append(['**Tổng**'] + total + [sum(total)])
+    L += table(['Tệp', 'Khớp lần đầu', 'Khớp sau giải lại', 'Lệch', 'Không so máy', 'Tổng'], rows)
+    changed = ['- %s (%s) · lần đầu: %s · sau giải lại: %s' % (r['id'], name, c['status_first'], c['status'])
+               for (_, name, r), c in zip(res['rows'], comp) if r.get('first_final') is not None]
+    L += ['', '## Bài có first_final, cần người soát (%d)' % len(changed), ''] + (changed or ['(không có)'])
+    flags = C.defaultdict(list)
+    for _, name, r in res['rows']:
+        if r.get('flag') is not None:
+            flags[str(r['flag'])].append(r['id'])
+    L += ['', '## Bài theo cờ', '']
+    L += ['- `%s` (%d): %s' % (f, len(ids), ', '.join(ids)) for f, ids in sorted(flags.items())] or ['(không có)']
+    L += ['', '## So với đáp án nguồn (lô × dạng)', '']
     t = C.defaultdict(C.Counter)
     for c in comp:
         t[(items[c['id']].get('lot'), c['format'], c['origin'])][c['status']] += 1
@@ -588,6 +649,39 @@ def selftest():
     t('confidence thấp không flag', bool(errs(row('q1', 'B', confidence=0.5))), True)
     t('flag lạ', bool(errs(row('q1', 'B', flag=['x']))), True)
 
+    def partial(solved, flag=PARTIAL_FLAG, final=None):
+        r = row('q2', final, parts=list(zip('abcd', 'ĐSĐS')), flag=flag)
+        for p in r['parts'][solved:]:
+            p.update(steps=[], result={'value': None})
+        return r
+    t('ý rỗng có cờ: đạt', errs(partial(2)), [])
+    t('ý rỗng không cờ: lỗi', any('steps rỗng' in e for e in errs(partial(2, flag=None))), True)
+    t('mọi ý rỗng: lỗi', any('mọi ý' in e for e in errs(partial(0))), True)
+    bad = partial(2)
+    bad['parts'][3]['result']['value'] = 'S'
+    t('ý không bước mà có value: lỗi', any('steps rỗng' in e for e in errs(bad)), True)
+    t('ý rỗng mà final đủ 4: lỗi', bool(errs(partial(2, final='ĐSĐS'))), True)
+    t('first_final hợp lệ', errs(row('q1', 'B', first_final='C')), [])
+    t('first_final trùng final: lỗi', any('trùng final' in e for e in errs(row('q1', 'B', first_final='B'))), True)
+    t('first_final sai định dạng: lỗi', any(e.startswith('first_final TN') for e in errs(row('q1', 'B', first_final='E'))), True)
+    t('first_final đúng/sai thiếu ký tự: lỗi', any(e.startswith('first_final đúng/sai') for e in errs(
+        row('q2', 'ĐSĐS', parts=list(zip('abcd', 'ĐSĐS')), first_final='ĐSĐ'))), True)
+
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'ai'))
+        with open(os.path.join(d, 'ai', 'f.jsonl'), 'w', encoding='utf-8') as fh:
+            for r in (row('q1', 'B', first_final='C'), row('q3', '1,8', parts=[('', '1,8')]),
+                      row('q2', 'ĐSĐĐ', parts=list(zip('abcd', 'ĐSĐĐ')), first_final='ĐSĐS'),
+                      row('q4', 'x', parts=[('', 'x')])):
+                fh.write(json.dumps(r, ensure_ascii=False) + '\n')
+        res = run(items, d)
+        t('status_first', [(c['id'], c['status_first'], c['status']) for c in res['comp']],
+          [('q1', 'lech', 'khop'), ('q3', 'khop', 'khop'), ('q2', 'khop', 'lech'),
+           ('q4', 'tl-khong-so-may', 'tl-khong-so-may')])
+        t('khop-lan-dau', first_match(res['comp']), (2, 3))
+        t('cột bảng AI', [ai_bucket(c) for c in res['comp']], [1, 0, 0, 3])
+        t('báo cáo có first_final', '## Bài có first_final, cần người soát (2)' in report(items, res, None), True)
+
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(os.path.join(d, 'ai'))
         p = os.path.join(d, 'ai', 'b.jsonl')
@@ -639,8 +733,9 @@ def main(argv):
     for e in res['errors']:
         print('%s · %s · %s' % e)
     tot = C.Counter(c['status'] for c in res['comp'])
-    print('dòng %d · lỗi %d · cảnh báo %d · %s' % (len(res['comp']), len(res['errors']), len(res['warns']),
-                                                  ' · '.join('%s %d' % (s, tot[s]) for s in STATUSES)))
+    print('dòng %d · lỗi %d · cảnh báo %d · %s · khop-lan-dau %d/%d'
+          % ((len(res['comp']), len(res['errors']), len(res['warns']),
+              ' · '.join('%s %d' % (s, tot[s]) for s in STATUSES)) + first_match(res['comp'])))
     return 1 if res['errors'] else 0
 
 

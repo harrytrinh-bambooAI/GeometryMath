@@ -1,5 +1,5 @@
 # Lời giải từng bước cho kho đề (SOL-ALL)
-Phiên bản: v1.02 · 2026-12-28 · Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
+Phiên bản: v1.03 · 2026-12-28 · Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
 
 ## Mục tiêu (Harry 28/12 09:43)
 Mọi bài trong `items/*.jsonl` có: các bước giải + kết quả + nhãn nguồn của TỪNG bước và của kết quả
@@ -57,7 +57,7 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 - Trả lời ngắn mà đáp số là biểu thức / điểm / phương trình (không phải một số): `final` ghi đúng biểu thức đó.
 - `final` và `result.value` được để `null` khi `flag` là `khong-giai-duoc`, `de-thieu-du-kien` hoặc `can-hinh`.
 - `final` phải trùng `result.value` (TN, trả lời ngắn) hoặc là chuỗi ghép `result.value` của các ý (đúng/sai).
-- Bài nhiều ý phải có ĐỦ mọi ý của items. Nguồn chỉ giải một phần: ý nguồn không giải ghi `steps: []`, `result.value: null`, bài gắn `flag: "nguon-giai-mot-phan"`; đợt AI sau sẽ bổ sung các ý đó bằng bước `origin: "ai"` (một bài khi đó có cả bước `source` và bước `ai`).
+- Bài nhiều ý phải có ĐỦ mọi ý của items. Nguồn chỉ giải một phần: ý nguồn không giải ghi `steps: []`, `result.value: null`, bài gắn `flag: "nguon-giai-mot-phan"`; đợt AI sau sẽ bổ sung các ý đó bằng bước `origin: "ai"` (một bài khi đó có cả bước `source` và bước `ai`). Bài còn ý rỗng thì `final: null` (v1.03).
 
 - `first_final` (v1.02): AI đổi đáp án sau khi máy báo LỆCH thì PHẢI giữ đáp án lần giải đầu ở trường `first_final` và nêu lý do đổi ở `note`. Tỉ lệ khớp chính thức tính theo lần giải đầu; bài có `first_final` luôn vào danh sách cần người soát, dù sau khi đổi đã khớp.
 
@@ -79,3 +79,4 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 | v1.00 | 2026-12-28 | Tạo: định dạng lời giải có nhãn nguồn theo từng bước, luật nội dung, lệnh kiểm | Jarvis |
 | v1.01 | 2026-12-28 | Thêm mục Trường hợp riêng (đáp số là biểu thức, final null khi có cờ, final trùng result, nguồn giải một phần), trường `note`, cảnh báo COMPARE.jsonl chứa đáp án nguồn | Jarvis (theo báo cáo QC Tiara) |
 | v1.02 | 2026-12-28 | Thêm cờ `de-mau-thuan`, `phu-thuoc-lam-tron`; trường `first_final` cho bài đổi đáp án sau khi biết lệch (đợt b1: 2/80 bài đổi vì cách hiểu đề) | Jarvis (theo báo cáo BA Celine K-GEOSOL2) |
+| v1.03 | 2026-12-28 | Bài `nguon-giai-mot-phan` còn ý rỗng: `final: null` (khớp check_solutions v1.02) | Jarvis (theo báo cáo QC Tiara K-GEOSOL17) |
