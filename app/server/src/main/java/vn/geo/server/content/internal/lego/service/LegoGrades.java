@@ -5,7 +5,9 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
@@ -101,7 +103,12 @@ final class LegoGrades {
   private static final Pattern SOLID =
       Pattern.compile("chóp|hình hộp|lăng trụ|lập phương|tứ diện|phòng|bức tường|mái|hình hộp|bể");
   private static final Pattern ROUND =
-      Pattern.compile("(hình|khối|mặt)\\s+(nón|trụ|cầu)(?!\\s+trượt)|hình nêm", FLAGS);
+      Pattern.compile("(hình|khối|mặt)\\s+(nón|trụ|cầu)(?!\\s+trượt)|quả\\s+cầu|hình nêm", FLAGS);
+  private static final Pattern SURFACE = Pattern.compile("diện tích (xung quanh|toàn phần)", FLAGS);
+  private static final Pattern CAP =
+      Pattern.compile("chỏm\\s+cầu|cắt\\s+(bỏ\\s+)?(một\\s+phần\\s+)?khối\\s+cầu", FLAGS);
+  private static final Pattern SPHERE = Pattern.compile("(khối|mặt|quả)\\s+cầu", FLAGS);
+  private static final Pattern CIRCUMSCRIBED = Pattern.compile("(ngoại|nội)\\s+tiếp", FLAGS);
 
   private static JsonNode map() {
     try (InputStream in = LegoGrades.class.getResourceAsStream("/lego/GRADE-MAP.json")) {
@@ -128,57 +135,105 @@ final class LegoGrades {
   }
 
   /**
+   * Bài tự lưu: chỉ có chữ đề, không tách ý.
+   *
    * @param labels nhãn hình dạng {@code lego_item.labels}
-   * @param statement chữ đề của bài
    */
   static Tag of(JsonNode labels, String statement) {
-    String s = Normalizer.normalize(statement, Normalizer.Form.NFC).replace('\n', ' ');
+    return of(labels, statement, Map.of(), List.of());
+  }
+
+  /** Bài trong tệp kho {@code items/*.jsonl}: đề, các ý theo id và lựa chọn trắc nghiệm. */
+  static Tag of(JsonNode labels, JsonNode item) {
+    Map<String, String> parts = new LinkedHashMap<>();
+    item.path("parts")
+        .forEach(p -> parts.put(p.path("id").asString(""), p.path("text").asString("")));
+    List<String> choices = new ArrayList<>();
+    item.path("choices").forEach(c -> choices.add(c.isString() ? c.asString() : c.toString()));
+    return of(labels, item.path("stem").asString(""), parts, choices);
+  }
+
+  private static Tag of(
+      JsonNode labels, String stem, Map<String, String> parts, List<String> choices) {
+    List<String> all = new ArrayList<>(List.of(stem));
+    all.addAll(parts.values());
+    all.addAll(choices);
+    String s = nfc(String.join(" ", all));
     JsonNode rules = MAP.path("rules");
     String m = labels.path("M").asString("");
     String h = labels.path("H").asString("");
     boolean oxyz = "M.OXYZ".equals(m);
     boolean round =
         !oxyz && ("M.TRON-XOAY".equals(m) || List.of("H.NON", "H.TRU", "H.CAU").contains(h));
-    List<String> codes = new ArrayList<>();
-    labels.path("parts").forEach(p -> codes.add(p.path(oxyz ? "O" : "C").asString(null)));
-    boolean force = codes.stream().anyMatch(c -> c != null && c.endsWith("VEC.LUC"));
+    List<String> codes = new ArrayList<>(); // mã C của từng ý ("" khi thiếu)
+    labels.path("parts").forEach(p -> codes.add(p.path("C").asString("")));
+    boolean force = codes.stream().anyMatch(c -> c.endsWith("VEC.LUC"));
+    boolean coordinates = COORDINATES.matcher(s).find();
     Sum sum = new Sum();
-    for (String code : codes) {
-      if (code == null) {
-        if (oxyz && COORDINATES.matcher(s).find()) {
+    for (JsonNode part : labels.path("parts")) {
+      String code = part.path(oxyz ? "O" : "C").asString("");
+      // chữ của riêng ý đang hỏi: "here" kèm đề dẫn, "asked" chỉ ý
+      String own = parts.getOrDefault(part.path("id").asString(""), "");
+      String here = parts.isEmpty() ? s : nfc(stem + " " + own);
+      String asked = parts.isEmpty() ? s : nfc(own);
+      if (code.isEmpty()) {
+        if (oxyz && coordinates) {
           sum.add(rules.path("OXYZ-Y-CHUA-NHAN"), false);
-          continue;
+        } else if (oxyz) {
+          return NONE; // tag_grade.py dừng ở đây: thiếu mã O, không đoán
+        } else if (codes.stream().allMatch(String::isEmpty)) {
+          // ý khác đã có mã thì lớp tính từ các ý đó
+          boolean old = round || ROUND.matcher(s).find();
+          sum.add(rules.path(old ? "TRON-XOAY" : "KHONG-MA-CAU"), old);
         }
-        return NONE;
+        continue;
       }
-      JsonNode own = MAP.path(oxyz ? "O" : "C").path(code);
-      if (own.isMissingNode()) {
+      JsonNode rule = MAP.path(oxyz ? "O" : "C").path(code);
+      if (rule.isMissingNode()) {
         return NONE;
       }
       boolean measure =
           code.startsWith("C.TT") || code.startsWith("C.DT") || code.startsWith("C.DAI");
-      boolean coordinates = COORDINATES.matcher(s).find();
+      boolean revolution =
+          !oxyz
+              && !code.startsWith("C.MC")
+              && (measure && (round || ROUND.matcher(here).find())
+                  || round && SURFACE.matcher(here).find());
       if (code.equals("C.DAI") && force && !SPACE.matcher(s).find()) {
         continue; // độ dài phụ trong bài lực phẳng: kiến thức dùng kèm
       }
       if (code.endsWith("VEC.LUC") && !SPACE.matcher(s).find()) {
         sum.add(rules.path("VEC-PHANG"), false);
-      } else if (oxyz && !coordinates && code.startsWith("O.MC") && ROUND.matcher(s).find()) {
+      } else if (oxyz && !coordinates && code.startsWith("O.MC") && ROUND.matcher(here).find()) {
         sum.add(rules.path("TRON-XOAY"), true);
       } else if (oxyz && !coordinates && !code.endsWith("VEC.LUC")) {
         sum.add(
             rules.path(SOLID.matcher(s).find() ? "OXYZ-KHONG-TOA-DO" : "OXYZ-KHONG-HINH-KHOI"),
             false);
-      } else if (!oxyz && !measure && !code.startsWith("C.VEC") && VECTOR.matcher(s).find()) {
+      } else if (!oxyz && !measure && !code.startsWith("C.VEC") && VECTOR.matcher(asked).find()) {
         sum.add(rules.path("CO-VECTO-TOA-DO"), false);
-      } else if (!oxyz && measure && (round || ROUND.matcher(s).find())) {
+      } else if (revolution) {
         sum.add(rules.path("TRON-XOAY"), true);
       } else {
-        sum.add(own, code.startsWith("C.MC"));
+        sum.add(rule, code.startsWith("C.MC"));
       }
     }
     List<Integer> grades = List.copyOf(sum.grades);
-    return new Tag(grades, grades.equals(List.of(12)) && !sum.modern12);
+    boolean legacy = grades.equals(List.of(12)) && !sum.modern12;
+    // PO-113.2: cắt khối cầu (chỏm cầu) không mang "chương trình cũ"
+    boolean cut =
+        CAP.matcher(s).find()
+            || codes.contains("C.TT.CAT")
+                && SPHERE.matcher(s).find()
+                && !CIRCUMSCRIBED.matcher(s).find();
+    if (cut && codes.stream().noneMatch(c -> c.startsWith("C.MC"))) {
+      legacy = false;
+    }
+    return new Tag(grades, legacy);
+  }
+
+  private static String nfc(String text) {
+    return Normalizer.normalize(text, Normalizer.Form.NFC);
   }
 
   private LegoGrades() {}
