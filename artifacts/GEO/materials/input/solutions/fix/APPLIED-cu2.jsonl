@@ -1,0 +1,9 @@
+{"id": "oxyz-033", "target": "oxyz-033#a/s8", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note (A₃); chữ nguồn giữ nguyên"}
+{"id": "oxyz-033", "target": "oxyz-033#b/s8", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cùng cờ + note (A₅, A₆)"}
+{"id": "oxyz-042", "target": "oxyz-042#a", "type": "khac", "status": "applied", "how": "rút dòng cu- sang retired/cu-lac-de.jsonl (cả bước AI ý b); legacy-ai toàn bài a, b"}
+{"id": "oxyz-064", "target": "oxyz-064#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "items.answer 6,9 → 6,5 (solfix/REVIEW-PO92.jsonl); result.value + final 6,5; chữ tài liệu và cờ giữ; note"}
+{"id": "oxyz-044", "target": "oxyz-044#/note", "type": "khac", "status": "applied", "how": "bổ sung note chỗ sai và giá trị QC nêu; không đổi đáp án"}
+{"id": "oxyz-068", "target": "oxyz-068#/note", "type": "khac", "status": "applied", "how": "bổ sung note; không đổi đáp án"}
+{"id": "l11d3-11", "target": "l11d3-11#a/s7", "type": "buoc-rac", "status": "applied", "how": "mảnh lặp → parts[a].chep_de; bước AI ý c giữ nguyên"}
+{"id": "t4-on5-ds2", "target": "t4-on5-ds2#d/s1", "type": "khac", "status": "todo-ai", "why": "không sửa chữ nguồn; BA Celine thêm câu dẫn ở ý d"}
+{"id": "lop11-052", "target": "lop11-052#b/s2", "type": "khac", "status": "applied", "how": "ranh giới tay (legacy-cuts.jsonl), giữ nguyên văn"}

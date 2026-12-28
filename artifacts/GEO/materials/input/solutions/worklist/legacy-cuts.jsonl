@@ -49,3 +49,4 @@
 {"id": "cd6-ss103-151", "segs": [["a", "a) Trong"], ["b", "a) Kẻ $EF"]]}
 {"id": "cd6-ss112-134", "segs": [["a", "a) Tứ giác"], ["b", "b) OM"], ["c", "Tứ giác $AOBE$"]]}
 {"id": "cd6-bgss52-213", "segs": [["a", "Theo định lí"], ["a", "b) Nếu PQ cắt"]]}
+{"id": "lop11-052", "cuts": {"a": ["$BD\\perp SA$", "$BD\\perp AC$"], "b": ["Kẻ đường cao", "Chứng minh $AK", "$CD\\perp SA$", "$CD\\perp AK$", "$d(A,(SCD))", "Tính $AK$", "$\\dfrac{1}{AK^2}", "$AK=\\dfrac"]}}

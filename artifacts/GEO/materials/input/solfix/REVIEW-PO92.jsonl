@@ -50,3 +50,5 @@
 {"id": "thithu-2025-thanhhoa2-p7-phaniicau2", "field": "note", "value": "Đáp án in: SĐĐS; QC tính lại 28/12/2026 ra SĐĐĐ (PO-92, TẠM)", "page": 7, "status": "fix", "evidence": "REVIEW-AI10.md: QC tính lại r=√22, MA=6√10 (ý d Đúng)"}
 {"id": "lop11-056", "field": "answer", "value": "a) chứng minh; b) $\\dfrac{8a\\sqrt{22}}{33}$", "page": 79, "status": "fix", "evidence": "REVIEW-AI10.md: QC tính lại bằng toạ độ OK=2a√22/33"}
 {"id": "lop11-056", "field": "note", "value": "Đáp án in ý b: 8a√2/33; QC tính lại 28/12/2026 ra 8a√22/33 (PO-92, TẠM)", "page": 79, "status": "fix", "evidence": "REVIEW-AI10.md: QC tính lại bằng toạ độ OK=2a√22/33"}
+{"id": "oxyz-064", "field": "answer", "value": "6,5", "page": 164, "status": "fix", "evidence": "REVIEW-CU2.jsonl: QC tính lại PQ’’+Q’Q’’ = 2+2√5 ≈ 6,47"}
+{"id": "oxyz-064", "field": "note", "value": "đáp án nguồn nghi sai: ≈ 6,5 — không dùng làm mốc; Đáp án in: 6,9; QC tính lại 28/12/2026 ra 6,5 (PO-92, TẠM)", "page": 164, "status": "fix", "evidence": "REVIEW-CU2.jsonl: QC tính lại PQ’’+Q’Q’’ = 2+2√5 ≈ 6,47"}
