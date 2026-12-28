@@ -1,5 +1,5 @@
 # Lời giải từng bước cho kho đề (SOL-ALL)
-Phiên bản: v1.04 · 2026-12-28 · Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
+Phiên bản: v1.05 · 2026-12-28 · Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
 
 ## Mục tiêu (Harry 28/12 09:43)
 Mọi bài trong `items/*.jsonl` có: các bước giải + kết quả + nhãn nguồn của TỪNG bước và của kết quả
@@ -57,6 +57,7 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 - Trả lời ngắn mà đáp số là biểu thức / điểm / phương trình (không phải một số): `final` ghi đúng biểu thức đó.
 - `final` và `result.value` được để `null` khi `flag` là `khong-giai-duoc`, `de-thieu-du-kien` hoặc `can-hinh`.
 - (v1.04) Bài trắc nghiệm mà KHÔNG phương án nào đúng với số liệu đề cho (cờ `de-mau-thuan`), hoặc có hai phương án cùng đúng / cùng sai không phân định được (cờ `nhieu-dap-an`): `final` và `result.value` để `null`, `note` ghi kết quả tính được và phương án gần nhất (nếu có). KHÔNG ghi phương án "gần nhất" vào `final`: người dùng sẽ hiểu đó là đáp án, và máy so sẽ báo khớp giả. Bài `de-mau-thuan` / `nhieu-dap-an` mà có một cách hiểu ra đúng một phương án thì vẫn ghi `final`, cách hiểu viết thành một bước.
+- (v1.05) Bài trả lời ngắn mà đề hỏi từ hai đáp số trở lên (ví dụ "tính góc giữa d với mỗi đường thẳng"): `final` và `result.value` để `null`, cờ `nhieu-dap-an`, các giá trị theo đúng thứ tự đề hỏi ghi ở `result.text` và `note`.
 - `final` phải trùng `result.value` (TN, trả lời ngắn) hoặc là chuỗi ghép `result.value` của các ý (đúng/sai).
 - Bài nhiều ý phải có ĐỦ mọi ý của items. Nguồn chỉ giải một phần: ý nguồn không giải ghi `steps: []`, `result.value: null`, bài gắn `flag: "nguon-giai-mot-phan"`; đợt AI sau sẽ bổ sung các ý đó bằng bước `origin: "ai"` (một bài khi đó có cả bước `source` và bước `ai`). Bài còn ý rỗng thì `final: null` (v1.03).
 
@@ -82,3 +83,4 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 | v1.02 | 2026-12-28 | Thêm cờ `de-mau-thuan`, `phu-thuoc-lam-tron`; trường `first_final` cho bài đổi đáp án sau khi biết lệch (đợt b1: 2/80 bài đổi vì cách hiểu đề) | Jarvis (theo báo cáo BA Celine K-GEOSOL2) |
 | v1.03 | 2026-12-28 | Bài `nguon-giai-mot-phan` còn ý rỗng: `final: null` (khớp check_solutions v1.02) | Jarvis (theo báo cáo QC Tiara K-GEOSOL17) |
 | v1.04 | 2026-12-28 | Không phương án nào đúng / không phân định được: `final: null` thay vì phương án gần nhất (khớp check_solutions v1.04) | Jarvis (theo báo cáo BA Celine K-GEOSOL41, QC Helen REVIEW-AI5H) |
+| v1.05 | 2026-12-28 | Bài trả lời ngắn mà đề hỏi từ hai đáp số trở lên: `final` null + cờ `nhieu-dap-an`, các giá trị ghi ở `result.text` và `note` | Jarvis (theo QC Tiara REVIEW-FIXR2) |
