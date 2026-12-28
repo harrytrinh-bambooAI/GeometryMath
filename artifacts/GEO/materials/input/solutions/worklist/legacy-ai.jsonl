@@ -3,63 +3,19 @@
 {"id": "cd6-ss112-134", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
 {"id": "cd6-ss103-151", "scope": "thieu-y", "missing_parts": ["b"], "reason": "nguon-giai-mot-phan"}
 {"id": "cd6-bgss102-176", "scope": "thieu-y", "missing_parts": ["b"], "reason": "nguon-giai-mot-phan"}
-{"id": "cd6-cd66-224", "scope": "thieu-y", "missing_parts": ["b"], "reason": "nguon-giai-mot-phan"}
 {"id": "cd6-cd244-277", "scope": "thieu-y", "missing_parts": ["g"], "reason": "nguon-giai-mot-phan"}
 {"id": "cd6-cd246-278", "scope": "thieu-y", "missing_parts": ["g"], "reason": "nguon-giai-mot-phan"}
-{"id": "ck5-o33", "scope": "toan-bai", "missing_parts": [""], "reason": "dap-an-kho-khong-phai-so: bài trả lời ngắn có đáp án chữ, lệnh kiểm không nhận; chờ QC/BA sửa dạng bài"}
-{"id": "ck5-o58", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "ck5-o61", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "lop11-056", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
 {"id": "lop11-059", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
-{"id": "lop11-110", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
-{"id": "lop11-130", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
-{"id": "lop11-165", "scope": "thieu-y", "missing_parts": ["b"], "reason": "nguon-giai-mot-phan"}
-{"id": "lop11-278", "scope": "toan-bai", "missing_parts": [""], "reason": "nguon-chi-ghi-dap-an: trang web chỉ ghi \"Đáp án: A\""}
-{"id": "lop11-290", "scope": "toan-bai", "missing_parts": [""], "reason": "nguon-chi-ghi-dap-an: nguồn chỉ ghi \"Chọn đáp án D\""}
-{"id": "lop11c7-pnl-p157-ngsaic4", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
-{"id": "lop11c7-tt-p15-c30", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d12-40", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d12-41", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
 {"id": "l11d3-7", "scope": "thieu-y", "missing_parts": ["a", "c", "d"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d3-8", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d3-10", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
 {"id": "l11d3-11", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
 {"id": "l11d3-63", "scope": "thieu-y", "missing_parts": ["b"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d3-123", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d3-124", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
 {"id": "l11d3-119", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d4-12", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d4-243", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d4-244", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
 {"id": "l11d6-58", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d6-59", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d6-60", "scope": "thieu-y", "missing_parts": ["b"], "reason": "nguon-giai-mot-phan"}
 {"id": "l11d6-63", "scope": "thieu-y", "missing_parts": ["b", "c"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d7-62", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "l11d9-23", "scope": "toan-bai", "missing_parts": ["a", "b", "c", "d"], "reason": "nguon-chi-ghi-dap-an: nguồn chỉ chép lại mệnh đề kèm Đ/S"}
-{"id": "oxyz-003", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
-{"id": "oxyz-017", "scope": "toan-bai", "missing_parts": [""], "reason": "nguon-chi-ghi-dap-an: tệp gốc trang 121 chỉ ghi \"Chọn D\""}
-{"id": "oxyz-024", "scope": "thieu-y", "missing_parts": ["b"], "reason": "nguon-giai-mot-phan"}
-{"id": "oxyz-026", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
 {"id": "oxyz-042", "scope": "thieu-y", "missing_parts": ["b"], "reason": "nguon-giai-mot-phan"}
-{"id": "oxyz-061", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "oxyz-112", "scope": "toan-bai", "missing_parts": [""], "reason": "nguon-chi-ghi-dap-an: tệp gốc trang 311 chỉ ghi \"Chọn C\""}
-{"id": "oxyz-119", "scope": "toan-bai", "missing_parts": [""], "reason": "nguon-chi-ghi-dap-an: tệp gốc trang 78 chỉ ghi \"Trả lời: 2\""}
-{"id": "thithu-2025-hoabinh2-p2-phaniicau2", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "thithu-2025-binhphuoc2-p3-phaniicau4", "scope": "thieu-y", "missing_parts": ["c", "d"], "reason": "nguon-giai-mot-phan"}
-{"id": "thithu-2025-quangninh-p2-phaniicau2", "scope": "thieu-y", "missing_parts": ["c", "d"], "reason": "nguon-giai-mot-phan"}
-{"id": "thithu-2025-chuyenthaibinh-p4-phaniicau4", "scope": "thieu-y", "missing_parts": ["c", "d"], "reason": "nguon-giai-mot-phan"}
-{"id": "thithu-2025-thanhhoa2-p7-phaniicau2", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
-{"id": "thithu-2025-nghean1-p3-phaniicau4", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "thithu3-27", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "thithu3-74", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
-{"id": "t4-ct1-c14", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
 {"id": "t4-on1-ds2", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
 {"id": "t4-on2-ds2", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
 {"id": "t4-on3-ds2", "scope": "thieu-y", "missing_parts": ["a", "c", "d"], "reason": "nguon-giai-mot-phan"}
-{"id": "t4-on4-ds2", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
 {"id": "t4-on5-ds2", "scope": "thieu-y", "missing_parts": ["d"], "reason": "nguon-giai-mot-phan"}
-{"id": "t4-on6-ds2", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
 {"id": "t4-on8-ds2", "scope": "thieu-y", "missing_parts": ["c"], "reason": "nguon-giai-mot-phan"}
 {"id": "t4-on9-ds2", "scope": "thieu-y", "missing_parts": ["b", "c", "d"], "reason": "nguon-giai-mot-phan"}
-{"id": "t4-on10-ds2", "scope": "thieu-y", "missing_parts": ["a"], "reason": "nguon-giai-mot-phan"}
