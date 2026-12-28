@@ -1996,3 +1996,28 @@ api	api	suggestionNote	Câu báo điều kiện gợi ý chưa xét (K-GEOUX39)	
 api	api	gradingEnabled	Cờ nhóm chấm bài cho giao diện (GET /api/v1/account/features, K-GEODEMO4)	PO-64
 api	api	aiGradingEnabled	Cờ AI đề xuất điểm cho giao diện (GET /api/v1/account/features, K-GEODEMO4)	PO-64
 api	api	aiMode	Chế độ AI mock/real cho giao diện gắn nhãn giả lập (GET /api/v1/account/features, K-GEODEMO4)	PO-60
+# --- SOL-S1 (K-GEOSOL57: lời giải chia bước) ---
+db	lego_item_solution	item_code	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	origin	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	source_page	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	parts	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	final	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	first_final	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	flag	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	confidence	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	provenance	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	version_key	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	text_key	Băm chữ đề + lời giải (nối bản nháp với lời giải chia bước)	PO-60
+db	lego_item_solution	content_hash	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item_solution	loaded_at	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+db	lego_item	step_source	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
+api	api	flag	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	flagged	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	myReports	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	part	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	problemReported	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	sid	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	solutionOrigin	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	solutionParts	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	sourcePage	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+api	api	versionKey	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65

@@ -84,14 +84,15 @@ public class LegoCatalogRepository {
       String parts,
       String choices,
       String solutionSource,
-      String sourceLabel) {}
+      String sourceLabel,
+      String stepSource) {}
 
   public List<ItemRow> items(Collection<String> codes) {
     if (codes.isEmpty()) {
       return List.of();
     }
     return jdbc.sql(
-            "SELECT code, stem, parts::text, choices::text, solution_source, source_label FROM lego_item"
+            "SELECT code, stem, parts::text, choices::text, solution_source, source_label, step_source FROM lego_item"
                 + " WHERE status = 'chot' AND code IN (:codes) -- sqllint:allow=unbounded theo danh sách mã gợi ý")
         .param("codes", codes)
         .query((rs, i) ->
@@ -101,7 +102,8 @@ public class LegoCatalogRepository {
                 rs.getString(3),
                 rs.getString(4),
                 rs.getString(5),
-                rs.getString(6)))
+                rs.getString(6),
+                rs.getString(7)))
         .list();
   }
 
@@ -115,6 +117,81 @@ public class LegoCatalogRepository {
         .param("code", code)
         .query((rs, i) -> new Secret(rs.getString(1), rs.getString(2)))
         .optional();
+  }
+
+  /** Lời giải chia bước: chỉ qua hàm của CSDL, như {@link #secret}. {@code parts} là JSON. */
+  public record StepSolution(
+      String origin, Integer sourcePage, String parts, String flag, String versionKey) {}
+
+  public Optional<StepSolution> stepSolution(UUID orgId, UUID userId, String code) {
+    return jdbc.sql(
+            "SELECT origin, source_page, parts::text, flag, version_key"
+                + " FROM fn_lego_item_solution_teacher(:org, :user, :code)")
+        .param("org", orgId)
+        .param("user", userId)
+        .param("code", code)
+        .query((rs, i) ->
+            new StepSolution(
+                rs.getString(1),
+                rs.getObject(2, Integer.class),
+                rs.getString(3),
+                rs.getString(4),
+                rs.getString(5)))
+        .optional();
+  }
+
+  /** versionKey của lời giải chia bước có đúng chữ đề + chuỗi này. */
+  public Optional<String> solutionVersion(String textKey) {
+    return jdbc.sql("SELECT version_key FROM fn_lego_solution_version(:k)")
+        .param("k", textKey)
+        .query(String.class)
+        .optional();
+  }
+
+  /** Mã mục -> băm dòng lời giải đang lưu (chỉ lệnh nạp). */
+  public Map<String, String> solutionHashes() {
+    Map<String, String> out = new HashMap<>();
+    jdbc.sql(
+            "SELECT item_code, content_hash FROM lego_item_solution -- sqllint:allow=unbounded ~3 500 mục, chỉ lệnh nạp")
+        .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
+        .list();
+    return out;
+  }
+
+  public void upsertSolutions(List<Map<String, Object>> rows) {
+    batch(
+        """
+        INSERT INTO lego_item_solution (item_code, origin, source_page, parts, final, first_final, flag, confidence,
+                                        provenance, version_key, text_key, content_hash)
+        VALUES (:item, :origin, :page, CAST(:parts AS jsonb), :final, :firstFinal, :flag, :confidence,
+                CAST(:provenance AS jsonb), :versionKey, :textKey, :hash)
+        ON CONFLICT (item_code) DO UPDATE SET origin = EXCLUDED.origin, source_page = EXCLUDED.source_page,
+          parts = EXCLUDED.parts, final = EXCLUDED.final, first_final = EXCLUDED.first_final, flag = EXCLUDED.flag,
+          confidence = EXCLUDED.confidence, provenance = EXCLUDED.provenance, version_key = EXCLUDED.version_key,
+          text_key = EXCLUDED.text_key,
+          content_hash = EXCLUDED.content_hash, loaded_at = now()
+        """,
+        rows);
+  }
+
+  public void deleteSolutions(List<String> codes) {
+    if (!codes.isEmpty()) {
+      named.update(
+          "DELETE FROM lego_item_solution WHERE item_code IN (:codes)", Map.of("codes", codes));
+    }
+  }
+
+  /** Thẻ gợi ý: nguon khi mọi bước và kết quả là của tài liệu; chỉ ghi mục đổi. */
+  public void refreshStepSources() {
+    jdbc.sql(
+            """
+            UPDATE lego_item i SET step_source = d.step_source
+            FROM (SELECT c.code, CASE s.origin WHEN 'source' THEN 'nguon' WHEN 'ai' THEN 'ai'
+                                               WHEN 'mixed' THEN 'ai' END AS step_source
+                  FROM lego_item c LEFT JOIN lego_item_solution s ON s.item_code = c.code) d
+            WHERE d.code = i.code AND i.step_source IS DISTINCT FROM d.step_source
+            """)
+        .update();
   }
 
   public void upsertNodes(List<Map<String, Object>> rows) {

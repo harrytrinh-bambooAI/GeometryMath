@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.06 · 2026-12-26
+Phiên bản: v1.07 · 2026-12-28
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -98,9 +98,44 @@ Không thêm trường; chỉ `suggestionNote` có thêm câu và thứ tự `su
 
 "Trắc nghiệm" hiểu là loại bốn phương án (`TN`); đúng/sai và trả lời ngắn tính riêng. Việc của FE: không phải sửa (đã hiện nguyên câu `suggestionNote`).
 
+## 10. Lời giải chia bước có nhãn nguồn (SOL-S1, K-GEOSOL57) · việc của FE
+
+Không thêm lời gọi. `GET /api/v1/teacher/lego/items/{code}` (và `POST …/items/{code}/solve`) thêm trường; trường cũ giữ tên. Không có giá trị là `null`.
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| `versionKey` | string / null | null = chuỗi cũ. Đổi chữ, nhãn hoặc kết quả thì đổi |
+| `solutionOrigin` | `source` / `ai` / `mixed` / null | null = chuỗi cũ: một khối, không thẻ từng bước (BR-S1-06) |
+| `sourcePage` | int / null | có khi có nội dung `source`; đầu khối ghép với `source` (nhãn nguồn của đề) |
+| `solutionParts` | mảng / null | `[{part, steps[], result, answerMatch, answer}]`; `part` = `""` cho bài một ý |
+| `solutionParts[].steps[]` | `{sid, origin, text, flagged}` | `origin` = `source` / `ai`; `flagged` luôn `false` đến S3 |
+| `solutionParts[].result` | `{origin, value, text, flagged}` / null | null: cờ `de-thieu-du-kien` / `can-hinh` / `khong-giai-duoc` chưa ra đáp số, hoặc ý không có bước. `value` có thể `null` khi `de-mau-thuan` / `nhieu-dap-an` (các giá trị ở `text`) |
+| `steps` = `[]` | | tài liệu không giải ý này và chưa có bản AI: hiện "Tài liệu không giải ý này" |
+| `answerMatch`, `answer` (theo ý) | null | S2 |
+| `flag` | string / null | cờ của lời giải (chữ hiện thuộc S2) |
+| `problemReported`, `myReports` | `false`, `[]` | S3 |
+
+`solution` = chữ các bước ghép bằng xuống dòng (bài nhiều ý: `a) ` ở bước đầu mỗi ý). `solutionSource`: `nguon` chỉ khi mọi bước và kết quả là `source`; `ai` khi có bất kỳ phần AI; `nguoi-dung` như cũ (đủ lượt kiểm trên đúng `versionKey`). `POST …/solutions/check` giữ nguyên; bản nháp "Dùng bài" còn nguyên chữ thì chung lượt kiểm và cờ báo sai với bài kho.
+
+Thẻ gợi ý `Suggestion.solutionSource`: `nguon` khi mọi bước và kết quả là `source` (bài chưa có lời giải chia bước: như cũ), còn lại `null`.
+
+Ví dụ (rút gọn):
+```json
+{"code":"lop11c7-ttsv-p15-vd16","solutionSource":"nguon","solutionOrigin":"source","sourcePage":15,
+ "source":"… trang 15, Ví dụ 16","versionKey":"9f2c…","confirmed":0,"threshold":3,"reported":false,
+ "solution":"bước 1\nbước 2",
+ "solutionParts":[{"part":"",
+   "steps":[{"sid":"s1","origin":"source","text":"bước 1","flagged":false},
+            {"sid":"s2","origin":"source","text":"bước 2","flagged":false}],
+   "result":{"origin":"source","value":"C","text":"…","flagged":false},
+   "answerMatch":null,"answer":null}],
+ "flag":null,"problemReported":false,"myReports":[]}
+```
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.07 | 2026-12-28 | Thêm §10: lời giải chia bước có nhãn nguồn (SOL-S1, K-GEOSOL57) | (Dev BE) Justin |
 | v1.06 | 2026-12-26 | Thêm §9: phủ định dạng câu hỏi / hình vẽ, ghi chú cho điều chưa lọc được (BUG-LEGO-30, K-GEODEMO10) | (Dev BE) Justin |
 | v1.05 | 2026-12-26 | Thêm §7 (đổi nghĩa `confirmed`, `reported`, `myVerdict`; BUG-LEGO-28), §8 ("bài khác", phủ định) (K-GEODEMO6) | (Dev BE) Justin |
 | v1.04 | 2026-12-26 | Thêm §6: `GET /api/v1/account/features`; đổi dòng báo lý thuyết (K-GEODEMO4) | (Dev BE) Justin |

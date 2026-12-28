@@ -539,8 +539,14 @@ public class LegoSessionService {
             put(map, d.statement(), d.docId(), own.solutionVersion(), i.answer(), loaded.base());
           } else if (i.solution() != null) {
             UUID docId = d.docId() != null ? d.docId() : newDoc(d, me, i);
-            // phiên bản 1 = lời giải gốc; phiên bản sau có thể thuộc chữ đề đã đổi rồi hoàn tác
-            put(map, d.statement(), docId, 1, i.answer(), loaded.base());
+            // phiên bản 1 = lời giải gốc; phiên bản sau có thể thuộc chữ đề đã đổi rồi hoàn tác.
+            // SOL-S1: kho nạp lời giải mới thì sổ cũ còn chữ cũ; thêm phiên bản, không gắn nhãn
+            // của bản mới cho chữ cũ
+            int version =
+                i.versionKey() == null || solutions.stepsOf(docId, 1).equals(steps(i.solution()))
+                    ? 1
+                    : addVersion(docId, steps(i.solution()));
+            put(map, d.statement(), docId, version, i.answer(), loaded.base());
           } else {
             keep(r, d.statement(), map);
           }
@@ -1221,7 +1227,10 @@ public class LegoSessionService {
                 TIERS.get(f.tier()),
                 i.stem(),
                 solution.partTexts(i.parts(), true),
-                "nguon".equals(i.solutionSource()) ? "nguon" : null));
+                // SOL-S1: nhãn các bước thắng solution_source của final/
+                "nguon".equals(i.stepSource() != null ? i.stepSource() : i.solutionSource())
+                    ? "nguon"
+                    : null));
       } else if (f.code().startsWith(LegoSolutionService.OWN)) {
         var mine = solution.load(f.code(), me).view();
         out.add(

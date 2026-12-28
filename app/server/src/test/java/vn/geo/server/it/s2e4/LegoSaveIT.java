@@ -60,6 +60,14 @@ class LegoSaveIT extends AbstractE1IT {
   void catalog() {
     clean();
     importer.run();
+    // BR-S1-06: các ca này kiểm đường chuỗi cũ; lời giải chia bước của kho thật che nó
+    // (đường chia bước: LegoStepSolutionIT)
+    withoutStepSolutions();
+  }
+
+  private void withoutStepSolutions() {
+    jdbc.sql("DELETE FROM lego_item_solution").update();
+    jdbc.sql("UPDATE lego_item SET step_source = NULL").update();
   }
 
   @AfterEach

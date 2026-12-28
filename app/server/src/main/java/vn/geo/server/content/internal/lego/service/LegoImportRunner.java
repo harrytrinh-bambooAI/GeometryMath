@@ -8,7 +8,10 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
-/** Đích {@code make lego-import}: nạp kho, in báo cáo JSON rồi tắt ứng dụng (lỗi dữ liệu: ném). */
+/**
+ * Đích {@code make lego-import}: nạp kho, in báo cáo JSON rồi tắt ứng dụng (lỗi dữ liệu: ném, hoặc
+ * mã 1).
+ */
 @Component
 @ConditionalOnProperty(name = "geo.lego.import", havingValue = "true")
 public class LegoImportRunner implements ApplicationRunner {
@@ -26,7 +29,14 @@ public class LegoImportRunner implements ApplicationRunner {
 
   @Override
   public void run(ApplicationArguments args) {
-    System.out.println(mapper.writeValueAsString(importer.run()));
-    System.exit(SpringApplication.exit(ctx, () -> 0));
+    var report = importer.run();
+    System.out.println(mapper.writeValueAsString(report));
+    int code = exitCode(report);
+    System.exit(SpringApplication.exit(ctx, () -> code));
+  }
+
+  /** Có dòng lời giải bị từ chối thì thoát mã 1 (lỗi phải thấy được); dòng tốt đã ghi. */
+  public static int exitCode(LegoImportService.Report report) {
+    return report.solutionsRejected().isEmpty() ? 0 : 1;
   }
 }

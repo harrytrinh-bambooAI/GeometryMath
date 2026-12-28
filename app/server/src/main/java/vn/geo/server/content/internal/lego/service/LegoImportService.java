@@ -8,13 +8,16 @@ import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.TreeMap;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -50,7 +53,14 @@ public class LegoImportService {
       int unchanged,
       int removed,
       int solfixApplied,
-      int solfixBadLines) {}
+      int solfixBadLines,
+      int solutionsLoaded,
+      int solutionsUnchanged,
+      int solutionsRemoved,
+      int solutionsNotInApp,
+      List<LegoStepSolutions.Rejected> solutionsRejected) {}
+
+  private record Loaded(int loaded, int unchanged, int removed) {}
 
   private record Solfix(Map<String, String> solutions, int badLines) {}
 
@@ -130,7 +140,15 @@ public class LegoImportService {
     }
     Solfix fix = solfix(dir.resolve("solfix"));
 
+    Map<String, List<String>> allItems = new HashMap<>();
+    Map<String, String> lotOf = new HashMap<>();
+    for (Path f : jsonlFiles(dir.resolve("items"))) {
+      itemParts(f, allItems, lotOf);
+    }
+    Map<String, String> statements = new HashMap<>();
+
     Map<String, String> old = repo.itemHashes();
+    Map<String, String> oldSolutions = repo.solutionHashes();
     Map<UUID, Map<String, Object>> forms = new LinkedHashMap<>();
     List<Map<String, Object>> itemRows = new ArrayList<>();
     List<Map<String, Object>> partRows = new ArrayList<>();
@@ -152,6 +170,7 @@ public class LegoImportService {
         text.append(' ').append(p.path("text").asString());
       }
       texts.add(text.toString());
+      statements.put(code, statement(it));
 
       // BUG-LEGO-24: lô đã chốt thì gợi ý được, kể cả mục không xếp được Miền (lọc theo M mới bỏ
       // nó)
@@ -226,6 +245,21 @@ public class LegoImportService {
     repo.upsertItems(itemRows);
     repo.replaceItemParts(dirty, partRows);
     repo.deleteItems(gone);
+    LegoStepSolutions.Scan scan =
+        LegoStepSolutions.scan(dir, allItems, statements.keySet(), mapper);
+    Loaded sol = solutions(scan, oldSolutions, statements);
+    scan.notInApp().stream()
+        .collect(Collectors.groupingBy(lotOf::get, TreeMap::new, Collectors.counting()))
+        .forEach((lot, n) ->
+            log.warn("kho Lego: {} lời giải chờ lô chưa chốt {} (chạy make lego-sync)", n, lot));
+    scan.rejected()
+        .forEach(x ->
+            log.warn(
+                "kho Lego: từ chối lời giải {}:{} {} ({})",
+                x.file(),
+                x.line(),
+                x.id(),
+                x.reason()));
     Report r =
         new Report(
             version,
@@ -239,7 +273,12 @@ public class LegoImportService {
             items.size() - dirty.size(),
             gone.size(),
             applied,
-            fix.badLines());
+            fix.badLines(),
+            sol.loaded(),
+            sol.unchanged(),
+            sol.removed(),
+            scan.notInApp().size(),
+            scan.rejected());
     texts.addAll(names.values());
     repo.upsertPack(
         version,
@@ -248,6 +287,102 @@ public class LegoImportService {
         mapper.writeValueAsString(LegoText.vocab(texts)),
         mapper.writeValueAsString(r));
     return r;
+  }
+
+  /** Ghi lời giải chia bước đã đổi, gỡ lời giải không còn ở nguồn, cập nhật thẻ gợi ý. */
+  private Loaded solutions(
+      LegoStepSolutions.Scan scan, Map<String, String> old, Map<String, String> statements) {
+    List<Map<String, Object>> rows = new ArrayList<>();
+    scan.solutions()
+        .forEach((code, s) -> {
+          Map<String, Object> row =
+              row(
+                  "item", code,
+                  "origin", s.origin(),
+                  "page", s.sourcePage(),
+                  "parts", mapper.writeValueAsString(s.parts()),
+                  "final", s.finalValue(),
+                  "firstFinal", s.firstFinal(),
+                  "flag", s.flag(),
+                  "confidence", s.confidence(),
+                  "provenance", mapper.writeValueAsString(s.provenance()),
+                  "versionKey", versionKey(statements.get(code), s.parts()),
+                  "textKey",
+                      LegoSolutionService.hash(
+                          statements.get(code), LegoStepSolutions.join(s.parts())));
+          String hash = sha256(mapper.writeValueAsString(row));
+          row.put("hash", hash);
+          if (!hash.equals(old.get(code))) {
+            rows.add(row);
+          }
+        });
+    // bài đã rời kho thì lời giải đi theo (ON DELETE CASCADE), vẫn tính là gỡ
+    List<String> gone =
+        old.keySet().stream()
+            .filter(code ->
+                !statements.containsKey(code)
+                    || (scan.mayRemove()
+                        && !scan.solutions().containsKey(code)
+                        && !scan.keep().contains(code)))
+            .toList();
+    repo.upsertSolutions(rows);
+    repo.deleteSolutions(gone);
+    repo.refreshStepSources();
+    return new Loaded(rows.size(), scan.solutions().size() - rows.size(), gone.size());
+  }
+
+  /** Chữ đề đúng như màn xem bài ghép (phần dẫn, các ý, phương án). */
+  private static String statement(JsonNode item) {
+    List<String> lines = new ArrayList<>();
+    lines.add(item.path("stem").asString());
+    item.path("parts")
+        .forEach(p ->
+            lines.add(
+                p.isString()
+                    ? p.asString()
+                    : p.path("id").asString() + ") " + p.path("text").asString()));
+    item.path("choices")
+        .forEach(c -> lines.add(c.isString() ? c.asString() : c.path("text").asString()));
+    return String.join("\n", lines);
+  }
+
+  /**
+   * Băm chữ đề + mọi (ý, sid, origin, text, kết quả) theo thứ tự, chỉ bỏ khác biệt khoảng trắng.
+   */
+  private String versionKey(String statement, List<LegoStepSolutions.Part> parts) {
+    List<Object> out = new ArrayList<>();
+    out.add(LegoSolutionService.key(statement));
+    for (var p : parts) {
+      out.add(p.part());
+      p.steps()
+          .forEach(
+              s -> out.add(List.of(s.sid(), s.origin(), LegoSolutionService.squash(s.text()))));
+      var r = p.result();
+      out.add(
+          r == null
+              ? List.of()
+              : Arrays.asList(r.origin(), r.value(), LegoSolutionService.squash(r.text())));
+    }
+    return sha256(mapper.writeValueAsString(out));
+  }
+
+  /** Mã bài -> mã các ý ({@code [""]} khi một ý). Lô chưa chốt có thể đang ghi dở: bỏ dòng hỏng. */
+  private void itemParts(Path file, Map<String, List<String>> into, Map<String, String> lotOf) {
+    for (String line : read(file).split("\n")) {
+      if (line.isBlank()) {
+        continue;
+      }
+      try {
+        JsonNode it = mapper.readTree(line);
+        List<String> ids = new ArrayList<>();
+        it.path("parts").forEach(p -> ids.add(p.path("id").asString("")));
+        String code = it.path("id").asString();
+        into.put(code, ids.isEmpty() ? List.of("") : ids);
+        lotOf.put(code, file.getFileName().toString());
+      } catch (JacksonException e) {
+        log.warn("kho Lego: bỏ qua dòng hỏng trong {}", file.getFileName());
+      }
+    }
   }
 
   /**

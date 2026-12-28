@@ -1,0 +1,803 @@
+package vn.geo.server.it.s2e4;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import javax.sql.DataSource;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import vn.geo.server.common.security.Role;
+import vn.geo.server.content.internal.lego.service.LegoImportRunner;
+import vn.geo.server.content.internal.lego.service.LegoImportService;
+import vn.geo.server.content.internal.lego.service.LegoImportService.Report;
+import vn.geo.server.it.e1.AbstractE1IT;
+
+/**
+ * SOL-S1 (K-GEOSOL57): nạp lời giải chia bước có nhãn nguồn và đọc ra cho giáo viên. Đề và nhãn là
+ * bản sao của kho thật; lời giải là tệp mẫu tự viết trong thư mục tạm (D1…D10, FX-S1…FX-S6 của
+ * SOL-STORIES.md), không phụ thuộc số dòng thật.
+ */
+class LegoStepSolutionIT extends AbstractE1IT {
+
+  private static final UUID ORG = UUID.fromString("00000000-0000-7000-8002-000000840001");
+  private static final UUID TEACHER = UUID.fromString("00000000-0000-7000-8002-000841003500");
+  private static final String BASE = "/api/v1/teacher/lego";
+
+  private static final String D1 = "lop11c7-ttsv-p15-vd16";
+  private static final String D2 = "thithu-2025-haugiang1-tn4";
+  private static final String D3 = "thithu-2025-ninhbinh2-tln3";
+  private static final String D8 = "lop11-020";
+  private static final String D10 = "l11d12-32";
+
+  /** Mapper của máy chủ bỏ trường null; tệp mẫu phải giữ "flag": null như dữ liệu thật. */
+  private static final JsonMapper RAW = JsonMapper.builder().build();
+
+  @Autowired LegoImportService importer;
+  @Autowired JdbcClient jdbc;
+  @Autowired DataSource dataSource;
+  @TempDir Path dir;
+
+  @BeforeEach
+  void copyCatalog() throws IOException {
+    clean();
+    Path src = importer.dataPath();
+    for (String sub : List.of("items", "final")) {
+      Files.createDirectories(dir.resolve(sub));
+      try (var files = Files.list(src.resolve(sub))) {
+        for (Path f : files.toList()) {
+          Files.copy(f, dir.resolve(sub).resolve(f.getFileName()));
+        }
+      }
+    }
+    Files.createDirectories(dir.resolve("solutions/source"));
+    Files.createDirectories(dir.resolve("solutions/ai"));
+    Files.deleteIfExists(dir.resolve("final/" + lotOf(D10)));
+  }
+
+  @AfterEach
+  void clean() {
+    for (String sql :
+        List.of(
+            "UPDATE lego_session SET saved = NULL",
+            "DELETE FROM lego_solution_check",
+            "DELETE FROM lego_item_solution",
+            "UPDATE lego_item SET step_source = NULL")) {
+      jdbc.sql(sql).update();
+    }
+  }
+
+  // ---------------------------------------------------------------- AC
+
+  @Test
+  @DisplayName("AC-SOL-S1-01 · bài chép từ tài liệu: 9 bước s1…s9 'source', trang 15, nguon")
+  void documentSolution() throws Exception {
+    write("source/lop.jsonl", d1());
+    Report r = importer.run(dir);
+    assertThat(r.solutionsRejected()).isEmpty();
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+
+    JsonNode i = item(D1);
+    assertThat(i.path("solutionOrigin").asString()).isEqualTo("source");
+    assertThat(i.path("solutionSource").asString()).isEqualTo("nguon");
+    assertThat(i.path("sourcePage").asInt()).isEqualTo(15);
+    assertThat(i.path("source").asString()).contains("trang 15");
+    JsonNode part = i.path("solutionParts").get(0);
+    assertThat(part.path("part").asString()).isEmpty();
+    assertThat(part.path("steps").size()).isEqualTo(9);
+    for (int n = 0; n < 9; n++) {
+      JsonNode s = part.path("steps").get(n);
+      assertThat(s.path("sid").asString()).isEqualTo("s" + (n + 1));
+      assertThat(s.path("origin").asString()).isEqualTo("source");
+      assertThat(s.path("flagged").asBoolean(true)).isFalse();
+    }
+    assertThat(part.path("result").path("origin").asString()).isEqualTo("source");
+    assertThat(part.path("result").path("value").asString()).isEqualTo("C");
+    assertThat(part.path("answerMatch").isNull()).isTrue();
+    assertThat(part.path("answer").isNull()).isTrue();
+    assertThat(i.path("solution").asString()).startsWith("Chép bước 1\nChép bước 2");
+    assertThat(i.path("versionKey").asString()).hasSize(64);
+    assertThat(i.path("problemReported").asBoolean(true)).isFalse();
+    assertThat(i.path("myReports").size()).isZero();
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-02 · bài AI soạn: mọi nhãn 'ai', 0/3, không phải bấm tạo với AI")
+  void aiSolution() throws Exception {
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    JsonNode i = item(D2);
+    assertThat(i.path("solutionOrigin").asString()).isEqualTo("ai");
+    assertThat(i.path("solutionSource").asString()).isEqualTo("ai");
+    assertThat(i.path("sourcePage").isNull()).isTrue();
+    assertThat(i.path("confirmed").asInt()).isZero();
+    assertThat(i.path("threshold").asInt()).isEqualTo(3);
+    assertThat(i.path("solutionParts").get(0).path("steps").size()).isEqualTo(3);
+    assertThat(i.path("solutionParts").toString()).doesNotContain("\"source\"");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-03 · bài trộn (FX-S1): s9 'ai', còn lại 'source', tính là ai")
+  void mixedSolution() throws Exception {
+    write("source/lop.jsonl", fxS1());
+    importer.run(dir);
+    JsonNode i = item(D1);
+    assertThat(i.path("solutionOrigin").asString()).isEqualTo("mixed");
+    assertThat(i.path("solutionSource").asString()).isEqualTo("ai");
+    assertThat(i.path("sourcePage").asInt()).isEqualTo(15);
+    JsonNode part = i.path("solutionParts").get(0);
+    assertThat(part.path("steps").get(7).path("origin").asString()).isEqualTo("source");
+    assertThat(part.path("steps").get(8).path("origin").asString()).isEqualTo("ai");
+    assertThat(part.path("result").path("origin").asString()).isEqualTo("source");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-04 · nguồn giải một phần (FX-S6): ý b lấy cả ý từ bản ai")
+  void partialSourceIsFilledByAi() throws Exception {
+    write("source/lop.jsonl", fxS6Source());
+    write("ai/b1.jsonl", d8Ai());
+    Report r = importer.run(dir);
+    assertThat(r.solutionsRejected()).isEmpty();
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+    JsonNode i = item(D8);
+    assertThat(i.path("solutionOrigin").asString()).isEqualTo("mixed");
+    assertThat(i.path("solutionSource").asString()).isEqualTo("ai");
+    assertThat(i.path("sourcePage").asInt()).isEqualTo(73);
+    JsonNode a = i.path("solutionParts").get(0);
+    JsonNode b = i.path("solutionParts").get(1);
+    assertThat(a.path("part").asString()).isEqualTo("a");
+    assertThat(a.path("steps").size()).isEqualTo(3);
+    assertThat(a.path("steps").get(0).path("origin").asString()).isEqualTo("source");
+    assertThat(b.path("steps").size()).isEqualTo(2);
+    assertThat(b.path("steps").get(0).path("origin").asString()).isEqualTo("ai");
+    assertThat(b.path("result").path("origin").asString()).isEqualTo("ai");
+    assertThat(i.path("solution").asString()).contains("a) Nguồn a1").contains("b) Máy b1");
+  }
+
+  @Test
+  @DisplayName("BR-S1-05 · nguồn giải một phần, không có bản ai: ý b không bước, không kết quả")
+  void partialSourceWithoutAi() throws Exception {
+    write("source/lop.jsonl", fxS6Source());
+    importer.run(dir);
+    JsonNode i = item(D8);
+    assertThat(i.path("solutionOrigin").asString()).isEqualTo("source");
+    assertThat(i.path("flag").asString()).isEqualTo("nguon-giai-mot-phan");
+    assertThat(i.path("solutionParts").get(1).path("steps").size()).isZero();
+    assertThat(i.path("solutionParts").get(1).path("result").isNull()).isTrue();
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-05 · first_final, note, check, confidence: lưu trong kho, không trả ra")
+  void internalFieldsStayInside() throws Exception {
+    Map<String, Object> line = d3();
+    write("ai/b1.jsonl", line);
+    importer.run(dir);
+    HttpResponse<String> res = get(BASE + "/items/" + D3, teacher());
+    assertThat(res.statusCode()).as(res.body()).isEqualTo(200);
+    assertThat(json(res).path("solutionParts").get(0).path("result").path("value").asString())
+        .isEqualTo("6");
+    assertThat(res.body())
+        .doesNotContain("first_final", "firstFinal", "confidence", "\"note\"", "\"check\"")
+        .doesNotContain("GHI-CHU-NOI-BO", "KIEM-NOI-BO", "DAP-AN-LAN-DAU", "claude-", "lop11c7/");
+    assertThat(text("SELECT first_final FROM lego_item_solution WHERE item_code = '" + D3 + "'"))
+        .isEqualTo("DAP-AN-LAN-DAU");
+    assertThat(
+            text(
+                "SELECT provenance->>'note' FROM lego_item_solution WHERE item_code = '"
+                    + D3
+                    + "'"))
+        .isEqualTo("GHI-CHU-NOI-BO");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-06 · nạp lại không đổi: 0 nạp, versionKey và lượt kiểm giữ nguyên")
+  void reimportIsIdempotentAndNewTextIsANewVersion() throws Exception {
+    write("ai/b1.jsonl", d2());
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    String key = item(D2).path("versionKey").asString();
+    JsonNode checked = check(D2, "dung");
+    assertThat(checked.path("confirmed").asInt()).isEqualTo(1);
+
+    String rows =
+        text("SELECT string_agg(xmin::text, ',' ORDER BY item_code) FROM lego_item_solution");
+    Report again = importer.run(dir);
+    assertThat(again.solutionsLoaded()).isZero();
+    assertThat(again.solutionsRemoved()).isZero();
+    assertThat(again.solutionsUnchanged()).isEqualTo(2);
+    assertThat(
+            text("SELECT string_agg(xmin::text, ',' ORDER BY item_code) FROM lego_item_solution"))
+        .isEqualTo(rows);
+    assertThat(item(D2).path("versionKey").asString()).isEqualTo(key);
+    assertThat(item(D2).path("confirmed").asInt()).isEqualTo(1);
+    assertThat(item(D2).path("myVerdict").asString()).isEqualTo("dung");
+
+    check(D2, "sai");
+    assertThat(item(D2).path("reported").asBoolean()).isTrue();
+    Map<String, Object> changed = d2();
+    step(changed, 0, 1).put("text", "Bước đã sửa chữ");
+    write("ai/b1.jsonl", changed);
+    assertThat(importer.run(dir).solutionsLoaded()).isEqualTo(1);
+    JsonNode i = item(D2);
+    assertThat(i.path("versionKey").asString()).isNotEqualTo(key);
+    assertThat(i.path("confirmed").asInt()).isZero();
+    assertThat(i.path("reported").asBoolean()).isFalse();
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-06 · đổi nhãn một bước là bản mới; chỉ khác khoảng trắng thì cùng bản")
+  void versionKeyFollowsLabelsNotWhitespace() throws Exception {
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    String key = item(D1).path("versionKey").asString();
+    Map<String, Object> spaced = d1();
+    step(spaced, 0, 0).put("text", "Chép   bước 1 ");
+    write("source/lop.jsonl", spaced);
+    importer.run(dir);
+    assertThat(item(D1).path("versionKey").asString()).isEqualTo(key);
+    write("source/lop.jsonl", fxS1());
+    importer.run(dir);
+    assertThat(item(D1).path("versionKey").asString()).isNotEqualTo(key);
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-07 · FX-S3 + FX-S4: báo tệp, dòng, id, lý do; dòng tốt vẫn nạp; mã 1")
+  void badLinesAreReportedAndNothingIsRemoved() throws Exception {
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    Files.delete(dir.resolve("solutions/ai/b1.jsonl")); // D2 vắng mặt
+    write("source/lop.jsonl", d1());
+    append("source/lop.jsonl", "{\"id\": \"thithu-2025-haugiang1-ds2\", \"origin\": \"sour");
+    Map<String, Object> unknown = d2();
+    unknown.put("id", "khong-co-bai-nay");
+    write("ai/zz.jsonl", unknown);
+
+    Report r = importer.run(dir);
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+    assertThat(r.solutionsRemoved()).isZero();
+    assertThat(r.solutionsRejected()).hasSize(2);
+    assertThat(r.solutionsRejected())
+        .anySatisfy(x -> {
+          assertThat(x.file()).isEqualTo("source/lop.jsonl");
+          assertThat(x.line()).isEqualTo(2);
+          assertThat(x.id()).isEqualTo("thithu-2025-haugiang1-ds2");
+          assertThat(x.reason()).contains("JSON");
+        })
+        .anySatisfy(x -> {
+          assertThat(x.file()).isEqualTo("ai/zz.jsonl");
+          assertThat(x.line()).isEqualTo(1);
+          assertThat(x.id()).isEqualTo("khong-co-bai-nay");
+          assertThat(x.reason()).contains("items");
+        });
+    assertThat(LegoImportRunner.exitCode(r)).isEqualTo(1);
+    assertThat(item(D2).path("solutionOrigin").asString()).isEqualTo("ai");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-07 · tệp cắt giữa một chữ có dấu không làm hỏng cả lượt nạp")
+  void truncatedUtf8IsJustABadLine() throws Exception {
+    write("source/lop.jsonl", d1());
+    byte[] half = "{\"id\": \"x\", \"t\": \"ạ".getBytes(StandardCharsets.UTF_8);
+    Files.write(
+        dir.resolve("solutions/source/lop.jsonl"),
+        java.util.Arrays.copyOf(half, half.length - 1),
+        StandardOpenOption.APPEND);
+    Report r = importer.run(dir);
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+    assertThat(r.solutionsRejected()).hasSize(1);
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-08 · thiếu origin ở s2: từ chối, giữ bản cũ, không lấy bản khác đè")
+  void invalidLineKeepsTheOldOne() throws Exception {
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    String key = item(D2).path("versionKey").asString();
+    Map<String, Object> broken = d2();
+    step(broken, 0, 1).remove("origin");
+    write("ai/b1.jsonl", broken);
+    Report r = importer.run(dir);
+    assertThat(r.solutionsRejected())
+        .singleElement()
+        .satisfies(x -> {
+          assertThat(x.id()).isEqualTo(D2);
+          assertThat(x.reason()).contains("origin bước phải là source/ai");
+        });
+    assertThat(r.solutionsRemoved()).isZero();
+    assertThat(item(D2).path("versionKey").asString()).isEqualTo(key);
+  }
+
+  @Test
+  @DisplayName(
+      "AC-SOL-S1-08 · bài chưa từng có: dòng nguồn hỏng thì theo chuỗi cũ, không lấy bản ai")
+  void invalidFirstLoadFallsBackToTheOldChain() throws Exception {
+    Map<String, Object> broken = d1();
+    step(broken, 0, 1).remove("origin");
+    write("source/lop.jsonl", broken);
+    Map<String, Object> ai = d2();
+    ai.put("id", D1);
+    write("ai/b1.jsonl", ai);
+    Report r = importer.run(dir);
+    assertThat(r.solutionsLoaded()).isZero();
+    JsonNode i = item(D1);
+    assertThat(i.path("solutionOrigin").isNull()).isTrue();
+    assertThat(i.path("solutionParts").isNull()).isTrue();
+    assertThat(i.path("versionKey").isNull()).isTrue();
+  }
+
+  @Test
+  @DisplayName("SOL-S1 lệnh nạp · từng luật kiểm dòng từ chối đúng lý do")
+  void everyValidationRule() throws Exception {
+    List<Map<String, Object>> bad = new ArrayList<>();
+    List<String> reasons = new ArrayList<>();
+    Map<String, Object> l = d2();
+    l.remove("confidence");
+    bad.add(l);
+    reasons.add("thiếu trường confidence");
+    l = d2();
+    l.put("origin", "source");
+    bad.add(l);
+    reasons.add("origin không khớp thư mục");
+    l = d2();
+    step(l, 0, 1).put("sid", "s7");
+    bad.add(l);
+    reasons.add("sid phải liên tục");
+    l = d2();
+    step(l, 0, 1).put("text", "  ");
+    bad.add(l);
+    reasons.add("text không được rỗng");
+    l = d2();
+    step(l, 0, 1).put("origin", "source");
+    bad.add(l);
+    reasons.add("tệp ai/ chỉ chứa nhãn ai");
+    l = d2();
+    part(l, 0).put("part", "a");
+    bad.add(l);
+    reasons.add("ý không khớp items");
+    l = d2();
+    part(l, 0).put("steps", new ArrayList<>());
+    bad.add(l);
+    reasons.add("steps rỗng");
+    l = d2();
+    result(l, 0).put("value", null);
+    bad.add(l);
+    reasons.add("result.value rỗng");
+    l = d2();
+    result(l, 0).put("origin", "may");
+    bad.add(l);
+    reasons.add("origin kết quả phải là source/ai");
+    l = d2();
+    step(l, 0, 0).put("text", "a\u0000b");
+    bad.add(l);
+    reasons.add("ký tự NUL");
+    for (int n = 0; n < bad.size(); n++) {
+      write("ai/b1.jsonl", bad.get(n));
+      Report r = importer.run(dir);
+      assertThat(r.solutionsRejected()).as(reasons.get(n)).hasSize(1);
+      assertThat(r.solutionsRejected().get(0).reason()).contains(reasons.get(n));
+      assertThat(r.solutionsLoaded()).isZero();
+    }
+    Map<String, Object> noPage = d1();
+    noPage.put("by", map("file", "x.pdf", "page", 0));
+    Files.delete(dir.resolve("solutions/ai/b1.jsonl"));
+    write("source/lop.jsonl", noPage);
+    assertThat(importer.run(dir).solutionsRejected().get(0).reason()).contains("by.page");
+  }
+
+  @Test
+  @DisplayName("SOL-S1 lệnh nạp · trùng id trong một thư mục: nhận dòng đầu, dòng sau là lỗi")
+  void duplicateIdKeepsFirst() throws Exception {
+    write("ai/a.jsonl", d2());
+    Map<String, Object> second = d2();
+    step(second, 0, 0).put("text", "Bản thứ hai");
+    write("ai/b.jsonl", second);
+    Report r = importer.run(dir);
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+    assertThat(r.solutionsRejected())
+        .singleElement()
+        .satisfies(x -> assertThat(x.file()).isEqualTo("ai/b.jsonl"));
+    assertThat(item(D2).path("solution").asString()).doesNotContain("Bản thứ hai");
+  }
+
+  @Test
+  @DisplayName("SOL-S1 lệnh nạp · có cả source lẫn ai thì dùng source")
+  void sourceWinsOverAi() throws Exception {
+    write("source/lop.jsonl", d1());
+    Map<String, Object> ai = d2();
+    ai.put("id", D1);
+    write("ai/b1.jsonl", ai);
+    importer.run(dir);
+    assertThat(item(D1).path("solutionOrigin").asString()).isEqualTo("source");
+    assertThat(item(D1).path("solutionParts").get(0).path("steps").size()).isEqualTo(9);
+  }
+
+  @Test
+  @DisplayName("SOL-S1 · cờ can-hinh (FX-S5): không trả kết quả như đáp số, vẫn giữ các bước")
+  void noResultUnderBlockingFlag() throws Exception {
+    Map<String, Object> l = d2();
+    l.put("flag", "can-hinh");
+    l.put("final", null);
+    result(l, 0).put("value", null);
+    write("ai/b1.jsonl", l);
+    assertThat(importer.run(dir).solutionsRejected()).isEmpty();
+    JsonNode i = item(D2);
+    assertThat(i.path("flag").asString()).isEqualTo("can-hinh");
+    assertThat(i.path("solutionParts").get(0).path("steps").size()).isEqualTo(3);
+    assertThat(i.path("solutionParts").get(0).path("result").isNull()).isTrue();
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-09 · lô chưa có final/: đếm solutionsNotInApp; chốt lô rồi nạp thì có")
+  void unfinishedLot() throws Exception {
+    // D10 là bài tự luận hai ý
+    Map<String, Object> l =
+        line(
+            D10,
+            "ai",
+            "claude-test",
+            "y",
+            part("a", "ai", "a", 2, "x"),
+            part("b", "ai", "b", 2, "y"));
+    write("source/lop.jsonl", d1());
+    write("ai/b1.jsonl", l);
+    Report r = importer.run(dir);
+    assertThat(r.solutionsNotInApp()).isEqualTo(1);
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+    assertThat(r.solutionsRejected()).isEmpty();
+    assertThat(LegoImportRunner.exitCode(r)).isZero();
+
+    StringBuilder labels = new StringBuilder();
+    for (String line : Files.readAllLines(dir.resolve("items/" + lotOf(D10)))) {
+      if (!line.isBlank()) {
+        labels.append(
+            mapper.writeValueAsString(
+                    map(
+                        "id",
+                        mapper.readTree(line).path("id").asString(),
+                        "solution_source",
+                        "ai",
+                        "parts",
+                        List.of()))
+                + "\n");
+      }
+    }
+    Files.writeString(dir.resolve("final/" + lotOf(D10)), labels);
+    Report after = importer.run(dir);
+    assertThat(after.solutionsNotInApp()).isZero();
+    assertThat(after.solutionsLoaded()).isEqualTo(1);
+    assertThat(item(D10).path("solutionOrigin").asString()).isEqualTo("ai");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-10 · dòng bị xoá khỏi mọi tệp: gỡ lời giải, giữ lịch sử lượt kiểm")
+  void removedAtSource() throws Exception {
+    write("source/lop.jsonl", d1());
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    check(D1, "dung");
+    Files.writeString(dir.resolve("solutions/source/lop.jsonl"), "");
+    Files.writeString(
+        dir.resolve("solutions/source/NOSOL.jsonl"), "{\"id\":\"" + D1 + "\",\"why\":\"x\"}\n");
+    Report r = importer.run(dir);
+    assertThat(r.solutionsRemoved()).isEqualTo(1);
+    assertThat(r.solutionsRejected()).isEmpty();
+    assertThat(item(D1).path("solutionParts").isNull()).isTrue();
+    assertThat(text("SELECT coalesce(step_source,'-') FROM lego_item WHERE code = '" + D1 + "'"))
+        .isEqualTo("-");
+    assertThat(text("SELECT count(*)::text FROM lego_solution_check")).isEqualTo("1");
+  }
+
+  @Test
+  @DisplayName("SOL-S1 lệnh nạp · vắng thư mục solutions/: 0 lời giải, không lỗi, không xoá")
+  void missingDirectoryRemovesNothing() throws Exception {
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    Files.delete(dir.resolve("solutions/ai/b1.jsonl"));
+    Files.delete(dir.resolve("solutions/ai"));
+    Files.delete(dir.resolve("solutions/source"));
+    Files.delete(dir.resolve("solutions"));
+    Report r = importer.run(dir);
+    assertThat(r.solutionsLoaded()).isZero();
+    assertThat(r.solutionsRemoved()).isZero();
+    assertThat(r.solutionsRejected()).isEmpty();
+    assertThat(item(D2).path("solutionOrigin").asString()).isEqualTo("ai");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-11 · thẻ gợi ý và 'Dùng bài': nguồn là nguon, bản trộn không lên nguon")
+  void suggestionAndUseNeverPromoteAi() throws Exception {
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    JsonNode card = suggestionOf(D1);
+    assertThat(card.path("solutionSource").asString()).isEqualTo("nguon");
+    JsonNode draft = use(D1);
+    assertThat(draft.path("solutionSource").asString()).isEqualTo("nguon");
+    assertThat(draft.path("solution").asString()).contains("Chép bước 1").contains("Chép bước 9");
+
+    write("source/lop.jsonl", fxS1()); // lượt nạp sau: s9 là của AI
+    importer.run(dir);
+    assertThat(suggestionOf(D1).path("solutionSource").isNull()).isTrue();
+    assertThat(use(D1).path("solutionSource").asString()).isEqualTo("ai");
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-11 · lời giải đổi từ AI sang tài liệu: 'Dùng bài' không giữ chữ cũ")
+  void useDoesNotRelabelOldText() throws Exception {
+    Map<String, Object> ai = d2();
+    ai.put("id", D1);
+    write("ai/b1.jsonl", ai);
+    importer.run(dir);
+    assertThat(use(D1).path("solution").asString()).contains("Máy bước 1");
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    JsonNode draft = use(D1);
+    assertThat(draft.path("solutionSource").asString()).isEqualTo("nguon");
+    assertThat(draft.path("solution").asString())
+        .contains("Chép bước 1")
+        .doesNotContain("Máy bước 1");
+  }
+
+  @Test
+  @DisplayName("SOL-S1 · bản nháp 'Dùng bài' là CÙNG một bản: lượt kiểm và cờ báo sai đi theo")
+  void draftSharesVotesWithTheItem() throws Exception {
+    write("ai/b1.jsonl", d2());
+    importer.run(dir);
+    check(D2, "dung");
+    String id = open();
+    JsonNode draft = call("/sessions/" + id + "/use", Map.of("itemCode", D2)).path("draft");
+    assertThat(draft.path("confirmed").asInt()).isEqualTo(1);
+    assertThat(draft.path("myVerdict").asString()).isEqualTo("dung");
+    call("/solutions/check", Map.of("docId", draft.path("id").asString(), "verdict", "sai"));
+    JsonNode i = item(D2);
+    assertThat(i.path("reported").asBoolean()).isTrue();
+    assertThat(i.path("myVerdict").asString()).isEqualTo("sai");
+  }
+
+  @Test
+  @DisplayName("SOL-S1 lệnh nạp · tự luận nhiều ý: final dạng {ý: đáp số} hợp lệ (check_solutions)")
+  void objectFinalOfEssayParts() throws Exception {
+    Map<String, Object> l = d8Ai();
+    l.put("final", map("a", "x", "b", "y"));
+    write("ai/b1.jsonl", l);
+    Map<String, Object> single = d2();
+    single.put("final", map("a", "x"));
+    write("ai/b2.jsonl", single);
+    Report r = importer.run(dir);
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+    assertThat(r.solutionsRejected())
+        .singleElement()
+        .satisfies(x -> assertThat(x.id()).isEqualTo(D2));
+    assertThat(item(D8).path("solutionParts").size()).isEqualTo(2);
+  }
+
+  @Test
+  @DisplayName("AC-SOL-S1-12 · học sinh 403, không có gì lộ ra; geo_app không SELECT được bảng")
+  void studentsCannotRead() throws Exception {
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    HttpResponse<String> res = get(BASE + "/items/" + D1, token(ORG, TEACHER, Role.STUDENT));
+    assertThat(res.statusCode()).isEqualTo(403);
+    assertThat(res.body()).doesNotContain("Chép bước", "solutionParts");
+    try (Connection c = dataSource.getConnection()) {
+      c.setAutoCommit(false);
+      try (Statement st = c.createStatement()) {
+        st.execute("SET LOCAL ROLE geo_app");
+        String state = null;
+        try {
+          st.execute("SELECT * FROM lego_item_solution LIMIT 1");
+        } catch (SQLException e) {
+          state = e.getSQLState();
+        }
+        assertThat(state).isEqualTo("42501");
+      } finally {
+        c.rollback();
+      }
+    }
+    assertThat(
+            jdbc.sql("SELECT count(*) FROM fn_lego_item_solution_teacher(:o, :u, :c)")
+                .param("o", ORG)
+                .param("u", UUID.randomUUID())
+                .param("c", D1)
+                .query(Long.class)
+                .single())
+        .isZero();
+  }
+
+  // ---------------------------------------------------------------- tệp mẫu
+
+  private static Map<String, Object> d1() {
+    return line(D1, "source", byFile(15), "C", part("", "source", "Chép bước ", 9, "C"));
+  }
+
+  private static Map<String, Object> d2() {
+    return line(D2, "ai", "claude-test", "C", part("", "ai", "Máy bước ", 3, "C"));
+  }
+
+  private static Map<String, Object> d3() {
+    Map<String, Object> l = line(D3, "ai", "claude-test", "6", part("", "ai", "Đếm ", 2, "6"));
+    l.put("first_final", "DAP-AN-LAN-DAU");
+    l.put("note", "GHI-CHU-NOI-BO");
+    l.put("check", map("method", "logic", "note", "KIEM-NOI-BO"));
+    l.put("flag", "nhieu-dap-an");
+    return l;
+  }
+
+  private static Map<String, Object> fxS1() {
+    Map<String, Object> l = d1();
+    step(l, 0, 8).put("origin", "ai");
+    return l;
+  }
+
+  private static Map<String, Object> fxS6Source() {
+    Map<String, Object> b = part("b", "source", "Nguồn b", 0, null);
+    Map<String, Object> l =
+        line(D8, "source", byFile(73), null, part("a", "source", "Nguồn a", 3, "x"), b);
+    l.put("flag", "nguon-giai-mot-phan");
+    return l;
+  }
+
+  private static Map<String, Object> d8Ai() {
+    return line(
+        D8,
+        "ai",
+        "claude-test",
+        "y",
+        part("a", "ai", "Máy a", 2, "x"),
+        part("b", "ai", "Máy b", 2, "y"));
+  }
+
+  private static Map<String, Object> byFile(int page) {
+    return map("file", "lop11c7/tep.pdf", "page", page);
+  }
+
+  @SafeVarargs
+  private static Map<String, Object> line(
+      String id, String origin, Object by, String fin, Map<String, Object>... parts) {
+    return map(
+        "id",
+        id,
+        "origin",
+        origin,
+        "by",
+        by,
+        "date",
+        "2026-12-28",
+        "parts",
+        new ArrayList<>(List.of(parts)),
+        "final",
+        fin,
+        "check",
+        map("method", "copy"),
+        "confidence",
+        0.9,
+        "flag",
+        null);
+  }
+
+  private static Map<String, Object> part(
+      String part, String origin, String prefix, int steps, String value) {
+    List<Object> list = new ArrayList<>();
+    for (int n = 1; n <= steps; n++) {
+      list.add(map("sid", "s" + n, "origin", origin, "text", prefix + n));
+    }
+    return map(
+        "part",
+        part,
+        "steps",
+        list,
+        "result",
+        map("origin", origin, "value", value, "text", value == null ? "" : "Kết quả " + value));
+  }
+
+  @SuppressWarnings("unchecked")
+  private static Map<String, Object> part(Map<String, Object> line, int p) {
+    return (Map<String, Object>) ((List<Object>) line.get("parts")).get(p);
+  }
+
+  @SuppressWarnings("unchecked")
+  private static Map<String, Object> step(Map<String, Object> line, int p, int s) {
+    return (Map<String, Object>) ((List<Object>) part(line, p).get("steps")).get(s);
+  }
+
+  @SuppressWarnings("unchecked")
+  private static Map<String, Object> result(Map<String, Object> line, int p) {
+    return (Map<String, Object>) part(line, p).get("result");
+  }
+
+  private static Map<String, Object> map(Object... kv) {
+    Map<String, Object> out = new LinkedHashMap<>();
+    for (int i = 0; i < kv.length; i += 2) {
+      out.put((String) kv[i], kv[i + 1]);
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- tiện ích
+
+  private void write(String file, Map<String, Object> line) throws IOException {
+    Files.writeString(dir.resolve("solutions/" + file), RAW.writeValueAsString(line) + "\n");
+  }
+
+  private void append(String file, String raw) throws IOException {
+    Files.writeString(dir.resolve("solutions/" + file), raw, StandardOpenOption.APPEND);
+  }
+
+  private String lotOf(String code) throws IOException {
+    try (var files = Files.list(dir.resolve("items"))) {
+      for (Path f : files.toList()) {
+        if (Files.readString(f).contains("\"" + code + "\"")) {
+          return f.getFileName().toString();
+        }
+      }
+    }
+    throw new IllegalStateException("không thấy " + code);
+  }
+
+  private String teacher() {
+    return token(ORG, TEACHER, Role.TEACHER);
+  }
+
+  private JsonNode ok(HttpResponse<String> r) {
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+    return json(r);
+  }
+
+  private JsonNode item(String code) throws Exception {
+    return ok(get(BASE + "/items/" + code, teacher()));
+  }
+
+  private JsonNode call(String path, Object body) throws Exception {
+    return ok(postJson(BASE + path, teacher(), mapper.writeValueAsString(body)));
+  }
+
+  private JsonNode check(String code, String verdict) throws Exception {
+    return call("/solutions/check", Map.of("itemCode", code, "verdict", verdict));
+  }
+
+  private String open() throws Exception {
+    return call("/sessions", Map.of()).path("id").asString();
+  }
+
+  /** Thẻ gợi ý của bài: nói đúng đề của bài rồi xin "bài khác" tới khi thấy. */
+  private JsonNode suggestionOf(String code) throws Exception {
+    String stem = item(code).path("stem").asString();
+    String id = open();
+    JsonNode s = call("/sessions/" + id + "/messages", Map.of("text", stem));
+    for (int page = 0; page < 30; page++) {
+      for (JsonNode card : s.path("suggestions")) {
+        if (code.equals(card.path("code").asString())) {
+          return card;
+        }
+      }
+      s = call("/sessions/" + id + "/messages", Map.of("text", "bài khác"));
+    }
+    throw new AssertionError("không thấy " + code + " trong gợi ý: " + s.path("suggestions"));
+  }
+
+  private JsonNode use(String code) throws Exception {
+    return call("/sessions/" + open() + "/use", Map.of("itemCode", code)).path("draft");
+  }
+
+  private String text(String sql) {
+    return jdbc.sql(sql).query(String.class).single();
+  }
+}

@@ -90,10 +90,14 @@ public class LegoSolutionService {
       return HexFormat.of()
           .formatHex(
               MessageDigest.getInstance("SHA-256")
-                  .digest(text.strip().replaceAll("\\s+", " ").getBytes(StandardCharsets.UTF_8)));
+                  .digest(squash(text).getBytes(StandardCharsets.UTF_8)));
     } catch (NoSuchAlgorithmException e) {
       throw new IllegalStateException(e);
     }
+  }
+
+  static String squash(String text) {
+    return text.strip().replaceAll("\\s+", " ");
   }
 
   /** Phần dẫn rồi tới các ý "a) …" / "a. …". */
@@ -130,7 +134,11 @@ public class LegoSolutionService {
     if (solution == null || solution.isBlank() || base == null) {
       return new Label(null, 0, false);
     }
-    var tally = repo.tally(hash(statement, solution));
+    return labelOf(base, versionOf(statement, solution));
+  }
+
+  private Label labelOf(String base, String version) {
+    var tally = repo.tally(version);
     boolean agreed = tally.right() >= threshold;
     return new Label(
         agreed ? "nguoi-dung" : base,
@@ -142,7 +150,10 @@ public class LegoSolutionService {
     if (solution == null || solution.isBlank()) {
       return null;
     }
-    String hash = hash(statement, solution);
+    return verdictOf(userId, versionOf(statement, solution));
+  }
+
+  private String verdictOf(UUID userId, String hash) {
     var mine = repo.myVote(userId, hash).orElse(null);
     if (mine == null) {
       return null;
@@ -156,8 +167,29 @@ public class LegoSolutionService {
     return current ? mine.verdict() : null;
   }
 
-  private static String hash(String statement, String solution) {
+  static String hash(String statement, String solution) {
     return key(key(statement) + key(solution));
+  }
+
+  /**
+   * Khoá gắn lượt kiểm của một chuỗi: đúng chữ của một lời giải chia bước thì là versionKey của nó
+   * (bản nháp chỉ giữ chuỗi), còn lại giữ cách băm cũ.
+   */
+  private String versionOf(String statement, String solution) {
+    String text = hash(statement, solution);
+    return catalog.solutionVersion(text).orElse(text);
+  }
+
+  private static LegoViews.SolutionPart part(LegoStepSolutions.Part p) {
+    var r = p.result();
+    return new LegoViews.SolutionPart(
+        p.part(),
+        p.steps().stream()
+            .map(s -> new LegoViews.SolutionStep(s.sid(), s.origin(), s.text(), false))
+            .toList(),
+        r == null ? null : new LegoViews.SolutionResult(r.origin(), r.value(), r.text(), false),
+        null,
+        null);
   }
 
   // ---------------------------------------------------------------- bài đầy đủ
@@ -181,19 +213,19 @@ public class LegoSolutionService {
     var secret = catalog.secret(me.orgId(), me.userId(), code).orElse(null);
     List<String> choices = partTexts(i.choices(), false);
     var view =
-        new LegoViews.Item(
+        LegoViews.Item.unsolved(
             code,
             i.stem(),
             partTexts(i.parts(), true),
             choices.isEmpty() ? null : choices,
             secret == null ? null : secret.answer(),
-            null,
-            null,
-            0,
             threshold,
-            i.sourceLabel(),
-            null,
-            false);
+            i.sourceLabel());
+    // BR-S1-04: lời giải chia bước thắng solution_source của final/ và mọi chuỗi cũ
+    var steps = catalog.stepSolution(me.orgId(), me.userId(), code).orElse(null);
+    if (steps != null) {
+      return stepped(view, me, steps);
+    }
     // bài nhóm "ai" chưa có lời giải trong kho (§3(g)): dùng bản đã sinh trước đó nếu có
     if ("nguon".equals(i.solutionSource()) && secret != null && secret.solution() != null) {
       return solved(view, me, "nguon", secret.solution(), null);
@@ -211,19 +243,14 @@ public class LegoSolutionService {
     var r = repo.byId(me.userId(), id).orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
     List<String> split = split(r.statement());
     var view =
-        new LegoViews.Item(
+        LegoViews.Item.unsolved(
             code,
             split.get(0),
             split.subList(1, split.size()),
             null,
             r.answer(),
-            null,
-            null,
-            0,
             threshold,
-            OWN_SOURCE,
-            null,
-            false);
+            OWN_SOURCE);
     String solution = savedSolution(r);
     return solution == null
         ? generated(view, me, r)
@@ -253,21 +280,35 @@ public class LegoSolutionService {
       LegoContributionRepository.Row saved) {
     Label l = label(base, statementOf(i), solution);
     return new Loaded(
-        new LegoViews.Item(
-            i.code(),
-            i.stem(),
-            i.parts(),
-            i.choices(),
-            i.answer(),
+        i.labelled(
             solution,
             l.source(),
             l.confirmed(),
-            threshold,
-            i.source(),
             myVerdict(me.userId(), statementOf(i), solution),
             l.reported()),
         base,
         saved);
+  }
+
+  /** SOL-S1: nguồn gốc nguon chỉ khi mọi bước và kết quả của tài liệu; lượt kiểm gắn versionKey. */
+  private Loaded stepped(
+      LegoViews.Item view, AuthPrincipal me, LegoCatalogRepository.StepSolution s) {
+    List<LegoStepSolutions.Part> stored =
+        List.of(mapper.readValue(s.parts(), LegoStepSolutions.Part[].class));
+    List<LegoViews.SolutionPart> parts = stored.stream().map(LegoSolutionService::part).toList();
+    String solution = LegoStepSolutions.join(stored);
+    String base = "source".equals(s.origin()) ? "nguon" : "ai";
+    Label l = labelOf(base, s.versionKey());
+    return new Loaded(
+        view.withSteps(solution, s.versionKey(), s.origin(), s.sourcePage(), parts, s.flag())
+            .labelled(
+                solution,
+                l.source(),
+                l.confirmed(),
+                verdictOf(me.userId(), s.versionKey()),
+                l.reported()),
+        base,
+        null);
   }
 
   /**
@@ -313,7 +354,12 @@ public class LegoSolutionService {
 
   // ---------------------------------------------------------------- kiểm lời giải
 
-  private record Target(String statement, String solution, String base) {}
+  /** {@code version} khác null: lời giải chia bước, lượt kiểm gắn vào versionKey. */
+  private record Target(String statement, String solution, String base, String version) {
+    Target(String statement, String solution, String base) {
+      this(statement, solution, base, null);
+    }
+  }
 
   /** {@code ref} = mã bài (kho hoặc đã lưu), id nháp, hoặc id tài liệu của đề đã lưu. */
   public LegoViews.CheckResult check(String ref, String verdict) {
@@ -325,8 +371,9 @@ public class LegoSolutionService {
     if (t.solution() == null || t.solution().isBlank()) {
       throw new AppException(ErrorCode.CONFLICT, "Bài chưa có lời giải để kiểm");
     }
-    repo.vote(me.userId(), hash(t.statement(), t.solution()), ref, verdict);
-    Label l = label(t.base(), t.statement(), t.solution());
+    String version = t.version() != null ? t.version() : versionOf(t.statement(), t.solution());
+    repo.vote(me.userId(), version, ref, verdict);
+    Label l = t.base() == null ? new Label(null, 0, false) : labelOf(t.base(), version);
     return new LegoViews.CheckResult(l.source(), l.confirmed(), threshold, l.reported());
   }
 
@@ -336,7 +383,8 @@ public class LegoSolutionService {
       id = UUID.fromString(ref == null ? "" : ref);
     } catch (IllegalArgumentException e) {
       Loaded l = load(ref, me);
-      return new Target(statementOf(l.view()), l.view().solution(), l.base());
+      return new Target(
+          statementOf(l.view()), l.view().solution(), l.base(), l.view().versionKey());
     }
     Optional<DraftRow> draft = drafts.draft(id).filter(d -> d.ownerId().equals(me.userId()));
     if (draft.isPresent()) {

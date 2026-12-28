@@ -122,6 +122,24 @@ public final class LegoViews {
     }
   }
 
+  /** SOL-S1: {@code origin} = source | ai. {@code flagged} thuộc SOL-S3. */
+  public record SolutionStep(String sid, String origin, String text, boolean flagged) {}
+
+  @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
+  public record SolutionResult(String origin, String value, String text, boolean flagged) {}
+
+  /** {@code answerMatch}, {@code answer} thuộc SOL-S2 (đang là null). */
+  @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
+  public record SolutionPart(
+      String part,
+      List<SolutionStep> steps,
+      SolutionResult result,
+      String answerMatch,
+      String answer) {}
+
+  /** SOL-S3 (đang luôn rỗng). */
+  public record MyReport(UUID id, String part, String target, String kind, String note) {}
+
   @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
   public record Item(
       String code,
@@ -135,5 +153,80 @@ public final class LegoViews {
       int threshold,
       String source,
       String myVerdict,
-      boolean reported) {}
+      boolean reported,
+      String versionKey,
+      String solutionOrigin,
+      Integer sourcePage,
+      List<SolutionPart> solutionParts,
+      String flag,
+      boolean problemReported,
+      List<MyReport> myReports) {
+
+    /** Bài chưa gắn lời giải. */
+    static Item unsolved(
+        String code,
+        String stem,
+        List<String> parts,
+        List<String> choices,
+        String answer,
+        int threshold,
+        String source) {
+      return new Item(
+          code, stem, parts, choices, answer, null, null, 0, threshold, source, null, false, null,
+          null, null, null, null, false, List.of());
+    }
+
+    /** Lời giải chia bước: {@code solution} là chuỗi ghép các bước, chưa tính nhãn và lượt kiểm. */
+    Item withSteps(
+        String solution,
+        String versionKey,
+        String solutionOrigin,
+        Integer sourcePage,
+        List<SolutionPart> solutionParts,
+        String flag) {
+      return new Item(
+          code,
+          stem,
+          parts,
+          choices,
+          answer,
+          solution,
+          null,
+          0,
+          threshold,
+          source,
+          null,
+          false,
+          versionKey,
+          solutionOrigin,
+          sourcePage,
+          solutionParts,
+          flag,
+          false,
+          List.of());
+    }
+
+    Item labelled(String solution, String label, int confirmed, String verdict, boolean reported) {
+      return new Item(
+          code,
+          stem,
+          parts,
+          choices,
+          answer,
+          solution,
+          label,
+          confirmed,
+          threshold,
+          source,
+          verdict,
+          reported,
+          versionKey,
+          solutionOrigin,
+          sourcePage,
+          solutionParts,
+          flag,
+          problemReported,
+          myReports);
+    }
+  }
 }
