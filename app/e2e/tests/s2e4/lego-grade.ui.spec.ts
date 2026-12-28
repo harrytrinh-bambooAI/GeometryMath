@@ -21,7 +21,7 @@ const open = async (page: Page, request: APIRequestContext, tc: number, info: Te
 
 interface Answer {
   layers: Array<{ facet: string; code: string }>;
-  next: { options: Array<{ name: string; items?: number }> } | null;
+  next: { facet: string; question: string; options: Array<{ name: string; items?: number }> } | null;
   suggestions: Array<{ code: string; grades?: number[] | null }>;
   saved: { docId: string } | null;
 }
@@ -66,8 +66,13 @@ test('PO-110 ví dụ 1, 3, 6: gõ lớp thành thẻ lọc, gõ lớp khác th�
   await expect(gradeTag(page)).toContainText('Lớp 12');
   await expect(page.getByTestId('s2e4-lego-tag-G')).toHaveCount(1);
   expect(twelve.layers.filter((l) => l.facet === 'G').map((l) => l.code)).toEqual(['G.12']);
-  expect(twelve.next!.options.map((o) => o.name).join('|')).not.toContain('Góc giữa hai mặt phẳng');
   for (const o of twelve.next!.options) expect(o.items, o.name).toBeGreaterThan(0);
+  // CR-S4-05 (c): lựa chọn ĐẠI LƯỢNG chỉ có sau khi đã chọn hình chóp; "góc giữa hai mặt phẳng" là của lớp 11
+  const quantities = await say(page, 'hình chóp đáy hình vuông');
+  expect(quantities.next!.facet).toBe('C');
+  expect(quantities.next!.options.length).toBeGreaterThan(0);
+  expect(quantities.next!.options.map((o) => o.name).join('|')).not.toContain('Góc giữa hai mặt phẳng');
+  for (const o of quantities.next!.options) expect(o.items, o.name).toBeGreaterThan(0);
 
   await gradeTag(page).click();
   await answered(page, '/layers', () => page.getByRole('button', { name: 'Lớp 11', exact: true }).click());
@@ -192,4 +197,83 @@ test('PO-110 ví dụ 9: "Tạo mới với AI" khi lọc lớp 11, chốt thì 
   const item = await ok<{ grades: number[] }>(await request.get(`${BASE}/items/${own}`, { headers: bearer(token) }));
   expect(item.grades).toEqual([11]);
   expect(await find(12)).not.toContain(own);
+});
+
+const LESSON_11_12 = 'Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp.';
+
+test('AC-S4-18 (CR-S4-01): "hình chóp" rồi bấm nút "Lớp 11" thì câu hỏi về hình còn nguyên', async ({ page, request }, info) => {
+  await open(page, request, 37, info);
+  const asked = await say(page, 'hình chóp');
+  expect(asked.next!.facet).toBe('H');
+  const picked = await answered(page, '/layers', () => gradeButtons(page).filter({ hasText: 'Lớp 11' }).click());
+  await expect(gradeTag(page)).toContainText('Lớp 11');
+  expect(picked.next!.facet).toBe('H');
+  expect(picked.next!.question).toBe(asked.next!.question);
+  await expect(page.getByTestId('s2e4-lego-question')).toContainText(asked.next!.question);
+});
+
+for (const [first, reply, tc] of [
+  ['lớp 10', GRADE10, 38],
+  ['lớp 11 và 12', LESSON_11_12, 39],
+] as const) {
+  test(`PO-115, PO-116 (CR-S4-11): "${first}" là tin đầu tiên được trả lời đúng, không có thẻ "chưa nhận ra hình"`, async ({ page, request }, info) => {
+    await open(page, request, tc, info);
+    await say(page, first);
+    await expect(page.getByTestId('s2e4-lego-thread')).toContainText(reply);
+    await expect(page.getByTestId('s2e4-lego-unknown')).toHaveCount(0);
+    await expect(gradeTag(page)).toHaveCount(0);
+    await shot(page, info, first === 'lớp 10' ? 'lop-10-cau-dau' : 'hai-lop-cau-dau');
+
+    // CR-S4-10: màn hẹp bày câu báo của lượt vừa gửi, làm việc khác thì hết
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.getByTestId('s2e4-lego-grade-ten')).toHaveText(reply);
+    await answered(page, '/layers', () => gradeButtons(page).filter({ hasText: 'Lớp 11' }).click());
+    await expect(gradeTag(page)).toContainText('Lớp 11');
+    await expect(page.getByTestId('s2e4-lego-grade-ten')).toHaveCount(0);
+
+    const found = await say(page, 'hình chóp');
+    expect(found.layers.some((l) => l.facet === 'H')).toBe(true);
+    await expect(page.getByTestId('s2e4-lego-unknown')).toHaveCount(0);
+  });
+}
+
+test('PO-116 điểm 1: "không lấy bài lớp 12" ra thẻ "Lớp 11"; "bỏ lọc lớp" thì thẻ lớp mất', async ({ page, request }, info) => {
+  await open(page, request, 37, info);
+  const only = await say(page, 'hình chóp, không lấy bài lớp 12');
+  await expect(gradeTag(page)).toContainText('Lớp 11');
+  for (const g of grades(only)) expect(g).toContain(11);
+  const off = await say(page, 'bỏ lọc lớp');
+  await expect(gradeTag(page)).toHaveCount(0);
+  expect(off.layers.some((l) => l.facet === 'G')).toBe(false);
+  expect(off.layers.some((l) => l.facet === 'H')).toBe(true);
+});
+
+test('AC-S4-32 (CR-S4-04): sửa tay đề xuất rồi nhận thì đầu khối là "AI soạn", không "100%"', async ({ page, request }, info) => {
+  await open(page, request, 38, info);
+  await say(page, EXAMPLE);
+  await say(page, EXAMPLE_ASK);
+  await answered(page, '/create', () => page.getByTestId('s2e4-lego-create').first().click());
+  const head = page.getByTestId('s2e4-lego-origin');
+  await expect(head).toHaveText('AI soạn 100%');
+  await say(page, 'thêm câu tính thể tích');
+  await page.getByTestId('s2e4-edit').click();
+  const input = page.getByTestId('s2e4-edit-input');
+  await input.fill(`${await input.inputValue()} Làm tròn đến hàng phần mười.`);
+  await answered(page, '/accept', () => page.getByTestId('s2e4-accept').click());
+  await expect(head).toHaveText('AI soạn');
+  await shot(page, info, 'nhap-ai-soan');
+});
+
+test('390 px: ô nhập nằm trọn phía trên thanh điều hướng, đủ cao cho hai dòng chữ gợi ý', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, request, 39, info);
+  const input = (await page.getByTestId('s2e4-lego-input').boundingBox())!;
+  const send = (await page.getByTestId('s2e4-lego-send').boundingBox())!;
+  const rail = (await page.getByTestId('gv-rail').boundingBox())!;
+  expect(input.y + input.height).toBeLessThanOrEqual(rail.y);
+  expect(send.y + send.height).toBeLessThanOrEqual(rail.y);
+  const lineHeight = await page.getByTestId('s2e4-lego-input').evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.2);
+  expect(input.height).toBeGreaterThanOrEqual(lineHeight * 2);
+  const dir = process.env.GEO_LOC_SHOTS;
+  if (dir && info.project.name === 'ui-chromium') await page.screenshot({ path: `${dir}/that-loc-390-o-nhap.png`, animations: 'disabled' });
 });

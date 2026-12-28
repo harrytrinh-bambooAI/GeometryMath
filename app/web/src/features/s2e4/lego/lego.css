@@ -293,7 +293,7 @@
 /* Điện thoại: kết quả trước, ô gõ + "Gửi" ghim trên thanh dưới, lịch sử thu vào "Xem trao đổi" (DQ-LEGO-16). */
 @media (max-width: 720px) {
   .lg-page {
-    padding-bottom: 130px;
+    padding-bottom: 170px;
   }
   /* Công thức KaTeX là phần tử định vị nên đè lên thanh dưới (sticky) nếu thanh không có z-index. */
   .shell:has(.lg-page) > .rail {
@@ -343,6 +343,12 @@
   .lg-chat .s2e4-compose textarea {
     min-width: 0;
     resize: none;
+    /* chữ gợi ý dài hai dòng ở 390 px */
+    min-height: calc(2lh + 16px);
+  }
+  /* Mục có nhãn trạng thái ("Sắp có"…) làm thanh dưới cao thêm một dòng nhãn (24 px): chừa thêm để không che ô nhập. */
+  .shell:has(.lg-page):has(> .rail .tag-rail) .s2e4-compose {
+    padding-bottom: 32px;
   }
   .lg-chat .lg-hint {
     display: none;

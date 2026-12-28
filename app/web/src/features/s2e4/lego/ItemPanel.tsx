@@ -12,7 +12,7 @@ import { ProposalPanel } from '../ProposalPanel.tsx';
 import { FigureText } from './FigureText.tsx';
 import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
-import { AI_FULL, answerBox, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
+import { AI_FULL, answerBox, draftHead, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
 import { GradeChip } from './GradeChip.tsx';
 import { OriginGlyph } from './OriginIcon.tsx';
 import { Match, SolutionSteps, Warnings } from './SolutionSteps.tsx';
@@ -85,8 +85,7 @@ export function SolutionBlock({
   const reported = result?.reported ?? value.reported;
   const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported, mixedAiParts(item?.solutionParts));
   const groups = solutionGroups(item?.solutionParts, item?.flag);
-  // bản nháp không có `item`: chỉ có đầu khối khi AI soạn cả đề (PO-111)
-  const head = item ? solutionHead({ ...item, solutionSource: source }) : value.aiComposed ? AI_FULL : null;
+  const head = item ? solutionHead({ ...item, solutionSource: source }) : draftHead(source, value.aiComposed);
   if ((!value.solution && !groups.length) || !label) return null;
   const check = (verdict: Verdict) => {
     tried.current = verdict;

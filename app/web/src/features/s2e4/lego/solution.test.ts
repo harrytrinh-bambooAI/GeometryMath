@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { solutionLabel } from './logic.ts';
-import { AI_FULL, answerBox, gradeLabel, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, usedOrigins, warningLines } from './solution.ts';
+import { AI_FULL, answerBox, draftHead, gradeLabel, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, usedOrigins, warningLines } from './solution.ts';
 import type { Item, SolutionPart, StepOrigin } from './types.ts';
 
 const step = (sid: string, origin: StepOrigin) => ({ sid, origin, text: `bước ${sid}`, flagged: false });
@@ -258,4 +258,13 @@ test('PO-111 v1.06: "AI soạn 100%" chỉ khi máy chủ nói `aiComposed`; kh�
   assert.equal(AI_FULL, 'AI soạn 100%');
   assert.equal(solutionHead(head({ solutionSource: 'ai', aiComposed: true })), AI_FULL);
   assert.equal(solutionHead(head({ solutionOrigin: 'ai', solutionSource: 'ai', aiComposed: false })), 'AI soạn');
+});
+
+test('PO-111, AC-S4-32 (CR-S4-04): bản nháp có lời giải AI mà `aiComposed` = false thì đầu khối "AI soạn"', () => {
+  assert.equal(draftHead('ai', false), 'AI soạn');
+  assert.equal(draftHead('ai', undefined), 'AI soạn');
+  assert.equal(draftHead('nguoi-dung', false), 'AI soạn');
+  assert.equal(draftHead('ai', true), AI_FULL);
+  assert.equal(draftHead('nguon', false), null);
+  assert.equal(draftHead(null, false), null);
 });

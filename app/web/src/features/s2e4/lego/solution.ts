@@ -27,6 +27,10 @@ export function solutionHead({ solutionOrigin, solutionSource, source, sourcePag
   return `${from}${page}${origin === 'mixed' ? ' · có bước AI bổ sung' : ''}`;
 }
 
+/** Đầu khối của bản nháp (không có `item`): 'nguoi-dung' chỉ đến từ lời giải AI đã đủ lượt kiểm (PO-111, AC-S4-32). */
+export const draftHead = (source: Item['solutionSource'], aiComposed?: boolean): string | null =>
+  aiComposed ? AI_FULL : source && source !== 'nguon' ? ORIGIN_TEXT.ai : null;
+
 /** PO-100: lời giải trộn thì trả tên các ý có bước hoặc kết quả AI ([] với bài một ý); không trộn thì null. */
 export function mixedAiParts(parts: SolutionPart[] | null | undefined): string[] | null {
   const origins = ({ steps, result }: SolutionPart) => [...steps.map((s) => s.origin), ...(result ? [result.origin] : [])];
