@@ -580,10 +580,43 @@ Lỗi: "Dùng bài" `lop11-056` cho đầu khối "Từ tài liệu · có bư�
 3. Đề trong Oxyz chỉ có mã `O.MP` hoặc `O.DT` → "Lớp 12".
 4. Đề hình trụ chỉ có mã `C.TT` → "Lớp 12 · chương trình cũ".
 
+**2 · Phân xử bản soát lần 3** (mức: theo bản soát; "nợ" = không sửa đợt này)
+
+| Mục | Phân xử · tên nợ · mức nợ | Người dùng thấy gì khi còn nợ / hành vi đúng | Phụ trách |
+|---|---|---|---|
+| CR-S4-27 (vừa) | **Sửa ngay** (K-GEOSOL147) | Đúng: bài gốc không còn trong kho thì phiên vẫn mở, nhắn / nhận / hoàn tác được, KHÔNG có dòng báo hình | Dev BE |
+| CR-S4-28 (vừa) | **Sửa ngay** (K-GEOSOL147) | Đúng theo AC-S4-107: bản thầy cô lưu từ bài trộn `lop11-056`, mở ở "Tìm đề", đầu khối "Từ tài liệu · có bước AI bổ sung" | Dev BE |
+| CR-S4-29 | Nợ NỢ-SOL-S4-07 · Low | Phiên dài (khoảng 50 lượt), sau khi bấm nút lớp thì "bài khác" đứng ở trang 1; mở phiên mới là hết | Dev BE, đợt kế |
+| CR-S4-30 | Nợ NỢ-SOL-S4-08 · Low | Gõ lại điều kiện đang có thì danh sách về trang 1; bấm "bài khác" để xem tiếp | Dev BE, đợt kế |
+| CR-S4-31 | Nợ NỢ-SOL-S4-09 · Medium | Bấm tạo hai lần và AI trả nguyên chữ bài kho cả hai lần thì lần hai ghi nhầm "AI soạn 100%" (nói quá phần AI, cảnh báo vẫn còn) | Dev BE, đợt kế |
+| CR-S4-32 | Nợ NỢ-SOL-S4-10 · Medium | Hai thẻ trình duyệt cùng hoàn tác / nhận một lúc trên một nháp: đáp số trong lời giải có thể lệch đáp số ở màn và bản chốt; một người dùng một thẻ không gặp | Dev BE, đợt kế |
+| NG-7 | Nợ NỢ-SOL-S4-11 · Low | Vài câu loại lớp ngoài danh sách PO-118 bị hiểu ngược; thẻ lớp hiện trên màn, thầy cô bấm sửa | PO thêm cụm khi gặp thật |
+| NG-8 | Nợ NỢ-SOL-S4-12 · Low | Gõ không dấu "khoi non tru cau lop 12" ra thẻ "Lớp 11"; bấm thẻ đổi lại | Dev BE, đợt kế |
+| NG-9 | Nợ NỢ-SOL-S4-13 · Medium | Nếu AI thật viết lại đề thầy cô dán (thêm dấu, `$`) thì đề đó ghi "AI soạn 100%"; chưa chứng minh xảy ra | Người bấm thử thử với AI thật khi có |
+| NG-10 (a) | **Không phải nợ, bắt buộc khi triển khai**: sau V894 chạy nạp kho và kiểm `itemsWithFigure` = 597 | Quên nạp thì không bài nào có dòng báo hình | Người triển khai |
+| NG-10 (b) | Nợ NỢ-SOL-S4-14 · Low | Phiên mở từ bài trộn trước bản này ghi "AI soạn" tới khi "Dùng bài" lại | Không ai làm thêm |
+| NG-11 | Gộp vào NỢ-SOL-S4-05 (thêm 7 mã bài ở bản soát để soát tay) | Bài đó không có dòng báo "đề gốc có hình" | BA, đợt kế |
+
+- Không kéo mục nhẹ hay nghi ngờ nào lên "sửa ngay" (tin cậy vừa): hiếm hoặc thầy cô tự gỡ được; thêm thay đổi trước bản dựng cuối là thêm rủi ro. CR-S4-31, 32, NG-9 để Medium vì làm sai nhãn hoặc đáp số, làm đầu đợt kế.
+
+**3 · "Báo sai" hiện ở mọi nơi có cùng bản lời giải: CHỦ Ý, không đổi, không ghi nợ** (tin cậy vừa)
+- Khoá lượt kiểm băm CẢ chữ đề VÀ chữ lời giải (`LegoSolutionService.hash`), nên chỉ lan sang bài cùng đề cùng lời giải, không phải mọi bài trùng lời giải. Đếm gộp mọi trường, chỉ trả con số, không trả người (TECH-LEGO-UX §3(g); giữ tiếp ở PO-101, PO-104).
+- Người dùng thấy: một thầy cô ở trường bất kỳ bấm "Báo sai" thì bản đó, kể cả bài kho gốc, hiện "Có thầy cô báo sai, cần kiểm lại" cho mọi người, tới khi đủ 3 lượt "đúng" sau lần báo (luật 26/12).
+- Lý do: cùng đề cùng lời giải thì cùng chỗ sai; cảnh báo thừa chỉ tốn 3 lượt kiểm, thiếu cảnh báo thì có thể dạy sai. Không cần câu hỏi cho Harry.
+
+**4 · Ai làm gì**
+
+| Ai | Việc |
+|---|---|
+| Dev BE | Thêm 5 dòng vào `GRADE-MAP.json` theo điểm 1 và ca "mọi mã của cây có trong bảng"; sửa CR-S4-27, 28 (K-GEOSOL147) |
+| BA | Thêm tiêu chí cho ví dụ 1–4 ở điểm 1 và hành vi CR-S4-27; ghi NỢ-SOL-S4-07…14 và 7 mã NG-11 vào phần nợ của story |
+| Người bấm thử | Lọc lớp một đề tạo trong app có ý "Tính bán kính mặt cầu"; CR-S4-28 với `lop11-056`; NG-9 nếu có AI thật |
+| Người triển khai | NG-10 (a) |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
-| v1.15 | 2026-12-29 | Thêm PO-122: lớp cho 5 mã câu hỏi cha và luật chung cho mã thêm sau (K-GEOSOL146) | (PO) Mia |
+| v1.15 | 2026-12-29 | Thêm PO-122: lớp cho 5 mã câu hỏi cha và luật chung cho mã thêm sau; phân xử bản soát lần 3 (sửa ngay CR-S4-27, 28; ghi nợ NỢ-SOL-S4-07…14); "Báo sai" gộp theo đề + lời giải là chủ ý (K-GEOSOL146) | (PO) Mia |
 | v1.14 | 2026-12-29 | Thêm PO-121: băng cảnh báo trên bản nháp đi cùng chiều đầu khối (câu mới cho bản trộn), bài kho giữ PO-100, icon từng bước trên bản nháp ghi nợ NỢ-SOL-S4-06; thay một phần PO-100, PO-111, PO-115 điểm 6 cho bản nháp (K-GEOSOL142) | (PO) Mia |
 | v1.13 | 2026-12-29 | Thêm PO-120 chốt 6 điểm sau đợt sửa máy chủ và story v1.04 (K-GEOSOL139): nhận "bo de" là "bộ đề", "loại bỏ lớp N", cách đếm khi nạp kho, nguồn lời giải bản tự lưu, dòng báo hình hiện lại khi hoàn tác; đính chính ví dụ PO-116 điểm 3 | (PO) Mia |
 | v1.12 | 2026-12-29 | Thêm PO-119 chốt 5 điểm sau lượt bấm thử đầu SOL-S4 (K-GEOSOL135): dòng báo cho bài có hình, CR-S4-26 vẫn là nợ mức High, sửa AC-S4-44, nhận tin cũ và 4 mục chỉ kiểm tầng API; ghi nợ NỢ-SOL-S4-03, 04 | (PO) Mia |
