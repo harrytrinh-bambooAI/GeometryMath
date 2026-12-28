@@ -24,15 +24,15 @@
 {"id":"l11d3-124","E":[["E.TRONG-TAM","S.MAT"],["E.TRUNG-DIEM","S.CANH"],["E.MP-PHU",null],["E.GIAO",null]],"parts":[{"id":"a","C":"C.GT.HINH-GI","P":[]},{"id":"b","C":"C.DAI","P":[]},{"id":"c","C":"C.DAI","P":[]},{"id":"d","C":"C.GT.TUYEN","P":[]}],"sol":"khong","note":"DE-LOI: điểm I ở ý b không được định nghĩa"}
 {"id":"l11d3-126","E":[["E.TRONG-TAM","S.MAT"],["E.TRUNG-DIEM","S.KHAC"],["E.TRUNG-DIEM","S.CANH"],["E.MP-PHU",null],["E.GIAO",null]],"parts":[{"id":"a","C":"C.GT.HINH-GI","P":[]},{"id":"b","C":"C.DAI","P":[]},{"id":"c","C":"C.DAI","P":[]},{"id":"d","C":"C.DT.THIET-DIEN","P":[]}],"sol":"khong","note":""}
 {"id":"l11d3-127","E":[["E.TRUNG-DIEM","S.CANH"],["E.DIEM-THUOC","S.CANH"],["E.MP-PHU",null]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.TUYEN","P":[]},{"id":"c","C":"C.GT.TUYEN","P":[]},{"id":"d","C":"C.GT.HINH-GI","P":[]}],"sol":"khong","note":""}
-{"id":"l11d3-130","E":[["E.HINH-CHIEU","S.CANH-DAY"],["E.HINH-CHIEU","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.VG.DT-DT","P":[]},{"id":"c","C":"C.VG.DT-MP","P":[]}],"sol":"khong","note":""}
+{"id": "l11d3-130", "E": [["E.HINH-CHIEU", "S.CANH-DAY"], ["E.HINH-CHIEU", "S.MAT-DAY"]], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.VG.DT-MP", "P": []}, {"id": "c", "C": "C.VG.DT-DT", "P": []}, {"id": "d", "C": "C.VG.DT-MP", "P": []}], "sol": "khong", "note": ""}
 {"id":"l11d3-131","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-PHU"]},{"id":"b","C":"C.GOC.MP-MP","P":["P.MAT-BEN","P.MAT-PHU"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-XIEN"]},{"id":"d","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-XIEN"]}],"sol":"khong","note":""}
 {"id":"l11d3-132","E":[["E.HINH-CHIEU","S.CANH-BEN"],["E.GIAO",null]],"parts":[{"id":"a","C":"C.DAI","P":[]},{"id":"b","C":"C.VG.DT-MP","P":[]},{"id":"c","C":"C.GOC.DT-DT","P":["P.MAT-BEN","P.MAT-PHU"]},{"id":"d","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-PHU"]}],"sol":"khong","note":""}
 {"id":"l11d3-133","E":[],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[]},{"id":"b","C":"C.GT.HINH-GI","P":[],"unsure":["C"]},{"id":"c","C":"C.VT","P":[],"unsure":["C"]},{"id":"d","C":"C.DAI","P":[]}],"sol":"khong","note":"ý b (tam giác nhọn), ý c (H là tâm nào) không có node khớp"}
 {"id":"l11d3-134","E":[],"parts":[{"id":"a","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"b","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"d","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
 {"id":"l11d3-135","E":[["E.TRUNG-DIEM","S.CANH-DAY"],["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.GOC.MP-MP","P":["P.MAT-PHU"]},{"id":"b","C":"C.GOC.MP-MP","P":["P.MAT-BEN","P.MAT-PHU"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"d","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-CHEO"]}],"sol":"khong","note":""}
-{"id":"l11d3-136","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.GOC.MP-MP","P":["P.MAT-BEN","P.MAT-PHU"]},{"id":"b","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id": "l11d3-136", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "a", "C": "C.GOC.MP-MP", "P": ["P.MAT-BEN", "P.MAT-PHU"]}, {"id": "b", "C": "C.GOC.MP-MP", "P": ["P.MAT-BEN", "P.MAT-PHU"]}, {"id": "c", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "d", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": ""}
 {"id":"l11d3-137","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-CHEO"]},{"id":"b","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"d","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
-{"id":"l11d3-138","E":[],"parts":[{"id":"a","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"b","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
+{"id": "l11d3-138", "E": [], "parts": [{"id": "a", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "b", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "c", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "d", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong", "note": ""}
 {"id":"l11d3-139","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"b","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"d","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
 {"id":"l11d3-14","E":[["E.TRUNG-DIEM","S.CANH"],["E.DIEM-THUOC","S.CANH"]],"parts":[{"id":"a","C":"C.GT.TUYEN","P":[]},{"id":"b","C":"C.GT.TUYEN","P":[]}],"sol":"khong","note":""}
 {"id":"l11d3-140","E":[],"parts":[{"id":"a","C":"C.GOC.DT-DT","P":["P.DAY","P.MAT-BEN"]},{"id":"b","C":"C.VG.DT-MP","P":[]},{"id":"c","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"d","C":"C.GOC.MP-MP","P":["P.MAT-BEN"]}],"sol":"khong","note":""}
@@ -68,7 +68,7 @@
 {"id":"l11d3-43","E":[],"parts":[{"id":"a","C":"C.VG.MP-MP","P":[]},{"id":"b","C":"C.KC.DIEM-MP","P":["P.MAT-BEN"]}],"sol":"day-du","note":""}
 {"id":"l11d3-44","E":[["E.HINH-CHIEU","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.VG.DT-MP","P":[]},{"id":"c","C":"C.VG.MP-MP","P":[]},{"id":"d","C":"C.VG.DT-MP","P":[]}],"sol":"khong","note":""}
 {"id":"l11d3-45","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.VG.MP-MP","P":[]},{"id":"b","C":"C.TT.KHOI","P":[]},{"id":"c","C":"C.KC.CHEO","P":["P.MAT-BEN","P.MAT-PHU"]}],"sol":"day-du","note":""}
-{"id":"l11d3-46","E":[],"parts":[{"id":"a","C":"C.VT","P":[]},{"id":"b","C":"C.VT","P":[]},{"id":"c","C":"C.VT","P":[]}],"sol":"khong","note":""}
+{"id": "l11d3-46", "E": [], "parts": [{"id": "a", "C": "C.VT", "P": []}, {"id": "b", "C": "C.VT", "P": []}, {"id": "c", "C": "C.VT", "P": []}, {"id": "d", "C": "C.VT", "P": []}], "sol": "khong", "note": ""}
 {"id":"l11d3-47","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.GT.HINH-CHIEU","P":[]},{"id":"b","C":"C.VG.MP-MP","P":[]},{"id":"c","C":"C.KC.DIEM-MP","P":["P.DAY"]},{"id":"d","C":"C.TT.TI-SO","P":[]}],"sol":"khong","note":""}
 {"id":"l11d3-49","E":[["E.TRUNG-DIEM","S.CANH-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[]},{"id":"b","C":"C.VG.DT-MP","P":[]},{"id":"c","C":"C.GOC.MP-MP","P":["P.MAT-BEN"]},{"id":"d","C":"C.VG.DT-MP","P":[]}],"sol":"khong","note":""}
 {"id":"l11d3-5","E":[["E.TRUNG-DIEM","S.CHEO-DAY"],["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.KC.CHEO","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":"DE-LOI: điểm I không được định nghĩa"}
@@ -95,7 +95,7 @@
 {"id":"l11d3-76","E":[],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[]},{"id":"b","C":"C.VG.DT-DT","P":[]},{"id":"c","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"d","C":"C.VG.DT-DT","P":[]}],"sol":"khong","note":""}
 {"id":"l11d3-77","E":[],"parts":[{"id":"a","C":"C.GT.HINH-CHIEU","P":[]},{"id":"b","C":"C.DAI","P":[]},{"id":"c","C":"C.VG.DT-DT","P":[]},{"id":"d","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]}],"sol":"khong","note":""}
 {"id":"l11d3-78","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-DT","P":[]},{"id":"b","C":"C.VG.DT-MP","P":[]},{"id":"c","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-PHU"]},{"id":"d","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-XIEN"]}],"sol":"khong","note":""}
-{"id":"l11d3-79","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-PHU"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-XIEN"]}],"sol":"khong","note":""}
+{"id": "l11d3-79", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "a", "C": "C.VG.DT-DT", "P": []}, {"id": "b", "C": "C.VG.DT-MP", "P": []}, {"id": "c", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-PHU"]}, {"id": "d", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-XIEN"]}], "sol": "khong", "note": ""}
 {"id":"l11d3-8","E":[],"parts":[{"id":"a","C":"C.DT.TG","P":[]},{"id":"b","C":"C.TT.KHOI","P":[]},{"id":"c","C":"C.TT.KHOI","P":[]},{"id":"d","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
 {"id":"l11d3-80","E":[["E.TAM","S.MAT-DAY"]],"parts":[{"id":"a","C":"C.VG.DT-MP","P":[]},{"id":"b","C":"C.GOC.DT-MP","P":["P.DAY","P.MAT-BEN"]},{"id":"c","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-CHEO"]}],"sol":"khong","note":""}
 {"id":"l11d3-81","E":[],"parts":[{"id":"a","C":"C.GT.HINH-CHIEU","P":[]},{"id":"b","C":"C.VG.DT-MP","P":[]},{"id":"c","C":"C.VG.DT-MP","P":[]},{"id":"d","C":"C.VG.DT-DT","P":[]}],"sol":"khong","note":""}
@@ -119,7 +119,7 @@
 {"id":"oxd3-10","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.MP.VTPT"},{"id":"c","O":"O.GOC"},{"id":"d","O":"O.HC-DX"}],"sol":"khong","note":""}
 {"id":"oxd3-11","E":[],"parts":[{"id":"a","O":"O.MC.DOC"},{"id":"b","O":"O.MC.PT"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.VTTD"}],"sol":"khong","note":""}
 {"id":"oxd3-12","E":[],"parts":[{"id":"a","O":"O.MC.DOC"},{"id":"b","O":"O.MC.DOC"},{"id":"c","O":"O.MC.PT"},{"id":"d","O":"O.VTTD"}],"sol":"khong","note":""}
-{"id":"oxd3-13","E":[],"parts":[{"id":"a","O":"O.MP.VTPT"},{"id":"b","O":"O.DT.PT"},{"id":"c","O":"O.MC.PT"}],"sol":"khong","note":""}
+{"id": "oxd3-13", "E": [], "parts": [{"id": "a", "O": "O.MP.VTPT"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": "O.MC.PT"}, {"id": "d", "O": "O.GOC"}], "sol": "khong", "note": ""}
 {"id":"oxd3-15","E":[],"parts":[{"id":"a","O":"O.MC.DOC"},{"id":"b","O":"O.MC.PT"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.MC.DOC"}],"sol":"khong","note":""}
 {"id":"oxd3-16","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.MC.PT"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
 {"id":"oxd3-17","E":[],"parts":[{"id":"a","O":"O.GOC"},{"id":"b","O":"O.KC"},{"id":"c","O":"O.MP.VTPT"},{"id":"d","O":"O.MP.PT"}],"sol":"khong","note":""}
@@ -148,7 +148,7 @@
 {"id":"oxd3-42","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.DT.VTCP"},{"id":"c","O":"O.MC.PT"},{"id":"d","O":"O.GOC"}],"sol":"khong","note":""}
 {"id":"oxd3-43","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.DT.VTCP"},{"id":"c","O":"O.MC.PT"},{"id":"d","O":"O.GOC"}],"sol":"khong","note":"DE-LOI: thiếu phương trình x của Δ (bị cắt ở nguồn)"}
 {"id":"oxd3-44","E":[],"parts":[{"id":"a","O":"O.MC.DOC"},{"id":"b","O":"O.MC.DOC"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
-{"id":"oxd3-45","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.MC.PT"},{"id":"c","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id": "oxd3-45", "E": [], "parts": [{"id": "a", "O": "O.DT.VTCP"}, {"id": "b", "O": "O.MC.PT"}, {"id": "c", "O": "O.DT.PT"}, {"id": "d", "O": "O.GOC"}], "sol": "khong", "note": ""}
 {"id":"oxd3-46","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.MP.PT"},{"id":"c","O":"O.MC.PT"},{"id":"d","O":"O.KC"}],"sol":"khong","note":""}
 {"id":"oxd3-47","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.GOC"},{"id":"c","O":"O.MP.VTPT"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
 {"id":"oxd3-48","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.MP.VTPT"},{"id":"c","O":"O.DT.PT"},{"id":"d","O":"O.MC.PT"}],"sol":"khong","note":""}
@@ -156,19 +156,19 @@
 {"id":"oxd3-5","E":[],"parts":[{"id":"a","O":"O.MC.DOC"},{"id":"b","O":"O.VEC.TVH"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
 {"id":"oxd3-50","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.DT.VTCP"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.VTTD"}],"sol":"khong","note":""}
 {"id":"oxd3-51","E":[],"parts":[{"id":"a","O":"O.MP.VTPT"},{"id":"b","O":"O.DT.PT"},{"id":"c","O":"O.MC.PT"},{"id":"d","O":"O.GOC"}],"sol":"khong","note":"DE-LOI: ý d giá trị sin bị cắt"}
-{"id":"oxd3-52","E":[],"parts":[{"id":"a","O":"O.DT.VTCP"},{"id":"b","O":"O.MP.PT"},{"id":"c","O":"O.MC.PT"}],"sol":"khong","note":""}
+{"id": "oxd3-52", "E": [], "parts": [{"id": "a", "O": "O.DT.VTCP"}, {"id": "b", "O": "O.MP.PT"}, {"id": "c", "O": "O.MC.PT"}, {"id": "d", "O": "O.GOC"}], "sol": "khong", "note": ""}
 {"id":"oxd3-53","E":[],"parts":[{"id":"a","O":"O.VTTD"},{"id":"b","O":"O.VTTD"},{"id":"c","O":"O.MC.PT"},{"id":"d","O":"O.VTTD"}],"sol":"khong","note":""}
 {"id":"oxd3-54","E":[],"parts":[{"id":"a","O":"O.MC.PT"},{"id":"b","O":"O.VTTD"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.VTTD"}],"sol":"khong","note":""}
-{"id":"oxd3-55","E":[],"parts":[{"id":"a","O":"O.MC.PT"},{"id":"b","O":"O.DT.PT"}],"sol":"khong","note":""}
+{"id": "oxd3-55", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": "O.CUC-TRI"}, {"id": "d", "O": "O.VTTD"}], "sol": "khong", "note": ""}
 {"id":"oxd3-56","E":[],"parts":[{"id":"a","O":"O.KC"},{"id":"b","O":"O.MC.DOC"},{"id":"c","O":"O.VTTD"},{"id":"d","O":"O.MC.DOC"}],"sol":"khong","note":""}
-{"id":"oxd3-57","E":[],"parts":[{"id":"a","O":"O.MC.PT"},{"id":"b","O":"O.VTTD"},{"id":"c","O":"O.VTTD"}],"sol":"khong","note":""}
+{"id": "oxd3-57", "E": [], "parts": [{"id": "a", "O": "O.MC.PT"}, {"id": "b", "O": "O.VTTD"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.VTTD"}], "sol": "khong", "note": ""}
 {"id":"oxd3-58","E":[],"parts":[{"id":"a","O":"O.VTTD"},{"id":"b","O":"O.CUC-TRI"},{"id":"c","O":"O.MC.DOC"},{"id":"d","O":"O.MC.PT"}],"sol":"khong","note":""}
 {"id":"oxd3-59","E":[],"parts":[{"id":"a","O":"O.MC.DOC"},{"id":"b","O":"O.VTTD"},{"id":"c","O":"O.VEC.TVH"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
-{"id":"oxd3-6","E":[],"parts":[{"id":"a","O":"O.VEC.TVH"},{"id":"b","O":"O.VEC.TOADO"},{"id":"c","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
+{"id": "oxd3-6", "E": [], "parts": [{"id": "a", "O": "O.VEC.TVH"}, {"id": "b", "O": "O.VEC.TOADO"}, {"id": "c", "O": "O.VEC.TOADO"}, {"id": "d", "O": "O.VTTD"}], "sol": "khong", "note": ""}
 {"id":"oxd3-61","E":[],"parts":[{"id":"a","O":"O.KC"},{"id":"b","O":"O.MP.PT"},{"id":"c","O":"O.DT.PT"},{"id":"d","O":"O.HC-DX"}],"sol":"khong","note":""}
 {"id":"oxd3-62","E":[],"parts":[{"id":"a","O":"O.MP.PT"},{"id":"b","O":"O.HC-DX"},{"id":"c","O":"O.MP.PT"},{"id":"d","O":"O.DT.PT"}],"sol":"khong","note":""}
 {"id":"oxd3-63","E":[],"parts":[{"id":"a","O":"O.VTTD"},{"id":"b","O":"O.KC"},{"id":"c","O":"O.HC-DX"},{"id":"d","O":"O.MC.PT"}],"sol":"khong","note":""}
-{"id":"oxd3-64","E":[],"parts":[{"id":"a","O":"O.DT.PT"},{"id":"b","O":"O.MP.PT"},{"id":"c","O":"O.KC"}],"sol":"khong","note":""}
+{"id": "oxd3-64", "E": [], "parts": [{"id": "a", "O": "O.DT.PT"}, {"id": "b", "O": "O.MP.PT"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
 {"id":"oxd3-65","E":[],"parts":[{"id":"a","O":"O.VEC.TCH"},{"id":"b","O":"O.KC"},{"id":"c","O":"O.CUC-TRI"},{"id":"d","O":"O.MC.PT"}],"sol":"khong","note":""}
 {"id":"oxd3-66","E":[],"parts":[{"id":"a","O":"O.DT.PT"},{"id":"b","O":"O.VTTD"},{"id":"c","O":"O.KC"},{"id":"d","O":"O.HC-DX"}],"sol":"khong","note":""}
 {"id":"oxd3-69","E":[],"parts":[{"id":"a","O":"O.HC-DX"},{"id":"b","O":"O.HC-DX"},{"id":"c","O":"O.HC-DX"},{"id":"d","O":"O.HC-DX"}],"sol":"khong","note":""}
@@ -182,8 +182,8 @@
 {"id":"oxd3-76","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.VEC.TVH"},{"id":"c","O":"O.VEC.TVH"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
 {"id":"oxd3-77","E":[],"parts":[{"id":"a","O":"O.KC"},{"id":"b","O":"O.VEC.TOADO"},{"id":"c","O":"O.VEC.TCH"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
 {"id":"oxd3-78","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.HC-DX"},{"id":"c","O":"O.HC-DX"},{"id":"d","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
-{"id":"oxd3-79","E":[],"parts":[{"id":"a","O":"O.MP.PT"},{"id":"b","O":"O.HC-DX"},{"id":"c","O":"O.CUC-TRI"}],"sol":"khong","note":""}
-{"id":"oxd3-8","E":[],"parts":[{"id":"a","O":"O.MC.DOC"},{"id":"b","O":"O.VTTD"},{"id":"c","O":"O.KC"}],"sol":"khong","note":"DE-LOI: ý c bị cắt ở nguồn"}
+{"id": "oxd3-79", "E": [], "parts": [{"id": "a", "O": "O.VEC.TVH"}, {"id": "b", "O": "O.MP.PT"}, {"id": "c", "O": "O.HC-DX"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
+{"id": "oxd3-8", "E": [], "parts": [{"id": "a", "O": "O.MC.DOC"}, {"id": "b", "O": "O.VTTD"}, {"id": "c", "O": "O.KC"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
 {"id":"oxd3-80","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.KC"},{"id":"c","O":"O.HC-DX"},{"id":"d","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
 {"id":"oxd3-81","E":[],"parts":[{"id":"a","O":"O.KC"},{"id":"b","O":"O.HC-DX"},{"id":"c","O":"O.VEC.TVH"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":""}
 {"id":"oxd3-82","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.VEC.TOADO"},{"id":"c","O":"O.CUC-TRI"},{"id":"d","O":"O.CUC-TRI"}],"sol":"khong","note":"đề vectơ trong tứ diện không có toạ độ"}
@@ -216,10 +216,10 @@
 {"id":"thithu3-22","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"khong","note":""}
 {"id":"thithu3-24","E":[],"parts":[{"id":"_","O":"O.MC.DOC"}],"sol":"khong","note":""}
 {"id":"thithu3-25","E":[],"parts":[{"id":"_","O":"O.MP.PT"}],"sol":"khong","note":""}
-{"id":"thithu3-26","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.DT.PT"},{"id":"c","O":"O.VTTD"}],"sol":"khong","note":"DE-LOI: ý c bị cắt ở ảnh"}
+{"id": "thithu3-26", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.VTTD"}], "sol": "khong", "note": ""}
 {"id":"thithu3-27","E":[],"parts":[{"id":"a","C":"C.TT.KHOI","P":[]},{"id":"b","C":"C.DT.XQ-TP","P":[]},{"id":"c","C":"C.DT.XQ-TP","P":[]},{"id":"d","C":"C.DT.XQ-TP","P":[]}],"sol":"khong","note":""}
 {"id":"thithu3-28","E":[],"parts":[{"id":"_","C":"C.GOC.DT-MP","P":["P.MAT-BEN","P.MAT-CHEO"]}],"sol":"khong","note":""}
-{"id":"thithu3-3","E":[],"parts":[{"id":"a","O":"O.VTTD"},{"id":"b","O":"O.HC-DX"},{"id":"c","O":"O.CUC-TRI"}],"sol":"khong","note":""}
+{"id": "thithu3-3", "E": [], "parts": [{"id": "a", "O": "O.VTTD"}, {"id": "b", "O": "O.HC-DX"}, {"id": "c", "O": "O.CUC-TRI"}, {"id": "d", "O": "O.CUC-TRI"}], "sol": "khong", "note": ""}
 {"id":"thithu3-30","E":[],"parts":[{"id":"_","O":"O.HC-DX"}],"sol":"khong","note":""}
 {"id":"thithu3-31","E":[],"parts":[{"id":"_","O":"O.VEC.TVH"}],"sol":"khong","note":""}
 {"id":"thithu3-32","E":[],"parts":[{"id":"_","O":"O.VEC.TOADO"}],"sol":"khong","note":""}
@@ -255,7 +255,7 @@
 {"id":"thithu3-71","E":[],"parts":[{"id":"_","O":"O.MP.PT"}],"sol":"khong","note":""}
 {"id":"thithu3-72","E":[],"parts":[{"id":"_","O":"O.VTTD"}],"sol":"khong","note":""}
 {"id":"thithu3-73","E":[],"parts":[{"id":"_","C":"C.TT.KHOI","P":[]}],"sol":"khong","note":""}
-{"id":"thithu3-74","E":[],"parts":[{"id":"a","O":"O.VEC.TOADO"},{"id":"b","O":"O.DT.PT"},{"id":"c","O":"O.VTTD"}],"sol":"khong","note":""}
+{"id": "thithu3-74", "E": [], "parts": [{"id": "a", "O": "O.VEC.TOADO"}, {"id": "b", "O": "O.DT.PT"}, {"id": "c", "O": "O.VTTD"}, {"id": "d", "O": "O.VTTD"}], "sol": "khong", "note": ""}
 {"id":"thithu3-75","E":[],"parts":[{"id":"_","C":"C.GOC.MP-MP","P":["P.DAY","P.MAT-CHEO"]}],"sol":"khong","note":""}
 {"id":"thithu3-76","E":[],"parts":[{"id":"_","C":"C.DT.XQ-TP","P":[]}],"sol":"khong","note":""}
 {"id":"thithu3-77","E":[],"parts":[{"id":"_","O":"O.VTTD"}],"sol":"khong","note":""}
