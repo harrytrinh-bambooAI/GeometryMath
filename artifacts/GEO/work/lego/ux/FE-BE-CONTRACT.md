@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.08 · 2026-12-28
+Phiên bản: v1.09 · 2026-12-28
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -132,9 +132,43 @@ Ví dụ (rút gọn):
  "flag":null,"problemReported":false,"myReports":[]}
 ```
 
+## 11. So khớp đáp án của đề và cảnh báo (SOL-S2, K-GEOSOL90) · việc của FE
+
+Không thêm lời gọi. `GET /api/v1/teacher/lego/items/{code}` (và `…/solve`): §10 giữ nguyên tên trường; `solutionParts[].answerMatch` / `.answer` nay có giá trị, `Item` thêm `warnings`, `aiChangedAnswer`. Học sinh vẫn 403. Trạng thái tính lúc nạp (`make lego-import`) bằng đúng hàm của `check_solutions.py`.
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| `solutionParts[].answerMatch` | `khop` / `lech` / `khong-co-dap-an-nguon` / `tl-khong-so-may` / `khong-chuan-hoa-duoc` / null | theo từng ý. null khi `flag` thuộc `de-thieu-du-kien` / `can-hinh` / `khong-giai-duoc` |
+| `solutionParts[].answer` | string / null | đáp án CỦA ĐỀ cho ý đó: TN `A`–`D`; đúng/sai `Đ` / `S` (một chữ); TLN chuỗi như đề ghi (`0,58`). null khi tự luận, đề không có đáp án, hoặc `answerMatch` = null |
+| `solutionParts[].result.value` | string / null | đáp án CỦA LỜI GIẢI (trường sẵn có). Câu "Lời giải: X · Đề: Y" = `result.value` · `answer`; `result.origin` (`ai` / `source`) chọn câu chữ khi `lech` |
+| `warnings` | string[] (luôn có, có thể rỗng) | `nghi-dap-an-nguon-sai` / `nhieu-dap-an` / `de-mau-thuan` / `phu-thuoc-lam-tron`. Mỗi mã một dòng, không đổi trạng thái |
+| `aiChangedAnswer` | boolean (luôn có) | PO-102: AI đã đổi đáp án sau khi xem đáp án của đề. true và `answerMatch` = `khop`: thay câu "Khớp" bằng câu cảnh báo PO-102; `lech` thì vẫn dùng câu lệch. Không có giá trị đáp án cũ |
+| `flag` | string / null | (§10) với ba cờ chặn đây là LÝ DO hiện ở chỗ đáp số (BR-S2-03), `result` = null |
+
+Chữ (BR-S2-03, BR-S2-04): `de-thieu-du-kien` "Đề thiếu dữ kiện, chưa ra được đáp số"; `can-hinh` "Đề cần hình vẽ, chưa ra được đáp số"; `khong-giai-duoc` "Chưa giải được bài này"; `nghi-dap-an-nguon-sai` "Nghi đáp án của đề sai"; `nhieu-dap-an` "Đề có thể có nhiều đáp án"; `de-mau-thuan` "Đề tự mâu thuẫn"; `phu-thuoc-lam-tron` "Đáp án tuỳ cách làm tròn". `solutionParts` = null (chuỗi cũ, bản nháp): "Chưa so bằng máy".
+
+Ví dụ (rút gọn) — một ý khớp:
+```json
+{"flag":null,"warnings":[],"aiChangedAnswer":false,
+ "solutionParts":[{"part":"","steps":[…],"result":{"origin":"ai","value":"C","text":"…","flagged":false},
+                   "answerMatch":"khop","answer":"C"}]}
+```
+Một ý lệch (đúng/sai, ý b):
+```json
+{"flag":"nghi-dap-an-nguon-sai","warnings":["nghi-dap-an-nguon-sai"],"aiChangedAnswer":false,
+ "solutionParts":[{"part":"b","steps":[…],"result":{"origin":"ai","value":"Đ","text":"…","flagged":false},
+                   "answerMatch":"lech","answer":"S"}]}
+```
+Bài cờ chặn:
+```json
+{"flag":"can-hinh","warnings":[],"aiChangedAnswer":false,
+ "solutionParts":[{"part":"","steps":[…],"result":null,"answerMatch":null,"answer":null}]}
+```
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.09 | 2026-12-28 | Thêm §11: `answerMatch`, `answer`, `warnings`, `aiChangedAnswer` (SOL-S2, K-GEOSOL90) | (Dev BE) Justin |
 | v1.08 | 2026-12-28 | §10: `result` null dưới ba cờ chặn kể cả khi dữ liệu ghi `value` (CR-S1-02, K-GEOSOL88) | (Dev BE) Justin |
 | v1.07 | 2026-12-28 | Thêm §10: lời giải chia bước có nhãn nguồn (SOL-S1, K-GEOSOL57) | (Dev BE) Justin |
 | v1.06 | 2026-12-26 | Thêm §9: phủ định dạng câu hỏi / hình vẽ, ghi chú cho điều chưa lọc được (BUG-LEGO-30, K-GEODEMO10) | (Dev BE) Justin |
