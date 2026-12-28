@@ -269,10 +269,46 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Hoàn tác: ẩn thẻ ở FE; `grades` là trường thêm, không đổi dữ liệu cũ.
 - Cần Harry: anh nêu lớp 10 / 11 / 12 nhưng kho hình không gian không có nội dung lớp 10 — mặc định: lớp 10 là 0 bài; khối nón, trụ, cầu gắn "Lớp 12 · chương trình cũ" (chương trình 2018 chỉ giới thiệu cơ bản ở lớp 9).
 
+### PO-111 · Dấu "AI soạn 100%" (tin cậy vừa; thay câu "AI soạn" ở đầu khối của PO-86, PO-99, BR-S1-02, BR-S1-06)
+- Harry 28/12: "Mark AI soạn 100%". PO hiểu tạm: đánh dấu riêng lời giải mà mọi bước và mọi kết quả đều do AI soạn.
+| Loại lời giải | Đầu khối lời giải |
+|---|---|
+| Toàn AI (chia bước mà mọi bước và kết quả là `ai`; chuỗi AI không chia bước; AI sinh lúc bấm). Kho đo được 1.076 bài lời giải toàn AI | MỘT dấu "AI soạn 100%" |
+| Trộn (75 bài) | như cũ: "Từ tài liệu: … · có bước AI bổ sung" và băng PO-100; KHÔNG ghi phần trăm |
+| Toàn tài liệu (2.315 bài) | như cũ: "Từ tài liệu: …"; không ghi "0% AI" |
+- Câu chữ đúng: "AI soạn 100%". Vị trí: đầu khối lời giải, đúng chỗ dòng "AI soạn" hiện nay (thay dòng đó, không thêm dòng thứ hai). Màu: chip vàng cảnh báo đang dùng cho "AI soạn" (`chip yel`), kèm icon AI của PO-112.
+- Băng trạng thái ("Lời giải của AI — cần thầy cô kiểm lại", "Có thầy cô báo sai…", "đã được N thầy cô kiểm") và bộ đếm x/3 giữ nguyên, đứng dưới dấu: dấu nói ai viết, băng nói đã kiểm hay chưa. Thầy cô kiểm xong dấu vẫn còn.
+- Đề do AI tạo (hiện chưa có bài nào): sau này dùng cùng dấu, đặt cạnh tiêu đề "Đề bài". Đợt này không làm gì cho đề.
+- Lý do: chỉ "toàn AI" là nói được chắc. Phần trăm của bài trộn phụ thuộc cách đếm (theo bước, theo ý hay theo chữ), dễ bị hiểu là độ đúng.
+- Để sau (OUT): phần trăm AI cho bài trộn (người dùng thấy: bài trộn chỉ biết có phần AI và ý nào); dấu ở thẻ gợi ý, bản nháp, đề đã chốt, hai màn thư viện, màn học sinh.
+- Hoàn tác: đổi lại chữ "AI soạn" ở một chỗ FE; không đụng dữ liệu.
+- Cần Harry: "Mark AI soạn 100%" là chỉ đánh dấu bài toàn AI (mặc định), hay bài nào cũng ghi tỉ lệ AI (bài trộn "AI soạn 20%", toàn tài liệu "0%") — phương án sau cần chốt thêm cách đếm (PO đề xuất theo số bước).
+
+### PO-112 · Icon AI ở từng bước thay chữ (tin cậy cao phần icon AI, vừa phần icon tài liệu; thay "thẻ chữ" ở PO-86 và BR-S1-01)
+- Harry 28/12: "Ở các steps, hãy dùng icon AI thay vì dòng nào step nào cũng ghi text ai soạn". Giữ yêu cầu gốc: nhìn là phân biệt được bước của tài liệu và bước của AI.
+| Chỗ | Hiện |
+|---|---|
+| Bước AI | chỉ icon AI: ngôi sao lấp lánh SVG (icon `spark` đang có), màu theo token của `chip yel`, không emoji, không chữ |
+| Bước từ tài liệu | chỉ icon tài liệu (icon `file` đang có), màu theo token của `chip grn`, không chữ |
+| Kết quả từng ý | cùng hai icon, đứng sau giá trị kết quả |
+| Đầu khối lời giải chia bước | một dòng chú giải "[icon AI] AI soạn · [icon tài liệu] Từ tài liệu", chỉ liệt kê icon có trong khối |
+- Icon đứng cùng hàng với số bước, không chiếm một dòng riêng. Màn 390 px: chú giải được xuống dòng, công thức dài vẫn cuộn trong khung như hiện nay.
+- Mỗi icon có nhãn trợ năng và chú thích khi rê chuột: "AI soạn" / "Từ tài liệu". Màn chạm không rê được thì dòng chú giải là đủ; không làm bật tắt khi chạm.
+- Hai icon phải khác nhau cả hình, không chỉ khác màu.
+- Lý do chọn icon tài liệu, không bỏ trống: nếu bỏ trống thì một icon AI bị sót hay lỗi vẽ sẽ khiến bước AI trông như của tài liệu. Phương án còn lại: bước tài liệu để trống (gọn hơn); đổi được nếu Harry thấy còn rối.
+- Băng PO-100 đổi câu: "Có phần AI soạn (ý d) — thầy cô kiểm lại các bước có biểu tượng AI" (bài một ý bỏ "(ý d)").
+- Luật và AC bị thay (BA sửa SOL-STORIES ở lần kế tiếp):
+  - PO-86 dòng "Mỗi bước", "Kết quả từng ý" và BR-S1-01 ("thẻ chữ"): thành icon có nhãn trợ năng.
+  - AC-SOL-S1-01…04, AC-SOL-S1-08 và các AC của S2, S3 nhắc "thẻ Từ tài liệu / AI soạn": đọc là icon mang tên đó; `data-origin` và testid giữ nguyên.
+  - PO-100 và `solutionLabel` (câu "gắn thẻ \"AI soạn\""): câu mới ở trên.
+  - BR-S1-02 và BR-S1-06 (đầu khối toàn AI "AI soạn"): theo PO-111.
+- Để sau (OUT): icon ở bản nháp, đề đã chốt, hai màn thư viện, màn học sinh (các chỗ đó giữ như hiện nay).
+- Hoàn tác: chỉ đổi `OriginTag` trong `SolutionSteps.tsx`, dòng chú giải và một câu; không đụng dữ liệu, máy chủ.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
-| v1.05 | 2026-12-28 | Thêm PO-110 (tag lớp cho từng bài) (K-GEOSOL102) | (PO) Mia |
+| v1.05 | 2026-12-28 | Thêm PO-110 (tag lớp cho từng bài), PO-111 (dấu "AI soạn 100%"), PO-112 (icon nguồn ở từng bước thay chữ) theo yêu cầu Harry (K-GEOSOL102) | (PO) Mia |
 | v1.04 | 2026-12-28 | Thêm PO-108 (nhãn đáp án đề ở bài cờ chặn), PO-109 (hai màn thư viện: ngoài phạm vi, ghi nợ) theo TEST-SOL-S2 v1.00 (K-GEOSOL89) | (PO) Mia |
 | v1.03 | 2026-12-28 | Thêm PO-107: bài đã đổi đáp án theo tính lại hiện đáp án in, không gọi là "đáp án của đề" (K-GEOSOL89) | (PO) Mia |
 | v1.02 | 2026-12-28 | PO-101 viết lại theo Harry 28/12 22:29 (chuyển lượt kiểm khi chữ trùng); thêm PO-104 (lỗi CR-S1-01), PO-105 (lỗi CR-S1-05), PO-106 (câu chữ S2) (K-GEOSOL89) | (PO) Mia |
