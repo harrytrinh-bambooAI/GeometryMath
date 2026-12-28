@@ -1,4 +1,4 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 28/12/2026 13:2x
+# PROGRESS · GeometryMath (GEO) · cập nhật 28/12/2026 13:3x
 Mục tiêu hiện tại: SOL-ALL (Harry 28/12 09:43) — mọi bài trong kho có lời giải từng bước + kết quả + nhãn nguồn từng bước (tài liệu / AI); người dùng báo sai được từng phần. Harry 28/12 ~12:38: CHẠY HẾT bài chưa có lời giải (tối đa 1 Fable + 2 Sonnet cùng lúc, gồm QC soát); KHÔNG tách bước 2.168 lời giải cũ đợt này. Nền DATA-10K giữ nguyên (còn thiếu 4.933 câu; H-09).
 
 Số (script 28/12 13:16, `python3 artifacts/GEO/materials/input/solutions/check_solutions.py` → 675 dòng, lỗi 0; `check_input.py` v1.10 lỗi 0, 7 cảnh báo):
@@ -13,9 +13,9 @@ App: `artifacts/GEO/work/lego/SOL-PROVENANCE-PO.md` v1.00 (PO-86…91) + `SOL-ST
 
 Đang chạy (queue repo chính `.claude/queue.md`, tiến độ `.claude/progress/`):
 - K-GEOSOL27 (BA) Celine · Fable · b5 120 bài (29 bài có hình không kèm tệp → cờ can-hinh nếu phải nhìn hình) → solutions/ai/b5.jsonl · ba-celine-sol27.md
-- K-GEOSOL24 (QC) Helen · Sonnet · đối ảnh 20 bài vừa vá đề + tính lại 3 bài PO-95 → REVIEW-FIX1.md + solfix/REVIEW-FIX1.jsonl · qc-helen-sol24.md
-- K-GEOSOL26 (QC) Tiara · Sonnet · đối ảnh 7 bài check_input cảnh báo → REVIEW-WARN1.md + solfix/REVIEW-WARN1.jsonl · qc-tiara-sol26.md
-Sau K-GEOSOL24 + 26: BA Kane áp vá còn lại bằng `solfix/apply_review.py`; lập đợt giải lại (inbox việc con 26); QC soát bước b4 (việc con 27).
+Xong 13:1x–13:3x (đã commit): vá đề 3 đợt (K-GEOSOL23, 29, 31; công cụ solfix/apply_review.py), REVIEW-FIX1 (20 bài vá: 17 đúng bản in, 3 nhẹ), REVIEW-WARN1, REVIEW-L11D3TL (28 bài TL lop11d3 đúng dạng), REVIEW-AI3 (b4: mẫu 30 đạt 30), check_input v1.10 (cảnh báo nghi-sai-dang / nghi-cat-cut).
+Khi b5 xong: check + commit → giao Fable ĐỢT GIẢI LẠI trước b6: `worklist/ai-redo1.blind.jsonl` (9 bài) + áp vá bước fix/REVIEW-AI1 (6 dòng), AI2 (oxd3-20), AI3 (l11d3-84 về ĐĐSS, 5 dòng) + ý d của l11d4-15 → rồi b6 (`make_batch.py b6 120 ALL --pool-all`).
+Việc Sonnet khi trống chỗ: QC soát bước b5 (như K-GEOSOL28); QC tính lại oxd3-19, oxd3-55 (nghi khoá nguồn sai); vá source_label 22 bài lop11d3 (nhẹ).
 
 Vòng lặp khi một đợt AI xong (làm tới khi make_batch báo còn 0):
 1. `python3 artifacts/GEO/materials/input/solutions/check_solutions.py` (lỗi 0) → `git add solutions/ai/b<N>.jsonl` → commit.
