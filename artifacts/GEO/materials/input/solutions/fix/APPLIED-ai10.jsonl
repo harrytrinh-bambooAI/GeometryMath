@@ -1,0 +1,3 @@
+{"id": "thithu-2025-thanhhoa2-p7-phaniicau2", "target": "thithu-2025-thanhhoa2-p7-phaniicau2#d/result", "type": "dap-an-nguon-sai", "status": "applied", "how": "items.answer ý d Sai → Đúng (solfix/REVIEW-PO92.jsonl); bỏ cờ, sửa note dòng cu-"}
+{"id": "lop11-056", "target": "lop11-056#b/result", "type": "dap-an-nguon-sai", "status": "applied", "how": "items.answer ý b 8a√2/33 → 8a√22/33; result.value + final theo đáp án mới; cờ nghi-dap-an-nguon-sai + note; chữ nguồn giữ nguyên"}
+{"id": "ck5-o33", "target": "ck5-o33#/result", "type": "ket-qua-khong-gon", "status": "applied", "how": "final và result.value = “Có, vì $IM=R=3$” (cả hai dạng suggest, “Có” và “Có, vì $IM=3\\le R$”, đều bị check_solutions báo lỗi vì không đọc ra số; dạng này giữ vế so với bán kính)"}
