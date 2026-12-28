@@ -150,6 +150,21 @@ class LegoGradeSaidTest {
     assertThat(graded("O.DT", "M.OXYZ", "", space)).isEqualTo("[12] false");
   }
 
+  @Test
+  @DisplayName("AC-S4-121 · ý mã cha C.MC cùng một ý lớp 11: 'Lớp 11, 12', không còn rỗng")
+  void bareParentBesideElevenPart() {
+    var labels = LegoKho.JSON.createObjectNode().put("M", "M.KG").put("H", "H.CHOP");
+    var parts = labels.putArray("parts");
+    parts.addObject().put("id", "a").put("C", "C.MC");
+    parts.addObject().put("id", "b").put("C", "C.GOC.DT-MP");
+    var tag =
+        LegoGrades.of(
+            labels,
+            "Cho hình chóp S.ABCD.\na) Tính bán kính mặt cầu.\nb) Tính góc giữa SC và đáy.");
+    assertThat(tag.grades()).containsExactly(11, 12);
+    assertThat(tag.legacy()).isFalse();
+  }
+
   private static String graded(String code, String m, String h, String statement) {
     var labels = LegoKho.JSON.createObjectNode().put("M", m).put("H", h);
     labels.putArray("parts").addObject().put("id", "").put(code.substring(0, 1), code);

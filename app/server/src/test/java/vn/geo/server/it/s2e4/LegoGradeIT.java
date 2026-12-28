@@ -589,6 +589,25 @@ class LegoGradeIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName("AC-S4-87 · nhận đổi đáp số, hoàn tác một lần: đáp số, lời giải về cũ, 'AI soạn'")
+  void undoOnceRestoresSolutionAndSavedAnswer() throws Exception {
+    String id = open(39);
+    say(39, id, EXAMPLE);
+    JsonNode made = act(39, id, "create").path("draft");
+    String answer = made.path("answer").asString("");
+    String solution = made.path("solution").asString("");
+    assertThat(answer).isNotBlank().isNotEqualTo("80°");
+    say(39, id, "sửa đáp số thành 80°");
+    assertThat(act(39, id, "accept").path("draft").path("answer").asString()).isEqualTo("80°");
+    JsonNode back = act(39, id, "undo");
+    assertThat(back.path("draft").path("answer").asString()).isEqualTo(answer);
+    assertThat(back.path("draft").path("solution").asString()).isEqualTo(solution);
+    assertThat(composed(back)).isFalse();
+    assertThat(back.path("draft").path("solutionOrigin").asString()).isEqualTo("ai");
+    assertThat(item(39, saveOwn(39, id, back)).path("answer").asString()).isEqualTo(answer);
+  }
+
+  @Test
   @DisplayName("CR-S4-12 a · sau 'bài khác', bấm thẻ thì danh sách về trang đầu")
   void layerButtonResetsPage() throws Exception {
     String fresh = open(3);

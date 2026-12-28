@@ -3,6 +3,8 @@ package vn.geo.server.it.s2e4;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -1277,13 +1279,14 @@ class LegoStepSolutionIT extends AbstractE1IT {
   @Test
   @DisplayName("AC-S4-108 · lời giải bản lưu khác lời giải bài kho thì không mượn nguồn của bài")
   void differentSavedSolutionHasOwnOrigin() throws Exception {
-    String code = "lop11-021";
+    String code = "lop11-056";
     realSolutions(code);
     importer.run(dir);
+    forgetSaved();
     String id = open();
     call("/sessions/" + id + "/use", Map.of("itemCode", code));
     String own = saveOwn(id);
-    assertThat(item(own).path("solutionOrigin").asString("")).isEqualTo("source");
+    assertThat(item(own).path("solutionOrigin").asString("")).isEqualTo("mixed");
 
     // hai lời giải tách nhau (ở đây lời giải bài kho đổi sau khi chốt): bản lưu theo chữ của nó
     Path file = dir.resolve("solutions/source/that.jsonl");
@@ -1294,6 +1297,7 @@ class LegoStepSolutionIT extends AbstractE1IT {
 
     JsonNode kept = item(own);
     assertThat(kept.path("solutionOrigin").isNull()).as(kept.toString()).isTrue();
+    assertThat(kept.path("solutionSource").asString()).isEqualTo("ai");
   }
 
   @Test
@@ -1353,6 +1357,125 @@ class LegoStepSolutionIT extends AbstractE1IT {
     // web coi đáp số là "máy chưa kiểm" khi nhãn không phải 'nguon' và chưa đủ lượt kiểm
     assertThat(own.path("solutionSource").asString()).isEqualTo("ai");
     assertThat(own.path("confirmed").asInt()).isZero();
+  }
+
+  @Test
+  @DisplayName(
+      "PO-124 điểm 1 · bài không có đáp số chung: chốt được, mở lại ở Tìm đề và Kho của tôi")
+  void blankAnswerCanBeSaved() throws Exception {
+    // đáp số theo từng ý · bài tài liệu không in đáp án · trắc nghiệm không có đáp án
+    String[] codes = {"bs1-0", "bs2-57", "bs2-60"};
+    realSolutions(codes);
+    importer.run(dir);
+    forgetSaved();
+    for (String code : codes) {
+      String id = open();
+      JsonNode used = call("/sessions/" + id + "/use", Map.of("itemCode", code));
+      JsonNode draft = used.path("draft");
+      assertThat(draft.path("answer").asString("")).as(code).isEmpty();
+      assertThat(draft.path("solution").asString("")).as(code).isNotBlank();
+      JsonNode saved = call("/sessions/" + id + "/save", Map.of("layers", Map.of(), "force", true));
+      String docId = saved.path("saved").path("docId").asString("");
+      assertThat(docId).as(saved.toString()).isNotEmpty();
+
+      String own = "gv-" + savedRow(saved);
+      JsonNode kept = item(own);
+      assertThat(kept.path("answer").asString("")).as(code).isEmpty();
+      assertThat(kept.path("solution").asString()).isEqualTo(draft.path("solution").asString());
+      assertThat(kept.path("solutionSource").asString())
+          .as(code)
+          .isEqualTo(draft.path("solutionSource").asString());
+      assertThat(kept.path("solutionOrigin").asString(""))
+          .as(code)
+          .isEqualTo(draft.path("solutionOrigin").asString(""));
+      // "Tìm đề" chọn đúng các thẻ của bản lưu: bản lưu có trong danh sách gợi ý
+      JsonNode labels =
+          mapper.readTree(
+              text(
+                  "SELECT labels::text FROM lego_contribution WHERE id = '"
+                      + own.substring(3)
+                      + "'"));
+      Map<String, String> layers = new java.util.LinkedHashMap<>();
+      for (String facet : List.of("M", "H", "D")) {
+        if (labels.path(facet).isString()) {
+          layers.put(facet, labels.path(facet).asString());
+        }
+      }
+      JsonNode first = labels.path("parts").path(0);
+      for (String facet : List.of("C", "O")) {
+        if (first.path(facet).isString()) {
+          layers.put(facet, first.path(facet).asString());
+        }
+      }
+      assertThat(foundByLayers(layers, own)).as(code + " " + layers).isTrue();
+
+      String library = "/api/v1/teacher/library";
+      JsonNode mine = ok(get(library + "?shelf=mine&limit=50", teacher()));
+      assertThat(mine.path("items").toString()).as(code).contains(docId);
+      assertThat(ok(get(library + "/problems/" + docId, teacher())).path("id").asString())
+          .isEqualTo(docId);
+    }
+  }
+
+  @Test
+  @DisplayName("PO-124 điểm 1 · bài đáp số rỗng đang có đề xuất chờ: máy chủ từ chối chốt 409")
+  void blankAnswerWithPendingProposalIsRefused() throws Exception {
+    realSolutions("bs1-0");
+    importer.run(dir);
+    forgetSaved();
+    String id = open();
+    call("/sessions/" + id + "/use", Map.of("itemCode", "bs1-0"));
+    JsonNode s = call("/sessions/" + id + "/messages", Map.of("text", "thêm câu tính thể tích"));
+    assertThat(s.path("draft").path("proposal").path("state").asString()).isEqualTo("pending");
+    HttpResponse<String> r =
+        postJson(
+            BASE + "/sessions/" + id + "/save",
+            teacher(),
+            mapper.writeValueAsString(Map.of("layers", Map.of("H", "H.CHOP"), "force", true)));
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(409);
+    assertThat(r.body()).contains("Còn một đề xuất đang chờ");
+  }
+
+  @Test
+  @DisplayName("PO-124 việc 2 · đáp số dài hơn 100 ký tự còn đủ ở bản nháp và bản lưu")
+  void longAnswerSurvives() throws Exception {
+    String code = "l11d3-109";
+    realSolutions(code);
+    importer.run(dir);
+    forgetSaved();
+    String full = item(code).path("answer").asString();
+    assertThat(full.length()).isGreaterThan(100);
+    String id = open();
+    JsonNode draft = call("/sessions/" + id + "/use", Map.of("itemCode", code)).path("draft");
+    assertThat(draft.path("answer").asString("")).as("bản nháp").isEqualTo(full);
+    assertThat(item(saveOwn(id)).path("answer").asString("")).as("bản lưu").isEqualTo(full);
+  }
+
+  private boolean foundByLayers(Map<String, String> layers, String code) throws Exception {
+    String id = open();
+    JsonNode s =
+        ok(
+            java.net.http.HttpClient.newHttpClient()
+                .send(
+                    HttpRequest.newBuilder(
+                            URI.create(
+                                "http://127.0.0.1:" + port + BASE + "/sessions/" + id + "/layers"))
+                        .header("Authorization", "Bearer " + teacher())
+                        .header("Content-Type", "application/json")
+                        .PUT(
+                            HttpRequest.BodyPublishers.ofString(
+                                mapper.writeValueAsString(Map.of("layers", layers))))
+                        .build(),
+                    HttpResponse.BodyHandlers.ofString()));
+    for (int page = 0; page < 30; page++) {
+      for (JsonNode card : s.path("suggestions")) {
+        if (code.equals(card.path("code").asString())) {
+          return true;
+        }
+      }
+      s = call("/sessions/" + id + "/messages", Map.of("text", "bài khác"));
+    }
+    return false;
   }
 
   /** Bản đã lưu không bị dọn giữa các ca, mà một chữ đề chỉ lưu được một bản. */
