@@ -1,5 +1,5 @@
 # Lời giải từng bước cho kho đề (SOL-ALL)
-Phiên bản: v1.00 · 2026-12-28 · Jarvis (định dạng TẠM, DECISIONS 28/12 09:5x; BA/QC đề xuất chỉnh thì tăng phiên bản)
+Phiên bản: v1.01 · 2026-12-28 · Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
 
 ## Mục tiêu (Harry 28/12 09:43)
 Mọi bài trong `items/*.jsonl` có: các bước giải + kết quả + nhãn nguồn của TỪNG bước và của kết quả
@@ -15,7 +15,7 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 | `source/<lô>.jsonl` | lời giải CHÉP NGUYÊN VĂN từ tệp gốc | BA |
 | `source/NOSOL.jsonl` | bài đã mở tệp gốc và xác nhận KHÔNG có lời giải: `{"id","file","pages_checked","why"}` | BA |
 | `ai/<lô>.jsonl` | lời giải AI soạn | BA (model ghi ở `by`) |
-| `COMPARE.jsonl`, `REPORT.md` | so kết quả AI với đáp án nguồn (máy tính) | `check_solutions.py` |
+| `COMPARE.jsonl`, `REPORT.md` | so kết quả với đáp án nguồn (máy tính). CHỨA ĐÁP ÁN NGUỒN: agent đang giải bằng AI không được mở, chỉ dùng `check_solutions.py --verdict-only <tệp>` | `check_solutions.py` |
 
 ## Một dòng = một bài
 ```json
@@ -50,7 +50,14 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 | `final` | TN `B` · đúng/sai `ĐSĐS` (theo thứ tự a, b, c, d) · trả lời ngắn `1,8` · tự luận: như `answer` của items |
 | `check` | cách AI tự kiểm: `sympy` / `numeric` (tính lại bằng máy) / `logic` (suy luận, không tính được) / `none`; `source` thì `{"method": "copy"}` |
 | `confidence` | 0–1; dưới 0,7 phải có `flag` |
-| `flag` | `null` hoặc một trong: `de-thieu-du-kien`, `can-hinh` (đề cần hình mà không có), `nghi-dap-an-nguon-sai`, `nhieu-dap-an`, `khong-giai-duoc` (kèm `note`) |
+| `note` | ghi chú tự do đặt ở trường `note` (mức bài) hoặc `check.note` |
+| `flag` | `null` hoặc một trong: `nguon-giai-mot-phan`, `de-thieu-du-kien`, `can-hinh` (đề cần hình mà không có), `nghi-dap-an-nguon-sai`, `nhieu-dap-an`, `khong-giai-duoc` (kèm `note`) |
+
+## Trường hợp riêng (v1.01, theo soát của QC Tiara K-GEOSOL3)
+- Trả lời ngắn mà đáp số là biểu thức / điểm / phương trình (không phải một số): `final` ghi đúng biểu thức đó.
+- `final` và `result.value` được để `null` khi `flag` là `khong-giai-duoc`, `de-thieu-du-kien` hoặc `can-hinh`.
+- `final` phải trùng `result.value` (TN, trả lời ngắn) hoặc là chuỗi ghép `result.value` của các ý (đúng/sai).
+- Bài nhiều ý phải có ĐỦ mọi ý của items. Nguồn chỉ giải một phần: ý nguồn không giải ghi `steps: []`, `result.value: null`, bài gắn `flag: "nguon-giai-mot-phan"`; đợt AI sau sẽ bổ sung các ý đó bằng bước `origin: "ai"` (một bài khi đó có cả bước `source` và bước `ai`).
 
 ## Luật nội dung
 1. AI KHÔNG được nhìn đáp án nguồn rồi viết ngược cho khớp. Giải độc lập trước, ghi `final`; sau đó mới so.
@@ -68,3 +75,4 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-28 | Tạo: định dạng lời giải có nhãn nguồn theo từng bước, luật nội dung, lệnh kiểm | Jarvis |
+| v1.01 | 2026-12-28 | Thêm mục Trường hợp riêng (đáp số là biểu thức, final null khi có cờ, final trùng result, nguồn giải một phần), trường `note`, cảnh báo COMPARE.jsonl chứa đáp án nguồn | Jarvis (theo báo cáo QC Tiara) |
