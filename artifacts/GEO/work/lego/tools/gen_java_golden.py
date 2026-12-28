@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Sinh tệp đối chiếu cho LegoParserTest / LegoNavigatorTest (BE-3) từ bản Python.
-Phiên bản: v1.01 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.02 · 2026-12-29 · (Dev BE) Justin
 Chạy: python3 gen_java_golden.py  -> app/server/src/test/resources/lego/{parser,navigator}-golden.jsonl
 
 Dùng lại parse_query.parse / match / under và nav_sim.entropy / NEED (đọc bằng ast vì nav_sim chạy là ghi NAV-SIM.md).
 Phần luật điều hướng / ba bậc lùi mà hai tool không có sẵn hàm (TECH-LEGO-UX §3(b)-(c), demo/index.html) viết ở đây;
 LegoNavigator.java phải khớp đúng tệp này. Nhãn: materials/input/final, mọi mục của lô đã chốt.
-Lịch sử: v1.01 · 2026-12-29 · bộ câu "lop" (lớp lọc, PO-110) · Justin ‖ v1.00 · 2026-12-25 · bản đầu · Justin
+Lịch sử: v1.02 · 2026-12-29 · bộ "lop" không vào ca điều hướng · Justin ‖ v1.01 · 2026-12-29 · bộ câu "lop" (lớp lọc, PO-110) · Justin ‖ v1.00 · 2026-12-25 · bản đầu · Justin
 """
 import ast, collections, json, math, random, sys
 from pathlib import Path
@@ -126,7 +126,8 @@ def main():
 
     sels = [('harry', {'M': 'M.KHOI', 'H': 'H.CHOP.TG', 'D': 'D.TG.CAN', 'Q': 'Q.CHAN.DINH', 'E': ['E.TRUNG-DIEM'], 'A': 'A.TINH', 'C': 'C.GOC.MP-MP'}),
             ('rong', {})]
-    sels += [(f"{r['set']}#{i}", r['layers']) for i, r in enumerate(parsed) if r['set'] != 'khong-dau']
+    sels += [(f"{r['set']}#{i}", r['layers']) for i, r in enumerate(parsed) if r['set'] not in ('khong-dau', 'lop')]
+    # bộ "lop" chỉ đối chiếu parser: bản Python không lọc lớp ở điều hướng (lọc lớp có ca Java riêng)
     rnd = random.Random(1225)
     for t in rnd.sample(ITEMS, 120):  # đích là bài thật: chọn ngẫu nhiên một phần nhãn
         p = rnd.choice(t['parts'])
