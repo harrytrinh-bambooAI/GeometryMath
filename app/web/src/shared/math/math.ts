@@ -376,3 +376,11 @@ export function typesetSolution(input: string | null | undefined): string {
     prose = false;
   }
 }
+
+/**
+ * BUG-S1-04: KaTeX (như LaTeX) xếp các dòng `cases`, `aligned`, `array`, `matrix` sát nhau nên mẫu số dòng trên dính tử
+ * số dòng dưới. Có phân số thì thêm khoảng cho mỗi lần xuống dòng chưa tự ghi khoảng.
+ */
+export function spaceRows(tex: string): string {
+  return /\\begin\{/.test(tex) && /\\[dtc]?frac/.test(tex) ? tex.replace(/\\\\(?!\s*[[*])/g, '\\\\[0.6em]') : tex;
+}

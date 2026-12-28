@@ -2,7 +2,7 @@ import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { createElement, memo } from 'react';
 import type { ReactNode } from 'react';
-import { latexToPlain, splitMath } from './math.ts';
+import { latexToPlain, splitMath, spaceRows } from './math.ts';
 import { needsBlocks, toBlocks } from './blocks.ts';
 import './math.css';
 
@@ -18,7 +18,7 @@ function render(src: string, display: boolean): string {
   const key = `${display ? 'D' : 'I'}${src}`;
   let html = cache.get(key);
   if (html === undefined) {
-    html = katex.renderToString(src, { throwOnError: false, displayMode: display, strict: 'ignore', output: 'htmlAndMathml' });
+    html = katex.renderToString(spaceRows(src), { throwOnError: false, displayMode: display, strict: 'ignore', output: 'htmlAndMathml' });
     if (cache.size > 2000) cache.clear();
     cache.set(key, html);
   }

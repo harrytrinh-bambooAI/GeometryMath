@@ -107,6 +107,21 @@ test('kết quả có value trùng text chỉ hiện một lần', async ({ page
   await expect(result.getByTestId('s2e4-lego-step-origin')).toHaveText('Từ tài liệu');
 });
 
+test('BUG-S1-04: hệ phương trình có phân số, các dòng không đè nhau', async ({ page, request }, info) => {
+  await openItem(page, request, 35, info, ['oxyz-027']);
+  await page.evaluate(() => document.fonts.ready);
+  const part = page.getByTestId('s2e4-lego-part-a');
+  await expect(part.locator('.katex .mfrac').first()).toBeVisible();
+  await shot(page, info, 'sol-s1-cases-phan-so');
+  // khoảng hở nhỏ nhất (px) giữa hai phân số xếp trên dưới nhau (hộp dàn trang của KaTeX; chưa giãn thì ≈ 0)
+  const gap = await part.evaluate((root) => {
+    const boxes = [...root.querySelectorAll('.katex-html .mfrac > span > .vlist-t')].map((e) => e.getBoundingClientRect());
+    const gaps = boxes.flatMap((a) => boxes.filter((b) => b.top > a.top + 4 && b.left < a.right && a.left < b.right).map((b) => b.top - a.bottom));
+    return Math.min(...gaps);
+  });
+  expect(gap).toBeGreaterThanOrEqual(4);
+});
+
 test('@AC-SOL-S1-11 thẻ gợi ý không ghi nguồn; "Dùng bài": tài liệu giữ nhãn đề gốc, bài trộn thành lời giải AI', async ({ page, request }, info) => {
   const use = async (code: string, others: string[], label: RegExp) => {
     const item = await openItem(page, request, 37, info, [code, ...others]);

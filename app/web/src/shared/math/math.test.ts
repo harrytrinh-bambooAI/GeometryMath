@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { latexToPlain, looksLikeBareLatex, splitMath, typesetEquation, typesetPlain, typesetSolution } from './math.ts';
+import { latexToPlain, looksLikeBareLatex, splitMath, typesetEquation, typesetPlain, typesetSolution, spaceRows } from './math.ts';
 
 // T-261128-74 · npm test (node --test).
 test('tách $...$ trong câu văn', () => {
@@ -108,4 +108,13 @@ test('typesetSolution: đẳng thức, tên góc, mặt phẳng cùng một ki�
     assert.equal(typesetSolution(same), same);
   // chế độ lời giải không rò sang chỗ khác
   assert.equal(typesetPlain('SB/SC của (ABC)'), 'SB/SC của (ABC)');
+});
+
+test('BUG-S1-04: môi trường nhiều dòng có phân số thì nới khoảng giữa các dòng; chỗ khác giữ nguyên', () => {
+  assert.equal(spaceRows(String.raw`\begin{cases}t=\dfrac12\\t=\dfrac{17}{6}\end{cases}`), String.raw`\begin{cases}t=\dfrac12\\[0.6em]t=\dfrac{17}{6}\end{cases}`);
+  // `\\\dfrac` = xuống dòng rồi \dfrac; áp cho aligned, array, matrix
+  for (const env of ['aligned', 'array', 'matrix', 'pmatrix']) {
+    assert.equal(spaceRows(`\\begin{${env}}a\\\\\\frac12\\end{${env}}`), `\\begin{${env}}a\\\\[0.6em]\\frac12\\end{${env}}`);
+  }
+  for (const same of [String.raw`\begin{cases}x=1\\y=2\end{cases}`, String.raw`\dfrac12`, String.raw`\begin{cases}\dfrac12\\[4pt]1\end{cases}`, '']) assert.equal(spaceRows(same), same);
 });
