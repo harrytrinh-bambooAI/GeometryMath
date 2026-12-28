@@ -1,6 +1,6 @@
 # Soát code app SOL-S4: lớp, lọc lớp, "AI soạn 100%", icon nguồn (K-GEOSOL121) · (Tech Lead) Ben
 
-Phiên bản: v1.00 · 2026-12-29
+Phiên bản: v1.01 · 2026-12-29
 
 Phạm vi: `git diff 19f667a..43fccc0 -- app` (commit app cuối: `1efa162`). Commit `9b6d3c9` (Justin, đọc `overrides`) vào sau lúc bắt đầu soát: chỉ đọc diff. Số dòng theo `43fccc0`. Chỉ báo lỗi, không sửa.
 
@@ -86,7 +86,108 @@ Bộ câu "lop" ở `parser-golden.jsonl` đạt 17/17, nhưng không có câu p
 - Không gọi AI thật (NG-1, NG-2).
 - Quyền của tài khoản chạy lệnh nạp trên môi trường ngoài máy dev; `9b6d3c9` chỉ đọc diff.
 
+## Soát lại phần sửa (v1.01)
+
+Phạm vi: `git diff 70bdc84..8168773 -- app` (5 commit: `78dca80`, `d265e2a`, `47238d0`, `4c36932`, `8168773`). Commit sau `8168773` ngoài lượt này. Số dòng theo `8168773`. Tiêu chí: PO v1.10, hợp đồng v1.15 §13, §14, story v1.02.
+
+**Tổng: 26 mục của v1.00: đã sửa đúng 21 · chưa đủ 3 · chưa sửa 1 · không còn áp dụng 1. Lỗi mới: nặng 0 · vừa 3 · nhẹ 9 · nghi ngờ 2.** Một trong ba lỗi vừa (CR-S4-17) có từ trước đợt sửa.
+
+Cột "Ca đỏ nếu gỡ": suy từ nội dung ca, tôi không gỡ thử từng chỗ. `IT` = `T/it/s2e4/LegoGradeIT.java`, `STEP` = `T/it/s2e4/LegoStepSolutionIT.java`, `GOLD` = `LegoParserTest.matchesPython` với bộ "lop" của `parser-golden.jsonl`, `UI` = `E/lego-grade.ui.spec.ts`.
+
+### Kết luận từng mục của v1.00
+
+| Mục | Kết luận | Làm chứng | Ca đỏ nếu gỡ |
+|---|---|---|---|
+| CR-S4-01 | ĐÃ SỬA ĐÚNG | `S/LegoSessionService.java:251-257` | Có: IT `gradeButtonKeepsQuestion`; UI "AC-S4-18" |
+| CR-S4-02 | SỬA CHƯA ĐỦ | `S/LegoGrades.java:54-70,126-137`. Các cụm có dấu trong bộ "lop" đúng; còn sai khi gõ không dấu (CR-S4-15) và khi "bỏ lọc lớp" đứng giữa câu (CR-S4-19) | Có cho cụm đã sửa: GOLD, IT `negatedGrade`. Hai chỗ còn sai không có ca |
+| CR-S4-03 | ĐÃ SỬA ĐÚNG | `navigator-golden.jsonl` (`d265e2a`); chạy: 727/727 | Có: `LegoNavigatorTest` |
+| CR-S4-04 | ĐÃ SỬA ĐÚNG | `W/solution.ts:31`, `W/ItemPanel.tsx:88`; bài trộn xem CR-S4-23 | Có: `solution.test.ts` "AC-S4-32"; UI "AC-S4-32" |
+| CR-S4-05 | ĐÃ SỬA ĐÚNG | (a)(b) `IT:292`; (c) UI ví dụ 3 nay hỏi đại lượng sau khi chọn hình chóp; (d) `IT:222` | Chính là các ca này; đọc, chưa chạy |
+| CR-S4-06 | ĐÃ SỬA ĐÚNG | `S/LegoGrades.java:33-38` | Có: GOLD "khối 12 mặt / cạnh / lít", "khối 10 mặt" |
+| CR-S4-07 | ĐÃ SỬA ĐÚNG | `S/LegoGrades.java:41-49` | Có: GOLD "với", "đến", "tới", "lẫn", "+" |
+| CR-S4-08 | ĐÃ SỬA ĐÚNG | `S/LegoGrades.java:231`, `S/LegoIndex.java:119`, `S/LegoSolutionService.java:320` | Có: `LegoGradesTest.savedStatementKeepsCatalogGrade`, IT `verbatimKeepsCatalogGrade` |
+| CR-S4-09 | ĐÃ SỬA ĐÚNG | `S/LegoSessionService.java:1102-1107` | Có: IT `composedByAi`, bước hoàn tác cuối |
+| CR-S4-10 | ĐÃ SỬA ĐÚNG | `W/LegoPage.tsx:448`, `W/GradeFilter.tsx`; màn không còn so chữ tin nhắn | Có: UI "lớp 10" và "lớp 11 và 12" ở 390 px |
+| CR-S4-11 | ĐÃ SỬA ĐÚNG | `W/logic.ts:80`, `S/LegoSessionService.java:466-481`. Tải lại trang thì thẻ hiện lại: PO-117 điểm 6 đã nhận | Có: IT `gradeNotice`; `logic.test.ts` "CR-S4-11"; UI |
+| CR-S4-12 | SỬA CHƯA ĐỦ | `S/LegoSessionService.java:1243-1255`. (b) gõ "lớp 10" ở trang 2: đúng. (a) còn nguyên: số trang vẫn đếm tin "bài khác" ở cuối, bấm nút không thêm tin, nên "bài khác" → bấm "Lớp 11" vẫn ra trang 2 của danh sách mới | (b) có: IT `gradeTenKeepsPage`. (a) không có ca |
+| CR-S4-13 | ĐÃ SỬA ĐÚNG | `S/LegoSessionService.java:1279-1287` | Có: IT `gradeOptionsCountOwn` |
+| CR-S4-14 | ĐÃ SỬA ĐÚNG | `S/LegoImportService.java:329-331,400-411`; tệp thiếu dòng xem CR-S4-22 | Có: hai ca nạp tag lớp trong STEP (tệp rỗng, tệp vắng) |
+| NG-1 | SỬA CHƯA ĐỦ | `S/LegoSessionService.java:420`: "lớp 10.", "tìm bài lớp 10" không hỏi AI nữa. Danh sách vẫn có thể đổi, xem CR-S4-18 | Ca `gradeTenKeepsPage` vẫn xanh dù mã sai: câu nền "thể tích khối chóp" đã có sẵn hành động "tính" |
+| NG-2 | ĐÃ SỬA ĐÚNG | `S/LegoSessionService.java:763-795` cho "Tạo mới với AI"; đường nhận đề xuất xem CR-S4-16 | Có: IT `pastedStatementIsNotComposed` |
+| NG-3 | ĐÃ SỬA ĐÚNG | `S/LegoSessionService.java:793`; chuỗi dài hơn xem NG-5 | Có: IT `changedAnswerNeverComposedAgain` |
+| NG-4 | ĐÃ SỬA ĐÚNG | `S/LegoSessionService.java:821-848`. Chạy ví dụ của PO-116 điểm 3 ở mức đơn vị: ra lớp 12, chương trình cũ | Có: IT `warnsWhenMadeGradeDiffers` |
+| Phạm vi 1: giữ nhiều mã băm | ĐÃ SỬA ĐÚNG | `:895-910` | Có: IT `composedByAi` |
+| Phạm vi 2: hai chỗ ghi dấu, đọc phiên cũ | ĐÃ SỬA ĐÚNG | `:612`, `:795`; `:895` đọc cả chuỗi lẫn mảng | Có: IT `oldMarkShape`, `composedByAi` ("Dùng bài" của bản đã chốt) |
+| Phạm vi 3: so "có trong tập" | ĐÃ SỬA ĐÚNG | `aiComposed()`, ngay dưới `:913` | Có: IT `composedByAi` |
+| Phạm vi 4: `accept` | ĐÃ SỬA ĐÚNG | `:1089-1111`: xét dấu của đề trước, làm trước lệnh `return`, cắt trắng hai bên | Có cho luật dấu: IT `composedByAi` (đang false nhận nguyên văn vẫn false). Nháp chưa có sổ lời giải và việc cắt trắng: không có ca |
+| Phạm vi 5: `undo` | KHÔNG CÒN ÁP DỤNG | Không phải sửa; `:1155` giữ nguyên | IT `composedByAi`, `changedAnswerNeverComposedAgain` |
+| Phạm vi 6: hợp đồng §14.2 | ĐÃ SỬA ĐÚNG | `ux/FE-BE-CONTRACT.md` v1.15 | Tài liệu, không có ca |
+| Phạm vi 7: ca `composedByAi` | ĐÃ SỬA ĐÚNG | `IT:342-385`, đủ các nhánh đã nêu | Chính là ca |
+| Phạm vi 8: ca màn nhận nguyên văn (AC-S4-33) | CHƯA SỬA | `E` chỉ có ca sửa tay (`lego-grade.ui.spec.ts:251`) và ca vừa tạo (`lego.ui.spec.ts:63`) | Không có ca màn cho AC-S4-33, 47, 49; API thì có |
+
+### Lỗi mới
+
+| Mã | Mức | Tệp:dòng | Thao tác → sai → đúng | Tiêu chí | Xác nhận |
+|---|---|---|---|---|---|
+| CR-S4-15 | vừa | `S/LegoGrades.java:61-70` | Gõ không dấu "lang tru lop 11" → thẻ "Lớp 12", thẻ hình mất. "the tich khoi lang tru lop 12" → "Lớp 11". Chữ "tru" của "lăng trụ" bị đọc là "trừ"; luật chỉ chừa "khoi / hinh / mat tru" đứng cách một khoảng trắng. Đúng: "Lớp 11" + "Hình lăng trụ" như khi gõ có dấu. Do phần sửa gây ra. `parse_query.py` là bản đối chiếu nên phải sửa cùng luật. Gợi ý: chừa thêm "lang tru", hoặc chỉ nhận "tru" không dấu khi đứng đầu câu hay sau dấu câu | PO-110, PO-116 điểm 1 ("có hoặc không dấu") | Chạy |
+| CR-S4-16 | vừa | `S/LegoSessionService.java:1105-1107` | "Tạo mới với AI" → gõ "thay đề bằng: <đề của thầy cô, tối đa 500 ký tự>" → AI đề xuất đúng chữ đó → bấm nhận → vẫn "AI soạn 100%", cả ở bản chốt. Phép so với chữ thầy cô đã gõ chỉ có ở "Tạo mới với AI", không có ở nhận đề xuất. Đúng: "AI soạn". Gợi ý: không đánh dấu khi cả đề mới nằm trong chữ thầy cô đã gõ | PO-111, PO-116 điểm 5, hợp đồng §14.2. PO-114 điểm 1 chỉ giữ dấu cho đề "do AI viết" | Đọc |
+| CR-S4-17 | vừa, có từ trước | `S/LegoSessionService.java:1112-1115,1155-1159` | Nhận "sửa đáp số thành 80°" → bấm hoàn tác → màn vẫn hiện 80°, chốt đề thì lưu 80°. Nhận thì ghi đáp số vào phiên; hoàn tác chỉ trả đáp số trong sổ lời giải. Đúng: về đáp số cũ. Ca `changedAnswerNeverComposedAgain` có đi qua bước này nhưng chỉ kiểm cờ | PO-115 điểm 2: hoàn tác là về bản trước | Đọc |
+| CR-S4-18 | nhẹ | `S/LegoSessionService.java:1248-1249`, `S/LegoGrades.java:72` | Ba đường làm danh sách đổi khi câu chỉ nói lớp 10: (a) đang ở trang 2, gõ "không lấy bài lớp 10" → về trang 1; (b) sau "chứng minh đường thẳng vuông góc với mặt phẳng hình chóp", gõ "tìm bài lớp 10" → chữ "tìm" ghi đè hành động "chứng minh", 12 bài đầu đổi thứ tự; (c) "bài tập lớp 10", "hình học lớp 10", "đề thi lớp 10" không được coi là câu chỉ nói lớp: vẫn hỏi AI và về trang 1 | AC-S4-62, AC-S4-13, hợp đồng §14.1 | (b) chạy phần thứ tự; (a), (c) chạy phần đọc câu, đọc phần trang |
+| CR-S4-19 | nhẹ | `S/LegoGrades.java:59` | "bỏ lọc lớp và tìm hình trụ", "không lọc lớp nữa", "bỏ lọc lớp giúp tôi", và không dấu "bo loc lop di", "bo loc lop nhe" → thẻ lớp còn nguyên. PO-117 điểm 4 chỉ giới hạn cụm "bỏ lớp"; mã và hợp đồng áp cho cả "bỏ lọc lớp", "không lọc lớp" | PO-116 điểm 1 nhóm (a) | Chạy |
+| CR-S4-20 | nhẹ | `S/LegoGrades.java:61-70` | "không lấy các bài lớp 12", "không lấy đề lớp 12", "không phải là lớp 12", "loại lớp 12", "bỏ các bài lớp 12" → lọc đúng "Lớp 12", ngược ý. "không lấy lớp 12, lớp 11 thôi" → bỏ lọc, đúng ra là lớp 11. Các cụm này chưa có trong danh sách của PO nên cần PO nhận hay thêm | Ý của PO-116 điểm 1 | Chạy |
+| CR-S4-21 | nhẹ | `S/LegoSessionService.java:1103-1104` | Tạo mới (đề A) → nhận nguyên văn (đề B) → đổi đáp số của B → hoàn tác hai lần về A → "AI soạn", dù A chưa ai sửa. Đổi đáp số xoá dấu của mọi đề, không chỉ đề B. Sai về phía an toàn | Hợp đồng §14.2 "về lại đúng bản AI nguyên bản thì `true`" | Đọc |
+| CR-S4-22 | nhẹ | `S/LegoImportService.java:408-411` | `GRADE.jsonl` bị cắt cụt đúng ranh giới dòng (ví dụ còn 10 dòng) → gỡ lớp của 3.640 bài còn lại, thoát mã 0, chỉ có dòng cảnh báo và số đếm. Tệp rỗng thì bị từ chối, tệp gần rỗng thì không. Gợi ý: từ chối gỡ khi số dòng ít hơn hẳn số bài | CR-S4-14 | Đọc |
+| CR-S4-23 | nhẹ | `W/solution.ts:31` | "Dùng bài" với bài trộn (`lop11-056`: 9 bước tài liệu, 5 bước AI) → đầu khối bản nháp ghi "AI soạn"; ở bài gốc là "Từ tài liệu … · có bước AI bổ sung". Trước đợt sửa bản nháp không có đầu khối. 78 bài thuộc nhóm này | PO-115 điểm 6 (trộn giữ câu "có bước AI bổ sung") | Đọc |
+| CR-S4-24 | nhẹ | `S/LegoSessionService.java:1470-1472`, `ux/FE-BE-CONTRACT.md` §14.4 | Thẻ gợi ý của bài kho toàn AI hoặc trộn trả `solutionSource` = `null`; hợp đồng ghi `ai`. Màn không dùng trường này nên chưa ai thấy; sửa một bên cho khớp | Hợp đồng §14.4 | Đọc; ca `sourceFollowsSteps` đang chốt giá trị rỗng |
+| CR-S4-25 | nhẹ | `W/LegoPage.tsx:448`, `S/LegoSessionService.java:478-479` | 390 px, phiên mới, gõ "bỏ lọc lớp" → câu hỏi về hình hiện hai lần: trong thẻ câu hỏi và ở dòng báo dưới, vì `gradeNotice` lúc này chính là câu hỏi | Trùng chữ trên màn | Đọc |
+| CR-S4-26 | nhẹ | `authoring/service/DraftChatService.java:359`, `solution/web/SolutionController.java:114` | Nháp "Tạo mới với AI" mở ở màn "Chỉnh nháp" hoặc "Soát lời giải" rồi đổi đáp số → "Soạn đề" không biết: vẫn hiện đáp số AI cũ và "AI soạn 100%", chốt theo đáp số cũ | PO-114 điểm 1 (đổi đáp số thì false) | Đọc |
+
+### Nghi ngờ (chưa chứng minh)
+
+| Mã | Tệp:dòng | Nội dung |
+|---|---|---|
+| NG-5 | `S/LegoSessionService.java:787-795` | Đề A, đổi đáp số → tạo ra đề B → tạo lại đúng A: phiên chỉ giữ mục của đề vừa tạo nên không còn biết A đã đổi, cờ thành true. "Bỏ" rồi tạo lại cũng vậy. Trái câu chữ hợp đồng §14.2, nhưng đáp số lúc đó là của lượt AI giải mới. PO chọn: sửa câu hay sửa mã |
+| NG-6 | `S/LegoSessionService.java:763-770` | "Chữ thầy cô đã gõ" chỉ gồm tin nhắn, ghi chú và đề đang mở không do AI tạo. Thiếu: chữ sửa tay lúc nhận đề xuất, chữ sửa ở màn "Chỉnh nháp", đề từ ảnh đã bấm "Bỏ". AI trả lại đúng các chữ này thì có thể thành "100%" |
+
+### Các chỗ phải nhìn kỹ
+
+**(a) Mọi đường ghi đề, đáp số, lời giải.** Cờ của bản nháp không lưu sẵn: mỗi lần xem, máy chủ so mã băm chữ đề đang có với tập dấu, nên đổi CHỮ ĐỀ ở bất kỳ màn nào cũng tự về false. Bản đã chốt ghi cờ một lần, cùng đề, đáp số và số phiên bản lời giải; phiên bản lời giải không ghi đè được.
+
+| Đường ghi | Đổi gì | Cờ |
+|---|---|---|
+| `…/create` | đề, lời giải | Tính lại; NG-5, NG-6 |
+| `…/accept`, đề xuất chỉnh đề | đề, có thể cả lời giải | Tính lại; hở CR-S4-16 |
+| `…/accept`, đổi đáp số | đáp số | Xoá mọi dấu; CR-S4-21 |
+| `…/undo` | đề, đáp số sổ | Theo bản đang hiện, đúng; đáp số không về, CR-S4-17 |
+| `…/use` | nháp mới từ bài | Lấy cờ của bản đã chốt khi nháp còn cùng sổ; bài kho false |
+| `…/solve` | lời giải, đáp số | Dấu giữ nguyên, phần giải là của AI: đúng |
+| `…/discard`, `…/reject` | không đổi chữ | Bỏ phiên thì xoá dấu; bác thì giữ |
+| `…/save` | ghi bản chốt | Tính lúc chốt; lưu lại đúng đề cũ thì giữ bản lần đầu |
+| `…/items/{code}/solve` | thêm lời giải cho bài chưa có | Luôn false |
+| Màn "Thêm đề": `PUT /drafts/{id}`, `…/supplement` | đề | Tự về false |
+| Màn "Chỉnh nháp": nhận đề xuất chỉnh đề | đề | Tự về false, kể cả nhận nguyên văn (an toàn, nhưng khác PO-114 điểm 1) |
+| **Màn "Chỉnh nháp": nhận đổi đáp số** | đáp số sổ | **KHÔNG tính lại**, CR-S4-26 |
+| **Màn "Soát lời giải": `…/stated-answer`, `…/use-machine-answer`** | đáp số sổ, phiên bản mới | **KHÔNG tính lại**, CR-S4-26 |
+| Màn "Soát lời giải": thêm phiên bản, dùng lại phiên bản | lời giải (phiên bản mới) | Không tính lại; "Soạn đề" vẫn trỏ và hiện phiên bản AI cũ nên cờ khớp phần đang hiện |
+| Kho dùng chung, biến thể, nạp kho | tài liệu khác hoặc bài kho | Không đụng bản nháp và bản chốt; bài kho luôn false |
+
+**(b) Phiên cũ dạng một chuỗi:** đọc được, và chuyển sang mảng ở lần ghi kế.
+**(c) Câu nói lớp:** hơn 70 câu dò. Đúng: "với / đến", "khối 12 mặt / đỉnh / cạnh", "khối 12 mặt cầu / phẳng", "bỏ lớp sơn trên hình trụ", "lớp 12, bỏ lớp 11". Sai: CR-S4-15, 18, 19, 20.
+**(d) `gradeNotice`:** khác null chỉ ở phản hồi gửi tin khi chưa có nháp, trong ba trường hợp: có chọn lớp 10; nêu cả hai lớp; câu chỉ nói lớp mà không còn thẻ. Xem lại, đổi thẻ và lúc đã có nháp đều null. Màn không so chữ ở phần lớp; `W/logic.ts:63` còn tìm chữ "đang dựng" trong câu lỗi 409, có từ trước.
+**(e) Lớp của bản lưu nguyên văn:** tính lúc đọc nên đúng cả bản đã lưu trước đây. Kho có một cặp đề trùng chữ, cùng lớp, nên không có va chạm. Bản đã lưu trước đây không có ca riêng (AC-S4-71).
+**(f) Nạp kho:** tệp vắng, rỗng: từ chối, giữ lớp cũ, thoát mã 1. Thiếu dòng: CR-S4-22.
+**(g) Nguồn theo bước:** xếp hạng, đọc bài, thẻ gợi ý và lưu bài đều lấy nguồn các bước trước; nhãn mức bài chỉ còn dùng khi bài chưa có bước. Còn lệch: CR-S4-23, 24.
+**(h) 390 px và CSS mới:** đọc mã, không thấy lỗi chắc chắn ngoài CR-S4-25.
+
+### Chưa soát
+- Đã chạy, trong bản sao riêng ở `8168773` (đã xoá): `LegoParserTest` (bộ "lop" 39/39), `LegoNavigatorTest` 727/727, `LegoGradesTest` 3650/3650, `LegoBriefTest`; ca dò câu nói lớp, thứ tự gợi ý, lớp của đề AI; `logic.test.ts` và `solution.test.ts` 66/66.
+- Chỉ đọc mã: mọi ca tích hợp và ca màn, luồng `aiComposed`, hoàn tác, nạp kho, số trang. CR-S4-16, 17, 21…26 chưa được tái hiện trên máy chủ thật.
+- Chưa mở trình duyệt: màn 390 px, chỗ thanh dưới có nhãn, trình đọc màn hình.
+- Không gọi AI thật. CR-S4-16 cần AI trả đúng nguyên chữ thầy cô dán.
+- Không soát từng dòng nội dung hai tệp đối chiếu sinh lại; chỉ biết Java khớp Python, nên lỗi có ở cả hai bên (như CR-S4-15) thì ca vẫn xanh.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-29 | Soát lại phần sửa tới `8168773`: 21 đúng, 3 chưa đủ, 1 chưa sửa, 1 không còn áp dụng; lỗi mới CR-S4-15…26, NG-5, NG-6 (K-GEOSOL129). Nội dung v1.00 giữ nguyên | (Tech Lead) Ben |
 | v1.00 | 2026-12-29 | Bản đầu, soát tới `43fccc0` | (Tech Lead) Ben |
