@@ -1,0 +1,70 @@
+# Lời giải từng bước cho kho đề (SOL-ALL)
+Phiên bản: v1.00 · 2026-12-28 · Jarvis (định dạng TẠM, DECISIONS 28/12 09:5x; BA/QC đề xuất chỉnh thì tăng phiên bản)
+
+## Mục tiêu (Harry 28/12 09:43)
+Mọi bài trong `items/*.jsonl` có: các bước giải + kết quả + nhãn nguồn của TỪNG bước và của kết quả
+(`source` = chép từ tài liệu gốc · `ai` = AI soạn). Người dùng nhìn là biết phần nào từ đề, phần nào do AI,
+và báo sai được từng phần (bước nào sai, bước thừa / dài, kết quả sai).
+
+## Không sửa `items/*.jsonl`
+Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng `id`. Trường `answer` trong items vẫn là đáp án nguồn.
+
+| Thư mục / tệp | Nội dung | Ai ghi |
+|---|---|---|
+| `worklist/{src,ai,scan,thin}.jsonl` | danh sách bài chưa có lời giải, theo nhóm nguồn (`build_worklist.py`) | script |
+| `source/<lô>.jsonl` | lời giải CHÉP NGUYÊN VĂN từ tệp gốc | BA |
+| `source/NOSOL.jsonl` | bài đã mở tệp gốc và xác nhận KHÔNG có lời giải: `{"id","file","pages_checked","why"}` | BA |
+| `ai/<lô>.jsonl` | lời giải AI soạn | BA (model ghi ở `by`) |
+| `COMPARE.jsonl`, `REPORT.md` | so kết quả AI với đáp án nguồn (máy tính) | `check_solutions.py` |
+
+## Một dòng = một bài
+```json
+{"id": "thithu-2025-hanoi-tn4",
+ "origin": "ai",
+ "by": "claude-fable-5-2",
+ "date": "2026-12-28",
+ "parts": [
+   {"part": "",
+    "steps": [
+      {"sid": "s1", "origin": "ai", "text": "Mặt phẳng qua $M(x_0;y_0;z_0)$, VTPT $\\vec n=(a;b;c)$ có phương trình $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$."},
+      {"sid": "s2", "origin": "ai", "text": "Thay số: $2(x-1)+0(y+2)+1(z-3)=0 \\Leftrightarrow 2x+z-5=0$."}
+    ],
+    "result": {"origin": "ai", "value": "A", "text": "$2x+z-5=0$"}}
+ ],
+ "final": "A",
+ "check": {"method": "numeric", "note": "thay M vào phương án A ra 0; B, C, D khác 0"},
+ "confidence": 0.98,
+ "flag": null}
+```
+
+| Trường | Luật |
+|---|---|
+| `origin` (bài) | `source` hoặc `ai`. Một tệp trong `source/` chỉ chứa `source`; trong `ai/` chỉ chứa `ai` |
+| `by` | `ai`: mã model. `source`: `{"file": "<đường dẫn như trong items>", "page": <trang có lời giải>}` |
+| `parts[].part` | `""` cho bài một ý; `"a"`, `"b"`… trùng `parts[].id` của items cho bài nhiều ý và bài đúng/sai (mỗi ý một phần tử) |
+| `steps[].sid` | `s1`, `s2`… trong từng ý; KHÔNG đổi sau khi giao. Địa chỉ báo sai: `<id>#<part>/<sid>` hoặc `<id>#<part>/result` |
+| `steps[].origin` | nguồn của CHÍNH bước đó. Lời giải nguồn bỏ tắt bước mà AI bổ sung → bước đó `ai`, các bước chép vẫn `source` |
+| `steps[].text` | một ý lập luận / một phép biến đổi mỗi bước; công thức `$…$` như items; `source`: giữ nguyên văn, chỉ tách bước, không diễn đạt lại |
+| `result.value` | TN: một chữ `A`–`D` · đúng/sai: `Đ` hoặc `S` cho từng ý · trả lời ngắn: số, dấu phẩy thập phân, đã làm tròn đúng yêu cầu đề · tự luận: biểu thức / `chứng minh` |
+| `result.text` | nội dung đáp số viết đầy đủ (TN: nội dung phương án) |
+| `final` | TN `B` · đúng/sai `ĐSĐS` (theo thứ tự a, b, c, d) · trả lời ngắn `1,8` · tự luận: như `answer` của items |
+| `check` | cách AI tự kiểm: `sympy` / `numeric` (tính lại bằng máy) / `logic` (suy luận, không tính được) / `none`; `source` thì `{"method": "copy"}` |
+| `confidence` | 0–1; dưới 0,7 phải có `flag` |
+| `flag` | `null` hoặc một trong: `de-thieu-du-kien`, `can-hinh` (đề cần hình mà không có), `nghi-dap-an-nguon-sai`, `nhieu-dap-an`, `khong-giai-duoc` (kèm `note`) |
+
+## Luật nội dung
+1. AI KHÔNG được nhìn đáp án nguồn rồi viết ngược cho khớp. Giải độc lập trước, ghi `final`; sau đó mới so.
+   Lệch: giải lại MỘT lần bằng cách khác; vẫn lệch thì giữ kết quả của mình + `flag: nghi-dap-an-nguon-sai` + `note` nêu vì sao.
+2. Lời giải viết cho học sinh THPT: tiếng Việt, đủ bước, mỗi bước nêu căn cứ (định lí, giả thiết dùng), không nhảy cóc; 3–8 bước cho bài thường.
+3. Bài hình không gian: nêu rõ dựng gì, vì sao vuông góc / song song trước khi tính.
+4. Không tải mạng. Không sửa items. Đề lỗi / thiếu dữ kiện: không đoán, ghi `flag`.
+
+## Kiểm bằng máy
+`python3 artifacts/GEO/materials/input/solutions/check_solutions.py` → exit 0 khi: JSON hợp lệ, `id` có trong items và không trùng,
+đủ trường, `sid` liên tục, số ý khớp items, `final` đúng định dạng theo `format`; ghi `COMPARE.jsonl` + `REPORT.md`
+(khớp / lệch / nguồn không có đáp án, theo lô và theo dạng bài).
+
+## Lịch sử
+| Phiên bản | Ngày | Thay đổi | Ai |
+|---|---|---|---|
+| v1.00 | 2026-12-28 | Tạo: định dạng lời giải có nhãn nguồn theo từng bước, luật nội dung, lệnh kiểm | Jarvis |
