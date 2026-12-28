@@ -1,5 +1,5 @@
 # TEST-SOL-S4 · Lọc theo lớp, dấu "AI soạn", icon nguồn và hai lô bài mới trên app thật
-Phiên bản: v1.02 · 2026-12-29 · (Tester) Anna · thẻ K-GEOSOL132 (lượt đầu), K-GEOSOL138 (thử lại lần 1, mục G), K-GEOSOL150 (thử lại lần 2, mục H)
+Phiên bản: v1.03 · 2026-12-29 · (Tester) Anna · thẻ K-GEOSOL160 (lượt 3, mục I), K-GEOSOL132 (lượt đầu), K-GEOSOL138 (thử lại lần 1, mục G), K-GEOSOL150 (thử lại lần 2, mục H)
 
 ## Cách chạy
 - Bản đóng băng: jar `anna-app/geo-server-0.1.0-SNAPSHOT.jar` (máy chủ tại `8168773`), web `anna-app/dist-e2e` (`5da3493`). Không dựng lại.
@@ -258,6 +258,60 @@ Hai dòng TBD của mục G (v1.01): AC-S4-93, AC-S4-94 **giữ TBD**: AI giả 
 - NX-07 Màn không có nút tên "Bỏ lọc lớp"; bỏ lọc bằng thẻ "Lớp …" → "Bỏ điều kiện này" hoặc gõ chữ.
 - NX-08 Mục 5 dùng `bs2-57` thay `bs2-63`: `bs2-63` không có nhãn hình nên không lên được danh sách gợi ý thật.
 
+## I. Lượt 3 (29/12): thử lại lô PO-124, phần bản lưu
+
+Cách chạy: app do phiên điều phối bật 06:24 (web `fd14cf2` cổng 5195, máy chủ `bc8a71b` cổng 8095, CSDL `geo_e2e` mới đặt lại, kho 3.650 bài, AI giả lập); Chromium ẩn 1280 px (lượt này không chạy 390 px); không tắt, bật, dựng lại. Tài khoản `00000000-0000-7000-8002-000862003801…805` (ghi tắt …801…805). Giờ chạy 06:28 – 06:34. Mở bài / bản lưu bằng cách chỉ thay danh sách gợi ý của phiên mình bằng đúng mã; mã `gv-` lấy từ tìm kiếm thật. Ảnh tên `R3-…png`.
+
+**Đạt 19 · Lỗi 2 · TBD 1 · Ghi nhận 2** (22 mục; "Ghi nhận" là hai ý (c), (d) nằm trong I-20, không tính vào Đạt / Lỗi)
+
+| Mục | Tiêu chí | Bước đã bấm (bài, tài khoản) | Mong đợi | Thực tế (chữ trên màn) | Kết quả | Ảnh (.png) |
+|--|--|--|--|--|--|--|
+| I-01 | AC137 | "Dùng bài này" `bs1-0` (tk …804) | nút "Chốt đề" bật. | "Chốt đề" bật; không có đề xuất chờ; bản nháp có lời giải | Đạt | R3-I01-bs1-0-nut-bat |
+| I-02 | AC138 | bản nháp trên, bấm "Chốt đề" | đề được lưu. | "Đã lưu vào "Kho của tôi"" · "Đề đã chốt"; tìm ở "Tìm đề" ra được bản lưu | Đạt | R3-I02-bs1-0-da-luu |
+| I-03 | AC139 | chỗ ô đáp số trên bản nháp `bs1-0` | màu vàng như "máy chưa kiểm", đúng chữ "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." | "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải."; nền vàng rgb(255,239,194), viền trái rgb(138,83,0), đúng bằng màu ô "Đáp số (máy chưa kiểm):" | Đạt | R3-I03-bs1-0-cau-vang |
+| I-04 | AC140 | màn sau chốt `bs1-0` | thấy "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." | "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." (cùng màu vàng) | Đạt | R3-I04-bs1-0-sau-chot |
+| I-05 | AC141 | "Dùng bài này" `lop11-056` → "Chốt đề" (tk …804) | vẫn hiện đáp số, không có câu "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." ở cả hai màn. | "Đáp số (máy chưa kiểm): a) chứng minh; b) 8a√22/33" ở bản nháp và ở màn sau chốt; không có câu "Bài không có đáp số chung …" ở cả hai | Đạt | R3-I05-lop11-056-ban-nhap, R3-I05-lop11-056-da-chot |
+| I-06 | AC142 | `bs1-0` "Dùng bài này" → nhắn "đổi AB thành 3a", chưa bấm "Nhận" (tk …801) | "Chốt đề" mờ. | Không có nút "Chốt đề" nào trên màn (không phải nút mờ): khi đề xuất đang chờ, khối bản nháp chỉ còn đề và câu "Bài không có đáp số chung …", dưới là khối đề xuất "Nhận / Sửa tay / Bác / Hoàn tác". Không chốt được | **Lỗi** | R3-I06-de-xuat-cho-nut-mo |
+| I-07 | AC143 | tiếp đó bấm "Nhận" (đề đổi, lời giải thành cũ, bản nháp không còn lời giải) | "Chốt đề" mờ. | "Chốt đề" mờ; "Lời giải cũ, chưa cập nhật theo đề mới" · "Tạo lại lời giải cho đề mới rồi mới chốt được đề." | Đạt | R3-I07-sau-nhan-doi-de |
+| I-08 | AC144 | mở bản lưu của I-02 ở "Tìm đề" (tk …804; mã `gv-` lấy từ tìm kiếm thật) | mở được, có đề và lời giải, không báo lỗi. | Mở được, có đề và lời giải, đầu khối "Từ tài liệu", băng "Lời giải theo đề gốc", không báo lỗi. Ô đáp số: KHÔNG có ô nào và không có câu nào (đề xong là tới "Từ tài liệu") | Đạt | R3-I08-bs1-0-ban-luu-tim-de |
+| I-09 | AC145 | "Kho của tôi" → thẻ bài vừa lưu → "Soát lời giải" | mở được, có đề và lời giải, không báo lỗi. | Mở được, không báo lỗi. Trang chi tiết chỉ có đề (nhãn "Cần xem lại", "AI soạn"; "Hãy duyệt lời giải trước"), KHÔNG có lời giải, không có ô đáp số, không có câu nào; lời giải xem được sau khi bấm "Soát lời giải" ("Lời giải · v1"), trang đó cũng không có câu "Bài không có đáp số chung …" (xem NX-09) | Đạt | R3-I09-bs1-0-kho-cua-toi, R3-I09-bs1-0-kho-soat-loi-giai |
+| I-10 | AC146 | `lop11-021` "Dùng bài này" → "sửa đáp số thành 80°" → "Nhận" → "Chốt đề" → mở bản lưu ở "Tìm đề" (tk …802) | "Đáp số (máy chưa kiểm):" (màu vàng) cùng số mới. | "Đáp số (máy chưa kiểm): 80°", màu vàng | Đạt | R3-I10-lop11-021-doi-dap-so, R3-I10-lop11-021-ban-luu-tim-de |
+| I-11 | AC147 | khối lời giải của bản lưu I-10 | đầu khối "Từ tài liệu", băng "Lời giải theo đề gốc" (không đổi vì đáp số mới). | đầu khối "Từ tài liệu", băng "Lời giải theo đề gốc" | Đạt | R3-I11-lop11-021-ban-luu-khoi-loi-giai |
+| I-12 | AC148 | `lop11c7-ttsv-p15-vd16` chốt nguyên văn (tk …803) → mở bản lưu ở "Tìm đề" | ô đáp số ghi "Đáp số (máy chưa kiểm):". | "Đáp số (máy chưa kiểm): C" (vàng) | Đạt | R3-I12-vd16-ban-luu |
+| I-13 | AC149 | bản lưu của `thithu-2025-haugiang1-tn4` (tk …803): chủ nhân bấm "Tôi đã kiểm, đúng"; thử tk …801, …802, …804 mở cùng mã; thử bản lưu `vd16` (không có nút kiểm) | ô đáp số vẫn ghi "Đáp số (máy chưa kiểm):". | Chỉ lên được "1/3 thầy cô đã kiểm", nút mờ ngay sau đó; tài khoản khác gọi mã bản lưu → 404. Không dựng được "đủ lượt" trên màn. Ở 1/3 nhãn vẫn "Đáp số (máy chưa kiểm): C". Ca đơn vị đang phủ: `PO-124 điểm 2: đáp số của bản lưu gv- luôn là "máy chưa kiểm"; bài kho giữ nguyên` (`app/web/src/features/s2e4/lego/logic.test.ts:394`, không chạy trong lượt này). Gỡ: Dev BE (dữ liệu đủ lượt kiểm cho một bản lưu) hoặc PO nhận ca đơn vị | TBD | R3-I13-haugiang-chu-nhan-kiem-1-luot |
+| I-14 | AC150 | mở bài kho `lop11-021` ở "Tìm đề"; đối chứng bài kho có đáp số `lop11c7-ttsv-p15-vd16` | nhãn đáp số như trước khi có luật này. | `lop11-021`: không có ô đáp số (bài không có đáp số chung), như trước. `vd16`: "Đáp số: C" (xanh), không có "máy chưa kiểm" | Đạt | R3-I14-kho-lop11-021, R3-I14-kho-lop11c7-ttsv-p15-vd16 |
+| I-15 | AC155 | `lop11-056` chốt nguyên văn → mở bản lưu ở "Tìm đề" (tk …804) | băng "Có bước AI soạn — thầy cô kiểm lại cả lời giải", không có chữ "biểu tượng AI". | đầu khối "Từ tài liệu · có bước AI bổ sung"; băng "Có bước AI soạn — thầy cô kiểm lại cả lời giải"; không có chữ "biểu tượng AI" trong cả khối | Đạt | R3-I15-lop11-056-ban-luu-bang |
+| I-16 | AC156 | bản lưu nguyên văn `lop11c7-ttsv-p15-vd16` (tk …803) | đầu khối "Từ tài liệu", băng "Lời giải theo đề gốc". | đầu khối "Từ tài liệu"; băng "Lời giải theo đề gốc" | Đạt | R3-I16-vd16-ban-luu-bang |
+| I-17 | AC157 | bản lưu nguyên văn `thithu-2025-haugiang1-tn4` (tk …803) | đầu khối "AI soạn", băng "Lời giải của AI — cần thầy cô kiểm lại". | đầu khối "AI soạn"; băng "Lời giải của AI — cần thầy cô kiểm lại" | Đạt | R3-I17-haugiang-ban-luu |
+| I-18 | AC158 | cuối khối lời giải của bản lưu I-15 | giữ dòng "Nguồn: Đề thầy cô đã lưu". | "Nguồn: Đề thầy cô đã lưu" | Đạt | R3-I18-lop11-056-ban-luu-nguon |
+| I-19 | AC159 | `lop11-056` "Dùng bài này" → "sửa đáp số thành 80°" → "Sửa tay" thành "a) chứng minh; b) 5a" → "Nhận" → "Chốt đề" → "Tìm đề" (tk …801) | đầu khối vẫn "Từ tài liệu · có bước AI bổ sung". Ca tự động `LegoStepSolutionIT.changedAnswerKeepsOriginOfItem`. | đầu khối "Từ tài liệu · có bước AI bổ sung" (băng "Có bước AI soạn — …"); "Đáp số (máy chưa kiểm): a) chứng minh; b) 5a". (Gõ thẳng "sửa đáp số ý b thành 5a" thì AI giả lập hỏi lại "Cô muốn chỉnh phần nào của đề…", nên đi đường "Sửa tay") | Đạt | R3-I19-lop11-056-sua-tay, R3-I19-lop11-056-doi-dap-so-da-chot, R3-I19-lop11-056-ban-luu-sau-doi |
+| I-20 | AC160 | (a) "Dùng bài này" `lop11-056`; (b) "Tạo mới với AI" (đề S.ABC tam giác cân, góc (AHK)-(ABC)); (c) chốt đề (b), mở bản lưu, "Dùng bài này"; (d) "Tạo mới" → "sửa đáp số thành 80°" → "Nhận" | không có thẻ vàng "AI soạn (giả lập)"; thẻ này chỉ hiện trên bản nháp do "Tạo mới với AI" tạo ra (đối chứng). | (a) không có thẻ: đúng. (b) có thẻ "AI soạn (giả lập)": đúng. GHI NHẬN (c): mở bản lưu ở "Tìm đề" không có thẻ, bấm "Dùng bài này" thì bản nháp CÓ thẻ vàng "AI soạn (giả lập)". GHI NHẬN (d): sau "Nhận" thẻ MẤT, đầu khối đổi "AI soạn 100%" thành "AI soạn" | Đạt | R3-I20-a-bai-kho-khong-co-the, R3-I20-b-tao-moi-co-the, R3-I20-c-ban-luu-dung-bai, R3-I20-d-tao-moi-doi-dap-so |
+| I-21 | NG (soát lần 4) | bản lưu `gv-` của `lop11-056` (I-15) → "Dùng bài này" → đổi đáp số thành "b) 7a" (chữ đề giữ nguyên) → "Chốt đề" → mở lại ở "Tìm đề" và "Kho của tôi". Đối chứng: "Dùng bài này" bài kho `lop11-056`, "b) 9a" (rồi "11a"), "Chốt đề" (tk …804) | Đáp số mới được ghi, hoặc app nói rõ là không ghi | Màn sau chốt: "Đã lưu vào "Kho của tôi"" · "Đề đã chốt" · "Bài lấy nguyên từ kho nên không cộng thêm vào số bài của dạng." và "Đáp số (máy chưa kiểm): a) chứng minh; b) 7a". Mở lại ở "Tìm đề": đáp số CŨ "b) 8a√22/33". Không sinh bản lưu thứ hai (2 thẻ trước và sau; tìm kiếm vẫn 1 mã `gv-`). "Kho của tôi": chi tiết không hiện đáp số; "Soát lời giải" ghi "Đề ghi a) chứng minh; b) 7a". Đối chứng: "Trùng gần y hệt một bài đã có" · "Đề này đã lưu rồi nên không lưu thêm.", chỉ có nút "Dùng bài đã có"; nhưng "Đề ghi" ở "Soát lời giải" đổi thành 9a, rồi 11a | **Lỗi** | R3-I21-ban-nhap-dap-so-moi, R3-I21-sau-chot, R3-I21-mo-lai-tim-de, R3-I21-kho-cua-toi, R3-I21-kho-soat-loi-giai, R3-I21-doi-chung-bai-kho-chot, R3-I21-doi-chung-11a-bao-khong-luu, R3-I21-truoc-chot-11a, R3-I21-sau-chot-11a |
+| I-22 | NG-14 | (a) bản lưu I-10 → "Dùng bài này"; (b) "Tạo mới" → "sửa đáp số thành 80°" → "Nhận" → "Chốt đề" → bản lưu ở "Tìm đề" → "Dùng bài này" (tk …805) | Số thầy cô tự gõ không mang nhãn "Đáp số:" trơn (PO-124 điểm 2) | (a) bản nháp: "Đáp số (máy chưa kiểm): 80°". (b) bản nháp sau "Nhận", màn sau chốt, "Tìm đề", bản nháp sau "Dùng bài": cả bốn nơi "Đáp số (máy chưa kiểm): 80°". Không nơi nào ghi "Đáp số:" trơn. Chưa thử được trường hợp phiên bản lời giải "đã kiểm" (AI giả lập chỉ cho "chưa kiểm") | Đạt | R3-I22-a-lop11-021-dung-bai-ban-nhap, R3-I22-b1-nhan-tren-ban-nhap, R3-I22-b2-sau-chot, R3-I22-b3-ban-luu-tim-de, R3-I22-b4-dung-bai-ban-nhap |
+
+### Lỗi của lượt 3
+
+#### BUG-S4-12 (đề nghị mức Cao) · Chốt lại bản lưu của mình chỉ đổi đáp số: màn báo đã lưu, bản lưu vẫn giữ đáp số cũ (I-21)
+- Bước: `lop11-056` "Dùng bài này" → "Chốt đề" → mở bản lưu ở "Tìm đề" → "Dùng bài này" → "sửa đáp số thành 80°" → "Sửa tay" thành "a) chứng minh; b) 7a" → "Nhận" → "Chốt đề" → mở lại bản lưu ở "Tìm đề".
+- Mong đợi: bản lưu mang đáp số mới, hoặc app nói rõ là không ghi.
+- Thực tế: "Đã lưu vào "Kho của tôi"" · "Đề đã chốt", màn đã chốt hiện "b) 7a"; "Tìm đề" vẫn "Đáp số (máy chưa kiểm): a) chứng minh; b) 8a√22/33" (API `GET …/items/gv-…` cũng trả đáp số cũ); không có bản lưu thứ hai; "Soát lời giải" của "Kho của tôi" lại ghi "Đề ghi … b) 7a". Hai nơi lệch nhau. Trùng điểm "Lỗi có từ trước" ở REVIEW-CODE-S4 (`LegoSaveService.java:119-139`), nay đã thấy trên màn.
+- Ảnh: R3-I21-sau-chot, R3-I21-mo-lai-tim-de, R3-I21-kho-soat-loi-giai.
+
+#### BUG-S4-13 (đề nghị mức Vừa) · App nói "không lưu thêm" nhưng đáp số trong "Kho của tôi" vẫn bị ghi đè (I-21, đường đối chứng)
+- Bước: đã có bản lưu `lop11-056` → "Dùng bài này" bài kho `lop11-056` → đổi đáp số thành "b) 11a" → "Nhận" → "Chốt đề" (không bấm gì thêm) → mở "Soát lời giải" của bản lưu cũ.
+- Mong đợi: "Đề này đã lưu rồi nên không lưu thêm." thì bài đã lưu giữ nguyên.
+- Thực tế: "Đề ghi" đổi từ "b) 9a" thành "b) 11a" (lần trước đó đổi từ 7a thành 9a), trong khi "Tìm đề" vẫn đáp số gốc. Hộp hỏi trùng không cho cách nào lưu đáp số mới (chỉ có "Dùng bài đã có").
+- Ảnh: R3-I21-doi-chung-11a-bao-khong-luu, R3-I21-truoc-chot-11a, R3-I21-sau-chot-11a.
+
+#### BUG-S4-14 (đề nghị mức Thấp) · Còn đề xuất chờ thì "Chốt đề" biến mất, không phải mờ (I-06)
+- Bước: `bs1-0` "Dùng bài này" → nhắn "đổi AB thành 3a", chưa bấm "Nhận".
+- Mong đợi (AC-S4-142, PO-124 điểm 1): nút "Chốt đề" mờ.
+- Thực tế: không có nút "Chốt đề" trên màn. Ý chính (không chốt được) vẫn đạt; chọn một: Dev FE hiện nút mờ, hoặc BA sửa chữ tiêu chí.
+- Ảnh: R3-I06-de-xuat-cho-nut-mo.
+
+### Nhận xét lượt 3
+- NX-09: bản lưu `bs1-0` ở "Tìm đề" ghi "Từ tài liệu" / "Lời giải theo đề gốc", còn "Kho của tôi" và "Soát lời giải" gắn "AI soạn" ("v1 · AI soạn"). Một lời giải, hai nguồn. Trang chi tiết "Kho của tôi" cũng không hiện lời giải lẫn đáp số (AC-S4-145 ghi "có đề và lời giải": đang tính Đạt vì xem được qua "Soát lời giải"; PO / BA soát).
+
 ## Lỗi
 ### BUG-S4-01 (vừa) · Hoàn tác đổi đáp số không đưa đáp số cũ về (= CR-S4-17)
 - **Trạng thái (thử lại lần 1): Đã sửa, thử lại Đạt** (mục G-A).
@@ -316,3 +370,4 @@ Lỗi đã biết (CR-S4-15, 18–25): không mở lại; trong các câu đã t
 | v1.00 | 2026-12-29 | Tạo: 103 mục, Đạt 93, Lỗi 6, TBD 4; 4 lỗi, 4 nhận xét | (Tester) Anna |
 | v1.01 | 2026-12-29 | Thử lại lần 1 (mục G): 36 mục, Đạt 33, Lỗi 1 (BUG-S4-05), TBD 2 (AC93, AC94); BUG-S4-01, 03 đã sửa; NX-05 jar thiếu GRADE-MAP.json (K-GEOSOL138) | (Tester) Anna |
 | v1.02 | 2026-12-29 | Thử lại lần 2 (mục H): 29 mục, Đạt 26, Lỗi 1, TBD 2; BUG-S4-05 đã sửa; lỗi mới BUG-S4-06; NX-06…08 (K-GEOSOL150) | (Tester) Anna |
+| v1.03 | 2026-12-29 | Lượt 3 (mục I): 22 mục, Đạt 19, Lỗi 2, TBD 1, Ghi nhận 2; lỗi mới BUG-S4-12 (chốt lại bản lưu mất đáp số mới), 13, 14; NX-09 (K-GEOSOL160) | (Tester) Anna |
