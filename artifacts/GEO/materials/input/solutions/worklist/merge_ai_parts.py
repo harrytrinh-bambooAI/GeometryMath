@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""merge_ai_parts.py · Phiên bản: v1.04 · 2026-12-28 · (BA) Celine · K-GEOSOL62, K-GEOSOL71, K-GEOSOL78
+"""merge_ai_parts.py · Phiên bản: v1.05 · 2026-12-28 · (BA) Celine · K-GEOSOL62, K-GEOSOL71, K-GEOSOL78, K-GEOSOL84
 
 Chèn phần do AI soạn (worklist/ai-cu<N>.out.jsonl) vào đúng dòng source/cu-<lô>.jsonl.
 
@@ -8,7 +8,7 @@ Chèn phần do AI soạn (worklist/ai-cu<N>.out.jsonl) vào đúng dòng source
   python3 merge_ai_parts.py --write         # ghi source/cu-*.jsonl và gỡ bài đã đủ ý khỏi worklist/legacy-ai.jsonl
   python3 merge_ai_parts.py --out TỆP ...   # tệp đầu vào khác (ví dụ worklist/ai-cu1.out.jsonl)
 
-Bốn kiểu dòng đầu vào (trường "kind"; không có thì coi là "y-thieu"):
+Năm kiểu dòng đầu vào (trường "kind"; không có thì coi là "y-thieu"):
 - "y-thieu": {id, part, steps:[{text}], result:{value,text}, check:{method,note}, confidence?, note?, hold?, flag?, flag_note?}
   Chỉ chèn vào ý đang rỗng (steps: [] và result.value: null). Bước mới s1, s2… nhãn "ai"; result nhãn "ai".
 - "bo-sung": {id, part, insert:[{before_first:true | after_sid:"sN", anchor?, text}], check, confidence?, note?, own?, src?}
@@ -21,6 +21,8 @@ Bốn kiểu dòng đầu vào (trường "kind"; không có thì coi là "y-thi
   result.text (text_src cut-head / cut-tail) được chuyển thành BƯỚC nhãn source, nguyên văn, ở đầu / ngay sau bước source cuối
   (đúng vị trí trong chuỗi gốc, nên phép ghép nguyên văn không đổi); các bước AI trong "steps" chưa có thì nối vào cuối ý;
   result thành {origin: "ai", value, text} (không còn text_src). sid được đánh lại.
+- "sua-chu-ai": {id, part, old_text, new_text, why}: đổi chữ của MỘT bước nhãn ai (khớp nguyên văn old_text) thành new_text;
+  không đụng bước nhãn source, result, sid. Được xử lí trước mọi kiểu khác; đã là new_text thì bỏ qua.
 - "skip": {id, part?, reason, own?, src?, flag?, flag_note?}: không chèn gì; chỉ gắn cờ / note nếu có.
 Luật chung:
 - Chữ và thứ tự của bước nhãn source, result nhãn source, chep_de: không đổi (script tự so trước khi ghi). Bước nhãn ai có từ trước: không đổi chữ.
@@ -34,6 +36,7 @@ Luật chung:
   Ghi bằng tệp tạm rồi đổi tên.
 
 Lịch sử:
+  v1.05 · 2026-12-28 · kiểu "sua-chu-ai" (sửa lời một bước AI, có old_text / new_text làm sổ) · (BA) Celine
   v1.04 · 2026-12-28 · kiểu "ket-qua-ai": câu kết của tài liệu thành bước source, kết quả tính lại nhãn ai · (BA) Celine
   v1.03 · 2026-12-28 · "set_value" cho dòng bo-sung (đổi result.value theo QC, giữ chữ và cờ) · (BA) Celine
   v1.02 · 2026-12-28 · kiểu "bo-sung" (chèn bước giữa các bước nguồn) và "skip"; đọc lại tệp lúc ghi; mặc định đợt cu2 · (BA) Celine
@@ -124,8 +127,21 @@ def merge_row(row, adds, fmt):
     parts = {p['part']: p for p in new['parts']}
     done, same, sup = [], [], []                    # ý thiếu vừa chèn · đã có từ trước · bổ sung vừa chèn (kèm sid mới)
     free, redo = {}, []                             # ý được đổi result · ý vừa đổi sang kết quả AI
+    fixed = []                                      # bước AI vừa sửa chữ (dòng, sid)
+    for a in adds:
+        if a.get('kind') == 'sua-chu-ai':
+            ai = [s for s in parts.get(a['part'], {'steps': []})['steps'] if s['origin'] == 'ai']
+            hit = [s for s in ai if s['text'] == a['old_text']]
+            now = [s for s in ai if s['text'] == a['new_text']]
+            if len(hit) == 1 and not now and a['new_text'].strip():
+                hit[0]['text'] = a['new_text']
+                fixed.append((a, hit[0]['sid']))
+            elif not (len(now) == 1 and not hit):
+                err.append('ý %r: sua-chu-ai không thấy đúng một bước ai mang old_text' % a['part'])
     for a in adds:
         kind = a.get('kind', 'y-thieu')
+        if kind == 'sua-chu-ai':
+            continue
         if kind == 'skip':
             same.append(a)
             continue
@@ -205,6 +221,8 @@ def merge_row(row, adds, fmt):
     for a, sids in redo:
         notes.append('%skết quả do AI tính lại (%s)%s' % ('ý %s: ' % a['part'] if a['part'] else '', DATE,
                                                        ', thêm bước %s' % ', '.join(sids) if sids else ''))
+    for a, sid in fixed:
+        notes.append('%sbước %s: AI sửa lời dẫn (%s)' % ('ý %s: ' % a['part'] if a['part'] else '', sid, DATE))
     for a, sids in sup:
         notes.append('%sbước %s do AI bổ sung (%s)' % ('ý %s: ' % a['part'] if a['part'] else '', ', '.join(sids), DATE))
     notes += ['%s%s' % ('ý %s: ' % a['part'] if a['part'] else '', a['note']) for a in done + [x for x, _ in sup + redo] if a.get('note')]
@@ -244,12 +262,13 @@ def merge_row(row, adds, fmt):
         return None, [], 0, 0
     if source_view(new, free) != source_view(row, free):
         return None, ['phần nhãn source bị đổi'], 0, 0
-    old_ai = [[s['text'] for s in p['steps'] if s['origin'] == 'ai'] for p in row['parts']]
+    ren = {a['old_text']: a['new_text'] for a, _ in fixed}
+    old_ai = [[ren.get(s['text'], s['text']) for s in p['steps'] if s['origin'] == 'ai'] for p in row['parts']]
     ins_t = {x['text'] for a, _ in sup for x in a['insert']} | {s['text'] for a, sids in redo for s in parts[a['part']]['steps'] if s['sid'] in sids}
     now_ai = [[s['text'] for s in p['steps'] if s['origin'] == 'ai' and s['text'] not in ins_t] for p in new['parts']]
     if any(o and o != n for o, n in zip(old_ai, now_ai)):
         return None, ['bước nhãn ai có từ trước bị đổi'], 0, 0
-    return new, [], len(done), len(sup) + len(redo)
+    return new, [], len(done), len(sup) + len(redo) + len(fixed)
 
 
 def main(argv):
