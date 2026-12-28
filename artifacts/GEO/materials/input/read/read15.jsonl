@@ -1,0 +1,121 @@
+{"id": "bs2-0", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "bs2-1", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "bs2-2", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "day-du", "note": ""}
+{"id": "bs2-3", "E": [], "parts": [{"id": "_", "C": "C.DT.XQ-TP", "P": []}], "sol": "day-du", "note": "bài tối ưu chi phí, đại lượng trung gian là diện tích xung quanh"}
+{"id": "bs2-4", "E": [], "parts": [{"id": "_", "C": "C.VEC", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-5", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-6", "E": [], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-7", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-8", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-9", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-10", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.MP-PHU", null], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-11", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TI-SO", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.TI-SO", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-12", "E": [["E.TI-SO", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "bs2-13", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "bs2-14", "E": [["E.TAM", "S.MAT-DAY"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.DT.THIET-DIEN", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-15", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN", "P.MAT-PHU"]}], "sol": "day-du", "note": ""}
+{"id": "bs2-16", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-17", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-18", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-19", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "day-du", "note": ""}
+{"id": "bs2-20", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "day-du", "note": ""}
+{"id": "bs2-21", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-22", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-23", "E": [], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.TT.KHOI", "P": []}, {"id": "c", "C": "C.KC.DIEM-MP", "P": ["P.DAY"]}, {"id": "d", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-24", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-25", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-26", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-27", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-28", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-29", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-30", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-31", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-32", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-33", "E": [], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-34", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-CHEO"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-35", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-36", "E": [["E.TAM", "S.MAT-DAY"], ["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-37", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-38", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-39", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-40", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-41", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.DAY", "P.MAT-CHEO"]}], "sol": "khong-co", "note": "đường chéo khối xếp P.MAT-CHEO"}
+{"id": "bs2-42", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-PHU"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-43", "E": [], "parts": [{"id": "a", "C": "C.VG.MP-MP", "P": []}, {"id": "b", "C": "C.TT.KHOI", "P": []}, {"id": "c", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}, {"id": "d", "C": "C.KC.DIEM-MP", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-44", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-45", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-46", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-47", "E": [["E.TRONG-TAM", "S.MAT-BEN"], ["E.MP-PHU", null]], "parts": [{"id": "_", "C": "C.TT.CAT", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-48", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-49", "E": [], "parts": [{"id": "_", "C": "C.KC.SS", "P": []}], "sol": "khong-co", "note": "bài thực tế không có hình khối, P để trống"}
+{"id": "bs2-50", "E": [["E.DIEM-THUOC", "S.CANH-BEN"], ["E.DIEM-THUOC", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-51", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-52", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-53", "E": [["E.TRONG-TAM", "S.MAT-DAY"], ["E.TI-SO", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-54", "E": [], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-55", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-56", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-CHEO"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-57", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-58", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-59", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-60", "E": [["E.TAM", "S.MAT-DAY"], ["E.HINH-CHIEU", "S.KHAC"]], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-61", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-62", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.DOI-XUNG", null]], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-63", "E": [], "parts": [{"id": "_", "C": "C.VT", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-64", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-DT", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-65", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-66", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-67", "E": [["E.HINH-CHIEU", "S.CANH-DAY"], ["E.HINH-CHIEU", "S.MAT-BEN"], ["E.TRUC-TAM", "S.MAT-BEN"]], "parts": [{"id": "a", "C": "C.VG.DT-MP", "P": []}, {"id": "b", "C": "C.VG.DT-DT", "P": []}, {"id": "c", "C": "C.VG.MP-MP", "P": []}, {"id": "d", "C": "C.GT.HINH-CHIEU", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-68", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-69", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-70", "E": [["E.TRUNG-DIEM", "S.CANH-BEN"], ["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.TI-SO", "S.CANH-DAY"], ["E.GIAO", null]], "parts": [{"id": "_", "C": "C.DAI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-71", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-72", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-73", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-74", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-75", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-76", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-77", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-78", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-79", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-80", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-81", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN", "P.MAT-CHEO"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-82", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-83", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-84", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-CHEO"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-85", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-86", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-87", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-88", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-89", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-90", "E": [], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-91", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-92", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-93", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-94", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-95", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-96", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-97", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-98", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-99", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-100", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-101", "E": [], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-102", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-DT", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-103", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-104", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"], ["E.HINH-CHIEU", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.KC.DIEM-DT", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-105", "E": [["E.TAM", "S.MAT-DAY"]], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-106", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-107", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-108", "E": [["E.TRUNG-DIEM", "S.CANH"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-109", "E": [], "parts": [{"id": "_", "C": "C.KC.CHEO", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-110", "E": [], "parts": [{"id": "_", "C": "C.VG.MP-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-111", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-112", "E": [], "parts": [{"id": "_", "C": "C.GOC.DT-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-113", "E": [], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-114", "E": [["E.HINH-CHIEU", "S.CANH-BEN"]], "parts": [{"id": "_", "C": "C.VG.DT-MP", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-115", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.DAY"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-116", "E": [], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-CHEO"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-117", "E": [], "parts": [{"id": "_", "C": "C.GOC.MP-MP", "P": ["P.DAY", "P.MAT-BEN"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-118", "E": [["E.TRUNG-DIEM", "S.CANH-DAY"]], "parts": [{"id": "_", "C": "C.KC.DIEM-MP", "P": ["P.MAT-PHU"]}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-119", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
+{"id": "bs2-120", "E": [], "parts": [{"id": "_", "C": "C.TT.KHOI", "P": []}], "sol": "khong-co", "note": "nguồn không có lời giải; lời giải AI không đánh giá ở lượt này"}
