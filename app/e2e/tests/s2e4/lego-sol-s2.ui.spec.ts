@@ -236,18 +236,11 @@ test('@dữ liệu thật PO-107 cd6-tl90-79 ở 390 px: đáp án in nhiều c�
 test('@dữ liệu thật oxyz-033: ba ý, một dòng cờ nghi đáp án cho cả bài, mỗi ý đúng trạng thái máy chủ trả', async ({ page, request }, info) => {
   const item = await openItem(page, request, info, 'oxyz-033');
   expect(item.flag).toBe('nghi-dap-an-nguon-sai');
-  const text: Record<string, string> = {
-    khop: 'Khớp đáp án của đề',
-    'tl-khong-so-may': 'Chưa so bằng máy',
-    'khong-chuan-hoa-duoc': 'Chưa so bằng máy',
-    'khong-co-dap-an-nguon': 'Đề không có đáp án để so',
-  };
-  const states = item.solutionParts!.map((p) => p.answerMatch!);
-  expect(states).toHaveLength(3);
-  for (const [n, state] of states.entries()) await expect(matches(page).nth(n)).toContainText(state === 'lech' ? SOURCE_OFF : text[state]!);
+  // ghi cứng (CR-S2-07 d): máy chủ trả sai trạng thái thì ca phải đỏ
+  expect(item.solutionParts!.map((p) => p.answerMatch)).toEqual(['tl-khong-so-may', 'tl-khong-so-may', 'tl-khong-so-may']);
+  await expect(matches(page).filter({ hasText: 'Chưa so bằng máy' })).toHaveCount(3);
   await expect(flags(page)).toHaveText(['Nghi đáp án của đề sai']);
   await atHead(page);
-  console.log(`oxyz-033 answerMatch: ${states.join(', ')}`);
   await shot(page, info, 'that-oxyz-033-co-nghi-dap-an');
 });
 
@@ -291,4 +284,17 @@ test('@giả lập PO-107 màn hẹp 390 px: đáp án in có công thức dài 
   expect(box.right).toBeLessThanOrEqual(390);
   expect(box.page).toBeLessThanOrEqual(390);
   await shot(page, info, 'po107-hep-390-dap-an-in');
+});
+
+test('@dữ liệu thật PO-108 oxd3-6 (thiếu dữ kiện, đề có đáp án): ô đổi nhãn, màu cảnh báo, không gọi là "Đáp số"', async ({ page, request }, info) => {
+  await openItem(page, request, info, 'oxd3-6');
+  const box = page.getByTestId('s2e4-lego-answer');
+  await expect(box).toContainText('Đáp án in của đề (chưa có lời giải xác nhận): a) Sai');
+  await expect(box).toHaveClass(/unchecked/);
+  await expect(page.getByTestId('s2e4-lego-detail')).not.toContainText('Đáp số');
+  await expect(matches(page).filter({ hasText: 'Đề thiếu dữ kiện, chưa ra được đáp số' })).toHaveCount(4);
+  const dir = process.env.GEO_SOL2_SHOTS;
+  if (dir && info.project.name === 'ui-chromium') {
+    await page.getByTestId('s2e4-lego-detail').screenshot({ path: `${dir}/that-po108-oxd3-6.png`, animations: 'disabled' });
+  }
 });

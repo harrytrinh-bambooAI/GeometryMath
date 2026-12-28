@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { solutionLabel } from './logic.ts';
-import { matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, warningLines } from './solution.ts';
+import { answerBox, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, warningLines } from './solution.ts';
 import type { Item, SolutionPart, StepOrigin } from './types.ts';
 
 const step = (sid: string, origin: StepOrigin) => ({ sid, origin, text: `bước ${sid}`, flagged: false });
@@ -207,4 +207,21 @@ test('PO-107: dòng đáp án in thay dòng "Nghi đáp án của đề sai"; kh
   // bài đã đổi mà không mang cờ nghi vẫn có dòng đáp án in; dấu chấm cuối không lặp
   assert.deepEqual(warningLines([], 'b) $\\dfrac{1}{2}$.'), [printed]);
   assert.deepEqual(warningLines(['nghi-dap-an-nguon-sai'], null), ['Nghi đáp án của đề sai']);
+});
+
+test('PO-108: bài cờ chặn có đáp án đề: đổi nhãn, màu cảnh báo dù lời giải đã được kiểm', () => {
+  for (const flag of ['de-thieu-du-kien', 'can-hinh', 'khong-giai-duoc']) {
+    assert.deepEqual(answerBox('C', flag, null, true), { label: 'Đáp án in của đề (chưa có lời giải xác nhận):', checked: false });
+  }
+});
+
+test('PO-108: bài cờ chặn đã đổi đáp án (PO-107) thì là "Đáp án tính lại"', () => {
+  assert.deepEqual(answerBox('C', 'can-hinh', 'B', false), { label: 'Đáp án tính lại (chưa có lời giải xác nhận):', checked: false });
+});
+
+test('PO-108: không cờ chặn giữ nhãn cũ; đề không có đáp án thì không có ô', () => {
+  assert.deepEqual(answerBox('C', null, null, true), { label: 'Đáp số:', checked: true });
+  assert.deepEqual(answerBox('C', 'nghi-dap-an-nguon-sai', 'B', false), { label: 'Đáp số (máy chưa kiểm):', checked: false });
+  assert.equal(answerBox(null, 'can-hinh', null, false), null);
+  assert.equal(answerBox('', null, null, true), null);
 });

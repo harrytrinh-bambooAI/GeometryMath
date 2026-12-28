@@ -12,7 +12,7 @@ import { ProposalPanel } from '../ProposalPanel.tsx';
 import { FigureText } from './FigureText.tsx';
 import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
-import { mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
+import { answerBox, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
 import { Match, SolutionSteps, Warnings } from './SolutionSteps.tsx';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
@@ -35,10 +35,10 @@ export function Statement({ stem, parts }: { stem: string; parts: string[] }) {
   );
 }
 
-function Answer({ answer, checked }: { answer: string; checked: boolean }) {
+function Answer({ answer, checked, label = checked ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):' }: { answer: string; checked: boolean; label?: string }) {
   return (
     <div className={`lg-answer${checked ? '' : ' unchecked'}`} data-testid="s2e4-lego-answer">
-      <b>{checked ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):'}</b> <MathText text={typesetPlain(answer)} inline />
+      <b>{label}</b> <MathText text={typesetPlain(answer)} inline />
     </div>
   );
 }
@@ -254,7 +254,7 @@ export function ItemPanel({
           Đang mở bài…
         </p>
       )}
-      {item?.answer && <Answer answer={item.answer} checked={answerChecked(item)} />}
+      {item?.answer && <Answer answer={item.answer} {...answerBox(item.answer, item.flag, item.answerPrinted, answerChecked(item))!} />}
       {missing && (
         <p className="lg-small" data-testid="s2e4-lego-no-solution">
           Bài này trong kho chưa có lời giải.

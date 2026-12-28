@@ -38,6 +38,16 @@ const BLOCKED: Record<string, string> = {
   'khong-giai-duoc': 'Chưa giải được bài này',
 };
 
+/**
+ * Ô đáp án phía trên khối lời giải của bài kho; null = đề không có đáp án. PO-108: bài cờ chặn thì đáp án đó chưa có
+ * lời giải nào xác nhận, không được đọc như đáp số đã giải ra.
+ */
+export function answerBox(answer: string | null, flag: string | null | undefined, printed: string | null | undefined, checked: boolean) {
+  if (!answer) return null;
+  if (BLOCKED[flag ?? '']) return { label: `${printed ? 'Đáp án tính lại' : 'Đáp án in của đề'} (chưa có lời giải xác nhận):`, checked: false };
+  return { label: checked ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):', checked };
+}
+
 /** BR-S2-04: cờ khác thêm một dòng cảnh báo, không đổi trạng thái so khớp. */
 const WARNINGS: Record<string, string> = {
   'nghi-dap-an-nguon-sai': 'Nghi đáp án của đề sai',
