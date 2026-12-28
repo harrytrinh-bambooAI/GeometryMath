@@ -1,5 +1,17 @@
 # Kiểm kê bài đã gõ / đã soạn chưa có trong bộ đề (GEO)
-Phiên bản: v1.01 · 2026-12-29 · (BA) Kane · K-GEOSOL103, K-GEOSOL108
+Phiên bản: v1.02 · 2026-12-29 · (BA) Kane · K-GEOSOL103, K-GEOSOL108, K-GEOSOL115
+
+## K-GEOSOL115: số liệu hiện tại (sau commit 8417712)
+| Mục | Số |
+|---|---|
+| Kho `items/` | 3.651 bài (5.657 câu hỏi) |
+| Lô `bosung1` | 64 bài |
+| Lô `bosung2` | 121 bài: 21 lời giải chép từ tài liệu + 100 lời giải AI soạn |
+| Bài còn chờ lời giải | 0 |
+| Dòng trong `cho/CHO-LOI-GIAI.jsonl` | 100, đều có `"da_vao_kho": true` (đã ở `items/bosung2.jsonl` cùng id; KHÔNG nối lần nữa) |
+| Tag lớp `grade/GRADE.jsonl` | 3.651 / 3.651 bài |
+
+Còn lại: soát độc lập và nhãn người đọc cho hai lô (QC), chốt lô `merge_labels.py`, chạy lại `tag_grade.py`, nạp app. Các mục bên dưới là số liệu tại thời điểm từng đợt.
 
 ## K-GEOSOL108: soát lại 128 bài chờ với tài liệu gốc (Harry 29/12)
 | Nhóm | Số bài | Đang nằm ở đâu |
@@ -88,5 +100,6 @@ Máy: 6-gram của đề + ý, cùng dãy số. Lần hai: độ giống chữ �
 3. Tệp tạm trong `/tmp` sẽ mất khi máy dọn; bài đủ điều kiện đã nằm trong `items/`, bài chờ đã nằm trong `cho/`.
 
 ## Lịch sử
+- v1.02 · 2026-12-29 · (BA) Kane · K-GEOSOL115: 100 bài chờ đã có lời giải AI và vào `items/bosung2`, đánh dấu trong `cho/`; đã gắn lớp hai lô.
 - v1.01 · 2026-12-29 · (BA) Kane · K-GEOSOL108: soát lại 128 bài, lô `bosung2` 21 bài, danh sách AI, áp REVIEW-BOSUNG1.
 - v1.00 · 2026-12-29 · (BA) Kane · bản đầu: kiểm kê, đưa 67 bài vào lô `bosung1`.

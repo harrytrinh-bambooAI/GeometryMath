@@ -1,10 +1,10 @@
 # Tag lớp 10 / 11 / 12 cho kho câu hỏi
-Phiên bản: v1.00 · 2026-12-28 · (BA) Celine · thẻ K-GEOSOL104
+Phiên bản: v1.01 · 2026-12-29 · (BA) Kane · thẻ K-GEOSOL115 (v1.00: (BA) Celine, K-GEOSOL104)
 
 ## 1. Kết quả
-- 3.466 / 3.466 bài có lớp (5.446 câu hỏi). Lớp 10: **0 bài**; lớp 11: **2.362 bài / 3.729 câu**; lớp 12: **1.104 bài / 1.717 câu**; hai lớp: 0 bài.
-- `sure: false`: 246 bài. Lớp 12 chỉ nhờ chương trình cũ (`gradesLegacy: true`): 212 bài.
-- Theo **PO-110** (`SOL-PROVENANCE-PO.md` v1.05, TẠM). Khác luật tạm trong brief: chỉ xét nội dung câu đang hỏi, kiến thức dùng kèm lớp dưới không tính (mặt cầu ngoại tiếp chóp chỉ là lớp 12, không ghi [11, 12]); thêm trường `gradesLegacy`.
+- 3.651 / 3.651 bài có lớp (5.657 câu hỏi). Lớp 10: **0 bài**; lớp 11: **2.541 bài / 3.933 câu**; lớp 12: **1.110 bài / 1.724 câu**; hai lớp: 0; bài để rỗng: 0.
+- `sure: false`: 254 bài. Lớp 12 chỉ nhờ chương trình cũ (`gradesLegacy: true`): 210 bài.
+- Theo **PO-110, PO-113** (`SOL-PROVENANCE-PO.md` v1.06, TẠM). Chỉ xét nội dung câu đang hỏi, kiến thức dùng kèm lớp dưới không tính.
 - Lớp theo nội dung khác trường `grade` sẵn có (lấy từ tệp nguồn) ở 394 bài: 348 bài nguồn 12 → 11, 46 bài nguồn 11 → 12.
 - Căn cứ chương trình trong `GRADE-MAP.json` ghi theo tên mạch / chủ đề, viết theo hiểu biết của BA, **chưa đối chiếu với văn bản TT 32/2018** (không tải mạng).
 
@@ -30,18 +30,20 @@ Chạy lại khi kho thêm bài (bài phải có nhãn dạng trước; chưa c�
 | lop11d7 | 0 | 99 | 1 | 0 | 100 | 0 | 181 | 4 | 185 |
 | lop11d8 | 0 | 64 | 0 | 0 | 64 | 0 | 70 | 0 | 70 |
 | lop11d9 | 0 | 26 | 0 | 0 | 26 | 0 | 41 | 0 | 41 |
-| lop12d4 | 0 | 28 | 45 | 0 | 73 | 0 | 28 | 45 | 73 |
+| lop12d4 | 0 | 26 | 47 | 0 | 73 | 0 | 26 | 47 | 73 |
 | lop12d5 | 0 | 24 | 4 | 0 | 28 | 0 | 24 | 4 | 28 |
 | official | 0 | 50 | 109 | 0 | 159 | 0 | 50 | 124 | 174 |
 | oxyz | 0 | 4 | 118 | 0 | 122 | 0 | 5 | 180 | 185 |
 | oxyzd3 | 0 | 0 | 81 | 0 | 81 | 0 | 0 | 320 | 320 |
 | oxyzd5 | 0 | 16 | 143 | 0 | 159 | 0 | 19 | 151 | 170 |
-| thithu | 0 | 106 | 211 | 0 | 317 | 0 | 106 | 340 | 446 |
+| thithu | 0 | 105 | 212 | 0 | 317 | 0 | 105 | 341 | 446 |
 | thithu3 | 0 | 32 | 73 | 0 | 105 | 0 | 35 | 124 | 159 |
 | thithu4 | 0 | 217 | 94 | 0 | 311 | 0 | 304 | 139 | 443 |
-| **Tổng** | 0 | 2362 | 1104 | 0 | 3466 | 0 | 3729 | 1717 | 5446 |
+| bosung1 | 0 | 63 | 1 | 0 | 64 | 0 | 80 | 1 | 81 |
+| bosung2 | 0 | 119 | 2 | 0 | 121 | 0 | 128 | 2 | 130 |
+| **Tổng** | 0 | 2541 | 1110 | 0 | 3651 | 0 | 3933 | 1724 | 5657 |
 
-## 3. Nhóm `sure: false` (246 bài)
+## 3. Nhóm `sure: false` (bảng dưới là 246 bài của v1.00; phần thêm ở v1.01 xem §6)
 | Nhóm | Số bài | Nhãn (số câu hỏi) | Đang gắn | Đề xuất |
 |---|---:|---|---|---|
 | Mặt cầu ngoại / nội tiếp | 100 | C.MC.NGOAI 95, C.MC.NOI 5 | 12, chương trình cũ | Giữ theo PO-110 |
@@ -98,7 +100,7 @@ Lượt đọc đầu phát hiện 1 bài sai (l11d8-7: thể tích bị gắn l
 | 39 | l11d4-50 | góc hai đường thẳng trong lập phương | 11 | Đúng |
 | 40 | l11d5-103 | thể tích chậu hình chóp cụt | 11 | Đúng |
 
-## 5. Điểm cần PO quyết (đã gắn theo mặc định, không chặn)
+## 5. Điểm đã hỏi PO ở v1.00 (đã chốt bằng PO-113; cột "Mặc định" là của v1.00)
 | # | Câu hỏi | Mặc định đang dùng | Ảnh hưởng |
 |---|---|---|---:|
 | 1 | Bài công / độ lớn lực trong mặt phẳng là nội dung vectơ phẳng (BA hiểu thuộc lớp 10). Gắn lớp 10 hay giữ 12? | 12 (PO-110: kho không có lớp 10) | 8 bài |
@@ -106,7 +108,47 @@ Lượt đọc đầu phát hiện 1 bài sai (l11d8-7: thể tích bị gắn l
 | 3 | Bài cực trị hình khối (cần đạo hàm, lớp 12) có thêm lớp 12? | 11 (kiến thức dùng kèm không tính) | 80 bài lớp 11 có ý cực trị |
 | 4 | Đề trong chương toạ độ nhưng hỏi góc / khoảng cách thuần hình khối: 11 hay 12? | 11 | 20 bài |
 
+## 6. Thay đổi v1.01 (so với GRADE.jsonl ở commit e774da5)
+### 9 bài đổi lớp hoặc thẻ
+| Bài | v1.00 | v1.01 | Vì sao |
+|---|---|---|---|
+| l12d4-7 | 11 | 12 (cũ) | QC M1: "Hình nón" viết hoa không được nhận |
+| l12d4-8 | 11 | 12 (cũ) | QC M1: hỏi góc nhưng dùng diện tích xung quanh hình nón |
+| thithu-2025-quangninh-p4-phaniiicau5 | 11 | 12 (cũ) | QC M1: "quả cầu" chưa nằm trong luật |
+| l11d14-10, l11d14-12, l11d14-13, l11d14-14, official-2025-tn25-101-tln6, official-2025-tn25-102-tln1 | 12 (cũ) | 12 | PO-113.2: cắt khối cầu bỏ chữ "chương trình cũ" |
+
+### Luật đã sửa (`tag_grade.py`, `check_grade.py` v1.01; `GRADE-MAP.json` v1.01)
+1. Nhận khối tròn không phân biệt hoa thường, thêm "quả cầu".
+2. Câu không phải số đo, khối là nón / trụ / cầu theo nhãn, có dùng diện tích xung quanh / toàn phần → 12 (cũ).
+3. Cắt khối cầu, chỏm cầu (không ngoại / nội tiếp) → không mang "chương trình cũ".
+4. Đề có khối tròn mà chỉ ra [11] → `sure: false`.
+5. `GRADE-MAP.json`: thêm giá trị cho mã cha C.DT, C.GOC, C.KC, C.SS, C.VG trong bảng `C` và một luật `rules.KHONG-MA-CAU`; không đổi tên hay nghĩa khoá nào.
+6. Câu thiếu mã dạng (không phải Oxyz): lấy lớp từ các ý khác của bài; cả bài không có mã thì khối tròn → 12 (cũ), còn lại → 11, `sure: false`.
+
+### Hai lô mới
+- bosung1 64 bài: 63 lớp 11, 1 lớp 12. bosung2 121 bài: 119 lớp 11, 2 lớp 12. Để rỗng: 0.
+- Chưa chắc trong hai lô: bs1-16, bs2-48 (lý thuyết, không có mã; đọc đề: hình chóp / lăng trụ → 11), bs2-3 (thùng sơn hình trụ → 12 cũ).
+- Lớp tính từ **nhãn máy**; QC đang gắn nhãn người đọc cho bosung2. Chốt nhãn xong phải chạy lại `tag_grade.py` và `check_grade.py`.
+
+### Đối chiếu PO-113
+| Điểm | Dữ liệu |
+|---|---|
+| 1. 8 bài lực phẳng giữ 12 | Khớp 8/8 |
+| 2. Đề 2025 và cắt khối cầu bỏ "chương trình cũ" | Khớp sau v1.01 (6 bài) |
+| 3. Bài có ý cực trị không thêm 12 | Khớp (0 bài hai lớp) |
+| 4. 20 bài hình khối trong chương toạ độ là 11 | Khớp 20/20 |
+| 5. bs1-40 mang dấu AI, đầu khối "AI soạn · in trong tài liệu" | CHƯA khớp: `solutions/` còn `origin: source`; không thuộc tag lớp, ngoài phạm vi thẻ này |
+
+### Còn chờ PO
+- Tranh cãi giữ nguyên, `sure: false`: lop11c7-cdmnmtmc-p439-c17choh (11), l11d14-40 (11), ck5-w19 (12).
+
+### Máy chủ (bài thầy cô tự lưu) cần Dev BE làm theo
+- `LegoGrades.java` chưa có luật 2, 3, 6 và "quả cầu" (luật 1). Luật 4 chỉ là cờ `sure`, máy chủ không dùng.
+- cd6-tl126-85: Python (11) tìm vectơ theo chữ của từng ý, Java tìm trên cả đề (12). Giá trị đúng là 11 (vectơ chỉ để xác định điểm).
+- l12d4-7: Java vốn đã nhận chữ hoa, nay hai bên cùng ra 12.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-29 | Vá QC K-GEOSOL110, áp PO-113.2, gắn lớp bosung1 và bosung2 (K-GEOSOL115) | (BA) Kane |
 | v1.00 | 2026-12-28 | Tạo: GRADE-MAP v1.00, tag_grade / check_grade v1.00, GRADE.jsonl | (BA) Celine |

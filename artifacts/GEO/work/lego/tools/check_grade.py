@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_grade.py v1.00 · 2026-12-28 · (BA) Celine
+"""check_grade.py v1.01 · 2026-12-29 · (BA) Celine; v1.01 (BA) Kane: thêm ca QC M1, PO-113.2
 Thoát 0 khi: mọi id trong items có đúng một dòng GRADE, không id thừa, grades khác rỗng và ⊂ {10,11,12}.
 --selftest: tự kiểm bộ kiểm và vài ca phân lớp.
 """
@@ -42,11 +42,19 @@ def selftest():
     assert g('Trong không gian Oxyz, mặt cầu (S)', 'M.OXYZ', None, 'O.MC.PT') == ([12], True, False)
     assert g('Cho hình nón. Tính thể tích khối nón.', 'M.TRON-XOAY', 'H.NON', 'C.TT.KHOI') == ([12], False, True)
     assert g('Cho hình chóp. Tính bán kính mặt cầu ngoại tiếp.', 'M.KHOI', 'H.CHOP.TG', 'C.MC.NGOAI') == ([12], False, True)
-    assert g('Cho hình trụ. Tính góc giữa AB và đáy.', 'M.TRON-XOAY', 'H.TRU', 'C.GOC.DT-MP') == ([11], True, False)
+    assert g('Cho hình trụ. Tính góc giữa AB và đáy.', 'M.TRON-XOAY', 'H.TRU', 'C.GOC.DT-MP') == ([11], False, False)
+    assert g('Hình nón ngoại tiếp tứ diện đều, có diện tích xung quanh là', 'M.KHOI', 'H.TUDIEN', 'C.DT.XQ-TP') == ([12], False, True)
+    assert g('Cho hình nón. Tỉ số diện tích xung quanh và đáy là 2. Góc SAO?', 'M.TRON-XOAY', 'H.NON', 'C.GOC.DT-DT') == ([12], False, True)
+    assert g('Hộp lập phương chứa các quả cầu. Thể tích keo?', 'M.KHOI', 'H.HOP.LP', 'C.TT.KHOI') == ([12], False, True)
+    assert g('Khoét bỏ vật thể nhận được bằng cách cắt khối cầu. Thể tích?', 'M.KHOI', 'H.GHEP', 'C.TT.KHOI') == ([12], False, False)
+    assert g('Khối cầu bị cắt bởi mặt phẳng. Thể tích phần còn lại?', 'M.TRON-XOAY', 'H.CAU', 'C.TT.CAT') == ([12], False, False)
     assert g('Cho hình lăng trụ. Tính chiều cao.', 'M.KHOI', 'H.LT.TG', 'C.DAI') == ([11], True, False)
     assert g('Cho hình lập phương. Khoảng cách giữa hai đường.', 'M.OXYZ', None, 'O.KC') == ([11], False, False)
     assert g(r'Công của lực $\vec F$ khi em nhỏ trượt trên cầu trượt', 'M.OXYZ', None, 'O.VEC.LUC') == ([12], False, False)
     assert g(r'Cho tứ diện ABCD, $\overrightarrow{AM}=2\overrightarrow{AB}$. Tính thể tích.', 'M.KHOI', 'H.TUDIEN', 'C.TT.KHOI') == ([11], True, False)
+    assert g('Một hình chóp có đáy ngũ giác có số mặt là', 'M.LY-THUYET', None, None) == ([11], False, False)
+    assert g('Thùng sơn hình trụ, số thùng tối đa?', 'M.TRON-XOAY', 'H.TRU', None) == ([12], False, True)
+    assert g('Khẳng định nào đúng?', 'M.LY-THUYET', None, 'C.VG') == ([11], True, False)
     assert classify({'id': 't', 'stem': 'x'}, None)[0] == []
     print('selftest ĐẠT')
 

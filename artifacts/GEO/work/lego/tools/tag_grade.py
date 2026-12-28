@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""tag_grade.py v1.00 · 2026-12-28 · (BA) Celine
+"""tag_grade.py v1.01 · 2026-12-29 · (BA) Celine; v1.01 (BA) Kane: vá QC M1, PO-113.2
 items + nhãn final (hoặc tags) + GRADE-MAP.json → materials/input/grade/GRADE.jsonl.
 Vectơ chỉ dùng để xác định điểm trong câu hỏi độ dài / diện tích / thể tích → vẫn lớp 11.
 Theo PO-110: lớp của bài = hợp lớp của mọi câu hỏi (chỉ nội dung đang hỏi); gradesLegacy = chỉ có lớp 12 nhờ chương trình cũ.
 Bài chưa có nhãn dạng: grades rỗng (không đoán), check_grade báo lỗi. sure=false nếu có bất kỳ luật chưa chắc nào.
+v1.01: khối tròn nhận cả chữ hoa và "quả cầu"; câu không phải số đo nhưng dùng diện tích xung quanh / toàn phần của khối tròn → lớp 12;
+cắt khối cầu (chỏm cầu) không mang "chương trình cũ" (PO-113.2); đề có khối tròn mà chỉ ra [11] → sure=false để đọc tay.
 Mã nhãn lạ (không có trong GRADE-MAP) → dừng, exit 1.
 """
 import json, os, re, sys
@@ -16,7 +18,10 @@ TOA_DO = re.compile(r'[Oo]xyz|toạ độ|tọa độ|hệ trục|vectơ|vecto|v
 VECTO = re.compile(r'[Oo]xyz|vectơ|vecto|véctơ|véc[- ]tơ|vec-tơ|\\vec\b|\\vec\{|overrightarrow')
 KHONG_GIAN = re.compile(r'không gian|Oxyz|\([^();]*;[^();]*;[^();]*\)|chóp|hình hộp|lăng trụ|lập phương|tứ diện|vuông góc với mặt phẳng|lực thứ ba vuông góc|[Bb]a (sợi|chân|lực|cạnh|dây)|đôi một|\\vec\s*\{?k\b')
 HINH_KHOI = re.compile(r'chóp|hình hộp|lăng trụ|lập phương|tứ diện|phòng|bức tường|mái|hình hộp|bể')
-TRON = re.compile(r'(hình|khối|mặt)\s+(nón|trụ|cầu)(?!\s+trượt)|hình nêm')
+TRON = re.compile(r'(hình|khối|mặt)\s+(nón|trụ|cầu)(?!\s+trượt)|quả\s+cầu|hình nêm', re.I)
+BE_MAT = re.compile(r'diện tích (xung quanh|toàn phần)', re.I)
+CHOM_CAU = re.compile(r'chỏm\s+cầu|cắt\s+(bỏ\s+)?(một\s+phần\s+)?khối\s+cầu', re.I)
+NGOAI_NOI = re.compile(r'(ngoại|nội)\s+tiếp', re.I)
 
 
 def text(it):
@@ -53,7 +58,15 @@ def classify(it, tag):
             if oxyz and TOA_DO.search(s):
                 add('OXYZ-Y-CHUA-NHAN', R['OXYZ-Y-CHUA-NHAN'])
                 continue
-            sys.exit(f"{it['id']}: câu hỏi thiếu mã C/O")
+            if oxyz:
+                sys.exit(f"{it['id']}: câu hỏi thiếu mã O")
+            if any(q.get('C') for q in tag['parts']):
+                continue  # ý khác của bài đã có mã: lớp tính từ các ý đó
+            if tron or TRON.search(s):
+                add('TRON-XOAY(không mã)', R['TRON-XOAY'], legacy=True)
+            else:
+                add('KHONG-MA-CAU', R['KHONG-MA-CAU'])
+            continue
         if code not in table:
             sys.exit(f"{it['id']}: mã {code} chưa có trong GRADE-MAP.json")
         measure = code.startswith(('C.TT', 'C.DT', 'C.DAI'))
@@ -68,11 +81,17 @@ def classify(it, tag):
             add(k + '(' + code + ')', R[k])
         elif not oxyz and not measure and not code.startswith('C.VEC') and VECTO.search(ytext.get(p.get('id')) or (s if not ytext else '')):
             add('CO-VECTO-TOA-DO(' + code + ')', R['CO-VECTO-TOA-DO'])
-        elif not oxyz and measure and (tron or TRON.search(here)):
+        elif not oxyz and not code.startswith('C.MC') and ((measure and (tron or TRON.search(here))) or (tron and BE_MAT.search(here))):
             add('TRON-XOAY(' + code + ')', R['TRON-XOAY'], legacy=True)
         else:
             add(code, table[code], legacy=code.startswith('C.MC'))
     only12_old = sorted(grades) == [12] and not modern12
+    codes = [str(p.get('C')) for p in tag['parts']]
+    cat_cau = CHOM_CAU.search(s) or ('C.TT.CAT' in codes and re.search(r'(khối|mặt|quả)\s+cầu', s, re.I) and not NGOAI_NOI.search(s))
+    if cat_cau and not any(c.startswith('C.MC') for c in codes):
+        only12_old = False
+    if sorted(grades) == [11] and TRON.search(s):
+        sure = False
     return sorted(grades), '; '.join(basis), sure, only12_old
 
 
