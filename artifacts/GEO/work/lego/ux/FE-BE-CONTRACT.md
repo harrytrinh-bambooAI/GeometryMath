@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.15 · 2026-12-29
+Phiên bản: v1.16 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -275,9 +275,42 @@ Bài "Kho của tôi" (`gv-…`) nay có `grades` / `gradesLegacy` do máy chủ
 
 `solutionSource` (bài, thẻ gợi ý, bản nháp) và `solutionLabel` (kết quả lưu) theo nguồn của các bước đang hiện: mọi bước và kết quả của tài liệu thì `nguon`; toàn AI hoặc trộn thì `ai`. Chỉ khi bài chưa có bước mới theo nhãn thô của kho. Thứ tự gợi ý trong cùng bậc cũng theo nguồn này. Không đổi hình dạng trường.
 
+### 14.5 Hai trường mới của bản nháp `session.draft` (PO-118 điểm 11, 13; K-GEOSOL131)
+
+Cả hai cùng đối tượng với `aiComposed`, luôn có mặt trong phản hồi (có thể `null`). FE coi là tuỳ chọn. **Máy chủ trả hai trường này từ commit mã K-GEOSOL131 sau bản hợp đồng này.**
+
+**`solutionOrigin`: `"source" | "mixed" | "ai" | null`** · nguồn theo từng bước của lời giải đang hiện ở `draft.solution`.
+
+| Giá trị | Nghĩa | Đầu khối bản nháp |
+|---|---|---|
+| `source` | mọi bước lấy từ tài liệu | "Từ tài liệu" |
+| `mixed` | có bước tài liệu và có bước AI bổ sung | "Từ tài liệu · có bước AI bổ sung" |
+| `ai` | mọi bước do AI viết | "AI soạn" (`aiComposed` = `true` thì "AI soạn 100%" như §14.2) |
+| `null` | chưa có lời giải cho chữ đề này | theo các dòng hiện nay |
+
+- `solutionSource` giữ nguyên nghĩa và giá trị (`mixed` vẫn là `ai` ở trường đó); trường mới chỉ để chọn đúng chữ. Bản nháp không kèm tên tài liệu, số trang.
+- "Dùng bài" lấy giá trị theo các bước của bài kho (ví dụ `lop11-056` → `mixed`); lời giải AI soạn hoặc soạn lại → `ai`.
+
+```json
+{"draft":{"id":"…","solution":"…","solutionSource":"ai","solutionOrigin":"mixed","aiComposed":false}}
+```
+
+**`gradeWarning`: `string | null`** · cả câu do máy chủ soạn, FE hiện nguyên văn (màu cảnh báo, dưới tiêu đề thẻ bản nháp, trên chữ đề, mọi cỡ màn):
+
+"Đề vừa tạo được xếp lớp M, không phải lớp N đang lọc. Thầy cô kiểm lại trước khi dùng."
+
+- Chỉ cho bản nháp "Tạo mới với AI". Tính lại mỗi lần xem theo chữ đề đang hiện và thẻ `G` đang lọc, nên còn sau khi tải lại trang.
+- `null` khi: không có thẻ `G`; lớp của đề có lớp đang lọc; máy không tính được lớp; bỏ bản nháp.
+- Tin trợ lý cùng câu trong `messages` giữ nguyên như §14.1.
+
+```json
+{"draft":{"id":"…","gradeWarning":"Đề vừa tạo được xếp lớp 12, không phải lớp 11 đang lọc. Thầy cô kiểm lại trước khi dùng."}}
+```
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.16 | 2026-12-29 | Thêm §14.5: `draft.solutionOrigin`, `draft.gradeWarning` (PO-118 điểm 11, 13; K-GEOSOL131) | (Dev BE) Justin |
 | v1.15 | 2026-12-29 | §14.1: điều kiện của "bỏ lớp" không kèm số, ngoại lệ "khối 12 mặt cầu / nón / trụ / phẳng" (PO-117); §14.3 bản lưu nguyên văn giữ lớp bài kho; thêm §14.4 nguồn lời giải theo bước (K-GEOSOL127) | (Dev BE) Justin |
 | v1.14 | 2026-12-29 | §14: trường `gradeNotice`; luật bỏ / phủ định lớp và "lớp 11 và 12"; `gradeOptions` đếm cả bài tự lưu; dòng báo đề AI khác lớp; viết lại luật `aiComposed` (PO-115, PO-116, K-GEOSOL126; hai mục sau cùng mã ở K-GEOSOL127) | (Dev BE) Justin |
 | v1.13 | 2026-12-29 | Thêm §14: lớp lọc `G`, `gradeOptions`, `gradeEmpty`, `aiComposed`, lớp của bài tự lưu (PO-110, PO-111, K-GEOSOL112) | (Dev BE) Justin |
