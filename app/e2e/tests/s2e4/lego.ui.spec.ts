@@ -60,6 +60,12 @@ test('@TC-LEGO-019 tạo mới với AI: đề mới, nhãn lời giải AI, kh�
   await open(page, request, 30, info);
   await createDraft(page);
   await expect(page.getByTestId('s2e4-lego-source')).toContainText('Lời giải của AI');
+  // PO-111: đề, đáp số, lời giải đều của AI (`aiComposed`) thì một dấu ở đầu khối lời giải
+  await expect(page.getByTestId('s2e4-lego-origin')).toHaveText('AI soạn 100%');
+  const shots = process.env.GEO_SOL_SHOTS;
+  if (shots && info.project.name === 'ui-chromium') {
+    await page.getByTestId('s2e4-lego-solution').screenshot({ path: `${shots}/that-tao-moi-100.png`, animations: 'disabled' });
+  }
   await expect(page.getByTestId('s2e4-lego-machine')).toHaveText('Cần xem lại');
   await expect(page.getByTestId('s2e4-lego-machine-note')).toContainText('AI tự đặt toạ độ');
   await expect(page.getByTestId('s2e4-lego-answer')).toHaveClass(/unchecked/);

@@ -3,6 +3,7 @@ import { typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { ItemPanel } from './ItemPanel.tsx';
+import { GradeChip } from './GradeChip.tsx';
 import { missingCondition, plainFigureNotes, sortSuggestions, tierLabel, type Primary } from './logic.ts';
 import type { LegoAction, Session, Suggestion } from './types.ts';
 
@@ -87,7 +88,10 @@ export function Suggestions({
                       <span className="lg-clamp">
                         <MathText text={typesetPlain(plainFigureNotes(s.stem))} inline />
                       </span>
-                      <TierChip s={s} />
+                      <span className="lg-chips">
+                        <TierChip s={s} />
+                        <GradeChip of={s} />
+                      </span>
                     </button>
                   </li>
                 ))}

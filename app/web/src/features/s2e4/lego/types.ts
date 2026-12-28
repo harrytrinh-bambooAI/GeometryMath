@@ -32,6 +32,9 @@ export interface Suggestion {
   parts: string[];
   /** null = bài kho chưa có lời giải. */
   solutionSource: 'nguon' | 'ai' | 'nguoi-dung' | null;
+  /** PO-110: lớp mức bài; máy chủ chưa gửi thì không có thẻ. */
+  grades?: number[] | null;
+  gradesLegacy?: boolean | null;
 }
 
 export interface Message {
@@ -83,6 +86,10 @@ export interface Item {
   /** null = chuỗi cũ: một khối, không thẻ từng bước (BR-S1-06). */
   solutionOrigin: StepOrigin | 'mixed' | null;
   sourcePage: number | null;
+  /** PO-110 (như `Suggestion`). */
+  grades?: number[] | null;
+  gradesLegacy?: boolean | null;
+  aiComposed?: boolean;
   versionKey: string | null;
   solutionParts: SolutionPart[] | null;
   /** Cờ của lời giải (SOL-S2) và phần báo sai (S3, chưa dựng giao diện). */
@@ -137,6 +144,8 @@ export interface Draft {
   solutionStale?: boolean;
   staleSolution?: string | null;
   staleAnswer?: string | null;
+  /** PO-111 (FE-BE-CONTRACT §14.2). */
+  aiComposed?: boolean;
   /** Vì sao máy để "Cần xem lại" (vd. toạ độ do AI tự đặt); null = không có lý do riêng. */
   machineNote?: string | null;
   proposal: Proposal | null;

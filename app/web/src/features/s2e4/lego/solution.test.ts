@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { solutionLabel } from './logic.ts';
-import { answerBox, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, warningLines } from './solution.ts';
+import { AI_FULL, answerBox, gradeLabel, matchLine, mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead, usedOrigins, warningLines } from './solution.ts';
 import type { Item, SolutionPart, StepOrigin } from './types.ts';
 
 const step = (sid: string, origin: StepOrigin) => ({ sid, origin, text: `bước ${sid}`, flagged: false });
@@ -26,8 +26,11 @@ test('@AC-SOL-S1-01 toàn tài liệu: đầu khối có nhãn nguồn và trang
   assert.equal(ORIGIN_TEXT[g!.result!.origin], 'Từ tài liệu');
 });
 
-test('@AC-SOL-S1-02 toàn AI: đầu khối "AI soạn", không kèm nguồn đề', () => {
+test('@AC-SOL-S1-02 toàn AI, bài của kho (đề thật): đầu khối "AI soạn", KHÔNG "100%" (Harry 29/12: chỉ khi AI soạn cả đề, đáp án, lời giải)', () => {
   assert.equal(solutionHead(head({ solutionOrigin: 'ai', solutionSource: 'ai' })), 'AI soạn');
+  // chuỗi AI không chia bước / AI sinh lúc bấm, và bản đã đủ lượt kiểm
+  assert.equal(solutionHead(head({ solutionSource: 'ai' })), 'AI soạn');
+  assert.equal(solutionHead(head({ solutionSource: 'nguoi-dung' })), 'AI soạn');
   assert.equal(ORIGIN_TEXT[solutionGroups([part('', ['ai'], result('ai'))])[0]!.steps[0]!.origin], 'AI soạn');
 });
 
@@ -62,9 +65,9 @@ test('PO-100: chỉ bài trộn mới có danh sách ý AI (theo bước hoặc 
 
 test('PO-100: băng cảnh báo bài trộn; các câu báo sai, đã kiểm, toàn AI không đổi', () => {
   const text = (ai: string[] | null, source: 'ai' | 'nguoi-dung' = 'ai', reported = false) => solutionLabel(source, 1, 3, reported, ai)!;
-  assert.deepEqual(text(['d']), { kind: 'ai', text: 'Có phần AI soạn (ý d) — thầy cô kiểm lại các bước gắn thẻ "AI soạn"', count: '1/3 thầy cô đã kiểm' });
-  assert.equal(text(['b', 'd']).text, 'Có phần AI soạn (ý b, d) — thầy cô kiểm lại các bước gắn thẻ "AI soạn"');
-  assert.equal(text([]).text, 'Có phần AI soạn — thầy cô kiểm lại các bước gắn thẻ "AI soạn"');
+  assert.deepEqual(text(['d']), { kind: 'ai', text: 'Có phần AI soạn (ý d) — thầy cô kiểm lại các bước có biểu tượng AI', count: '1/3 thầy cô đã kiểm' });
+  assert.equal(text(['b', 'd']).text, 'Có phần AI soạn (ý b, d) — thầy cô kiểm lại các bước có biểu tượng AI');
+  assert.equal(text([]).text, 'Có phần AI soạn — thầy cô kiểm lại các bước có biểu tượng AI');
   assert.equal(text(null).text, 'Lời giải của AI — cần thầy cô kiểm lại');
   assert.equal(text(['d'], 'ai', true).text, 'Có thầy cô báo sai, cần kiểm lại');
   assert.equal(text(['d'], 'nguoi-dung').text, 'Lời giải đã được 1 thầy cô kiểm');
@@ -93,7 +96,7 @@ test('chuỗi cũ: không tách bước; đầu khối theo nhãn hiện có, kh
   assert.equal(solutionHead(head({})), null);
 });
 
-test('kết quả: value và text nói cùng một thứ thì chỉ hiện một lần, kèm thẻ nguồn', () => {
+test('kết quả: value và text nói cùng một thứ thì chỉ hiện một lần, kèm icon nguồn', () => {
   const shown = (value: string | null, text: string) => solutionGroups([part('', ['source'], { origin: 'source', value, text, flagged: false })])[0]!.result;
   const once = (value: string | null, text: string | null) => ({ origin: 'source', value, text });
   assert.deepEqual(shown('chứng minh', 'chứng minh'), once('chứng minh', null));
@@ -224,4 +227,35 @@ test('PO-108: không cờ chặn giữ nhãn cũ; đề không có đáp án th�
   assert.deepEqual(answerBox('C', 'nghi-dap-an-nguon-sai', 'B', false), { label: 'Đáp số (máy chưa kiểm):', checked: false });
   assert.equal(answerBox(null, 'can-hinh', null, false), null);
   assert.equal(answerBox('', null, null, true), null);
+});
+
+test('PO-112: chú giải chỉ liệt kê icon có trong khối (bước hoặc dòng kết quả đang hiện)', () => {
+  const of = (...parts: SolutionPart[]) => usedOrigins(solutionGroups(parts));
+  assert.deepEqual(of(part('', ['ai'], result('ai'))), ['ai']);
+  assert.deepEqual(of(part('', ['source'], result('source'))), ['source']);
+  assert.deepEqual(of(part('a', ['source']), part('b', [], result('ai'))), ['ai', 'source']);
+  assert.deepEqual(of(part('a', [])), []);
+  // cờ chặn giấu dòng kết quả thì icon của nó không vào chú giải
+  assert.deepEqual(usedOrigins(solutionGroups([part('', ['source'], result('ai'))], 'can-hinh')), ['source']);
+});
+
+test('PO-110: thẻ lớp đọc từ grades + gradesLegacy; thiếu hoặc rỗng thì không có thẻ', () => {
+  assert.equal(gradeLabel({ grades: [11] }), 'Lớp 11');
+  assert.equal(gradeLabel({ grades: [12], gradesLegacy: false }), 'Lớp 12');
+  assert.equal(gradeLabel({ grades: [11, 12] }), 'Lớp 11, 12');
+  assert.equal(gradeLabel({ grades: [12], gradesLegacy: true }), 'Lớp 12 · chương trình cũ');
+  assert.equal(gradeLabel({ grades: [] }), null);
+  assert.equal(gradeLabel({}), null);
+  assert.equal(gradeLabel({ grades: null, gradesLegacy: true }), null);
+});
+
+test('PO-112: băng bài trộn nói "biểu tượng AI", không còn "gắn thẻ"', () => {
+  assert.equal(solutionLabel('ai', 0, 3, false, ['d'])!.text, 'Có phần AI soạn (ý d) — thầy cô kiểm lại các bước có biểu tượng AI');
+  assert.equal(solutionLabel('ai', 0, 3, false, [])!.text, 'Có phần AI soạn — thầy cô kiểm lại các bước có biểu tượng AI');
+});
+
+test('PO-111 v1.06: "AI soạn 100%" chỉ khi máy chủ nói `aiComposed`; không tự suy từ lời giải toàn AI', () => {
+  assert.equal(AI_FULL, 'AI soạn 100%');
+  assert.equal(solutionHead(head({ solutionSource: 'ai', aiComposed: true })), AI_FULL);
+  assert.equal(solutionHead(head({ solutionOrigin: 'ai', solutionSource: 'ai', aiComposed: false })), 'AI soạn');
 });

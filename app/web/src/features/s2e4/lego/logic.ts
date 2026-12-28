@@ -144,7 +144,7 @@ export function solutionLabel(source: SolutionSource | null, confirmed: number, 
   if (source === 'ai') {
     // PO-100: bài trộn nêu đúng phần AI (`mixedAiParts`).
     const which = aiParts?.length ? ` (ý ${aiParts.join(', ')})` : '';
-    const text = aiParts ? `Có phần AI soạn${which} — thầy cô kiểm lại các bước gắn thẻ "AI soạn"` : 'Lời giải của AI — cần thầy cô kiểm lại';
+    const text = aiParts ? `Có phần AI soạn${which} — thầy cô kiểm lại các bước có biểu tượng AI` : 'Lời giải của AI — cần thầy cô kiểm lại';
     return { kind: 'ai', text, count };
   }
   return { kind: 'nguoi-dung', text: `Lời giải đã được ${confirmed} thầy cô kiểm`, count: null };

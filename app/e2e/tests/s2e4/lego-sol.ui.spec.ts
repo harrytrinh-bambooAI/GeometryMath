@@ -1,12 +1,12 @@
-import type { APIRequestContext, Page, TestInfo } from '@playwright/test';
+import type { APIRequestContext, Locator, Page, TestInfo } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
 import { bearer, ORG_LIB, signIn, teacherLib, tokenFor } from './s2e4.ts';
 import { BASE, importCatalog } from './lego.ts';
 
 /**
- * SOL-S1 (artifacts/GEO/work/lego/SOL-STORIES.md): lời giải chia bước, thẻ nguồn ở từng bước và kết quả, trên dữ
+ * SOL-S1 (artifacts/GEO/work/lego/SOL-STORIES.md): lời giải chia bước, icon nguồn (PO-112) ở từng bước và kết quả, trên dữ
  * liệu thật của kho. Danh sách gợi ý của phiên được thay bằng đúng bài cần xem; bài, lời giải và "Dùng bài" là máy
- * chủ thật. `GEO_SOL_SHOTS=<thư mục>`: lưu ảnh 3 trạng thái cho Designer / chủ sản phẩm.
+ * chủ thật. `GEO_SOL_SHOTS=<thư mục>`: lưu ảnh các trạng thái cho Designer / chủ sản phẩm.
  */
 const D1 = 'lop11c7-ttsv-p15-vd16';
 const D2 = 'thithu-2025-haugiang1-tn4';
@@ -51,6 +51,14 @@ async function openItem(page: Page, request: APIRequestContext, tc: number, info
 
 const steps = (page: Page) => page.getByTestId('s2e4-lego-step');
 const tags = (page: Page, part = '_') => page.getByTestId(`s2e4-lego-part-${part}`).getByTestId('s2e4-lego-step-origin');
+/** PO-112: icon không có chữ, đọc theo nhãn trợ năng; đủ `n` icon và tất cả mang đúng tên. */
+async function expectIcons(icons: Locator, n: number, name: 'AI soạn' | 'Từ tài liệu') {
+  await expect(icons).toHaveCount(n);
+  await expect(icons.and(icons.page().getByRole('img', { name, exact: true }))).toHaveCount(n);
+  await expect(icons.first()).toHaveAttribute('title', name);
+  await expect(icons.first()).toHaveText('');
+}
+const legend = (page: Page) => page.getByTestId('s2e4-lego-legend');
 
 async function shot(page: Page, info: TestInfo, name: string) {
   const dir = process.env.GEO_SOL_SHOTS;
@@ -58,7 +66,7 @@ async function shot(page: Page, info: TestInfo, name: string) {
   await page.getByTestId('s2e4-lego-detail').screenshot({ path: `${dir}/${name}.png`, animations: 'disabled' });
 }
 
-test('@AC-SOL-S1-01 bài chép từ tài liệu: 9 bước và kết quả "Từ tài liệu", đầu khối không lặp trang (PO-99), câu trạng thái theo đề gốc', async ({ page, request }, info) => {
+test('@AC-SOL-S1-01 bài chép từ tài liệu: 9 bước và kết quả mang icon tài liệu, đầu khối không lặp trang (PO-99), câu trạng thái theo đề gốc', async ({ page, request }, info) => {
   const item = await openItem(page, request, 35, info, [D1]);
   await expect(page.getByTestId('s2e4-lego-origin')).toHaveText(`Từ tài liệu: ${item.source}`);
   expect(item.source).toMatch(/trang 15(?!\d)/);
@@ -66,22 +74,26 @@ test('@AC-SOL-S1-01 bài chép từ tài liệu: 9 bước và kết quả "Từ
   await expect(steps(page)).toHaveCount(9);
   expect(await steps(page).evaluateAll((li) => li.map((e) => e.getAttribute('data-sid')))).toEqual(Array.from({ length: 9 }, (_, i) => `s${i + 1}`));
   // 9 bước + 1 kết quả
-  await expect(tags(page)).toHaveText(Array(10).fill('Từ tài liệu'));
+  await expectIcons(tags(page), 10, 'Từ tài liệu');
+  await expect(legend(page)).toHaveText('Từ tài liệu');
+  await expect(page.getByText('AI soạn 100%')).toHaveCount(0);
   await expect(page.getByTestId('s2e4-lego-result')).toContainText('Kết quả: C');
   await expect(page.getByTestId('s2e4-lego-steps').locator('.katex').first()).toBeVisible();
   await expect(page.getByTestId('s2e4-lego-count')).toHaveCount(0);
-  await shot(page, info, 'sol-s1-toan-tai-lieu');
+  await shot(page, info, 'that-toan-tai-lieu');
 });
 
-test('@AC-SOL-S1-02 bài AI soạn: mọi bước và kết quả "AI soạn", bộ đếm, không cần bấm tạo lời giải', async ({ page, request }, info) => {
+test('@AC-SOL-S1-02 bài toàn AI của kho: đầu khối "AI soạn" (không "100%"), mọi bước và kết quả mang icon AI, bộ đếm, không cần bấm tạo lời giải', async ({ page, request }, info) => {
   await openItem(page, request, 35, info, [D2]);
   await expect(page.getByTestId('s2e4-lego-origin')).toHaveText('AI soạn');
+  await expect(page.getByText('AI soạn 100%')).toHaveCount(0);
   await expect(page.getByTestId('s2e4-lego-source')).toContainText('Lời giải của AI — cần thầy cô kiểm lại');
   await expect(steps(page)).toHaveCount(3);
-  await expect(tags(page)).toHaveText(Array(4).fill('AI soạn'));
+  await expectIcons(tags(page), 4, 'AI soạn');
+  await expect(legend(page)).toHaveText('AI soạn');
   await expect(page.getByTestId('s2e4-lego-count')).toHaveText(/^\d\/3 thầy cô đã kiểm$/);
   await expect(page.getByTestId('s2e4-lego-solve')).toHaveCount(0);
-  await shot(page, info, 'sol-s1-toan-ai');
+  await shot(page, info, 'that-toan-ai');
 });
 
 test('@AC-SOL-S1-03 @AC-SOL-S1-04 bài trộn nhiều ý: ý a–c từ tài liệu, ý d AI soạn', async ({ page, request }, info) => {
@@ -89,13 +101,25 @@ test('@AC-SOL-S1-03 @AC-SOL-S1-04 bài trộn nhiều ý: ý a–c từ tài li�
   expect(item.solutionSource).toBe('ai');
   await expect(page.getByTestId('s2e4-lego-origin')).toHaveText(`Từ tài liệu: ${item.source} · lời giải ở trang 33 · có bước AI bổ sung`);
   // PO-100: băng của bài trộn nêu đúng ý AI; bộ đếm giữ nguyên
-  await expect(page.getByTestId('s2e4-lego-source')).toHaveText('Có phần AI soạn (ý d) — thầy cô kiểm lại các bước gắn thẻ "AI soạn"');
+  await expect(page.getByTestId('s2e4-lego-source')).toHaveText('Có phần AI soạn (ý d) — thầy cô kiểm lại các bước có biểu tượng AI');
   await expect(page.getByTestId('s2e4-lego-count')).toHaveText(/^\d\/3 thầy cô đã kiểm$/);
   // mỗi ý: số bước + 1 kết quả
-  for (const [part, n] of [['a', 3], ['b', 2], ['c', 3]] as const) await expect(tags(page, part)).toHaveText(Array(n + 1).fill('Từ tài liệu'));
-  await expect(tags(page, 'd')).toHaveText(Array(6).fill('AI soạn'));
+  for (const [part, n] of [['a', 3], ['b', 2], ['c', 3]] as const) await expectIcons(tags(page, part), n + 1, 'Từ tài liệu');
+  await expectIcons(tags(page, 'd'), 6, 'AI soạn');
+  await expect(legend(page)).toHaveText('AI soạnTừ tài liệu');
+  await expect(page.getByText(/AI soạn \d+%/)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /^Ý [a-d]$/ })).toHaveText(['Ý a', 'Ý b', 'Ý c', 'Ý d']);
-  await shot(page, info, 'sol-s1-tron-nhieu-y');
+  await shot(page, info, 'that-tron');
+
+  // điện thoại 390 px: icon cùng hàng với đầu bước, trang không tràn ngang
+  await page.setViewportSize({ width: 390, height: 844 });
+  const first = steps(page).first();
+  const icon = (await first.getByTestId('s2e4-lego-step-origin').boundingBox())!;
+  const body = (await first.locator(':scope > div').boundingBox())!;
+  expect(icon.x + icon.width).toBeLessThanOrEqual(body.x);
+  expect(Math.abs(icon.y - body.y)).toBeLessThan(16);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await shot(page, info, 'that-390');
 });
 
 test('@AC-SOL-S1-05 kết quả theo đáp số chốt; phản hồi không có trường nội bộ', async ({ page, request }, info) => {
@@ -109,7 +133,41 @@ test('kết quả có value trùng text chỉ hiện một lần', async ({ page
   const result = page.getByTestId('s2e4-lego-part-a').getByTestId('s2e4-lego-result');
   await expect(result).toContainText('Kết quả: chứng minh');
   await expect(result).not.toContainText(/chứng minh.*chứng minh|·/);
-  await expect(result.getByTestId('s2e4-lego-step-origin')).toHaveText('Từ tài liệu');
+  await expectIcons(result.getByTestId('s2e4-lego-step-origin'), 1, 'Từ tài liệu');
+});
+
+test('PO-110: thẻ lớp ở đầu khối đề và mỗi dòng gợi ý; thiếu trường thì không có thẻ', async ({ page, request }, info) => {
+  // đặt sẵn `grades` lên phản hồi thật (gợi ý và bài) để ca không phụ thuộc bảng lớp của kho
+  let grades: Record<string, { grades?: number[]; gradesLegacy?: boolean }> = {};
+  const set = (x: object, code: string) => ({ ...x, grades: undefined, gradesLegacy: undefined, ...grades[code] });
+  await openItem(page, request, 36, info, [D1, D2]);
+  await page.unrouteAll({ behavior: 'wait' });
+  await page.route('**/api/v1/teacher/lego/sessions', async (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    const response = await route.fetch();
+    const suggestions = [D1, D2].map((code) => set({ code, tier: 1, stem: `Bài ${code}`, parts: [], solutionSource: null }, code));
+    await route.fulfill({ response, json: { ...((await response.json()) as object), suggestions } });
+  });
+  await page.route('**/api/v1/teacher/lego/items/*', async (route) => {
+    const response = await route.fetch();
+    // trang chuyển đi giữa chừng thì phản hồi bị huỷ: yêu cầu đó không còn ai chờ
+    const body = (await response.json().catch(() => null)) as object | null;
+    if (body) await route.fulfill({ response, json: set(body, route.request().url().split('/').at(-1)!) });
+  });
+  const grade = page.getByTestId('s2e4-lego-grade');
+  await page.goto('/gv/soan-de');
+  await expect(page.getByTestId('s2e4-lego-solution')).toBeVisible();
+  await expect(grade).toHaveCount(0);
+
+  grades = { [D1]: { grades: [12], gradesLegacy: true }, [D2]: { grades: [11, 12], gradesLegacy: false } };
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/gv/soan-de');
+  await expect(page.getByTestId(`s2e4-lego-item-${D1}`).getByTestId('s2e4-lego-grade')).toHaveText('Lớp 12 · chương trình cũ');
+  await expect(page.getByTestId(`s2e4-lego-item-${D2}`).getByTestId('s2e4-lego-grade')).toHaveText('Lớp 11, 12');
+  await expect(page.getByTestId('s2e4-lego-detail').getByTestId('s2e4-lego-grade')).toHaveText('Lớp 12 · chương trình cũ');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  // yêu cầu còn đang bay khi ca kết thúc thì bỏ qua
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
 test('BUG-S1-04: hệ phương trình có phân số, các dòng không đè nhau', async ({ page, request }, info) => {

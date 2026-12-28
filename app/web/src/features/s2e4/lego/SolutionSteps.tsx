@@ -1,19 +1,10 @@
-/** SOL-S1: các bước của lời giải, mỗi ý một nhóm; mỗi bước và kết quả mang thẻ nguồn có chữ (BR-S1-01, BR-S1-05). */
+/** SOL-S1: các bước của lời giải, mỗi ý một nhóm; mỗi bước và kết quả mang icon nguồn (PO-112, BR-S1-05). */
 import { typesetPlain, typesetSolution } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { FigureText } from './FigureText.tsx';
-import { NOT_SOLVED, ORIGIN_TEXT, type MatchLine, type SolutionGroup } from './solution.ts';
-import type { StepOrigin } from './types.ts';
-
-function OriginTag({ origin }: { origin: StepOrigin }) {
-  return (
-    <span className={`chip ${origin === 'source' ? 'grn' : 'yel'}`} data-testid="s2e4-lego-step-origin" data-origin={origin}>
-      <Icon name={origin === 'source' ? 'file' : 'spark'} />
-      {ORIGIN_TEXT[origin]}
-    </span>
-  );
-}
+import { OriginGlyph, OriginIcon } from './OriginIcon.tsx';
+import { NOT_SOLVED, ORIGIN_TEXT, usedOrigins, type MatchLine, type SolutionGroup } from './solution.ts';
 
 /** SOL-S2: trạng thái so khớp ở chỗ dòng kết quả. Không tô xanh, không nói "đã kiểm". */
 export function Match({ match: { kind, text, pair } }: { match: MatchLine }) {
@@ -41,8 +32,21 @@ export function Warnings({ lines }: { lines: string[] }) {
 }
 
 export function SolutionSteps({ groups }: { groups: SolutionGroup[] }) {
+  const used = usedOrigins(groups);
   return (
     <div className="lg-sol lg-solsteps" data-math data-testid="s2e4-lego-steps">
+      {used.length > 0 && (
+        <p className="lg-legend" data-testid="s2e4-lego-legend">
+          {used.map((o) => (
+            <span key={o}>
+              <span className={`chip ${o === 'source' ? 'grn' : 'yel'} lg-origin-ic`}>
+                <OriginGlyph origin={o} />
+              </span>
+              {ORIGIN_TEXT[o]}
+            </span>
+          ))}
+        </p>
+      )}
       {groups.map((g) => (
         <section key={g.part} data-testid={`s2e4-lego-part-${g.part || '_'}`}>
           {g.name && <h3 className="lg-part-name">{g.name}</h3>}
@@ -52,8 +56,10 @@ export function SolutionSteps({ groups }: { groups: SolutionGroup[] }) {
             <ol>
               {g.steps.map((s) => (
                 <li key={s.sid} data-testid="s2e4-lego-step" data-sid={s.sid}>
-                  <OriginTag origin={s.origin} />
-                  <FigureText text={s.text} />
+                  <OriginIcon origin={s.origin} />
+                  <div>
+                    <FigureText text={s.text} />
+                  </div>
                 </li>
               ))}
             </ol>
@@ -63,7 +69,7 @@ export function SolutionSteps({ groups }: { groups: SolutionGroup[] }) {
               <b>Kết quả:</b>{' '}
               {g.result.value && <MathText text={typesetPlain(g.result.value)} inline />}
               {g.result.value && g.result.text && ' · '}
-              {g.result.text && <MathText text={typesetSolution(g.result.text)} inline />} <OriginTag origin={g.result.origin} />
+              {g.result.text && <MathText text={typesetSolution(g.result.text)} inline />} <OriginIcon origin={g.result.origin} />
             </div>
           )}
           {g.match && <Match match={g.match} />}

@@ -1,18 +1,22 @@
 /** SOL-S1: lời giải chia bước có nhãn nguồn (PO-86, PO-88; FE-BE-CONTRACT §10). Phần dựng dữ liệu cho khối lời giải. */
 import type { Item, SolutionPart, StepOrigin } from './types.ts';
 
-/** Thẻ có chữ ở từng bước và ở kết quả (BR-S1-01). */
+/** Tên của hai icon nguồn: nhãn trợ năng, chú thích và dòng chú giải (PO-112). */
 export const ORIGIN_TEXT: Record<StepOrigin, string> = { source: 'Từ tài liệu', ai: 'AI soạn' };
+
+/** PO-111: đề, đáp số và lời giải đều do AI soạn (máy chủ quyết bằng `aiComposed`). */
+export const AI_FULL = 'AI soạn 100%';
 
 export const NOT_SOLVED = 'Tài liệu không giải ý này';
 
-type Head = Pick<Item, 'solutionOrigin' | 'solutionSource' | 'source' | 'sourcePage'>;
+type Head = Pick<Item, 'solutionOrigin' | 'solutionSource' | 'source' | 'sourcePage' | 'aiComposed'>;
 
 /**
  * Đầu khối (BR-S1-02, BR-S1-06). Chuỗi cũ (`solutionOrigin` null) theo nhãn hiện có và không có trang;
  * 'nguoi-dung' chỉ đến từ lời giải AI đã đủ lượt kiểm.
  */
-export function solutionHead({ solutionOrigin, solutionSource, source, sourcePage }: Head): string | null {
+export function solutionHead({ solutionOrigin, solutionSource, source, sourcePage, aiComposed }: Head): string | null {
+  if (aiComposed) return AI_FULL;
   const origin = solutionOrigin ?? (solutionSource === 'nguon' ? 'source' : solutionSource && 'ai');
   if (!origin) return null;
   if (origin === 'ai') return ORIGIN_TEXT.ai;
@@ -148,4 +152,16 @@ export function solutionGroups(parts: SolutionPart[] | null | undefined, flag: s
       unsolved: p.steps.length === 0,
     };
   });
+}
+
+/** PO-112: các nguồn đang có icon trong khối (bước và dòng kết quả đang hiện), để chú giải không liệt kê icon thừa. */
+export function usedOrigins(groups: SolutionGroup[]): StepOrigin[] {
+  const used = new Set(groups.flatMap((g) => [...g.steps.map((s) => s.origin), ...(g.result ? [g.result.origin] : [])]));
+  return (['ai', 'source'] as const).filter((o) => used.has(o));
+}
+
+/** PO-110: chữ của thẻ lớp; null = chưa xác định (hoặc máy chủ chưa gửi trường) thì không có thẻ, không đoán. */
+export function gradeLabel({ grades, gradesLegacy }: Pick<Item, 'grades' | 'gradesLegacy'>): string | null {
+  if (!grades?.length) return null;
+  return `Lớp ${grades.join(', ')}${gradesLegacy ? ' · chương trình cũ' : ''}`;
 }

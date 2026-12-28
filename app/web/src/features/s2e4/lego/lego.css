@@ -505,7 +505,7 @@
     max-height: calc(4lh + 16px);
   }
 }
-/* SOL-S1: đầu khối nguồn (tách khỏi câu trạng thái) và lời giải chia bước, thẻ nguồn đứng trên chữ của bước. */
+/* SOL-S1: đầu khối nguồn (tách khỏi câu trạng thái) và lời giải chia bước, icon nguồn đứng cùng hàng với số bước (PO-112). */
 .lg-origin {
   margin: 0;
   font-family: var(--font-math);
@@ -533,6 +533,43 @@
 }
 .lg-solsteps li::marker {
   font-weight: 700;
+}
+/* PO-112: icon nổi bên trái; khối chữ (cuộn ngang) tự nằm cạnh icon, không xuống dòng riêng. */
+.lg-page .chip.lg-origin-ic {
+  padding: 3px;
+  vertical-align: middle;
+}
+.lg-origin-ic svg,
+.lg-origin .chip svg {
+  width: var(--ic-chip);
+  height: var(--ic-chip);
+  flex: none;
+}
+.lg-solsteps li > .lg-origin-ic {
+  float: left;
+  margin: 0.3em 8px 0 0;
+}
+.lg-solsteps li::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.lg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  color: var(--muted);
+}
+.lg-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 .lg-result {
   margin-top: 8px;

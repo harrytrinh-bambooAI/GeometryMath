@@ -12,9 +12,11 @@ import { ProposalPanel } from '../ProposalPanel.tsx';
 import { FigureText } from './FigureText.tsx';
 import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
-import { answerBox, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
+import { AI_FULL, answerBox, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
+import { GradeChip } from './GradeChip.tsx';
+import { OriginGlyph } from './OriginIcon.tsx';
 import { Match, SolutionSteps, Warnings } from './SolutionSteps.tsx';
-import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
+import type { CheckResult, Draft, Item, SolutionSource, Suggestion } from './types.ts';
 
 export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
 
@@ -53,6 +55,7 @@ interface Solved {
   confirmed: number;
   threshold: number;
   reported: boolean;
+  aiComposed?: boolean;
 }
 
 /** Nhãn nguồn + lời giải + mời kiểm (lời giải luôn đứng trước nút kiểm). */
@@ -82,7 +85,8 @@ export function SolutionBlock({
   const reported = result?.reported ?? value.reported;
   const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported, mixedAiParts(item?.solutionParts));
   const groups = solutionGroups(item?.solutionParts, item?.flag);
-  const head = item && solutionHead({ ...item, solutionSource: source });
+  // bản nháp không có `item`: chỉ có đầu khối khi AI soạn cả đề (PO-111)
+  const head = item ? solutionHead({ ...item, solutionSource: source }) : value.aiComposed ? AI_FULL : null;
   if ((!value.solution && !groups.length) || !label) return null;
   const check = (verdict: Verdict) => {
     tried.current = verdict;
@@ -113,7 +117,14 @@ export function SolutionBlock({
     <div className="lg-solution" data-testid="s2e4-lego-solution">
       {head && (
         <p className="lg-origin" data-testid="s2e4-lego-origin">
-          {head}
+          {head === AI_FULL ? (
+            <span className="chip yel">
+              <OriginGlyph origin="ai" />
+              {head}
+            </span>
+          ) : (
+            head
+          )}
         </p>
       )}
       <p className={`lg-label ${label.kind}`} data-testid="s2e4-lego-source">
@@ -189,7 +200,7 @@ export function ItemPanel({
 }: {
   code: string;
   /** Đề đã có sẵn từ gợi ý: hiện ngay trong lúc tải bài đầy đủ. */
-  preview: { stem: string; parts: string[] };
+  preview: Pick<Suggestion, 'stem' | 'parts' | 'grades' | 'gradesLegacy'>;
   exact: boolean;
   chips: React.ReactNode;
   primary: Primary;
@@ -246,6 +257,7 @@ export function ItemPanel({
       <div className="s2e4-row">
         <h2 className="s2e4-h">{exact ? 'Đề bài' : 'Bài gần nhất'}</h2>
         <span className="s2e4-grow" />
+        <GradeChip of={item?.grades ? item : preview} />
         {chips}
       </div>
       <Statement stem={item?.stem ?? preview.stem} parts={[...(item?.parts ?? preview.parts), ...(item?.choices ?? [])]} />
@@ -470,7 +482,7 @@ export function DraftPanel({
           extra={undo}
           format={typesetEquation}
         >
-          {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai', confirmed: 0, reported: false, myVerdict: null }} checkRef={draft.id} locked collapsed />}
+          {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai', confirmed: 0, reported: false, myVerdict: null, aiComposed: false }} checkRef={draft.id} locked collapsed />}
           {waiting}
         </ProposalPanel>
       ) : (
