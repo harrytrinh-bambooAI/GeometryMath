@@ -33,3 +33,5 @@
 {"id": "lop11-290", "ai": "nguon-chi-ghi-dap-an: nguồn chỉ ghi \"Chọn đáp án D\""}
 {"id": "lop11-278", "ai": "nguon-chi-ghi-dap-an: trang web chỉ ghi \"Đáp án: A\""}
 {"id": "lop11-136", "segs": [["a", "a) Cho hai"], ["b", "b) Ta có $(P)"]]}
+{"id": "l11d3-114", "segs": [["a", "a) Ta có $(ABC)"], ["b", "c) Ta có $S_{AMN}"], ["c", "c) Dễ thấy"]]}
+{"id": "oxyz-042", "segs": [["a", "Chọn hệ trục tọa độ $Oxyz$"], ["b", "b) Tính khoảng cách"]]}

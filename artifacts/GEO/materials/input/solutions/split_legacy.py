@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""split_legacy.py · Phiên bản: v1.00 · 2026-12-28 · (BA) Kane · K-GEOSOL56
+"""split_legacy.py · Phiên bản: v1.01 · 2026-12-28 · (BA) Kane · K-GEOSOL56, K-GEOSOL60
 
 Tách lời giải cũ (MỘT chuỗi: items.solution, chồng solfix/ như app) thành bước, GIỮ NGUYÊN VĂN.
 Script chỉ CẮT; phần được bỏ nằm trong REMOVE (khai báo dưới), --check kiểm độc lập.
 
-  python3 split_legacy.py                 # sinh lại mọi source/cu-<lô>.jsonl + worklist/legacy-ai.jsonl, legacy-todo.jsonl
-  python3 split_legacy.py --lot lop11d4   # chỉ ghi lô này (danh sách worklist vẫn tính đủ)
+  python3 split_legacy.py                 # chạy thử, KHÔNG ghi gì
+  python3 split_legacy.py --write         # ghi mọi source/cu-<lô>.jsonl + worklist/legacy-ai.jsonl, legacy-todo.jsonl
+  python3 split_legacy.py --write --lot lop11d4   # chỉ ghi lô này (danh sách worklist vẫn tính đủ)
+Dòng cu- đã có bước / kết quả nhãn `ai` không bao giờ bị ghi đè.
   python3 split_legacy.py --check         # bất biến nguyên văn + đủ 2.159 id (exit 1 nếu lỗi)
   python3 split_legacy.py --report
   python3 split_legacy.py --selftest
 
 Tệp vào làm tay (worklist/):
   legacy-cuts.jsonl  {"id", "cuts": {"a": ["mấy chữ đầu của bước", …], …}, "ai": lí do, "missing": [ý]}
-  legacy-chep.jsonl  {"id", "page", "parts": {"": [bước, …]}, "result_text": {"": …}, "note"} (chép từ PDF)
+  legacy-chep.jsonl  {"id", "page", "parts": {"": [bước, …]}, "note"} (chép từ PDF)
+  legacy-restate.jsonl  {"id", "parts": [ý chỉ chép lại mệnh đề / câu hỏi → coi là ý thiếu], "why"}
 """
 import collections as C, glob, json, os, re, sys
 import check_solutions as cs
@@ -72,6 +75,18 @@ def load():
                 done |= {r['id'] for r in jl(f)}
     old = [i for i in items if i not in done]
     return items, lot, fix, old
+
+
+def has_ai(row):
+    return any(st.get('origin') == 'ai' for p in row['parts'] for st in p['steps']) \
+        or any(p['result'].get('origin') == 'ai' for p in row['parts'])
+
+
+def merge(new, disk):
+    """Dòng sẽ ghi: dòng trên đĩa đã có phần `ai` thắng dòng sinh lại (kể cả khi lần này không sinh ra nó)."""
+    keep = {r['id']: r for r in disk if has_ai(r)}
+    out = [keep.pop(r['id'], r) for r in new]
+    return out + list(keep.values()), sorted(r['id'] for r in disk if has_ai(r))
 
 
 def effective(items, fix, i):
@@ -291,7 +306,7 @@ def auto_parts(s, ids):
     if meaningful(pre):
         if idx == 0:
             bounds[have[0]].insert(0, (0, lab[have[0]][0]))
-            notes.append('phần dẫn chung đặt ở ý đầu')
+            notes.append('phần dẫn chung của nguồn nằm ở ý %s' % have[0])
         elif idx == 1 and len(pre) >= 40:
             bounds[ids[0]] = [(0, lab[have[0]][0])]
             notes.append('ý %s của nguồn không ghi nhãn' % ids[0])
@@ -368,7 +383,7 @@ def concluding(t):
     return bool(re.match(r'(?:Vậy|Suy ra|Do đó|Kết luận|KL)\b', t))
 
 
-def build(item, i, parts, notes, by_page, method_note):
+def build(item, i, parts, notes, by_page, method_note, restate=()):
     """parts {ý: [bước]} -> (dòng | None, ý thiếu[])."""
     ids = list(parts)
     fmt = item['format']
@@ -387,6 +402,14 @@ def build(item, i, parts, notes, by_page, method_note):
         elif steps and CONCL.fullmatch(steps[-1]):
             cut, where = steps.pop(), 'cut-tail'
         body = ''.join(steps)
+        if k in restate:
+            missing.append(k)
+            values.append(None)
+            res = {'origin': 'source', 'value': None, 'text': ''}
+            if cut is not None:
+                res.update(text=cut, text_src=where)
+            out.append({'part': k, 'steps': [], 'chep_de': steps, 'result': res})
+            continue
         bare = re.sub(r'(?:^\s*%s\s*[:.]?)' % VERDICT, '', body).strip(' .:;')
         if len(steps) == 0 or (len(steps) == 1 and (len(bare) < 4 or CONCL.fullmatch(steps[0]))):
             missing.append(k)
@@ -483,6 +506,7 @@ def split_all():
     cuts = {r['id']: r for r in jl(os.path.join(WL, 'legacy-cuts.jsonl'))}
     chep = {r['id']: r for r in jl(os.path.join(WL, 'legacy-chep.jsonl'))}
     rows, ai, todo, how = C.defaultdict(list), [], [], {}
+    restate = {r['id']: r['parts'] for r in jl(os.path.join(WL, 'legacy-restate.jsonl'))}
     for i in old:
         it, s = items[i], effective(items, fix, i)
         ids = [p['id'] for p in it.get('parts') or []] or ['']
@@ -495,7 +519,7 @@ def split_all():
             if i in chep:
                 c = chep[i]
                 row, miss = build(it, i, {k: c['parts'].get(k, []) for k in ids}, [], c['page'],
-                                  c.get('note') or 'chép nguồn từ trang PDF gốc (chuỗi cũ là chữ thô / rút gọn)')
+                                  c.get('note') or 'chép nguồn từ trang PDF gốc (chuỗi cũ là chữ thô / rút gọn)', restate.get(i, ()))
                 how[i] = 'chep'
             elif man.get('ai'):
                 to_ai(man['ai'])
@@ -519,7 +543,8 @@ def split_all():
                         continue
                     parts, notes = auto_parts(s, ids)
                     how[i] = 'tu-dong'
-                row, miss = build(it, i, parts, notes, page_of(it, fix, i), 'tách bước bằng split_legacy v1.00 từ chuỗi cũ')
+                row, miss = build(it, i, parts, notes, page_of(it, fix, i), 'tách bước bằng split_legacy v1.01 từ chuỗi cũ',
+                                  restate.get(i, ()))
                 if row and 'segs' in man:
                     order = list(dict.fromkeys(k for k, _ in man['segs']))
                     if order != [k for k in ids if k in order]:
@@ -553,10 +578,11 @@ def verbatim_errors(row, s):
     pieces = []
     order = row.get('thu_tu_nguon')
     for p in sorted(row['parts'], key=lambda p: order.index(p['part'])) if order else row['parts']:
-        r = p['result']
+        r = p['result'] if p['result'].get('origin') == 'source' else {}
         if r.get('text_src') == 'cut-head':
             pieces.append(r['text'])
-        pieces += [st['text'] for st in p['steps']]
+        pieces += p.get('chep_de', [])          # câu chép đề: giữ để không mất chữ nguồn
+        pieces += [st['text'] for st in p['steps'] if st.get('origin') == 'source']
         if r.get('text_src') == 'cut-tail':
             pieces.append(r['text'])
     cur, err = 0, []
@@ -588,8 +614,8 @@ def check():
             err.append((i, 'trùng id / id đã có lời giải / sai lô'))
             continue
         seen.add(i)
-        if r['origin'] != 'source' or any(st['origin'] != 'source' for p in r['parts'] for st in p['steps']):
-            err.append((i, 'origin phải là source'))
+        if r['origin'] != 'source' or any(st['origin'] not in ('source', 'ai') for p in r['parts'] for st in p['steps']):
+            err.append((i, 'origin phải là source / ai'))
         if i not in chep:
             err += [(i, e) for e in verbatim_errors(r, effective(items, fix, i))]
     ai = jl(os.path.join(WL, 'legacy-ai.jsonl'))
@@ -598,13 +624,14 @@ def check():
     for a in ai:
         if (a['scope'] == 'thieu-y') != (a['id'] in seen):
             err.append((a['id'], 'scope %s không khớp việc có / không có dòng cu-' % a['scope']))
-    err += [(i, 'bài cũ bị bỏ sót') for i in old if i not in seen and i not in aid]
+    byai = {r['id'] for f in glob.glob(os.path.join(HERE, 'ai', 'cu-*.jsonl')) for r in jl(f)}
+    err += [(i, 'bài cũ bị bỏ sót') for i in old if i not in seen and i not in aid and i not in byai]
     err += [(i, 'id lạ trong legacy-ai') for i in aid if i not in old]
     for i, e in err[:30]:
         print(i, e)
     print('split_legacy --check: bài cũ %d · dòng cu- %d · legacy-ai %d (toàn bài %d) · phủ %d/%d · lỗi %d'
           % (len(old), len(seen), len(ai), sum(a['scope'] == 'toan-bai' for a in ai),
-             len(seen | set(aid)), len(old), len(err)))
+             len((seen | set(aid) | byai) & set(old)), len(old), len(err)))
     return 1 if err else 0
 
 
@@ -656,6 +683,20 @@ def selftest():
     assert miss == ['b'] and row['flag'] == 'nguon-giai-mot-phan' and row['final'] is None and not verbatim_errors(row, s)
     assert garbled('a\n' * 20) and not garbled('Ta có $x=1$.')
     assert cut_parts('Ta có x. Lại có y', [''], {'': ['Ta có', 'Lại']}) == {'': ['Ta có x.', 'Lại có y']}
+    # dòng trộn: bước ai chèn giữa bước source vẫn qua kiểm; sửa bước source thì vẫn bị bắt
+    s = 'Ta có $x=1$. Vậy $y=2$.'
+    row, _ = build(item, 'x', auto_parts(s, [''])[0], [], 1, 'n')
+    row['parts'][0]['steps'].insert(1, {'sid': 's2', 'origin': 'ai', 'text': 'Vì $y=2x$.'})
+    assert not verbatim_errors(row, s) and has_ai(row)
+    plain, _ = build(item, 'x', auto_parts(s, [''])[0], [], 1, 'n')
+    assert not has_ai(plain) and merge([plain], [row])[0] == [row] and merge([], [row])[0] == [row]
+    assert merge([plain], [plain])[0] == [plain]
+    row['parts'][0]['steps'][0]['text'] = 'Ta có $x=3$.'
+    assert verbatim_errors(row, s)
+    s = 'a) Ta có $x=1$ nên đúng.\nb) Đúng: $AB$.'
+    row, miss = build({'format': 'DS', 'answer': 'a) Đúng, b) Đúng', 'file': 'f', 'parts': []}, 'x',
+                      auto_parts(s, ['a', 'b'])[0], [], 1, 'n', ['b'])
+    assert miss == ['b'] and row['parts'][1]['steps'] == [] and not verbatim_errors(row, s)
     print('selftest: đạt')
 
 
@@ -666,16 +707,35 @@ def main(a):
         return check()
     if a[:1] == ['--report']:
         return report()
+    bad = [x for n, x in enumerate(a) if x not in ('--write', '--lot') and (n == 0 or a[n - 1] != '--lot')]
+    if bad:
+        print('cờ không hiểu:', ' '.join(bad))
+        return 2
+    lot = a[a.index('--lot') + 1] if '--lot' in a else None
     rows, ai, todo, how = split_all()
-    lot = a[1] if a[:1] == ['--lot'] else None
-    for l, r in rows.items():
-        if not lot or l == lot:
-            write(os.path.join(HERE, 'source', 'cu-%s.jsonl' % l), r)
-    write(os.path.join(WL, 'legacy-ai.jsonl'), ai)
-    write(os.path.join(WL, 'legacy-todo.jsonl'), todo)
-    h = C.Counter(how[r['id']] for v in rows.values() for r in v)
-    print('dòng %d %s · legacy-ai %d · todo %d' % (sum(map(len, rows.values())), dict(h), len(ai), len(todo)))
-    print(C.Counter(t['why'].split(':')[0].split(' %')[0] for t in todo).most_common(20))
+    disk = C.defaultdict(list)
+    for l, r in cu_rows():
+        disk[l].append(r)
+    kept = []
+    for l in sorted(set(rows) | set(disk)):
+        out, ids = merge(rows.get(l, []), disk.get(l, []))
+        kept += ids
+        rows[l] = out
+    for r in (r for v in rows.values() for r in v if r['id'] in kept):     # danh sách chờ AI theo dòng thật
+        ai = [x for x in ai if x['id'] != r['id']]
+        miss = [p['part'] for p in r['parts'] if not p['steps']]
+        if miss:
+            ai.append({'id': r['id'], 'scope': 'thieu-y', 'missing_parts': miss, 'reason': 'nguon-giai-mot-phan'})
+    if '--write' in a:
+        for l, v in rows.items():
+            if not lot or l == lot:
+                write(os.path.join(HERE, 'source', 'cu-%s.jsonl' % l), v)
+        write(os.path.join(WL, 'legacy-ai.jsonl'), ai)
+        write(os.path.join(WL, 'legacy-todo.jsonl'), todo)
+    h = C.Counter(how.get(r['id']) for v in rows.values() for r in v)
+    print('%s: dòng %d %s · legacy-ai %d · todo %d · giữ nguyên vì có phần ai: %d %s'
+          % ('ĐÃ GHI' if '--write' in a else 'CHẠY THỬ, không ghi (thêm --write)', sum(map(len, rows.values())), dict(h),
+             len(ai), len(todo), len(kept), ' '.join(kept)))
 
 
 if __name__ == '__main__':
