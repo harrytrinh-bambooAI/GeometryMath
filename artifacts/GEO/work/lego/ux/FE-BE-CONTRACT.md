@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.17 · 2026-12-29
+Phiên bản: v1.18 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -315,9 +315,30 @@ Cả hai cùng đối tượng với `aiComposed`, luôn có mặt trong phản 
 
 `make lego-import` không gỡ lớp của bài chỉ vì `grade/GRADE.jsonl` thiếu dòng: bài đang có lớp mà tệp không nhắc tới thì giữ lớp cũ, báo số bài, thoát mã 1. Bài có dòng thì cập nhật theo dòng (kể cả dòng `grades: []`). Bài không còn trong kho thì gỡ lớp. Tệp vắng / rỗng: từ chối như trước.
 
+### 14.7 Dòng báo đề gốc có hình: `figureNotice` (PO-119 điểm 1; K-GEOSOL137) · việc của FE
+
+**`figureNotice: string | null`** · cả câu do máy chủ soạn, FE hiện nguyên văn, ngay trên chữ đề, mọi cỡ màn, không gấp, không nằm trong "Trao đổi":
+
+"Đề gốc có hình vẽ; app chưa hiện hình của tài liệu."
+
+| Màn đọc ở | Có câu khi | `null` khi |
+|---|---|---|
+| `Item.figureNotice` (`GET …/items/{code}`, `POST …/items/{code}/solve`) · khi mở bài | bài kho có `has_figure` = true | bài kho không có cờ; bài thầy cô tự lưu (nợ NỢ-SOL-S4-04) |
+| `session.draft.figureNotice` (cạnh `gradeWarning`) · trên bản nháp | bản nháp "Dùng bài" của bài có cờ và chữ đề đang hiện còn đúng chữ đề của bài kho (bỏ qua khác biệt khoảng trắng) | đề đã sửa hoặc đã nhận đề AI viết lại; "Tạo mới với AI"; đề dán / từ ảnh; bài tự lưu |
+
+- Trên bản nháp tính lại mỗi lần xem: hoàn tác về đúng chữ đề gốc thì câu hiện lại; còn sau khi tải lại trang.
+- Trường luôn có mặt (có thể `null`); FE coi là tuỳ chọn. Thẻ gợi ý trong `suggestions` không có trường này. Không trả ảnh hay đường dẫn ảnh.
+
+```json
+{"code":"bs2-63","stem":"Hình đa diện trong hình vẽ có bao nhiêu mặt?","figureNotice":"Đề gốc có hình vẽ; app chưa hiện hình của tài liệu."}
+{"draft":{"id":"…","gradeWarning":null,"figureNotice":"Đề gốc có hình vẽ; app chưa hiện hình của tài liệu."}}
+{"code":"lop11-056","figureNotice":null}
+```
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.18 | 2026-12-29 | Thêm §14.7: `Item.figureNotice`, `draft.figureNotice` (PO-119 điểm 1; K-GEOSOL137) | (Dev BE) Justin |
 | v1.17 | 2026-12-29 | §14.1 luật bỏ / loại lớp theo PO-118 và câu chỉ nói lớp 10; §8 đổi thẻ thì về trang đầu; §14.2 đáp số khi hoàn tác / tạo lại, đề trùng chữ thầy cô; §14.4 thẻ gợi ý trả `ai`; thêm §14.6 nạp tag lớp (K-GEOSOL131) | (Dev BE) Justin |
 | v1.16 | 2026-12-29 | Thêm §14.5: `draft.solutionOrigin`, `draft.gradeWarning` (PO-118 điểm 11, 13; K-GEOSOL131) | (Dev BE) Justin |
 | v1.15 | 2026-12-29 | §14.1: điều kiện của "bỏ lớp" không kèm số, ngoại lệ "khối 12 mặt cầu / nón / trụ / phẳng" (PO-117); §14.3 bản lưu nguyên văn giữ lớp bài kho; thêm §14.4 nguồn lời giải theo bước (K-GEOSOL127) | (Dev BE) Justin |
