@@ -41,6 +41,21 @@ export interface Message {
 
 export type SolutionSource = 'nguon' | 'ai' | 'nguoi-dung';
 
+export type StepOrigin = 'source' | 'ai';
+
+/** SOL-S1 (FE-BE-CONTRACT §10): một ý của lời giải chia bước. `steps` rỗng = tài liệu không giải ý này. */
+export interface SolutionPart {
+  /** "" = bài một ý. */
+  part: string;
+  /** `flagged`: báo sai từng bước, thuộc S3 (chưa dựng giao diện). */
+  steps: Array<{ sid: string; origin: StepOrigin; text: string; flagged: boolean }>;
+  /** null = chưa ra đáp số, hoặc ý không có bước; `value` null khi đề nhiều đáp án (các giá trị ở `text`). */
+  result: { origin: StepOrigin; value: string | null; text: string; flagged: boolean } | null;
+  /** S2. */
+  answerMatch: string | null;
+  answer: string | null;
+}
+
 /** temp3 = GET /items/{code}. FE thêm: `source` (dòng nguồn của bài kho). */
 export interface Item {
   code: string;
@@ -57,6 +72,15 @@ export interface Item {
   reported: boolean;
   source?: string;
   myVerdict?: 'dung' | 'sai' | null;
+  /** null = chuỗi cũ: một khối, không thẻ từng bước (BR-S1-06). */
+  solutionOrigin: StepOrigin | 'mixed' | null;
+  sourcePage: number | null;
+  versionKey: string | null;
+  solutionParts: SolutionPart[] | null;
+  /** Cờ của lời giải và phần báo sai: S2 / S3, chưa dựng giao diện. */
+  flag: string | null;
+  problemReported: boolean;
+  myReports: unknown[];
 }
 
 /** Ô chữ đọc từ ảnh (cùng hình dạng `CellView` của s2e3; khai lại để logic chạy được bằng node, không kéo theo DOM). */

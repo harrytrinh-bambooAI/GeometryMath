@@ -3,33 +3,20 @@
  * (mock v1.01 s3, s4, s5, s5b, c1, m*, n1, r2; REVIEW-DOM §6: DQ-LEGO-22, 23, 24).
  */
 import { useEffect, useRef, useState } from 'react';
-import { typesetEquation, typesetPlain, typesetSolution } from '../../../shared/math/math.ts';
+import { typesetEquation, typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { SoonButton } from '../../../shared/ui/Soon.tsx';
 import { ProposalPanel } from '../ProposalPanel.tsx';
-import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, FIGURE_NOTE, machineHint, plainFigureNotes, solutionLabel, splitFigureNotes, type Primary } from './logic.ts';
+import { FigureText } from './FigureText.tsx';
+import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
+import { solutionGroups, solutionHead } from './solution.ts';
+import { SolutionSteps } from './SolutionSteps.tsx';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
 export const btn = (on: boolean) => (on ? 'btn' : 'btn ghost');
-
-/** Đề / lời giải: dấu giữ chỗ hình của tài liệu gốc hiện thành ghi chú mờ, không phải chữ của bài. */
-function FigureText({ text }: { text: string }) {
-  const segments = splitFigureNotes(text);
-  if (!segments.some((s) => 'note' in s)) return <MathText text={typesetSolution(text)} as="div" />;
-  return segments.map((s, i) =>
-    'note' in s ? (
-      <div key={i}>
-        {s.note && `${s.note} `}
-        <em className="lg-fignote">{FIGURE_NOTE}</em>
-      </div>
-    ) : s.text.trim() ? (
-      <MathText key={i} text={typesetSolution(s.text.trim())} as="div" />
-    ) : null,
-  );
-}
 
 export function Statement({ stem, parts }: { stem: string; parts: string[] }) {
   return (
@@ -74,9 +61,12 @@ export function SolutionBlock({
   checkRef,
   locked = false,
   collapsed = false,
+  item,
   onChecked,
 }: {
   value: Solved;
+  /** Bài kho (SOL-S1): đầu khối nguồn + lời giải chia bước. Bản nháp chưa có thẻ từng bước (S5, S6). */
+  item?: Item;
   checkRef: string;
   locked?: boolean;
   collapsed?: boolean;
@@ -91,7 +81,9 @@ export function SolutionBlock({
   const source = result?.source ?? value.solutionSource;
   const reported = result?.reported ?? value.reported;
   const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported);
-  if (!value.solution || !label) return null;
+  const groups = solutionGroups(item?.solutionParts);
+  const head = item && solutionHead({ ...item, solutionSource: source });
+  if ((!value.solution && !groups.length) || !label) return null;
   const check = (verdict: Verdict) => {
     tried.current = verdict;
     setBusy(true);
@@ -106,13 +98,20 @@ export function SolutionBlock({
       .catch(setError)
       .finally(() => setBusy(false));
   };
-  const text = (
+  const text = groups.length ? (
+    <SolutionSteps groups={groups} />
+  ) : (
     <div className="lg-sol" data-math>
-      <FigureText text={value.solution} />
+      <FigureText text={value.solution ?? ''} />
     </div>
   );
   return (
     <div className="lg-solution" data-testid="s2e4-lego-solution">
+      {head && (
+        <p className="lg-origin" data-testid="s2e4-lego-origin">
+          {head}
+        </p>
+      )}
       <p className={`lg-label ${label.kind}`} data-testid="s2e4-lego-source">
         <Icon name={label.kind === 'ai' ? 'warn' : 'file'} inline />
         {label.text}
@@ -226,7 +225,7 @@ export function ItemPanel({
   };
   const failed = error !== null;
   const solve = () => ask('solve');
-  const missing = item !== null && !item.solution;
+  const missing = item !== null && !item.solution && !item.solutionParts?.length;
   // Đang lỗi thì "Thử lại" là nút chính duy nhất; đang gõ thì không nút nào ở đây (DQ-LEGO 6.3).
   const main = failed ? null : primary;
   const create = onCreate && (
@@ -259,6 +258,7 @@ export function ItemPanel({
       {item && <SolutionBlock
           key={item.code}
           value={item}
+          item={item}
           checkRef={item.code}
           collapsed={!exact}
           // đáp số phía trên đổi màu theo lượt vừa kiểm, không đợi tải lại

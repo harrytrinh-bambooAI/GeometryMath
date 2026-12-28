@@ -41,3 +41,7 @@
 .mt-list > li .mt-blocks {
   text-indent: 0;
 }
+/* Gạch chéo của \ne, \not là glyph riêng của KaTeX_Main; `.katex { font-family }` ở base.css làm nó thành "≣". */
+.katex .rlap > .katex-inner {
+  font-family: KaTeX_Main;
+}

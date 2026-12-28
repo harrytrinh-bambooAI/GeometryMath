@@ -501,3 +501,36 @@
     max-height: calc(4lh + 16px);
   }
 }
+/* SOL-S1: đầu khối nguồn (tách khỏi câu trạng thái) và lời giải chia bước, thẻ nguồn đứng trên chữ của bước. */
+.lg-origin {
+  margin: 0;
+  font-family: var(--font-math);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.lg-solsteps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.lg-solsteps section {
+  min-width: 0;
+}
+.lg-part-name {
+  margin: 0 0 4px;
+  font-size: 1em;
+}
+.lg-solsteps ol {
+  margin: 0;
+  padding-left: 1.6em;
+}
+.lg-solsteps li + li {
+  margin-top: 8px;
+}
+.lg-solsteps li::marker {
+  font-weight: 700;
+}
+.lg-result {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
