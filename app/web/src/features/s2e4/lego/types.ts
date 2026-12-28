@@ -146,6 +146,9 @@ export interface Draft {
   staleAnswer?: string | null;
   /** PO-111 (FE-BE-CONTRACT §14.2). */
   aiComposed?: boolean;
+  /** PO-118 điểm 11, 13 (FE-BE-CONTRACT §14.5). */
+  solutionOrigin?: StepOrigin | 'mixed' | null;
+  gradeWarning?: string | null;
   /** Vì sao máy để "Cần xem lại" (vd. toạ độ do AI tự đặt); null = không có lý do riêng. */
   machineNote?: string | null;
   proposal: Proposal | null;

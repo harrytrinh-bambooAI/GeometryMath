@@ -56,6 +56,8 @@ interface Solved {
   threshold: number;
   reported: boolean;
   aiComposed?: boolean;
+  /** Chỉ bản nháp: nguồn theo bước (bài kho dùng `item.solutionOrigin`). */
+  solutionOrigin?: Draft['solutionOrigin'];
 }
 
 /** Nhãn nguồn + lời giải + mời kiểm (lời giải luôn đứng trước nút kiểm). */
@@ -85,7 +87,7 @@ export function SolutionBlock({
   const reported = result?.reported ?? value.reported;
   const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported, mixedAiParts(item?.solutionParts));
   const groups = solutionGroups(item?.solutionParts, item?.flag);
-  const head = item ? solutionHead({ ...item, solutionSource: source }) : draftHead(source, value.aiComposed);
+  const head = item ? solutionHead({ ...item, solutionSource: source }) : draftHead(source, value.aiComposed, value.solutionOrigin);
   if ((!value.solution && !groups.length) || !label) return null;
   const check = (verdict: Verdict) => {
     tried.current = verdict;
@@ -383,6 +385,12 @@ export function DraftPanel({
           </span>
           {aiMock && <span className="chip yel">AI soạn (giả lập)</span>}
         </div>
+        {draft.gradeWarning && (
+          <p className="lg-label ai" role="status" data-testid="s2e4-lego-draft-grade-warning">
+            <Icon name="warn" inline />
+            {draft.gradeWarning}
+          </p>
+        )}
         {hint && (
           <p className="lg-small" data-testid="s2e4-lego-machine-note">
             {hint}
@@ -481,7 +489,7 @@ export function DraftPanel({
           extra={undo}
           format={typesetEquation}
         >
-          {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai', confirmed: 0, reported: false, myVerdict: null, aiComposed: false }} checkRef={draft.id} locked collapsed />}
+          {p.solution && <SolutionBlock value={{ ...draft, solution: p.solution, solutionSource: 'ai', confirmed: 0, reported: false, myVerdict: null, aiComposed: false, solutionOrigin: null }} checkRef={draft.id} locked collapsed />}
           {waiting}
         </ProposalPanel>
       ) : (

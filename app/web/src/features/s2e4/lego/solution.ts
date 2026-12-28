@@ -7,6 +7,8 @@ export const ORIGIN_TEXT: Record<StepOrigin, string> = { source: 'Từ tài li�
 /** PO-111: đề, đáp số và lời giải đều do AI soạn (máy chủ quyết bằng `aiComposed`). */
 export const AI_FULL = 'AI soạn 100%';
 
+const WITH_AI = ' · có bước AI bổ sung';
+
 export const NOT_SOLVED = 'Tài liệu không giải ý này';
 
 type Head = Pick<Item, 'solutionOrigin' | 'solutionSource' | 'source' | 'sourcePage' | 'aiComposed'>;
@@ -24,12 +26,17 @@ export function solutionHead({ solutionOrigin, solutionSource, source, sourcePag
   // PO-99: nhãn đã ghi đúng trang của lời giải thì không ghi lại.
   const said = sourcePage != null && new RegExp(`trang\\s*${sourcePage}(?!\\d)`, 'iu').test(source ?? '');
   const page = solutionOrigin && sourcePage != null && !said ? ` · lời giải ở trang ${sourcePage}` : '';
-  return `${from}${page}${origin === 'mixed' ? ' · có bước AI bổ sung' : ''}`;
+  return `${from}${page}${origin === 'mixed' ? WITH_AI : ''}`;
 }
 
 /** Đầu khối của bản nháp (không có `item`): 'nguoi-dung' chỉ đến từ lời giải AI đã đủ lượt kiểm (PO-111, AC-S4-32). */
-export const draftHead = (source: Item['solutionSource'], aiComposed?: boolean): string | null =>
-  aiComposed ? AI_FULL : source && source !== 'nguon' ? ORIGIN_TEXT.ai : null;
+export const draftHead = (source: Item['solutionSource'], aiComposed?: boolean, origin?: Item['solutionOrigin']): string | null => {
+  if (aiComposed) return AI_FULL;
+  // PO-118 điểm 11: chữ theo nguồn các bước; bản nháp không ghi tên tài liệu và trang
+  if (origin === 'source') return ORIGIN_TEXT.source;
+  if (origin === 'mixed') return `${ORIGIN_TEXT.source}${WITH_AI}`;
+  return origin === 'ai' || (source && source !== 'nguon') ? ORIGIN_TEXT.ai : null;
+};
 
 /** PO-100: lời giải trộn thì trả tên các ý có bước hoặc kết quả AI ([] với bài một ý); không trộn thì null. */
 export function mixedAiParts(parts: SolutionPart[] | null | undefined): string[] | null {

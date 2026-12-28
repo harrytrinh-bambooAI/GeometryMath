@@ -288,3 +288,24 @@ test('@AC-SOL-S1-12 không phải giáo viên thì không đọc được lời 
   expect(r.status()).toBe(403);
   expect(await r.text()).not.toMatch(/solutionParts|Từ tài liệu|sid/);
 });
+
+test('PO-118 ví dụ 11 (CR-S4-23): đầu khối bản nháp từ bài kho ghi nguồn theo bước, không tên tài liệu và trang', async ({ page, request }, info) => {
+  for (const [code, origin, head] of [
+    ['lop11-056', 'mixed', 'Từ tài liệu · có bước AI bổ sung'],
+    [D1, 'source', 'Từ tài liệu'],
+  ] as const) {
+    await openItem(page, request, 37, info, [code, D2]);
+    const done = page.waitForResponse((r) => r.url().endsWith('/use'));
+    await page.getByTestId('s2e4-lego-use').click();
+    const r = await done;
+    expect(r.status()).toBe(200);
+    expect(((await r.json()) as { draft: { solutionOrigin: string } }).draft.solutionOrigin).toBe(origin);
+    await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
+    await expect(page.getByTestId('s2e4-lego-origin').last()).toHaveText(head);
+    await page.unrouteAll({ behavior: 'wait' });
+    const shots = process.env.GEO_LOC_SHOTS;
+    if (shots && origin === 'mixed' && info.project.name === 'ui-chromium') {
+      await page.screenshot({ path: `${shots}/that-nhap-tu-bai-tron.png`, animations: 'disabled', fullPage: true });
+    }
+  }
+});

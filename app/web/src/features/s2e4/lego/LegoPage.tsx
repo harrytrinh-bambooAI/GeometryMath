@@ -10,7 +10,7 @@ import { GradeEmptyCard, GradeNotice, GradeRow } from './GradeFilter.tsx';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
-import { ACCEPT_BUSY, asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, primaryAction, viewKind, type Primary } from './logic.ts';
+import { ACCEPT_BUSY, asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, noticeLine, primaryAction, viewKind, type Primary } from './logic.ts';
 import { prepareImage } from './prepareImage.ts';
 import { redrawOnCanvas } from './redrawOnCanvas.ts';
 import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
@@ -445,7 +445,7 @@ export function LegoPage() {
       ) : (
         searching()
       )}
-      {narrow && !busy && <GradeNotice text={session.gradeNotice} />}
+      {narrow && !busy && <GradeNotice text={noticeLine(session)} />}
       {notice && (
         <p className="lg-small" role="status" data-testid="s2e4-lego-notice">
           {notice}

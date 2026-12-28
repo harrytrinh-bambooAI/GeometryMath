@@ -278,3 +278,52 @@ test('390 px: ô nhập nằm trọn phía trên thanh điều hướng, đủ c
   const dir = process.env.GEO_LOC_SHOTS;
   if (dir && info.project.name === 'ui-chromium') await page.screenshot({ path: `${dir}/that-loc-390-o-nhap.png`, animations: 'disabled' });
 });
+
+test('PO-118 ví dụ 12 (CR-S4-25): 390 px, phiên mới gõ "bỏ lọc lớp" thì câu hỏi về hình hiện đúng một lần', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, request, 37, info);
+  const s = await say(page, 'bỏ lọc lớp');
+  const question = s.next!.question;
+  const card = page.getByTestId('s2e4-lego-question');
+  await expect(card).toContainText(question);
+  await expect(page.getByTestId('s2e4-lego-unknown')).toHaveCount(0);
+  await expect(page.getByTestId('s2e4-lego-grade-ten')).toHaveCount(0);
+  // ô trao đổi đang gấp nên câu trong đó không tính
+  await expect(page.getByTestId('s2e4-lego').getByText(question).filter({ visible: true })).toHaveCount(1);
+  const dir = process.env.GEO_LOC_SHOTS;
+  if (dir && info.project.name === 'ui-chromium') await page.screenshot({ path: `${dir}/that-bo-loc-lop-mot-cau-hoi.png`, animations: 'disabled', fullPage: true });
+});
+
+// AI giả lập chỉ dựng được đề lớp 11 nên ví dụ 13 của PO-118 chạy đảo lớp: lọc lớp 12, đề ra lớp 11
+const OFF_GRADE = 'Đề vừa tạo được xếp lớp 11, không phải lớp 12 đang lọc. Thầy cô kiểm lại trước khi dùng.';
+
+test('PO-118 ví dụ 13: 390 px, đề AI khác lớp đang lọc thì một dòng cảnh báo ngay trên chữ đề, còn sau khi tải lại, mất khi bỏ thẻ lớp', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, request, 38, info);
+  await say(page, `${EXAMPLE} Lớp 12.`);
+  await say(page, EXAMPLE_ASK);
+  const inEmptyCard = page.getByTestId('s2e4-lego-grade-empty').getByRole('button', { name: 'Tạo mới với AI' });
+  await answered(page, '/create', () => page.getByTestId('s2e4-lego-create').or(inEmptyCard).first().click());
+
+  const draft = page.getByTestId('s2e4-lego-draft');
+  const warning = draft.getByTestId('s2e4-lego-draft-grade-warning');
+  const check = async () => {
+    await expect(warning).toHaveText(OFF_GRADE);
+    await expect(warning).toBeVisible();
+    const title = (await draft.getByRole('heading', { name: 'Bản nháp' }).boundingBox())!;
+    const line = (await warning.boundingBox())!;
+    const statement = (await draft.locator('.lg-text').boundingBox())!;
+    expect(line.y).toBeGreaterThanOrEqual(title.y + title.height);
+    expect(line.y + line.height).toBeLessThanOrEqual(statement.y);
+  };
+  await check();
+  const dir = process.env.GEO_LOC_SHOTS;
+  if (dir && info.project.name === 'ui-chromium') await page.screenshot({ path: `${dir}/that-canh-bao-lop-390.png`, animations: 'disabled', fullPage: true });
+  await page.reload();
+  await check();
+
+  await gradeTag(page).click();
+  await answered(page, '/layers', () => page.getByRole('button', { name: 'Bỏ điều kiện này' }).click());
+  await expect(draft).toBeVisible();
+  await expect(warning).toHaveCount(0);
+});

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons, noticeLine } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -243,6 +243,17 @@ test('BUG-LEGO-03: đáp số bài kho chỉ coi là đã kiểm khi lời giả
 test('BUG-LEGO-04: khối đề, đáp số, lời giải không đẩy trang rộng hơn màn', () => {
   assert.match(css, /\.lg-page :is\(\.lg-text, \.lg-answer, \.lg-sol[^)]*\) \{[^}]*max-width: 100%;[^}]*overflow-x: auto;/);
   assert.match(css, /\.lg-solution[^{]*\{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
+});
+
+test('PO-118 điểm 12 (CR-S4-25): câu báo trùng câu hỏi trong thẻ thì không hiện lần hai', () => {
+  const next = { facet: 'H', question: 'Thầy cô muốn hình gì?', options: [] };
+  const asked = session({ messages: [{ role: 'teacher', text: 'bỏ lọc lớp' }], next, gradeNotice: next.question });
+  assert.equal(noticeLine(asked), null);
+  // câu báo khác câu hỏi thì giữ
+  assert.equal(noticeLine({ ...asked, gradeNotice: 'Kho chưa có bài lớp 10.' }), 'Kho chưa có bài lớp 10.');
+  // đang có bản nháp thì thẻ câu hỏi không hiện, giữ câu báo
+  assert.equal(noticeLine({ ...asked, draft: {} as never }), next.question);
+  assert.equal(noticeLine({ ...asked, gradeNotice: null }), null);
 });
 
 test('BUG-LEGO-06: câu chưa nhận ra hình thì không nút gợi ý nào tô đậm', () => {

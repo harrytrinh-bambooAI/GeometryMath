@@ -313,3 +313,33 @@ test('BUG-LEGO-11 trùng y hệt bài đã lưu: không đưa nút "Vẫn lưu b
   await expect(page.getByTestId('s2e4-lego-duplicate')).toContainText('đã lưu rồi');
   await expect(page.getByTestId('s2e4-lego-save-anyway')).toHaveCount(0);
 });
+
+test('AC-S4-33, AC-S4-47: nhận nguyên văn đề xuất chỉnh đề thì "AI soạn 100%" còn, hoàn tác vẫn còn', async ({ page, request }, info) => {
+  await open(page, request, 38, info);
+  await createDraft(page);
+  const head = page.getByTestId('s2e4-lego-origin');
+  await expect(head).toHaveText('AI soạn 100%');
+  const draft = page.getByTestId('s2e4-lego-draft');
+  await say(page, 'thêm câu tính thể tích');
+  await click(page, 's2e4-accept', '/accept');
+  await expect(draft).toContainText('Tính thể tích');
+  await expect(head).toHaveText('AI soạn 100%');
+  await click(page, 's2e4-lego-undo', '/undo');
+  await expect(draft).not.toContainText('Tính thể tích');
+  await expect(head).toHaveText('AI soạn 100%');
+});
+
+test('AC-S4-49: sửa chữ đề xuất rồi nhận thì "AI soạn", hoàn tác về đề AI sinh thì "AI soạn 100%" hiện lại', async ({ page, request }, info) => {
+  await open(page, request, 39, info);
+  await createDraft(page);
+  const head = page.getByTestId('s2e4-lego-origin');
+  await say(page, 'thêm câu tính thể tích');
+  await page.getByTestId('s2e4-edit').click();
+  const input = page.getByTestId('s2e4-edit-input');
+  await input.fill(`${await input.inputValue()} Làm tròn đến hàng phần mười.`);
+  await click(page, 's2e4-accept', '/accept');
+  await expect(head).toHaveText('AI soạn');
+  await click(page, 's2e4-lego-undo', '/undo');
+  await expect(page.getByTestId('s2e4-lego-draft')).not.toContainText('Làm tròn đến hàng phần mười');
+  await expect(head).toHaveText('AI soạn 100%');
+});

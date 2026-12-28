@@ -268,3 +268,13 @@ test('PO-111, AC-S4-32 (CR-S4-04): bản nháp có lời giải AI mà `aiCompos
   assert.equal(draftHead('nguon', false), null);
   assert.equal(draftHead(null, false), null);
 });
+
+test('PO-118 điểm 11: đầu khối bản nháp theo nguồn các bước, không tên tài liệu và trang', () => {
+  assert.equal(draftHead('nguon', false, 'source'), 'Từ tài liệu');
+  // `solutionSource` của bài trộn vẫn là 'ai' (FE-BE-CONTRACT §14.5): chữ theo `solutionOrigin`
+  assert.equal(draftHead('ai', false, 'mixed'), 'Từ tài liệu · có bước AI bổ sung');
+  assert.equal(draftHead('ai', false, 'ai'), 'AI soạn');
+  assert.equal(draftHead('ai', true, 'ai'), AI_FULL);
+  assert.equal(draftHead('nguoi-dung', false, 'mixed'), 'Từ tài liệu · có bước AI bổ sung');
+  assert.equal(draftHead('ai', false, null), 'AI soạn');
+});

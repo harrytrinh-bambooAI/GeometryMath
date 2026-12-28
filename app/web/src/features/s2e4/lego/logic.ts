@@ -81,6 +81,10 @@ export function viewKind(s: Session): ViewKind {
   return s.next ? 'ask' : 'near';
 }
 
+/** PO-118 điểm 12: câu báo trùng câu hỏi đang hiện trong thẻ câu hỏi thì không bày lần hai ở dòng báo. */
+export const noticeLine = (s: Session): string | null =>
+  !s.draft && viewKind(s) === 'ask' && s.gradeNotice === s.next?.question ? null : (s.gradeNotice ?? null);
+
 /** DQ-LEGO-06, 07: mỗi màn đúng một nút tô đậm. Đang gõ hoặc đang chờ thì là "Gửi". */
 export function primaryAction(s: Session, ui: { busy: boolean; failed: boolean; typing: boolean }): Primary {
   if (ui.busy || ui.typing) return 'send';
