@@ -6,7 +6,7 @@ import { MathText } from '../../../shared/math/MathText.tsx';
 import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { charCount } from '../logic.ts';
-import { GradeEmptyCard, GradeRow, GradeTenNote } from './GradeFilter.tsx';
+import { GradeEmptyCard, GradeNotice, GradeRow } from './GradeFilter.tsx';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
@@ -445,7 +445,7 @@ export function LegoPage() {
       ) : (
         searching()
       )}
-      {narrow && !busy && <GradeTenNote messages={session.messages} />}
+      {narrow && !busy && <GradeNotice text={session.gradeNotice} />}
       {notice && (
         <p className="lg-small" role="status" data-testid="s2e4-lego-notice">
           {notice}

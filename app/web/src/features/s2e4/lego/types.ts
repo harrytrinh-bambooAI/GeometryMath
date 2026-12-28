@@ -218,6 +218,8 @@ export interface Session {
   /** PO-110: nút lớp khi chưa lọc; `[]` khi đã có thẻ `G` hoặc chưa bắt đầu. */
   gradeOptions?: Choice[] | null;
   gradeEmpty?: GradeEmpty | null;
+  /** §14 v1.14: câu báo về lớp của LƯỢT VỪA GỬI (chỉ ở phản hồi POST /messages), còn lại là null. */
+  gradeNotice?: string | null;
 }
 
 /** Thân PUT /sessions/{id}/layers: toàn bộ nhãn đang giữ, theo tầng. */

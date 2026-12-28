@@ -1,6 +1,6 @@
 /** PO-110: lớp lọc ở màn soạn đề. Câu chữ, danh sách nút đều theo máy chủ (FE-BE-CONTRACT §14.1). */
 import { Icon } from '../../../shared/ui/Icon.tsx';
-import { gradeEmptyButtons, gradeTenReply, type GradeEmptyAction, type Primary } from './logic.ts';
+import { gradeEmptyButtons, type GradeEmptyAction, type Primary } from './logic.ts';
 import type { Choice, LegoAction, Session } from './types.ts';
 
 /** Hàng riêng cạnh lựa chọn bước tiếp; không thay câu hỏi đang hỏi. */
@@ -57,13 +57,12 @@ export function GradeEmptyCard({
   );
 }
 
-/** Câu "lớp 10" nằm ngoài khối trao đổi đang gấp (màn hẹp). */
-export function GradeTenNote({ messages }: { messages: Session['messages'] }) {
-  const reply = gradeTenReply(messages);
+/** Câu báo về lớp của lượt vừa gửi, bày ngoài khối trao đổi đang gấp (màn hẹp). */
+export function GradeNotice({ text }: { text?: string | null }) {
   return (
-    reply && (
+    text && (
       <p className="lg-small" role="status" data-testid="s2e4-lego-grade-ten">
-        {reply}
+        {text}
       </p>
     )
   );

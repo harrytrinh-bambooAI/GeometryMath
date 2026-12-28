@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons, gradeTenReply } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -342,10 +342,10 @@ test('PO-110: ba nút của trạng thái 0 bài theo đúng actions của máy 
   assert.deepEqual(gradeEmptyButtons(['doi-dieu-kien', 'la']).map((b) => b.action), ['doi-dieu-kien']);
 });
 
-test('PO-110: câu trả lời "lớp 10" chỉ tính khi là tin cuối của trợ lý', () => {
-  const reply = { role: 'assistant' as const, text: 'Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11.' };
-  assert.equal(gradeTenReply([...said, reply]), reply.text);
-  assert.equal(gradeTenReply([reply, ...said]), null);
-  assert.equal(gradeTenReply([...said, { role: 'assistant', text: 'Thầy cô muốn hỏi gì?' }]), null);
-  assert.equal(gradeTenReply([]), null);
+test('PO-115, PO-116 (CR-S4-11): lượt có `gradeNotice` mà chưa có thẻ thì hỏi tiếp, không phải "chưa nhận ra"', () => {
+  const next = { ...ask, facet: 'H' };
+  const gradeNotice = 'Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11.';
+  assert.equal(viewKind(session({ messages: said, next, gradeNotice })), 'ask');
+  assert.equal(viewKind(session({ messages: said, next, gradeNotice: null })), 'unrecognized');
+  assert.equal(primaryAction(session({ messages: said, next, gradeNotice }), idle), 'option');
 });

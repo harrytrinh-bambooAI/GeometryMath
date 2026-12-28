@@ -76,7 +76,8 @@ export const facetName = (facet: string) => FACET_NAMES[facet] ?? facet;
 export function viewKind(s: Session): ViewKind {
   if (s.gradeEmpty) return 'grade-empty';
   if (s.suggestions.length > 0) return s.suggestions.some((x) => x.tier === 1) ? 'matched' : 'near';
-  if (s.layers.length === 0) return s.messages.length > 0 ? 'unrecognized' : 'start';
+  // lượt chỉ nói về lớp (PO-115, PO-116): đã hiểu, hỏi tiếp hình chứ không báo "chưa nhận ra"
+  if (s.layers.length === 0 && !s.gradeNotice) return s.messages.length > 0 ? 'unrecognized' : 'start';
   return s.next ? 'ask' : 'near';
 }
 
@@ -110,12 +111,6 @@ export type GradeEmptyAction = keyof typeof GRADE_EMPTY_LABELS;
 /** PO-110: nút của trạng thái 0 bài, đúng thứ tự máy chủ gửi. */
 export const gradeEmptyButtons = (actions: string[]) =>
   actions.filter((a): a is GradeEmptyAction => Object.hasOwn(GRADE_EMPTY_LABELS, a)).map((action) => ({ action, label: GRADE_EMPTY_LABELS[action] }));
-
-/** Câu "Kho chưa có bài lớp 10…" khi là tin cuối: màn hẹp gấp khối trao đổi nên phải bày ra ngoài. */
-export function gradeTenReply(messages: Session['messages']): string | null {
-  const last = messages.at(-1);
-  return last?.role === 'assistant' && last.text.includes('chưa có bài lớp 10') ? last.text : null;
-}
 
 /** Nhãn đang giữ + một chỗ sửa (`code` null = bỏ tầng đó) thành thân yêu cầu. */
 export function layerRequest(layers: Layer[], facet: string, code: string | null): LayerRequest {
