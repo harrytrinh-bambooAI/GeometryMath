@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons, noticeLine, bubbleText } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons, noticeLine, bubbleText, mockTag } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -129,7 +129,7 @@ test('"Chốt đề" chỉ khi đề đủ đáp số, lời giải và không c
   assert.equal(canFinalize(draft({ machine: 'review' })), true);
   assert.equal(canFinalize(draft({ proposal: pending })), false);
   assert.equal(canFinalize(draft({ solution: null })), false);
-  assert.equal(canFinalize(draft({ answer: null })), false);
+  assert.equal(canFinalize(draft({ answer: null })), true); // PO-124 điểm 1
 });
 
 test('nút chính theo trạng thái nháp, sau chốt, trùng bài', () => {
@@ -380,4 +380,27 @@ test('BUG-S4-11 (PO-118 điểm 12): bong bóng bỏ câu hỏi nối ở cuối
   assert.equal(bubbleText({ ...s, suggestions: [{ tier: 1 }] as never }, said(`${BOTH} ${Q}`)), `${BOTH} ${Q}`);
   // chữ thầy cô gõ không bao giờ bị cắt
   assert.equal(bubbleText(s, { role: 'teacher', text: `${BOTH} ${Q}` }), `${BOTH} ${Q}`);
+});
+
+test('PO-124 điểm 1 (BUG-S4-06): có lời giải, không đề xuất chờ thì chốt được dù không có đáp số chung', () => {
+  for (const answer of [null, '']) {
+    assert.equal(canFinalize(draft({ answer })), true);
+    assert.equal(primaryAction(session({ phase: 'chinh-de', draft: draft({ answer }) }), idle), 'finalize');
+    assert.equal(canFinalize(draft({ answer, solution: null })), false);
+    assert.equal(canFinalize(draft({ answer, proposal: pending })), false);
+  }
+});
+
+test('PO-124 điểm 2: đáp số của bản lưu gv- luôn là "máy chưa kiểm"; bài kho giữ nguyên', () => {
+  for (const x of [{ solutionSource: 'nguon', confirmed: 0 }, { solutionSource: 'nguoi-dung', confirmed: 3 }] as const) {
+    assert.equal(answerChecked({ ...x, threshold: 3, code: 'gv-x' }), false);
+    assert.equal(answerChecked({ ...x, threshold: 3, code: 'lop11-056' }), true);
+  }
+});
+
+test('thẻ "AI soạn (giả lập)" chỉ ở bản nháp do "Tạo mới với AI" (aiComposed)', () => {
+  assert.equal(mockTag(true, { aiComposed: true }), true);
+  assert.equal(mockTag(true, { aiComposed: false }), false);
+  assert.equal(mockTag(true, {}), false);
+  assert.equal(mockTag(false, { aiComposed: true }), false);
 });

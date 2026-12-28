@@ -247,6 +247,16 @@ test('BUG-S4-11 (AC-S4-64): màn rộng, "lớp 11 và 12" thì câu hỏi về 
   await expect(page.getByText(question).filter({ visible: true })).toHaveCount(1);
 });
 
+test('PO-124 điểm 5: 390 px, mở khung trao đổi sau "lớp 11 và 12" thì câu hỏi về hình cũng chỉ hiện một lần', async ({ page, request }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, request, 31, info);
+  const asked = await say(page, 'lớp 11 và 12');
+  const question = asked.next!.question;
+  await page.getByText('Xem trao đổi').click();
+  await expect(page.getByTestId('s2e4-lego-thread').locator('li.assistant').last()).toHaveText(LESSON_11_12);
+  await expect(page.getByText(question).filter({ visible: true })).toHaveCount(1);
+});
+
 test('PO-116 điểm 1: "không lấy bài lớp 12" ra thẻ "Lớp 11"; "bỏ lọc lớp" thì thẻ lớp mất', async ({ page, request }, info) => {
   await open(page, request, 37, info);
   const only = await say(page, 'hình chóp, không lấy bài lớp 12');

@@ -4,7 +4,7 @@ import { typesetPlain } from '../../../shared/math/math.ts';
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { SoonButton } from '../../../shared/ui/Soon.tsx';
-import { btn, SolutionBlock, Statement } from './ItemPanel.tsx';
+import { btn, NoAnswer, SolutionBlock, Statement } from './ItemPanel.tsx';
 import { savedPlace, type Primary } from './logic.ts';
 import type { Draft, Duplicate, SaveResult } from './types.ts';
 
@@ -62,10 +62,12 @@ export function SavePanel({
       </section>
       <section className="card s2e4-card">
         <Statement stem={draft.stem} parts={draft.parts} />
-        {draft.answer && (
+        {draft.answer ? (
           <div className={`lg-answer${draft.machine === 'ok' ? '' : ' unchecked'}`}>
             <b>{draft.machine === 'ok' ? 'Đáp số:' : 'Đáp số (máy chưa kiểm):'}</b> <MathText text={typesetPlain(draft.answer)} inline />
           </div>
+        ) : (
+          draft.solution && <NoAnswer />
         )}
         <SolutionBlock value={draft} checkRef={saved.docId} />
       </section>

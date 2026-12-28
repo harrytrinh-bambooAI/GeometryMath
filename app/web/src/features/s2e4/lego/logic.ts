@@ -96,6 +96,9 @@ export function bubbleText(s: Session, m: Session['messages'][number]): string {
   return m.text.slice(0, -asked.length).trimEnd();
 }
 
+/** Thẻ "AI soạn (giả lập)" chỉ ở bản nháp AI soạn trọn (`aiComposed`); bài lấy từ kho hay bản lưu thì không. */
+export const mockTag = (aiMock: boolean | undefined, d: { aiComposed?: boolean }) => !!aiMock && !!d.aiComposed;
+
 /** DQ-LEGO-06, 07: mỗi màn đúng một nút tô đậm. Đang gõ hoặc đang chờ thì là "Gửi". */
 export function primaryAction(s: Session, ui: { busy: boolean; failed: boolean; typing: boolean }): Primary {
   if (ui.busy || ui.typing) return 'send';
@@ -216,8 +219,8 @@ export function savedPlace(saved: { docId: string }, draft: { id: string; soluti
   return { title, to: '/gv/chinh-nhap', link: 'Xem trong Chỉnh nháp' };
 }
 
-/** PO §3: đề đủ đáp số, lời giải và không còn đề xuất đang chờ. */
-export const canFinalize = (d: Draft) => !!d.answer && !!d.solution && !d.proposal;
+/** PO-124 điểm 1: có lời giải và không còn đề xuất đang chờ; không đòi đáp số chung. */
+export const canFinalize = (d: Draft) => !!d.solution && !d.proposal;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -233,7 +236,8 @@ export const statementCells = (count: number, statement: string) =>
   Array.from({ length: count }, (_, i) => ({ text: i === 0 ? statement : '', state: 'confirmed' }));
 
 /** Đáp số bài kho chỉ tô xanh khi lời giải từ đề gốc hoặc đủ ngưỡng giáo viên kiểm; còn lại là bản chưa kiểm. */
-export function answerChecked(x: { solutionSource: SolutionSource | null; confirmed: number; threshold: number; reported?: boolean }): boolean {
+export function answerChecked(x: { solutionSource: SolutionSource | null; confirmed: number; threshold: number; reported?: boolean; code?: string }): boolean {
+  if (x.code?.startsWith('gv-')) return false; // PO-124 điểm 2: đáp số của bản lưu có thể do thầy cô tự gõ
   const kind = solutionLabel(x.solutionSource, x.confirmed, x.threshold, x.reported)?.kind;
   return kind === 'nguon' || kind === 'nguoi-dung';
 }

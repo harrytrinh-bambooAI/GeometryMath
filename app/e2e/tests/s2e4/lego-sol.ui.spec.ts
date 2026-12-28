@@ -33,6 +33,22 @@ interface Item {
 
 const MIXED_DRAFT = 'Có bước AI soạn — thầy cô kiểm lại cả lời giải';
 
+/** "Dùng bài" `from` rồi "Chốt đề"; lượt chốt thứ hai cùng chữ đề trả mã `gv-…` của bản đã lưu (`duplicate.code`). */
+async function ownCopy(page: Page, request: APIRequestContext, tc: number, info: TestInfo, from: string): Promise<string> {
+  const finalize = async () => {
+    await openItem(page, request, tc, info, [from, D2]);
+    const used = page.waitForResponse((r) => r.url().endsWith('/use'));
+    await page.getByTestId('s2e4-lego-use').click();
+    expect((await used).status()).toBe(200);
+    const saved = page.waitForResponse((r) => r.url().endsWith('/save'));
+    await page.getByTestId('s2e4-lego-finalize').click();
+    const session = (await (await saved).json()) as { duplicate?: { code: string } | null };
+    await page.unrouteAll({ behavior: 'wait' });
+    return session.duplicate?.code;
+  };
+  return (await finalize()) ?? (await finalize())!;
+}
+
 /** Mở màn với đúng các bài `codes` trong danh sách gợi ý (bài đầu đang được xem); trả bài máy chủ gửi về. */
 async function openItem(page: Page, request: APIRequestContext, tc: number, info: TestInfo, codes: string[]): Promise<Item> {
   await signIn(page, request, teacherLib(tc, info), '/gv/soan-de', ORG_LIB);
@@ -354,19 +370,7 @@ test('PO-121 ví dụ 4: "Báo sai" trên bản nháp trộn thì băng báo sai
 test('CR-S4-28 (AC-S4-107, 136): bản lưu từ bài trộn ghi nguồn theo bước, không tên nguồn; "Dùng bài" trên bản lưu giữ đầu khối', async ({ page, request }, info) => {
   const HEAD = 'Từ tài liệu · có bước AI bổ sung';
   const done = (path: string) => page.waitForResponse((r) => r.url().endsWith(path));
-  // "Dùng bài" `lop11-056` rồi "Chốt đề"; lượt chốt thứ hai cùng chữ đề trả mã `gv-…` của bản đã lưu (`duplicate.code`)
-  const finalize = async () => {
-    await openItem(page, request, 39, info, ['lop11-056', D2]);
-    const used = done('/use');
-    await page.getByTestId('s2e4-lego-use').click();
-    expect((await used).status()).toBe(200);
-    const saved = done('/save');
-    await page.getByTestId('s2e4-lego-finalize').click();
-    const session = (await (await saved).json()) as { duplicate?: { code: string } | null };
-    await page.unrouteAll({ behavior: 'wait' });
-    return session.duplicate?.code;
-  };
-  const code = (await finalize()) ?? (await finalize())!;
+  const code = await ownCopy(page, request, 39, info, 'lop11-056');
   expect(code).toMatch(/^gv-/);
 
   await openItem(page, request, 39, info, [code, D2]);
@@ -383,6 +387,50 @@ test('CR-S4-28 (AC-S4-107, 136): bản lưu từ bài trộn ghi nguồn theo b�
   await expect(page.getByTestId('s2e4-lego-draft')).toBeVisible();
   await expect(head.last()).toHaveText(HEAD);
   await expect(source.last()).toHaveText(MIXED_DRAFT);
+});
+
+const NO_ANSWER = 'Bài không có đáp số chung — thầy cô xem kết quả trong lời giải.';
+const MOCK_TAG = 'AI soạn (giả lập)';
+
+test('PO-124 điểm 1 (BUG-S4-06): bài không có đáp số chung vẫn chốt được, nói ở chỗ ô đáp số; bài có đáp số thì không', async ({ page, request }, info) => {
+  const use = async (code: string) => {
+    await openItem(page, request, 33, info, [code, D2]);
+    const used = page.waitForResponse((r) => r.url().endsWith('/use'));
+    await page.getByTestId('s2e4-lego-use').click();
+    expect((await used).status()).toBe(200);
+    await page.unrouteAll({ behavior: 'wait' });
+    const draft = page.getByTestId('s2e4-lego-draft');
+    await expect(draft).toBeVisible();
+    // bài lấy từ kho không mang thẻ AI giả lập (chỉ bản nháp "Tạo mới với AI")
+    await expect(draft.getByText(MOCK_TAG)).toHaveCount(0);
+    return draft;
+  };
+  const withAnswer = await use('lop11-056');
+  await expect(withAnswer.getByTestId('s2e4-lego-answer')).toBeVisible();
+  await expect(page.getByText(NO_ANSWER)).toHaveCount(0);
+
+  const draft = await use('bs1-0');
+  await expect(draft.getByTestId('s2e4-lego-no-answer')).toHaveText(NO_ANSWER);
+  await expect(draft.getByTestId('s2e4-lego-answer')).toHaveCount(0);
+  await expect(page.getByTestId('s2e4-lego-solve')).toHaveCount(0);
+  const saved = page.waitForResponse((r) => r.url().endsWith('/save'));
+  await page.getByTestId('s2e4-lego-finalize').click();
+  expect((await saved).status()).toBe(200);
+  await expect(page.getByTestId('s2e4-lego-saved')).toBeVisible();
+  await expect(page.getByTestId('s2e4-lego-no-answer')).toHaveText(NO_ANSWER);
+});
+
+test('PO-124 điểm 2: đáp số của bản lưu nguyên văn bài tài liệu ghi "máy chưa kiểm"; bài kho giữ nguyên', async ({ page, request }, info) => {
+  const code = await ownCopy(page, request, 32, info, D1);
+  expect(code).toMatch(/^gv-/);
+  const answer = page.getByTestId('s2e4-lego-detail').getByTestId('s2e4-lego-answer');
+  await openItem(page, request, 32, info, [code, D2]);
+  await expect(answer).toContainText('Đáp số (máy chưa kiểm):');
+  await expect(answer).toHaveClass(/unchecked/);
+  await page.unrouteAll({ behavior: 'wait' });
+  await openItem(page, request, 32, info, [D1, D2]);
+  await expect(answer).not.toContainText('máy chưa kiểm');
+  await expect(answer).not.toHaveClass(/unchecked/);
 });
 
 const FIGURE = 'Đề gốc có hình vẽ; app chưa hiện hình của tài liệu.';

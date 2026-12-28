@@ -237,8 +237,7 @@ export function LegoPage() {
           {session.messages.map((m, i) => (
             <li key={i} className={`s2e4-bubble ${m.role}`}>
               <span data-math>
-                {/* màn hẹp: khung trao đổi gấp, giữ nguyên chữ */}
-                <MathText text={typesetPlain(narrow ? m.text : bubbleText(session, m))} />
+                <MathText text={typesetPlain(bubbleText(session, m))} />
               </span>
             </li>
           ))}

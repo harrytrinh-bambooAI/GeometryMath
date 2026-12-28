@@ -10,7 +10,7 @@ import { Icon } from '../../../shared/ui/Icon.tsx';
 import { SoonButton } from '../../../shared/ui/Soon.tsx';
 import { ProposalPanel } from '../ProposalPanel.tsx';
 import { FigureText } from './FigureText.tsx';
-import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
+import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, mockTag, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
 import { AI_FULL, answerBox, draftHead, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
 import { GradeChip } from './GradeChip.tsx';
@@ -49,6 +49,15 @@ function Answer({ answer, checked, label = checked ? 'Đáp số:' : 'Đáp số
   return (
     <div className={`lg-answer${checked ? '' : ' unchecked'}`} data-testid="s2e4-lego-answer">
       <b>{label}</b> <MathText text={typesetPlain(answer)} inline />
+    </div>
+  );
+}
+
+/** PO-124 điểm 1: bản nháp có lời giải mà không có đáp số chung thì nói ở đúng chỗ ô đáp số. */
+export function NoAnswer() {
+  return (
+    <div className="lg-answer unchecked" data-testid="s2e4-lego-no-answer">
+      Bài không có đáp số chung — thầy cô xem kết quả trong lời giải.
     </div>
   );
 }
@@ -391,7 +400,7 @@ export function DraftPanel({
             <Icon name={icon} />
             {machine}
           </span>
-          {aiMock && <span className="chip yel">AI soạn (giả lập)</span>}
+          {mockTag(aiMock, draft) && <span className="chip yel">AI soạn (giả lập)</span>}
         </div>
         {draft.gradeWarning && (
           <p className="lg-label ai" role="status" data-testid="s2e4-lego-draft-grade-warning">
@@ -405,7 +414,7 @@ export function DraftPanel({
           </p>
         )}
         <Statement stem={draft.stem} parts={draft.parts} figureNotice={draft.figureNotice} />
-        {draft.answer && <Answer answer={draft.answer} checked={draft.machine === 'ok'} />}
+        {draft.answer ? <Answer answer={draft.answer} checked={draft.machine === 'ok'} /> : draft.solution && <NoAnswer />}
         {!draft.solution && <p className="lg-small">Bản nháp chưa có lời giải cho đề này.</p>}
         {!p && (
           <div className="s2e4-row">

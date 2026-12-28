@@ -70,6 +70,7 @@ test('@TC-LEGO-019 tạo mới với AI: đề mới, nhãn lời giải AI, kh�
   await expect(page.getByTestId('s2e4-lego-machine-note')).toContainText('AI tự đặt toạ độ');
   await expect(page.getByTestId('s2e4-lego-answer')).toHaveClass(/unchecked/);
   await expect(page.getByTestId('s2e4-lego-ai-mock')).toBeVisible();
+  await expect(page.getByTestId('s2e4-lego-draft').getByText('AI soạn (giả lập)')).toBeVisible();
   await expect(page.getByTestId('gv-mock-ai')).toHaveText('Đang dùng câu trả lời mẫu');
   await expect(page.getByTestId('s2e4-lego-edit-solution')).toBeDisabled();
   await expect(page.getByTestId('s2e4-lego-edit-solution')).toContainText('Sắp có');
