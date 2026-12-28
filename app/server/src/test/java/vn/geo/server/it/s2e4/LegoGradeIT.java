@@ -1,0 +1,388 @@
+package vn.geo.server.it.s2e4;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import tools.jackson.databind.JsonNode;
+import vn.geo.server.common.security.Role;
+import vn.geo.server.content.draft.DraftS2E3TestImages;
+import vn.geo.server.content.internal.lego.service.LegoImportService;
+import vn.geo.server.it.e1.AbstractE1IT;
+
+/**
+ * PO-110 (chín ví dụ nghiệm thu, ở mức API) và PO-111 ({@code aiComposed}). Đề và nhãn là bản sao
+ * kho thật; tag lớp do ca tự đặt (mặt cầu ngoại / nội tiếp, tròn xoay, Oxyz là 12; còn lại 11) nên
+ * không phụ thuộc số bài hay bản vá của GRADE.jsonl.
+ */
+class LegoGradeIT extends AbstractE1IT {
+
+  private static final UUID ORG = UUID.fromString("00000000-0000-7000-8002-000000840001");
+  private static final String BASE = "/api/v1/teacher/lego";
+  private static final String DRAFTS = "/api/v1/teacher/problem-drafts";
+  private static final String EXAMPLE =
+      "Hình chóp S.ABC, đáy tam giác cân, SA ⊥ (ABC). H là trung điểm SB, K là trung điểm SC. "
+          + "Tính góc giữa (AHK) và (ABC).";
+  private static final String MC = "mặt cầu ngoại tiếp hình chóp, khối 11";
+
+  @Autowired LegoImportService importer;
+  @Autowired JdbcClient jdbc;
+  @TempDir Path dir;
+  private final HttpClient http = HttpClient.newHttpClient();
+
+  @BeforeEach
+  void catalog() throws IOException {
+    Path src = importer.dataPath();
+    for (String sub : List.of("items", "final")) {
+      Files.createDirectories(dir.resolve(sub));
+      try (var files = Files.list(src.resolve(sub))) {
+        for (Path f : files.toList()) {
+          Files.copy(f, dir.resolve(sub).resolve(f.getFileName()));
+        }
+      }
+    }
+    importer.run(dir);
+    StringBuilder grades = new StringBuilder();
+    jdbc.sql(
+            "SELECT code, labels->>'M' IN ('M.TRON-XOAY', 'M.OXYZ') OR labels::text LIKE '%C.MC%'"
+                + " FROM lego_item")
+        .query((rs, i) ->
+            grades
+                .append("{\"id\":\"")
+                .append(rs.getString(1))
+                .append("\",\"grades\":[")
+                .append(rs.getBoolean(2) ? "12" : "11")
+                .append("],\"gradesLegacy\":")
+                .append(rs.getBoolean(2))
+                .append("}\n"))
+        .list();
+    Files.createDirectories(dir.resolve("grade"));
+    Files.writeString(dir.resolve("grade/GRADE.jsonl"), grades);
+    assertThat(importer.run(dir).gradesRejected()).isEmpty();
+  }
+
+  @AfterEach
+  void restore() throws Exception {
+    jdbc.sql("DELETE FROM lego_item_grade").update();
+    post("/test-hooks/ai/reset", null, "{}");
+  }
+
+  // ---------------------------------------------------------------- PO-110
+
+  @Test
+  @DisplayName("PO-110 vd 1, 6 · chỉ gõ 'lớp 11': thẻ, câu hỏi tiếp; gõ 'lớp 12' thì thay")
+  void onlyGradeThenReplaced() throws Exception {
+    String id = open(21);
+    JsonNode s = say(21, id, "lớp 11");
+    assertThat(code(s, "G")).isEqualTo("G.11");
+    assertThat(lastMessage(s)).doesNotContain("Tôi chưa nhận ra");
+    assertThat(s.path("next").path("facet").asString()).isEqualTo("H");
+    assertThat(s.path("gradeOptions").size()).isZero();
+    for (JsonNode option : s.path("next").path("options")) {
+      JsonNode picked = layers(21, id, Map.of("H", option.path("code").asString(), "G", "G.11"));
+      assertThat(picked.path("gradeEmpty").isNull()).as(option.toString()).isTrue();
+    }
+
+    // bấm nút đổi lớp rồi gõ lớp khác: chữ gõ sau thay nút
+    layers(21, id, Map.of("G", "G.12"));
+    s = say(21, id, "toán 11");
+    assertThat(code(s, "G")).isEqualTo("G.11");
+    s = say(21, id, "lớp 12");
+    assertThat(code(s, "G")).isEqualTo("G.12");
+    assertThat(s.path("layers").toString()).doesNotContain("G.11\",\"name\":\"Lớp 11\",\"by\"");
+  }
+
+  @Test
+  @DisplayName("PO-110 vd 2, 3 · gợi ý chỉ còn lớp đã chọn; lựa chọn không có mục 0 bài")
+  void hardFilter() throws Exception {
+    String id = open(22);
+    JsonNode s = say(22, id, "thể tích khối chóp lớp 11");
+    assertThat(code(s, "G")).isEqualTo("G.11");
+    assertThat(code(s, "C")).isNotNull();
+    assertAllGrade(s, 11);
+    // "bài khác" và bậc lùi (khác đáy, khác quan hệ) cũng không nới lớp
+    assertAllGrade(say(22, id, "bài khác"), 11);
+
+    String other = open(23);
+    say(23, other, "thể tích khối chóp");
+    s = say(23, other, "toán 12");
+    assertThat(code(s, "G")).isEqualTo("G.12");
+    for (JsonNode layer : s.path("layers")) {
+      String facet = layer.path("facet").asString();
+      if (!"C".equals(facet)) {
+        continue;
+      }
+      for (JsonNode choice : layer.path("choices")) {
+        if (choice.path("code").asString().equals(layer.path("code").asString())) {
+          continue;
+        }
+        JsonNode picked =
+            layers(
+                23,
+                other,
+                Map.of("H", code(s, "H"), "C", choice.path("code").asString(), "G", "G.12"));
+        assertAllGrade(picked, 12);
+      }
+    }
+  }
+
+  @Test
+  @DisplayName(
+      "PO-110 vd 4, 5 · 0 bài: giữ thẻ, câu và ba nút; bỏ lọc thì thấy bài chương trình cũ")
+  void emptyThenUnfiltered() throws Exception {
+    String id = open(24);
+    JsonNode s = say(24, id, MC);
+    assertThat(code(s, "G")).isEqualTo("G.11");
+    assertThat(s.path("suggestions").size()).isZero();
+    assertThat(s.path("gradeEmpty").path("grade").asInt()).isEqualTo(11);
+    assertThat(s.path("gradeEmpty").path("message").asString())
+        .isEqualTo("Chưa có bài lớp 11 khớp các điều kiện này.");
+    assertThat(s.path("gradeEmpty").path("actions").toString())
+        .isEqualTo("[\"bo-loc-lop\",\"doi-dieu-kien\",\"tao-moi\"]");
+    assertThat(lastMessage(s)).isEqualTo("Chưa có bài lớp 11 khớp các điều kiện này.");
+
+    Map<String, String> kept = new java.util.LinkedHashMap<>();
+    s.path("layers")
+        .forEach(l -> {
+          if (!"G".equals(l.path("facet").asString())) {
+            kept.put(l.path("facet").asString(), l.path("code").asString());
+          }
+        });
+    JsonNode open = layers(24, id, kept);
+    assertThat(code(open, "G")).isNull();
+    assertThat(open.path("gradeEmpty").isNull()).isTrue();
+    assertThat(open.path("suggestions").size()).isPositive();
+    assertThat(open.path("suggestions").get(0).path("grades").get(0).asInt()).isEqualTo(12);
+    assertThat(open.path("suggestions").get(0).path("gradesLegacy").asBoolean()).isTrue();
+    kept.forEach((f, v) -> assertThat(code(open, f)).isEqualTo(v));
+    assertThat(open.path("gradeOptions").toString()).contains("G.12").doesNotContain("G.11");
+  }
+
+  @Test
+  @DisplayName(
+      "PO-110 vd 7, 8 · 'lớp 10' chỉ trả một dòng; cả 11 và 12 thì bỏ lọc; số đo không tính")
+  void notAGrade() throws Exception {
+    String id = open(25);
+    JsonNode before = say(25, id, "thể tích khối chóp");
+    JsonNode s = say(25, id, "lớp 10");
+    assertThat(lastMessage(s))
+        .isEqualTo("Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11.");
+    assertThat(code(s, "G")).isNull();
+    assertThat(s.path("layers")).isEqualTo(before.path("layers"));
+    assertThat(s.path("suggestions")).isEqualTo(before.path("suggestions"));
+
+    assertThat(code(say(25, id, "lớp 11"), "G")).isEqualTo("G.11");
+    assertThat(code(say(25, id, "lớp 11 và 12"), "G")).isNull();
+
+    s = say(25, open(25), "hình chóp đáy hình vuông cạnh 12");
+    assertThat(code(s, "D")).isEqualTo("D.TUG.VUONG");
+    assertThat(code(s, "G")).isNull();
+    assertThat(s.path("gradeOptions").size()).isEqualTo(2);
+  }
+
+  @Test
+  @DisplayName(
+      "PO-110 vd 9 · bài AI tạo lúc đang lọc: lớp tính từ nhãn của nó, tìm lớp khác không ra")
+  void savedProblemGetsItsOwnGrade() throws Exception {
+    String id = open(26);
+    say(26, id, EXAMPLE);
+    say(26, id, "lớp 11");
+    JsonNode made = act(26, id, "create");
+    assertThat(made.path("draft").path("aiComposed").asBoolean()).isTrue();
+    String code = saveOwn(26, id, made);
+
+    JsonNode item = item(26, code);
+    assertThat(item.path("grades").toString()).isEqualTo("[11]");
+    assertThat(item.path("gradesLegacy").asBoolean(true)).isFalse();
+    assertThat(codes(say(26, open(26), "góc giữa hai mặt phẳng lớp 11"))).contains(code);
+    assertThat(codes(say(26, open(26), "góc giữa hai mặt phẳng lớp 12"))).doesNotContain(code);
+  }
+
+  // ---------------------------------------------------------------- PO-111
+
+  @Test
+  @DisplayName(
+      "PO-111 · AI tạo chưa sửa: true ở bản nháp và bản chốt; sửa tay hay nhận đề xuất: false")
+  void composedByAi() throws Exception {
+    String id = open(27);
+    say(27, id, EXAMPLE);
+    JsonNode s = act(27, id, "create");
+    assertThat(s.path("draft").path("aiComposed").asBoolean()).isTrue();
+    String code = saveOwn(27, id, s);
+    assertThat(item(27, code).path("aiComposed").asBoolean()).isTrue();
+    assertThat(
+            call(27, "/sessions/" + open(27) + "/use", Map.of("itemCode", code))
+                .path("draft")
+                .path("aiComposed")
+                .asBoolean())
+        .isTrue();
+
+    say(27, id, "đổi SA = a/2");
+    assertThat(act(27, id, "accept").path("draft").path("aiComposed").asBoolean(true)).isFalse();
+    assertThat(act(27, id, "undo").path("draft").path("aiComposed").asBoolean()).isTrue();
+
+    say(27, id, "đổi SA = a/2");
+    JsonNode edited = call(27, "/sessions/" + id + "/accept", Map.of("after", "SA = a/3"));
+    assertThat(edited.path("draft").path("aiComposed").asBoolean(true)).isFalse();
+    // bản chốt sau khi sửa tay cũng false
+    assertThat(item(27, saveOwn(27, id, edited)).path("aiComposed").asBoolean(true)).isFalse();
+  }
+
+  @Test
+  @DisplayName("PO-111 · bài kho, đề gõ tay, đề từ ảnh: false")
+  void notComposedByAi() throws Exception {
+    String kho =
+        say(28, open(28), "thể tích khối chóp").path("suggestions").get(0).path("code").asString();
+    assertThat(item(28, kho).path("aiComposed").asBoolean(true)).isFalse();
+    assertThat(
+            call(28, "/sessions/" + open(28) + "/use", Map.of("itemCode", kho))
+                .path("draft")
+                .path("aiComposed")
+                .asBoolean(true))
+        .isFalse();
+
+    var typed = ok(postJson(DRAFTS, tk(29), json(Map.of("source", "text", "statement", EXAMPLE))));
+    JsonNode s = call(29, "/sessions", Map.of("draftId", typed.path("id").asString()));
+    assertThat(s.path("draft").path("aiComposed").asBoolean(true)).isFalse();
+
+    String draft = ok(postJson(DRAFTS, tk(30), "{\"source\":\"image\"}")).path("id").asString();
+    byte[] img = DraftS2E3TestImages.jpegWithGps("LEGO-CHOP");
+    JsonNode read =
+        ok(
+            put(
+                DRAFTS + "/" + draft + "/image?offset=0&total=" + img.length,
+                30,
+                "application/octet-stream",
+                img));
+    var cells = new ArrayList<Map<String, String>>();
+    read.path("cells")
+        .forEach(c -> cells.add(Map.of("text", c.path("text").asString(), "state", "confirmed")));
+    ok(
+        put(
+            DRAFTS + "/" + draft,
+            30,
+            "application/json",
+            mapper.writeValueAsBytes(Map.of("cells", cells))));
+    ok(postJson(DRAFTS + "/" + draft + "/confirm-text", tk(30), "{}"));
+    s = call(30, "/sessions", Map.of("draftId", draft));
+    s = act(30, s.path("id").asString(), "solve");
+    assertThat(s.path("draft").path("aiComposed").asBoolean(true)).isFalse();
+  }
+
+  // ----------------------------------------------------------------
+
+  private String tk(int tc) {
+    return token(
+        ORG,
+        UUID.fromString(String.format("00000000-0000-7000-8002-%012d", 841000000L + tc * 100L + 5)),
+        Role.TEACHER);
+  }
+
+  private String json(Object body) {
+    return mapper.writeValueAsString(body);
+  }
+
+  private JsonNode ok(HttpResponse<String> r) {
+    assertThat(r.statusCode()).as(r.body()).isBetween(200, 299);
+    return json(r);
+  }
+
+  private JsonNode call(int tc, String path, Object body) throws Exception {
+    return ok(postJson(BASE + path, tk(tc), json(body)));
+  }
+
+  private String open(int tc) throws Exception {
+    return call(tc, "/sessions", Map.of()).path("id").asString();
+  }
+
+  private JsonNode say(int tc, String id, String text) throws Exception {
+    return call(tc, "/sessions/" + id + "/messages", Map.of("text", text));
+  }
+
+  private JsonNode act(int tc, String id, String verb) throws Exception {
+    return call(tc, "/sessions/" + id + "/" + verb, Map.of());
+  }
+
+  private JsonNode item(int tc, String code) throws Exception {
+    return ok(get(BASE + "/items/" + code, tk(tc)));
+  }
+
+  private HttpResponse<String> put(String path, int tc, String type, byte[] body) throws Exception {
+    return http.send(
+        HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
+            .header("Authorization", "Bearer " + tk(tc))
+            .header("Content-Type", type)
+            .PUT(HttpRequest.BodyPublishers.ofByteArray(body))
+            .build(),
+        HttpResponse.BodyHandlers.ofString());
+  }
+
+  private JsonNode layers(int tc, String id, Map<String, String> layers) throws Exception {
+    return ok(
+        put(
+            BASE + "/sessions/" + id + "/layers",
+            tc,
+            "application/json",
+            mapper.writeValueAsBytes(Map.of("layers", layers))));
+  }
+
+  /** Chốt với đúng các thẻ đang hiện (kể cả G, máy chủ bỏ qua); trả mã bài tự lưu. */
+  private String saveOwn(int tc, String id, JsonNode session) throws Exception {
+    Map<String, String> shown = new java.util.LinkedHashMap<>();
+    session
+        .path("layers")
+        .forEach(l -> shown.put(l.path("facet").asString(), l.path("code").asString()));
+    JsonNode saved = call(tc, "/sessions/" + id + "/save", Map.of("layers", shown, "force", true));
+    assertThat(saved.path("saved").isNull()).as(saved.toString()).isFalse();
+    UUID docId = UUID.fromString(saved.path("saved").path("docId").asString());
+    return "gv-"
+        + jdbc.sql("SELECT id FROM lego_contribution WHERE doc_id = :d OR draft_id = :d")
+            .param("d", docId)
+            .query(String.class)
+            .list()
+            .getLast();
+  }
+
+  private static String code(JsonNode session, String facet) {
+    for (JsonNode l : session.path("layers")) {
+      if (facet.equals(l.path("facet").asString())) {
+        return l.path("code").asString();
+      }
+    }
+    return null;
+  }
+
+  private static String lastMessage(JsonNode session) {
+    JsonNode all = session.path("messages");
+    return all.get(all.size() - 1).path("text").asString();
+  }
+
+  private static List<String> codes(JsonNode session) {
+    List<String> out = new ArrayList<>();
+    session.path("suggestions").forEach(s -> out.add(s.path("code").asString()));
+    return out;
+  }
+
+  private static void assertAllGrade(JsonNode session, int grade) {
+    assertThat(session.path("suggestions").size()).as(session.toString()).isPositive();
+    for (JsonNode card : session.path("suggestions")) {
+      assertThat(card.path("grades").toString()).as(card.toString()).contains("" + grade);
+    }
+  }
+}

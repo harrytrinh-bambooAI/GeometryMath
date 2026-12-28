@@ -31,7 +31,8 @@ public class LegoContributionRepository {
       String statementKey,
       String answer,
       Integer solutionVersion,
-      String solutionSource) {}
+      String solutionSource,
+      boolean aiComposed) {}
 
   /** Dạng: khoá Hình × Đáy × Quan hệ × Câu hỏi (cộng Miền, dạng Oxyz). */
   public record Form(
@@ -47,7 +48,7 @@ public class LegoContributionRepository {
 
   private static final String COLS =
       "id, owner_user_id, draft_id, doc_id, form_id, origin, base_item_code, labels::text, statement,"
-          + " statement_key, answer, solution_version, solution_source";
+          + " statement_key, answer, solution_version, solution_source, ai_composed";
 
   private final TenantJdbc jdbc;
   private final JdbcClient shared;
@@ -71,7 +72,8 @@ public class LegoContributionRepository {
         rs.getString(10),
         rs.getString(11),
         (Integer) rs.getObject(12),
-        rs.getString(13));
+        rs.getString(13),
+        rs.getBoolean(14));
   }
 
   /** false = người này đã lưu đúng chữ đề này (không ghi thêm). */
@@ -79,9 +81,10 @@ public class LegoContributionRepository {
     return jdbc.sql(
                 """
                 INSERT INTO lego_contribution (id, org_id, owner_user_id, draft_id, doc_id, form_id, origin,
-                  base_item_code, labels, statement, statement_key, answer, solution_version, solution_source)
+                  base_item_code, labels, statement, statement_key, answer, solution_version, solution_source,
+                  ai_composed)
                 VALUES (:id, :orgId, :owner, :draft, :doc, :form, :origin, :base, CAST(:labels AS jsonb),
-                  :statement, :key, :answer, :version, :source)
+                  :statement, :key, :answer, :version, :source, :composed)
                 ON CONFLICT (org_id, owner_user_id, statement_key) DO NOTHING
                 """)
             .param("id", r.id())
@@ -97,6 +100,7 @@ public class LegoContributionRepository {
             .param("answer", r.answer())
             .param("version", r.solutionVersion())
             .param("source", r.solutionSource())
+            .param("composed", r.aiComposed())
             .update()
         == 1;
   }

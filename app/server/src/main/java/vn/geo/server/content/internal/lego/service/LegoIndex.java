@@ -78,11 +78,12 @@ public class LegoIndex {
     List<LegoNavigator.Item> items = new ArrayList<>();
     Set<String> realLife = new HashSet<>();
     Map<String, String> formats = repo.suggestableFormats();
+    Map<String, List<Integer>> grades = repo.itemGrades();
     Map<String, Set<String>> traits = new HashMap<>();
     repo.suggestableLabels()
         .forEach((code, json) -> {
           JsonNode labels = mapper.readTree(json);
-          items.add(item(code, labels));
+          items.add(item(code, labels, grades.getOrDefault(code, List.of())));
           List<String> x = strings(labels.path("X"));
           if (x.contains("X.THUC-TE")) {
             realLife.add(code);
@@ -110,7 +111,7 @@ public class LegoIndex {
   }
 
   /** Một mục từ nhãn chốt (cột {@code lego_item.labels}). */
-  static LegoNavigator.Item item(String code, JsonNode labels) {
+  static LegoNavigator.Item item(String code, JsonNode labels, List<Integer> grades) {
     List<LegoNavigator.Part> parts = new ArrayList<>();
     for (JsonNode p : labels.path("parts")) {
       parts.add(
@@ -128,7 +129,8 @@ public class LegoIndex {
         extras,
         strings(labels.path("K")),
         str(labels, "solution_source"),
-        parts);
+        parts,
+        grades);
   }
 
   private static List<String> strings(JsonNode array) {

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Câu gõ tự do của giáo viên -> lớp nhận ra + tầng cần hỏi tiếp + lựa chọn từ kho thật.
-Phiên bản: v1.02 · 2026-12-26 · (Dev BE) Justin
+Phiên bản: v1.03 · 2026-12-29 · (Dev BE) Justin
 Chạy: python3 parse_query.py "câu gõ"
       python3 parse_query.py --eval <tệp.jsonl>   (mỗi dòng {"q": ..., "expect": {lớp: mã}}; --miss để xem câu sai)
 Cần nhãn máy (chạy tag_input.py trước). Chuẩn hoá + mẫu dùng chung taxonomy.json qua tag_input.
 Lịch sử: v1.00 gồm thêm viết tắt chung và đoán đại lượng con (sau khi chạy QUERY-SET lần 1)
+         v1.03 · 2026-12-29 · lớp lọc G: "lớp / toán / khối 11, 12" (PO-110) · Justin
          v1.02 · 2026-12-26 · phủ định dạng câu hỏi / hình vẽ / hình; wishes() (BUG-LEGO-30) · Justin
          v1.01 · 2026-12-26 · bỏ điều kiện bị phủ định (BUG-LEGO-27) · Justin
          v1.00 · 2026-12-25 · bản đầu (bỏ dấu, viết tắt vg / tđ / kc) · Kane
@@ -146,8 +147,18 @@ def child(c, t):
     return next((f'{c}.{k}' for pat, k in rules.get(c, []) if re.search(pat, t)), c)
 
 SOLID_ROUND = ('H.TRU', 'H.NON', 'H.CAU')
+# PO-110 · "lớp 11 / toán 11 / khối 11" (và số nối tiếp) là lớp lọc G; số đo không phải lớp. Giống LegoGrades.java
+_WORD = r'(?:l[ớo]p|to[áa]n|kh[ốo]i)'
+_UNIT = r'(?:cm|mm|dm|m(?![^\W\d_])|°|√|mặt đều|mat deu)'
+MENTION = re.compile(r'(?<![^\W_])' + _WORD + r'\s*1[012](?![^\W_])(?![.,]\d|\s*' + _UNIT + r')'
+                     r'(?:\s*(?:,|/|-|–|&|và|va|hoặc|hoac|hay)\s*(?:' + _WORD + r'\s*)?1[012](?![^\W_])(?![.,]\d|\s*(?:' + _UNIT + r'|bài|bai|câu|cau|đề)))*', re.I)
+
+def grades_mentioned(q):
+    return {int(n) for m in MENTION.finditer(unicodedata.normalize('NFC', q)) for n in re.findall('1[012]', m.group())}
+
 def parse(q):
-    s = clean(q)
+    g = grades_mentioned(q)
+    s = clean(MENTION.sub(' ', unicodedata.normalize('NFC', q)))
     given, ask = split(s)
     r = {}
     oxyz = T.first('M.OXYZ', s) is not None
@@ -195,8 +206,15 @@ def parse(q):
                 c = k
         if c:
             r['C'] = child(c, target)
+    # PO-110 vd 4: câu nói lớp mà không có động từ hỏi, tên mặt cầu ngoại / nội tiếp là điều kiện
+    if not oxyz and not r.get('C') and not ask and g:
+        k = next((k for k in ('C.MC.NGOAI', 'C.MC.NOI') if T.first(k, s) is not None), None)
+        if k:
+            r['C'] = k
     if a or r.get('C') or r.get('O'):
         r['A'] = a or 'A.TINH'
+    if (11 in g) != (12 in g):
+        r['G'] = 'G.11' if 11 in g else 'G.12'
     return r
 
 def wishes(q):

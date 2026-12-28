@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Sinh tệp đối chiếu cho LegoParserTest / LegoNavigatorTest (BE-3) từ bản Python.
-Phiên bản: v1.00 · 2026-12-25 · (Dev BE) Justin
+Phiên bản: v1.01 · 2026-12-29 · (Dev BE) Justin
 Chạy: python3 gen_java_golden.py  -> app/server/src/test/resources/lego/{parser,navigator}-golden.jsonl
 
 Dùng lại parse_query.parse / match / under và nav_sim.entropy / NEED (đọc bằng ast vì nav_sim chạy là ghi NAV-SIM.md).
 Phần luật điều hướng / ba bậc lùi mà hai tool không có sẵn hàm (TECH-LEGO-UX §3(b)-(c), demo/index.html) viết ở đây;
 LegoNavigator.java phải khớp đúng tệp này. Nhãn: materials/input/final, mọi mục của lô đã chốt.
-Lịch sử: v1.00 · 2026-12-25 · bản đầu · Justin
+Lịch sử: v1.01 · 2026-12-29 · bộ câu "lop" (lớp lọc, PO-110) · Justin ‖ v1.00 · 2026-12-25 · bản đầu · Justin
 """
 import ast, collections, json, math, random, sys
 from pathlib import Path
@@ -104,6 +104,11 @@ def suggest(sel):
             out.append([i, tier])
     return out
 
+# PO-110: câu nói lớp (và số đo không phải lớp)
+GRADE_QUERIES = ['lớp 11', 'toán 12', 'khối 11', 'LỚP 12', 'lop 11', 'toan 12', 'khoi 11', 'thể tích khối chóp lớp 11',
+                 'mặt cầu ngoại tiếp hình chóp, khối 11', 'lớp 11 và 12', 'toán 11, 12', 'lớp 10',
+                 'hình chóp đáy hình vuông cạnh 12', 'cạnh bằng 11', 'khối 12 mặt đều', 'thể tích khối 12,5', 'lớp 11A có 12 bạn']
+
 def jsonl(path):
     return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip().startswith('{')]
 
@@ -116,6 +121,7 @@ def main():
     full = [' '.join([i.get('stem') or ''] + [p['text'] for p in i.get('parts') or []]) for _, i in sorted(P.ITEMS.items())]
     units = [t for t in full if 'cm³' in P.T.norm(t)][:10]  # ³ là chữ với Python, không phải với Java: từng lệch
     sets.append(('de-kem-y', units + random.Random(1225).sample(full, 100)))
+    sets.append(('lop', GRADE_QUERIES))
     parsed = [{'set': n, 'q': q, 'layers': P.parse(q), 'wish': P.wishes(q)} for n, qs in sets for q in qs]
 
     sels = [('harry', {'M': 'M.KHOI', 'H': 'H.CHOP.TG', 'D': 'D.TG.CAN', 'Q': 'Q.CHAN.DINH', 'E': ['E.TRUNG-DIEM'], 'A': 'A.TINH', 'C': 'C.GOC.MP-MP'}),

@@ -75,6 +75,16 @@ public class LegoCatalogRepository {
     return out;
   }
 
+  /** Mã bài -> tag lớp (PO-110). */
+  public Map<String, List<Integer>> itemGrades() {
+    Map<String, List<Integer>> out = new HashMap<>();
+    jdbc.sql(
+            "SELECT item_code, grades FROM lego_item_grade -- sqllint:allow=unbounded ~3 000 mục, nạp vào bộ nhớ một lần")
+        .query((rs, i) -> out.put(rs.getString(1), grades(rs.getArray(2))))
+        .list();
+    return out;
+  }
+
   public Optional<String> labels(String code) {
     return jdbc.sql("SELECT labels::text FROM lego_item WHERE code = :code AND status = 'chot'")
         .param("code", code)

@@ -49,7 +49,7 @@ class LegoParserTest {
     }
     bySet.forEach((set, n) -> System.out.println("LegoParser " + set + ": " + n[0] + "/" + n[1]));
     assertThat(bySet.keySet())
-        .containsExactly("query-set", "query-dev", "khong-dau", "de-trong-kho", "de-kem-y");
+        .containsExactly("query-set", "query-dev", "khong-dau", "de-trong-kho", "de-kem-y", "lop");
     assertThat(wrong).isEmpty();
   }
 

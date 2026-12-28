@@ -284,7 +284,8 @@ public class LegoImportService {
     Carry carried = carry(documentBlocks, statements);
     repo.carryTextVotes();
     Printed printed = printedAnswers(dir.resolve("solfix").resolve(PRINTED), allItems, statements);
-    Grades graded = grades(dir.resolve("grade").resolve(GRADE), statements.keySet());
+    Path gradePath = dir.resolve("grade").resolve(GRADE);
+    Grades graded = grades(gradePath, statements.keySet());
     scan.notInApp().stream()
         .collect(Collectors.groupingBy(lotOf::get, TreeMap::new, Collectors.counting()))
         .forEach((lot, n) ->
@@ -327,7 +328,9 @@ public class LegoImportService {
     texts.addAll(names.values());
     repo.upsertPack(
         version,
-        sha256(taxonomy + String.join(",", hashes)),
+        // tag lớp đổi cũng phải làm kho trong bộ nhớ dựng lại (PO-110)
+        sha256(
+            taxonomy + String.join(",", hashes) + (Files.exists(gradePath) ? read(gradePath) : "")),
         taxonomy,
         mapper.writeValueAsString(LegoText.vocab(texts)),
         mapper.writeValueAsString(r));

@@ -1983,6 +1983,7 @@ db	lego_contribution	solution_version	Màn Soạn đề (chốt đề, kiểm l�
 db	lego_contribution	solution_source	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_contribution	status	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_contribution	created_at	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
+db	lego_contribution	ai_composed	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_solution_check	id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_solution_check	org_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
 db	lego_solution_check	user_id	Màn Soạn đề (chốt đề, kiểm lời giải) của giáo viên; nội dung đề, nhãn điều kiện, lời giải; không thu dữ liệu học sinh	PO-60
@@ -2005,6 +2006,9 @@ api	api	staleSolution	Lời giải của đề trước khi đổi (K-GEOUX33)	P
 api	api	suspect	Chỗ AI nghi đề in lỗi trong ô chữ đọc từ ảnh (K-GEOUX33)	PO-65
 api	api	catalogItems	Tổng số bài của kho gợi ý (K-GEOUX39)	PO-65
 api	api	suggestionNote	Câu báo điều kiện gợi ý chưa xét (K-GEOUX39)	PO-65
+api	api	aiComposed	Bài do AI soạn cả đề, đáp án, lời giải (PO-111, K-GEOSOL112)	PO-65
+api	api	gradeOptions	Hai lựa chọn lớp của phiên soạn đề (PO-110, K-GEOSOL112)	PO-65
+api	api	gradeEmpty	Trạng thái 0 bài khi lọc lớp (PO-110, K-GEOSOL112)	PO-65
 api	api	gradingEnabled	Cờ nhóm chấm bài cho giao diện (GET /api/v1/account/features, K-GEODEMO4)	PO-64
 api	api	aiGradingEnabled	Cờ AI đề xuất điểm cho giao diện (GET /api/v1/account/features, K-GEODEMO4)	PO-64
 api	api	aiMode	Chế độ AI mock/real cho giao diện gắn nhãn giả lập (GET /api/v1/account/features, K-GEODEMO4)	PO-60

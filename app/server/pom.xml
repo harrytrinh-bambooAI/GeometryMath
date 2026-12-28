@@ -114,6 +114,19 @@
   </dependencies>
 
   <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <!-- PO-110: bảng gắn lớp dùng chung với tools/tag_grade.py, không chép tay -->
+      <resource>
+        <directory>${project.basedir}/../../artifacts/GEO/work/lego</directory>
+        <includes>
+          <include>GRADE-MAP.json</include>
+        </includes>
+        <targetPath>lego</targetPath>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>

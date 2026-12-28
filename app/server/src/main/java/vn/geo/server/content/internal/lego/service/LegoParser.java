@@ -57,7 +57,8 @@ public final class LegoParser {
   }
 
   public LegoLabels parse(String text) {
-    String s = clean(text);
+    String grade = LegoGrades.filter(LegoGrades.mentioned(text));
+    String s = clean(LegoGrades.strip(text));
     int at = splitAt(s);
     String given = s;
     String ask = "";
@@ -133,10 +134,18 @@ public final class LegoParser {
         }
       }
     }
+    // PO-110 vd 4: câu nói lớp mà không có động từ hỏi, tên mặt cầu ngoại / nội tiếp là điều kiện
+    if (!oxyz && c == null && ask.isEmpty() && !LegoGrades.mentioned(text).isEmpty()) {
+      for (String k : List.of("C.MC.NGOAI", "C.MC.NOI")) {
+        if (c == null && first(k, s) >= 0) {
+          c = k;
+        }
+      }
+    }
     if (a == null && (c != null || o != null)) {
       a = "A.TINH";
     }
-    return new LegoLabels(m, h, d, q, e, null, a, c, o, null);
+    return new LegoLabels(m, h, d, q, e, null, a, c, o, null, grade);
   }
 
   // ---------- chuẩn hoá câu gõ ----------

@@ -78,6 +78,6 @@ class LegoBriefTest {
   }
 
   private static LegoLabels read(String h, String d) {
-    return new LegoLabels("M.KHOI", h, d, null, null, null, null, null, null, null);
+    return new LegoLabels("M.KHOI", h, d, null, null, null, null, null, null, null, null);
   }
 }

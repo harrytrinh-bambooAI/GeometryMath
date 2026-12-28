@@ -23,7 +23,7 @@ class LegoNavigatorTest {
     navigator =
         new LegoNavigator(
             LegoKho.lots("final").stream()
-                .map(r -> LegoIndex.item(r.path("id").asString(), r))
+                .map(r -> LegoIndex.item(r.path("id").asString(), r, List.of()))
                 .toList(),
             nodes);
   }
@@ -78,6 +78,7 @@ class LegoNavigatorTest {
                 null,
                 "A.TINH",
                 "C.GOC.MP-MP",
+                null,
                 null,
                 null));
     assertThat(found).filteredOn(s -> s.tier() == 1).isEmpty();

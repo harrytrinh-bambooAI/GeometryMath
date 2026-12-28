@@ -19,14 +19,15 @@ public record LegoLabels(
     @JsonProperty("A") String a,
     @JsonProperty("C") String c,
     @JsonProperty("O") String o,
-    @JsonProperty("P") String p) {
+    @JsonProperty("P") String p,
+    @JsonProperty("G") String g) {
 
   public LegoLabels {
     e = e == null ? List.of() : List.copyOf(e);
     k = k == null ? List.of() : List.copyOf(k);
   }
 
-  /** Mã của một lớp đơn trị (M H D Q A C O P). */
+  /** Mã của một lớp đơn trị (M H D Q A C O P G). G là lớp lọc theo lớp 11 / 12 (PO-110). */
   public String get(String layer) {
     return switch (layer) {
       case "M" -> m;
@@ -37,6 +38,7 @@ public record LegoLabels(
       case "C" -> c;
       case "O" -> o;
       case "P" -> p;
+      case "G" -> g;
       default -> throw new IllegalArgumentException("lớp " + layer);
     };
   }

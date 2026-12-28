@@ -201,7 +201,8 @@ public class LegoSaveService {
             key,
             solved && entry.hasNonNull("answer") ? entry.path("answer").asString() : null,
             solved ? entry.path("version").asInt() : null,
-            solved ? entry.path("source").asString() : null);
+            solved ? entry.path("source").asString() : null,
+            solved && session.aiComposed(row, d));
     if (repo.insert(contribution)) {
       remember(id, me, contribution, isNew, !"co-san".equals(contribution.origin()));
     } else {
@@ -249,7 +250,9 @@ public class LegoSaveService {
     Map<String, List<String>> l = new LinkedHashMap<>(held);
     if (wanted != null) {
       LegoSessionService.SHOWN.forEach(l::remove);
-      wanted.forEach((facet, codes) -> {
+      var chosen = new LinkedHashMap<>(wanted);
+      chosen.remove("G"); // lớp lọc không phải nhãn của bài: lớp tính từ nhãn (PO-110)
+      chosen.forEach((facet, codes) -> {
         List<String> values =
             codes == null ? List.of() : Arrays.stream(codes.split(",")).map(String::strip).toList();
         boolean many = LegoSessionService.MANY.contains(facet);

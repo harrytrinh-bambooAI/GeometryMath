@@ -37,6 +37,9 @@ public final class LegoViews {
 
   public record Message(String role, String text) {}
 
+  /** PO-110: đang lọc lớp mà 0 bài. {@code actions} = bo-loc-lop | doi-dieu-kien | tao-moi. */
+  public record GradeEmpty(int grade, String message, List<String> actions) {}
+
   @JsonInclude(JsonInclude.Include.ALWAYS) // FE phân biệt null với vắng
   public record Proposal(
       String target,
@@ -72,7 +75,8 @@ public final class LegoViews {
       String staleSolution,
       String staleAnswer,
       String myVerdict,
-      boolean reported) {}
+      boolean reported,
+      boolean aiComposed) {}
 
   /** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
   /** {@code exact}: trùng y hệt đề đã lưu, không lưu thêm được (đừng đưa nút "Vẫn lưu"). */
@@ -102,7 +106,9 @@ public final class LegoViews {
       Duplicate duplicate,
       Saved saved,
       String suggestionNote,
-      int catalogItems) {
+      int catalogItems,
+      List<Option> gradeOptions,
+      GradeEmpty gradeEmpty) {
 
     Session withDuplicate(Duplicate found) {
       return new Session(
@@ -120,7 +126,9 @@ public final class LegoViews {
           found,
           saved,
           suggestionNote,
-          catalogItems);
+          catalogItems,
+          gradeOptions,
+          gradeEmpty);
     }
   }
 
@@ -170,7 +178,8 @@ public final class LegoViews {
       boolean problemReported,
       List<MyReport> myReports,
       List<Integer> grades,
-      boolean gradesLegacy) {
+      boolean gradesLegacy,
+      boolean aiComposed) {
 
     /** Bài chưa gắn lời giải. */
     static Item unsolved(
@@ -183,7 +192,7 @@ public final class LegoViews {
         String source) {
       return new Item(
           code, stem, parts, choices, answer, null, null, 0, threshold, source, null, false, null,
-          null, null, null, null, List.of(), null, false, List.of(), List.of(), false);
+          null, null, null, null, List.of(), null, false, List.of(), List.of(), false, false);
     }
 
     /** Lời giải chia bước: {@code solution} là chuỗi ghép các bước, chưa tính nhãn và lượt kiểm. */
@@ -218,7 +227,37 @@ public final class LegoViews {
           false,
           List.of(),
           grades,
-          gradesLegacy);
+          gradesLegacy,
+          aiComposed);
+    }
+
+    /** PO-111: chỉ bản đã chốt chứng minh được là AI soạn cả đề, đáp án, lời giải. */
+    Item composed(boolean aiComposed) {
+      return new Item(
+          code,
+          stem,
+          parts,
+          choices,
+          answer,
+          solution,
+          solutionSource,
+          confirmed,
+          threshold,
+          source,
+          myVerdict,
+          reported,
+          versionKey,
+          solutionOrigin,
+          sourcePage,
+          solutionParts,
+          flag,
+          warnings,
+          answerPrinted,
+          problemReported,
+          myReports,
+          grades,
+          gradesLegacy,
+          aiComposed);
     }
 
     /** PO-110: tag lớp mức bài. */
@@ -246,7 +285,8 @@ public final class LegoViews {
           problemReported,
           myReports,
           grades,
-          gradesLegacy);
+          gradesLegacy,
+          aiComposed);
     }
 
     /** PO-107: đáp án in của bài và ý nào đã đổi đáp án theo tính lại. */
@@ -286,7 +326,8 @@ public final class LegoViews {
           problemReported,
           myReports,
           grades,
-          gradesLegacy);
+          gradesLegacy,
+          aiComposed);
     }
 
     Item labelled(String solution, String label, int confirmed, String verdict, boolean reported) {
@@ -313,7 +354,8 @@ public final class LegoViews {
           problemReported,
           myReports,
           grades,
-          gradesLegacy);
+          gradesLegacy,
+          aiComposed);
     }
   }
 }

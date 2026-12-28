@@ -299,10 +299,17 @@ public class LegoSolutionService {
             r.answer(),
             threshold,
             OWN_SOURCE);
+    var tag = gradeTag(r);
+    view = view.graded(tag.grades(), tag.legacy());
     String solution = savedSolution(r);
     return solution == null
         ? generated(view, me, r)
-        : solved(view, me, r.solutionSource(), solution, r);
+        : solved(view.composed(r.aiComposed()), me, r.solutionSource(), solution, r);
+  }
+
+  /** PO-110: lớp của bài tự lưu tính từ nhãn và chữ đề của chính bài. */
+  LegoGrades.Tag gradeTag(LegoContributionRepository.Row r) {
+    return LegoGrades.of(mapper.readTree(r.labels()), r.statement());
   }
 
   String savedSolution(LegoContributionRepository.Row r) {

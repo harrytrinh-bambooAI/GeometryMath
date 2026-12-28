@@ -30,7 +30,23 @@ public final class LegoNavigator {
       List<String> e,
       List<String> k,
       String solutionSource,
-      List<Part> parts) {}
+      List<Part> parts,
+      List<Integer> grades) {
+
+    /** Bài không có tag lớp. */
+    public Item(
+        String code,
+        String m,
+        String h,
+        String d,
+        String q,
+        List<String> e,
+        List<String> k,
+        String solutionSource,
+        List<Part> parts) {
+      this(code, m, h, d, q, e, k, solutionSource, parts, List.of());
+    }
+  }
 
   /** Một lựa chọn và số BÀI có nó. */
   public record Option(String code, int items) {}
@@ -142,12 +158,19 @@ public final class LegoNavigator {
                 null,
                 c ? null : s.c(),
                 c || layer.equals("O") ? null : s.o(),
-                c || layer.equals("P") ? null : s.p()));
+                c || layer.equals("P") ? null : s.p(),
+                s.g()));
     List<Row> rows =
         pool(sel).items().stream()
             .flatMap(t -> t.parts().stream().filter(p -> hit(p, sel)).map(p -> new Row(t, p)))
             .toList();
     return options(layer, sel, rows);
+  }
+
+  /** Còn bài nào của Miền này sau lớp lọc {@code g}. */
+  boolean has(String m, String g) {
+    return items.stream()
+        .anyMatch(i -> m.equals(i.m()) && i.grades().contains(LegoGrades.number(g)));
   }
 
   /** Bài gợi ý: bậc 1 khớp đủ; dưới 3 bài thì thêm bậc 2 (khác đáy), rồi bậc 3 (khác quan hệ). */
@@ -184,7 +207,7 @@ public final class LegoNavigator {
   /** Oxyz chỉ khớp theo Miền và Dạng Oxyz (Hành động vẫn dùng để xếp hạng). */
   private static LegoLabels matchable(LegoLabels s) {
     return "M.OXYZ".equals(s.m())
-        ? new LegoLabels(s.m(), null, null, null, null, null, s.a(), null, s.o(), null)
+        ? new LegoLabels(s.m(), null, null, null, null, null, s.a(), null, s.o(), null, s.g())
         : s;
   }
 
@@ -201,6 +224,8 @@ public final class LegoNavigator {
   private List<Item> find(LegoLabels sel, List<String> drop) {
     boolean ask = sel.c() != null || sel.o() != null || sel.p() != null;
     return items.stream()
+        // PO-110: lớp lọc cứng, không bậc lùi nào được nới
+        .filter(i -> sel.g() == null || i.grades().contains(LegoGrades.number(sel.g())))
         .filter(i ->
             Stream.of("M", "H", "D", "Q")
                 .filter(k -> !drop.contains(k) && sel.get(k) != null)

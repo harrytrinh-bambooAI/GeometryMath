@@ -750,3 +750,20 @@
 {"set":"de-kem-y","q":"Trong không gian $Oxyz$, cho mặt phẳng $(P):2x-4y+3z-9=0$. Vectơ nào sau đây là vectơ pháp tuyến của $(P)$?","layers":{"M":"M.OXYZ","E":["E.MP-PHU"],"O":"O.MP.VTPT","A":"A.TINH"},"wish":{}}
 {"set":"de-kem-y","q":"Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $SA\\perp(ABCD)$. Biết $AB=3a$, $AD=a$, $SA=2a$. Chứng minh $CD\\perp(SAD)$. Vẽ $AM\\perp BD$ tại $M$. Chứng minh $BD\\perp(SAM)$. Tính số đo góc giữa đường thẳng $AD$ và mặt phẳng $(SAM)$. Tính khoảng cách từ điểm $C$ đến mặt phẳng $(SBD)$.","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.CN","Q":"Q.CHAN.DINH","C":"C.KC.DIEM-MP","A":"A.TINH"},"wish":{}}
 {"set":"de-kem-y","q":"Với hệ trục tọa độ $Oxyz$ sao cho $O$ nằm trên mặt nước, mặt phẳng $(Oxy)$ là mặt nước, trục $Oz$ hướng lên trên (đơn vị đo: mét), một con chim bói cá đang ở vị trí cách mặt nước $2m$, cách mặt phẳng $(Oxz),(Oyz)$ lần lượt là $3m$ và $1m$ phóng thẳng xuống vị trí con cá, biết con cá cách mặt nước $50cm$, cách mặt phẳng $(Oxz),(Oyz)$ lần lượt là $1m$ và $1{,}5m$. Điểm $B$ lúc chim bói cá vừa tiếp xúc với mặt nước có cao độ bằng","layers":{"M":"M.OXYZ","E":["E.DIEM-THUOC"],"O":"O.VTTD","A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"lớp 11","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"toán 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"khối 11","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"LỚP 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"lop 11","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"toan 12","layers":{"G":"G.12"},"wish":{}}
+{"set":"lop","q":"khoi 11","layers":{"G":"G.11"},"wish":{}}
+{"set":"lop","q":"thể tích khối chóp lớp 11","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.TT.KHOI","A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"mặt cầu ngoại tiếp hình chóp, khối 11","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.MC.NGOAI","A":"A.TINH","G":"G.11"},"wish":{}}
+{"set":"lop","q":"lớp 11 và 12","layers":{},"wish":{}}
+{"set":"lop","q":"toán 11, 12","layers":{},"wish":{}}
+{"set":"lop","q":"lớp 10","layers":{},"wish":{}}
+{"set":"lop","q":"hình chóp đáy hình vuông cạnh 12","layers":{"M":"M.KHOI","H":"H.CHOP.TUG","D":"D.TUG.VUONG"},"wish":{}}
+{"set":"lop","q":"cạnh bằng 11","layers":{},"wish":{}}
+{"set":"lop","q":"khối 12 mặt đều","layers":{},"wish":{}}
+{"set":"lop","q":"thể tích khối 12,5","layers":{"C":"C.TT.KHOI","A":"A.TINH"},"wish":{}}
+{"set":"lop","q":"lớp 11A có 12 bạn","layers":{},"wish":{}}
