@@ -127,6 +127,9 @@ test('Màn Soạn đề ghi tổng số bài của kho theo máy chủ', async (
 test('@TC-LEGO-051 báo sai lời giải AI: nhãn vẫn AI, bộ đếm theo máy chủ, không bấm lặp, đổi sang đúng được (BUG-LEGO-29)', async ({ page, request }, info) => {
   await open(page, request, 34, info);
   await createDraft(page);
+  // đổi đề để lượt báo sai (tính chung cả trường) không lây sang bản nháp mẫu của ca khác (TC-LEGO-019)
+  await say(page, 'thêm câu tính thể tích');
+  await click(page, 's2e4-accept', '/accept');
   const solution = page.getByTestId('s2e4-lego-solution');
   // lượt kiểm tính chung cả trường (các dự án trình duyệt chạy chung dữ liệu) nên so với số máy chủ trả
   const vote = async (testId: string, verdict: 'dung' | 'sai') => {

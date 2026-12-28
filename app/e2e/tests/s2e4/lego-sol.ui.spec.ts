@@ -51,9 +51,10 @@ async function shot(page: Page, info: TestInfo, name: string) {
   await page.getByTestId('s2e4-lego-detail').screenshot({ path: `${dir}/${name}.png`, animations: 'disabled' });
 }
 
-test('@AC-SOL-S1-01 bài chép từ tài liệu: 9 bước và kết quả "Từ tài liệu", đầu khối có trang, câu trạng thái theo đề gốc', async ({ page, request }, info) => {
+test('@AC-SOL-S1-01 bài chép từ tài liệu: 9 bước và kết quả "Từ tài liệu", đầu khối không lặp trang (PO-99), câu trạng thái theo đề gốc', async ({ page, request }, info) => {
   const item = await openItem(page, request, 35, info, [D1]);
-  await expect(page.getByTestId('s2e4-lego-origin')).toHaveText(`Từ tài liệu: ${item.source}, trang 15`);
+  await expect(page.getByTestId('s2e4-lego-origin')).toHaveText(`Từ tài liệu: ${item.source}`);
+  expect(item.source).toMatch(/trang 15(?!\d)/);
   await expect(page.getByTestId('s2e4-lego-source')).toHaveText('Lời giải theo đề gốc');
   await expect(steps(page)).toHaveCount(9);
   expect(await steps(page).evaluateAll((li) => li.map((e) => e.getAttribute('data-sid')))).toEqual(Array.from({ length: 9 }, (_, i) => `s${i + 1}`));
@@ -79,8 +80,10 @@ test('@AC-SOL-S1-02 bài AI soạn: mọi bước và kết quả "AI soạn", b
 test('@AC-SOL-S1-03 @AC-SOL-S1-04 bài trộn nhiều ý: ý a–c từ tài liệu, ý d AI soạn', async ({ page, request }, info) => {
   const item = await openItem(page, request, 36, info, [MIXED]);
   expect(item.solutionSource).toBe('ai');
-  await expect(page.getByTestId('s2e4-lego-origin')).toHaveText(`Từ tài liệu: ${item.source}, trang ${item.sourcePage} · có bước AI bổ sung`);
-  await expect(page.getByTestId('s2e4-lego-source')).toContainText('Lời giải của AI');
+  await expect(page.getByTestId('s2e4-lego-origin')).toHaveText(`Từ tài liệu: ${item.source} · lời giải ở trang 33 · có bước AI bổ sung`);
+  // PO-100: băng của bài trộn nêu đúng ý AI; bộ đếm giữ nguyên
+  await expect(page.getByTestId('s2e4-lego-source')).toHaveText('Có phần AI soạn (ý d) — thầy cô kiểm lại các bước gắn thẻ "AI soạn"');
+  await expect(page.getByTestId('s2e4-lego-count')).toHaveText(/^\d\/3 thầy cô đã kiểm$/);
   // mỗi ý: số bước + 1 kết quả
   for (const [part, n] of [['a', 3], ['b', 2], ['c', 3]] as const) await expect(tags(page, part)).toHaveText(Array(n + 1).fill('Từ tài liệu'));
   await expect(tags(page, 'd')).toHaveText(Array(6).fill('AI soạn'));
@@ -110,6 +113,7 @@ test('@AC-SOL-S1-11 thẻ gợi ý không ghi nguồn; "Dùng bài": tài liệu
     return draft.solutionSource;
   };
   expect(await use(D1, [D2], /^Lời giải theo đề gốc$/)).toBe('nguon');
+  // bản nháp chưa có thẻ từng bước (S5, S6) nên vẫn là câu chung của lời giải AI
   expect(await use(MIXED, [D2], /Lời giải của AI/)).toBe('ai');
 });
 

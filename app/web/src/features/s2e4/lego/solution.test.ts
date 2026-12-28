@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead } from './solution.ts';
+import { solutionLabel } from './logic.ts';
+import { mixedAiParts, NOT_SOLVED, ORIGIN_TEXT, solutionGroups, solutionHead } from './solution.ts';
 import type { Item, SolutionPart, StepOrigin } from './types.ts';
 
 const step = (sid: string, origin: StepOrigin) => ({ sid, origin, text: `bước ${sid}`, flagged: false });
@@ -16,7 +17,7 @@ type Head = Parameters<typeof solutionHead>[0];
 const head = (over: Partial<Head>): Head => ({ solutionOrigin: null, solutionSource: null, source: 'Sách A', sourcePage: null, ...over }) as Pick<Item, keyof Head>;
 
 test('@AC-SOL-S1-01 toàn tài liệu: đầu khối có nhãn nguồn và trang; mỗi bước và kết quả "Từ tài liệu"', () => {
-  assert.equal(solutionHead(head({ solutionOrigin: 'source', solutionSource: 'nguon', sourcePage: 15 })), 'Từ tài liệu: Sách A, trang 15');
+  assert.equal(solutionHead(head({ solutionOrigin: 'source', solutionSource: 'nguon', sourcePage: 15 })), 'Từ tài liệu: Sách A · lời giải ở trang 15');
   const [g] = solutionGroups([part('', ['source', 'source'], result('source'))]);
   assert.equal(g!.name, null);
   assert.deepEqual(g!.steps.map((s) => [s.sid, ORIGIN_TEXT[s.origin]]), [['s1', 'Từ tài liệu'], ['s2', 'Từ tài liệu']]);
@@ -29,13 +30,42 @@ test('@AC-SOL-S1-02 toàn AI: đầu khối "AI soạn", không kèm nguồn đ�
 });
 
 test('@AC-SOL-S1-03 bài trộn: đầu khối thêm "có bước AI bổ sung", thẻ theo từng bước', () => {
-  assert.equal(solutionHead(head({ solutionOrigin: 'mixed', solutionSource: 'ai', sourcePage: 33 })), 'Từ tài liệu: Sách A, trang 33 · có bước AI bổ sung');
+  assert.equal(solutionHead(head({ solutionOrigin: 'mixed', solutionSource: 'ai', sourcePage: 33 })), 'Từ tài liệu: Sách A · lời giải ở trang 33 · có bước AI bổ sung');
   assert.deepEqual(solutionGroups([part('', ['source', 'ai'], result('source'))])[0]!.steps.map((s) => s.origin), ['source', 'ai']);
 });
 
 test('đầu khối: thiếu trang hoặc thiếu nhãn nguồn thì bỏ phần đó, không in "null"', () => {
   assert.equal(solutionHead(head({ solutionOrigin: 'source', sourcePage: null })), 'Từ tài liệu: Sách A');
-  assert.equal(solutionHead(head({ solutionOrigin: 'source', source: undefined, sourcePage: 2 })), 'Từ tài liệu, trang 2');
+  assert.equal(solutionHead(head({ solutionOrigin: 'source', source: undefined, sourcePage: 2 })), 'Từ tài liệu · lời giải ở trang 2');
+});
+
+test('PO-99: nhãn đã có đúng trang thì không ghi lại; chưa có hoặc khác trang thì "lời giải ở trang N"', () => {
+  const of = (source: string, sourcePage: number, solutionOrigin: 'source' | 'mixed' = 'source') => solutionHead(head({ solutionOrigin, source, sourcePage }));
+  assert.equal(of('Sách A, trang 15, Ví dụ 16', 15), 'Từ tài liệu: Sách A, trang 15, Ví dụ 16');
+  assert.equal(of('Sách A, Trang15', 15), 'Từ tài liệu: Sách A, Trang15');
+  assert.equal(of('Sách A, Bài 8', 33), 'Từ tài liệu: Sách A, Bài 8 · lời giải ở trang 33');
+  assert.equal(of('Sách A, trang 150', 15), 'Từ tài liệu: Sách A, trang 150 · lời giải ở trang 15');
+  assert.equal(of('Sách A, trang 39, Bài 8', 33, 'mixed'), 'Từ tài liệu: Sách A, trang 39, Bài 8 · lời giải ở trang 33 · có bước AI bổ sung');
+  assert.equal(of('Sách A, trang 33', 33, 'mixed'), 'Từ tài liệu: Sách A, trang 33 · có bước AI bổ sung');
+});
+
+test('PO-100: chỉ bài trộn mới có danh sách ý AI (theo bước hoặc kết quả); bài một ý không có tên ý', () => {
+  assert.deepEqual(mixedAiParts([part('a', ['source'], result('source')), part('d', ['ai'], result('ai'))]), ['d']);
+  assert.deepEqual(mixedAiParts([part('a', ['source']), part('b', ['source'], result('ai')), part('c', []), part('d', ['source', 'ai'])]), ['b', 'd']);
+  assert.deepEqual(mixedAiParts([part('', ['source', 'ai'], result('source'))]), []);
+  assert.equal(mixedAiParts([part('', ['ai'], result('ai'))]), null);
+  assert.equal(mixedAiParts([part('', ['source'], result('source'))]), null);
+  assert.equal(mixedAiParts(null), null);
+});
+
+test('PO-100: băng cảnh báo bài trộn; các câu báo sai, đã kiểm, toàn AI không đổi', () => {
+  const text = (ai: string[] | null, source: 'ai' | 'nguoi-dung' = 'ai', reported = false) => solutionLabel(source, 1, 3, reported, ai)!;
+  assert.deepEqual(text(['d']), { kind: 'ai', text: 'Có phần AI soạn (ý d) — thầy cô kiểm lại các bước gắn thẻ "AI soạn"', count: '1/3 thầy cô đã kiểm' });
+  assert.equal(text(['b', 'd']).text, 'Có phần AI soạn (ý b, d) — thầy cô kiểm lại các bước gắn thẻ "AI soạn"');
+  assert.equal(text([]).text, 'Có phần AI soạn — thầy cô kiểm lại các bước gắn thẻ "AI soạn"');
+  assert.equal(text(null).text, 'Lời giải của AI — cần thầy cô kiểm lại');
+  assert.equal(text(['d'], 'ai', true).text, 'Có thầy cô báo sai, cần kiểm lại');
+  assert.equal(text(['d'], 'nguoi-dung').text, 'Lời giải đã được 1 thầy cô kiểm');
 });
 
 test('@AC-SOL-S1-04 nhiều ý: mỗi ý một nhóm; ý không bước, không kết quả là ý tài liệu không giải', () => {

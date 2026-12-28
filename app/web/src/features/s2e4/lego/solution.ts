@@ -17,8 +17,18 @@ export function solutionHead({ solutionOrigin, solutionSource, source, sourcePag
   if (!origin) return null;
   if (origin === 'ai') return ORIGIN_TEXT.ai;
   const from = source ? `${ORIGIN_TEXT.source}: ${source}` : ORIGIN_TEXT.source;
-  const page = solutionOrigin && sourcePage != null ? `, trang ${sourcePage}` : '';
+  // PO-99: nhãn đã ghi đúng trang của lời giải thì không ghi lại.
+  const said = sourcePage != null && new RegExp(`trang\\s*${sourcePage}(?!\\d)`, 'iu').test(source ?? '');
+  const page = solutionOrigin && sourcePage != null && !said ? ` · lời giải ở trang ${sourcePage}` : '';
   return `${from}${page}${origin === 'mixed' ? ' · có bước AI bổ sung' : ''}`;
+}
+
+/** PO-100: lời giải trộn thì trả tên các ý có bước hoặc kết quả AI ([] với bài một ý); không trộn thì null. */
+export function mixedAiParts(parts: SolutionPart[] | null | undefined): string[] | null {
+  const origins = ({ steps, result }: SolutionPart) => [...steps.map((s) => s.origin), ...(result ? [result.origin] : [])];
+  const all = (parts ?? []).flatMap(origins);
+  if (!all.includes('ai') || !all.includes('source')) return null;
+  return parts!.filter((p) => p.part && origins(p).includes('ai')).map((p) => p.part);
 }
 
 export interface SolutionGroup extends Pick<SolutionPart, 'part' | 'steps' | 'result'> {

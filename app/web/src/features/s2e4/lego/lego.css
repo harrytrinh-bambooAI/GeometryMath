@@ -223,6 +223,10 @@
   display: grid;
   gap: 2px;
 }
+/* Hai dòng phân số liền nhau: mẫu số dòng trên dính tử số dòng dưới. */
+.lg-parts li:has(.mfrac) {
+  padding-block: 4px;
+}
 .lg-list {
   list-style: none;
   margin: 0;

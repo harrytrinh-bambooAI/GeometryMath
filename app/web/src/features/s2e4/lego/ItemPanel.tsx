@@ -12,7 +12,7 @@ import { ProposalPanel } from '../ProposalPanel.tsx';
 import { FigureText } from './FigureText.tsx';
 import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
-import { solutionGroups, solutionHead } from './solution.ts';
+import { mixedAiParts, solutionGroups, solutionHead } from './solution.ts';
 import { SolutionSteps } from './SolutionSteps.tsx';
 import type { CheckResult, Draft, Item, SolutionSource } from './types.ts';
 
@@ -80,7 +80,7 @@ export function SolutionBlock({
   const [error, setError] = useState<unknown>(null);
   const source = result?.source ?? value.solutionSource;
   const reported = result?.reported ?? value.reported;
-  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported);
+  const label = solutionLabel(source, result?.confirmed ?? value.confirmed, result?.threshold ?? value.threshold, reported, mixedAiParts(item?.solutionParts));
   const groups = solutionGroups(item?.solutionParts);
   const head = item && solutionHead({ ...item, solutionSource: source });
   if ((!value.solution && !groups.length) || !label) return null;
