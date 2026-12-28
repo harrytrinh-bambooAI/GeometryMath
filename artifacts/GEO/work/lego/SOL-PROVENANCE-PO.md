@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.01 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69 · mọi quyết định của PO là TẠM
+Phiên bản: v1.02 · 2026-12-28 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -165,12 +165,22 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Lý do: câu cũ làm thầy cô tưởng các ý lấy từ tài liệu cũng do AI viết.
 - Dev FE: tại `logic.ts` (nhánh `source === 'ai'`), khi lời giải chia bước có cả `source` và `ai` thì dùng câu mới, lấy tên ý có bước hoặc kết quả `ai` từ `parts`; thêm spec e2e bài trộn. Dev BE: không đổi (`solutionSource` vẫn là `ai`).
 
-### PO-101 · Lượt kiểm trên bản một khối không chuyển sang bản chia bước (tin cậy vừa; cần chủ sản phẩm xem)
-- Câu hiện trên bản mới: "0/3 thầy cô đã kiểm" (bài toàn tài liệu: "Lời giải theo đề gốc"). Không thêm thông báo.
-- Áp đúng luật 26/12 07:45: bản mới đếm lại từ 0, không mang cảnh báo cũ. Lịch sử lượt kiểm giữ trong kho.
-- Lý do: chưa có người dùng ngoài đội, và viết việc chuyển lượt kiểm tốn hơn giá trị giữ được.
-- Dev BE: không viết chuyển đổi. Trước khi nạp bản chia bước lên môi trường có lượt kiểm, chạy một truy vấn chỉ đọc liệt kê các lượt `sai` (mã bài) trong `lego_solution_check` và giao đội dữ liệu, vì tách bước không sửa được chỗ sai và cảnh báo cũ sẽ tắt. Dev FE: không đổi.
-- Phương án còn lại nếu chủ sản phẩm muốn giữ: chuyển lượt kiểm sang `versionKey` mới khi chữ ghép lại trùng khớp (bỏ khác biệt khoảng trắng).
+### PO-101 · Lượt kiểm và cảnh báo CHUYỂN sang bản chia bước khi chữ trùng — Harry quyết 28/12 22:29 ("có chia bước"; thẻ H-13) · thay bản TẠM "không chuyển"
+- Câu hiện trên màn: không có câu mới. Bản chia bước hiện đúng các câu đang có theo lượt đã chuyển: "x/3 thầy cô đã kiểm", "đã được N thầy cô kiểm", "Có thầy cô báo sai".
+- **"Chữ trùng" (tin cậy vừa):** cùng chữ đề, và chữ mọi bước của bản chia bước ghép theo thứ tự (đúng hàm ghép đang dùng: tiền tố "a) " ở bước đầu mỗi ý) bằng chữ của bản một khối mà thầy cô đã kiểm, sau khi gộp mọi khoảng trắng và xuống dòng thành một dấu cách. Bước mang thẻ nào cũng được ghép. Thẻ nguồn, mã bước, tên nguồn, trang và cờ không tính. Dòng kết quả không nằm trong chữ ghép; nhưng nếu có kết quả "AI soạn" thì đó là chữ mới thầy cô chưa thấy, tính là KHÔNG trùng.
+- **Trùng thì chuyển tất cả:** lượt đúng, lượt sai, cảnh báo "Có thầy cô báo sai", bộ đếm x/3 và lựa chọn đúng / sai đã bấm của từng người. Giữ nguyên thời điểm bấm, để luật 26/12 07:45 (3 lượt đúng SAU lần báo sai mới gỡ) vẫn đúng.
+- **Không trùng (chèn bước AI, sửa chữ, thêm kết quả AI) (tin cậy vừa; PO quyết, ngoài câu trả lời của Harry):**
+  - Lượt đúng KHÔNG chuyển, bộ đếm về 0/3.
+  - Cảnh báo đang bật trên bản một khối CỦA TÀI LIỆU thì VẪN chuyển, chỉ ở lần chia bước đầu tiên của bài. Gỡ bằng 3 lượt đúng như thường. Cảnh báo đã gỡ thì không chuyển.
+  - Bản cũ là lời giải AI sinh lúc bấm: bản chia bước là lời giải soạn lại, đếm từ 0, không mang cảnh báo (luật 26/12).
+- Lý do: tách bước hoặc chèn bước AI không phải là sửa chỗ bị báo sai. Giữ nhầm cảnh báo chỉ tốn 3 lượt kiểm; mất nhầm cảnh báo thì thầy cô có thể dạy lời giải sai.
+- Dev BE:
+  - Chuyển trong lúc nạp kho (`make lego-import`), trên MỌI bài có lời giải chia bước, không chỉ dòng vừa đổi (môi trường dev đã nạp bản chia bước mà chưa chuyển).
+  - Chép sang `versionKey` mới, không xoá lượt cũ. Chạy lại không nhân đôi, không ghi đè lượt người đó đã bấm trên bản mới. Lượt chỉ mang cảnh báo không được tính vào "đã kiểm, đúng".
+  - "Lần chia bước đầu tiên" chỉ xảy ra một lần cho mỗi bài; lần nạp sau theo PO-104.
+  - Báo cáo nạp in ba số: bài chuyển trọn, bài chỉ chuyển cảnh báo, bài có lượt cũ không chuyển (kèm mã bài). Thay việc chạy truy vấn liệt kê lượt "sai" của bản TẠM cũ.
+- Dev FE: không đổi.
+- Chưa đo: bao nhiêu bài có chữ ghép trùng chuỗi cũ. Số đó lấy từ báo cáo nạp.
 
 ### PO-102 · `first_final`: không được báo "khớp" như thể AI tự làm ra (tin cậy vừa; trả lời Q2, thay phần `first_final` của G6)
 - Câu hiện ở dòng so khớp (S2): "AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem". Thay cho "Khớp đáp án của đề", màu cảnh báo. Nếu vẫn lệch thì dùng câu lệch của PO-87.
@@ -184,8 +194,34 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 - Lý do: giữ luật 26/12 07:45 và không để người rút tưởng nút bị lỗi.
 - Dev BE: theo BR-S3-08 như BA viết. Dev FE (S3): thêm câu sau khi rút.
 
+## 7. Quyết định theo soát code và câu trả lời của Harry (K-GEOSOL89, 28/12; TẠM)
+### PO-104 · Kho nạp lời giải mới: bản đã lưu và bản nháp giữ nguyên cảnh báo và lượt kiểm (lỗi soát code CR-S1-01; tin cậy cao)
+- Câu hiện: không đổi. Bản đã lưu / nháp hiện y như trước lần nạp.
+- Luật: **lượt kiểm đi theo chữ lời giải thầy cô đang xem, không đi theo dòng đang nằm trong kho.**
+  - Bản đã lưu / nháp còn giữ chữ cũ: cảnh báo "Có thầy cô báo sai", x/3, "đã được N thầy cô kiểm" và lựa chọn của từng người giữ nguyên qua mọi lần nạp. Bấm đúng / sai sau đó vẫn ghi vào đúng bản chữ cũ ấy.
+  - Bài trong kho, chữ mới TRÙNG (chữ ghép các bước theo PO-101 và từng kết quả cùng giá trị, chữ, nhãn): kho và bản đã lưu dùng chung lượt kiểm và cảnh báo, kể cả khi mã bước, trang hay nhãn bước đổi.
+  - Bài trong kho, chữ mới KHÔNG trùng (kể cả chỉ đổi kết quả): đây là bản mới, đếm từ 0, không mang cảnh báo cũ (luật 26/12 07:45, không đảo). Ngoại lệ duy nhất là lần chia bước đầu tiên ở PO-101. Lượt bấm trên bản cũ sau đó không lan sang bản mới.
+- Lý do: thầy cô đang dùng đúng chữ bị báo sai thì không được mất cảnh báo chỉ vì người khác sửa kho.
+- Dev BE: không tra khoá lượt kiểm của một bản đã lưu / nháp qua `text_key` của dòng đang lưu (dòng này bị ghi đè khi nạp); giữ khoá theo bản hoặc giữ lịch sử khoá, cách làm do Dev BE chọn. Thêm ca kiểm: báo sai → nạp bản đổi một bước → bản nháp vẫn còn cảnh báo, bài kho đếm từ 0.
+- Dev FE: không đổi.
+- OUT: báo cho bản đã lưu biết kho đã có lời giải mới. Người dùng thấy: bản đã lưu giữ chữ cũ.
+
+### PO-105 · "Dùng bài" không tạo phiên bản trùng (lỗi soát code CR-S1-05; tin cậy cao)
+- Câu hiện: không đổi.
+- Luật: chữ lời giải hiện hành của bài (bỏ khác biệt khoảng trắng) đã có ở một phiên bản trong sổ thì trỏ lại phiên bản mới nhất có chữ đó; chưa có mới thêm một phiên bản. Bấm nhiều lần liên tiếp chỉ thêm tối đa một. Phiên bản thầy cô đã sửa không bị ghi đè; phiên bản trùng đã lỡ tạo thì để nguyên.
+- Lý do: sổ chỉ nên ghi thay đổi thật; lượt kiểm gắn theo chữ nên dùng lại không sai nhãn.
+- Dev BE: sửa phép so ở `LegoSessionService.use` (hiện chỉ so với phiên bản 1). Ca kiểm: nạp lời giải mới rồi "Dùng bài" ba lần thì sổ có đúng v1, v2. Dev FE: không đổi.
+
+### PO-106 · S2 (so khớp đáp án và dòng cảnh báo) — Harry duyệt 28/12 22:29 ("làm cảnh báo"; thẻ H-11); S3 chưa duyệt
+- Câu chữ: S2 làm đúng SOL-STORIES v1.00 (bảng trạng thái, BR-S2-01…05), không đổi câu nào.
+- Bổ sung vì SOL-STORIES v1.00 viết trước PO-102 (mục G6 và Q2 của tệp đó đang ghi "không hiện"): **PO-102 thắng**. Bài có `first_final` khác `final` mà so ra "khớp" thì hiện "AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem". Bài nhiều ý: chỉ ở ý đã đổi; không tách được theo ý thì ở mọi ý "khớp" của bài. Giá trị `first_final` vẫn không hiện.
+- Dòng cờ ở BR-S2-04 dùng màu cảnh báo, hiện một lần cho cả bài, đứng cạnh trạng thái so khớp và không thay nó (bài "Khớp" vẫn có thể kèm "Nghi đáp án của đề sai"). Số bài mang cờ hiện nay: 42 nghi đáp án của đề sai, 21 đề tự mâu thuẫn, 15 nhiều đáp án, 7 thiếu dữ kiện, 3 tuỳ làm tròn (cờ thiếu dữ kiện theo BR-S2-03).
+- Lý do: câu đã duyệt đủ dùng; chỉ lấp chỗ story còn thiếu để Dev không phải hỏi.
+- Dev BE: như story, thêm cờ có / không của PO-102. Dev FE: như story, thêm câu PO-102 và màu dòng cờ. Tin cậy vừa.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-28 | PO-101 viết lại theo Harry 28/12 22:29 (chuyển lượt kiểm khi chữ trùng); thêm PO-104 (lỗi CR-S1-01), PO-105 (lỗi CR-S1-05), PO-106 (câu chữ S2) (K-GEOSOL89) | (PO) Mia |
 | v1.01 | 2026-12-28 | Thêm PO-99…PO-103: dòng đầu khối, băng bài trộn, lượt kiểm cũ, `first_final`, duyệt G2 / G3 (K-GEOSOL69) | (PO) Mia |
 | v1.00 | 2026-12-28 | Tạo: hiện trạng app, PO-86…PO-91, 6 story sơ bộ, 1 câu cho Harry | (PO) Mia |
