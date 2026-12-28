@@ -1,0 +1,33 @@
+{"id": "l11d11-5", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra V=a³√34/6, đáp án kho D (a³) — không khớp"}
+{"id": "l11d11-22", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra a³√6/4 (phương án D), đáp án kho C (3a³√3/4)"}
+{"id": "l11d11-51", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra 5a³√15/3 (phương án B), đáp án kho A"}
+{"id": "l11d12-56", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra V'/V=1/2 (phương án C), đáp án kho D (1/4)"}
+{"id": "l11d12-62", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra 24√3 (phương án C), đáp án kho D (8√3)"}
+{"id": "ck5-t1b", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra V'/V=1/2 (phương án C), đáp án kho B (1/8)"}
+{"id": "l11d8-6", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra 27V/2 (phương án B), đáp án kho C (9V/4)"}
+{"id": "l11d8-13", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra max=1/6 (phương án A), đáp án kho C (√3/12)"}
+{"id": "l12d5-23", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra a³√3 (phương án A), đáp án kho C (a³√3/3)"}
+{"id": "l11d4-205", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra 3√3a³/8 (nguồn tính nhầm AH), đáp án kho C (a³√3/2)"}
+{"id": "l11d4-260", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn kết luận thiết diện là ngũ giác MNKPH (phương án A), đáp án kho B (tứ giác)"}
+{"id": "oxyz-081", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn ra a²=120, đáp án kho 20"}
+{"id": "l11d14-0", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: nguồn ghi S=πR²=4a²π, đáp án kho B theo đó; đúng là S=4πR²=16πa² (D)"}
+{"id": "l11d6-89", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: nguồn kết luận cả ba khẳng định đúng, đáp án kho B (3); nghi sai, khẳng định a) sai nên đúng là C (2)"}
+{"id": "lop11c7-tt-p102-c41", "note": "soát QC: nguồn ghi V=6³=116, đáp án kho 116; đúng là 216"}
+{"id": "oxyz-068", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: kết luận nguồn trùng đáp án kho nhưng QC nghi sai, cần giáo viên soát (REVIEW-CU1 D3)"}
+{"id": "oxyz-044", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: kết luận nguồn trùng đáp án kho (3150) nhưng QC nghi sai, cần giáo viên soát (REVIEW-CU1 D3)"}
+{"id": "t4-on10-tln3", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: nguồn ra góc CSI≈64,3°, đáp án kho 64,3; nguồn viết ngược tan CSI=SI/IC, đúng là IC/SI (≈25,7°)"}
+{"id": "lop11-028", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: nguồn kết luận ý c d=2a√3/3, đáp án kho giống; nghi sai (đúng là a√6/3)"}
+{"id": "oxyz-064", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: nguồn ra ≈6,9 m, đáp án kho 6,9; QC ghi theo ghi chú kho là nghi sai (≈6,5), chưa tính lại"}
+{"id": "lop11c7-kpnlq1-p399-c14choh", "flag": "nghi-dap-an-nguon-sai", "note": "soát QC: lời giải nguồn kết luận côsin bằng 1/2 (phương án B), đáp án kho C (60°, là số đo góc chứ không phải côsin)"}
+{"id": "t4-cd6-c16", "note": "đáp án kho cụt “1,” đã vá thành 1,5 theo đáp số lời giải nguồn d=3/2 (K-GEOSOL67)"}
+{"id": "oxyz-042", "note": "nguồn in sai ở ý a: trọng tâm G của tam giác ABD ghi (1/6; 0; 1/2), đúng là (0; 2/3; 1/3)"}
+{"id": "lop11-110", "note": "nguồn in sai ở ý b: lập luận vô nghĩa, không chứng minh được điều đề hỏi"}
+{"id": "lop11-130", "note": "nguồn in sai ở ý b: ghi K là trực tâm tam giác BCD, đúng là tam giác ACD"}
+{"id": "l11d6-63", "note": "nguồn in sai ở ý d: ghi cos = √33/11, đó là sin; đúng là cos = 2√22/11"}
+{"id": "ck5-o58", "note": "nguồn in sai ở ý d: lập luận “OA − R” không đúng (kết luận Sai không đổi)"}
+{"id": "l11d3-124", "note": "nguồn in sai ở ý a: ghi giao tuyến với (ABD) là IJ, đúng là HJ"}
+{"id": "l11d4-244", "note": "nguồn in sai ở ý a: ghi giao tuyến với (ABD) là IJ, đúng là HJ"}
+{"id": "cd6-cd246-278", "note": "nguồn in sai ở ý d, e: ghi SA⊥(ABC) cho hình lăng trụ (không có đỉnh S)"}
+{"id": "t4-on5-ds2", "note": "nguồn in sai ở ý c: ghi O∈SI, đúng là O∈SH"}
+{"id": "cd6-ss29-142", "note": "ý c: đoạn “d) Gọi O=BM∩DQ…” của nguồn giải thêm một câu ngoài đề"}
+{"id": "lop11-011", "note": "nguồn in sai ở ý b: s4 ghi d(D,(SAC))=a√2 (đúng a√2/2); một bước dùng trọng tâm SAB thay vì SAD (mảnh của đề khác), cần giáo viên soát"}

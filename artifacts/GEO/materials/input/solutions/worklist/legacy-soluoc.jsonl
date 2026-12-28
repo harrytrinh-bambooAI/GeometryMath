@@ -1,0 +1,37 @@
+{"id": "cd6-bgss52-213", "reason": "3 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Theo định lí về giao tuyến của 3 mặt phẳng. / Nếu PQ // SR thì PQ // SR // AC. / Nếu PQ cắt SR tại I thì AC đi"}
+{"id": "ck5-t1", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Ta có: $\\frac{V_{S.APIQ}}{V}=\\frac{S_{APIQ}}{S_{ABCD}}=\\frac14\\Rightarrow V_{S.APIQ}=\\frac V4$."}
+{"id": "ck5-t2", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Ta có $V_{A.BMNC}=\\frac{x+y+z}{3}V=\\frac{\\frac12+\\frac14+0}{3}V=\\frac V4$."}
+{"id": "lop11-008", "reason": "6 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: $h=A'I=\\dfrac{a\\sqrt{14}}{2}$ / $S_d=a^2$; / $V=a^3\\dfrac{\\sqrt{14}}{2}$ / $AI\\perp(A'B'C'D')\\Rightarrow(ACC'A"}
+{"id": "lop11-009", "reason": "4 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: $h=A'O=\\dfrac{\\sqrt{34}}{2}$ / $V=\\dfrac{a^3\\sqrt{34}}{2}$ / $A'O\\perp(ABCD)\\Rightarrow(ACC'A')\\perp(ABCD)$ / "}
+{"id": "lop11-024", "reason": "2 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: $AC\\perp AB, SC\\perp AB\\Rightarrow AB\\perp(SAC)\\Rightarrow(SAC)\\perp(SAB)$ / Xác định khoảng cách và tính được"}
+{"id": "lop11-064", "reason": "3 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Chứng minh được $\\begin{cases}BC\\perp BA\\\\ BC\\perp SA\\end{cases}\\Rightarrow BC\\perp(SAB)$ / Lập luận và chỉ ra"}
+{"id": "lop11-080", "reason": "4 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Ý 1: ghi được: $\\begin{cases}AD\\perp AB\\,(gt)\\\\ AD\\perp SA\\,(gt)\\\\ AB, SA\\subset(SAB)\\end{cases}$ / Ý 2: Kết l"}
+{"id": "lop11-135", "reason": "3 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: $AB$ và $CD$ song song với nhau. / $AC$ và $BD$ cắt nhau. / $SB$ và $CD$ chéo nhau."}
+{"id": "lop11-138", "reason": "3 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Giao tuyến của hai mặt phẳng $(SCD)$ và $(SAB)$ là đường thẳng đi qua $S$ và song song với $AB$ và $CD$. / Gia"}
+{"id": "lop11-149", "reason": "3 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Giao tuyến của hai mặt phẳng $(SCD)$ và $(SAB)$ là đường thẳng đi qua $S$ và song song với $AB$ và $CD$. / Gia"}
+{"id": "lop11-257", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Ba Hình $88a, 88b, 88c$ đều là hình biểu diễn cho hình tứ diện."}
+{"id": "lop11-276", "reason": "2 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Các phương án A, B, C sai vì $a$ có thể thuộc $(\\alpha)$. / Phương án D đúng vì theo định nghĩa."}
+{"id": "lop11c7-knttvcs-p112-cau2", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Dễ dàng thấy góc giữa $A'C'$ và mặt phẳng $(BCC'B')$ là $\\widehat{A'C'B'}=45^\\circ$."}
+{"id": "l11d12-14", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Thiết diện là tam giác $EFK$ như hình vẽ."}
+{"id": "l11d14-5", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Ta có: $V_2=\\dfrac43\\pi.R_2^2=\\dfrac43\\pi.4.R_1^2=4V_1$."}
+{"id": "l11d5-30", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Đường thẳng vuông góc với $BD$ là $CC'$."}
+{"id": "l11d5-98", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Phép chiếu song song biến hình chóp cụt thành một đa giác."}
+{"id": "l11d6-89", "reason": "2 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Mặt phẳng $(MNP)$ cắt $DD'$ tại trung điểm $Q$ của $DD'$. / Từ đó thấy rằng ba khẳng định trong đề bài đều đún"}
+{"id": "l11d6-90", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Dựa vào quan hệ song song ta có $(IJK)\\parallel(BCC'B')$ suy ra $(IJK)\\parallel(BB'C')$."}
+{"id": "l11d8-63", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Chọn A. $A'$ hình chiếu của $A$ trên $(A'B'C')$ qua phép chiếu song song theo phương $CC'$."}
+{"id": "l12d4-59", "reason": "4 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: $AA'=10$cm. / $OA=5$cm. / $OI=4$cm. / $AB=2AI=2\\sqrt{25-16}=6$ cm."}
+{"id": "oxyz-015", "reason": "3 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Câu 11. Trong không gian $Oxyz$, góc giữa hai mặt phẳng $Oxy$ và $Oxz$ bằng / Chọn C / Góc giữa hai mặt phẳng "}
+{"id": "oxyz-042", "reason": "7 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Chọn hệ trục tọa độ $Oxyz$ như hình vẽ / Vì tứ diện $ABCD$ có $AB,AC,AD$ đôi một vuông góc với nhau, nên ta ch"}
+{"id": "thithu-2025-haiduong-p1-phanicau1", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Đường thẳng song song với $BC$ nhận $\\vec{BC}=(-2;1;1)$ làm vectơ chỉ phương."}
+{"id": "thithu-2025-gialai10-p5-phaniiicau6", "reason": "3 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Gọi $r$ là bán kính viên bi, $0<\\dfrac43\\pi r^3\\le4\\Leftrightarrow0<r\\le\\sqrt[3]{\\dfrac3\\pi}$. / Chọn hệ tọa đ"}
+{"id": "thithu-2025-binhphuoc2-p3-phaniicau4", "reason": "3 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: $A(4;0;0), B(4;6;0), C(0;6;0), H(0;6;5)$. / Vì $P,Q$ có cùng cao độ và hoành độ, $PQ=AB=6m$ nên $\\overrightarr; BA Celine nêu (K-GEOSOL62): ý a, b của nguồn còn sơ lược, cần AI chèn bước bổ sung", "parts": ["a", "b"]}
+{"id": "thithu-2025-quangninh-p2-phaniicau2", "reason": "2 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: $\\overrightarrow{AB}=(-4;-8;1)$ và qua $A(8;6;1)$: Đúng. / $(x-2)^2+(y+4)^2+(z-2)^2=1$ (mặt cầu tâm $K(2;-4;2); BA Celine nêu (K-GEOSOL62): ý a, b của nguồn còn sơ lược, cần AI chèn bước bổ sung", "parts": ["a", "b"]}
+{"id": "thithu-2025-chuyenthaibinh-p4-phaniicau4", "reason": "2 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Ra đa đặt trên đỉnh tháp, toạ độ $E(0;0;0,1)$: Đúng. / $F(400;-300;12)$, $\\overrightarrow{EF}=(400;-300;11,9)\\"}
+{"id": "thithu-2025-chuyenthaibinh-p5-phaniiicau4", "reason": "4 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Hình chóp tam giác đều $S.ABC$, $SA=SB=SC=60$, $OA=OB=OC=20$, $SO\\perp(ABC)$, $SO=\\sqrt{SA^2-OA^2}=40\\sqrt2$. "}
+{"id": "t4-ct2-c5", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Chọn D. Nhìn vào hình vẽ ta thấy $MH$ không thể song song với mặt phẳng $(P)$."}
+{"id": "t4-on3-tn3", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Một đường thẳng vuông góc với một trong hai đường thẳng song song thì vuông góc với đường thẳng còn lại."}
+{"id": "t4-on9-ds2", "reason": "1 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: Đúng, b) Đúng, c) Đúng, d) Sai. d: sai vì $BD$ không vuông góc với $CD$."}
+{"id": "t4-on10-ds2", "reason": "4 bước, thiếu hẳn lập luận hoặc thiếu ý/kết luận: $\\Delta SAG=\\Delta SBG=\\Delta SCG$. / Suy ra góc giữa các cạnh bên và đáy bằng nhau. / $\\begin{cases}SA=SB=SC\\"}
+{"id": "lop11-023", "reason": "2 bước; ý b chỉ ghi 'Xác định khoảng cách và tính được d=2a√21/7'"}
+{"id": "lop11-110", "reason": "BA Celine nêu (K-GEOSOL62): ý b của nguồn còn sơ lược, cần AI chèn bước bổ sung", "parts": ["b"]}
+{"id": "lop11c7-tt-p15-c30", "reason": "BA Celine nêu (K-GEOSOL62): ý b, d của nguồn còn sơ lược, cần AI chèn bước bổ sung", "parts": ["b", "d"]}

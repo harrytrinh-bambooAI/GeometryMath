@@ -1,0 +1,17 @@
+{"id": "l11d3-63", "part": "a", "texts": ["a) Đúng: $(ABC)\\perp(SAC)$. b) Đúng: $AH\\perp(SBC)$. c) Sai: $d(I,(SBC))=\\dfrac{a\\sqrt{66}}{22}$. d) Sai: cosin góc giữa $SA$ và $(SBC)$ bằng $\\dfrac{2\\sqrt{22}}{11}$."], "why": "dòng tóm tắt chép lại mệnh đề kèm Đ/S, không phải lập luận"}
+{"id": "l11d6-63", "part": "a", "texts": ["a) Đúng: Đường thẳng $AH$ vuông góc với mặt phẳng $(SBC)$."], "why": "dòng tóm tắt chép lại mệnh đề kèm Đ/S, không phải lập luận"}
+{"id": "l11d6-63", "part": "b", "texts": ["b) Đúng: Đường thẳng $SH$ là hình chiếu của đường thẳng $SA$ lên mặt phẳng $(SBC)$"], "why": "dòng tóm tắt chép lại mệnh đề kèm Đ/S, không phải lập luận"}
+{"id": "l11d6-63", "part": "c", "texts": ["c) Sai: Độ dài đoạn thẳng $AH$ bằng $\\dfrac{6a}{11}$"], "why": "dòng tóm tắt chép lại mệnh đề kèm Đ/S, không phải lập luận"}
+{"id": "l11d6-63", "part": "d", "texts": ["Sai: Cosin góc tạo bởi đường thẳng $SA$ và mặt phẳng $(SBC)$ bằng $\\dfrac{\\sqrt{33}}{11}$."], "why": "dòng tóm tắt chép lại mệnh đề kèm Đ/S, không phải lập luận"}
+{"id": "t4-on5-ds2", "part": "b", "texts": ["Vậy đáp án b đúng."], "why": "câu kết luận của ý b đứng ở cuối nguồn"}
+{"id": "oxyz-042", "part": "a", "texts": ["Tính độ dài cạnh $IG$."], "why": "câu hỏi chép lại"}
+{"id": "l11d3-10", "part": "a", "texts": ["+ Đáp án a đúng."], "why": "câu kết luận trơ của nguồn, không phải lập luận (ý a do AI bổ sung)"}
+{"id": "t4-on6-ds2", "part": "a", "texts": ["+ Đáp án a đúng."], "why": "câu kết luận trơ của nguồn, không phải lập luận (ý a do AI bổ sung)"}
+{"id": "oxyz-015", "part": "", "texts": ["Câu 11. Trong không gian $Oxyz$, góc giữa hai mặt phẳng $Oxy$ và $Oxz$ bằng", "Chọn C"], "why": "chép đề / dòng ghi đáp án, không phải lập luận"}
+{"id": "oxyz-016", "part": "", "texts": ["Câu 9. Trong không gian $Oxyz$, cho mặt cầu $(S)$ có phương trình $x^2+y^2+z^2=\\dfrac14$.", "Chọn A."], "why": "chép đề / dòng ghi đáp án, không phải lập luận"}
+{"id": "oxyz-055", "part": "", "texts": ["Câu 21. Đáp án C.", "Chọn C."], "why": "chép đề / dòng ghi đáp án, không phải lập luận"}
+{"id": "oxyz-056", "part": "", "texts": ["Câu 1. Đáp án D. $(3;-5;-1)$.", "Chọn D."], "why": "chép đề / dòng ghi đáp án, không phải lập luận"}
+{"id": "thithu3-35", "part": "", "texts": ["ĐA: 0,18"], "why": "chép đề / dòng ghi đáp án, không phải lập luận"}
+{"id": "ck5-v8", "part": "", "texts": ["Chọn B."], "why": "“Chọn X” giữa hai cách giải, không phải lập luận"}
+{"id": "ck5-v10", "part": "", "texts": ["Chọn D."], "why": "“Chọn X” giữa hai cách giải, không phải lập luận"}
+{"id": "ck5-v82", "part": "", "texts": ["Chọn C."], "why": "“Chọn X” giữa hai cách giải, không phải lập luận"}

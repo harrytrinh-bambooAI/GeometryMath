@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""split_legacy.py · Phiên bản: v1.01 · 2026-12-28 · (BA) Kane · K-GEOSOL56, K-GEOSOL60
+"""split_legacy.py · Phiên bản: v1.02 · 2026-12-28 · (BA) Kane · K-GEOSOL56, K-GEOSOL60, K-GEOSOL67
 
 Tách lời giải cũ (MỘT chuỗi: items.solution, chồng solfix/ như app) thành bước, GIỮ NGUYÊN VĂN.
 Script chỉ CẮT; phần được bỏ nằm trong REMOVE (khai báo dưới), --check kiểm độc lập.
@@ -16,6 +16,9 @@ Tệp vào làm tay (worklist/):
   legacy-cuts.jsonl  {"id", "cuts": {"a": ["mấy chữ đầu của bước", …], …}, "ai": lí do, "missing": [ý]}
   legacy-chep.jsonl  {"id", "page", "parts": {"": [bước, …]}, "note"} (chép từ PDF)
   legacy-restate.jsonl  {"id", "parts": [ý chỉ chép lại mệnh đề / câu hỏi → coi là ý thiếu], "why"}
+  legacy-rac.jsonl   {"id", "part", "texts": [câu nguồn không phải lập luận của ý: chép đề, “Chọn X” giữa bài…], "why"} → parts[].chep_de
+  legacy-note.jsonl  {"id", "note", "flag"?} ghi chú soát / cờ thêm vào dòng cu- (không đổi chữ, không đổi value)
+  legacy-rut.jsonl   {"id", "reason"} lời giải cũ lạc đề / lập luận sai: không sinh dòng cu-, giao AI toàn bài (bản rút: retired/cu-lac-de.jsonl)
 """
 import collections as C, glob, json, os, re, sys
 import check_solutions as cs
@@ -35,13 +38,13 @@ REMOVE = {
     'tieu-de': r'(?m)^[ \t]*(?:Câu \d+[.:][ \t]*)?(?:Lời giải|Hướng dẫn giải)[ \t]*[:.]?',
     'tom-tat-dung-sai': r'(?mi)^[ \t]*(?:(?:Đáp án|Trả lời|Đáp số)[ \t]*:?[ \t]*)?(?:\(?a\)[ \t]*:?[ \t]*(?:Đúng|Sai|ĐÚNG|SAI|Đ|S)[ \t]*[;,.\-–|]?[ \t]*)(?:\(?[b-f]\)[ \t]*:?[ \t]*(?:Đúng|Sai|ĐÚNG|SAI|Đ|S)[ \t]*[;,.\-–|]?[ \t]*){2,}(?=$)',
 }
-LABEL = r'(?:\([a-f]\)|[a-f]\)|Ý[ \t]+[a-f][ \t]*[:.)]?|(?m:^)[a-f]\.(?=[ \t]))'
+LABEL = r'(?:\([a-g]\)|[a-g]\)|Ý[ \t]+[a-g][ \t]*[:.)]?|(?m:^)[a-g]\.(?=[ \t]))'
 NUMLABEL = r'(?:\([1-6]\)|(?<![\w,.;(])[1-6]\)|(?m:^)[1-6]\.(?=[ \t]))'
 VERDICT = r'(?:(?:Chọn|Mệnh đề)[ \t]+)?(?:Đúng|Sai|ĐÚNG|SAI)(?![\wÀ-ỹ])'
 CONCL = re.compile(r'(?:(?:→|⇒|\$\\(?:Rightarrow|to|longrightarrow)\$)[ \t]*)?(?:Vậy[ \t]+)?(?:Chọn|CHỌN|Đáp án|ĐÁP ÁN|Trả lời|Đáp số)'
                    r'(?:[ \t]+(?:đáp án|phương án|là))?[ \t]*:?[ \t]*(\$[^$\n]{1,40}\$|[A-D](?![\wÀ-ỹ])|ĐÚNG|SAI|Đúng|Sai|-?\d+(?:[.,]\d+)?)[ \t]*(?:[a-zA-Z²³°]{0,4})[ \t]*\.?')
 # mẫu chỉ được bỏ trong khoảng hở giữa các bước (nhãn ý, dấu thừa, kết luận trơ của ý không có lập luận)
-GAP_ONLY = {'ket-luan-tro-y': r'(?:\+[ \t]*)?Đáp án [a-d] (?:đúng|sai)', 'nhan-y': LABEL, 'nhan-so': NUMLABEL, 'ket-luan-tro': VERDICT, 'ket-luan-tro-chon': CONCL.pattern, 'dau-thua': r'[.;,:\-–•+*|]'}
+GAP_ONLY = {'ket-luan-tro-y': r'(?:\+[ \t]*)?Đáp án [a-d] (?:đúng|sai)', 'nhan-y': LABEL, 'nhan-y-cham': r'(?<![\w$\\])[a-g]\.(?=[ \t]|$)', 'nhan-so': NUMLABEL, 'ket-luan-tro': VERDICT, 'ket-luan-tro-chon': CONCL.pattern, 'dau-thua': r'[.;,:\-–•+*|]'}
 
 
 def norm(s):
@@ -489,6 +492,134 @@ def build(item, i, parts, notes, by_page, method_note, restate=()):
             'check': {'method': 'copy'}, 'confidence': conf, 'flag': flag, 'note': note}, missing
 
 
+# câu trước dừng ở từ dẫn (chưa trọn câu): bước sau là phần còn lại của câu đó
+LEAD = re.compile(r'(?:(?<![\wÀ-ỹ])(?:có|nên|là|được|đó|ra|khi|thì|ta|với|và|bằng|vì|hệ|trình|dạng|thiết|suy|Khi|Do)|CauChy-Schwarz)$')
+FORWARD = re.compile(r'(?:Đặt|Gọi|Kẻ|Dựng|Đúng vì|Ta có|Khi đó|Xét)(?![\wÀ-ỹ])')
+FINAL_WORD = re.compile(r'(?:Vậy|Kết luận|KL)(?![\wÀ-ỹ])')
+
+
+def joined(a, b, src):
+    """Hai bước liền nhau → một bước, vẫn là chuỗi con nguyên văn; None nếu giữa chúng có chữ khác."""
+    if src is None:                     # bài chép từ PDF: không so với chuỗi cũ
+        return a + '\n' + b
+    m = re.search(re.escape(a) + r'\s*' + re.escape(b), src)
+    return m.group() if m else None
+
+
+REMARK = re.compile(r'(?:Làm tương tự|Tương tự|Trường hợp|Chú ý|Lưu ý|Nhận xét)(?![\wÀ-ỹ])')
+
+
+def join_target(texts, n):
+    """Bước n cần ghép → vị trí i (ghép i với i+1); None nếu giữ nguyên."""
+    t, last = texts[n], len(texts) - 1
+    if n < last and (LEAD.search(t.rstrip()) or texts[n + 1].startswith('′')):
+        return n
+    if len(t) >= SHORT or FINAL_WORD.match(t) or (n == last and concluding(t)):
+        return None                     # câu kết luận ngắn giữ riêng để làm result.text
+    forward = n == 0 or t.endswith((';', ',', ':')) or FORWARD.match(t)
+    i = n if forward and n < last else n - 1
+    return i if i >= 0 else None
+
+
+def glue(steps, src):
+    """Gộp bước vụn / bước ngắt giữa câu. Không đụng bước `ai`, không làm đổi sid của bước `ai`."""
+    start = max((i + 1 for i, st in enumerate(steps) if st['origin'] == 'ai'), default=0)
+    head, tail = steps[:start], [dict(st) for st in steps[start:]]
+    n = 0
+    while n < len(tail):
+        i = join_target([st['text'] for st in tail], n)
+        t = joined(tail[i]['text'], tail[i + 1]['text'], src) if i is not None else None
+        if t is None:
+            n += 1
+            continue
+        tail[i]['text'] = t
+        del tail[i + 1]
+        n = max(i - 1, 0)
+    for k, st in enumerate(tail):
+        st['sid'] = 's%d' % (start + k + 1)
+    return head + tail
+
+
+def set_result(p, ans_by_part):
+    """Tự luận: result.text là KẾT LUẬN của ý, không phải bước giữa."""
+    r, steps = p['result'], p['steps']
+    if r.get('origin') != 'source' or r.get('text_src') not in ('step', 'answer') or not steps:
+        return
+    kho = ans_by_part.get(p['part'])
+    proof = r.get('value') == 'chứng minh'
+    last = steps[-1]
+    pick = None
+    if last['origin'] == 'source' and concluding(last['text']):
+        pick = last['text']
+    elif len(steps) > 1 and REMARK.match(last['text']):     # câu “Vậy …” đứng ngay trước một lời ghi thêm
+        prev = steps[-2]
+        if prev['origin'] == 'source' and FINAL_WORD.match(prev['text']):
+            pick = prev['text']
+    if pick is not None:
+        r.update(text=pick, text_src='step')
+    elif kho:
+        r.update(value=kho, text=kho, text_src='answer')
+    elif proof:
+        r.update(text='chứng minh', text_src='answer')
+    elif last['origin'] == 'source':
+        r.update(value=last['text'], text=last['text'], text_src='step')
+
+
+def finish(row, item, src, rac, extra):
+    """Hậu xử lý một dòng cu- (chạy lại nhiều lần cho cùng kết quả)."""
+    ids = [p['part'] for p in row['parts']]
+    ans = item.get('answer')
+    per = answer_by_part(ans, ids) if item['format'] == 'TL' else {}
+    chep = src is None
+    gone = {t for r in rac for t in r['texts']}
+    for p in row['parts']:          # câu khai là rác rời khỏi bước, kể cả khi bộ cắt xếp nó sang ý khác
+        hit = [st for st in p['steps'] if st['origin'] == 'source' and st['text'] in gone]
+        if hit:
+            p['steps'] = [st for st in p['steps'] if st not in hit]
+            for n, st in enumerate(p['steps']):
+                st['sid'] = 's%d' % (n + 1)
+    for p in row['parts']:
+        for r in rac:
+            if r['part'] != p['part']:
+                continue
+            for t in r['texts']:
+                if t in p.get('chep_de', []):
+                    continue
+                if not (src and t in src):
+                    raise ValueError('legacy-rac: %s ý %r không thấy câu %r' % (row['id'], p['part'], t))
+                p['chep_de'] = p.get('chep_de', []) + [t]
+        p['steps'] = glue(p['steps'], None if chep else src)
+        if not p['steps'] and p['result'].get('origin') == 'source':     # hết bước: ý thiếu
+            p['result'] = {'origin': 'source', 'value': None, 'text': ''}
+            row.update(flag='nguon-giai-mot-phan', final=None, confidence=min(row['confidence'], 0.8))
+        elif item['format'] == 'TL':
+            set_result(p, per)
+    if item['format'] == 'TL' and not ans and row['final'] is not None:
+        v = [p['result']['value'] for p in row['parts']]
+        row['final'] = v[0] if ids == [''] else '; '.join('%s) %s' % z for z in zip(ids, v))
+    for x in extra:
+        if x.get('flag') and row['flag'] not in ('nguon-giai-mot-phan', x['flag']):
+            row['flag'], row['confidence'] = x['flag'], min(row['confidence'], 0.7)
+        if x['note'] not in row['note']:
+            row['note'] += '; ' + x['note']
+    return row
+
+
+def finish_all(rows):
+    """rows {lô: [dòng]} → áp finish cho mọi dòng."""
+    items, _, fix, _ = load()
+    chep = {r['id'] for r in jl(os.path.join(WL, 'legacy-chep.jsonl'))}
+    rac, extra = C.defaultdict(list), C.defaultdict(list)
+    for r in jl(os.path.join(WL, 'legacy-rac.jsonl')):
+        rac[r['id']].append(r)
+    for r in jl(os.path.join(WL, 'legacy-note.jsonl')):
+        extra[r['id']].append(r)
+    for v in rows.values():
+        for r in v:
+            i = r['id']
+            finish(r, items[i], None if i in chep else effective(items, fix, i), rac[i], extra[i])
+
+
 def set_order(row, order):
     if order:
         row['thu_tu_nguon'] = order    # nguồn trình bày các ý theo thứ tự này
@@ -507,6 +638,7 @@ def split_all():
     chep = {r['id']: r for r in jl(os.path.join(WL, 'legacy-chep.jsonl'))}
     rows, ai, todo, how = C.defaultdict(list), [], [], {}
     restate = {r['id']: r['parts'] for r in jl(os.path.join(WL, 'legacy-restate.jsonl'))}
+    rut = {r['id']: r['reason'] for r in jl(os.path.join(WL, 'legacy-rut.jsonl'))}
     for i in old:
         it, s = items[i], effective(items, fix, i)
         ids = [p['id'] for p in it.get('parts') or []] or ['']
@@ -515,6 +647,9 @@ def split_all():
         def to_ai(reason, miss=None, kind='toan-bai'):
             ai.append({'id': i, 'scope': kind, 'missing_parts': miss if miss is not None else ids, 'reason': reason})
 
+        if i in rut:
+            to_ai(rut[i])
+            continue
         try:
             if i in chep:
                 c = chep[i]
@@ -575,17 +710,21 @@ def gap_ok(gap):
 
 
 def verbatim_errors(row, s):
-    pieces = []
+    pieces, err = [], []
+    for t in (t for p in row['parts'] for t in p.get('chep_de', [])):     # như check_verbatim.py
+        at = s.rfind(t)
+        if at < 0:
+            return ['chep_de không có nguyên văn: %r' % t[:60]]
+        s = s[:at] + ' ' + s[at + len(t):]
     order = row.get('thu_tu_nguon')
     for p in sorted(row['parts'], key=lambda p: order.index(p['part'])) if order else row['parts']:
         r = p['result'] if p['result'].get('origin') == 'source' else {}
         if r.get('text_src') == 'cut-head':
             pieces.append(r['text'])
-        pieces += p.get('chep_de', [])          # câu chép đề: giữ để không mất chữ nguồn
         pieces += [st['text'] for st in p['steps'] if st.get('origin') == 'source']
         if r.get('text_src') == 'cut-tail':
             pieces.append(r['text'])
-    cur, err = 0, []
+    cur = 0
     for t in pieces:
         at = s.find(t, cur)
         if at < 0:
@@ -697,6 +836,21 @@ def selftest():
     row, miss = build({'format': 'DS', 'answer': 'a) Đúng, b) Đúng', 'file': 'f', 'parts': []}, 'x',
                       auto_parts(s, ['a', 'b'])[0], [], 1, 'n', ['b'])
     assert miss == ['b'] and row['parts'][1]['steps'] == [] and not verbatim_errors(row, s)
+    assert [st['text'] for st in glue([{'origin': 'source', 'text': t} for t in ('Đặt $x=1$;', 'Trong tam giác có', '$AB=x$ nên tính được.', 'Vậy $x=1$.')],
+                                      'Đặt $x=1$; Trong tam giác có $AB=x$ nên tính được. Vậy $x=1$.')] \
+        == ['Đặt $x=1$; Trong tam giác có $AB=x$ nên tính được.', 'Vậy $x=1$.']
+    keep = [{'sid': 's1', 'origin': 'source', 'text': 'Ta có'}, {'sid': 's2', 'origin': 'ai', 'text': 'x'}]
+    assert glue(keep, 'Ta có x') == keep
+    p = {'part': '', 'steps': [{'origin': 'source', 'text': 'Suy ra $a=1$.'}, {'origin': 'source', 'text': 'Ta xét tiếp tam giác.'}],
+         'result': {'origin': 'source', 'value': 'Suy ra $a=1$.', 'text': 'Suy ra $a=1$.', 'text_src': 'step'}}
+    set_result(p, {'': '$a=1$'})
+    assert p['result']['text'] == '$a=1$' and p['result']['text_src'] == 'answer'
+    row = {'id': 'x', 'parts': [{'part': '', 'steps': [{'sid': 's1', 'origin': 'source', 'text': 'Câu 1.'}, {'sid': 's2', 'origin': 'source', 'text': 'Ta có $x=1$ nên chọn B.'}],
+                                 'result': {'origin': 'source', 'value': 'B', 'text': 'b', 'text_src': 'answer'}}], 'final': 'B', 'flag': None, 'confidence': 0.9, 'note': 'n'}
+    s = 'Câu 1.\nTa có $x=1$ nên chọn B.'
+    for _ in range(2):
+        finish(row, item, s, [{'part': '', 'texts': ['Câu 1.']}], [{'note': 'nghi', 'flag': 'nghi-dap-an-nguon-sai'}])
+    assert row['parts'][0]['chep_de'] == ['Câu 1.'] and row['note'] == 'n; nghi' and row['confidence'] == 0.7 and not verbatim_errors(row, s)
     print('selftest: đạt')
 
 
@@ -721,6 +875,10 @@ def main(a):
         out, ids = merge(rows.get(l, []), disk.get(l, []))
         kept += ids
         rows[l] = out
+    finish_all(rows)
+    byai = {r['id'] for f in glob.glob(os.path.join(HERE, 'ai', 'cu-*.jsonl')) for r in jl(f)}
+    rowids = {r['id'] for v in rows.values() for r in v}
+    ai = [x for x in ai if x['id'] in rowids or x['id'] not in byai]      # AI đã soạn toàn bài thì hết chờ
     for r in (r for v in rows.values() for r in v if r['id'] in kept):     # danh sách chờ AI theo dòng thật
         ai = [x for x in ai if x['id'] != r['id']]
         miss = [p['part'] for p in r['parts'] if not p['steps']]

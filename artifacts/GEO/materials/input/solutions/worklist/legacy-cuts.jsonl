@@ -5,8 +5,8 @@
 {"id": "l11d6-62", "segs": [["a", "a) Sai:"], ["b", "Đúng: Dựng"], ["c", "c) Sai"], ["d", "d) Đúng"]]}
 {"id": "l11d9-23", "ai": "nguon-chi-ghi-dap-an: nguồn chỉ chép lại mệnh đề kèm Đ/S"}
 {"id": "l11d4-13", "segs": [["a", "Vì $S.ABC$"], ["b", "Gọi $I$"], ["c", "$V_{S.ABC}"], ["d", "Xét tam giác $SHA$"]]}
-{"id": "l11d3-7", "segs": [["b", "Gọi $H$"]]}
-{"id": "t4-on3-ds2", "segs": [["b", "Gọi $H$"]]}
+{"id": "l11d3-7", "segs": [["a", "Gọi $H$"], ["b", "Suy ra $a^2-8b=20$"]]}
+{"id": "t4-on3-ds2", "segs": [["a", "Gọi $H$"], ["b", "Suy ra $a^2-8b=20$"]]}
 {"id": "l11d3-8", "segs": [["a", "Gọi $M"], ["b", "$V_{ABCD}=\\dfrac13"], ["d", "Ta có: $V_{ABCD}="]]}
 {"id": "t4-on4-ds2", "segs": [["a", "Gọi $M"], ["b", "$V_{ABCD}=\\frac13"], ["d", "Ta có: $V_{ABCD}="]]}
 {"id": "l11d3-9", "segs": [["a", "+ Áp dụng"], ["c", "+ Chu vi"], ["b", "+ Nửa chu vi"], ["d", "+ Dễ chứng minh"]]}
@@ -21,9 +21,9 @@
 {"id": "thithu-2025-ninhbinh3-p3-phaniicau4", "segs": [["b", "Khối cầu có đường kính"], ["d", "Thể tích khối lập phương $V=8^3"], ["a", "Chỏm cầu"], ["c", "Khối tròn xoay"]]}
 {"id": "thithu-2025-dongnai-p3-phaniicau3", "segs": [["a", "$AB="], ["b", "$\\overrightarrow{AB}=(32"], ["c", "Giải hệ"], ["d", "Sau $t=0,1$"]]}
 {"id": "thithu3-26", "segs": [["a", "Gọi $I$ là trung điểm"], ["b", "Gọi $J$ là"], ["c", "Ta có $48"], ["d", "Phương trình đường thẳng đi qua $M$"]]}
-{"id": "t4-on1-ds2", "segs": [["a", "Tam giác $ABC$ đều"], ["b", "$x=d(O"], ["d", "Vậy $x+y+z"]]}
+{"id": "t4-on1-ds2", "segs": [["a", "Tam giác $ABC$ đều"], ["b", "$y=d(D"], ["c", "$z=d(CD"], ["d", "Vậy $x+y+z"]]}
 {"id": "t4-on2-ds2", "segs": [["b", "$SA\\perp(ABC)"], ["a", "Suy ra khoảng cách"], ["c", "$\\Delta ABC$ vuông"]]}
-{"id": "t4-on5-ds2", "segs": [["a", "Ta có: $"], ["b", "Gọi $H$ là trung điểm"], ["c", "Khi đó $O$"]]}
+{"id": "t4-on5-ds2", "segs": [["a", "Ta có: $"], ["b", "Gọi $H$ là trung điểm"], ["c", "Khi đó $O$"], ["d", "và $(\\widehat{(SBC)"]]}
 {"id": "t4-on10-ds2", "segs": [["b", "$\\Delta SAG"], ["c", "$\\begin{cases}SA=SB"], ["d", "$BC\\perp(SAI)"]]}
 {"id": "ck5-o33", "ai": "dap-an-kho-khong-phai-so: bài trả lời ngắn có đáp án chữ, lệnh kiểm không nhận; chờ QC/BA sửa dạng bài"}
 {"id": "thithu-2025-lqdbinhdinh2-p7-phan2cau2", "segs": [["c", "Gọi $I$ là tâm"], ["d", "Phương trình tấm chắn là"], ["a", "Khoảng cách ngắn nhất"], ["b", "Khi thay tấm chắn"]]}
@@ -35,3 +35,17 @@
 {"id": "lop11-136", "segs": [["a", "a) Cho hai"], ["b", "b) Ta có $(P)"]]}
 {"id": "l11d3-114", "segs": [["a", "a) Ta có $(ABC)"], ["b", "c) Ta có $S_{AMN}"], ["c", "c) Dễ thấy"]]}
 {"id": "oxyz-042", "segs": [["a", "Chọn hệ trục tọa độ $Oxyz$"], ["b", "b) Tính khoảng cách"]]}
+{"id": "l11d3-63", "segs": [["b", "Gọi $M$ là trung điểm"], ["c", "$\\triangle SAM$ vuông tại $A$"], ["d", "$\\sin\\widehat{ASH}"]]}
+{"id": "l11d6-63", "segs": [["a", "Gọi $M$ là trung điểm"], ["b", "Nên $SH$ là hình chiếu"], ["c", "Xét tam giác $SAM$"], ["d", "Xét tam giác $SAH$"]]}
+{"id": "l11d3-119", "segs": [["a", "a) Đúng"], ["b", "b) Đúng"], ["c", "c) Đúng: Tìm giao điểm"], ["d", "c) Đúng: Tìm thiết diện"]]}
+{"id": "l11d6-58", "segs": [["a", "Gọi $A'H$"], ["b", "b) Sai"], ["c", "Diện tích hình vuông"], ["c", "c) Sai"], ["d", "d) Đúng"]]}
+{"id": "lop11-059", "segs": [["a", "a) Chứng minh"], ["b", "b) Tính khoảng cách"], ["c", "3.2 Hình hộp"]]}
+{"id": "t4-on9-ds2", "segs": [["d", "d: sai vì"]]}
+{"id": "cd6-bgss102-176", "segs": [["a", "a. Ta có"], ["b", "b. Trên hai"]]}
+{"id": "cd6-cd174-56", "segs": [["a", "$BC//AD$"], ["b", "b) Do $ABCD$"]]}
+{"id": "cd6-cd244-277", "segs": [["a", "a) $SA"], ["b", "b) $SA"], ["c", "c) $SA"], ["d", "d) $SA"], ["e", "e) $SA"], ["g", "g) $S_"]]}
+{"id": "cd6-cd246-278", "segs": [["a", "a) $BCC'B'$"], ["b", "b) $\\Delta"], ["c", "c) $CC'"], ["d", "d) $SA"], ["e", "e) $SA"], ["g", "g) $S_"]]}
+{"id": "cd6-ss47-126", "segs": [["a", "a) Ta có"], ["b", "b) Ta có"], ["c", "c) $\\Delta IJC$"]]}
+{"id": "cd6-ss103-151", "segs": [["a", "a) Trong"], ["b", "a) Kẻ $EF"]]}
+{"id": "cd6-ss112-134", "segs": [["a", "a) Tứ giác"], ["b", "b) OM"], ["c", "Tứ giác $AOBE$"]]}
+{"id": "cd6-bgss52-213", "segs": [["a", "Theo định lí"], ["a", "b) Nếu PQ cắt"]]}

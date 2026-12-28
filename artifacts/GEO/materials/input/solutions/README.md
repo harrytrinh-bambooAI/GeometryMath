@@ -1,5 +1,5 @@
 # Lời giải từng bước cho kho đề (SOL-ALL)
-Phiên bản: v1.07 · 2026-12-28 · (BA) Kane, trước đó Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
+Phiên bản: v1.08 · 2026-12-28 · (BA) Kane, trước đó Jarvis (định dạng TẠM, DECISIONS 28/12 09:49; BA/QC đề xuất chỉnh thì tăng phiên bản)
 
 ## Mục tiêu (Harry 28/12 09:43)
 Mọi bài trong `items/*.jsonl` có: các bước giải + kết quả + nhãn nguồn của TỪNG bước và của kết quả
@@ -70,7 +70,7 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 3. Bài hình không gian: nêu rõ dựng gì, vì sao vuông góc / song song trước khi tính.
 4. Không tải mạng. Không sửa items. Đề lỗi / thiếu dữ kiện: không đoán, ghi `flag`.
 
-## Lời giải cũ tách bước (v1.06)
+## Lời giải cũ tách bước (v1.08)
 - `source/cu-<lô>.jsonl`: chuỗi cũ hiệu lực (`items.solution`, chồng `solfix/` như app) được `split_legacy.py` CẮT thành bước, không sửa một ký tự. `check.method: "copy"`, `note` ghi cách tạo.
 - Bất biến (`split_legacy.py --check`): các bước (+ `result.text` khi `text_src` là `cut-head` / `cut-tail`), ghép theo thứ tự ý (hoặc theo `thu_tu_nguon` nếu nguồn trình bày ý khác thứ tự), bằng chuỗi cũ sau khi bỏ khoảng trắng và đúng các mẫu khai trong script (`REMOVE`: tiền tố "[Lời giải của nguồn…]", "[hình vẽ trong nguồn]", ghi chú vẽ hình, tiêu đề "Lời giải", dòng tóm tắt đúng/sai; `GAP_ONLY`: nhãn ý, kết luận trơ của ý không có lập luận).
 - `result.text_src`: `cut-head` / `cut-tail` = câu kết luận của nguồn ("Chọn C.") tách khỏi bước · `step` = chép lại một bước · `answer` = sinh từ đáp án kho / chữ phương án theo quy ước (không tính vào phép ghép).
@@ -79,6 +79,12 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 - (v1.07) Chèn bước AI vào dòng cu-: đặt `origin: "ai"` cho bước (và `result` nếu AI viết), đánh lại `sid` liên tục. `split_legacy.py --check` chỉ ghép bước / kết quả nhãn `source`, nên KHÔNG được sửa chữ bước nguồn.
 - (v1.07) `split_legacy.py` mặc định chạy thử, chỉ ghi khi có `--write`; dòng đã có bước / kết quả nhãn `ai` không bị ghi đè (được giữ nguyên và in danh sách). Bài cũ AI giải TOÀN BÀI ghi ở `ai/cu-<lô>.jsonl` (tên bắt đầu `cu-`).
 - Ranh giới đặt tay: `worklist/legacy-cuts.jsonl`. `worklist/legacy-ai.jsonl`: bài (`scope: toan-bai`) hoặc ý (`thieu-y`) chờ AI soạn, kèm `reason`. `worklist/legacy-todo.jsonl`: chuỗi cũ vỡ công thức do pdftotext, nên chép lại từ PDF trước khi giao AI.
+
+- (v1.08) `result.text` là KẾT LUẬN của ý, không phải bước giữa: câu kết luận của nguồn ở bước cuối ("Vậy …", "Suy ra …", "Chọn …") → `text_src` `step` / `cut-*`; "Vậy …" đứng ngay trước một lời ghi thêm ("Làm tương tự…", "Trường hợp…") vẫn được lấy; còn lại sinh từ đáp án kho (`answer`). Kho không có đáp án thì lấy bước cuối.
+- (v1.08) Gộp bước (vẫn là chuỗi con nguyên văn): bước dưới 15 ký tự gộp với bước liền kề (trừ câu kết luận); bước dừng ở từ dẫn ("ta có", "nên", "là"…) gộp với bước sau. Không gộp qua phần đã bỏ, không làm đổi `sid` của bước `ai`.
+- (v1.08) Mẫu rác không nằm trong bước: chép đề, "Câu N. Đáp án X", "Chọn X" giữa bài, "ĐA: …", dòng chép lại mệnh đề kèm Đ/S, câu hỏi chép lại. Khai ở `worklist/legacy-rac.jsonl`, chữ giữ ở `parts[].chep_de` (hai lệnh kiểm bóc `chep_de` trước khi ghép).
+- (v1.08) `worklist/legacy-note.jsonl`: ghi chú soát / cờ `nghi-dap-an-nguon-sai` (không đổi chữ nguồn, không đổi value). `worklist/legacy-rut.jsonl`: bài rút (lạc đề, lập luận sai), bản rút giữ ở `retired/cu-lac-de.jsonl`, chờ AI soạn toàn bài. `worklist/legacy-soluoc.jsonl`: bài / ý sơ lược chờ AI chèn bước. Sổ áp bản soát QC: `fix/APPLIED-cu1.jsonl`.
+- (v1.08) Dòng trộn (chép + AI) giữ `check.method: "copy"`; phần soát của AI ghi ở `check.ai = {by, date, method, note, confidence}`.
 
 ## Kiểm bằng máy
 `python3 artifacts/GEO/materials/input/solutions/check_solutions.py` → exit 0 khi: JSON hợp lệ, `id` có trong items và không trùng,
@@ -96,3 +102,4 @@ Lời giải có cấu trúc nằm ở thư mục này, nối với bài bằng 
 | v1.05 | 2026-12-28 | Bài trả lời ngắn mà đề hỏi từ hai đáp số trở lên: `final` null + cờ `nhieu-dap-an`, các giá trị ghi ở `result.text` và `note` | Jarvis (theo QC Tiara REVIEW-FIXR2) |
 | v1.06 | 2026-12-28 | Mục "Lời giải cũ tách bước": tệp `source/cu-<lô>.jsonl`, bất biến nguyên văn, `text_src`, `thu_tu_nguon`, `worklist/legacy-*.jsonl` | (BA) Kane (K-GEOSOL56) |
 | v1.07 | 2026-12-28 | Kiểm nguyên văn chỉ ghép bước nhãn `source`; script không ghi đè dòng có phần `ai`, ghi phải có `--write`; ý chép đề thành ý thiếu (`chep_de`); chép thêm 56 bài từ PDF | (BA) Kane (K-GEOSOL60) |
+| v1.08 | 2026-12-28 | Luật `result.text` là kết luận, gộp bước vụn / ngắt câu, mẫu rác vào `chep_de`, `legacy-rac / note / rut / soluoc.jsonl`, `retired/cu-lac-de.jsonl`, cách lưu `check.ai` (áp REVIEW-CU1, REVIEW-CHEP1; split_legacy v1.02) | (BA) Kane (K-GEOSOL67) |

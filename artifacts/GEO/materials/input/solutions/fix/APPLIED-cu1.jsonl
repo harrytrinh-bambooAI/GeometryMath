@@ -1,0 +1,412 @@
+{"id": "l11d3-10", "target": "l11d3-10#a/result", "type": "mat-chu-nguon", "status": "applied", "how": "câu “+ Đáp án a đúng.” vào parts[a].chep_de; bước AI không đổi"}
+{"id": "t4-on6-ds2", "target": "t4-on6-ds2#a/result", "type": "mat-chu-nguon", "status": "applied", "how": "câu “+ Đáp án a đúng.” vào parts[a].chep_de; bước AI không đổi"}
+{"id": "l11d3-7", "target": "l11d3-7#b", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "t4-on3-ds2", "target": "t4-on3-ds2#b", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "t4-on9-ds2", "target": "t4-on9-ds2#a", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "cd6-bgss102-176", "target": "cd6-bgss102-176#a", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "cd6-bgss52-213", "target": "cd6-bgss52-213#b", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "l11d6-63", "target": "l11d6-63#a", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "l11d3-63", "target": "l11d3-63#a", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "cd6-cd174-56", "target": "cd6-cd174-56#a", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "cd6-ss103-151", "target": "cd6-ss103-151#a", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "lop11-059", "target": "lop11-059#b", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "cd6-cd244-277", "target": "cd6-cd244-277#e", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "cd6-cd246-278", "target": "cd6-cd246-278#e", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "cd6-ss47-126", "target": "cd6-ss47-126#b", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "cd6-ss112-134", "target": "cd6-ss112-134#b", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "l11d3-114", "target": "l11d3-114#a", "type": "sai-y", "status": "superseded", "why": "ranh giới tay đã có từ trước bản QC đọc: chứng minh a(x+y)=3xy đang ở ý b"}
+{"id": "t4-on5-ds2", "target": "t4-on5-ds2#c", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "t4-on1-ds2", "target": "t4-on1-ds2#b", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "t4-on2-ds2", "target": "t4-on2-ds2#b", "type": "sai-y", "status": "rejected", "why": "lập luận của d (BC⊥SB) nằm trong cùng một công thức $…$ với b, không cắt được mà giữ nguyên văn; d là ý thiếu"}
+{"id": "t4-on8-ds2", "target": "t4-on8-ds2#a", "type": "sai-y", "status": "rejected", "why": "như l11d3-11: câu “Nên đáp án A, C đúng” kết luận gộp, không tách được lập luận riêng cho c"}
+{"id": "l11d3-11", "target": "l11d3-11#a", "type": "sai-y", "status": "rejected", "why": "nguồn kết luận gộp “Nên đáp án A, C đúng” sau lập luận của a, không có lập luận riêng cho c ở đoạn đó (BD⊥(SAC) nằm trong chuỗi chứng minh d); giữ ở a, c là ý thiếu"}
+{"id": "l11d3-119", "target": "l11d3-119#c", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "l11d6-58", "target": "l11d6-58#b", "type": "sai-y", "status": "applied", "how": "ranh giới tay legacy-cuts.jsonl (câu chép mệnh đề: chep_de)"}
+{"id": "l11d6-61", "target": "l11d6-61#b", "type": "sai-y", "status": "rejected", "why": "phép tính 13/54 ở s3 là lập luận của b (bác a³/27); ý c của nguồn chỉ có một câu “Đúng: vì …” và đã giữ ở c"}
+{"id": "cd6-ss29-142", "target": "cd6-ss29-142#c/s9", "type": "buoc-rac", "status": "applied", "how": "theo phương án ghi chú: note “phần ngoài đề”, giữ nguyên bước"}
+{"id": "l11d11-5", "target": "l11d11-5#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d11-22", "target": "l11d11-22#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d11-51", "target": "l11d11-51#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d12-56", "target": "l11d12-56#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d12-62", "target": "l11d12-62#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "ck5-t1b", "target": "ck5-t1b#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d8-6", "target": "l11d8-6#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d8-13", "target": "l11d8-13#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l12d5-23", "target": "l12d5-23#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d4-205", "target": "l11d4-205#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d4-260", "target": "l11d4-260#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "t4-cd6-c16", "target": "t4-cd6-c16#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "vá items.answer “1,” → 1,5 + note (solfix/REVIEW-CU1.jsonl)"}
+{"id": "oxyz-081", "target": "oxyz-081#/result", "type": "ket-luan-khac-dap-an", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d14-0", "target": "l11d14-0#/result", "type": "khac", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "l11d6-89", "target": "l11d6-89#/result", "type": "khac", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "lop11c7-tt-p102-c41", "target": "lop11c7-tt-p102-c41#/result", "type": "khac", "status": "applied", "how": "cờ nhieu-dap-an + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "oxyz-068", "target": "oxyz-068#a/result", "type": "khac", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "oxyz-044", "target": "oxyz-044#/result", "type": "khac", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "t4-on10-tln3", "target": "t4-on10-tln3#/result", "type": "khac", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "lop11-028", "target": "lop11-028#c/result", "type": "khac", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "oxyz-064", "target": "oxyz-064#/result", "type": "khac", "status": "applied", "how": "cờ nghi-dap-an-nguon-sai + note ở dòng cu-; không đổi value, chữ nguồn"}
+{"id": "lop11-235", "target": "lop11-235#/result", "type": "lac-de", "status": "applied", "how": "dòng cu- đã rút sang retired/cu-lac-de.jsonl, ghi legacy-ai toàn bài"}
+{"id": "lop11-119", "target": "entry", "type": "khac", "status": "applied", "how": "dòng cu- đã rút sang retired/cu-lac-de.jsonl, ghi legacy-ai toàn bài"}
+{"id": "lop11-125", "target": "entry", "type": "khac", "status": "applied", "how": "dòng cu- đã rút sang retired/cu-lac-de.jsonl, ghi legacy-ai toàn bài"}
+{"id": "lop11-011", "target": "lop11-011#b/s6", "type": "khac", "status": "applied", "how": "note ở dòng cu- cho giáo viên soát ý b (không sửa chữ nguồn)"}
+{"id": "cd6-bgss52-213", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "ck5-t1", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "ck5-t2", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-008", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-009", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-024", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-064", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-080", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-135", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-138", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-149", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-257", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11-276", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11c7-knttvcs-p112-cau2", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "l11d12-14", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "l11d14-5", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "l11d5-30", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "l11d5-98", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "l11d6-89", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "l11d6-90", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "l11d8-63", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "l12d4-59", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "oxyz-015", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "oxyz-042", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "thithu-kontum-p3-phniiic1", "target": "entry", "type": "so-luoc", "status": "superseded", "why": "đã chép đủ lời giải trang PDF 16"}
+{"id": "thithu-2025-haiduong-p1-phanicau1", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "thithu-2025-gialai10-p5-phaniiicau6", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "thithu-2025-binhphuoc2-p3-phaniicau4", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "thithu-2025-quangninh-p2-phaniicau2", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "thithu-2025-chuyenthaibinh-p4-phaniicau4", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "thithu-2025-chuyenthaibinh-p5-phaniiicau4", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "t4-ct2-c5", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "t4-on3-tn3", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "t4-on9-ds2", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "t4-on10-ds2", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "cd6-ct85-2", "target": "cd6-ct85-2#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-kn112-19", "target": "cd6-kn112-19#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-kn121-30", "target": "cd6-kn121-30#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-cd174-56", "target": "cd6-cd174-56#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-ct200-61", "target": "cd6-ct200-61#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-ct45-66", "target": "cd6-ct45-66#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-ct251-71", "target": "cd6-ct251-71#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-tl122-82", "target": "cd6-tl122-82#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-tl123-84", "target": "cd6-tl123-84#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-tl139-94", "target": "cd6-tl139-94#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-tl139-94", "target": "cd6-tl139-94#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-tl6-99", "target": "cd6-tl6-99#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-tl97-108", "target": "cd6-tl97-108#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-ss102-128", "target": "cd6-ss102-128#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-ss29-141", "target": "cd6-ss29-141#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-ss49-145", "target": "cd6-ss49-145#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-ss50-146", "target": "cd6-ss50-146#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-bgss137-181", "target": "cd6-bgss137-181#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-cdss290-195", "target": "cd6-cdss290-195#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-dt107-255", "target": "cd6-dt107-255#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "cd6-dt107-255", "target": "cd6-dt107-255#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "ck5-o19", "target": "ck5-o19#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "ck5-o19", "target": "ck5-o19#d/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "ck5-o51", "target": "ck5-o51#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "ck5-w35", "target": "ck5-w35#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-014", "target": "lop11-014#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-037", "target": "lop11-037#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-057", "target": "lop11-057#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-067", "target": "lop11-067#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-067", "target": "lop11-067#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-070", "target": "lop11-070#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-074", "target": "lop11-074#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-075", "target": "lop11-075#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-076", "target": "lop11-076#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-083", "target": "lop11-083#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-098", "target": "lop11-098#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-099", "target": "lop11-099#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-102", "target": "lop11-102#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-102", "target": "lop11-102#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-103", "target": "lop11-103#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-103", "target": "lop11-103#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-103", "target": "lop11-103#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-107", "target": "lop11-107#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-127", "target": "lop11-127#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "lop11-131", "target": "lop11-131#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-143", "target": "lop11-143#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-147", "target": "lop11-147#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-154", "target": "lop11-154#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-156", "target": "lop11-156#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-157", "target": "lop11-157#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "lop11-158", "target": "lop11-158#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-179", "target": "lop11-179#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-198", "target": "lop11-198#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-201", "target": "lop11-201#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-203", "target": "lop11-203#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-204", "target": "lop11-204#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-210", "target": "lop11-210#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-225", "target": "lop11-225#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-234", "target": "lop11-234#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-244", "target": "lop11-244#d/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11-292", "target": "lop11-292#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "lop11-293", "target": "lop11-293#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "lop11c7-pnl-p13-tluync5", "target": "lop11c7-pnl-p13-tluync5#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11c7-pnl-p70-c21", "target": "lop11c7-pnl-p70-c21#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11c7-kda-p55-dng5loi2c6", "target": "lop11c7-kda-p55-dng5loi2c6#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "lop11c7-kda-p55-dng5loi3c3", "target": "lop11c7-kda-p55-dng5loi3c3#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d12-11", "target": "l11d12-11#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d12-17", "target": "l11d12-17#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d12-19", "target": "l11d12-19#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d12-29", "target": "l11d12-29#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d12-30", "target": "l11d12-30#a/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d12-78", "target": "l11d12-78#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d13-10", "target": "l11d13-10#a/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d13-11", "target": "l11d13-11#a/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d3-74", "target": "l11d3-74#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d3-75", "target": "l11d3-75#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d3-93", "target": "l11d3-93#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d3-114", "target": "l11d3-114#a/result", "type": "khac", "status": "rejected", "why": "là câu “Vậy …” của nguồn, chỉ còn một lời ghi thêm phía sau (Trường hợp $BC,MN,PQ$ song son)"}
+{"id": "l11d3-110", "target": "l11d3-110#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d4-120", "target": "l11d4-120#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d4-125", "target": "l11d4-125#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d4-127", "target": "l11d4-127#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d4-137", "target": "l11d4-137#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d4-269", "target": "l11d4-269#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d5-3", "target": "l11d5-3#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d5-15", "target": "l11d5-15#a/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d5-20", "target": "l11d5-20#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d5-71", "target": "l11d5-71#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d5-85", "target": "l11d5-85#a/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d5-87", "target": "l11d5-87#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d5-105", "target": "l11d5-105#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-4", "target": "l11d6-4#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-15", "target": "l11d6-15#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-16", "target": "l11d6-16#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-16", "target": "l11d6-16#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-18", "target": "l11d6-18#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-19", "target": "l11d6-19#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-20", "target": "l11d6-20#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-32", "target": "l11d6-32#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-42", "target": "l11d6-42#a/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-42", "target": "l11d6-42#b/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-44", "target": "l11d6-44#a/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-49", "target": "l11d6-49#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-85", "target": "l11d6-85#a/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-104", "target": "l11d6-104#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-114", "target": "l11d6-114#c/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-116", "target": "l11d6-116#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-120", "target": "l11d6-120#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d6-124", "target": "l11d6-124#d/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-136", "target": "l11d6-136#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d6-138", "target": "l11d6-138#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d7-13", "target": "l11d7-13#c/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l11d7-26", "target": "l11d7-26#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l11d8-29", "target": "l11d8-29#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "l12d4-18", "target": "l12d4-18#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "l12d4-31", "target": "l12d4-31#/result", "type": "khac", "status": "applied", "how": "result.text = câu kết luận ở bước cuối (text_src=step)"}
+{"id": "oxyz-033", "target": "oxyz-033#a/result", "type": "khac", "status": "rejected", "why": "là câu “Vậy …” của nguồn, chỉ còn một lời ghi thêm phía sau (Làm tương tự như trên ta tìm đ)"}
+{"id": "oxyz-033", "target": "oxyz-033#b/result", "type": "khac", "status": "rejected", "why": "là câu “Vậy …” của nguồn, chỉ còn một lời ghi thêm phía sau (Làm tương tự như trên ta tìm đ)"}
+{"id": "oxyz-041", "target": "oxyz-041#b/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "t4-cd1-c21", "target": "t4-cd1-c21#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "t4-cd6-c21", "target": "t4-cd6-c21#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "t4-kn3-c21", "target": "t4-kn3-c21#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "t4-kn5-c21", "target": "t4-kn5-c21#/result", "type": "khac", "status": "applied", "how": "result.text = đáp án kho (text_src=answer)"}
+{"id": "oxyz-015", "target": "oxyz-015#/s1", "type": "buoc-rac", "status": "applied", "how": "chuyển sang chep_de (legacy-rac.jsonl)"}
+{"id": "oxyz-016", "target": "oxyz-016#/s1", "type": "buoc-rac", "status": "applied", "how": "chuyển sang chep_de (legacy-rac.jsonl)"}
+{"id": "oxyz-055", "target": "oxyz-055#/s1", "type": "buoc-rac", "status": "applied", "how": "chuyển sang chep_de (legacy-rac.jsonl)"}
+{"id": "oxyz-056", "target": "oxyz-056#/s1", "type": "buoc-rac", "status": "applied", "how": "chuyển sang chep_de (legacy-rac.jsonl)"}
+{"id": "ck5-v8", "target": "ck5-v8#/s4", "type": "buoc-rac", "status": "applied", "how": "chuyển sang chep_de (legacy-rac.jsonl)"}
+{"id": "ck5-v10", "target": "ck5-v10#/s4", "type": "buoc-rac", "status": "applied", "how": "chuyển sang chep_de (legacy-rac.jsonl)"}
+{"id": "ck5-v82", "target": "ck5-v82#/s11", "type": "buoc-rac", "status": "applied", "how": "chuyển sang chep_de (legacy-rac.jsonl)"}
+{"id": "thithu-kontum-p3-phniiic1", "target": "entry", "type": "buoc-rac", "status": "applied", "how": "chép đủ lời giải trang PDF 16 vào legacy-chep.jsonl"}
+{"id": "oxyz-042", "target": "oxyz-042#b/s1", "type": "buoc-rac", "status": "applied", "how": "câu hỏi chép lại → chep_de; ý b là ý thiếu (legacy-ai)"}
+{"id": "ck5-g28", "target": "ck5-g28#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-g33", "target": "ck5-g33#/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-g34", "target": "ck5-g34#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-v19", "target": "ck5-v19#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-v19", "target": "ck5-v19#/s8", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-v32", "target": "ck5-v32#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-v66", "target": "ck5-v66#/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-v66", "target": "ck5-v66#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-v73", "target": "ck5-v73#/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-v80", "target": "ck5-v80#/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-o6", "target": "ck5-o6#/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-o46", "target": "ck5-o46#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-o57", "target": "ck5-o57#d/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "ck5-o57", "target": "ck5-o57#d/s5", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "ck5-w4", "target": "ck5-w4#/s6", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "ck5-w30", "target": "ck5-w30#a/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-008", "target": "lop11-008#a/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-052", "target": "lop11-052#b/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-052", "target": "lop11-052#b/s4", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-052", "target": "lop11-052#b/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-052", "target": "lop11-052#b/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-052", "target": "lop11-052#b/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-052", "target": "lop11-052#b/s8", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-055", "target": "lop11-055#b/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-065", "target": "lop11-065#b/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-066", "target": "lop11-066#b/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-066", "target": "lop11-066#b/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-158", "target": "lop11-158#b/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-pnl-p15-trcnghimc23", "target": "lop11c7-pnl-p15-trcnghimc23#/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-pnl-p160-ngsaic14", "target": "lop11c7-pnl-p160-ngsaic14#a/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-pnl-p82-trcnghimc51", "target": "lop11c7-pnl-p82-trcnghimc51#/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-pnl-p63-c8", "target": "lop11c7-pnl-p63-c8#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-pnl-p67-c17", "target": "lop11c7-pnl-p67-c17#/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-tt-p9-vd22", "target": "lop11c7-tt-p9-vd22#c/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-tt-p14-c22", "target": "lop11c7-tt-p14-c22#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-tt-p93-vd77", "target": "lop11c7-tt-p93-vd77#/s4", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-tt-p93-vd78", "target": "lop11c7-tt-p93-vd78#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-tt-p102-c37", "target": "lop11c7-tt-p102-c37#/s4", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11c7-tt-p96-c6", "target": "lop11c7-tt-p96-c6#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d11-43", "target": "l11d11-43#/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d12-0", "target": "l11d12-0#a/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d12-27", "target": "l11d12-27#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d13-5", "target": "l11d13-5#/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d13-8", "target": "l11d13-8#/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d13-10", "target": "l11d13-10#a/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d13-26", "target": "l11d13-26#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d14-29", "target": "l11d14-29#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d3-67", "target": "l11d3-67#b/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d3-69", "target": "l11d3-69#b/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d3-109", "target": "l11d3-109#c/s8", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d4-138", "target": "l11d4-138#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d4-169", "target": "l11d4-169#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d4-178", "target": "l11d4-178#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d4-258", "target": "l11d4-258#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d4-264", "target": "l11d4-264#b/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-15", "target": "l11d5-15#a/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-25", "target": "l11d5-25#a/s4", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-88", "target": "l11d5-88#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-103", "target": "l11d5-103#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-103", "target": "l11d5-103#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-104", "target": "l11d5-104#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-104", "target": "l11d5-104#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-104", "target": "l11d5-104#/s8", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d5-104", "target": "l11d5-104#/s9", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-32", "target": "l11d6-32#a/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-43", "target": "l11d6-43#a/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-101", "target": "l11d6-101#/s9", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-109", "target": "l11d6-109#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-142", "target": "l11d6-142#a/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-142", "target": "l11d6-142#c/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-151", "target": "l11d6-151#a/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-153", "target": "l11d6-153#a/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d6-166", "target": "l11d6-166#/s10", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d7-63", "target": "l11d7-63#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l11d8-13", "target": "l11d8-13#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-0", "target": "l12d4-0#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-24", "target": "l12d4-24#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-26", "target": "l12d4-26#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-27", "target": "l12d4-27#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-40", "target": "l12d4-40#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-41", "target": "l12d4-41#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-59", "target": "l12d4-59#/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-59", "target": "l12d4-59#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-59", "target": "l12d4-59#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-61", "target": "l12d4-61#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d4-67", "target": "l12d4-67#/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "l12d5-8", "target": "l12d5-8#/s7", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "oxyz-024", "target": "oxyz-024#c/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxyz-058", "target": "oxyz-058#d/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxyz-059", "target": "oxyz-059#d/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxyz-068", "target": "oxyz-068#a/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxyz-074", "target": "oxyz-074#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxyz-074", "target": "oxyz-074#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxyz-074", "target": "oxyz-074#/s4", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxyz-079", "target": "oxyz-079#/s4", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "oxyz-084", "target": "oxyz-084#/s6", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "oxyz-108", "target": "oxyz-108#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxd3-22", "target": "oxd3-22#a/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxd5-8", "target": "oxd5-8#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "oxd5-16", "target": "oxd5-16#/s3", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "oxd5-20", "target": "oxd5-20#/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "thithu-2025-lqdbinhdinh2-p8-phan3cau3", "target": "thithu-2025-lqdbinhdinh2-p8-phan3cau3#/s1", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "thithu-2025-gialai10-p4-phaniicau4", "target": "thithu-2025-gialai10-p4-phaniicau4#a/s1", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "thithu-2025-quangninh-p4-phaniiicau5", "target": "thithu-2025-quangninh-p4-phaniiicau5#/s4", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "thithu-2025-quangninh-p4-phaniiicau5", "target": "thithu-2025-quangninh-p4-phaniiicau5#/s6", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "thithu-2025-chuyenhalong-p4-phaniiicau6", "target": "thithu-2025-chuyenhalong-p4-phaniiicau6#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "thithu3-35", "target": "thithu3-35#/s1", "type": "buoc-vun", "status": "applied", "how": "chuyển sang chep_de (không phải lập luận)"}
+{"id": "t4-cd1-c14", "target": "t4-cd1-c14#c/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-cd2-c17", "target": "t4-cd2-c17#/s6", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "t4-cd4-c21", "target": "t4-cd4-c21#/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-cd4-c21", "target": "t4-cd4-c21#/s8", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "t4-cd5-c11", "target": "t4-cd5-c11#/s5", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-cd5-c11", "target": "t4-cd5-c11#/s7", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-ct4-c13", "target": "t4-ct4-c13#d/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-kn3-c18", "target": "t4-kn3-c18#/s2", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-kn4-c16", "target": "t4-kn4-c16#/s9", "type": "buoc-vun", "status": "rejected", "why": "là câu kết luận (hoặc bước duy nhất) của ý, giữ riêng"}
+{"id": "t4-on2-tn5", "target": "t4-on2-tn5#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-on2-tn5", "target": "t4-on2-tn5#/s4", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-on3-tn4", "target": "t4-on3-tn4#/s4", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-on7-tn5", "target": "t4-on7-tn5#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "t4-on8-tn6", "target": "t4-on8-tn6#/s3", "type": "buoc-vun", "status": "applied", "how": "gộp với bước liền kề (split_legacy v1.02)"}
+{"id": "lop11-127", "target": "lop11-127#b/s6", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-127", "target": "lop11-127#c/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-183", "target": "lop11-183#a/s5", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-183", "target": "lop11-183#a/s7", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-188", "target": "lop11-188#b/s7", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-226", "target": "lop11-226#a/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-252", "target": "lop11-252#/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-283", "target": "lop11-283#/s4", "type": "khac", "status": "rejected", "why": "giữa hai nửa câu có “[hình vẽ trong nguồn]” đã bỏ: gộp sẽ không còn là chuỗi con nguyên văn"}
+{"id": "lop11-292", "target": "lop11-292#a/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-298", "target": "lop11-298#b/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d3-114", "target": "l11d3-114#a/s7", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d3-114", "target": "l11d3-114#b/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d3-109", "target": "l11d3-109#c/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d3-109", "target": "l11d3-109#c/s14", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d3-110", "target": "l11d3-110#b/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d3-143", "target": "l11d3-143#b/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-74", "target": "l11d4-74#/s5", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-127", "target": "l11d4-127#/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-127", "target": "l11d4-127#/s6", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-131", "target": "l11d4-131#/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-169", "target": "l11d4-169#/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-171", "target": "l11d4-171#/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-180", "target": "l11d4-180#/s6", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-197", "target": "l11d4-197#/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-201", "target": "l11d4-201#/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-234", "target": "l11d4-234#/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d4-265", "target": "l11d4-265#d/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-7", "target": "l11d6-7#a/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-12", "target": "l11d6-12#/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-12", "target": "l11d6-12#/s6", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-16", "target": "l11d6-16#a/s6", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-16", "target": "l11d6-16#b/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-18", "target": "l11d6-18#a/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-19", "target": "l11d6-19#a/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-19", "target": "l11d6-19#b/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-20", "target": "l11d6-20#a/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-32", "target": "l11d6-32#a/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-32", "target": "l11d6-32#a/s6", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-32", "target": "l11d6-32#b/s9", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-33", "target": "l11d6-33#a/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-81", "target": "l11d6-81#/s6", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-91", "target": "l11d6-91#/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-93", "target": "l11d6-93#/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-104", "target": "l11d6-104#/s5", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-106", "target": "l11d6-106#/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-110", "target": "l11d6-110#/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-111", "target": "l11d6-111#c/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-114", "target": "l11d6-114#c/s4", "type": "khac", "status": "rejected", "why": "câu trước đã trọn ý (nguồn thiếu dấu chấm / là tiêu đề), không phải câu bị ngắt"}
+{"id": "l11d6-117", "target": "l11d6-117#/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-151", "target": "l11d6-151#b/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-156", "target": "l11d6-156#d/s6", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d6-168", "target": "l11d6-168#/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "l11d7-53", "target": "l11d7-53#/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-001", "target": "oxyz-001#c/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-006", "target": "oxyz-006#/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-015", "target": "oxyz-015#/s1", "type": "khac", "status": "applied", "how": "câu chép đề đã chuyển sang chep_de"}
+{"id": "oxyz-023", "target": "oxyz-023#c/s2", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-025", "target": "oxyz-025#c/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-049", "target": "oxyz-049#/s7", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-051", "target": "oxyz-051#/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-059", "target": "oxyz-059#d/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-065", "target": "oxyz-065#/s1", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxyz-084", "target": "oxyz-084#/s4", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "oxd3-87", "target": "oxd3-87#d/s3", "type": "khac", "status": "applied", "how": "hai bước đã gộp (split_legacy v1.02)"}
+{"id": "lop11-023", "target": "entry", "type": "so-luoc", "status": "applied", "how": "ghi worklist/legacy-soluoc.jsonl, AI bổ sung đợt sau (dòng cu- giữ nguyên)"}
+{"id": "lop11c7-cdqhvgtk-p514-c53tht", "target": "parts[\"\"] dòng 1–2 (thay cả hai)", "type": "nham-cau", "status": "applied", "how": "đối lại trang PDF; sửa legacy-chep.jsonl rồi tách lại"}
+{"id": "lop11c7-cdqhvgtk-p514-c53tht", "target": "note", "type": "khac", "status": "applied", "how": "đối lại trang PDF; sửa legacy-chep.jsonl rồi tách lại"}
+{"id": "lop11c7-kddtt4-p388-c35choh", "target": "parts[\"\"] sau dòng 12 (thêm dòng 13)", "type": "thieu-dong", "status": "applied", "how": "đối lại trang PDF; sửa legacy-chep.jsonl rồi tách lại"}
+{"id": "lop11c7-kddtt4-p388-c35choh", "target": "note", "type": "khac", "status": "applied", "how": "đối lại trang PDF; sửa legacy-chep.jsonl rồi tách lại"}
+{"id": "lop11c7-cdbtvmck-p8-bt2tn", "target": "parts[\"\"] sau dòng 6", "type": "thieu-dong", "status": "rejected", "why": "đề nghị tuỳ chọn: khung “Lưu ý” là ghi chú ngoài lời giải, đứng sau “Chọn B.”; thêm vào chỉ làm câu chọn thành bước giữa"}
+{"id": "lop11c7-cdmtxmnt-p53-c35choh", "target": "parts[\"\"] dòng 7", "type": "khac", "status": "applied", "how": "bọc $…$ trong legacy-chep.jsonl, đối trang 54"}
+{"id": "lop11c7-cdmtxmnt-p53-c35choh", "target": "parts[\"\"] dòng 8", "type": "khac", "status": "applied", "how": "bọc $…$ trong legacy-chep.jsonl, đối trang 54"}
+{"id": "lop11c7-kpnlq1-p399-c14choh", "target": "items.answer (ngoài legacy-chep)", "type": "khac", "status": "applied", "how": "không đổi answer (ngoài quyền nhóm này); đặt cờ nghi-dap-an-nguon-sai + note ở dòng cu-"}
