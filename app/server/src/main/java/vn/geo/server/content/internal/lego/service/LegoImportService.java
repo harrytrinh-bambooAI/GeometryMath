@@ -70,7 +70,8 @@ public class LegoImportService {
       int gradesLoaded,
       int gradesUnchanged,
       List<LegoStepSolutions.Rejected> gradesRejected,
-      int itemsWithoutGrade) {}
+      int itemsWithoutGrade,
+      int itemsWithFigure) {}
 
   private record Loaded(int loaded, int unchanged, int removed) {}
 
@@ -239,6 +240,7 @@ public class LegoImportService {
               "parts", it.path("parts").isArray() ? it.path("parts").toString() : "[]",
               "choices", it.path("choices").isArray() ? it.path("choices").toString() : null,
               "figure", str(it, "figure_file"),
+              "hasFigure", it.path("has_figure").asBoolean(false),
               "answer", str(it, "answer"),
               "solution", solution,
               "source", label.path("solution_source").asString(),
@@ -326,7 +328,8 @@ public class LegoImportService {
             graded.loaded(),
             graded.unchanged(),
             graded.rejected(),
-            repo.itemsWithoutGrade());
+            repo.itemsWithoutGrade(),
+            repo.itemsWithFigure());
     if (r.itemsWithoutGrade() > 0) {
       log.warn("kho Lego: {} bài chưa có lớp (bị loại khi lọc theo lớp)", r.itemsWithoutGrade());
     }

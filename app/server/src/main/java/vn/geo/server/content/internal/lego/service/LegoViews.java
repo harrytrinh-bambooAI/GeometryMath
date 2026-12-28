@@ -78,7 +78,8 @@ public final class LegoViews {
       boolean reported,
       boolean aiComposed,
       String solutionOrigin,
-      String gradeWarning) {}
+      String gradeWarning,
+      String figureNotice) {}
 
   /** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
   /** {@code exact}: trùng y hệt đề đã lưu, không lưu thêm được (đừng đưa nút "Vẫn lưu"). */
@@ -184,7 +185,11 @@ public final class LegoViews {
       List<MyReport> myReports,
       List<Integer> grades,
       boolean gradesLegacy,
-      boolean aiComposed) {
+      boolean aiComposed,
+      String figureNotice) {
+
+    /** PO-119 điểm 1: đề gốc có hình vẽ mà app không hiện. */
+    static final String FIGURE_NOTICE = "Đề gốc có hình vẽ; app chưa hiện hình của tài liệu.";
 
     /** Bài chưa gắn lời giải. */
     static Item unsolved(
@@ -197,7 +202,7 @@ public final class LegoViews {
         String source) {
       return new Item(
           code, stem, parts, choices, answer, null, null, 0, threshold, source, null, false, null,
-          null, null, null, null, List.of(), null, false, List.of(), List.of(), false, false);
+          null, null, null, null, List.of(), null, false, List.of(), List.of(), false, false, null);
     }
 
     /** Lời giải chia bước: {@code solution} là chuỗi ghép các bước, chưa tính nhãn và lượt kiểm. */
@@ -233,7 +238,8 @@ public final class LegoViews {
           List.of(),
           grades,
           gradesLegacy,
-          aiComposed);
+          aiComposed,
+          figureNotice);
     }
 
     /** PO-111: chỉ bản đã chốt chứng minh được là AI soạn cả đề, đáp án, lời giải. */
@@ -262,7 +268,8 @@ public final class LegoViews {
           myReports,
           grades,
           gradesLegacy,
-          aiComposed);
+          aiComposed,
+          figureNotice);
     }
 
     /** PO-110: tag lớp mức bài. */
@@ -291,7 +298,37 @@ public final class LegoViews {
           myReports,
           grades,
           gradesLegacy,
-          aiComposed);
+          aiComposed,
+          figureNotice);
+    }
+
+    Item figure(boolean hasFigure) {
+      return new Item(
+          code,
+          stem,
+          parts,
+          choices,
+          answer,
+          solution,
+          solutionSource,
+          confirmed,
+          threshold,
+          source,
+          myVerdict,
+          reported,
+          versionKey,
+          solutionOrigin,
+          sourcePage,
+          solutionParts,
+          flag,
+          warnings,
+          answerPrinted,
+          problemReported,
+          myReports,
+          grades,
+          gradesLegacy,
+          aiComposed,
+          hasFigure ? FIGURE_NOTICE : null);
     }
 
     /** PO-107: đáp án in của bài và ý nào đã đổi đáp án theo tính lại. */
@@ -332,7 +369,8 @@ public final class LegoViews {
           myReports,
           grades,
           gradesLegacy,
-          aiComposed);
+          aiComposed,
+          figureNotice);
     }
 
     Item labelled(String solution, String label, int confirmed, String verdict, boolean reported) {
@@ -360,7 +398,8 @@ public final class LegoViews {
           myReports,
           grades,
           gradesLegacy,
-          aiComposed);
+          aiComposed,
+          figureNotice);
     }
   }
 }

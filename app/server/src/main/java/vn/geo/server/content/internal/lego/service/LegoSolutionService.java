@@ -271,7 +271,8 @@ public class LegoSolutionService {
                 secret == null ? null : secret.answer(),
                 threshold,
                 i.sourceLabel())
-            .graded(i.grades(), i.gradesLegacy());
+            .graded(i.grades(), i.gradesLegacy())
+            .figure(i.hasFigure());
     // BR-S1-04: lời giải chia bước thắng solution_source của final/ và mọi chuỗi cũ
     var steps = catalog.stepSolution(me.orgId(), me.userId(), code).orElse(null);
     if (steps != null) {

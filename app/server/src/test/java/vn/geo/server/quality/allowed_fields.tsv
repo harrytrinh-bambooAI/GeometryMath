@@ -1,4 +1,4 @@
-# Phiên bản: v1.9 · 2026-12-29 (v1.9: khóa gradeWarning K-GEOSOL131; v1.8: khóa gradeNotice K-GEOSOL126; v1.7: 15 cột V889–V891 và khóa SOL-S2 K-GEOSOL101; v1.6: khóa /account/features K-GEODEMO4; v1.5: catalogItems, suggestionNote K-GEOUX39; v1.4: khóa màn "Soạn đề" K-GEOUX33; v1.3: gộp v1.2 của T-261128-52 và T-261128-53; v1.2: bảng exam_* và khóa form ra đề S5-E2 — runner-T-261128-52 / khóa/cột S5-E1 giáo án — runner-T-261128-53; v1.1: thêm api aiOff, PO-85; hasPassword, PO-72 — runner-fix-po27) · US-S3E5-03 danh sách trường dữ liệu được phép thu (BR-S3E5-30).
+# Phiên bản: v1.10 · 2026-12-29 (v1.10: khóa figureNotice, cột lego_item.has_figure K-GEOSOL137; v1.9: khóa gradeWarning K-GEOSOL131; v1.8: khóa gradeNotice K-GEOSOL126; v1.7: 15 cột V889–V891 và khóa SOL-S2 K-GEOSOL101; v1.6: khóa /account/features K-GEODEMO4; v1.5: catalogItems, suggestionNote K-GEOUX39; v1.4: khóa màn "Soạn đề" K-GEOUX33; v1.3: gộp v1.2 của T-261128-52 và T-261128-53; v1.2: bảng exam_* và khóa form ra đề S5-E2 — runner-T-261128-52 / khóa/cột S5-E1 giáo án — runner-T-261128-53; v1.1: thêm api aiOff, PO-85; hasPassword, PO-72 — runner-fix-po27) · US-S3E5-03 danh sách trường dữ liệu được phép thu (BR-S3E5-30).
 # Mỗi dòng: loại<TAB>thực thể<TAB>trường<TAB>lý do<TAB>mã quyết định. loại db = bảng.cột; api = khóa JSON.
 # Tên khớp mẫu cấm chỉ được có khi lý do bắt đầu bằng "NGOẠI LỆ". Thêm trường mới: thêm dòng ở đây, có lý do và mã PO-nn.
 # Test: quality/AllowedFieldsTest (quét tĩnh API), it/s3e5/AllowedFieldsS3E5IT (cột CSDL, gọi API thật).
@@ -1907,6 +1907,7 @@ db	lego_item	stem	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tà
 db	lego_item	parts	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
 db	lego_item	choices	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
 db	lego_item	figure_file	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
+db	lego_item	has_figure	Cờ đề gốc có hình vẽ của bài kho; không chứa dữ liệu cá nhân (PO-119, K-GEOSOL137)	PO-60
 db	lego_item	answer	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
 db	lego_item	solution	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
 db	lego_item	solution_source	Kho bài Lego dùng chung (đề, nhãn, lời giải từ tài liệu nguồn); không chứa dữ liệu cá nhân	PO-60
@@ -2011,6 +2012,7 @@ api	api	gradeOptions	Hai lựa chọn lớp của phiên soạn đề (PO-110, K
 api	api	gradeEmpty	Trạng thái 0 bài khi lọc lớp (PO-110, K-GEOSOL112)	PO-65
 api	api	gradeNotice	Câu báo về lớp của lượt vừa gửi (PO-115, PO-116, K-GEOSOL126)	PO-65
 api	api	gradeWarning	Cảnh báo đề AI khác lớp đang lọc, trên bản nháp (PO-118 điểm 13, K-GEOSOL131)	PO-65
+api	api	figureNotice	Dòng báo đề gốc có hình mà app chưa hiện, trên bài kho và bản nháp (PO-119 điểm 1, K-GEOSOL137)	PO-65
 api	api	gradingEnabled	Cờ nhóm chấm bài cho giao diện (GET /api/v1/account/features, K-GEODEMO4)	PO-64
 api	api	aiGradingEnabled	Cờ AI đề xuất điểm cho giao diện (GET /api/v1/account/features, K-GEODEMO4)	PO-64
 api	api	aiMode	Chế độ AI mock/real cho giao diện gắn nhãn giả lập (GET /api/v1/account/features, K-GEODEMO4)	PO-60

@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.18 · 2026-12-29
+Phiên bản: v1.19 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -244,6 +244,8 @@ FE coi mọi trường dưới đây là tuỳ chọn. Màn giáo viên.
   - **Bỏ lọc** (gỡ thẻ `G`): "bỏ / thôi / không / đừng / không cần lọc lớp [N]" ở BẤT KỲ vị trí nào trong câu, phần còn lại hiểu như thường; "bỏ lớp N" không có từ đệm; "bỏ lớp" trần chỉ khi "lớp" ở cuối câu, trước dấu câu, hoặc trước "đi / nhé".
   - **Loại lớp N** (lọc lớp còn lại): "không lấy, không cần, không muốn, không phải, đừng lấy, loại, bỏ, tránh, trừ, ngoại trừ" + tối đa ba cụm đệm ("lấy, chọn, các, những, bài, bài tập, đề, đề thi, câu, câu hỏi, là") + "lớp N". Loại cả 11 và 12 thì không lọc; loại lớp 10 thì không đổi gì. Vừa loại vừa nêu lớp kia thì theo lớp được nêu ("không lấy lớp 12, lớp 11 thôi" → `G.11`).
   - Không phải phủ định: "loại" sau "các, những, mấy, một, phân, thể, dạng"; không dấu "bo de / bo cau hoi / bo bai tap" (hiểu là "bộ đề…").
+  - PO-120: gõ không dấu "bo de / bo cau hoi / bo bai tap lop N" hiểu là "bộ …" nên LỌC lớp N.
+  - PO-120: "loại bỏ lớp N" là LOẠI lớp N.
   - Không dấu: "tru" sau "lang, khoi, hinh, mat" là trụ, chỗ khác là "trừ" ("tru lop 12" → `G.11`).
   - "không lấy bài lớp 12" → `G.11`; "trừ lớp 11" → `G.12`; "không phải lớp 11 mà lớp 12" → `G.12`; "bỏ lọc lớp 11" → không có `G`.
   - "không lấy bài lớp 12" → `G.11`; "trừ lớp 11" → `G.12`; "không phải lớp 11 mà lớp 12" → `G.12`; "bỏ lọc lớp 11" → không có `G`.
@@ -338,6 +340,7 @@ Cả hai cùng đối tượng với `aiComposed`, luôn có mặt trong phản 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.19 | 2026-12-29 | §14.1 ghi hai điểm PO-120 nhận (câu không dấu "bo de … lop N" là lọc; "loại bỏ lớp N" là loại); chỉ tài liệu, mã không đổi (K-GEOSOL137) | (Dev BE) Justin |
 | v1.18 | 2026-12-29 | Thêm §14.7: `Item.figureNotice`, `draft.figureNotice` (PO-119 điểm 1; K-GEOSOL137) | (Dev BE) Justin |
 | v1.17 | 2026-12-29 | §14.1 luật bỏ / loại lớp theo PO-118 và câu chỉ nói lớp 10; §8 đổi thẻ thì về trang đầu; §14.2 đáp số khi hoàn tác / tạo lại, đề trùng chữ thầy cô; §14.4 thẻ gợi ý trả `ai`; thêm §14.6 nạp tag lớp (K-GEOSOL131) | (Dev BE) Justin |
 | v1.16 | 2026-12-29 | Thêm §14.5: `draft.solutionOrigin`, `draft.gradeWarning` (PO-118 điểm 11, 13; K-GEOSOL131) | (Dev BE) Justin |

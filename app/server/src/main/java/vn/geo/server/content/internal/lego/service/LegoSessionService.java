@@ -1612,6 +1612,21 @@ public class LegoSessionService {
     return out;
   }
 
+  /**
+   * PO-119 điểm 1: nháp "Dùng bài" còn đúng chữ đề của bài kho có hình. Tính mỗi lần xem nên sửa đề
+   * thì mất, hoàn tác thì hiện lại. "Tạo mới với AI" và bỏ nháp đều xoá mã bài của phiên.
+   */
+  private String figureNotice(Row r, DraftRow d) {
+    if (r.baseItemCode() == null || r.baseItemCode().startsWith(LegoSolutionService.OWN)) {
+      return null;
+    }
+    var item = solution.item(r.baseItemCode());
+    return LegoSolutionService.squash(LegoSolutionService.statementOf(item))
+            .equals(LegoSolutionService.squash(d.statement()))
+        ? item.figureNotice()
+        : null;
+  }
+
   private LegoViews.Draft draft(Row r, DraftRow d) {
     List<String> split = LegoSolutionService.split(d.statement());
     JsonNode entry = mapper.readTree(r.solutions()).path(hash(d.statement()));
@@ -1706,6 +1721,7 @@ public class LegoSessionService {
         origin,
         mapper.readTree(r.solutions()).path("aiCreated").asBoolean(false)
             ? gradeWarning(state(r).labels, d.statement())
-            : null);
+            : null,
+        figureNotice(r, d));
   }
 }

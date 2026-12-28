@@ -138,7 +138,8 @@ public class LegoCatalogRepository {
       String sourceLabel,
       String stepSource,
       List<Integer> grades,
-      boolean gradesLegacy) {}
+      boolean gradesLegacy,
+      boolean hasFigure) {}
 
   public List<ItemRow> items(Collection<String> codes) {
     if (codes.isEmpty()) {
@@ -146,7 +147,7 @@ public class LegoCatalogRepository {
     }
     return jdbc.sql(
             "SELECT code, stem, parts::text, choices::text, solution_source, source_label, step_source,"
-                + " g.grades, COALESCE(g.legacy, false) FROM lego_item"
+                + " g.grades, COALESCE(g.legacy, false), has_figure FROM lego_item"
                 + " LEFT JOIN lego_item_grade g ON g.item_code = code"
                 + " WHERE status = 'chot' AND code IN (:codes) -- sqllint:allow=unbounded theo danh sách mã gợi ý")
         .param("codes", codes)
@@ -160,8 +161,15 @@ public class LegoCatalogRepository {
                 rs.getString(6),
                 rs.getString(7),
                 grades(rs.getArray(8)),
-                rs.getBoolean(9)))
+                rs.getBoolean(9),
+                rs.getBoolean(10)))
         .list();
+  }
+
+  public int itemsWithFigure() {
+    return jdbc.sql("SELECT count(*) FROM lego_item WHERE has_figure")
+        .query(Integer.class)
+        .single();
   }
 
   private static List<Integer> grades(Array array) throws SQLException {
@@ -494,12 +502,13 @@ public class LegoCatalogRepository {
   public void upsertItems(List<Map<String, Object>> rows) {
     batch(
         """
-        INSERT INTO lego_item (code, grade, format, stem, parts, choices, figure_file, answer, solution,
+        INSERT INTO lego_item (code, grade, format, stem, parts, choices, figure_file, has_figure, answer, solution,
                                solution_source, labels, source_label, status, content_hash)
-        VALUES (:code, :grade, :format, :stem, CAST(:parts AS jsonb), CAST(:choices AS jsonb), :figure, :answer,
+        VALUES (:code, :grade, :format, :stem, CAST(:parts AS jsonb), CAST(:choices AS jsonb), :figure, :hasFigure, :answer,
                 :solution, :source, CAST(:labels AS jsonb), :sourceLabel, :status, :hash)
         ON CONFLICT (code) DO UPDATE SET grade = EXCLUDED.grade, format = EXCLUDED.format, stem = EXCLUDED.stem,
           parts = EXCLUDED.parts, choices = EXCLUDED.choices, figure_file = EXCLUDED.figure_file,
+          has_figure = EXCLUDED.has_figure,
           answer = EXCLUDED.answer, solution = EXCLUDED.solution, solution_source = EXCLUDED.solution_source,
           labels = EXCLUDED.labels, source_label = EXCLUDED.source_label, status = EXCLUDED.status,
           content_hash = EXCLUDED.content_hash
