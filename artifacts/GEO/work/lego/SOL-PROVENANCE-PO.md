@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.13 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.14 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -517,9 +517,51 @@ Cả 5 điểm 1–5 NHẬN đúng mặc định Delivery Lead; điểm 6 là đ
 - 5: "Dùng bài" `bs2-63` → có dòng báo; sửa một chữ trong đề → mất dòng; bấm hoàn tác → dòng hiện lại.
 - 6: chọn "hình chóp" và "Lớp 11", "Tạo mới với AI" ra đề mặt cầu ngoại tiếp → thấy dòng "Đề vừa tạo được xếp lớp 12, không phải lớp 11 đang lọc. Thầy cô kiểm lại trước khi dùng." trên chữ đề.
 
+### PO-121 · Băng cảnh báo của lời giải trên BẢN NHÁP đi cùng chiều với đầu khối (29/12; K-GEOSOL142; TẠM, tin cậy vừa; lời Harry thắng)
+Lỗi: "Dùng bài" `lop11-056` cho đầu khối "Từ tài liệu · có bước AI bổ sung" mà băng ghi "Lời giải của AI — cần thầy cô kiểm lại" (ảnh `ux/sol-s4/that-nhap-tu-bai-tron.png`). Harry giai đoạn 1: rõ cái nào từ tài liệu, cái nào do AI.
+
+**1 · Chữ băng trên bản nháp** (nguyên văn; bản nháp = khối lời giải không mở từ bài kho)
+
+| Đầu khối (PO-118 điểm 11, không đổi) | Băng khi chưa đủ lượt kiểm, chưa bị báo sai | Màu |
+|---|---|---|
+| "Từ tài liệu" | "Lời giải theo đề gốc" (giữ) | xanh như hiện nay |
+| "Từ tài liệu · có bước AI bổ sung" | **"Có bước AI soạn — thầy cô kiểm lại cả lời giải"** (mới) | vàng |
+| "AI soạn" | "Lời giải của AI — cần thầy cô kiểm lại" (giữ) | vàng |
+| "AI soạn 100%" | "Lời giải của AI — cần thầy cô kiểm lại" (giữ) | vàng |
+
+- Thứ tự thắng, với mọi loại đầu khối: (1) bị báo sai: "Có thầy cô báo sai, cần kiểm lại"; (2) đủ lượt kiểm: "Lời giải đã được N thầy cô kiểm"; (3) bảng trên. Đầu khối KHÔNG đổi theo (1), (2).
+- Câu mới không nhắc biểu tượng AI và không kê "(ý …)" vì bản nháp hiện chữ liền, không chỉ được bước nào; nên ghi "cả lời giải". Màn 390 px được xuống dòng.
+- Bộ đếm "x/3 thầy cô đã kiểm", "Tôi đã kiểm, đúng", "Báo sai" giữ cách tính hiện nay. Không đổi máy chủ, không đổi hợp đồng: web đọc `solutionOrigin` = "mixed".
+- Bác: (a) giữ câu cũ: nói ngược đầu khối; (b) dùng câu PO-100: chỉ tới biểu tượng không có trên màn; (c) bỏ băng ở bản nháp trộn: mất cảnh báo cho các bước AI.
+
+**2 · Băng của BÀI KHO** (bước "Tìm đề"): KHÔNG đổi, giữ PO-100 (câu theo PO-112, "… kiểm lại các bước có biểu tượng AI").
+
+**3 · Icon AI ở từng bước trên bản nháp:** KHÔNG làm đợt này, ghi nợ **NỢ-SOL-S4-06**, ưu tiên **High**, PIC PO xếp vào đợt kế. Người dùng thấy gì khi còn nợ: bản nháp là chữ liền, không biết bước nào của AI; muốn xem icon từng bước thì mở bài gốc ở "Tìm đề". Lý do: đợt này chỉ còn vòng sửa cuối; giữ OUT của PO-112 và PO-115 điểm 5.
+
+**Mục cũ bị thay (chỉ cho bản nháp; bài kho giữ nguyên):**
+- PO-100: câu băng bài trộn và câu "Bài toàn AI giữ…" nay chỉ quyết bản trộn của BÀI KHO; bản nháp trộn theo bảng trên.
+- PO-111, gạch "Băng trạng thái … giữ nguyên", và PO-115 điểm 6 "trộn giữ … băng PO-100": bản nháp trộn dùng câu mới. Phần còn lại giữ.
+- PO-118 điểm 11 (đầu khối) không đổi.
+
+**Ví dụ nghiệm thu** (mỗi ví dụ: bấm "Dùng bài" ở "Tìm đề", đọc hai dòng đầu khối lời giải dưới "Bản nháp")
+1. `lop11-056` (trộn): "Từ tài liệu · có bước AI bổ sung" / "Có bước AI soạn — thầy cô kiểm lại cả lời giải". Không còn chữ "Lời giải của AI".
+2. `lop11c7-ttsv-p15-vd16` (mọi bước từ tài liệu): "Từ tài liệu" / "Lời giải theo đề gốc".
+3. `thithu-2025-haugiang1-tn4` (AI): "AI soạn" / "Lời giải của AI — cần thầy cô kiểm lại".
+4. Bản nháp ở ví dụ 1, bấm "Báo sai" và gửi: đầu khối giữ nguyên / "Có thầy cô báo sai, cần kiểm lại".
+5. Đối chứng bài kho: mở `lop11-056` ở "Tìm đề": băng vẫn là "Có phần AI soạn … thầy cô kiểm lại các bước có biểu tượng AI".
+
+**Ai làm gì**
+
+| Ai | Việc |
+|---|---|
+| Dev FE | Sửa chữ băng cho bản nháp `solutionOrigin` = "mixed" (`logic.ts` / `ItemPanel.tsx`), sau hai nhánh báo sai và đủ lượt kiểm; thêm ca kiểm ví dụ 1, 4, 5 |
+| BA | Thêm tiêu chí theo bảng và ví dụ 1–5 vào story; ghi NỢ-SOL-S4-06 vào phần nợ |
+| Người bấm thử | Lượt 2: thử ví dụ 1–5, ví dụ 1 thêm ở màn 390 px |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.14 | 2026-12-29 | Thêm PO-121: băng cảnh báo trên bản nháp đi cùng chiều đầu khối (câu mới cho bản trộn), bài kho giữ PO-100, icon từng bước trên bản nháp ghi nợ NỢ-SOL-S4-06; thay một phần PO-100, PO-111, PO-115 điểm 6 cho bản nháp (K-GEOSOL142) | (PO) Mia |
 | v1.13 | 2026-12-29 | Thêm PO-120 chốt 6 điểm sau đợt sửa máy chủ và story v1.04 (K-GEOSOL139): nhận "bo de" là "bộ đề", "loại bỏ lớp N", cách đếm khi nạp kho, nguồn lời giải bản tự lưu, dòng báo hình hiện lại khi hoàn tác; đính chính ví dụ PO-116 điểm 3 | (PO) Mia |
 | v1.12 | 2026-12-29 | Thêm PO-119 chốt 5 điểm sau lượt bấm thử đầu SOL-S4 (K-GEOSOL135): dòng báo cho bài có hình, CR-S4-26 vẫn là nợ mức High, sửa AC-S4-44, nhận tin cũ và 4 mục chỉ kiểm tầng API; ghi nợ NỢ-SOL-S4-03, 04 | (PO) Mia |
 | v1.11 | 2026-12-29 | Thêm PO-118 chốt 15 điểm từ bản soát lại phần sửa (K-GEOSOL130): đổi mặc định ở câu loại lớp, đầu khối bản nháp từ bài kho, dòng báo lệch lớp trên bản nháp; ghi nợ NỢ-SOL-S4-01, 02 | (PO) Mia |
