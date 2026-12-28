@@ -163,6 +163,7 @@ public class LegoImportService {
 
     Map<String, String> old = repo.itemHashes();
     Map<String, String> oldSolutions = repo.solutionHashes();
+    backfillKeys();
     Map<UUID, Map<String, Object>> forms = new LinkedHashMap<>();
     List<Map<String, Object>> itemRows = new ArrayList<>();
     List<Map<String, Object>> partRows = new ArrayList<>();
@@ -278,6 +279,7 @@ public class LegoImportService {
     newBlocks.forEach(
         (code, block) -> documentBlocks.computeIfAbsent(code, k -> new ArrayList<>()).add(block));
     Carry carried = carry(documentBlocks, statements);
+    repo.carryTextVotes();
     Printed printed = printedAnswers(dir.resolve("solfix").resolve(PRINTED), allItems, statements);
     scan.notInApp().stream()
         .collect(Collectors.groupingBy(lotOf::get, TreeMap::new, Collectors.counting()))
@@ -348,9 +350,7 @@ public class LegoImportService {
               "textKey",
                   LegoSolutionService.hash(statements.get(code), LegoStepSolutions.join(s.parts())),
               "resultKey", resultKey(s.parts()),
-              "carried",
-                  s.parts().stream()
-                      .noneMatch(p -> p.result() != null && "ai".equals(p.result().origin())));
+              "carried", noAiResult(s.parts()));
       String hash = sha256(mapper.writeValueAsString(row));
       row.put("hash", hash);
       if (!hash.equals(old.get(code))) {
@@ -370,6 +370,25 @@ public class LegoImportService {
     repo.deleteSolutions(gone);
     repo.refreshStepSources();
     return new Loaded(rows.size(), scan.solutions().size() - rows.size(), gone.size());
+  }
+
+  private void backfillKeys() {
+    repo.backfillKeys(
+        repo.unkeyedSolutions().stream()
+            .map(u -> {
+              var parts = List.of(mapper.readValue(u.parts(), LegoStepSolutions.Part[].class));
+              return row(
+                  "item", u.code(),
+                  "textKey", u.textKey(),
+                  "versionKey", u.versionKey(),
+                  "resultKey", resultKey(parts),
+                  "carried", noAiResult(parts));
+            })
+            .toList());
+  }
+
+  private static boolean noAiResult(List<LegoStepSolutions.Part> parts) {
+    return parts.stream().noneMatch(p -> p.result() != null && "ai".equals(p.result().origin()));
   }
 
   /** Giá trị, chữ, nhãn của kết quả từng ý (PO-104: khác kết quả là bản khác). */
@@ -416,7 +435,14 @@ public class LegoImportService {
         String text = str(n, "printed");
         List<String> parts = new ArrayList<>();
         n.path("parts").forEach(p -> parts.add(p.isString() ? p.asString() : null));
-        if (id == null || text == null || text.isBlank() || parts.isEmpty()) {
+        boolean nul = mapper.writeValueAsString(n).contains("\\u0000");
+        if (nul) {
+          reason = "có ký tự NUL";
+        } else if (id == null
+            || text == null
+            || text.isBlank()
+            || parts.isEmpty()
+            || parts.stream().anyMatch(Objects::isNull)) {
           reason = "cần id, printed, parts";
         } else if (!statements.containsKey(id)) {
           reason = "id không có trong kho";

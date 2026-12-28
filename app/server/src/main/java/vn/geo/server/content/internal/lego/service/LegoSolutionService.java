@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
@@ -198,6 +199,14 @@ public class LegoSolutionService {
     return known.checkKey();
   }
 
+  /** Cờ cảnh báo của dòng chính và của dòng AI đã bù ý (BR-S2-04), mỗi cờ một lần. */
+  private static List<String> warnings(String flag, List<LegoStepSolutions.Part> parts) {
+    return Stream.concat(Stream.of(flag), parts.stream().map(LegoStepSolutions.Part::flag))
+        .filter(f -> f != null && WARNINGS.contains(f))
+        .distinct()
+        .toList();
+  }
+
   private static LegoViews.SolutionPart part(LegoStepSolutions.Part p) {
     var r = p.result();
     return new LegoViews.SolutionPart(
@@ -347,7 +356,7 @@ public class LegoSolutionService {
                 s.sourcePage(),
                 parts,
                 s.flag(),
-                s.flag() != null && WARNINGS.contains(s.flag()) ? List.of(s.flag()) : List.of())
+                warnings(s.flag(), stored))
             .labelled(
                 solution,
                 l.source(),

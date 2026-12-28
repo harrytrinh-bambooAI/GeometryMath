@@ -1199,6 +1199,177 @@ class LegoStepSolutionIT extends AbstractE1IT {
     assertThat(revised(item(L56))).containsExactly(false, false);
   }
 
+  // ---------------------------------------------------------------- soát code S2 (CR-S2-*)
+
+  private String useInSession(String session, String code) throws Exception {
+    return call("/sessions/" + session + "/use", Map.of("itemCode", code))
+        .path("draft")
+        .path("id")
+        .asString();
+  }
+
+  @Test
+  @DisplayName("CR-S2-01 · nạp về đúng chữ một khối cũ: nháp và bài kho giữ cảnh báo, lượt đúng")
+  void oldBlockTextComingBackKeepsItsVotes() throws Exception {
+    blockSolution(D1, d1Block());
+    importer.run(dir);
+    String session = open();
+    String doc = useInSession(session, D1);
+    vote(35, doc, "sai");
+    vote(36, D1, "dung");
+    Map<String, Object> other = d1();
+    step(other, 0, 0).put("text", "Chép bước khác");
+    write("source/lop.jsonl", other);
+    importer.run(dir);
+    assertThat(draft(session).path("reported").asBoolean()).isTrue();
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    for (JsonNode x : List.of(draft(session), item(D1))) {
+      assertThat(x.path("reported").asBoolean()).isTrue();
+      assertThat(x.path("confirmed").asInt()).isEqualTo(1);
+    }
+    String after = votes();
+    importer.run(dir);
+    assertThat(votes()).isEqualTo(after);
+  }
+
+  /** Trạng thái ngay sau V889 trên dữ liệu nạp từ S1: chưa có khoá nào. */
+  private String s1StateWithAReportedDraft() throws Exception {
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    String session = open();
+    String doc = useInSession(session, D1);
+    vote(35, doc, "sai");
+    for (String sql :
+        List.of(
+            "DELETE FROM lego_doc_check",
+            "DELETE FROM lego_solution_key",
+            "DELETE FROM lego_check_carried",
+            "UPDATE lego_item_solution SET check_key = NULL")) {
+      jdbc.sql(sql).update();
+    }
+    return session;
+  }
+
+  @Test
+  @DisplayName("CR-S2-02 (a)(b) · V891 đưa bản S1 vào bảng khoá; nạp đổi chữ nháp vẫn còn cảnh báo")
+  void s1RowsKeepTheirKeyThroughTheUpgrade() throws Exception {
+    String session = s1StateWithAReportedDraft();
+    try (var sql =
+        getClass().getResourceAsStream("/db/migration/V891__lego_check_key_backfill.sql")) {
+      jdbc.sql(new String(sql.readAllBytes(), StandardCharsets.UTF_8)).update();
+    }
+    assertThat(draft(session).path("reported").asBoolean()).isTrue();
+    Map<String, Object> other = d1();
+    step(other, 0, 0).put("text", "Chép bước khác");
+    write("source/lop.jsonl", other);
+    importer.run(dir);
+    assertThat(draft(session).path("reported").asBoolean()).isTrue();
+    assertThat(item(D1).path("reported").asBoolean()).isFalse();
+  }
+
+  @Test
+  @DisplayName("CR-S2-02 (c) · lần nạp đầu sau V889 chỉ đổi nhãn bước: bài kho giữ cảnh báo")
+  void s1RowsKeepTheirVotesWhenOnlyLabelsChange() throws Exception {
+    s1StateWithAReportedDraft();
+    write("source/lop.jsonl", fxS1());
+    importer.run(dir);
+    assertThat(item(D1).path("reported").asBoolean()).isTrue();
+  }
+
+  @Test
+  @DisplayName(
+      "CR-S2-03 · người đã đổi 'sai' sang 'đúng': cảnh báo vẫn chuyển, nút không chọn 'sai'")
+  void warningOnlyVoteDoesNotReselectWrong() throws Exception {
+    blockSolution(D1, "Một khối chữ khác");
+    importer.run(dir);
+    vote(36, D1, "sai");
+    vote(36, D1, "dung");
+    write("source/lop.jsonl", d1());
+    importer.run(dir);
+    JsonNode i = itemAs(36, D1);
+    assertThat(i.path("reported").asBoolean()).isTrue();
+    assertThat(i.path("confirmed").asInt()).isZero();
+    assertThat(i.path("myVerdict").isNull()).isTrue();
+  }
+
+  @Test
+  @DisplayName("CR-S2-04 · chuỗi bị cắt theo sổ: 'Dùng bài' nhiều lần vẫn một phiên bản")
+  void useDoesNotDuplicateCutText() throws Exception {
+    blockSolution("thithu3-83", "x".repeat(2500) + "\nhết");
+    importer.run(dir);
+    String session = open();
+    String draftId = "";
+    for (int n = 0; n < 4; n++) {
+      draftId = useInSession(session, "thithu3-83");
+    }
+    assertThat(
+            text(
+                "SELECT latest_version::text FROM solution_doc WHERE draft_id = '" + draftId + "'"))
+        .isEqualTo("1");
+  }
+
+  @Test
+  @DisplayName("CR-S2-05 · dòng đáp án in xấu (ý null, ký tự NUL) bị từ chối riêng")
+  void badPrintedValuesAreOneRejectedLine() throws Exception {
+    printedFile(
+        "{\"id\":\""
+            + D2
+            + "\",\"printed\":\"x\",\"parts\":[null]}\n"
+            + "{\"id\":\"lop11-056\",\"printed\":\"a\\u0000b\",\"parts\":[\"b\"]}\n");
+    write("ai/b1.jsonl", d2());
+    Report r = importer.run(dir);
+    assertThat(r.answerPrintedRejected()).extracting(x -> x.line()).containsExactly(1, 2);
+    assertThat(r.solutionsLoaded()).isEqualTo(1);
+  }
+
+  @Test
+  @DisplayName("CR-S2-05 · đúng/sai hơn bốn ý không làm chết lượt nạp: ý thừa chưa so máy")
+  void fiveStatementsDoNotKillTheImport() throws Exception {
+    Path file = dir.resolve("items/" + lotOf(D4));
+    StringBuilder out = new StringBuilder();
+    for (String line : Files.readAllLines(file)) {
+      if (!line.isBlank()) {
+        var n = (tools.jackson.databind.node.ObjectNode) mapper.readTree(line);
+        if (D4.equals(n.path("id").asString())) {
+          ((tools.jackson.databind.node.ArrayNode) n.get("parts"))
+              .addObject()
+              .put("id", "e")
+              .put("text", "y");
+        }
+        out.append(mapper.writeValueAsString(n)).append('\n');
+      }
+    }
+    Files.writeString(file, out);
+    Map<String, Object> l = ds(D4, "ai", "claude-test", "ĐĐSĐ");
+    @SuppressWarnings("unchecked")
+    List<Object> list = new ArrayList<>((List<Object>) l.get("parts"));
+    list.add(part("e", "ai", "x", 2, "Đ"));
+    l.put("parts", list);
+    write("ai/b1.jsonl", l);
+    assertThat(importer.run(dir).solutionsLoaded()).isEqualTo(1);
+    assertThat(matches(item(D4)).get(4)).isEqualTo("khong-chuan-hoa-duoc");
+  }
+
+  @Test
+  @DisplayName("CR-S2-06 · bài trộn: cờ cảnh báo và first_final của dòng AI đi theo ý AI giải")
+  void mixedKeepsTheAiLineWarnings() throws Exception {
+    sourceAnswer(D4, "ĐSSĐ");
+    Map<String, Object> source = ds(D4, "source", byFile(3), "ĐSSĐ");
+    source.put("flag", "nguon-giai-mot-phan");
+    part(source, 1).put("steps", new ArrayList<>());
+    result(source, 1).put("value", null);
+    Map<String, Object> ai = ds(D4, "ai", "claude-test", "ĐSSĐ");
+    ai.put("flag", "nghi-dap-an-nguon-sai");
+    ai.put("first_final", "ĐĐSĐ");
+    write("source/lop.jsonl", source);
+    write("ai/b1.jsonl", ai);
+    assertThat(importer.run(dir).solutionsRejected()).isEmpty();
+    JsonNode i = item(D4);
+    assertThat(i.path("warnings").toString()).isEqualTo("[\"nghi-dap-an-nguon-sai\"]");
+    assertThat(changed(i)).containsExactly(false, true, false, false);
+  }
+
   // ---------------------------------------------------------------- tệp mẫu
 
   private static Map<String, Object> d1() {

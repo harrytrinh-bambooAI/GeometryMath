@@ -24,7 +24,7 @@ def match_ds(i, value, answer, marks):
     """Đúng/sai so theo vị trí a, b, c, d: một ý lệch không làm ý khác thành lệch (BR-S2-02)."""
     if answer in (None, '', {}, []):
         return ['khong-co-dap-an-nguon', None]
-    if marks is None:
+    if marks is None or i >= len(marks):  # bài hơn bốn ý: ý thừa chưa so máy
         return ['khong-chuan-hoa-duoc', None]
     if marks[i] is None:
         return ['khong-co-dap-an-nguon', None]

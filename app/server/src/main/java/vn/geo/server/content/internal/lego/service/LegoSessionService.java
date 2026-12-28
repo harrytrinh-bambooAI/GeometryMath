@@ -574,11 +574,13 @@ public class LegoSessionService {
     for (int v = solutionRepo.doc(docId).orElseThrow().latestVersion(); v >= 1; v--) {
       String stored = String.join("\n", solutions.stepsOf(docId, v));
       if (LegoSolutionService.squash(stored).equals(text)
-          && loaded
-              .checkKey()
-              .equals(
-                  solution.checkKey(
-                      LegoSolutionService.statementOf(loaded.view()), stored, docId, v))) {
+          // chuỗi một khối không có khoá gắn và có thể bị cắt theo sổ: đúng chữ là đủ (CR-S2-04)
+          && (loaded.view().versionKey() == null
+              || loaded
+                  .checkKey()
+                  .equals(
+                      solution.checkKey(
+                          LegoSolutionService.statementOf(loaded.view()), stored, docId, v)))) {
         return v;
       }
     }

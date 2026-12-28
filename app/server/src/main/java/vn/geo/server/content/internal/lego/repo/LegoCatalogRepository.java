@@ -217,7 +217,7 @@ public class LegoCatalogRepository {
             INSERT INTO lego_solution_check (id, org_id, user_id, solution_hash, item_ref, verdict,
               updated_at, reported_at)
             SELECT gen_random_uuid(), org_id, user_id, :to, item_ref,
-              CASE WHEN :warning THEN 'sai' ELSE verdict END,
+              verdict,
               CASE WHEN :warning THEN reported_at ELSE updated_at END, reported_at
             FROM lego_solution_check
             WHERE solution_hash = :from AND (NOT :warning OR reported_at IS NOT NULL)
@@ -261,6 +261,57 @@ public class LegoCatalogRepository {
         .param("code", code)
         .query((rs, i) -> new Printed(rs.getString(1), rs.getString(2)))
         .optional();
+  }
+
+  /** Dòng chia bước nạp trước V889: chưa có khoá lượt kiểm. */
+  public record Unkeyed(String code, String parts, String textKey, String versionKey) {}
+
+  public List<Unkeyed> unkeyedSolutions() {
+    return jdbc.sql(
+            "SELECT item_code, parts::text, text_key, version_key FROM lego_item_solution"
+                + " WHERE check_key IS NULL ORDER BY item_code"
+                + " -- sqllint:allow=unbounded ~3 500 mục, chỉ lệnh nạp")
+        .query((rs, i) ->
+            new Unkeyed(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4)))
+        .list();
+  }
+
+  /** Ghi khoá của bản ĐANG lưu trước khi lượt nạp đè lên nó (CR-S2-02). */
+  public void backfillKeys(List<Map<String, Object>> rows) {
+    batch(
+        """
+        WITH k AS (
+          INSERT INTO lego_solution_key (text_key, result_key, check_key, carried)
+          VALUES (:textKey, :resultKey, :versionKey, :carried)
+          ON CONFLICT (text_key, result_key) DO UPDATE SET check_key = lego_solution_key.check_key
+          RETURNING check_key)
+        UPDATE lego_item_solution SET check_key = (SELECT check_key FROM k) WHERE item_code = :item
+        """,
+        rows);
+  }
+
+  /**
+   * CR-S2-01: khoá của một chữ (khoá đầu tiên, thứ mà nháp tra ra) đổi sang khoá khác băm chữ thì
+   * lượt kiểm trên băm chữ đi theo, ở MỌI lượt nạp. Chạy lại không ghi gì.
+   */
+  public void carryTextVotes() {
+    jdbc.sql(
+            """
+            INSERT INTO lego_solution_check (id, org_id, user_id, solution_hash, item_ref, verdict,
+              updated_at, reported_at)
+            SELECT gen_random_uuid(), c.org_id, c.user_id, k.check_key, c.item_ref, c.verdict,
+              c.updated_at, c.reported_at
+            FROM (SELECT DISTINCT ON (text_key) text_key, check_key, carried FROM lego_solution_key
+                  ORDER BY text_key, created_at, check_key) k
+            JOIN lego_solution_check c ON c.solution_hash = k.text_key
+            WHERE k.carried
+            ON CONFLICT (org_id, user_id, solution_hash)
+            DO UPDATE SET reported_at = GREATEST(lego_solution_check.reported_at, EXCLUDED.reported_at)
+            WHERE lego_solution_check.reported_at IS DISTINCT FROM
+              GREATEST(lego_solution_check.reported_at, EXCLUDED.reported_at)
+            -- sqllint:allow=tenant,unbounded giữ nguyên org_id của từng lượt, chỉ lệnh nạp
+            """)
+        .update();
   }
 
   public void markCarried(List<String> codes) {

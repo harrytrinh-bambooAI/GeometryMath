@@ -43,7 +43,8 @@ public final class LegoStepSolutions {
       Result result,
       String answerMatch,
       String answer,
-      Boolean aiChangedAnswer) {}
+      Boolean aiChangedAnswer,
+      String flag) {}
 
   /**
    * @param origin source | ai | mixed
@@ -301,7 +302,24 @@ public final class LegoStepSolutions {
         result = new Result(string(r, "origin"), value, r.path("text").asString("").strip());
         origins.add(result.origin());
       }
-      parts.add(new Part(p.path("part").asString(), steps, result, null, null, false));
+      // PO-102 theo đúng dòng cung cấp ý này; cờ chặn thì không có gì để so
+      boolean changed =
+          result != null
+              && changedAfterAnswer(
+                  finalText(line, "first_final", mapper),
+                  finalText(line, "final", mapper),
+                  i,
+                  base.path("parts").size(),
+                  result.value());
+      parts.add(
+          new Part(
+              p.path("part").asString(),
+              steps,
+              result,
+              null,
+              null,
+              changed,
+              line == base ? null : flag)); // CR-S2-06: cờ của dòng AI đã bù ý này
     }
     if (parts.stream().allMatch(p -> p.steps().isEmpty())) {
       return null;
@@ -321,6 +339,19 @@ public final class LegoStepSolutions {
         string(base, "flag"),
         base.path("confidence").asDouble(),
         provenance);
+  }
+
+  /**
+   * PO-102, PO-106: AI đã đổi đáp án ý này sau khi xem đáp án của đề. Đúng/sai tách được theo ký
+   * tự; không tách được thì tính cho mọi ý của bài.
+   */
+  private static boolean changedAfterAnswer(
+      String first, String last, int i, int count, String value) {
+    if (first == null || first.equals(last)) {
+      return false;
+    }
+    boolean perPart = count > 1 && first.length() == count && first.matches("[ĐS]+");
+    return !perPart || !String.valueOf(first.charAt(i)).equals(value);
   }
 
   private static String finalText(JsonNode line, String field, JsonMapper mapper) {

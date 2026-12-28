@@ -36,9 +36,6 @@ final class LegoAnswerMatch {
         solutions.keySet().stream()
             .filter(code -> !LegoStepSolutions.blocksAnswer(solutions.get(code).flag()))
             .toList();
-    if (codes.isEmpty()) {
-      return solutions;
-    }
     StringBuilder in = new StringBuilder();
     for (String code : codes) {
       Map<String, Object> line = new LinkedHashMap<>();
@@ -53,12 +50,24 @@ final class LegoAnswerMatch {
               .toList());
       in.append(mapper.writeValueAsString(line)).append('\n');
     }
-    List<String> out = python(tool, in.toString());
+    List<String> out = codes.isEmpty() ? List.of() : python(tool, in.toString());
     if (out.size() != codes.size()) {
       throw new IllegalStateException(
           "so đáp án: gửi " + codes.size() + " bài, nhận " + out.size() + " dòng");
     }
     Map<String, LegoStepSolutions.Solution> filled = new LinkedHashMap<>(solutions);
+    solutions.forEach((code, s) -> {
+      if (LegoStepSolutions.blocksAnswer(s.flag())) {
+        filled.put(
+            code,
+            s.withParts(
+                s.parts().stream()
+                    .map(p ->
+                        new LegoStepSolutions.Part(
+                            p.part(), p.steps(), p.result(), null, null, false, p.flag()))
+                    .toList()));
+      }
+    });
     for (int n = 0; n < codes.size(); n++) {
       var s = solutions.get(codes.get(n));
       JsonNode marks = mapper.readTree(out.get(n));
@@ -74,26 +83,12 @@ final class LegoAnswerMatch {
                 p.result(),
                 match,
                 answer.isNull() ? null : answer.asString(),
-                "khop".equals(match) && changed(s, i)));
+                "khop".equals(match) && Boolean.TRUE.equals(p.aiChangedAnswer()),
+                p.flag()));
       }
       filled.put(codes.get(n), s.withParts(parts));
     }
     return filled;
-  }
-
-  /**
-   * PO-102, PO-106: AI đã đổi đáp án ý này sau khi xem đáp án của đề. Đúng/sai tách được theo ký
-   * tự; không tách được thì tính cho mọi ý của bài.
-   */
-  private static boolean changed(LegoStepSolutions.Solution s, int i) {
-    String first = s.firstFinal();
-    if (first == null || first.equals(s.finalValue())) {
-      return false;
-    }
-    var result = s.parts().get(i).result();
-    boolean perPart =
-        s.parts().size() > 1 && first.length() == s.parts().size() && first.matches("[ĐS]+");
-    return !perPart || !String.valueOf(first.charAt(i)).equals(result.value());
   }
 
   private static List<String> python(Path tool, String input) {
