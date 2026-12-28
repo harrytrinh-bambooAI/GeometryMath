@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tag_grade.py v1.01 · 2026-12-29 · (BA) Celine; v1.01 (BA) Kane: vá QC M1, PO-113.2
+"""tag_grade.py v1.02 · 2026-12-29 · (BA) Celine; v1.01 (BA) Kane: vá QC M1, PO-113.2; v1.02 (BA) Kane: overrides (PO-114 mục 6)
 items + nhãn final (hoặc tags) + GRADE-MAP.json → materials/input/grade/GRADE.jsonl.
 Vectơ chỉ dùng để xác định điểm trong câu hỏi độ dài / diện tích / thể tích → vẫn lớp 11.
 Theo PO-110: lớp của bài = hợp lớp của mọi câu hỏi (chỉ nội dung đang hỏi); gradesLegacy = chỉ có lớp 12 nhờ chương trình cũ.
@@ -29,6 +29,9 @@ def text(it):
 
 
 def classify(it, tag):
+    o = MAP.get('overrides', {}).get(it.get('id'))
+    if o:  # PO chốt tay cho đúng bài này, thắng mọi luật
+        return list(o['grades']), o['basis'], False, o['legacy']
     R = MAP['rules']
     s = text(it)
     grades, basis, sure, modern12 = set(), [], True, False

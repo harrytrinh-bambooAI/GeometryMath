@@ -56,6 +56,7 @@ def selftest():
     assert g('Thùng sơn hình trụ, số thùng tối đa?', 'M.TRON-XOAY', 'H.TRU', None) == ([12], False, True)
     assert g('Khẳng định nào đúng?', 'M.LY-THUYET', None, 'C.VG') == ([11], True, False)
     assert classify({'id': 't', 'stem': 'x'}, None)[0] == []
+    assert classify({'id': 'l11d14-40', 'stem': 'x'}, None)[0::3] == ([12], True)
     print('selftest ĐẠT')
 
 

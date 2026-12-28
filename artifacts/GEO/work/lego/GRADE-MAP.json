@@ -1,8 +1,8 @@
 {
- "version": "v1.01",
+ "version": "v1.02",
  "date": "2026-12-29",
- "owner": "(BA) Celine; v1.01 (BA) Kane",
- "note": "Theo PO-110 (SOL-PROVENANCE-PO.md v1.05, TẠM). Chỉ xét nội dung câu đang hỏi, kiến thức dùng kèm lớp dưới không tính. Gắn theo NỘI DUNG, không theo tên tệp nguồn. Căn cứ ghi theo tên mạch / chủ đề của chương trình. v1.01: thêm mã cha C.DT, C.GOC, C.KC, C.SS, C.VG (nhãn máy lô mới dùng) và rules.KHONG-MA-CAU; không đổi cấu trúc khoá.",
+ "owner": "(BA) Celine; v1.01–v1.02 (BA) Kane",
+ "note": "Theo PO-110 (SOL-PROVENANCE-PO.md v1.05, TẠM). Chỉ xét nội dung câu đang hỏi, kiến thức dùng kèm lớp dưới không tính. Gắn theo NỘI DUNG, không theo tên tệp nguồn. Căn cứ ghi theo tên mạch / chủ đề của chương trình. v1.01: thêm mã cha C.DT, C.GOC, C.KC, C.SS, C.VG (nhãn máy lô mới dùng) và rules.KHONG-MA-CAU; không đổi cấu trúc khoá. v1.02: thêm khoá overrides {id bài: {grades, legacy, basis}} cho bài PO chốt tay, thắng mọi luật (PO-114 mục 6).",
  "C": {
   "C.DAI": {
    "grades": [
@@ -453,5 +453,8 @@
    "basis": "CT GDPT 2018 môn Toán (TT 32/2018/TT-BGDĐT), lớp 11: hình chóp, lăng trụ, quan hệ trong không gian (câu lý thuyết chưa có mã dạng câu hỏi)",
    "why": "nhãn không có mã câu hỏi, đề không có khối tròn, không trong Oxyz; đọc tay khi nhãn chốt"
   }
- }
+ },
+  "overrides": {
+    "l11d14-40": {"grades": [12], "legacy": true, "basis": "PO-114 mục 6: xếp viên phấn hình trụ, không dùng kiến thức lớp 11; khối trụ, chương trình cũ (PO-110)"}
+  }
 }

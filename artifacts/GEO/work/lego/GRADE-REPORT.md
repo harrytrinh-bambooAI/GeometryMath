@@ -1,5 +1,9 @@
 # Tag lớp 10 / 11 / 12 cho kho câu hỏi
-Phiên bản: v1.01 · 2026-12-29 · (BA) Kane · thẻ K-GEOSOL115 (v1.00: (BA) Celine, K-GEOSOL104)
+Phiên bản: v1.02 · 2026-12-29 · (BA) Kane · thẻ K-GEOSOL119 (v1.01: K-GEOSOL115; v1.00: (BA) Celine, K-GEOSOL104)
+
+## 0. Số liệu hiện tại (v1.02; thắng số ở các mục dưới)
+- 3.650 / 3.650 bài có lớp (5.656 câu hỏi; rút bs2-37). Lớp 11: 2.539 bài / 3.931 câu; lớp 12: 1.111 bài / 1.725 câu; sure=false 252.
+- PO-114 mục 6: `l11d14-40` → lớp 12, chương trình cũ (GRADE-MAP v1.02 khoá mới `overrides`); `c17choh` giữ 11, `ck5-w19` giữ 12.
 
 ## 1. Kết quả
 - 3.651 / 3.651 bài có lớp (5.657 câu hỏi). Lớp 10: **0 bài**; lớp 11: **2.541 bài / 3.933 câu**; lớp 12: **1.110 bài / 1.724 câu**; hai lớp: 0; bài để rỗng: 0.
@@ -150,5 +154,6 @@ Lượt đọc đầu phát hiện 1 bài sai (l11d8-7: thể tích bị gắn l
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-29 | `overrides` theo id (PO-114 mục 6), gắn lại lớp sau khi chốt nhãn bosung1 / bosung2 (K-GEOSOL119) | (BA) Kane |
 | v1.01 | 2026-12-29 | Vá QC K-GEOSOL110, áp PO-113.2, gắn lớp bosung1 và bosung2 (K-GEOSOL115) | (BA) Kane |
 | v1.00 | 2026-12-28 | Tạo: GRADE-MAP v1.00, tag_grade / check_grade v1.00, GRADE.jsonl | (BA) Celine |

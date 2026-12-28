@@ -1,5 +1,32 @@
 # Kiểm kê bài đã gõ / đã soạn chưa có trong bộ đề (GEO)
-Phiên bản: v1.02 · 2026-12-29 · (BA) Kane · K-GEOSOL103, K-GEOSOL108, K-GEOSOL115
+Phiên bản: v1.03 · 2026-12-29 · (BA) Kane · K-GEOSOL103, K-GEOSOL108, K-GEOSOL115, K-GEOSOL119
+
+## K-GEOSOL119: số liệu cuối của hai lô (đã chốt nhãn; thắng số ở các mục dưới)
+| Lô | Bài | Câu hỏi | Lời giải chép từ tài liệu | Lời giải AI | Lớp 11 / 12 |
+|---|---|---|---|---|---|
+| `bosung1` | 64 | 81 | 63 (`source/cu-bosung1`) | 1 (`ai/bosung1`: bs1-40, do "AI & TOANMATH" ghi trong tài liệu) | 63 / 1 |
+| `bosung2` | 120 | 129 | 21 (`source/cu-bosung2`) | 99 (`ai/bosung2`) | 118 / 2 |
+
+Kho `items/`: **3.650 bài, 5.656 câu hỏi**. Cả hai lô có `final/`. Chưa nạp app.
+
+- **Rút:** `bs2-37` (trùng `l11d4-146`); `cho/` đánh dấu `rut`.
+- **Hình đã cắt:** `lop11/fig/bs2-57.png`, `bs2-63.png` (nằm trong `materials/input-raw/` ở checkout chính, ngoài git). Các bài `has_figure` khác của hai lô chưa cắt.
+
+### Bài có cờ (7)
+| Bài | Cờ | Ghi chú |
+|---|---|---|
+| bs2-6 | `nghi-dap-an-nguon-sai` | tài liệu in D (4a), đúng ra B (8a); giữ D |
+| bs2-7 | `nghi-dap-an-nguon-sai` | tài liệu in A, tính ra C; giữ A |
+| bs2-17 | `nghi-dap-an-nguon-sai` | tài liệu in A, lời giải ra D; giữ A |
+| bs2-75 | `nghi-dap-an-nguon-sai` | đề in 8, tính ra 24; giữ 8 (PO-114 mục 3, còn một câu chờ Harry) |
+| bs2-73 | `de-mau-thuan` | đề ghi "khối lăng trụ" trong bài khối chóp; giữ chữ nguồn |
+| bs2-74 | `phu-thuoc-lam-tron` | kết quả 0,21, lần giải đầu 0,2 |
+| bs2-118 | `nhieu-dap-an` | `final` null, hai đáp số ghi ở `result.text` |
+
+### Dòng vá QC
+- Áp: bs2-0 / 10 / 19 (thêm một bước ghi chú nhãn `ai` sau lời giải nguồn; chữ nguồn giữ nguyên để qua kiểm nguyên văn), bs2-6 (cờ + note), bs2-37, bs2-57, bs2-63, bs2-64 (trang 3, chữ "bằng nhau"), bs2-69, bs2-74, bs2-118.
+- Không áp: đổi `answer` của bs2-6, 7, 17, 75 (giữ đáp án tài liệu: Harry 29/12, PO-114 mục 3); sửa bước của bs2-7 (chữ nguồn, đã có cờ); sửa chữ đề bs2-73 (cờ và lời giải đã nêu, sửa đề thì hai thứ đó mất căn cứ).
+
 
 ## K-GEOSOL115: số liệu hiện tại (sau commit 8417712)
 | Mục | Số |
@@ -100,6 +127,7 @@ Máy: 6-gram của đề + ý, cùng dãy số. Lần hai: độ giống chữ �
 3. Tệp tạm trong `/tmp` sẽ mất khi máy dọn; bài đủ điều kiện đã nằm trong `items/`, bài chờ đã nằm trong `cho/`.
 
 ## Lịch sử
+- v1.03 · 2026-12-29 · (BA) Kane · K-GEOSOL119: áp vá hai QC theo PO-114, rút bs2-37, cắt 2 hình, chốt nhãn bosung1 / bosung2, gắn lại lớp.
 - v1.02 · 2026-12-29 · (BA) Kane · K-GEOSOL115: 100 bài chờ đã có lời giải AI và vào `items/bosung2`, đánh dấu trong `cho/`; đã gắn lớp hai lô.
 - v1.01 · 2026-12-29 · (BA) Kane · K-GEOSOL108: soát lại 128 bài, lô `bosung2` 21 bài, danh sách AI, áp REVIEW-BOSUNG1.
 - v1.00 · 2026-12-29 · (BA) Kane · bản đầu: kiểm kê, đưa 67 bài vào lô `bosung1`.
