@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.16 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.17 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -628,9 +628,45 @@ Cả 3 điểm NHẬN hành vi đang có (máy chủ bc8a71b, web 7cd5230). Khô
 - 2: "Dùng bài" `lop11-056`, chỉ đổi đáp số ý b ở "Soạn đề", chốt → bản lưu hiện đáp số mới "(máy chưa kiểm)", đầu khối vẫn "Từ tài liệu · có bước AI bổ sung".
 - 3: "Dùng bài" `lop11-056`, chốt nguyên văn, mở bản lưu ở "Tìm đề" → hai dòng như ảnh `ux/sol-s4/that-ban-luu-tu-bai-tron.png`, không có chữ "biểu tượng AI".
 
+### PO-124 · Phân loại các điểm của lượt bấm thử 2 trên bản cuối (29/12; K-GEOSOL155; TEST-SOL-S4 v1.02, SO-CHUOI v1.00; tất cả TẠM; lời Harry thắng)
+
+**1 · BUG-S4-06, bài không có đáp số chung không chốt được: SỬA NGAY** (mức High; tin cậy vừa)
+- Lý do: 491 / 3.650 bài (đếm của phiên điều phối 29/12 05:55: tự luận 254, trắc nghiệm 107, đúng sai 90, trả lời ngắn 40) có lời giải từng bước mà thầy cô không dùng được; nhiều bài (chứng minh, đáp số theo ý) vốn không có một đáp số chung. Thay điều kiện "đủ đáp số" (ghi chú "PO §3" trong mã) của nút "Chốt đề".
+- Hành vi mới: "Chốt đề" bật khi bản nháp CÓ lời giải và KHÔNG còn đề xuất chờ; không đòi đáp số chung. Áp cho mọi bản nháp. Chưa có lời giải hoặc còn đề xuất chờ thì vẫn mờ.
+- Người dùng thấy gì: bản nháp có lời giải mà không có đáp số chung, ở đúng chỗ ô đáp số (màu vàng như "máy chưa kiểm"), trên màn bản nháp và màn sau khi chốt, hiện nguyên văn: **"Bài không có đáp số chung — thầy cô xem kết quả trong lời giải."** Có đáp số thì như hiện nay, không có câu này. Không ghép đáp số từng ý thành đáp số chung, không nhờ AI sinh thêm. Màn "Tìm đề" không đổi.
+- Ai làm gì: Dev FE: điều kiện nút và câu trên. Dev BE: ca API chốt một bài đáp số rỗng (mã hiện không đòi đáp số, đọc mã, chưa chạy); nếu đỏ thì sửa. BA: thêm tiêu chí. Người bấm thử: chốt `bs1-0`, rồi mở bản lưu ở "Tìm đề" và "Kho của tôi" (hai nơi này chưa ai thử với bài không đáp số).
+- Ví dụ: "Dùng bài này" `bs1-0` → thấy câu trên, "Chốt đề" bấm được và lưu được. `lop11-056` → vẫn hiện đáp số, không có câu trên. Một bài đáp số rỗng đang có đề xuất chờ → nút mờ.
+
+**2 · Bản lưu đã đổi đáp số vẫn ghi "Đáp số:": SỬA NGAY** (tin cậy vừa; chưa ai thấy trên màn, suy từ mã)
+- Lý do: yêu cầu gốc của Harry là nhận ra kết quả nào từ tài liệu; số thầy cô tự gõ không được đứng như đáp số của tài liệu. PO-123 điểm 2 tin màn đã ghi "máy chưa kiểm" là SAI với bài toàn tài liệu hoặc đã đủ lượt kiểm.
+- Hành vi mới (thay phần "Người dùng thấy gì" và lý do về nhãn ở PO-123 điểm 2): mở bản lưu `gv-…` ở "Tìm đề" thì ô đáp số LUÔN ghi **"Đáp số (máy chưa kiểm):"** (màu vàng), kể cả bản lưu nguyên văn và bản đã đủ lượt kiểm. Đầu khối, băng, bài kho: không đổi. Không thêm trường máy chủ, không so đáp số với bài gốc.
+- Chấp nhận: bản lưu nguyên văn của bài tài liệu cũng ghi "máy chưa kiểm" (nhắc thừa, rẻ hơn thiếu); bản lưu chỉ chủ nhân thấy.
+- Ai làm gì: Dev FE: sửa nhãn cho mã `gv-`, ca kiểm. Dev BE: không. BA: thêm tiêu chí, rà tiêu chí nào đang đòi "Đáp số:" ở bản lưu. Người bấm thử: ví dụ dưới, rồi "Dùng bài" bản lưu đó và đọc nhãn trên bản nháp.
+- Ví dụ: "Dùng bài" `lop11-021`, chỉ đổi đáp số, chốt, mở bản lưu ở "Tìm đề" → "Đáp số (máy chưa kiểm):" + số mới; đầu khối "Từ tài liệu", băng "Lời giải theo đề gốc". Mở chính `lop11-021` → nhãn như trước.
+- Không gộp: NỢ-SOL-S4-02 (đáp số ở "Chỉnh nháp" không sang "Soạn đề") và NỢ-SOL-S4-15 (đáp số lệch kết luận trong lời giải) giữ nguyên.
+
+**3 · Mục không dựng được trên màn với AI giả lập: NHẬN** (tin cậy vừa)
+- Lý do: như PO-118 điểm 5 và PO-119 điểm 5, mỗi mục đã có ca tự động tầng API.
+- Phạm vi: AC-S4-85 nhánh "lượt giải hỏng", AC-S4-87 gõ không dấu, AC-S4-93, 94, 108, 120, 121. Người dùng: không đổi gì.
+- Điều kiện: các ca tự động nêu tên trong hai báo cáo phải chạy xanh ở lượt kiểm cuối (lượt bấm thử chưa chạy chúng); trạng thái trong bảng giữ TBD, ghi "đã kiểm ở tầng API, chưa kiểm trên màn". Ca nào đỏ hoặc không có thì mở lại.
+- Ai làm gì: phiên điều phối chạy các ca đó (ví dụ `LegoGradeSaidTest.bareParentCodes`, `LegoStepSolutionIT.differentSavedSolutionHasOwnOrigin`). Ví dụ: AC-S4-121 qua ca đầu; AC-S4-108 qua ca sau, trên bản lưu từ `lop11-056`.
+
+**4 · Ba nhận xét**
+
+| Mục | Phân loại | Lý do | Người dùng thấy gì | Ai làm gì | Ví dụ |
+|---|---|---|---|---|---|
+| NX-06 · 390 px, cả khối lời giải cuộn ngang chung | GHI NỢ **NỢ-SOL-S4-16**, Low | Đọc được hết (mục 26 Đạt); sửa cách cuộn là việc thiết kế | Công thức dài phải vuốt ngang, không có dấu hiệu còn cuộn | Dev FE, đợt kế | bản nháp `lop11-056` ở 390 px |
+| NX-07 · không có nút "Bỏ lọc lớp" khi danh sách có bài | NHẬN | PO-110 chỉ đặt nút đó ở trạng thái 0 bài; còn lại bỏ lọc bằng thẻ, như mọi nhãn khác | Bấm thẻ "Lớp …" → "Bỏ điều kiện này"; 0 bài thì có nút "Bỏ lọc lớp" | Không ai | `bs1-0` đang lọc "Lớp 11": bỏ bằng thẻ |
+| NX-08 · bài không có nhãn hình không lên gợi ý | GHI NỢ **NỢ-SOL-S4-17**, Medium | Bài đã vào kho mà tìm không ra; chưa đếm số bài, gắn nhãn là việc dữ liệu | Không thấy bài đó trong "Bài gợi ý" | BA đếm và đề nghị nhãn, đợt kế | `bs2-63` |
+
+**5 · Để biết: NHẬN.** BUG-S4-11 đã sửa theo PO-118 điểm 12 (commit 71fce67) và đồng ý áp cả màn hẹp khi mở khung trao đổi: câu hỏi của thẻ hiện đúng một lần (ví dụ phiên mới, "lớp 11 và 12"). AC-S4-67, 90: chiều "xếp lớp 12, không phải lớp 11" nhận ca tự động, BA sửa câu tiêu chí.
+
+Không có điểm nào cần chủ sản phẩm.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.17 | 2026-12-29 | Thêm PO-124: sửa ngay BUG-S4-06 (chốt được bài không có đáp số chung) và nhãn đáp số của bản lưu (thay một phần PO-123 điểm 2); nhận mục chỉ kiểm tầng API; ghi nợ NỢ-SOL-S4-16, 17 (K-GEOSOL155) | (PO) Mia |
 | v1.16 | 2026-12-29 | Thêm PO-123: nhận ba điểm đội tự quyết về bản lưu từ bài kho (bài gốc bị gỡ, đổi đáp số, băng của bản `gv-…`); ghi nợ NỢ-SOL-S4-15; không đổi mã (K-GEOSOL152) | (PO) Mia |
 | v1.15 | 2026-12-29 | Thêm PO-122: lớp cho 5 mã câu hỏi cha và luật chung cho mã thêm sau; phân xử bản soát lần 3 (sửa ngay CR-S4-27, 28; ghi nợ NỢ-SOL-S4-07…14); "Báo sai" gộp theo đề + lời giải là chủ ý (K-GEOSOL146) | (PO) Mia |
 | v1.14 | 2026-12-29 | Thêm PO-121: băng cảnh báo trên bản nháp đi cùng chiều đầu khối (câu mới cho bản trộn), bài kho giữ PO-100, icon từng bước trên bản nháp ghi nợ NỢ-SOL-S4-06; thay một phần PO-100, PO-111, PO-115 điểm 6 cho bản nháp (K-GEOSOL142) | (PO) Mia |
