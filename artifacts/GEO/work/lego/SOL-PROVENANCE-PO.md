@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.08 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.09 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -265,15 +265,15 @@ Số đo 28/12 19:1x trên `materials/input`: 3.466 bài = 2.356 toàn tài li�
 | Chưa xác định được | (rỗng) | không có thẻ, không đoán |
 
 - Trường: `grades` = mảng số mức bài (`[11]`, `[11,12]`, `[]`), `gradesLegacy` = true/false. Cột `grade` cũ (lấy từ tệp nguồn) không dùng. Đo v1.00 (GRADE-REPORT): 2.362 bài lớp 11, 1.104 bài lớp 12, lớp 10 là 0.
-- Bài thầy cô chốt mới và bài AI tạo: máy chủ tính `grades` từ nhãn của chính bài đó theo cùng bảng `GRADE-MAP.json` (cả chủ đề lẫn quy tắc khối tròn xoay), không hỏi thầy cô, không lấy lớp đang lọc để gán. Không tính được thì `[]`.
+- Bài thầy cô chốt mới và bài AI tạo: máy chủ tính `grades` từ nhãn của chính bài đó theo cùng bảng `GRADE-MAP.json` (cả chủ đề lẫn quy tắc khối tròn xoay), không hỏi thầy cô, không lấy lớp đang lọc để gán. Không tính được thì `[]`. Riêng bản lấy nguyên đề của một bài kho thì giữ lớp của bài gốc (PO-116 điểm 4; sửa bởi PO-116).
 - Thẻ lớp hiện như v1.05: đầu khối đề và mỗi dòng gợi ý, màu trung tính; màn 390 px thẻ xuống dòng.
 
 **Lọc theo lớp ở màn soạn đề `/gv/soan-de` (tin cậy vừa)**
 
 | Chỗ | Luật |
 |---|---|
-| Gõ trong ô trao đổi | "lớp 11", "toán 11", "khối 11" (tương tự 12; không phân biệt hoa thường, có hoặc không dấu) thành thẻ lọc "Lớp 11" trong "Tôi hiểu là". Gõ chung với điều kiện khác thì nhận cả hai. Số 11 / 12 đứng một mình hay trong số đo không phải lớp |
-| Đổi, bỏ | Một lần một lớp: gõ lớp khác thì thay. Bấm thẻ: chọn "Lớp 11" / "Lớp 12" / bỏ, như các thẻ nhãn khác. Gõ cả hai ("lớp 11 và 12") thì không lọc lớp |
+| Gõ trong ô trao đổi | "lớp 11", "toán 11", "khối 11" (tương tự 12; không phân biệt hoa thường, có hoặc không dấu) thành thẻ lọc "Lớp 11" trong "Tôi hiểu là". Gõ chung với điều kiện khác thì nhận cả hai. Số 11 / 12 đứng một mình hay trong số đo không phải lớp. Câu bỏ lọc hoặc phủ định lớp đọc theo PO-116 điểm 1 (sửa bởi PO-116) |
+| Đổi, bỏ | Một lần một lớp: gõ lớp khác thì thay. Bấm thẻ: chọn "Lớp 11" / "Lớp 12" / bỏ, như các thẻ nhãn khác. Gõ cả hai ("lớp 11 và 12") thì không lọc lớp; câu trả lời theo PO-116 điểm 2 (sửa bởi PO-116) |
 | Lựa chọn bước tiếp | Chưa có thẻ lớp thì có thêm hai nút "Lớp 11", "Lớp 12" cạnh các lựa chọn, ở một hàng riêng, chỉ ở bước 1 "Tìm đề" (sửa bởi PO-115). Không thay câu hỏi đang hỏi, không tính vào giới hạn 4 câu |
 | Gợi ý bài | **LỌC CỨNG**: chỉ còn bài có lớp đã chọn trong `grades`. Khi nới điều kiện (khác đáy, khác quan hệ) vẫn KHÔNG nới lớp. Bài `[]` bị loại khi đang lọc. Bài "chương trình cũ" vẫn nằm trong lớp 12 |
 | Lựa chọn chủ đề và các nhãn khác | Tính trên các bài còn lại sau lọc lớp, nên chọn lớp thì chỉ còn chủ đề của lớp đó; không hiện lựa chọn 0 bài. `grades` của bài đã gắn theo `GRADE-MAP.json` nên không cần bảng thứ hai ở FE |
@@ -393,9 +393,34 @@ Lý do không sửa dữ liệu ở điểm 6: đối chiếu 29/12 01:33 có 39
 - Điểm 6a: mở `lop11-008` (nhãn `ai`, bước ở tài liệu) → thấy "Từ tài liệu…", không có băng "cần thầy cô kiểm"; lưu vào kho của tôi → nhãn vẫn là tài liệu.
 - Điểm 6b: mở `lop11-278` (nhãn `nguon`, bước do AI) → thấy "AI soạn" và băng cần kiểm; lưu vào kho của tôi → nhãn vẫn là AI.
 
+### PO-116 · Chốt 6 chỗ đặc tả chưa nói mà bản soát mã nêu (29/12; K-GEOSOL124; REVIEW-CODE-S4 v1.00; tất cả TẠM; lời Harry thắng)
+| # · điểm | Quyết định (TẠM) | Lí do | Ai phải đổi gì |
+|---|---|---|---|
+| 1 · câu bỏ lọc / phủ định lớp (CR-S4-02) | Nhóm (a) bỏ lọc: gỡ thẻ lớp, không lọc, dù câu nêu số lớp nào hay không nêu. Nhóm (b) loại một lớp: lọc lớp CÒN LẠI, hiện thẻ của lớp đó (kho chỉ có 11 và 12). Loại cả 11 và 12 thì không lọc; loại lớp 10 thì không đổi gì. Cụm từ ở dưới bảng. Tin cậy vừa | Harry: lớp là bộ lọc để "khi filter sẽ tốt hơn". Nói không lấy lớp 12 mà vẫn thấy bài lớp 12 là sai ý; thẻ hiện trên "Tôi hiểu là" nên thầy cô thấy và tự bỏ được | Dev BE: đọc lời bỏ / phủ định TRƯỚC khi đọc và cắt lớp; thêm ca kiểm; `parse_query.py` khớp cùng luật nếu có đọc lớp. Dev FE: không |
+| 2 · "lớp 11 và 12" (CR-S4-11) | Trả lời "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp." rồi hỏi tiếp hình như bình thường; KHÔNG hiện "Tôi chưa nhận ra hình nào"; không có thẻ lớp; đang lọc một lớp thì gỡ thẻ. Tin cậy cao | PO-110: nêu cả hai thì không lọc. Cùng cách với "lớp 10" ở PO-115 điểm 3: trả lời đúng điều người gõ vừa nói | Dev BE: câu trả lời. Dev FE: không hiện thẻ "chưa nhận ra" trong trường hợp này (như "lớp 10"; cần thêm trường thì báo Dev BE) |
+| 3 · đề AI tạo khác lớp đang lọc (NG-4) | Vẫn nhận đề và thêm một dòng trong ô trao đổi: "Đề vừa tạo được xếp lớp M, không phải lớp N đang lọc. Thầy cô kiểm lại trước khi dùng." Chỉ khi máy tính được lớp của đề và không có N; đề không tính được lớp hoặc "Lớp 11, 12" thì không báo. Không tự tạo lại, không chặn. Tin cậy vừa | PO-110: lớp của đề tính từ nhãn của chính đề, không lấy lớp đang lọc. Bảng gắn lớp là luật máy nên chỉ báo, để thầy cô quyết; chặn hay tạo lại là thêm lượt gọi AI | Dev BE: so `grades` sau khi tạo, thêm dòng trả lời, ca kiểm với AI giả lập. Dev FE: không (dòng trao đổi thường) |
+| 4 · lấy NGUYÊN bài kho rồi lưu (CR-S4-08) | Bản lưu giữ đúng `grades` và `gradesLegacy` của bài gốc. "Nguyên" = chữ đề trùng bài kho (bỏ khác biệt khoảng trắng); đã sửa chữ đề thì tính lại theo nhãn như PO-110. Áp cả cho bản đã lưu trước đây. Tin cậy cao | Cùng một đề thì cùng một lớp; Harry: lớp dùng để lọc, lệch thì lọc mất bài. Lớp PO chốt tay (PO-114 điểm 6) không được mất khi lưu | Dev BE: bài tự lưu có đề trùng bài kho thì dùng lớp bài kho (cả lọc, dòng gợi ý và thẻ lớp của bản lưu); thêm ca cho đường chữ đề. Dev FE: không |
+| 5 · thầy cô dán đề, AI trả lại đúng chữ đó (NG-2) | `aiComposed` = false, đầu khối ghi "AI soạn", cả ở bản nháp lẫn bản chốt. "Đúng chữ đó" = đề trả về trùng một đoạn chữ thầy cô đã gõ hoặc dán trong phiên (bỏ khác biệt khoảng trắng, hoa thường, dấu chấm cuối). Tin cậy vừa | Harry: "100%" là AI soạn cả đề, đáp án, lời giải; PO-111: đề do thầy cô gõ thì false. AI đổi lời trong đề thì vẫn tính là AI soạn đề (chưa đo được mức chép) | Dev BE: so đề AI trả với chữ thầy cô trước khi đặt dấu "đề AI sinh"; thêm ca kiểm. Dev FE: không |
+| 6 · tập đếm của hai nút "Lớp 11" / "Lớp 12" (CR-S4-13) | Đếm trên đúng tập của danh sách gợi ý: bài kho VÀ bài thầy cô tự lưu, cùng điều kiện đang chọn. Nút hiện khi bấm vào sẽ ra ít nhất 1 bài; số đếm (nếu hiện) gồm cả hai nguồn. Tin cậy cao | PO-110: không hiện lựa chọn 0 bài, và gõ "lớp 11" ra bài thì nút cũng phải có | Dev BE: `gradeOptions` đếm thêm bài tự lưu (lớp theo điểm 4); thêm ca kiểm. Dev FE: không |
+
+**Cụm từ của điểm 1** (lớp / toán / khối; 11 / 12; không phân biệt hoa thường, có hoặc không dấu)
+- Nhóm (a), bỏ lọc: "bỏ lọc lớp", "bỏ lọc lớp N", "bỏ lớp", "bỏ lớp N", "thôi lọc lớp (N)", "không lọc lớp (N)", "đừng lọc lớp (N)", "không cần lọc lớp (N)".
+- Nhóm (b), loại lớp N: "không lấy (bài) lớp N", "đừng lấy (bài) lớp N", "không cần (bài) lớp N", "không phải (bài) lớp N", "bỏ bài lớp N", "tránh (bài) lớp N", "trừ (bài) lớp N", "ngoại trừ (bài) lớp N".
+- Câu vừa chọn vừa loại thì theo lớp được chọn: "không phải lớp 11 mà lớp 12" → "Lớp 12". Điều kiện khác trong câu vẫn đọc như thường. Câu chỉ có cụm từ này không bao giờ trả "Tôi chưa nhận ra hình nào".
+
+**Ví dụ nghiệm thu**
+- Điểm 1a: đang có thẻ "Lớp 11", gõ "bỏ lọc lớp 11" → thấy thẻ lớp mất, các thẻ khác giữ nguyên, gợi ý có lại bài lớp 12.
+- Điểm 1b: phiên mới, gõ "thể tích khối chóp, không lấy bài lớp 12" → thấy thẻ "Lớp 11" và thẻ chủ đề; không dòng gợi ý nào chỉ "Lớp 12". Gõ "trừ lớp 11" → thẻ đổi thành "Lớp 12".
+- Điểm 2: phiên mới, gõ "lớp 11 và 12" → thấy "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp." và câu hỏi về hình; không thấy "Tôi chưa nhận ra hình nào", không có thẻ lớp.
+- Điểm 3: chọn "hình chóp" và "Lớp 11", bấm "Tạo mới với AI" (AI giả lập trả đề mặt cầu ngoại tiếp hình chóp) → thấy đề có thẻ "Lớp 12 · chương trình cũ" và dòng "Đề vừa tạo được xếp lớp 12, không phải lớp 11 đang lọc. Thầy cô kiểm lại trước khi dùng."
+- Điểm 4: lấy nguyên bài `cd6-tl126-85` (lớp 11) rồi lưu vào kho của tôi → ở `/gv/soan-de`, dòng gợi ý của bản lưu có thẻ "Lớp 11"; lọc "Lớp 11" vẫn thấy bản lưu. Làm tương tự với `l11d14-40` → "Lớp 12 · chương trình cũ".
+- Điểm 5: dán nguyên một đề vào ô trao đổi, bấm "Tạo mới với AI" (AI giả lập trả lại đúng đề đó) → thấy "AI soạn", không có "100%".
+- Điểm 6: điều kiện chỉ còn bài lớp 11 do thầy cô tự lưu (không còn bài kho lớp 11) → thấy nút "Lớp 11"; bấm vào → thấy bài tự lưu đó.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.09 | 2026-12-29 | Thêm PO-116 chốt 6 chỗ bản soát mã nêu: câu bỏ lọc / phủ định lớp, "lớp 11 và 12", đề AI khác lớp đang lọc, bản lưu nguyên văn giữ lớp gốc, đề thầy cô dán, tập đếm hai nút lớp; sửa 3 câu ở PO-110 (K-GEOSOL124) | (PO) Mia |
 | v1.08 | 2026-12-29 | Thêm PO-115 chốt 6 điểm: 0 bài Oxyz, `aiComposed` khi hoàn tác, "lớp 10" câu đầu, ba điểm Dev FE, nháp chưa chia bước, nhãn nguồn theo các bước; sửa 2 câu ở PO-110, 1 câu ở PO-114 (K-GEOSOL122) | (PO) Mia |
 | v1.07 | 2026-12-29 | Thêm PO-114 chốt 7 điểm Dev / QC / BA nêu: `aiComposed` sau đề xuất chat, câu nói lớp, `bs2-74` / `75` / `118`, lớp 3 bài, `bs1-40` (K-GEOSOL117) | (PO) Mia |
 | v1.06 | 2026-12-29 | Theo Harry 29/12: PO-111 viết lại ("AI soạn 100%" chỉ khi đề, đáp án, lời giải đều do AI; trường `aiComposed`); PO-110 viết lại (lớp là lớp lọc, lọc cứng, làm ngay); thêm PO-113 chốt 5 điểm BA / QC (K-GEOSOL109) | (PO) Mia |
