@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.14 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.15 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -558,9 +558,32 @@ Lỗi: "Dùng bài" `lop11-056` cho đầu khối "Từ tài liệu · có bư�
 | BA | Thêm tiêu chí theo bảng và ví dụ 1–5 vào story; ghi NỢ-SOL-S4-06 vào phần nợ |
 | Người bấm thử | Lượt 2: thử ví dụ 1–5, ví dụ 1 thêm ở màn 390 px |
 
+### PO-122 · Lớp cho 5 mã cha và phân xử bản soát lần 3 (29/12; K-GEOSOL146; REVIEW-CODE-S4 v1.02; tất cả TẠM; lời Harry thắng)
+
+**1 · Lớp cho 5 mã câu hỏi "cha trần"** (tin cậy cao; `C.MC` vừa)
+
+| Mã | Lớp | Ghi chú cho bảng |
+|---|---|---|
+| `C.GT` | 11 | chắc (6 mã con đều 11) |
+| `C.TT` | 11 | chắc (3 mã con đều 11); đề khối tròn vẫn theo luật khối tròn: 12, chương trình cũ |
+| `C.MC` | 12, chương trình cũ | chưa chắc (`sure` = false, như 2 mã con) |
+| `O.DT` | 12 | chắc (2 mã con đều 12) |
+| `O.MP` | 12 | chắc (2 mã con đều 12) |
+
+- Nhận đúng đề nghị của Tech Lead: chỉ thêm 5 dòng vào `GRADE-MAP.json` (chép `grades`, `sure`, căn cứ từ mã con), không đổi mã Java. Lý do: mọi mã con cùng lớp nên không phải đoán; kho có 0 câu mang 5 mã này.
+- **Luật chung cho mã thêm sau này:** (a) mọi mã `C.*`, `O.*` trong `taxonomy.json` phải có một dòng trong bảng (có ca kiểm, thiếu thì đỏ); (b) mã cha lấy lớp chung của MỌI mã con, một con "chưa chắc" hoặc các con khác `sure` thì cha "chưa chắc"; (c) các con khác lớp thì cha để rỗng (`grades` = []) và ghi nợ có tên chờ PO chốt, không lấy gộp, không đoán; (d) thêm mã con khác lớp vào một cha đang có lớp thì xét lại dòng của cha.
+- Bác: để cả năm rỗng (một ý mang mã cha làm cả bài biến mất khi lọc lớp).
+
+**Ví dụ nghiệm thu**
+1. Đề hình chóp, một ý chỉ có mã `C.GT` → bài có thẻ "Lớp 11"; lọc "Lớp 11" thấy, lọc "Lớp 12" không thấy.
+2. Hình chóp, ý "Tính bán kính mặt cầu" (chỉ `C.MC`) → "Lớp 12 · chương trình cũ"; bài có thêm ý lớp 11 thì "Lớp 11, 12", không còn rỗng.
+3. Đề trong Oxyz chỉ có mã `O.MP` hoặc `O.DT` → "Lớp 12".
+4. Đề hình trụ chỉ có mã `C.TT` → "Lớp 12 · chương trình cũ".
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.15 | 2026-12-29 | Thêm PO-122: lớp cho 5 mã câu hỏi cha và luật chung cho mã thêm sau (K-GEOSOL146) | (PO) Mia |
 | v1.14 | 2026-12-29 | Thêm PO-121: băng cảnh báo trên bản nháp đi cùng chiều đầu khối (câu mới cho bản trộn), bài kho giữ PO-100, icon từng bước trên bản nháp ghi nợ NỢ-SOL-S4-06; thay một phần PO-100, PO-111, PO-115 điểm 6 cho bản nháp (K-GEOSOL142) | (PO) Mia |
 | v1.13 | 2026-12-29 | Thêm PO-120 chốt 6 điểm sau đợt sửa máy chủ và story v1.04 (K-GEOSOL139): nhận "bo de" là "bộ đề", "loại bỏ lớp N", cách đếm khi nạp kho, nguồn lời giải bản tự lưu, dòng báo hình hiện lại khi hoàn tác; đính chính ví dụ PO-116 điểm 3 | (PO) Mia |
 | v1.12 | 2026-12-29 | Thêm PO-119 chốt 5 điểm sau lượt bấm thử đầu SOL-S4 (K-GEOSOL135): dòng báo cho bài có hình, CR-S4-26 vẫn là nợ mức High, sửa AC-S4-44, nhận tin cũ và 4 mục chỉ kiểm tầng API; ghi nợ NỢ-SOL-S4-03, 04 | (PO) Mia |
