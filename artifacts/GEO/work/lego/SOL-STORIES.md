@@ -1,8 +1,9 @@
-Phiên bản: v1.00 · 2026-12-28
-# SOL-ALL — Lời giải có nhãn nguồn và báo sai từng phần: story Dev-Ready (SOL-S1, S2, S3)
+Phiên bản: v1.01 · 2026-12-29
+# SOL-ALL — Lời giải có nhãn nguồn và báo sai từng phần: story Dev-Ready (SOL-S1, S2, S3, S4)
 
 > Chủ sở hữu: (BA) Kane · thẻ K-GEOSOL5. Nguồn: `SOL-PROVENANCE-PO.md` v1.00 (PO-86…91, TẠM) · `materials/input/solutions/README.md` v1.02 · `check_solutions.py` v1.01 · `ux/FE-BE-CONTRACT.md` v1.06 · `.claude/DECISIONS.md` 26/12/2026 07:45 · code tại commit d01244a. Số đếm dữ liệu là ảnh chụp 28/12 12:5x, dữ liệu còn đang được ghi thêm.
-> **Trạng thái: ready cho Dev BE / Dev FE** · S1, S2, S3 đều High.
+> v1.01 (29/12, (BA) Celine, thẻ K-GEOSOL120): S1 sửa theo PO-112; thêm S4 theo PO-110…114. Nguồn thêm: `SOL-PROVENANCE-PO.md` v1.07 · `ux/FE-BE-CONTRACT.md` v1.13 §12–§14 · `GRADE-MAP.json` v1.01.
+> **Trạng thái: ready cho Dev BE / Dev FE** · S1, S2, S3, S4 đều High.
 
 ## 0. Đọc trước
 
@@ -44,19 +45,20 @@ Ca mà dữ liệu thật hiện **không có** (bài trộn, nguồn giải m�
 
 ## SOL-S1 — Thấy nguồn của từng bước
 
-- **Story:** Là giáo viên, tôi muốn xem lời giải chia bước có thẻ nguồn ở từng bước và kết quả, để biết phần nào cần kiểm kỹ. · UI + Data · High
-- **Nguồn:** PO-86, PO-88; README v1.02; DECISIONS 26/12 07:45
+- **Story:** Là giáo viên, tôi muốn xem lời giải chia bước có dấu nguồn (icon) ở từng bước và kết quả, để biết phần nào cần kiểm kỹ. · UI + Data · High
+- **Nguồn:** PO-86, PO-88, PO-99, PO-100, PO-111, PO-112; README v1.02; DECISIONS 26/12 07:45
+- **v1.01 (PO-112):** ở bước và dòng kết quả, "Từ tài liệu" / "AI soạn" là TÊN CỦA ICON (nhãn trợ năng, chú thích), không phải chữ hiện trên dòng. `data-origin` và testid giữ nguyên. AC của S2, S3 nhắc "thẻ Từ tài liệu / AI soạn" cũng đọc theo nghĩa này.
 - **Góc nhìn người vận hành:** giáo viên mở một bài trong kho trên web khi đang soạn đề, liếc đầu khối rồi quét từng bước. Người làm dữ liệu chạy `make lego-import` nhiều lần trong ngày khi BA ghi thêm lời giải.
-- **Phạm vi:** màn xem bài kho (`GET …/items/{code}`), thẻ gợi ý, và chuỗi đưa vào bản nháp khi "Dùng bài". Bản nháp, đề đã chốt và học sinh chưa hiện thẻ từng bước (S5, S6).
+- **Phạm vi:** màn xem bài kho (`GET …/items/{code}`), thẻ gợi ý, và chuỗi đưa vào bản nháp khi "Dùng bài". Bản nháp, đề đã chốt và học sinh chưa hiện dấu nguồn từng bước (S5, S6; PO-112 để sau).
 
 | BR | Quy tắc | Nguồn |
 |---|---|---|
-| BR-S1-01 | Thẻ của bước lấy từ `steps[].origin`, thẻ của kết quả lấy từ `result.origin`: `source` = "Từ tài liệu", `ai` = "AI soạn". Là thẻ có chữ, không chỉ đổi màu | PO-86 |
-| BR-S1-02 | Đầu khối: toàn `source` = "Từ tài liệu: <source_label>, trang <by.page>"; toàn `ai` = "AI soạn"; trộn = "Từ tài liệu: <source_label>, trang <by.page> · có bước AI bổ sung". Không hiện `by.file` hay mã model | PO-86 |
+| BR-S1-01 | Dấu của bước lấy từ `steps[].origin`, dấu của kết quả lấy từ `result.origin`: `ai` = icon ngôi sao (`spark`), `source` = icon tài liệu (`file`); chỉ icon, không chữ, hai hình khác nhau (không chỉ khác màu). Mỗi icon có nhãn trợ năng và chú thích rê chuột "AI soạn" / "Từ tài liệu". Đầu khối lời giải chia bước có một dòng chú giải "[icon AI] AI soạn · [icon tài liệu] Từ tài liệu", chỉ liệt kê icon có trong khối | PO-112 (thay "thẻ chữ" của PO-86) |
+| BR-S1-02 | Đầu khối: toàn `source` = "Từ tài liệu: <source_label>, trang <by.page>"; toàn `ai` = "AI soạn" (bài có `aiComposed` = true: "AI soạn 100%", xem S4); trộn = "Từ tài liệu: <source_label>, trang <by.page> · có bước AI bổ sung". Không hiện `by.file` hay mã model | PO-86 |
 | BR-S1-03 | Câu trạng thái giữ nguyên và tách khỏi nhãn nguồn. Nguồn gốc để tính trạng thái (`base`): mọi bước và kết quả `source` = `nguon`; còn lại (toàn `ai` hoặc trộn) = `ai` | PO-86; 26/12 07:45 |
 | BR-S1-04 | Thứ tự chọn, mỗi bài hiện một lời giải: thầy cô sửa (S6) > `source` > `ai` > chuỗi cũ > AI sinh lúc bấm. `origin` của lời giải chia bước thắng `solution_source` của `final/` | PO-86, PO-88 |
-| BR-S1-05 | Nguồn giải một phần: ý nào bản `source` có `steps: []` thì lấy cả ý đó từ bản `ai` (bước và kết quả mang "AI soạn"); ý còn lại giữ bản `source`. Không có bản `ai` thì ý đó ghi "Tài liệu không giải ý này" | PO-88 |
-| BR-S1-06 | Bài chỉ có chuỗi cũ: một khối, không tách bước, không thẻ từng bước, câu trạng thái như hiện nay. Đầu khối theo giá trị hiện có: `nguon` = "Từ tài liệu: <source_label>" (không có trang), `ai` = "AI soạn" | PO-86 |
+| BR-S1-05 | Nguồn giải một phần: ý nào bản `source` có `steps: []` thì lấy cả ý đó từ bản `ai` (bước và kết quả mang icon AI); ý còn lại giữ bản `source`. Không có bản `ai` thì ý đó ghi "Tài liệu không giải ý này" | PO-88 |
+| BR-S1-06 | Bài chỉ có chuỗi cũ: một khối, không tách bước, không icon từng bước, không chú giải, câu trạng thái như hiện nay. Đầu khối theo giá trị hiện có: `nguon` = "Từ tài liệu: <source_label>" (không có trang), `ai` = "AI soạn" ("AI soạn 100%" chỉ khi `aiComposed` = true) | PO-86, PO-111 |
 | BR-S1-07 | Lời giải chia bước là dữ liệu chỉ giáo viên đọc được, cùng cơ chế với `fn_lego_solution_teacher` (V883) | code V883 |
 
 ### Tiêu chí chấp nhận
@@ -64,22 +66,22 @@ Ca mà dữ liệu thật hiện **không có** (bài trộn, nguồn giải m�
 **AC-SOL-S1-01 (SC) — Bài chép từ tài liệu**
 - Given: D1 đã nạp; `final/` ghi bài này là `ai`
 - When: giáo viên mở bài
-- Then: thấy 9 bước đánh số theo `s1`…`s9`, mỗi bước và kết quả `C` có thẻ "Từ tài liệu"; đầu khối "Từ tài liệu: <source_label của D1>, trang 15"; câu trạng thái "Lời giải theo đề gốc", không phải "Lời giải của AI"
+- Then: thấy 9 bước đánh số theo `s1`…`s9`, mỗi bước và sau kết quả `C` có icon tài liệu (nhãn "Từ tài liệu"), không có chữ "Từ tài liệu" trên dòng bước; chú giải chỉ có "Từ tài liệu"; đầu khối "Từ tài liệu: <source_label của D1>, trang 15"; câu trạng thái "Lời giải theo đề gốc", không phải "Lời giải của AI"
 
 **AC-SOL-S1-02 (SC) — Bài AI soạn**
 - Given: D2 đã nạp
 - When: giáo viên mở bài
-- Then: 3 bước và kết quả đều có thẻ "AI soạn"; đầu khối "AI soạn"; câu trạng thái "Lời giải của AI — cần thầy cô kiểm lại" kèm bộ đếm 0/3; không cần bấm "Tạo lời giải với AI"
+- Then: 3 bước và kết quả đều có icon AI (nhãn "AI soạn"), không có chữ "AI soạn" trên dòng bước; chú giải chỉ có "AI soạn"; đầu khối "AI soạn" (không có "100%"); câu trạng thái "Lời giải của AI — cần thầy cô kiểm lại" kèm bộ đếm 0/3; không cần bấm "Tạo lời giải với AI"
 
 **AC-SOL-S1-03 (SC) — Bài trộn**
 - Given: FX-S1 đã nạp
 - When: giáo viên mở bài
-- Then: `s1`…`s8` "Từ tài liệu", `s9` "AI soạn", kết quả "Từ tài liệu"; đầu khối "… trang 15 · có bước AI bổ sung"; `solutionSource` = `ai`
+- Then: `s1`…`s8` icon tài liệu, `s9` icon AI, kết quả icon tài liệu; chú giải có cả hai; đầu khối "… trang 15 · có bước AI bổ sung"; băng "Có phần AI soạn — thầy cô kiểm lại các bước có biểu tượng AI" (PO-100, câu mới ở PO-112); `solutionSource` = `ai`
 
 **AC-SOL-S1-04 (SC) — Nguồn giải một phần**
 - Given: FX-S6 đã nạp
 - When: giáo viên mở bài
-- Then: ý a lấy 3 bước `source` thẻ "Từ tài liệu"; ý b lấy bước và kết quả từ bản `ai`, thẻ "AI soạn"; đầu khối dạng trộn
+- Then: ý a lấy 3 bước `source` mang icon tài liệu; ý b lấy bước và kết quả từ bản `ai`, mang icon AI; đầu khối dạng trộn; băng "Có phần AI soạn (ý b) — thầy cô kiểm lại các bước có biểu tượng AI"
 
 **AC-SOL-S1-05 (SC) — `first_final` không lộ thành kết quả**
 - Given: D3 đã nạp
@@ -99,7 +101,7 @@ Ca mà dữ liệu thật hiện **không có** (bài trộn, nguồn giải m�
 **AC-SOL-S1-08 (FC) — Dòng sai định dạng không đè bản cũ, không bao giờ thành bước tài liệu**
 - Given: D2 đã nạp; dòng D2 trong tệp mới thiếu `steps[s2].origin`
 - When: nạp rồi mở D2
-- Then: dòng bị từ chối với lý do "origin bước phải là source/ai"; D2 vẫn hiện bản cũ với thẻ cũ. Nếu bài chưa từng có lời giải chia bước thì bài hiện theo chuỗi cũ như BR-S1-06, không có bước nào không thẻ
+- Then: dòng bị từ chối với lý do "origin bước phải là source/ai"; D2 vẫn hiện bản cũ với icon như cũ. Nếu bài chưa từng có lời giải chia bước thì bài hiện theo chuỗi cũ như BR-S1-06, không có bước nào thiếu dấu nguồn
 
 **AC-SOL-S1-09 (FC) — Bài chưa vào app**
 - Given: D10 (`lop11d12` chưa có `final/`)
@@ -257,6 +259,147 @@ Ca mà dữ liệu thật hiện **không có** (bài trộn, nguồn giải m�
 - When: `target` = `s9` (không tồn tại), hoặc `kind` không khớp `target`, hoặc ghi chú 501 ký tự; hoặc người gửi là học sinh
 - Then: 400 `VALIDATION_FAILED` nêu trường sai (học sinh: 403); không ghi gì
 
+## SOL-S4 — Lọc bài theo lớp, biết bài nào AI soạn 100 %
+
+> Mã S4 ở đây khác "SOL-S4 · Danh sách phần bị báo để sửa" trong bảng story sơ bộ của tệp PO (chưa refine).
+
+- **Story:** Là giáo viên đang soạn đề, tôi muốn lọc bài theo lớp 11 / 12, thấy lớp của từng bài và phân biệt được bài AI soạn trọn (đề, đáp án, lời giải) với bài chỉ được AI giải, để không đưa bài sai lớp vào đề và biết bài nào phải kiểm kỹ từ đầu. · UI + Data · High
+- **Nguồn:** PO-110, PO-111, PO-112, PO-113, PO-114 (mọi quyết định TẠM trừ phần Harry quyết 29/12); PO-100, PO-102, PO-107; contract §13, §14
+- **Góc nhìn người vận hành:** giáo viên gõ điều kiện vào ô trao đổi ở `/gv/soan-de`, có khi gõ "toán 11" không dấu; ca đáng kể là 0 bài sau khi lọc, đổi lớp giữa chừng, và số đo có chữ số 11 / 12.
+- **Phạm vi:** màn soạn đề `/gv/soan-de`: thẻ lớp ở đầu khối đề và dòng gợi ý, lớp lọc `G`, đầu khối lời giải, icon nguồn ở bước và kết quả.
+
+### Quy tắc nghiệp vụ
+
+| BR | Quy tắc | Nguồn |
+|---|---|---|
+| BR-S4-01 | Lớp gắn theo nội dung câu đang hỏi, chương trình 2018; do máy chủ đưa ra (`grades`, `gradesLegacy`), FE không đoán. Thẻ: "Lớp 11", "Lớp 12", "Lớp 12 · chương trình cũ", "Lớp 11, 12"; chưa xác định thì không có thẻ | PO-110 |
+| BR-S4-02 | Lớp là lớp lọc CỨNG (thẻ `G`), mỗi lần một lớp. Gõ "lớp / toán / khối" + 11 hoặc 12 (hoa thường, có hoặc không dấu). Số đứng một mình hay trong số đo không phải lớp. Gõ cả hai lớp = không lọc | PO-110 |
+| BR-S4-03 | Đang lọc: chỉ còn bài có lớp đó trong `grades`, kể cả khi nới điều kiện; bài `[]` bị loại; "chương trình cũ" nằm trong lớp 12; chủ đề và nhãn khác tính trên tập đã lọc | PO-110 |
+| BR-S4-04 | Không có lớp 10. Câu có nói lớp mà không có động từ hỏi: điều kiện hình vẫn là điều kiện lọc; lớp nói ở tin trước thì vẫn hỏi tiếp | PO-110, PO-114 mục 2 |
+| BR-S4-05 | "AI soạn 100%" chỉ khi `aiComposed` = true (máy chủ quyết; FE không tự suy): đề do "Tạo mới với AI" sinh ra, đáp án và lời giải do AI, chưa sửa tay. Bài kho chung, đề gõ tay, đề từ ảnh: false. Không có phần trăm nào khác | PO-111 |
+| BR-S4-06 | Nhận NGUYÊN VĂN đề xuất chỉnh đề của AI: giữ giá trị cờ trước đó. Đổi đáp số, hoặc sửa chữ đề xuất rồi mới nhận: false | PO-114 mục 1 |
+| BR-S4-07 | Icon nguồn ở bước và kết quả, chú giải: theo BR-S1-01. Đầu khối theo bảng ba nguồn của PO-111 | PO-111, PO-112 |
+| BR-S4-08 | Đề có đáp án thì giữ đáp án đó, AI chỉ giải; chỗ AI ra khác hoặc nghi đề sai thì cảnh báo, không tự thay. Bài đã đổi đáp án từ trước (PO-107) giữ cách hiện "đáp án in" | PO-114 mục 3; PO-107 |
+
+### Dữ liệu mẫu (không lấy từ hai lô `bosung1`, `bosung2`)
+
+| Mã | id | Đặc điểm (kiểm bằng lệnh dưới bảng) |
+|---|---|---|
+| E1 | `lop11c7-ttsv-p15-vd16` (= D1) | lớp 11 · lời giải toàn tài liệu · TN, đáp án C · trang 15 |
+| E2 | `thithu-2025-haugiang1-tn4` (= D2) | lớp 12 · lời giải toàn AI · TN, đáp án C |
+| E3 | `thithu3-12` | lớp 12 chương trình cũ · toàn AI · TLN `11,8` |
+| E4 | `ck5-t1` | lớp 11 · trộn (`s1`–`s3` AI, `s4` và kết quả tài liệu) · trang 12 |
+| E5 | `cd6-bgss52-213` | lớp 11 · trộn hai ý (a: bước xen kẽ, kết quả tài liệu; b: toàn AI) |
+| E6 | `lop11c7-htt-p8-c13` | lớp 12 chương trình cũ · đề không có đáp án · AI giải, kết quả `A` |
+| E7 | `ck5-t1b` | lớp 11 · toàn tài liệu · cờ `nghi-dap-an-nguon-sai` · đáp án đề B, lời giải B |
+| E8 | `thithu-2025-haugiang1-ds2` (= D4) | lớp 12 · toàn AI · cờ `nghi-dap-an-nguon-sai` · tài liệu in `a) Đúng, b) Sai, c) Sai, d) Đúng`, đáp án đang dùng là bản tính lại (ý b) |
+| E9 | `thithu-2025-namdinhhk2-ds4` | lớp 12 · toàn AI · cờ `phu-thuoc-lam-tron` · `first_final` `ĐĐSĐ`, `final` `ĐĐSS` |
+| E11 | `l11d4-15` | lớp 11 · tự luận 4 ý · đề không có đáp án · trộn (a–c tài liệu, d AI) |
+| E10 | câu gõ "mặt cầu ngoại tiếp hình chóp, khối 11" | 0 bài: cả 91 bài nhãn `C.MC.NGOAI` trong kho (mọi lô) đều lớp 12 |
+
+```bash
+cd artifacts/GEO/materials/input && python3 - <<'EOF'
+import glob,json
+rd=lambda g:{r['id']:r for f in sorted(glob.glob(g)) for r in map(json.loads,filter(str.strip,open(f,encoding='utf-8')))}
+items,final,gr,tags=rd('items/*.jsonl'),rd('final/*.jsonl'),rd('grade/GRADE.jsonl'),rd('tags/*.jsonl')
+sol={**rd('solutions/ai/*.jsonl'),**rd('solutions/source/[!N]*.jsonl')}
+for i in 'lop11c7-ttsv-p15-vd16 thithu-2025-haugiang1-tn4 thithu3-12 ck5-t1 cd6-bgss52-213 lop11c7-htt-p8-c13 ck5-t1b thithu-2025-haugiang1-ds2 thithu-2025-namdinhhk2-ds4 l11d4-15'.split():
+    s=sol[i]; o={x['origin'] for p in s['parts'] for x in p['steps']}
+    print(i,i in final,items[i]['lot'],gr[i]['grades'],gr[i]['gradesLegacy'],sorted(o),s['flag'],repr(items[i].get('answer')))
+m=[i for i,t in tags.items() if any((p.get('C') or '').startswith('C.MC.NGOAI') for p in t['parts'])]
+print(len(m),{tuple(gr[i]['grades']) for i in m})
+EOF
+```
+
+Ca mà dữ liệu thật hiện **không có** (ngoài hai lô `bosung*`): dựng trong thư mục dữ liệu tạm của test hoặc tạo qua UI, không ghi vào `materials/input/`.
+
+| Mã | Cách dựng |
+|---|---|
+| FX-S7 | dòng lời giải của E2: kết quả và `final` đổi thành `A`, `flag` = `nghi-dap-an-nguon-sai` (không có dòng trong `ANSWER-PRINTED`) |
+| FX-S8 | TLN đề không có đáp án: `final` null, `result.value` null, `result.text` nêu cả hai đáp số, `flag` = `nhieu-dap-an` |
+| FX-S9 | dòng lớp của E1 đổi `grades` thành `[11,12]`; dòng lớp của E2 đổi thành `[]` |
+| FX-S10 | bản nháp tạo bằng "Tạo mới với AI" (`aiComposed` = true), đã có lời giải |
+
+### Tiêu chí chấp nhận
+
+Mỗi tiêu chí làm trên `/gv/soan-de` bằng tài khoản giáo viên, phiên soạn mới, trừ khi ghi khác.
+
+**Thẻ lớp**
+
+- **AC-S4-01 (SC)** — Given: E1; E2; When: mở bài; Then: đầu khối đề của E1 có thẻ "Lớp 11", của E2 có thẻ "Lớp 12"; thẻ màu trung tính.
+- **AC-S4-02 (SC)** — Given: E3; When: mở bài; Then: thẻ đúng chữ "Lớp 12 · chương trình cũ".
+- **AC-S4-03 (SC)** — Given: danh sách gợi ý đang có bài; When: xem từng dòng; Then: mỗi dòng có thẻ lớp khớp `suggestions[].grades` / `gradesLegacy` của phản hồi.
+- **AC-S4-04 (SC)** — Given: FX-S9 dòng E1; When: mở bài; Then: một thẻ "Lớp 11, 12".
+- **AC-S4-05 (FC)** — Given: FX-S9 dòng E2 (`grades` = `[]`); When: mở bài; Then: không có thẻ lớp, không có chữ thay thế.
+- **AC-S4-06 (SC)** — Given: màn rộng 390 px, E3; When: mở bài; Then: thẻ xuống dòng, không tràn ngang.
+
+**Lọc theo lớp (AC-S4-07…15 là 9 ví dụ của PO-110)**
+
+- **AC-S4-07 (SC)** — Given: phiên mới; When: gõ "lớp 11"; Then: có thẻ "Lớp 11" trong "Tôi hiểu là" và câu hỏi tiếp; không có "Tôi chưa nhận ra hình nào"; mỗi lựa chọn đưa ra đều còn bài lớp 11.
+- **AC-S4-08 (SC)** — Given: phiên mới; When: gõ "thể tích khối chóp lớp 11"; Then: có thẻ "Lớp 11" cùng thẻ chủ đề; mọi dòng gợi ý có "Lớp 11".
+- **AC-S4-09 (SC)** — Given: phiên mới; When: gõ "toán 12"; Then: có thẻ "Lớp 12"; lựa chọn chủ đề không có chủ đề chỉ của lớp 11 (ví dụ góc giữa hai mặt phẳng trên hình chóp).
+- **AC-S4-10 (FC)** — Given: phiên mới; When: gõ E10; Then: đúng câu "Chưa có bài lớp 11 khớp các điều kiện này.", thẻ "Lớp 11" còn, ba nút theo thứ tự "Bỏ lọc lớp", "Đổi điều kiện", "Tạo mới với AI"; không có dòng gợi ý lớp 12 nào.
+- **AC-S4-11 (SC)** — Given: trạng thái của AC-S4-10; When: bấm "Bỏ lọc lớp"; Then: thẻ lớp mất, có gợi ý mang "Lớp 12 · chương trình cũ", các thẻ khác giữ nguyên.
+- **AC-S4-12 (SC)** — Given: đang có thẻ "Lớp 11"; When: gõ "lớp 12"; Then: chỉ còn một thẻ "Lớp 12", danh sách đổi theo.
+- **AC-S4-13 (FC)** — Given: phiên đang có điều kiện và danh sách; When: gõ "lớp 10"; Then: trả lời "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11."; không có thẻ "Lớp 10", không có nút "Lớp 10"; thẻ và danh sách không đổi. Màn hẹp: câu vẫn thấy được.
+- **AC-S4-14 (FC)** — Given: phiên mới; When: gõ "hình chóp đáy hình vuông cạnh 12" (và lặp với "cạnh 11"); Then: không có thẻ lớp.
+- **AC-S4-15 (SC)** — Given: đang lọc "Lớp 11"; When: bấm "Tạo mới với AI", chốt bài, rồi phiên mới gõ "lớp 12" với đúng điều kiện đó; Then: bài đã lưu có thẻ lớp tính từ nhãn của chính nó (không lấy từ lớp đang lọc); nếu là `[11]` thì không xuất hiện trong kết quả lớp 12.
+- **AC-S4-16 (SC)** — Given: phiên mới; When: gõ "KHOI 11" (không dấu, viết hoa); Then: thẻ "Lớp 11" như AC-S4-07.
+- **AC-S4-17 (FC)** — Given: đang có thẻ "Lớp 11"; When: gõ "lớp 11 và 12"; Then: thẻ lớp bị bỏ, không lọc lớp.
+- **AC-S4-18 (SC)** — Given: chưa có thẻ lớp, đang có câu hỏi tiếp; When: xem màn; Then: hàng riêng có hai nút "Lớp 11", "Lớp 12"; câu hỏi đang hỏi và các lựa chọn của nó giữ nguyên; bấm nút không tính vào giới hạn 4 câu.
+- **AC-S4-19 (SC)** — Given: có thẻ "Lớp 11"; When: bấm thẻ; Then: chọn được "Lớp 11" / "Lớp 12" / bỏ, như các thẻ nhãn khác; chọn bỏ thì hai nút của AC-S4-18 hiện lại.
+- **AC-S4-20 (SC)** — Given: đang lọc "Lớp 11" với điều kiện khiến danh sách phải nới (khác đáy hoặc khác quan hệ); When: xem danh sách; Then: mọi dòng, kể cả dòng nới, có lớp 11 trong `grades`.
+- **AC-S4-21 (FC)** — Given: đang lọc "Lớp 11", có bài `grades` = `[]` khớp mọi điều kiện khác; When: xem danh sách; Then: bài đó không xuất hiện.
+- **AC-S4-22 (SC)** — Given: phiên đã có thẻ "Lớp 11" từ tin trước; When: gõ tiếp một điều kiện không nói lớp; Then: vẫn lọc lớp 11 và hỏi tiếp như thường.
+- **AC-S4-23 (SC)** — Given: trạng thái 0 bài của AC-S4-10; When: bấm "Đổi điều kiện"; Then: con trỏ về ô trao đổi, không gọi API, thẻ giữ nguyên.
+- **AC-S4-24 (SC)** — Given: trạng thái 0 bài của AC-S4-10; When: bấm "Tạo mới với AI"; Then: đề tạo ra theo các điều kiện kèm lớp 11.
+
+**Dấu "AI soạn 100%" và đầu khối**
+
+- **AC-S4-25 (SC)** — Given: E1; When: mở bài; Then: đầu khối "Từ tài liệu: <source_label của E1>, trang 15" (trang không lặp, PO-99).
+- **AC-S4-26 (SC)** — Given: E4; When: mở bài; Then: đầu khối "Từ tài liệu: <source_label của E4>, trang 12 · có bước AI bổ sung" và băng PO-100 câu mới.
+- **AC-S4-27 (SC)** — Given: E2; When: mở bài; Then: đầu khối "AI soạn"; không chỗ nào có "100%"; đáp án vẫn gọi là đáp án của đề, "Khớp đáp án của đề".
+- **AC-S4-28 (SC)** — Given: E6; When: mở bài; Then: đầu khối "AI soạn"; kết quả mang icon AI; không có ô đáp án của đề, không có chữ "Khớp".
+- **AC-S4-29 (SC)** — Given: E11; When: mở bài; Then: đầu khối dạng trộn; icon từng bước và kết quả đúng `origin` thật; không có chữ "Khớp".
+- **AC-S4-30 (SC)** — Given: FX-S10; When: xem đầu khối lời giải; Then: đúng một chip vàng kèm icon AI chữ "AI soạn 100%" thay dòng "AI soạn"; không đặt thêm cạnh đề; băng trạng thái và bộ đếm x/3 vẫn đứng dưới; `draft.aiComposed` = true.
+- **AC-S4-31 (SC)** — Given: FX-S10; When: chốt bài rồi mở lại từ "Kho của tôi" trên màn soạn đề, sau đó đủ lượt "đã kiểm, đúng"; Then: `Item.aiComposed` = true, dấu "AI soạn 100%" còn cả trước và sau khi kiểm.
+- **AC-S4-32 (FC)** — Given: FX-S10; When: thầy cô sửa tay đề, đáp án hoặc lời giải; Then: đầu khối "AI soạn", `aiComposed` = false.
+- **AC-S4-33 (SC)** — Given: FX-S10; When: nhận NGUYÊN VĂN một đề xuất chỉnh ĐỀ của AI; Then: `aiComposed` giữ true, dấu còn (PO-114 mục 1). *Contract §14.2 v1.13 và code commit 3c62526 đang cho false: chờ Dev BE làm theo PO.*
+- **AC-S4-34 (FC)** — Given: FX-S10; When: nhận một đề xuất đổi đáp số, hoặc sửa chữ đề xuất rồi mới nhận; Then: `aiComposed` = false; hoàn tác đổi đề về đúng chữ AI đã sinh thì true lại, hoàn tác đổi đáp số thì không.
+- **AC-S4-35 (FC)** — Given: bản nháp `aiComposed` = false (đề gõ tay hoặc từ ảnh, AI giải); When: nhận nguyên văn một đề xuất chỉnh đề; Then: vẫn false, đầu khối không có "100%".
+- **AC-S4-36 (FC)** — Given: E2 (bài kho chung, lời giải toàn AI); When: `GET …/items/thithu-2025-haugiang1-tn4`; Then: `aiComposed` = false.
+
+**Icon nguồn**
+
+- **AC-S4-37 (SC)** — Given: E4; When: mở bài; Then: `s1`–`s3` chỉ có icon AI, `s4` và kết quả chỉ có icon tài liệu (kết quả: icon đứng sau giá trị); không chữ, không emoji; icon cùng hàng số bước.
+- **AC-S4-38 (SC)** — Given: E5; rồi E1; When: mở bài; Then: E5 chú giải có cả "AI soạn" và "Từ tài liệu", băng "Có phần AI soạn (ý a, b) — thầy cô kiểm lại các bước có biểu tượng AI"; E1 chú giải chỉ có "Từ tài liệu".
+- **AC-S4-39 (SC)** — Given: E4; When: đọc bằng trình đọc màn hình hoặc rê chuột lên icon; Then: nhãn / chú thích đúng "AI soạn" hoặc "Từ tài liệu"; hai hình khác nhau khi bỏ màu.
+- **AC-S4-40 (FC)** — Given: E4 trên màn chạm 390 px; When: chạm vào icon; Then: không bật tắt gì; chú giải xuống dòng được, công thức dài cuộn trong khung.
+
+**Tài liệu in sai đáp án (PO-114 mục 3, 4, 5 và PO-107)**
+
+- **AC-S4-41 (SC, mục 3)** — Given: FX-S7; When: mở bài; Then: đáp án đề vẫn là C; "AI ra khác đáp án của đề — cần thầy cô xem" với "Lời giải: A · Đề: C"; một dòng "Nghi đáp án của đề sai"; không có dòng "Đáp án in trong tài liệu"; chốt đề vẫn bấm được.
+- **AC-S4-42 (SC, mục 3)** — Given: E7; When: mở bài; Then: đáp án B và "Khớp đáp án của đề", kèm "Nghi đáp án của đề sai"; hệ thống không đổi đáp án.
+- **AC-S4-43 (SC, mục 4)** — Given: E9; When: mở bài; Then: một dòng "Đáp án tuỳ cách làm tròn"; ý d thay "Khớp" bằng "AI đã đổi đáp án sau khi xem đáp án của đề — cần thầy cô xem" (PO-102); giá trị `first_final` không hiện.
+- **AC-S4-44 (FC, mục 5)** — Given: FX-S8; When: mở bài; Then: bài vẫn hiện, có "Đề có thể có nhiều đáp án", dòng kết quả nêu cả hai đáp số, "Đề không có đáp án để so"; không chữ "Khớp", đề không bị sửa.
+- **AC-S4-45 (SC, PO-107)** — Given: E8; When: mở bài; Then: "Đáp án in trong tài liệu: a) Đúng, b) Sai, c) Sai, d) Đúng. Đang dùng đáp án tính lại — thầy cô kiểm lại."; ý b "Khớp đáp án tính lại"; không có thêm dòng "Nghi đáp án của đề sai".
+
+Đối chiếu thêm sau khi lô `bosung2` được vá và nạp (không tính vào đạt / không đạt đợt này): `bs2-75`, `bs2-74`, `bs2-118` hiện như AC-S4-41, 43, 44.
+
+### PO chưa quyết
+
+| # | Chỗ trống | Story đang làm theo |
+|---|---|---|
+| S4-Q1 | `bs2-75`: tài liệu in 8, AI và QC tính 24; đang chờ Harry | giữ 8 kèm cảnh báo (PO-114 mục 3, TẠM) |
+| S4-Q2 | 0 bài khi lọc lớp ở bài toạ độ Oxyz: PO-110 ghi ba nút, contract §14.1 bỏ "Tạo mới với AI" | AC-S4-10, 24 chỉ nghiệm thu bài không toạ độ; ca Oxyz chờ PO |
+| S4-Q3 | Hoàn tác sau khi nhận nguyên văn đề xuất (cờ đang true) thì cờ ra sao: PO-114 mục 1 chỉ ghi "hoàn tác như Justin đang cài" | theo contract §14.2 |
+
+### Ngoài phạm vi (PO để sau)
+
+- Lọc lớp và thẻ lớp ở "Kho của tôi", "Soát lời giải", màn học sinh; chọn nhiều lớp cùng lúc; thầy cô tự sửa lớp; lớp 10.
+- Dấu "AI soạn 100%" ở thẻ gợi ý, hai màn thư viện, màn học sinh.
+- Icon nguồn ở bản nháp, đề đã chốt, hai màn thư viện, màn học sinh.
+
 ## Hợp đồng dữ liệu
 
 ### DB (migration mới, số kế tiếp sau V887 · gợi ý, Dev BE chốt)
@@ -369,4 +512,5 @@ Ghi chú cho đội dữ liệu (không phải câu hỏi PO): README v1.01 cho 
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-29 | S1 sửa theo PO-112 (icon thay chữ ở bước và kết quả, chú giải, câu băng PO-100) và PO-111; thêm SOL-S4 (lọc lớp, thẻ lớp, "AI soạn 100%", icon nguồn, đáp án in) với AC-S4-01…45 (K-GEOSOL120) | (BA) Celine |
 | v1.00 | 2026-12-28 | Tạo: SOL-S1, S2, S3 Dev-Ready, hợp đồng dữ liệu, tách việc | (BA) Kane |
