@@ -658,6 +658,10 @@ api	api	answerMatch	Khóa JSON của API (gặp đầu ở CatalogController#det
 api	api	answerPrinted	Đáp án in trong tài liệu của bài đã đổi đáp án (PO-107, K-GEOSOL94), chỉ giáo viên	PO-65
 api	api	answerPrintedLoaded	Báo cáo nạp: số bản ghi đáp án in (PO-107)	PO-65
 api	api	answerPrintedRejected	Báo cáo nạp: dòng đáp án in bị từ chối (PO-107)	PO-65
+api	api	gradesLegacy	Tag lớp mức bài (PO-110, K-GEOSOL106): bài chỉ thuộc lớp 12 theo chương trình cũ	PO-65
+api	api	gradesLoaded	Báo cáo nạp: số tag lớp đã ghi (PO-110)	PO-65
+api	api	gradesUnchanged	Báo cáo nạp: số tag lớp không đổi (PO-110)	PO-65
+api	api	gradesRejected	Báo cáo nạp: dòng tag lớp bị từ chối (PO-110)	PO-65
 api	api	answerRevised	Cờ có/không: ý đã đổi đáp án theo tính lại (PO-107, K-GEOSOL94)	PO-65
 api	api	answerSource	Khóa JSON của API (gặp đầu ở VariantController#ofDoc)	PO-65
 api	api	answers	Khóa JSON của API (gặp đầu ở DraftChatController#send)	PO-65
@@ -2022,6 +2026,9 @@ db	lego_item	step_source	Lời giải chia bước của kho bài (từ tài li�
 db	lego_answer_printed	item_code	Kho bài Lego dùng chung: đáp án in trong tài liệu của bài đã đổi đáp án, chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-107
 db	lego_answer_printed	printed	Kho bài Lego dùng chung: đáp án in trong tài liệu của bài đã đổi đáp án, chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-107
 db	lego_answer_printed	parts	Kho bài Lego dùng chung: đáp án in trong tài liệu của bài đã đổi đáp án, chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-107
+db	lego_item_grade	item_code	Kho bài Lego dùng chung: tag lớp của bài; không chứa dữ liệu cá nhân	PO-110
+db	lego_item_grade	grades	Kho bài Lego dùng chung: tag lớp của bài; không chứa dữ liệu cá nhân	PO-110
+db	lego_item_grade	legacy	Kho bài Lego dùng chung: tag lớp của bài; không chứa dữ liệu cá nhân	PO-110
 db	lego_check_carried	item_code	Sổ lệnh nạp: bài đã chuyển lượt kiểm sang bản chia bước (mã bài, thời điểm nạp); không chứa dữ liệu cá nhân	PO-101
 db	lego_check_carried	carried_at	Sổ lệnh nạp: bài đã chuyển lượt kiểm sang bản chia bước (mã bài, thời điểm nạp); không chứa dữ liệu cá nhân	PO-101
 db	lego_item_solution	check_key	Khoá lượt kiểm theo chữ lời giải: chỉ mã băm, mã bản và mốc ghi; không gắn người, không gắn trường; không chứa dữ liệu cá nhân	PO-104

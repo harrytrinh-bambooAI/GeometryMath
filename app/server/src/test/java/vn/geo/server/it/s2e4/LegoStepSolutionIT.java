@@ -85,6 +85,7 @@ class LegoStepSolutionIT extends AbstractE1IT {
             "DELETE FROM lego_check_carried",
             "DELETE FROM lego_doc_check",
             "DELETE FROM lego_answer_printed",
+            "DELETE FROM lego_item_grade",
             "UPDATE lego_item SET step_source = NULL")) {
       jdbc.sql(sql).update();
     }
@@ -1197,6 +1198,111 @@ class LegoStepSolutionIT extends AbstractE1IT {
     importer.run(dir);
     assertThat(item(L56).path("answerPrinted").isNull()).isTrue();
     assertThat(revised(item(L56))).containsExactly(false, false);
+  }
+
+  // ---------------------------------------------------------------- PO-110: tag lớp
+
+  private void gradeFile(String content) throws IOException {
+    Files.createDirectories(dir.resolve("grade"));
+    Files.writeString(dir.resolve("grade/GRADE.jsonl"), content);
+  }
+
+  private static String grade(String id, String grades, boolean legacy) {
+    return "{\"id\":\""
+        + id
+        + "\",\"grades\":"
+        + grades
+        + ",\"basis\":\"x\",\"sure\":true,\"gradesLegacy\":"
+        + legacy
+        + "}\n";
+  }
+
+  private static void assertGrades(JsonNode node, boolean legacy, int... grades) {
+    assertThat(node.path("grades").isArray()).isTrue();
+    List<Integer> got = new ArrayList<>();
+    node.path("grades").forEach(g -> got.add(g.asInt()));
+    assertThat(got).containsExactlyElementsOf(java.util.Arrays.stream(grades).boxed().toList());
+    assertThat(node.path("gradesLegacy").isBoolean()).isTrue();
+    assertThat(node.path("gradesLegacy").asBoolean()).isEqualTo(legacy);
+    assertThat(node.has("basis")).isFalse();
+    assertThat(node.has("sure")).isFalse();
+  }
+
+  @Test
+  @DisplayName("PO-110 · bài và thẻ gợi ý trả grades / gradesLegacy; chưa có tag: [] / false")
+  void grades() throws Exception {
+    gradeFile(grade(D1, "[11]", false) + grade(D2, "[12]", true) + grade(L56, "[11,12]", false));
+    write("source/lop.jsonl", d1());
+    Report r = importer.run(dir);
+    assertThat(r.gradesRejected()).isEmpty();
+    assertThat(r.gradesLoaded()).isEqualTo(3);
+    assertGrades(item(D1), false, 11);
+    assertGrades(item(D2), true, 12);
+    assertGrades(item(L56), false, 11, 12);
+    assertGrades(item(D8), false);
+    assertGrades(suggestionOf(D1), false, 11);
+    assertGrades(suggestionOf(D2), true, 12);
+    gradeFile("");
+    importer.run(dir);
+    assertGrades(suggestionOf(D1), false);
+  }
+
+  @Test
+  @DisplayName(
+      "PO-110 · nạp lần hai không ghi gì; đổi một dòng chỉ ghi dòng đó; bỏ dòng thì gỡ tag")
+  void gradesTwice() throws Exception {
+    gradeFile(grade(D1, "[11]", false) + grade(D2, "[12]", true));
+    importer.run(dir);
+    String rows = "SELECT string_agg(xmin::text, ',' ORDER BY item_code) FROM lego_item_grade";
+    String before = text(rows);
+    Report again = importer.run(dir);
+    assertThat(again.gradesLoaded()).isZero();
+    assertThat(again.gradesUnchanged()).isEqualTo(2);
+    assertThat(text(rows)).isEqualTo(before);
+
+    gradeFile(grade(D1, "[11,12]", false));
+    Report changed = importer.run(dir);
+    assertThat(changed.gradesLoaded()).isEqualTo(1);
+    assertGrades(item(D1), false, 11, 12);
+    assertGrades(item(D2), false);
+
+    // tệp vắng mặt: lượt nạp vẫn xong, giữ bản đã nạp
+    Files.delete(dir.resolve("grade/GRADE.jsonl"));
+    Report absent = importer.run(dir);
+    assertThat(absent.gradesLoaded() + absent.gradesUnchanged()).isZero();
+    assertGrades(item(D1), false, 11, 12);
+  }
+
+  @Test
+  @DisplayName("PO-110 · dòng hỏng: liệt kê, lượt nạp vẫn xong, dòng tốt được ghi, giữ bản cũ")
+  void badGradeLines() throws Exception {
+    gradeFile(grade(D1, "[11]", false));
+    importer.run(dir);
+    gradeFile(
+        "{\"id\":\""
+            + D1
+            + "\",\"grades\":\n"
+            + grade("khong-co-bai-nay", "[11]", false)
+            + grade(D1, "[9]", false)
+            + grade(D1, "[\"11\"]", false)
+            + grade(D1, "[11.5]", false)
+            + grade(D1, "[12,11]", false)
+            + grade(D1, "[11,11]", false)
+            + grade(D1, "11", false)
+            + "{\"id\":\""
+            + D1
+            + "\",\"grades\":[11],\"gradesLegacy\":\"false\"}\n"
+            + "[1]\n"
+            + grade(D2, "[12]", true)
+            + grade(D2, "[11]", false));
+    Report r = importer.run(dir);
+    assertThat(r.gradesRejected())
+        .extracting(x -> x.line())
+        .containsExactly(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12);
+    assertThat(r.gradesLoaded()).isEqualTo(1);
+    assertThat(LegoImportRunner.exitCode(r)).isEqualTo(1);
+    assertGrades(item(D1), false, 11);
+    assertGrades(item(D2), true, 12);
   }
 
   // ---------------------------------------------------------------- soát code S2 (CR-S2-*)

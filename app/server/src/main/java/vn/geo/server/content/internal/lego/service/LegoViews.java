@@ -31,7 +31,9 @@ public final class LegoViews {
       String tierLabel,
       String stem,
       List<String> parts,
-      String solutionSource) {}
+      String solutionSource,
+      List<Integer> grades,
+      boolean gradesLegacy) {}
 
   public record Message(String role, String text) {}
 
@@ -166,7 +168,9 @@ public final class LegoViews {
       List<String> warnings,
       String answerPrinted,
       boolean problemReported,
-      List<MyReport> myReports) {
+      List<MyReport> myReports,
+      List<Integer> grades,
+      boolean gradesLegacy) {
 
     /** Bài chưa gắn lời giải. */
     static Item unsolved(
@@ -179,7 +183,7 @@ public final class LegoViews {
         String source) {
       return new Item(
           code, stem, parts, choices, answer, null, null, 0, threshold, source, null, false, null,
-          null, null, null, null, List.of(), null, false, List.of());
+          null, null, null, null, List.of(), null, false, List.of(), List.of(), false);
     }
 
     /** Lời giải chia bước: {@code solution} là chuỗi ghép các bước, chưa tính nhãn và lượt kiểm. */
@@ -212,7 +216,37 @@ public final class LegoViews {
           warnings,
           null,
           false,
-          List.of());
+          List.of(),
+          grades,
+          gradesLegacy);
+    }
+
+    /** PO-110: tag lớp mức bài. */
+    Item graded(List<Integer> grades, boolean gradesLegacy) {
+      return new Item(
+          code,
+          stem,
+          parts,
+          choices,
+          answer,
+          solution,
+          solutionSource,
+          confirmed,
+          threshold,
+          source,
+          myVerdict,
+          reported,
+          versionKey,
+          solutionOrigin,
+          sourcePage,
+          solutionParts,
+          flag,
+          warnings,
+          answerPrinted,
+          problemReported,
+          myReports,
+          grades,
+          gradesLegacy);
     }
 
     /** PO-107: đáp án in của bài và ý nào đã đổi đáp án theo tính lại. */
@@ -250,7 +284,9 @@ public final class LegoViews {
           warnings,
           printed,
           problemReported,
-          myReports);
+          myReports,
+          grades,
+          gradesLegacy);
     }
 
     Item labelled(String solution, String label, int confirmed, String verdict, boolean reported) {
@@ -275,7 +311,9 @@ public final class LegoViews {
           warnings,
           answerPrinted,
           problemReported,
-          myReports);
+          myReports,
+          grades,
+          gradesLegacy);
     }
   }
 }

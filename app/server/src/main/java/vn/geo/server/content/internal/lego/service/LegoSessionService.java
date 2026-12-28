@@ -1252,7 +1252,9 @@ public class LegoSessionService {
                 // SOL-S1: nhãn các bước thắng solution_source của final/
                 "nguon".equals(i.stepSource() != null ? i.stepSource() : i.solutionSource())
                     ? "nguon"
-                    : null));
+                    : null,
+                i.grades(),
+                i.gradesLegacy()));
       } else if (f.code().startsWith(LegoSolutionService.OWN)) {
         var mine = solution.load(f.code(), me).view();
         out.add(
@@ -1262,7 +1264,9 @@ public class LegoSessionService {
                 TIERS.get(f.tier()),
                 mine.stem(),
                 mine.parts(),
-                mine.solutionSource()));
+                mine.solutionSource(),
+                mine.grades(),
+                mine.gradesLegacy()));
       }
     }
     return out;

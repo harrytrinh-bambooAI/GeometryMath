@@ -66,7 +66,10 @@ public class LegoImportService {
       List<String> checksWarningOnly,
       List<String> checksNotMoved,
       int answerPrintedLoaded,
-      List<LegoStepSolutions.Rejected> answerPrintedRejected) {}
+      List<LegoStepSolutions.Rejected> answerPrintedRejected,
+      int gradesLoaded,
+      int gradesUnchanged,
+      List<LegoStepSolutions.Rejected> gradesRejected) {}
 
   private record Loaded(int loaded, int unchanged, int removed) {}
 
@@ -281,6 +284,7 @@ public class LegoImportService {
     Carry carried = carry(documentBlocks, statements);
     repo.carryTextVotes();
     Printed printed = printedAnswers(dir.resolve("solfix").resolve(PRINTED), allItems, statements);
+    Grades graded = grades(dir.resolve("grade").resolve(GRADE), statements.keySet());
     scan.notInApp().stream()
         .collect(Collectors.groupingBy(lotOf::get, TreeMap::new, Collectors.counting()))
         .forEach((lot, n) ->
@@ -316,7 +320,10 @@ public class LegoImportService {
             carried.warningOnly(),
             carried.notMoved(),
             printed.loaded(),
-            printed.rejected());
+            printed.rejected(),
+            graded.loaded(),
+            graded.unchanged(),
+            graded.rejected());
     texts.addAll(names.values());
     repo.upsertPack(
         version,
@@ -325,6 +332,87 @@ public class LegoImportService {
         mapper.writeValueAsString(LegoText.vocab(texts)),
         mapper.writeValueAsString(r));
     return r;
+  }
+
+  private static final String GRADE = "GRADE.jsonl";
+  private static final Set<Integer> GRADE_VALUES = Set.of(10, 11, 12);
+
+  private record Grades(int loaded, int unchanged, List<LegoStepSolutions.Rejected> rejected) {}
+
+  /**
+   * PO-110: tag lớp mức bài. Cùng quy tắc giữ / gỡ như đáp án in: dòng lỗi được báo và giữ bản đã
+   * nạp; chỉ gỡ bản vắng mặt khi có tệp và mọi dòng đều đọc được mã bài.
+   */
+  private Grades grades(Path file, Set<String> items) {
+    List<LegoStepSolutions.Rejected> rejected = new ArrayList<>();
+    if (!Files.exists(file)) {
+      return new Grades(0, 0, rejected);
+    }
+    Map<String, Map<String, Object>> rows = new LinkedHashMap<>();
+    Set<String> keep = new HashSet<>();
+    boolean mayRemove = true;
+    int number = 0;
+    for (String line : read(file).split("\n")) {
+      number++;
+      if (line.isBlank()) {
+        continue;
+      }
+      String id = null;
+      String reason = null;
+      try {
+        JsonNode n = mapper.readTree(line);
+        id = str(n, "id");
+        List<Integer> grades = gradeList(n.path("grades"));
+        JsonNode legacy = n.path("gradesLegacy");
+        if (id == null || grades == null || !legacy.isBoolean()) {
+          reason = "cần id, grades (10/11/12 tăng dần, không lặp), gradesLegacy (true/false)";
+        } else if (!items.contains(id)) {
+          reason = "id không có trong kho";
+        } else if (rows.containsKey(id)) {
+          reason = "trùng id";
+        } else {
+          String array =
+              grades.stream().map(String::valueOf).collect(Collectors.joining(",", "{", "}"));
+          rows.put(id, row("item", id, "grades", array, "legacy", legacy.asBoolean()));
+        }
+      } catch (JacksonException e) {
+        reason = "JSON không đọc được";
+      }
+      if (reason != null) {
+        rejected.add(new LegoStepSolutions.Rejected("grade/" + GRADE, number, id, reason));
+        if (id == null) {
+          mayRemove = false;
+        } else {
+          keep.add(id);
+        }
+      }
+    }
+    int written = repo.upsertGrades(List.copyOf(rows.values()));
+    if (mayRemove) {
+      keep.addAll(rows.keySet());
+      repo.deleteOtherGrades(keep);
+    }
+    rejected.forEach(x ->
+        log.warn(
+            "kho Lego: từ chối tag lớp {}:{} {} ({})", x.file(), x.line(), x.id(), x.reason()));
+    return new Grades(written, rows.size() - written, rejected);
+  }
+
+  /** null: sai kiểu, ngoài {10, 11, 12}, không tăng dần hoặc lặp. */
+  private static List<Integer> gradeList(JsonNode node) {
+    if (!node.isArray()) {
+      return null;
+    }
+    List<Integer> out = new ArrayList<>();
+    for (JsonNode g : node) {
+      if (!g.isInt()
+          || !GRADE_VALUES.contains(g.asInt())
+          || (!out.isEmpty() && g.asInt() <= out.getLast())) {
+        return null;
+      }
+      out.add(g.asInt());
+    }
+    return out;
   }
 
   /** Ghi lời giải chia bước đã đổi, gỡ lời giải không còn ở nguồn, cập nhật thẻ gợi ý. */

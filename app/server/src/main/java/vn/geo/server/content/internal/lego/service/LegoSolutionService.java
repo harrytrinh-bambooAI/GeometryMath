@@ -261,13 +261,14 @@ public class LegoSolutionService {
     List<String> choices = partTexts(i.choices(), false);
     var view =
         LegoViews.Item.unsolved(
-            code,
-            i.stem(),
-            partTexts(i.parts(), true),
-            choices.isEmpty() ? null : choices,
-            secret == null ? null : secret.answer(),
-            threshold,
-            i.sourceLabel());
+                code,
+                i.stem(),
+                partTexts(i.parts(), true),
+                choices.isEmpty() ? null : choices,
+                secret == null ? null : secret.answer(),
+                threshold,
+                i.sourceLabel())
+            .graded(i.grades(), i.gradesLegacy());
     // BR-S1-04: lời giải chia bước thắng solution_source của final/ và mọi chuỗi cũ
     var steps = catalog.stepSolution(me.orgId(), me.userId(), code).orElse(null);
     if (steps != null) {

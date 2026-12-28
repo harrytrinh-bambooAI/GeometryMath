@@ -35,8 +35,15 @@ public class LegoImportRunner implements ApplicationRunner {
     System.exit(SpringApplication.exit(ctx, () -> code));
   }
 
-  /** Có dòng lời giải bị từ chối thì thoát mã 1 (lỗi phải thấy được); dòng tốt đã ghi. */
+  /**
+   * Có dòng lời giải / đáp án in / tag lớp bị từ chối thì thoát mã 1 (lỗi phải thấy được); dòng tốt
+   * đã ghi.
+   */
   public static int exitCode(LegoImportService.Report report) {
-    return report.solutionsRejected().isEmpty() && report.answerPrintedRejected().isEmpty() ? 0 : 1;
+    return report.solutionsRejected().isEmpty()
+            && report.answerPrintedRejected().isEmpty()
+            && report.gradesRejected().isEmpty()
+        ? 0
+        : 1;
   }
 }

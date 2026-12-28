@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.11 · 2026-12-28
+Phiên bản: v1.12 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -179,9 +179,28 @@ Bài cờ chặn:
  "solutionParts":[{"part":"a","answerRevised":false,"…":"…"},{"part":"b","answerRevised":true,"…":"…"}]}
 ```
 
+## 13. Tag lớp của bài (PO-110, K-GEOSOL106)
+
+Hai trường ở **mức bài**, luôn có (không `null`), chỉ màn giáo viên. Nguồn `grade/GRADE.jsonl`; `basis`, `sure` không ra API; cột `grade` cũ không dùng. FE coi là trường tuỳ chọn.
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| `grades` | number[] | tăng dần, không lặp, giá trị trong 10 / 11 / 12. Chưa có tag, hoặc bài tự lưu (`Kho của tôi`): `[]` |
+| `gradesLegacy` | boolean | `true`: chữ "chương trình cũ". Chưa có tag: `false` |
+
+Có ở:
+- `GET …/items/{code}` (và `POST …/items/{code}/solve`): gốc đối tượng `Item`.
+- Mọi lời gọi trả `Session`: từng phần tử của `suggestions[]`. `draft` không có hai trường này: đầu khối đề đọc từ `Item` / thẻ gợi ý.
+
+```json
+{"code":"cd6-ct85-1","grades":[11],"gradesLegacy":false,"…":"…"}
+{"suggestions":[{"code":"…","tier":1,"tierLabel":"…","stem":"…","parts":[],"solutionSource":null,"grades":[12],"gradesLegacy":true}]}
+```
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.12 | 2026-12-29 | Thêm §13: `grades`, `gradesLegacy` (PO-110, K-GEOSOL106) | (Dev BE) Justin |
 | v1.11 | 2026-12-28 | Thêm §12: `answerPrinted`, `answerRevised` (PO-107, K-GEOSOL94) | (Dev BE) Justin |
 | v1.10 | 2026-12-28 | PO-106: `aiChangedAnswer` chuyển xuống từng ý (chỉ ý `khop`); `warnings` giữ ở mức bài | (Dev BE) Justin |
 | v1.09 | 2026-12-28 | Thêm §11: `answerMatch`, `answer`, `warnings`, `aiChangedAnswer` (SOL-S2, K-GEOSOL90) | (Dev BE) Justin |

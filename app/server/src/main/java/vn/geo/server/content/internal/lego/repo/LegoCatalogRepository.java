@@ -1,5 +1,8 @@
 package vn.geo.server.content.internal.lego.repo;
 
+import java.sql.Array;
+import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -87,14 +90,18 @@ public class LegoCatalogRepository {
       String choices,
       String solutionSource,
       String sourceLabel,
-      String stepSource) {}
+      String stepSource,
+      List<Integer> grades,
+      boolean gradesLegacy) {}
 
   public List<ItemRow> items(Collection<String> codes) {
     if (codes.isEmpty()) {
       return List.of();
     }
     return jdbc.sql(
-            "SELECT code, stem, parts::text, choices::text, solution_source, source_label, step_source FROM lego_item"
+            "SELECT code, stem, parts::text, choices::text, solution_source, source_label, step_source,"
+                + " g.grades, COALESCE(g.legacy, false) FROM lego_item"
+                + " LEFT JOIN lego_item_grade g ON g.item_code = code"
                 + " WHERE status = 'chot' AND code IN (:codes) -- sqllint:allow=unbounded theo danh sách mã gợi ý")
         .param("codes", codes)
         .query((rs, i) ->
@@ -105,8 +112,16 @@ public class LegoCatalogRepository {
                 rs.getString(4),
                 rs.getString(5),
                 rs.getString(6),
-                rs.getString(7)))
+                rs.getString(7),
+                grades(rs.getArray(8)),
+                rs.getBoolean(9)))
         .list();
+  }
+
+  private static List<Integer> grades(Array array) throws SQLException {
+    return array == null
+        ? List.of()
+        : Arrays.stream((Object[]) array.getArray()).map(g -> ((Number) g).intValue()).toList();
   }
 
   /** Lời giải và đáp số: chỉ qua hàm của CSDL, hàm tự kiểm người gọi là giáo viên. */
@@ -246,6 +261,30 @@ public class LegoCatalogRepository {
 
   public void deleteOtherPrinted(Set<String> keep) {
     jdbc.sql("DELETE FROM lego_answer_printed WHERE NOT (item_code = ANY(:keep))")
+        .param("keep", keep.toArray(String[]::new))
+        .update();
+  }
+
+  /** Ghi bản đổi; trả số dòng thật sự ghi. {@code grades} là mảng Postgres dạng chữ. */
+  public int upsertGrades(List<Map<String, Object>> rows) {
+    if (rows.isEmpty()) {
+      return 0;
+    }
+    int[] written =
+        named.batchUpdate(
+            """
+            INSERT INTO lego_item_grade (item_code, grades, legacy)
+            VALUES (:item, CAST(:grades AS smallint[]), :legacy)
+            ON CONFLICT (item_code) DO UPDATE SET grades = EXCLUDED.grades, legacy = EXCLUDED.legacy
+            WHERE (lego_item_grade.grades, lego_item_grade.legacy)
+              IS DISTINCT FROM (EXCLUDED.grades, EXCLUDED.legacy)
+            """,
+            rows.stream().map(MapSqlParameterSource::new).toArray(MapSqlParameterSource[]::new));
+    return Arrays.stream(written).sum();
+  }
+
+  public void deleteOtherGrades(Set<String> keep) {
+    jdbc.sql("DELETE FROM lego_item_grade WHERE NOT (item_code = ANY(:keep))")
         .param("keep", keep.toArray(String[]::new))
         .update();
   }
