@@ -261,7 +261,8 @@ test('AC-S4-32 (CR-S4-04): sửa tay đề xuất rồi nhận thì đầu khố
   await input.fill(`${await input.inputValue()} Làm tròn đến hàng phần mười.`);
   await answered(page, '/accept', () => page.getByTestId('s2e4-accept').click());
   await expect(head).toHaveText('AI soạn');
-  await shot(page, info, 'nhap-ai-soan');
+  const shots = process.env.GEO_LOC_SHOTS;
+  if (shots && info.project.name === 'ui-chromium') await page.screenshot({ path: `${shots}/that-nhap-ai-soan.png`, animations: 'disabled', fullPage: true });
 });
 
 test('390 px: ô nhập nằm trọn phía trên thanh điều hướng, đủ cao cho hai dòng chữ gợi ý', async ({ page, request }, info) => {
