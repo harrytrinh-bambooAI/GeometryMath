@@ -1,5 +1,5 @@
 # Soát độc lập mã chặng 2: BE-1 (`82bbc81b`) và BE-2 (`94d6af38`)
-Phiên bản: v1.00 · 29/12/2026 15:53 · (Tech Lead) Ben
+Phiên bản: v1.01 · 29/12/2026 17:25 · (Tech Lead) Ben
 
 Thẻ: K-GEOSOL235. Chỉ báo lỗi, không sửa mã. Soát bằng đọc mã ở đúng hai commit, chạy hàm Python để lấy kết quả mong đợi, và sinh lại bảng vàng ra thư mục tạm. Không build, không chạy ca kiểm Java.
 
@@ -73,8 +73,89 @@ Tổng: Chặn 1 · Cao 0 · Vừa 4 · Thấp 5.
 - Chưa đo thời gian nạp và bộ nhớ thật của `CauTrung`.
 - Hàm `Parts.split` mà R10 dùng: chỉ xem cách gọi, không soát bên trong.
 
+## Phần 2. Mã BE-3
+
+Thẻ: K-GEOSOL239. Soát `git diff 8a70f835..f6304cc7 -- app` (14 tệp). Chỉ đọc mã; không build, không chạy ca kiểm, không gọi AI. Số dòng theo commit `f6304cc7`. R-01 đến R-10 và phần PO-130 chưa làm: không nhắc lại.
+
+Kết luận: **không có lỗi mức Chặn**. Không tìm thấy nhánh nào gắn nhãn đạt cho nháp chưa qua đủ bốn cổng. Lời gọi AI nằm ngoài giao dịch. Chuỗi hiện cho thầy cô đúng nguyên văn PO. Hai lỗi mức Vừa đều ở phần nối phiên, không ở bốn cổng.
+
+Tên tắt: `CauService` = `LEGO/LegoCauService.java`; `Session` = `LEGO/LegoSessionService.java`; `DRAFT/` = `app/server/src/main/java/vn/geo/server/content/internal/draft/service/`; `WEB/` = `app/web/src/features/s2e4/lego/`.
+
+### 2.1 Bảng lỗi
+
+| Mã | Mức | Chỗ (`f6304cc7`) | Hiện tượng, cách tái hiện hoặc lý do | Gợi ý sửa |
+|---|---|---|---|---|
+| R-11 | Vừa | `Session:914-962` (`createCau`, khối `change`) | Lượt tạo về muộn ghi đè việc thầy cô đang làm. Khối ghi gán `draftId` mới, xoá `baseItemCode` và sổ lời giải của nháp đang mở mà không so phiên với lúc bấm. Tái hiện: bấm tạo; sau 20 giây nút "Dừng" hiện (`WEB/LegoPage.tsx:24`, `:414`), bấm Dừng (chỉ dừng ở web, `:138`); mở "Dùng bài" và chỉnh đề; lượt cũ xong thì phiên nhảy sang nháp AI. Bấm lại hoặc mở hai tab: hai lượt cùng chạy, tối đa 8 lượt AI, lượt xong sau thắng. Đổi thẻ trong lúc chờ: đề theo thẻ cũ nằm dưới thẻ mới. Luồng cũ cũng ghi đè kiểu này; luồng mới có thể chờ tới 150 giây | Trong `change`, `cur.draftId()` hoặc `cur.layers()` khác lúc bấm thì không gắn vào phiên |
+| R-12 | Vừa | `Session:912-913`; `DRAFT/DraftService.java:179-183` | Trần 20 nháp mỗi giờ chỉ được kiểm **sau** khi đã gọi AI. Tái hiện: tạo đủ 20 nháp trong một giờ rồi bấm tạo: chờ hết lượt soạn và chấm (2 đến 4 lượt trả tiền), nhận 429 "Bạn thêm đề hơi nhanh, thử lại sau", câu vừa soạn mất. Luồng cũ cùng thứ tự | Kiểm trần này trước khi gọi `cau.soan` |
+| R-13 | Thấp | `CauService:187-193`, `:226-234`, `:279` | Vẫn soạn lại khi đã hết lượt chấm. Lần 1: lượt chấm đầu lỗi hoặc sai khuôn, lượt hai chấm ra lệch, nên `luotCham` = 2. Vòng lặp vẫn soạn lần 2, nhưng câu mới không thể được chấm nên chắc chắn "Cần xem lại" với dòng "Chưa cho AI giải lại được để đối chiếu.". Tốn một lượt soạn và thêm thời gian chờ; câu đã đối chiếu bị thay bằng câu chưa đối chiếu | Hết lượt chấm thì dừng, giữ câu lần 1 cùng lý do của nó |
+| R-14 | Thấp | `Session:913`, `:914`, `:962` | Lưu nháp không nguyên tử: tạo nháp, ghi phiên và xoá dấu "đã lưu" là ba lần ghi riêng. Bước hai lỗi (ví dụ chờ khoá hàng phiên quá `statement_timeout` 2 giây) thì đề nằm lại ở "Của tôi", không lời giải, không dấu AI; thầy cô nhận câu lỗi chung và mất lượt AI. Đứt giữa bước hai và ba thì nháp mới còn dấu đã lưu của đề trước. Luồng cũ cùng kiểu; `use` (`:695`) đã đặt bước ba trong giao dịch | Gộp cả ba vào một giao dịch |
+
+Tổng phần 2: Chặn 0 · Vừa 2 · Thấp 2.
+
+### 2.2 Trả lời a đến k
+
+| Điểm | Kết quả | Căn cứ |
+|---|---|---|
+| a. Thời gian, nhãn đạt | Đã soát, không thấy lỗi mới | Hạn 150 giây tính từ đầu `soan` (`CauService:175`); mỗi lượt gọi chỉ được chờ phần còn lại (`:266`); còn dưới 50 giây thì không soạn lại (`:189`, `:226`). Cả lượt khoảng 150 giây cộng thời gian ghi CSDL. Web không đặt hạn chờ (`app/web/src/shared/api/client.ts`); trong `app/` không có cấu hình proxy. Hết giờ khi chưa có câu: 504 kèm "Chưa tạo được đề…". Hết giờ khi đã có câu: nháp "Cần xem lại" kèm "Chưa cho AI giải lại được để đối chiếu.". Nhãn đạt chỉ có một chỗ đặt (`:346`), cần cổng 2, 3, 4 đạt và không phải tự luận; câu mới thì kết quả chấm cũ bị xoá (`:222-223`) |
+| b. Giao dịch, nguyên tử, bấm hai lần | **R-11, R-14** | AI ngoài giao dịch: `Session:912` chạy trước `change`; hai lớp `Session`, `CauService` không có `@Transactional` |
+| c. Ngẫu nhiên | Đã soát, không thấy lỗi | `SecureRandom` không đặt hạt giống (`CauService:132`), dùng chung giữa các luồng được. Hạt giống cố định chỉ có trong `LegoCauServiceTest:119` |
+| d. Phương án đúng lệch phiếu | Đã soát, không thấy lỗi | Câu vẫn được nhận, đáp án theo chữ AI trả; ghi một dòng nhật ký không nêu chữ nào (`CauService:319-323`), đúng thiết kế 5.1 |
+| e. Dò trùng | Đã soát, không thấy lỗi | Một `BoNho` cho cả dịch vụ (`CauService:108`), gọi ở `:179`. Nạp ở lần bấm đầu, có khoá, nạp lại khi băm gói đổi; băm được đọc từ CSDL mỗi lần bấm (`LegoIndex.java:51-67`) |
+| f. Nhật ký | Đã soát, không thấy lỗi | Mọi dòng `log.` của `CauService` chỉ có mã lỗi, tên luật, kết quả, mã bài kho, mã cờ. Tên luật được ghi, chi tiết luật (có thể chứa giá trị) thì không (`:209-212`). `ghiChu` của R-10 không được ghi ra. `ai_call_log` chỉ có số token, tiền, giây, trạng thái (`InstrumentedAiGateway.java:257-271`). Không có khoá API |
+| g. Công tắc | Đã soát, không thấy lỗi | Để `cu`: rẽ nhánh ở `Session:811`, phần sau giữ nguyên từng dòng. `newDoc` tách hàm nhưng cùng kết quả; nháp cũ không có `gen` nên `draft()` như trước, trường `gen` null không ra JSON. Giá trị lạ, kể cả chuỗi rỗng hoặc `CU`: không khởi động (`CauService:145-148`). Mặc định `cu` ở `application.yml` |
+| h. Móc kiểm thử | Đã soát, không thấy lỗi | Kịch bản chỉ đặt được qua `AiTestHookController` (profile `dev`, `test`). `MockAiProvider` chỉ có khi `geo.ai.provider=mock`, và `ProfileGuard` chặn mock ở `prod`. Tiêu đề `X-Geo-Test-Lane` vẫn được đọc ở `prod` nhưng chỉ để tra bảng rỗng |
+| i. Lỗi AI và câu chữ | Đã soát, không thấy lỗi | Xem 2.3 |
+| j. Tiền | **R-12**; hiện trạng bên phải | Mỗi lần gọi cổng AI ghi một dòng `ai_call_log`, kể cả lượt hỏng (`InstrumentedAiGateway.java:195-205`). Bị từ chối, bị cắt: tính tiền thật. Quá giờ: 0 đồng, token ước từ chữ tin, không tính phần lệnh cố định. 429 / 5xx: tối đa 3 lần gọi HTTP chung một dòng. Hạn mức: chỉ có trần 20 nháp mỗi giờ; lượt không ra đề không bị đếm. Không có hạn mức AI nào áp cho nút này |
+| k. Ca kiểm | Còn thiếu | Xem 2.4 |
+
+### 2.3 Lỗi AI và câu thầy cô thấy
+
+| Trường hợp ở lượt soạn | Gọi lại | Hỏng cả hai lần (hoặc không gọi lại) thì thầy cô thấy |
+|---|---|---|
+| JSON hỏng, sai khuôn | Một lần | "Chưa tạo được đề. Các điều kiện đã chọn vẫn còn, thầy cô bấm tạo lại." |
+| Bị cắt (`max_tokens`) | Một lần | Như trên |
+| 429, 5xx, lỗi mạng | Trong lớp gọi 2 lần, rồi một lần ở `CauService` | Như trên |
+| Quá giờ; 400 đến 404 | Không | Như trên (504 khi quá giờ, còn lại 503) |
+| Từ chối (`refusal`) | Một lần | "AI không soạn được đề với yêu cầu này. Thầy cô đổi điều kiện rồi tạo lại." Một lần từ chối cộng một lần hỏng kiểu khác: "Chưa tạo được đề…" |
+| Trái hình hoặc đáy | Một lần | "AI đã ra đề hai lần vẫn sai điều kiện (…) nên không nhận đề. Thầy cô bấm tạo lại, hoặc đổi điều kiện." |
+
+- Mọi lỗi ở lượt chấm: không chặn nháp, thêm dòng "Chưa cho AI giải lại được để đối chiếu.".
+- So chuỗi bằng script với nguyên văn PO-128, PO-129: 17 / 17 chuỗi khớp từng ký tự (chuỗi có `%s` so phần chữ quanh chỗ điền). Chuỗi thứ 18, câu sai điều kiện, PO chỉ ghi tắt bằng "…"; đã so bằng mắt với chuỗi luồng cũ (`Session:1025-1027`), trùng.
+
+### 2.4 Nhánh chưa có ca kiểm
+
+| Nhánh | Dòng |
+|---|---|
+| Phiên đổi trong lúc chờ, bấm hai lần (R-11) | `Session:914-961` |
+| Chạm trần 20 nháp mỗi giờ (R-12) | `Session:913` |
+| Hết lượt chấm ngay ở lần 1 rồi còn soạn lại (R-13) | `CauService:187-234`, `:279` |
+| Lần 1 không ra câu và không đủ giờ soạn lại (`best` null, một lý do hỏng) | `CauService:189-191`, `:236`, `:330` |
+| Dùng bài khuôn: ca đơn vị dùng kho rỗng; ca tích hợp không kiểm phiếu có theo bài khuôn không | `CauService:245-262` |
+| Phương án đúng lệch phiếu | `CauService:319-323` |
+| Người chấm trả khác bộ ý | `CauService:359` |
+| Đáp số quá 100 ký tự thì bỏ; lời giải quá 30 bước hoặc bước quá 2.000 ký tự thì gộp và cắt | `CauService:400`, `:419-422` |
+| Trùng chữ đề với nháp cũ đã có sổ lời giải | `Session:931-933` |
+| Tạo có `note` | `Session:900-902`, `:920-922` |
+| Nhật ký không chứa đề, đáp án: chưa có ca trong hai tệp ca kiểm mới | mọi `log.` của `CauService` |
+
+### 2.5 Còn ngờ
+
+- Lệch hình / đáy được đọc trên cả chữ mệnh đề và phương án (`CauService:215`). Mệnh đề nhắc hình khác có thể bị đọc thành trái đáy, tốn một lượt soạn lại oan hoặc báo sai điều kiện. Chưa chạy bộ đọc trên các câu đã đo để biết tần suất. Đây là điều ngờ nhất.
+- Câu đạt mà `chua_chac` có nội dung thì các điều đó không hiện (`CauService:376` chỉ chạy ở nhánh "Cần xem lại"). Đúng chữ PO-128, nhưng câu mẫu B001 rơi vào trường hợp này; cần PO xác nhận là cố ý.
+- Ngưỡng soạn lại là 50 giây ở mã, 45 giây ở thiết kế 2.1 và TEST-CAU-V1. `CONFIG.md` có ghi số đo; nên sửa tài liệu cho khớp.
+- Ghi chú (`note`) của lần tạo trước không được tính là "phiên có chữ gõ" ở lần tạo sau (`Session:893-902`). Web hiện không gửi `note`, nên chỉ gặp khi gọi API.
+- Không thấy cấu hình thời gian tắt máy chủ êm; nếu mặc định ngắn hơn 150 giây thì khởi động lại sẽ cắt lượt đang chạy.
+- `application-test.yml` nhắc `LegoCauClockIT` nhưng không có tệp này; các ca đồng hồ nằm trong `LegoCauIT`.
+
+### 2.6 Chưa soát
+
+- Không chạy ca kiểm nào, nên không xác nhận chúng xanh. R-11 đến R-14 suy ra từ mã, chưa tái hiện trên app.
+- Kịch bản trong `MockCauReplies.java`: đã đọc, chưa đối chiếu từng kịch bản với mục 4 của TEST-CAU-V1.
+- Proxy của môi trường thật, và lượt gọi API thật.
+
 ## Lịch sử
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 29/12/2026 17:25 | Thêm Phần 2: soát mã BE-3 (`8f7ea505`, `f6304cc7`), R-11 đến R-14 (K-GEOSOL239) | (Tech Lead) Ben |
 | v1.00 | 29/12/2026 15:53 | Bản đầu | (Tech Lead) Ben |
