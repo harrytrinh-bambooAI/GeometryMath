@@ -925,7 +925,9 @@ public class LegoSessionService {
     if (noted) {
       said.add(note.strip());
     }
-    String words = String.join("\n", said);
+    // mỗi tin một dòng (PO-134 điểm 2 xét theo tin)
+    String words =
+        said.stream().map(t -> t.replaceAll("\\s*\\R\\s*", ". ")).collect(Collectors.joining("\n"));
     // PO-116 điểm 5: chữ thầy cô đã gõ / dán, kể cả đề đang mở khi đề đó không do AI tạo
     String typed =
         words

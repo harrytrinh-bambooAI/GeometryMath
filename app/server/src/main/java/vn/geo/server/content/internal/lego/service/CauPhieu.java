@@ -142,8 +142,11 @@ final class CauPhieu {
     // bài khuôn lệch số ý: chỉ dùng nhãn bài, phần ý theo mặc định
     boolean theoMau = mau.size() == soY;
     // ý nhận lựa chọn của thầy cô: ý của bài khuôn đang khớp nó, không có thì ý a (R-05)
-    String chonA = ma(one(layers, "A"), "A");
+    String hoiA = ma(one(layers, "A"), "A");
     String chonC = ma(one(layers, "C"), "C");
+    // phiên còn giữ "chứng minh" mà câu hỏi đã đổi sang loại không chứng minh được (R-23)
+    boolean boA = "A.CM".equals(hoiA) && chonC != null && !CHUNG_MINH.contains(nhom(chonC));
+    String chonA = boA ? null : hoiA;
     int khopA = theoMau ? yKhop(mau, "A", c -> c.equals(chonA)) : -1;
     int khopC = -1;
     if (theoMau && chonC != null) {
@@ -218,18 +221,9 @@ final class CauPhieu {
     }
     x.forEach(phieu.putArray("dac_diem")::add);
 
-    int doDai = 1;
-    String doDaiTen = "vua";
     String level = LegoBrief.lastLevel(said);
-    if (level != null) {
-      if (level.equals("khó") || level.equals("nâng cao") || level.startsWith("vận dụng")) {
-        doDai = 2;
-        doDaiTen = "dai";
-      } else if (level.endsWith("dễ") || level.equals("cơ bản") || level.equals("nhận biết")) {
-        doDai = 0;
-        doDaiTen = "ngan";
-      } // "trung bình", "thông hiểu": vừa
-    }
+    int doDai = level == null ? 1 : LegoBrief.doDai(level);
+    String doDaiTen = List.of("ngan", "vua", "dai").get(doDai);
     phieu.put("do_dai_loi_giai", doDaiTen);
     if ("TN".equals(loai)) {
       phieu.put("vi_tri_dung", chuCai());

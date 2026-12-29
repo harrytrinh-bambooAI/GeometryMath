@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Câu gõ tự do của giáo viên -> lớp nhận ra + tầng cần hỏi tiếp + lựa chọn từ kho thật.
-Phiên bản: v1.05 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.06 · 2026-12-29 · (Dev BE) Justin
 Chạy: python3 parse_query.py "câu gõ"
       python3 parse_query.py --eval <tệp.jsonl>   (mỗi dòng {"q": ..., "expect": {lớp: mã}}; --miss để xem câu sai)
 Cần nhãn máy (chạy tag_input.py trước). Chuẩn hoá + mẫu dùng chung taxonomy.json qua tag_input.
 Lịch sử: v1.00 gồm thêm viết tắt chung và đoán đại lượng con (sau khi chạy QUERY-SET lần 1)
+         v1.06 · 2026-12-29 · "ko / k / hok" là "không", "cm" chỉ là "chứng minh" khi có đối tượng hoặc chữ bài / câu, viết tắt loại câu (K-GEOSOL254, R-19, R-22) · Justin
          v1.05 · 2026-12-29 · không dấu "lang tru", thêm cách viết loại lớp, "bỏ lọc lớp" giữa câu (PO-118) · Justin
          v1.04 · 2026-12-29 · bỏ lọc / phủ định lớp, "với / đến", số đếm sau "khối" (PO-116) · Justin
          v1.03 · 2026-12-29 · lớp lọc G: "lớp / toán / khối 11, 12" (PO-110) · Justin
@@ -26,13 +27,26 @@ TAGS = _rows(T.TAGS)
 NAME = {n[0]: n[1] for f in T.TAX['facets'] for n in f['nodes']}
 
 # viết tắt giáo viên hay gõ (cả dạng có dấu và không dấu)
-ABBR = [(r'\b(vg|v\.g)\b', 'vuông góc'), (r'\b(tđ|td)\b(?! ?= )', 'trung điểm'), (r'\bkc\b', 'khoảng cách'),
+# "ko", "k" trước động từ mong muốn hay tên loại câu là "không" (R-22); đứng đầu ABBR
+PHU_DINH_TAT = [(r'\b(ko|hok|k0)\b', r'không'),
+        (r'(?<!\d)(?<!\d )\b(kg|k)\b(?= +(?:cần|can|muốn|muon|lấy|lay|dùng|dung|tự luận|tu luan|trắc nghiệm|trac nghiem|chứng minh|chung minh|cmr?\b|đúng sai|trả lời|(?:có|co|ra|cho|làm|chọn|hỏi) (?:bài|bai|câu|cau|dạng|đề|tự|trắc|chứng|cm)))', r'không')]
+ABBR = PHU_DINH_TAT + [(r'\b(vg|v\.g)\b', 'vuông góc'), (r'\b(tđ|td)\b(?! ?= )', 'trung điểm'), (r'\bkc\b', 'khoảng cách'),
         (r'\b(ttích|tt)\b', 'thể tích'), (r'\b(dtích|dt)\b', 'diện tích'), (r'\b(đt|dgt)\b', 'đường thẳng'),
         (r'\bhcn\b', 'hình chữ nhật'), (r'\bhv\b', 'hình vuông'), (r'\bhbh\b', 'hình bình hành'),
         (r'\b(tgv|tg vuông)\b', 'tam giác vuông'), (r'\btg\b', 'tam giác'), (r'\bss\b', 'song song'),
         (r'\bgt\b', 'giao tuyến'), (r'\btdien\b', 'thiết diện'), (r'\b(mc)\b', 'mặt cầu'),
         (r'\blt\b', 'lăng trụ'), (r'\bs(abc[d]?)\b', r's.\1'), (r'\bh ?thoi\b', 'hình thoi'), (r'đáy cn\b', 'đáy hình chữ nhật'),
-        (r'\bhc\b', 'hình chiếu'), (r'(?<!\d)(?<!\d )\bcm\b', 'chứng minh'), (r'\bđ ?/ ?s\b', 'mệnh đề'), (r'\bvtpt\b', 'vectơ pháp tuyến'),
+        (r'\bhc\b', 'hình chiếu'), 
+        (r'(?<!\d)\bc/m\b(?![\^\d])', r'chứng minh'),
+        (r'\b(câu|ý|phần) ([a-z])\)? cm\b(?![\^\d²³)])', r'\1 \2 chứng minh'),
+        (r'\b(bài|câu|ý|phần|dạng|yêu cầu|yc|không|cần|đừng|hỏi|chưa|bắt|bai|cau|phan|dang|yeu cau|khong|can|dung|chua|bat|hoi) cm\b(?![\^\d²³)])', r'\1 chứng minh'),
+        (r"(?<!\d)(?<!\d )(?<!\()(?<!(?<![a-zà-ỹ])[abhlrxy] )\bcm\b(?=\s*:?\s*(?:thì (?:không|thôi|khỏi|đừng)|rằng|rang\b|đường|duong\b|mặt|mat\b|mp\b|tam giác|tam giac|tứ giác|tu giac|hình|hinh\b|(?:ba|bốn|bon|các|cac|hai) (?:điểm|diem|đường|duong|đt|mặt|mat|mp|tam|góc|goc|vectơ|đoạn|doan)|điểm|diem\b|góc|goc\b|đẳng thức|dang thuc|hệ thức|he thuc|d ?\(|\((?!dv)[a-z][a-z0-9\']{2,7}\)|[a-z]'?[a-z0-9']{0,5} ?(?:⊥|//|∥|=|[+<>²]|vuông|vuong|song song|thẳng|thang hang|cắt|cat\b|đi qua|di qua|đồng|dong\b|cùng|cung\b|là\b|la\b|bằng|bang\b|, ?[a-z][a-z'](?![a-zà-ỹ])|(?:và|va) [a-z][a-z'](?![a-zà-ỹ]))))", r'chứng minh'),
+        (r'(?<!\()\btln\b', r'trả lời ngắn'),
+        (r'\btl (?=ngắn|ngan)', r'trả lời '),
+        (r'\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tl\b', r'\1 tự luận'),
+        (r'\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tn\b(?! ?(?://|∥|⊥|vuông|song))', r'\1 trắc nghiệm'),
+        (r'\b(câu|bài|dạng|loại|cau|bai|dang|loai) đ ?/ ?s\b', r'\1 đúng sai'),
+        (r'\bđ ?/ ?s\b', 'mệnh đề'), (r'\bvtpt\b', 'vectơ pháp tuyến'),
         (r'\bvtcp\b', 'vectơ chỉ phương'), (r'\bpt\b', 'phương trình'), (r'\bbk\b', 'bán kính'), (r'\bvs\b', 'và'),
         (r'tỉ số v\b', 'tỉ số thể tích'), (r'\bv ?= ?\?', 'thể tích'), (r'\btt (?=[a-z]\b)', 'trung điểm '), (r'\bgiao diem\b', 'giao điểm'), (r'_\|_', '⊥')]
 # cách nói tắt -> cách nói của mẫu taxonomy
@@ -64,7 +78,9 @@ NEG_OBJ = (r'(?:' + NEG_PLAIN + r'|(?:(?:hình|đỉnh|điểm) )?(?:vẽ|dựng
            r'|' + SHAPE + r'|mặt bên|mặt đáy|mặt chéo|số đo|số liệu|tham số|làm tròn|hướng giải|vectơ)')
 NEGATED = re.compile(r'(?:' + NEG_WORD + r' (?:' + NEG_VERB + r'{1,3}' + NEG_FILL + NEG_OBJ + r'|(?:bài|đề) ' + NEG_FILL + NEG_OBJ + r'|' + NEG_PLAIN + r')'
                      r'|(?<![a-zà-ỹ])(?:đừng|bỏ|tránh|thay vì) ' + NEG_FILL + NEG_OBJ
-                     + r'|(?<![a-zà-ỹ])' + KINDS + r' thì (?:không|đừng|khỏi|thôi)(?: (?:cần|lấy|ra))?)(?![a-zà-ỹ])')
+                     + r'|(?<![a-zà-ỹ])' + KINDS + r' thì (?:không|đừng|khỏi|thôi)(?: (?:cần|lấy|ra))?|'
+                     + NEG_WORD + r' (?:(?:cần|cân|phải|có|muốn|lấy|ra|cho|dùng|chọn|làm|hỏi|bắt|yêu cầu|theo) )*'
+                     r'(?:(?:bài|đề|câu hỏi|câu|bai|cau|loại|dạng|phần|ý|là|kiểu|hình thức) )*' + KINDS + r')(?![a-zà-ỹ])')
 # nhóm 1: lời phủ định; nhóm 2: dạng câu / hình vẽ được nhắc theo nghĩa muốn
 WISH = re.compile(r'(' + NEGATED.pattern + r')|(' + KIND + r'|(?:có|kèm) hình vẽ(?! thêm)|(?:có|kèm) hình(?! (?:chóp|chiếu|lăng|hộp|nón|trụ|cầu|vuông|chữ|thoi|bình|thang|lập)))(?![a-zà-ỹ])')
 TERM = re.compile(KIND + '|' + FIGURE + '|' + OXYZ)

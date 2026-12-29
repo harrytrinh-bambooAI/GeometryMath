@@ -339,6 +339,26 @@ class CauPhieuTest {
   }
 
   @Test
+  void doiCauHoiThiKhongConChungMinhKhoangCach() {
+    Map<String, List<String>> giu = Map.of("A", List.of("A.CM"), "C", List.of("C.KC.DIEM-MP"));
+    assertThat(cacY(giu)).isEqualTo("A.CM C.VG.DT-MP;A.TINH C.KC.DIEM-MP;");
+    JsonNode y = phieu.lap(giu, "tự luận", "tự luận", null).json().path("y").path(0);
+    assertThat(y.path("A").asString()).isEqualTo("A.TINH");
+    assertThat(y.path("C").asString()).isEqualTo("C.KC.DIEM-MP");
+    // câu hỏi vẫn chứng minh được thì giữ
+    Map<String, List<String>> vuong = Map.of("A", List.of("A.CM"), "C", List.of("C.VG.DT-DT"));
+    assertThat(
+            phieu
+                .lap(vuong, "tự luận", "tự luận", null)
+                .json()
+                .path("y")
+                .path(0)
+                .path("A")
+                .asString())
+        .isEqualTo("A.CM");
+  }
+
+  @Test
   void tuLuanNhieuYGhepCauHoiVaoYDangKhop() {
     assertThat(cacY(Map.of("C", List.of("C.KC.DIEM-MP"))))
         .isEqualTo("A.CM C.VG.DT-MP;A.TINH C.KC.DIEM-MP;");

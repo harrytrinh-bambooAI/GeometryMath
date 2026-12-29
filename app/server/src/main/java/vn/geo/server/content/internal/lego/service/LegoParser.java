@@ -14,6 +14,7 @@ import java.util.function.UnaryOperator;
 import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import tools.jackson.databind.JsonNode;
 
 /**
@@ -160,6 +161,14 @@ public final class LegoParser {
   }
 
   /** viết tắt giáo viên hay gõ (cả dạng có dấu và không dấu) */
+  // "ko", "k" trước động từ mong muốn hay tên loại câu là "không" (R-22); đứng đầu ABBR
+  private static final List<Sub> PHU_DINH_TAT =
+      List.of(
+          sub("\\b(ko|hok|k0)\\b", "không"),
+          sub(
+              "(?<!\\d)(?<!\\d )\\b(kg|k)\\b(?= +(?:cần|can|muốn|muon|lấy|lay|dùng|dung|tự luận|tu luan|trắc nghiệm|trac nghiem|chứng minh|chung minh|cmr?\\b|đúng sai|trả lời|(?:có|co|ra|cho|làm|chọn|hỏi) (?:bài|bai|câu|cau|dạng|đề|tự|trắc|chứng|cm)))",
+              "không"));
+
   private static final List<Sub> ABBR =
       List.of(
           sub("\\b(vg|v\\.g)\\b", "vuông góc"),
@@ -182,7 +191,21 @@ public final class LegoParser {
           sub("\\bh ?thoi\\b", "hình thoi"),
           sub("đáy cn\\b", "đáy hình chữ nhật"),
           sub("\\bhc\\b", "hình chiếu"),
-          sub("(?<!\\d)(?<!\\d )\\bcm\\b", "chứng minh"),
+          sub("(?<!\\d)\\bc/m\\b(?![\\^\\d])", "chứng minh"),
+          sub("\\b(câu|ý|phần) ([a-z])\\)? cm\\b(?![\\^\\d²³)])", "$1 $2 chứng minh"),
+          sub(
+              "\\b(bài|câu|ý|phần|dạng|yêu cầu|yc|không|cần|đừng|hỏi|chưa|bắt|bai|cau|phan|dang|yeu cau|khong|can|dung|chua|bat|hoi) cm\\b(?![\\^\\d²³)])",
+              "$1 chứng minh"),
+          sub(
+              "(?<!\\d)(?<!\\d )(?<!\\()(?<!(?<![a-zà-ỹ])[abhlrxy] )\\bcm\\b(?=\\s*:?\\s*(?:thì (?:không|thôi|khỏi|đừng)|rằng|rang\\b|đường|duong\\b|mặt|mat\\b|mp\\b|tam giác|tam giac|tứ giác|tu giac|hình|hinh\\b|(?:ba|bốn|bon|các|cac|hai) (?:điểm|diem|đường|duong|đt|mặt|mat|mp|tam|góc|goc|vectơ|đoạn|doan)|điểm|diem\\b|góc|goc\\b|đẳng thức|dang thuc|hệ thức|he thuc|d ?\\(|\\((?!dv)[a-z][a-z0-9']{2,7}\\)|[a-z]'?[a-z0-9']{0,5} ?(?:⊥|//|∥|=|[+<>²]|vuông|vuong|song song|thẳng|thang hang|cắt|cat\\b|đi qua|di qua|đồng|dong\\b|cùng|cung\\b|là\\b|la\\b|bằng|bang\\b|, ?[a-z][a-z'](?![a-zà-ỹ])|(?:và|va) [a-z][a-z'](?![a-zà-ỹ]))))",
+              "chứng minh"),
+          sub("(?<!\\()\\btln\\b", "trả lời ngắn"),
+          sub("\\btl (?=ngắn|ngan)", "trả lời "),
+          sub("\\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tl\\b", "$1 tự luận"),
+          sub(
+              "\\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tn\\b(?! ?(?://|∥|⊥|vuông|song))",
+              "$1 trắc nghiệm"),
+          sub("\\b(câu|bài|dạng|loại|cau|bai|dang|loai) đ ?/ ?s\\b", "$1 đúng sai"),
           sub("\\bđ ?/ ?s\\b", "mệnh đề"),
           sub("\\bvtpt\\b", "vectơ pháp tuyến"),
           sub("\\bvtcp\\b", "vectơ chỉ phương"),
@@ -268,17 +291,31 @@ public final class LegoParser {
               + NEG_OBJ
               + "|(?<![a-zà-ỹ])"
               + KINDS
-              + " thì (?:không|đừng|khỏi|thôi)(?: (?:cần|lấy|ra))?)(?![a-zà-ỹ])");
+              + " thì (?:không|đừng|khỏi|thôi)(?: (?:cần|lấy|ra))?|"
+              + NEG_WORD
+              + " (?:(?:cần|cân|phải|có|muốn|lấy|ra|cho|dùng|chọn|làm|hỏi|bắt|yêu cầu|theo) )*"
+              + "(?:(?:bài|đề|câu hỏi|câu|bai|cau|loại|dạng|phần|ý|là|kiểu|hình thức) )*"
+              + KINDS
+              + ")(?![a-zà-ỹ])");
 
   String clean(String text) {
     return NEGATED.matcher(restored(text)).replaceAll(" ");
+  }
+
+  /** Chữ gõ nguyên văn, chỉ mở lời phủ định gõ tắt (cho chỗ đọc mức độ, bối cảnh). */
+  static String moPhuDinh(String said) {
+    String s = said;
+    for (Sub x : PHU_DINH_TAT) {
+      s = x.pattern().matcher(s).replaceAll(x.replacement());
+    }
+    return s;
   }
 
   /** Chuẩn hoá, mở viết tắt, khôi phục dấu; còn nguyên lời phủ định. */
   String restored(String text) {
     String s = LegoText.norm(text);
     boolean plain = s.equals(LegoText.stripAccents(s));
-    for (Sub x : ABBR) {
+    for (Sub x : Stream.concat(PHU_DINH_TAT.stream(), ABBR.stream()).toList()) {
       String to = plain ? LegoText.stripAccents(x.replacement()) : x.replacement();
       s = x.pattern().matcher(s).replaceAll(to);
     }

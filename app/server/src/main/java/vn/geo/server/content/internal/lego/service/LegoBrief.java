@@ -55,39 +55,88 @@ final class LegoBrief {
 
   private static final Pattern NEGATED_LEVEL =
       Pattern.compile(
-          "(?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi|bỏ|tránh)(?: (?:cần|muốn|ra|cho|lấy|phải))*"
+          "(?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi|bỏ|tránh)(?: (?:cần|muốn|ra|cho|lấy|phải|có|làm|chọn|hỏi|dùng))*"
               + "(?: (?:bài|đề|câu|loại|mức|độ|quá))* (?:"
               + LEVEL.pattern()
               + ")",
           FLAGS);
 
-  // nhóm 1: lời phủ định đứng ngay trước "chứng minh"
+  // nhóm 1: phủ định, nhóm 2: mức được nhắc
+  private static final Pattern LEVEL_MENTION =
+      Pattern.compile("(" + NEGATED_LEVEL.pattern() + ")|(" + LEVEL.pattern() + ")", FLAGS);
+  // R-20, R-21 · nhóm 1: phủ định đứng trước; nhóm 2: phủ định đứng sau, hết mệnh đề
   private static final Pattern PROOF =
       Pattern.compile(
-          "((?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi|bỏ|tránh)(?: (?:cần|muốn|yêu cầu|phải|ra|cho|hỏi))*"
-              + "(?: (?:bài|câu|ý|phần|dạng))* )?(?<![\\p{L}])chứng minh(?![\\p{L}])",
+          "((?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi|chưa|bỏ|tránh|thay vì"
+              + "|(?<!sử )(?<!áp )(?<!tác )d[uụ]ng)"
+              + "(?: (?:cần|cân|muốn|yêu cầu|phải|bắt|có|là|lấy|ra|cho|làm|hỏi|chọn|dùng|đưa|thích"
+              + "|nên|theo|bài|đề|câu|ý|phần|loại|dạng|kiểu))* )?"
+              + "(?<![\\p{L}])(?:chứng minh|chứng tỏ|cmr)(?![\\p{L}])"
+              + "((?: rằng)?(?: thì)? (?:không|đừng|khỏi|thôi)(?: (?:cần|lấy|ra|nữa|làm|hỏi))*"
+              + "(?= ?(?:[,.;!?\\n]|$|nhé|đâu|gì)))?",
           FLAGS);
+
+  // PO-134 điểm 2 · yêu cầu tính; nhóm 1: phủ định đứng trước
+  private static final Pattern COMPUTE =
+      Pattern.compile(
+          "((?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi|bỏ|tránh)(?: (?:cần|phải|muốn|yêu cầu))* )?"
+              + "(?<![\\p{L}])(?:(?<!máy )tính(?! chất)|tìm(?! (?:tòi|bài|đề|câu))|xác định"
+              + "|viết phương trình)(?![\\p{L}])",
+          FLAGS);
+  // tin nói thêm ý: không thay yêu cầu trước
+  private static final Pattern ADDENDUM =
+      Pattern.compile(
+          "^\\s*(?:thêm|và|rồi)(?![\\p{L}])|(?<![\\p{L}])(?:ý|câu) b(?![\\p{L}])", FLAGS);
 
   private LegoBrief() {}
 
-  /** Thầy cô gõ yêu cầu chứng minh; lần nhắc sau cùng thắng ("không cần chứng minh" là bỏ). */
+  /**
+   * PO-134 điểm 2: yêu cầu mới nhất có phải chứng minh không. {@code read} mỗi dòng một tin. Tin có
+   * "chứng minh" (kể cả kèm "tính") là chứng minh, "không cần chứng minh" là bỏ; tin chỉ tính / tìm
+   * / xác định / viết phương trình thì thôi chứng minh, trừ tin nói thêm ý; tin khác không thay gì.
+   */
   static boolean proof(String read) {
     boolean wanted = false;
-    var m = PROOF.matcher(read);
-    while (m.find()) {
-      wanted = m.group(1) == null;
+    for (String tin : read.split("\n")) {
+      Boolean said = null;
+      var m = PROOF.matcher(tin);
+      while (m.find()) {
+        said = m.group(1) == null && m.group(2) == null;
+      }
+      if (said != null) {
+        wanted = said;
+      } else if (!ADDENDUM.matcher(tin).find()
+          && COMPUTE.matcher(tin).results().anyMatch(r -> r.group(1) == null)) {
+        wanted = false;
+      }
     }
     return wanted;
   }
 
-  /** Mức độ được nhắc sau cùng (đã bỏ mức bị phủ định); null = chưa nói. */
+  /** Mức độ còn giữ sau cùng; null = chưa nói, hoặc tin sau phủ định đúng mức đó (R-25). */
   static String lastLevel(String said) {
     String last = null;
-    var m = LEVEL.matcher(NEGATED_LEVEL.matcher(said).replaceAll(" "));
+    var m = LEVEL_MENTION.matcher(LegoParser.moPhuDinh(said));
     while (m.find()) {
-      last = m.group().toLowerCase();
+      if (m.group(1) == null) {
+        last = m.group().toLowerCase();
+      } else if (last != null) {
+        var bo = LEVEL.matcher(m.group());
+        if (bo.find() && doDai(bo.group().toLowerCase()) == doDai(last)) {
+          last = null;
+        }
+      }
     }
     return last;
+  }
+
+  /** 0 = lời giải ngắn, 1 = vừa ("trung bình", "thông hiểu"), 2 = dài. */
+  static int doDai(String level) {
+    if (level.equals("khó") || level.equals("nâng cao") || level.startsWith("vận dụng")) {
+      return 2;
+    }
+    boolean de = level.endsWith("dễ") || level.equals("cơ bản") || level.equals("nhận biết");
+    return de ? 0 : 1;
   }
 
   static String required(Map<String, List<String>> labels, Map<String, String> names) {
@@ -117,7 +166,7 @@ final class LegoBrief {
   /** Lần nhắc sau cùng thắng: true = muốn bài thực tế, false = không muốn, null = chưa nói. */
   static Boolean realLife(String said) {
     Boolean wanted = null;
-    var m = REAL_LIFE_MENTION.matcher(said);
+    var m = REAL_LIFE_MENTION.matcher(LegoParser.moPhuDinh(said));
     while (m.find()) {
       if (m.group(2) != null) {
         wanted = true;
@@ -268,7 +317,7 @@ final class LegoBrief {
   static Set<String> levels(String said) {
     Set<String> levels = new LinkedHashSet<>();
     LEVEL
-        .matcher(NEGATED_LEVEL.matcher(said).replaceAll(" "))
+        .matcher(NEGATED_LEVEL.matcher(LegoParser.moPhuDinh(said)).replaceAll(" "))
         .results()
         .forEach(m -> levels.add(m.group().toLowerCase()));
     return levels;
