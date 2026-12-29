@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Kiểm một câu theo khuôn cau.v1 (cau.v1.schema.json) + luật máy; đổi bài kho sang khuôn để thử độ phủ.
-Phiên bản: v1.02 · 2026-12-30 · (Tech Lead) Ben
+Phiên bản: v1.03 · 2026-12-30 · (Dev BE) Justin
 Chạy:
   python3 check_cau.py --selftest        tự thử: câu đúng qua, 8 kiểu câu hỏng bị bắt đúng luật
   python3 check_cau.py --bench           đổi 100 bài mốc (BENCH-100.jsonl) sang khuôn rồi kiểm
@@ -14,7 +14,8 @@ Luật máy (ngoài khuôn):
   R04 mỗi ý có ít nhất 1 bước, bước không rỗng, cả bài không quá 40 bước
   R05 mã nhãn có trong taxonomy.json                         R06 mỗi ý có nhãn C hoặc O
   R07 có giá trị kết quả (trừ ý chỉ chứng minh)              R08 phần kiem_may tự khớp (tên điểm, 3 toạ độ)
-Lịch sử: v1.02 · 2026-12-30 · thêm bộ t4c, t4 · Ben
+Lịch sử: v1.03 · 2026-12-30 · ca tự thử: chữ có 1{,}5 hay 1,5 đều đạt, gia_tri kiểu "so" chỉ nhận 1,5 · Justin
+         v1.02 · 2026-12-30 · thêm bộ t4c, t4 · Ben
          v1.01 · 2026-12-29 · chọn bộ bài mốc: tep_bo, --bench --bo t3 · Justin
          v1.00 · 2026-12-29 · bản đầu · Jarvis
 """
@@ -226,6 +227,16 @@ def selftest():
     bad('R05', lambda c: c['y'][0]['nhan'].update(C='C.KHONG-CO'))
     bad('R06', lambda c: c['y'][0]['nhan'].update(C=None, O=None))
     bad('R08', lambda c: c['kiem_may']['hoi'].append({'y': '_', 'kieu': 'do_dai', 'diem': ['A', 'B'], 'gia_tri': 1.0}))
+    for viet in ('$1{,}5$', '$1,5$', '1,5'):  # số thập phân trong chữ: cách viết nào cũng đọc được
+        c = copy.deepcopy(good)
+        c['de'] += ' Cho ' + viet + '.'
+        assert check(c) == [], (viet, check(c))
+    so = copy.deepcopy(good)
+    so.update(loai_cau='TLN', lua_chon=[])
+    so['y'][0]['ket_qua'].update(kieu='so', gia_tri='1,5')
+    assert 'R03' not in {r for r, _ in check(so)}, check(so)
+    so['y'][0]['ket_qua']['gia_tri'] = '1{,}5'  # gia_tri là số trần, không mang cách viết LaTeX
+    assert 'R03' in {r for r, _ in check(so)}
     ds = from_kho(next(it for _, it in bench_items() if it['format'] == 'DS'))
     assert check(ds) == [], check(ds)
     ds['y'][1]['ket_qua']['gia_tri'] = 'Đúng'

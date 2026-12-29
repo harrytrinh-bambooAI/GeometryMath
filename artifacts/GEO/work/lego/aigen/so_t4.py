@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """So câu AI soạn theo lời thầy cô (khuôn cau.v1_1) với bài thật của tài liệu, chỉ bằng luật. Không gọi AI.
-Phiên bản: v1.01 · 2026-12-30 · (Dev BE) Justin
+Phiên bản: v1.02 · 2026-12-30 · (Dev BE) Justin
 Chạy:
   python3 so_t4.py <run soạn>      đọc runs/<run>/meta.json, out/; ghi runs/<run>/so_t4.json và SO-T4.md
   python3 so_t4.py --selftest      không mạng, không CSDL; có ca phải đạt, ca phải trượt, ca phải để người đọc
@@ -16,7 +16,8 @@ Hai số: so với tài liệu gốc (mọi bài) và so với đáp án chuẩn
   giu  đạt khi khớp tài liệu hoặc khớp chuẩn          sua  chỉ so với dap_an_chuan
   bay  kết luận đúng là khác "co-dap-an"              bo   không tính vào mẫu số so chuẩn
 Không có tệp chuẩn, hay bài chưa có dòng chuẩn, thì in và ghi ra; số "so với chuẩn" không mượn kết quả so tài liệu.
-Lịch sử: v1.01 · 2026-12-30 · so với đáp án chuẩn; tự so đơn vị, tên mặt phẳng hoán vị đỉnh, đường và giao điểm kèm giải thích, quan hệ vuông góc / song song viết bằng chữ, mệnh đề đúng / sai đổi cách nói, câu hỏi trùng chữ; "≈ 50" không còn bị coi là mất số 50 · Justin
+Lịch sử: v1.02 · 2026-12-30 · thêm ca tự thử 1{,}5 và 1,5 · Justin
+         v1.01 · 2026-12-30 · so với đáp án chuẩn; tự so đơn vị, tên mặt phẳng hoán vị đỉnh, đường và giao điểm kèm giải thích, quan hệ vuông góc / song song viết bằng chữ, mệnh đề đúng / sai đổi cách nói, câu hỏi trùng chữ; "≈ 50" không còn bị coi là mất số 50 · Justin
          v1.00 · 2026-12-30 · bản đầu · Justin
 """
 import argparse, ast, copy, json, math, re, sys, unicodedata
@@ -630,6 +631,8 @@ def selftest():
         ('đường thẳng $OS$', 'Giao tuyến là $SO$', 'C.GT.TUYEN', None), ('$OS$', '$SO$', 'C.GT.TUYEN', True), ('$SM$', '$SO$', 'C.GT.TUYEN', None),
         ('$E=SO\\cap AN$', '$I=AN\\cap SO$', 'C.GT.DIEM', True), ('chéo nhau', "$d$ và $d'$ chéo nhau", 'O.VTTD', True), ('cắt nhau', "$d$ và $d'$ chéo nhau", 'O.VTTD', False),
         ('$\\arctan\\frac23$', '$33{,}69^\\circ$', None, None), ('', '$a$', None, None),
+        # dấu phẩy thập phân trong công thức
+        ('$1{,}5$', '1,5', None, True), ('1,5', '$1{,}5$', None, True), ('$1{,}5$', '$1,5$', None, True), ('$1{,}6$', '1,5', None, False),
         # đơn vị
         ('$36\\pi$ cm$^2$', '$36\\pi$ (cm²)', None, True), ('$36\\pi\\ \\text{cm}^2$', '$36\\pi$ (cm²)', None, True), ('$35\\pi$ cm$^2$', '$36\\pi$ (cm²)', None, False),
         ('$36\\pi$ cm$^3$', '$36\\pi$ (cm²)', None, None),
@@ -653,7 +656,8 @@ def selftest():
     sl = [(['$AB=AD=a$', '$60^\\circ$'], 'có $AB=a$, $DA=a$, góc bằng $60^{\\circ}$', DAT), (['$AB=AD=a$'], 'có $AB=a$, $AD=2a$', DOC), (['$AB=2a$'], 'có $AB=3a$', TRUOT),
           (['$60^\\circ$'], 'góc bằng $45^\\circ$', TRUOT), (['$A(1;-2;3)$'], 'điểm $A(1;\\,-2;\\,3)$', DAT), (['$A(1;-2;3)$'], 'điểm $A(1;2;3)$', DOC),
           (['26 m', '$8\\,m$'], 'cao $26\\text{ m}$, dài 8 m', DAT), (['$\\dfrac R2$'], 'cách trục $\\frac{R}{2}$', DAT), (["$\\widehat{ABC}=120^\\circ$"], '$\\widehat{CBA}=120^\\circ$', DAT),
-          (["$\\widehat{ABC}=120^\\circ$"], '$\\widehat{BAC}=120^\\circ$', DOC), (['$a$'], 'cạnh $AB=a$', DAT), ([], 'bất kì', DAT), (['50 km'], 'xa $27$ hải lý ($\\approx 50$ km)', DAT), (['50 km'], 'xa $\\approx 51$ km', TRUOT)]
+          (["$\\widehat{ABC}=120^\\circ$"], '$\\widehat{BAC}=120^\\circ$', DOC), (['$a$'], 'cạnh $AB=a$', DAT), ([], 'bất kì', DAT), (['50 km'], 'xa $27$ hải lý ($\\approx 50$ km)', DAT), (['50 km'], 'xa $\\approx 51$ km', TRUOT),
+          (['$AB=1,5$'], 'có $AB=1{,}5$', DAT), (['$AB=1{,}5$'], 'có $AB=1,5$', DAT)]
     for x, chu, k in sl:
         assert con_du(x, chu)[0] == k, (x, chu, con_du(x, chu))
     # 2b. mệnh đề đúng / sai và câu hỏi

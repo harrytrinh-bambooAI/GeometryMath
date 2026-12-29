@@ -1,10 +1,10 @@
 # Hai lệnh AI cho bài kho chưa có: mô tả bài, soạn bài
-Phiên bản: v1.01 · 2026-12-30 · (Dev BE) Justin · thẻ K-GEOSOL264, K-GEOSOL271 · số của lần chạy đầu ở KET-QUA-B10.md
+Phiên bản: v1.02 · 2026-12-30 · (Dev BE) Justin · thẻ K-GEOSOL264, K-GEOSOL271, K-GEOSOL277 · số của lần chạy đầu ở KET-QUA-B10.md
 
 ## 1. Hai lệnh làm gì
 | | Lệnh 1: mô tả bài | Lệnh 2: soạn bài |
 |---|---|---|
-| Tệp | `prompts/mo_ta_bai.v1.00.md`, khuôn `mo_ta.v1.schema.json` | `prompts/soan_cau.v1.05.md`, khuôn `cau.v1_1.schema.json` |
+| Tệp | `prompts/mo_ta_bai.v1.00.md`, khuôn `mo_ta.v1.schema.json` | `prompts/soan_cau.v1.06.md`, khuôn `cau.v1_1.schema.json` |
 | Tin vào | Lời thầy cô | Gói luật theo nhóm dạng, 0–3 bài mẫu, bản mô tả, lời thầy cô, chỗ đứng của phương án đúng |
 | Tin ra | Ý thầy cô, lớp, chương trình, loại câu, hình, số liệu chép đúng, quan hệ, điều hỏi và mã gần nhất của từng ý, kiến thức, chỗ thiếu hay mâu thuẫn, câu hỏi lại, ngoài phạm vi | Kết luận, đề, đáp án, lời giải từng ý, toạ độ để máy tính lại |
 | Khi yêu cầu hỏng | Nêu trong `van_de`, kèm `can_hoi` | `ket_luan` là `thieu-du-kien` hoặc `khong-co-dap-an`, có lí do và đề nghị sửa; không viết đề |
@@ -64,5 +64,6 @@ python3 so_t4.py <S>
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-30 | Lệnh soạn v1.06 và gói tỉ số v1.01 sửa bốn lỗi viết QC đọc ra (K-GEOSOL275): câu đúng / sai thiếu lời yêu cầu, dấu phẩy thập phân trong công thức, điểm tự đặt trùng tên, công thức tỉ số không nêu lí do; từ v1.06 câu mẫu được sửa theo lúc dựng lệnh (`build_lenh.vi_du_1_1`). Chưa gọi AI | (Dev BE) Justin |
 | v1.01 | 2026-12-30 | Sau lần chạy đầu: lệnh soạn v1.05 (kiểu "so" chỉ là số trần); bản mô tả lệch không chặn bước soạn; `so_t4.py` so với đáp án chuẩn và tự so thêm | (Dev BE) Justin |
 | v1.00 | 2026-12-30 | Bản đầu | (Dev BE) Justin |

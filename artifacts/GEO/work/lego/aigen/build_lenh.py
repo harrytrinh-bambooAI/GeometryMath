@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dựng chữ lệnh gửi model và dữ liệu vào cho các phép đo AI soạn đề. Không gọi AI.
-Phiên bản: v1.06 · 2026-12-30 · (Dev BE) Justin
+Phiên bản: v1.07 · 2026-12-30 · (Dev BE) Justin
 Chạy:
   python3 build_lenh.py build      mọi prompts/<lệnh>.md -> prompts/out/<lệnh>.system.txt (điền {{VI_DU}}, {{BANG_MA}})
   python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri] [--bo t3|t4c|t4]
@@ -16,7 +16,8 @@ Tệp lệnh: <soan_cau|cham_cau|mo_ta_bai>.vM.NN.md, mỗi bản một tệp. S
 build từ chối dựng lại một bản đã có run dùng mà chữ khác đi. --lenh bỏ trống thì lấy bản số lớn nhất.
 --vi-tri (chỉ do2): phiếu trắc nghiệm mang thêm vi_tri_dung, rải đều A–D; cần bản lệnh có nói tới trường này.
 --bo t3 (t4c, t4): dùng BENCH-T3 / PHIEU-T3 (T4C, T4) và ghi "bo" vào meta.json; bỏ trống là bộ 100. cham không cần --bo (theo run soạn).
-Lịch sử: v1.06 · 2026-12-30 · soan: chỉ bản mô tả hỏng khuôn hoặc ngoai_pham_vi mới không dựng tin; chỗ lệch khác ghi vào meta mo_ta_canh_bao · Justin
+Lịch sử: v1.07 · 2026-12-30 · từ soan_cau v1.06, câu mẫu có lời yêu cầu đúng / sai và viết 1{,}73 trong công thức · Justin
+         v1.06 · 2026-12-30 · soan: chỉ bản mô tả hỏng khuôn hoặc ngoai_pham_vi mới không dựng tin; chỗ lệch khác ghi vào meta mo_ta_canh_bao · Justin
          v1.05 · 2026-12-30 · phép đo mota, soan, soan: bản mô tả, gói luật theo dạng, bài mẫu; selftest --khong-t4 · Justin
          v1.04 · 2026-12-30 · bộ t4c, t4; tự thử tin soạn và tin giải của hai bộ này · Ben
          v1.03 · 2026-12-29 · in --bo: chọn bộ bài mốc; cham theo bộ của run soạn · Justin
@@ -82,13 +83,19 @@ def vi_du():
     return json.loads((PROMPTS / 'vi_du.v1.json').read_text(encoding='utf-8'))['cau']
 
 
-def vi_du_1_1():
-    """Bốn câu mẫu đổi sang khuôn cau.v1_1."""
+def vi_du_1_1(moi=False):
+    """Bốn câu mẫu đổi sang khuôn cau.v1_1. moi (soan_cau từ v1.06): câu mẫu theo đúng luật viết mới; bản cũ giữ nguyên chữ."""
     out = []
     for v in vi_du():
         c = {'khuon': 'cau.v1_1', 'ket_luan': {'ma': 'co-dap-an', 'ly_do': '', 'de_nghi': ''}}
         c |= {k: x for k, x in v['cau'].items() if k not in ('khuon', 'nhan_bai')}
-        out.append(c | {'y': [{k: x for k, x in y.items() if k != 'nhan'} for y in c['y']]})
+        c |= {'y': [{k: x for k, x in y.items() if k != 'nhan'} for y in c['y']]}
+        if moi:
+            if c['loai_cau'] == 'DS':
+                c['de'] += ' Xét tính đúng, sai của các mệnh đề sau.'
+            t = json.dumps(c, ensure_ascii=False)
+            c = json.loads(re.sub(r'\$[^$]*\$', lambda m: re.sub(r'(?<=\d),(?=\d)', '{,}', m[0]), t))
+        out.append(c)
     return out
 
 
@@ -112,7 +119,7 @@ def render(lenh):
     if '{{BANG_MA}}' in s:
         s = s.replace('{{BANG_MA}}', bang_ma())
     if '{{VI_DU_1_1}}' in s:
-        s = s.replace('{{VI_DU_1_1}}', '\n'.join(json.dumps(c, ensure_ascii=False, separators=(',', ':')) for c in vi_du_1_1()))
+        s = s.replace('{{VI_DU_1_1}}', '\n'.join(json.dumps(c, ensure_ascii=False, separators=(',', ':')) for c in vi_du_1_1(lenh >= 'soan_cau.v1.06')))
     if '{{BANG_MA_MO_TA}}' in s:
         s = s.replace('{{BANG_MA_MO_TA}}', bang_ma('MHDQACO'))
     return s.strip() + '\n'
