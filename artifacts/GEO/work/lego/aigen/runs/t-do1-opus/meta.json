@@ -1,0 +1,11 @@
+{
+ "run_id": "t-do1-opus",
+ "phep_do": "do1",
+ "lenh": "cham_cau.v1.01",
+ "system_file": "prompts/out/cham_cau.v1.01.system.txt",
+ "schema_file": "cham.v1.schema.json",
+ "tap": "test",
+ "nguon_run": null,
+ "system_sha256": "085c45fcd4bdb77719eb1ca89dd43a79969761e73c50b750e38f8299d61b088a",
+ "bench_key": "a36ae0288e37593d9c6b6498c35a17f75d6e6be76f70184dfb87715e094e7886"
+}

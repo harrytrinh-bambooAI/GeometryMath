@@ -1,0 +1,12 @@
+{
+ "run_id": "r3-do2-haiku-dev",
+ "phep_do": "do2",
+ "lenh": "soan_cau.v1.03",
+ "system_file": "prompts/out/soan_cau.v1.03.system.txt",
+ "schema_file": "cau.v1.schema.json",
+ "tap": "dev",
+ "nguon_run": null,
+ "system_sha256": "da0a503a35191ad94e140ee9ab1cab5dd8174473b447837c4a42fadc82f75c7a",
+ "bench_key": "a36ae0288e37593d9c6b6498c35a17f75d6e6be76f70184dfb87715e094e7886",
+ "vi_tri": true
+}
