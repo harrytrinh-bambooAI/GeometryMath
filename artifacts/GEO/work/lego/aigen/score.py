@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Chấm một run đo AI soạn đề theo định nghĩa B9.10 của PLAN-AI-SOAN-DE.md v1.02.
 
-Phiên bản: v1.01 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.02 · 2026-12-29 · (Dev BE) Justin
 Chạy:
   python3 score.py do1 <run_id>                                  đáp án, nhãn so với bài mốc của kho
   python3 score.py do2 <run soạn> --cham <run chấm> [--cham2 <run>]   sáu cổng
   python3 score.py --selftest                                    không mạng; cần CSDL dev (cổng 5, chỉ đọc)
 Ghi runs/<run>/score.json và SCORE.md. Bài không có đầu ra hoặc đầu ra hỏng là trượt, không bỏ khỏi mẫu số.
 Lịch sử:
+  v1.02 · 2026-12-29 · cổng 2 gắn nhãn với chủ đề theo nhãn M của phiếu (bài Oxyz trên khối không còn bị tính là M.KHOI) · Justin
   v1.01 · 2026-12-29 · cổng 5 so phần dẫn + chữ các ý ở cả hai phía; bảng chữ phương án đúng (chỉ báo) · Justin
   v1.00 · 2026-12-29 · bản đầu · Justin
 """
@@ -248,6 +249,12 @@ def gate_cham(o, ch, p):
     return nhan_y_trung(ys, p['y']), nhan_y_trung(ys, p['y'], 2)
 
 
+def nhan_may(p, de, parts, choices, fmt):
+    """Gắn nhãn bằng luật của kho; chủ đề theo phiếu, như kho gắn theo chủ đề của lô nguồn."""
+    topic = 'oxyz' if p['dang'].get('M') == 'M.OXYZ' else 'hhkg'
+    return tag_input.tag({'id': p['phieu'], 'stem': de, 'parts': parts, 'choices': choices, 'format': fmt, 'topic': topic})
+
+
 def do2_item(o, err, ch, cherr, ch2, b, p, kho):
     r = {f'c{i}': None for i in range(1, 7)}
     r.update(c2_may=None, c2_cham=None, c2_nhom=None, dat_tron=False, ly_do={})
@@ -259,7 +266,7 @@ def do2_item(o, err, ch, cherr, ch2, b, p, kho):
         r['ly_do']['c2-c6'] = KHONG
         return r
     parts = [{'id': y['id'], 'text': y['noi_dung']} for y in o['y'] if y['id'] != '_']
-    t = tag_input.tag({'id': p['phieu'], 'stem': o['de'], 'parts': parts, 'choices': o['lua_chon'], 'format': o['loai_cau'], 'topic': 'hhkg'})
+    t = nhan_may(p, o['de'], parts, o['lua_chon'], o['loai_cau'])
     sai = [f"{k} {t[k]} ≠ {p['dang'].get(k)}" for k in 'MHDQ' if t[k] != p['dang'].get(k)]
     r['c2_may'] = not sai
     if ch is not None:
@@ -438,6 +445,11 @@ def selftest():
         broken('e-c', tn, lambda o: o['y'][0]['nhan'].update(C='C.KHONG-CO', O=None), 'nhan_CO')
         broken('e-json', tn, lambda o: '{"khuon":', 'hop_le')
 
+        P = phieu()
+        for m, b in B.items():  # đường gọi của cổng 2 trên chữ đề mốc phải ra đúng M, H, D, Q của phiếu
+            t = nhan_may(P[m], b['de'], b['y_chu'], b['lua_chon'], b['loai_cau'])
+            assert all(t[k] == P[m]['dang'].get(k) for k in 'MHDQ'), (m, {k: t[k] for k in 'MHDQ'}, P[m]['dang'])
+        n += 1
         kho = load_kho()
         soan = {m: check_cau.from_kho(it) for m, it in zip(B, (it for _, it in check_cau.bench_items()))}
         mk_run(runs, 's', 'do2', soan)
@@ -497,7 +509,7 @@ def selftest():
         ok, notes = c3('một đáp án bằng chữ', 1.7320508)
         assert ok is True and 'không so được' in notes[0]
         n += 5
-    print(f'score selftest: {n} ca đạt (do1 100 bài mốc + 5 ca hỏng; do2 100 bài mốc + bảng chữ đúng + 7 ca cổng + 5 ca cổng 3); kho {len(kho)} bài')
+    print(f'score selftest: {n} ca đạt (do1 100 bài mốc + 5 ca hỏng; do2 100 bài mốc + bảng chữ đúng + 7 ca cổng + 5 ca cổng 3; gắn nhãn mốc trùng phiếu 100/100); kho {len(kho)} bài')
 
 
 def main(argv=None):
