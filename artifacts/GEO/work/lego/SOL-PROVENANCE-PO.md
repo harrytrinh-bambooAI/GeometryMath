@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.20 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.21 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -788,9 +788,63 @@ Sự thật đã biết, không phân loại lại: bản lưu `oxd5-116`, `bs2-
 
 Không có điểm nào cần chủ sản phẩm trả lời.
 
+### PO-128 · "Tạo mới với AI" bản mới: loại câu mặc định, chữ gõ tự do, Oxyz, chữ cho thầy cô (29/12; K-GEOSOL221; DESIGN-CHANG-2 v1.00, PLAN-AI-SOAN-DE v1.08, REPORT-AI-GEN v1.01; tất cả TẠM; lời Harry thắng)
+
+Áp cho luồng mới (công tắc `cau-v1`). Chữ lệnh đã đo không đổi; app thích nghi theo lệnh.
+
+| Điểm | Quyết định (TẠM) | Lý do | Cách đổi lại | Mức chắc |
+|---|---|---|---|---|
+| 1 · Loại câu khi thầy cô không nói | **Trắc nghiệm.** Gõ "tự luận" hoặc chọn câu hỏi chứng minh thì ra tự luận bằng luồng mới, luôn "Cần xem lại" | Bộ đo có 57 trắc nghiệm, 27 trả lời ngắn, 16 đúng / sai, 0 tự luận: mặc định phải là loại đã đo. Giữ luồng cũ cho tự luận thì phải nuôi hai luồng và câu ra không qua cổng kiểm nào của luồng mới (bác) | Đổi một mặc định ở chỗ lập phiếu; hoặc công tắc `cu` để về hẳn luồng cũ (chỉ ra tự luận) | Vừa |
+| 2 · Chữ gõ tự do có số liệu | **Không đưa vào phiếu, báo rõ** (câu ở dưới) khi phiên có chữ gõ. Câu báo hiện ở ô trao đổi VÀ là dòng cuối dưới nhãn kiểm của bản nháp (màn 390 px không mở trao đổi vẫn thấy) | Luồng cũ chỉ ra tự luận và không qua cổng; chuyển qua lại theo chữ gõ thì cùng một nút cho hai kiểu kết quả, thầy cô không đoán được (bác). Máy không tách chắc được chữ nào đã thành điều kiện, nên câu báo viết dạng "Nếu …" | Công tắc `cu`; hoặc chặng sau mở bản lệnh mới có chỗ đọc chữ gõ rồi đo lại | Vừa; mất số liệu gõ là rủi ro High, phải nhìn lại sau lượt thầy cô dùng thử |
+| 3 · Bài toạ độ Oxyz | **Giữ chặn** như PO-115 điểm 1 | Mở là đổi quyết định cũ và thêm việc ngoài chặng 2. Lý do cũ "app chưa tạo được" nay yếu đi (60 phiếu thử: nhóm G09 đạt 5 / 6, G10 đạt 6 / 6), nhưng chưa thử Oxyz qua app | Bỏ chặn ở máy chủ, trả lại nút ở màn, thử khói Oxyz; cần PO mới thay PO-115 điểm 1 | Cao |
+| 4 · Chữ cho thầy cô | Chữ ở danh sách dưới | "Đã kiểm bằng máy" chỉ nói về đáp số; dòng ngay dưới nói kiểm bằng gì. Cổng không kiểm từng bước lời giải; 27 / 60 câu thử không có phép tính để máy tính lại | Đổi chuỗi ở máy chủ và web | Vừa |
+
+**Chữ đã chốt** (điểm 4 và câu báo của điểm 2)
+
+Nhãn:
+- Đạt: **"Đáp số: đã kiểm bằng máy"** (xanh). Chỉ cho nháp của luồng mới; nháp khác giữ "Đáp số: đã kiểm chứng" và "Máy chưa kiểm".
+- Trượt: **"Cần xem lại"** (vàng). Các dòng dưới nhãn không lặp lại chữ "Cần xem lại".
+- Băng "Lời giải của AI — cần thầy cô kiểm lại" và dấu "AI soạn 100%" giữ nguyên (PO-111, PO-121), kể cả khi nhãn đạt.
+
+Dòng dưới nhãn đạt (chọn một):
+- Máy tính lại được, không phải câu đúng / sai: "Máy tính lại đúng đáp số, và AI giải lại độc lập cũng ra như vậy."
+- Không có phép tính để máy tính lại: "AI giải lại độc lập ra cùng đáp án. Câu này máy không tính lại được, thầy cô nên xem kỹ."
+- Câu đúng / sai có máy tính lại: "AI giải lại độc lập ra cùng đáp án. Máy chỉ tính lại được số liệu, chưa kiểm từng mệnh đề." (máy không so được số với chữ mệnh đề, nên không được ghi "máy tính lại đúng đáp số").
+
+Dòng dưới nhãn "Cần xem lại" (nhiều lý do thì nối):
+- "Máy tính lại không khớp đáp số."
+- "AI giải lại ra đáp án khác." hoặc "AI giải lại ra đáp án khác ở ý b."
+- "AI giải lại thấy đề có thể thiếu dữ kiện."
+- "AI giải lại thấy các dữ kiện của đề mâu thuẫn nhau."
+- "AI giải lại thấy có thể có nhiều đáp án đúng."
+- "AI giải lại thấy đáp án có thể đổi theo cách làm tròn."
+- "Chưa cho AI giải lại được để đối chiếu."
+- "Đề gần giống bài <mã bài> đã có trong kho."
+- "Câu tự luận: máy chưa kiểm được phần lập luận."
+- Điều AI soạn tự ghi là chưa chắc (tối đa 3 mục): "AI còn chưa chắc: …"
+
+Câu báo chữ gõ (điểm 2):
+- "Đề được soạn theo các điều kiện đã chọn. Số liệu hoặc yêu cầu riêng thầy cô gõ có thể chưa được dùng; thầy cô xem lại đề, cần thì bấm \"Chỉnh đề\" để sửa."
+
+Chữ chờ:
+- "AI đang soạn và kiểm đề, thường khoảng nửa phút, có khi lâu hơn…"
+
+Câu báo khi không ra được đề (không tạo nháp, giữ nguyên điều kiện đã chọn):
+- AI hỏng hai lần, hết giờ hoặc lỗi gọi: "Chưa tạo được đề. Các điều kiện đã chọn vẫn còn, thầy cô bấm tạo lại."
+- Hai lần vẫn sai hình hoặc đáy đã chọn: giữ câu đang dùng "AI đã ra đề hai lần vẫn sai điều kiện (…)".
+- AI từ chối hai lần: "AI không soạn được đề với yêu cầu này. Thầy cô đổi điều kiện rồi tạo lại."
+
+Ai phải đổi gì: Dev BE (BE-3) dùng đúng các chuỗi trên, thay các chuỗi ở DESIGN-CHANG-2 mục 3.5, 5.5, 6.3; thêm ca so chuỗi, gồm ca câu đúng / sai. Dev FE: nhãn đạt, hiện dòng dưới nhãn cả khi đạt, chữ chờ; việc này phải xong trước khi bật cho thầy cô (thiếu thì thầy cô không thấy kiểm bằng gì và câu báo chữ gõ).
+
+**Điều phải nói với Harry:**
+1. Không nói loại câu thì nay ra trắc nghiệm, không còn ra tự luận; muốn tự luận thì gõ "tự luận", câu đó luôn "Cần xem lại".
+2. Số liệu gõ tay (ví dụ "SA = a√3/2") chưa được dùng khi tạo mới; app báo và để thầy cô sửa đề. Oxyz vẫn chưa tạo mới được.
+3. "Đã kiểm bằng máy" là kiểm đáp số, không kiểm từng bước; có câu chỉ dựa vào một lượt AI giải lại.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.21 | 2026-12-29 | Thêm PO-128: chốt tạm loại câu mặc định (trắc nghiệm), chữ gõ tự do (báo rõ, không đưa vào phiếu), giữ chặn Oxyz, chữ nhãn và câu báo của luồng "Tạo mới với AI" bản mới (K-GEOSOL221) | (PO) Mia |
 | v1.20 | 2026-12-29 | Thêm PO-127: lượt bấm 4 không có điểm sửa ngay; BUG-S4-16 vào NỢ-SOL-S4-22; nhận BUG-S4-18, NX-11, NX-12, AC-S4-68, 71; ghi nợ NỢ-SOL-S4-24, 25; danh sách điều phải nói khi demo (K-GEOSOL174) | (PO) Mia |
 | v1.19 | 2026-12-29 | Thêm PO-126: ghi nợ NỢ-SOL-S4-22 (sổ lời giải dùng chung) và 23 (nhãn nguồn ở hai màn thư viện), đổi câu báo "Chưa lưu thay đổi" (thay câu ở PO-125 điểm 2); nhận BUG-S4-14, 15, AC-S4-149; mở rộng NỢ-SOL-S4-21 (K-GEOSOL166) | (PO) Mia |
 | v1.18 | 2026-12-29 | Thêm PO-125: sửa ngay cảnh báo cờ trên bản nháp, BUG-S4-12 (báo chưa lưu), NG-13, NG-14; nhận thẻ giả lập, bản lưu không đáp số, NG-12; ghi nợ NỢ-SOL-S4-18…21 (K-GEOSOL162) | (PO) Mia |
