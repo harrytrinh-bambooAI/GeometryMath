@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Kiểm một câu theo khuôn cau.v1 (cau.v1.schema.json) + luật máy; đổi bài kho sang khuôn để thử độ phủ.
-Phiên bản: v1.00 · 2026-12-29 · (Delivery Lead) Jarvis
+Phiên bản: v1.01 · 2026-12-29 · (Dev BE) Justin
 Chạy:
   python3 check_cau.py --selftest        tự thử: câu đúng qua, 8 kiểu câu hỏng bị bắt đúng luật
   python3 check_cau.py --bench           đổi 100 bài mốc (BENCH-100.jsonl) sang khuôn rồi kiểm
+  python3 check_cau.py --bench --bo t3  như trên với bộ thử T3 (BENCH-T3.jsonl)
   python3 check_cau.py --kho             đổi MỌI bài kho đang nạp ở CSDL dev sang khuôn rồi kiểm (chỉ đọc)
   python3 check_cau.py <tệp.jsonl>       kiểm tệp kết quả AI soạn, mỗi dòng một câu
 Không gọi AI. Thoát 0 khi không có lỗi.
@@ -13,7 +14,8 @@ Luật máy (ngoài khuôn):
   R04 mỗi ý có ít nhất 1 bước, bước không rỗng, cả bài không quá 40 bước
   R05 mã nhãn có trong taxonomy.json                         R06 mỗi ý có nhãn C hoặc O
   R07 có giá trị kết quả (trừ ý chỉ chứng minh)              R08 phần kiem_may tự khớp (tên điểm, 3 toạ độ)
-Lịch sử: v1.00 · 2026-12-29 · bản đầu · Jarvis
+Lịch sử: v1.01 · 2026-12-29 · chọn bộ bài mốc: tep_bo, --bench --bo t3 · Justin
+         v1.00 · 2026-12-29 · bản đầu · Jarvis
 """
 import copy, json, re, subprocess, sys
 from collections import Counter
@@ -155,8 +157,18 @@ def from_kho(it):
             'kiem_may': {'don_vi': 'so', 'diem': [], 'hoi': []}, 'chua_chac': []}
 
 
-def bench_items():
-    for line in (HERE / 'BENCH-100.jsonl').read_text(encoding='utf-8').splitlines():
+BO = {None: '100', 't3': 'T3'}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
+
+
+def tep_bo(bo=None):
+    """-> (tệp bài mốc, tệp phiếu) của một bộ."""
+    if bo not in BO:
+        sys.exit(f'không có bộ {bo!r}, chỉ có: {[b for b in BO if b]}')
+    return HERE / f'BENCH-{BO[bo]}.jsonl', HERE / f'PHIEU-{BO[bo]}.jsonl'
+
+
+def bench_items(bo=None):
+    for line in tep_bo(bo)[0].read_text(encoding='utf-8').splitlines():
         b = json.loads(line)
         yield b['code'], {'format': b['loai_cau'], 'lop': b['lop'], 'stem': b['de'], 'parts': b['y_chu'], 'choices': b['lua_chon'],
                           'answer': b['dap_an'], 'labels': b['nhan_bai'], 'y': b['y'],
@@ -224,7 +236,8 @@ def main(argv):
     if '--selftest' in argv:
         return selftest()
     if '--bench' in argv:
-        ok = report(((c, from_kho(it)) for c, it in bench_items()), 'Bộ mốc đổi sang khuôn cau.v1')
+        bo = argv[argv.index('--bo') + 1] if '--bo' in argv else None
+        ok = report(((c, from_kho(it)) for c, it in bench_items(bo)), 'Bộ mốc đổi sang khuôn cau.v1')
     elif '--kho' in argv:
         ok = report(((c, from_kho(it)) for c, it in kho_items()), 'Cả kho đổi sang khuôn cau.v1')
     else:

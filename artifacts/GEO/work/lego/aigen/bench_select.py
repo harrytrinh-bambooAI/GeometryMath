@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Chọn bộ bài mốc để đo AI soạn đề (BENCH-100) từ kho đang nạp ở CSDL dev.
-Phiên bản: v1.00 · 2026-12-29 · (Delivery Lead) Jarvis
+Phiên bản: v1.01 · 2026-12-29 · (Dev BE) Justin
 Chạy: python3 bench_select.py [--check]   -> BENCH-100.jsonl, PHIEU-100.jsonl (cùng thư mục)
+  python3 bench_select.py --bo t3 [--check]  -> BENCH-T3.jsonl, PHIEU-T3.jsonl: bộ thử mới 60 bài (C001..C060),
+      không lấy bài nào của BENCH-100 và 4 bài mẫu trong lệnh; ưu tiên dạng mịn BENCH-100 chưa có (PLAN B9.12).
+      Bài kho đổi sang khuôn cau.v1 mà không qua check_cau (ví dụ hai phương án trùng chữ) thì không làm ứng viên.
   --check : không ghi tệp; chọn lại rồi so với BENCH-100.jsonl đang có (kỳ vọng giống hệt).
 Chỉ đọc CSDL (127.0.0.1:54329, geo_dev). Không gọi AI. Hạt giống cố định nên chạy lại ra đúng danh sách cũ
 chừng nào kho chưa đổi.
@@ -10,7 +13,8 @@ chừng nào kho chưa đổi.
   không dùng đáp án tính lại; thuộc chương trình hiện hành (không mang dấu "lớp 12, chương trình cũ");
   nhãn dạng không còn chỗ ngờ; lời giải xếp loại đầy đủ;
   đề không dựa vào hình vẽ.
-Lịch sử: v1.00 · 2026-12-29 · bản đầu · Jarvis
+Lịch sử: v1.01 · 2026-12-29 · --bo t3: bộ thử T3 · Justin
+         v1.00 · 2026-12-29 · bản đầu · Jarvis
 """
 import hashlib, json, subprocess, sys
 from collections import Counter, defaultdict
@@ -34,6 +38,12 @@ GROUPS = [
     ('G10', 'Oxyz: khoảng cách, góc, cực trị', ['O.KC', 'O.GOC', 'O.CUC-TRI'], (2, 5, 3)),
 ]
 PER_GROUP, DEV_PER_GROUP = 10, 4
+
+SEED_T3 = 'geo-bench-t3-v1'
+# (DS, TLN, TN) của bộ T3, mỗi nhóm 6 bài; cộng DS 11, TLN 18, TN 31
+T3_QUOTA = {'G01': (2, 1, 3), 'G02': (0, 3, 3), 'G03': (3, 2, 1), 'G04': (1, 1, 4), 'G05': (0, 3, 3),
+            'G06': (1, 1, 4), 'G07': (0, 0, 6), 'G08': (0, 3, 3), 'G09': (2, 2, 2), 'G10': (2, 2, 2)}
+BAI_MAU = {'lop11c7-pnl-p15-trcnghimc19', 'oxyz-060', 'thithu-2025-gialai10-p4-phaniiicau1', 'l11d3-41'}  # prompts/vi_du.v1.json
 
 SQL = r"""
 select coalesce(json_agg(row_to_json(t)), '[]') from (
@@ -107,7 +117,8 @@ def pick(cands, n, used_fine, used_lot):
     return out
 
 
-def select():
+def load_pool():
+    """-> (mọi bài đủ điều kiện, {nhóm: bài})"""
     raw = subprocess.run(PSQL + [SQL], capture_output=True, text=True, check=True).stdout
     pool = json.loads(raw)
     by = defaultdict(list)
@@ -115,6 +126,11 @@ def select():
         g = group_of(it)
         if g:
             by[g].append(it)
+    return pool, by
+
+
+def select():
+    pool, by = load_pool()
     chosen = []
     for gid, gname, _, (n_ds, n_tln, n_tn) in GROUPS:
         cands = sorted(by[gid], key=lambda it: h(SEED, it['code']))
@@ -169,7 +185,75 @@ def dump(rows):
     return ''.join(json.dumps(r, ensure_ascii=False, sort_keys=True) + '\n' for r in rows)
 
 
+def select_t3():
+    """-> ([(nhóm, tên, bài, cỡ nhóm)], [(nhóm, chữ bù, số dạng mới, số dạng đã gặp)])"""
+    import check_cau
+    bench = [json.loads(l) for l in (HERE / 'BENCH-100.jsonl').read_text(encoding='utf-8').splitlines()]
+    used = {b['code'] for b in bench} | BAI_MAU
+    seen = {fine_key({'y': [b['y'][0] | {'form': b['y'][0]['dang']}]}) for b in bench}
+    _, by = load_pool()
+    hong = {it['code'] for items in by.values() for it in items
+            if it['code'] not in used and check_cau.check(check_cau.from_kho(it))}
+    print(f'loại vì không qua khuôn cau.v1: {sorted(hong)}')
+    used |= hong
+    chosen, info = [], []
+    for gid, gname, _, _ in GROUPS:
+        cands = sorted((it for it in by[gid] if it['code'] not in used), key=lambda it: h(SEED_T3, it['code']))
+        used_fine, used_lot = Counter(), Counter()
+        got = []
+
+        def take(fmts, n):  # dạng chưa gặp trước, thiếu mới lấy dạng BENCH-100 đã có
+            out = []
+            for old in (False, True):
+                out += pick([c for c in cands if c['format'] in fmts and (fine_key(c) in seen) == old and c not in got + out],
+                            n - len(out), used_fine, used_lot)
+            return out
+
+        for fmt, n in zip(('DS', 'TLN', 'TN'), T3_QUOTA[gid]):
+            got += take((fmt,), n)
+        bu = ''
+        if len(got) < 6:
+            thieu = [f'{fmt} thiếu {n - sum(c["format"] == fmt for c in got)}'
+                     for fmt, n in zip(('DS', 'TLN', 'TN'), T3_QUOTA[gid]) if sum(c['format'] == fmt for c in got) < n]
+            them = take(('DS', 'TLN', 'TN'), 6 - len(got))
+            got += them
+            bu = f"{', '.join(thieu)} -> bù {dict(Counter(c['format'] for c in them))}"
+        if len(got) != 6:
+            sys.exit(f'{gid}: chỉ chọn được {len(got)}/6')
+        old = sum(fine_key(c) in seen for c in got)
+        chosen += [(gid, gname, it, len(cands)) for it in got]
+        info.append((gid, bu, len(got) - old, old))
+    return chosen, info
+
+
+def main_t3(argv):
+    chosen, info = select_t3()
+    bench = [bench_row(i + 1, gid, gname, 'test', it, n) | {'ma': f'C{i + 1:03d}'} for i, (gid, gname, it, n) in enumerate(chosen)]
+    texts = {'BENCH-T3.jsonl': dump(bench), 'PHIEU-T3.jsonl': dump([phieu_row(b) for b in bench])}
+    key = hashlib.sha256(texts['BENCH-T3.jsonl'].encode()).hexdigest()
+    check = '--check' in argv
+    same = True
+    for name, text in texts.items():
+        if check:
+            same &= (HERE / name).exists() and (HERE / name).read_text(encoding='utf-8') == text
+        else:
+            (HERE / name).write_text(text, encoding='utf-8')
+    for gid, bu, new, old in info:
+        rows = [b for b in bench if b['nhom'] == gid]
+        f = Counter(b['loai_cau'] for b in rows)
+        print(f"{gid}: {len(rows)} bài (còn {rows[0]['co_nhom']}) · DS {f['DS']} · TLN {f['TLN']} · TN {f['TN']} "
+              f"· dạng mới {new} · dạng đã gặp {old} · {len({lot(b['code']) for b in rows})} lô nguồn · {bu or 'không bù'}")
+    print(f"tổng {len(bench)} · loại câu {dict(Counter(b['loai_cau'] for b in bench))} · bench_key {key[:16]}")
+    if check:
+        print(f'chọn lại: {"GIỐNG" if same else "KHÁC"} hai tệp đang có')
+        sys.exit(0 if same else 1)
+
+
 def main(argv):
+    if '--bo' in argv:
+        if argv[argv.index('--bo') + 1:][:1] != ['t3']:
+            sys.exit('--bo chỉ nhận t3')
+        return main_t3(argv)
     pool, chosen = select()
     bench = [bench_row(i + 1, *c) for i, c in enumerate(chosen)]
     phieu = [phieu_row(b) for b in bench]

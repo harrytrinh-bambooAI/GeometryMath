@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Dựng chữ lệnh gửi model và dữ liệu vào cho các phép đo AI soạn đề. Không gọi AI.
-Phiên bản: v1.02 · 2026-12-29 · (Tech Lead) Ben
+Phiên bản: v1.03 · 2026-12-29 · (Dev BE) Justin
 Chạy:
   python3 build_lenh.py build      mọi prompts/<lệnh>.md -> prompts/out/<lệnh>.system.txt (điền {{VI_DU}}, {{BANG_MA}})
-  python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri]
+  python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri] [--bo t3]
                                    -> runs/<run_id>/meta.json và runs/<run_id>/in/<ma>.json
   python3 build_lenh.py selftest   thoát 0 khi mẫu đúng, tin người dùng không lộ bài mốc, lệnh không còn chỗ chèn
 do1 = giải bài mốc (cham_cau) · do2 = soạn theo phiếu (soan_cau) · cham = giải câu AI soạn (cham_cau, cần --tu).
 Tệp lệnh: <soan_cau|cham_cau>.vM.NN.md, mỗi bản một tệp. Sửa lệnh = chép bản mới nhất sang số kế tiếp rồi sửa ở đó;
 build từ chối dựng lại một bản đã có run dùng mà chữ khác đi. --lenh bỏ trống thì lấy bản số lớn nhất.
 --vi-tri (chỉ do2): phiếu trắc nghiệm mang thêm vi_tri_dung, rải đều A–D; cần bản lệnh có nói tới trường này.
-Lịch sử: v1.02 · 2026-12-29 · in --vi-tri: giao sẵn chữ của phương án đúng cho phiếu trắc nghiệm · Ben
+--bo t3: dùng BENCH-T3 / PHIEU-T3 và ghi "bo" vào meta.json; bỏ trống là bộ 100. cham không cần --bo (theo run soạn).
+Lịch sử: v1.03 · 2026-12-29 · in --bo: chọn bộ bài mốc; cham theo bộ của run soạn · Justin
+         v1.02 · 2026-12-29 · in --vi-tri: giao sẵn chữ của phương án đúng cho phiếu trắc nghiệm · Ben
          v1.01 · 2026-12-29 · tên lệnh theo vM.NN, chọn bản mới nhất, khoá bản đã có run · Ben
          v1.00 · 2026-12-29 · bản đầu · Ben
 """
@@ -151,7 +153,7 @@ def tins(phep_do, bench, phieu, tu=None, vi_tri=False):
     return users, bo_qua
 
 
-def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS, vi_tri=False):
+def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS, vi_tri=False, bo=None):
     lenh = lenh or lenh_co(HO[phep_do])[-1]
     if lenh not in lenh_co(HO[phep_do]):
         sys.exit(f'phép đo {phep_do} chỉ dùng lệnh {lenh_co(HO[phep_do])}')
@@ -167,8 +169,15 @@ def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS, vi_tri=False):
     system = OUT / f'{lenh}.system.txt'
     if not system.exists() or system.read_text(encoding='utf-8') != render(lenh):
         sys.exit(f'{system.name} chưa dựng hoặc cũ hơn nguồn, chạy: python3 build_lenh.py build')
-    bench = [b for b in rows(BENCH) if tap in ('all', b['tap'])]
-    users, bo_qua = tins(phep_do, bench, rows(PHIEU), runs / tu if tu else None, vi_tri)
+    if tu:  # run chấm dùng đúng bộ của run soạn
+        nguon = runs / tu / 'meta.json'
+        bo_nguon = json.loads(nguon.read_text(encoding='utf-8')).get('bo') if nguon.exists() else None
+        if bo and bo != bo_nguon:
+            sys.exit(f'--bo {bo} khác bộ của run soạn {tu} ({bo_nguon or "100"})')
+        bo = bo_nguon
+    tep_bench, tep_phieu = check_cau.tep_bo(bo)
+    bench = [b for b in rows(tep_bench) if tap in ('all', b['tap'])]
+    users, bo_qua = tins(phep_do, bench, rows(tep_phieu), runs / tu if tu else None, vi_tri)
     (d / 'in').mkdir(parents=True, exist_ok=True)
     for f in (d / 'in').glob('*.json'):
         f.unlink()
@@ -176,7 +185,9 @@ def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS, vi_tri=False):
         (d / 'in' / f'{ma}.json').write_text(json.dumps({'ma': ma, 'user': u}, ensure_ascii=False), encoding='utf-8')
     meta = {'run_id': run, 'phep_do': phep_do, 'lenh': lenh, 'system_file': f'prompts/out/{lenh}.system.txt',
             'schema_file': SCHEMA[HO[phep_do]], 'tap': tap, 'nguon_run': tu, 'system_sha256': sha(system.read_bytes()),
-            'bench_key': sha(BENCH.read_bytes())}
+            'bench_key': sha(tep_bench.read_bytes())}
+    if bo:
+        meta['bo'] = bo
     if vi_tri:
         meta['vi_tri'] = True
     if phep_do == 'cham':
@@ -369,6 +380,33 @@ def selftest():
             assert gia[m]['nhan_bai']['M'] not in u, m
         print('cham: 3 tin từ run giả không chứa bước, giá trị, nhãn; 97 tệp thiếu hoặc hỏng ghi vào bo_qua')
 
+    # 5b. bộ thử khác (--bo t3): đọc đúng tệp, meta ghi bộ, run chấm theo bộ của run soạn
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        b3, p3 = (rows(x) for x in check_cau.tep_bo('t3'))
+        assert len(b3) == len(p3) == 60 and not {b['code'] for b in b3} & (codes | {v['code'] for v in vd})
+        d, meta = make_in('do2', 'test', 'S3', moi, runs=t, vi_tri=True, bo='t3')
+        assert meta['bo'] == 't3' and meta['bench_key'] == sha(check_cau.tep_bo('t3')[0].read_bytes())
+        assert {f.stem for f in (d / 'in').glob('*.json')} == {b['ma'] for b in b3}
+        for lenh in lenh_co():
+            s = render(lenh)
+            assert not [b['ma'] for b in b3 if b['code'] in s or b['de'] in s], lenh
+        assert 'bo' not in make_in('do2', 'dev', 'S100', runs=t)[1]
+        (d / 'out').mkdir()
+        ma0, c = b3[0]['ma'], check_cau.from_kho(next(check_cau.bench_items('t3'))[1])
+        (d / 'out' / f'{ma0}.json').write_text(json.dumps(c, ensure_ascii=False), encoding='utf-8')
+        dc, mc = make_in('cham', 'all', 'C3', tu='S3', runs=t)
+        assert mc['bo'] == 't3' and [f.stem for f in (dc / 'in').glob('*.json')] == [ma0] and len(mc['bo_qua']) == 59
+        for tu, bo in (('S100', 't3'),):
+            (t / tu / 'out').mkdir()
+            try:
+                make_in('cham', 'all', 'C-SAI', tu=tu, runs=t, bo=bo)
+            except SystemExit as e:
+                assert 'bộ' in str(e.code), e.code
+            else:
+                raise AssertionError('--bo khác bộ của run soạn mà không bị từ chối')
+    print('bộ t3: 60 tin, meta ghi bộ, lệnh không mang đề T3; run chấm theo bộ của run soạn')
+
     # 6. khuôn chấm
     khuon = json.loads((HERE / 'cham.v1.schema.json').read_text(encoding='utf-8'))
     mau = {'khuon': 'cham.v1', 'y': [{'id': '_', 'nhan': {'A': 'A.TINH', 'C': 'C.TT.KHOI', 'O': None, 'P': []}, 'buoc': ['$V=a^3$.'],
@@ -394,9 +432,10 @@ def main():
     p.add_argument('--lenh', choices=lenh_co())
     p.add_argument('--tu')
     p.add_argument('--vi-tri', action='store_true')
+    p.add_argument('--bo', choices=[b for b in check_cau.BO if b])
     a = ap.parse_args()
     if a.cmd == 'in':
-        d, meta = make_in(a.phep_do, a.tap, a.run, a.lenh, a.tu, vi_tri=a.vi_tri)
+        d, meta = make_in(a.phep_do, a.tap, a.run, a.lenh, a.tu, vi_tri=a.vi_tri, bo=a.bo)
         print(f"{d}: {len(list((d / 'in').glob('*.json')))} tin · lệnh {meta['lenh']} · bỏ qua {len(meta.get('bo_qua', []))}")
     else:
         {'build': build, 'selftest': selftest}[a.cmd]()

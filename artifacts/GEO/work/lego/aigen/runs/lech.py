@@ -1,7 +1,9 @@
 # lech.py <run soạn> <run chấm> <mã,mã…> → với từng mã: nhãn phiếu, nhãn người chấm, câu hỏi (đuôi đề), đáp án hai bên
+# Phiên bản: v1.01 · 2026-12-29 · (Dev BE) Justin · Lịch sử: v1.01 · 2026-12-29 · phiếu theo meta.json của run soạn (bộ 100 hoặc T3) · Justin
 import json, sys
 A='artifacts/GEO/work/lego/aigen'
-ph={json.loads(l)['phieu']:json.loads(l) for l in open(f'{A}/PHIEU-100.jsonl')}
+bo=json.load(open(f'{A}/runs/{sys.argv[1]}/meta.json')).get('bo')
+ph={json.loads(l)['phieu']:json.loads(l) for l in open(f"{A}/PHIEU-{'T3' if bo=='t3' else '100'}.jsonl")}
 for m in sys.argv[3].split(','):
     o=json.load(open(f'{A}/runs/{sys.argv[1]}/out/{m}.json')); c=json.load(open(f'{A}/runs/{sys.argv[2]}/out/{m}.json')); p=ph[m]
     cy={y['id']:y for y in c['y']}

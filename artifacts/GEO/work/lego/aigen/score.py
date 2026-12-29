@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Chấm một run đo AI soạn đề theo định nghĩa B9.10 của PLAN-AI-SOAN-DE.md v1.02.
 
-Phiên bản: v1.02 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.03 · 2026-12-29 · (Dev BE) Justin
 Chạy:
   python3 score.py do1 <run_id>                                  đáp án, nhãn so với bài mốc của kho
   python3 score.py do2 <run soạn> --cham <run chấm> [--cham2 <run>]   sáu cổng
   python3 score.py --selftest                                    không mạng; cần CSDL dev (cổng 5, chỉ đọc)
 Ghi runs/<run>/score.json và SCORE.md. Bài không có đầu ra hoặc đầu ra hỏng là trượt, không bỏ khỏi mẫu số.
+Bộ bài mốc lấy theo trường "bo" trong meta.json của run soạn (không có thì bộ 100).
 Lịch sử:
+  v1.03 · 2026-12-29 · chấm được bộ thử T3, theo meta.json của run soạn · Justin
   v1.02 · 2026-12-29 · cổng 2 gắn nhãn với chủ đề theo nhãn M của phiếu (bài Oxyz trên khối không còn bị tính là M.KHOI) · Justin
   v1.01 · 2026-12-29 · cổng 5 so phần dẫn + chữ các ý ở cả hai phía; bảng chữ phương án đúng (chỉ báo) · Justin
   v1.00 · 2026-12-29 · bản đầu · Justin
@@ -27,12 +29,12 @@ def cham_schema():
     return json.loads((HERE / 'cham.v1.schema.json').read_text(encoding='utf-8'))
 
 
-def bench():
-    return {b['ma']: b for b in map(json.loads, (HERE / 'BENCH-100.jsonl').read_text(encoding='utf-8').splitlines())}
+def bench(bo=None):
+    return {b['ma']: b for b in map(json.loads, check_cau.tep_bo(bo)[0].read_text(encoding='utf-8').splitlines())}
 
 
-def phieu():
-    return {p['phieu']: p for p in map(json.loads, (HERE / 'PHIEU-100.jsonl').read_text(encoding='utf-8').splitlines())}
+def phieu(bo=None):
+    return {p['phieu']: p for p in map(json.loads, check_cau.tep_bo(bo)[1].read_text(encoding='utf-8').splitlines())}
 
 
 def cham_from_bench(b):
@@ -361,8 +363,8 @@ def report(d, run_id, phep, res, B, extra):
 
 
 def score_do1(runs, run_id):
-    d, _, mas = load_run(runs, run_id)
-    B, res = bench(), {}
+    d, meta, mas = load_run(runs, run_id)
+    B, res = bench(meta.get('bo')), {}
     for m in mas:
         o, err = read_cham(d, m)
         res[m] = do1_item(B[m], o)
@@ -372,15 +374,15 @@ def score_do1(runs, run_id):
 
 
 def score_do2(runs, run_id, cham, cham2=None, kho=None):
-    d, _, mas = load_run(runs, run_id)
-    graders = []
+    d, meta_soan, mas = load_run(runs, run_id)
+    bo, graders = meta_soan.get('bo'), []
     for c in (cham, cham2):
         if c:
             cd, meta, _ = load_run(runs, c)
             if meta.get('nguon_run') != run_id:
                 sys.exit(f"run chấm {c} có nguon_run={meta.get('nguon_run')!r}, không phải {run_id!r}")
             graders.append(cd)
-    B, P, kho, res = bench(), phieu(), kho or load_kho(), {}
+    B, P, kho, res = bench(bo), phieu(bo), kho or load_kho(), {}
     for m in mas:
         o, err = read_out(d, m)
         ch, cherr = read_cham(graders[0], m)
@@ -509,6 +511,18 @@ def selftest():
         ok, notes = c3('một đáp án bằng chữ', 1.7320508)
         assert ok is True and 'không so được' in notes[0]
         n += 5
+    with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+        runs = Path(tmp)
+        B3 = bench('t3')
+        good3 = {m: cham_from_bench(b) for m, b in B3.items()}
+        for run, phep, outs, nguon in (('d3', 'do1', good3, None), ('s3', 'do2', {m: check_cau.from_kho(it) for m, (_, it) in zip(B3, check_cau.bench_items('t3'))}, None),
+                                       ('ch3', 'cham', good3, 's3')):
+            mk_run(runs, run, phep, outs, nguon)
+            meta = json.loads((runs / run / 'meta.json').read_text())
+            (runs / run / 'meta.json').write_text(json.dumps(meta | {'bo': 't3'}))
+        assert score_do1(runs, 'd3')['tong']['dap_an'] == {'dat': 60, 'tong': 60}
+        assert score_do2(runs, 's3', 'ch3', kho=kho)['tong']['c4'] == {'dat': 60, 'tong': 60}
+    print(f'score selftest: bộ t3 theo meta.json của run: do1 và do2 60/60')
     print(f'score selftest: {n} ca đạt (do1 100 bài mốc + 5 ca hỏng; do2 100 bài mốc + bảng chữ đúng + 7 ca cổng + 5 ca cổng 3; gắn nhãn mốc trùng phiếu 100/100); kho {len(kho)} bài')
 
 

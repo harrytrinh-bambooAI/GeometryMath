@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """bang.py: in các bảng số của báo cáo AI-GEN từ tệp điểm (score*.json) và tệp ghi lượt gọi (usage.jsonl).
 Không chấm lại, không gọi model: chỉ đọc và xếp bảng, để mọi số trong báo cáo đều do máy in ra.
-Phiên bản: v1.00 · 2026-12-29 · (Delivery Lead) Jarvis Main
+Phiên bản: v1.01 · 2026-12-29 · (Dev BE) Justin
+Lịch sử: v1.01 · 2026-12-29 · bộ bài mốc theo meta.json của run soạn · Justin
+         v1.00 · 2026-12-29 · bản đầu · Jarvis Main
 Dùng: python3 bang.py            (in mọi bảng)
       python3 bang.py chinh|cham|phu|do1|soan|capmu|vong|tien|ktc"""
 import json, math, os, sys, collections
@@ -9,8 +11,19 @@ import json, math, os, sys, collections
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(A, 'runs')
 J = lambda p: json.load(open(p, encoding='utf-8'))
-BENCH = {json.loads(l)['ma']: json.loads(l) for l in open(os.path.join(A, 'BENCH-100.jsonl'), encoding='utf-8')}
-TEN_NHOM = {b['nhom']: b['ten_nhom'] for b in BENCH.values()}
+sys.path.insert(0, A)
+sys.dont_write_bytecode = True
+import check_cau  # noqa: E402
+
+
+def bench_cua(run):
+    """(bài mốc theo mã, tên nhóm) của bộ mà run soạn đã dùng."""
+    p = os.path.join(R, run, 'meta.json')
+    tep = check_cau.tep_bo(J(p).get('bo') if os.path.exists(p) else None)[0]
+    B = {b['ma']: b for b in map(json.loads, open(tep, encoding='utf-8'))}
+    return B, {b['nhom']: b['ten_nhom'] for b in B.values()}
+
+
 CONG = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'dat_tron']
 TEN = {'c1': 'Đúng khuôn', 'c2': 'Đúng dạng', 'c3': 'Máy tính lại', 'c4': 'Giải độc lập khớp', 'c5': 'Không chép', 'c6': 'Ngang bài mốc', 'dat_tron': 'Đạt trọn'}
 
@@ -53,6 +66,7 @@ def dem(bai, f):
 
 def chinh():
     s = score('t-do2-sonnet', 't-cham-opus-sonnet')
+    BENCH, TEN_NHOM = bench_cua('t-do2-sonnet')
     print('### Nhánh chính: Sonnet 5.6 qua API + soan_cau.v1.02, 60 phiếu thử, trọng tài Opus\n')
     nguong = {'c1': '≥ 57', 'c2': '≥ 54', 'dat_tron': '≥ 48'}
     print(table(['Cổng', 'Đạt', 'Ngưỡng đã chốt'], [[TEN[k], cell(s['tong'], k), nguong.get(k, '—')] for k in CONG]))
@@ -191,6 +205,7 @@ def capmu():
 def phu():
     print('### Cổng "máy tính lại" phủ tới đâu (60 câu của nhánh chính)\n')
     s = score('t-do2-sonnet', 't-cham-opus-sonnet'); rows = collections.OrderedDict()
+    BENCH, TEN_NHOM = bench_cua('t-do2-sonnet')
     tong = [0, 0, 0, 0]
     for m in sorted(s['bai']):
         o = J(os.path.join(R, 't-do2-sonnet', 'out', m + '.json'))
