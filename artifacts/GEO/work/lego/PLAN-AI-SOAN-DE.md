@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.10 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.11 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -432,6 +432,17 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 - Tạo bài hàng loạt vào kho chung khi anh chưa mở lại việc soạn thêm.
 - Môi trường thật; in hoặc ghi khoá API ra tệp.
 
+### B10. Đo phủ đủ dạng của kho (30/12/2026 00:19, viết trước khi đo)
+Lý do: `aigen/do_phu.py` đếm trên CSDL dev: kho có 95 mã (mảng, hình, đáy, quan hệ, câu hỏi, câu hỏi Oxyz); trong 160 phiếu đã đo có 36 mã xuất hiện từ 5 lần, 39 mã 1–4 lần, 20 mã chưa lần nào. Câu tự luận chưa có phiếu nào. Con số "87 % bài" chỉ nói từng mã đã xuất hiện ít nhất một lần.
+
+- **Tiền:** Harry duyệt 30/12/2026; trần làm việc 100 USD cộng dồn, tính cả 7,70 đã tiêu. Ước: chỉnh 16–36, so model 12–24, thử 14–30, cộng 42–90 USD.
+- **Bộ chỉnh T4C, khoảng 120 phiếu:** dồn vào 59 mã đo dưới 5 lần và câu tự luận. Được chỉnh lệnh theo kết quả, tối đa 3 vòng.
+- **Bộ thử T4, 300 phiếu:** mỗi mã trong kho có ít nhất 5 phiếu nếu kho đủ bài; đủ 42 tổ hợp hình, đáy, quan hệ có từ 10 bài; đủ bốn loại câu. Không trùng phiếu với bộ cũ và T4C. Dùng MỘT lần cho bản lệnh đóng băng mới.
+- **So model trên T4C:** Sonnet 5.6 và Opus 5.6 ở vai soạn và vai giải lại; chọn theo chất lượng trước, giá sau.
+- **Đạt khi:** đạt trọn từ 270 / 300 (90 %); mỗi loại câu và mỗi nhóm dạng từ 80 %; giải độc lập khớp từ 98 %; QC dựng lại 130 câu, 0 câu sai đáp án (cho phép nói tỉ lệ sai dưới 3 %).
+- **Mã hay nhóm nào dưới 80 %:** app không cho tạo mới hoặc luôn gắn "Cần xem lại", ghi rõ trong báo cáo; không gộp để che.
+- **Ngoài phạm vi:** nạp câu AI vào kho; bật cho thầy cô (thẻ H-23).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -446,3 +457,4 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 | v1.08 | 2026-12-29 | B9.12 (29/12/2026 15:02, trước khi đo): sửa cho đúng lý do hoãn sửa bộ luật máy sau khi tra mã (app không có bộ gắn nhãn câu bằng Java; cái dùng chung là `taxonomy.json` với bộ đọc câu hỏi `LegoParser.java`) | (Delivery Lead) Jarvis |
 | v1.09 | 2026-12-29 | B9.12 (29/12/2026 15:13, đã có đầu ra thô của T3 nhưng chưa chấm, chưa mở): thêm đoạn "Cách thi hành luật phân xử" (chỗ lệch phía máy, phía trọng tài, QC nhận gì, luật qua, người phân xử, cách rút mẫu 30 câu, công cụ) | (Delivery Lead) Jarvis |
 | v1.10 | 2026-12-29 | 29/12/2026 23:54: đổi mọi khoản tiền ghi bằng "xu" sang USD (sáu chỗ); không đổi số, không đổi tiêu chí | (Delivery Lead) Jarvis Main |
+| v1.11 | 2026-12-30 | 30/12/2026 00:19: thêm B10, đo phủ đủ dạng của kho sau khi Harry duyệt chi; viết trước khi đo | (Delivery Lead) Jarvis Main |
