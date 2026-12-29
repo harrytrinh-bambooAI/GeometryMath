@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.16 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.17 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -496,6 +496,12 @@ Tiền, ước lại: thi giải 200 bài 3–8; giấu dạng 10 dạng × 10 y
 
 Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD cộng dồn (gồm 7,70). Fable (giá khoảng 4 lần Sonnet) chỉ thử ở dạng mà Opus vẫn trượt. Chờ Harry đồng ý (H-26).
 
+**Số bài thật có (30/12/2026 00:42, `aigen/BO-T4.md`).** Bộ đo T4 có 323 bài (định 400), bộ chỉnh T4C 68 bài (định 100). 37 / 50 dạng đủ 8 bài; 4 dạng không có bài nào dùng được, 9 dạng có 1–7 bài: các dạng này ghi "chưa đủ căn cứ", không gộp để che. Ngưỡng chặng 3 giữ tỉ lệ: đạt từ 307 / 323 (95 %), đáp số sai không quá 3.
+- Bài chương trình cũ (23 bài: nón, trụ, mặt cầu ngoại tiếp): Jarvis chốt TẠM là giữ, vì Harry muốn phủ đủ dạng đang có; yêu cầu ghi rõ chương trình cũ, kết quả báo riêng.
+- Ý chứng minh (41 bài): không có đáp số để so, ghi "chưa xác nhận" tới khi người đọc; không tính vào số đạt.
+- Trắc nghiệm so theo GIÁ TRỊ của phương án đúng, không so chữ A, B, C, D.
+- Số bước lời giải không còn là điều kiện đạt trọn. Người viết lệnh không được mở T4.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -516,3 +522,4 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 | v1.14 | 2026-12-30 | 30/12/2026 00:26: bỏ thước "đổi số có đáp án do máy tính", thay bằng viết lại bài thật giữ số liệu; không xây máy giải (lời Harry) | (Delivery Lead) Jarvis Main |
 | v1.15 | 2026-12-30 | 30/12/2026 00:28: B10 đổi trọng tâm: dạng có sẵn thì tìm kho, AI chỉ soạn dạng chưa có; thử bằng cách giấu dạng; ước tiền giảm còn 22–46 USD (lời Harry) | (Delivery Lead) Jarvis Main |
 | v1.16 | 2026-12-30 | 30/12/2026 00:33: B10 chốt hướng validate bằng bài thật có đáp án, phủ đủ khoảng 50 dạng, chạy lặp, bài bẫy; 1.250 lượt, 56–125 USD (lời Harry) | (Delivery Lead) Jarvis Main |
+| v1.17 | 2026-12-30 | 30/12/2026 00:42: B10 ghi số bài thật có (323 + 68), ngưỡng theo tỉ lệ, cách xử lý chương trình cũ và ý chứng minh | (Delivery Lead) Jarvis Main |
