@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.09 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.10 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -89,7 +89,7 @@ Ngưỡng đề xuất cho chặng 2 (chốt lại khi có số của chặng 1)
 - Ít nhất 90 % đề đúng dạng đã yêu cầu.
 - Đề có đáp số chỉ được hiện "đã kiểm bằng máy" khi qua lớp 1 hoặc lớp 2; còn lại hiện "cần xem lại".
 - QC chấm tay 60 đề đã qua kiểm máy: không đề nào sai đáp số.
-- Mỗi đề không quá 6 xu Mỹ và 25 giây.
+- Mỗi đề không quá 0,06 USD và 25 giây.
 
 Thời gian ở bảng là ước tính, chưa có số đo. Ước tính công của đội cho chặng 1: 3 agent Sonnet, khoảng 0,8 triệu token.
 
@@ -97,9 +97,9 @@ Thời gian ở bảng là ước tính, chưa có số đo. Ước tính công 
 
 | Việc | Giá mỗi lần |
 |---|---|
-| Soạn một đề từ đầu, có giải độc lập | 4–6 xu Mỹ |
-| Sửa một phần qua chat | khoảng 1 xu |
-| Đọc một ảnh đề | dưới 1 xu |
+| Soạn một đề từ đầu, có giải độc lập | 0,04–0,06 USD |
+| Sửa một phần qua chat | khoảng 0,01 USD |
+| Đọc một ảnh đề | dưới 0,01 USD |
 | Lấy lại bài đã có trong kho | 0 |
 
 - Ví dụ: 100 thầy cô, mỗi người 20 đề mới một tháng là 2.000 đề, khoảng 120 USD một tháng.
@@ -371,7 +371,7 @@ Báo cáo đầy đủ: `aigen/REPORT-AI-GEN.md` v1.01 (đã soát độc lập:
 - Phép đo 1 trên 60 bài mốc: đáp án Opus 59, Sonnet 58, Haiku 55 (ngưỡng 57); nhãn câu hỏi 58, 57, 56 (ngưỡng 54).
 - Haiku 5.5 soạn bằng cùng lệnh: đạt trọn 46 / 60, không đạt ngưỡng. Haiku với lệnh một đoạn: 23 / 60.
 - Vòng 3 sửa lỗi chỉ lộ qua API (26 / 31 câu trắc nghiệm có đáp án B): với v1.03, phương án đúng nằm đúng chữ phiếu ghi ở 26 / 26 câu; trên 40 phiếu chỉnh qua API đạt trọn 37 / 40. Làm khác luật dừng của B9.10: 37 thấp hơn 39 của v1.02 (đo bằng agent), nên theo luật "số đạt trọn phải tăng" thì v1.03 không được giữ; nó được giữ theo luật riêng ghi trước khi đo (tệp quyết định 29/12 13:42), vì lỗi được sửa nằm ngoài sáu cổng. Harry không nhận luật riêng thì bản chốt là v1.02.
-- Tiền API: 5,66 USD trên trần 8. Mỗi câu khi chạy thật: soạn 3,0 xu và giải độc lập 1,4 xu (gọi dồn), khoảng 24 giây.
+- Tiền API: 5,66 USD trên trần 8. Mỗi câu khi chạy thật: soạn 0,030 USD và giải độc lập 0,014 USD (gọi dồn), khoảng 24 giây.
 - Chặng kế (đưa lệnh chốt vào app, chặng 2 của bảng B7) chờ Harry trả lời thẻ H-22.
 
 #### B9.12 Chặng 2: bản lệnh cuối và phép đo cuối trên bộ thử T3 (ghi 29/12/2026 14:50, TRƯỚC khi đo)
@@ -417,7 +417,7 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 **Phần app:** theo bản thiết kế `aigen/DESIGN-CHANG-2.md` (Tech Lead Ben), Dev BE Justin làm, QC và Tester kiểm. Ngoài chặng này: màn sửa từng phần (chặng 3), nạp câu AI vào kho, môi trường thật.
 
 ## C. Đọc đề từ ảnh (Sonnet)
-- Đã có trong app, dùng Sonnet 5.6: 15/15 ảnh đọc được, đúng trung bình 96,5 % chữ, 2,5 giây, dưới 1 xu mỗi ảnh.
+- Đã có trong app, dùng Sonnet 5.6: 15/15 ảnh đọc được, đúng trung bình 96,5 % chữ, 2,5 giây, dưới 0,01 USD mỗi ảnh.
 - Giới hạn: 12 ảnh cắt từ PDF và 3 ảnh làm giả ảnh điện thoại. Chưa đo ảnh chụp thật, chữ viết tay, trang có nhiều câu.
 - Kế hoạch: đo 30 ảnh chụp thật trong chặng 1, đếm chữ đúng, công thức đúng, tách đúng từng câu; so Sonnet với Haiku.
 - Nếu không có ảnh chụp thật: đo bằng ảnh làm giả (xoay, mờ, đổ bóng) và ghi rõ giới hạn trong báo cáo.
@@ -445,3 +445,4 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 | v1.07 | 2026-12-29 | B9.12 (29/12/2026 15:01, trước khi đo): giữ nguyên bộ luật máy v1.02 và lệnh chấm v1.01 cho lượt đo T3 (không sửa bộ luật, không làm cham_cau.v1.02), để thước đo giống lượt trước; hai việc đó chuyển thành việc sau | (Delivery Lead) Jarvis |
 | v1.08 | 2026-12-29 | B9.12 (29/12/2026 15:02, trước khi đo): sửa cho đúng lý do hoãn sửa bộ luật máy sau khi tra mã (app không có bộ gắn nhãn câu bằng Java; cái dùng chung là `taxonomy.json` với bộ đọc câu hỏi `LegoParser.java`) | (Delivery Lead) Jarvis |
 | v1.09 | 2026-12-29 | B9.12 (29/12/2026 15:13, đã có đầu ra thô của T3 nhưng chưa chấm, chưa mở): thêm đoạn "Cách thi hành luật phân xử" (chỗ lệch phía máy, phía trọng tài, QC nhận gì, luật qua, người phân xử, cách rút mẫu 30 câu, công cụ) | (Delivery Lead) Jarvis |
+| v1.10 | 2026-12-29 | 29/12/2026 23:54: đổi mọi khoản tiền ghi bằng "xu" sang USD (sáu chỗ); không đổi số, không đổi tiêu chí | (Delivery Lead) Jarvis Main |
