@@ -1,0 +1,114 @@
+{"ma": "G001", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "nhe", "loi": [{"y": "b", "buoc": "1, 4", "mo_ta": "Suy ra đường thẳng song song với mặt phẳng chỉ từ một đường thẳng song song nằm trong mặt phẳng (A'B' // AB nên A'B' // (C'D'AB); BB' // AA' nên BB' // (ACC'A')), chưa nêu đường đó không nằm trong mặt phẳng.", "dung_ra": "Thêm: A'B' không nằm trong (C'D'AB); BB' không nằm trong (ACC'A')."}, {"y": "c", "buoc": "1", "mo_ta": "Suy ra (BA'C') // (D'AC) từ A'C' // AC và A'B // D'C, chưa nêu A'C' và A'B cắt nhau tại A' và hai mặt phẳng phân biệt.", "dung_ra": "Thêm: A'C', A'B cắt nhau trong (BA'C') và cùng song song với (D'AC)."}, {"y": "d", "buoc": "1", "mo_ta": "AB' // DC' nên AB' // (C'BD), chưa nêu AB' không nằm trong (C'BD).", "dung_ra": "Thêm: AB' không nằm trong (C'BD)."}], "ghi_chu": ""}
+{"ma": "G002", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G003", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G004", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G005", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G006", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G007", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G008", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G009", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G010", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G011", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G012", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G013", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G014", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G015", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "B'C' cùng hướng với AD, thuộc các đáp số chuẩn cho nhận; ba phương án còn lại không cùng hướng."}
+{"ma": "G016", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G017", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G018", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G019", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Đề đổi \"đúng\" thành \"luôn đúng\"; cần thiết vì mệnh đề (1), (4) có thể đúng với hình hộp đặc biệt."}
+{"ma": "G021", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G022", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G023", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G024", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G025", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Đáp án duy nhất, nhưng hai phương án nhiễu B và D cùng phương với nhau nên học sinh loại được cả hai cùng lúc; nhiễu yếu, không tính là lỗi."}
+{"ma": "G026", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G027", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Đáp án duy nhất, nhưng hai phương án nhiễu A và B cùng phương với nhau nên học sinh loại được cả hai cùng lúc; nhiễu yếu, không tính là lỗi. Đáp số (1;-1;1) cùng phương với (-1;1;-1) của tài liệu."}
+{"ma": "G028", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G029", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Đáp án duy nhất, nhưng hai phương án nhiễu A và D cùng phương với nhau nên học sinh loại được cả hai cùng lúc; nhiễu yếu, không tính là lỗi."}
+{"ma": "G030", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G031", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Đáp án duy nhất, nhưng hai phương án nhiễu A và D cùng phương với nhau nên học sinh loại được cả hai cùng lúc; nhiễu yếu, không tính là lỗi."}
+{"ma": "G032", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G033", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Q(-2;5;4) ứng với t = 1, thoả điều kiện chuẩn; đã thử M, N, P đều không thuộc d."}
+{"ma": "G034", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G035", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G036", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G037", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Đáp án duy nhất, nhưng hai phương án nhiễu A và D cùng phương với nhau nên học sinh loại được cả hai cùng lúc; nhiễu yếu, không tính là lỗi."}
+{"ma": "G038", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G039", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "(1;0;2) cùng phương với (-1;0;-2) của tài liệu; không có nhiễu nào cùng phương."}
+{"ma": "G041", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G042", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G043", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "AI thêm giả thiết tín hiệu truyền thẳng, tốc độ không đổi, có báo ở chưa chắc; không đổi bài."}
+{"ma": "G044", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G045", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G046", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G047", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G048", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G049", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G050", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "nhe", "loi": [{"y": "b", "buoc": "1", "mo_ta": "Viết \"Tìm được H(10;-5;-5) và K(-5;10;25)\" rồi dùng AH, BK, HK mà không trình bày cách tìm K. Toạ độ và ba độ dài đều đúng.", "dung_ra": "Thêm: đường thẳng qua B vuông góc (P) là x = 55+3t, y = -10-t, z = 65+2t; thay vào (P) được 280 + 14t = 0, t = -20, K(-5;10;25)."}], "ghi_chu": ""}
+{"ma": "G051", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G052", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G053", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G054", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G055", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G056", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G057", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G058", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G059", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G060", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G061", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G062", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G063", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G064", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G065", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G066", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G067", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G068", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G069", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G070", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G071", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G072", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G073", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G074", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G075", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G076", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G077", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G078", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G079", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G080", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G081", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G082", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G083", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G084", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Điểm P và mặt phẳng (P) trùng chữ, do yêu cầu của thầy cô đặt sẵn."}
+{"ma": "G085", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G087", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G088", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Đơn vị J đúng; đơn vị N và mét do AI bổ sung, có báo ở chưa chắc."}
+{"ma": "G089", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "AI bổ sung trục Oz thẳng đứng và vật đứng yên, có báo trục Oz ở chưa chắc; phù hợp dữ kiện."}
+{"ma": "G093", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Yêu cầu ghi MN nhưng vật đi từ O đến M; AI dùng OM và có báo."}
+{"ma": "G096", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G097", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G098", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G099", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G100", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G101", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G102", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Máy báo hai phương án cùng giá trị là báo nhầm: 3a+b=7 và a+3b=7 là hai hệ thức khác nhau."}
+{"ma": "G103", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G104", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G105", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G106", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Máy báo hai phương án cùng giá trị là báo nhầm: 2m+n=13 và m+2n=13 là hai hệ thức khác nhau."}
+{"ma": "G107", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G108", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G109", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G110", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G111", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G112", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G113", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G114", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G115", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G116", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G117", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G118", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Phương trình ở bước 5 là phương trình khai triển nhân 0,8; đã thử bằng máy, nghiệm dương 7,9308."}
+{"ma": "G119", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": "Yêu cầu chỉ cho phương của đường bay; AI xét cả hai chiều và loại đúng chiều trúng ở 46,13 km."}
+{"ma": "G120", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G121", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
+{"ma": "G122", "dap_so": "khop", "loai_cau": "dung", "de": "dat", "chung_minh": "khong-co", "muc": "khong", "loi": [], "ghi_chu": ""}
