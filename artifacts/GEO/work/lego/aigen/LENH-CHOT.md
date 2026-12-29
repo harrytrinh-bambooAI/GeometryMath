@@ -1,5 +1,5 @@
 # Lệnh chốt cho AI soạn đề (AI-GEN)
-Phiên bản: v1.01 · 29/12/2026 14:00 · (Delivery Lead) Jarvis Main
+Phiên bản: v1.02 · 29/12/2026 14:24 · (Delivery Lead) Jarvis Main
 
 Bản chốt cuối, sau lượt thử thật qua API:
 - Soạn câu: `soan_cau.v1.03`, gọi kèm phiếu yêu cầu. Phiếu trắc nghiệm ghi sẵn chữ của phương án đúng ở trường `vi_tri_dung`.
@@ -61,11 +61,12 @@ Mỗi luật được ghi trước khi có số của lượt mà nó phán (`ru
 - Vòng 2: giữ `cham_cau.v1.01` nếu ở phép đo 1 nhãn câu hỏi lớn hơn 34 / 40, đáp án không tụt quá 1 bài, số bài mốc bị gắn cờ không tăng. Kết quả 35 / 40, 40 / 40, 1 / 40: giữ. Mức tăng chỉ 1 bài, nằm trong độ dao động giữa hai lượt chạy.
 - Lượt thử thật: không sửa chữ lệnh theo các câu trượt cổng của 60 phiếu thử. Số chính thức của tập thử là số của `soan_cau.v1.02`.
 - Vòng 3 chỉ mở cho một lỗi nằm ngoài sáu cổng: qua API, phương án đúng dồn vào một chữ (26 / 31 câu là B). Giữ `soan_cau.v1.03` nếu đủ cả ba: (a) phương án đúng nằm đúng chữ phiếu ghi ở ít nhất 25 / 26 câu; (b) trọng tài thấy đúng một phương án đúng và trùng chữ ở ít nhất 25 / 26 câu; (c) trên 40 phiếu chỉnh: đúng khuôn từ 38, đúng dạng từ 36, đạt trọn từ 32. Kết quả 26 / 26, 26 / 26, và 40, 37, 37: giữ.
-- Luật "số đạt trọn phải tăng" không áp cho vòng 3, vì lỗi được sửa nằm ngoài sáu cổng. Đã dùng đủ 3 vòng; không mở thêm.
+- Luật gốc "số đạt trọn phải tăng" KHÔNG được áp cho vòng 3: v1.03 đạt 37 / 40, thấp hơn 39 / 40 của v1.02, và vẫn được giữ theo luật riêng ở dòng trên. Lý do: lỗi được sửa nằm ngoài sáu cổng nên sửa nó không làm số đạt trọn tăng; và 39 là số của agent, 37 là số qua API, không so trực tiếp được. Nếu chủ sản phẩm không nhận luật riêng này thì bản chốt là `soan_cau.v1.02` (gọi bằng `--lenh soan_cau.v1.02`, bỏ `--vi-tri`) và lỗi đáp án dồn một chữ phải xử lý trong app. Đã dùng đủ 3 vòng; không mở thêm.
 
 ## Giới hạn của bản chốt
 - `soan_cau.v1.03` chưa chạy trên 60 phiếu thử. Tập thử chỉ dùng một lần, cho `soan_cau.v1.02`. Số 37 / 40 của v1.03 và số 53 / 60 của v1.02 đo trên hai tập phiếu khác nhau, nên không so trực tiếp được.
 - Vòng 2 (agent) và vòng 3 (API) cũng không so trực tiếp được: khác người soạn.
+- Người soạn và người giải độc lập trong cấu hình đề xuất là cùng một model (Sonnet 5.6), và mọi người chấm trong phép đo đều cùng hãng; các model này có thể sai cùng một kiểu.
 
 ## Điều chữ lệnh không sửa được
 - Cổng đúng dạng phụ thuộc bộ luật gắn nhãn của máy (`tools/tag_input.py`). Phiếu B048 trượt ở cả ba vòng vì bộ luật gặp chữ "tam giác SAB" thì đoán là "cạnh bên vuông góc đáy", trong khi phiếu ghi "không có quan hệ đặc biệt". Đây là nhầm của thước đo, không phải của câu.
@@ -77,3 +78,4 @@ Mỗi luật được ghi trước khi có số của lượt mà nó phán (`ru
 |---|---|---|---|
 | v1.00 | 29/12/2026 13:27 | Chốt hai bản lệnh sau vòng chỉnh 2, trước lượt API | (Delivery Lead) Jarvis Main |
 | v1.01 | 29/12/2026 14:00 | Sau lượt thử thật: lệnh soạn chốt đổi sang `soan_cau.v1.03` (sửa lỗi phương án đúng dồn một chữ); thêm số tập thử, số vòng 3, cách gọi, giới hạn; bảng số chi tiết của mốc thấp và phép đo 1 chuyển sang `REPORT-AI-GEN.md`; đổi cách gọi "báo nhầm đề hỏng" thành "bài mốc bị gắn cờ" | (Delivery Lead) Jarvis Main |
+| v1.02 | 29/12/2026 14:24 | Sau bản soát độc lập báo cáo: nói rõ v1.03 được giữ dù 37 thấp hơn 39 và cách lui về v1.02; thêm giới hạn người soạn và người chấm cùng model. Không đổi bản lệnh nào | (Delivery Lead) Jarvis Main |

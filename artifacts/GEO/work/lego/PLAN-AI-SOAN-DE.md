@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.03 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.00), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.04 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -364,13 +364,13 @@ Luật dừng khi chỉnh lệnh: một bản sửa chỉ được giữ khi s�
 - Bộ mốc chưa có tự luận và bài chương trình cũ; mới phủ 109 trong 946 dạng của danh mục.
 
 #### B9.11 Kết quả lượt thử thật (thêm ở v1.03, 29/12/2026 14:10)
-Báo cáo đầy đủ: `aigen/REPORT-AI-GEN.md` v1.00. Lệnh chốt: `aigen/LENH-CHOT.md` v1.01.
+Báo cáo đầy đủ: `aigen/REPORT-AI-GEN.md` v1.01 (đã soát độc lập: `aigen/runs/SOAT-BAO-CAO.md`). Lệnh chốt: `aigen/LENH-CHOT.md` v1.02.
 - Lệnh chốt: soạn `soan_cau.v1.03` (phiếu trắc nghiệm ghi sẵn chữ của phương án đúng), giải độc lập và gắn nhãn `cham_cau.v1.01`.
 - Số chính thức trên 60 phiếu thử (Sonnet 5.6 qua API, lệnh v1.02, trọng tài Opus): đúng khuôn 60 / 60, đúng dạng 54 / 60, máy tính lại 33 / 33, giải độc lập khớp 60 / 60, không chép 59 / 60, ngang bài mốc 60 / 60, đạt trọn 53 / 60. Qua cả ba ngưỡng của B9.7 (57, 54, 48).
 - QC có công cụ tính đọc lại 30 câu đạt trọn: 30 / 30 đúng đáp án (ngưỡng 0 câu sai).
 - Phép đo 1 trên 60 bài mốc: đáp án Opus 59, Sonnet 58, Haiku 55 (ngưỡng 57); nhãn câu hỏi 58, 57, 56 (ngưỡng 54).
 - Haiku 5.5 soạn bằng cùng lệnh: đạt trọn 46 / 60, không đạt ngưỡng. Haiku với lệnh một đoạn: 23 / 60.
-- Vòng 3 sửa lỗi chỉ lộ qua API (26 / 31 câu trắc nghiệm có đáp án B): với v1.03, phương án đúng nằm đúng chữ phiếu ghi ở 26 / 26 câu; trên 40 phiếu chỉnh qua API đạt trọn 37 / 40.
+- Vòng 3 sửa lỗi chỉ lộ qua API (26 / 31 câu trắc nghiệm có đáp án B): với v1.03, phương án đúng nằm đúng chữ phiếu ghi ở 26 / 26 câu; trên 40 phiếu chỉnh qua API đạt trọn 37 / 40. Làm khác luật dừng của B9.10: 37 thấp hơn 39 của v1.02 (đo bằng agent), nên theo luật "số đạt trọn phải tăng" thì v1.03 không được giữ; nó được giữ theo luật riêng ghi trước khi đo (tệp quyết định 29/12 13:42), vì lỗi được sửa nằm ngoài sáu cổng. Harry không nhận luật riêng thì bản chốt là v1.02.
 - Tiền API: 5,66 USD trên trần 8. Mỗi câu khi chạy thật: soạn 3,0 xu và giải độc lập 1,4 xu (gọi dồn), khoảng 24 giây.
 - Chặng kế (đưa lệnh chốt vào app, chặng 2 của bảng B7) chờ Harry trả lời thẻ H-22.
 
@@ -397,3 +397,4 @@ Báo cáo đầy đủ: `aigen/REPORT-AI-GEN.md` v1.00. Lệnh chốt: `aigen/LE
 | v1.02 | 2026-12-29 | Harry duyệt chạy (12:2x); thêm B9.10: định nghĩa sáu cổng, các nhánh đo, cách chạy (40 bài chỉnh bằng agent, 60 bài thử qua API một lần, trần 8 USD), luật dừng | (Delivery Lead) Jarvis |
 | v1.01 | 2026-12-29 | Thêm B9 theo lời Harry 29/12 11:23: model, hai phép đo neo vào bài kho, 100 bài mốc đã chọn, khuôn lệnh, khuôn JSON `cau.v1`, khoá băm, cỡ mẫu, kế hoạch 0 USD; sửa B3, B4, B7, D cho khớp | (Delivery Lead) Jarvis |
 | v1.03 | 2026-12-29 | Thêm B9.11: kết quả lượt thử thật và lệnh chốt (trỏ sang `aigen/REPORT-AI-GEN.md` v1.00, `aigen/LENH-CHOT.md` v1.01); mục D đổi thẻ H-18 thành đã xong, thêm thẻ H-22 | (Delivery Lead) Jarvis |
+| v1.04 | 2026-12-29 | B9.11: nói rõ v1.03 được giữ theo luật riêng, khác luật dừng của B9.10 (37 so với 39); trỏ sang báo cáo v1.01 đã soát độc lập và LENH-CHOT v1.02 | (Delivery Lead) Jarvis |
