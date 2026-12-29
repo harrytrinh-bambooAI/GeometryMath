@@ -32,6 +32,13 @@ final class MockCauReplies {
   private static final String SQUARE =
       "Trong mô hình kiểm thử, cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$,"
           + " $SA\\perp(ABCD)$, $SA = a$.";
+  // khối tròn xoay: để ca chọn thẻ hình trụ / nón ra được nháp; không có phép máy tính lại
+  private static final Map<String, String> ROUND =
+      Map.of(
+          "H.TRU",
+          "Trong mô hình kiểm thử, cho hình trụ có bán kính đáy $a$, chiều cao $a$.",
+          "H.NON",
+          "Trong mô hình kiểm thử, cho hình nón có bán kính đáy $a$, chiều cao $a$.");
   private static final String ISO_VOLUME = "$\\dfrac{a^3\\sqrt{3}}{12}$";
   private static final String SQUARE_VOLUME = "$\\dfrac{a^3}{3}$";
   private static final List<String> WRONG = List.of("$\\dfrac{a^3}{2}$", "$a^3$", "$2a^3$");
@@ -124,6 +131,10 @@ final class MockCauReplies {
     if (kind == Soan.SAI_DAY) {
       iso = !iso;
     }
+    if (h.length() >= 5 && ROUND.containsKey(h.substring(0, 5))) {
+      iso = false; // người chấm giả lập chọn phương án theo chữ đề, đề tròn xoay không nêu tam giác
+      // cân
+    }
     ObjectNode out = cau(phieu, iso, kind, name);
     if (name.equals("cau:dat-chua-chac")) {
       out.withArray("chua_chac").add("Số đo góc lấy theo độ.").add("Đơn vị độ dài là a.");
@@ -135,7 +146,9 @@ final class MockCauReplies {
     // đáp án còn chữ a mà đơn vị không phải a: máy tính lại được số, không so được đáp án
     boolean khongSo = name.equals("cau:khong-so-duoc");
     String loai = phieu.path("loai_cau").asString();
-    String base = iso ? ISO : SQUARE;
+    String h = phieu.path("dang").path("H").asString("");
+    String round = h.length() < 5 ? null : ROUND.get(h.substring(0, 5));
+    String base = round != null ? round : iso ? ISO : SQUARE;
     ObjectNode out = mapper.createObjectNode();
     out.put("khuon", "cau.v1").put("loai_cau", loai).put("lop", phieu.path("lop").asInt());
     ArrayNode ys = out.putArray("y");
@@ -215,7 +228,7 @@ final class MockCauReplies {
     if (kind == Soan.TRUNG) {
       out.put("de", TRUNG_KHO);
       hoi.removeAll();
-    } else if (kind == Soan.KHONG_MAY) {
+    } else if (kind == Soan.KHONG_MAY || round != null) {
       hoi.removeAll();
     }
     return out;

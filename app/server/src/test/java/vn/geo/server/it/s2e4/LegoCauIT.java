@@ -806,4 +806,25 @@ class LegoCauIT extends AbstractE1IT {
     assertThat(get("/test-hooks/ai/phieu?userId=" + UUID.randomUUID(), null).statusCode())
         .isEqualTo(404);
   }
+
+  @Test
+  @DisplayName(
+      "Điều kiện của BAN-GIAO-CAU-V1 mục (e): trụ, nón ra nháp; chóp vuông không lấy bài cũ")
+  void dieuKienBanGiaoChayDuocVoiAiGiaLap() throws Exception {
+    List<Map<String, String>> tron =
+        List.of(Map.of("H", "H.TRU"), Map.of("H", "H.TRU", "D", "D.TG.CAN"));
+    for (int i = 0; i < tron.size(); i++) {
+      String id = open(37, tron.get(i));
+      draft(act(37, id, "create").path("draft"), "review", CT_CU);
+    }
+    // phiên không toạ độ 0 bài (TC-CAU-57): vẫn ra nháp
+    String khong = open(37, Map.of("H", "H.NON", "C", "C.VG.DT-MP"));
+    assertThat(view(37, khong).path("suggestions").size()).isZero();
+    assertThat(act(37, khong, "create").path("draft").path("stem").asString()).contains("hình nón");
+    Map<String, String> vuong = Map.of("H", "H.CHOP.TUG", "D", "D.TUG.VUONG");
+    for (int i = 0; i < 3; i++) {
+      draft(act(38, open(38, vuong), "create").path("draft"), "ok", OK_MAY);
+      assertThat(phieu(38).path("baiKhuonChuongTrinhCu").asBoolean()).isFalse();
+    }
+  }
 }
