@@ -497,6 +497,137 @@ class LegoGradeIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName(
+      "AC-S4-68 · lọc lớp 11, đề AI thuộc 'Lớp 11, 12' hoặc không tính được lớp: không báo")
+  void noWarningWhenMadeGradeCoversFilterOrIsUnknown() throws Exception {
+    // AI giả lập trả một đề cố định; đề trùng nguyên văn bài kho thì lấy lớp của bài kho đó
+    String made = text(madeFor(9));
+    assertThat(made).contains("120^\\circ");
+    String code = "l11d14-40";
+    Map<Path, String> original = new java.util.LinkedHashMap<>();
+    try (var files = Files.list(dir.resolve("items"))) {
+      for (Path f : files.toList()) {
+        String text = Files.readString(f);
+        var lines = new ArrayList<String>();
+        for (String line : text.split("\n")) {
+          if (!line.isBlank() && mapper.readTree(line).path("id").asString().equals(code)) {
+            var item = (tools.jackson.databind.node.ObjectNode) mapper.readTree(line);
+            item.put("stem", made);
+            item.putArray("parts");
+            item.putArray("choices");
+            line = mapper.writeValueAsString(item);
+            original.put(f, text);
+          }
+          lines.add(line);
+        }
+        Files.write(f, lines);
+      }
+    }
+    assertThat(original).hasSize(1);
+    try {
+      // đối chứng: đề được nhận là bài kho này, lớp kho khác lớp lọc thì có báo ở cả hai nơi
+      catalogGrade(code, "[12]");
+      String warning =
+          "Đề vừa tạo được xếp lớp 12, không phải lớp 11 đang lọc. Thầy cô kiểm lại trước khi dùng.";
+      JsonNode other = madeFor(9);
+      assertThat(lastMessage(other)).isEqualTo(warning);
+      assertThat(other.path("draft").path("gradeWarning").asString()).isEqualTo(warning);
+
+      int tc = 10;
+      for (String grades : List.of("[11,12]", "[]")) {
+        catalogGrade(code, grades);
+        JsonNode s = madeFor(tc);
+        tc += 7;
+        assertThat(text(s)).isEqualTo(made);
+        assertThat(composed(s)).as(grades).isTrue();
+        assertThat(s.path("messages").toString()).as(grades).doesNotContain("Đề vừa tạo");
+        assertThat(s.path("draft").has("gradeWarning")).as(grades).isTrue();
+        assertThat(s.path("draft").path("gradeWarning").isNull()).as(grades).isTrue();
+      }
+    } finally {
+      for (var e : original.entrySet()) {
+        Files.writeString(e.getKey(), e.getValue());
+      }
+      importer.run(dir);
+    }
+  }
+
+  @Test
+  @DisplayName("AC-S4-71 · bản lưu từ trước đợt sửa, đề trùng bài kho: thẻ gợi ý mang lớp của kho")
+  void oldSavedCopyShowsCatalogGradeInSuggestions() throws Exception {
+    // lớp của bản lưu không nằm trong CSDL: bản cũ = ghi khi kho chưa có lớp này, chưa có
+    // ai_composed
+    String code = "l11d14-40";
+    String id = open(18);
+    JsonNode used = call(18, "/sessions/" + id + "/use", Map.of("itemCode", code));
+    String own = saveOwn(18, id, used);
+    jdbc.sql("UPDATE lego_contribution SET ai_composed = DEFAULT WHERE 'gv-' || id = :c")
+        .param("c", own)
+        .update();
+    // lớp kho (12) khác lớp máy tự tính từ nhãn và chữ đề (11), nên ca phân biệt được
+    catalogGrade(code, "[12]");
+
+    // gõ đúng hình và đáy của bản lưu rồi lọc lớp 12
+    JsonNode labels =
+        mapper.readTree(
+            jdbc.sql("SELECT labels::text FROM lego_contribution WHERE 'gv-' || id = :c")
+                .param("c", own)
+                .query(String.class)
+                .single());
+    Map<String, String> wanted = new java.util.LinkedHashMap<>();
+    for (String facet : List.of("H", "D")) {
+      if (labels.path(facet).isString()) {
+        wanted.put(facet, labels.path(facet).asString());
+      }
+    }
+    wanted.put("G", "G.12");
+    JsonNode s = layers(18, open(18), wanted);
+    JsonNode card = null;
+    for (JsonNode c : s.path("suggestions")) {
+      if (own.equals(c.path("code").asString())) {
+        card = c;
+      }
+    }
+    assertThat(card).as(codes(s).toString()).isNotNull();
+    assertThat(card.path("grades").toString()).isEqualTo("[12]");
+
+    // đối chứng: cùng bản ghi mà đề không còn trùng bài kho thì ra lớp 11
+    jdbc.sql("UPDATE lego_contribution SET statement = statement || ' x' WHERE 'gv-' || id = :c")
+        .param("c", own)
+        .update();
+    assertThat(item(18, own).path("grades").toString()).isEqualTo("[11]");
+  }
+
+  /** Gõ đề mẫu, lọc lớp 11, "Tạo mới với AI". */
+  private JsonNode madeFor(int tc) throws Exception {
+    String id = open(tc);
+    say(tc, id, EXAMPLE);
+    say(tc, id, "lớp 11");
+    return act(tc, id, "create");
+  }
+
+  /** Chữ đề của bản nháp: đề dẫn rồi từng ý, mỗi ý một dòng. */
+  private static String text(JsonNode session) {
+    var lines = new ArrayList<String>(List.of(session.path("draft").path("stem").asString()));
+    session.path("draft").path("parts").forEach(p -> lines.add(p.asString()));
+    return String.join("\n", lines);
+  }
+
+  /** Đổi dòng lớp của một bài trong tệp kho rồi nạp lại bằng lệnh nạp thật. */
+  private void catalogGrade(String code, String grades) throws Exception {
+    Path file = dir.resolve("grade/GRADE.jsonl");
+    var lines = new ArrayList<String>();
+    for (String line : Files.readAllLines(file)) {
+      if (mapper.readTree(line).path("id").asString().equals(code)) {
+        line = "{\"id\":\"" + code + "\",\"grades\":" + grades + ",\"gradesLegacy\":false}";
+      }
+      lines.add(line);
+    }
+    Files.write(file, lines);
+    assertThat(importer.run(dir).gradesRejected()).isEmpty();
+  }
+
+  @Test
   @DisplayName("PO-111 · bài kho, đề gõ tay, đề từ ảnh: false")
   void notComposedByAi() throws Exception {
     String kho =
