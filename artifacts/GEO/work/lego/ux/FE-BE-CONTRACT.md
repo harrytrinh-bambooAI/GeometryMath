@@ -1,5 +1,5 @@
 # Hợp đồng FE–BE màn "Soạn đề" (FE-4 nối API thật)
-Phiên bản: v1.21 · 2026-12-29
+Phiên bản: v1.22 · 2026-12-29
 
 Nguồn: `LegoViews.java`, `LegoController.java` (BE-4, commit d65b76b); `app/web/src/features/s2e4/lego/types.ts`, `api.ts`.
 Gốc: `/api/v1/teacher/lego` (viết tắt `…`). Kiểu `Session`, `Item`, `SaveResult`, `Duplicate`, `CheckResult` theo `types.ts`.
@@ -343,13 +343,14 @@ Cả hai cùng đối tượng với `aiComposed`, luôn có mặt trong phản 
 
 **`session.draft` thêm ba trường** (PO-125 điểm 1; cùng tên, cùng nghĩa, cùng cách tính như `Item` ở "Tìm đề"): `flag` (string / null, cờ của lời giải, gồm cả cờ chặn như `de-thieu-du-kien`), `warnings` (mảng mã cờ cảnh báo / null), `answerPrinted` (string / null). Trả đúng giá trị của bài kho khi bản nháp "Dùng bài" còn đúng chữ đề bài đó (bỏ khác biệt khoảng trắng, cùng luật `figureNotice`); bài không có cờ thì `flag` = null, `warnings` = `[]`. Đã sửa chữ đề, bài gốc bị gỡ, nháp "Tạo mới" hoặc từ bản lưu `gv-…`: cả ba `null`.
 
-**`POST …/sessions/{id}/save` thêm một lỗi 409** (PO-125 điểm 2): máy định trả bản lưu cũ mà đáp số hoặc chữ lời giải của bản nháp khác bản đó thì không chốt, `message` = "Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt." Đường "Dùng bài" lại bài kho (`duplicate`, hoặc 409 đề trùng khi `force`) không đổi. "Đề ghi" ở "Soát lời giải" của bản cũ đã đổi từ lúc nhận đề xuất (nợ BUG-S4-13).
+**`POST …/sessions/{id}/save` thêm một lỗi 409** (PO-125 điểm 2): máy định trả bản lưu cũ mà đáp số hoặc chữ lời giải của bản nháp khác bản đó thì không chốt, `message` = "Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này, bản đó ở "Tìm đề" vẫn giữ đáp số và lời giải cũ; dòng "Đề ghi" ở "Soát lời giải" có thể đã đổi, thầy cô kiểm lại trước khi duyệt. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt." Đường "Dùng bài" lại bài kho (`duplicate`, hoặc 409 đề trùng khi `force`) không đổi. "Đề ghi" ở "Soát lời giải" của bản cũ đã đổi từ lúc nhận đề xuất (nợ BUG-S4-13).
 
 **`draft.machine`** (PO-125 điểm 6): bản nháp mở từ bản lưu `gv-…` (và màn sau chốt của nó) không bao giờ là `ok`. Đề "Tạo mới" đã đổi đáp số: lượt kiểm bị xoá lúc nhận nên cũng không `ok` cho tới khi máy kiểm lại số mới.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.22 | 2026-12-29 | §14.8: đổi câu 409 theo PO-126 điểm 1 · K-GEOSOL167 | (Dev BE) Justin |
 | v1.21 | 2026-12-29 | §14.8: `draft.flag` / `warnings` / `answerPrinted`; 409 "Chưa lưu thay đổi" của chốt; `draft.machine` của nháp từ bản lưu (PO-125; K-GEOSOL163) | (Dev BE) Justin |
 | v1.20 | 2026-12-29 | §14.4: `Item.solutionOrigin` của bản lưu `gv-…` theo bài kho gốc khi lời giải còn đúng (CR-S4-28); bài gốc bị gỡ khỏi kho thì `draft.figureNotice` = `null`, phiên vẫn mở (CR-S4-27) (K-GEOSOL147) | (Dev BE) Justin |
 | v1.19 | 2026-12-29 | §14.1 ghi hai điểm PO-120 nhận (câu không dấu "bo de … lop N" là lọc; "loại bỏ lớp N" là loại); chỉ tài liệu, mã không đổi (K-GEOSOL137) | (Dev BE) Justin |

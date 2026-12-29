@@ -49,10 +49,11 @@ public class LegoSaveService {
   /** Thiếu hẳn một nút danh mục: giáo viên đặt tên, máy chủ sinh mã. */
   public record NewNode(String facet, String name) {}
 
-  /** PO-125 điểm 2: chưa ghi đè được bản lưu thì không báo đã chốt. */
+  /** PO-125 điểm 2, PO-126 điểm 1: bản lưu cũ không được thay thì không báo đã chốt. */
   static final String NOT_OVERWRITTEN =
-      "Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời"
-          + " giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.";
+      "Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này, bản đó ở \"Tìm đề\" vẫn giữ"
+          + " đáp số và lời giải cũ; dòng \"Đề ghi\" ở \"Soát lời giải\" có thể đã đổi, thầy cô"
+          + " kiểm lại trước khi duyệt. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.";
 
   static final String SAME_TEXT =
       "Đề trùng y hệt bài thầy cô đã lưu nên không lưu thêm bản mới. Thầy cô chọn \"Dùng bài đã"
