@@ -1,0 +1,80 @@
+{"ma": "E244", "ket_luan": "co-dap-an", "dap_so": {"dap": "x = 2 + t, y = -2t, z = -3"}, "cach": "VTCP của d là VTPT (1;-2;0) của (P)."}
+{"ma": "E245", "ket_luan": "co-dap-an", "dap_so": {"dap": "7"}, "cach": "Tâm I(4;-1;3), pháp tuyến (ABC) cùng phương (1;0;-1); z = -1 cho M(8;-1;-1)."}
+{"ma": "E246", "ket_luan": "co-dap-an", "dap_so": {"a": "x = 2 + t, y = 1 + t, z = 3 + 2t", "b": "chéo nhau"}, "cach": "a: VTCP (1;1;2). b: hai VTCP không cùng phương, tích hỗn tạp có trị tuyệt đối 40 khác 0."}
+{"ma": "E247", "ket_luan": "co-dap-an", "dap_so": {"dap": "x = 3 + 2t, y = -1 - 4t, z = 4 - 5t"}, "cach": "VTCP (2;-4;-5) = -u; ba đường kia không cùng phương với u."}
+{"ma": "E248", "ket_luan": "co-dap-an", "dap_so": {"dap": "(2;-1;4)"}, "cach": "Đọc mẫu số của phương trình chính tắc."}
+{"ma": "E249", "ket_luan": "co-dap-an", "dap_so": {"dap": "45°"}, "cach": "VTPT (P) là OH = (2;1;2), VTPT (Q) là (1;1;0): cos = 3/(3√2)."}
+{"ma": "E250", "ket_luan": "co-dap-an", "dap_so": {"dap": "4/9"}, "cach": "|2 - 2 - 4|/(3·3) = 4/9."}
+{"ma": "E251", "ket_luan": "co-dap-an", "dap_so": {"dap": "18,4°"}, "cach": "Đặt toạ độ ba điểm đáy trên lăng trụ tam giác đều cạnh 6 độ sâu 2, 3, 4; tan = 1/3, góc 18,435°."}
+{"ma": "E252", "ket_luan": "co-dap-an", "dap_so": {"dap": "20,4°"}, "cach": "sin = |2|/√33 với AB = (-2;2;-5), pháp tuyến (0;1;0); góc 20,375°."}
+{"ma": "E253", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Sai", "c": "Đúng", "d": "Đúng"}, "cach": "Toạ độ: AC và B'D' 90°; B'D' và AA' 90°; AD và B'C 45°; BD và A'C' 90°."}
+{"ma": "E254", "ket_luan": "co-dap-an", "dap_so": {"dap": "√3/3"}, "cach": "VTPT (1;1;1) và (0;0;1)."}
+{"ma": "E255", "ket_luan": "co-dap-an", "dap_so": {"dap": "√3/4"}, "cach": "Toạ độ A gốc, B(a;0;0), C(-a/2;a√3/2;0): pháp tuyến AM×AN cho cos = √3/4."}
+{"ma": "E256", "ket_luan": "co-dap-an", "dap_so": {"dap": "5°"}, "cach": "(ABC): x/2 + y/4 - z/2 = 1, VTPT (2;1;-2); sin = 1/(3√14), góc 5,11°."}
+{"ma": "E257", "ket_luan": "co-dap-an", "dap_so": {"dap": "2"}, "cach": "A'(1;-2;3)."}
+{"ma": "E258", "ket_luan": "co-dap-an", "dap_so": {"dap": "(0;2;3)"}, "cach": "Hoành độ thành 0."}
+{"ma": "E259", "ket_luan": "co-dap-an", "dap_so": {"dap": "(-2;5;-7)"}, "cach": "Đổi dấu ba toạ độ."}
+{"ma": "E260", "ket_luan": "co-dap-an", "dap_so": {"dap": "(1;0;0)"}, "cach": "Giữ hoành độ."}
+{"ma": "E261", "ket_luan": "co-dap-an", "dap_so": {"dap": "5"}, "cach": "|-16 + 1|/3 = 5."}
+{"ma": "E262", "ket_luan": "co-dap-an", "dap_so": {"dap": "2,9 cm"}, "cach": "Gốc A, trục AB, AD, AE: M(-3;0;-1), (EBD): x+y+z = 1, khoảng cách 5/√3 = 2,887."}
+{"ma": "E263", "ket_luan": "co-dap-an", "dap_so": {"dap": "2 dm"}, "cach": "Hai mặt là z = 33 và z = 35."}
+{"ma": "E264", "ket_luan": "co-dap-an", "dap_so": {"dap": "4"}, "cach": "|-1 - 4 - 6 - 1|/3 = 4."}
+{"ma": "E265", "ket_luan": "co-dap-an", "dap_so": {"dap": "60 km"}, "cach": "Hiệu toạ độ 40; 45; 0,3: 60,209."}
+{"ma": "E266", "ket_luan": "co-dap-an", "dap_so": {"dap": "3,742"}, "cach": "Bốn mặt cầu cắt nhau đúng tại M(1;2;3), thoả cả bốn; OM = √14."}
+{"ma": "E267", "ket_luan": "co-dap-an", "dap_so": {"dap": "229 km"}, "cach": "Ba mặt cầu có đúng điểm chung M(100;200;50), khớp z = 50; OM = 229,13."}
+{"ma": "E268", "ket_luan": "co-dap-an", "dap_so": {"dap": "a√3/3"}, "cach": "Khoảng cách hai đường chéo của hai mặt kề không cắt nhau, tính bằng tích hỗn tạp."}
+{"ma": "E269", "ket_luan": "co-dap-an", "dap_so": {"dap": "1"}, "cach": "R² = 4 + 2m - 2m² > 0, tức -1 < m < 2: m = 0; 1."}
+{"ma": "E270", "ket_luan": "co-dap-an", "dap_so": {"dap": "7√3/2"}, "cach": "Tâm đáy O1(2;3;1), tâm O2(x;0;0); O1O2 vuông góc AC cho x = -7; đường chéo² = 91 + 56 = 147."}
+{"ma": "E271", "ket_luan": "co-dap-an", "dap_so": {"dap": "I(1;-2;3), R = 2"}, "cach": "Đọc phương trình chính tắc."}
+{"ma": "E272", "ket_luan": "co-dap-an", "dap_so": {"dap": "I(-1;3;-2), R = 2"}, "cach": "Đọc phương trình chính tắc."}
+{"ma": "E273", "ket_luan": "co-dap-an", "dap_so": {"dap": "3 km"}, "cach": "Bán kính = 6/2 = 3 km."}
+{"ma": "E274", "ket_luan": "co-dap-an", "dap_so": {"dap": "2√2"}, "cach": "R² = 1 + 1 + 9 - 3 = 8."}
+{"ma": "E275", "ket_luan": "co-dap-an", "dap_so": {"dap": "I(3;1;1)"}, "cach": "Giải hệ IM = IN = IP = IQ."}
+{"ma": "E276", "ket_luan": "co-dap-an", "dap_so": {"dap": "m ∈ {-2; -1; 0; 1; 2}"}, "cach": "R² = 6m² - 10m² + 28 > 0, m² < 7."}
+{"ma": "E277", "ket_luan": "co-dap-an", "dap_so": {"dap": "(x-12)² + (y-20)² + (z-50)² = 2500"}, "cach": "Tiếp xúc Oxy nên R = 50."}
+{"ma": "E278", "ket_luan": "co-dap-an", "dap_so": {"dap": "(x+1)² + (y-2)² + (z+3)² = 16"}, "cach": "Tâm A, R = 4."}
+{"ma": "E279", "ket_luan": "co-dap-an", "dap_so": {"dap": "(x-1)² + (y+2)² + (z-3)² = 16"}, "cach": "Tâm I, R = 4."}
+{"ma": "E280", "ket_luan": "co-dap-an", "dap_so": {"dap": "26"}, "cach": "Tâm (-2;1;0), R² = 9 + 1 + 16."}
+{"ma": "E281", "ket_luan": "co-dap-an", "dap_so": {"a": "(x-2)² + (y-1)² + (z+4)² = 25", "b": "(x-1)² + (y-2)² + (z-3)² = 4"}, "cach": "Khoảng cách tới mặt phẳng: a 5; b 2."}
+{"ma": "E282", "ket_luan": "co-dap-an", "dap_so": {"dap": "(x-1)² + (y+2)² + (z-3)² = 16"}, "cach": "d(I, Ox)² = 13, R² = 13 + 3."}
+{"ma": "E283", "ket_luan": "co-dap-an", "dap_so": {"dap": "(x+1)² + (y-2)² + (z-3)² = 25"}, "cach": "5000 m = 5 km."}
+{"ma": "E284", "ket_luan": "co-dap-an", "dap_so": {"dap": "x² + (y-1)² + (z-1)² = 2500"}, "cach": "Mặt cầu qua bốn điểm: tâm (0;1;1), R = 50."}
+{"ma": "E285", "ket_luan": "co-dap-an", "dap_so": {"a": "5x - 2z = 0", "b": "4y + 7z - 5 = 0"}, "cach": "a: VTPT = j × OM. b: VTPT = i × MN."}
+{"ma": "E286", "ket_luan": "co-dap-an", "dap_so": {"a": "x + 5y - z + 4 = 0", "b": "x + 5y + 12z - 25 = 0"}, "cach": "VTPT = AB × AC."}
+{"ma": "E287", "ket_luan": "co-dap-an", "dap_so": {"dap": "2x + 3y + 6z - 12 = 0 hoặc 2x + 3y - 6z = 0"}, "cach": "VTPT (2;3;c), 2/√(13+c²) = 2/7 nên c = ±6."}
+{"ma": "E288", "ket_luan": "co-dap-an", "dap_so": {"dap": "-10"}, "cach": "(Q): x + 2y + 3z - 14 = 0."}
+{"ma": "E289", "ket_luan": "co-dap-an", "dap_so": {"dap": "-12"}, "cach": "VTPT AB × n_Q = (2;9;-15), hằng số 9; nhân 3: (6;27;-45)."}
+{"ma": "E290", "ket_luan": "co-dap-an", "dap_so": {"dap": "3"}, "cach": "VTPT cùng phương BC; (P): 4x - 2y - z + 4 = 0; 4 - 2 + 1."}
+{"ma": "E291", "ket_luan": "co-dap-an", "dap_so": {"dap": "2"}, "cach": "(ABC): x + y - z + 1 = 0."}
+{"ma": "E292", "ket_luan": "co-dap-an", "dap_so": {"dap": "2x + 3y + 7z - 11 = 0"}, "cach": "VTPT AB × AC."}
+{"ma": "E293", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Đúng", "d": "Sai"}, "cach": "AB × AC = 14(1;-1;1); (ABC): x - y + z - 4 = 0; O không thoả."}
+{"ma": "E294", "ket_luan": "co-dap-an", "dap_so": {"a": "(1;-2;2)", "b": "(2;-3;0)", "c": "(-1;0;3)"}, "cach": "Đọc hệ số, sai khác một hệ số khác 0."}
+{"ma": "E295", "ket_luan": "co-dap-an", "dap_so": {"a": "Sai", "b": "Sai", "c": "Đúng", "d": "Sai"}, "cach": "a: VTPT đúng là (74;15;-53). b: đúng phải y = 5t, z = 7t - 3. c: d(B, Oyz) = 2. d: K(-98/99;-140/99;-197/99), tổng -145/33."}
+{"ma": "E296", "ket_luan": "co-dap-an", "dap_so": {"dap": "(1;-3;-1)"}, "cach": "Đọc hệ số."}
+{"ma": "E297", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Đúng", "d": "Sai"}, "cach": "Toạ độ hoá cạnh a: b tích vô hướng a²; c M là tâm CDD'C'; d A'C vuông góc BD, 90°."}
+{"ma": "E298", "ket_luan": "co-dap-an", "dap_so": {"a": "(1;4;-3) (hoặc bội khác 0)", "b": "-24"}, "cach": "AB × AC = (-3;-12;9); nhân AD(-1;3;1) = 3 - 36 + 9."}
+{"ma": "E299", "ket_luan": "co-dap-an", "dap_so": {"dap": "(3;-5;-1) (hoặc bội khác 0)"}, "cach": "a × b."}
+{"ma": "E300", "ket_luan": "co-dap-an", "dap_so": {"a": "I(1;1/2;-1/2), G(5/3;1/3;-1/3)", "b": "8x - 2y + 2z - 9 = 0"}, "cach": "I trung điểm AC; mặt phẳng qua trung điểm GI, pháp tuyến IG."}
+{"ma": "E301", "ket_luan": "co-dap-an", "dap_so": {"dap": "(-2;1;0)"}, "cach": "M = A + t(1;-1;1), z = 0 cho t = -3."}
+{"ma": "E302", "ket_luan": "co-dap-an", "dap_so": {"dap": "3"}, "cach": "M = (A + 2B)/3 = (0;0;3)."}
+{"ma": "E303", "ket_luan": "co-dap-an", "dap_so": {"dap": "16"}, "cach": "D = B + 2AC = (-8;9;15)."}
+{"ma": "E304", "ket_luan": "co-dap-an", "dap_so": {"a": "A(10;0;0), C(0;12;0), O'(0;0;8)", "b": "A'(10;0;8), B'(10;12;8)", "c": "AA' = (0;0;8), AB' = (0;12;8)"}, "cach": "Đọc theo hệ trục."}
+{"ma": "E305", "ket_luan": "co-dap-an", "dap_so": {"dap": "98,5"}, "cach": "Điểm chia t = 3/5: (13,8; 17,5; 12)."}
+{"ma": "E306", "ket_luan": "co-dap-an", "dap_so": {"a": "C(2;0;2), A'(3;5;-6), B'(4;6;-5), D'(3;4;-6)", "b": "I(5/2;5/2;-2)"}, "cach": "C = B + D - A; tịnh tiến theo CC' = (2;5;-7); I trung điểm AC'."}
+{"ma": "E307", "ket_luan": "co-dap-an", "dap_so": {"a": "Sai", "b": "Đúng", "c": "Sai", "d": "Đúng"}, "cach": "a - 2b = (0;7;-7); AB = (-2;1;-3); cos = -7/14."}
+{"ma": "E308", "ket_luan": "co-dap-an", "dap_so": {"dap": "√33"}, "cach": "AB = (-2;5;-2)."}
+{"ma": "E309", "ket_luan": "co-dap-an", "dap_so": {"dap": "45°"}, "cach": "A'C' = AC."}
+{"ma": "E310", "ket_luan": "co-dap-an", "dap_so": {"dap": "60°"}, "cach": "BD·B'C = a², độ dài đều a√2."}
+{"ma": "E311", "ket_luan": "co-dap-an", "dap_so": {"dap": "45°"}, "cach": "EG = AC."}
+{"ma": "E312", "ket_luan": "co-dap-an", "dap_so": {"dap": "m = 2 - √6"}, "cach": "1 - 2m = √3·√(1+m²), điều kiện m ≤ 1/2; loại 2 + √6."}
+{"ma": "E313", "ket_luan": "co-dap-an", "dap_so": {"dap": "90°"}, "cach": "B'C' = BC, vuông góc BA."}
+{"ma": "E314", "ket_luan": "co-dap-an", "dap_so": {"dap": "90°"}, "cach": "AA' vuông góc đáy."}
+{"ma": "E315", "ket_luan": "co-dap-an", "dap_so": {"dap": "6"}, "cach": "AC'² = 3·6 + 2·3·3 = 36."}
+{"ma": "E316", "ket_luan": "co-dap-an", "dap_so": {"dap": "6"}, "cach": "(2;m;m-2) cùng phương (1;3;2)."}
+{"ma": "E317", "ket_luan": "co-dap-an", "dap_so": {"dap": "song song"}, "cach": "VTCP cùng phương, điểm (1;-2;3) của d2 không thuộc d1."}
+{"ma": "E318", "ket_luan": "co-dap-an", "dap_so": {"dap": "4"}, "cach": "A, B khác phía, IB = 2IA: I = A + AB/3 = (7/3;0;5/3); (P): y = 0."}
+{"ma": "E319", "ket_luan": "co-dap-an", "dap_so": {"dap": "Có; khoảng cách khoảng 7640 km < 8272 km"}, "cach": "Toạ độ đơn vị cho 1,1992 × 6371."}
+{"ma": "E320", "ket_luan": "co-dap-an", "dap_so": {"dap": "(-2;1;8)"}, "cach": "Khoảng cách √3 < 3; ba điểm kia √53, 5, √35."}
+{"ma": "E321", "ket_luan": "co-dap-an", "dap_so": {"dap": "1,92 giây"}, "cach": "Khoảng cách ngang 25; khi chạm, khoảng cách tâm 8, lệch cao 2 nên ngang √60; (25 - √60)/9 = 1,917."}
+{"ma": "E322", "ket_luan": "co-dap-an", "dap_so": {"dap": "(2;0;0)"}, "cach": "y = z = 0."}
+{"ma": "E323", "ket_luan": "co-dap-an", "dap_so": {"a": "(x-2)² + (y-1)² + (z+1)² = 6", "b": "3", "c": "Không"}, "cach": "IC² = 3m² + 2 ≤ 6: m = -1; 0; 1. ID² = 3n² + 8 > 6."}
