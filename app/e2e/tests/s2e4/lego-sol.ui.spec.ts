@@ -2,7 +2,7 @@ import type { APIRequestContext, Locator, Page, TestInfo } from '@playwright/tes
 import { expect, test } from '../../support/fixtures.ts';
 import { bearer, ORG_LIB, signIn, teacherLib, tokenFor } from './s2e4.ts';
 import { BASE, importCatalog } from './lego.ts';
-import { draftFlags } from '../../../web/src/features/s2e4/lego/solution.ts';
+import { draftFlags, warningLines } from '../../../web/src/features/s2e4/lego/solution.ts';
 
 /**
  * SOL-S1 (artifacts/GEO/work/lego/SOL-STORIES.md): lời giải chia bước, icon nguồn (PO-112) ở từng bước và kết quả, trên dữ
@@ -483,8 +483,18 @@ for (const [code, flag, noAnswerLine, tc] of [
 }
 
 test('PO-125 điểm 1: bài không mang cờ thì bản nháp không có dòng cờ', async ({ page, request }, info) => {
-  await useItem(page, request, 28, info, 'lop11-056');
+  await useItem(page, request, 28, info, D1);
   await expect(page.getByTestId('s2e4-lego-draft-flags')).toHaveCount(0);
+});
+
+test('PO-125 điểm 1, PO-107: bản nháp lop11-056 mang dòng đáp án in, dòng này thay dòng nghi', async ({ page, request }, info) => {
+  await useItem(page, request, 28, info, 'lop11-056');
+  // phần chữ cố định quanh đáp án in, lấy từ `warningLines`
+  const [before, after] = warningLines([], '\u0000')[0]!.split('\u0000') as [string, string];
+  const flags = page.getByTestId('s2e4-lego-draft-flags');
+  await expect(flags).toContainText(before.trim());
+  await expect(flags).toContainText(after.replace(/^\.\s*/, ''));
+  await expect(flags).not.toContainText(flagText('nghi-dap-an-nguon-sai'));
 });
 
 test('PO-125 điểm 2, 6 (BUG-S4-12, NG-14): bản lưu của mình chỉ đổi đáp số rồi chốt thì báo chưa lưu, vẫn ở bản nháp', async ({ page, request }, info) => {
