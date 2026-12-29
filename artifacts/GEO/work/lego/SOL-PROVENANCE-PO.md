@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.26 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230, K-GEOSOL237, K-GEOSOL240, K-GEOSOL244, K-GEOSOL248 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.27 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230, K-GEOSOL237, K-GEOSOL240, K-GEOSOL244, K-GEOSOL248, K-GEOSOL253 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -991,9 +991,47 @@ Chữ của hai lệnh AI đã đo không đổi. Không quyết việc bật lu
 
 **Điều phải nói với Harry:** Gõ "chứng minh …" kèm "không tự luận" thì ra trắc nghiệm. Trong lúc chờ mà thầy cô đụng vào điều kiện (kể cả đổi rồi trả lại như cũ) thì đề AI soạn xong bị bỏ, tiền lượt đó vẫn mất.
 
+### PO-134 · Bốn điểm sau bản soát mã thẻ sửa B của "Tạo mới với AI" bản mới (29/12; K-GEOSOL253; REVIEW-CHANG-2 v1.03 mục 4.2 R-24, R-26, mục 3.4, 4.4; bổ sung PO-128, PO-131, PO-133; sửa PO-132 điểm 1; tất cả TẠM; lời Harry thắng)
+
+Không chuỗi mới, không đổi chữ lệnh AI. Luật chặn bài toạ độ của PO-130 điểm 4 giữ nguyên.
+
+| Điểm | Quyết định (TẠM) | Chuỗi nguyên văn | Ai phải làm gì | Lý do | Mức chắc |
+|---|---|---|---|---|---|
+| 1 · Bấm "Chốt đề" trong lúc chờ AI soạn đề khác | **Bỏ lượt soạn**, như mã hiện nay | Dùng lại: "Đề AI soạn xong muộn nên không được đưa vào, vì bản nháp hoặc điều kiện đã đổi trong lúc chờ. Thầy cô cần đề khác thì bấm tạo lại." | Dev BE, Dev FE: không làm. QC: thêm ca chốt đề trong lúc chờ: đề vẫn đang mở và đã chốt, không có nháp mới, có câu trên | Thầy cô vừa chốt đúng đề đang xem; tự thay đề trên màn ngay sau đó là bất ngờ. Cùng luật "có đụng là bỏ" (PO-133 điểm 4), không sửa mã. Tiền AI lượt đó mất | Vừa: ca hiếm, chưa đếm |
+| 2 · Gõ "chứng minh …" rồi tin sau gõ "tính …" | **Yêu cầu mới nhất thắng: ra trắc nghiệm.** Một tin có cả "chứng minh" và "tính": **tự luận**. Luật đủ ở dưới bảng | Không mới; câu báo chữ gõ giữ như PO-129 điểm 1 | Dev BE: phần suy ra tự luận từ chữ "chứng minh" xét theo từng tin thầy cô, không xét chuỗi nối mọi tin. QC: ca theo bảy ví dụ dưới bảng | Thẻ điều kiện đã đổi sang việc tính; ra đề chứng minh là ngược điều thầy cô vừa gõ. Đề tự luận luôn "Cần xem lại" | Vừa: chưa biết thầy cô có hay gõ ý thứ hai thành tin riêng không kèm chữ "thêm" |
+| 3 · Tin chỉnh đề gửi trước khi bấm tạo, AI trả lời sau khi bấm (R-26) | **Không bỏ** đề mới. Chỉ việc thầy cô làm sau khi bấm mới tính là đã đổi. Sau khi bấm mà thầy cô bấm "Nhận" đề xuất cũ thì vẫn bỏ | Không | Dev BE: tin trợ lý về muộn không làm đổi dấu của phiên (dấu chỉ đếm dòng chat của thầy cô); tin của thầy cô ghi vào phiên trước khi gọi AI. QC: ca gửi tin chỉnh đề, bấm "Dừng", bấm tạo, câu trả lời cũ về sau: đề mới vẫn được gắn | Từ lúc bấm thầy cô không làm gì thêm; bỏ đề rồi báo "đã đổi trong lúc chờ" là khó hiểu và phí tiền. Câu trả lời cũ chỉ là đề xuất, chưa sửa đề | Vừa: chưa tái hiện trên app |
+| 4 · Phiên giữ miền toạ độ kèm hình khối (R-24) | **Hiện thẻ Miền** khi miền là Oxyz, kể cả khi đã có hình; thầy cô xoá được. **Xoá thẻ Miền đó** thì miền suy lại từ hình đang giữ, nút tạo hiện lại. **Xoá thẻ câu hỏi toạ độ** thì miền **không** tự đổi, thẻ Miền còn đó để thầy cô xoá tiếp | Không mới; chữ thẻ Miền đang có | Dev BE: hiện thẻ Miền ở ca này (hiện đang giấu khi có hình); xoá thẻ thì không chép miền Oxyz cũ lại vào phiên; suy miền từ hình như lúc chọn hình. Dev FE: không làm, kiểm thẻ hiện và xoá được. QC: hai đường của R-24; còn thẻ Miền Oxyz hoặc thẻ nhóm O thì vẫn không có nút và API vẫn 409 | Thẻ nào chặn thì thầy cô phải thấy. Không tự đổi miền khi xoá câu hỏi: Oxyz có thể do thầy cô gõ hoặc bấm; phiên không có hình cũng đang giữ thẻ Miền như vậy | Cao cho việc hiện thẻ; Vừa cho việc không tự về |
+
+**Luật loại câu** (thay câu chữ của PO-128 điểm 1 ở PO-132; PO-133 điểm 2 giữ nguyên):
+
+"Thầy cô không nói loại câu thì ra **trắc nghiệm**. Ra **tự luận**, bằng luồng mới, luôn "Cần xem lại", khi thầy cô gõ "tự luận", hoặc yêu cầu mới nhất là chứng minh mà không nói loại khác, hoặc nói không muốn trắc nghiệm mà không nói loại khác. Chọn thẻ câu hỏi không đổi loại câu."
+
+"Yêu cầu mới nhất" là tin gõ sau cùng của thầy cô có lời yêu cầu: chứng minh (kể cả "chứng tỏ", "cmr") hoặc tính, tìm, xác định, viết phương trình.
+- Tin đó có chữ chứng minh (không bị phủ định) thì là chứng minh, dù cùng tin có "tính".
+- Tin đó chỉ tính, tìm, xác định, viết phương trình thì không còn là chứng minh.
+- Tin nói thêm ý không thay yêu cầu trước: mở đầu bằng "thêm", "và", "rồi", hoặc có "ý b", "câu b".
+- Tin không có lời yêu cầu (mức độ, số đo, hình) không thay gì.
+- Nói rõ loại câu ở bất kỳ tin nào vẫn thắng phần suy đoán này.
+
+| Thầy cô gõ (dấu "rồi tin sau" là hai tin) | Ra |
+|---|---|
+| "chứng minh BC vuông góc SA", rồi tin sau "tính thể tích khối chóp" | Trắc nghiệm |
+| Một tin "chứng minh BC vuông góc SA và tính thể tích khối chóp" | Tự luận |
+| "tính thể tích khối chóp", rồi tin sau "chứng minh BC vuông góc SA" | Tự luận |
+| "chứng minh BC vuông góc SA", rồi tin sau "thêm ý b tính thể tích" | Tự luận |
+| "chứng minh BC vuông góc SA", rồi tin sau "mức khó" | Tự luận |
+| "tự luận, chứng minh BC vuông góc SA", rồi tin sau "tính thể tích khối chóp" | Tự luận |
+| "chứng minh BC vuông góc SA, không tự luận" | Trắc nghiệm |
+
+**Điều phải nói với Harry:**
+1. Gõ "chứng minh …" rồi gõ tiếp "tính …" thì ra trắc nghiệm; muốn đề hai ý thì gõ cùng một tin, gõ "thêm ý …" hoặc gõ "tự luận".
+2. Chốt đề trong lúc chờ AI soạn đề khác thì đề đang soạn bị bỏ, tiền lượt đó vẫn mất.
+3. Phiên đang là bài toạ độ sẽ luôn thấy thẻ Miền "Oxyz"; xoá thẻ đó thì tạo mới được lại (khi không còn thẻ câu hỏi toạ độ).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.27 | 2026-12-29 | Thêm PO-134: chốt tạm bốn điểm sau soát mã thẻ sửa B (chốt đề trong lúc chờ thì bỏ lượt; yêu cầu mới nhất quyết định tự luận; trả lời chat cũ về sau không làm bỏ đề; hiện thẻ Miền Oxyz); sửa câu chữ PO-128 điểm 1 ở PO-132 (K-GEOSOL253) | (PO) Mia |
 | v1.26 | 2026-12-29 | Thêm PO-133: xác nhận bốn điểm chốt tạm sau PO-132 (ẩn cả ba nút tạo ở phiên toạ độ; "không tự luận" thắng "chứng minh"; hết lượt chấm thì không soạn lần 2; đổi rồi đổi lại vẫn bỏ đề về muộn) (K-GEOSOL248) | (PO) Mia |
 | v1.25 | 2026-12-29 | Thêm PO-132: chốt tạm ba điểm sau lượt chạy 30 ca đầu (tự luận chỉ theo chữ gõ, câu chữ mới của PO-128 điểm 1; ẩn nút tạo mới ở phiên toạ độ; giữ "(mã yêu cầu: …)") (K-GEOSOL244) | (PO) Mia |
 | v1.24 | 2026-12-29 | Thêm PO-131: chốt tạm bảy điểm sau BE-3 và bản soát mã BE-3 (ghi chú chưa chắc, lượt tạo về muộn, trần nháp kiểm trước khi gọi AI, các xác nhận); hai chuỗi mới, bỏ một chuỗi (K-GEOSOL240) | (PO) Mia |
