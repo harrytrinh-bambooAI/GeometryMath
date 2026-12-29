@@ -1,5 +1,152 @@
-# Kết quả TEST-CAU-V1 · lượt 1 (K-GEOSOL242) và lượt 2 (K-GEOSOL252)
-Phiên bản: v1.01 · 29/12/2026 22:55 · (Tester) Anna
+# Kết quả TEST-CAU-V1 · lượt 1 (K-GEOSOL242), lượt 2 (K-GEOSOL252), lượt 3 (K-GEOSOL257)
+Phiên bản: v1.02 · 29/12/2026 23:19 · (Tester) Anna
+
+## Lượt ba · K-GEOSOL257 · commit `db4299ae`
+
+### Điều kiện chạy
+
+- Mã commit `db4299ae`, AI giả lập, CSDL `geo_e2e` nạp lại trước lượt. Bộ ca TEST-CAU-V1 **v1.06** mục 7 (37 ca), dữ liệu và kịch bản theo BAN-GIAO-CAU-V1 v1.01.
+- `cau-v1`: máy chủ 8095, web 5195. `cu`: 8096 / 5196 (chỉ TC-CAU-33).
+- Màn mở bằng Playwright chạy ẩn. Ảnh ca đạt chưa đóng khung; ảnh ca lỗi có khung và mũi tên.
+- Bằng chứng thô (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/anna-cau/luot3/`.
+
+### Kết quả
+
+Đạt 36 · Lỗi 1 · Chặn 0 / 37
+
+| Mã | Kết quả | Điều thấy được | Bằng chứng |
+|---|---|---|---|
+| TC-CAU-03 | Đạt | Đúng / sai 4 ý a) đến d), đáp án Đ / S đủ 4 ý, "đã kiểm bằng máy", đúng dòng "… chưa kiểm từng mệnh đề." rồi câu báo chữ gõ | `TC-CAU-03.jsonl`, 1 ảnh `TC-CAU-03*.png` |
+| TC-CAU-04 | Đạt | Trả lời ngắn, đáp số 45, không phương án, không chia ý; dòng đạt rồi câu báo chữ gõ | `TC-CAU-04.jsonl`, 1 ảnh `TC-CAU-04*.png` |
+| TC-CAU-05 | Đạt | Tự luận hai ý, không phương án, "Cần xem lại", dòng tự luận rồi câu báo chữ gõ | `TC-CAU-05.jsonl`, 1 ảnh `TC-CAU-05*.png` |
+| TC-CAU-06 | Đạt | (1) thẻ `C.VG.DT-MP` không gõ: trắc nghiệm, đạt, không dòng tự luận, không câu báo. (2) gõ "chứng minh …": tự luận, "Cần xem lại", dòng tự luận rồi câu báo | `TC-CAU-06.jsonl`, 2 ảnh `TC-CAU-06*.png` |
+| TC-CAU-07 | Đạt | Gõ "SA = a√3/2": câu báo ở trao đổi và dòng cuối, nút "Chỉnh đề" bấm được. Phiên gõ khi đang chỉnh nháp rồi tạo lại: cũng ở cả hai nơi. Không có câu cũ của bản thiết kế | `TC-CAU-07.jsonl`, 3 ảnh `TC-CAU-07*.png` |
+| TC-CAU-09 | Đạt | (1) "AI giải lại ra đáp án khác."; (2) "… khác ở ý b." rồi câu báo chữ gõ; mỗi phiên 2 soạn 2 chấm, có nháp | `TC-CAU-09.jsonl`, 2 ảnh `TC-CAU-09*.png` |
+| TC-CAU-18 | Đạt | Mọi màn của phiên toạ độ (bài khớp đủ, nháp từ bài kho, đã chốt, tải lại, `M.OXYZ`, 0 bài, chỉ thẻ `O`, bài gần nhất, gõ chữ Oxyz): không nút tạo, `actions` không có `tao-moi`, `POST create` 409 đúng câu, 0 lượt AI | `TC-CAU-18.jsonl`, 10 ảnh `TC-CAU-18*.png` |
+| TC-CAU-23 | Đạt | 390×844: `scrollWidth=390`; ba dòng đúng thứ tự, không cắt, không chồng | `TC-CAU-23.jsonl`, 2 ảnh `TC-CAU-23*.png` |
+| TC-CAU-30 | Đạt | Trả lời lúc gõ đúng câu "Kho chưa có bài lớp 10 …"; tạo không bị chặn, có nháp đạt (bài khuôn lớp 11); câu báo ở trao đổi và dòng cuối, không câu báo nào thêm về lớp | `TC-CAU-30.jsonl`, 1 ảnh `TC-CAU-30*.png` |
+| TC-CAU-31 | Đạt | Trắc nghiệm và trả lời ngắn: "đã kiểm bằng máy", đúng từng chữ dòng "… chưa so được với đáp án …"; phiên trả lời ngắn thêm câu báo chữ gõ | `TC-CAU-31.jsonl`, 2 ảnh `TC-CAU-31*.png` |
+| TC-CAU-32 | Đạt | 5 phiên chỉ "Lớp 12": đều ra nháp; phiếu `M.KHOI`, `C.VEC`, không `M.OXYZ`, không mã `O.*` | `TC-CAU-32.jsonl`, 5 ảnh `TC-CAU-32*.png` |
+| TC-CAU-33 | Đạt | Chỉ thẻ `O.VTTD`, ở `cau-v1` và `cu`: không nút, `actions` không có `tao-moi`, 409 đúng câu, 0 lượt AI, không nháp | `TC-CAU-33.jsonl`, 2 ảnh `TC-CAU-33*.png` |
+| TC-CAU-34 | Đạt | Màn 0 bài giữ thẻ nhóm O: không nút tạo, không còn "hoặc tạo đề mới" | `TC-CAU-34.jsonl`, 2 ảnh `TC-CAU-34*.png` |
+| TC-CAU-37 | Đạt | Gõ "không tự luận": trắc nghiệm (phiếu `TN`), không dòng tự luận, câu báo ở cuối | `TC-CAU-37.jsonl`, 1 ảnh `TC-CAU-37*.png` |
+| TC-CAU-39 | Đạt | Đổi đáy trong lúc chờ: một tin đề về muộn, số nháp không đổi, nháp A giữ nguyên, thẻ là điều kiện mới, 1 soạn 1 chấm | `TC-CAU-39.jsonl`, 2 ảnh `TC-CAU-39*.png` |
+| TC-CAU-40 | Đạt | Bấm "Dừng" rồi (a) "Dùng bài" kho, (b) sửa chữ đề, (c) sửa đáp số 80°: cả ba giữ nguyên việc vừa làm, một tin đề về muộn, không thêm nháp AI. (a), (b) thao tác qua API | `TC-CAU-40.jsonl`, 3 ảnh `TC-CAU-40*.png` |
+| TC-CAU-41 | Đạt | Gửi tin trong lúc chờ: không nháp, "Của tôi" không thêm, tin vừa gõ còn, một tin đề về muộn | `TC-CAU-41.jsonl`, 1 ảnh `TC-CAU-41*.png` |
+| TC-CAU-42 | Đạt | Hai tab: nháp của tab 2 còn nguyên, "Của tôi" thêm 1, đúng một tin đề về muộn, hai tab cùng một nháp | `TC-CAU-42.jsonl`, 2 ảnh `TC-CAU-42*.png` |
+| TC-CAU-43 | Đạt | Dừng rồi không làm gì: tải lại có nháp đạt, "Của tôi" thêm 1, không tin về muộn (giới hạn đã chốt) | `TC-CAU-43.jsonl`, 2 ảnh `TC-CAU-43*.png` |
+| TC-CAU-48 | Đạt | "Cần xem lại", một dòng "AI giải lại ra đáp án khác ở ý a, b.", câu báo ở cuối | `TC-CAU-48.jsonl`, 1 ảnh `TC-CAU-48*.png` |
+| TC-CAU-49 | Đạt | Ô đáp số trống (`answer=null`), đáp án dài đọc được ở lời giải, chốt đề lưu được | `TC-CAU-49.jsonl`, 2 ảnh `TC-CAU-49*.png` |
+| TC-CAU-50 | Đạt | Đổi 80°: mất `gen` và "AI soạn 100%", "Máy chưa kiểm", tải lại y vậy. Hoàn tác: đáp số, nhãn đạt, dòng dưới nhãn, `gen` về lại; dấu là "AI soạn" (không "100%"); băng "Lời giải của AI" còn | `TC-CAU-50.jsonl`, 5 ảnh `TC-CAU-50*.png` |
+| TC-CAU-55 | Đạt | Đổi đáy rồi đổi lại trong lúc chờ: vẫn bỏ, một tin, số nháp không đổi, nháp A và thẻ như lúc bấm, 1 soạn 1 chấm | `TC-CAU-55.jsonl`, 1 ảnh `TC-CAU-55*.png` |
+| TC-CAU-56 | Đạt | Bài gần nhất: nút chính "Dùng bài gần nhất"; 0 bài khi lọc lớp: nút chính "Bỏ lọc lớp"; không nút tạo, 409 | `TC-CAU-56.jsonl`, 2 ảnh `TC-CAU-56*.png` |
+| TC-CAU-57 | Đạt | Hình nón 0 bài: "Tạo mới với AI" + "… hoặc tạo đề mới."; nháp có "Tạo bản khác"; màn đã lưu có "Tạo bài tương tự" là nút chính, bấm ra nháp mới; không 409 | `TC-CAU-57.jsonl`, 4 ảnh `TC-CAU-57*.png` |
+| TC-CAU-58 | Đạt | Ba phiên: trắc nghiệm một đáp án (phiếu `TN`), không dòng tự luận, câu báo ở cuối | `TC-CAU-58.jsonl`, 3 ảnh `TC-CAU-58*.png` |
+| TC-CAU-59 | Đạt | (1) đúng / sai 4 mệnh đề; gõ "tự luận" tạo lại ra tự luận "Cần xem lại". (2) trả lời ngắn, đáp án 45, không phương án | `TC-CAU-59.jsonl`, 3 ảnh `TC-CAU-59*.png` |
+| TC-CAU-60 | Đạt | Tải lại và `GET` trong lúc chờ (phiên mới và phiên đang mở nháp bài kho): đề vẫn được gắn, "AI soạn 100%", vào "Của tôi" một lần, không tin về muộn, 1 soạn 1 chấm | `TC-CAU-60.jsonl`, 4 ảnh `TC-CAU-60*.png` |
+| TC-CAU-61 | Đạt | Dòng 61.1 đến 61.7: `loaiCau` đúng 7/7 (bảng câu gõ dưới) | `TC-CAU-61.jsonl` |
+| TC-CAU-62 | Đạt | Dòng 62.1 đến 62.14: đúng 14/14; màn 62.9 có 4 phương án, không dòng tự luận | `TC-CAU-62.jsonl`, 1 ảnh `TC-CAU-62*.png` |
+| TC-CAU-63 | Đạt | Dòng 63.1 đến 63.7: đúng 7/7; màn 63.1 trắc nghiệm, câu báo chữ gõ là dòng cuối | `TC-CAU-63.jsonl`, 1 ảnh `TC-CAU-63*.png` |
+| TC-CAU-64 | Đạt | Dòng 64.1 đến 64.8: đúng 8/8 | `TC-CAU-64.jsonl` |
+| TC-CAU-65 | Đạt | (1) "bài khó" rồi "đừng khó quá": `mucDo=vua` (khác `dai`). (2) "bài dễ" rồi "không dễ quá": `vua` (khác `ngan`). (3) đối chứng: `vua` | `TC-CAU-65.jsonl` |
+| TC-CAU-66 | Đạt | Đổi sang khoảng cách: màn chỉ còn thẻ câu hỏi mới; phiếu `C.KC.DIEM-MP` (kèm `C.TT.KHOI`), không `C.VG.DT-MP`, `hanhDong` toàn `A.TINH`, `loaiCau=TL`. Thẻ được đổi bằng `PUT …/layers` (xem ghi chú 1) | `TC-CAU-66.jsonl`, 5 ảnh `TC-CAU-66*.png` |
+| TC-CAU-67 | Lỗi | (B) đạt. (A), (C): thẻ Miền "Oxyz" hiện cùng Hình, Đáy, không nút, 409; xoá thẻ Miền / thẻ `O` xong không còn thẻ toạ độ, `actions` có `tao-moi`, nhưng màn KHÔNG có nút "Tạo mới với AI" mà hỏi "Hỏi về đại lượng nào?"; chọn một đại lượng thì nút hiện, bấm ra nháp, phiếu `M.KHOI`. Xem BUG-CAU-03 | `TC-CAU-67.jsonl`, 15 ảnh `TC-CAU-67*.png` |
+| TC-CAU-68 | Đạt | Phiên 1: đề mới được gắn, "AI soạn 100%", đạt, không tin về muộn, đề xuất cũ không sửa đề mới. Phiên 2: bấm "Nhận" (ở tab thứ hai, ghi chú 2): đề mới bị bỏ, đúng một tin, nháp A đáp số 80° | `TC-CAU-68.jsonl`, 5 ảnh `TC-CAU-68*.png` |
+| TC-CAU-69 | Đạt | Chốt đề trong lúc chờ: A đã lưu, đề / đáp số / lời giải không đổi, "Của tôi" không tăng, đúng một tin đề về muộn | `TC-CAU-69.jsonl`, 2 ảnh `TC-CAU-69*.png` |
+
+Ảnh yêu cầu thêm: `the-cau-hoi-toa-do-va-mien-oxyz.png` (thẻ tiêu đề "Câu hỏi toạ độ", thẻ Miền "Tọa độ Oxyz (lớp 12)" trong phiên có hình).
+
+### Bảng câu gõ 2.1: đúng 36 / 36
+
+| Dòng | Thầy cô gõ | Mong đợi | App hiểu | Khớp |
+|---|---|---|---|---|
+| 61.1 | "hình hộp chữ nhật kích thước 3, 4, 5 (cm), tính thể tích" | `TN` | `TN` | Đúng |
+| 61.2 | "tính thể tích hình chóp theo cm^3" | `TN` | `TN` | Đúng |
+| 61.3 | "hình chóp có cạnh a cm, tính thể tích" | `TN` | `TN` | Đúng |
+| 61.4 | "đáp án làm tròn đến cm" | `TN` | `TN` | Đúng |
+| 61.5 | "cmr SA vuông góc với mp (ABC)" | `TL` | `TL` | Đúng |
+| 61.6 | "chứng tỏ BC vuông góc SA" | `TL` | `TL` | Đúng |
+| 61.7 | "chứng minh BC vuông góc SA" | `TL` | `TL` | Đúng |
+| 62.1 | "đừng lấy câu chứng minh" | `TN` | `TN` | Đúng |
+| 62.2 | "không lấy bài chứng minh" | `TN` | `TN` | Đúng |
+| 62.3 | "không làm chứng minh" | `TN` | `TN` | Đúng |
+| 62.4 | "không có phần chứng minh" | `TN` | `TN` | Đúng |
+| 62.5 | "không phải là bài chứng minh" | `TN` | `TN` | Đúng |
+| 62.6 | "không chọn dạng chứng minh" | `TN` | `TN` | Đúng |
+| 62.7 | "không dùng câu hỏi chứng minh" | `TN` | `TN` | Đúng |
+| 62.8 | "chứng minh thì không cần" | `TN` | `TN` | Đúng |
+| 62.9 | "chứng minh BC vuông góc SA, ko tự luận" | `TN` | `TN` | Đúng |
+| 62.10 | "ko tự luận" | `TN` | `TN` | Đúng |
+| 62.11 | "ko cần tự luận" | `TN` | `TN` | Đúng |
+| 62.12 | "k tự luận" | `TN` | `TN` | Đúng |
+| 62.13 | "khong tu luan" | `TN` | `TN` | Đúng |
+| 62.14 | "tự luận" | `TL` | `TL` | Đúng |
+| 63.1 | "chứng minh BC vuông góc SA" → "tính thể tích khối chóp" | `TN` | `TN` | Đúng |
+| 63.2 | "chứng minh BC vuông góc SA và tính thể tích khối chóp" | `TL` | `TL` | Đúng |
+| 63.3 | "tính thể tích khối chóp" → "chứng minh BC vuông góc SA" | `TL` | `TL` | Đúng |
+| 63.4 | "chứng minh BC vuông góc SA" → "thêm ý b tính thể tích" | `TL` | `TL` | Đúng |
+| 63.5 | "chứng minh BC vuông góc SA" → "mức khó" | `TL` | `TL` | Đúng |
+| 63.6 | "tự luận, chứng minh BC vuông góc SA" → "tính thể tích khối chóp" | `TL` | `TL` | Đúng |
+| 63.7 | "chứng minh BC vuông góc SA, không tự luận" | `TN` | `TN` | Đúng |
+| 64.1 | "chứng minh BC vuông góc SA" → "và tính thể tích khối chóp" | `TL` | `TL` | Đúng |
+| 64.2 | "chứng minh BC vuông góc SA" → "rồi tính thể tích khối chóp" | `TL` | `TL` | Đúng |
+| 64.3 | "chứng minh BC vuông góc SA" → "ý b: tính thể tích khối chóp" | `TL` | `TL` | Đúng |
+| 64.4 | "chứng minh BC vuông góc SA" → "câu b tính thể tích khối chóp" | `TL` | `TL` | Đúng |
+| 64.5 | "chứng minh BC vuông góc SA" → "tìm góc giữa SC và mặt đáy" | `TN` | `TN` | Đúng |
+| 64.6 | "chứng minh BC vuông góc SA" → "xác định khoảng cách từ A đến mặt phẳng (SBC)" | `TN` | `TN` | Đúng |
+| 64.7 | "chứng minh BC vuông góc SA" → "cho câu đúng sai" | `DS` | `DS` | Đúng |
+| 64.8 | "tính thể tích khối chóp, không chứng minh" | `TN` | `TN` | Đúng |
+
+### Câu Tester tự nghĩ: đúng 18 / 18 (không tính vào 37 ca)
+
+| # | Câu Tester tự nghĩ | Mong đợi (Tester) | App hiểu | Khớp |
+|---|---|---|---|---|
+| 1 | "chung minh BC vuong goc SA" | `TL` | `TL` | Đúng |
+| 2 | "CMR BD ⊥ (SAC)" | `TL` | `TL` | Đúng |
+| 3 | "c/m SA vuông góc đáy" | `TL` | `TL` | Đúng |
+| 4 | "cho SA = 3cm, tính thể tích" | `TN` | `TN` | Đúng |
+| 5 | "cạnh đáy 4 cm, cao 6 cm, trả lời ngắn" | `TLN` | `TLN` | Đúng |
+| 6 | "cho 1 câu đúng sai, cạnh 2cm" | `DS` | `DS` | Đúng |
+| 7 | "tu luan, canh 3cm" | `TL` | `TL` | Đúng |
+| 8 | "trac nghiem thoi, khong tu luan" | `TN` | `TN` | Đúng |
+| 9 | "1 câu tn mức dễ, a = 5cm" | `TN` | `TN` | Đúng |
+| 10 | "thể tích bằng bao nhiêu cm³?" | `TN` | `TN` | Đúng |
+| 11 | "khỏi chứng minh, tính góc thôi" | `TN` | `TN` | Đúng |
+| 12 | "ko phải tự luận nha" | `TN` | `TN` | Đúng |
+| 13 | "tln: khoảng cách từ A đến (SBC), SA = 2a" | `TLN` | `TLN` | Đúng |
+| 14 | "câu đ/s về khoảng cách, a = 4cm" | `DS` | `DS` | Đúng |
+| 15 | "đừng cho chứng minh, trả lời ngắn thôi" | `TLN` | `TLN` | Đúng |
+| 16 | "hãy chứng minh giúp cô BD vuông góc (SAC)" | `TL` | `TL` | Đúng |
+| 17 | "tinh the tich khoi chop theo cm3" | `TN` | `TN` | Đúng |
+| 18 | "cm BC vuông góc SA" | `TL` | `TL` | Đúng |
+
+"c/m", "cm" đầu câu (câu hỏi Q9 của bộ ca, chưa có trả lời) đang được hiểu là "chứng minh".
+
+### Bug mới
+
+#### BUG-CAU-03 (Thấp) · TC-CAU-67 · xoá thẻ Miền / thẻ toạ độ cuối xong chưa thấy nút "Tạo mới với AI"
+
+- Tái hiện: phiên mới, gõ "trong không gian Oxyz cho hình chóp S.ABCD đáy hình vuông, viết phương trình mặt phẳng (SBC)"; thẻ "Câu hỏi toạ độ" bấm "Bỏ điều kiện này"; thẻ "Miền" bấm "Bỏ điều kiện này".
+- Mong đợi (bộ ca): nút hiện lại, bấm ra nháp. Thực tế: màn hỏi "Hỏi về đại lượng nào?", không có nút; `GET` phiên có `actions=["tao-moi"]`; tải lại vẫn vậy. Chọn "Thể tích khối" thì nút hiện và tạo được.
+- Đối chiếu: phiên không toạ độ chỉ có Hình và Đáy (không câu hỏi) cũng không có nút (`TC-CAU-67-doi-chung-hinh-day.png`), tức là màn đang hỏi thêm như mọi phiên thiếu câu hỏi, không phải còn chặn toạ độ.
+- Ảnh: `TC-CAU-67_A-khong-co-nut.png`.
+- Tester nghĩ bộ ca nên sửa (CR-CAU-03); chấm Lỗi theo đúng chữ cho tới khi QC / PO quyết.
+
+#### BUG-CAU-04 (Thấp, ngoài bộ ca) · thẻ tên dài bị vỡ hàng
+
+- Tái hiện: bước đầu của BUG-CAU-03, nhìn thẻ "Câu hỏi toạ độ": tên dài căn giữa hai dòng, biểu tượng bút rơi xuống một dòng riêng bên trái.
+- Ảnh: `the-cau-hoi-toa-do-va-mien-oxyz.png`.
+
+### Đề nghị sửa bộ ca (CR, không tính lỗi)
+
+- **CR-CAU-03 (TC-CAU-67):** sau khi xoá thẻ Miền (A) hoặc thẻ `O` cuối (C), phiên không còn câu hỏi nên màn hỏi đại lượng trước. Đề nghị ghi: "`actions` có lại `tao-moi`; chọn một đại lượng thì nút hiện, bấm ra nháp".
+
+### Ghi chú
+
+1. TC-CAU-66: từ ĐKC + gõ chứng minh, menu thẻ "Câu hỏi" chỉ có 3 lựa chọn (vuông góc mặt phẳng, độ dài, hai mặt phẳng vuông góc), không có khoảng cách; "Bỏ điều kiện này" cũng không đưa ra lựa chọn đó. Tester đổi bằng API (`PUT …/layers`). Đề nghị bộ ca ghi cách đổi.
+2. TC-CAU-68 phiên 2: trên tab đang chờ soạn, đề xuất cũ không hiện; Tester mở tab thứ hai để bấm "Nhận". Đề nghị bộ ca ghi bước này.
+3. TC-CAU-41: lượt đọc tin gõ trong lúc `delayMs=30000` ghi `p1` quá giờ (như lượt hai); kết quả ca không đổi.
+4. CR-CAU-02 (lượt hai) đã vào bộ ca v1.06. CR-CAU-01 nằm ở TC-CAU-24, không chạy lượt này.
 
 ## Lượt hai · K-GEOSOL252 · commit `ebff095b`
 
@@ -147,5 +294,6 @@ Ghi nhận thêm, không chấm: tải lại trang trong lúc đang soạn thì 
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 29/12/2026 23:19 | Thêm lượt ba 37 ca trên commit `db4299ae`; BUG-CAU-03, 04; CR-CAU-03 (K-GEOSOL257) | (Tester) Anna |
 | v1.01 | 29/12/2026 22:55 | Thêm lượt hai 40 ca trên commit `ebff095b`; đóng BUG-CAU-01, 02; CR-CAU-01, 02 (K-GEOSOL252) | (Tester) Anna |
 | v1.00 | 29/12/2026 17:52 | Lượt 1, TC-CAU-01 đến 30 trên bản BE-3 (K-GEOSOL242) | (Tester) Anna |
