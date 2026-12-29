@@ -1,0 +1,1078 @@
+{
+ "run_id": "r1-do1-opus-dev",
+ "phep_do": "do1",
+ "tong": {
+  "hop_le": {
+   "dat": 40,
+   "tong": 40
+  },
+  "dap_an": {
+   "dat": 40,
+   "tong": 40
+  },
+  "nhan_CO": {
+   "dat": 34,
+   "tong": 40
+  },
+  "nhan_nhom": {
+   "dat": 35,
+   "tong": 40
+  },
+  "M": {
+   "dat": 38,
+   "tong": 40
+  },
+  "H": {
+   "dat": 36,
+   "tong": 40
+  },
+  "D": {
+   "dat": 38,
+   "tong": 40
+  },
+  "Q": {
+   "dat": 37,
+   "tong": 40
+  },
+  "A": {
+   "dat": 36,
+   "tong": 40
+  },
+  "bao_de_hong": {
+   "dat": 2,
+   "tong": 40
+  }
+ },
+ "theo_nhom": {
+  "G01": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 3,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 4,
+    "tong": 4
+   },
+   "M": {
+    "dat": 4,
+    "tong": 4
+   },
+   "H": {
+    "dat": 4,
+    "tong": 4
+   },
+   "D": {
+    "dat": 4,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 4,
+    "tong": 4
+   },
+   "A": {
+    "dat": 4,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 1,
+    "tong": 4
+   }
+  },
+  "G02": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 3,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 3,
+    "tong": 4
+   },
+   "M": {
+    "dat": 4,
+    "tong": 4
+   },
+   "H": {
+    "dat": 4,
+    "tong": 4
+   },
+   "D": {
+    "dat": 4,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 4,
+    "tong": 4
+   },
+   "A": {
+    "dat": 4,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G03": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 4,
+    "tong": 4
+   },
+   "M": {
+    "dat": 4,
+    "tong": 4
+   },
+   "H": {
+    "dat": 4,
+    "tong": 4
+   },
+   "D": {
+    "dat": 4,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 4,
+    "tong": 4
+   },
+   "A": {
+    "dat": 4,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G04": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 4,
+    "tong": 4
+   },
+   "M": {
+    "dat": 4,
+    "tong": 4
+   },
+   "H": {
+    "dat": 4,
+    "tong": 4
+   },
+   "D": {
+    "dat": 4,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 4,
+    "tong": 4
+   },
+   "A": {
+    "dat": 3,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G05": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 4,
+    "tong": 4
+   },
+   "M": {
+    "dat": 4,
+    "tong": 4
+   },
+   "H": {
+    "dat": 4,
+    "tong": 4
+   },
+   "D": {
+    "dat": 4,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 4,
+    "tong": 4
+   },
+   "A": {
+    "dat": 4,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G06": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 4,
+    "tong": 4
+   },
+   "M": {
+    "dat": 4,
+    "tong": 4
+   },
+   "H": {
+    "dat": 3,
+    "tong": 4
+   },
+   "D": {
+    "dat": 4,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 4,
+    "tong": 4
+   },
+   "A": {
+    "dat": 4,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G07": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 4,
+    "tong": 4
+   },
+   "M": {
+    "dat": 4,
+    "tong": 4
+   },
+   "H": {
+    "dat": 4,
+    "tong": 4
+   },
+   "D": {
+    "dat": 4,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 4,
+    "tong": 4
+   },
+   "A": {
+    "dat": 2,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G08": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 2,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 2,
+    "tong": 4
+   },
+   "M": {
+    "dat": 4,
+    "tong": 4
+   },
+   "H": {
+    "dat": 4,
+    "tong": 4
+   },
+   "D": {
+    "dat": 4,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 3,
+    "tong": 4
+   },
+   "A": {
+    "dat": 4,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G09": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 3,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 3,
+    "tong": 4
+   },
+   "M": {
+    "dat": 3,
+    "tong": 4
+   },
+   "H": {
+    "dat": 3,
+    "tong": 4
+   },
+   "D": {
+    "dat": 3,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 3,
+    "tong": 4
+   },
+   "A": {
+    "dat": 3,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G10": {
+   "hop_le": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dap_an": {
+    "dat": 4,
+    "tong": 4
+   },
+   "nhan_CO": {
+    "dat": 3,
+    "tong": 4
+   },
+   "nhan_nhom": {
+    "dat": 3,
+    "tong": 4
+   },
+   "M": {
+    "dat": 3,
+    "tong": 4
+   },
+   "H": {
+    "dat": 2,
+    "tong": 4
+   },
+   "D": {
+    "dat": 3,
+    "tong": 4
+   },
+   "Q": {
+    "dat": 3,
+    "tong": 4
+   },
+   "A": {
+    "dat": 4,
+    "tong": 4
+   },
+   "bao_de_hong": {
+    "dat": 1,
+    "tong": 4
+   }
+  }
+ },
+ "theo_loai": {
+  "DS": {
+   "hop_le": {
+    "dat": 5,
+    "tong": 5
+   },
+   "dap_an": {
+    "dat": 5,
+    "tong": 5
+   },
+   "nhan_CO": {
+    "dat": 3,
+    "tong": 5
+   },
+   "nhan_nhom": {
+    "dat": 3,
+    "tong": 5
+   },
+   "M": {
+    "dat": 5,
+    "tong": 5
+   },
+   "H": {
+    "dat": 5,
+    "tong": 5
+   },
+   "D": {
+    "dat": 5,
+    "tong": 5
+   },
+   "Q": {
+    "dat": 5,
+    "tong": 5
+   },
+   "A": {
+    "dat": 5,
+    "tong": 5
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 5
+   }
+  },
+  "TLN": {
+   "hop_le": {
+    "dat": 9,
+    "tong": 9
+   },
+   "dap_an": {
+    "dat": 9,
+    "tong": 9
+   },
+   "nhan_CO": {
+    "dat": 7,
+    "tong": 9
+   },
+   "nhan_nhom": {
+    "dat": 7,
+    "tong": 9
+   },
+   "M": {
+    "dat": 7,
+    "tong": 9
+   },
+   "H": {
+    "dat": 7,
+    "tong": 9
+   },
+   "D": {
+    "dat": 7,
+    "tong": 9
+   },
+   "Q": {
+    "dat": 7,
+    "tong": 9
+   },
+   "A": {
+    "dat": 9,
+    "tong": 9
+   },
+   "bao_de_hong": {
+    "dat": 2,
+    "tong": 9
+   }
+  },
+  "TN": {
+   "hop_le": {
+    "dat": 26,
+    "tong": 26
+   },
+   "dap_an": {
+    "dat": 26,
+    "tong": 26
+   },
+   "nhan_CO": {
+    "dat": 24,
+    "tong": 26
+   },
+   "nhan_nhom": {
+    "dat": 25,
+    "tong": 26
+   },
+   "M": {
+    "dat": 26,
+    "tong": 26
+   },
+   "H": {
+    "dat": 24,
+    "tong": 26
+   },
+   "D": {
+    "dat": 26,
+    "tong": 26
+   },
+   "Q": {
+    "dat": 25,
+    "tong": 26
+   },
+   "A": {
+    "dat": 22,
+    "tong": 26
+   },
+   "bao_de_hong": {
+    "dat": 0,
+    "tong": 26
+   }
+  }
+ },
+ "bai": {
+  "B004": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": true
+  },
+  "B005": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B006": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B010": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": false,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B011": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B012": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": false,
+   "nhan_nhom": false,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B017": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B018": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B026": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B028": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B029": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B030": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B035": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": false,
+   "bao_de_hong": false
+  },
+  "B037": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B038": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B039": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B044": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B047": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B048": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B050": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B052": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B053": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B056": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": false,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B057": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B061": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": false,
+   "bao_de_hong": false
+  },
+  "B066": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B068": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": false,
+   "bao_de_hong": false
+  },
+  "B070": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B071": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": false,
+   "nhan_nhom": false,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B077": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": false,
+   "nhan_nhom": false,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B078": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": false,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B079": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B082": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B085": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": false,
+   "nhan_nhom": false,
+   "M": false,
+   "H": false,
+   "D": false,
+   "Q": false,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B086": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B089": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": false,
+   "bao_de_hong": false
+  },
+  "B093": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": false,
+   "nhan_nhom": false,
+   "M": false,
+   "H": false,
+   "D": false,
+   "Q": false,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B094": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": true
+  },
+  "B097": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": true,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  },
+  "B099": {
+   "hop_le": true,
+   "dap_an": true,
+   "nhan_CO": true,
+   "nhan_nhom": true,
+   "M": true,
+   "H": false,
+   "D": true,
+   "Q": true,
+   "A": true,
+   "bao_de_hong": false
+  }
+ }
+}

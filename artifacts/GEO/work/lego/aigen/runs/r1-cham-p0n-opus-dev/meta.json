@@ -1,0 +1,94 @@
+{
+ "run_id": "r1-cham-p0n-opus-dev",
+ "phep_do": "cham",
+ "lenh": "cham_cau.v1.00",
+ "system_file": "prompts/out/cham_cau.v1.00.system.txt",
+ "schema_file": "cham.v1.schema.json",
+ "tap": "dev",
+ "nguon_run": "r1-do2-p0n-dev",
+ "system_sha256": "2db6ad668c1618ec5895f45c28c9d895f229a462863477a300be550778b887f1",
+ "bench_key": "a36ae0288e37593d9c6b6498c35a17f75d6e6be76f70184dfb87715e094e7886",
+ "bo_qua": [
+  {
+   "ma": "B005",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B010",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B012",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B018",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B028",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B030",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B037",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B039",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B047",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B050",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B053",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B057",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B066",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B070",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B077",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B079",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B085",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B089",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B094",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "B099",
+   "ly_do": "không có tệp out"
+  }
+ ],
+ "ghi_chu": "Bản sao của r1-cham-p0-opus-dev (cùng bài chấm, chữ đề không đổi), chỉ đổi nguon_run để chấm bản đã chuẩn hoá trường đơn vị"
+}
