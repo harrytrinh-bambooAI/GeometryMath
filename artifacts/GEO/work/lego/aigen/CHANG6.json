@@ -1,5 +1,5 @@
 {
- "phien_ban": "v1.00",
+ "phien_ban": "v1.01",
  "khoa_luc": "2026-12-30 02:01",
  "so_bai": 120,
  "bo": [
@@ -82,5 +82,14 @@
   }
  },
  "yeu_cau_sha256": "98cd3cfacd6f7ca0",
- "chuan_sha256": "ff54c919caa3930c"
+ "chuan_sha256": "ff54c919caa3930c",
+ "thu_pham_vi": {
+  "khoa_luc": "2026-12-30 02:08",
+  "lenh": "mo_ta_bai.v1.01 + soan_cau.v1.06, một lần",
+  "tu_choi_oan_toi_da": "1 / 30",
+  "nhan_nham_toi_da": "1 / 20",
+  "dap_so": "từ 28 / 30",
+  "yeu_cau": "dcbf90abbce12ef4",
+  "chuan": "8db309c90e162014"
+ }
 }

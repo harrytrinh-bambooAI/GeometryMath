@@ -1,5 +1,5 @@
 # BO-PV · bộ thử luật phạm vi (K-GEOSOL287)
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Phạm vi của app: hình học không gian lớp 11–12, vectơ trong không gian, toạ độ Oxyz, bài thực tế / vật lí mà Toán 12 giải bằng vectơ (hợp lực, cân bằng, phản lực, công, vận tốc). Bộ này đo hai lỗi: từ chối oan (bài `trong`) và nhận nhầm (bài `ngoai`).
 
@@ -32,3 +32,4 @@ Chạy kiểm: `python3 artifacts/GEO/work/lego/aigen/kiem_pv.py` (thoát 0 là 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu: 30 trong, 20 ngoài | (QC) Jennie |
+| v1.01 | 2026-12-30 | 30/12/2026 02:08: Jarvis tính lại đủ 30 đáp số, đồng ý; KHOÁ | (Delivery Lead) Jarvis Main |
