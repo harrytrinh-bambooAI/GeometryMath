@@ -1,0 +1,8 @@
+{
+ "ma": "C054",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Đối xứng qua (Oxz) là (3;2;5) (phương án D)",
+ "cach_kiem": "Tính bằng ma trận: chiếu (Oxy) (3;−2;0), đối xứng Oy (−3;−2;−5), chiếu Ox (3;0;0), đối xứng (Oxz) (3;2;5); chỉ D khớp.",
+ "loi": [],
+ "nhan_xet": "Các nhiễu bắt đúng lỗi nhầm toạ độ giữ và toạ độ đổi dấu."
+}

@@ -1,0 +1,13 @@
+{
+ "ma": "C057",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "30 độ (phương án B)",
+ "cach_kiem": "Tính arcsin(|u·n|/(|u||n|)) = arcsin(3/6) bằng sympy với u, n đọc từ đề. Kiểm ba điểm P1, P2, P3 trong kiem_may đều thuộc (P), A và B thuộc d.",
+ "loi": [
+  {
+   "cho": "de",
+   "mo_ta": "Nhãn, không phải lỗi toán: khoá lop ghi 11 trong khi góc đường – mặt trong Oxyz thuộc chương trình lớp 12; câu tự khai là theo phiếu."
+  }
+ ],
+ "nhan_xet": "Đề rõ; phương án 60° bắt đúng lỗi nhầm sin với cos."
+}

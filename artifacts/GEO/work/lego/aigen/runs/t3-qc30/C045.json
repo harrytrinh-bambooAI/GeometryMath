@@ -1,0 +1,8 @@
+{
+ "ma": "C045",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "18",
+ "cach_kiem": "Đặt tâm hình thoi ở gốc, chiều cao 5 từ thể tích, giải AM = 3 từ góc 30° bằng sympy; xét phía của 8 đỉnh so với (MBD): chỉ A nằm một phía nên thiết diện đúng là tam giác MBD, diện tích 18. Khoảng cách giữa mọi cặp điểm trong kiem_may khớp hình tự dựng.",
+ "loi": [],
+ "nhan_xet": "Điều kiện cắt cạnh AA' chọn đúng một mặt phẳng nên đề không nước đôi."
+}

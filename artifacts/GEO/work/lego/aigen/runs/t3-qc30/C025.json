@@ -1,0 +1,8 @@
+{
+ "ma": "C025",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "6",
+ "cach_kiem": "Đặt trung điểm BC ở gốc, chiều cao h là ẩn, giải d(A,(A'BC)) = 3 bằng sympy, nghiệm dương duy nhất h = 6. Khoảng cách giữa mọi cặp điểm trong kiem_may khớp hình tự dựng.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, bài toán ngược hợp lí."
+}

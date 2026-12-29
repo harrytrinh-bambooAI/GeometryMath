@@ -1,0 +1,13 @@
+{
+ "ma": "C029",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "SN/SB = 4/5, T = 9 (phương án A)",
+ "cach_kiem": "Dựng 60 hình chóp đáy thoi kích thước ngẫu nhiên, lập mặt phẳng qua A, M có phương BD rồi cắt SB bằng số hữu tỉ: tỉ số luôn bằng 4/5. Điểm N trong kiem_may khớp.",
+ "loi": [
+  {
+   "cho": "de",
+   "mo_ta": "Trình bày: giả thiết hình thoi và SA vuông góc với đáy không dùng tới (chỉ cần hình bình hành), không đổi đáp án."
+  }
+ ],
+ "nhan_xet": "Đề đủ và rõ; các phương án nhiễu 5, 8, 7 ít gắn với lỗi sai cụ thể."
+}

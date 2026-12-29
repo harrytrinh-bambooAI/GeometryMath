@@ -1,0 +1,8 @@
+{
+ "ma": "C008",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "60 độ",
+ "cach_kiem": "Đặt trung điểm BC ở gốc, A(0;2√3;0), S(0;2√3;6), tính góc giữa hai pháp tuyến bằng sympy. Khoảng cách giữa mọi cặp điểm trong kiem_may khớp hình tự dựng.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, đáp số tròn."
+}

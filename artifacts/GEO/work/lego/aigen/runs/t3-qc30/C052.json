@@ -1,0 +1,8 @@
+{
+ "ma": "C052",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a = −6, b = −2, c = −2, d = −6; tổng −16",
+ "cach_kiem": "Khai triển tích vô hướng (X−A)·(X−B) = 0 bằng sympy, không qua tâm và bán kính, rồi cộng hệ số. Tâm I trong kiem_may đúng.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, lời giải gọn."
+}

@@ -1,0 +1,8 @@
+{
+ "ma": "C006",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "8a³/3 (phương án C)",
+ "cach_kiem": "Đặt đáy cạnh 2, giải chiều cao SO = 2 từ cạnh bên √6, tính thể tích bằng sympy; bốn phương án là 8; 2,981; 2,667; 3,266, đôi một khác nhau. Khoảng cách giữa mọi cặp điểm trong kiem_may khớp hình tự dựng.",
+ "loi": [],
+ "nhan_xet": "Đề rõ; nhiễu A bắt lỗi quên hệ số 1/3."
+}

@@ -1,0 +1,8 @@
+{
+ "ma": "C014",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a) a, Đ; b) a√2/2, S; c) a√6/3, Đ; d) a/3, S",
+ "cach_kiem": "Đặt B ở gốc, a = 1, tính O và H từ định nghĩa rồi tính bốn khoảng cách điểm – mặt phẳng bằng sympy; kiểm riêng SH/SB = 2/3, d(A,(SCD)) = 1, d(B,(SCD)) = 1/2. Khoảng cách giữa mọi cặp điểm trong kiem_may khớp hình tự dựng.",
+ "loi": [],
+ "nhan_xet": "Bốn mệnh đề xét được rõ ràng, mức khó tăng dần."
+}

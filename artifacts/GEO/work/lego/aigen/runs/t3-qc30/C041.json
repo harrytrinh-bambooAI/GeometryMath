@@ -1,0 +1,13 @@
+{
+ "ma": "C041",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "G₁G₂ ∥ (ACD) (phương án A)",
+ "cach_kiem": "Dựng 60 tứ diện hữu tỉ ngẫu nhiên, xét G₁G₂ với bốn mặt: song song (ACD) và (BCD), cắt (ABC) và (ABD), nên chỉ A đúng. Trọng tâm trong kiem_may đúng.",
+ "loi": [
+  {
+   "cho": "buoc 2",
+   "mo_ta": "Trình bày: nói G₁G₂ song song với (BCD) mà không nêu lí do (CD nằm trong (BCD), G₁G₂ không nằm trong (BCD)); khẳng định vẫn đúng."
+  }
+ ],
+ "nhan_xet": "Đề rõ; phần dẫn trùng nguyên văn với C038, chỉ khác phương án."
+}

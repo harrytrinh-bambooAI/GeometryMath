@@ -1,0 +1,13 @@
+{
+ "ma": "C022",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Đường thẳng NE, E = AM ∩ SB (phương án C)",
+ "cach_kiem": "Dựng 60 cấu hình hữu tỉ ngẫu nhiên có (SAB) ⊥ đáy, M trong tam giác SAB, N trong cạnh BC; kiểm F, K, E, S có thuộc cả hai mặt phẳng không: lần nào cũng chỉ E thuộc. kiem_may có E đúng là giao AM và SB.",
+ "loi": [
+  {
+   "cho": "de",
+   "mo_ta": "Trình bày: giả thiết (SAB) vuông góc với đáy không dùng tới, thừa nhưng không mâu thuẫn và không đổi đáp án."
+  }
+ ],
+ "nhan_xet": "Mỗi phương án tự định nghĩa điểm phụ nên không nước đôi."
+}
