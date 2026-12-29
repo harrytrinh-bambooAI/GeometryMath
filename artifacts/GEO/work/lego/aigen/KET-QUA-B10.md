@@ -1,5 +1,5 @@
 # Chặng 1 và phần đầu chặng 2 của B10: kết quả
-Phiên bản: v1.02 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
+Phiên bản: v1.03 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
 
 ## Kết quả (bước 4 luôn là Sonnet 5.6)
 | Model bước 3 | Đáp số khớp chuẩn | Máy tự cho đạt | Lỗi khuôn | Báo nhầm thiếu dữ kiện ở bước 3 | USD mỗi câu, cả hai bước |
@@ -49,9 +49,29 @@ Lý do đổi thứ tự: nếu trượt ở đây thì phải sửa lệnh, và
 - Bốn lỗi viết: thiếu lời xét đúng sai 3 / 5 câu → 0 / 25 lượt; dấu phẩy trần trong công thức 5 câu → 0 / 250 lượt; điểm trùng tên mặt phẳng vẫn sót: 2:D021, 3:D039, 4:D021 (câu:lần viết là lần:câu). Lí do cho công thức tỉ số thể tích chưa đọc lại.
 - Giới hạn: đây là bộ dùng để chỉnh lệnh; ý chứng minh ở 5 lần này chưa ai đọc; người đọc biết trước chuẩn.
 
+## Chặng 3: bộ đo cuối T4, chạy một lần (30/12/2026 01:48)
+317 bài (323 trừ 6 bài trùng), 46 dạng, lệnh đóng băng `mo_ta_bai.v1.00` + `soan_cau.v1.06`, Haiku 5.5 rồi Sonnet 5.6. Run `B10-C3-mota-hai`, `B10-C3-soan-hai` (52d32e2c). 8,90 USD, 0,028 USD mỗi câu. Không câu nào chạy lại.
+
+| Tiêu chí (CHANG3-4.json) | Ngưỡng | Kết quả | |
+|---|---|---|---|
+| Câu đạt | 302 / 317 | 315 / 317 | ✅ |
+| Đáp số sai so với chuẩn đã khoá | không quá 3 | 0 | ✅ |
+
+- Câu đạt = đáp số khớp, đúng loại câu, đề đủ, lời giải không có lỗi nặng hay vừa. Nghĩa này chốt sau khi có đầu ra và sau khi Jarvis xem 17 câu máy cho trượt, trước khi QC đọc.
+- Hai câu trượt: E278, E309. Thầy cô viết "TL ngắn", AI ra trả lời ngắn; tính theo cách hiểu "tự luận". QC Dillian hiểu là "trả lời ngắn" thì là 317 / 317.
+- QC đọc từng bước cả 317 câu (Helen a, Jennie b, June c, Dillian d; DOC-T4-*.md): nặng 0, vừa 0, nhẹ 19, không thấy lỗi 298. 45 câu có ý chứng minh, đều đúng.
+- So thô với đáp án tài liệu: 299 / 317. 18 câu còn lại là bài tài liệu sai hoặc thiếu, chuẩn đã sửa sau hai lượt tính, trước khi đo.
+- Máy tự so: đạt 143, trượt 17, cần đọc 157. 15 câu trượt là chấm oan.
+- Chương trình cũ 23 / 23; hiện hành 292 / 294.
+- Khoảng tin cậy 95 % của tỉ lệ sai đáp số: 0 đến 1,2 %.
+- Dạng mỏng (dưới 5 bài, chưa kết luận riêng được): C.VEC.LUC 1, O.VEC 1, C.VEC 2, O.DT.VTCP 2, O.VEC.TCH 2, C.KC.DT-SS 4, O.HC-DX 4, O.MP.VTPT 4. Chưa đo được: C.MC.NOI, C.VT.THUA-NHAN, O.MC, O.VEC.LUC.
+- Giới hạn: yêu cầu do QC viết lại từ bài kho, không phải lời thầy cô thật; người đọc là agent AI, một người một lượt; chưa xem trên màn hình app; bài kho có thể nằm trong dữ liệu mà model đã học.
+- Việc cho app: ý hỏi "có hay không" đôi khi mang kiểu chung-minh nên ô kết quả trống (E077 b, E134 b, E156 a, b, E323 c); app phải hiện `cau_chot`. `chua_chac` đôi khi nhắc "bản mô tả" (E204, E214, E220), không nên hiện nguyên văn.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu | (Delivery Lead) Jarvis Main |
 | v1.01 | 2026-12-30 | Thêm chặng 2 vòng 2 và chặng 5 | (Delivery Lead) Jarvis Main |
 | v1.02 | 2026-12-30 | Thêm chặng 4 | (Delivery Lead) Jarvis Main |
+| v1.03 | 2026-12-30 | Thêm chặng 3 | (Delivery Lead) Jarvis Main |
