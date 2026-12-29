@@ -1,5 +1,5 @@
 # Soát độc lập mã chặng 2: BE-1 (`82bbc81b`) và BE-2 (`94d6af38`)
-Phiên bản: v1.02 · 29/12/2026 21:42 · (Tech Lead) Ben
+Phiên bản: v1.03 · 29/12/2026 22:35 · (Tech Lead) Ben
 
 Thẻ: K-GEOSOL235. Chỉ báo lỗi, không sửa mã. Soát bằng đọc mã ở đúng hai commit, chạy hàm Python để lấy kết quả mong đợi, và sinh lại bảng vàng ra thư mục tạm. Không build, không chạy ca kiểm Java.
 
@@ -206,10 +206,75 @@ Tổng phần 3: Chặn 0 · Cao 1 · Vừa 2 · Thấp 1.
 - Không chạy ca kiểm nào. R-15 đến R-18 suy ra bằng cách lần theo mã, chưa tái hiện trên app.
 - Thời gian thật của `lego_understand`, tức khe hở của R-16 rộng bao nhiêu.
 
+## Phần 4. Mã thẻ sửa B
+
+Thẻ: K-GEOSOL251. Soát `git diff 1931d9b5..ebff095b -- app` (16 tệp) cùng mã mà diff gọi tới. Số dòng theo commit `ebff095b`. Không build dự án, không chạy ca kiểm, không gọi AI. Riêng bộ đọc câu và chỗ lập phiếu là hàm thuần: đã chép mã ở đúng commit ra thư mục tạm, biên dịch riêng và chạy với danh mục và kho thật; kết quả ghi "đã chạy" là từ đó.
+
+Kết luận: **không có lỗi mức Chặn hay Cao**. Phần dấu thay đổi của phiên (R-15, R-16, R-18) đã đóng. **R-05 và R-17 chưa đóng hẳn** (R-23, R-24). Loại câu đúng với các câu mẫu của PO, nhưng sai ở nhiều cách gõ thường gặp (R-19 đến R-22).
+
+### 4.1 Từng yêu cầu
+
+| Mã | Kết luận | Bằng chứng (`ebff095b`) |
+|---|---|---|
+| R-02 | Đóng | Không chọn hình thì lấy miền thầy cô chọn, rồi miền bài khuôn (`LEGO/CauPhieu.java:130`); Oxyz vẫn bị thay (`:132-134`). Ca kiểm: `khongChonMienVaHinhThiLayMienBaiKhuon` |
+| R-03 | Đóng hai ca đã nêu | `LEGO/LegoBrief.java:84-91`, `LEGO/CauPhieu.java:223-232`. Đã chạy: "khó" rồi "mức độ trung bình" ra `vua`. Còn hở khi phủ định mức cũ: R-25 |
+| R-05 | **Chưa đóng hẳn** | Ca đã nêu (chỉ chọn thẻ câu hỏi) đúng (`LEGO/CauPhieu.java:145-157`). Còn ra "chứng minh khoảng cách" khi phiên giữ sẵn hành động chứng minh: R-23 |
+| R-06 | Đóng theo chữ PO-133 điểm 2 | `LEGO/CauPhieu.java:73-76`; đã chạy cả hai thứ tự, có dấu và không dấu. Các cách gõ còn sai: R-19 đến R-22 |
+| R-07 | Đóng | `LEGO/CauSoDapAn.java:593-595` tách riêng số phức, `LEGO/CauMay.java:162-164` coi là lệch; so với NaN luôn sai nên ra trượt |
+| R-08 | Đóng | Ca `duoi-0.8-sat` (0,789) ở cuối `trung.jsonl`: đổi ngưỡng thành 0,7 thì ca này đỏ |
+| R-10 | Đóng | `LEGO/CauMay.java:99`, `:122` không còn số; ca `ghiChuKhongMangSoDapAn` |
+| R-11 | Đóng | Phần còn hở là R-15, R-16, đều đã đóng; xem 4.3 |
+| R-15 | Đóng | `SessionRepo:70-71` chỉ tính tin thầy cô. Lần lại: lượt 1 về muộn chỉ ghi tin trợ lý, không đổi `updated_at`, nên lượt 2 vẫn gắn. Ca kiểm: `luotVeMuonKhongLamHongLuotBamSau` |
+| R-16 | Đóng | `Session:467-469` đổi dấu trong giao dịch riêng, xong trước lời gọi AI (`:470`). Ca kiểm: `tinDangDocCungTinhLaThayDoi` |
+| R-17 | **Chưa đóng hẳn** | Ca đã nêu (gõ cả hai tin) đúng: `Session:496-500`. Còn hở khi thẻ do thầy cô bấm, hoặc khi thầy cô tự xoá thẻ O: R-24 |
+| R-18 | Đóng | `Session:1186-1192` khoá hàng, đọc lại, kiểm lại; `SessionRepo:94-101` chỉ ghi sổ lời giải, không đổi dấu |
+| PO-132 điểm 1 | Đóng | Thẻ không đổi loại câu: `loaiCau` chỉ còn nhận chữ gõ (`LEGO/CauPhieu.java:68`) |
+| PO-132 điểm 2, PO-133 điểm 1 | Đóng | Quyền ở cả hai chỗ và lệnh chặn dùng chung hàm `toaDo` (`Session:814`; gọi ở `:827`, `:1545`, `:1566`); web chỉ theo quyền này (`logic.ts:122`) |
+
+### 4.2 Lỗi mới
+
+| Mã | Mức | Chỗ (`ebff095b`) | Hiện tượng, cách tái hiện | Gợi ý sửa |
+|---|---|---|---|---|
+| R-19 | Vừa | `LEGO/LegoParser.java:185`, dùng ở `LEGO/CauPhieu.java:77` | Đơn vị "cm" bị đọc thành "chứng minh", nên đề thành tự luận. Bộ mở viết tắt chỉ chừa "cm" đứng ngay sau chữ số. Đã chạy, cả bốn câu ra `TL`: "hình hộp chữ nhật kích thước 3, 4, 5 (cm), tính thể tích"; "tính thể tích hình chóp theo cm^3"; "hình chóp có cạnh a cm, tính thể tích"; "đáp án làm tròn đến cm". Câu thứ nhất ở bản trước ra trắc nghiệm (hành động đọc được là `A.TINH`), nên là lỗi mới do thẻ B; các câu còn lại đã sai từ trước vì hành động cũng bị đọc thành `A.CM`. Đề tự luận luôn "Cần xem lại" | Chỉ mở "cm" thành "chứng minh" khi đứng đầu câu hoặc mệnh đề và sau nó là đối tượng (hai chữ cái, "rằng", "đường", "mặt"…), không phải `^`, `)`, dấu phẩy hay hết câu. Bộ đọc có bản Python đối chiếu, phải sửa cả hai; hoặc chỉ chặn riêng ở `proof` trên chữ gốc |
+| R-20 | Vừa | `LEGO/LegoBrief.java:65-69` (`PROOF`) | Gõ "cmr" (chứng minh rằng) hoặc "chứng tỏ" thì ra trắc nghiệm. Đã chạy: "cmr SA vuông góc với mp (ABC)" ra `TN`, dù bộ đọc vẫn hiểu hành động là `A.CM`. Bản trước ra tự luận vì dựa vào `A.CM`: ca "cmr" là lỗi mới do thẻ B. Trái PO-132 điểm 1 (gõ yêu cầu chứng minh thì ra tự luận) | Thêm `cmr`, `chứng tỏ` vào `PROOF` |
+| R-21 | Vừa | `LEGO/LegoBrief.java:67-68` | Thầy cô nói không muốn chứng minh mà lại ra tự luận. Danh sách động từ sau "không" ngắn hơn danh sách của bộ đọc câu (`LEGO/LegoParser.java:235-238`). Đã chạy, đều ra `TL`: "đừng lấy câu chứng minh", "không lấy bài chứng minh", "không làm chứng minh", "không có phần chứng minh", "không phải là bài chứng minh", "không chọn dạng chứng minh", "không dùng câu hỏi chứng minh", "chứng minh thì không cần" | Dùng lại `NEG_WORD`, `NEG_VERB`, `NEG_FILL` của `LegoParser`; thêm "có", "bắt", "là", "câu hỏi" và dạng phủ định đứng sau ("chứng minh thì không / thôi") |
+| R-22 | Vừa | `LEGO/LegoParser.java:232-234` (`NEG_WORD`) | "ko tự luận", "ko cần tự luận", "k tự luận" ra **tự luận**, ngược hẳn lời thầy cô (đã chạy). Bộ mở viết tắt không có "ko", "k". Có từ trước thẻ B, nhưng là cách gõ rất thường gặp và làm hỏng luật PO-133 điểm 2; "khong tu luan" không dấu thì đúng | Mở "ko", "kg" (không đứng sau số), "hok" thành "không" trong `ABBR`; "k" chỉ khi ngay sau là động từ mong muốn hoặc tên loại câu. Sửa cả bản Python |
+| R-23 | Vừa | `LEGO/CauPhieu.java:155-161`; hành động được giữ ở `Session:277-281` | R-05 còn một đường. Gõ "chứng minh BC vuông góc (SAB)" (phiên giữ `A.CM`, thẻ `C.VG.DT-MP`), rồi bấm đổi thẻ câu hỏi sang khoảng cách điểm đến mặt phẳng. Thẻ A không hiện nên không ai xoá, vẫn là `A.CM`. Đã chạy, có bài khuôn hai ý (chứng minh vuông góc, tính khoảng cách): ý b ra `A.CM` + `C.KC.DIEM-MP`; không khuôn: ý a ra như vậy. Đoạn sửa "không còn là chứng minh" (`:165-171`) chỉ xét hành động của bài khuôn, không xét hành động của phiên | Áp luật `CHUNG_MINH` cho cả `chonA`: `A.CM` mà câu hỏi ngoài ba nhóm đó thì bỏ `chonA`, lấy hành động của ý khuôn hoặc `A.TINH`. Thêm ca kiểm có đủ `A` và `C` |
+| R-24 | Vừa | `Session:277-281`, `:480`, `:496-500`; thẻ Miền bị giấu ở `:1441` | Phiên không còn thẻ toạ độ nào trên màn mà vẫn bị coi là phiên toạ độ, nên mất nút tạo. **Đường 1:** gõ "trong không gian Oxyz cho hình chóp S.ABCD đáy hình vuông, viết phương trình mặt phẳng (SBC)", rồi xoá thẻ câu hỏi `O.MP.PT`. Đang có hình nên miền cũ `M.OXYZ` được giữ, còn thẻ Miền thì không hiện. Màn chỉ còn hình và đáy, không có nút "Tạo mới với AI", gọi API nhận 409. **Đường 2:** bấm chọn miền Oxyz (nguồn `gv`), rồi gõ "hình chóp S.ABCD đáy hình vuông, tính thể tích": `:480` không cho chữ gõ thay thẻ đã bấm, hình được thêm vào và thẻ Miền biến mất. Muốn thoát phải xoá thẻ Hình để thẻ Miền hiện lại rồi xoá tiếp, hoặc đổi sang hình khác | Tối thiểu: hiện thẻ Miền khi miền là `M.OXYZ`, kể cả khi có hình. Tốt hơn: thêm vào đó, khi thầy cô xoá thẻ `O` mà còn hình thì suy lại miền từ hình. Giữ nguyên luật chặn |
+| R-25 | Thấp | `LEGO/LegoBrief.java:84-91` | Phủ định mức cũ ở tin sau không bỏ được mức đó. Đã chạy: "bài khó" rồi "đừng khó quá" ra `dai`; "bài dễ" rồi "không dễ quá" ra `ngan`. Chỉ cụm phủ định bị xoá, chữ "khó" ở tin trước vẫn là lần nhắc cuối | Duyệt theo thứ tự như `loaiCauNoi`: gặp phủ định đúng mức đang giữ thì về `null` |
+| R-26 | Thấp | `SessionRepo:73`; `Session:226-237`; `DraftChatService.java:189`, `:205-232` (gói `authoring`) | Còn một đường kiểu R-15 ở phiên đã có nháp. Gửi tin chỉnh đề, AI trả lời chậm quá 20 giây, bấm "Dừng", bấm tạo đề mới. Câu trả lời cũ về sau làm tăng số dòng chat của nháp, và tin thầy cô lúc đó mới được ghi vào phiên, nên dấu đổi hai lần và đề mới bị bỏ. Từ lúc bấm tạo thầy cô không làm gì thêm. Có từ thẻ A | Đếm riêng dòng chat của thầy cô (`role = 'teacher'`) và ghi tin thầy cô vào phiên trước khi gọi AI. Nếu PO coi đây là "có đụng" thì giữ, ghi rõ |
+
+Tổng phần 4: Chặn 0 · Cao 0 · Vừa 6 · Thấp 2. R-19 đến R-22 cùng một nhóm, sửa và thêm ca kiểm một lần.
+
+### 4.3 Đã soát, không thấy lỗi
+
+- **Các thứ tự xen kẽ ở Phần 3:** đổi thẻ rồi bấm lại, lượt cũ về trước hoặc sau; tin đang được đọc; tải lại phiên lúc lời giải vừa dựng xong; lượt gắn lời giải xen với lượt tạo vừa gắn nháp. Đều đúng, trừ R-26.
+- **Thay đổi thật của thầy cô vẫn đổi dấu:** đổi thẻ, bỏ nháp, dùng bài, nhận hoặc hoàn tác đề xuất, chốt đề đều đi qua câu ghi có `updated_at = now()`; tin gõ có thêm số thứ tự tin. Tin trợ lý đứng một mình chỉ có câu báo về muộn, nên bỏ tin trợ lý khỏi dấu không làm lọt gì.
+- **Giao dịch và khoá:** `touch` là giao dịch ngắn, đóng trước lời gọi AI. `settle` khoá đúng một hàng phiên, chỉ được gọi khi dựng màn, sau khi giao dịch ghi đã xong. Không thấy giao dịch lồng hay khoá chéo.
+- **Phiếu không mang Oxyz:** miền, hình, câu hỏi và nhãn bài khuôn đều đã lọc; `O` luôn null.
+- **Móc xem phiếu:** lớp móc chỉ có ở profile `dev`, `test`. Ở `prod` không ai đăng ký, bộ nghe mặc định không làm gì và không giữ dữ liệu; phần dựng bản tóm tắt chạy được cả khi hình là null (đã chạy). Không tạo luồng nào; ở `dev` giữ tối đa một phiếu cho mỗi người. Bản tóm tắt chỉ có mã, không có chữ đề, lời giải, đáp án.
+- **Kịch bản giả lập và dữ liệu mẫu:** không ảnh hưởng luồng thật; dải mã giáo viên 1 đến 60 không đè nhau.
+
+### 4.4 Còn ngờ
+
+- "Chứng minh BC vuông góc SA" rồi tin sau "tính thể tích khối chóp" vẫn ra tự luận (đã chạy); bản trước ra trắc nghiệm vì hành động đổi sang tính. Đúng từng chữ PO-132 nhưng có thể không đúng ý thầy cô. Cần PO chốt.
+- Chọn thẻ quan hệ vuông góc, gõ "tự luận", không có bài khuôn: ý a là `A.TINH` + `C.VG.DT-MP` ("tính" một quan hệ; đã chạy). Chưa biết AI viết ra đề thế nào.
+- AI đọc tin (`lego_understand`) được phép điền thẻ `O` vào phiên không phải Oxyz (`Session:504-509`); nếu điền thì phiên mất nút tạo. Lệnh AI dặn không đoán; chưa có lượt thật nào để biết tần suất.
+- Đang ở phiên Oxyz, gõ riêng "không dùng Oxyz nữa" thì không đọc ra nhãn nào, nên phiên vẫn là toạ độ và không có nút. Thẻ Miền lúc này còn hiện (khi chưa có hình), thầy cô xoá được.
+- Mức độ đọc từ chữ gốc, không qua bước khôi phục dấu: "bai de", "muc trung binh" không được nhận, ra `vua`. Có từ trước.
+- `settle` trả về dòng phiên mới nhất, còn nháp là bản đọc trước đó (`Session:1555`). Nếu lượt tạo gắn đúng giữa hai bước thì lần tải đó hiện đề cũ thiếu lời giải; tải lại là đúng, không ghi sai dữ liệu.
+- `CauPhieuTest.loaiCauVaSoY` có hai dòng kiểm trùng nhau (`loaiCau("")`); dòng ghi "thẻ câu hỏi không đổi loại câu" không kiểm gì thêm. Điều này đã được kiểm ở `loaiCauTheoChuGoChungMinhVaTuChoi`.
+
+### 4.5 Chưa soát
+
+- Không chạy ca kiểm nào của dự án, nên không xác nhận chúng xanh. R-24 và R-26 suy ra bằng cách lần theo mã, chưa tái hiện trên app.
+- Tần suất thật của các cách gõ ở R-19 đến R-22.
+
 ## Lịch sử
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 29/12/2026 22:35 | Thêm Phần 4: soát mã thẻ sửa B (`ebff095b`), R-19 đến R-26; kết luận R-02, R-03, R-05 đến R-08, R-10, R-11, R-15 đến R-18 (K-GEOSOL251) | (Tech Lead) Ben |
 | v1.02 | 29/12/2026 21:42 | Thêm Phần 3: soát mã thẻ sửa A (`ba5802ff`), R-15 đến R-18; kết luận R-01, R-04, R-09, R-11 đến R-14 (K-GEOSOL250) | (Tech Lead) Ben |
 | v1.01 | 29/12/2026 17:25 | Thêm Phần 2: soát mã BE-3 (`8f7ea505`, `f6304cc7`), R-11 đến R-14 (K-GEOSOL239) | (Tech Lead) Ben |
 | v1.00 | 29/12/2026 15:53 | Bản đầu | (Tech Lead) Ben |
