@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.24 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230, K-GEOSOL237, K-GEOSOL240 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.25 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230, K-GEOSOL237, K-GEOSOL240, K-GEOSOL244 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -960,9 +960,28 @@ Bỏ: "AI còn chưa chắc: …".
 
 **Điều phải nói với Harry:** Nháp "Cần xem lại" không còn đọc ghi chú riêng của AI, chỉ còn một câu chung nhắc xem kỹ; câu soạn xong muộn sau khi thầy cô đã làm việc khác thì bị bỏ (tiền AI lượt đó vẫn mất). Trần 20 nháp mỗi giờ không phải hạn mức chi AI: lượt soạn hỏng vẫn tốn tiền mà không bị đếm (hạn mức chờ anh ở thẻ H-23).
 
+### PO-132 · Ba điểm sau lượt chạy 30 ca đầu của "Tạo mới với AI" bản mới (29/12; K-GEOSOL244; TEST-CAU-V1-KET-QUA v1.00, mã f6304cc7; bổ sung PO-128, PO-130; tất cả TẠM; lời Harry thắng)
+
+Chữ của hai lệnh AI đã đo không đổi. Không quyết việc bật luồng mới hay hạn mức mỗi ngày (thẻ H-23).
+
+| Điểm | Quyết định (TẠM) | Chuỗi nguyên văn | Ai phải làm gì | Lý do | Mức chắc |
+|---|---|---|---|---|---|
+| 1 · BUG-CAU-01, câu tự luận | **Phương án (a): giữ hành vi hiện tại, không phải lỗi mã.** Chọn thẻ câu hỏi (kể cả quan hệ vuông góc, song song) không làm đề thành tự luận. Câu chữ mới của PO-128 điểm 1 ở dưới bảng | Giữ: "Câu tự luận: máy chưa kiểm được phần lập luận." | Dev BE, Dev FE: không làm. QC: sửa TC-CAU-06 thành hai phiên: chỉ chọn thẻ `C.VG.DT-MP` thì ra trắc nghiệm; gõ "chứng minh đường thẳng vuông góc mặt phẳng" thì ra tự luận, `machine=review`, có dòng tự luận và câu báo chữ gõ (PO-129 điểm 1) | Không thẻ nào ghi "chứng minh": thẻ nêu quan hệ hoặc điều được hỏi, câu trắc nghiệm vẫn hỏi được. Bộ đo 0 câu tự luận và câu tự luận luôn "Cần xem lại", nên không mở thêm đường ra loại chưa đo | Vừa: chưa biết thầy cô có chờ thẻ quan hệ ra bài chứng minh không; nhìn lại sau lượt dùng thử |
+| 2 · BUG-CAU-02, nút ở phiên toạ độ | **Ẩn nút "Tạo mới với AI" ở mọi màn** của phiên miền Oxyz hoặc phiên đang giữ thẻ câu hỏi nhóm O (có bài gợi ý khớp đủ, bài gần nhất, 0 bài, 0 bài khi lọc lớp). Câu chặn ở máy chủ giữ nguyên cho lời gọi thẳng. Ở màn 0 bài không còn nút, câu mời bỏ vế "hoặc tạo đề mới" | Giữ: "Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề". Câu rút gọn ở phiên toạ độ, màn 0 bài: "Thầy cô đổi điều kiện." | Dev BE: `actions` của phiên và `gradeEmpty.actions` không có `tao-moi` khi miền Oxyz hoặc giữ thẻ nhóm O (cùng điều kiện với chỗ chặn của PO-130 điểm 4). Dev FE: nút chỉ theo `actions` (bỏ vế tự hiện khi không khớp đủ ở `Suggestions.tsx`), nút chính không trỏ vào nút đã ẩn, đổi câu màn 0 bài khi không có nút. QC: TC-CAU-18 soát không có nút ở cả màn có bài gợi ý và màn 0 bài, thêm phiên chỉ giữ thẻ nhóm O; API vẫn 409 | Mời bấm rồi từ chối là hứa việc app không làm (PO-115 điểm 1, PO-128 điểm 3). Sửa nhỏ, trong chặng 2; lỗi có từ trước luồng mới hay không cũng không đổi quyết định | Cao |
+| 3 · Đuôi "(mã yêu cầu: …)" ở câu báo lỗi | **Giữ** ở màn soạn đề, không đổi mã. Được coi là ngoại lệ cho phép khi soát chữ kỹ thuật (TC-CAU-24) | "(mã yêu cầu: …)" (đang có) | Dev BE, Dev FE: không làm. QC: ghi ngoại lệ này vào TC-CAU-24; ca vẫn chờ soát nốt các màn còn lại | Là khuôn báo lỗi chung của cả app, chữ nhỏ mờ, để tra nhật ký khi thầy cô báo lỗi; bỏ riêng một màn thì mất đầu mối và lệch các màn khác | Cao |
+
+**PO-128 điểm 1, câu chữ mới** (thay câu "Gõ "tự luận" hoặc chọn câu hỏi chứng minh thì ra tự luận…"):
+
+"Thầy cô không nói loại câu thì ra **trắc nghiệm**. Ra **tự luận**, bằng luồng mới, luôn "Cần xem lại", khi thầy cô gõ "tự luận", hoặc gõ yêu cầu chứng minh (câu có "chứng minh") mà không nói loại khác, hoặc nói không muốn trắc nghiệm mà không nói loại khác. Chọn thẻ câu hỏi không đổi loại câu."
+
+**Điều phải nói với Harry:**
+1. Muốn câu tự luận thì phải gõ "tự luận" hoặc gõ yêu cầu "chứng minh …"; bấm thẻ quan hệ (ví dụ đường thẳng vuông góc mặt phẳng) vẫn ra trắc nghiệm.
+2. Bài toạ độ sẽ không còn nút "Tạo mới với AI"; thầy cô tìm bài trong Kho đề.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.25 | 2026-12-29 | Thêm PO-132: chốt tạm ba điểm sau lượt chạy 30 ca đầu (tự luận chỉ theo chữ gõ, câu chữ mới của PO-128 điểm 1; ẩn nút tạo mới ở phiên toạ độ; giữ "(mã yêu cầu: …)") (K-GEOSOL244) | (PO) Mia |
 | v1.24 | 2026-12-29 | Thêm PO-131: chốt tạm bảy điểm sau BE-3 và bản soát mã BE-3 (ghi chú chưa chắc, lượt tạo về muộn, trần nháp kiểm trước khi gọi AI, các xác nhận); hai chuỗi mới, bỏ một chuỗi (K-GEOSOL240) | (PO) Mia |
 | v1.23 | 2026-12-29 | Thêm PO-130: chốt tạm năm điểm sau bản soát mã của luồng "Tạo mới với AI" bản mới (chữ khi không so được đáp án, ô đáp số luồng cũ, trùng phần dẫn, Oxyz, chương trình cũ); hai chuỗi mới; một dòng trỏ ở PO-129 (K-GEOSOL237) | (PO) Mia |
 | v1.22 | 2026-12-29 | Thêm PO-129: chốt tạm bảy điểm còn mở của luồng "Tạo mới với AI" bản mới (chữ gõ, hai lần hỏng khác kiểu, giải lại câu được giữ, ô đáp số, chữ chờ, lớp 10); một chuỗi mới; một dòng trỏ ở PO-128 (K-GEOSOL230) | (PO) Mia |
