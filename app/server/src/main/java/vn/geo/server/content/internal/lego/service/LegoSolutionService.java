@@ -347,9 +347,11 @@ public class LegoSolutionService {
   }
 
   String savedSolution(LegoContributionRepository.Row r) {
-    return r.solutionVersion() == null
-        ? null
-        : String.join("\n", solutions.stepsOf(r.docId(), r.solutionVersion()));
+    return solutionText(r.docId(), r.solutionVersion());
+  }
+
+  String solutionText(UUID docId, Integer version) {
+    return version == null ? null : String.join("\n", solutions.stepsOf(docId, version));
   }
 
   private Loaded generated(

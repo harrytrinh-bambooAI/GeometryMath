@@ -1593,10 +1593,11 @@ public class LegoSessionService {
   }
 
   /**
-   * PO-119 điểm 1: nháp "Dùng bài" còn đúng chữ đề của bài kho có hình. Tính mỗi lần xem nên sửa đề
-   * thì mất, hoàn tác thì hiện lại. "Tạo mới với AI" và bỏ nháp đều xoá mã bài của phiên.
+   * PO-119 điểm 1, PO-125 điểm 1: bài kho của nháp "Dùng bài" khi chữ đề còn đúng chữ đề bài đó,
+   * null nếu không. Tính mỗi lần xem nên sửa đề thì mất, hoàn tác thì hiện lại. "Tạo mới với AI" và
+   * bỏ nháp đều xoá mã bài của phiên.
    */
-  private String figureNotice(Row r, DraftRow d) {
+  private LegoViews.Item verbatimItem(Row r, DraftRow d) {
     if (r.baseItemCode() == null || r.baseItemCode().startsWith(LegoSolutionService.OWN)) {
       return null;
     }
@@ -1607,7 +1608,7 @@ public class LegoSessionService {
     var item = solution.item(r.baseItemCode());
     return LegoSolutionService.squash(LegoSolutionService.statementOf(item))
             .equals(LegoSolutionService.squash(d.statement()))
-        ? item.figureNotice()
+        ? item
         : null;
   }
 
@@ -1632,6 +1633,13 @@ public class LegoSessionService {
         machine = "verified".equals(v.machineStatus()) ? "ok" : "review";
       }
     }
+    // PO-125 điểm 6: nháp từ bản lưu của mình luôn là chưa kiểm, số trong đó có thể do thầy cô gõ.
+    // Đề AI đổi đáp số thì sổ đã xoá lượt kiểm lúc nhận (clearChecks), không cần luật riêng
+    if ("ok".equals(machine)
+        && r.baseItemCode() != null
+        && r.baseItemCode().startsWith(LegoSolutionService.OWN)) {
+      machine = "unchecked";
+    }
     if ("review".equals(machine) && d.docId() != null) {
       note =
           solutionRepo
@@ -1640,6 +1648,7 @@ public class LegoSessionService {
               .orElse(null);
     }
     var label = solution.label(source, checkKey);
+    var base = verbatimItem(r, d);
     // PO-118 điểm 11: nguồn theo bước; sổ không ghi thì theo nguồn của lời giải
     String origin =
         !entry.isObject()
@@ -1706,6 +1715,9 @@ public class LegoSessionService {
         mapper.readTree(r.solutions()).path("aiCreated").asBoolean(false)
             ? gradeWarning(state(r).labels, d.statement())
             : null,
-        figureNotice(r, d));
+        base == null ? null : base.figureNotice(),
+        base == null ? null : base.flag(),
+        base == null ? null : base.warnings(),
+        base == null ? null : base.answerPrinted());
   }
 }

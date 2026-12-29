@@ -608,6 +608,44 @@ class LegoGradeIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName("NG-14 b · đề AI đã đổi đáp số, máy chưa kiểm số mới: trạng thái chưa kiểm")
+  void typedAnswerOnComposedDraftIsUnchecked() throws Exception {
+    // nháp cùng chữ đề của ca trước bị dùng lại (UAT-05): đổi chữ nháp cũ
+    jdbc.sql("UPDATE problem_draft SET statement = 'ca cũ ' || id WHERE owner_user_id = :t")
+        .param("t", teacher(39))
+        .update();
+    String id = open(39);
+    say(39, id, EXAMPLE);
+    String draftId = act(39, id, "create").path("draft").path("id").asString();
+    // giả lượt kiểm máy đã đạt cho lời giải và số của AI
+    String versions =
+        " FROM solution_version WHERE doc_id = (SELECT doc_id FROM problem_draft"
+            + " WHERE id = CAST(:id AS uuid))";
+    jdbc.sql(
+            "INSERT INTO step_check_result (org_id, version_id, step_no, status, reason)"
+                + " SELECT org_id, id, 1, 'pass', 'ca kiểm'"
+                + versions
+                + " ON CONFLICT DO NOTHING")
+        .param("id", draftId)
+        .update();
+    assertThat(
+            jdbc.sql(
+                    "UPDATE solution_version SET final_state = 'match', machine_status = 'verified',"
+                        + " checked_at = now() WHERE id IN (SELECT id"
+                        + versions
+                        + ")")
+                .param("id", draftId)
+                .update())
+        .isPositive();
+    JsonNode checked = ok(get(BASE + "/sessions/" + id, tk(39)));
+    assertThat(checked.path("draft").path("machine").asString()).isEqualTo("ok");
+    say(39, id, "sửa đáp số thành 80°");
+    JsonNode draft = act(39, id, "accept").path("draft");
+    assertThat(draft.path("answer").asString()).isEqualTo("80°");
+    assertThat(draft.path("machine").asString()).isNotEqualTo("ok");
+  }
+
+  @Test
   @DisplayName("CR-S4-12 a · sau 'bài khác', bấm thẻ thì danh sách về trang đầu")
   void layerButtonResetsPage() throws Exception {
     String fresh = open(3);

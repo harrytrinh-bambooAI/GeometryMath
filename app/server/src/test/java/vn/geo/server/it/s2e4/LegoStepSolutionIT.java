@@ -66,6 +66,12 @@ class LegoStepSolutionIT extends AbstractE1IT {
   @BeforeEach
   void copyCatalog() throws IOException {
     clean();
+    // hạn mức nháp mỗi giờ tính cả nháp của ca và lượt chạy trước: lùi giờ tạo
+    jdbc.sql(
+            "UPDATE problem_draft SET created_at = now() - interval '2 hours'"
+                + " WHERE owner_user_id = :t")
+        .param("t", TEACHER)
+        .update();
     Path src = importer.dataPath();
     for (String sub : List.of("items", "final")) {
       Files.createDirectories(dir.resolve(sub));
@@ -1179,7 +1185,8 @@ class LegoStepSolutionIT extends AbstractE1IT {
     assertThat(text(rows)).isEqualTo(before);
     assertThat(get(BASE + "/items/" + L56, token(ORG, TEACHER, Role.STUDENT)).statusCode())
         .isEqualTo(403);
-    assertThat(use(L56).has("answerPrinted")).isFalse();
+    // PO-125 điểm 1: bản nháp còn đúng chữ đề mang đáp án in như bài kho
+    assertThat(use(L56).path("answerPrinted")).isEqualTo(i.path("answerPrinted"));
   }
 
   @Test
@@ -1478,8 +1485,235 @@ class LegoStepSolutionIT extends AbstractE1IT {
     return false;
   }
 
+  private static final String NOT_OVERWRITTEN =
+      "Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời"
+          + " giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.";
+
+  @Test
+  @DisplayName(
+      "BUG-S4-12 a, b · dùng bản lưu của mình: đổi đáp số thì 409, không đổi thì chốt như cũ")
+  void changedAnswerOnOwnSavedIsNotSilentlyDropped() throws Exception {
+    String own = savedWithAnswer("60°");
+
+    String same = open();
+    call("/sessions/" + same + "/use", Map.of("itemCode", own));
+    assertThat(saveResponse(same).statusCode()).isEqualTo(200);
+
+    String id = open();
+    call("/sessions/" + id + "/use", Map.of("itemCode", own));
+    answer(id, "80°");
+    HttpResponse<String> r = saveResponse(id);
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(409);
+    assertThat(json(r).path("message").asString()).isEqualTo(NOT_OVERWRITTEN);
+    assertThat(item(own).path("answer").asString()).isEqualTo("60°");
+    JsonNode after = ok(get(BASE + "/sessions/" + id, teacher()));
+    assertThat(after.path("draft").path("answer").asString()).isEqualTo("80°");
+    assertThat(after.path("saved").isNull()).as(after.toString()).isTrue();
+  }
+
+  @Test
+  @DisplayName("BUG-S4-12 c · dùng bản lưu của mình, chỉ lời giải khác: 409")
+  void changedSolutionOnOwnSavedIsNotSilentlyDropped() throws Exception {
+    String own = savedWithAnswer("60°");
+    String id = open();
+    String draft =
+        call("/sessions/" + id + "/use", Map.of("itemCode", own))
+            .path("draft")
+            .path("id")
+            .asString();
+    // bản lưu giữ lời giải khác chữ bản nháp đang có
+    assertThat(
+            jdbc.sql(
+                    "UPDATE lego_contribution SET solution_version = NULL WHERE id = CAST(:id AS uuid)")
+                .param("id", own.substring(3))
+                .update())
+        .isEqualTo(1);
+    assertThat(draft).isNotEmpty();
+    HttpResponse<String> r = saveResponse(id);
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(409);
+    assertThat(json(r).path("message").asString()).isEqualTo(NOT_OVERWRITTEN);
+  }
+
+  @Test
+  @DisplayName("BUG-S4-12 d · cùng một phiên: chốt xong, đổi đáp số, chốt lần nữa: 409")
+  void changedAnswerAfterSaveInSameSessionIsRefused() throws Exception {
+    realSolutions("lop11-021");
+    importer.run(dir);
+    forgetSaved();
+    String id = open();
+    call("/sessions/" + id + "/use", Map.of("itemCode", "lop11-021"));
+    answer(id, "60°");
+    String own = saveOwn(id);
+    assertThat(saveResponse(id).statusCode()).isEqualTo(200);
+    answer(id, "80°");
+    HttpResponse<String> r = saveResponse(id);
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(409);
+    assertThat(json(r).path("message").asString()).isEqualTo(NOT_OVERWRITTEN);
+    assertThat(item(own).path("answer").asString()).isEqualTo("60°");
+  }
+
+  @Test
+  @DisplayName("NG-14 a · bản nháp từ bản lưu gv-: đáp số luôn ở trạng thái chưa kiểm")
+  void draftFromOwnSavedIsUnchecked() throws Exception {
+    String own = savedWithAnswer("80°");
+    String id = open();
+    JsonNode draft = call("/sessions/" + id + "/use", Map.of("itemCode", own)).path("draft");
+    assertThat(draft.path("answer").asString()).isEqualTo("80°");
+    assertThat(draft.path("machine").asString()).isEqualTo("unchecked");
+    // lượt kiểm máy đã đạt ở phiên bản này vẫn không xác nhận số thầy cô tự gõ
+    verify("CAST('" + draft.path("id").asString() + "' AS uuid)");
+    JsonNode again = ok(get(BASE + "/sessions/" + id, teacher()));
+    assertThat(again.path("draft").path("machine").asString()).isEqualTo("unchecked");
+    assertThat(saveResponse(id).statusCode()).isEqualTo(200);
+    assertThat(
+            ok(get(BASE + "/sessions/" + id, teacher())).path("draft").path("machine").asString())
+        .isEqualTo("unchecked");
+  }
+
+  /** Giả lượt kiểm máy đã đạt cho mọi phiên bản lời giải của nháp. */
+  private void verify(String draftId) {
+    String versions =
+        " FROM solution_version WHERE doc_id = (SELECT doc_id FROM problem_draft WHERE id = "
+            + draftId
+            + ")";
+    jdbc.sql(
+            "INSERT INTO step_check_result (org_id, version_id, step_no, status, reason)"
+                + " SELECT org_id, id, 1, 'pass', 'ca kiểm'"
+                + versions
+                + " ON CONFLICT DO NOTHING")
+        .update();
+    assertThat(
+            jdbc.sql(
+                    "UPDATE solution_version SET final_state = 'match', machine_status = 'verified',"
+                        + " checked_at = now() WHERE id IN (SELECT id"
+                        + versions
+                        + ")")
+                .update())
+        .isPositive();
+  }
+
+  @Test
+  @DisplayName(
+      "BUG-S4-13 · NỢ: phiên khác đổi đáp số ghi đè 'Đề ghi' của bản đã lưu (hành vi hiện tại)")
+  void otherSessionOverwritesStatedAnswerDebt() throws Exception {
+    realSolutions("lop11-021");
+    importer.run(dir);
+    forgetSaved();
+    String first = open();
+    call("/sessions/" + first + "/use", Map.of("itemCode", "lop11-021"));
+    answer(first, "60°");
+    String own = saveOwn(first);
+    assertThat(statedOfSaved(own)).isEqualTo("60°");
+
+    String second = open();
+    call("/sessions/" + second + "/use", Map.of("itemCode", own));
+    answer(second, "80°");
+    // NỢ (BUG-S4-13): đúng ra vẫn 60°. Phiên thứ hai dùng lại nháp và sổ lời giải của bản lưu
+    assertThat(statedOfSaved(own)).isEqualTo("80°");
+    assertThat(saveResponse(second).statusCode()).isEqualTo(409);
+    assertThat(statedOfSaved(own)).isEqualTo("80°");
+    assertThat(item(own).path("answer").asString()).isEqualTo("60°");
+
+    // đường đối chứng của người bấm: "Dùng bài" lại bài kho cũng ghi đè
+    String third = open();
+    call("/sessions/" + third + "/use", Map.of("itemCode", "lop11-021"));
+    answer(third, "90°");
+    assertThat(statedOfSaved(own)).isEqualTo("90°");
+  }
+
+  /** "Đề ghi" ở "Soát lời giải" của bản lưu. */
+  private String statedOfSaved(String own) throws Exception {
+    String doc =
+        text("SELECT doc_id::text FROM lego_contribution WHERE id = '" + own.substring(3) + "'");
+    return ok(get("/api/v1/teacher/solutions/" + doc, teacher()))
+        .path("answers")
+        .path("stated")
+        .asString("");
+  }
+
+  private String savedWithAnswer(String value) throws Exception {
+    realSolutions("lop11-021");
+    importer.run(dir);
+    forgetSaved();
+    String id = open();
+    call("/sessions/" + id + "/use", Map.of("itemCode", "lop11-021"));
+    answer(id, value);
+    return saveOwn(id);
+  }
+
+  private void answer(String id, String value) throws Exception {
+    call("/sessions/" + id + "/messages", Map.of("text", "sửa đáp số thành " + value));
+    call("/sessions/" + id + "/accept", Map.of());
+  }
+
+  private HttpResponse<String> saveResponse(String id) throws Exception {
+    return postJson(
+        BASE + "/sessions/" + id + "/save",
+        teacher(),
+        mapper.writeValueAsString(Map.of("layers", Map.of("H", "H.CHOP"), "force", true)));
+  }
+
+  @Test
+  @DisplayName("CR-S4-34 · bản nháp Dùng bài còn đúng chữ đề mang cờ và đáp án in của bài kho")
+  void draftCarriesItemWarnings() throws Exception {
+    String[] codes = {"oxd5-116", "l11d4-108", "bs2-118", "bs2-17", "lop11-056", "lop11-021"};
+    // đúng kho thật: cờ nằm ở tệp nào cũng nạp, kể cả bài có dòng NOSOL bên tài liệu
+    for (String sub : List.of("solutions/source", "solutions/ai", "solfix")) {
+      Files.createDirectories(dir.resolve(sub));
+      try (var files = Files.list(importer.dataPath().resolve(sub))) {
+        for (Path f : files.filter(Files::isRegularFile).toList()) {
+          Files.copy(f, dir.resolve(sub).resolve(f.getFileName()));
+        }
+      }
+    }
+    importer.run(dir);
+    forgetSaved();
+    for (String code : codes) {
+      JsonNode item = item(code);
+      String id = open();
+      JsonNode draft = call("/sessions/" + id + "/use", Map.of("itemCode", code)).path("draft");
+      System.out.println(
+          "CR34 "
+              + code
+              + " flag="
+              + item.path("flag")
+              + " item="
+              + item.path("warnings")
+              + " / "
+              + item.path("answerPrinted")
+              + " draft="
+              + draft.path("warnings")
+              + " / "
+              + draft.path("answerPrinted"));
+      List<String> expected = new java.util.ArrayList<>();
+      item.path("warnings").forEach(w -> expected.add(w.asString()));
+      assertThat(draft.has("flag")).as(code).isTrue();
+      assertThat(draft.path("flag")).as(code).isEqualTo(item.path("flag"));
+      if (code.equals("oxd5-116")) {
+        assertThat(draft.path("flag").asString()).isEqualTo("de-thieu-du-kien");
+      }
+      List<String> got = new java.util.ArrayList<>();
+      draft.path("warnings").forEach(w -> got.add(w.asString()));
+      assertThat(draft.has("warnings") && draft.has("answerPrinted")).as(code).isTrue();
+      assertThat(got).as(code).isEqualTo(expected);
+      assertThat(draft.path("answerPrinted")).as(code).isEqualTo(item.path("answerPrinted"));
+    }
+    String id = open();
+    JsonNode used = call("/sessions/" + id + "/use", Map.of("itemCode", "lop11-056"));
+    assertThat(used.path("draft").path("answerPrinted").asString("")).isNotEmpty();
+    call("/sessions/" + id + "/messages", Map.of("text", "thêm câu tính thể tích"));
+    JsonNode edited = call("/sessions/" + id + "/accept", Map.of()).path("draft");
+    assertThat(edited.path("flag").isNull()).isTrue();
+    assertThat(edited.path("warnings").isNull()).as(edited.toString()).isTrue();
+    assertThat(edited.path("answerPrinted").isNull()).isTrue();
+  }
+
   /** Bản đã lưu không bị dọn giữa các ca, mà một chữ đề chỉ lưu được một bản. */
   private void forgetSaved() {
+    // nháp cùng chữ đề bị dùng lại giữa các ca (UAT-05): đổi chữ nháp cũ để ca bắt đầu sạch
+    jdbc.sql("UPDATE problem_draft SET statement = 'ca cũ ' || id WHERE owner_user_id = :t")
+        .param("t", TEACHER)
+        .update();
     jdbc.sql("DELETE FROM lego_contribution WHERE owner_user_id = :t").param("t", TEACHER).update();
   }
 

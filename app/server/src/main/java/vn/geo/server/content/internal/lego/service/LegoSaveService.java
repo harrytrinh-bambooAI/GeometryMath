@@ -49,6 +49,11 @@ public class LegoSaveService {
   /** Thiếu hẳn một nút danh mục: giáo viên đặt tên, máy chủ sinh mã. */
   public record NewNode(String facet, String name) {}
 
+  /** PO-125 điểm 2: chưa ghi đè được bản lưu thì không báo đã chốt. */
+  static final String NOT_OVERWRITTEN =
+      "Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời"
+          + " giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.";
+
   static final String SAME_TEXT =
       "Đề trùng y hệt bài thầy cô đã lưu nên không lưu thêm bản mới. Thầy cô chọn \"Dùng bài đã"
           + " có\", hoặc chỉnh đề rồi chốt.";
@@ -119,6 +124,14 @@ public class LegoSaveService {
     }
     String statement = d.statement().strip();
     String key = LegoSolutionService.key(statement);
+    UUID docId = d.docId(); // NULL khi đề chưa dựng và chưa có lời giải
+    JsonNode entry = mapper.readTree(row.solutions()).path(LegoSessionService.hash(d.statement()));
+    boolean solved =
+        docId != null
+            && entry.isObject()
+            && docId.toString().equals(entry.path("docId").asString());
+    String answer = solved && entry.hasNonNull("answer") ? entry.path("answer").asString() : null;
+    Integer version = solved ? entry.path("version").asInt() : null;
     var again = repo.byKey(me.userId(), key);
     if (again.isPresent()) {
       // lưu lại đúng đề này: phiên đã lưu thì giữ kết quả lần đầu. Phiên khác thì hỏi trước
@@ -137,8 +150,11 @@ public class LegoSaveService {
           var found = solution.load(code, me).view();
           return new LegoViews.Duplicate(found.code(), found.stem(), found.parts(), true);
         }
+        requireSame(again.get(), answer, docId, version);
         remember(id, me, again.get(), false, false);
+        return null;
       }
+      requireSame(again.get(), answer, docId, version);
       return null;
     }
 
@@ -174,12 +190,6 @@ public class LegoSaveService {
         isNew = created;
       }
     }
-    UUID docId = d.docId(); // NULL khi đề chưa dựng và chưa có lời giải
-    JsonNode entry = mapper.readTree(row.solutions()).path(LegoSessionService.hash(d.statement()));
-    boolean solved =
-        docId != null
-            && entry.isObject()
-            && docId.toString().equals(entry.path("docId").asString());
     String origin =
         "image".equals(d.source())
             ? "tu-anh"
@@ -201,16 +211,32 @@ public class LegoSaveService {
             labels.toString(),
             statement,
             key,
-            solved && entry.hasNonNull("answer") ? entry.path("answer").asString() : null,
-            solved ? entry.path("version").asInt() : null,
+            answer,
+            version,
             solved ? entry.path("source").asString() : null,
             solved && session.aiComposed(row, d));
     if (repo.insert(contribution)) {
       remember(id, me, contribution, isNew, !"co-san".equals(contribution.origin()));
     } else {
-      remember(id, me, repo.byKey(me.userId(), key).orElseThrow(), false, false);
+      var first = repo.byKey(me.userId(), key).orElseThrow();
+      requireSame(first, answer, docId, version);
+      remember(id, me, first, false, false);
     }
     return null;
+  }
+
+  /** BUG-S4-12: sắp trả bản lưu cũ mà không ghi gì thì đáp số và lời giải phải đúng bản cũ. */
+  private void requireSame(
+      LegoContributionRepository.Row kept, String answer, UUID docId, Integer version) {
+    if (!same(kept.answer(), answer)
+        || !same(solution.savedSolution(kept), solution.solutionText(docId, version))) {
+      throw new AppException(ErrorCode.CONFLICT, NOT_OVERWRITTEN);
+    }
+  }
+
+  private static boolean same(String a, String b) {
+    return LegoSolutionService.squash(a == null ? "" : a)
+        .equals(LegoSolutionService.squash(b == null ? "" : b));
   }
 
   private void remember(
