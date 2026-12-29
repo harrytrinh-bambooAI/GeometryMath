@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.18 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.19 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -711,9 +711,46 @@ Số liệu điểm 1: phiên điều phối đếm từ CSDL dev 29/12 06:25. C
 
 Không có điểm nào cần chủ sản phẩm.
 
+### PO-126 · Phân loại các điểm của lượt bấm thử 3; lượt PO cuối của giai đoạn 4 (29/12; K-GEOSOL166; TEST-SOL-S4 v1.03, SO-CHUOI v1.01; tất cả TẠM; lời Harry thắng)
+
+**1 · BUG-S4-13, "Đề ghi" ở "Soát lời giải" của bản lưu cũ bị đổi theo bản nháp mới: GHI NỢ NỢ-SOL-S4-22** (High; tin cậy vừa). Riêng câu báo: **SỬA NGAY**
+- Lý do: lỗi có từ trước; sửa gốc đổi cách cấp bản nháp (1–2 giờ, đụng số thẻ ở "Kho của tôi", màn này giai đoạn này không có lượt bấm) nên rủi ro hồi quy lớn hơn cái được. Nhưng câu báo của PO-125 không được nói thiếu.
+- Câu mới, thay nguyên câu ở PO-125 điểm 2: **"Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này, bản đó ở "Tìm đề" vẫn giữ đáp số và lời giải cũ; dòng "Đề ghi" ở "Soát lời giải" có thể đã đổi, thầy cô kiểm lại trước khi duyệt. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt."**
+- Người dùng khi còn nợ: "Dùng bài" lại rồi đổi đáp số và nhận thì "Đề ghi" của bản lưu cũ đổi theo, kể cả khi app báo không lưu; đường bài kho vẫn chỉ báo "Đề này đã lưu rồi nên không lưu thêm.". "Tìm đề" giữ số cũ. Đưa vào hạn chế khi demo.
+- Ai làm gì: Dev BE: đổi một chuỗi và ca so chuỗi. BA: sửa câu trong tiêu chí, ghi nợ. Người bấm / lượt kiểm cuối: so đúng câu. Đợt kế: sổ riêng cho bản nháp, làm cùng NỢ-SOL-S4-02, việc đầu đợt.
+- Ví dụ: bản lưu `lop11-056`, "Dùng bài" bản lưu, đổi đáp số, "Chốt đề" → thấy câu mới.
+
+**2 · BUG-S4-14, đang chờ đề xuất thì không có nút "Chốt đề": NHẬN** (Low; tin cậy cao)
+- Lý do: vẫn không chốt được, hành vi có từ trước cho mọi bản nháp.
+- Người dùng: hàng nút được thay bằng "Nhận / Sửa tay / Bác / Hoàn tác". Chữ "nút mờ" khi chờ đề xuất ở PO-124 điểm 1 được thay bằng "không có nút".
+- Ai làm gì: BA sửa AC-S4-142. Ví dụ: `bs1-0` "Dùng bài này", nhắn "đổi AB thành 3a" → không có nút "Chốt đề".
+
+**3 · BUG-S4-15 (= NG-12), lượt máy chỉ hỏi thì câu hỏi hiện hai lần: NHẬN** (Low; tin cậy vừa)
+- Lý do: xác nhận PO-125 điểm 6; cắt đi thì bong bóng rỗng.
+- Người dùng: câu hỏi ở bong bóng và ở thẻ, cả 1280 và 390 px; lịch sử trao đổi có thể đọc thấy một câu nhiều lần vì bong bóng cũ giữ nguyên chữ.
+- Ai làm gì: BA sửa BR-S4-14; người bấm không tính là lỗi. Ví dụ: phiên mới gõ "hình chóp".
+
+**4 · NX-09, cùng một bản lưu mà "Tìm đề" ghi "Từ tài liệu", "Kho của tôi" và "Soát lời giải" gắn "AI soạn": GHI NỢ NỢ-SOL-S4-23** (High; tin cậy vừa)
+- Lý do: trái yêu cầu gốc của Harry về nhãn nguồn, nhưng lệch về phía phải kiểm (nói quá phần AI), và hai màn thư viện đã ngoài phạm vi (PO-109, PO-112).
+- Người dùng: ở hai màn đó bản lấy từ tài liệu vẫn mang "AI soạn"; trang chi tiết "Kho của tôi" chỉ có đề, lời giải xem qua "Soát lời giải"; không có câu "Bài không có đáp số chung …". Muốn biết nguồn thì mở ở "Tìm đề". Đưa vào hạn chế khi demo.
+- Ai làm gì: BA sửa AC-S4-145 ("có đề; lời giải xem qua Soát lời giải"), ghi nợ; đợt kế làm cùng nợ cảnh báo của PO-109. Ví dụ: bản lưu `bs1-0`.
+
+**5 · AC-S4-149, bản lưu đủ lượt kiểm vẫn ghi "máy chưa kiểm": NHẬN** (Low; tin cậy cao)
+- Lý do: trên màn không dựng được (chỉ chủ nhân kiểm, 1/3); có ca đơn vị phủ.
+- Người dùng: không đổi gì. Trạng thái "đã kiểm ở tầng đơn vị, chưa kiểm trên màn", ca phải xanh ở lượt kiểm cuối.
+- Ai làm gì: BA ghi vào bảng kiểm tầng dưới. Ví dụ: bản lưu `thithu-2025-haugiang1-tn4` ở 1/3 → "Đáp số (máy chưa kiểm): C".
+
+**6 · Gõ nguyên chữ đề không tìm ra bài: GHI NỢ, giữ hai nợ riêng** (Medium; tin cậy vừa)
+- Lý do: hai đường khác nhau. NỢ-SOL-S4-17 là đường thẻ (bài không có nhãn hình); NỢ-SOL-S4-21 nay mở rộng thành "gõ nguyên đề không phải đường tìm bài tin được", cho cả bài kho lẫn bản lưu (thay phạm vi ở PO-125 điểm 7).
+- Người dùng (nói trong hạn chế khi demo, không thêm chữ trên màn): tìm bằng tên hình, đại lượng cần hỏi và thẻ, không gõ nguyên đề; bài không có nhãn hình có thể không tìm ra bằng đường nào.
+- Ai làm gì: BA ghi nợ và đếm; Dev BE đợt kế. Ví dụ: kho `bs2-57` gõ nguyên đề không ra; bản lưu `bs2-60` gõ nguyên đề không lên, chọn thẻ thì lên.
+
+Không có điểm nào cần chủ sản phẩm trả lời; NỢ-SOL-S4-22, 23 phải được nêu khi demo.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.19 | 2026-12-29 | Thêm PO-126: ghi nợ NỢ-SOL-S4-22 (sổ lời giải dùng chung) và 23 (nhãn nguồn ở hai màn thư viện), đổi câu báo "Chưa lưu thay đổi" (thay câu ở PO-125 điểm 2); nhận BUG-S4-14, 15, AC-S4-149; mở rộng NỢ-SOL-S4-21 (K-GEOSOL166) | (PO) Mia |
 | v1.18 | 2026-12-29 | Thêm PO-125: sửa ngay cảnh báo cờ trên bản nháp, BUG-S4-12 (báo chưa lưu), NG-13, NG-14; nhận thẻ giả lập, bản lưu không đáp số, NG-12; ghi nợ NỢ-SOL-S4-18…21 (K-GEOSOL162) | (PO) Mia |
 | v1.17 | 2026-12-29 | Thêm PO-124: sửa ngay BUG-S4-06 (chốt được bài không có đáp số chung) và nhãn đáp số của bản lưu (thay một phần PO-123 điểm 2); nhận mục chỉ kiểm tầng API; ghi nợ NỢ-SOL-S4-16, 17 (K-GEOSOL155) | (PO) Mia |
 | v1.16 | 2026-12-29 | Thêm PO-123: nhận ba điểm đội tự quyết về bản lưu từ bài kho (bài gốc bị gỡ, đổi đáp số, băng của bản `gv-…`); ghi nợ NỢ-SOL-S4-15; không đổi mã (K-GEOSOL152) | (PO) Mia |
