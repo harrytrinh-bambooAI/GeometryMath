@@ -1,7 +1,7 @@
-# Ca kiểm luồng "Tạo mới với AI" bản mới (`cau-v1`) · K-GEOSOL228, K-GEOSOL236
-Phiên bản: v1.01 · 2026-12-29 15:41 · (QC) Tiara
+# Ca kiểm luồng "Tạo mới với AI" bản mới (`cau-v1`) · K-GEOSOL228, K-GEOSOL236, K-GEOSOL238
+Phiên bản: v1.02 · 2026-12-29 16:02 · (QC) Tiara
 
-Nguồn hành vi và chữ: `SOL-PROVENANCE-PO.md` v1.22, PO-128 và PO-129 (cao nhất; PO-129 bổ sung PO-128). Nguồn kỹ thuật: `DESIGN-CHANG-2.md` v1.00 (chữ khác PO-128 thì PO-128 thắng). Web: commit `7dfaba58` (chữ ô đáp số theo PO-129 điểm 5).
+Nguồn hành vi và chữ: `SOL-PROVENANCE-PO.md` v1.23, PO-128, PO-129 và PO-130 (cao nhất; PO-129, PO-130 bổ sung PO-128). Lỗi mã: `REVIEW-CHANG-2.md` v1.00. Nguồn kỹ thuật: `DESIGN-CHANG-2.md` v1.00 (chữ khác PO-128 thì PO-128 thắng). Web: commit `7dfaba58` (chữ ô đáp số theo PO-129 điểm 5).
 Trạng thái: chưa chạy ca nào; chờ Dev BE nối luồng và QC lead duyệt.
 
 ## 1. Phạm vi và điều kiện chạy
@@ -14,6 +14,11 @@ Trạng thái: chưa chạy ca nào; chờ Dev BE nối luồng và QC lead duy�
 - **Phiên không gõ** = chỉ chọn trên thẻ, chưa gửi tin nào. **Phiên có gõ** = đã gửi ít nhất một tin ở ô trao đổi.
 - **Điều kiện chuẩn (ĐKC):** phiên không gõ, chọn hình chóp, đáy tam giác cân, cạnh bên vuông góc đáy.
 - Mọi ca tạo được nháp đều đọc trong phản hồi: `draft.gen` có mặt, `draft.machine`, `draft.machineNote`; trên màn đọc nhãn (`s2e4-lego-machine`) và các dòng dưới nhãn (`s2e4-lego-machine-note`).
+
+### 1.1 Giới hạn của bản thử
+
+- Chưa dò trùng giữa các câu AI vừa soạn (PO-130 điểm 3): dò trùng chỉ so với kho. Một thầy cô tạo nhiều lần cùng điều kiện có thể gặp hai câu cùng phần dẫn; Tester ghi nhận, không tính là lỗi ở chặng này. So với nháp là việc chặng sau.
+- Bài chương trình cũ (hình trụ, nón, mặt cầu ngoại tiếp) vẫn tạo được nhưng luôn "Cần xem lại" vì chưa đo (PO-130 điểm 5).
 
 ## 2. Bảng ca kiểm
 
@@ -36,19 +41,27 @@ Trạng thái: chưa chạy ca nào; chờ Dev BE nối luồng và QC lead duy�
 | TC-CAU-15 | AI hỏng hai lần, lỗi gọi hoặc hết giờ | Cao | ĐKC, ba phiên: `cau:hong-khuon`, `mode=error`, `mode=timeout` | Ghi lại điều kiện trên thẻ, bấm Tạo | Câu báo "Chưa tạo được đề. Các điều kiện đã chọn vẫn còn, thầy cô bấm tạo lại." HTTP 503 hoặc 504; không có nháp mới; điều kiện trên thẻ y như trước; bỏ kịch bản rồi bấm lại thì tạo được | cả hai | PO-128 chữ đã chốt; thiết kế 2.1, 6.3 |
 | TC-CAU-16 | AI từ chối hai lần | Cao | ĐKC. `cau:tu-choi` | Bấm Tạo | Câu báo "AI không soạn được đề với yêu cầu này. Thầy cô đổi điều kiện rồi tạo lại." Không tạo nháp; điều kiện còn nguyên; 2 lượt soạn, 0 lượt chấm | cả hai | PO-128 chữ đã chốt |
 | TC-CAU-17 | Sai hình hoặc đáy đã chọn hai lần | Cao | ĐKC. `cau:sai-day` | Bấm Tạo | Câu báo bắt đầu bằng "AI đã ra đề hai lần vẫn sai điều kiện (…)" với phần trong ngoặc là điều kiện bị sai, bằng tiếng Việt. Không tạo nháp; điều kiện còn nguyên | cả hai | PO-128 chữ đã chốt; thiết kế 2.1 |
-| TC-CAU-18 | Bài toạ độ Oxyz vẫn chặn | Cao | Phiên chọn mảng Oxyz (M.OXYZ) | Xem màn; gọi `POST …/create` thẳng | Màn không mời tạo mới cho bài toạ độ; API trả 409 với câu chặn đang dùng ở `LegoSessionService.create` (giữ nguyên chữ cũ); không có lượt gọi AI, không có nháp | cả hai | PO-128 điểm 3 |
+| TC-CAU-18 | Bài toạ độ Oxyz vẫn chặn | Cao | Phiên chọn mảng Oxyz (M.OXYZ) | Xem màn; gọi `POST …/create` thẳng | Màn không mời tạo mới cho bài toạ độ; API trả 409 với câu "Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề"; không có lượt gọi AI, không có nháp | cả hai | PO-128 điểm 3; PO-130 điểm 4 |
 | TC-CAU-19 | Chữ chờ | Vừa | ĐKC, `delayMs=5000`. Phiên thứ hai: công tắc `cu`, cùng `delayMs` | Bấm Tạo, chụp màn lúc đang chờ | Hiện "AI đang soạn và kiểm đề, thường khoảng nửa phút, có khi lâu hơn…"; nút đang khoá, bấm lại không sinh lượt thứ hai; xong thì chữ chờ mất. Luồng cũ (phiên thứ hai) hiện đúng cùng câu chờ đó | màn | PO-128 chữ đã chốt; PO-129 điểm 6 |
 | TC-CAU-20 | Nhãn đạt vẫn giữ băng và dấu AI | Cao | Nháp đạt của TC-CAU-01 | Xem khối lời giải và đầu bản nháp; tải lại trang | Băng "Lời giải của AI — cần thầy cô kiểm lại" và dấu "AI soạn 100%" còn nguyên bên cạnh nhãn "Đáp số: đã kiểm bằng máy"; `aiComposed=true`, `solutionOrigin=ai`; sau tải lại nhãn và các dòng y như cũ | cả hai | PO-128 chữ đã chốt; PO-111, PO-121 |
 | TC-CAU-21 | Công tắc `cu` về luồng cũ | Cao | Khởi động lại với `GEO_LEGO_CREATE_FLOW=cu`; ĐKC, AI giả lập luồng cũ | Bấm Tạo | Ra đề tự luận như trước; `draft` không có `gen`; không có lượt `soan_cau`, `cham_cau`; nhãn là "Đáp số: đã kiểm chứng", "Cần xem lại" hoặc "Máy chưa kiểm" như cũ, không bao giờ là nhãn đã kiểm bằng máy; không có câu báo chữ gõ | cả hai | PO-128 điểm 1, chữ đã chốt; thiết kế 10.1 |
 | TC-CAU-22 | Nháp cũ vẫn hiện như cũ sau khi bật luồng mới | Cao | Tạo nháp A ở TC-CAU-21 (công tắc `cu`), ghi nhãn và dòng dưới nhãn; khởi động lại với `cau-v1` | Mở lại phiên của A; mở thêm một nháp "Dùng bài này" từ kho | Nhãn, dòng dưới nhãn, băng của A y như đã ghi ("Đáp số: đã kiểm chứng" khi đạt, không có dòng dưới nhãn đạt); nháp từ kho không mang nhãn đã kiểm bằng máy | cả hai | PO-128 chữ đã chốt; thiết kế 4 |
 | TC-CAU-23 | Màn hẹp 390 px đọc được các dòng dưới nhãn | Vừa | Cỡ 390×844. Phiên gõ "tự luận", `cau:chua-chac` (nhiều lý do + câu báo chữ gõ) | Tạo; cuộn tới nhãn, không mở ô trao đổi | Đọc đủ mọi dòng dưới nhãn, gồm câu báo chữ gõ ở cuối, không bị cắt, không chồng nút, không cuộn ngang | màn | PO-128 điểm 2 |
-| TC-CAU-24 | Không lọt chữ kỹ thuật, mã lỗi, tiếng Anh | Vừa | Gom ảnh và phản hồi của TC-CAU-01 đến 19 | Soát mọi chữ thầy cô thấy (nhãn, dòng, tin trao đổi, câu báo, đề, lời giải) | Không có tên kịch bản, tên trường (`kiem_may`, `gen`), mã nhãn (ví dụ `A.MENH-DE`), mã cờ, mã lỗi HTTP, tên model, vết ngăn xếp hay câu tiếng Anh. Công thức hiện đúng, không trơ lệnh LaTeX | màn | PO-128 điểm 4 |
+| TC-CAU-24 | Không lọt chữ kỹ thuật, mã lỗi, tiếng Anh | Vừa | Gom ảnh và phản hồi của TC-CAU-01 đến 19, 31, 33, 35 | Soát mọi chữ thầy cô thấy (nhãn, dòng, tin trao đổi, câu báo, đề, lời giải) | Không có tên kịch bản, tên trường (`kiem_may`, `gen`), mã nhãn (ví dụ `A.MENH-DE`), mã cờ, mã lỗi HTTP, tên model, vết ngăn xếp hay câu tiếng Anh. Công thức hiện đúng, không trơ lệnh LaTeX | màn | PO-128 điểm 4 |
 | TC-CAU-25 | Hai lần hỏng khác kiểu ra câu chung | Cao | ĐKC, mỗi phiên một kịch bản: `cau:sai-day-roi-hong`, `cau:hong-roi-sai-day`, `cau:sai-day-roi-loi`, `cau:tu-choi-roi-hong`, `cau:tu-choi-roi-sai-day` | Ghi lại điều kiện trên thẻ, bấm Tạo ở 5 phiên | Cả năm phiên báo "Chưa tạo được đề. Các điều kiện đã chọn vẫn còn, thầy cô bấm tạo lại." Không hiện câu sai điều kiện hay câu AI từ chối. Không tạo nháp (câu sai hình / đáy không thành nháp dù lần kia hỏng); điều kiện còn nguyên; 0 lượt chấm | cả hai | PO-129 điểm 2 |
 | TC-CAU-26 | Hai lần cùng một lý do ra câu riêng | Cao | ĐKC, hai phiên: `cau:sai-day`, `cau:tu-choi` | Bấm Tạo ở 2 phiên | Phiên sai đáy: câu bắt đầu "AI đã ra đề hai lần vẫn sai điều kiện (…)". Phiên từ chối: "AI không soạn được đề với yêu cầu này. Thầy cô đổi điều kiện rồi tạo lại." Cả hai không hiện câu "Chưa tạo được đề…", không tạo nháp | cả hai | PO-129 điểm 2; PO-128 chữ đã chốt |
 | TC-CAU-27 | Máy tính lại trượt ở lần soạn thứ hai vẫn cho AI giải lại | Cao | ĐKC, ba phiên: (a) `cau:sai-may` (giải lại ra cùng), (b) `cau:sai-may-lech` (giải lại ra khác), (c) `cau:sai-may-cham-loi` (lượt chấm lỗi mọi lần) | Tạo ở 3 phiên; đếm lượt ở `/test-hooks/ai/calls` | Cả ba có nháp, "Cần xem lại", 2 lượt soạn, có gọi chấm (không quá 2 lượt chấm). (a) chỉ một dòng "Máy tính lại không khớp đáp số.". (b) có "Máy tính lại không khớp đáp số." và "AI giải lại ra đáp án khác.". (c) có "Máy tính lại không khớp đáp số." và "Chưa cho AI giải lại được để đối chiếu.". Không báo lỗi đỏ | cả hai | PO-129 điểm 4 |
 | TC-CAU-28 | Chữ ô đáp số của nháp luồng mới theo hai trạng thái | Cao | Công tắc `cau-v1`, ĐKC, hai phiên: mặc định (đạt) và `cau:sai-may` (cần xem lại) | Tạo; đọc ô đáp số ở bản nháp; chốt đề; đọc lại ở màn sau chốt | Phiên đạt: "Đáp số:". Phiên cần xem lại: "Đáp số (cần thầy cô kiểm):", ô giữ kiểu chưa kiểm, không hiện "Đáp số (máy chưa kiểm):". Màn sau chốt cùng chữ như bản nháp | màn | PO-129 điểm 5 |
-| TC-CAU-29 | Nháp cũ và trạng thái Máy chưa kiểm giữ chữ ô đáp số cũ | Vừa | Công tắc `cu`, kịch bản luồng cũ cho một nháp "Cần xem lại" và một nháp "Máy chưa kiểm"; rồi khởi động lại với `cau-v1` | Đọc ô đáp số ở bản nháp và màn sau chốt, trước và sau khi đổi công tắc | Cả hai nháp ghi "Đáp số (máy chưa kiểm):", không bao giờ ghi "Đáp số (cần thầy cô kiểm):"; sau đổi công tắc không đổi | màn | PO-129 điểm 5 |
+| TC-CAU-29 | Nháp cũ và trạng thái Máy chưa kiểm giữ chữ ô đáp số cũ | Vừa | Công tắc `cu`, kịch bản luồng cũ cho một nháp đạt, một nháp "Cần xem lại" và một nháp "Máy chưa kiểm"; rồi khởi động lại với `cau-v1` | Đọc ô đáp số ở bản nháp và màn sau chốt, trước và sau khi đổi công tắc | Nháp đạt ghi "Đáp số:". Hai nháp còn lại ghi "Đáp số (máy chưa kiểm):", không bao giờ ghi "Đáp số (cần thầy cô kiểm):"; sau đổi công tắc không đổi | màn | PO-129 điểm 5; PO-130 điểm 2 |
 | TC-CAU-30 | Gõ "lớp 10" rồi tạo mới không bị chặn | Vừa | Công tắc `cau-v1`, ĐKC, mặc định TN, bài khuôn không phải lớp 10 | Gửi tin "lớp 10", đọc trả lời; bấm Tạo | Trả lời lúc gõ: "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11." Bấm Tạo không bị chặn, có nháp theo lớp 11 / 12 (lớp của bài khuôn, không có thì 11). Câu báo "Đề được soạn theo các điều kiện đã chọn. Số liệu hoặc yêu cầu riêng thầy cô gõ có thể chưa được dùng; thầy cô xem lại đề, cần thì bấm \"Chỉnh đề\" để sửa." ở ô trao đổi và dòng cuối dưới nhãn; không có câu báo nào thêm về lớp | cả hai | PO-129 điểm 7, 1 |
+| TC-CAU-31 | Máy tính lại được số liệu nhưng không so được với đáp án | Cao | ĐKC. `cau:khong-so-duoc` (phép tính khai khớp, đáp án cuối không so được bằng máy, chấm khớp). Hai phiên: trắc nghiệm (mặc định) và gõ xin trả lời ngắn | Tạo; đọc nhãn, dòng dưới nhãn, ô đáp số | `machine=ok`, nhãn "Đáp số: đã kiểm bằng máy", ô "Đáp số:". Dòng "AI giải lại độc lập ra cùng đáp án. Máy chỉ tính lại được số liệu, chưa so được với đáp án, thầy cô nên xem kỹ." đúng từng chữ. Không có dòng "Câu này máy không tính lại được", không có "Máy tính lại đúng đáp số". Phiên trả lời ngắn: dòng cuối là câu báo chữ gõ | cả hai | PO-130 điểm 1 |
+| TC-CAU-32 | Chỉ chọn "Lớp 12" không bao giờ ra phiếu Oxyz | Cao | Phiên không gõ, chỉ chọn "Lớp 12". Kho có cả bài Oxyz và bài không Oxyz khớp. Mặc định. Cần móc xem phiếu (mục 4) | Bấm Tạo ở 5 phiên; sau mỗi lần đọc phiếu gần nhất | Cả 5 phiên có nháp. Không phiếu nào có miền `M.OXYZ` hay mã câu hỏi `O.*`; bài khuôn không phải bài Oxyz. Đề trên màn không phải đề toạ độ | cả hai | PO-130 điểm 4; R-01 |
+| TC-CAU-33 | Chỉ chọn một thẻ câu hỏi nhóm O rồi bấm tạo | Cao | Phiên không chọn miền, chỉ chọn một thẻ câu hỏi toạ độ (nhóm O). Hai lần chạy: công tắc `cau-v1` và `cu` | Xem màn, bấm Tạo (nếu nút còn); gọi `POST …/create` thẳng | Gặp đúng câu "Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề" (API 409). Không có nháp, không có lượt gọi AI; thẻ đã chọn còn nguyên. Cả hai công tắc như nhau | cả hai | PO-130 điểm 4; R-01 |
+| TC-CAU-34 | Màn 0 bài khi giữ thẻ nhóm O không mời tạo mới | Vừa | Phiên chọn thẻ nhóm O kèm điều kiện làm kho ra 0 bài (không chọn miền) | Xem màn 0 bài | Không có nút "Tạo mới với AI", đúng như khi chọn miền Oxyz ở màn 0 bài | màn | PO-130 điểm 4 |
+| TC-CAU-35 | Điều kiện chỉ khớp bài chương trình cũ (hình trụ) | Cao | (1) Phiên không gõ, chọn hình trụ: mọi bài khớp là chương trình cũ. (2) Điều kiện chương trình cũ không khớp bài nào (không có bài khuôn; Dev BE ghi điều kiện). Mặc định, chấm khớp | Bấm Tạo ở từng phiên | Có nháp, không báo "không tạo được". `machine=review`, nhãn "Cần xem lại", ô "Đáp số (cần thầy cô kiểm):". Dòng "Dạng bài này thuộc chương trình cũ và chưa được thử kỹ với AI soạn, thầy cô nên xem kỹ." đúng từng chữ. Không có dòng của nhãn đạt | cả hai | PO-130 điểm 5 |
+| TC-CAU-36 | Điều kiện khớp cả bài thường lẫn bài chương trình cũ | Cao | Phiên không gõ, điều kiện khớp cả hai loại bài (Dev BE ghi điều kiện và mã bài). Mặc định. Cần móc xem phiếu (mục 4) | Bấm Tạo ở 5 phiên; đọc phiếu gần nhất và dòng dưới nhãn | Cả 5 lần bài khuôn không phải chương trình cũ; nhãn "Đáp số: đã kiểm bằng máy"; không có dòng "Dạng bài này thuộc chương trình cũ và chưa được thử kỹ với AI soạn, thầy cô nên xem kỹ." | cả hai | PO-130 điểm 5 |
+| TC-CAU-37 | Đã gõ "không tự luận" mà đang chọn câu hỏi chứng minh | Vừa | ĐKC, chọn thêm câu hỏi chứng minh trên thẻ. Mặc định theo `loai_cau` | Gửi tin "không tự luận", bấm Tạo | Không ra tự luận: đề trắc nghiệm có 4 phương án A đến D (tạm, xem Q6); không có dòng "Câu tự luận: máy chưa kiểm được phần lập luận."; có câu báo chữ gõ ở cuối | cả hai | R-06; PO-128 điểm 1 |
+| TC-CAU-38 | Trần chờ cấu hình ngắn không làm hỏng lượt soạn | Vừa | Khởi động với `GEO_AI_TIMEOUT=5s`, công tắc `cau-v1`; ĐKC, mặc định, `delayMs=15000`. Xong thì trả cấu hình về cũ | Bấm Tạo | Sau khi chờ vẫn có nháp như TC-CAU-01; không hiện "Chưa tạo được đề. Các điều kiện đã chọn vẫn còn, thầy cô bấm tạo lại."; 1 lượt soạn | cả hai | R-04; thiết kế 2.1 |
 
 ## 3. Độ phủ
 
@@ -77,6 +90,31 @@ Trạng thái: chưa chạy ca nào; chờ Dev BE nối luồng và QC lead duy�
 | 5: chữ ô đáp số | 28, 29 |
 | 6: chữ chờ cả hai luồng | 19 |
 | 7: gõ "lớp 10" | 30 |
+
+### 3.1c PO-130
+
+| Điểm | Ca |
+|---|---|
+| 1: máy không so được với đáp án, chuỗi mới, nhãn vẫn đạt | 31 |
+| 2: chữ ô đáp số của nháp luồng cũ | 29 |
+| 3: chưa dò trùng giữa các câu AI soạn | Không viết ca; ghi ở mục 1.1 |
+| 4: không bốc bài Oxyz, chặn thẻ nhóm O, màn 0 bài | 18, 32, 33, 34 |
+| 5: bài chương trình cũ | 35, 36 |
+
+### 3.1d Lỗi của bản soát mã (R-01 đến R-10)
+
+| Lỗi | Thấy được qua app | Kiểm ở đâu và điều cần kiểm |
+|---|---|---|
+| R-01 bài khuôn Oxyz | Có (cần móc xem phiếu để chắc) | TC-CAU-32, 33 |
+| R-02 miền của bài khuôn bị bỏ qua | Không, chỉ trong phiếu | R-02: kiểm ở ca đơn vị hoặc ca tích hợp của Dev: không chọn miền và hình thì phiếu lấy miền của bài khuôn (câu hỏi `C.VT` ra `M.LY-THUYET`, không ra `M.KHOI` với hình rỗng) |
+| R-03 đọc sai mức độ khi đổi ý | Không, chỉ trong phiếu | R-03: kiểm ở ca đơn vị của Dev: "bài dễ" rồi "mức trung bình" ra `vua`; "dễ", "khó", "dễ" lấy lần nhắc sau cùng |
+| R-04 trần 90 giây ở cổng | Có (hiện câu báo lỗi thay vì nháp) | TC-CAU-38; Dev kiểm thêm ở ca tích hợp: thử lại sau lỗi mạng vẫn đủ hạn 90 giây |
+| R-05 tự luận nhiều ý, câu hỏi chọn đặt vào ý a | Không: AI giả lập không soạn theo phiếu | R-05: kiểm ở ca đơn vị của Dev: khuôn `lop11-001`, chọn `C.KC.DIEM-MP`, gõ "tự luận": lựa chọn vào ý đang khớp, không thành ý a "chứng minh khoảng cách" |
+| R-06 "không tự luận" vẫn ra tự luận | Có | TC-CAU-37 |
+| R-07 luỹ thừa phân số của số âm | Chỉ với dữ liệu dàn dựng, rất hiếm | R-07: kiểm ở ca đơn vị của Dev: đáp án `(-8)^{1/3}`, khai 1, tính 1 không được thành đạt, hoặc ghi rõ là khác biệt chấp nhận được |
+| R-08 thiếu ca ngay dưới ngưỡng trùng 0,8 | Không (chất lượng ca đơn vị) | R-08: kiểm ở ca đơn vị của Dev: thêm ca 15 / 19 cụm (0,789) |
+| R-09 ca hạn 90 giây không chạm trần cổng | Không (chất lượng ca đơn vị) | R-09: kiểm ở ca tích hợp của Dev: đi qua cổng với trần ngắn hơn thời gian trả lời |
+| R-10 `ghiChu` mang giá trị đáp án | Không, chỉ ở nhật ký | R-10: kiểm ở ca đơn vị của Dev: `ghiChu` chỉ có tên ý, kiểu, loại lỗi, không có số đáp án |
 
 ### 3.2 Bảng "Sau lần soạn thứ hai" (thiết kế 2.1)
 
@@ -124,8 +162,15 @@ Kịch bản AI giả lập (`MockLegoReplies`, việc `soan_cau` / `cham_cau`).
 25. MỚI ở v1.01 · `cau:sai-may-lech`: toạ độ sai cả hai lần, chấm lệch.
 26. MỚI ở v1.01 · `cau:sai-may-cham-loi`: toạ độ sai cả hai lần, lượt chấm lỗi mọi lần.
 27. MỚI ở v1.01 · `cau:sai-may-roi-loi`: lần 1 đúng khuôn nhưng máy lệch, lượt soạn lại lỗi gọi; chấm khớp.
+28. MỚI ở v1.02 · `cau:khong-so-duoc`: phép tính khai khớp nhưng đáp án cuối không so được bằng máy, theo `loai_cau` (TN và TLN); chấm khớp.
 
 TC-CAU-29 dùng kịch bản luồng cũ sẵn có cho "Cần xem lại" và "Máy chưa kiểm"; Dev BE ghi tên kịch bản khi bàn giao.
+
+Móc và dữ liệu MỚI ở v1.02 (chưa giả định là đã có):
+
+- MỚI ở v1.02 · móc chỉ có ở profile dev và test, ví dụ `GET /test-hooks/ai/phieu?userId=`: trả phiếu gần nhất app vừa gửi lượt soạn (`loai_cau`, miền, mã hình, mã câu hỏi, mức độ, mã bài khuôn, bài khuôn có phải chương trình cũ); không chứa đề, lời giải hay đáp án (TC-CAU-32, 36).
+- MỚI ở v1.02 · dữ liệu kho ở máy kiểm: "Lớp 12" khớp cả bài Oxyz và bài không Oxyz; một điều kiện hình trụ chỉ khớp bài chương trình cũ; một điều kiện chương trình cũ không khớp bài nào; một điều kiện khớp cả hai loại; một bộ thẻ nhóm O cho 0 bài. Dev BE ghi điều kiện và mã bài khi bàn giao (TC-CAU-32, 34, 35, 36).
+- MỚI ở v1.02 · `delayMs` (đang chặn trên 30 giây) phải áp cho lượt `soan_cau`, và đặt `GEO_AI_TIMEOUT=5s` không được cắt hai việc mới (TC-CAU-38, đỏ cho tới khi sửa R-04).
 
 Đã có sẵn, cần chạy được với hai việc mới: `mode=error`, `mode=timeout`, `delayMs`, `/test-hooks/ai/calls`. Kịch bản "lần 1" đếm theo lượt gọi của làn, không nhìn chữ tin (thiết kế 7.3).
 
@@ -141,9 +186,12 @@ Hai điều phải đúng để ca chạy được:
 | Q2 | Lần 1 trái hình / đáy, lần 2 hỏng khuôn hoặc lỗi gọi: báo câu sai điều kiện hay câu "Chưa tạo được đề"? Tương tự một lần từ chối cộng một lần hỏng | Chưa viết ca; tạm: câu "Chưa tạo được đề" | Điểm 2: câu riêng chỉ khi cả hai lần cùng lý do; trộn thì "Chưa tạo được đề…" (TC-CAU-25, 26) |
 | Q3 | Hết giờ hoặc lỗi ở lượt soạn lại khi đã có câu lần 1: thầy cô có cần biết gì thêm ngoài lý do của câu lần 1? | Không; chỉ lý do câu lần 1 (TC-CAU-14) | Điểm 3: không thêm gì về lượt hỏng (TC-CAU-14) |
 | Q4 | Máy tính lại trượt ở lần 2 thì còn cho AI giải lại không (ảnh hưởng số dòng lý do)? | Ca chỉ đòi có dòng máy tính lại, không cấm thêm dòng khác | Điểm 4: vẫn cho AI giải lại; ra khác thì thêm dòng, ra cùng thì một dòng, không giải được thì thêm "Chưa cho AI giải lại được để đối chiếu." (TC-CAU-27) |
+| Q5 | Chữ ô đáp số của nháp luồng cũ (PO-129 điểm 5 đọc được hai nghĩa) | Theo cách web đang làm (TC-CAU-29) | PO-130 điểm 2: nháp cũ đạt "Đáp số:", chưa đạt hoặc chưa kiểm "Đáp số (máy chưa kiểm):"; không đổi mã |
+| Q6 | Đã gõ "không tự luận" mà đang chọn câu hỏi chứng minh thì ra loại câu nào (R-06)? | Trắc nghiệm, mặc định của PO-128 điểm 1 (TC-CAU-37) | Chưa hỏi |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-29 | Theo PO-130 và bản soát mã: thêm TC-CAU-31 đến 38; sửa 18, 24, 29; thêm mục 1.1 giới hạn, độ phủ PO-130 và R-01 đến R-10, kịch bản 28, móc xem phiếu và dữ liệu kho MỚI, Q5, Q6 (K-GEOSOL238) | (QC) Tiara |
 | v1.01 | 2026-12-29 | Theo PO-129: thêm TC-CAU-25 đến 30; sửa 07, 08, 12, 14, 19 (tin gõ khi chỉnh nháp, giải lại câu được giữ, lượt soạn lại lỗi, chữ chờ luồng cũ); ghi nguồn PO-129 ở 03, 04, 05; thêm độ phủ PO-129, 8 kịch bản MỚI (20 đến 27), câu trả lời cạnh 4 câu hỏi PO (K-GEOSOL236) | (QC) Tiara |
 | v1.00 | 2026-12-29 | Bản đầu: 24 ca, độ phủ PO-128, 19 kịch bản AI giả lập, 4 câu hỏi PO (K-GEOSOL228) | (QC) Tiara |
