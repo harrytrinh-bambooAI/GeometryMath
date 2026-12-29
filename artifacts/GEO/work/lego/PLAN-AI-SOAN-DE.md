@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.01 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; phần B (thêm mục B9 theo lời Harry 29/12 11:23) và phần C chờ Harry duyệt
+Phiên bản: v1.02 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -323,6 +323,39 @@ Ngưỡng đề xuất, chốt trước khi chạy, tính trên 60 bài thử:
 - Mỗi lượt chạy tối đa 4 agent cùng lúc; một agent Opus tính bằng hai agent Sonnet.
 - Kết quả chạy thử nằm ở `artifacts/GEO/work/lego/aigen/runs/`, không nạp vào kho.
 
+#### B9.10 Định nghĩa chấm và cách chạy, chốt 29/12/2026 12:29 trước khi chạy (thêm ở v1.02)
+Harry duyệt 29/12 12:2x: chạy tới hết lượt thử thật, tối ưu và chốt lệnh. Tôi hiểu "bài thử thật" gồm cả lượt 60 bài thử qua API thật.
+
+Cách chạy (thay bảng B9.8 ở hai chỗ):
+- Vòng chỉnh lệnh: chạy trên 40 bài chỉnh bằng agent trong phiên, 0 USD. Tối đa 3 vòng.
+- Lượt thử thật: chạy trên 60 bài thử qua API, MỘT lần, với bản lệnh đã chốt. Không chỉnh lệnh theo 60 bài thử. Trần 8 USD: chạm trần thì dừng và báo.
+- 60 bài thử không chạy bằng agent nữa (đã có lượt API). Riêng người chấm trọng tài (Opus, agent trong phiên) được chạy trên cả 100 bài mốc để biết tay nghề của chính nó.
+
+Các nhánh đo ở lượt API:
+
+| Nhánh | Model | Ghi chú |
+|---|---|---|
+| Soạn, lệnh chốt | Sonnet 5.6 | Nhánh chính |
+| Soạn, lệnh chốt | Haiku 5.5 | Nhánh rẻ |
+| Soạn, lệnh mốc thấp | Haiku 5.5 | Mốc so sánh: cùng model, cùng phiếu, lệnh một đoạn |
+| Phép đo 1 (giải + gắn nhãn bài mốc) | Sonnet 5.6 và Haiku 5.5 | Cho biết model nào đủ tay nghề làm người chấm trong app |
+| Chấm câu AI soạn | Opus (agent trong phiên, 0 USD) làm trọng tài; Haiku 5.5 qua API làm người chấm rẻ | So hai người chấm |
+
+Opus 5.6 soạn qua API nằm ngoài mức tiền đã duyệt; chỉ chạy bằng agent nếu Sonnet không đạt ngưỡng.
+
+Định nghĩa từng cổng của phép đo 2:
+- Cổng 1, đúng khuôn: `check_cau.py` không báo lỗi. Agent: mỗi phiếu một lượt, JSON hỏng là trượt. API: gọi lại đúng một lần khi API báo không ép được khuôn hoặc đầu ra bị cắt, như app sẽ làm.
+- Cổng 2, đúng dạng: máy gắn nhãn mảng, hình, đáy, quan hệ bằng bộ luật của kho (`tools/tag_input.py`) trùng phiếu; và người chấm gắn nhãn câu hỏi (C hoặc O) của mọi ý trùng phiếu, mã đầy đủ. Báo thêm tỉ lệ "đúng nhóm": trùng tới cấp 2 của mã.
+- Cổng 3, máy tính lại: với mỗi mục hỏi trong `kiem_may`, số máy tính từ toạ độ lệch không quá 0,5 % (hoặc 0,01) so với số AI khai, và số AI khai trùng đáp án của ý khi đáp án đổi được ra số (thay a = 1). Ý không có mục hỏi: không áp dụng.
+- Cổng 4, giải độc lập: người chấm ra cùng đáp án ở mọi ý (hàm `compare`); trắc nghiệm: người chấm thấy đúng một phương án đúng; người chấm gắn cờ đề thiếu dữ kiện, mâu thuẫn hoặc nhiều đáp án thì trượt.
+- Cổng 5, không chép: trượt khi chữ đề trùng khoá chữ với một bài kho, hoặc độ giống theo cụm 5 từ với bất kỳ bài kho nào từ 0,8. Báo riêng số câu có độ giống từ 0,5.
+- Cổng 6, ngang bài mốc: cùng số ý; tổng số bước trong khoảng 0,5–2 lần bài mốc. Phiếu gửi AI có ghi số bước mong muốn.
+- Đạt trọn: qua cổng 1, 2, 4, 5, 6, và cổng 3 khi áp dụng.
+
+Phép đo 1: "đáp án trùng kho" là mọi ý khớp theo hàm `compare`; "nhãn trùng kho" là C hoặc O của mọi ý trùng mã đầy đủ.
+
+Luật dừng khi chỉnh lệnh: một bản sửa chỉ được giữ khi số câu đạt trọn trên 40 bài chỉnh tăng; hết 3 vòng thì chốt bản tốt nhất.
+
 #### B9.9 Giới hạn phải nói rõ
 - Agent trong phiên không phải đường gọi API của app: không có khuôn ép của API, không đặt được mức suy nghĩ, một agent làm nhiều phiếu liên tiếp nên bài sau có thể bị bài trước ảnh hưởng. Số của chặng 1 là số chỉ hướng về chất lượng nội dung; số chính thức cho app cần chặng 2.
 - Bài mốc là đề công khai, model có thể đã gặp. Phép đo 1 vì thế có thể đẹp hơn thật. Phép đo 2 không bị ảnh hưởng vì là bài mới.
@@ -350,4 +383,5 @@ Ngưỡng đề xuất, chốt trước khi chạy, tính trên 60 bài thử:
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-29 | Bản đầu, theo lời Harry 29/12 | (Delivery Lead) Jarvis |
+| v1.02 | 2026-12-29 | Harry duyệt chạy (12:2x); thêm B9.10: định nghĩa sáu cổng, các nhánh đo, cách chạy (40 bài chỉnh bằng agent, 60 bài thử qua API một lần, trần 8 USD), luật dừng | (Delivery Lead) Jarvis |
 | v1.01 | 2026-12-29 | Thêm B9 theo lời Harry 29/12 11:23: model, hai phép đo neo vào bài kho, 100 bài mốc đã chọn, khuôn lệnh, khuôn JSON `cau.v1`, khoá băm, cỡ mẫu, kế hoạch 0 USD; sửa B3, B4, B7, D cho khớp | (Delivery Lead) Jarvis |
