@@ -1,0 +1,81 @@
+{"ma": "E001", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "2a(1+√2)"}, "cach": "Thiết diện là hình chữ nhật ACC'A' cạnh a√2 và a. Kiểm bằng toạ độ: 4,828a."}
+{"ma": "E002", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "a√7"}, "cach": "√(4+1+2)a."}
+{"ma": "E003", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "k=√2/2"}, "cach": "Thiết diện đồng dạng đáy tỉ số k, diện tích k²·S(ABC). Kiểm toạ độ: tỉ số 0,5."}
+{"ma": "E004", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "h=3a"}, "cach": "V = a²h."}
+{"ma": "E005", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "2√2·a"}, "cach": "Góc với đáy: tan30° = (h/2)/(x√2/2) nên h = x√6/3; x³√6/3 = 32√3a³/3 nên x = 2√2a. Thế lại bằng toạ độ ra góc 30°."}
+{"ma": "E006", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "R=2a"}, "cach": "R³ = 8a³."}
+{"ma": "E007", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "MA/MC' = 2 (M trên AC' với AM = 2/3 AC', N trên B'D' với B'N = 2/3 B'D')"}, "cach": "Biểu diễn theo ba vectơ cạnh, giải hệ MN cùng phương BA' được tham số m = n = 2/3. Kiểm trên hình hộp xiên."}
+{"ma": "E008", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "a√3"}, "cach": "Mặt (ABC') là (ABC'D'), góc là C'BC, tan60° = h/a."}
+{"ma": "E009", "ket_luan": "co-dap-an", "dap_so": {"a": "≈69,3° (cos = √2/4)", "b": "a²/2"}, "cach": "AB // CD nên tính góc SCD trong tam giác cân; hình chiếu của tam giác SAB là OAB, diện tích một phần tư đáy 2a²."}
+{"ma": "E010", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Sai (chu vi 3a√2)", "d": "Đúng"}, "cach": "Tam giác ABC đều cạnh a√2, OA = OB = OC."}
+{"ma": "E011", "ket_luan": "co-dap-an", "dap_so": {"a": "M = KE ∩ SB (K = AB ∩ CD)", "b": "EFNM là hình thang, MN // EF (// AD // BC)", "c": "AM, DN, SK đồng quy (chứng minh)", "d": "4/9"}, "cach": "CD chứa K nên (CDE) cắt (SAB) theo KE. Khi AD = 2BC thì M, N là trọng tâm tam giác SAK, SDK nên KM/KE = KN/KF = 2/3. Kiểm toạ độ."}
+{"ma": "E012", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "a²√10/16"}, "cach": "(AMN) ⟂ (SBC) nên trung tuyến AI ⟂ SK với I trung điểm SK, suy ra SA = AK = a√3/2; AI² = 5a²/8, MN = a/2."}
+{"ma": "E013", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "a²√3/4"}, "cach": "Hình chiếu của tam giác SBC lên đáy là ABC: (a²/2)·cos30°."}
+{"ma": "E014", "ket_luan": "co-dap-an", "dap_so": {"a": "Sai (góc là SDH)", "b": "Đúng", "c": "Đúng", "d": "Sai (V = 304192 cm³)"}, "cach": "Heron ra S = 16296, r = S/291 = 56, h = r·tan45° = 56, V = 16296·56/3."}
+{"ma": "E015", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Sai (góc SKH = 60°)", "c": "Đúng", "d": "Sai (V = 4a³√42/147)"}, "cach": "HK² = x²/2, SH² = a² − x²/4 = 3x²/2 nên x² = 4a²/7, SH² = 6a²/7. Kiểm toạ độ V = 0,1763a³, phát biểu cho 0,529a³."}
+{"ma": "E016", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Sai (a²√3)", "d": "Đúng"}, "cach": "A'H = a√3; 1/h² = 4/(3a²) − 1/(3a²) = 1/a² nên h = a."}
+{"ma": "E017", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "≈3,6 (2π√3/3)"}, "cach": "Mặt phẳng nghiêng 30° chỉ lên cao tối đa tan30° = 0,577 < 1 nên cắt toàn bộ mặt bên: elip diện tích π/cos30°."}
+{"ma": "E018", "ket_luan": "co-dap-an", "dap_so": {"a": "Tam giác MPQ với P = ME ∩ AC, Q = MF ∩ AD, AP = 2/3 AC, AQ = 2/3 AD", "b": "a²/6"}, "cach": "P, Q là trọng tâm tam giác ABE, ABF; PQ = 2a/3, MP = MQ = a√13/6, đường cao a/2. Kiểm toạ độ."}
+{"ma": "E019", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "3√3a²/4"}, "cach": "Lục giác đều cạnh a√2/2. Kiểm toạ độ."}
+{"ma": "E020", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "2√3"}, "cach": "Hình bình hành cạnh AB/3 = 2 và 2CD/3 = 2, góc 60°. Kiểm toạ độ."}
+{"ma": "E021", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "2ab/9"}, "cach": "Hình chữ nhật cạnh 2a/3 và b/3. Kiểm toạ độ."}
+{"ma": "E022", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "a²/8"}, "cach": "(P) // (SAB) qua trung điểm SC, tỉ số 1/2 của tam giác SAB. Kiểm toạ độ."}
+{"ma": "E023", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "√3"}, "cach": "CI/CO = √3/(3√3/2) = 2/3; diện tích 4/9·9√3/4. Kiểm toạ độ."}
+{"ma": "E024", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "2√21a²/49"}, "cach": "(α) qua H là hình chiếu của A trên SI, SH/SI = 4/7, đáy 4a/7, cao AH = a√21/7. Kiểm toạ độ."}
+{"ma": "E025", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "πa²√3/3"}, "cach": "r = a/√3, l = a."}
+{"ma": "E026", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "r = (3⁸/(2π²))^(1/6) ≈ 2,63 cm"}, "cach": "r²h = 81/π; cực tiểu của π²r⁴ + 81²/r² tại r⁶ = 81²/(2π²). Kiểm số."}
+{"ma": "E027", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "πa²√2"}, "cach": "l = a√2, r = a."}
+{"ma": "E028", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "≈380,29 m²"}, "cach": "22/7·121."}
+{"ma": "E029", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "πa²√7/6"}, "cach": "h = (a√3/6)·√3 = a/2, r = a/√3, l = a√(7/12)."}
+{"ma": "E030", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "R = ∛2, h = 2∛2"}, "cach": "Cực tiểu 2πR² + 8π/R tại R³ = 2."}
+{"ma": "E031", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "πa²√3/2"}, "cach": "r = a√2/2, h = a, l = a√(3/2)."}
+{"ma": "E032", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "(11 + 2√2)a²"}, "cach": "Hai đáy 3a²; CD = a√2; bên 2a(4a + a√2)."}
+{"ma": "E033", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "1/3 ≈ 0,33"}, "cach": "Tích vô hướng (√2,0,2) và (−√2,0,2) bằng 2, chia 6."}
+{"ma": "E034", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "60°"}, "cach": "Toạ độ (1,1,0) và (0,−1,1)."}
+{"ma": "E035", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "45°"}, "cach": "Toạ độ: 1,5/(1,5·√2)."}
+{"ma": "E036", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "góc DA'C'"}, "cach": "AC // A'C'; tam giác A'DC' nhọn nên góc DA'C' nhọn."}
+{"ma": "E037", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "90°"}, "cach": "Hai cạnh đối của tứ diện đều vuông góc."}
+{"ma": "E038", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "tan α = 2"}, "cach": "K trung điểm BC: MK // AC, MK = a/2, NK = a ⟂ MK. Kiểm toạ độ."}
+{"ma": "E039", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "60°"}, "cach": "AB' = BC = a√3, tích vô hướng −3a²/2."}
+{"ma": "E040", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "90°"}, "cach": "B'C' // BC ⟂ AM."}
+{"ma": "E041", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "≈11,5°"}, "cach": "SA = 2a, d(M,(SAC)) = a√3/4, SM = a√19/2. Toạ độ: 11,46°."}
+{"ma": "E042", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "30°"}, "cach": "CB ⟂ (ABB'A'), CB = a, A'B = a√3."}
+{"ma": "E043", "ket_luan": "co-dap-an", "dap_so": {"a": "≈54,7°", "b": "[A,CD,B] ≈ 70,5°; [A,CD,E] ≈ 109,5°"}, "cach": "E đối xứng với B qua trung điểm CD nên hai nhị diện bù nhau. Kiểm toạ độ."}
+{"ma": "E044", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "60°"}, "cach": "tan = √6/√2."}
+{"ma": "E045", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "30°"}, "cach": "BD = a√3, DD' = a."}
+{"ma": "E046", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "45°"}, "cach": "AC = 9√2 = AA'."}
+{"ma": "E047", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "√13/4"}, "cach": "(A'BD) ⟂ đáy, d(C,BD) = a√3, A'C = 4a nên sin = √3/4. Kiểm toạ độ."}
+{"ma": "E048", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "√3/3"}, "cach": "CD' // BA'; A.A'BD là tứ diện đều, góc cạnh với mặt. Kiểm toạ độ."}
+{"ma": "E049", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "45°"}, "cach": "AB = a√3 = AA', góc A'BA."}
+{"ma": "E050", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "cos α = √3/3 (α ≈ 54,7°)"}, "cach": "x² = 4cosα, V = 3sinα√cosα, cực đại khi cos²α = 1/3. Kiểm số."}
+{"ma": "E051", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "60°"}, "cach": "Góc phẳng nhị diện là góc ACB, cos = 1/2."}
+{"ma": "E052", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "60°"}, "cach": "Toạ độ."}
+{"ma": "E053", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "30°"}, "cach": "Trung tuyến AI = a√3, tan = 1/√3."}
+{"ma": "E054", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "60°"}, "cach": "O' tâm A'B'C'D': tan(AO'A') = √3 nên góc AO'C = 60°. Thử hai độ dài BD khác nhau đều 60°."}
+{"ma": "E055", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "60°"}, "cach": "d(H,AB) = a, tan = √3."}
+{"ma": "E056", "ket_luan": "co-dap-an", "dap_so": {"a": "≈75,96° (tan = 4)", "b": "(14/3 − π/2)a³ ≈ 3,10a³"}, "cach": "Trung đoạn chênh a/2 trên chiều cao 2a; V cụt = 14a³/3 trừ trụ πa³/2."}
+{"ma": "E057", "ket_luan": "co-dap-an", "dap_so": {"a": "K = CD ∩ đường thẳng qua Q song song BC, với Q ∈ BD, MQ // AD", "b": "3/4"}, "cach": "BQ/BD = 3/4, DK/DC = 1/4. Kiểm toạ độ."}
+{"ma": "E058", "ket_luan": "co-dap-an", "dap_so": {"a": "N = SM ∩ CD", "b": "AM ∩ SO với O = AN ∩ BD"}, "cach": "SM trong (SCD); mặt phẳng (SAN) cắt (SBD) theo SO."}
+{"ma": "E059", "ket_luan": "co-dap-an", "dap_so": {"a": "P = MN ∩ AC", "b": "BP"}, "cach": "M, N trong (SAC), MA/MS ≠ NC/NS nên MN cắt AC."}
+{"ma": "E060", "ket_luan": "co-dap-an", "dap_so": {"a": "I = AM ∩ SO (O tâm đáy), I trọng tâm tam giác SAC, IA = 2IM", "b": "E = BI ∩ SD (trung điểm SD)", "c": "MN ∩ SK với K = CN ∩ BD"}, "cach": "Trọng tâm; mặt phẳng phụ (SNC). Kiểm toạ độ a, b."}
+{"ma": "E061", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "giao điểm H của MG và AN (N là trung điểm AH)"}, "cach": "M, G, A, N cùng thuộc (ADN); Menelaus cho NH = NA. Kiểm toạ độ."}
+{"ma": "E062", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "giao điểm của MN và AB"}, "cach": "MN trong (SAB), N không là trung điểm nên MN cắt AB."}
+{"ma": "E063", "ket_luan": "co-dap-an", "dap_so": {"a": "EF ∩ SO với O = AC ∩ BF", "b": "với BC: K = AF ∩ BC; với SC: EK ∩ SC"}, "cach": "Mặt phẳng phụ (SBF); K trong (AEF) và (SBC). Cần AF không song song BC."}
+{"ma": "E064", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Đúng", "d": "Sai (thiết diện là duy nhất)"}, "cach": "(SMN) = (SEF) cắt (SAC) theo SO; A, I, J cùng trong (AMN) và (SAC)."}
+{"ma": "E065", "ket_luan": "co-dap-an", "dap_so": {"a": "H = SO ∩ MP", "b": "E, F, G cùng thuộc giao tuyến của (MNP) và (ABCD) (chứng minh)"}, "cach": "SO, MP cùng trong (SAC)."}
+{"ma": "E066", "ket_luan": "co-dap-an", "dap_so": {"a": "AMNN' là hình bình hành; N' chạy trên đường thẳng d qua B, giao của (α) với mặt phẳng chứa d2 và song song d1", "b": "MN ngắn nhất khi AN' ⟂ d (N' là hình chiếu của A trên d)", "c": "OI thuộc mặt phẳng qua O song song d1 và d2 (chứng minh)"}, "cach": "MN = AN' vì MN // (α), NN' // AM; vectơ OI = (AM + BN)/2."}
+{"ma": "E067", "ket_luan": "co-dap-an", "dap_so": {"a": "đường thẳng qua M song song AD (và BC)", "b": "I = SB ∩ KM với K = CN ∩ AB, I trung điểm SB; J = SA ∩ đường thẳng qua I song song AB, J trung điểm SA", "c": "SE/SO = 2/3"}, "cach": "Kiểm toạ độ: I, J trung điểm, E trọng tâm tam giác SAC."}
+{"ma": "E068", "ket_luan": "co-dap-an", "dap_so": {"a": "đồng phẳng; giao điểm là tâm O của hình lập phương (chứng minh)", "b": "đường thẳng qua O song song A'B (chứng minh)", "c": "lục giác (suy biến ở x = 0 và x = a); lớn nhất 2a(1+√2) khi x = a, nhỏ nhất 3a√2 khi x = a/2"}, "cach": "MNPQ là hình bình hành tâm O, MQ // BA'. Quét 2001 giá trị x: min 4,2426a, max 4,8284a, tại x = 0 là 2√5a."}
+{"ma": "E069", "ket_luan": "co-dap-an", "dap_so": {"a": "MNPQ là hình thang cân (chứng minh)", "b": "x = a/3, r = a√7/6", "c": "đoạn SI0 trên đường thẳng SK, K = AD ∩ BC, với KI0 = KS/3 (I0 là vị trí ứng với M trùng D), trừ đầu mút", "d": "IJ có phương không đổi, J thuộc mặt phẳng cố định (chứng minh)"}, "cach": "MN = 3a − 2x, PQ = x, MQ = NP = 2(a − x); ngoại tiếp khi MN + PQ = 2MQ. Kiểm toạ độ r = 0,441a, KI/KS = 1 − 2x/(3a)."}
+{"ma": "E070", "ket_luan": "co-dap-an", "dap_so": {"a": "D = IJ ∩ BC", "b": "SA, KI, EJ đồng quy (chứng minh)"}, "cach": "IJ, BC cùng trong (SBC); ba mặt phẳng (IJK), (SAB), (SAC) cắt nhau từng đôi."}
+{"ma": "E071", "ket_luan": "co-dap-an", "dap_so": {"a": "H = SO ∩ MP", "b": "E, F, G cùng thuộc giao tuyến của (MNP) và đáy (chứng minh)"}, "cach": "SO, MP cùng trong (SAC)."}
+{"ma": "E072", "ket_luan": "co-dap-an", "dap_so": {"a": "Q = trung điểm SD (NK ∩ SD với K = MP ∩ SO, O = AC ∩ BD)", "b": "S, H, E thẳng hàng (chứng minh)", "c": "SF, MQ, NP đồng quy (chứng minh)"}, "cach": "(MNP) // đáy vì chứa hai đường trung bình; S, H, E cùng thuộc (SAB) ∩ (SCD)."}
+{"ma": "E073", "ket_luan": "co-dap-an", "dap_so": {"a": "MNPQ là hình thang vuông tại M và Q (chứng minh)", "b": "đoạn SK với K là đỉnh thứ tư của hình bình hành ABKS"}, "cach": "MQ // SA, NP // SD nên vectơ SI = vectơ AM. Kiểm toạ độ."}
+{"ma": "E074", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "trung điểm của AB"}, "cach": "Đường trung bình tam giác ABC."}
+{"ma": "E075", "ket_luan": "co-dap-an", "dap_so": {"a": "N = AD ∩ HE với E = KM ∩ CD", "b": "đoạn DO với O = AK ∩ BH"}, "cach": "I thuộc (AKD) ∩ (BHD); M = B cho I = O, M = D cho I = D."}
+{"ma": "E076", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "tam giác B'D'M'"}, "cach": "B' giữ nguyên, D thành D', M thành M'."}
+{"ma": "E077", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "tam giác (A, B cùng ảnh)"}, "cach": "Phương chiếu AB nên A và B có chung ảnh, còn ba ảnh không thẳng hàng."}
+{"ma": "E078", "ket_luan": "co-dap-an", "dap_so": {"a": "điểm A", "b": "tam giác ABC", "c": "tam giác suy biến thành đoạn SB"}, "cach": "SA ⟂ đáy; CB ⟂ (SAB) nên C chiếu thành B."}
+{"ma": "E079", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "điểm B'"}, "cach": "Vectơ IB' = vectơ AI'."}
+{"ma": "E080", "ket_luan": "co-dap-an", "dap_so": {"a": "H là trung điểm SB (chân đường cao từ A của tam giác SAB)", "b": "≈35,3° (tan = √2/2)"}, "cach": "BC ⟂ (SAB) nên AH ⟂ (SBC); SA = AB; AC = a√2."}
+{"ma": "E081", "ket_luan": "co-dap-an", "dap_so": {"dap_so": "tam giác cân tại M"}, "cach": "(CIJ) = (SIC), thiết diện đồng dạng tam giác ISC có IS = IC. Kiểm toạ độ."}
