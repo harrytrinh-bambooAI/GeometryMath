@@ -1,0 +1,12 @@
+{
+ "run_id": "B10-C6-mota-pv",
+ "phep_do": "mota",
+ "lenh": "mo_ta_bai.v1.01",
+ "system_file": "prompts/out/mo_ta_bai.v1.01.system.txt",
+ "schema_file": "mo_ta.v1.schema.json",
+ "tap": "all",
+ "nguon_run": null,
+ "system_sha256": "a21361b95e4d936227894432f336e4222860be5c30118b59ee2bdcf0c54f1212",
+ "bench_key": "7da998944108d75e0e5942b6fbf74610d9e027557b943eb51586189c00398cff",
+ "bo": "pv"
+}

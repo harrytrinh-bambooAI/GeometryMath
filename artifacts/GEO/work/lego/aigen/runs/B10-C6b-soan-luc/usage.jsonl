@@ -1,0 +1,5 @@
+{"ma": "G086", "model": "claude-sonnet-5-6", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 4329, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 14249, "output_tokens": 1579, "usd": 0.025873, "giay": 9.7}
+{"ma": "G091", "model": "claude-sonnet-5-6", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 4389, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 14249, "output_tokens": 1131, "usd": 0.021513, "giay": 7.6}
+{"ma": "G094", "model": "claude-sonnet-5-6", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 4364, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 14249, "output_tokens": 1123, "usd": 0.021383, "giay": 7.8}
+{"ma": "G095", "model": "claude-sonnet-5-6", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 4265, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 14249, "output_tokens": 1294, "usd": 0.022895, "giay": 8.8}
+{"ma": "G090", "model": "claude-sonnet-5-6", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 4260, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 14249, "output_tokens": 1366, "usd": 0.023605, "giay": 9.1}

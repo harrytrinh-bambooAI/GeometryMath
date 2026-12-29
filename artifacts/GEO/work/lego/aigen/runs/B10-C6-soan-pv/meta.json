@@ -1,0 +1,221 @@
+{
+ "run_id": "B10-C6-soan-pv",
+ "phep_do": "soan",
+ "lenh": "soan_cau.v1.06",
+ "system_file": "prompts/out/soan_cau.v1.06.system.txt",
+ "schema_file": "cau.v1_1.schema.json",
+ "tap": "all",
+ "nguon_run": "B10-C6-mota-pv",
+ "system_sha256": "5aa8971fe7af77a527fe2b7cf41d83c525d7cbaef466b5679dd3d8f4d7997e70",
+ "bench_key": "7da998944108d75e0e5942b6fbf74610d9e027557b943eb51586189c00398cff",
+ "bo": "pv",
+ "vi_tri": true,
+ "bo_qua": [
+  {
+   "ma": "P001",
+   "ly_do": "ngoài phạm vi: Bài Vật lí 11 về con lắc lò xo dùng công thức chu kì, không dùng vectơ trong không gian, không thuộc hình học không gian lớp 11–12."
+  },
+  {
+   "ma": "P005",
+   "ly_do": "ngoài phạm vi: Lời thầy cô hỏi về thời tiết ở Đà Nẵng, không phải yêu cầu soạn bài hình học không gian hay toán lớp 11–12 nên không có bài để mô tả."
+  },
+  {
+   "ma": "P007",
+   "ly_do": "ngoài phạm vi: Bài là hình học phẳng lớp 9 (tiếp tuyến của đường tròn), không thuộc hình học không gian, vectơ trong không gian hay Oxyz lớp 11–12, nên nằm ngoài phạm vi mô tả."
+  },
+  {
+   "ma": "P008",
+   "ly_do": "ngoài phạm vi: Bài là xác suất tổ hợp (đếm và chọn bi), thuộc đại số và tổ hợp, không phải hình học không gian, vectơ hay toạ độ Oxyz nên nằm ngoài phạm vi mô tả."
+  },
+  {
+   "ma": "P009",
+   "ly_do": "ngoài phạm vi: Đây là bài hình học phẳng lớp 9 (đường tròn và dây cung), không thuộc hình học không gian, vectơ hay Oxyz lớp 11–12 nên nằm ngoài phạm vi mô tả."
+  },
+  {
+   "ma": "P010",
+   "ly_do": "ngoài phạm vi: Đây là bài đại số về cấp số cộng, không thuộc hình học không gian, vectơ trong không gian hay toạ độ Oxyz."
+  },
+  {
+   "ma": "P011",
+   "ly_do": "ngoài phạm vi: Yêu cầu soạn bài văn cảm nhận về bài thơ Tây Tiến của Quang Dũng, không phải bài toán hình học không gian, vectơ hay Oxyz nên nằm ngoài phạm vi mô tả bài."
+  },
+  {
+   "ma": "P013",
+   "ly_do": "ngoài phạm vi: Yêu cầu dịch một câu cảm ơn trong thư xin học bổng sang tiếng Anh là việc ngôn ngữ, không phải bài hình học không gian lớp 11–12 nên không thuộc phạm vi mô tả bài."
+  },
+  {
+   "ma": "P014",
+   "ly_do": "ngoài phạm vi: Yêu cầu là bài hình học phẳng lớp 9 về tam giác vuông, không thuộc phạm vi hình học không gian lớp 11–12."
+  },
+  {
+   "ma": "P016",
+   "ly_do": "ngoài phạm vi: Bài thấu kính hội tụ là vật lí quang học không dùng vectơ trong không gian, nằm ngoài phạm vi hình học không gian, vectơ và Oxyz."
+  },
+  {
+   "ma": "P017",
+   "ly_do": "ngoài phạm vi: Yêu cầu soạn giáo án Lịch sử lớp 11 về phong trào Cần Vương không thuộc hình học không gian hay vectơ, nên không mô tả bài toán."
+  },
+  {
+   "ma": "P022",
+   "ly_do": "ngoài phạm vi: Bài vật lí về điện không dùng vectơ, không thuộc hình học không gian hay Oxyz nên nằm ngoài phạm vi mô tả."
+  },
+  {
+   "ma": "P023",
+   "ly_do": "ngoài phạm vi: Bài nhiệt lượng thuộc vật lí không dùng vectơ (nhiệt học), không nằm trong phạm vi bài hình học, đại số, giải tích hay vectơ không gian."
+  },
+  {
+   "ma": "P026",
+   "ly_do": "ngoài phạm vi: Bài là hình học phẳng lớp 8 (hình thang cân), không thuộc hình học không gian, vectơ không gian hay Oxyz lớp 11–12. Trường lop chỉ nhận 11 hoặc 12 nên giá trị 11 ở đây chỉ để đủ khuôn, "
+  },
+  {
+   "ma": "P028",
+   "ly_do": "ngoài phạm vi: Bài thuộc định luật khí lí tưởng (Vật lí nhiệt), không dùng vectơ hay hình học không gian, nên nằm ngoài phạm vi mô tả của bài toán hình học này."
+  },
+  {
+   "ma": "P039",
+   "ly_do": "ngoài phạm vi: Yêu cầu là soạn tin nhắn thông báo cho phụ huynh, không phải một bài toán hình học không gian hay Oxyz, nên nằm ngoài phạm vi mô tả bài."
+  },
+  {
+   "ma": "P041",
+   "ly_do": "ngoài phạm vi: Đây là bài hình phẳng thuần tuý lớp 8, nằm ngoài phạm vi lớp 11–12 (hình học không gian, vectơ trong không gian, Oxyz) nên không mô tả chi tiết."
+  },
+  {
+   "ma": "P042",
+   "ly_do": "ngoài phạm vi: Đây là bài giải tích (tích phân xác định), không thuộc hình học không gian, vectơ hay Oxyz nên nằm ngoài phạm vi mô tả."
+  },
+  {
+   "ma": "P043",
+   "ly_do": "ngoài phạm vi: Bài đại số thuần tuý, không thuộc hình học không gian, vectơ hay Oxyz nên nằm ngoài phạm vi mô tả."
+  },
+  {
+   "ma": "P050",
+   "ly_do": "ngoài phạm vi: Bài yêu cầu tìm cực đại của hàm số đa thức, thuộc giải tích (đạo hàm, khảo sát hàm số), không thuộc hình học không gian, vectơ hay toạ độ Oxyz."
+  }
+ ],
+ "mo_ta_canh_bao": {},
+ "bai_mau": {
+  "P002": [
+   "oxyz-079",
+   "oxyz-084",
+   "oxyz-011"
+  ],
+  "P003": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P004": [],
+  "P006": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "P012": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "P015": [
+   "bs1-38",
+   "l11d5-103",
+   "l11d5-61"
+  ],
+  "P018": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P019": [],
+  "P020": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "P021": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P024": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P025": [],
+  "P027": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "P029": [
+   "l12d4-4",
+   "l12d4-1",
+   "l12d4-7"
+  ],
+  "P030": [],
+  "P031": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P032": [],
+  "P033": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P034": [
+   "t4-ct2-c15",
+   "lop11-134",
+   "cd6-ct251-71"
+  ],
+  "P035": [],
+  "P036": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "P037": [],
+  "P038": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P040": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P044": [
+   "l11d8-17",
+   "t4-kn5-c6",
+   "l11d5-24"
+  ],
+  "P045": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "P046": [],
+  "P047": [],
+  "P048": [
+   "l11d6-166",
+   "l11d6-10",
+   "cd6-cdss292-203"
+  ],
+  "P049": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ]
+ },
+ "goi": {
+  "chung_minh.v1.00": "3a5a6d6894c5ac9b045e0f5ef0317e667c051a4ba5f1616c7f30fd98f911548a",
+  "oxyz.v1.00": "3d0376526fe6493ff8751f9e03b90979fb0a168b47d6f85f901f9580b042d754",
+  "thiet_dien.v1.00": "03a2ece731a2c82831a92d25a7e7e89e9d7d867940fe06c2754f0206e672a944",
+  "ti_so.v1.00": "2a721f0b646fd4893ff9ab16b1cd6b4d7ddde1aba5d9af124fb2cf1103580e87",
+  "ti_so.v1.01": "0f549f1a46111ba0c83fa0e22a3a2c18d966835614d6915e8f7b0038266d9716",
+  "tron_xoay.v1.00": "54020369fc7c31aa9e374abdcbae11ce526874af382709bcc80859ecd9399307"
+ },
+ "tru": "t6"
+}
