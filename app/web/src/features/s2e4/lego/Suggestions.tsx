@@ -4,7 +4,7 @@ import { MathText } from '../../../shared/math/MathText.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { ItemPanel } from './ItemPanel.tsx';
 import { GradeChip } from './GradeChip.tsx';
-import { missingCondition, plainFigureNotes, sortSuggestions, tierLabel, type Primary } from './logic.ts';
+import { canCreate, missingCondition, noMatchHint, plainFigureNotes, sortSuggestions, tierLabel, type Primary } from './logic.ts';
 import type { LegoAction, Session, Suggestion } from './types.ts';
 
 function TierChip({ s }: { s: Suggestion }) {
@@ -38,17 +38,17 @@ export function Suggestions({
   const cls = (kind: Primary) => (primary === kind ? 'btn' : 'btn ghost');
   const sessionId = session.id;
 
-  const canCreate = session.actions.includes('tao-moi') || !exact;
+  const creatable = canCreate(session);
   const createNew = () => onAction({ type: 'create', sessionId });
   const changeConditions = () => onAction({ type: 'change-conditions', sessionId });
-  const create = canCreate && (
+  const create = creatable && (
     <button type="button" className={cls('create')} disabled={busy} onClick={createNew} data-testid="s2e4-lego-create">
       <Icon name="spark" />
       Tạo mới với AI
     </button>
   );
   const change = (
-    <button type="button" className="btn ghost" disabled={busy} onClick={changeConditions} data-testid="s2e4-lego-change">
+    <button type="button" className={cls('change-conditions')} disabled={busy} onClick={changeConditions} data-testid="s2e4-lego-change">
       <Icon name="redo" />
       Đổi điều kiện
     </button>
@@ -67,7 +67,7 @@ export function Suggestions({
             <Icon name="warn" inline />
             <MathText text={item ? `Chưa có bài khớp đủ.${missing ? ` Thiếu: ${missing}.` : ''}` : 'Chưa có bài nào gần điều kiện này.'} inline />
           </div>
-          {!item && <p className="lg-small">Thầy cô đổi điều kiện, hoặc tạo đề mới.</p>}
+          {!item && <p className="lg-small">{noMatchHint(session)}</p>}
         </section>
       )}
       {item ? (
@@ -110,7 +110,7 @@ export function Suggestions({
             onUse={() => onAction({ type: 'use', sessionId, itemCode: item.code })}
             onEdit={() => onAction({ type: 'edit', sessionId, itemCode: item.code })}
             onNext={list.length > 1 ? () => setPicked(list[(list.indexOf(item) + 1) % list.length]!.code) : undefined}
-            onCreate={canCreate ? createNew : undefined}
+            onCreate={creatable ? createNew : undefined}
             onChange={exact ? undefined : changeConditions}
           />
         </div>

@@ -357,7 +357,7 @@ export function DraftPanel({
   onRecheck: () => void;
   onEdit: () => void;
   onAddPart: () => void;
-  onVariant: () => void;
+  onVariant?: () => void;
   onDiscard: () => void;
 }) {
   const p = draft.proposal;
@@ -430,10 +430,12 @@ export function DraftPanel({
               <Icon name="plus" />
               Thêm ý hỏi
             </button>
-            <button type="button" className="btn ghost" disabled={busy} onClick={onVariant} data-testid="s2e4-lego-variant">
-              <Icon name="spark" />
-              Tạo bản khác
-            </button>
+            {onVariant && (
+              <button type="button" className="btn ghost" disabled={busy} onClick={onVariant} data-testid="s2e4-lego-variant">
+                <Icon name="spark" />
+                Tạo bản khác
+              </button>
+            )}
             <button type="button" className="btn ghost" disabled={busy} onClick={onDiscard} data-testid="s2e4-lego-discard">
               <Icon name="x" />
               Bỏ

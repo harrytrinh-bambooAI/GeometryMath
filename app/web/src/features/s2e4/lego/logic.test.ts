@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, machineLabel, machineLines, draftAnswerLabel, facetName, gradeEmptyButtons, noticeLine, bubbleText, mockTag } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, machineLabel, machineLines, draftAnswerLabel, facetName, gradeEmptyButtons, noticeLine, bubbleText, mockTag, canCreate, noMatchHint } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -42,7 +42,7 @@ test('mỗi màn đúng một nút chính (DQ-LEGO-06, 07)', () => {
   assert.equal(primaryAction(asking, { ...idle, failed: true }), 'retry');
   assert.equal(primaryAction(asking, { ...idle, failed: true, typing: true }), 'send'); // DQ-LEGO 6.3(a)
   assert.equal(primaryAction(session({ layers: [layer('H', 'x')], suggestions: [sug('a', 1)] }), idle), 'use');
-  assert.equal(primaryAction(session({ layers: [layer('H', 'x')], suggestions: [sug('a', 2)] }), idle), 'create');
+  assert.equal(primaryAction(session({ layers: [layer('H', 'x')], suggestions: [sug('a', 2)], actions: ['tao-moi'] }), idle), 'create');
 });
 
 test('gộp sửa thẻ vào yêu cầu: đổi, bỏ, thêm tầng; không sửa mảng gốc', () => {
@@ -139,7 +139,7 @@ test('nút chính theo trạng thái nháp, sau chốt, trùng bài', () => {
   assert.equal(primaryAction(s({ draft: draft({ solution: null }) }), idle), 'solve');
   assert.equal(primaryAction(s({ draft: draft() }), { ...idle, failed: true }), 'retry');
   assert.equal(primaryAction(s({ draft: draft() }), { ...idle, typing: true }), 'send');
-  assert.equal(primaryAction(s({ saved: { docId: 'x', added: true, form: { id: 'f', name: 'n', isNew: true, status: 'moi-cho-soat' }, solutionLabel: 'ai' } }), idle), 'similar');
+  assert.equal(primaryAction(s({ actions: ['tao-moi'], saved: { docId: 'x', added: true, form: { id: 'f', name: 'n', isNew: true, status: 'moi-cho-soat' }, solutionLabel: 'ai' } }), idle), 'similar');
   assert.equal(primaryAction(s({ draft: draft(), duplicate: { code: 'c', stem: 's', parts: [] } }), idle), 'use-existing');
 });
 
@@ -469,4 +469,27 @@ test('BUG-S4-12: câu 409 của "Chốt đề" giữ nguyên văn, không nút "
   const error = asBusyTurn(asRetryable(new ApiError({ code: 'CONFLICT', status: 409, message })), false) as ApiError;
   assert.equal(error.message, message);
   assert.equal(error.retryable, false);
+});
+
+const noCreate = [
+  ['có bài khớp đủ', session({ layers: [layer('M', 'M.OXYZ')], suggestions: [sug('a', 1)] }), 'use'],
+  ['chỉ có bài gần nhất', session({ layers: [layer('M', 'M.OXYZ')], suggestions: [sug('a', 2)] }), 'use'],
+  ['0 bài', session({ layers: [layer('M', 'M.OXYZ')] }), 'change-conditions'],
+  ['0 bài khi lọc lớp', session({ layers: [layer('G', 'G.11')], gradeEmpty: { ...gradeEmpty, actions: ['bo-loc-lop', 'doi-dieu-kien'] } }), 'drop-grade'],
+] as const;
+
+test('PO-132: nút "Tạo mới với AI" chỉ theo `actions` của máy chủ, ở mọi màn', () => {
+  for (const [name, s] of noCreate) assert.equal(canCreate(s), false, name);
+  for (const [name, s] of noCreate) assert.equal(canCreate({ ...s, actions: ['tao-moi'] }), true, name);
+});
+
+test('PO-132: không có nút tạo thì nút chính không trỏ vào nút đã ẩn', () => {
+  for (const [name, s, main] of noCreate) assert.equal(primaryAction(s, idle), main, name);
+  const saved = { docId: 'x', added: true, form: { id: 'f', name: 'n', isNew: true, status: 'moi-cho-soat' }, solutionLabel: 'ai' as const };
+  assert.equal(primaryAction(session({ saved }), idle), 'new'); // "Tạo bài tương tự" cũng ẩn
+});
+
+test('PO-132: câu mời ở màn 0 bài bỏ vế "hoặc tạo đề mới" khi không có nút tạo', () => {
+  assert.equal(noMatchHint(session()), 'Thầy cô đổi điều kiện.');
+  assert.equal(noMatchHint(session({ actions: ['tao-moi'] })), 'Thầy cô đổi điều kiện, hoặc tạo đề mới.');
 });

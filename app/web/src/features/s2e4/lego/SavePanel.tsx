@@ -20,7 +20,7 @@ export function SavePanel({
   draft: Draft;
   primary: Primary;
   busy: boolean;
-  onSimilar: () => void;
+  onSimilar?: () => void;
   onNew: () => void;
 }) {
   const pending = saved.form.status === 'moi-cho-soat';
@@ -72,11 +72,13 @@ export function SavePanel({
         <SoonButton icon="send" hint="Sắp có: đề xuất vào Kho chung từ màn này." testId="s2e4-lego-share">
           Đề xuất vào Kho chung
         </SoonButton>
-        <button type="button" className={btn(primary === 'similar')} disabled={busy} onClick={onSimilar} data-testid="s2e4-lego-similar">
-          <Icon name="spark" />
-          Tạo bài tương tự
-        </button>
-        <button type="button" className="btn ghost" disabled={busy} onClick={onNew} data-testid="s2e4-lego-new">
+        {onSimilar && (
+          <button type="button" className={btn(primary === 'similar')} disabled={busy} onClick={onSimilar} data-testid="s2e4-lego-similar">
+            <Icon name="spark" />
+            Tạo bài tương tự
+          </button>
+        )}
+        <button type="button" className={btn(primary === 'new')} disabled={busy} onClick={onNew} data-testid="s2e4-lego-new">
           <Icon name="plus" />
           Ra đề mới
         </button>

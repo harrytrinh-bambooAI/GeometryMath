@@ -10,7 +10,7 @@ import { GradeEmptyCard, GradeNotice, GradeRow } from './GradeFilter.tsx';
 import { ImageDrop, ImageReview } from './ImageDrop.tsx';
 import { btn, DraftPanel } from './ItemPanel.tsx';
 import { LayerTag } from './LayerTag.tsx';
-import { ACCEPT_BUSY, asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, noticeLine, bubbleText, primaryAction, viewKind, type Primary } from './logic.ts';
+import { ACCEPT_BUSY, asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openSession, noticeLine, bubbleText, primaryAction, viewKind, canCreate, type Primary } from './logic.ts';
 import { prepareImage } from './prepareImage.ts';
 import { redrawOnCanvas } from './redrawOnCanvas.ts';
 import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
@@ -350,7 +350,7 @@ export function LegoPage() {
           draft={d}
           primary={primary}
           busy={!!busy}
-          onSimilar={create}
+          onSimilar={canCreate(session) ? create : undefined}
           onNew={open}
         />
       );
@@ -389,7 +389,7 @@ export function LegoPage() {
           }
           onEdit={() => type()}
           onAddPart={() => type('Thêm ý: ')}
-          onVariant={create}
+          onVariant={canCreate(session) ? create : undefined}
           onDiscard={() => apply(() => legoClient.discard(id))}
         />
         {similar && !d.proposal && session.suggestions.length > 0 && (

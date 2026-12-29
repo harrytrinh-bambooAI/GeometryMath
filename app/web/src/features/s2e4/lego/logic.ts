@@ -85,7 +85,7 @@ export const asBusyTurn = (error: unknown, stopped: boolean): unknown =>
 export const canRecheck = (d: Draft) => !d.solution && !d.proposal;
 
 export type ViewKind = 'start' | 'unrecognized' | 'ask' | 'matched' | 'near' | 'grade-empty';
-export type Primary = 'send' | 'retry' | 'option' | 'use' | 'create' | 'solve' | 'accept' | 'finalize' | 'similar' | 'use-existing' | 'image' | 'confirm-image' | 'drop-grade';
+export type Primary = 'send' | 'retry' | 'option' | 'use' | 'create' | 'solve' | 'accept' | 'finalize' | 'similar' | 'use-existing' | 'image' | 'confirm-image' | 'drop-grade' | 'change-conditions' | 'new';
 
 export const FACET_NAMES: Record<string, string> = { M: 'Miền', H: 'Hình', D: 'Đáy', Q: 'Quan hệ', E: 'Dữ kiện', C: 'Câu hỏi', G: 'Lớp' };
 export const facetName = (facet: string) => FACET_NAMES[facet] ?? facet;
@@ -118,11 +118,17 @@ export function bubbleText(s: Session, m: Session['messages'][number]): string {
 /** Thẻ "AI soạn (giả lập)" chỉ ở bản nháp AI soạn trọn (`aiComposed`); bài lấy từ kho hay bản lưu thì không. */
 export const mockTag = (aiMock: boolean | undefined, d: { aiComposed?: boolean }) => !!aiMock && !!d.aiComposed;
 
+/** PO-132 điểm 2: mọi nút gọi tạo đề mới chỉ hiện khi máy chủ cho (phiên toạ độ, thẻ nhóm O thì không). */
+export const canCreate = (s: Session) => s.actions.includes('tao-moi');
+
+/** PO-132 điểm 2: câu mời ở màn 0 bài không nhắc việc không có nút. */
+export const noMatchHint = (s: Session) => (canCreate(s) ? 'Thầy cô đổi điều kiện, hoặc tạo đề mới.' : 'Thầy cô đổi điều kiện.');
+
 /** DQ-LEGO-06, 07: mỗi màn đúng một nút tô đậm. Đang gõ hoặc đang chờ thì là "Gửi". */
 export function primaryAction(s: Session, ui: { busy: boolean; failed: boolean; typing: boolean }): Primary {
   if (ui.busy || ui.typing) return 'send';
   if (ui.failed) return 'retry';
-  if (s.saved) return 'similar'; // "Giao bài" từ màn này chưa có: nút chính là việc làm được tiếp
+  if (s.saved) return canCreate(s) ? 'similar' : 'new'; // "Giao bài" từ màn này chưa có: nút chính là việc làm được tiếp
   if (s.duplicate) return 'use-existing';
   if (s.draft) {
     if (s.draft.proposal) return 'accept';
@@ -134,7 +140,8 @@ export function primaryAction(s: Session, ui: { busy: boolean; failed: boolean; 
     case 'matched':
       return 'use';
     case 'near':
-      return 'create';
+      if (canCreate(s)) return 'create';
+      return s.suggestions.length > 0 ? 'use' : 'change-conditions';
     case 'ask':
       return s.next?.options.length ? 'option' : 'send';
     default:
