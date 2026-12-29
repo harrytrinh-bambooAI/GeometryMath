@@ -127,6 +127,12 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 
 Đầu ra AI thật được đưa về đúng định dạng của mock (JSON theo task: scene, solution, hint, ocr, qa) rồi đi qua đường kiểm sẵn có (engine.check, AnswerExpr, Kiểm soát đáp án) — không nới kiểm. Bộ đo: `make bench-mvp` (mục 7).
 
+| Khóa ("Tạo mới với AI", màn Soạn đề) | Giá trị | Ghi chú |
+|---|---|---|
+| `geo.lego.create-flow` (`GEO_LEGO_CREATE_FLOW`) | `cu` | `cau-v1` = một lượt soạn theo lệnh đã đo + bốn cổng kiểm; `cu` = luồng bốn bước cũ (chỉ ra tự luận). Giá trị khác: từ chối khởi động. IT cũ và `scripts/e2e.sh` đặt `cu` |
+| `geo.lego.create-limit-ms` (`GEO_LEGO_CREATE_LIMIT_MS`) | 150000 | trần cả lượt bấm; mỗi lượt gọi AI chỉ chờ phần còn lại (và không quá `geo.ai.timeout`) |
+| `geo.lego.create-redo-ms` (`GEO_LEGO_CREATE_REDO_MS`) | 50000 | còn ít hơn thì không soạn lại. Số đo 60 phiếu thử: soạn trung bình 18,1 s, trung vị 15,8, lâu nhất 61,9; chấm lâu nhất 17,4 |
+
 ## 9. Quyền bộ đề (bank) của Kho đề — guard bắt buộc (FIX3)
 - Bộ `main` mọi trường thấy; bộ khác chỉ tổ chức có hàng `catalog_bank_access` thấy (E5, V50). Không thấy = `NOT_FOUND` (BR-GEO-112), không lộ là đề có tồn tại.
 - **Mọi đường đọc hoặc giao một version đề kho theo id PHẢI gọi `vn.geo.server.content.api.BankAccess.requireVisible(versionId)` ở tầng dịch vụ trước khi đọc/ghi**: chi tiết đề (`CatalogService.detail`), lời giải giáo viên (`CatalogService.teacherSolution`), trang chi tiết có cảnh (`SceneService.teacherProblem`), tạo bài giao (`AssignmentService.create`), và mọi đường thêm sau này.

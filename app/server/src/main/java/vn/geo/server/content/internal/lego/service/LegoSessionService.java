@@ -92,6 +92,9 @@ public class LegoSessionService {
    */
   private static final String AI_STATEMENT = "aiStatement";
 
+  // trạng thái kiểm của luồng "Tạo mới với AI" bản mới, nằm trong mục lời giải theo băm chữ đề
+  private static final String GEN = "gen";
+
   /** Băm chữ đề còn giữ lời giải gần nhất, khi đề đã đổi mà lời giải mới chưa có (BUG-LEGO-14). */
   private static final String STALE = "stale";
 
@@ -143,6 +146,7 @@ public class LegoSessionService {
   private final TransactionTemplate tx;
   private final LegoSolutionService solution;
   private final LegoContributionRepository saves;
+  private final LegoCauService cau;
   private final long buildWaitMs;
 
   public LegoSessionService(
@@ -160,6 +164,7 @@ public class LegoSessionService {
       PlatformTransactionManager tm,
       LegoSolutionService solution,
       LegoContributionRepository saves,
+      LegoCauService cau,
       @Value("${geo.lego.build-wait-ms:120000}") long buildWaitMs) {
     LegoGrades.requireMap();
     this.repo = repo;
@@ -176,6 +181,7 @@ public class LegoSessionService {
     this.tx = new TransactionTemplate(tm);
     this.solution = solution;
     this.saves = saves;
+    this.cau = cau;
     this.buildWaitMs = buildWaitMs;
   }
 
@@ -373,7 +379,7 @@ public class LegoSessionService {
             r.solutions()));
   }
 
-  private static LegoLabels labels(Map<String, List<String>> l) {
+  static LegoLabels labels(Map<String, List<String>> l) {
     return new LegoLabels(
         one(l, "M"),
         one(l, "H"),
@@ -757,10 +763,13 @@ public class LegoSessionService {
 
   /** Sổ lời giải của nháp dùng bài có sẵn: phiên bản 1 là lời giải gốc. */
   private UUID newDoc(DraftRow d, AuthPrincipal me, LegoViews.Item i) {
+    return newDoc(d, me, i.answer(), steps(i.solution()));
+  }
+
+  private UUID newDoc(DraftRow d, AuthPrincipal me, String given, List<String> steps) {
     UUID docId = Uuid7.next();
     String statement = d.statement().strip();
-    String answer =
-        i.answer() == null || i.answer().isBlank() || i.answer().length() > 100 ? null : i.answer();
+    String answer = given == null || given.isBlank() || given.length() > 100 ? null : given;
     solutionRepo.insertDraftDoc(
         docId,
         me.userId(),
@@ -770,7 +779,7 @@ public class LegoSessionService {
         "engine",
         answer,
         d.id());
-    addVersion(docId, steps(i.solution()));
+    addVersion(docId, steps);
     drafts.setDoc(d.id(), docId);
     return docId;
   }
@@ -799,6 +808,10 @@ public class LegoSessionService {
     if (note != null && note.length() > MAX_CHARS) {
       throw AppException.invalidField("note", "Ghi chú tối đa " + MAX_CHARS + " ký tự");
     }
+    if (cau.enabled()) {
+      return createCau(id, me, row, s, note);
+    }
+    // từ đây là luồng cũ (công tắc "cu"), giữ nguyên
     Map<String, String> names = index.get().names();
     String conditions =
         s.labels.entrySet().stream()
@@ -869,6 +882,84 @@ public class LegoSessionService {
     // thể
     // thuộc một chữ đề khác (đã đổi rồi hoàn tác)
     build(id, me, ownedDraft(draftId, me));
+    return view(id);
+  }
+
+  /**
+   * Luồng mới (công tắc {@code cau-v1}): {@link LegoCauService} soạn và kiểm ngoài giao dịch, ở đây
+   * chỉ ghi bản nháp, lời giải và trạng thái kiểm. Không chạy bốn bước cũ.
+   */
+  private LegoViews.Session createCau(UUID id, AuthPrincipal me, Row row, State s, String note) {
+    List<String> said =
+        new ArrayList<>(
+            repo.messages(id).stream()
+                .filter(m -> "teacher".equals(m.role()))
+                .map(LegoSessionRepository.Message::text)
+                .toList());
+    boolean noted = note != null && !note.isBlank();
+    if (noted) {
+      said.add(note.strip());
+    }
+    String words = String.join("\n", said);
+    // PO-116 điểm 5: chữ thầy cô đã gõ / dán, kể cả đề đang mở khi đề đó không do AI tạo
+    String typed =
+        words
+            + typedBefore(row)
+            + (row.draftId() == null
+                    || mapper.readTree(row.solutions()).path("aiCreated").asBoolean(false)
+                ? ""
+                : "\n" + ownedDraft(row.draftId(), me).statement());
+    LegoCauService.Cau made = cau.soan(index.get(), s.labels, words, !said.isEmpty());
+    UUID draftId = draftService.createFromLego(made.statement()).id();
+    change(
+        id,
+        me,
+        cur -> {
+          fresh(draftId);
+          ObjectNode map = carried(cur).put("aiCreated", true);
+          if (noted) {
+            addTyped(map, note.strip());
+          }
+          DraftRow d = ownedDraft(draftId, me);
+          String statement = d.statement();
+          if (!plain(typed).contains(plain(statement))) {
+            markComposed(map, hash(statement));
+          }
+          UUID docId = d.docId();
+          if (docId == null) {
+            docId = newDoc(d, me, made.answer(), made.steps());
+          } else {
+            addVersion(docId, made.steps());
+          }
+          int version = solutionRepo.doc(docId).orElseThrow().latestVersion();
+          put(map, statement, docId, version, made.answer(), "ai");
+          ObjectNode gen =
+              ((ObjectNode) map.path(hash(statement)))
+                  .putObject(GEN)
+                  .put("lenh", cau.lenh())
+                  .put("loaiCau", made.loaiCau())
+                  .put("trangThai", made.ok() ? "ok" : "review")
+                  .put("answer", made.answer());
+          made.dong().forEach(gen.putArray("dong")::add);
+          String warning = gradeWarning(s.labels, statement);
+          if (warning != null) {
+            repo.addMessage(id, "assistant", warning);
+          }
+          if (!said.isEmpty()) {
+            repo.addMessage(id, "assistant", LegoCauService.GO_CHU);
+          }
+          repo.update(
+              new Row(
+                  cur.id(),
+                  cur.ownerId(),
+                  cur.layers(),
+                  cur.sources(),
+                  cur.asked(),
+                  draftId,
+                  null,
+                  mapper.writeValueAsString(map)));
+        });
+    saves.setSaved(id, null);
     return view(id);
   }
 
@@ -1647,6 +1738,17 @@ public class LegoSessionService {
               .map(doc -> SolutionViews.reviewReason(doc.figureSource()))
               .orElse(null);
     }
+    // trạng thái kiểm của luồng mới: chỉ còn đúng khi đáp số đang hiện là đáp số đã kiểm
+    JsonNode gen = entry.path(GEN);
+    boolean checked =
+        gen.isObject()
+            && Objects.equals(
+                answer, gen.hasNonNull("answer") ? gen.get("answer").asString() : null);
+    if (checked) {
+      machine = gen.path("trangThai").asString();
+      note =
+          gen.path("dong").valueStream().map(x -> x.asString("")).collect(Collectors.joining("\n"));
+    }
     var label = solution.label(source, checkKey);
     var base = verbatimItem(r, d);
     // PO-118 điểm 11: nguồn theo bước; sổ không ghi thì theo nguồn của lời giải
@@ -1718,6 +1820,7 @@ public class LegoSessionService {
         base == null ? null : base.figureNotice(),
         base == null ? null : base.flag(),
         base == null ? null : base.warnings(),
-        base == null ? null : base.answerPrinted());
+        base == null ? null : base.answerPrinted(),
+        checked ? true : null);
   }
 }

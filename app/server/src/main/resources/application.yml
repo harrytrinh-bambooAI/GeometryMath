@@ -88,6 +88,13 @@ geo:
       claude-opus-5-5:   { input: 4.00, output: 20.00, cache-read: 0.20 }
       claude-haiku-5-5:  { input: 0.10, output: 0.50 }
 
+  # "Tạo mới với AI" (DESIGN-CHANG-2 mục 10.1): cau-v1 = một lượt soạn + bốn cổng; cu = luồng bốn bước cũ.
+  # Giá trị khác: từ chối khởi động. Đổi rồi khởi động lại.
+  lego:
+    create-flow: ${GEO_LEGO_CREATE_FLOW:cu}
+    create-limit-ms: ${GEO_LEGO_CREATE_LIMIT_MS:150000}   # trần cả lượt bấm; mỗi lượt gọi nhận phần còn lại
+    create-redo-ms: ${GEO_LEGO_CREATE_REDO_MS:50000}      # còn dưới mức này thì không soạn lại
+
   # ===== Chặng 2–3: khóa geo.<feature>.* theo task (T-261126-41, PLAN_code-s23 §5 luật 2) =====
   # Mỗi task chỉ thêm khóa NGAY DƯỚI mốc của mình, thụt 2 dấu cách (con của geo:), ví dụ "  s2e8:".
   # --- T-261126-41 (khung) ---

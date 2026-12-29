@@ -82,7 +82,8 @@ public final class LegoViews {
       String figureNotice,
       String flag,
       List<String> warnings,
-      String answerPrinted) {}
+      String answerPrinted,
+      Boolean gen) {}
 
   /** Bài đã có gần y hệt: chưa lưu gì, hỏi giáo viên trước. */
   /** {@code exact}: trùng y hệt đề đã lưu, không lưu thêm được (đừng đưa nút "Vẫn lưu"). */

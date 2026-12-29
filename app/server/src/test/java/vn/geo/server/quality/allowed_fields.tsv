@@ -2008,6 +2008,7 @@ api	api	suspect	Chỗ AI nghi đề in lỗi trong ô chữ đọc từ ảnh (K
 api	api	catalogItems	Tổng số bài của kho gợi ý (K-GEOUX39)	PO-65
 api	api	suggestionNote	Câu báo điều kiện gợi ý chưa xét (K-GEOUX39)	PO-65
 api	api	aiComposed	Bài do AI soạn cả đề, đáp án, lời giải (PO-111, K-GEOSOL112)	PO-65
+api	api	gen	Cờ nháp của luồng Tạo mới với AI bản mới, để web đặt đúng nhãn kiểm (PO-128, K-GEOSOL234)	PO-65
 api	api	gradeOptions	Hai lựa chọn lớp của phiên soạn đề (PO-110, K-GEOSOL112)	PO-65
 api	api	gradeEmpty	Trạng thái 0 bài khi lọc lớp (PO-110, K-GEOSOL112)	PO-65
 api	api	gradeNotice	Câu báo về lớp của lượt vừa gửi (PO-115, PO-116, K-GEOSOL126)	PO-65
