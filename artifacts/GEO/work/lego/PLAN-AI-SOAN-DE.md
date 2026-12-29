@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.11 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.12 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -443,6 +443,19 @@ Lý do: `aigen/do_phu.py` đếm trên CSDL dev: kho có 95 mã (mảng, hình, 
 - **Mã hay nhóm nào dưới 80 %:** app không cho tạo mới hoặc luôn gắn "Cần xem lại", ghi rõ trong báo cáo; không gộp để che.
 - **Ngoài phạm vi:** nạp câu AI vào kho; bật cho thầy cô (thẻ H-23).
 
+**Kế hoạch chi theo chặng (30/12/2026 00:20; Harry yêu cầu xem trước khi tiêu, KHÔNG gọi API tới khi Harry đồng ý).** Giá một phiếu soạn và giải lại bằng Sonnet: 0,044 USD (gọi dồn) đến 0,10 USD (gọi lẻ); Opus khoảng gấp đôi.
+
+| Chặng | Làm gì | Ước (USD) | Được đi tiếp khi |
+|---|---|---|---|
+| 0 | Lập phiếu, soát phiếu, sửa lệnh trên giấy, chạy thử công cụ chấm trên đầu ra cũ | 0 | QC soát phiếu xong; công cụ chấm ra đúng số cũ |
+| 1 | Thử 20 phiếu khó nhất | 1–2 | đúng khuôn từ 19 / 20; giá mỗi phiếu không quá 0,10 |
+| 2 | Chỉnh: vòng 1 chạy 120 phiếu; vòng 2, 3 chỉ chạy phiếu trượt và 30 phiếu đạt làm đối chứng | 11–24 | số đạt tăng và nhóm đối chứng không tụt; vòng nào không tăng thì dừng chỉnh |
+| 3 | So Sonnet với Opus trên 60 phiếu | 5–12 | chọn Opus chỉ khi hơn từ 5 câu / 60 |
+| 4 | Đo cuối 300 phiếu, một lần: chạy 100 trước, còn khả năng đạt mới chạy 200 | 13–30 (Opus: 26–60) | đạt ngưỡng của B10 |
+| 5 | Thử 30 câu qua app bằng AI thật | 1,5–3 (Opus: 3–6) | không lỗi đường gọi |
+
+Cộng thêm 32–71 USD nếu giữ Sonnet, 47–104 USD nếu phải dùng Opus. Trần cộng dồn 100 USD; mỗi chặng có trần riêng bằng số trên của ước tính, chạm là dừng.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -458,3 +471,4 @@ Lý do: `aigen/do_phu.py` đếm trên CSDL dev: kho có 95 mã (mảng, hình, 
 | v1.09 | 2026-12-29 | B9.12 (29/12/2026 15:13, đã có đầu ra thô của T3 nhưng chưa chấm, chưa mở): thêm đoạn "Cách thi hành luật phân xử" (chỗ lệch phía máy, phía trọng tài, QC nhận gì, luật qua, người phân xử, cách rút mẫu 30 câu, công cụ) | (Delivery Lead) Jarvis |
 | v1.10 | 2026-12-29 | 29/12/2026 23:54: đổi mọi khoản tiền ghi bằng "xu" sang USD (sáu chỗ); không đổi số, không đổi tiêu chí | (Delivery Lead) Jarvis Main |
 | v1.11 | 2026-12-30 | 30/12/2026 00:19: thêm B10, đo phủ đủ dạng của kho sau khi Harry duyệt chi; viết trước khi đo | (Delivery Lead) Jarvis Main |
+| v1.12 | 2026-12-30 | 30/12/2026 00:20: B10 thêm kế hoạch chi theo chặng, điểm dừng và trần từng chặng | (Delivery Lead) Jarvis Main |
