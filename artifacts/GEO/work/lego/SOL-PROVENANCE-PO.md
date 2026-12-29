@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.22 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.23 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230, K-GEOSOL237 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -847,6 +847,8 @@ Ai phải đổi gì: Dev BE (BE-3) dùng đúng các chuỗi trên, thay các c
 
 Chữ lệnh đã đo không đổi. Mọi chuỗi của PO-128 giữ nguyên.
 
+Năm điểm sau bản soát mã (gồm nghĩa của câu "Nháp luồng cũ" ở điểm 5): xem PO-130.
+
 | Điểm | Quyết định (TẠM) | Lý do | Cách đổi lại | Mức chắc |
 |---|---|---|---|---|
 | 1 · "Phiên có chữ gõ" (QC Q1) | Tính **mọi** tin thầy cô đã gửi trong phiên, kể cả tin chỉ gõ "tự luận" hay tin máy đã đọc hết thành điều kiện, và tin gõ khi đang chỉnh bản nháp. Chỉ bấm nút, chọn thẻ thì không tính | Máy không có luật tách chắc phần chữ chưa đọc. Báo thừa chỉ tốn một dòng viết dạng "có thể"; báo thiếu thì số liệu thầy cô gõ mất mà không ai biết (rủi ro High ở PO-128) | Chặng sau thêm luật bỏ cụm đã đọc rồi mới xét phần chữ còn lại | Vừa |
@@ -884,9 +886,52 @@ Mới (1 chuỗi, ô đáp số của nháp luồng mới "Cần xem lại"):
 2. Đã gõ bất cứ tin nào (kể cả chỉ "tự luận") thì đề mới có dòng báo chữ gõ có thể chưa được dùng.
 3. Gõ "lớp 10" rồi tạo mới vẫn ra đề theo chương trình lớp 11 / 12, không chặn.
 
+### PO-130 · Năm điểm sau bản soát mã của "Tạo mới với AI" bản mới (29/12; K-GEOSOL237; bổ sung PO-128, PO-129; tất cả TẠM; lời Harry thắng)
+
+Chữ của hai lệnh AI đã đo không đổi. Không thêm tính năng ngoài chặng 2. Mọi chuỗi cũ giữ nguyên văn.
+
+| Điểm | Quyết định (TẠM) | Lý do | Cách đổi lại | Mức chắc |
+|---|---|---|---|---|
+| 1 · Máy tính lại được số AI khai nhưng không so được với đáp án cuối (trắc nghiệm, trả lời ngắn) | **Chữ riêng** (ở dưới), thay câu Dev đang dùng tạm. Điều kiện đạt: số khai khớp, AI giải lại ra cùng đáp án. Nhãn vẫn **"Đáp số: đã kiểm bằng máy"**, ô ghi "Đáp số:" | Câu tạm "máy không tính lại được" sai vì máy có tính lại số liệu; câu của ca đúng / sai nói tới mệnh đề nên cũng không hợp. Nhãn giữ như ca không có phép tính (PO-128); dòng dưới nhãn nói đúng mức đã kiểm và nhắc xem kỹ | Đổi một chuỗi ở máy chủ. Muốn chặt hơn thì chuyển ca này sang "Cần xem lại" | Vừa; chưa đếm ca này gặp bao nhiêu lần |
+| 2 · Ô đáp số của nháp luồng cũ (PO-129 điểm 5) | **Xác nhận cách web đang làm, không đổi mã.** Nháp luồng cũ đạt: "Đáp số:". Nháp cũ chưa đạt hoặc chưa kiểm: "Đáp số (máy chưa kiểm):". Câu "Nháp luồng cũ … giữ" ở PO-129 đọc theo nghĩa này | Ý của PO-129 là giữ hành vi trước đây cho luồng cũ; câu viết gộp nên đọc được hai nghĩa | Đổi chuỗi ở web | Cao |
+| 3 · Hai câu AI soạn trùng phần dẫn | **Chấp nhận ở chặng này, ghi là giới hạn.** Dò trùng chỉ so với kho, không so với các nháp đã soạn trước. So thêm với nháp của cùng thầy cô là việc **chặng sau** | 1 cặp trong 60 câu thử, bốn phương án và điều hỏi khác nhau; so phần dẫn sẽ còn gắn cờ nhầm hai câu hỏi khác nhau trên cùng một hình. Thêm so nháp là tính năng ngoài chặng 2 | Chặng sau thêm bước so với nháp | Vừa; chưa đo ca một thầy cô tạo nhiều lần cùng điều kiện, là ca dễ trùng hơn |
+| 4 · Bài khuôn Oxyz, câu hỏi nhóm O | **Đúng hướng Dev** (PO-115 điểm 1, PO-128 điểm 3): không bao giờ bốc bài Oxyz làm khuôn; phiếu không bao giờ mang miền Oxyz hay câu hỏi nhóm O. Thầy cô đang giữ một thẻ câu hỏi nhóm O, dù không chọn miền, bấm tạo mới thì nhận **đúng câu chặn Oxyz đang có**, không tạo nháp. Màn 0 bài cũng coi là bài Oxyz (không có nút "Tạo mới với AI") | Cả 849 bài kho có nhãn nhóm O đều là Oxyz, nên chọn thẻ đó là xin bài Oxyz. Lặng lẽ bỏ thẻ rồi ra bài khối đa diện là làm khác điều thầy cô chọn (bác). Chỗ chặn hiện chỉ nhìn miền; thẻ nhóm O chọn lần đầu chưa kéo theo miền | Cùng PO-128 điểm 3: bỏ chặn cần PO mới | Cao |
+| 5 · Bài khuôn "chương trình cũ" | **Có, nhưng chỉ khi không còn bài khớp nào khác.** Còn bài khớp không phải chương trình cũ thì bốc trong số đó. Điều kiện chỉ khớp bài chương trình cũ thì **vẫn tạo**, dùng bài đó làm khuôn, nháp "Cần xem lại" kèm dòng lý do mới. Dòng này cũng hiện khi nháp được tính là chương trình cũ (kể cả khi không có bài khuôn). Không báo "không tạo được" | PO-110, PO-113, PO-116: bài chương trình cũ vẫn nằm trong lớp 12, vẫn tìm và lấy được, có thẻ riêng; chặn tạo mới sẽ trái cách đó. Bộ đo không có bài chương trình cũ nào nên không hứa "đã kiểm bằng máy". Giữ bài khuôn vì nhãn của bài thật sát điều thầy cô chọn hơn nhãn mặc định | Đo đủ thì bỏ dòng lý do; không muốn soạn loại này thì loại hẳn khỏi bài khuôn | Thấp; cần soạn thử một lô phiếu chương trình cũ (hình trụ, nón, mặt cầu ngoại tiếp) rồi đọc lại |
+
+**Chữ đã chốt**
+
+Mới (2 chuỗi, máy chủ):
+- Dòng dưới nhãn đạt, ca điểm 1: "AI giải lại độc lập ra cùng đáp án. Máy chỉ tính lại được số liệu, chưa so được với đáp án, thầy cô nên xem kỹ."
+- Dòng dưới nhãn "Cần xem lại", ca điểm 5 (nối với các lý do khác nếu có): "Dạng bài này thuộc chương trình cũ và chưa được thử kỹ với AI soạn, thầy cô nên xem kỹ."
+
+Đổi: không chuỗi nào.
+
+Dùng lại, giữ nguyên văn:
+- "Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề"
+- "Đáp số: đã kiểm bằng máy"
+- "Cần xem lại"
+- "Đáp số:"
+- "Đáp số (cần thầy cô kiểm):"
+- "Đáp số (máy chưa kiểm):"
+- "AI giải lại độc lập ra cùng đáp án. Câu này máy không tính lại được, thầy cô nên xem kỹ." (chỉ cho ca không có phép tính để máy tính lại, như PO-128)
+
+**Ai phải đổi gì** (một lượt sửa)
+
+| Ai | Việc |
+|---|---|
+| Dev BE | Điểm 1: thêm chuỗi và dùng cho ca so không được. Điểm 4: loại bài Oxyz khỏi bài khuôn; phiếu không mang miền Oxyz, câu hỏi nhóm O; chặn khi miền là Oxyz **hoặc** đang giữ thẻ nhóm O, cho cả hai luồng và nút ở màn 0 bài. Điểm 5: ưu tiên bài khuôn không phải chương trình cũ; thêm dòng lý do. Điểm 2, 3: không làm |
+| Dev FE | Không đổi mã. Chỉ kiểm: nút ở màn 0 bài đi theo máy chủ |
+| QC | Ca điểm 1 (chuỗi đúng, nhãn đạt); ca "Lớp 12" không bao giờ ra phiếu Oxyz; ca chỉ chọn thẻ nhóm O rồi bấm tạo (câu chặn, không nháp); ca hình trụ (có nháp, "Cần xem lại", dòng chương trình cũ); ca điều kiện khớp cả hai loại thì không bốc bài cũ. Ghi giới hạn điểm 3 vào bản thử |
+
+**Điều phải nói với Harry:**
+1. Bài AI soạn thuộc chương trình cũ (nón, trụ, mặt cầu ngoại tiếp) vẫn tạo được nhưng luôn "Cần xem lại", vì chưa đo.
+2. AI soạn chưa dò trùng giữa các câu nó vừa soạn; một thầy cô tạo nhiều lần có thể gặp hai câu cùng phần dẫn.
+3. Chọn thẻ câu hỏi toạ độ thì không tạo mới được, như Oxyz.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.23 | 2026-12-29 | Thêm PO-130: chốt tạm năm điểm sau bản soát mã của luồng "Tạo mới với AI" bản mới (chữ khi không so được đáp án, ô đáp số luồng cũ, trùng phần dẫn, Oxyz, chương trình cũ); hai chuỗi mới; một dòng trỏ ở PO-129 (K-GEOSOL237) | (PO) Mia |
 | v1.22 | 2026-12-29 | Thêm PO-129: chốt tạm bảy điểm còn mở của luồng "Tạo mới với AI" bản mới (chữ gõ, hai lần hỏng khác kiểu, giải lại câu được giữ, ô đáp số, chữ chờ, lớp 10); một chuỗi mới; một dòng trỏ ở PO-128 (K-GEOSOL230) | (PO) Mia |
 | v1.21 | 2026-12-29 | Thêm PO-128: chốt tạm loại câu mặc định (trắc nghiệm), chữ gõ tự do (báo rõ, không đưa vào phiếu), giữ chặn Oxyz, chữ nhãn và câu báo của luồng "Tạo mới với AI" bản mới (K-GEOSOL221) | (PO) Mia |
 | v1.20 | 2026-12-29 | Thêm PO-127: lượt bấm 4 không có điểm sửa ngay; BUG-S4-16 vào NỢ-SOL-S4-22; nhận BUG-S4-18, NX-11, NX-12, AC-S4-68, 71; ghi nợ NỢ-SOL-S4-24, 25; danh sách điều phải nói khi demo (K-GEOSOL174) | (PO) Mia |
