@@ -436,7 +436,7 @@ test('PO-124 điểm 2: đáp số của bản lưu nguyên văn bài tài liệ
 
 /** Chữ cờ lấy từ bảng của màn (`solution.ts`). */
 const flagText = (code: string) => draftFlags({ warnings: [code] }).lines[0]!;
-const NOT_STORED = 'Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.';
+const NOT_STORED = 'Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này, bản đó ở "Tìm đề" vẫn giữ đáp số và lời giải cũ; dòng "Đề ghi" ở "Soát lời giải" có thể đã đổi, thầy cô kiểm lại trước khi duyệt. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.';
 
 async function useItem(page: Page, request: APIRequestContext, tc: number, info: TestInfo, code: string) {
   await openItem(page, request, tc, info, [code, D2]);

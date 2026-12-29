@@ -421,7 +421,7 @@ test('NG-13 (PO-125 điểm 6): chỉ cắt câu hỏi ở bong bóng trả lờ
 });
 
 test('BUG-S4-12: câu 409 của "Chốt đề" giữ nguyên văn, không nút "Thử lại"', () => {
-  const message = 'Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này và app chưa ghi đè được đáp số hay lời giải. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.';
+  const message = 'Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này, bản đó ở "Tìm đề" vẫn giữ đáp số và lời giải cũ; dòng "Đề ghi" ở "Soát lời giải" có thể đã đổi, thầy cô kiểm lại trước khi duyệt. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt.';
   const error = asBusyTurn(asRetryable(new ApiError({ code: 'CONFLICT', status: 409, message })), false) as ApiError;
   assert.equal(error.message, message);
   assert.equal(error.retryable, false);
