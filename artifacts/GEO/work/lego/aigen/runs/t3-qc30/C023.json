@@ -1,0 +1,8 @@
+{
+ "ma": "C023",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Hình thang cân MNQP: MN = 3a, PQ = 2a, MP = NQ = a√13 → C",
+ "cach_kiem": "Dựng tứ diện đều cạnh 6, cắt cả sáu cạnh bằng (MNP) trong Python (numpy/sympy): cắt AB, AC, BD, CD; MN ∥ PQ, hai đáy khác nhau, hai cạnh bên bằng nhau.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, chỉ C đúng; lời giải chứng minh đủ cả phần 'cân'."
+}

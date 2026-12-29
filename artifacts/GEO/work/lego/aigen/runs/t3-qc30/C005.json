@@ -1,0 +1,8 @@
+{
+ "ma": "C005",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "V = 2√3 a³ ≈ 3,4641a³ → D; A = 4, B ≈ 1,1547, C ≈ 1,7321 (nhân a³), bốn giá trị khác nhau",
+ "cach_kiem": "Từ ba cạnh 1, 2, √3 tính cos A = 1/2, diện tích đáy √3, nhân chiều cao 2 bằng Python (numpy/sympy); toạ độ khai đúng AB, AD, BD, AA'.",
+ "loi": [],
+ "nhan_xet": "Đề gọn, đủ dữ kiện; nhiễu B, C ứng với lỗi thừa 1/3 và quên nhân đôi diện tích."
+}

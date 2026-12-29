@@ -1,0 +1,8 @@
+{
+ "ma": "C016",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "d(AD, SB) = 4√34/√43 ≈ 3,5568 → 3,56",
+ "cach_kiem": "Đặt A gốc, đáy vuông cạnh 4, H = (1;1;0), SH = √34; tính khoảng cách hai đường chéo nhau bằng tích hỗn tạp trong Python (numpy/sympy).",
+ "loi": [],
+ "nhan_xet": "Đề đủ, một cách hiểu; lời giải chi tiết, từng bước đúng."
+}

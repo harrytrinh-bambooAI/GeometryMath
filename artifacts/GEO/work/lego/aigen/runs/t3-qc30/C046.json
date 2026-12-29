@@ -1,0 +1,17 @@
+{
+ "ma": "C046",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "S = T/9 → C",
+ "cach_kiem": "Dựng chóp đều chiều cao tuỳ chọn, cắt cả 8 cạnh bằng mặt phẳng qua M song song (SBD) trong Python (numpy/sympy): thiết diện là tam giác, tỉ số diện tích 0,1111.",
+ "loi": [
+  {
+   "cho": "buoc 7",
+   "mo_ta": "Lỗi nhỏ về lập luận: dùng AN < AB/2, AP < AD/2 để suy ra NP nằm giữa A và BD; kết luận đúng nhưng mốc cần so là AN < AB, AP < AD (với AN = 2AB/3 vẫn là tam giác), mốc 1/2 dễ làm học sinh hiểu nhầm."
+  },
+  {
+   "cho": "de",
+   "mo_ta": "Lỗi nhỏ về trình bày: 'hình chóp tứ giác đều' đã hàm ý đáy là hình vuông, nhắc lại là thừa, không đổi đáp án."
+  }
+ ],
+ "nhan_xet": "Đề hiểu được một cách, bốn phương án khác nhau; nhiễu 4T/9 ứng với lấy nhầm tỉ số 2/3."
+}

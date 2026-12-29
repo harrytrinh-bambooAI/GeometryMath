@@ -1,0 +1,8 @@
+{
+ "ma": "C039",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "(GMN) ∥ (BCC'B') → A; B, C, D sai",
+ "cach_kiem": "Dựng lăng trụ xiên ngẫu nhiên bằng Python (numpy/sympy): pháp tuyến (GMN) chỉ cùng phương với pháp tuyến (BCC'B'), và G không thuộc (BCC'B').",
+ "loi": [],
+ "nhan_xet": "Đề gọn, chỉ một phương án đúng; lời giải ngắn nhưng đủ ý."
+}

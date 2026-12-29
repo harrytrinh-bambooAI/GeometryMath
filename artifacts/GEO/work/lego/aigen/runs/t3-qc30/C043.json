@@ -1,0 +1,8 @@
+{
+ "ma": "C043",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Hợp lực 9000 N thẳng đứng, công 9000·6 = 54 000 J = 54 kJ",
+ "cach_kiem": "Cộng bốn vectơ lực 4500 N lệch 60° so với phương thẳng đứng bằng Python (numpy/sympy), nhân quãng đường 6 m; toạ độ khai có góc ASC = 120° và đáy vuông.",
+ "loi": [],
+ "nhan_xet": "Đề đủ dữ kiện, đơn vị rõ; bối cảnh vật lí nhất quán."
+}

@@ -1,0 +1,8 @@
+{
+ "ma": "C036",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a) S, b) Đ, c) S, d) Đ",
+ "cach_kiem": "Đặt A gốc, AB = b, AD = d, SA = h tuỳ ý, tính bằng sympy; a) BC·AC = d² ≠ 0, c) SO·AC ≠ 0, b) và d) các tích vô hướng cần thiết đều bằng 0.",
+ "loi": [],
+ "nhan_xet": "Bốn mệnh đề rõ, đúng / sai với mọi kích thước, kể cả khi đáy là hình vuông."
+}

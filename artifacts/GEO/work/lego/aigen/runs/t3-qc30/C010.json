@@ -1,0 +1,8 @@
+{
+ "ma": "C010",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "(BB', AB) → A; B, C, D không luôn bằng (AA', CD)",
+ "cach_kiem": "Lập luận AA' ∥ BB', CD ∥ AB; thử 3 hình hộp ngẫu nhiên bằng Python (numpy/sympy): chỉ A luôn trùng, B, C, D lệch ở cả 3 hình.",
+ "loi": [],
+ "nhan_xet": "Chữ 'luôn bằng' loại được các hình hộp đặc biệt nên chỉ có một phương án đúng; câu dễ."
+}

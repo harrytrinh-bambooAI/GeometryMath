@@ -1,0 +1,8 @@
+{
+ "ma": "C027",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "DE = √13 − 1, BC = √13 + 1, AC = 4 + √13 → T = 17",
+ "cach_kiem": "Giải 3/x = (x+2)/4 bằng sympy, một nghiệm dương; đo lại độ dài trên toạ độ khai: AB = 3, EF = 4, BC − DE = 2, AC ≈ 7,6056.",
+ "loi": [],
+ "nhan_xet": "Đề đủ, thứ tự ba mặt phẳng nêu rõ; cách viết m + √n là duy nhất."
+}

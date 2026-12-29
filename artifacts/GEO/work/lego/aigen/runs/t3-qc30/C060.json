@@ -1,0 +1,8 @@
+{
+ "ma": "C060",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "36,2712° → 36",
+ "cach_kiem": "Tính pháp tuyến (0;−4;12) từ AB, AC, rồi góc giữa vectơ (1;−2;−3) và mặt phẳng bằng Python (numpy/sympy); hướng P1P2 khai cho máy đúng bằng vectơ tia nắng.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, bối cảnh hợp lí (AB ⊥ AC, tia nắng chiếu từ trên xuống mặt trên tấm pin)."
+}

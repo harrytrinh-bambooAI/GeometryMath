@@ -1,0 +1,8 @@
+{
+ "ma": "C053",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Chỉ B đúng: (−6;4;−10) = −2(3;−2;5)",
+ "cach_kiem": "Tính tích có hướng với vectơ chỉ phương bằng Python (numpy/sympy): A khác 0, B bằng 0; hiệu toạ độ M, N với điểm (2;−1;4) đều không cùng phương nên C, D sai.",
+ "loi": [],
+ "nhan_xet": "Câu nhận biết rõ ràng; nhiễu đúng các lỗi hay gặp (lẫn điểm với vectơ, sai dấu)."
+}

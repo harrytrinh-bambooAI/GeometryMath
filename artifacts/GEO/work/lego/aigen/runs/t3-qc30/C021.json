@@ -1,0 +1,8 @@
+{
+ "ma": "C021",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Giao điểm N của MG và AE, với AN = 2AE → D",
+ "cach_kiem": "Dựng 2 tứ diện ngẫu nhiên bằng Python (numpy/sympy), cắt MG với (ACD): N thuộc đường thẳng AE, AN/AE = 2 (N khác E, khác trọng tâm ACD), MG và AD không đồng phẳng.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, chỉ D đúng; nhiễu C là giao điểm không tồn tại, kiểm được lỗi nhìn hình."
+}

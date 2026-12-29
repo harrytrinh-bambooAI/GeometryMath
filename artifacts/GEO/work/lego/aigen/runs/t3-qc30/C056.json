@@ -1,0 +1,8 @@
+{
+ "ma": "C056",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "min(MA+MB) = 3√10 ≈ 9,4868 → a = 3, b = 10, T = 13",
+ "cach_kiem": "Tối ưu số MA + MB trên (P) bằng Python (numpy/sympy) được 9,486833 tại M ≈ (5/3; 5/3; 2/3), trùng cách lấy điểm đối xứng A'(−1;2;−1).",
+ "loi": [],
+ "nhan_xet": "Đề đủ, dạng a√b xác định duy nhất; lời giải có xét điều kiện dấu bằng."
+}
