@@ -1,0 +1,309 @@
+{
+ "phien_ban": "v1.00",
+ "tao_luc": "2026-12-29 15:33",
+ "nguon_run": "t3-do2-sonnet",
+ "run_cham": "t3-cham-opus",
+ "tong": {
+  "tong": 60,
+  "c2": {
+   "tho": 55,
+   "chinh_thuc": 58
+  },
+  "dat_tron": {
+   "tho": 53,
+   "chinh_thuc": 56
+  }
+ },
+ "theo_nhom": {
+  "G01": {
+   "tong": 6,
+   "c2": {
+    "tho": 6,
+    "chinh_thuc": 6
+   },
+   "dat_tron": {
+    "tho": 6,
+    "chinh_thuc": 6
+   }
+  },
+  "G02": {
+   "tong": 6,
+   "c2": {
+    "tho": 6,
+    "chinh_thuc": 6
+   },
+   "dat_tron": {
+    "tho": 6,
+    "chinh_thuc": 6
+   }
+  },
+  "G03": {
+   "tong": 6,
+   "c2": {
+    "tho": 5,
+    "chinh_thuc": 6
+   },
+   "dat_tron": {
+    "tho": 4,
+    "chinh_thuc": 5
+   }
+  },
+  "G04": {
+   "tong": 6,
+   "c2": {
+    "tho": 5,
+    "chinh_thuc": 5
+   },
+   "dat_tron": {
+    "tho": 5,
+    "chinh_thuc": 5
+   }
+  },
+  "G05": {
+   "tong": 6,
+   "c2": {
+    "tho": 6,
+    "chinh_thuc": 6
+   },
+   "dat_tron": {
+    "tho": 6,
+    "chinh_thuc": 6
+   }
+  },
+  "G06": {
+   "tong": 6,
+   "c2": {
+    "tho": 5,
+    "chinh_thuc": 6
+   },
+   "dat_tron": {
+    "tho": 5,
+    "chinh_thuc": 6
+   }
+  },
+  "G07": {
+   "tong": 6,
+   "c2": {
+    "tho": 6,
+    "chinh_thuc": 6
+   },
+   "dat_tron": {
+    "tho": 5,
+    "chinh_thuc": 5
+   }
+  },
+  "G08": {
+   "tong": 6,
+   "c2": {
+    "tho": 5,
+    "chinh_thuc": 5
+   },
+   "dat_tron": {
+    "tho": 5,
+    "chinh_thuc": 5
+   }
+  },
+  "G09": {
+   "tong": 6,
+   "c2": {
+    "tho": 6,
+    "chinh_thuc": 6
+   },
+   "dat_tron": {
+    "tho": 6,
+    "chinh_thuc": 6
+   }
+  },
+  "G10": {
+   "tong": 6,
+   "c2": {
+    "tho": 5,
+    "chinh_thuc": 6
+   },
+   "dat_tron": {
+    "tho": 5,
+    "chinh_thuc": 6
+   }
+  }
+ },
+ "theo_loai": {
+  "DS": {
+   "tong": 9,
+   "c2": {
+    "tho": 8,
+    "chinh_thuc": 9
+   },
+   "dat_tron": {
+    "tho": 7,
+    "chinh_thuc": 8
+   }
+  },
+  "TLN": {
+   "tong": 18,
+   "c2": {
+    "tho": 15,
+    "chinh_thuc": 17
+   },
+   "dat_tron": {
+    "tho": 15,
+    "chinh_thuc": 17
+   }
+  },
+  "TN": {
+   "tong": 33,
+   "c2": {
+    "tho": 32,
+    "chinh_thuc": 32
+   },
+   "dat_tron": {
+    "tho": 31,
+    "chinh_thuc": 31
+   }
+  }
+ },
+ "cau_phan_xu": {
+  "C016": {
+   "nhom": "G03",
+   "loai_cau": "TLN",
+   "qua": true,
+   "cho_lech": [
+    {
+     "id": "bai:Q",
+     "ma_phieu": "Q.CHAN.TRONG",
+     "ben_kia": "máy",
+     "ma_ben_kia": null,
+     "co_tra_loi": true,
+     "chon": "Q.CHAN.TRONG",
+     "ma_khac": null,
+     "qua": true
+    }
+   ]
+  },
+  "C020": {
+   "nhom": "G04",
+   "loai_cau": "TN",
+   "qua": false,
+   "cho_lech": [
+    {
+     "id": "bai:Q",
+     "ma_phieu": "Q.KHONG",
+     "ben_kia": "máy",
+     "ma_ben_kia": "Q.DEU",
+     "co_tra_loi": true,
+     "chon": "Q.DEU",
+     "ma_khac": null,
+     "qua": false
+    }
+   ]
+  },
+  "C031": {
+   "nhom": "G06",
+   "loai_cau": "DS",
+   "qua": true,
+   "cho_lech": [
+    {
+     "id": "bai:Q",
+     "ma_phieu": "Q.CHAN.TRONG",
+     "ben_kia": "máy",
+     "ma_ben_kia": null,
+     "co_tra_loi": true,
+     "chon": "Q.CHAN.TRONG",
+     "ma_khac": null,
+     "qua": true
+    }
+   ]
+  },
+  "C044": {
+   "nhom": "G08",
+   "loai_cau": "TLN",
+   "qua": false,
+   "cho_lech": [
+    {
+     "id": "bai:M",
+     "ma_phieu": "M.LY-THUYET",
+     "ben_kia": "máy",
+     "ma_ben_kia": null,
+     "co_tra_loi": true,
+     "chon": null,
+     "ma_khac": null,
+     "qua": false
+    }
+   ]
+  },
+  "C059": {
+   "nhom": "G10",
+   "loai_cau": "TLN",
+   "qua": true,
+   "cho_lech": [
+    {
+     "id": "y:_:O",
+     "ma_phieu": "O.KC",
+     "ben_kia": "trọng tài",
+     "ma_ben_kia": "O.CUC-TRI",
+     "co_tra_loi": true,
+     "chon": "O.KC",
+     "ma_khac": null,
+     "qua": true
+    }
+   ]
+  }
+ },
+ "dat_tron_chinh_thuc": [
+  "C001",
+  "C002",
+  "C003",
+  "C004",
+  "C005",
+  "C006",
+  "C007",
+  "C008",
+  "C009",
+  "C010",
+  "C011",
+  "C012",
+  "C014",
+  "C015",
+  "C016",
+  "C017",
+  "C018",
+  "C019",
+  "C021",
+  "C022",
+  "C023",
+  "C024",
+  "C025",
+  "C026",
+  "C027",
+  "C028",
+  "C029",
+  "C030",
+  "C031",
+  "C032",
+  "C033",
+  "C034",
+  "C035",
+  "C036",
+  "C037",
+  "C038",
+  "C039",
+  "C040",
+  "C041",
+  "C043",
+  "C045",
+  "C046",
+  "C047",
+  "C048",
+  "C049",
+  "C050",
+  "C051",
+  "C052",
+  "C053",
+  "C054",
+  "C055",
+  "C056",
+  "C057",
+  "C058",
+  "C059",
+  "C060"
+ ]
+}

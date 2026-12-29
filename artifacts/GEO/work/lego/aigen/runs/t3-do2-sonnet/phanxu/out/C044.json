@@ -1,0 +1,11 @@
+{
+ "ma": "C044",
+ "chon": [
+  {
+   "id": "bai:M",
+   "ma": null,
+   "ma_khac": null,
+   "ly_do": "Đề không có tọa độ, không có khối, nhưng có số đo cụ thể ('60 N', '40 N', '25 m') nên trượt điều kiện 'không có số đo nào' của M.LY-THUYET; không mã nào áp dụng."
+  }
+ ]
+}
