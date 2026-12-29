@@ -1,0 +1,80 @@
+{"ma": "E244", "dap_an_tai_lieu": "$\\begin{cases}x=2+t\\\\y=-2t\\\\z=-3\\end{cases}$", "dap_an_chuan": "$\\begin{cases}x=2+t\\\\y=-2t\\\\z=-3\\end{cases}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Nhận mọi phương trình tham số của cùng đường thẳng."}
+{"ma": "E245", "dap_an_tai_lieu": "7", "dap_an_chuan": "7", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E246", "dap_an_tai_lieu": {"a": "$d: x=2+t, y=1+t, z=3+2t$ ($t\\in\\mathbb R$)", "b": "$d$ và $d'$ chéo nhau"}, "dap_an_chuan": {"a": "$d: x=2+t, y=1+t, z=3+2t$ ($t\\in\\mathbb R$)", "b": "$d$ và $d'$ chéo nhau"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Ý a nhận mọi phương trình tham số của cùng đường thẳng."}
+{"ma": "E247", "dap_an_tai_lieu": "D. $\\begin{cases}x=3+2t\\\\y=-1-4t\\\\z=4-5t\\end{cases}$", "dap_an_chuan": "$\\begin{cases}x=3+2t\\\\y=-1-4t\\\\z=4-5t\\end{cases}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E248", "dap_an_tai_lieu": "A. $\\vec u_1(2;-1;4)$", "dap_an_chuan": "$(2;-1;4)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Yêu cầu đã chốt bộ số (2;-1;4)."}
+{"ma": "E249", "dap_an_tai_lieu": "45", "dap_an_chuan": "45", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E250", "dap_an_tai_lieu": "A. $\\dfrac49$", "dap_an_chuan": "$\\dfrac49$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E251", "dap_an_tai_lieu": "18,4", "dap_an_chuan": "18,4", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E252", "dap_an_tai_lieu": "20,4", "dap_an_chuan": "20,4", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E253", "dap_an_tai_lieu": {"a": "Đ", "b": "S", "c": "Đ", "d": "Đ"}, "dap_an_chuan": {"a": "Đ", "b": "S", "c": "Đ", "d": "Đ"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E254", "dap_an_tai_lieu": "$\\dfrac{1}{\\sqrt3}$", "dap_an_chuan": "$\\dfrac{1}{\\sqrt3}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E255", "dap_an_tai_lieu": "$\\dfrac{\\sqrt3}{4}$", "dap_an_chuan": "$\\dfrac{\\sqrt3}{4}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E256", "dap_an_tai_lieu": "5", "dap_an_chuan": "5", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E257", "dap_an_tai_lieu": "2", "dap_an_chuan": "2", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E258", "dap_an_tai_lieu": "$(0;2;3)$", "dap_an_chuan": "$(0;2;3)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E259", "dap_an_tai_lieu": "C. $A'(-2;5;-7)$", "dap_an_chuan": "$A'(-2;5;-7)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E260", "dap_an_tai_lieu": "C. $(1;0;0)$", "dap_an_chuan": "$(1;0;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E261", "dap_an_tai_lieu": "5", "dap_an_chuan": "5", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E262", "dap_an_tai_lieu": "2,9", "dap_an_chuan": "2,9", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E263", "dap_an_tai_lieu": "2", "dap_an_chuan": "2", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E264", "dap_an_tai_lieu": "B. $4$", "dap_an_chuan": "$4$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E265", "dap_an_tai_lieu": "61", "dap_an_chuan": "60 (km)", "trang_thai": "sua", "ly_do": "Tài liệu đặt nhầm toạ độ máy bay thứ hai. Trục Ox về Bắc, Oy về Tây: máy bay 1 ở (20;10;0,7). Máy bay 2 lệch Nam 25, Đông 30 nên ở (-25;-30;1); tài liệu ghi (-30;-25;1), tức đổi chỗ Nam và Đông, ra √(50² + 35² + 0,3²) ≈ 61,03. Đúng: √(45² + 40² + 0,3²) = √3625,09 ≈ 60,21, làm tròn 60."}
+{"ma": "E266", "dap_an_tai_lieu": "3,742", "dap_an_chuan": "3,742", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E267", "dap_an_tai_lieu": "229", "dap_an_chuan": "229", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E268", "dap_an_tai_lieu": "A. $\\dfrac{a}{\\sqrt3}$", "dap_an_chuan": "$\\dfrac{a}{\\sqrt3}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E269", "dap_an_tai_lieu": "1", "dap_an_chuan": "1", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E270", "dap_an_tai_lieu": "A. $\\dfrac{7\\sqrt3}{2}$", "dap_an_chuan": "$\\dfrac{7\\sqrt3}{2}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E271", "dap_an_tai_lieu": "D. $I(1;-2;3)$; $R=2$", "dap_an_chuan": "$I(1;-2;3)$; $R=2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E272", "dap_an_tai_lieu": "C. $I(-1;3;-2)$, $R=2$", "dap_an_chuan": "$I(-1;3;-2)$, $R=2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E273", "dap_an_tai_lieu": "3 km", "dap_an_chuan": "3 km", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E274", "dap_an_tai_lieu": "B. $2\\sqrt2$", "dap_an_chuan": "$2\\sqrt2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E275", "dap_an_tai_lieu": "$I(3;1;1)$", "dap_an_chuan": "$I(3;1;1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E276", "dap_an_tai_lieu": "$m\\in\\{-2;-1;0;1;2\\}$", "dap_an_chuan": "$m\\in\\{-2;-1;0;1;2\\}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E277", "dap_an_tai_lieu": "$(x-12)^2+(y-20)^2+(z-50)^2=50^2$", "dap_an_chuan": "$(x-12)^2+(y-20)^2+(z-50)^2=50^2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E278", "dap_an_tai_lieu": "$(x+1)^2+(y-2)^2+(z+3)^2=16$", "dap_an_chuan": "$(x+1)^2+(y-2)^2+(z+3)^2=16$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E279", "dap_an_tai_lieu": "D. $(x-1)^2+(y+2)^2+(z-3)^2=16$", "dap_an_chuan": "$(x-1)^2+(y+2)^2+(z-3)^2=16$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E280", "dap_an_tai_lieu": "26", "dap_an_chuan": "26", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E281", "dap_an_tai_lieu": {"a": "$(x-2)^2+(y-1)^2+(z+4)^2=25$", "b": "$(x-1)^2+(y-2)^2+(z-3)^2=4$"}, "dap_an_chuan": {"a": "$(x-2)^2+(y-1)^2+(z+4)^2=25$", "b": "$(x-1)^2+(y-2)^2+(z-3)^2=4$"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E282", "dap_an_tai_lieu": "$(x-1)^2+(y+2)^2+(z-3)^2=16$", "dap_an_chuan": "$(x-1)^2+(y+2)^2+(z-3)^2=16$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E283", "dap_an_tai_lieu": "$(x+1)^2+(y-2)^2+(z-3)^2=25$", "dap_an_chuan": "$(x+1)^2+(y-2)^2+(z-3)^2=25$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E284", "dap_an_tai_lieu": "$x^2+y^2+z^2-2y-2z-2498=0$", "dap_an_chuan": "$x^2+y^2+z^2-2y-2z-2498=0$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Dạng chính tắc: x² + (y-1)² + (z-1)² = 2500. Nhận cả hai dạng."}
+{"ma": "E285", "dap_an_tai_lieu": {"a": "$5x-2z=0$", "b": "$4y+z+13=0$"}, "dap_an_chuan": {"a": "$5x-2z=0$", "b": "$4y+7z-5=0$"}, "trang_thai": "sua", "ly_do": "Ý b tài liệu trừ hai phương trình sai. Mặt phẳng song song Ox: By + Cz + D = 0. Qua M: -4B + 3C + D = 0; qua N: 3B - C + D = 0. Trừ vế: -7B + 4C = 0 (tài liệu ghi -B + 4C = 0). Chọn B = 4, C = 7 thì D = 4·4 - 3·7 = -5, được 4y + 7z - 5 = 0. Thử: M cho -16 + 21 - 5 = 0, N cho 12 - 7 - 5 = 0. Phương trình tài liệu 4y + z + 13 = 0 không chứa N (12 - 1 + 13 = 24). Ý a đúng."}
+{"ma": "E286", "dap_an_tai_lieu": {"a": "$-x-5y+z-4=0$", "b": "$x+5y+12z-25=0$"}, "dap_an_chuan": {"a": "$-x-5y+z-4=0$", "b": "$x+5y+12z-25=0$"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Nhận mọi phương trình tương đương."}
+{"ma": "E287", "dap_an_tai_lieu": "$2x+3y-6z=0$ hoặc $2x+3y+6z-12=0$", "dap_an_chuan": "$2x+3y-6z=0$ hoặc $2x+3y+6z-12=0$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Phải đủ cả hai mặt phẳng."}
+{"ma": "E288", "dap_an_tai_lieu": "-10", "dap_an_chuan": "-10", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E289", "dap_an_tai_lieu": "-12", "dap_an_chuan": "-12", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E290", "dap_an_tai_lieu": "3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E291", "dap_an_tai_lieu": "2", "dap_an_chuan": "2", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E292", "dap_an_tai_lieu": "$2x+3y+7z-11=0$", "dap_an_chuan": "$2x+3y+7z-11=0$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Nhận mọi phương trình tương đương."}
+{"ma": "E293", "dap_an_tai_lieu": {"a": "Đ", "b": "Đ", "c": "Đ", "d": "S"}, "dap_an_chuan": {"a": "Đ", "b": "Đ", "c": "Đ", "d": "S"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E294", "dap_an_tai_lieu": {"a": "$(1;-2;2)$", "b": "$(2;-3;0)$", "c": "$(-1;0;3)$"}, "dap_an_chuan": {"a": "$(1;-2;2)$", "b": "$(2;-3;0)$", "c": "$(-1;0;3)$"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Nhận mọi vectơ cùng phương khác 0."}
+{"ma": "E295", "dap_an_tai_lieu": {"a": "Đ", "b": "S", "c": "Đ", "d": "S"}, "dap_an_chuan": {"a": "S", "b": "S", "c": "Đ", "d": "S"}, "trang_thai": "sua", "ly_do": "Ý a tài liệu ghi Đúng là sai. AB = (-5;7;-5), AC = (-1;12;2), AB × AC = (7·2 + 5·12; (-5)·(-1) - (-5)·2; -5·12 + 7·1) = (74;15;-53). Vectơ (74;15;53) không vuông góc AB: -370 + 105 - 265 = -530. Chính lời giải tài liệu cũng ra (74;15;-53). Ý b, c, d đúng như tài liệu (d: tổng đúng là -145/33)."}
+{"ma": "E296", "dap_an_tai_lieu": "B. $\\vec{n_2}(1;-3;-1)$", "dap_an_chuan": "$(1;-3;-1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Phương án đúng là vectơ nào cũng được miễn cùng phương (1;-3;-1)."}
+{"ma": "E297", "dap_an_tai_lieu": {"a": "Đ", "b": "Đ", "c": "Đ", "d": "S"}, "dap_an_chuan": {"a": "Đ", "b": "Đ", "c": "Đ", "d": "S"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E298", "dap_an_tai_lieu": {"a": "$\\vec n=(-3;-12;9)$", "b": "$-24$"}, "dap_an_chuan": {"a": "$\\vec n=(-3;-12;9)$", "b": "$-24$"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Ý a nhận mọi vectơ cùng phương khác 0, ví dụ (1;4;-3)."}
+{"ma": "E299", "dap_an_tai_lieu": "D. $(3;-5;-1)$", "dap_an_chuan": "$(3;-5;-1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Phương án đúng là vectơ nào cũng được miễn cùng phương (3;-5;-1)."}
+{"ma": "E300", "dap_an_tai_lieu": {"a": "$I\\left(1;\\dfrac12;-\\dfrac12\\right)$, $G\\left(\\dfrac53;\\dfrac13;-\\dfrac13\\right)$", "b": "$8x-2y+2z-9=0$"}, "dap_an_chuan": {"a": "$I\\left(1;\\dfrac12;-\\dfrac12\\right)$, $G\\left(\\dfrac53;\\dfrac13;-\\dfrac13\\right)$", "b": "$8x-2y+2z-9=0$"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Ý b nhận mọi phương trình tương đương."}
+{"ma": "E301", "dap_an_tai_lieu": "D. $M(-2;1;0)$", "dap_an_chuan": "$M(-2;1;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E302", "dap_an_tai_lieu": "3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E303", "dap_an_tai_lieu": "16", "dap_an_chuan": "16", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E304", "dap_an_tai_lieu": {"a": "$A(10;0;0)$, $C(0;12;0)$, $O'(0;0;8)$", "b": "$A'(10;0;8)$, $B'(10;12;8)$", "c": "$\\overrightarrow{AA'}=(0;0;8)$, $\\overrightarrow{AB'}=(0;12;8)$"}, "dap_an_chuan": {"a": "$A(10;0;0)$, $C(0;12;0)$, $O'(0;0;8)$", "b": "$A'(10;0;8)$, $B'(10;12;8)$", "c": "$\\overrightarrow{AA'}=(0;0;8)$, $\\overrightarrow{AB'}=(0;12;8)$"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E305", "dap_an_tai_lieu": "98,5", "dap_an_chuan": "98,5", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E306", "dap_an_tai_lieu": {"a": "$C(2;0;2)$, $A'(3;5;-6)$, $B'(4;6;-5)$, $D'(1;-1;1)$", "b": "$I\\left(\\dfrac52;\\dfrac52;-2\\right)$"}, "dap_an_chuan": {"a": "$C(2;0;2)$, $A'(3;5;-6)$, $B'(4;6;-5)$, $D'(3;4;-6)$", "b": "$I\\left(\\dfrac52;\\dfrac52;-2\\right)$"}, "trang_thai": "sua", "ly_do": "Ý a tài liệu ghi D'(1;-1;1), trùng với D. Chỗ sai: từ vectơ DC = D'C' tài liệu thay toạ độ C (2;0;2) thay vì C'(4;5;-5). Đúng: DC = (1;1;1) nên D' = C' - (1;1;1) = (3;4;-6). Thử: DD' = (2;5;-7) = CC'. Ba đỉnh kia và ý b đúng."}
+{"ma": "E307", "dap_an_tai_lieu": {"a": "S", "b": "Đ", "c": "S", "d": "Đ"}, "dap_an_chuan": {"a": "S", "b": "Đ", "c": "S", "d": "Đ"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E308", "dap_an_tai_lieu": "D. $AB=\\sqrt{33}$", "dap_an_chuan": "$AB=\\sqrt{33}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E309", "dap_an_tai_lieu": "45", "dap_an_chuan": "45", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E310", "dap_an_tai_lieu": "C. $60^\\circ$", "dap_an_chuan": "$60^\\circ$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E311", "dap_an_tai_lieu": "$45^\\circ$", "dap_an_chuan": "$45^\\circ$", "trang_thai": "bo", "ly_do": "Bài giải mù ra cùng kết quả. Trùng bài E309 (cùng hình lập phương, cùng góc giữa AB và AC tịnh tiến, chỉ đổi tên đỉnh, cùng đáp án), đề nghị chỉ tính một lần."}
+{"ma": "E312", "dap_an_tai_lieu": "$m=2-\\sqrt6$", "dap_an_chuan": "$m=2-\\sqrt6$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E313", "dap_an_tai_lieu": "C. $90^\\circ$", "dap_an_chuan": "$90^\\circ$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E314", "dap_an_tai_lieu": "A. $90^\\circ$", "dap_an_chuan": "$90^\\circ$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Yêu cầu đã thêm chữ nhật; đề gốc nói hình hộp bất kì thì góc không xác định."}
+{"ma": "E315", "dap_an_tai_lieu": "6", "dap_an_chuan": "6", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E316", "dap_an_tai_lieu": "6", "dap_an_chuan": "6", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E317", "dap_an_tai_lieu": "D. $d_1//d_2$", "dap_an_chuan": "$d_1//d_2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E318", "dap_an_tai_lieu": "4", "dap_an_chuan": "4", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E319", "dap_an_tai_lieu": "Máy thu có thu được tín hiệu", "dap_an_chuan": "Máy thu có thu được tín hiệu", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Tài liệu tính khoảng cách theo mặt đất, khoảng 8194 km; giải mù tính đoạn thẳng, khoảng 7640 km. Cả hai nhỏ hơn 8272 nên cùng kết luận; nhận cả hai cách."}
+{"ma": "E320", "dap_an_tai_lieu": "B. $B(-2;1;8)$", "dap_an_chuan": "$(-2;1;8)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E321", "dap_an_tai_lieu": "1,92", "dap_an_chuan": "1,92", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E322", "dap_an_tai_lieu": "C. $(2;0;0)$", "dap_an_chuan": "$(2;0;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "E323", "dap_an_tai_lieu": {"a": "$(x-2)^2+(y-1)^2+(z+1)^2=6$", "b": "3 giá trị", "c": "Không sử dụng được"}, "dap_an_chuan": {"a": "$(x-2)^2+(y-1)^2+(z+1)^2=6$", "b": "3 giá trị", "c": "Không sử dụng được"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
