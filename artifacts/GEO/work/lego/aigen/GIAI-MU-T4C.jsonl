@@ -1,0 +1,68 @@
+{"ma": "D001", "ket_luan": "co-dap-an", "dap_so": {"kq": "k = 1/2"}, "cach": "Mặt phẳng cắt hai đáy theo hai giao tuyến song song nên MN ∥ A'C' ∥ AC; N là trung điểm BC. Toạ độ: 1/2."}
+{"ma": "D002", "ket_luan": "co-dap-an", "dap_so": {"kq": "a/b = 1"}, "cach": "Toạ độ, tích vô hướng hai pháp tuyến của (A'BD), (MBD) bằng 0 cho a = b."}
+{"ma": "D003", "ket_luan": "co-dap-an", "dap_so": {"kq": "S = a²√3/2"}, "cach": "BC ⊥ (SAC) nên (α) chứa SD và song song BC, cắt AB tại trung điểm E; B, C cùng phía nên thiết diện là tam giác SDE đều cạnh a√2."}
+{"ma": "D004", "ket_luan": "co-dap-an", "dap_so": {"kq": "S = 3√3R²/2"}, "cach": "Dây cung 2√(R² − R²/4) = R√3, nhân chiều cao 3R/2."}
+{"ma": "D005", "ket_luan": "co-dap-an", "dap_so": {"kq": "Sxq = πa²/2"}, "cach": "r = a·sin30° = a/2; Sxq = πrl."}
+{"ma": "D006", "ket_luan": "co-dap-an", "dap_so": {"kq": "36π cm²"}, "cach": "4πR³/3 = 36π cho R = 3; S = 4πR² = 36π."}
+{"ma": "D007", "ket_luan": "co-dap-an", "dap_so": {"kq": "0°"}, "cach": "AB ∥ C'D' nên góc bằng 0°."}
+{"ma": "D008", "ket_luan": "co-dap-an", "dap_so": {"kq": "cos = 1/3"}, "cach": "AB' = (√2;0;2), CD' = (−√2;0;2); |cos| = 2/6."}
+{"ma": "D009", "ket_luan": "co-dap-an", "dap_so": {"kq": "60°"}, "cach": "Góc B'AB, tan = BB'/AB = √3."}
+{"ma": "D010", "ket_luan": "co-dap-an", "dap_so": {"kq": "45°"}, "cach": "Góc A'CA, AC = a√5 = AA'."}
+{"ma": "D011", "ket_luan": "co-dap-an", "dap_so": {"kq": "T = 7 (m/n = 1/3)"}, "cach": "Đáy cạnh 1, cao h: cot²α = (1+4h²)/3, cot²β = 4h²/3; hiệu 1/3, m + 2n = 7."}
+{"ma": "D012", "ket_luan": "co-dap-an", "dap_so": {"a": "góc phẳng giữa trung đoạn mặt bên và đoạn nối tâm đáy lớn với trung điểm cạnh đáy lớn; tan = 4, ≈ 75,96° (với đáy lớn; với đáy nhỏ là góc bù ≈ 104,04°)", "b": "V = (112/3 − 4π)a³ ≈ 24,77a³"}, "cach": "tan = 4a/(2a − a) = 4; chóp cụt 4a/3·(16+4+8)a² = 112a³/3 trừ trụ 4πa³. Yêu cầu không nói đáy nào ở ý a."}
+{"ma": "D013", "ket_luan": "co-dap-an", "dap_so": {"kq": "điểm Q trên cạnh AD với AQ = AD/4; dựng PQ ∥ AB"}, "cach": "MN ∥ AB nên giao tuyến với (ABD) đi qua P và song song AB; PB = BD/4 nên AQ = AD/4."}
+{"ma": "D014", "ket_luan": "co-dap-an", "dap_so": {"a": "F trên cạnh BC, BF = BC/4, KF ∥ SB", "b": "giao điểm P = KM ∩ HF, H nằm giữa P và F, PH = HF/2"}, "cach": "IH ∥ SB nên (IHK) cắt (SBC) theo đường qua K song song SB. Trong (IHFK), KM cắt HF. Kiểm bằng toạ độ."}
+{"ma": "D015", "ket_luan": "thieu-du-kien", "dap_so": {"a": "Đúng", "b": "không xét được: P, D không được định nghĩa (và gọi giao tuyến là một điểm thì sai)", "c": "Sai", "d": "Đúng nếu hiểu E = MN ∩ (ABC); E không được định nghĩa"}, "cach": "IJ và BI cùng nằm trong (IBC) nên a đúng; E tính bằng toạ độ không thuộc BC nên c sai; E, F, J thẳng hàng (định thức = 0) nên EF qua J cố định. Yêu cầu thiếu định nghĩa P, D, E."}
+{"ma": "D016", "ket_luan": "co-dap-an", "dap_so": {"a": "I = AN ∩ SO (O tâm đáy), AI = 2/3 AN", "b": "J = MN ∩ SK với K = MC ∩ BD; J là trung điểm MN", "c": "chứng minh được: B, I, J cùng thuộc (ABN) và (SBD)"}, "cach": "Hai mặt phẳng phụ (SAC), (SMC); kiểm thẳng hàng bằng toạ độ."}
+{"ma": "D017", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Sai (45°)", "d": "Đúng"}, "cach": "AH = 2a·cos60° = a, A'H = √(2a² − a²) = a nên góc 45°; BC ⊥ AH, BC ⊥ A'H."}
+{"ma": "D018", "ket_luan": "co-dap-an", "dap_so": {"a": "MN luôn qua K = IJ ∩ BC cố định", "b": "đường thẳng AD bỏ đi đoạn AD (điểm trong và hai đầu mút)"}, "cach": "IN ⊂ (ABD), JM ⊂ (ACD) nên giao điểm thuộc AD; M, N ở trong hai cạnh nên giao điểm ở ngoài đoạn AD (Menelaus)."}
+{"ma": "D019", "ket_luan": "co-dap-an", "dap_so": {"kq": "hình bình hành"}, "cach": "Hai cặp cạnh đối cùng song song AB, cùng song song CD."}
+{"ma": "D020", "ket_luan": "co-dap-an", "dap_so": {"kq": "hình thang (đáy B'D' và đoạn nối I với trung điểm AD)"}, "cach": "Giao tuyến với (ABCD) qua I, song song B'D' ∥ BD; IJ = BD/2."}
+{"ma": "D021", "ket_luan": "co-dap-an", "dap_so": {"kq": "hình bình hành MNPQ qua trung điểm A'B', B'C', BC, AB"}, "cach": "MN ∥ A'C', các cạnh còn lại ∥ AA'."}
+{"ma": "D022", "ket_luan": "co-dap-an", "dap_so": {"a": "tứ giác B'NED, N = MB' ∩ AA', D = ME ∩ BC", "b": "BD/CD = 3"}, "cach": "Menelaus trong tam giác ABC với M, E, D: (1/3)·(BD/DC)·1 = 1."}
+{"ma": "D023", "ket_luan": "co-dap-an", "dap_so": {"kq": "đường AN, N là trung điểm CD"}, "cach": "A chung; BG cắt CD tại trung điểm N."}
+{"ma": "D024", "ket_luan": "co-dap-an", "dap_so": {"a": "đường thẳng qua M song song CD (và AB)", "b": "chứng minh được: MN ∥ CD qua trung điểm M của SD nên N là trung điểm SC"}, "cach": "AB ∥ CD, giao tuyến song song với cả hai."}
+{"ma": "D025", "ket_luan": "co-dap-an", "dap_so": {"kq": "1"}, "cach": "Hai đường nằm trên hai đáy song song, khoảng cách = AA' = 1."}
+{"ma": "D026", "ket_luan": "co-dap-an", "dap_so": {"kq": "a√3/2"}, "cach": "BB' ∥ (ACC'A'), khoảng cách từ B đến AC; không phụ thuộc chiều cao."}
+{"ma": "D027", "ket_luan": "co-dap-an", "dap_so": {"a": "a", "b": "a√6/3"}, "cach": "BA ⊥ (SAD); đường cao trong tam giác SAC vuông tại A: a·a√2/(a√3)."}
+{"ma": "D028", "ket_luan": "co-dap-an", "dap_so": {"a": "b", "b": "√(c² − b²)", "c": "b"}, "cach": "AB ⊥ (BCD), tam giác BCD vuông tại C. Khoảng cách: CB, DC, và BC là đoạn vuông góc chung. M, N, P không dùng."}
+{"ma": "D029", "ket_luan": "co-dap-an", "dap_so": {"kq": "3/2"}, "cach": "Chân đường cao là trung điểm BC, cách AB một đoạn √3/2; h = (√3/2)·tan60°."}
+{"ma": "D030", "ket_luan": "co-dap-an", "dap_so": {"kq": "a√2/2"}, "cach": "AO ⊥ (BDD'B')."}
+{"ma": "D031", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Sai (2√3/3)", "d": "Sai (√2)"}, "cach": "Toạ độ cạnh 2; I là giao BO' và DB' nên (CDI) = (CDA'B')."}
+{"ma": "D032", "ket_luan": "co-dap-an", "dap_so": {"kq": "5a"}, "cach": "h = V/S."}
+{"ma": "D033", "ket_luan": "co-dap-an", "dap_so": {"kq": "a√2/2"}, "cach": "Trung điểm AC cách đều S, A, B, C."}
+{"ma": "D034", "ket_luan": "co-dap-an", "dap_so": {"kq": "R = 3a/2"}, "cach": "Cùng mặt cầu ngoại tiếp hộp, đường chéo 3a."}
+{"ma": "D035", "ket_luan": "co-dap-an", "dap_so": {"a": "đường thẳng OO'", "b": "chứng minh được: OO' ∥ DF và OO' ∥ CE", "c": "chứng minh được: AM = AC/3, AN = AE/3 nên MN ∥ CE"}, "cach": "O = BD ∩ AC, O' = BF ∩ AE; các ý còn lại bằng vectơ gốc A."}
+{"ma": "D036", "ket_luan": "co-dap-an", "dap_so": {"kq": "(AMC')"}, "cach": "A'C ∩ AC' = K thì MK ∥ CB'. Duyệt cả 15 cặp đỉnh bằng toạ độ: chỉ cặp A, C' thoả."}
+{"ma": "D037", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được: BD ∥ B'D', A'B ∥ D'C", "b": "chứng minh được: trên AC', G1 ở 1/3 và G2 ở 2/3", "c": "hình bình hành A'B'EF, E trung điểm CC', F trung điểm DD'"}, "cach": "Toạ độ trong hệ ba cạnh hộp; giao tuyến với (CDD'C') qua tâm mặt và song song CD."}
+{"ma": "D038", "ket_luan": "co-dap-an", "dap_so": {"kq": "V = 3a³"}, "cach": "CN = 3a/2; cộng thể tích các tứ diện."}
+{"ma": "D039", "ket_luan": "co-dap-an", "dap_so": {"kq": "V = 11√2/216"}, "cach": "E trung điểm BC, F trên AD với DF = DA/3; tính tứ diện con bằng toạ độ, hai phần 11√2/216 và 7√2/216."}
+{"ma": "D040", "ket_luan": "co-dap-an", "dap_so": {"kq": "V = 2a³"}, "cach": "d(C, BD) = a√6/3, CC' = a√2; V = a·a√2·a√2."}
+{"ma": "D041", "ket_luan": "co-dap-an", "dap_so": {"kq": "V = a³√2/2"}, "cach": "Góc BAD = 60°, ABD đều, cao √(a² − a²/3) = a√6/3, đáy a²√3/2."}
+{"ma": "D042", "ket_luan": "co-dap-an", "dap_so": {"kq": "k = 1/6"}, "cach": "Dựng toạ độ từ các góc ở S (ASB = 90°, BSC = 60°); SM = 2 = SA/3, SN = SC/2."}
+{"ma": "D043", "ket_luan": "co-dap-an", "dap_so": {"kq": "1/6"}, "cach": "Đáy cạnh 1 thì SG = 1/2; (P) cắt SA tại H với SH = SA/7."}
+{"ma": "D044", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được: EF ∥ AC, AC ⊥ BD, AM ⊥ đáy", "b": "60°"}, "cach": "EF ∥ AC, tam giác ACQ đều."}
+{"ma": "D045", "ket_luan": "co-dap-an", "dap_so": {"kq": "khẳng định sai: AD ⊥ SC"}, "cach": "SO ⊥ BD, SA ⊥ BD, SC ⊥ BD đều đúng; AD ⊥ SC đòi AD ⊥ AC, không xảy ra ở hình thoi."}
+{"ma": "D046", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được: SB ⊥ (ABC), AC ⊥ (SAB) nên AC ⊥ BH; BH ⊥ SA", "b": "tan α = √6/2"}, "cach": "α = góc CSA, AC = a√3, SA = a√2."}
+{"ma": "D047", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được: BC ⊥ AM, BC ⊥ SA", "b": "≈ 39,23° (tan = √6/3)"}, "cach": "AG = a√3, tan = a√2/(a√3)."}
+{"ma": "D048", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được: BC ⊥ (SAB)", "b": "4a/5"}, "cach": "d(G) = 1/3 d(D) = 1/3 d(A) = (1/3)(12a/5); không phụ thuộc AD."}
+{"ma": "D049", "ket_luan": "co-dap-an", "dap_so": {"kq": "(SBD) ⊥ (ABCD)"}, "cach": "AC ⊥ SO và AC ⊥ BD nên AC ⊥ (SBD)."}
+{"ma": "D050", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Sai (đổi chỗ SE và SF)", "d": "Đúng"}, "cach": "Xét điểm chung của từng cặp mặt phẳng."}
+{"ma": "D051", "ket_luan": "co-dap-an", "dap_so": {"kq": "102"}, "cach": "Nhân tử Lagrange, M(−3;2;0)."}
+{"ma": "D052", "ket_luan": "co-dap-an", "dap_so": {"kq": "135"}, "cach": "Nhân tử Lagrange, M(1;0;3)."}
+{"ma": "D053", "ket_luan": "co-dap-an", "dap_so": {"kq": "22°"}, "cach": "sin = 4/√117, 21,70°."}
+{"ma": "D054", "ket_luan": "co-dap-an", "dap_so": {"kq": "45°"}, "cach": "AB = (−3;0;3), sin = 3/(3√2)."}
+{"ma": "D055", "ket_luan": "co-dap-an", "dap_so": {"kq": "70 m"}, "cach": "Điểm cao nhất z = 20 + 50."}
+{"ma": "D056", "ket_luan": "co-dap-an", "dap_so": {"kq": "√3 ≈ 1,73"}, "cach": "Công thức khoảng cách điểm đến mặt phẳng."}
+{"ma": "D057", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Sai (z − 110)", "c": "Đúng (≈ 44718 m)", "d": "Sai (≈ 49818,6 m)"}, "cach": "Tâm đèn z = 84 + 26 = 110; d: √(50000² − 158² − 110²) − 181."}
+{"ma": "D058", "ket_luan": "co-dap-an", "dap_so": {"kq": "R = 1/2"}, "cach": "R² = 1/4."}
+{"ma": "D059", "ket_luan": "co-dap-an", "dap_so": {"kq": "(x − 360)² + (y − 200)² + (z − 400)² = 4"}, "cach": "Dạng chính tắc."}
+{"ma": "D060", "ket_luan": "co-dap-an", "dap_so": {"a": "(x + 2)² + (y − 1)² + (z + 1)² = 250000", "b": "cả M và N đều bị phát hiện (≈ 333,2 km và ≈ 474,0 km)"}, "cach": "So IM, IN với 500."}
+{"ma": "D061", "ket_luan": "co-dap-an", "dap_so": {"kq": "hai mặt phẳng: 2x − y = 0 và 3x − z = 0"}, "cach": "(P) song song BC hoặc qua trung điểm BC; pháp tuyến bằng tích có hướng."}
+{"ma": "D062", "ket_luan": "co-dap-an", "dap_so": {"kq": "S = −3"}, "cach": "a = 2, b = 5."}
+{"ma": "D063", "ket_luan": "co-dap-an", "dap_so": {"kq": "(3; 4; 3)"}, "cach": "Giữa trần: x = 6/2, y = 8/2, z = 3."}
+{"ma": "D064", "ket_luan": "co-dap-an", "dap_so": {"kq": "K(0; 13; −4)"}, "cach": "K = 2B − A."}
+{"ma": "D065", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Sai (D(4;1;0))", "c": "Đúng", "d": "Sai (T = 2026)"}, "cach": "D = A + C − B; M là hình chiếu của G lên (Oxz): (0;0;−2)."}
+{"ma": "D066", "ket_luan": "co-dap-an", "dap_so": {"kq": "60°"}, "cach": "MN = AC, tam giác ACD' đều."}
+{"ma": "D067", "ket_luan": "co-dap-an", "dap_so": {"a": "song song", "b": "chéo nhau", "c": "cắt nhau"}, "cach": "Tích có hướng và tích hỗn tạp: a) 0, điểm không thuộc; b) 31; c) 0 với phương khác nhau."}
+{"ma": "D068", "ket_luan": "mau-thuan", "dap_so": {"kq": "không xác định theo đề; nếu bỏ qua bán kính, lấy (P) qua M vuông góc IM thì cao 0,4 km"}, "cach": "IM = 8/3 trong khi R = 4 nên M không thuộc (S), không có mặt phẳng tiếp xúc tại M. Với (P): x + 2y − 2z + 6 = 0 thì giao với AB có z = 2/5."}
