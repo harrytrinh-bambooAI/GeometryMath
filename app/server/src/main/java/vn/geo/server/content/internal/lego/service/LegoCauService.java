@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.LongSupplier;
+import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -39,7 +41,6 @@ public class LegoCauService {
   private static final String SOAN = "soan_cau";
   private static final String CHAM = "cham_cau";
   private static final int MAX_CHAM = 2;
-  private static final int MAX_UNSURE = 3;
   private static final int MAX_ANSWER = 100;
 
   private static final String OK_MAY =
@@ -48,6 +49,9 @@ public class LegoCauService {
       "AI giải lại độc lập ra cùng đáp án. Câu này máy không tính lại được, thầy cô nên xem kỹ.";
   private static final String OK_DS =
       "AI giải lại độc lập ra cùng đáp án. Máy chỉ tính lại được số liệu, chưa kiểm từng mệnh đề.";
+  private static final String OK_CHUA_SO =
+      "AI giải lại độc lập ra cùng đáp án. Máy chỉ tính lại được số liệu, chưa so được với đáp án,"
+          + " thầy cô nên xem kỹ.";
   private static final String MAY_LECH = "Máy tính lại không khớp đáp số.";
   private static final String GIAI_KHAC = "AI giải lại ra đáp án khác.";
   private static final String GIAI_KHAC_Y = "AI giải lại ra đáp án khác ở ý %s.";
@@ -60,7 +64,10 @@ public class LegoCauService {
   private static final String KHONG_GIAI = "Chưa cho AI giải lại được để đối chiếu.";
   private static final String TRUNG = "Đề gần giống bài %s đã có trong kho.";
   private static final String TU_LUAN = "Câu tự luận: máy chưa kiểm được phần lập luận.";
-  private static final String CHUA_CHAC = "AI còn chưa chắc: ";
+  private static final String CHUA_CHAC =
+      "AI còn có chỗ chưa chắc về câu này, thầy cô nên xem kỹ đề và lời giải.";
+  private static final String CT_CU =
+      "Dạng bài này thuộc chương trình cũ và chưa được thử kỹ với AI soạn, thầy cô nên xem kỹ.";
 
   /** Câu báo chữ gõ: dòng cuối dưới nhãn và tin trợ lý (PO-128 điểm 2, PO-129 điểm 1). */
   static final String GO_CHU =
@@ -169,15 +176,29 @@ public class LegoCauService {
    * @param layers lựa chọn đang giữ của phiên
    * @param said mọi tin thầy cô gõ
    * @param typed phiên có ít nhất một tin thầy cô gõ
+   * @param chuongTrinhCu đề soạn ra có được tính là chương trình cũ không (PO-130 điểm 5)
    * @throws AppException không ra được đề: không có gì được ghi
    */
-  Cau soan(LegoIndex.Snapshot kho, Map<String, List<String>> layers, String said, boolean typed) {
+  Cau soan(
+      LegoIndex.Snapshot kho,
+      Map<String, List<String>> layers,
+      String said,
+      boolean typed,
+      Predicate<String> chuongTrinhCu) {
     long end = clockMs.getAsLong() + limitMs;
     String read = said.lines().map(kho.parser()::restored).collect(Collectors.joining("\n"));
     var lapPhieu = new CauPhieu(mapper, kho.codeNames(), random);
     var khuon = new CauKhuon(mapper, kho.codeNames().keySet());
     var trung = bang.lay(kho.hash(), () -> new CauTrung(catalog.itemTexts(), mapper));
-    CauPhieu.Phieu phieu = lapPhieu.lap(layers, said, read, baiKhuon(kho, lapPhieu, layers, read));
+    Optional<String> bai =
+        lapPhieu.chonBai(
+            kho.navigator().suggest(LegoSessionService.labels(layers)),
+            kho.traits(),
+            CauPhieu.loaiCau(layers, read));
+    boolean baiCu =
+        bai.map(x -> kho.traits().getOrDefault(x, Set.of()).contains(LegoIndex.CT_CU))
+            .orElse(false);
+    CauPhieu.Phieu phieu = lapPhieu.lap(layers, said, read, bai.map(this::khuonCua).orElse(null));
 
     Ung best = null;
     CauSoDapAn.Cham cham = null;
@@ -228,8 +249,9 @@ public class LegoCauService {
       }
       cham = giai(khuon, best, end, luotCham);
       daCham = true;
-      // đạt cả, hoặc chỉ không chấm được: không soạn lại
-      if (!best.truotMay() && (cham == null || cham.dat())) {
+      // đạt cả, hoặc chỉ không chấm được: không soạn lại; hết lượt chấm thì câu mới không được giải
+      // lại, giữ câu này (R-13)
+      if (!best.truotMay() && (cham == null || cham.dat()) || luotCham[0] >= MAX_CHAM) {
         break;
       }
     }
@@ -239,25 +261,17 @@ public class LegoCauService {
     if (!daCham) { // giữ câu lần 1 vì lần soạn lại hỏng: vẫn cho giải lại
       cham = giai(khuon, best, end, luotCham);
     }
-    return ketQua(best, cham, typed);
+    boolean cu = baiCu || chuongTrinhCu.test(CauKhuon.deBai(best.cau()));
+    return ketQua(best, cham, typed, cu);
   }
 
-  private CauPhieu.Khuon baiKhuon(
-      LegoIndex.Snapshot kho, CauPhieu lapPhieu, Map<String, List<String>> layers, String read) {
-    Optional<String> code =
-        lapPhieu.chonBai(
-            kho.navigator().suggest(LegoSessionService.labels(layers)),
-            kho.traits(),
-            CauPhieu.loaiCau(layers, read));
-    return code.flatMap(x ->
-            catalog
-                .labels(x)
-                .map(json ->
-                    new CauPhieu.Khuon(
-                        mapper.readTree(json),
-                        catalog.items(List.of(x)).stream()
-                            .flatMap(i -> i.grades().stream())
-                            .toList())))
+  private CauPhieu.Khuon khuonCua(String code) {
+    return catalog
+        .labels(code)
+        .map(json ->
+            new CauPhieu.Khuon(
+                mapper.readTree(json),
+                catalog.items(List.of(code)).stream().flatMap(i -> i.grades().stream()).toList()))
         .orElse(null);
   }
 
@@ -339,16 +353,18 @@ public class LegoCauService {
         last.quaGio() ? ErrorCode.TIMEOUT : ErrorCode.DEPENDENCY_UNAVAILABLE, message);
   }
 
-  private static Cau ketQua(Ung u, CauSoDapAn.Cham cham, boolean typed) {
+  private static Cau ketQua(Ung u, CauSoDapAn.Cham cham, boolean typed, boolean cu) {
     JsonNode c = u.cau();
     String loai = c.path("loai_cau").asString();
     boolean tuLuan = "TL".equals(loai);
-    boolean ok = !u.truotMay() && cham != null && cham.dat() && !tuLuan;
+    boolean ok = !u.truotMay() && cham != null && cham.dat() && !tuLuan && !cu;
     List<String> dong = new ArrayList<>();
     if (ok) {
       boolean may = u.may().ketQua() == CauMay.KetQua.DAT;
       dong.add(
-          may && "DS".equals(loai) ? OK_DS : may && u.may().khopDapAn() ? OK_MAY : OK_KHONG_MAY);
+          !may
+              ? OK_KHONG_MAY
+              : "DS".equals(loai) ? OK_DS : u.may().khopDapAn() ? OK_MAY : OK_CHUA_SO);
     } else {
       if (u.may().ketQua() == CauMay.KetQua.TRUOT) {
         dong.add(MAY_LECH);
@@ -373,12 +389,13 @@ public class LegoCauService {
       if (tuLuan) {
         dong.add(TU_LUAN);
       }
-      c.path("chua_chac")
-          .valueStream()
-          .map(x -> x.asString("").replaceAll("\\s+", " ").strip())
-          .filter(x -> !x.isEmpty())
-          .limit(MAX_UNSURE)
-          .forEach(x -> dong.add(CHUA_CHAC + x));
+      if (cu) {
+        dong.add(CT_CU);
+      }
+      // không hiện nguyên văn ghi chú của AI, một câu chung cho mọi mục (PO-131 điểm 1)
+      if (c.path("chua_chac").valueStream().anyMatch(x -> !x.asString("").isBlank())) {
+        dong.add(CHUA_CHAC);
+      }
     }
     if (typed) {
       dong.add(GO_CHU);

@@ -55,6 +55,14 @@ class LegoCauServiceTest {
   private static final String TU_CHOI =
       "AI không soạn được đề với yêu cầu này. Thầy cô đổi điều kiện rồi tạo lại.";
 
+  private static final String OK_CHUA_SO =
+      "AI giải lại độc lập ra cùng đáp án. Máy chỉ tính lại được số liệu, chưa so được với đáp án,"
+          + " thầy cô nên xem kỹ.";
+  private static final String CHUA_CHAC =
+      "AI còn có chỗ chưa chắc về câu này, thầy cô nên xem kỹ đề và lời giải.";
+  private static final String CT_CU =
+      "Dạng bài này thuộc chương trình cũ và chưa được thử kỹ với AI soạn, thầy cô nên xem kỹ.";
+
   private static final Map<String, List<String>> KHOI = Map.of("M", List.of("M.KHOI"));
   private static final Map<String, List<String>> CHOP = Map.of("H", List.of("H.CHOP"));
 
@@ -120,7 +128,7 @@ class LegoCauServiceTest {
   }
 
   private LegoCauService.Cau run(Map<String, List<String>> layers, String said) {
-    return service("cau-v1").soan(kho(), layers, said, !said.isEmpty());
+    return service("cau-v1").soan(kho(), layers, said, !said.isEmpty(), de -> false);
   }
 
   private static ObjectNode cau(String ma) {
@@ -199,7 +207,7 @@ class LegoCauServiceTest {
     cham.add(giai("B008"));
     var out = run(KHOI, "");
     assertThat(out.ok()).isTrue();
-    assertThat(out.dong()).containsExactly(OK_KHONG_MAY);
+    assertThat(out.dong()).containsExactly(OK_CHUA_SO);
   }
 
   @Test
@@ -276,8 +284,7 @@ class LegoCauServiceTest {
     soan.add(cau("B001"));
     cham.add(lech);
     cham.add(lech);
-    String unsureLine = "AI còn chưa chắc: " + cau("B001").path("chua_chac").path(0).asString();
-    assertThat(run(KHOI, "đúng sai").dong()).containsExactly(GIAI_KHAC_B, unsureLine, GO_CHU);
+    assertThat(run(KHOI, "đúng sai").dong()).containsExactly(GIAI_KHAC_B, CHUA_CHAC, GO_CHU);
   }
 
   @Test
@@ -344,18 +351,98 @@ class LegoCauServiceTest {
   }
 
   @Test
-  void dieuChuaChacToiDaBaMuc() {
+  void dieuChuaChacChiMotCauChung_khongLoNguyenVan() {
     ObjectNode unsure = maySai("B008");
-    unsure.putArray("chua_chac").add("Một.").add("Hai\nxuống dòng.").add("Ba.").add("Bốn.");
+    unsure
+        .putArray("chua_chac")
+        .add("Phiếu ghi một.")
+        .add("Người soát hai.")
+        .add("Ba.")
+        .add("Bốn.");
     soan.add(unsure);
     soan.add(unsure);
     cham.add(giai("B008"));
-    assertThat(run(KHOI, "").dong())
-        .containsExactly(
-            MAY_LECH,
-            "AI còn chưa chắc: Một.",
-            "AI còn chưa chắc: Hai xuống dòng.",
-            "AI còn chưa chắc: Ba.");
+    assertThat(run(KHOI, "").dong()).containsExactly(MAY_LECH, CHUA_CHAC);
+  }
+
+  @Test
+  void chuaChacToanRongThiKhongThemDong() {
+    ObjectNode unsure = maySai("B008");
+    unsure.putArray("chua_chac").add("").add("  ");
+    soan.add(unsure);
+    soan.add(unsure);
+    cham.add(giai("B008"));
+    assertThat(run(KHOI, "").dong()).containsExactly(MAY_LECH);
+  }
+
+  // ---------------------------------------------------------------- hết lượt chấm (R-13)
+
+  @Test
+  void hetLuotChamOLanMot_khongSoanLai() {
+    soan.add(cau("B008"));
+    soan.add(cau("B008"));
+    cham.add("không phải JSON");
+    cham.add(chamLech("B008"));
+    var out = run(KHOI, "");
+    assertThat(out.ok()).isFalse();
+    assertThat(out.dong()).containsExactly(GIAI_KHAC);
+    assertThat(calls).containsExactly("soan_cau", "cham_cau", "cham_cau");
+  }
+
+  // ---------------------------------------------------------------- chương trình cũ (PO-130 điểm
+  // 5)
+
+  private static LegoIndex.Snapshot khoCoBai(Map<String, Set<String>> traits) {
+    LegoIndex.Snapshot goc = kho();
+    JsonNode labels = LegoKho.JSON.readTree("{\"M\":\"M.KHOI\",\"parts\":[]}");
+    var items =
+        traits.keySet().stream()
+            .map(code -> LegoIndex.item(code, labels, List.of(12), null))
+            .toList();
+    return new LegoIndex.Snapshot(
+        "bam",
+        goc.parser(),
+        new LegoNavigator(items, goc.names().keySet()),
+        goc.names(),
+        Set.of(),
+        traits,
+        items.size(),
+        Map.of(),
+        CauVang.NAMES);
+  }
+
+  @Test
+  void chiKhopBaiCu_vanTaoVaLuonCanXemLai() {
+    when(catalog.labels("cu-1")).thenReturn(java.util.Optional.of("{\"M\":\"M.KHOI\"}"));
+    soan.add(cau("B008"));
+    cham.add(giai("B008"));
+    var out =
+        service("cau-v1")
+            .soan(khoCoBai(Map.of("cu-1", Set.of("TN", "CT-CU"))), KHOI, "gõ", true, de -> false);
+    assertThat(out.ok()).isFalse();
+    assertThat(out.dong()).containsExactly(CT_CU, GO_CHU);
+  }
+
+  @Test
+  void conBaiMoiThiKhongBocBaiCu() {
+    when(catalog.labels("moi-1")).thenReturn(java.util.Optional.of("{\"M\":\"M.KHOI\"}"));
+    when(catalog.labels("cu-1")).thenThrow(new AssertionError("không được bốc bài cũ"));
+    var kho = khoCoBai(Map.of("cu-1", Set.of("TN", "CT-CU"), "moi-1", Set.of("TN")));
+    var svc = service("cau-v1");
+    for (int i = 0; i < 10; i++) {
+      soan.add(cau("B008"));
+      cham.add(giai("B008"));
+      assertThat(svc.soan(kho, KHOI, "", false, de -> false).dong()).containsExactly(OK_MAY);
+    }
+  }
+
+  @Test
+  void nhapTinhLaChuongTrinhCuThiCanXemLai() {
+    soan.add(cau("B008"));
+    cham.add(giai("B008"));
+    var out = service("cau-v1").soan(kho(), KHOI, "", false, de -> de.contains("A. "));
+    assertThat(out.ok()).isFalse();
+    assertThat(out.dong()).containsExactly(CT_CU);
   }
 
   // ---------------------------------------------------------------- không ra được đề

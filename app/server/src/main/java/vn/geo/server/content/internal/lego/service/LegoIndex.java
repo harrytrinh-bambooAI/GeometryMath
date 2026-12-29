@@ -39,6 +39,11 @@ public class LegoIndex {
       Map<String, LegoGrades.Tag> statementGrades,
       Map<String, String> codeNames) {}
 
+  /** Dấu trong {@code traits}: bài toạ độ, bài chương trình cũ (PO-113). */
+  static final String TOA_DO = "M.OXYZ";
+
+  static final String CT_CU = "CT-CU";
+
   private final LegoCatalogRepository repo;
   private final JsonMapper mapper;
   private volatile Snapshot snapshot;
@@ -86,6 +91,7 @@ public class LegoIndex {
     Map<String, List<Integer>> grades = repo.itemGrades();
     Map<String, Set<String>> traits = new HashMap<>();
     Map<String, String> stepSources = repo.stepSources();
+    Set<String> legacy = repo.legacyItems();
     repo.suggestableLabels()
         .forEach((code, json) -> {
           JsonNode labels = mapper.readTree(json);
@@ -103,8 +109,11 @@ public class LegoIndex {
           if (x.contains("X.HINH-VE")) {
             own.add("X.HINH-VE");
           }
-          if ("M.OXYZ".equals(str(labels, "M"))) {
-            own.add("M.OXYZ");
+          if (TOA_DO.equals(str(labels, "M"))) {
+            own.add(TOA_DO);
+          }
+          if (legacy.contains(code)) {
+            own.add(CT_CU);
           }
           traits.put(code, own);
         });

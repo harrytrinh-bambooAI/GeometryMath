@@ -32,7 +32,7 @@ Chưa có trong khung (sẽ thêm khi có tác vụ nền thật): nhóm riêng 
 | Trần thân yêu cầu | **1 MB** (1 048 576 byte), vượt trả `413 PAYLOAD_TOO_LARGE` | `geo.http.max-body-bytes`; `BodySizeLimitFilter` | M-004 (5) |
 | `Retry-After` mặc định | 2 giây (giây nguyên, làm tròn lên) cho `429` và `503 SERVICE_OVERLOADED` | `geo.http.retry-after` | `05_capacity.md` §7; NFR-GEO-055 |
 | Phản hồi nhạy cảm | `Cache-Control: no-store` (kèm `Pragma: no-cache`) cho lời giải, gợi ý, trạng thái khóa; áp cả phản hồi lỗi của endpoint đó | chú thích `@NoStore` (phương thức hoặc lớp controller) → `NoStoreInterceptor`; ngoài MVC dùng `CacheHeaders.noStore(response)` | D-GEO-145 |
-| Cổng AI | bỏ trống = 10 giây (AI giả lập), 90 giây (AI thật, mọi profile; **TẠM**); trần một lượt kể cả thử lại | `geo.ai.timeout` (`GEO_AI_TIMEOUT`) | D-GEO-072 (owner TechLead); PO-60; K-GEOUX27 |
+| Cổng AI | bỏ trống = 10 giây (AI giả lập), 90 giây (AI thật, mọi profile; **TẠM**); trần một lượt kể cả thử lại. Không áp cho `soan_cau`, `cham_cau`: hai việc này chờ theo người gọi, trần 150 giây | `geo.ai.timeout` (`GEO_AI_TIMEOUT`) | D-GEO-072 (owner TechLead); PO-60; K-GEOUX27 |
 
 ## 4. Phân trang
 | Khóa | Giá trị | Ở đâu | Nguồn |
@@ -130,7 +130,7 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 | Khóa ("Tạo mới với AI", màn Soạn đề) | Giá trị | Ghi chú |
 |---|---|---|
 | `geo.lego.create-flow` (`GEO_LEGO_CREATE_FLOW`) | `cu` | `cau-v1` = một lượt soạn theo lệnh đã đo + bốn cổng kiểm; `cu` = luồng bốn bước cũ (chỉ ra tự luận). Giá trị khác: từ chối khởi động. IT cũ và `scripts/e2e.sh` đặt `cu` |
-| `geo.lego.create-limit-ms` (`GEO_LEGO_CREATE_LIMIT_MS`) | 150000 | trần cả lượt bấm; mỗi lượt gọi AI chỉ chờ phần còn lại (và không quá `geo.ai.timeout`) |
+| `geo.lego.create-limit-ms` (`GEO_LEGO_CREATE_LIMIT_MS`) | 150000 | trần cả lượt bấm; mỗi lượt gọi AI chỉ chờ phần còn lại (không theo `geo.ai.timeout`; cổng AI chặn trên 150 giây một lượt gọi) |
 | `geo.lego.create-redo-ms` (`GEO_LEGO_CREATE_REDO_MS`) | 50000 | còn ít hơn thì không soạn lại. Số đo 60 phiếu thử: soạn trung bình 18,1 s, trung vị 15,8, lâu nhất 61,9; chấm lâu nhất 17,4 |
 
 ## 9. Quyền bộ đề (bank) của Kho đề — guard bắt buộc (FIX3)

@@ -793,23 +793,36 @@ public class LegoSessionService {
     return latest + 1;
   }
 
+  private static final String CHAN_TOA_DO =
+      "Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề";
+
+  private static final String VE_MUON =
+      "Đề AI soạn xong muộn nên không được đưa vào, vì bản nháp hoặc điều kiện đã đổi trong lúc"
+          + " chờ. Thầy cô cần đề khác thì bấm tạo lại.";
+
+  /** PO-130 điểm 4: miền toạ độ hoặc đang giữ thẻ câu hỏi nhóm O đều là xin bài toạ độ. */
+  private static boolean toaDo(Map<String, List<String>> layers, LegoLabels sel) {
+    return "M.OXYZ".equals(sel.m()) || layers.containsKey("O");
+  }
+
   public LegoViews.Session create(UUID id, String note) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
+    String stamp = repo.stamp(id); // lấy trước khi đọc phiên: mọi thay đổi sau đây đều tính
     Row row = owned(id, me, false);
     State s = state(row);
     LegoLabels sel = labels(s.labels);
     if (empty(sel)) {
       throw new AppException(ErrorCode.CONFLICT, "Thầy cô chọn hình hoặc gõ điều kiện trước");
     }
-    if ("M.OXYZ".equals(sel.m())) {
-      throw new AppException(
-          ErrorCode.CONFLICT, "Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề");
+    if (toaDo(s.labels, sel)) {
+      throw new AppException(ErrorCode.CONFLICT, CHAN_TOA_DO);
     }
     if (note != null && note.length() > MAX_CHARS) {
       throw AppException.invalidField("note", "Ghi chú tối đa " + MAX_CHARS + " ký tự");
     }
+    draftService.requireQuota(); // trước mọi lượt AI, cả hai luồng (PO-131 điểm 7)
     if (cau.enabled()) {
-      return createCau(id, me, row, s, note);
+      return createCau(id, me, row, s, note, stamp);
     }
     // từ đây là luồng cũ (công tắc "cu"), giữ nguyên
     Map<String, String> names = index.get().names();
@@ -887,9 +900,11 @@ public class LegoSessionService {
 
   /**
    * Luồng mới (công tắc {@code cau-v1}): {@link LegoCauService} soạn và kiểm ngoài giao dịch, ở đây
-   * chỉ ghi bản nháp, lời giải và trạng thái kiểm. Không chạy bốn bước cũ.
+   * chỉ ghi bản nháp, lời giải và trạng thái kiểm. Không chạy bốn bước cũ. Phiên đã đổi trong lúc
+   * chờ thì bỏ kết quả (PO-131 điểm 6); mọi ghi nằm trong một giao dịch trên hàng phiên đã khoá.
    */
-  private LegoViews.Session createCau(UUID id, AuthPrincipal me, Row row, State s, String note) {
+  private LegoViews.Session createCau(
+      UUID id, AuthPrincipal me, Row row, State s, String note, String stamp) {
     List<String> said =
         new ArrayList<>(
             repo.messages(id).stream()
@@ -909,12 +924,22 @@ public class LegoSessionService {
                     || mapper.readTree(row.solutions()).path("aiCreated").asBoolean(false)
                 ? ""
                 : "\n" + ownedDraft(row.draftId(), me).statement());
-    LegoCauService.Cau made = cau.soan(index.get(), s.labels, words, !said.isEmpty());
-    UUID draftId = draftService.createFromLego(made.statement()).id();
+    LegoCauService.Cau made =
+        cau.soan(
+            index.get(),
+            s.labels,
+            words,
+            !said.isEmpty(),
+            statement -> chuongTrinhCu(s.labels, statement));
     change(
         id,
         me,
         cur -> {
+          if (!stamp.equals(repo.stamp(id))) {
+            repo.addMessage(id, "assistant", VE_MUON);
+            return;
+          }
+          UUID draftId = draftService.createFromLego(made.statement()).id();
           fresh(draftId);
           ObjectNode map = carried(cur).put("aiCreated", true);
           if (noted) {
@@ -958,8 +983,8 @@ public class LegoSessionService {
                   draftId,
                   null,
                   mapper.writeValueAsString(map)));
+          saves.setSaved(id, null);
         });
-    saves.setSaved(id, null);
     return view(id);
   }
 
@@ -969,16 +994,7 @@ public class LegoSessionService {
     if (wanted == null) {
       return null;
     }
-    var parser = index.get().parser();
-    Map<String, List<String>> held = new LinkedHashMap<>(layers);
-    held.remove("G");
-    read(parser.parse(statement))
-        .forEach((f, v) -> {
-          if (f.equals("M") || f.equals("H")) {
-            held.putIfAbsent(f, v);
-          }
-        });
-    var labels = LegoSaveService.itemLabels(mapper, parser, held, statement);
+    var labels = nhanDe(layers, statement);
     if (labels == null) {
       return null;
     }
@@ -991,6 +1007,25 @@ public class LegoSessionService {
         + ", không phải lớp "
         + LegoGrades.number(wanted)
         + " đang lọc. Thầy cô kiểm lại trước khi dùng.";
+  }
+
+  /** Nhãn của đề vừa soạn: thẻ đang giữ (trừ lớp) cùng miền, hình đọc từ đề; null khi thiếu. */
+  private ObjectNode nhanDe(Map<String, List<String>> layers, String statement) {
+    var parser = index.get().parser();
+    Map<String, List<String>> held = new LinkedHashMap<>(layers);
+    held.remove("G");
+    read(parser.parse(statement))
+        .forEach((f, v) -> {
+          if (f.equals("M") || f.equals("H")) {
+            held.putIfAbsent(f, v);
+          }
+        });
+    return LegoSaveService.itemLabels(mapper, parser, held, statement);
+  }
+
+  private boolean chuongTrinhCu(Map<String, List<String>> layers, String statement) {
+    var labels = nhanDe(layers, statement);
+    return labels != null && solution.grade(labels, statement).legacy();
   }
 
   /**
@@ -1488,7 +1523,7 @@ public class LegoSessionService {
           new LegoViews.GradeEmpty(
               LegoGrades.number(sel.g()),
               noGrade(sel.g()),
-              "M.OXYZ".equals(sel.m())
+              toaDo(s.labels, sel)
                   ? List.of("bo-loc-lop", "doi-dieu-kien")
                   : List.of("bo-loc-lop", "doi-dieu-kien", "tao-moi"));
     }
@@ -1508,7 +1543,8 @@ public class LegoSessionService {
         new LegoViews.Matched(exact, empty(sel) ? 0 : step.forms()),
         next,
         suggestions,
-        empty(sel) ? List.of() : List.of("tao-moi"),
+        // màn 0 bài của bài toạ độ không có nút tạo mới (PO-130 điểm 4)
+        empty(sel) || exact == 0 && toaDo(s.labels, sel) ? List.of() : List.of("tao-moi"),
         messages.stream().map(m -> new LegoViews.Message(m.role(), m.text())).toList(),
         "mock".equals(ai.provider()),
         draft,

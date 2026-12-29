@@ -48,6 +48,18 @@ class LegoCauIT extends AbstractE1IT {
   private static final String TU_CHOI =
       "AI không soạn được đề với yêu cầu này. Thầy cô đổi điều kiện rồi tạo lại.";
 
+  private static final String CHAN_OXYZ =
+      "Chưa hỗ trợ tạo bài toạ độ, thầy cô xem bài trong Kho đề";
+  private static final String CHUA_CHAC =
+      "AI còn có chỗ chưa chắc về câu này, thầy cô nên xem kỹ đề và lời giải.";
+  private static final String CT_CU =
+      "Dạng bài này thuộc chương trình cũ và chưa được thử kỹ với AI soạn, thầy cô nên xem kỹ.";
+  private static final String VE_MUON =
+      "Đề AI soạn xong muộn nên không được đưa vào, vì bản nháp hoặc điều kiện đã đổi trong lúc"
+          + " chờ. Thầy cô cần đề khác thì bấm tạo lại.";
+  private static final String QUA_NHANH = "Bạn thêm đề hơi nhanh, thử lại sau";
+
+  @Autowired vn.geo.server.content.internal.lego.service.LegoSessionService sessions;
   @Autowired LegoImportService importer;
   @Autowired MockAiControl control;
   @Autowired LegoCauService cau;
@@ -232,13 +244,7 @@ class LegoCauIT extends AbstractE1IT {
     draft(create(36, "cau:sai-may"), "review", MAY_LECH);
     assertThat(soan()).isEqualTo(2);
     draft(create(37, "cau:sai-may-roi-hong"), "review", MAY_LECH);
-    draft(
-        create(38, "cau:chua-chac"),
-        "review",
-        MAY_LECH,
-        "AI còn chưa chắc: Số đo góc lấy theo độ.",
-        "AI còn chưa chắc: Đơn vị độ dài là a.",
-        "AI còn chưa chắc: Hình chiếu của S là điểm A.");
+    draft(create(38, "cau:chua-chac"), "review", MAY_LECH, CHUA_CHAC);
   }
 
   @Test
@@ -369,5 +375,201 @@ class LegoCauIT extends AbstractE1IT {
     String id = open(36, Map.of("M", "M.OXYZ"));
     assertThat(send(36, "/sessions/" + id + "/create", Map.of()).statusCode()).isEqualTo(409);
     assertThat(soan()).isZero();
+  }
+
+  @Test
+  @DisplayName("PO-130 điểm 4: giữ thẻ nhóm O thì chặn ở cả hai luồng, không gọi AI, không nháp")
+  void theNhomOBiChanCaHaiLuong() throws Exception {
+    for (boolean moi : new boolean[] {true, false}) {
+      ReflectionTestUtils.setField(cau, "enabled", moi);
+      String id = open(30, Map.of("O", "O.VTTD"));
+      var r = send(30, "/sessions/" + id + "/create", Map.of());
+      assertThat(r.statusCode()).isEqualTo(409);
+      assertThat(r.body()).contains(CHAN_OXYZ);
+      assertThat(view(30, id).path("phase").asString()).isEqualTo("tim-de");
+    }
+    assertThat(control.receivedPrompts()).isEmpty();
+    // màn 0 bài: không có nút tạo mới
+    JsonNode empty = view(30, open(30, Map.of("O", "O.VTTD", "G", "G.11")));
+    assertThat(empty.path("gradeEmpty").path("actions").toString())
+        .contains("bo-loc-lop")
+        .doesNotContain("tao-moi");
+  }
+
+  @Test
+  void dangChuongTrinhCuThiCanXemLai() throws Exception {
+    Map<String, String> layers = new java.util.LinkedHashMap<>(DKC);
+    layers.put("C", "C.MC.NGOAI");
+    String id = open(31, layers);
+    draft(act(31, id, "create").path("draft"), "review", CT_CU);
+  }
+
+  // ---- trần 20 nháp mỗi giờ (PO-131 điểm 7)
+
+  @Test
+  void chamTranNhapThiKhongGoiAi() throws Exception {
+    int status = 201;
+    for (int i = 0; i < 25 && status != 429; i++) {
+      status =
+          postJson(
+                  "/api/v1/teacher/problem-drafts",
+                  tk(32),
+                  mapper.writeValueAsString(
+                      Map.of("source", "text", "statement", "Đề số " + i + " để đủ trần giờ.")))
+              .statusCode();
+    }
+    assertThat(status).isEqualTo(429);
+    try {
+      for (boolean moi : new boolean[] {true, false}) {
+        ReflectionTestUtils.setField(cau, "enabled", moi);
+        String id = open(32, DKC);
+        var r = send(32, "/sessions/" + id + "/create", Map.of());
+        assertThat(r.statusCode()).as(r.body()).isEqualTo(429);
+        assertThat(r.body()).contains(QUA_NHANH);
+      }
+      assertThat(control.receivedPrompts()).isEmpty();
+    } finally {
+      jdbc.sql(
+              "UPDATE problem_draft SET created_at = now() - interval '2 hours'"
+                  + " WHERE owner_user_id = :u")
+          .param("u", teacher(32))
+          .update();
+    }
+  }
+
+  // ---- lượt tạo về muộn (PO-131 điểm 6)
+
+  /** Chạy {@code viec} đúng một lần giữa lúc lượt tạo kế tiếp đang chờ AI. */
+  private void trongLucCho(java.util.concurrent.Callable<?> viec) {
+    var done = new java.util.concurrent.atomic.AtomicBoolean();
+    ReflectionTestUtils.setField(
+        cau,
+        "clockMs",
+        (LongSupplier)
+            () -> {
+              if (done.compareAndSet(false, true)) {
+                try {
+                  viec.call();
+                } catch (Exception e) {
+                  throw new AssertionError(e);
+                }
+              }
+              return 0;
+            });
+  }
+
+  private long nhap(int tc) {
+    return jdbc.sql("SELECT count(*) FROM problem_draft WHERE owner_user_id = :u")
+        .param("u", teacher(tc))
+        .query(Long.class)
+        .single();
+  }
+
+  private static long veMuon(JsonNode session) {
+    long n = 0;
+    for (JsonNode m : session.path("messages")) {
+      if (VE_MUON.equals(m.path("text").asString())) {
+        assertThat(m.path("role").asString()).isEqualTo("assistant");
+        n++;
+      }
+    }
+    return n;
+  }
+
+  private HttpResponse<String> layers(int tc, String id, Map<String, String> layers)
+      throws Exception {
+    return http.send(
+        HttpRequest.newBuilder(
+                URI.create("http://127.0.0.1:" + port + BASE + "/sessions/" + id + "/layers"))
+            .header("Authorization", "Bearer " + tk(tc))
+            .header("Content-Type", "application/json")
+            .PUT(
+                HttpRequest.BodyPublishers.ofString(
+                    mapper.writeValueAsString(Map.of("layers", layers))))
+            .build(),
+        HttpResponse.BodyHandlers.ofString());
+  }
+
+  @Test
+  void doiDieuKienRoiDoiLaiTrongLucCho_boKetQua() throws Exception {
+    long truoc = nhap(33);
+    String id = open(33, DKC);
+    trongLucCho(() -> {
+      ok(layers(33, id, Map.of("H", "H.CHOP")));
+      return ok(layers(33, id, DKC));
+    });
+    JsonNode s = act(33, id, "create");
+    assertThat(s.path("phase").asString()).isEqualTo("tim-de");
+    assertThat(nhap(33)).isEqualTo(truoc);
+    assertThat(veMuon(s)).isEqualTo(1);
+  }
+
+  @Test
+  void thayCoGoTinTrongLucCho_boKetQua() throws Exception {
+    long truoc = nhap(34);
+    String id = open(34, DKC);
+    trongLucCho(() -> say(34, id, "cho câu đúng sai"));
+    JsonNode s = act(34, id, "create");
+    assertThat(s.path("phase").asString()).isEqualTo("tim-de");
+    assertThat(nhap(34)).isEqualTo(truoc);
+    assertThat(veMuon(s)).isEqualTo(1);
+  }
+
+  @Test
+  void suaDeTrongLucCho_giuNhapDaSua() throws Exception {
+    String id = open(35, DKC);
+    act(35, id, "create");
+    say(35, id, "thêm câu tính thể tích");
+    var sua = new java.util.concurrent.atomic.AtomicReference<String>();
+    trongLucCho(() -> {
+      sua.set(act(35, id, "accept").path("draft").path("stem").asString());
+      return null;
+    });
+    long truoc = nhap(35);
+    JsonNode s = act(35, id, "create");
+    assertThat(s.path("draft").path("stem").asString()).isEqualTo(sua.get());
+    assertThat(nhap(35)).isEqualTo(truoc);
+    assertThat(veMuon(s)).isEqualTo(1);
+  }
+
+  @Test
+  void bamHaiLan_luotXongTruocDuocGanLuotSauBiBo() throws Exception {
+    long truoc = nhap(36);
+    String id = open(36, DKC);
+    var first = new java.util.concurrent.atomic.AtomicReference<JsonNode>();
+    trongLucCho(() -> {
+      first.set(act(36, id, "create"));
+      return null;
+    });
+    JsonNode s = act(36, id, "create");
+    assertThat(veMuon(first.get())).isZero();
+    assertThat(s.path("draft").path("stem")).isEqualTo(first.get().path("draft").path("stem"));
+    // cùng đề thì dùng lại nháp cũ, nên nhiều nhất thêm một
+    assertThat(nhap(36)).isBetween(truoc, truoc + 1);
+    assertThat(veMuon(s)).isEqualTo(1);
+  }
+
+  @Test
+  @DisplayName("R-14: ghi phiên hỏng thì đề không nằm lại ở Của tôi")
+  void luuNhapLaNguyenTu() throws Exception {
+    long truoc = nhap(38);
+    String id = open(38, DKC);
+    say(38, id, "câu trả lời ngắn");
+    Object saves = ReflectionTestUtils.getField(sessions, "saves");
+    // bước cuối của việc lưu (xoá dấu "đã lưu") hỏng: nháp và phiên phải cùng lùi lại
+    var hong =
+        org.mockito.Mockito.mock(
+            vn.geo.server.content.internal.lego.repo.LegoContributionRepository.class,
+            i -> {
+              throw new IllegalStateException("giả lập lỗi ghi");
+            });
+    ReflectionTestUtils.setField(sessions, "saves", hong);
+    try {
+      assertThat(send(38, "/sessions/" + id + "/create", Map.of()).statusCode()).isEqualTo(500);
+    } finally {
+      ReflectionTestUtils.setField(sessions, "saves", saves);
+    }
+    assertThat(nhap(38)).isEqualTo(truoc);
+    assertThat(view(38, id).path("phase").asString()).isEqualTo("tim-de");
   }
 }

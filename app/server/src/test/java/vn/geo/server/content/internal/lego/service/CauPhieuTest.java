@@ -221,4 +221,46 @@ class CauPhieuTest {
     }
     assertThat(phieu.chonBai(goiY, traits, "DS")).isEmpty();
   }
+
+  @Test
+  void baiKhuonKhongBaoGioLaBaiToaDo_uuTienBaiChuongTrinhMoi() {
+    var goiY =
+        List.of(
+            new LegoNavigator.Suggestion("oxyz", 1),
+            new LegoNavigator.Suggestion("cu", 1),
+            new LegoNavigator.Suggestion("moi", 1));
+    Map<String, Set<String>> traits =
+        Map.of(
+            "oxyz", Set.of("TN", "M.OXYZ"),
+            "cu", Set.of("TN", "CT-CU"),
+            "moi", Set.of("TN"));
+    for (int i = 0; i < 50; i++) {
+      assertThat(phieu.chonBai(goiY, traits, "TN")).contains("moi");
+      assertThat(phieu.chonBai(goiY.subList(0, 2), traits, "TN")).contains("cu");
+    }
+    assertThat(phieu.chonBai(goiY.subList(0, 1), traits, "TN")).isEmpty();
+  }
+
+  @Test
+  void phieuKhongBaoGioMangMienOxyzHayMaNhomO() {
+    String toaDo =
+        """
+        {"M":"M.OXYZ","H":null,"D":null,"Q":null,"K":[],"E":[],"X":[],
+         "parts":[{"A":"A.TINH","C":null,"O":"O.VTTD","P":[]}]}
+        """;
+    List<Map<String, List<String>>> chon =
+        List.of(
+            Map.of("G", List.of("G.12")),
+            Map.of("O", List.of("O.VTTD")),
+            Map.of("M", List.of("M.OXYZ"), "O", List.of("O.VTTD")),
+            Map.of("H", List.of("H.CHOP"), "O", List.of("O.VTTD")));
+    for (var layers : chon) {
+      for (var mau : java.util.Arrays.asList(khuon(toaDo), khuon(KHUON), null)) {
+        var out = phieu.lap(layers, "", "", mau);
+        assertThat(out.json().path("dang").path("M").asString()).isNotEqualTo("M.OXYZ");
+        out.json().path("y").forEach(y -> assertThat(y.path("O").isNull()).as("%s", y).isTrue());
+        assertThat(phieu.tinSoan(out)).doesNotContain("M.OXYZ", "O.VTTD");
+      }
+    }
+  }
 }

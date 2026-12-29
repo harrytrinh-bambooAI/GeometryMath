@@ -73,7 +73,11 @@ final class CauPhieu {
     return Boolean.FALSE.equals(LegoBrief.kinds(read).get("TN")) ? "TL" : "TN";
   }
 
-  /** Bốc một bài khuôn trong các bài bậc 1 (khớp đủ) đúng loại câu; không có thì rỗng. */
+  /**
+   * Bốc một bài khuôn trong các bài bậc 1 (khớp đủ) đúng loại câu; không có thì rỗng. Không bao giờ
+   * bốc bài toạ độ (PO-130 điểm 4); bài chương trình cũ chỉ khi không còn bài khớp nào khác (PO-130
+   * điểm 5).
+   */
   Optional<String> chonBai(
       List<LegoNavigator.Suggestion> goiY, Map<String, Set<String>> traits, String loaiCau) {
     List<String> fit =
@@ -81,7 +85,15 @@ final class CauPhieu {
             .filter(s -> s.tier() == 1)
             .map(LegoNavigator.Suggestion::code)
             .filter(c -> traits.getOrDefault(c, Set.of()).contains(loaiCau))
+            .filter(c -> !traits.getOrDefault(c, Set.of()).contains(LegoIndex.TOA_DO))
             .toList();
+    List<String> moi =
+        fit.stream()
+            .filter(c -> !traits.getOrDefault(c, Set.of()).contains(LegoIndex.CT_CU))
+            .toList();
+    if (!moi.isEmpty()) {
+      fit = moi;
+    }
     return fit.isEmpty() ? Optional.empty() : Optional.of(fit.get(random.nextInt(fit.size())));
   }
 
@@ -112,7 +124,8 @@ final class CauPhieu {
     // thầy cô chọn hình thì suy miền từ hình; chọn miền thì giữ; còn lại suy từ hình bài khuôn
     String chosenH = ma(one(layers, "H"), "H");
     String m = chosenH != null ? mien(chosenH) : ma(one(layers, "M"), "M");
-    if (m == null) {
+    // phiếu không bao giờ mang miền toạ độ (PO-130 điểm 4)
+    if (m == null || LegoIndex.TOA_DO.equals(m)) {
       m = h == null ? "M.KHOI" : mien(h);
     }
     phieu
@@ -138,15 +151,14 @@ final class CauPhieu {
         a = "A.MENH-DE";
       }
       String c = i == 0 ? ma(one(layers, "C"), "C") : null;
-      String o = i == 0 ? ma(one(layers, "O"), "O") : null;
       c = c != null ? c : ma(text(part, "C"), "C");
-      o = o != null ? o : ma(text(part, "O"), "O");
-      if (c == null && o == null) {
+      if (c == null) {
         c = "C.TT.KHOI";
       }
       ObjectNode y = ys.addObject();
       y.put("id", soY == 1 ? "_" : String.valueOf((char) ('a' + i)));
-      y.put("A", a).put("C", c).put("O", o);
+      // câu hỏi nhóm O chỉ thuộc bài toạ độ, không bao giờ vào phiếu
+      y.put("A", a).put("C", c).putNull("O");
       List<String> p = i == 0 ? mas(layers.getOrDefault("P", List.of()), "P") : List.of();
       p = p.isEmpty() ? mas(strings(part.path("P")), "P") : p;
       p.forEach(y.putArray("P")::add);

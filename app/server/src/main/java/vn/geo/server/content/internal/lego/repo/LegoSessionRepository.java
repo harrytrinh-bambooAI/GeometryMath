@@ -59,6 +59,29 @@ public class LegoSessionRepository {
         .optional();
   }
 
+  /**
+   * Dấu phiên bản của những gì thầy cô đang làm: phiên, tin, nháp đang mở, chat chỉnh nháp, lời
+   * giải. Đổi rồi đổi lại như cũ vẫn ra dấu khác (PO-131 điểm 6).
+   */
+  public String stamp(UUID id) {
+    return jdbc.sql(
+            """
+            SELECT ROW(s.updated_at, s.draft_id,
+              (SELECT max(m.seq) FROM lego_message m WHERE m.org_id = :orgId AND m.session_id = s.id),
+              d.updated_at,
+              (SELECT count(*) FROM problem_draft_chat c WHERE c.org_id = :orgId AND c.draft_id = d.id),
+              sd.latest_version)::text
+            FROM lego_session s
+            LEFT JOIN problem_draft d ON d.org_id = :orgId AND d.id = s.draft_id
+            LEFT JOIN solution_doc sd ON sd.org_id = :orgId AND sd.id = d.doc_id
+            WHERE s.org_id = :orgId AND s.id = :id
+            """)
+        .param("id", id)
+        .query(String.class)
+        .optional()
+        .orElse("");
+  }
+
   public void update(Row r) {
     jdbc.sql(
             """

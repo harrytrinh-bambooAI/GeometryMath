@@ -171,16 +171,28 @@ public class DraftService {
     return create("text", statement, MAX_LONG_CHARS);
   }
 
+  /**
+   * Trần nháp mỗi giờ. Gọi trước khi tốn lượt AI (PO-131 điểm 7); lúc lưu vẫn kiểm lại.
+   *
+   * @throws AppException RATE_LIMITED
+   */
+  public void requireQuota() {
+    requireQuota(Roles.require(Role.TEACHER).userId());
+  }
+
+  private void requireQuota(UUID owner) {
+    if (repo.createdLastHour(owner) >= PER_HOUR) {
+      throw AppException.rateLimited(
+          Duration.ofSeconds(repo.retryAfterSeconds(owner)), "Bạn thêm đề hơi nhanh, thử lại sau");
+    }
+  }
+
   private DraftView create(String source, String statement, int max) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
     String src = "image".equals(source) ? "image" : "text";
     String text = statement == null ? "" : statement;
     checkLength(text, max, false);
-    if (repo.createdLastHour(me.userId()) >= PER_HOUR) {
-      throw AppException.rateLimited(
-          Duration.ofSeconds(repo.retryAfterSeconds(me.userId())),
-          "Bạn thêm đề hơi nhanh, thử lại sau");
-    }
+    requireQuota(me.userId());
     if ("text".equals(src) && !text.isBlank()) {
       // UAT-05: cùng một đề đã có nháp thì dùng lại nháp đó (dựng lại cập nhật bản cũ, không thêm
       // thẻ)

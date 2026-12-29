@@ -107,4 +107,34 @@ class AiGatewayTest {
     assertThat(gw.promptVersion("lego_create")).isEqualTo("a3");
     assertThat(gw.promptVersion("hint")).isEqualTo("p1");
   }
+
+  @Test
+  void cauTasksWaitAsLongAsTheCallerEvenPastTheConfiguredTimeout() {
+    var props = new AiProperties("slow", Duration.ofMillis(50), Duration.ZERO);
+    AiProvider slow =
+        new AiProvider() {
+          public String name() {
+            return "slow";
+          }
+
+          public String complete(AiProvider.ProviderCall r) throws Exception {
+            Thread.sleep(400);
+            return "{}";
+          }
+        };
+    var gw =
+        new InstrumentedAiGateway(
+            slow, new AiSettings(props), new SimpleMeterRegistry(), LOG, new MockAiControl());
+    for (String task : java.util.List.of("soan_cau", "cham_cau")) {
+      assertThat(gw.complete(new AiRequest(task, "p"), Duration.ofSeconds(10)).content())
+          .isEqualTo("{}");
+      // người gọi còn ít giờ hơn thì vẫn cắt theo người gọi
+      assertThatThrownBy(() -> gw.complete(new AiRequest(task, "p"), Duration.ofMillis(20)))
+          .isInstanceOf(AppException.class);
+    }
+    // việc khác giữ trần cấu hình
+    assertThatThrownBy(() -> gw.complete(new AiRequest("hint", "p"), Duration.ofSeconds(10)))
+        .isInstanceOfSatisfying(
+            AppException.class, e -> assertThat(e.code()).isEqualTo(ErrorCode.TIMEOUT));
+  }
 }

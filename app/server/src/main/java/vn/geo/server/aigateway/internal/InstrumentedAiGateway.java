@@ -72,6 +72,9 @@ public class InstrumentedAiGateway implements AiGateway {
 
   private static final Set<String> LENH_TASKS = Set.of(CauLenh.SOAN_TASK, CauLenh.CHAM_TASK);
 
+  /** Trần một lần bấm "Tạo mới với AI" (150 giây), cũng là trần mỗi lượt soạn, chấm. */
+  private static final java.time.Duration LENH_MAX_WAIT = java.time.Duration.ofSeconds(150);
+
   private static final Set<String> DRAFT_SCENE = Set.of("draft_ocr", "draft_read", "draft_build");
 
   private final AiProvider provider;
@@ -123,7 +126,9 @@ public class InstrumentedAiGateway implements AiGateway {
   @Override
   public AiResponse complete(AiRequest request, java.time.Duration maxWait) {
     long start = System.nanoTime();
-    long waitMs = settings.timeout().toMillis();
+    // hai việc soạn và chấm chờ theo người gọi, không bị geo.ai.timeout cắt (R-04)
+    long waitMs =
+        (LENH_TASKS.contains(request.task()) ? LENH_MAX_WAIT : settings.timeout()).toMillis();
     if (maxWait != null) {
       waitMs = Math.max(0, Math.min(waitMs, maxWait.toMillis()));
     }

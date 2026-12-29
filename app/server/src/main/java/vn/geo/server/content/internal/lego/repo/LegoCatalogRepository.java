@@ -121,6 +121,15 @@ public class LegoCatalogRepository {
         .single();
   }
 
+  /** Mã các bài mang dấu chương trình cũ. */
+  public Set<String> legacyItems() {
+    return Set.copyOf(
+        jdbc.sql(
+                "SELECT item_code FROM lego_item_grade WHERE legacy -- sqllint:allow=unbounded ~3 650 mục, nạp vào bộ nhớ một lần")
+            .query(String.class)
+            .list());
+  }
+
   /** Mã bài -> tag lớp (PO-110). */
   public Map<String, List<Integer>> itemGrades() {
     Map<String, List<Integer>> out = new HashMap<>();
