@@ -158,7 +158,7 @@ def from_kho(it):
             'kiem_may': {'don_vi': 'so', 'diem': [], 'hoi': []}, 'chua_chac': []}
 
 
-BO = {None: '100', 't3': 'T3', 't4c': 'T4C', 't4': 'T4'}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
+BO = {None: '100', 't3': 'T3', 't4c': 'T4C', 't4': 'T4', 'bay': 'BAY'}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
 
 
 def tep_bo(bo=None):

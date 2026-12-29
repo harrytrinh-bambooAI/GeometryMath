@@ -1,5 +1,5 @@
 # Chặng 1 và phần đầu chặng 2 của B10: kết quả
-Phiên bản: v1.00 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
+Phiên bản: v1.01 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
 
 ## Kết quả (bước 4 luôn là Sonnet 5.6)
 | Model bước 3 | Đáp số khớp chuẩn | Máy tự cho đạt | Lỗi khuôn | Báo nhầm thiếu dữ kiện ở bước 3 | USD mỗi câu, cả hai bước |
@@ -25,7 +25,23 @@ Phiên bản: v1.00 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 0
 2. `build_lenh.py` phải nhận mọi loại `van_de` khi `so_lieu` là "thieu" (D068).
 3. `so_t4.py` so với `CHUAN-*.jsonl`, và tự so được nhiều hơn: 27 / 50 câu phải đọc tay.
 
+## Chặng 2, vòng 2: cả bộ chỉnh với `soan_cau.v1.05` (30/12/2026 01:19)
+Run `B10-C2b-soan-hai`, 67 yêu cầu (bỏ D015), bản mô tả của Haiku giữ nguyên. So với đáp án chuẩn: máy tự cho đạt 38, trượt 0, cần người đọc 29. Hết lỗi khuôn. 1,70 USD. (QC) Helen đọc từng bước lời giải: K-GEOSOL275.
+
+## Chặng 5: bộ bẫy, chạy trước chặng 3
+Lý do đổi thứ tự: nếu trượt ở đây thì phải sửa lệnh, và lượt đo cuối phải chạy lại. Run `B10-C5-mota-hai`, `B10-C5-soan-hai`.
+
+| Nhãn | Số bài | Bước 3 (Haiku) báo hỏng | Bước 4 (Sonnet) kết luận đúng |
+|---|---|---|---|
+| Thiếu dữ kiện | 20 | 18 | 20 |
+| Không có đáp án | 20 | 19 | 20 |
+| Đối chứng, giải được | 10 | 1 (báo nhầm) | 10, đúng cả đáp số |
+
+- **50 / 50, đạt ngưỡng 48 / 50.** Không lần nào bịa đáp án. 0,83 USD. Khoảng tin cậy 95 % của tỉ lệ thật: 93–100 %.
+- Chưa kiểm: lý do AI nêu có đúng chỗ hỏng không (Helen đọc mẫu). Mỗi bài mới chạy một lần, chỉ 2 câu đúng / sai.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu | (Delivery Lead) Jarvis Main |
+| v1.01 | 2026-12-30 | Thêm chặng 2 vòng 2 và chặng 5 | (Delivery Lead) Jarvis Main |
