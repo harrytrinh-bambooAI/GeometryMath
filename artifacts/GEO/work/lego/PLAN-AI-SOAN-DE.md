@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.17 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.18 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -502,6 +502,11 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 - Trắc nghiệm so theo GIÁ TRỊ của phương án đúng, không so chữ A, B, C, D.
 - Số bước lời giải không còn là điều kiện đạt trọn. Người viết lệnh không được mở T4.
 
+**Đáp án tài liệu cũng có bài sai (30/12/2026 00:52, ghi TRƯỚC khi có đầu ra AI nào).** Trong 68 bài T4C có 3 bài hỏng, Jarvis tính tay lại xác nhận: D066 (tài liệu 45°, đúng là 60°), D068 (đề mâu thuẫn: khoảng cách tâm tới tiếp điểm 8/3, bán kính 4), D015 (dùng điểm không định nghĩa).
+- D015 bỏ khỏi số chấm. D066 chấm theo 60°, báo riêng. D068 chuyển sang bộ bẫy: đúng là phải chỉ ra mâu thuẫn.
+- Trước mỗi lượt đo, một QC không viết yêu cầu giải mù từ `yeu_cau`; lệch tài liệu thì QC thứ hai tính tay. Chỉ sửa đáp án chuẩn khi có lời giải tay chỉ ra chỗ sai; danh sách khoá trước khi gọi API.
+- Sau lượt đo, câu AI lệch đáp án chuẩn vẫn tính TRƯỢT trong số thô. Nếu tính tay cho thấy chuẩn sai thì ghi ở số thứ hai; báo cả hai số.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -523,3 +528,4 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 | v1.15 | 2026-12-30 | 30/12/2026 00:28: B10 đổi trọng tâm: dạng có sẵn thì tìm kho, AI chỉ soạn dạng chưa có; thử bằng cách giấu dạng; ước tiền giảm còn 22–46 USD (lời Harry) | (Delivery Lead) Jarvis Main |
 | v1.16 | 2026-12-30 | 30/12/2026 00:33: B10 chốt hướng validate bằng bài thật có đáp án, phủ đủ khoảng 50 dạng, chạy lặp, bài bẫy; 1.250 lượt, 56–125 USD (lời Harry) | (Delivery Lead) Jarvis Main |
 | v1.17 | 2026-12-30 | 30/12/2026 00:42: B10 ghi số bài thật có (323 + 68), ngưỡng theo tỉ lệ, cách xử lý chương trình cũ và ý chứng minh | (Delivery Lead) Jarvis Main |
+| v1.18 | 2026-12-30 | 30/12/2026 00:52: B10 thêm luật xử lý bài có đáp án tài liệu sai, ghi trước khi đo | (Delivery Lead) Jarvis Main |
