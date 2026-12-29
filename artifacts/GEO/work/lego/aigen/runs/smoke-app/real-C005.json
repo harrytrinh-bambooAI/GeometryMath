@@ -1,0 +1,68 @@
+{
+ "phieu": "C005",
+ "layers": {
+  "H": "H.HOP",
+  "D": "D.TUG.BH",
+  "Q": "Q.DUNG"
+ },
+ "session": "01a2c2b7-3a05-759e-9705-291a6a21b404",
+ "http": 200,
+ "giay": 16.7,
+ "luot_goi": [
+  {
+   "id": 344,
+   "purpose": "lego_create",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "soan_cau.v1.03",
+   "tokens_in": 14660,
+   "tokens_out": 1612,
+   "cost_micro_usd": 52533,
+   "latency_ms": 10176,
+   "status": "ok",
+   "usd_ghi_so": 0.052533
+  },
+  {
+   "id": 345,
+   "purpose": "lego_create",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "cham_cau.v1.01",
+   "tokens_in": 10809,
+   "tokens_out": 847,
+   "cost_micro_usd": 35376,
+   "latency_ms": 5347,
+   "status": "ok",
+   "usd_ghi_so": 0.035376
+  }
+ ],
+ "usd": 0.087909,
+ "noi": null,
+ "draft": {
+  "id": "01a2c2b7-7b6b-7632-87c3-91365426eef1",
+  "stem": "Cho hình hộp đứng $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình bình hành với $AB=a$, $AD=2a$, $BD=a\\sqrt3$. Biết $BD'=a\\sqrt7$. Tính thể tích $V$ của khối hộp đã cho.\nA. $\\dfrac{2\\sqrt3a^3}{3}$\nB. $4a^3$\nC. $2\\sqrt3a^3$\nD. $\\sqrt3a^3$",
+  "parts": [],
+  "answer": "C",
+  "solution": "Tam giác $ABD$ có $AB^2+BD^2=a^2+3a^2=4a^2=AD^2$ nên tam giác $ABD$ vuông tại $B$.\nDiện tích hình bình hành đáy là $S_{ABCD}=2S_{ABD}=AB\\cdot BD=a\\cdot a\\sqrt3=a^2\\sqrt3$.\nVì hình hộp đứng nên $DD'\\perp(ABCD)$, suy ra $DD'\\perp BD$, tức là tam giác $BDD'$ vuông tại $D$.\nDo đó $DD'=\\sqrt{BD'^2-BD^2}=\\sqrt{7a^2-3a^2}=2a$.\nThể tích khối hộp là $V=S_{ABCD}\\cdot DD'=a^2\\sqrt3\\cdot 2a=2\\sqrt3a^3$.\nVậy $V=2\\sqrt3a^3$, chọn C.",
+  "solutionSource": "ai",
+  "confirmed": 0,
+  "threshold": 3,
+  "machine": "ok",
+  "machineNote": "Máy tính lại đúng đáp số, và AI giải lại độc lập cũng ra như vậy.",
+  "proposal": null,
+  "undoSteps": 0,
+  "solutionStale": false,
+  "staleSolution": null,
+  "staleAnswer": null,
+  "myVerdict": null,
+  "reported": false,
+  "aiComposed": true,
+  "solutionOrigin": "ai",
+  "gradeWarning": null,
+  "figureNotice": null,
+  "flag": null,
+  "warnings": null,
+  "answerPrinted": null,
+  "gen": true
+ },
+ "tra_ve": null,
+ "tin_tro_ly": []
+}

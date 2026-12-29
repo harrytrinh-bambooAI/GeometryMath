@@ -600,3 +600,10 @@
 {"run_id": "t3-do2-sonnet", "model": "claude-sonnet-5-6", "usd": 0.028074, "gio": "2026-12-29 15:09:26"}
 {"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.055153, "gio": "2026-12-29 21:41:30"}
 {"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.036004, "gio": "2026-12-29 21:41:30"}
+{"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.052533, "gio": "2026-12-29 23:52:16"}
+{"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.035376, "gio": "2026-12-29 23:52:16"}
+{"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.025113, "gio": "2026-12-29 23:52:38"}
+{"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.009432, "gio": "2026-12-29 23:52:38"}
+{"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.014743, "gio": "2026-12-29 23:52:59"}
+{"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.020131, "gio": "2026-12-29 23:52:59"}
+{"run_id": "smoke-app", "model": "claude-sonnet-5-6", "usd": 0.00937, "gio": "2026-12-29 23:52:59"}

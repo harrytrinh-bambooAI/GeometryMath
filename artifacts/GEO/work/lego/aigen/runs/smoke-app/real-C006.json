@@ -1,0 +1,68 @@
+{
+ "phieu": "C006",
+ "layers": {
+  "H": "H.CHOP.TUG",
+  "D": "D.TUG.VUONG",
+  "Q": "Q.DEU"
+ },
+ "session": "01a2c2b7-83e7-73d8-9719-f09dc842699f",
+ "http": 200,
+ "giay": 20.0,
+ "luot_goi": [
+  {
+   "id": 346,
+   "purpose": "lego_create",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "soan_cau.v1.03",
+   "tokens_in": 14752,
+   "tokens_out": 2256,
+   "cost_micro_usd": 25113,
+   "latency_ms": 14792,
+   "status": "ok",
+   "usd_ghi_so": 0.025113
+  },
+  {
+   "id": 347,
+   "purpose": "lego_create",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "cham_cau.v1.01",
+   "tokens_in": 10753,
+   "tokens_out": 802,
+   "cost_micro_usd": 9432,
+   "latency_ms": 5104,
+   "status": "ok",
+   "usd_ghi_so": 0.009432
+  }
+ ],
+ "usd": 0.034545,
+ "noi": null,
+ "draft": {
+  "id": "01a2c2b7-d203-74d1-ad98-a0ad23d9b536",
+  "stem": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a$ và cạnh bên bằng $a$. Tính góc giữa hai đường thẳng $SA$ và $CD$.\nA. $45^\\circ$\nB. $60^\\circ$\nC. $90^\\circ$\nD. $30^\\circ$",
+  "parts": [],
+  "answer": "B",
+  "solution": "Vì $S.ABCD$ là hình chóp tứ giác đều nên đáy $ABCD$ là hình vuông, do đó $CD\\parallel AB$.\nSuy ra góc giữa $SA$ và $CD$ bằng góc giữa $SA$ và $AB$.\nXét mặt bên $SAB$, ta có $SA=SB=a$ (cạnh bên) và $AB=a$ (cạnh đáy).\nDo đó tam giác $SAB$ đều, nên $\\widehat{SAB}=60^\\circ$.\nGóc $\\widehat{SAB}$ là góc nhọn nên $(SA,CD)=(SA,AB)=60^\\circ$, chọn B.\nVậy góc giữa $SA$ và $CD$ bằng $60^\\circ$, chọn B.",
+  "solutionSource": "ai",
+  "confirmed": 0,
+  "threshold": 3,
+  "machine": "ok",
+  "machineNote": "Máy tính lại đúng đáp số, và AI giải lại độc lập cũng ra như vậy.",
+  "proposal": null,
+  "undoSteps": 0,
+  "solutionStale": false,
+  "staleSolution": null,
+  "staleAnswer": null,
+  "myVerdict": null,
+  "reported": false,
+  "aiComposed": true,
+  "solutionOrigin": "ai",
+  "gradeWarning": null,
+  "figureNotice": null,
+  "flag": null,
+  "warnings": null,
+  "answerPrinted": null,
+  "gen": true
+ },
+ "tra_ve": null,
+ "tin_tro_ly": []
+}

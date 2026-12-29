@@ -1,0 +1,83 @@
+{
+ "phieu": "C010",
+ "layers": {
+  "H": "H.HOP",
+  "D": "D.TUG.BH",
+  "Q": "Q.KHONG"
+ },
+ "session": "01a2c2b7-da26-73d4-b868-79387944cd0d",
+ "http": 200,
+ "giay": 15.7,
+ "luot_goi": [
+  {
+   "id": 348,
+   "purpose": "lego_understand",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "a2",
+   "tokens_in": 5793,
+   "tokens_out": 281,
+   "cost_micro_usd": 14743,
+   "latency_ms": 2643,
+   "status": "ok",
+   "usd_ghi_so": 0.014743
+  },
+  {
+   "id": 349,
+   "purpose": "lego_create",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "soan_cau.v1.03",
+   "tokens_in": 14611,
+   "tokens_out": 1786,
+   "cost_micro_usd": 20131,
+   "latency_ms": 10647,
+   "status": "ok",
+   "usd_ghi_so": 0.020131
+  },
+  {
+   "id": 350,
+   "purpose": "lego_create",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "cham_cau.v1.01",
+   "tokens_in": 10717,
+   "tokens_out": 803,
+   "cost_micro_usd": 9370,
+   "latency_ms": 5002,
+   "status": "ok",
+   "usd_ghi_so": 0.00937
+  }
+ ],
+ "usd": 0.044244,
+ "noi": "trả lời ngắn",
+ "draft": {
+  "id": "01a2c2b8-2218-743a-b39e-9b6280217fa0",
+  "stem": "Cho hình hộp $ABCD.A'B'C'D'$. Đường chéo $AC'$ cắt mặt phẳng $(A'BD)$ tại điểm $G$. Tính tỉ số $\\dfrac{GC'}{GA}$.",
+  "parts": [],
+  "answer": "2",
+  "solution": "Gọi $O$ là giao điểm của $AC$ và $BD$. Vì đáy $ABCD$ là hình bình hành nên $O$ là trung điểm của $AC$, và $(A'BD)\\cap(AA'C'C)=A'O$.\nTrong mặt phẳng $(AA'C'C)$, đường thẳng $AC'$ cắt $A'O$ tại một điểm thuộc $(A'BD)$, nên điểm đó chính là $G$.\nVì $AA'C'C$ là hình bình hành nên $AO\\parallel A'C'$ và $AO=\\dfrac12AC=\\dfrac12A'C'$.\nDo $AO\\parallel A'C'$ nên hai tam giác $GAO$ và $GC'A'$ đồng dạng, suy ra $\\dfrac{GA}{GC'}=\\dfrac{AO}{C'A'}=\\dfrac12$.\nVậy $\\dfrac{GC'}{GA}=2$.",
+  "solutionSource": "ai",
+  "confirmed": 0,
+  "threshold": 3,
+  "machine": "ok",
+  "machineNote": "AI giải lại độc lập ra cùng đáp án. Câu này máy không tính lại được, thầy cô nên xem kỹ.\nĐề được soạn theo các điều kiện đã chọn. Số liệu hoặc yêu cầu riêng thầy cô gõ có thể chưa được dùng; thầy cô xem lại đề, cần thì bấm \"Chỉnh đề\" để sửa.",
+  "proposal": null,
+  "undoSteps": 0,
+  "solutionStale": false,
+  "staleSolution": null,
+  "staleAnswer": null,
+  "myVerdict": null,
+  "reported": false,
+  "aiComposed": true,
+  "solutionOrigin": "ai",
+  "gradeWarning": null,
+  "figureNotice": null,
+  "flag": null,
+  "warnings": null,
+  "answerPrinted": null,
+  "gen": true
+ },
+ "tra_ve": null,
+ "tin_tro_ly": [
+  "Hỏi về đại lượng nào?",
+  "Đề được soạn theo các điều kiện đã chọn. Số liệu hoặc yêu cầu riêng thầy cô gõ có thể chưa được dùng; thầy cô xem lại đề, cần thì bấm \"Chỉnh đề\" để sửa."
+ ]
+}
