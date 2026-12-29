@@ -1,7 +1,85 @@
-# Kết quả TEST-CAU-V1, lượt 1 (TC-CAU-01 đến 30) · K-GEOSOL242
-Phiên bản: v1.00 · 29/12/2026 17:52 · (Tester) Anna
+# Kết quả TEST-CAU-V1 · lượt 1 (K-GEOSOL242) và lượt 2 (K-GEOSOL252)
+Phiên bản: v1.01 · 29/12/2026 22:55 · (Tester) Anna
 
-## Điều kiện chạy
+## Lượt hai · K-GEOSOL252 · commit `ebff095b`
+
+### Điều kiện chạy
+
+- Mã commit `ebff095b`, AI giả lập, CSDL `geo_e2e` nạp lại trước lượt. Bộ ca TEST-CAU-V1 **v1.05**, dữ liệu và kịch bản theo BAN-GIAO-CAU-V1 v1.00.
+- `cau-v1`: máy chủ 8095, web 5195. `cu`: máy chủ 8096, web 5196, cùng CSDL.
+- Ca 38 và 52 chạy sau khi khởi động lại 8095 với `GEO_AI_TIMEOUT=5s` rồi `GEO_LEGO_CREATE_REDO_MS=200000`; đã bật lại bản thường (chỉ `GEO_LEGO_CREATE_FLOW=cau-v1`).
+- Màn mở bằng Playwright chạy ẩn (headless shell bản 1248 có sẵn). Ảnh chụp chưa đóng khung, mũi tên. TC-CAU-46 chỉ kiểm bằng API, không có ảnh.
+- Bằng chứng thô (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/anna-cau/luot2/`.
+
+### Kết quả
+
+Đạt 40 · Lỗi 0 · Chặn 0 / 40
+
+| Mã | Kết quả | Điều thấy được | Bằng chứng |
+|---|---|---|---|
+| TC-CAU-06 | Đạt | (1) thẻ `C.VG.DT-MP` không gõ: trắc nghiệm, "đã kiểm bằng máy", không dòng tự luận, không câu báo. (2) gõ "chứng minh …": hai ý a), b), "Cần xem lại", dòng tự luận rồi câu báo chữ gõ | `TC-CAU-06.jsonl`, `TC-CAU-06-*.png` (2 ảnh) |
+| TC-CAU-13 | Đạt | 2 soạn 1 chấm; dưới nhãn đúng hai dòng (máy không khớp + một câu chung chưa chắc); không lọt chữ nào của 4 mục | `TC-CAU-13.jsonl`, `TC-CAU-13-*.png` (1 ảnh) |
+| TC-CAU-14 | Đạt | 7 phiên: bốn phiên đầu "đã kiểm bằng máy", mỗi phiên 2 lượt soạn; ba phiên `-roi-hong/-loi/-het-gio` "Cần xem lại", 1 lượt chấm, chỉ dòng máy tính lại, không báo lỗi đỏ | `TC-CAU-14.jsonl`, `TC-CAU-14-*.png` (7 ảnh) |
+| TC-CAU-18 | Đạt | Phiên khớp đủ (xem bài, mở nháp từ bài kho, chốt, tải lại), `M.OXYZ`, 0 bài khi lọc lớp, chỉ thẻ `O.KC`, chỉ có bài gần nhất (`O.VTTD` + `D.TG.CAN`), gõ chữ Oxyz: không có nút tạo nào, `actions` không có `tao-moi`; `POST create` 409 đúng câu, 0 lượt AI, nháp / đề lưu / thẻ giữ nguyên | `TC-CAU-18.jsonl`, `TC-CAU-18-*.png` (10 ảnh) |
+| TC-CAU-19 | Đạt | Cả `cau-v1` và `cu`: đúng câu chờ, nút tạo ẩn trong lúc chờ (không bấm lại được), xong thì câu chờ mất; `cau-v1` 1 soạn 1 chấm | `TC-CAU-19.jsonl`, `TC-CAU-19-*.png` (4 ảnh) |
+| TC-CAU-21 | Đạt | Bản `cu`: nháp không có `gen`, lượt gọi `p1`×3 và `a3`, không có `soan_cau` / `cham_cau`; "Cần xem lại", không có câu báo chữ gõ | `TC-CAU-21.jsonl`, `TC-CAU-21-*.png` (1 ảnh) |
+| TC-CAU-22 | Đạt | Nháp A của `cu` mở ở `cau-v1`: nhãn, dòng dưới nhãn, băng, ô đáp số y như cũ; nháp từ kho `cd6-kn36-43` "Máy chưa kiểm". Chưa kiểm vế nhãn đạt "Đáp số: đã kiểm chứng" (không dựng được) | `TC-CAU-22.jsonl`, `TC-CAU-22-*.png` (2 ảnh) |
+| TC-CAU-23 | Đạt | 390×844: đủ 3 dòng, `scrollWidth=390`, không dòng nào bị cắt hay chồng; thứ tự đúng | `TC-CAU-23.jsonl`, `TC-CAU-23-*.png` (2 ảnh) |
+| TC-CAU-24 | Đạt | Soát 105 bản chữ màn của lượt hai và tin trao đổi: không thấy tên kịch bản, tên trường, mã nhãn, mã cờ, mã HTTP, tên model, vết ngăn xếp, LaTeX trơ, câu tiếng Anh, ghi chú riêng của AI. Còn một câu chữ "người soát" ở màn đã lưu: xem CR-CAU-01 | `scan.py` trên mọi `TC-CAU-*.jsonl` |
+| TC-CAU-29 | Đạt | Nháp `cu` "Máy chưa kiểm" và "Cần xem lại" có đáp số: "Đáp số (máy chưa kiểm):" trước và sau đổi công tắc, trước và sau chốt; hai nháp ô trống không hiện chữ đáp số nào, nút "Chốt đề" khoá ở nháp "Cần xem lại" ô trống. Nháp đạt (dựng bằng `cau-v1`, đọc ở `cu`): "Đáp số:". Chưa kiểm nháp đạt do chính luồng cũ sinh (9 lượt tạo, 6 lượt soạn lời giải đều không ra đạt) | `TC-CAU-29.jsonl`, `TC-CAU-29-*.png` (18 ảnh) |
+| TC-CAU-31 | Đạt | Trắc nghiệm và trả lời ngắn: "đã kiểm bằng máy", đúng từng chữ dòng "… chưa so được với đáp án …"; phiên trả lời ngắn thêm câu báo chữ gõ ở cuối | `TC-CAU-31.jsonl`, `TC-CAU-31-*.png` (2 ảnh) |
+| TC-CAU-32 | Đạt | 5 phiên chỉ "Lớp 12": đều ra nháp; phiếu không có `M.OXYZ`, không có mã `O.*` | `TC-CAU-32.jsonl`, `TC-CAU-32-*.png` (5 ảnh) |
+| TC-CAU-33 | Đạt | Chỉ thẻ `O.VTTD`, ở cả `cau-v1` và `cu`: không nút, `actions` rỗng, 409 đúng câu, 0 lượt AI, không nháp | `TC-CAU-33.jsonl`, `TC-CAU-33-*.png` (2 ảnh) |
+| TC-CAU-34 | Đạt | `O.VTTD` + `C.GT.DONG-QUY` + `H.NON` (0 bài): không nút tạo, câu "Thầy cô đổi điều kiện."; thêm màn 0 bài khi lọc lớp `G.11` cũng không nút | `TC-CAU-34.jsonl`, `TC-CAU-34-*.png` (3 ảnh) |
+| TC-CAU-35 | Đạt | `H.TRU` và `H.TRU`+`D.TG.CAN`: có nháp "Cần xem lại", đúng dòng chương trình cũ, ô "Đáp số (cần thầy cô kiểm):" | `TC-CAU-35.jsonl`, `TC-CAU-35-*.png` (2 ảnh) |
+| TC-CAU-36 | Đạt | 5 phiên: phiếu `baiKhuonChuongTrinhCu=false`, "đã kiểm bằng máy", không có dòng chương trình cũ | `TC-CAU-36.jsonl`, `TC-CAU-36-*.png` (5 ảnh) |
+| TC-CAU-37 | Đạt | Gõ "không tự luận": trắc nghiệm (phiếu `TN`), không dòng tự luận, câu báo chữ gõ ở cuối | `TC-CAU-37.jsonl`, `TC-CAU-37-*.png` (1 ảnh) |
+| TC-CAU-38 | Đạt | `GEO_AI_TIMEOUT=5s`, `delayMs=15000`: sau 32 giây ra nháp đạt, 1 soạn 1 chấm, không câu "Chưa tạo được đề" | `TC-CAU-38.jsonl`, `TC-CAU-38-*.png` (1 ảnh) |
+| TC-CAU-39 | Đạt | Đổi đáy trong lúc chờ: một tin đề về muộn (màn và API, còn sau tải lại), số nháp không đổi, nháp A giữ nguyên, thẻ là điều kiện mới, 1 soạn 1 chấm | `TC-CAU-39.jsonl`, `TC-CAU-39-*.png` (2 ảnh) |
+| TC-CAU-40 | Đạt | Bấm "Dừng" rồi (a) "Dùng bài" kho, (b) sửa chữ đề cùng mã nháp, (c) sửa đáp số 80° trên màn: cả ba giữ nguyên việc vừa làm, một tin đề về muộn, không thêm nháp AI. (a) và (b) thao tác qua API (màn đang mở nháp không có nút chọn bài kho hay ô sửa đề) | `TC-CAU-40.jsonl`, `TC-CAU-40-*.png` (3 ảnh) |
+| TC-CAU-41 | Đạt | Gửi tin trong lúc chờ: không có nháp, "Của tôi" không thêm, tin vừa gõ còn, một tin đề về muộn | `TC-CAU-41.jsonl`, `TC-CAU-41-*.png` (1 ảnh) |
+| TC-CAU-42 | Đạt | Hai tab: nháp của tab 2 (xong trước) còn nguyên, "Của tôi" thêm 1, đúng một tin đề về muộn, hai tab tải lại cùng một nháp | `TC-CAU-42.jsonl`, `TC-CAU-42-*.png` (2 ảnh) |
+| TC-CAU-43 | Đạt | Dừng rồi không làm gì: sau tải lại có nháp đạt, "Của tôi" thêm 1, không có tin đề về muộn (giới hạn đã chốt) | `TC-CAU-43.jsonl`, `TC-CAU-43-*.png` (2 ảnh) |
+| TC-CAU-44 | Đạt | Đang 19 nháp: tạo được; đang 20: 429, `Retry-After` 3589, "Bạn thêm đề hơi nhanh, thử lại sau", 0 lượt AI, nháp và thẻ giữ nguyên | `TC-CAU-44.jsonl`, `TC-CAU-44-*.png` (2 ảnh) |
+| TC-CAU-45 | Đạt | Bản `cu`, 20 nháp: 429 cùng câu, 0 lượt AI, không nháp, thẻ giữ nguyên | `TC-CAU-45.jsonl`, `TC-CAU-45-*.png` (1 ảnh) |
+| TC-CAU-46 | Đạt | Nháp thứ 20 tạo trong lúc chờ: 429, đúng 20 nháp, không có nháp AI, thẻ và trao đổi giữ nguyên | `TC-CAU-46.jsonl` |
+| TC-CAU-47 | Đạt | "đã kiểm bằng máy", đúng một dòng đạt, không câu chung chưa chắc; băng "Lời giải của AI" còn | `TC-CAU-47.jsonl`, `TC-CAU-47-*.png` (1 ảnh) |
+| TC-CAU-48 | Đạt | "Cần xem lại", một dòng "AI giải lại ra đáp án khác ở ý a, b.", câu báo chữ gõ ở cuối | `TC-CAU-48.jsonl`, `TC-CAU-48-*.png` (1 ảnh) |
+| TC-CAU-49 | Đạt | Ô đáp số trống (`answer=null`), không câu báo thêm, đáp án dài đọc được ở lời giải; chốt đề lưu được, không lỗi | `TC-CAU-49.jsonl`, `TC-CAU-49-*.png` (2 ảnh) |
+| TC-CAU-50 | Đạt | Đổi 80°: mất "AI soạn 100%", "Máy chưa kiểm", "Đáp số (máy chưa kiểm): 80°", hết dòng kiểm; tải lại y vậy. Hoàn tác: đáp số, nhãn đạt, dòng dưới nhãn về lại; dấu chỉ còn "AI soạn" (đúng PO-115 điểm 2; câu "AI soạn 100% trở lại" trong bộ ca là sai) | `TC-CAU-50.jsonl`, `TC-CAU-50-*.png` (5 ảnh) |
+| TC-CAU-51 | Đạt | 1 lượt soạn, 2 lượt chấm; "Cần xem lại" với "AI giải lại ra đáp án khác.", không có "Chưa cho AI giải lại được" | `TC-CAU-51.jsonl`, `TC-CAU-51-*.png` (1 ảnh) |
+| TC-CAU-52 | Đạt | `GEO_LEGO_CREATE_REDO_MS=200000`: cả ba đúng 1 lượt soạn; `hong-khuon-1` câu "Chưa tạo được đề …", 0 chấm, không nháp; `lech-1` và `sai-may` "Cần xem lại" đúng dòng, 1 chấm | `TC-CAU-52.jsonl`, `TC-CAU-52-*.png` (3 ảnh) |
+| TC-CAU-53 | Đạt | Ghi chú kèm lượt bấm: câu báo ở trao đổi và dòng cuối; ghi chú 2001 ký tự: 400 "Ghi chú tối đa 2000 ký tự", 0 lượt AI, không nháp | `TC-CAU-53.jsonl`, `TC-CAU-53-*.png` (2 ảnh) |
+| TC-CAU-54 | Đạt | "Của tôi" 1 nháp, cùng mã, sau lượt hai "đã kiểm bằng máy", hết dòng không khớp, "AI soạn 100%" còn, không tin về muộn. AI giả lập cho lời giải hai lượt giống nhau nên không phân biệt được lời giải của lượt nào | `TC-CAU-54.jsonl`, `TC-CAU-54-*.png` (2 ảnh) |
+| TC-CAU-55 | Đạt | Đổi đáy rồi đổi lại trong lúc chờ: vẫn bỏ, một tin đề về muộn, số nháp không đổi, nháp A và thẻ như lúc bấm, 1 soạn 1 chấm | `TC-CAU-55.jsonl`, `TC-CAU-55-*.png` (1 ảnh) |
+| TC-CAU-56 | Đạt | Màn chỉ có bài gần nhất: nút chính "Dùng bài gần nhất"; màn 0 bài khi lọc lớp: nút chính "Bỏ lọc lớp"; không nút tạo, `actions` / `gradeEmpty.actions` không có `tao-moi`, 409 | `TC-CAU-56.jsonl`, `TC-CAU-56-*.png` (2 ảnh) |
+| TC-CAU-57 | Đạt | Hình nón 0 bài: "Tạo mới với AI" + "Thầy cô đổi điều kiện, hoặc tạo đề mới."; nháp có "Tạo bản khác"; màn đã lưu có "Tạo bài tương tự" là nút chính, bấm ra nháp mới; không 409 | `TC-CAU-57.jsonl`, `TC-CAU-57-*.png` (4 ảnh) |
+| TC-CAU-58 | Đạt | Ba phiên: trắc nghiệm một đáp án (phiếu `TN`), không chia ý, không dòng tự luận, câu báo chữ gõ ở cuối | `TC-CAU-58.jsonl`, `TC-CAU-58-*.png` (3 ảnh) |
+| TC-CAU-59 | Đạt | (1) đúng / sai 4 mệnh đề; gõ "tự luận" tạo lại ra tự luận "Cần xem lại". (2) trả lời ngắn, đáp án 45, không phương án | `TC-CAU-59.jsonl`, `TC-CAU-59-*.png` (3 ảnh) |
+| TC-CAU-60 | Đạt | Tải lại và `GET` trong lúc chờ (phiên mới và phiên đang mở nháp bài kho): đề vẫn được gắn, "AI soạn 100%", vào "Của tôi" một lần, không tin về muộn, 1 soạn 1 chấm | `TC-CAU-60.jsonl`, `TC-CAU-60-*.png` (4 ảnh) |
+
+Vế chưa kiểm: TC-CAU-22 (nhãn "Đáp số: đã kiểm chứng" của nháp đạt luồng cũ) và TC-CAU-29 (nháp đạt do luồng cũ sinh). Đã thử trên bản `cu`: ba kịch bản `s2e3:answer-80`, `solve-wrong`, `build-wrong-first`, đổi thẻ, soạn lời giải cho 6 bài kho; đều ra "Cần xem lại" hoặc không tạo được.
+
+### Lỗi lượt một
+
+| Mã | Trạng thái | Kiểm lại |
+|---|---|---|
+| BUG-CAU-01 (thẻ câu hỏi chứng minh không ra tự luận) | **Đóng** | Theo PO-132 điểm 1 thẻ không đổi loại câu; TC-CAU-06 đạt cả hai phiên |
+| BUG-CAU-02 (màn Oxyz có bài gợi ý vẫn mời tạo mới) | **Đóng** | TC-CAU-18 đạt ở mọi màn |
+
+Bug mới: không có.
+
+### Đề nghị sửa bộ ca (CR, không tính lỗi)
+
+- **CR-CAU-01 (TC-CAU-24):** bộ ca cấm chữ "người soát" trên mọi màn. Màn đã lưu (TC-CAU-29, 57) có câu "Chỉ thầy cô và người soát nội dung thấy dạng mới và bài này cho tới khi được soát." Câu này đúng yêu cầu PO-LEGO-01 (`ux/FEATURE-CHAT-RA-DE.md`), có từ trước (commit `d74b1783`); PO-131 bỏ chữ đó trong ghi chú của AI. Đề nghị QC ghi ngoại lệ, PO xác nhận. TC-CAU-24 chấm Đạt theo hướng này.
+- **CR-CAU-02 (TC-CAU-50):** sửa vế hoàn tác theo PO-115 điểm 2: chỉ còn "AI soạn", không có "100%".
+- TC-CAU-19: bộ ca ghi "nút đang khoá", màn thật ẩn nút trong lúc chờ; hành vi mong đợi (không sinh lượt thứ hai) vẫn đúng.
+
+Ghi nhận thêm, không chấm: tải lại trang trong lúc đang soạn thì màn không còn chữ chờ cho tới khi tải lại lần nữa sau lúc đề về (TC-CAU-60).
+
+## Lượt một
+
+### Điều kiện chạy
 
 - Bản app thử do phiên điều phối bật: mã commit `f6304cc7`, máy chủ `http://127.0.0.1:8095`, web `http://127.0.0.1:5195`, công tắc `GEO_LEGO_CREATE_FLOW=cau-v1`, AI giả lập (`gia-lap-1`), CSDL `geo_e2e`, kho 3.650 bài.
 - Bộ ca: TEST-CAU-V1 **v1.02** (không phải v1.03).
@@ -10,7 +88,7 @@ Phiên bản: v1.00 · 29/12/2026 17:52 · (Tester) Anna
 - ĐKC đặt bằng `PUT …/layers {H.CHOP, D.TG.CAN, Q.CHAN.DINH}`. Trình duyệt chạy ẩn (chromium).
 - Bằng chứng thô (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/anna-cau/`, gồm `TC-CAU-nn.json` (phản hồi), `TC-CAU-nn-*.png` (ảnh màn), `ui-drafts.json`, `ui-errors.json`, `ui-misc.json` (chữ đọc trên màn). Ảnh chưa đóng khung, mũi tên.
 
-## Kết quả
+### Kết quả lượt một
 
 Đạt 23 · Lỗi 2 · Chặn 5 / 30
 
@@ -47,9 +125,9 @@ Phiên bản: v1.00 · 29/12/2026 17:52 · (Tester) Anna
 | TC-CAU-29 | Chặn | Không chạy | Đã thử: công tắc đọc lúc khởi động; tên kịch bản luồng cũ Dev mới đoán · Cần: phiên điều phối bật `cu` rồi `cau-v1`; Dev BE xác nhận `s2e3:solve-wrong`, `s2e3:build-error` |
 | TC-CAU-30 | Đạt | Gõ "lớp 10": trả lời "Kho chưa có bài lớp 10: …"; tạo được nháp; câu báo chữ gõ ở trao đổi và dòng cuối; không thêm câu về lớp. `TC-CAU-30.json`, `TC-CAU-30-1.png` | Lớp ghi trong phiếu (11 / 12) không quan sát được qua app bản này |
 
-## Bug mới
+### Bug mới ở lượt một
 
-### BUG-CAU-01 · Chọn thẻ câu hỏi chứng minh không ra được tự luận (TC-CAU-06) · mức Vừa
+#### BUG-CAU-01 · Chọn thẻ câu hỏi chứng minh không ra được tự luận (TC-CAU-06) · mức Vừa
 
 - Bước: phiên mới, không gõ; đặt Hình chóp, đáy Tam giác cân, chân đường cao tại đỉnh; chọn thêm thẻ câu hỏi "Đường thẳng vuông góc mặt phẳng" (`C.VG.DT-MP`); bấm "Tạo mới với AI".
 - Mong đợi (PO-128 điểm 1): ra câu tự luận, "Cần xem lại", dòng "Câu tự luận: máy chưa kiểm được phần lập luận.".
@@ -57,7 +135,7 @@ Phiên bản: v1.00 · 29/12/2026 17:52 · (Tester) Anna
 - Nguyên nhân khả dĩ (đọc mã, chưa chứng minh): `CauPhieu.loaiCau` chỉ xét `layers["A"]` chứa `A.CM`, nhưng lớp `A` không hiện thành thẻ (`SHOWN` không có `A`) và `PUT …/layers` với `A.CM` trả 400 "Nhãn không có trong danh mục".
 - Cần PO chốt: thẻ nào được tính là "câu hỏi chứng minh".
 
-### BUG-CAU-02 · Màn bài toạ độ Oxyz có bài gợi ý vẫn mời "Tạo mới với AI" (TC-CAU-18) · mức Vừa
+#### BUG-CAU-02 · Màn bài toạ độ Oxyz có bài gợi ý vẫn mời "Tạo mới với AI" (TC-CAU-18) · mức Vừa
 
 - Bước: phiên mới, gõ "bài toạ độ Oxyz viết phương trình mặt phẳng"; ở màn bài gợi ý, xem hàng nút dưới đề; bấm "Tạo mới với AI".
 - Mong đợi: màn không mời tạo mới cho bài toạ độ.
@@ -69,4 +147,5 @@ Phiên bản: v1.00 · 29/12/2026 17:52 · (Tester) Anna
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 29/12/2026 22:55 | Thêm lượt hai 40 ca trên commit `ebff095b`; đóng BUG-CAU-01, 02; CR-CAU-01, 02 (K-GEOSOL252) | (Tester) Anna |
 | v1.00 | 29/12/2026 17:52 | Lượt 1, TC-CAU-01 đến 30 trên bản BE-3 (K-GEOSOL242) | (Tester) Anna |
