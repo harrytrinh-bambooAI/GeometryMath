@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Dựng chữ lệnh gửi model và dữ liệu vào cho các phép đo AI soạn đề. Không gọi AI.
-Phiên bản: v1.00 · 2026-12-29 · (Tech Lead) Ben
+Phiên bản: v1.01 · 2026-12-29 · (Tech Lead) Ben
 Chạy:
-  python3 build_lenh.py build      prompts/<lệnh>.md -> prompts/out/<lệnh>.system.txt (điền {{VI_DU}}, {{BANG_MA}})
+  python3 build_lenh.py build      mọi prompts/<lệnh>.md -> prompts/out/<lệnh>.system.txt (điền {{VI_DU}}, {{BANG_MA}})
   python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>]
                                    -> runs/<run_id>/meta.json và runs/<run_id>/in/<ma>.json
   python3 build_lenh.py selftest   thoát 0 khi mẫu đúng, tin người dùng không lộ bài mốc, lệnh không còn chỗ chèn
 do1 = giải bài mốc (cham_cau) · do2 = soạn theo phiếu (soan_cau) · cham = giải câu AI soạn (cham_cau, cần --tu).
-Lịch sử: v1.00 · 2026-12-29 · bản đầu · Ben
+Tệp lệnh: <soan_cau|cham_cau>.vM.NN.md, mỗi bản một tệp. Sửa lệnh = chép bản mới nhất sang số kế tiếp rồi sửa ở đó;
+build từ chối dựng lại một bản đã có run dùng mà chữ khác đi. --lenh bỏ trống thì lấy bản số lớn nhất.
+Lịch sử: v1.01 · 2026-12-29 · tên lệnh theo vM.NN, chọn bản mới nhất, khoá bản đã có run · Ben
+         v1.00 · 2026-12-29 · bản đầu · Ben
 """
 import argparse, copy, hashlib, json, math, re, sys, tempfile
 from pathlib import Path
@@ -17,8 +20,9 @@ import check_cau
 HERE = Path(__file__).resolve().parent
 PROMPTS, OUT, RUNS = HERE / 'prompts', HERE / 'prompts' / 'out', HERE / 'runs'
 BENCH, PHIEU = HERE / 'BENCH-100.jsonl', HERE / 'PHIEU-100.jsonl'
-SCHEMA = {'soan_cau.v1': 'cau.v1.schema.json', 'soan_cau.p0': 'cau.v1.schema.json', 'cham_cau.v1': 'cham.v1.schema.json'}
-LENH = {'do1': ['cham_cau.v1'], 'do2': ['soan_cau.v1', 'soan_cau.p0'], 'cham': ['cham_cau.v1']}
+HO = {'do1': 'cham_cau', 'do2': 'soan_cau', 'cham': 'cham_cau'}
+SCHEMA = {'soan_cau': 'cau.v1.schema.json', 'cham_cau': 'cham.v1.schema.json'}
+TEN_LENH = re.compile(r'(soan_cau|cham_cau)\.(?:v(\d+)\.(\d\d)|p0)')
 TEN_LOAI = {'TN': 'trắc nghiệm 4 phương án', 'DS': 'đúng / sai 4 mệnh đề', 'TLN': 'trả lời ngắn', 'TL': 'tự luận'}
 LOP_NHAN = 'MHDQKEXACPO'  # bỏ V, G: nhãn của lời giải, người chấm không gắn
 FACETS = {f['id']: f for f in check_cau.TAX['facets']}
@@ -32,6 +36,27 @@ def sha(b):
 
 def rows(path):
     return [json.loads(l) for l in path.read_text(encoding='utf-8').splitlines() if l.strip()]
+
+
+# ---------- các bản lệnh ----------
+def lenh_co(ho=None):
+    """Tên mọi bản lệnh có tệp nguồn (của một họ), bản số nhỏ trước; p0 đứng đầu."""
+    ten = [f.name[:-3] for f in PROMPTS.glob('*.md')]
+    if la := [t for t in ten if not TEN_LENH.fullmatch(t)]:
+        sys.exit(f'tên tệp lệnh phải dạng soan_cau.v1.01.md: {la}')
+    return sorted((t for t in ten if ho in (None, t.split('.')[0])), key=lambda t: [int(x or -1) for x in TEN_LENH.fullmatch(t).groups()[1:]])
+
+
+def lenh_da_chay(runs=RUNS):
+    """{(tên lệnh, system_sha256): run} của mọi run đang có."""
+    metas = [json.loads(f.read_text(encoding='utf-8')) for f in runs.glob('*/meta.json')]
+    return {(m['lenh'], m['system_sha256']): m['run_id'] for m in metas if 'system_sha256' in m}
+
+
+def kiem_khoa(lenh, s, da_chay):
+    cu = [run for (t, h), run in da_chay.items() if t == lenh and h != sha(s)]
+    if cu:
+        sys.exit(f'{lenh} đã có run dùng ({cu[0]}) mà chữ lệnh khác đi: chép sang số phiên bản mới rồi sửa ở đó')
 
 
 # ---------- phần cố định (system) ----------
@@ -63,8 +88,11 @@ def render(lenh):
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
-    for lenh in SCHEMA:
-        s = render(lenh)
+    ban = {lenh: render(lenh) for lenh in lenh_co()}
+    da_chay = lenh_da_chay()
+    for lenh, s in ban.items():
+        kiem_khoa(lenh, s, da_chay)
+    for lenh, s in ban.items():
         (OUT / f'{lenh}.system.txt').write_text(s, encoding='utf-8')
         # ước lượng thô 2,5 ký tự một token cho tiếng Việt lẫn LaTeX; số thật lấy từ usage của API
         print(f'{lenh}: {len(s)} ký tự · ~{round(len(s) / 2.5)} token (ước lượng) · sha256 {sha(s)}')
@@ -115,9 +143,9 @@ def tins(phep_do, bench, phieu, tu=None):
 
 
 def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS):
-    lenh = lenh or LENH[phep_do][0]
-    if lenh not in LENH[phep_do]:
-        sys.exit(f'phép đo {phep_do} chỉ dùng lệnh {LENH[phep_do]}')
+    lenh = lenh or lenh_co(HO[phep_do])[-1]
+    if lenh not in lenh_co(HO[phep_do]):
+        sys.exit(f'phép đo {phep_do} chỉ dùng lệnh {lenh_co(HO[phep_do])}')
     if (phep_do == 'cham') != bool(tu):
         sys.exit('--tu bắt buộc với cham và chỉ dùng cho cham')
     if tu and not (runs / tu / 'out').is_dir():
@@ -136,7 +164,7 @@ def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS):
     for ma, u in users.items():
         (d / 'in' / f'{ma}.json').write_text(json.dumps({'ma': ma, 'user': u}, ensure_ascii=False), encoding='utf-8')
     meta = {'run_id': run, 'phep_do': phep_do, 'lenh': lenh, 'system_file': f'prompts/out/{lenh}.system.txt',
-            'schema_file': SCHEMA[lenh], 'tap': tap, 'nguon_run': tu, 'system_sha256': sha(system.read_bytes()),
+            'schema_file': SCHEMA[HO[phep_do]], 'tap': tap, 'nguon_run': tu, 'system_sha256': sha(system.read_bytes()),
             'bench_key': sha(BENCH.read_bytes())}
     if phep_do == 'cham':
         meta['bo_qua'] = bo_qua
@@ -210,7 +238,10 @@ def selftest():
     print(f'mẫu: 4 câu ngoài bộ mốc, qua check_cau; {n_hoi} mục kiem_may tính lại khớp đáp án')
 
     # 2. chữ lệnh
-    for lenh in SCHEMA:
+    for lenh in lenh_co():
+        dau = re.match(r'<!-- (\S+) · Phiên bản: (v\d+\.\d\d) · .*?Lịch sử: (v\d+\.\d\d) · .*?-->', (PROMPTS / f'{lenh}.md').read_text(encoding='utf-8'))
+        assert dau and dau[2] == dau[3], f'{lenh}: thiếu dòng phiên bản, hoặc lệch với Lịch sử'
+        assert lenh in (f'{dau[1]}.{dau[2]}', 'soan_cau.p0'), f'{lenh}: tên tệp lệch dòng phiên bản {dau[2]}'
         s = (OUT / f'{lenh}.system.txt').read_text(encoding='utf-8')
         assert s == render(lenh), f'{lenh}: chưa build lại'
         assert '{{' not in s and '<!--' not in s, lenh
@@ -218,9 +249,17 @@ def selftest():
         for b in bench:  # lệnh không được mang sẵn đề bài mốc
             assert b['de'] not in s, (lenh, b['ma'])
     kinds = json.loads((HERE / 'cau.v1.schema.json').read_text())['properties']['kiem_may']['properties']['hoi']['items']['properties']['kieu']['enum']
-    assert len(kinds) == 11 and all(k in render(l) for k in kinds for l in ('soan_cau.v1', 'soan_cau.p0'))
-    assert all(n[0] in render('cham_cau.v1') for k in LOP_NHAN for n in FACETS[k]['nodes'])
-    print('lệnh: 3 tệp hết chỗ chèn, không có mã hay đề bài mốc; đủ 11 kiểu hỏi, đủ bảng mã')
+    assert len(kinds) == 11 and all(k in render(l) for k in kinds for l in lenh_co('soan_cau'))
+    assert all(n[0] in render(l) for l in lenh_co('cham_cau') for k in LOP_NHAN for n in FACETS[k]['nodes'])
+    moi = lenh_co('soan_cau')[-1]
+    kiem_khoa(moi, 'x', {(moi, sha('x')): 'R', ('soan_cau.khac', sha('y')): 'R2'})
+    try:
+        kiem_khoa(moi, 'x', {(moi, sha('y')): 'R'})
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError('bản lệnh đã có run mà vẫn cho ghi đè')
+    print(f'lệnh: {len(lenh_co())} tệp đúng tên theo phiên bản, hết chỗ chèn, không có mã hay đề bài mốc; đủ 11 kiểu hỏi, đủ bảng mã')
 
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
@@ -228,7 +267,7 @@ def selftest():
 
         # 3. do2: không lộ bài mốc
         ten = '\n'.join(TEN.values())
-        for lenh in LENH['do2']:
+        for lenh in lenh_co('soan_cau'):
             u2 = doc(make_in('do2', 'all', 'T2-' + lenh, lenh, runs=t)[0])
             assert len(u2) == 100
             for b in bench:
@@ -243,6 +282,7 @@ def selftest():
         print('do2: 100 tin cho mỗi lệnh; không trùng 25 ký tự với bài mốc, không mã bài, đổi mọi chữ bài mốc thì tin không đổi')
 
         # 4. do1: có đủ đề, không lộ đáp án hay lời giải
+        assert make_in('do2', 'dev', 'T3', runs=t)[1]['lenh'] == moi != 'soan_cau.p0'
         u1 = doc(make_in('do1', 'all', 'T1', runs=t)[0])
         assert len(u1) == 100
         ban = [nhiem(b, ['code', 'dap_an', 'loi_giai', 'nguon', 'nhan_bai', 'so_buoc', 'nhom', 'ten_nhom']) for b in bench]
@@ -299,10 +339,10 @@ def main():
     sp.add_parser('build')
     sp.add_parser('selftest')
     p = sp.add_parser('in')
-    p.add_argument('--phep-do', required=True, choices=list(LENH))
+    p.add_argument('--phep-do', required=True, choices=list(HO))
     p.add_argument('--tap', required=True, choices=['dev', 'test', 'all'])
     p.add_argument('--run', required=True)
-    p.add_argument('--lenh', choices=list(SCHEMA))
+    p.add_argument('--lenh', choices=lenh_co())
     p.add_argument('--tu')
     a = ap.parse_args()
     if a.cmd == 'in':
