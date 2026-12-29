@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.21 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.22 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -792,6 +792,8 @@ Không có điểm nào cần chủ sản phẩm trả lời.
 
 Áp cho luồng mới (công tắc `cau-v1`). Chữ lệnh đã đo không đổi; app thích nghi theo lệnh.
 
+Bảy điểm còn mở sau mục này: xem PO-129.
+
 | Điểm | Quyết định (TẠM) | Lý do | Cách đổi lại | Mức chắc |
 |---|---|---|---|---|
 | 1 · Loại câu khi thầy cô không nói | **Trắc nghiệm.** Gõ "tự luận" hoặc chọn câu hỏi chứng minh thì ra tự luận bằng luồng mới, luôn "Cần xem lại" | Bộ đo có 57 trắc nghiệm, 27 trả lời ngắn, 16 đúng / sai, 0 tự luận: mặc định phải là loại đã đo. Giữ luồng cũ cho tự luận thì phải nuôi hai luồng và câu ra không qua cổng kiểm nào của luồng mới (bác) | Đổi một mặc định ở chỗ lập phiếu; hoặc công tắc `cu` để về hẳn luồng cũ (chỉ ra tự luận) | Vừa |
@@ -841,9 +843,51 @@ Ai phải đổi gì: Dev BE (BE-3) dùng đúng các chuỗi trên, thay các c
 2. Số liệu gõ tay (ví dụ "SA = a√3/2") chưa được dùng khi tạo mới; app báo và để thầy cô sửa đề. Oxyz vẫn chưa tạo mới được.
 3. "Đã kiểm bằng máy" là kiểm đáp số, không kiểm từng bước; có câu chỉ dựa vào một lượt AI giải lại.
 
+### PO-129 · Bảy điểm còn mở của "Tạo mới với AI" bản mới (29/12; K-GEOSOL230; TEST-CAU-V1 v1.00 mục 5, DESIGN-CHANG-2 v1.00; bổ sung PO-128, không thay; tất cả TẠM; lời Harry thắng)
+
+Chữ lệnh đã đo không đổi. Mọi chuỗi của PO-128 giữ nguyên.
+
+| Điểm | Quyết định (TẠM) | Lý do | Cách đổi lại | Mức chắc |
+|---|---|---|---|---|
+| 1 · "Phiên có chữ gõ" (QC Q1) | Tính **mọi** tin thầy cô đã gửi trong phiên, kể cả tin chỉ gõ "tự luận" hay tin máy đã đọc hết thành điều kiện, và tin gõ khi đang chỉnh bản nháp. Chỉ bấm nút, chọn thẻ thì không tính | Máy không có luật tách chắc phần chữ chưa đọc. Báo thừa chỉ tốn một dòng viết dạng "có thể"; báo thiếu thì số liệu thầy cô gõ mất mà không ai biết (rủi ro High ở PO-128) | Chặng sau thêm luật bỏ cụm đã đọc rồi mới xét phần chữ còn lại | Vừa |
+| 2 · Hai lần hỏng khác kiểu (QC Q2) | Chỉ dùng câu riêng khi **cả hai lần** hỏng cùng một lý do: hai lần sai hình / đáy, hoặc hai lần AI từ chối. Mọi trường hợp trộn: "Chưa tạo được đề. Các điều kiện đã chọn vẫn còn, thầy cô bấm tạo lại." Câu sai hình / đáy không bao giờ thành bản nháp, kể cả khi lần kia hỏng | Câu riêng bảo thầy cô đổi điều kiện; khi chỉ một lần như vậy thì chưa đủ cơ sở, bấm tạo lại là việc đúng | Đổi chỗ chọn câu báo ở máy chủ | Cao |
+| 3 · Lượt soạn lại hết giờ hoặc lỗi (QC Q3) | Không thêm gì về lượt hỏng. Thầy cô thấy các lý do của câu lần 1 (đã qua bước giải lại như điểm 4) | Lượt hỏng không nói gì về đề đang xem; thầy cô không làm được gì khác với thông tin đó | Thêm một dòng ở máy chủ | Cao |
+| 4 · Máy tính lại trượt ở câu được giữ (QC Q4) | **Vẫn cho AI giải lại** mọi câu đem đưa cho thầy cô mà chưa được giải lại, kể cả câu lần 1 được dùng làm dự phòng, khi còn giờ và chưa quá 2 lượt chấm. AI ra khác thì thêm dòng lý do; ra cùng thì chỉ còn "Máy tính lại không khớp đáp số." (không thêm dòng khen). Không còn giờ hoặc lỗi gọi: thêm "Chưa cho AI giải lại được để đối chiếu." Câu lần 1 sắp bị soạn lại thì chưa cần giải | Khi đáp số có vấn đề, ý kiến thứ hai giúp thầy cô biết sai ở đâu; câu gần trùng kho mà chưa giải lại thì không được để thầy cô tưởng đáp số đã đối chiếu. Giá khoảng 0,7 xu và 7 giây, chỉ ở ca trượt (60 phiếu thử: 27 / 27 câu có phép tính đều khớp) | Bỏ lượt chấm ở nhánh trượt cổng 2 | Vừa |
+| 5 · Ô đáp số của nháp luồng mới (Dev FE) | Đạt: **"Đáp số:"**. Cần xem lại: **"Đáp số (cần thầy cô kiểm):"**, giữ kiểu ô chưa kiểm. Nháp luồng cũ và trạng thái "Máy chưa kiểm" giữ "Đáp số (máy chưa kiểm):" | "Máy chưa kiểm" sai khi dòng dưới nhãn nói máy đã tính lại và thấy lệch. Chữ mới đúng với mọi lý do, kể cả tự luận và gần trùng | Đổi một chuỗi ở web | Cao |
+| 6 · Chữ chờ khi công tắc về luồng cũ (Dev FE) | **Giữ** "AI đang soạn và kiểm đề, thường khoảng nửa phút, có khi lâu hơn…" cho cả hai luồng | Luồng cũ cũng có bước giải và kiểm (DESIGN-CHANG-2 mục 1, bước 8) nên câu không nói sai; không hứa bốn cổng. Web không phải biết công tắc | Web nhận thêm cờ luồng rồi chọn chữ | Vừa; chưa đo thời gian luồng cũ |
+| 7 · Thầy cô nói "lớp 10" rồi bấm tạo | **Không chặn, không thêm dòng mới.** Tạo theo phiếu như thường (lớp của bài khuôn, không có thì 11); câu báo chữ gõ hiện như điểm 1 | Tra PO-110 và PO-115 điểm 3: không có thẻ "Lớp 10", nên phiên không bao giờ "đang lọc lớp 10"; lúc gõ, thầy cô đã được trả lời "Kho chưa có bài lớp 10: hình học không gian bắt đầu từ lớp 11." PO-116 điểm 3: lệch lớp thì không chặn. Câu "không phải lớp N đang lọc" không áp vì không có N. Không trái PO-110, 113, 116, 118 | Thêm một câu báo ở máy chủ khi phiên có "lớp 10" | Vừa |
+
+**Chữ đã chốt**
+
+Mới (1 chuỗi, ô đáp số của nháp luồng mới "Cần xem lại"):
+- "Đáp số (cần thầy cô kiểm):"
+
+Đổi: không chuỗi nào. Chuỗi dùng lại, giữ nguyên văn:
+- "Đáp số:"
+- "Đáp số (máy chưa kiểm):"
+- "Chưa tạo được đề. Các điều kiện đã chọn vẫn còn, thầy cô bấm tạo lại."
+- "AI không soạn được đề với yêu cầu này. Thầy cô đổi điều kiện rồi tạo lại."
+- "Máy tính lại không khớp đáp số."
+- "Chưa cho AI giải lại được để đối chiếu."
+- "AI đang soạn và kiểm đề, thường khoảng nửa phút, có khi lâu hơn…"
+
+**Ai phải đổi gì**
+
+| Ai | Việc |
+|---|---|
+| Dev BE (BE-3) | Điểm 1: câu báo chữ gõ khi phiên có ít nhất một tin thầy cô. Điểm 2: chọn câu báo theo lý do của cả hai lần. Điểm 3, 4: giải lại câu được giữ nếu chưa giải; không giải được thì thêm dòng "Chưa cho AI giải lại được…". Điểm 7: không làm gì thêm |
+| Dev FE | Điểm 5: nháp `gen` và `machine = review` hiện "Đáp số (cần thầy cô kiểm):", ở bản nháp và màn sau chốt. Điểm 6: không đổi |
+| QC | TC-CAU-03, 04, 05: giữ. Thêm ca Q2 (trộn hai kiểu hỏng thì ra câu "Chưa tạo được đề…"). TC-CAU-14 phiên thứ năm: có lượt chấm cho câu lần 1, vẫn có "Máy tính lại không khớp đáp số.". Thêm ca máy tính lại trượt ở lần 2 (có gọi chấm) và ca chữ ô đáp số theo hai trạng thái |
+
+**Điều phải nói với Harry:**
+1. Nháp "Cần xem lại" của luồng mới ghi "Đáp số (cần thầy cô kiểm):" thay vì "máy chưa kiểm".
+2. Đã gõ bất cứ tin nào (kể cả chỉ "tự luận") thì đề mới có dòng báo chữ gõ có thể chưa được dùng.
+3. Gõ "lớp 10" rồi tạo mới vẫn ra đề theo chương trình lớp 11 / 12, không chặn.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.22 | 2026-12-29 | Thêm PO-129: chốt tạm bảy điểm còn mở của luồng "Tạo mới với AI" bản mới (chữ gõ, hai lần hỏng khác kiểu, giải lại câu được giữ, ô đáp số, chữ chờ, lớp 10); một chuỗi mới; một dòng trỏ ở PO-128 (K-GEOSOL230) | (PO) Mia |
 | v1.21 | 2026-12-29 | Thêm PO-128: chốt tạm loại câu mặc định (trắc nghiệm), chữ gõ tự do (báo rõ, không đưa vào phiếu), giữ chặn Oxyz, chữ nhãn và câu báo của luồng "Tạo mới với AI" bản mới (K-GEOSOL221) | (PO) Mia |
 | v1.20 | 2026-12-29 | Thêm PO-127: lượt bấm 4 không có điểm sửa ngay; BUG-S4-16 vào NỢ-SOL-S4-22; nhận BUG-S4-18, NX-11, NX-12, AC-S4-68, 71; ghi nợ NỢ-SOL-S4-24, 25; danh sách điều phải nói khi demo (K-GEOSOL174) | (PO) Mia |
 | v1.19 | 2026-12-29 | Thêm PO-126: ghi nợ NỢ-SOL-S4-22 (sổ lời giải dùng chung) và 23 (nhãn nguồn ở hai màn thư viện), đổi câu báo "Chưa lưu thay đổi" (thay câu ở PO-125 điểm 2); nhận BUG-S4-14, 15, AC-S4-149; mở rộng NỢ-SOL-S4-21 (K-GEOSOL166) | (PO) Mia |
