@@ -1,0 +1,81 @@
+{"ma": "E163", "ket_luan": "co-dap-an", "dap_so": {"1": "phát biểu (3) sai: MG' ∥ (BCC'B')"}, "cach": "MG ∥ BC (AM=2MC), GG' ∥ BB' nên (MGG') ∥ (BCC'B'), MG' không có điểm chung với (BCC'B'); (1),(2),(4) đúng. Kiểm toạ độ."}
+{"ma": "E164", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "đường thẳng qua G1 song song BC"}, "cach": "(G1G2G3) ∥ (BCD) nên cắt (ABC) theo đường qua G1 ∥ BC. Kiểm toạ độ."}
+{"ma": "E165", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "N' là trung điểm A'C'; MNN'M' là hình bình hành"}, "cach": "MN ∥ BC, MM' ∥ BB'; giao tuyến với (A'B'C') qua M' song song MN nên N' là trung điểm; MN và M'N' song song và bằng nhau."}
+{"ma": "E166", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "AN/NC = 2"}, "cach": "Chiếu theo phương (AFD) lên AB: A→0, B và E→1 nên M→2/3; C→1 nên AN/AC = 2/3."}
+{"ma": "E167", "ket_luan": "co-dap-an", "dap_so": {"a": "đường thẳng qua S song song AB (và CD)", "b": "chứng minh được", "c": "chứng minh được", "d": "K là trung điểm DI (K = DI ∩ (SAC)); KD/KI = 1"}, "cach": "Toạ độ A(0,0,0), B(3,0,0), D(1,2,0), C(2,2,0), S(1,1,3): giải D+t(I−D) thuộc (SAC) được t = 1/2; (DMN) ∥ (SBC) kiểm bằng pháp tuyến."}
+{"ma": "E168", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (3) sai: (BDD'B') không ∥ (ACC'A')"}, "cach": "Hai mặt chéo cắt nhau theo đường nối tâm hai đáy; ba cặp còn lại là mặt đối diện."}
+{"ma": "E169", "ket_luan": "co-dap-an", "dap_so": {"1": "phát biểu (4) sai: (BA'D') không ∥ (ADC')"}, "cach": "(BA'D') = (BCD'A'), (ADC') = (ADC'B'); hai mặt chéo này cắt nhau. (1),(2),(3) đúng."}
+{"ma": "E170", "ket_luan": "co-dap-an", "dap_so": {"1": "(BC'D)"}, "cach": "AB' ∥ DC', B'D' ∥ BD. Duyệt mọi bộ ba đỉnh, chỉ (BDC') song song (AB'D')."}
+{"ma": "E171", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "tứ giác QEFR: E ∈ AB với QE ∥ SB, F ∈ CD với EF ∥ BN, R ∈ SD với FR ∥ SN (QR ∥ PD)", "c": "hình thang MNHK, K là trung điểm SB, H là trung điểm SC (MN ∥ HK, HK = MN/2)"}, "cach": "BN ∥ DM, SB ∥ PM nên (SBN) ∥ (DPM). Dựng các giao điểm bằng toạ độ: (α) cắt đúng AB, CD, SA, SD; (β) cắt AB, CD, SB, SC tại trung điểm."}
+{"ma": "E172", "ket_luan": "co-dap-an", "dap_so": {"a": "2√3·a³", "b": "4√3·a³/3"}, "cach": "AG = 2a/√3, h = AG·tan60° = 2a, đáy √3a², V = 2√3a³; chóp B.A'B'C' bằng V/3, còn 2V/3."}
+{"ma": "E173", "ket_luan": "co-dap-an", "dap_so": {"1": "V = 11√2·a³/216"}, "cach": "Cắt tứ diện toạ độ bằng (MNE) rồi tính thể tích vỏ lồi phần chứa A: 0,0720201 = 11√2/216."}
+{"ma": "E174", "ket_luan": "co-dap-an", "dap_so": {"1": "5V/12"}, "cach": "Bốn phần V/12, V/4, V/4, 5V/12 (hai chóp V/3 giao nhau V/12). Kiểm bằng lấy mẫu 10⁶ điểm: 0,0833; 0,2497; 0,2504; 0,4166."}
+{"ma": "E175", "ket_luan": "co-dap-an", "dap_so": {"1": "5πR³/24"}, "cach": "d = R·sin30° = R/2, chỏm cao R/2; tích phân ra 5πR³/24."}
+{"ma": "E176", "ket_luan": "co-dap-an", "dap_so": {"1": "5πR³/24"}, "cach": "Nửa góc ở đỉnh 60° nên d = R·cos60° = R/2, chỏm nhỏ cao R/2: 5πR³/24."}
+{"ma": "E177", "ket_luan": "co-dap-an", "dap_so": {"1": "11V/12"}, "cach": "S(MNPQ) = 1/2 đáy, chiều cao 1/2: chóp = V/12, phần ngoài 11V/12."}
+{"ma": "E178", "ket_luan": "co-dap-an", "dap_so": {"1": "7√3·a³/96"}, "cach": "PB = a/4; chóp cụt diện tích đáy S/2 và S/8, cao a: 7S·a/24 với S = √3a²/4. Kiểm vỏ lồi."}
+{"ma": "E179", "ket_luan": "co-dap-an", "dap_so": {"1": "17/24"}, "cach": "K là trung điểm BC; chóp cụt BMK.AA'D = 7/24, phần còn lại 17/24. Kiểm vỏ lồi."}
+{"ma": "E180", "ket_luan": "co-dap-an", "dap_so": {"1": "32πa³/3"}, "cach": "4π(2a)³/3."}
+{"ma": "E181", "ket_luan": "co-dap-an", "dap_so": {"1": "√3·a³/2"}, "cach": "O cách AB là a/2, góc (ABB'A') với đáy 60° nên h = B'O = a√3/2; V = a²·h."}
+{"ma": "E182", "ket_luan": "co-dap-an", "dap_so": {"1": "8πa³"}, "cach": "Cạnh hình vuông 2a, h = 2a; r² = 3a² + a² = 4a²; V = 8πa³."}
+{"ma": "E183", "ket_luan": "co-dap-an", "dap_so": {"1": "4"}, "cach": "V = 3·4/3 = 4."}
+{"ma": "E184", "ket_luan": "co-dap-an", "dap_so": {"1": "15"}, "cach": "V = S·h = 15."}
+{"ma": "E185", "ket_luan": "co-dap-an", "dap_so": {"1": "109 752 000 đồng (≈ 109 751 534,6 đồng)"}, "cach": "h = 4√2 − 2√2 = 2√2 m, V = 224√2/3 m³; trung đoạn 2√3, Sxq = 48√3 m²; chi phí = 10⁶V + 50 000·Sxq."}
+{"ma": "E186", "ket_luan": "co-dap-an", "dap_so": {"1": "7√2·a³/12"}, "cach": "V = h/3·(S1+S2+√(S1S2)) với S1 = √3a², S2 = √3a²/4."}
+{"ma": "E187", "ket_luan": "co-dap-an", "dap_so": {"1": "81√3·a³"}, "cach": "h = 2r, 4πr² = 36πa² nên r = 3a, h = 6a; S lục giác = 27√3a²/2."}
+{"ma": "E188", "ket_luan": "co-dap-an", "dap_so": {"1": "11/45"}, "cach": "Toạ độ hoá lăng trụ (tỉ số không đổi qua phép affine): 0,24444… = 11/45."}
+{"ma": "E189", "ket_luan": "co-dap-an", "dap_so": {"1": "π/(12 − π)"}, "cach": "Nón r = 1/2, h = 1: V tràn = π/12, còn 1 − π/12."}
+{"ma": "E190", "ket_luan": "co-dap-an", "dap_so": {"1": "1/2"}, "cach": "C'.A'B'NM = nửa của C'.ABB'A' = (1/2)(2/3)V = V/3; phần kia 2V/3."}
+{"ma": "E191", "ket_luan": "co-dap-an", "dap_so": {"1": "4/5"}, "cach": "Mặt phẳng cắt SB, SC tại điểm 2/3 tính từ S: phần chứa S là 4/9, còn 5/9."}
+{"ma": "E192", "ket_luan": "co-dap-an", "dap_so": {"1": "119/25"}, "cach": "Cắt hộp toạ độ, thể tích hai phần 119/144 và 25/144: tỉ số 4,76."}
+{"ma": "E193", "ket_luan": "co-dap-an", "dap_so": {"1": "1/2"}, "cach": "Cùng đáy BCD, khoảng cách từ M bằng nửa từ A."}
+{"ma": "E194", "ket_luan": "co-dap-an", "dap_so": {"1": "2/π"}, "cach": "h = 2r, đáy lăng trụ là hình vuông nội tiếp 2r²: 2r²h/(πr²h)."}
+{"ma": "E195", "ket_luan": "co-dap-an", "dap_so": {"1": "1/2"}, "cach": "Bỏ bốn tứ diện góc, mỗi khối V/8."}
+{"ma": "E196", "ket_luan": "co-dap-an", "dap_so": {"1": "C'C"}, "cach": "CC' = AA' nên C'C = −AA'; BB' = AA'."}
+{"ma": "E197", "ket_luan": "co-dap-an", "dap_so": {"1": "SG = (SA + SB + SC)/3 (vectơ)"}, "cach": "GA+GB+GC = 0 suy ra 3SG = SA+SB+SC."}
+{"ma": "E198", "ket_luan": "co-dap-an", "dap_so": {"1": "25√3/3 N ≈ 14,43 N"}, "cach": "Tam giác SAC đều, mỗi xích nghiêng 30° với phương thẳng đứng: 4T·cos30° = 50."}
+{"ma": "E199", "ket_luan": "co-dap-an", "dap_so": {"1": "A'D"}, "cach": "BC' ∥ AD', AD' ⊥ A'D."}
+{"ma": "E200", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "1/3", "c": "chứng minh được", "d": "chứng minh được"}, "cach": "MC = MD = a√3/2, CD = a nên cos = 1/3; QE ∥ AB, PE ∥ CD, AB ⊥ CD. Kiểm toạ độ."}
+{"ma": "E201", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "√3/3"}, "cach": "SO = a/√2, trung đoạn a√3/2, cos = (a/2)/(a√3/2) = 1/√3."}
+{"ma": "E202", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (4) đúng: SB ⊥ BC"}, "cach": "BC ⊥ AB, BC ⊥ SA nên BC ⊥ (SAB); ba khẳng định kia sai theo toạ độ."}
+{"ma": "E203", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "√3/2"}, "cach": "SC ⊥ (AMN), cos(SB,SC) = 3/(√3·2) = √3/2 = sin góc cần tìm."}
+{"ma": "E204", "ket_luan": "co-dap-an", "dap_so": {"1": "mệnh đề (2) sai: AK không vuông góc BD"}, "cach": "HK ∥ BD ⊥ (SAC) nên (1) đúng; AK·BD ≠ 0 theo toạ độ; (3),(4) đúng."}
+{"ma": "E205", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "chứng minh được", "c": "60°"}, "cach": "SA²+SC² = AC²; đáy vuông tại A, BP² = 3a²/2 = SP²+SB²; SC·AB = SC·SB = −a²/2 nên góc 60°."}
+{"ma": "E206", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (4) đúng: BC ⊥ AD"}, "cach": "M trung điểm BC: BC ⊥ AM, BC ⊥ DM."}
+{"ma": "E207", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "√33/11"}, "cach": "Góc cần tìm là ASM: AM/SM = (√3/2)/(√11/2) = √33/11."}
+{"ma": "E208", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "cos φ = −√6/4"}, "cach": "Toạ độ: hai tia vuông góc SC trong hai nửa mặt phẳng chứa B và D có cos = −0,61237 = −√6/4."}
+{"ma": "E209", "ket_luan": "co-dap-an", "dap_so": {"1": "(BDD'B')"}, "cach": "AC ⊥ BD, AC ⊥ BB'; duyệt mọi bộ bốn đỉnh đồng phẳng chỉ có mặt này."}
+{"ma": "E210", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "a√42/7"}, "cach": "d(AB,SC) = d(I,(SCD)) = 2d(O,(SCD)) = √(6/7)·a. Kiểm toạ độ."}
+{"ma": "E211", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (3) đúng: SO ⊥ (ABCD)"}, "cach": "Chóp đều; ba khẳng định kia sai theo toạ độ."}
+{"ma": "E212", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (3) đúng: BD ⊥ (SAC)"}, "cach": "BD ⊥ AC, BD ⊥ SA; các khẳng định kia sai."}
+{"ma": "E213", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "1/2"}, "cach": "Công thức khoảng cách hai đường chéo nhau theo toạ độ: 1/2."}
+{"ma": "E214", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (2) sai: OH không vuông góc OA"}, "cach": "OH ⊥ (ABC); OA ⊥ (OBC). OH·OA = OH² > 0."}
+{"ma": "E215", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "45°"}, "cach": "AB = a√3, BC = 2a, AH = a√3/2 = SA; góc SHA = 45°."}
+{"ma": "E216", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "2a³/3"}, "cach": "1/SA² = 9/(4a²) − 1/a² − 1/(4a²) = 1/a² nên SA = a; V = 2a²·a/3."}
+{"ma": "E217", "ket_luan": "co-dap-an", "dap_so": {"1": "(SAC)"}, "cach": "Chỉ (SAC) chứa SA; ba mặt kia không vuông góc đáy."}
+{"ma": "E218", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (3) đúng: (SBD) ⊥ (ABCD)"}, "cach": "AC ⊥ BD và AC ⊥ SO nên AC ⊥ (SBD); ba khẳng định kia không suy ra được."}
+{"ma": "E219", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (4) sai: (ABB'A') không ⊥ (BDD'B')"}, "cach": "Hai mặt hợp góc 45°; (1),(2),(3) đúng."}
+{"ma": "E220", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "d(A,SC) = 2√3·a/3; d(A,(SBC)) = a√30/5"}, "cach": "AC = 2a, AB = a√3; đường cao tam giác SAC và SAB."}
+{"ma": "E221", "ket_luan": "co-dap-an", "dap_so": {"a": "chứng minh được", "b": "3a/4"}, "cach": "Tam giác OBE đều nên OF ⊥ BC; d(AD,SC) = d(AD,(SBC)) = 2d(O,(SBC)) = 2·3a/8."}
+{"ma": "E222", "ket_luan": "co-dap-an", "dap_so": {"1": "khẳng định (1) sai: (SAB) không ⊥ (SAC)"}, "cach": "Góc giữa hai mặt là BAC = 45°; (2),(3),(4) đúng."}
+{"ma": "E223", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Sai (600√3 cm²)", "c": "Đúng (≈ 51,96 lít)", "d": "Sai (≈ 23,09 cm, tròn 23 cm)"}, "cach": "S = 6·(√3/4)·400 = 600√3; V = 30000√3 cm³; sau 120 s có 24000 cm³."}
+{"ma": "E224", "ket_luan": "co-dap-an", "dap_so": {"1": "phát biểu (2) sai"}, "cach": "Lăng trụ tam giác đều có mọi cạnh bằng nhau không phải hình lập phương."}
+{"ma": "E225", "ket_luan": "co-dap-an", "dap_so": {"a": "chéo nhau", "b": "chứng minh được"}, "cach": "AC và B'D' nằm trên hai đáy song song, không song song nhau; B'D' ∥ BD nên AC ⊥ B'D' ⇔ AC ⊥ BD ⇔ hình bình hành ABCD là hình thoi."}
+{"ma": "E226", "ket_luan": "co-dap-an", "dap_so": {"1": "AB và CD chéo nhau"}, "cach": "A, B, C, D không đồng phẳng."}
+{"ma": "E227", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Đúng", "c": "Sai (3a√2)", "d": "Đúng"}, "cach": "Tam giác ABC đều cạnh a√2, cạnh bên bằng nhau; diện tích (√3/4)·2a² = a²√3/2."}
+{"ma": "E228", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Sai (a√3/3)", "c": "Sai (SH = a)", "d": "Đúng"}, "cach": "h = 3V/S = a; tan góc = a/(a√3/3) = √3."}
+{"ma": "E229", "ket_luan": "co-dap-an", "dap_so": {"1": "mệnh đề (4) sai"}, "cach": "Các mặt bên là hình bình hành nhưng không nhất thiết bằng nhau."}
+{"ma": "E230", "ket_luan": "co-dap-an", "dap_so": {"1": "{M; P; R; S}"}, "cach": "Tính định thức: chỉ bộ này khác 0; M, P, S thuộc (ABC), R không thuộc."}
+{"ma": "E231", "ket_luan": "co-dap-an", "dap_so": {"1": "a = 6"}, "cach": "R² = 1+4+9−5 = 9, đường kính 6."}
+{"ma": "E232", "ket_luan": "co-dap-an", "dap_so": {"1": "8 km"}, "cach": "R² = 4+1+16−5 = 16, đường kính 8."}
+{"ma": "E233", "ket_luan": "co-dap-an", "dap_so": {"1": "44 (≈ 44,33 nghìn km)"}, "cach": "AB không cắt mặt cầu; cực tiểu tại M(3√2;3√2;0), kiểm bằng tìm cực tiểu số trên mặt cầu: 44,334."}
+{"ma": "E234", "ket_luan": "co-dap-an", "dap_so": {"1": "1,96 giây"}, "cach": "|u| = 5 nên M(11−3t; 4−4t; 0); OM nhỏ nhất khi t = 49/25."}
+{"ma": "E235", "ket_luan": "co-dap-an", "dap_so": {"1": "3"}, "cach": "Lấy đối xứng qua mặt đất: điểm cách nơi xuất phát 3/14 km về nam, 6/7 km về tây; 3/7+18/7 = 3."}
+{"ma": "E236", "ket_luan": "co-dap-an", "dap_so": {"1": "m = 5"}, "cach": "d² = (3m−1)²/(2m²−2m+2); đạo hàm bằng 0 tại m = 1/3 và m = 5; giá trị 14/3 lớn hơn giới hạn 9/2."}
+{"ma": "E237", "ket_luan": "co-dap-an", "dap_so": {"1": "260 (50·3√3 ≈ 259,8 km)"}, "cach": "d(tâm,(P)) = 550, N gần (P) nhất 50 km; sin góc giữa u và (P) = 1/(3√3)."}
+{"ma": "E238", "ket_luan": "co-dap-an", "dap_so": {"1": "3148 nghìn đồng"}, "cach": "D cách đều và tổng nhỏ nhất khi D là tâm đường tròn ngoại tiếp ABC, R ≈ 5,24632; 600R ≈ 3147,79."}
+{"ma": "E239", "ket_luan": "co-dap-an", "dap_so": {"a": "Đúng", "b": "Sai", "c": "Đúng", "d": "Đúng"}, "cach": "AB = (32;24;0); H ứng t = 0,1 giờ, khinh khí cầu ở (2,2;20,4;0,5), cách H 6 km."}
+{"ma": "E240", "ket_luan": "co-dap-an", "dap_so": {"1": "x = −2+2t, y = 2−t, z = t (t ∈ ℝ)"}, "cach": "AB = (2;−1;1)."}
+{"ma": "E241", "ket_luan": "co-dap-an", "dap_so": {"1": "−3/2"}, "cach": "B(3+t;−1+2t;4−t), C = 2A−B thuộc (α) cho t = 2; BC = (−8;−6;0) cùng phương (−2;−3/2;0), a = −3/2, b = 0."}
+{"ma": "E242", "ket_luan": "co-dap-an", "dap_so": {"1": "x = 0, y = 0, z = t (t ∈ ℝ)"}, "cach": "Qua O, chỉ phương (0;0;1)."}
+{"ma": "E243", "ket_luan": "co-dap-an", "dap_so": {"1": "(x+4)/2 = (y−5)/(−3) = z/1"}, "cach": "u = n1×n2 = (2;−3;1), điểm (−4;5;0) thuộc cả hai mặt."}
