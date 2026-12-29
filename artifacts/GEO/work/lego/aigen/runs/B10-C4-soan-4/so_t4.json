@@ -1,0 +1,945 @@
+{
+ "run_id": "B10-C4-soan-4",
+ "so_voi": "đáp án chuẩn",
+ "dem": {
+  "Đạt": 28,
+  "Trượt": 18,
+  "Cần người đọc": 21,
+  "Bài": 67
+ },
+ "dem_tai_lieu": {
+  "Đạt": 28,
+  "Trượt": 19,
+  "Cần người đọc": 21,
+  "Bài": 68
+ },
+ "dem_chuan": {
+  "Đạt": 28,
+  "Trượt": 18,
+  "Cần người đọc": 21,
+  "Bài": 67
+ },
+ "chuan": [
+  "CHUAN-T4C.jsonl"
+ ],
+ "bo_theo_chuan": [
+  "D015"
+ ],
+ "chua_co_chuan": [],
+ "bai": {
+  "D001": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DAI",
+   "cu": false
+  },
+  "D002": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DAI",
+   "cu": false
+  },
+  "D003": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DT.THIET-DIEN",
+   "cu": false
+  },
+  "D004": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DT.THIET-DIEN",
+   "cu": true
+  },
+  "D005": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DT.XQ-TP",
+   "cu": true
+  },
+  "D006": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DT.XQ-TP",
+   "cu": true
+  },
+  "D007": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.DT-DT",
+   "cu": false
+  },
+  "D008": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.DT-DT",
+   "cu": false
+  },
+  "D009": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.DT-MP",
+   "cu": false
+  },
+  "D010": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.DT-MP",
+   "cu": false
+  },
+  "D011": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "đạt",
+   "ly_do": [
+    "ý _: chưa nhận ra câu hỏi thuộc loại C.GOC.MP-MP"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.MP-MP",
+   "cu": false
+  },
+  "D012": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: đáp số $\\widehat{M'MO}$, tài liệu góc phẳng nhị diện $\\widehat{O'I'I}$ (đáy trên), $\\widehat{OII'}$ (đáy lớn) (không so được bằng luật)"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.MP-MP",
+   "cu": false
+  },
+  "D013": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý _: đáp số $Q=Px\\cap AD$ ($Px$ qua $P$, $Px\\parallel AB$), tài liệu $K=Px\\cap AD$ ($Px\\parallel AB$) (không so được bằng luật)"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.DIEM",
+   "cu": false
+  },
+  "D014": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.DIEM",
+   "cu": false
+  },
+  "D015": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "bỏ theo chuẩn",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.DONG-QUY",
+   "cu": false
+  },
+  "D016": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý b: đáp số $J=MN\\cap SK$, tài liệu $J=MN\\cap SE$ với $E=CM\\cap BD$ (không so được bằng luật)",
+    "ý c: chứng minh, chưa xác nhận"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.DONG-QUY",
+   "cu": false
+  },
+  "D017": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: mệnh đề viết khác bài gốc, chưa so được Đ / S",
+    "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S",
+    "ý c: mệnh đề viết khác bài gốc, chưa so được Đ / S"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.HINH-CHIEU",
+   "cu": false
+  },
+  "D018": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: chứng minh, chưa xác nhận",
+    "ý b: đáp số đường thẳng $AD$ bỏ đi đoạn thẳng $AD$, tài liệu giao điểm di động trên đường thẳng AD cố định (không so được bằng luật)"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.HINH-CHIEU",
+   "cu": false
+  },
+  "D019": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "đạt",
+   "ly_do": [
+    "ý _: chưa nhận ra câu hỏi thuộc loại C.GT.HINH-GI"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.HINH-GI",
+   "cu": false
+  },
+  "D020": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.HINH-GI",
+   "cu": false
+  },
+  "D021": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.THIET-DIEN",
+   "cu": false
+  },
+  "D022": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: đáp số tứ giác $B'NED$, tài liệu tứ giác DEKB' (không so được bằng luật)"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.THIET-DIEN",
+   "cu": false
+  },
+  "D023": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.TUYEN",
+   "cu": false
+  },
+  "D024": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý b: chưa nhận ra câu hỏi thuộc loại C.DAI",
+    "ý b: chứng minh, chưa xác nhận"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.TUYEN",
+   "cu": false
+  },
+  "D025": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.CHEO",
+   "cu": false
+  },
+  "D026": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": true,
+   "dang": "C.KC.CHEO",
+   "cu": false
+  },
+  "D027": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.DIEM-DT",
+   "cu": false
+  },
+  "D028": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.DIEM-DT",
+   "cu": false
+  },
+  "D029": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.DIEM-MP",
+   "cu": false
+  },
+  "D030": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.DIEM-MP",
+   "cu": false
+  },
+  "D031": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S",
+    "ý c: mệnh đề viết khác bài gốc, chưa so được Đ / S"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.SS",
+   "cu": false
+  },
+  "D032": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.SS",
+   "cu": false
+  },
+  "D033": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.MC.NGOAI",
+   "cu": true
+  },
+  "D034": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.MC.NGOAI",
+   "cu": true
+  },
+  "D035": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.SS.DT-MP",
+   "cu": false
+  },
+  "D036": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.SS.DT-MP",
+   "cu": false
+  },
+  "D037": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: chứng minh, chưa xác nhận",
+    "ý b: chưa nhận ra câu hỏi thuộc loại C.GT.DONG-QUY",
+    "ý b: chứng minh, chưa xác nhận",
+    "ý c: câu hỏi không nhắc G2"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.SS.MP-MP",
+   "cu": false
+  },
+  "D038": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.CAT",
+   "cu": false
+  },
+  "D039": {
+   "ket_luan": "đạt",
+   "so_lieu": "cần người đọc",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [
+    "không thấy nguyên chữ \\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.CAT",
+   "cu": false
+  },
+  "D040": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.KHOI",
+   "cu": false
+  },
+  "D041": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.KHOI",
+   "cu": false
+  },
+  "D042": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.TI-SO",
+   "cu": false
+  },
+  "D043": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.TI-SO",
+   "cu": false
+  },
+  "D044": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: chứng minh, chưa xác nhận"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.DT-DT",
+   "cu": false
+  },
+  "D045": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "đạt",
+   "ly_do": [
+    "ý _: chưa nhận ra câu hỏi thuộc loại C.VG.DT-DT"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.DT-DT",
+   "cu": false
+  },
+  "D046": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: chứng minh, chưa xác nhận"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.DT-MP",
+   "cu": false
+  },
+  "D047": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.DT-MP",
+   "cu": false
+  },
+  "D048": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: chứng minh, chưa xác nhận"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.MP-MP",
+   "cu": false
+  },
+  "D049": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "đạt",
+   "ly_do": [
+    "ý _: chưa nhận ra câu hỏi thuộc loại C.VG.MP-MP"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.MP-MP",
+   "cu": false
+  },
+  "D050": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S",
+    "ý c: mệnh đề viết khác bài gốc, chưa so được Đ / S",
+    "ý d: mệnh đề viết khác bài gốc, chưa so được Đ / S"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VT",
+   "cu": false
+  },
+  "D051": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.CUC-TRI",
+   "cu": false
+  },
+  "D052": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.CUC-TRI",
+   "cu": false
+  },
+  "D053": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.GOC",
+   "cu": false
+  },
+  "D054": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.GOC",
+   "cu": false
+  },
+  "D055": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.KC",
+   "cu": false
+  },
+  "D056": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.KC",
+   "cu": false
+  },
+  "D057": {
+   "ket_luan": "đạt",
+   "so_lieu": "trượt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "mất số liệu 50",
+    "ý a: mệnh đề viết khác bài gốc, chưa so được Đ / S",
+    "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S",
+    "ý c: mệnh đề viết khác bài gốc, chưa so được Đ / S",
+    "ý d: mệnh đề viết khác bài gốc, chưa so được Đ / S"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MC.DOC",
+   "cu": false
+  },
+  "D058": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": true,
+   "dang": "O.MC.DOC",
+   "cu": false
+  },
+  "D059": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MC.PT",
+   "cu": false
+  },
+  "D060": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý b: chưa nhận ra câu hỏi thuộc loại O.VTTD",
+    "ý b: đáp số cả hai máy bay đều lọt vào tầm phát hiện, tài liệu Cả hai máy bay đều có thể bị phát hiện (không so được bằng luật)"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MC.PT",
+   "cu": false
+  },
+  "D061": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MP.PT",
+   "cu": false
+  },
+  "D062": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "đạt",
+   "ly_do": [
+    "ý _: chưa nhận ra câu hỏi thuộc loại O.MP.PT"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MP.PT",
+   "cu": false
+  },
+  "D063": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TOADO",
+   "cu": false
+  },
+  "D064": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TOADO",
+   "cu": false
+  },
+  "D065": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TVH",
+   "cu": false
+  },
+  "D066": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TVH",
+   "cu": false
+  },
+  "D067": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "đạt",
+   "ly_do": [
+    "ý a: chưa nhận ra câu hỏi thuộc loại O.VTTD",
+    "ý b: chưa nhận ra câu hỏi thuộc loại O.VTTD",
+    "ý c: chưa nhận ra câu hỏi thuộc loại O.VTTD"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VTTD",
+   "cu": false
+  },
+  "D068": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VTTD",
+   "cu": false
+  }
+ }
+}

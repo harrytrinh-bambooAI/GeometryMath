@@ -1,0 +1,343 @@
+{
+ "run_id": "B10-C4-soan-1",
+ "phep_do": "soan",
+ "lenh": "soan_cau.v1.06",
+ "system_file": "prompts/out/soan_cau.v1.06.system.txt",
+ "schema_file": "cau.v1_1.schema.json",
+ "tap": "all",
+ "nguon_run": "B10-C4-mota-1",
+ "system_sha256": "5aa8971fe7af77a527fe2b7cf41d83c525d7cbaef466b5679dd3d8f4d7997e70",
+ "bench_key": "f1825b238eea84418405b6f81d30f8fb6b01522587d04215328e117d96efe71d",
+ "bo": "t4c",
+ "vi_tri": true,
+ "bo_qua": [
+  {
+   "ma": "D004",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D005",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D009",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D014",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D015",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D023",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D025",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D028",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D032",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D033",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D035",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D040",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D047",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D051",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D055",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D064",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D066",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "D068",
+   "ly_do": "không có tệp out"
+  }
+ ],
+ "mo_ta_canh_bao": {},
+ "bai_mau": {
+  "D001": [
+   "l11d4-118",
+   "l11d5-116",
+   "l11d8-17"
+  ],
+  "D002": [
+   "lop11-120",
+   "l11d5-36",
+   "l11d5-35"
+  ],
+  "D003": [
+   "l11d6-113",
+   "l11d6-139",
+   "l11d6-111"
+  ],
+  "D006": [
+   "l11d14-6",
+   "l11d14-2",
+   "l12d4-5"
+  ],
+  "D007": [
+   "lop11c7-pnl-p15-trcnghimc13",
+   "l11d5-43",
+   "l11d5-46"
+  ],
+  "D008": [
+   "lop11c7-pnl-p13-tluync5",
+   "lop11-115",
+   "lop11-101"
+  ],
+  "D010": [
+   "lop11c7-qhvgtkgp-p90-c12choh",
+   "lop11c7-pnl-p336-cau22",
+   "lop11c7-pnl-p71-c23"
+  ],
+  "D011": [],
+  "D012": [
+   "cd6-ct201-62",
+   "l11d6-158",
+   "l11d6-49"
+  ],
+  "D013": [
+   "lop11-247",
+   "lop11-243",
+   "lop11-248"
+  ],
+  "D016": [
+   "cd6-dt25-266",
+   "cd6-ss111-131",
+   "lop11-177"
+  ],
+  "D017": [
+   "l11d4-93",
+   "t4-cd6-c14",
+   "cd6-ss10-123"
+  ],
+  "D018": [
+   "cd6-dt27-267",
+   "lop11-243",
+   "lop11-244"
+  ],
+  "D019": [
+   "lop11-220",
+   "l11d4-84",
+   "l11d4-219"
+  ],
+  "D020": [
+   "lop11-206",
+   "lop11-209",
+   "lop11-208"
+  ],
+  "D021": [
+   "lop11-201",
+   "lop11-179",
+   "lop11-227"
+  ],
+  "D022": [
+   "lop11-223",
+   "lop11-222",
+   "lop11-227"
+  ],
+  "D024": [
+   "lop11-145",
+   "cd6-ss111-131",
+   "lop11-166"
+  ],
+  "D026": [
+   "thithu-sonlalan2-p4-phniiic4",
+   "t4-on9-tn6",
+   "l11d5-28"
+  ],
+  "D027": [
+   "cd6-cd173-55",
+   "lop11-037",
+   "lop11-052"
+  ],
+  "D029": [
+   "lop11c7-tt-p103-c44",
+   "lop11c7-pnl-p157-ngsaic2",
+   "l12d5-9"
+  ],
+  "D030": [
+   "l11d5-63",
+   "lop11c7-pnl-p158-ngsaic8",
+   "lop11c7-pnl-p164-trlingnc15"
+  ],
+  "D031": [
+   "l11d5-53",
+   "l11d5-63",
+   "lop11c7-pnl-p160-ngsaic14"
+  ],
+  "D034": [
+   "lop11c7-dvdc-p341-cau207",
+   "lop11c7-dvdc-p232-cau19",
+   "lop11c7-vdcmc-p3-baitap"
+  ],
+  "D036": [
+   "lop11-217",
+   "lop11-214",
+   "l11d6-71"
+  ],
+  "D037": [
+   "lop11-193",
+   "l11d6-24",
+   "l11d6-21"
+  ],
+  "D038": [
+   "ck5-v14",
+   "ck5-v62b",
+   "bs1-15"
+  ],
+  "D039": [
+   "ck5-v62b",
+   "ck5-v62",
+   "bs1-15"
+  ],
+  "D041": [
+   "lop11c7-kda-p55-dng5loi2c6",
+   "lop11c7-kda-p55-dng5loi3c3",
+   "l12d4-68"
+  ],
+  "D042": [
+   "ck5-t0",
+   "lop11c7-hoc247-22741-p1-cauhoi",
+   "lop11c7-kddtt4-p398-c46cho"
+  ],
+  "D043": [
+   "ck5-v44",
+   "ck5-v60",
+   "lop11c7-kddtt4-p388-c35choh"
+  ],
+  "D044": [
+   "cd6-tl6-99",
+   "cd6-tl5-95",
+   "l11d3-96"
+  ],
+  "D045": [
+   "cd6-tl6-99",
+   "t4-on4-tn3",
+   "l11d6-46"
+  ],
+  "D046": [
+   "lop11-092",
+   "lop11-042",
+   "lop11-085"
+  ],
+  "D048": [
+   "lop11-037",
+   "lop11-005",
+   "t4-on9-tn5"
+  ],
+  "D049": [
+   "bs1-39",
+   "l11d6-158",
+   "l11d3-69"
+  ],
+  "D050": [
+   "lop11-230",
+   "lop11-166",
+   "lop11-114"
+  ],
+  "D052": [
+   "oxyz-089",
+   "oxyz-075",
+   "thithu-2025-lqdbinhdinh2-p8-phan3cau3"
+  ],
+  "D053": [
+   "ck5-o16b",
+   "oxd5-18",
+   "oxyz-009"
+  ],
+  "D054": [
+   "oxyz-005",
+   "oxd5-18",
+   "oxyz-009"
+  ],
+  "D056": [
+   "ck5-o28",
+   "ck5-o29",
+   "ck5-o5"
+  ],
+  "D057": [
+   "oxyz-078",
+   "oxyz-016"
+  ],
+  "D058": [
+   "oxyz-078",
+   "ck5-o62"
+  ],
+  "D059": [
+   "ck5-o31",
+   "ck5-o24",
+   "ck5-o54"
+  ],
+  "D060": [
+   "ck5-o30",
+   "ck5-o31",
+   "ck5-o54"
+  ],
+  "D061": [
+   "oxyz-031",
+   "oxyz-038",
+   "oxyz-101"
+  ],
+  "D062": [
+   "oxyz-007",
+   "oxyz-086",
+   "oxyz-085"
+  ],
+  "D063": [
+   "ck5-w32",
+   "oxyz-041",
+   "oxyz-107"
+  ],
+  "D065": [
+   "oxyz-059",
+   "ck5-w23",
+   "ck5-w32"
+  ],
+  "D067": [
+   "ck5-o24",
+   "oxyz-121",
+   "oxyz-079"
+  ]
+ },
+ "goi": {
+  "chung_minh.v1.00": "3a5a6d6894c5ac9b045e0f5ef0317e667c051a4ba5f1616c7f30fd98f911548a",
+  "oxyz.v1.00": "3d0376526fe6493ff8751f9e03b90979fb0a168b47d6f85f901f9580b042d754",
+  "thiet_dien.v1.00": "03a2ece731a2c82831a92d25a7e7e89e9d7d867940fe06c2754f0206e672a944",
+  "ti_so.v1.00": "2a721f0b646fd4893ff9ab16b1cd6b4d7ddde1aba5d9af124fb2cf1103580e87",
+  "ti_so.v1.01": "0f549f1a46111ba0c83fa0e22a3a2c18d966835614d6915e8f7b0038266d9716",
+  "tron_xoay.v1.00": "54020369fc7c31aa9e374abdcbae11ce526874af382709bcc80859ecd9399307"
+ },
+ "tru": "t4"
+}

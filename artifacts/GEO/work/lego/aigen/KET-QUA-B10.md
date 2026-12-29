@@ -1,5 +1,5 @@
 # Chặng 1 và phần đầu chặng 2 của B10: kết quả
-Phiên bản: v1.01 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
+Phiên bản: v1.02 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
 
 ## Kết quả (bước 4 luôn là Sonnet 5.6)
 | Model bước 3 | Đáp số khớp chuẩn | Máy tự cho đạt | Lỗi khuôn | Báo nhầm thiếu dữ kiện ở bước 3 | USD mỗi câu, cả hai bước |
@@ -40,8 +40,18 @@ Lý do đổi thứ tự: nếu trượt ở đây thì phải sửa lệnh, và
 - **50 / 50, đạt ngưỡng 48 / 50.** Không lần nào bịa đáp án. 0,83 USD. Khoảng tin cậy 95 % của tỉ lệ thật: 93–100 %.
 - Chưa kiểm: lý do AI nêu có đúng chỗ hỏng không (Helen đọc mẫu). Mỗi bài mới chạy một lần, chỉ 2 câu đúng / sai.
 
+## Chặng 4: chạy lặp với `soan_cau.v1.06` (30/12/2026 01:32)
+50 yêu cầu của CHANG1.json, mỗi yêu cầu chạy lại cả hai bước 5 lần. Run `B10-C4-mota-1…5`, `B10-C4-soan-1…5`. 7,29 USD.
+
+- **50 / 50 yêu cầu ra đúng đáp số ở cả 5 lần (250 / 250 lượt), đạt ngưỡng 48 / 50.**
+- Máy tự cho đạt cả 5 lần: 24 yêu cầu. 26 yêu cầu còn lại Jarvis đọc đáp số cạnh chuẩn, và đọc lời giải các câu AI tự đặt tên điểm (D012, D013, D016, D021, D022, D037).
+- Máy cho D057 trượt ở lần 2 và 4 là chấm oan: đề ghi 50 000 m thay cho 50 km. Tính là đạt sau khi đọc.
+- Bốn lỗi viết: thiếu lời xét đúng sai 3 / 5 câu → 0 / 25 lượt; dấu phẩy trần trong công thức 5 câu → 0 / 250 lượt; điểm trùng tên mặt phẳng vẫn sót: 2:D021, 3:D039, 4:D021 (câu:lần viết là lần:câu). Lí do cho công thức tỉ số thể tích chưa đọc lại.
+- Giới hạn: đây là bộ dùng để chỉnh lệnh; ý chứng minh ở 5 lần này chưa ai đọc; người đọc biết trước chuẩn.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu | (Delivery Lead) Jarvis Main |
 | v1.01 | 2026-12-30 | Thêm chặng 2 vòng 2 và chặng 5 | (Delivery Lead) Jarvis Main |
+| v1.02 | 2026-12-30 | Thêm chặng 4 | (Delivery Lead) Jarvis Main |

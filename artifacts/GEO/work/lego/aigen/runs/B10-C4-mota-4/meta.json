@@ -1,0 +1,12 @@
+{
+ "run_id": "B10-C4-mota-4",
+ "phep_do": "mota",
+ "lenh": "mo_ta_bai.v1.00",
+ "system_file": "prompts/out/mo_ta_bai.v1.00.system.txt",
+ "schema_file": "mo_ta.v1.schema.json",
+ "tap": "all",
+ "nguon_run": null,
+ "system_sha256": "4aef1187c941e0b1445ca8a18a0b4622bcb9f368a2b0c41c2965d69612baecc6",
+ "bench_key": "f1825b238eea84418405b6f81d30f8fb6b01522587d04215328e117d96efe71d",
+ "bo": "t4c"
+}
