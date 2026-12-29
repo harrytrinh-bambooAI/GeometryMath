@@ -3,15 +3,15 @@
 Phiên bản: v1.04 · 2026-12-30 · (Tech Lead) Ben
 Chạy:
   python3 build_lenh.py build      mọi prompts/<lệnh>.md -> prompts/out/<lệnh>.system.txt (điền {{VI_DU}}, {{BANG_MA}})
-  python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri] [--bo t3|t4c|thi]
+  python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri] [--bo t3|t4c|t4]
                                    -> runs/<run_id>/meta.json và runs/<run_id>/in/<ma>.json
   python3 build_lenh.py selftest   thoát 0 khi mẫu đúng, tin người dùng không lộ bài mốc, lệnh không còn chỗ chèn
 do1 = giải bài mốc (cham_cau) · do2 = soạn theo phiếu (soan_cau) · cham = giải câu AI soạn (cham_cau, cần --tu).
 Tệp lệnh: <soan_cau|cham_cau>.vM.NN.md, mỗi bản một tệp. Sửa lệnh = chép bản mới nhất sang số kế tiếp rồi sửa ở đó;
 build từ chối dựng lại một bản đã có run dùng mà chữ khác đi. --lenh bỏ trống thì lấy bản số lớn nhất.
 --vi-tri (chỉ do2): phiếu trắc nghiệm mang thêm vi_tri_dung, rải đều A–D; cần bản lệnh có nói tới trường này.
---bo t3 (t4c, thi): dùng BENCH-T3 / PHIEU-T3 (T4C, THI-GIAI) và ghi "bo" vào meta.json; bỏ trống là bộ 100. cham không cần --bo (theo run soạn).
-Lịch sử: v1.04 · 2026-12-30 · bộ t4c, thi (thi chỉ cho do1); tự thử tin của hai bộ này · Ben
+--bo t3 (t4c, t4): dùng BENCH-T3 / PHIEU-T3 (T4C, T4) và ghi "bo" vào meta.json; bỏ trống là bộ 100. cham không cần --bo (theo run soạn).
+Lịch sử: v1.04 · 2026-12-30 · bộ t4c, t4; tự thử tin soạn và tin giải của hai bộ này · Ben
          v1.03 · 2026-12-29 · in --bo: chọn bộ bài mốc; cham theo bộ của run soạn · Justin
          v1.02 · 2026-12-29 · in --vi-tri: giao sẵn chữ của phương án đúng cho phiếu trắc nghiệm · Ben
          v1.01 · 2026-12-29 · tên lệnh theo vM.NN, chọn bản mới nhất, khoá bản đã có run · Ben
@@ -177,10 +177,8 @@ def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS, vi_tri=False, bo=N
             sys.exit(f'--bo {bo} khác bộ của run soạn {tu} ({bo_nguon or "100"})')
         bo = bo_nguon
     tep_bench, tep_phieu = check_cau.tep_bo(bo)
-    if phep_do != 'do1' and tep_phieu is None:
-        sys.exit(f'bộ {bo} là bài thật để giải, chỉ dùng cho do1')
     bench = [b for b in rows(tep_bench) if tap in ('all', b['tap'])]
-    users, bo_qua = tins(phep_do, bench, rows(tep_phieu) if tep_phieu else [], runs / tu if tu else None, vi_tri)
+    users, bo_qua = tins(phep_do, bench, rows(tep_phieu), runs / tu if tu else None, vi_tri)
     (d / 'in').mkdir(parents=True, exist_ok=True)
     for f in (d / 'in').glob('*.json'):
         f.unlink()
@@ -410,12 +408,12 @@ def selftest():
                 raise AssertionError('--bo khác bộ của run soạn mà không bị từ chối')
     print('bộ t3: 60 tin, meta ghi bộ, lệnh không mang đề T3; run chấm theo bộ của run soạn')
 
-    # 5c. bộ chỉnh t4c: đủ tin, không lộ bài mốc, phiếu gửi đi không mang trường riêng của tệp bài mốc
-    ten = '\n'.join(TEN.values())
+    # 5c. bộ t4c, t4: đủ tin, không lộ bài mốc, phiếu gửi đi không mang trường riêng của tệp bài mốc
+    ten = '\n'.join(f': {x}' for x in TEN.values())  # như dòng <giai_nghia>: tên mã là chữ chung, không phải chữ của bài mốc
     cu = {b['code'] for x in (None, 't3') for b in rows(check_cau.tep_bo(x)[0])} | {v['code'] for v in vd}
-    for bo, n, tap in (('t4c', 120, 'dev'),):
+    for bo, tap in (('t4c', 'dev'), ('t4', 'test')):
         b4, p4 = (rows(x) for x in check_cau.tep_bo(bo))
-        assert len(b4) == len(p4) == n and {b['tap'] for b in b4} == {tap} and not {b['code'] for b in b4} & cu
+        assert (n := len(b4)) == len(p4) > 0 and {b['tap'] for b in b4} == {tap} and not {b['code'] for b in b4} & cu
         cu |= {b['code'] for b in b4}
         with tempfile.TemporaryDirectory() as t:
             d, meta = make_in('do2', tap, 'S', moi, runs=Path(t), vi_tri=True, bo=bo)
@@ -427,23 +425,12 @@ def selftest():
             for s in (x for k in ('de', 'y_chu', 'lua_chon', 'loi_giai') for x in chuoi(b[k])):
                 assert not [i for i in range(len(s) - 24) if s[i:i + 25] in u and s[i:i + 25] not in ten], b['ma']
             assert not [l for l in lenh_co() if b['de'] in render(l) and len(b['de']) > 60], b['ma']
-        print(f'bộ {bo}: {n} tin, không lộ mã bài hay chữ bài mốc, không trùng bộ khác')
-
-    # 5d. bộ thi (bài thật, đáp án bị che): đổi đáp án, lời giải, nhãn thì tin không đổi; không dùng để soạn
-    bt = rows(check_cau.tep_bo('thi')[0])
-    assert len(bt) == 200 and not {b['code'] for b in bt} & cu
-    with tempfile.TemporaryDirectory() as t:
-        d, meta = make_in('do1', 'all', 'S', runs=Path(t), bo='thi')
-        ut = {f.stem: json.loads(f.read_text(encoding='utf-8'))['user'] for f in (d / 'in').glob('*.json')}
-        try:
-            make_in('do2', 'all', 'S2', runs=Path(t), bo='thi')
-        except SystemExit as e:
-            assert 'do1' in str(e.code), e.code
-        else:
-            raise AssertionError('bộ thi mà vẫn cho soạn')
-    assert meta['bo'] == 'thi' and set(ut) == {b['ma'] for b in bt} and all(b['de'] in ut[b['ma']] and b['code'] not in ut[b['ma']] for b in bt)
-    assert tins('do1', [nhiem(b, ['code', 'dap_an', 'loi_giai', 'nguon', 'nhan_bai', 'so_buoc', 'nhom', 'ten_nhom']) for b in bt], [])[0] == ut
-    print('bộ thi: 200 tin đủ chữ đề, không phụ thuộc đáp án, lời giải hay nhãn; bị từ chối ở do2')
+        # tin giải (do1): đủ chữ đề; đổi đáp án, lời giải, nhãn, phần tách thì tin không đổi
+        u1 = tins('do1', b4, p4)[0]
+        assert all(b['de'] in u1[b['ma']] and b['code'] not in u1[b['ma']] for b in b4)
+        che = ['code', 'dap_an', 'loi_giai', 'nguon', 'nhan_bai', 'so_buoc', 'nhom', 'ten_nhom', 'dang_chinh', 'gia_thiet', 'so_lieu', 'dieu_hoi']
+        assert tins('do1', [nhiem(b, che) for b in b4], p4)[0] == u1, bo
+        print(f'bộ {bo}: {n} tin soạn không lộ mã bài hay chữ bài mốc, {n} tin giải không phụ thuộc đáp án; không trùng bộ khác')
 
     # 6. khuôn chấm
     khuon = json.loads((HERE / 'cham.v1.schema.json').read_text(encoding='utf-8'))

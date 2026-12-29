@@ -4,7 +4,7 @@ Phiên bản: v1.02 · 2026-12-30 · (Tech Lead) Ben
 Chạy:
   python3 check_cau.py --selftest        tự thử: câu đúng qua, 8 kiểu câu hỏng bị bắt đúng luật
   python3 check_cau.py --bench           đổi 100 bài mốc (BENCH-100.jsonl) sang khuôn rồi kiểm
-  python3 check_cau.py --bench --bo t3  như trên với bộ thử T3 (BENCH-T3.jsonl); t4c, thi cũng vậy
+  python3 check_cau.py --bench --bo t3  như trên với bộ thử T3 (BENCH-T3.jsonl); t4c, t4 cũng vậy
   python3 check_cau.py --kho             đổi MỌI bài kho đang nạp ở CSDL dev sang khuôn rồi kiểm (chỉ đọc)
   python3 check_cau.py <tệp.jsonl>       kiểm tệp kết quả AI soạn, mỗi dòng một câu
 Không gọi AI. Thoát 0 khi không có lỗi.
@@ -14,7 +14,7 @@ Luật máy (ngoài khuôn):
   R04 mỗi ý có ít nhất 1 bước, bước không rỗng, cả bài không quá 40 bước
   R05 mã nhãn có trong taxonomy.json                         R06 mỗi ý có nhãn C hoặc O
   R07 có giá trị kết quả (trừ ý chỉ chứng minh)              R08 phần kiem_may tự khớp (tên điểm, 3 toạ độ)
-Lịch sử: v1.02 · 2026-12-30 · thêm bộ t4c, thi · Ben
+Lịch sử: v1.02 · 2026-12-30 · thêm bộ t4c, t4 · Ben
          v1.01 · 2026-12-29 · chọn bộ bài mốc: tep_bo, --bench --bo t3 · Justin
          v1.00 · 2026-12-29 · bản đầu · Jarvis
 """
@@ -158,15 +158,13 @@ def from_kho(it):
             'kiem_may': {'don_vi': 'so', 'diem': [], 'hoi': []}, 'chua_chac': []}
 
 
-BO = {None: '100', 't3': 'T3', 't4c': 'T4C', 'thi': None}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
+BO = {None: '100', 't3': 'T3', 't4c': 'T4C', 't4': 'T4'}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
 
 
 def tep_bo(bo=None):
     """-> (tệp bài mốc, tệp phiếu) của một bộ."""
     if bo not in BO:
         sys.exit(f'không có bộ {bo!r}, chỉ có: {[b for b in BO if b]}')
-    if bo == 'thi':  # bài thật để AI giải: chỉ có bài mốc, không có phiếu
-        return HERE / 'THI-GIAI.jsonl', None
     return HERE / f'BENCH-{BO[bo]}.jsonl', HERE / f'PHIEU-{BO[bo]}.jsonl'
 
 
