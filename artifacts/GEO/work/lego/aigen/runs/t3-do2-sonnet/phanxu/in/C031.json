@@ -1,0 +1,90 @@
+{
+ "ma": "C031",
+ "lop": 11,
+ "loai_cau": "DS",
+ "de": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$, đường thẳng $SO$ vuông góc với mặt phẳng $(ABCD)$. Gọi $M$ là trung điểm của cạnh $BC$ và $K$ là trung điểm của đoạn thẳng $OC$.",
+ "y": [
+  {
+   "id": "a",
+   "noi_dung": "Đường thẳng $AC$ vuông góc với đường thẳng $SB$."
+  },
+  {
+   "id": "b",
+   "noi_dung": "Đường thẳng $BC$ vuông góc với mặt phẳng $(SOM)$."
+  },
+  {
+   "id": "c",
+   "noi_dung": "Mặt phẳng $(SMK)$ vuông góc với mặt phẳng $(SBD)$."
+  },
+  {
+   "id": "d",
+   "noi_dung": "Góc giữa hai đường thẳng $MK$ và $SB$ bằng góc $\\widehat{SBO}$."
+  }
+ ],
+ "lua_chon": [],
+ "cho_lech": [
+  {
+   "id": "bai:Q",
+   "pham_vi": "cả bài",
+   "lop_nhan": "Q",
+   "ten_lop_nhan": "Quan hệ dựng hình (vị trí chân đường cao)",
+   "luat_lop_nhan": "Mọi cách nói quy về VỊ TRÍ CHÂN ĐƯỜNG CAO. 'SA ⊥ đáy' = 'hai mặt (SAB),(SAD) cùng ⊥ đáy' = 'hình chiếu của S là A' → Q.CHAN.DINH. Trường detail giữ cách nói gốc. Lập phương / hộp chữ nhật → Q.DUNG mặc định. v1.02: ghi theo CHỮ ĐỀ, không nâng node bằng suy luận hình học. Mặt chứa đường chéo đáy vuông góc đáy → Q.CHAN.TRONG.",
+   "ung_vien": [
+    {
+     "ma": "Q.CHAN.TRONG",
+     "nghia": "Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)"
+    },
+    {
+     "ma": null,
+     "nghia": "không gắn mã nào của lớp này"
+    }
+   ],
+   "bang_ma": [
+    {
+     "ma": "Q.KHONG",
+     "nghia": "Không cho quan hệ vuông góc (hình tổng quát; chương quan hệ song song)"
+    },
+    {
+     "ma": "Q.CHAN.DINH",
+     "nghia": "Chân đường cao tại một ĐỈNH đáy (một cạnh bên ⊥ đáy)"
+    },
+    {
+     "ma": "Q.CHAN.CANH",
+     "nghia": "Chân đường cao trên một CẠNH đáy (mặt bên ⊥ đáy; thường là trung điểm)"
+    },
+    {
+     "ma": "Q.CHAN.TRONG",
+     "nghia": "Chân đường cao là điểm TRONG đáy (tâm, trọng tâm, giao hai đường chéo, điểm chia)"
+    },
+    {
+     "ma": "Q.DEU",
+     "nghia": "Hình đều (chóp đều, tứ diện đều): chân = tâm đáy, cạnh bên bằng nhau"
+    },
+    {
+     "ma": "Q.CB-BANG",
+     "nghia": "Các cạnh bên bằng nhau (chân = tâm đường tròn ngoại tiếp đáy)"
+    },
+    {
+     "ma": "Q.TD-VUONG",
+     "nghia": "Tam diện vuông (OA, OB, OC đôi một vuông góc)"
+    },
+    {
+     "ma": "Q.DUNG",
+     "nghia": "Lăng trụ đứng / hộp chữ nhật / lập phương (cạnh bên ⊥ đáy)"
+    },
+    {
+     "ma": "Q.XIEN",
+     "nghia": "Lăng trụ / hộp xiên (không cho hình chiếu)"
+    },
+    {
+     "ma": "Q.XIEN.HC",
+     "nghia": "Lăng trụ xiên cho hình chiếu của đỉnh (A' xuống đáy là trung điểm / trọng tâm / tâm)"
+    },
+    {
+     "ma": "Q.KHAC",
+     "nghia": "Quan hệ khác (cho bằng góc phẳng, độ dài các cạnh…)"
+    }
+   ]
+  }
+ ]
+}

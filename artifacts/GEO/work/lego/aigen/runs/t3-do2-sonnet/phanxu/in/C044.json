@@ -1,0 +1,50 @@
+{
+ "ma": "C044",
+ "lop": 12,
+ "loai_cau": "TLN",
+ "de": "Một thiết bị lặn có trọng lực cân bằng với lực đẩy Archimedes, được ba động cơ tác dụng ba lực đẩy $\\overrightarrow{F_1},\\overrightarrow{F_2},\\overrightarrow{F_3}$. Hướng của mỗi lực không đổi, $|\\overrightarrow{F_1}|=60$ N, $|\\overrightarrow{F_2}|=40$ N, còn độ lớn của $\\overrightarrow{F_3}$ điều chỉnh được. Biết rằng $|\\overrightarrow{F_1}+\\overrightarrow{F_2}|=20\\sqrt{19}$ N; khi $|\\overrightarrow{F_3}|=60$ N thì $|\\overrightarrow{F_1}+\\overrightarrow{F_3}|=60$ N; khi $|\\overrightarrow{F_3}|=40$ N thì $|\\overrightarrow{F_2}+\\overrightarrow{F_3}|=40$ N. Ở mỗi lần chạy thử, độ lớn của $\\overrightarrow{F_3}$ được giữ cố định và thiết bị đi thẳng $25$ m theo hướng hợp lực của ba lực trên. Công của hợp lực trên quãng đường đó có giá trị nhỏ nhất bằng bao nhiêu jun? (Kết quả làm tròn đến hàng đơn vị)",
+ "y": [
+  {
+   "id": "_",
+   "noi_dung": ""
+  }
+ ],
+ "lua_chon": [],
+ "cho_lech": [
+  {
+   "id": "bai:M",
+   "pham_vi": "cả bài",
+   "lop_nhan": "M",
+   "ten_lop_nhan": "Miền",
+   "luat_lop_nhan": "Xét theo thứ tự; node đầu tiên khớp thì dừng. M.OXYZ thắng khi có tọa độ / phương trình. Cờ ngang THUC-TE ghi riêng ở facet X. v1.02: M.LY-THUYET khi không có tên đỉnh và không có số đo cụ thể (công thức tổng quát). Bài thực tế không có tọa độ trong đề → không phải M.OXYZ. v1.04 (REVIEW L10): xét M.LY-THUYET TRƯỚC M.KHOI — không có tên đỉnh VÀ không có số đo nào (kể cả tham số chữ a, r, h) → M.LY-THUYET; có tham số chữ → M.KHOI / M.TRON-XOAY.",
+   "ung_vien": [
+    {
+     "ma": "M.LY-THUYET",
+     "nghia": "Lý thuyết / mệnh đề không có hình cụ thể"
+    },
+    {
+     "ma": null,
+     "nghia": "không gắn mã nào của lớp này"
+    }
+   ],
+   "bang_ma": [
+    {
+     "ma": "M.OXYZ",
+     "nghia": "Tọa độ Oxyz (lớp 12)"
+    },
+    {
+     "ma": "M.KHOI",
+     "nghia": "Hình khối đa diện cụ thể (chóp, lăng trụ, tứ diện, hộp)"
+    },
+    {
+     "ma": "M.TRON-XOAY",
+     "nghia": "Khối tròn xoay (trụ, nón, cầu) không gắn đa diện"
+    },
+    {
+     "ma": "M.LY-THUYET",
+     "nghia": "Lý thuyết / mệnh đề không có hình cụ thể"
+    }
+   ]
+  }
+ ]
+}
