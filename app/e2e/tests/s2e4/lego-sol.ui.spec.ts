@@ -499,20 +499,18 @@ test('PO-125 điểm 1, PO-107: bản nháp lop11-056 mang dòng đáp án in, d
 
 test('PO-125 điểm 2, 6 (BUG-S4-12, NG-14): bản lưu của mình chỉ đổi đáp số rồi chốt thì báo chưa lưu, vẫn ở bản nháp', async ({ page, request }, info) => {
   test.slow();
-  // lượt đầu lưu bản có đáp số 80°; lượt hai y hệt (không gì khác bản lưu) trả mã `gv-…` (`duplicate.code`)
-  const saveOwn = async () => {
-    await useItem(page, request, 27, info, 'lop11-021');
-    await changeAnswer(page, '80°');
-    const saved = page.waitForResponse((r) => r.url().endsWith('/save'));
-    await page.getByTestId('s2e4-lego-finalize').click();
-    return ((await (await saved).json()) as { duplicate?: { code: string } | null }).duplicate?.code;
-  };
-  const code = (await saveOwn()) ?? (await saveOwn());
+  await useItem(page, request, 27, info, 'lop11-021');
+  await changeAnswer(page, '80°');
+  expect(await finalizeDraft(page)).toBe(200);
+  // lấy mã `gv-…`: chốt nguyên bài kho lần nữa (không đổi gì) thì máy chủ chỉ hỏi trùng, trả `duplicate.code`, không ghi.
+  // Không đổi đáp số ở lượt này: sổ đề của bản nháp cùng chữ đề đã ghi 80° (NỢ-SOL-S4-22, màn không hiện) nên không sinh đề xuất
+  const code = await ownCopy(page, request, 27, info, 'lop11-021');
   expect(code).toMatch(/^gv-/);
 
   await useItem(page, request, 27, info, code!);
   const answer = page.getByTestId('s2e4-lego-draft').getByTestId('s2e4-lego-answer');
   await expect(answer).toContainText('Đáp số (máy chưa kiểm):');
+  await expect(answer).toContainText('80°');
   await changeAnswer(page, '70°');
   expect(await finalizeDraft(page)).toBe(409);
   await expect(page.getByTestId('s2e4-lego-error')).toContainText(NOT_STORED);
