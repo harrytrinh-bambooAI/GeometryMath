@@ -1,11 +1,31 @@
 {
  "run_id": "B10-C2a-soan-hai",
+ "so_voi": "đáp án chuẩn",
  "dem": {
+  "Đạt": 11,
+  "Trượt": 52,
+  "Cần người đọc": 4,
+  "Bài": 67
+ },
+ "dem_tai_lieu": {
   "Đạt": 10,
   "Trượt": 54,
   "Cần người đọc": 4,
   "Bài": 68
  },
+ "dem_chuan": {
+  "Đạt": 11,
+  "Trượt": 52,
+  "Cần người đọc": 4,
+  "Bài": 67
+ },
+ "chuan": [
+  "CHUAN-T4C.jsonl"
+ ],
+ "bo_theo_chuan": [
+  "D015"
+ ],
+ "chua_co_chuan": [],
  "bai": {
   "D001": {
    "ket_luan": "trượt",
@@ -16,6 +36,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DAI",
    "cu": false
@@ -29,6 +50,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DAI",
    "cu": false
@@ -42,6 +64,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DT.THIET-DIEN",
    "cu": false
@@ -53,6 +76,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DT.THIET-DIEN",
    "cu": true
@@ -64,6 +88,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DT.XQ-TP",
    "cu": true
@@ -77,6 +102,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DT.XQ-TP",
    "cu": true
@@ -90,6 +116,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.DT-DT",
    "cu": false
@@ -103,6 +130,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.DT-DT",
    "cu": false
@@ -116,6 +144,7 @@
     "sai khuôn: R03 ý _: kết quả kiểu số phải dạng 12 hoặc 1,5"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.DT-MP",
    "cu": false
@@ -129,6 +158,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.DT-MP",
    "cu": false
@@ -142,6 +172,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.MP-MP",
    "cu": false
@@ -155,6 +186,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.MP-MP",
    "cu": false
@@ -168,6 +200,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.DIEM",
    "cu": false
@@ -182,6 +215,7 @@
     "ý b: đáp số $N=KM\\cap HF$, tài liệu $J=KM\\cap EH$ (không so được bằng luật)"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.DIEM",
    "cu": false
@@ -194,7 +228,8 @@
    "ly_do": [
     "không dựng được tin soạn: không có tệp out"
    ],
-   "ket_qua": "trượt",
+   "ket_qua": "bỏ theo chuẩn",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.DONG-QUY",
    "cu": false
@@ -208,6 +243,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.DONG-QUY",
    "cu": false
@@ -221,6 +257,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.HINH-CHIEU",
    "cu": false
@@ -234,6 +271,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.HINH-CHIEU",
    "cu": false
@@ -247,6 +285,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.HINH-GI",
    "cu": false
@@ -260,6 +299,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.HINH-GI",
    "cu": false
@@ -273,6 +313,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.THIET-DIEN",
    "cu": false
@@ -286,6 +327,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.THIET-DIEN",
    "cu": false
@@ -299,6 +341,7 @@
     "ý _: đáp số $AM$, với $M$ là trung điểm của $CD$, tài liệu $AN$, $N$ là trung điểm $CD$. (không so được bằng luật)"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.TUYEN",
    "cu": false
@@ -312,6 +355,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.TUYEN",
    "cu": false
@@ -323,6 +367,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.CHEO",
    "cu": false
@@ -336,6 +381,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": true,
    "dang": "C.KC.CHEO",
    "cu": false
@@ -349,6 +395,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.DIEM-DT",
    "cu": false
@@ -360,6 +407,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.DIEM-DT",
    "cu": false
@@ -373,6 +421,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.DIEM-MP",
    "cu": false
@@ -386,6 +435,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.DIEM-MP",
    "cu": false
@@ -399,6 +449,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.SS",
    "cu": false
@@ -410,6 +461,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.SS",
    "cu": false
@@ -421,6 +473,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.MC.NGOAI",
    "cu": true
@@ -434,6 +487,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.MC.NGOAI",
    "cu": true
@@ -448,6 +502,7 @@
     "ý c: chứng minh, chưa xác nhận"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.SS.DT-MP",
    "cu": false
@@ -461,6 +516,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.SS.DT-MP",
    "cu": false
@@ -474,6 +530,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.SS.MP-MP",
    "cu": false
@@ -487,6 +544,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.CAT",
    "cu": false
@@ -500,6 +558,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.CAT",
    "cu": false
@@ -511,6 +570,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.KHOI",
    "cu": false
@@ -524,6 +584,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.KHOI",
    "cu": false
@@ -537,6 +598,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.TI-SO",
    "cu": false
@@ -550,6 +612,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.TI-SO",
    "cu": false
@@ -563,6 +626,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.DT-DT",
    "cu": false
@@ -576,6 +640,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.DT-DT",
    "cu": false
@@ -589,6 +654,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.DT-MP",
    "cu": false
@@ -603,6 +669,7 @@
     "ý b: đáp số 39, tài liệu $\\approx39{,}23^\\circ$ (không so được bằng luật)"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.DT-MP",
    "cu": false
@@ -616,6 +683,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.MP-MP",
    "cu": false
@@ -629,6 +697,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.MP-MP",
    "cu": false
@@ -642,6 +711,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VT",
    "cu": false
@@ -653,6 +723,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.CUC-TRI",
    "cu": false
@@ -666,6 +737,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.CUC-TRI",
    "cu": false
@@ -679,6 +751,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.GOC",
    "cu": false
@@ -692,6 +765,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.GOC",
    "cu": false
@@ -703,6 +777,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.KC",
    "cu": false
@@ -716,6 +791,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.KC",
    "cu": false
@@ -729,6 +805,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.MC.DOC",
    "cu": false
@@ -742,6 +819,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.MC.DOC",
    "cu": false
@@ -755,6 +833,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.MC.PT",
    "cu": false
@@ -768,6 +847,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.MC.PT",
    "cu": false
@@ -781,6 +861,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.MP.PT",
    "cu": false
@@ -794,6 +875,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.MP.PT",
    "cu": false
@@ -807,6 +889,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VEC.TOADO",
    "cu": false
@@ -818,6 +901,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VEC.TOADO",
    "cu": false
@@ -831,6 +915,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VEC.TVH",
    "cu": false
@@ -839,11 +924,10 @@
    "ket_luan": "đạt",
    "so_lieu": "đạt",
    "dieu_hoi": "đạt",
-   "dap_so": "trượt",
-   "ly_do": [
-    "ý _: đáp số $60^\\circ$, tài liệu $45^\\circ$"
-   ],
-   "ket_qua": "trượt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VEC.TVH",
    "cu": false
@@ -857,6 +941,7 @@
     "không có đầu ra dùng được"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VTTD",
    "cu": false
@@ -870,6 +955,7 @@
     "không dựng được tin soạn: so_lieu \"thieu\" mà van_de không nêu"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": true,
    "dang": "O.VTTD",
    "cu": false

@@ -1,11 +1,31 @@
 {
  "run_id": "B10-C1-soan-hai",
+ "so_voi": "đáp án chuẩn",
  "dem": {
-  "Đạt": 23,
-  "Trượt": 21,
-  "Cần người đọc": 24,
+  "Đạt": 27,
+  "Trượt": 18,
+  "Cần người đọc": 22,
+  "Bài": 67
+ },
+ "dem_tai_lieu": {
+  "Đạt": 27,
+  "Trượt": 19,
+  "Cần người đọc": 22,
   "Bài": 68
  },
+ "dem_chuan": {
+  "Đạt": 27,
+  "Trượt": 18,
+  "Cần người đọc": 22,
+  "Bài": 67
+ },
+ "chuan": [
+  "CHUAN-T4C.jsonl"
+ ],
+ "bo_theo_chuan": [
+  "D015"
+ ],
+ "chua_co_chuan": [],
  "bai": {
   "D001": {
    "ket_luan": "đạt",
@@ -14,6 +34,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DAI",
    "cu": false
@@ -25,6 +46,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DAI",
    "cu": false
@@ -36,6 +58,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DT.THIET-DIEN",
    "cu": false
@@ -49,6 +72,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DT.THIET-DIEN",
    "cu": true
@@ -62,6 +86,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DT.XQ-TP",
    "cu": true
@@ -70,11 +95,10 @@
    "ket_luan": "đạt",
    "so_lieu": "đạt",
    "dieu_hoi": "đạt",
-   "dap_so": "trượt",
-   "ly_do": [
-    "ý _: đáp số $36\\pi$ cm$^2$, tài liệu $36\\pi$ (cm²)"
-   ],
-   "ket_qua": "trượt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.DT.XQ-TP",
    "cu": true
@@ -86,6 +110,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.DT-DT",
    "cu": false
@@ -97,6 +122,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.DT-DT",
    "cu": false
@@ -110,6 +136,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.DT-MP",
    "cu": false
@@ -121,6 +148,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.DT-MP",
    "cu": false
@@ -134,6 +162,7 @@
     "ý _: chưa nhận ra câu hỏi thuộc loại C.GOC.MP-MP"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.MP-MP",
    "cu": false
@@ -147,6 +176,7 @@
     "ý a: đáp số $\\widehat{OMM'}$, tài liệu góc phẳng nhị diện $\\widehat{O'I'I}$ (đáy trên), $\\widehat{OII'}$ (đáy lớn) (không so được bằng luật)"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GOC.MP-MP",
    "cu": false
@@ -160,6 +190,7 @@
     "ý _: đáp số $Q=Px\\cap AD$ với $Px\\parallel AB$ ($AQ=\\dfrac14AD$), tài liệu $K=Px\\cap AD$ ($Px\\parallel AB$) (không so được bằng luật)"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.DIEM",
    "cu": false
@@ -173,6 +204,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.DIEM",
    "cu": false
@@ -185,7 +217,8 @@
    "ly_do": [
     "không dựng được tin soạn: không có tệp out"
    ],
-   "ket_qua": "trượt",
+   "ket_qua": "bỏ theo chuẩn",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.DONG-QUY",
    "cu": false
@@ -199,6 +232,7 @@
     "ý c: chứng minh, chưa xác nhận"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.DONG-QUY",
    "cu": false
@@ -210,10 +244,10 @@
    "dap_so": "cần người đọc",
    "ly_do": [
     "ý a: mệnh đề viết khác bài gốc, chưa so được Đ / S",
-    "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S",
-    "ý c: mệnh đề viết khác bài gốc, chưa so được Đ / S"
+    "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.HINH-CHIEU",
    "cu": false
@@ -228,6 +262,7 @@
     "ý b: đáp số đường thẳng $AD$ trừ đoạn thẳng $AD$, tài liệu giao điểm di động trên đường thẳng AD cố định (không so được bằng luật)"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.HINH-CHIEU",
    "cu": false
@@ -239,6 +274,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.HINH-GI",
    "cu": false
@@ -250,6 +286,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.HINH-GI",
    "cu": false
@@ -263,6 +300,7 @@
     "có 2 ý, bài gốc 1 ý"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.THIET-DIEN",
    "cu": false
@@ -276,6 +314,7 @@
     "ý a: đáp số tứ giác $B'IED$, tài liệu tứ giác DEKB' (không so được bằng luật)"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.THIET-DIEN",
    "cu": false
@@ -289,6 +328,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.TUYEN",
    "cu": false
@@ -299,11 +339,11 @@
    "dieu_hoi": "cần người đọc",
    "dap_so": "cần người đọc",
    "ly_do": [
-    "ý a: đáp số đường thẳng qua $M$ song song với $AB$, tài liệu đường thẳng qua $M$ song song $AB$, $CD$ (không so được bằng luật)",
     "ý b: chưa nhận ra câu hỏi thuộc loại C.DAI",
     "ý b: chứng minh, chưa xác nhận"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.GT.TUYEN",
    "cu": false
@@ -317,6 +357,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.CHEO",
    "cu": false
@@ -328,6 +369,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": true,
    "dang": "C.KC.CHEO",
    "cu": false
@@ -339,6 +381,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.DIEM-DT",
    "cu": false
@@ -352,6 +395,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.DIEM-DT",
    "cu": false
@@ -363,6 +407,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.DIEM-MP",
    "cu": false
@@ -374,6 +419,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.DIEM-MP",
    "cu": false
@@ -387,6 +433,7 @@
     "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.SS",
    "cu": false
@@ -400,6 +447,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.KC.SS",
    "cu": false
@@ -413,6 +461,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.MC.NGOAI",
    "cu": true
@@ -424,6 +473,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.MC.NGOAI",
    "cu": true
@@ -437,6 +487,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.SS.DT-MP",
    "cu": false
@@ -445,11 +496,10 @@
    "ket_luan": "đạt",
    "so_lieu": "đạt",
    "dieu_hoi": "đạt",
-   "dap_so": "cần người đọc",
-   "ly_do": [
-    "ý _: đáp số $(AMC')$, tài liệu $(AC'M)$ (không so được bằng luật)"
-   ],
-   "ket_qua": "cần người đọc",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.SS.DT-MP",
    "cu": false
@@ -466,6 +516,7 @@
     "ý c: câu hỏi không nhắc G2"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.SS.MP-MP",
    "cu": false
@@ -477,6 +528,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.CAT",
    "cu": false
@@ -484,13 +536,13 @@
   "D039": {
    "ket_luan": "đạt",
    "so_lieu": "cần người đọc",
-   "dieu_hoi": "cần người đọc",
+   "dieu_hoi": "đạt",
    "dap_so": "đạt",
    "ly_do": [
-    "không thấy nguyên chữ \\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0",
-    "ý _: chưa nhận ra câu hỏi thuộc loại C.TT.CAT"
+    "không thấy nguyên chữ \\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.CAT",
    "cu": false
@@ -504,6 +556,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.KHOI",
    "cu": false
@@ -515,6 +568,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.KHOI",
    "cu": false
@@ -526,6 +580,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.TI-SO",
    "cu": false
@@ -537,6 +592,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.TT.TI-SO",
    "cu": false
@@ -550,6 +606,7 @@
     "sai khuôn: R03 ý b: kết quả kiểu số phải dạng 12 hoặc 1,5"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.DT-DT",
    "cu": false
@@ -563,6 +620,7 @@
     "ý _: chưa nhận ra câu hỏi thuộc loại C.VG.DT-DT"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.DT-DT",
    "cu": false
@@ -576,6 +634,7 @@
     "ý a: chứng minh, chưa xác nhận"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.DT-MP",
    "cu": false
@@ -589,6 +648,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.DT-MP",
    "cu": false
@@ -602,6 +662,7 @@
     "ý a: chứng minh, chưa xác nhận"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.MP-MP",
    "cu": false
@@ -609,13 +670,11 @@
   "D049": {
    "ket_luan": "đạt",
    "so_lieu": "đạt",
-   "dieu_hoi": "cần người đọc",
-   "dap_so": "cần người đọc",
-   "ly_do": [
-    "ý _: chưa nhận ra câu hỏi thuộc loại C.VG.MP-MP",
-    "ý _: đáp số $(SBD)\\perp(ABCD)$, tài liệu Mặt phẳng $(SBD)$ vuông góc với mặt phẳng $(ABCD)$. (không so được bằng luật)"
-   ],
-   "ket_qua": "cần người đọc",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "C.VG.MP-MP",
    "cu": false
@@ -631,6 +690,7 @@
     "ý d: mệnh đề viết khác bài gốc, chưa so được Đ / S"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "C.VT",
    "cu": false
@@ -644,6 +704,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.CUC-TRI",
    "cu": false
@@ -655,6 +716,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.CUC-TRI",
    "cu": false
@@ -668,6 +730,7 @@
     "ý _: câu hỏi không nhắc A, B"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "O.GOC",
    "cu": false
@@ -679,6 +742,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.GOC",
    "cu": false
@@ -692,6 +756,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.KC",
    "cu": false
@@ -703,23 +768,24 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.KC",
    "cu": false
   },
   "D057": {
    "ket_luan": "đạt",
-   "so_lieu": "trượt",
+   "so_lieu": "đạt",
    "dieu_hoi": "cần người đọc",
    "dap_so": "cần người đọc",
    "ly_do": [
-    "mất số liệu 50",
     "ý a: mệnh đề viết khác bài gốc, chưa so được Đ / S",
     "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S",
     "ý c: mệnh đề viết khác bài gốc, chưa so được Đ / S",
     "ý d: mệnh đề viết khác bài gốc, chưa so được Đ / S"
    ],
-   "ket_qua": "trượt",
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "O.MC.DOC",
    "cu": false
@@ -733,6 +799,7 @@
     "không thấy nguyên chữ x^2+y^2+z^2=\\frac14"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "O.MC.DOC",
    "cu": false
@@ -744,6 +811,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.MC.PT",
    "cu": false
@@ -758,6 +826,7 @@
     "ý b: đáp số cả hai máy bay đều lọt vào tầm phát hiện, tài liệu Cả hai máy bay đều có thể bị phát hiện (không so được bằng luật)"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "O.MC.PT",
    "cu": false
@@ -769,6 +838,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.MP.PT",
    "cu": false
@@ -782,6 +852,7 @@
     "ý _: chưa nhận ra câu hỏi thuộc loại O.MP.PT"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "O.MP.PT",
    "cu": false
@@ -793,6 +864,7 @@
    "dap_so": "đạt",
    "ly_do": [],
    "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VEC.TOADO",
    "cu": false
@@ -806,6 +878,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VEC.TOADO",
    "cu": false
@@ -813,13 +886,11 @@
   "D065": {
    "ket_luan": "đạt",
    "so_lieu": "đạt",
-   "dieu_hoi": "cần người đọc",
-   "dap_so": "cần người đọc",
-   "ly_do": [
-    "ý a: mệnh đề viết khác bài gốc, chưa so được Đ / S",
-    "ý d: mệnh đề viết khác bài gốc, chưa so được Đ / S"
-   ],
-   "ket_qua": "cần người đọc",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VEC.TVH",
    "cu": false
@@ -833,6 +904,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VEC.TVH",
    "cu": false
@@ -848,6 +920,7 @@
     "ý c: chưa nhận ra câu hỏi thuộc loại O.VTTD"
    ],
    "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
    "mo_ta_hoi_lai": false,
    "dang": "O.VTTD",
    "cu": false
@@ -861,6 +934,7 @@
     "không dựng được tin soạn: không có tệp out"
    ],
    "ket_qua": "trượt",
+   "tai_lieu": "trượt",
    "mo_ta_hoi_lai": false,
    "dang": "O.VTTD",
    "cu": false

@@ -1,21 +1,30 @@
 # So với bài thật: B10-C2a-soan-hai
 
-Phiên bản: v1.00 · sinh bởi so_t4.py · 68 bài
+Phiên bản: v1.01 · sinh bởi so_t4.py · 68 bài
 
 "Đạt" là kết luận, số liệu, điều hỏi, đáp số đều khớp bằng luật; chưa nói các bước lời giải đúng.
 
+Đáp án chuẩn: CHUAN-T4C.jsonl · bỏ theo chuẩn 1 ['D015'] · chưa có dòng chuẩn 0 []
+
+| So với | Đạt | Trượt | Cần người đọc | Bài |
+|---|---|---|---|---|
+| Tài liệu gốc | 10 | 54 | 4 | 68 |
+| Đáp án chuẩn | 11 | 52 | 4 | 67 |
+
+Từ đây là so với đáp án chuẩn.
+
 | Nhóm | Đạt | Trượt | Cần người đọc | Bài |
 |---|---|---|---|---|
-| Cả bộ | 10 | 54 | 4 | 68 |
-| Chương trình mới | 7 | 52 | 4 | 63 |
+| Cả bộ | 11 | 52 | 4 | 67 |
+| Chương trình mới | 8 | 50 | 4 | 62 |
 | Chương trình cũ | 3 | 2 | 0 | 5 |
 
 | Phần | Đạt | Trượt | Cần người đọc |
 |---|---|---|---|
-| ket_luan | 15 | 53 | 0 |
+| ket_luan | 15 | 52 | 0 |
 | so_lieu | 15 | 0 | 0 |
 | dieu_hoi | 15 | 0 | 0 |
-| dap_so | 10 | 1 | 4 |
+| dap_so | 11 | 0 | 4 |
 
 Bước mô tả hỏi lại thầy cô ở bài soạn được: 0 []
 
@@ -30,7 +39,7 @@ Bước mô tả hỏi lại thầy cô ở bài soạn được: 0 []
 | C.GOC.DT-MP | 0 | 2 | 0 | 2 |
 | C.GOC.MP-MP | 0 | 2 | 0 | 2 |
 | C.GT.DIEM | 0 | 1 | 1 | 2 |
-| C.GT.DONG-QUY | 0 | 2 | 0 | 2 |
+| C.GT.DONG-QUY | 0 | 1 | 0 | 1 |
 | C.GT.HINH-CHIEU | 0 | 2 | 0 | 2 |
 | C.GT.HINH-GI | 0 | 2 | 0 | 2 |
 | C.GT.THIET-DIEN | 0 | 2 | 0 | 2 |
@@ -56,7 +65,7 @@ Bước mô tả hỏi lại thầy cô ở bài soạn được: 0 []
 | O.MC.PT | 0 | 2 | 0 | 2 |
 | O.MP.PT | 0 | 2 | 0 | 2 |
 | O.VEC.TOADO | 1 | 1 | 0 | 2 |
-| O.VEC.TVH | 0 | 2 | 0 | 2 |
+| O.VEC.TVH | 1 | 1 | 0 | 2 |
 | O.VTTD | 0 | 2 | 0 | 2 |
 
 ## Bài trượt và bài cần người đọc
@@ -73,7 +82,6 @@ Bước mô tả hỏi lại thầy cô ở bài soạn được: 0 []
 - D012 (C.GOC.MP-MP) · trượt · không có đầu ra dùng được
 - D013 (C.GT.DIEM) · trượt · không có đầu ra dùng được
 - D014 (C.GT.DIEM) · cần người đọc · ý a: đáp số $F\in BC$ sao cho $KF\parallel SB$, tài liệu $F=EH\cap BC$ (không so được bằng luật) · ý b: đáp số $N=KM\cap HF$, tài liệu $J=KM\cap EH$ (không so được bằng luật)
-- D015 (C.GT.DONG-QUY) · trượt · không dựng được tin soạn: không có tệp out
 - D016 (C.GT.DONG-QUY) · trượt · không có đầu ra dùng được
 - D017 (C.GT.HINH-CHIEU) · trượt · không có đầu ra dùng được
 - D018 (C.GT.HINH-CHIEU) · trượt · không có đầu ra dùng được
@@ -116,6 +124,5 @@ Bước mô tả hỏi lại thầy cô ở bài soạn được: 0 []
 - D062 (O.MP.PT) · trượt · không có đầu ra dùng được
 - D063 (O.VEC.TOADO) · trượt · không có đầu ra dùng được
 - D065 (O.VEC.TVH) · trượt · không có đầu ra dùng được
-- D066 (O.VEC.TVH) · trượt · ý _: đáp số $60^\circ$, tài liệu $45^\circ$
 - D067 (O.VTTD) · trượt · không có đầu ra dùng được
 - D068 (O.VTTD) · trượt · không dựng được tin soạn: so_lieu "thieu" mà van_de không nêu

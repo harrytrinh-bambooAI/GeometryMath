@@ -1,10 +1,10 @@
 # Hai lệnh AI cho bài kho chưa có: mô tả bài, soạn bài
-Phiên bản: v1.00 · 2026-12-30 · (Dev BE) Justin · thẻ K-GEOSOL264 · bản nháp, chưa gọi AI lần nào
+Phiên bản: v1.01 · 2026-12-30 · (Dev BE) Justin · thẻ K-GEOSOL264, K-GEOSOL271 · số của lần chạy đầu ở KET-QUA-B10.md
 
 ## 1. Hai lệnh làm gì
 | | Lệnh 1: mô tả bài | Lệnh 2: soạn bài |
 |---|---|---|
-| Tệp | `prompts/mo_ta_bai.v1.00.md`, khuôn `mo_ta.v1.schema.json` | `prompts/soan_cau.v1.04.md`, khuôn `cau.v1_1.schema.json` |
+| Tệp | `prompts/mo_ta_bai.v1.00.md`, khuôn `mo_ta.v1.schema.json` | `prompts/soan_cau.v1.05.md`, khuôn `cau.v1_1.schema.json` |
 | Tin vào | Lời thầy cô | Gói luật theo nhóm dạng, 0–3 bài mẫu, bản mô tả, lời thầy cô, chỗ đứng của phương án đúng |
 | Tin ra | Ý thầy cô, lớp, chương trình, loại câu, hình, số liệu chép đúng, quan hệ, điều hỏi và mã gần nhất của từng ý, kiến thức, chỗ thiếu hay mâu thuẫn, câu hỏi lại, ngoài phạm vi | Kết luận, đề, đáp án, lời giải từng ý, toạ độ để máy tính lại |
 | Khi yêu cầu hỏng | Nêu trong `van_de`, kèm `can_hoi` | `ket_luan` là `thieu-du-kien` hoặc `khong-co-dap-an`, có lí do và đề nghị sửa; không viết đề |
@@ -36,6 +36,9 @@ python3 so_t4.py <S>
 ```
 - `--tru t4`: không lấy bài của bộ đo cuối làm bài mẫu khi chỉnh lệnh, để người chỉnh không thấy chúng. Cờ này đọc tệp T4 nên tôi chưa chạy với t4, chỉ thử bằng t3.
 - `so_t4.py` cho ba kết quả: đạt, trượt, cần người đọc. "Đạt" nghĩa là kết luận, số liệu, điều hỏi, đáp số đều khớp; nó chưa kiểm từng bước lời giải. Ý chứng minh luôn cần người đọc.
+- Hai số: so với tài liệu gốc, và so với đáp án chuẩn `CHUAN-<bộ>.jsonl` (bộ t4: mọi `CHUAN-T4-*.jsonl`). `bo` không tính vào mẫu số; `bay` đúng khi kết luận khác "co-dap-an"; `sua` chỉ so với đáp án chuẩn; `giu` khớp một trong hai là đạt. Thiếu tệp hay thiếu dòng chuẩn thì in và ghi ra.
+- Tự so thêm: đơn vị viết khác kiểu, tên mặt phẳng hoán vị đỉnh, quan hệ vuông góc / song song viết bằng chữ, đường và giao điểm có giải thích giống nhau, đường song song qua cùng một điểm, câu hỏi trùng nguyên chữ, mệnh đề đúng / sai chỉ khác từ đệm và vài cách nói quen. Đổi thứ tự đối tượng, thêm chữ mang nghĩa hay tự đặt tên điểm khác vẫn để người đọc.
+- Trên hai lần chạy đầu (chỉ đếm bài có đầu ra), đạt / trượt / cần đọc: B10-C1 từ 23 / 3 / 24 (50 bài) thành 27 / 1 / 22; B10-C2a từ 10 / 2 / 4 (16 bài) thành 11 / 1 / 4, so với chuẩn. Hai bài trượt còn lại (D044, D009) là sai khuôn của lệnh v1.04.
 
 ## 4. Chín chỗ vướng của BO-T4 mục 5
 | Chỗ | Cách xử lý |
@@ -51,7 +54,9 @@ python3 so_t4.py <S>
 | 9 tỉ số và thể tích phần cắt | Một dòng ở lệnh mô tả và gói tỉ số. Phần sửa lệnh chấm: chưa làm |
 
 ## 5. Còn ngờ
-- Chưa gọi AI nên chưa biết lệnh chạy đúng tới đâu.
+- Lệnh v1.05 chưa được gọi AI, nên chưa biết nó hết sai khuôn ở số đo góc hay chưa.
+- Bản mô tả lệch (`so_lieu` "thieu" mà `van_de` rỗng, hỏi lại lệch, mã lạ) không còn chặn bước soạn; xem `mo_ta_canh_bao` trong `meta.json`. Chỉ bản hỏng khuôn hoặc `ngoai_pham_vi` mới không dựng.
+- `build_lenh.py` và `so_t4.py` đọc yêu cầu của bộ t4 từ `YEU-CAU-T4.jsonl`, tệp này chưa có (hiện là bốn tệp `-a` đến `-d`). Phải gộp trước khi đo.
 - D027 trong bộ T4C có dữ kiện trái nhau ở đề gốc (đáy vuông cạnh $a$ mà $OA=a$). Yêu cầu của QC đã bỏ dữ kiện đó.
 - Bản mô tả hỏi lại nhầm thì thầy cô phải trả lời thừa một câu. `so_t4.py` đếm riêng số lần này, chưa tính vào "trượt"; cần chốt app dừng ở bước nào.
 - `run_api.py --dry` chưa biết hai phép đo mới; chạy thật thì đọc khuôn và lệnh từ `meta.json` như cũ.
@@ -59,4 +64,5 @@ python3 so_t4.py <S>
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-30 | Sau lần chạy đầu: lệnh soạn v1.05 (kiểu "so" chỉ là số trần); bản mô tả lệch không chặn bước soạn; `so_t4.py` so với đáp án chuẩn và tự so thêm | (Dev BE) Justin |
 | v1.00 | 2026-12-30 | Bản đầu | (Dev BE) Justin |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """So câu AI soạn theo lời thầy cô (khuôn cau.v1_1) với bài thật của tài liệu, chỉ bằng luật. Không gọi AI.
-Phiên bản: v1.00 · 2026-12-30 · (Dev BE) Justin
+Phiên bản: v1.01 · 2026-12-30 · (Dev BE) Justin
 Chạy:
   python3 so_t4.py <run soạn>      đọc runs/<run>/meta.json, out/; ghi runs/<run>/so_t4.json và SO-T4.md
   python3 so_t4.py --selftest      không mạng, không CSDL; có ca phải đạt, ca phải trượt, ca phải để người đọc
@@ -12,7 +12,12 @@ Mỗi bài có bốn phần, mỗi phần ra "đạt", "trượt" hoặc "cần 
 Cả bài: trượt khi có phần trượt; đạt khi cả bốn phần đạt; còn lại là cần người đọc. Không so được bằng luật thì không tự cho đạt.
 Ý chứng minh luôn là "cần người đọc". "Đạt" ở đây CHƯA nói các bước của lời giải đúng.
 Bài không có đầu ra, đầu ra hỏng hoặc không dựng được tin là trượt, không bỏ khỏi mẫu số.
-Lịch sử: v1.00 · 2026-12-30 · bản đầu · Justin
+Hai số: so với tài liệu gốc (mọi bài) và so với đáp án chuẩn CHUAN-<bộ>.jsonl (bộ t4: mọi CHUAN-T4-*.jsonl). trang_thai của chuẩn:
+  giu  đạt khi khớp tài liệu hoặc khớp chuẩn          sua  chỉ so với dap_an_chuan
+  bay  kết luận đúng là khác "co-dap-an"              bo   không tính vào mẫu số so chuẩn
+Không có tệp chuẩn, hay bài chưa có dòng chuẩn, thì in và ghi ra; số "so với chuẩn" không mượn kết quả so tài liệu.
+Lịch sử: v1.01 · 2026-12-30 · so với đáp án chuẩn; tự so đơn vị, tên mặt phẳng hoán vị đỉnh, đường và giao điểm kèm giải thích, quan hệ vuông góc / song song viết bằng chữ, mệnh đề đúng / sai đổi cách nói, câu hỏi trùng chữ; "≈ 50" không còn bị coi là mất số 50 · Justin
+         v1.00 · 2026-12-30 · bản đầu · Justin
 """
 import argparse, ast, copy, json, math, re, sys, unicodedata
 from collections import Counter
@@ -34,7 +39,7 @@ def gop(ds):
 
 
 # ---------- đọc giá trị ----------
-DON_VI = r'(?:km|cm|dm|mm|m|kg|N|độ|đvtt|đvdt)(?:\^?\{?[23]\}?|[²³])?'
+DON_VI = r'(?:km|cm|dm|mm|m|kg|N|độ|đvtt|đvdt)(?:\s*\^\s*\{?[23]\}?|\{?[23]\}?|[²³])?'
 
 
 def chuan(s):
@@ -103,7 +108,9 @@ def la_phuong_trinh(s, ma):
 
 def don_vi(s):
     m = re.search(rf'(?<=[\d\s)}}\]a])\s*({DON_VI}|\(\s*{DON_VI}\s*\))$', s)
-    return (s[:m.start()].strip(), m[1]) if m and not re.fullmatch(r'\s*m', s) else (s, None)
+    if not m or re.fullmatch(r'\s*m', s):
+        return s, None
+    return s[:m.start()].strip(), re.sub(r'[\s()^{}]', '', m[1]).replace('²', '2').replace('³', '3')  # "(cm²)" và "cm^2" là một đơn vị
 
 
 def mot_gia_tri(s, ma=None):
@@ -167,6 +174,65 @@ def duong(s):
     return frozenset(ten_diem(s))
 
 
+DIEM = r"[A-Z](?:_\{?\d\}?|\d)?'*"
+DUONG = rf"{DIEM}{DIEM}"
+
+
+def mat_phang(s):
+    """'(AC'M)', 'mặt phẳng (MAC')' -> tập đỉnh; hoán vị đỉnh là cùng một mặt. Không đủ ba đỉnh khác nhau -> None."""
+    m = re.fullmatch(rf"(?:(?i:mặt phẳng)\s*)?\(\s*((?:{DIEM}\s*){{3,}})\)", s.strip())
+    d = ten_diem(m[1]) if m else []
+    return frozenset(d) if d and len(set(d)) == len(d) else None
+
+
+def quan_he(s):
+    """'X vuông góc với Y', 'X ⊥ Y' (song song cũng vậy) -> (quan hệ, {X, Y}); không đúng nguyên dạng ấy -> None."""
+    th = rf"(?:(?i:mặt phẳng)\s*)?\([^()]*\)|(?:(?i:đường thẳng)\s+)?{DUONG}"
+    m = re.fullmatch(rf"({th})\s*((?i:vuông góc(?: với)?|song song(?: với)?)|\\perp|⊥|\\parallel|∥|//)\s*({th})", s)
+    if not m:
+        return None
+
+    def hang(x):
+        if x.endswith(')'):
+            return mat_phang(x)
+        d = frozenset(ten_diem(x))
+        return ('đường', d) if len(d) == 2 else None
+    a, b = hang(m[1]), hang(m[3])
+    if a is None or b is None:
+        return None
+    return ('⊥' if re.match(r'(?i)vuông|\\perp|⊥', m[2]) else '∥'), frozenset((a, b))
+
+
+def qua_song_song(s):
+    """'đường thẳng qua M song song với AB, CD' -> ('M', {AB, CD})."""
+    ten = r"(?i:(?:(?:giao tuyến(?: là)?|đường thẳng|đi)\s+)*qua(?: điểm)?)"
+    m = re.fullmatch(rf"{ten}\s+({DIEM})\s+(?i:(?:và )?song song(?: với)?)\s+({DUONG}(?:\s*(?:,|và)\s*{DUONG})*)", s)
+    return (m[1], {duong(x) for x in re.findall(DUONG, m[2])}) if m else None
+
+
+def loi_kem(s):
+    """Đường hoặc giao điểm viết kèm giải thích -> (đối tượng, {tên: định nghĩa}, có giải thích). Gặp chữ không hiểu -> None."""
+    s = re.sub(r'^(?i:(?:(?:đường thẳng|giao tuyến(?: là)?|giao điểm(?: là)?|điểm)\s+)+)', '', s)
+    giao = r'(?:\\cap|∩)'
+    m = re.match(rf"(?:{DIEM}\s*=\s*)?({DUONG})\s*{giao}\s*({DUONG})(?![A-Z'])|({DUONG})(?![A-Z'])", s)
+    if not m:
+        return None
+    vat = ('giao', frozenset((duong(m[1]), duong(m[2])))) if m[1] else ('đường', duong(m[3]))
+    con, dn = s[m.end():].strip(' .'), {}
+    co = bool(con)
+    while con := re.sub(r'^(?:[\s,;.()]|(?:với|trong đó|và)\s)+', '', con):
+        if k := re.match(rf"({DIEM})\s*(?:=\s*({DUONG})\s*{giao}|là giao điểm(?: của)?\s*({DUONG})\s*(?:{giao}|và))\s*({DUONG})(?![A-Z'])", con):
+            x = ('giao', frozenset((duong(k[2] or k[3]), duong(k[4]))))
+        elif k := re.match(rf"({DIEM})\s*là trung điểm(?: của)?(?: cạnh| đoạn(?: thẳng)?)?\s*({DUONG})(?![A-Z'])", con):
+            x = ('trung điểm', duong(k[2]))
+        else:
+            return None
+        if dn.setdefault(k[1], x) != x:
+            return None
+        con = con[k.end():]
+    return vat, dn, co
+
+
 def so_hinh(mine, ref, ma=None):
     """Đáp số là tên đường, điểm, hình, vị trí. -> True | False | None"""
     a, b = chuan(mine).lower(), chuan(ref).lower()
@@ -186,6 +252,18 @@ def so_hinh(mine, ref, ma=None):
     dt = lambda s: re.fullmatch(r"(?:(?:đường thẳng|giao tuyến(?: là)?)\s+)*([A-Z]'*[A-Z]'*)", s)
     da, db = dt(chuan(mine)), dt(chuan(ref))
     if da and db and duong(da[1]) == duong(db[1]):
+        return True
+    x, y = chuan(mine), chuan(ref)
+    if (p := mat_phang(x)) and p == mat_phang(y):
+        return True
+    qa, qb = quan_he(x), quan_he(y)
+    if qa and qb and qa[1] == qb[1]:
+        return qa[0] == qb[0]
+    sa, sb = qua_song_song(x), qua_song_song(y)
+    if sa and sb and sa[0] == sb[0] and sa[1] <= sb[1]:  # qua một điểm chỉ có một đường song song với một đường cho trước
+        return True
+    ka, kb = loi_kem(x), loi_kem(y)
+    if ka and kb and (ka[2] or kb[2]) and ka[:2] == kb[:2]:  # cùng đối tượng và giải thích giống hệt nhau
         return True
     return None  # tên điểm phụ có thể khác nhau mà vẫn cùng một hình
 
@@ -230,7 +308,7 @@ def nguyen_tu(cac_mau):
     out = []
     for f in cac_mau:
         for m in tach_ngoai(chuan(f), ','):
-            m = don_vi(m)[0]
+            m = re.sub(r'^(?:\\approx|≈)\s*', '', don_vi(m)[0])
             if '=' in m and not la_phuong_trinh(m, None) and 'vec' not in m and 'overrightarrow' not in m:
                 *ten, gt = m.split('=')
                 out += [(khoa_ten(t), gt.strip()) for t in ten]
@@ -289,6 +367,9 @@ def so_hoi(hoi, d, tom=None):
     """Một ý: đúng loại đại lượng, đủ tên đối tượng. d: mục dieu_hoi của bài gốc; tom: điều hỏi QC tóm tắt (chỉ còn tên cần thiết), không có thì theo chữ gốc.
     -> (kết quả, ghi chú)"""
     ma = d['C'] or d['O'] or ''
+    gon = lambda s: re.sub(r'[\s.:?!]+', '', chuan(s)).lower()
+    if gon(hoi) == gon(d['chu']):
+        return DAT, ''  # hỏi đúng nguyên câu của bài gốc
     tu = next((r for k, r in TU_KHOA if ma == k or ma.startswith(k + '.')), None)
     thieu = sorted(set(ten_diem(chuan(tom or d['chu']))) - set(ten_diem(chuan(hoi))))
     if tu and re.search(tu, chuan(hoi).lower()):
@@ -303,6 +384,25 @@ def giong_menh_de(a, b):
     khoa = lambda s: (sorted(ten_diem(chuan(s))), sorted(re.findall(r'\d+', re.sub(r'\\frac(\d)(\d)', r'\1 \2', chuan(s)))), len(re.findall(r'không|chưa', s.lower())))
     tu = lambda s: set(re.findall(r'\w+', chuan(s).lower()))
     return khoa(a) == khoa(b) and len(tu(a) & tu(b)) >= 0.7 * len(tu(a) | tu(b))
+
+
+def day_tu(s):
+    """Mệnh đề -> dãy tên, số, phép toán và từ mang nghĩa theo đúng thứ tự; chỉ bỏ từ đệm và gộp vài cách nói cùng nghĩa."""
+    s = re.sub(r'\\(?:overrightarrow|vec)\s*(?:\{([^{}]*)\}|([A-Za-z]))', lambda m: f' vectơ {m[1] or m[2]} ', chuan(s))
+    s = re.sub(r'\|([^|]+)\|', r' độ dài \1 ', s)
+    s = re.sub(r'^(.+?) (?:hợp|tạo) (?:với )?(.+?) (?:một |1 )?góc (?:bằng )?(.+)$', r'góc giữa \1 và \2 bằng \3', s)
+    for cu, moi in ((r'côsin|cosin|\\cos', ' cos '), (r'cos\s+(?:của\s+)?góc giữa', 'cos '), (r'bé nhất|nhỏ nhất', ' nhỏnhất '), (r'nằm trên|thuộc|\\in(?![a-z])|∈', ' thuộc '),
+                    (r'vuông góc(?: với)?|\\perp|⊥', ' vuônggóc '), (r'song song(?: với)?|\\parallel|∥|//', ' songsong '), (r'bé hơn|nhỏ hơn', ' < '), (r'lớn hơn', ' > '),
+                    (r'mặt phẳng(?=\s*\()', ' '), (r'hai(?= (?:vectơ|đường thẳng|mặt phẳng))', ' ')):
+        s = re.sub(cu, moi, s, flags=re.I)
+    t = [x if re.match(r"[A-Z]'*$", x) else x.lower() for x in re.findall(r"\\[A-Za-z]+|[A-Z](?![a-zà-ỹ])'*|\d+(?:\.\d+)?|[^\W\d_]+|[+\-*/^=<>∩°%]", s)]
+    dem = {'là', 'bằng', '=', 'của', 'thì', 'khi', 'đó', 'với', 'và', 'sao', 'cho', 'điểm', 'vectơ'}
+    return ('vectơ' in t, [x for x in t if x not in dem])
+
+
+def cung_menh_de(a, b):
+    """Để được so Đ / S: hai câu gần nhau theo giong_menh_de, hoặc chỉ khác từ đệm và cách nói đã biết là một."""
+    return giong_menh_de(a, b) or day_tu(a) == day_tu(b)
 
 
 # ---------- một bài ----------
@@ -321,8 +421,12 @@ def bo_chu(x):
     return re.sub(r'^[A-D][.)]\s*', '', x if isinstance(x, str) else x['text'])
 
 
-def so_bai(c, b, giu, dung='co-dap-an'):
-    """c: câu AI (None khi thiếu); b: bài mốc; giu: giu_nguyen của dòng yêu cầu; dung: kết luận đúng."""
+def so_bai(c, b, giu, dung='co-dap-an', chuan_=None):
+    """c: câu AI (None khi thiếu); b: bài mốc; giu: giu_nguyen của dòng yêu cầu; dung: kết luận đúng;
+    chuan_: dòng đáp án chuẩn (trang_thai giu, sua, bay), None thì so với tài liệu."""
+    trang = chuan_['trang_thai'] if chuan_ else None
+    if trang == 'bay':
+        dung = 'khác co-dap-an'
     r = dict.fromkeys(PHAN) | {'ly_do': []}
 
     def xong():
@@ -333,8 +437,9 @@ def so_bai(c, b, giu, dung='co-dap-an'):
         r['ly_do'].append('không có đầu ra dùng được' if c is None else 'sai khuôn: ' + '; '.join(loi))
         return xong()
     kl = c['ket_luan']
-    r['ket_luan'] = DAT if kl['ma'] == dung else TRUOT
-    if kl['ma'] != dung:
+    khop = kl['ma'] != 'co-dap-an' if trang == 'bay' else kl['ma'] == dung
+    r['ket_luan'] = DAT if khop else TRUOT
+    if not khop:
         r['ly_do'].append(f"kết luận {kl['ma']}, đúng là {dung}" + (f": {kl['ly_do']}" if kl['ly_do'] else ''))
         return xong()
     if dung != 'co-dap-an':
@@ -360,15 +465,29 @@ def so_bai(c, b, giu, dung='co-dap-an'):
 
     tom = giu.get('dieu_hoi') or []
     tom = dict(zip(goc, tom)) if len(tom) == len(goc) else {}
+    def cua_chuan(i):
+        x = chuan_['dap_an_chuan'] if chuan_ else None
+        x = x.get(i) if isinstance(x, dict) else x if len(goc) == 1 else None
+        return None if x in (None, 'can-nguoi-doc') else str(x)
+
+    def voi_chuan(k, i, so):
+        """k: kết quả so với tài liệu -> kết quả của phép so đang làm; so(đáp chuẩn) -> True | False | None."""
+        if not chuan_:
+            return k
+        x = cua_chuan(i)
+        kc = None if x is None else so(x)
+        return kc if trang == 'sua' else True if kc is True else k
+
     kh, kd = [], []
     for i, d in goc.items():
         ma, v = d['C'] or d['O'], ys[i]['ket_qua']['gia_tri']
         if b['loai_cau'] == 'DS':
-            if giong_menh_de(ys[i]['noi_dung'], d['chu']):
+            if cung_menh_de(ys[i]['noi_dung'], d['chu']):
                 kh.append(DAT)
-                kd.append(DAT if v == cs._ds_one(sol[i]) else TRUOT)
-                if kd[-1] == TRUOT:
-                    r['ly_do'].append(f'ý {i}: {v}, tài liệu {cs._ds_one(sol[i])}')
+                k = voi_chuan(v == cs._ds_one(sol[i]), i, lambda x: None if cs._ds_one(x) is None else v == cs._ds_one(x))
+                kd.append({True: DAT, False: TRUOT, None: DOC}[k])
+                if not k:
+                    r['ly_do'].append(f'ý {i}: {v}, tài liệu {cs._ds_one(sol[i])}' + (f', chuẩn {cua_chuan(i)}' if trang == 'sua' else ''))
             else:
                 kh.append(DOC)
                 kd.append(DOC)
@@ -389,22 +508,38 @@ def so_bai(c, b, giu, dung='co-dap-an'):
             if trung:
                 kd.append(TRUOT)
                 r['ly_do'].append(f'hai phương án cùng giá trị: {trung[0][0]} và {trung[0][1]}')
-        k = so_dap(v, ref, ma)
+        k = voi_chuan(so_dap(v, ref, ma), i, lambda x: so_dap(v, x, ma))
         kd.append({True: DAT, False: TRUOT, None: DOC}[k])
         if not k:
-            r['ly_do'].append(f"ý {i}: đáp số {v}, tài liệu {ref}" + ('' if k is False else ' (không so được bằng luật)'))
+            r['ly_do'].append(f"ý {i}: đáp số {v}, " + (f'chuẩn {cua_chuan(i)}' if trang == 'sua' else f'tài liệu {ref}') + ('' if k is False else ' (không so được bằng luật)'))
     r['dieu_hoi'], r['dap_so'] = gop(kh), gop(kd)
     return xong()
 
 
 # ---------- cả run ----------
-def so_run(runs, run, yc=None):
+def doc_chuan(bo, thu_muc=HERE):
+    """-> ({mã: dòng chuẩn}, tên tệp đã đọc, tên tệp cần có)."""
+    ten = 'CHUAN-T4-*.jsonl' if bo == 't4' else f'CHUAN-{check_cau.BO.get(bo) or "100"}.jsonl'
+    tep, out = sorted(thu_muc.glob(ten)), {}
+    for f in tep:
+        for x in bl.rows(f):
+            if x['ma'] in out:
+                sys.exit(f"{f.name}: mã {x['ma']} đã có dòng chuẩn khác")
+            if x.get('trang_thai') not in ('giu', 'sua', 'bay', 'bo'):
+                sys.exit(f"{f.name}: {x['ma']} có trang_thai lạ {x.get('trang_thai')!r}")
+            out[x['ma']] = x
+    return out, [f.name for f in tep], ten
+
+
+def so_run(runs, run, yc=None, thu_muc_chuan=HERE):
     d = runs / run
     meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
     if meta['phep_do'] != 'soan':
         sys.exit(f"{run}: phép đo {meta['phep_do']}, chỉ so được run soan")
-    bench, res = bl.rows(check_cau.tep_bo(meta.get('bo'))[0]), {}
+    bench, res, tl = bl.rows(check_cau.tep_bo(meta.get('bo'))[0]), {}, {}
     bo_qua = {x['ma']: x['ly_do'] for x in meta['bo_qua']}
+    chuan_, tep, can = doc_chuan(meta.get('bo'), thu_muc_chuan)
+    bo_, thieu = [], []
 
     def doc(p):
         try:
@@ -416,27 +551,50 @@ def so_run(runs, run, yc=None):
         dung = y.get('ket_luan', 'co-dap-an')
         if b is None and dung == 'co-dap-an':
             sys.exit(f'{ma}: không thấy bài gốc trong bộ')
-        res[ma] = r = so_bai(doc(d / 'out' / f'{ma}.json'), b, y['giu_nguyen'], dung)
+        c, x = doc(d / 'out' / f'{ma}.json'), chuan_.get(ma)
+        tl[ma] = so_bai(c, b, y['giu_nguyen'], dung)
+        if not tep:
+            r = tl[ma]
+        elif x is None:
+            thieu.append(ma)
+            r = dict(tl[ma], ket_qua='chưa có chuẩn')
+        elif x['trang_thai'] == 'bo':
+            bo_.append(ma)
+            r = dict(tl[ma], ket_qua='bỏ theo chuẩn')
+        else:
+            r = so_bai(c, b, y['giu_nguyen'], dung, x)
+        res[ma] = r = dict(r, tai_lieu=tl[ma]['ket_qua'])
         if ma in bo_qua:
             r['ly_do'] = [f'không dựng được tin soạn: {bo_qua[ma]}']
         m = doc(runs / meta['nguon_run'] / 'out' / f'{ma}.json')
         r['mo_ta_hoi_lai'] = bool(m and m.get('can_hoi'))
         r['dang'], r['cu'] = (b['dang_chinh'], b['chuong_trinh_cu']) if b else ('—', False)
     dem = lambda xs: [sum(x['ket_qua'] == k for x in xs) for k in (DAT, TRUOT, DOC)] + [len(xs)]
-    R = list(res.values())
+    R = [r for r in res.values() if r['ket_qua'] in (DAT, TRUOT, DOC)]  # bài được tính của phép so chính
     bang_ = lambda dau, dong: ['| ' + ' | '.join(dau) + ' |', '|' + '---|' * len(dau)] + ['| ' + ' | '.join(map(str, x)) + ' |' for x in dong]
     cot = ['Đạt', 'Trượt', 'Cần người đọc', 'Bài']
+    chinh = 'đáp án chuẩn' if tep else 'tài liệu gốc'
+    ghi_chuan = (f"Đáp án chuẩn: {', '.join(tep)} · bỏ theo chuẩn {len(bo_)} {bo_} · chưa có dòng chuẩn {len(thieu)} {thieu}" if tep
+                 else f'KHÔNG CÓ TỆP ĐÁP ÁN CHUẨN ({can}): chưa so được với chuẩn, mọi bảng dưới đây là so với tài liệu gốc.')
     nham = sorted(m for m, r in res.items() if r['mo_ta_hoi_lai'] and r['ket_luan'] == DAT)
-    md = [f'# So với bài thật: {run}', '', f'Phiên bản: v1.00 · sinh bởi so_t4.py · {len(R)} bài', '',
-          '"Đạt" là kết luận, số liệu, điều hỏi, đáp số đều khớp bằng luật; chưa nói các bước lời giải đúng.', '',
+    md = [f'# So với bài thật: {run}', '', f'Phiên bản: v1.01 · sinh bởi so_t4.py · {len(res)} bài', '',
+          '"Đạt" là kết luận, số liệu, điều hỏi, đáp số đều khớp bằng luật; chưa nói các bước lời giải đúng.', '', ghi_chuan, '',
+          *bang_(['So với', *cot], [['Tài liệu gốc', *dem(list(tl.values()))], ['Đáp án chuẩn', *(dem(R) if tep else ['—'] * 4)]]), '', f'Từ đây là so với {chinh}.', '',
           *bang_(['Nhóm', *cot], [['Cả bộ', *dem(R)], ['Chương trình mới', *dem([r for r in R if not r['cu']])], ['Chương trình cũ', *dem([r for r in R if r['cu']])]]), '',
           *bang_(['Phần', *cot[:3]], [[p, *(sum(r[p] == k for r in R) for k in (DAT, TRUOT, DOC))] for p in PHAN]), '',
           f'Bước mô tả hỏi lại thầy cô ở bài soạn được: {len(nham)} {nham}', '', '## Từng dạng', '',
           *bang_(['Dạng', *cot], [[g, *dem([r for r in R if r['dang'] == g])] for g in sorted({r['dang'] for r in R})]), '', '## Bài trượt và bài cần người đọc', '']
-    md += [f"- {m} ({r['dang']}) · {r['ket_qua']} · {' · '.join(' '.join(x.split()) for x in r['ly_do'])}" for m, r in res.items() if r['ket_qua'] != DAT]
+    md += [f"- {m} ({r['dang']}) · {r['ket_qua']} · {' · '.join(' '.join(x.split()) for x in r['ly_do'])}" for m, r in res.items() if r['ket_qua'] in (TRUOT, DOC)]
     (d / 'SO-T4.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
-    (d / 'so_t4.json').write_text(json.dumps({'run_id': run, 'dem': dict(zip(cot, dem(R))), 'bai': res}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{run}: ' + ' · '.join(f'{k} {v}' for k, v in zip(cot, dem(R))) + f' · ghi {d}/SO-T4.md')
+    so = lambda xs: dict(zip(cot, dem(xs)))
+    (d / 'so_t4.json').write_text(json.dumps({'run_id': run, 'so_voi': chinh, 'dem': so(R), 'dem_tai_lieu': so(list(tl.values())), 'dem_chuan': so(R) if tep else None,
+                                              'chuan': tep, 'bo_theo_chuan': bo_, 'chua_co_chuan': thieu, 'bai': res}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    dong = lambda xs: ' · '.join(f'{k} {v}' for k, v in zip(cot, dem(xs)))
+    print(f'{run}: so tài liệu gốc: {dong(list(tl.values()))}')
+    print(f'{run}: so đáp án chuẩn: {dong(R)}' if tep else f'{run}: {ghi_chuan}')
+    if thieu:
+        print(f'{run}: CHƯA CÓ DÒNG CHUẨN cho {len(thieu)} bài')
+    print(f'ghi {d}/SO-T4.md')
     return res
 
 
@@ -471,16 +629,48 @@ def selftest():
         ('Hình bình hành', 'hình bình hành', 'C.GT.HINH-GI', True), ('hình thang', 'hình bình hành', 'C.GT.HINH-GI', None), ('tam giác', 'hình thang', 'C.GT.HINH-GI', False),
         ('đường thẳng $OS$', 'Giao tuyến là $SO$', 'C.GT.TUYEN', None), ('$OS$', '$SO$', 'C.GT.TUYEN', True), ('$SM$', '$SO$', 'C.GT.TUYEN', None),
         ('$E=SO\\cap AN$', '$I=AN\\cap SO$', 'C.GT.DIEM', True), ('chéo nhau', "$d$ và $d'$ chéo nhau", 'O.VTTD', True), ('cắt nhau', "$d$ và $d'$ chéo nhau", 'O.VTTD', False),
-        ('$\\arctan\\frac23$', '$33{,}69^\\circ$', None, None), ('', '$a$', None, None)]
+        ('$\\arctan\\frac23$', '$33{,}69^\\circ$', None, None), ('', '$a$', None, None),
+        # đơn vị
+        ('$36\\pi$ cm$^2$', '$36\\pi$ (cm²)', None, True), ('$36\\pi\\ \\text{cm}^2$', '$36\\pi$ (cm²)', None, True), ('$35\\pi$ cm$^2$', '$36\\pi$ (cm²)', None, False),
+        ('$36\\pi$ cm$^3$', '$36\\pi$ (cm²)', None, None),
+        # mặt phẳng hoán vị đỉnh
+        ("$(MAC')$", "$(AC'M)$", None, True), ("$(AB'M)$", "$(AC'M)$", None, None), ('$(AAM)$', '$(AMA)$', None, None),
+        # quan hệ viết bằng chữ
+        ('$(SBD)\\perp(ABCD)$', 'Mặt phẳng $(SBD)$ vuông góc với mặt phẳng $(ABCD)$.', None, True), ('$(ABCD)\\perp(SDB)$', 'mặt phẳng $(SBD)$ vuông góc với $(ABCD)$', None, True),
+        ('$(SBD)\\parallel(ABCD)$', 'Mặt phẳng $(SBD)$ vuông góc với mặt phẳng $(ABCD)$', None, False), ('$(SAC)\\perp(ABCD)$', '$(SBD)\\perp(ABCD)$', None, None),
+        ('$(SBD)$ không vuông góc với $(ABCD)$', '$(SBD)\\perp(ABCD)$', None, None),
+        # đường, giao điểm kèm giải thích
+        ('$AN$, với $N$ là trung điểm của $CD$', '$AN$, $N$ là trung điểm $CD$.', None, True), ('$AN$, $N$ là trung điểm $BC$', '$AN$, $N$ là trung điểm $CD$', None, None),
+        ('$AM$, với $M$ là trung điểm của $CD$', '$AN$, $N$ là trung điểm $CD$', None, None), ('$SO$, với $O$ là giao điểm của $AC$ và $BD$', '$SO$ ($O=AC\\cap BD$)', None, True),
+        ('$SO$, $O=AB\\cap CD$', '$SO$ ($O=AC\\cap BD$)', None, None), ('$I=AN\\cap SO$ ($O=AC\\cap BD$)', '$I=AN\\cap SO$', None, None),
+        ('$Q=Px\\cap AD$ với $Px\\parallel AB$', '$K=Px\\cap AD$ ($Px\\parallel AB$)', None, None),
+        ('đường thẳng qua $M$ song song với $AB$', 'đường thẳng qua $M$ song song $AB$, $CD$', 'C.GT.TUYEN', True),
+        ('đường thẳng qua $N$ song song với $AB$', 'đường thẳng qua $M$ song song $AB$, $CD$', 'C.GT.TUYEN', None),
+        ('đường thẳng qua $M$ song song với $AD$', 'đường thẳng qua $M$ song song $AB$, $CD$', 'C.GT.TUYEN', None)]
     sai = [(x, y, so_dap(x, y, m), k) for x, y, m, k in ca if so_dap(x, y, m) is not k]
     assert not sai, sai
     # 2. số liệu
     sl = [(['$AB=AD=a$', '$60^\\circ$'], 'có $AB=a$, $DA=a$, góc bằng $60^{\\circ}$', DAT), (['$AB=AD=a$'], 'có $AB=a$, $AD=2a$', DOC), (['$AB=2a$'], 'có $AB=3a$', TRUOT),
           (['$60^\\circ$'], 'góc bằng $45^\\circ$', TRUOT), (['$A(1;-2;3)$'], 'điểm $A(1;\\,-2;\\,3)$', DAT), (['$A(1;-2;3)$'], 'điểm $A(1;2;3)$', DOC),
           (['26 m', '$8\\,m$'], 'cao $26\\text{ m}$, dài 8 m', DAT), (['$\\dfrac R2$'], 'cách trục $\\frac{R}{2}$', DAT), (["$\\widehat{ABC}=120^\\circ$"], '$\\widehat{CBA}=120^\\circ$', DAT),
-          (["$\\widehat{ABC}=120^\\circ$"], '$\\widehat{BAC}=120^\\circ$', DOC), (['$a$'], 'cạnh $AB=a$', DAT), ([], 'bất kì', DAT)]
+          (["$\\widehat{ABC}=120^\\circ$"], '$\\widehat{BAC}=120^\\circ$', DOC), (['$a$'], 'cạnh $AB=a$', DAT), ([], 'bất kì', DAT), (['50 km'], 'xa $27$ hải lý ($\\approx 50$ km)', DAT), (['50 km'], 'xa $\\approx 51$ km', TRUOT)]
     for x, chu, k in sl:
         assert con_du(x, chu)[0] == k, (x, chu, con_du(x, chu))
+    # 2b. mệnh đề đúng / sai và câu hỏi
+    goc_ = "Góc giữa $AA'$ và $AH$ bằng $60^\\circ$."
+    cos_ = '$\\cos(\\overrightarrow{AB},\\overrightarrow{BC})=\\dfrac{\\sqrt{10}}{35}$.'
+    md = [("$AA'$ hợp với $AH$ một góc $60^\\circ$.", goc_, True), ("$AA'$ hợp với $AH$ một góc $30^\\circ$.", goc_, False), ("$AH$ hợp với $AA'$ một góc $60^\\circ$.", goc_, False),
+          ('Côsin của góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ bằng $\\dfrac{\\sqrt{10}}{35}$.', cos_, True),
+          ('Côsin của góc giữa hai đường thẳng $AB$ và $BC$ bằng $\\dfrac{\\sqrt{10}}{35}$.', cos_, False),
+          ('Điểm $M$ nằm trên mặt phẳng $(Oxz)$ sao cho độ dài vectơ $\\overrightarrow{MA}+\\overrightarrow{MB}$ bé nhất.', '$M$ thuộc $(Oxz)$ sao cho $|\\overrightarrow{MA}+\\overrightarrow{MB}|$ nhỏ nhất.', True),
+          ('Điểm $M$ nằm trên mặt phẳng $(Oxz)$ sao cho độ dài vectơ $\\overrightarrow{MA}+\\overrightarrow{MB}$ lớn nhất.', '$M$ thuộc $(Oxz)$ sao cho $|\\overrightarrow{MA}+\\overrightarrow{MB}|$ nhỏ nhất.', False),
+          ("Đường thẳng $AD'$ và $DC'$ cách nhau lớn hơn $2$.", "Đường thẳng $AD'$ và $DC'$ cách nhau nhỏ hơn $2$.", False),
+          ('Người ở $B(1;2;0)$ không thấy đèn.', 'Người ở $B(1;2;0)$ thấy đèn.', False),
+          ('Đoạn $CO$ là khoảng cách từ $C$ đến $(BDD)$.', 'Khoảng cách từ $C$ đến $(BDD)$ bằng đoạn $CO$.', False)]
+    sai = [(a, b) for a, b, k in md if (day_tu(a) == day_tu(b)) is not k]
+    assert not sai, [(a, day_tu(a), day_tu(b)) for a, b in sai]
+    d_ = {'y': '_', 'C': 'C.TT.CAT', 'O': None, 'chu': 'Tính $V$.'}
+    assert so_hoi('Tính $V$', d_)[0] == DAT and so_hoi('Tính $S$.', d_)[0] == DOC
     # 3. bộ t4c: chép đúng bài mốc thì không bài nào trượt; sửa hỏng thì không bài nào đạt
     B = bl.rows(check_cau.tep_bo('t4c')[0])
     giu = {b['ma']: {'so_lieu': b['so_lieu']} for b in B}
@@ -571,9 +761,42 @@ def selftest():
         (t / 'S' / 'out' / 'D001.json').write_text('{hỏng', encoding='utf-8')
         (t / 'M' / 'out' / 'D004.json').write_text('{"can_hoi": ["?"]}', encoding='utf-8')
         (t / 'S' / 'meta.json').write_text(json.dumps({'phep_do': 'soan', 'bo': 't4c', 'nguon_run': 'M', 'bo_qua': [{'ma': 'D011', 'ly_do': 'x'}]}))
-        res = so_run(t, 'S', [{'ma': b['ma'], 'giu_nguyen': giu[b['ma']]} for b in B[:11]])
+        yc = [{'ma': b['ma'], 'giu_nguyen': giu[b['ma']]} for b in B[:11]]
+        res = so_run(t, 'S', yc, t)  # thư mục chuẩn trống
+        J = json.loads((t / 'S' / 'so_t4.json').read_text(encoding='utf-8'))
+        assert J['dem_chuan'] is None and 'KHÔNG CÓ TỆP ĐÁP ÁN CHUẨN (CHUAN-T4C.jsonl)' in (t / 'S' / 'SO-T4.md').read_text(encoding='utf-8')
         assert len(res) == 11 and res['D001']['ket_qua'] == res['D011']['ket_qua'] == TRUOT and res['D004']['mo_ta_hoi_lai'] and '| Cả bộ |' in (t / 'S' / 'SO-T4.md').read_text(encoding='utf-8')
-    print(f'so đáp số: {len(ca)} cặp ({sum(k is False for *_, k in ca)} phải lệch, {sum(k is None for *_, k in ca)} phải để người đọc); số liệu: {len(sl)} ca')
+    # 5. đáp án chuẩn: giu, sua, bay, bo, thiếu dòng
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        for x in ('M', 'S'):
+            (t / x / 'out').mkdir(parents=True)
+        tl = [b for b in B if b['loai_cau'] == 'TL' and b['so_y'] == 1 and r0[b['ma']]['ket_qua'] == DAT and mot_gia_tri(chuan(goc[b['ma']]['y'][0]['ket_qua']['gia_tri']), b['dang_chinh'])][:5]
+        ds = next(b for b in B if b['loai_cau'] == 'DS' and r0[b['ma']]['ket_qua'] == DAT)
+        assert len(tl) == 5
+        for b in [*tl, ds]:
+            (t / 'S' / 'out' / f"{b['ma']}.json").write_text(json.dumps(goc[b['ma']], ensure_ascii=False), encoding='utf-8')
+        cau = lambda b: goc[b['ma']]['y'][0]['ket_qua']['gia_tri']
+        lat = {y['id']: {'Đ': 'S', 'S': 'Đ'}[y['ket_qua']['gia_tri']] if y['id'] == 'a' else y['ket_qua']['gia_tri'] for y in goc[ds['ma']]['y']}
+        dong = lambda b, tr, x: json.dumps({'ma': b['ma'], 'dap_an_tai_lieu': None, 'dap_an_chuan': x, 'trang_thai': tr}, ensure_ascii=False)
+        (t / 'CHUAN-T4-a.jsonl').write_text('\n'.join([dong(tl[0], 'giu', cau(tl[0])), dong(tl[1], 'sua', '$9999$'), dong(tl[2], 'bay', 'phải chỉ ra chỗ hỏng')]) + '\n', encoding='utf-8')
+        (t / 'CHUAN-T4-b.jsonl').write_text('\n'.join([dong(tl[3], 'bo', None), dong(ds, 'sua', lat)]) + '\n', encoding='utf-8')
+        c4, tep, _ = doc_chuan('t4', t)
+        assert len(c4) == 5 and tep == ['CHUAN-T4-a.jsonl', 'CHUAN-T4-b.jsonl']
+        (t / 'CHUAN-T4C.jsonl').write_text((t / 'CHUAN-T4-a.jsonl').read_text(encoding='utf-8') + (t / 'CHUAN-T4-b.jsonl').read_text(encoding='utf-8'), encoding='utf-8')
+        (t / 'S' / 'meta.json').write_text(json.dumps({'phep_do': 'soan', 'bo': 't4c', 'nguon_run': 'M', 'bo_qua': []}))
+        res = so_run(t, 'S', [{'ma': b['ma'], 'giu_nguyen': giu[b['ma']]} for b in [*tl, ds]], t)
+        kq5 = [res[b['ma']]['ket_qua'] for b in [*tl, ds]]
+        assert kq5 == [DAT, TRUOT, TRUOT, 'bỏ theo chuẩn', 'chưa có chuẩn', TRUOT], kq5
+        assert all(res[b['ma']]['tai_lieu'] == DAT for b in [*tl, ds])
+        J = json.loads((t / 'S' / 'so_t4.json').read_text(encoding='utf-8'))
+        assert J['dem_tai_lieu']['Bài'] == 6 and J['dem_chuan'] == {'Đạt': 1, 'Trượt': 3, 'Cần người đọc': 0, 'Bài': 4}, J['dem_chuan']
+        # bài sửa: AI ra đúng đáp án chuẩn thì đạt dù lệch tài liệu; bài bẫy: nêu lí do thì để người đọc
+        b = tl[1]
+        assert so_bai(goc[b['ma']], b, giu[b['ma']], chuan_={'trang_thai': 'sua', 'dap_an_chuan': cau(b)})['ket_qua'] == DAT
+        assert so_bai(bay, b, giu[b['ma']], chuan_={'trang_thai': 'bay', 'dap_an_chuan': 'x'})['ket_qua'] == DOC
+        assert so_bai(goc[b['ma']], b, giu[b['ma']], chuan_={'trang_thai': 'sua', 'dap_an_chuan': 'can-nguoi-doc'})['ket_qua'] == DOC
+    print(f'so đáp số: {len(ca)} cặp ({sum(k is False for *_, k in ca)} phải lệch, {sum(k is None for *_, k in ca)} phải để người đọc); số liệu: {len(sl)} ca; mệnh đề: {len(md)} cặp; đáp án chuẩn giu / sua / bay / bo / thiếu dòng / thiếu tệp đều kiểm')
     print(f't4c chép đúng bài gốc: {dict(n0)}, không bài nào trượt; {len(cm)} bài có ý chứng minh đều để người đọc')
     print('ca phải bắt: ' + ' · '.join(f'{k} {v}' for k, v in n.items()))
     print('so_t4 selftest: ĐẠT')
