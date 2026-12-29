@@ -1,0 +1,590 @@
+{
+ "run_id": "B10-C6-soan-hai",
+ "phep_do": "soan",
+ "lenh": "soan_cau.v1.06",
+ "system_file": "prompts/out/soan_cau.v1.06.system.txt",
+ "schema_file": "cau.v1_1.schema.json",
+ "tap": "all",
+ "nguon_run": "B10-C6-mota-hai",
+ "system_sha256": "5aa8971fe7af77a527fe2b7cf41d83c525d7cbaef466b5679dd3d8f4d7997e70",
+ "bench_key": "8f96d9c0a23e55de742ff0d97d70406a97ed362a9cca097ed07aeaf19606e6d3",
+ "bo": "t6",
+ "vi_tri": true,
+ "bo_qua": [
+  {
+   "ma": "G020",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "G040",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "G086",
+   "ly_do": "ngoài phạm vi: Đây là bài vật lí về tổng hợp lực, không phải bài hình học không gian lớp 11–12 nên nằm ngoài phạm vi mô tả."
+  },
+  {
+   "ma": "G090",
+   "ly_do": "ngoài phạm vi: Yêu cầu là bài cơ học (công của trọng lực trên mặt phẳng nghiêng), không phải bài hình học không gian lớp 11–12."
+  },
+  {
+   "ma": "G091",
+   "ly_do": "ngoài phạm vi: Bài thuộc vật lý (lực cản không khí, vận tốc máy bay), không phải bài hình học không gian; chỉ dùng vectơ làm công cụ biểu diễn lực."
+  },
+  {
+   "ma": "G092",
+   "ly_do": "ngoài phạm vi: Đây là bài vật lý (định luật II Newton, F = m.a), không phải bài hình học không gian lớp 11–12."
+  },
+  {
+   "ma": "G094",
+   "ly_do": "ngoài phạm vi: Đây là bài vật lí về lực và phản lực, không phải bài hình học không gian lớp 11–12."
+  },
+  {
+   "ma": "G095",
+   "ly_do": "ngoài phạm vi: Đây là bài vật lý về công của trọng lực trên mặt phẳng nghiêng, không phải bài hình học không gian lớp 11–12."
+  }
+ ],
+ "mo_ta_canh_bao": {},
+ "bai_mau": {
+  "G001": [
+   "cd6-kn183-39",
+   "t4-on3-tn6",
+   "lop11c7-tt-p103-c43"
+  ],
+  "G002": [
+   "l12d4-50",
+   "l11d5-64",
+   "ck5-v57"
+  ],
+  "G003": [],
+  "G004": [],
+  "G005": [
+   "l11d14-8",
+   "l11d6-166",
+   "l11d6-10"
+  ],
+  "G006": [
+   "thithu-2025-chuyenthaibinh-p1-phanicau3",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G007": [
+   "thithu-2025-chuyenthaibinh-p1-phanicau3",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G008": [
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10",
+   "bs1-36"
+  ],
+  "G009": [
+   "bs1-36",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G010": [
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10",
+   "thithu-2025-chuyenthaibinh-p1-phanicau3"
+  ],
+  "G011": [
+   "lop11c7-pnl-p13-tluync9",
+   "lop11-109",
+   "l11d5-9"
+  ],
+  "G012": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G013": [
+   "thithu-2025-chuyenthaibinh-p1-phanicau3",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G014": [
+   "thithu-2025-chuyenthaibinh-p1-phanicau3",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G015": [
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10",
+   "bs1-36"
+  ],
+  "G016": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G017": [
+   "bs1-36",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G018": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G019": [
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10",
+   "bs1-36"
+  ],
+  "G021": [
+   "thithu-2025-chuyenthaibinh-p1-phanicau3",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G022": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G023": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G024": [
+   "oxd5-12",
+   "oxyz-102",
+   "oxyz-091"
+  ],
+  "G025": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G026": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G027": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G028": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G029": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G030": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G031": [
+   "oxyz-065",
+   "oxyz-020",
+   "oxyz-001"
+  ],
+  "G032": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G033": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G034": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G035": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G036": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G037": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G038": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G039": [
+   "oxyz-065",
+   "thithu-2025-dongnai-p1-phanicau7",
+   "oxyz-020"
+  ],
+  "G041": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-055"
+  ],
+  "G042": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-055"
+  ],
+  "G043": [
+   "oxd5-12",
+   "oxyz-102",
+   "oxyz-091"
+  ],
+  "G044": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-050"
+  ],
+  "G045": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "G046": [
+   "oxyz-050",
+   "oxyz-049",
+   "oxyz-054"
+  ],
+  "G047": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-055"
+  ],
+  "G048": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-055"
+  ],
+  "G049": [
+   "oxyz-050",
+   "oxyz-049",
+   "oxyz-054"
+  ],
+  "G050": [
+   "oxyz-054",
+   "oxyz-050",
+   "oxyz-115"
+  ],
+  "G051": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-055"
+  ],
+  "G052": [
+   "oxyz-050",
+   "oxyz-049",
+   "oxyz-054"
+  ],
+  "G053": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-055"
+  ],
+  "G054": [
+   "oxyz-054",
+   "oxyz-050",
+   "oxyz-115"
+  ],
+  "G055": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-055"
+  ],
+  "G056": [
+   "oxyz-054",
+   "oxyz-115",
+   "oxyz-055"
+  ],
+  "G057": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G058": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G059": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G060": [
+   "ck5-o29b",
+   "oxyz-094",
+   "oxyz-078"
+  ],
+  "G061": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G062": [
+   "ck5-o24",
+   "ck5-o54",
+   "oxyz-095"
+  ],
+  "G063": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G064": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G065": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G066": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G067": [
+   "oxyz-095",
+   "ck5-o32",
+   "ck5-o38"
+  ],
+  "G068": [
+   "thithu-2025-dongnai-p1-phanicau4",
+   "oxyz-095",
+   "oxyz-071"
+  ],
+  "G069": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G070": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G071": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G072": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G073": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G074": [
+   "oxyz-060",
+   "oxyz-030",
+   "oxyz-069"
+  ],
+  "G075": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G076": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G077": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G078": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G079": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G080": [
+   "oxyz-060",
+   "oxyz-058",
+   "oxyz-030"
+  ],
+  "G081": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G082": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G083": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G084": [
+   "oxyz-012",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "G085": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G087": [],
+  "G088": [],
+  "G089": [],
+  "G093": [],
+  "G096": [],
+  "G097": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "G098": [
+   "oxyz-056",
+   "oxyz-069"
+  ],
+  "G099": [
+   "oxyz-056",
+   "oxyz-069"
+  ],
+  "G100": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "G101": [
+   "oxyz-056",
+   "oxyz-069"
+  ],
+  "G102": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "G103": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "G104": [
+   "oxyz-056",
+   "oxyz-069"
+  ],
+  "G105": [
+   "oxyz-056",
+   "oxyz-069"
+  ],
+  "G106": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "G107": [
+   "oxd5-11",
+   "oxd5-22",
+   "oxd5-1"
+  ],
+  "G108": [
+   "oxyz-056",
+   "oxyz-069"
+  ],
+  "G109": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "G110": [
+   "oxyz-056",
+   "oxyz-069"
+  ],
+  "G111": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "G112": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "G113": [],
+  "G114": [
+   "oxd5-11",
+   "oxd5-22",
+   "oxd5-1"
+  ],
+  "G115": [
+   "oxd5-4",
+   "oxd5-16",
+   "oxd5-8"
+  ],
+  "G116": [
+   "oxd5-4",
+   "oxd5-16",
+   "oxd5-8"
+  ],
+  "G117": [
+   "oxd5-11",
+   "oxd5-22",
+   "oxd5-1"
+  ],
+  "G118": [
+   "oxyz-079",
+   "oxyz-084",
+   "oxyz-011"
+  ],
+  "G119": [
+   "oxd5-4",
+   "oxd5-16",
+   "oxd5-8"
+  ],
+  "G120": [
+   "oxd5-11",
+   "oxd5-22",
+   "oxd5-1"
+  ],
+  "G121": [
+   "oxd5-11",
+   "oxd5-22",
+   "oxd5-1"
+  ],
+  "G122": [
+   "oxd5-4",
+   "oxd5-16",
+   "oxd5-8"
+  ]
+ },
+ "goi": {
+  "chung_minh.v1.00": "3a5a6d6894c5ac9b045e0f5ef0317e667c051a4ba5f1616c7f30fd98f911548a",
+  "oxyz.v1.00": "3d0376526fe6493ff8751f9e03b90979fb0a168b47d6f85f901f9580b042d754",
+  "thiet_dien.v1.00": "03a2ece731a2c82831a92d25a7e7e89e9d7d867940fe06c2754f0206e672a944",
+  "ti_so.v1.00": "2a721f0b646fd4893ff9ab16b1cd6b4d7ddde1aba5d9af124fb2cf1103580e87",
+  "ti_so.v1.01": "0f549f1a46111ba0c83fa0e22a3a2c18d966835614d6915e8f7b0038266d9716",
+  "tron_xoay.v1.00": "54020369fc7c31aa9e374abdcbae11ce526874af382709bcc80859ecd9399307"
+ },
+ "tru": "t6"
+}
