@@ -1,4 +1,4 @@
-Phiên bản: v1.09 · 2026-12-29
+Phiên bản: v1.10 · 2026-12-29
 # SOL-ALL — Lời giải có nhãn nguồn và báo sai từng phần: story Dev-Ready (SOL-S1, S2, S3, S4)
 
 > Chủ sở hữu: (BA) Kane · thẻ K-GEOSOL5. Nguồn: `SOL-PROVENANCE-PO.md` v1.00 (PO-86…91, TẠM) · `materials/input/solutions/README.md` v1.02 · `check_solutions.py` v1.01 · `ux/FE-BE-CONTRACT.md` v1.06 · `.claude/DECISIONS.md` 26/12/2026 07:45 · code tại commit d01244a. Số đếm dữ liệu là ảnh chụp 28/12 12:5x, dữ liệu còn đang được ghi thêm.
@@ -12,7 +12,10 @@ Phiên bản: v1.09 · 2026-12-29
 > v1.08 (29/12, (BA) Celine, thẻ K-GEOSOL158): S4 theo PO-123, PO-124; thêm AC-S4-137…160, sửa AC-S4-64, 65, 67, 90, 91 và BR-S4-14; S4 có 160 tiêu chí (AC-S4-01…160). Nguồn thêm: `SOL-PROVENANCE-PO.md` v1.17 · `ux/sol-s4/tester/TEST-SOL-S4.md` v1.02 · `TEST-SOL-S4-SO-CHUOI.md` v1.00.
 > **Lượt bấm lần 2** (máy chủ bc8a71b, web 7cd5230): 29 mục, Đạt 26, Lỗi 1, TBD 2; so từng chữ 26 tiêu chí / 40 câu: Đạt 23, Lỗi 2, TBD 1. Lỗi đã có quyết định: BUG-S4-06 (PO-124 điểm 1, sửa ngay), BUG-S4-11 (PO-124 điểm 5, đã sửa theo PO-118 điểm 12, commit 71fce67).
 > v1.09 (29/12, (BA) Celine, thẻ K-GEOSOL169): bản story chốt giai đoạn 4, theo PO-125, PO-126; thêm AC-S4-161…183, sửa AC-S4-64, 65, 87, 98, 139, 140, 142, 144, 145, 149, 160 và BR-S4-14, 19; S4 có 183 tiêu chí (AC-S4-01…183). Nguồn thêm: `SOL-PROVENANCE-PO.md` v1.19 · `ux/sol-s4/tester/TEST-SOL-S4.md` v1.03 · `TEST-SOL-S4-SO-CHUOI.md` v1.01 · `ux/FE-BE-CONTRACT.md` v1.21 §14.8 · `REVIEW-CODE-S4.md` v1.03.
-> **Lượt bấm lần 3** (chạy trên bản TRƯỚC lô sửa PO-125): 22 mục: Đạt 19, Lỗi 2, TBD 1 (+2 ý ghi nhận); so từng chữ 20 mục: Đạt 13, Lỗi 1, Ghi nhận 6. Cách xử lý lỗi: BUG-S4-12 đã sửa theo PO-125 điểm 2 + PO-126 điểm 1; BUG-S4-13 nợ NỢ-SOL-S4-22; BUG-S4-14 nhận; BUG-S4-15 nhận. Các mục vừa sửa sẽ được bấm lại ở lượt 4; kết quả lượt 4 CHƯA có trong bản này.
+> **Lượt bấm lần 3** (chạy trên bản TRƯỚC lô sửa PO-125): 22 mục: Đạt 19, Lỗi 2, TBD 1 (+2 ý ghi nhận); so từng chữ 20 mục: Đạt 13, Lỗi 1, Ghi nhận 6. Cách xử lý lỗi: BUG-S4-12 đã sửa theo PO-125 điểm 2 + PO-126 điểm 1; BUG-S4-13 nợ NỢ-SOL-S4-22; BUG-S4-14 nhận; BUG-S4-15 nhận. Các mục vừa sửa đã được bấm lại ở lượt 4 (dòng dưới).
+> **Lượt bấm lần 4** (bản cuối d7d9587): nhóm chốt đề và bản lưu 17 mục: Đạt 15 · Lỗi 0 · Ghi nhận 2; nhóm dòng cờ và trao đổi 17 mục: Đạt 15 · Lỗi 1 (BUG-S4-18, PO-127 nhận) · Ghi nhận 1; gộp 34 mục: Đạt 30 · Lỗi 1 · TBD 0 · Ghi nhận 3; ngoài danh mục: BUG-S4-16 (ghi vào NỢ-SOL-S4-22).
+> v1.10 (29/12, (BA) Celine, thẻ K-GEOSOL175): bản chốt giai đoạn 4 theo PO-127 và lượt bấm 4; S4 vẫn 183 tiêu chí (AC-S4-01…183). Nguồn thêm: `SOL-PROVENANCE-PO.md` v1.20 · `TEST-SOL-S4.md` v1.04 mục J · `TEST-SOL-S4-SO-CHUOI.md` v1.02.
+> **Nợ NỢ-SOL-S4-01…25 theo mức:** High: 02, 06, 22, 23 · Medium: 09, 10, 13, 17, 18, 19, 21 · Low: 07, 08, 11, 12, 14, 15, 16, 20, 24, 25 · PO chưa xếp mức: 01, 03, 04, 05.
 > **Trạng thái: ready cho Dev BE / Dev FE** · S1, S2, S3, S4 đều High.
 
 ## 0. Đọc trước
@@ -275,7 +278,7 @@ Ca mà dữ liệu thật hiện **không có** (bài trộn, nguồn giải m�
 > Mã S4 ở đây khác "SOL-S4 · Danh sách phần bị báo để sửa" trong bảng story sơ bộ của tệp PO (chưa refine).
 
 - **Story:** Là giáo viên đang soạn đề, tôi muốn lọc bài theo lớp 11 / 12, thấy lớp của từng bài và phân biệt được bài AI soạn trọn (đề, đáp án, lời giải) với bài chỉ được AI giải, để không đưa bài sai lớp vào đề và biết bài nào phải kiểm kỹ từ đầu. · UI + Data · High
-- **Nguồn:** PO-110, PO-111, PO-112, PO-113, PO-114, PO-115, PO-116, PO-117, PO-118, PO-119, PO-120, PO-121, PO-122, PO-123, PO-124, PO-125, PO-126 (mọi quyết định TẠM trừ phần Harry quyết 29/12); PO-100, PO-102, PO-107; contract §13, §14
+- **Nguồn:** PO-110, PO-111, PO-112, PO-113, PO-114, PO-115, PO-116, PO-117, PO-118, PO-119, PO-120, PO-121, PO-122, PO-123, PO-124, PO-125, PO-126, PO-127 (mọi quyết định TẠM trừ phần Harry quyết 29/12); PO-100, PO-102, PO-107; contract §13, §14
 - **Góc nhìn người vận hành:** giáo viên gõ điều kiện vào ô trao đổi ở `/gv/soan-de`, có khi gõ "toán 11" không dấu; ca đáng kể là 0 bài sau khi lọc, đổi lớp giữa chừng, và số đo có chữ số 11 / 12.
 - **Phạm vi:** màn soạn đề `/gv/soan-de`: thẻ lớp ở đầu khối đề và dòng gợi ý, lớp lọc `G`, đầu khối lời giải, icon nguồn ở bước và kết quả.
 
@@ -303,7 +306,7 @@ Ca mà dữ liệu thật hiện **không có** (bài trộn, nguồn giải m�
 | BR-S4-18 | Mọi mã câu hỏi `C.*`, `O.*` trong `taxonomy.json` phải có một dòng trong bảng tính lớp. Mã cha lấy lớp chung của MỌI mã con; một con "chưa chắc" hoặc các con khác `sure` thì cha "chưa chắc"; các con khác lớp thì cha để rỗng (`grades` = []) và ghi nợ có tên chờ PO chốt, không lấy gộp, không đoán; thêm mã con khác lớp vào cha đang có lớp thì xét lại dòng của cha. Năm mã cha hiện có: `C.GT` 11, `C.TT` 11 (đề khối tròn vẫn theo luật khối tròn: 12, chương trình cũ), `C.MC` 12 chương trình cũ và chưa chắc, `O.DT` 12, `O.MP` 12 | PO-122 điểm 1 |
 | BR-S4-19 | "Chốt đề" bật khi bản nháp CÓ lời giải và KHÔNG còn đề xuất chờ; không đòi đáp số chung. Áp cho mọi bản nháp. Còn đề xuất chờ thì KHÔNG có nút "Chốt đề"; chưa có lời giải thì nút mờ (PO-126 điểm 2). Đã hiện câu của cờ chặn thì không hiện câu "không có đáp số chung" (BR-S4-21). Bản nháp có lời giải mà không có đáp số chung hiện, ở đúng chỗ ô đáp số (màu vàng), trên màn bản nháp và màn sau khi chốt: "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." Không ghép đáp số từng ý, không nhờ AI sinh thêm; màn "Tìm đề" không đổi | PO-124 điểm 1 |
 | BR-S4-20 | Bản lưu `gv-…` mở ở "Tìm đề": ô đáp số LUÔN ghi "Đáp số (máy chưa kiểm):" (vàng), kể cả bản lưu nguyên văn và đã đủ lượt kiểm; đầu khối, băng theo bảng PO-121 (BR-S4-17), giữ dòng "Nguồn: Đề thầy cô đã lưu"; bài kho không đổi. Chỉ đổi đáp số thì nguồn lời giải vẫn theo bài kho | PO-123 điểm 2, 3; PO-124 điểm 2 |
-| BR-S4-21 | Dòng cảnh báo của cờ đi theo bài: bản nháp "Dùng bài này" còn đúng chữ đề bài kho (bỏ khác biệt khoảng trắng) và màn sau khi chốt hiện các dòng cảnh báo NGUYÊN VĂN như bài kho đang hiện ("Đề thiếu dữ kiện, chưa ra được đáp số" · "Nghi đáp án của đề sai" · "Đề có thể có nhiều đáp án" · "Đề tự mâu thuẫn" · "Đáp án tuỳ cách làm tròn"; cờ chặn khác dùng câu sẵn có, BR-S2-03; bài có đáp án tính lại dùng dòng "Đáp án in trong tài liệu: …"), màu vàng, gần ô đáp số. Đề đã sửa thì mất dòng. 95 bài mang cờ (nghi đáp án nguồn sai 46, đề mâu thuẫn 22, nhiều đáp án 16, đề thiếu dữ kiện 7, phụ thuộc làm tròn 4), trong đó 18 bài không có đáp số chung | PO-125 điểm 1 |
+| BR-S4-21 | Dòng cảnh báo của cờ đi theo bài: bản nháp "Dùng bài này" còn đúng chữ đề bài kho (bỏ khác biệt khoảng trắng) và màn sau khi chốt hiện các dòng cảnh báo NGUYÊN VĂN như bài kho đang hiện ("Đề thiếu dữ kiện, chưa ra được đáp số" · "Nghi đáp án của đề sai" · "Đề có thể có nhiều đáp án" · "Đề tự mâu thuẫn" · "Đáp án tuỳ cách làm tròn"; cờ chặn khác dùng câu sẵn có, BR-S2-03; bài có đáp án tính lại dùng dòng "Đáp án in trong tài liệu: …"), cùng kiểu cảnh báo với dòng cờ ở thẻ bài kho, gần ô đáp số. Đề đã sửa thì mất dòng. 95 bài mang cờ (nghi đáp án nguồn sai 46, đề mâu thuẫn 22, nhiều đáp án 16, đề thiếu dữ kiện 7, phụ thuộc làm tròn 4), trong đó 18 bài không có đáp số chung | PO-125 điểm 1, PO-127 điểm 2 |
 | BR-S4-22 | Máy định trả bản lưu cũ mà không ghi gì, và đáp số hoặc chữ lời giải (bỏ khác biệt khoảng trắng) KHÁC bản cũ, thì không chốt và hiện: "Chưa lưu thay đổi: thầy cô đã có bản lưu của đề này, bản đó ở "Tìm đề" vẫn giữ đáp số và lời giải cũ; dòng "Đề ghi" ở "Soát lời giải" có thể đã đổi, thầy cô kiểm lại trước khi duyệt. Muốn lưu thành bản mới thì đổi chữ đề rồi chốt." Bản nháp giữ nguyên, không sang màn "đã chốt". Không khác gì thì chốt như cũ. Đường "Dùng bài này" lại bài kho giữ câu "Đề này đã lưu rồi nên không lưu thêm." | PO-125 điểm 2, PO-126 điểm 1 |
 
 Ghi chú (PO-122 điểm 3; PO-101, PO-104): "Báo sai" gộp theo đề + lời giải là CHỦ Ý, không phải lỗi và không ghi nợ. Khi thử: một lượt báo sai làm băng "Có thầy cô báo sai, cần kiểm lại" hiện ở mọi bài cùng đề cùng lời giải (kể cả bài kho gốc và ở trường khác), tới khi đủ 3 lượt "đúng" sau lần báo. Bài chỉ trùng lời giải, khác đề, không bị lan.
@@ -462,10 +465,10 @@ Mỗi tiêu chí làm trên `/gv/soan-de` bằng tài khoản giáo viên, phiê
 **Đề AI khác lớp, bản lưu, nút lớp (v1.02, PO-115 điểm 4, PO-116 điểm 3, 4, 6)**
 
 - **AC-S4-67 (SC)** — Given: chọn "hình chóp" và "Lớp 12"; When: bấm "Tạo mới với AI" (AI giả lập trả đề xếp lớp 11); Then: ô trao đổi có dòng "Đề vừa tạo được xếp lớp 11, không phải lớp 12 đang lọc. Thầy cô kiểm lại trước khi dùng."; đề vẫn dùng được. Cùng câu đó hiện trên bản nháp (AC-S4-90). Bản nháp KHÔNG có thẻ lớp. Chiều "xếp lớp 12, không phải lớp 11 đang lọc": kiểm ở tầng API (ca trong `LegoGradeIT`). (sửa v1.08, PO-124 điểm 5)
-- **AC-S4-68 (FC)** — Given: đang lọc "Lớp 11"; When: "Tạo mới với AI" ra đề "Lớp 11, 12" hoặc đề không tính được lớp (AI giả lập); Then: không có dòng báo khác lớp, cả trong trao đổi lẫn trên bản nháp. (sửa v1.03, theo PO-118 điểm 13) *Ghi chú v1.04 (PO-119 điểm 5): đã kiểm ở tầng API, chưa kiểm trên màn.*
+- **AC-S4-68 (FC)** — Given: đang lọc "Lớp 11"; When: "Tạo mới với AI" ra đề "Lớp 11, 12" hoặc đề không tính được lớp (AI giả lập); Then: không có dòng báo khác lớp, cả trong trao đổi lẫn trên bản nháp. (sửa v1.03, theo PO-118 điểm 13) *v1.10 (PO-127 điểm 7): đã kiểm ở tầng API bằng `LegoGradeIT.noWarningWhenMadeGradeCoversFilterOrIsUnknown`, chưa kiểm trên màn; nhánh "không tính được lớp" chỉ dựng bằng bài kho lớp rỗng, chưa dựng đường máy tự tính ra rỗng; chữ trên màn chưa kiểm.*
 - **AC-S4-69 (SC)** — Given: E18 `cd6-tl126-85`; When: lấy nguyên bài, lưu vào kho của tôi rồi tìm ở `/gv/soan-de` với "Lớp 11"; Then: dòng gợi ý của bản lưu có thẻ "Lớp 11" và vẫn còn khi lọc.
 - **AC-S4-70 (SC)** — Given: E18 `l11d14-40`; When: lấy nguyên bài, lưu vào kho của tôi; Then: bản lưu có thẻ "Lớp 12 · chương trình cũ" như bài gốc.
-- **AC-S4-71 (SC)** — Given: bản đã lưu từ trước đợt sửa, chữ đề trùng một bài kho; When: xem dòng gợi ý của bản lưu; Then: thẻ lớp đúng như bài kho. *Ghi chú v1.04 (PO-119 điểm 5): đã kiểm ở tầng API, chưa kiểm trên màn.*
+- **AC-S4-71 (SC)** — Given: bản đã lưu từ trước đợt sửa, chữ đề trùng một bài kho; When: xem dòng gợi ý của bản lưu; Then: thẻ lớp đúng như bài kho. *v1.10 (PO-127 điểm 7): đã kiểm ở tầng API bằng `LegoGradeIT.oldSavedCopyShowsCatalogGradeInSuggestions`, chưa kiểm trên màn.*
 - **AC-S4-72 (SC)** — Given: điều kiện chỉ còn bài lớp 11 do thầy cô tự lưu (không còn bài kho lớp 11); When: xem hai nút lớp, bấm "Lớp 11"; Then: có nút "Lớp 11"; bấm vào thấy bài tự lưu đó. *Ghi chú v1.04 (PO-119 điểm 5): đã kiểm ở tầng API, chưa kiểm trên màn.*
 - **AC-S4-73 (FC)** — Given: phiên đã qua bước 1 "Tìm đề", chưa có thẻ lớp; When: xem màn; Then: không có hai nút "Lớp 11", "Lớp 12".
 
@@ -614,14 +617,14 @@ Given chung: phiên đã "Dùng bài" bài kho `bs2-63` (bài có dòng báo hì
 
 **Dòng cảnh báo của cờ đi theo bài (v1.09, PO-125 điểm 1)**
 
-- **AC-S4-161 (SC)** — Given: bài kho `oxd5-116` (cờ đề thiếu dữ kiện); When: bấm "Dùng bài này"; Then: bản nháp có dòng "Đề thiếu dữ kiện, chưa ra được đáp số", màu vàng, gần ô đáp số.
+- **AC-S4-161 (SC)** — Given: bài kho `oxd5-116` (cờ đề thiếu dữ kiện); When: bấm "Dùng bài này"; Then: bản nháp có dòng "Đề thiếu dữ kiện, chưa ra được đáp số", cùng kiểu cảnh báo với dòng cờ ở thẻ bài kho, gần ô đáp số. (sửa v1.10, PO-127 điểm 2)
 - **AC-S4-162 (FC)** — Given: bản nháp của AC-S4-161; When: xem chỗ ô đáp số; Then: không có câu "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải.", và "Chốt đề" bật.
 - **AC-S4-163 (SC)** — Given: bản nháp của AC-S4-161; When: bấm "Chốt đề"; Then: màn sau khi chốt vẫn có dòng "Đề thiếu dữ kiện, chưa ra được đáp số" và không có câu "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải."
 - **AC-S4-164 (SC)** — Given: bài kho `l11d4-108`; When: "Dùng bài này", rồi chốt; Then: ở cả bản nháp và màn sau chốt có "Đề tự mâu thuẫn" cùng câu "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải."
 - **AC-S4-165 (SC)** — Given: bài kho `bs2-118`; When: "Dùng bài này", rồi chốt; Then: ở cả hai màn có "Đề có thể có nhiều đáp án".
 - **AC-S4-166 (SC)** — Given: bài kho `bs2-17` (cờ nghi đáp án của đề sai); When: "Dùng bài này", rồi chốt; Then: ở cả hai màn có "Nghi đáp án của đề sai".
 - **AC-S4-167 (SC)** — Given: bài kho `bs2-74` (cờ phụ thuộc làm tròn); When: "Dùng bài này", rồi chốt; Then: ở cả hai màn có "Đáp án tuỳ cách làm tròn".
-- **AC-S4-168 (SC)** — Given: bài kho `lop11-056` (cờ nghi đáp án của đề sai, có đáp án in); When: "Dùng bài này"; Then: bản nháp có dòng "Đáp án in trong tài liệu: …" và các dòng cảnh báo giống hệt bài kho đang hiện.
+- **AC-S4-168 (SC)** — Given: bài kho `lop11-056` (cờ nghi đáp án của đề sai, có đáp án in); When: "Dùng bài này"; Then: bản nháp có dòng "Đáp án in trong tài liệu: …" và các dòng cảnh báo của CỜ giống hệt bài kho đang hiện; dòng nguồn AI ở bản nháp khác chữ với thẻ kho là đúng thiết kế hiện tại (PO-121, nợ NỢ-SOL-S4-06). (sửa v1.10, PO-127 điểm 3)
 - **AC-S4-169 (SC)** — Given: bản nháp của AC-S4-168; When: bấm "Chốt đề"; Then: màn sau khi chốt vẫn có dòng "Đáp án in trong tài liệu: …".
 - **AC-S4-170 (FC)** — Given: "Dùng bài này" `bs2-118`; When: sửa chữ đề (nhắn thêm một ý, "Nhận"); Then: dòng "Đề có thể có nhiều đáp án" không còn.
 - **AC-S4-171 (FC, đối chứng)** — Given: bài không cờ `lop11c7-ttsv-p15-vd16` (lặp: `l11d3-109`, `bs2-63`); When: "Dùng bài này", rồi chốt; Then: không có dòng cảnh báo cờ nào ở cả hai màn.
@@ -648,13 +651,15 @@ Câu báo dùng ở AC-S4-172…174: "Chưa lưu thay đổi: thầy cô đã c�
 
 ### Tiêu chí chưa kiểm trên màn, đã kiểm bằng ca tự động (v1.09; PO-124 điểm 3, PO-119 điểm 5)
 
+Lượt kiểm cuối của phiên điều phối (29/12, 08:05–08:12, commit a316a9f, AI giả lập) chạy trọn bộ kiểm máy chủ: 436 ca đơn vị (1 bỏ qua) + 460 ca tích hợp, 0 lỗi; 22 / 22 ca nêu tên trong bảng đều xanh (đếm từ tệp kết quả XML).
+
 Điều kiện của PO: các ca nêu tên phải chạy xanh ở lượt kiểm cuối; trạng thái giữ TBD; ca nào đỏ hoặc không có thì mở lại.
 
 | Tiêu chí | Vì sao không dựng được trên màn | Tên ca tự động |
 |---|---|---|
 | AC-S4-21 | kho thật không có bài `grades` = [] | `LegoGradeIT.noGradeExcludedAndFallbackFiltered` |
-| AC-S4-68 | AI giả lập chỉ có đề đáy cân / đáy vuông (đều lớp 11) | Chưa có ca tự động (BA grep 29/12): ca `warnsWhenMadeGradeDiffers` chỉ phủ đề đúng lớp đang lọc, không phủ "Lớp 11, 12" hay không tính được lớp. Theo PO-124 điểm 3 thì mở lại |
-| AC-S4-71 | không có dữ liệu cũ trong CSDL thử (mỗi lượt đặt lại) | Chưa có ca cho đúng điều kiện "bản lưu từ trước đợt sửa" (BA grep 29/12); gần nhất `LegoGradeIT.verbatimKeepsCatalogGrade` (bản mới lưu) |
+| AC-S4-68 | AI giả lập chỉ có đề đáy cân / đáy vuông (đều lớp 11) | `LegoGradeIT.noWarningWhenMadeGradeCoversFilterOrIsUnknown`. Giới hạn PO nhận: nhánh "không tính được lớp" chỉ dựng bằng bài kho lớp rỗng, chưa dựng đường máy tự tính ra rỗng; chữ trên màn chưa kiểm |
+| AC-S4-71 | không có dữ liệu cũ trong CSDL thử (mỗi lượt đặt lại) | `LegoGradeIT.oldSavedCopyShowsCatalogGradeInSuggestions` |
 | AC-S4-72 | không dựng được kho 0 bài lớp 11 nhưng có bài tự lưu | `LegoGradeIT.gradeOptionsCountOwn` |
 | AC-S4-85 (nhánh "lượt giải hỏng") | không có lệnh làm hỏng riêng lượt giải của "Tạo mới" | `LegoGradeIT.changedAnswerNeverComposedAgain` |
 | AC-S4-87 (chỉ câu có dấu; bản không dấu: NỢ-SOL-S4-20, không có ca) | AI giả lập chỉ đọc câu có dấu | `LegoGradeIT.undoOnceRestoresSolutionAndSavedAnswer` |
@@ -670,7 +675,7 @@ Câu báo dùng ở AC-S4-172…174: "Chưa lưu thay đổi: thầy cô đã c�
 | AC-S4-173 | nút "Sửa lời giải" mờ ("Sắp có") | `LegoStepSolutionIT.changedSolutionOnOwnSavedIsNotSilentlyDropped` |
 | AC-S4-174 | chốt lần hai trong cùng phiên kiểm qua API | `LegoStepSolutionIT.changedAnswerAfterSaveInSameSessionIsRefused` |
 
-Ca tự động đi kèm các tiêu chí còn lại của lô (bấm được trên màn, chờ lượt 4):
+Ca tự động đi kèm các tiêu chí còn lại của lô (bấm được trên màn; kết quả ở bảng lượt 4):
 
 | Tiêu chí | Tên ca tự động |
 |---|---|
@@ -683,7 +688,45 @@ Ca tự động đi kèm các tiêu chí còn lại của lô (bấm được tr
 | AC-S4-183 | `LegoGradeIT.typedAnswerOnComposedDraftIsUnchecked` |
 | NỢ-SOL-S4-22 | `LegoStepSolutionIT.otherSessionOverwritesStatedAnswerDebt`: ca này GHI LẠI hành vi đang nợ, KHÔNG khẳng định đó là hành vi đúng |
 
-### Hạn chế đã biết và nợ (v1.09)
+### Kết quả lượt bấm 4 theo tiêu chí (v1.10; bản cuối d7d9587)
+
+J-xx: `TEST-SOL-S4.md` v1.04 mục J. L4-xx: `TEST-SOL-S4-SO-CHUOI.md` v1.02 mục "Lượt 4".
+
+| Tiêu chí | Mục của lượt 4 | Kết quả |
+|---|---|---|
+| AC-S4-64 | L4-12 | Đạt |
+| AC-S4-65 | L4-13 | Đạt |
+| AC-S4-142 | J-13 | Đạt |
+| AC-S4-144 | J-14 | Đạt |
+| AC-S4-145 | J-15 | Đạt |
+| AC-S4-160 | J-12 | Đạt |
+| AC-S4-161 | L4-01 | Lỗi theo câu cũ, PO-127 nhận, câu đã sửa |
+| AC-S4-162 | L4-02 | Đạt |
+| AC-S4-163 | L4-03 | Đạt |
+| AC-S4-164 | L4-04 | Đạt |
+| AC-S4-165 | L4-05 | Đạt |
+| AC-S4-166 | L4-06 | Đạt |
+| AC-S4-167 | L4-07 | Đạt |
+| AC-S4-168 | L4-08 | Đạt |
+| AC-S4-169 | L4-09 | Đạt |
+| AC-S4-170 | L4-10 | Đạt |
+| AC-S4-171 | L4-11 | Đạt |
+| AC-S4-172 | J-03 | Đạt |
+| AC-S4-175 | J-04 | Đạt |
+| AC-S4-176 | J-05 | Đạt |
+| AC-S4-177 | J-08 | Đạt |
+| AC-S4-178 | J-09 | Đạt |
+| AC-S4-179 | L4-14 | Đạt |
+| AC-S4-180 | L4-15 | Đạt |
+| AC-S4-181 | J-01 | Đạt |
+| AC-S4-182 | J-02 | Đạt |
+| AC-S4-183 | J-11 | Đạt |
+
+### Những điều phải nói khi demo (v1.10, chép từ PO-127)
+
+**Những điều phải nói khi demo (PO-125, 126, 127):** (1) bản lưu mở ở "Tìm đề" chưa mang dòng cờ; (2) chưa ghi đè được bản lưu, muốn lưu bản mới thì đổi chữ đề; (3) "Đề ghi" ở "Soát lời giải" có thể đổi theo số chưa lưu, và xin lại đúng số đó có thể bị "Tôi chưa rõ ý"; đổi đáp số ở "Chỉnh nháp" không sang "Soạn đề" (NỢ-SOL-S4-02); (4) "Kho của tôi" và "Soát lời giải" còn gắn "AI soạn" cho bản từ tài liệu, công thức có thể hiện thô; (5) tìm bài bằng tên hình, đại lượng và thẻ, đừng gõ nguyên đề; (6) mới thử với AI giả lập.
+
+### Hạn chế đã biết và nợ (v1.10)
 
 Các dòng dưới đây: QC / Tester ghi nhận, **không mở lỗi**.
 
@@ -710,9 +753,13 @@ Các dòng dưới đây: QC / Tester ghi nhận, **không mở lỗi**.
 | NỢ-SOL-S4-19 (PO-125 điểm 2) · Medium | đổi đáp số hay lời giải của đề đã có bản lưu rồi chốt | không ghi đè được, chỉ có câu báo; ghi đè bản lưu (phương án A) phải quyết cùng lúc lượt "đã kiểm" và nhãn nguồn | đợt kế (PO chưa nêu người) |
 | NỢ-SOL-S4-20 (PO-125 điểm 5) · Low | gõ không dấu "sua dap so thanh 80°" | chưa biết với AI thật; bản có dấu đã đúng | người bấm thử, cùng lượt AI thật đầu tiên |
 | NỢ-SOL-S4-21 (PO-125 điểm 7, mở rộng ở PO-126 điểm 6) · Medium | gõ nguyên chữ đề của bài kho hay bản lưu | không phải đường tìm bài tin được (`bs2-57` ở kho, bản lưu `bs2-60`); tìm bằng tên hình, đại lượng cần hỏi và thẻ. Nêu khi demo | BA ghi và đếm; Dev BE đợt kế |
-| NỢ-SOL-S4-22 (PO-126 điểm 1; BUG-S4-13) · **High** | "Dùng bài" lại rồi đổi đáp số và nhận | "Đề ghi" của bản lưu cũ ở "Soát lời giải" đổi theo, kể cả khi app báo không lưu; đường bài kho vẫn chỉ báo "Đề này đã lưu rồi nên không lưu thêm."; "Tìm đề" giữ số cũ. Nêu khi demo | đợt kế: sổ riêng cho bản nháp, làm cùng NỢ-SOL-S4-02, việc đầu đợt |
+| NỢ-SOL-S4-22 (PO-126 điểm 1; BUG-S4-13; PO-127 điểm 1: BUG-S4-16) · **High** | "Dùng bài" lại rồi đổi đáp số và nhận | "Đề ghi" của bản lưu cũ ở "Soát lời giải" đổi theo, kể cả khi app báo không lưu; đường bài kho vẫn chỉ báo "Đề này đã lưu rồi nên không lưu thêm."; "Tìm đề" giữ số cũ. Lượt 4: J-06 "Đề ghi" ghi 70° (số bị từ chối) trong khi "Tìm đề" là 80°; J-10 và BUG-S4-16: xin đúng số "đề ghi" ngầm thì nhận "Tôi chưa rõ ý. …", không có đề xuất, xin số khác thì được. Theo PO-127: sau khi đã đổi đáp số một lần (kể cả lần bị từ chối lưu), "Dùng bài" lại rồi xin đúng số đó thì nhận "Tôi chưa rõ ý. …", không có đề xuất; bản nháp có thể ghi số khác hoặc không ghi số. Đường vòng: đổi chữ đề rồi chốt, hoặc mở việc khác; xin một số khác thì được nhưng không ra đúng số muốn. Nêu khi demo | BA ghi BUG-S4-16 vào NỢ-SOL-S4-22. Đợt kế: Dev BE sửa gốc (sổ riêng cho bản nháp), so với số đang hiện; xét lại câu "Tôi chưa rõ ý…" khi số xin trùng số đang hiện. Đợt này không đổi câu. Làm cùng NỢ-SOL-S4-02, việc đầu đợt |
 | NỢ-SOL-S4-23 (PO-126 điểm 4; NX-09) · **High** | xem cùng một bản lưu ở "Tìm đề" và ở "Kho của tôi" / "Soát lời giải" | bản lấy từ tài liệu vẫn mang "AI soạn" ở hai màn thư viện; không có câu "Bài không có đáp số chung …"; muốn biết nguồn thì mở ở "Tìm đề". Nêu khi demo | đợt kế, cùng nợ cảnh báo của PO-109 |
+| NỢ-SOL-S4-24 (PO-127 điểm 4; NX-10) · Low | xem "Soát lời giải" của bản lưu (ví dụ `lop11-021`) | dòng "AI giải" có thể hiện mã công thức thô; đáp số có thể lẫn dấu `$` | đợt kế: Dev FE (hiển thị) và Dev BE (dấu `$`), thử lại với AI thật |
+| NỢ-SOL-S4-25 (PO-127 điểm 6; NX-13) · Low | mở phiên bằng người dùng không có trong CSDL | "Hệ thống gặp lỗi, vui lòng thử lại sau." (mở phiên trả 500) | Dev BE, đợt kế: kiểm ca người dùng bị xoá |
 | Hạn chế kỹ thuật | `app/web/src/features/s2e4/lego/ItemPanel.tsx` 505 dòng | vượt trần 500 dòng của dự án; người dùng không thấy gì | tách tệp ở đợt kế |
+| Ghi chú kỹ thuật (NỢ-SOL-S4-22) | ca màn `lego-sol.ui.spec.ts` "PO-125 điểm 2, 6" lấy mã bản lưu bằng hành vi của khoản nợ này | người dùng không thấy gì | khi trả nợ phải sửa ca |
+| Ghi nhận NX-11 (PO-127 điểm 5; không phải lỗi, không phải nợ) | phiên không có nhãn lọc (chỉ tới được bằng lối tắt của script), đổi đề rồi chốt | "Thầy cô chọn hình trước khi chốt đề" mà không có chỗ chọn; đường thầy cô lưu được | không ai; thấy đường thầy cô dẫn tới thì mở lỗi |
 | Hạn chế PO-119 điểm 4 | đang lọc "Lớp 11" còn 0 bài, bấm "Bỏ lọc lớp" | tin cũ "Chưa có bài lớp 11 …" vẫn nằm trong phần trao đổi (danh sách đã có bài, thẻ lớp đã mất) | nhận như vậy, không mở lỗi |
 | Hạn chế PO-118 điểm 7 | đề A, nhận nguyên văn đề B, đổi đáp số, hoàn tác hai lần | đề A ghi "AI soạn" (sai về phía an toàn) | chấp nhận, không mở lỗi |
 | Hạn chế PO-117 điểm 6 | phiên mới gõ "lớp 10" rồi tải lại trang (cả "lớp 11 và 12", "bỏ lọc lớp") | câu trả lời còn trong ô trao đổi; thẻ "Tôi chưa nhận ra hình nào" có thể hiện lại; gõ "hình chóp" tìm bài như thường | chấp nhận, không mở lỗi |
@@ -846,6 +893,7 @@ Ghi chú cho đội dữ liệu (không phải câu hỏi PO): README v1.01 cho 
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.10 | 2026-12-29 | Theo PO-127 và lượt bấm 4: sửa BR-S4-21, AC-S4-161, 168, ghi chú AC-S4-68, 71; điền hai ca mới vào bảng kiểm tầng dưới; cập nhật NỢ-SOL-S4-22, thêm NỢ-SOL-S4-24, 25, ghi nhận NX-11; thêm bảng kết quả lượt 4 và mục phải nói khi demo. S4 giữ 183 tiêu chí (K-GEOSOL175) | (BA) Celine |
 | v1.09 | 2026-12-29 | Bản chốt giai đoạn 4 theo PO-125, PO-126: thêm BR-S4-21, 22, AC-S4-161…183; sửa BR-S4-14, 19, AC-S4-64, 65, 87, 98, 139, 140, 142, 144, 145, 149, 160; điền tên ca tự động vào bảng kiểm tầng dưới (68, 71 chưa có ca đủ); thêm NỢ-SOL-S4-18…23; kết quả lượt bấm 3. S4 có 183 tiêu chí (K-GEOSOL169) | (BA) Celine |
 | v1.08 | 2026-12-29 | S4 theo PO-123, PO-124: thêm BR-S4-19, 20, AC-S4-137…160, bảng "đã kiểm ở tầng API"; sửa BR-S4-14, AC-S4-64, 65, 67, 90, 91; ghi chú AC-S4-87, 108, 120, 121; thêm NỢ-SOL-S4-15…17, bổ sung NỢ-SOL-S4-06; ghi kết quả lượt bấm lần 2. NX-07 rà không có câu nào phải sửa. S4 có 160 tiêu chí (K-GEOSOL158) | (BA) Celine |
 | v1.07 | 2026-12-29 | S4 theo PO-122: thêm BR-S4-18, AC-S4-118…136 (lớp mã cha, CR-S4-27, 28); sửa AC-S4-107, 108; thêm NỢ-SOL-S4-07…14, gộp NG-11 vào NỢ-SOL-S4-05, bước triển khai bắt buộc V894, ghi chú "Báo sai" gộp theo đề + lời giải. S4 có 136 tiêu chí (K-GEOSOL148) | (BA) Celine |
