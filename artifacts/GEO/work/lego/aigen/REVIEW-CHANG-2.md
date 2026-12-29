@@ -1,5 +1,5 @@
 # Soát độc lập mã chặng 2: BE-1 (`82bbc81b`) và BE-2 (`94d6af38`)
-Phiên bản: v1.03 · 29/12/2026 22:35 · (Tech Lead) Ben
+Phiên bản: v1.04 · 29/12/2026 23:17 · (Tech Lead) Ben
 
 Thẻ: K-GEOSOL235. Chỉ báo lỗi, không sửa mã. Soát bằng đọc mã ở đúng hai commit, chạy hàm Python để lấy kết quả mong đợi, và sinh lại bảng vàng ra thư mục tạm. Không build, không chạy ca kiểm Java.
 
@@ -270,10 +270,65 @@ Tổng phần 4: Chặn 0 · Cao 0 · Vừa 6 · Thấp 2. R-19 đến R-22 cùn
 - Không chạy ca kiểm nào của dự án, nên không xác nhận chúng xanh. R-24 và R-26 suy ra bằng cách lần theo mã, chưa tái hiện trên app.
 - Tần suất thật của các cách gõ ở R-19 đến R-22.
 
+## Phần 5. Mã thẻ sửa C
+
+Thẻ: K-GEOSOL258. Soát `git diff ebff095b..db4299ae -- app artifacts/GEO/work/lego/tools` cùng mã mà diff gọi tới. Số dòng theo commit `db4299ae`. Không build dự án, không chạy ca kiểm, không gọi AI. Bộ đọc câu, loại câu và lập phiếu là hàm thuần: đã chép mã ở hai commit ra thư mục tạm, biên dịch riêng, chạy với danh mục và kho thật; "đã chạy" là từ đó.
+
+Kết luận: **không có lỗi mức Chặn hay Cao**. R-20 đến R-26 đã đóng; R-19 đóng ca đã nêu, còn một cách gõ ít gặp (R-28). Luồng `cu` và chức năng tìm bài **không bị xấu đi** trên chữ kho; một lỗi Vừa mới ở luật "tin sau thắng" (R-27).
+
+### 5.1 Từng yêu cầu
+
+| Mã | Kết luận | Bằng chứng (`db4299ae`) |
+|---|---|---|
+| R-19 | **Đóng ca đã nêu**, còn "cm:" (R-28) | `LEGO/LegoParser.java:194-201`. Đã chạy cả bốn câu của R-19: đều ra trắc nghiệm |
+| R-20 | Đóng | `LEGO/LegoBrief.java:68-78` có "chứng tỏ", "cmr"; có ca trong `CauCachGoTest` |
+| R-21 | Đóng | Như trên, phủ định đứng trước và đứng sau. Đã chạy thêm: "bỏ ý chứng minh, tính thể tích" ra `TN`; "không có hình vẽ, chứng minh …" vẫn `TL` |
+| R-22 | Đóng | `LEGO/LegoParser.java:164-170`. Đã chạy: "k chứng minh", "kg tự luận" ra `TN`. Bộ đọc lớp chưa theo: R-31 |
+| R-23 | Đóng | `LEGO/CauPhieu.java:148-149`. Đã chạy: `A.CM` + `C.KC.DIEM-MP`, không khuôn, ra `A.TINH`; `A.CM` + `C.VG.DT-MP` vẫn `A.CM` |
+| R-24, PO-134 điểm 4 | Đóng | Hiện thẻ: `Session:1454`; xoá thẻ thì suy miền từ hình: `Session:277-292`. Phiên không phải Oxyz đi đúng nhánh cũ. Còn cách sửa bằng danh sách chọn của thẻ: R-30 |
+| R-25 | Đóng | `LEGO/LegoBrief.java:65-66`, `:117-131`. Đã chạy: "bài khó" rồi "đừng khó như vậy" / "không khó lắm đâu" bỏ mức; "bài khó" rồi "không phải bài dễ" giữ mức khó |
+| R-26, PO-134 điểm 3 | Đóng | Tin thầy cô ghi trước lời gọi AI: `Session:227-229`, `DraftChatService.java:197`; dấu chỉ đếm dòng chat của thầy cô (`SessionRepo:73-74`) |
+| PO-134 điểm 2 | Đúng câu chữ, trừ R-27 | `LEGO/LegoBrief.java:98-114`, mỗi tin một dòng ở `Session:937-939` |
+
+### 5.2 Lỗi mới
+
+| Mã | Mức | Chỗ (`db4299ae`) | Hiện tượng, cách tái hiện | Gợi ý sửa |
+|---|---|---|---|---|
+| R-27 | Vừa | `LEGO/LegoBrief.java:80-85` (`COMPUTE`), dùng ở `:108-110` | Đang xin bài chứng minh, tin sau chỉ chỉnh số hoặc xin bài khác nhưng có chữ "tính", "tìm", "xác định" thì đề đổi sang trắc nghiệm. Đã chạy, tin 1 "chứng minh BC vuông góc SA", tin 2 một trong: "sửa số liệu cho dễ tính"; "cho số đẹp dễ tính toán"; "đáp số tính theo a"; "tìm giúp mình bài khác"; "tìm thêm bài"; "giả thiết xác định rõ hơn". Trước thẻ C đều ra `TL`, nay `TN`. PO-134: tin không có lời yêu cầu "không thay gì". Ô ghi chú lúc bấm tạo và tin chỉnh đề cũng tính là tin, nên ghi "số đẹp dễ tính" vào ghi chú là gặp ngay | Bỏ qua "tính" sau "dễ", "khó", "đẹp", "đáp số" và "tính toán", "tính theo", "tính lại"; bỏ qua "xác định" sau danh từ hoặc "chưa"; "tìm" cho phép vài chữ đệm ("giúp", "cho", "mình", "thêm", "một") trước "bài / đề / câu". Chắc hơn: chỉ coi là yêu cầu khi sau động từ có đại lượng hoặc đối tượng mà bộ đọc nhận ra `C` / `O`. Thêm các câu này vào `CauCachGoTest` |
+| R-28 | Thấp | `LEGO/LegoParser.java:195-201` | "cm" theo sau là dấu hai chấm và số đo vẫn thành "chứng minh". Đã chạy: "kích thước tính bằng cm: AB = 3, AD = 4, tính thể tích hình hộp" ra `TL`, hành động `A.CM`, mất câu hỏi thể tích; "đơn vị cm: AB = 3, …" cũng vậy. Đoạn CM sau "hỏi", "cần" cũng sai: "cho hình chóp S.ABC, hỏi CM bằng bao nhiêu", "cần CM = 2, …". Có từ trước thẻ C, không xấu thêm | Không mở "cm" khi trước nó là "bằng", "theo", "đơn vị", "là"; nhánh "hỏi / cần cm" chừa khi sau là "=" hoặc "bằng" |
+| R-29 | Thấp | `LEGO/LegoParser.java:168-170`, `:204-207` | Viết tắt mới mở nhầm khi `k`, `kg` là tham số hoặc đơn vị. Đã chạy: "tỉ số k cần tính thể tích" thành "tỉ số không cần tính thể tích", câu hỏi đổi từ `C.TT.KHOI` sang `C.DAI`; "tỉ số k trắc nghiệm" ra `TL`; "m kg cần treo" thành "m không cần treo" (nhãn không đổi). Ngoài ra "đề tn 2024" (tốt nghiệp) thành "đề trắc nghiệm": "chứng minh BC vuông góc SA như đề tn 2024" ra `TN`, trước là `TL`. Mới do thẻ C, cách gõ hiếm | Không mở `k`, `kg` khi ngay trước là "tỉ số", "số", "hệ số", "m", "=", "tìm"; "đề tn" không mở khi sau là năm hoặc "thpt" |
+| R-30 | Thấp | `Session:423-426`; danh sách chọn ở `Session:1462-1467` | Thẻ Miền nay hiện cùng thẻ Hình, và bấm vào thẻ có cả danh sách chọn. Thầy cô chọn "khối đa diện" thay cho Oxyz (thay vì "Bỏ điều kiện này") thì Hình, Đáy, Quan hệ, Câu hỏi, Dữ kiện đều bị xoá, dù hình hợp với miền vừa chọn. Trước thẻ C không tới được vì thẻ bị giấu. Suy ra từ mã, chưa tái hiện trên app | Đang có hình mà miền mới đúng bằng `CauPhieu.mien(hình)` thì làm như khi xoá thẻ Miền: giữ hình và các thẻ con |
+| R-31 | Thấp | `LEGO/LegoGrades.java:69-71`, `:150` | Phần còn sót của R-22 ở bộ đọc lớp: "ko lấy bài lớp 12" lọc **đúng lớp 12**, "không lấy bài lớp 12" lọc lớp 11 (đã chạy cả hai). Có từ trước thẻ C; thẻ Lớp hiện trên màn nên thầy cô thấy và sửa được | Cho `LegoGrades.said` đi qua `LegoParser.moPhuDinh` trước, hoặc thêm "ko", "hok" vào `EXCLUDE` và `DROP`; sửa cả bản Python |
+
+Tổng phần 5: Chặn 0 · Cao 0 · Vừa 1 · Thấp 4.
+
+### 5.3 Đã soát, không thấy lỗi
+
+- **Bộ đọc câu dùng chung, trên chữ kho:** chạy hai bản trên 20.504 dòng (đề, từng ý và cả bài; có dấu và không dấu). 224 dòng đổi chữ, 166 dòng đổi nhãn. Đã xem mọi kiểu đổi (gộp kiểu trùng): tất cả là "cm" đơn vị hoặc đoạn CM trước đây bị đọc thành "chứng minh", nay đúng. Không có dòng nào đổi vì "ko", "k", "kg", "tl", "tn".
+- **Câu tìm bài tự nghĩ:** "tính CM", "góc giữa CM và (ABC)", "CM ⊥ AB", "CM là trung tuyến", "CM, BN cắt nhau", "đường cao TN", "SM = k SA, tính k", "ko gian", "chóp ko đều", "ko song song", có dấu và không dấu: đúng hoặc tốt hơn bản trước. "cm BC vuông góc (SAB)", "CM: …" vẫn là chứng minh.
+- **Thay đổi thật của thầy cô vẫn đổi dấu:** gửi tin chỉnh đề sau khi bấm tạo tăng cả số dòng chat của thầy cô lẫn số thứ tự tin của phiên; đổi thẻ, bỏ nháp, chốt đề đi qua các câu ghi không bị thẻ C đụng tới. Các dòng bị bỏ khỏi phép đếm chỉ là của AI và của hệ thống.
+- **Lượt AI lỗi sau khi đã ghi tin:** `DraftChatService` bắt mọi lỗi AI, ghi câu báo và trả về bình thường, nên phiên có đủ tin thầy cô và câu báo. Tin bị từ chối (hết lượt, nháp khoá) thì lỗi ném ra trước `daNhan`, phiên không có tin thừa. `daNhan` chạy ngoài giao dịch của chat, không khoá chéo.
+- **R-24:** xoá thẻ Miền khi còn thẻ `O` vẫn chặn, đúng PO-134; miền suy ra mang nguồn `luat` nên gõ "Oxyz" sau đó vẫn thay được; lưu bài lấy miền theo hình nên thẻ Miền gửi kèm không làm sai nhãn.
+- **AI giả lập:** nhánh mới ở `InstrumentedAiGateway.java:156-159` đòi đủ ba điều kiện: có độ trễ đặt qua móc kiểm thử, đúng việc `authoring_chat`, nhà cung cấp là `mock`. Luồng thật giữ trần chờ cũ.
+- **Bản tóm tắt phiếu** thêm `hanhDong`: chỉ có mã. Tên thẻ `O`, `P` ở web: chỉ là chữ hiện.
+
+### 5.4 Còn ngờ
+
+- **Cần PO xem:** các cách nói thêm ý ngoài danh sách của PO-134 đều ra trắc nghiệm (đã chạy): "tính thêm thể tích", "hỏi thêm ý tính thể tích", "bổ sung ý tính …", "cho thêm câu tính …", "sau đó tính …", "b) tính …", "ý 2 tính …". Đúng từng chữ PO-134 nhưng có vẻ ngược ý thầy cô.
+- **Cần PO xem:** tin sau hỏi đại lượng mà không có động từ ("góc giữa SC và đáy", "hỏi khoảng cách từ A đến (SBC)", "thể tích khối chóp") vẫn ra tự luận (đã chạy), dù thẻ câu hỏi đã đổi. Cùng từng chữ PO-134, cùng lý do như trên.
+- Ca của R-26: đề mới nay được giữ, nhưng câu trợ lý về muộn "Tôi đề xuất một thay đổi, thầy cô xem trước và sau." vẫn nằm trong trao đổi, còn đề xuất thì thuộc nháp cũ nên màn không có gì để xem. Suy ra từ mã; chưa xem trên app.
+- Phiên chỉ có hình và hành động chứng minh, không có thẻ câu hỏi và không có bài khuôn: ý a là `A.CM` + `C.TT.KHOI` ("chứng minh thể tích"; đã chạy). Có từ trước; chưa biết ca không khuôn này có hay xảy ra.
+
+### 5.5 Chưa soát
+
+- Không chạy ca kiểm nào của dự án, nên không xác nhận chúng xanh. R-24, R-26, R-30 kết luận bằng cách lần theo mã.
+- Bản Python chỉ đọc đối chiếu bằng mắt phần diff, không chạy so với Java.
+
 ## Lịch sử
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 29/12/2026 23:17 | Thêm Phần 5: soát mã thẻ sửa C (`db4299ae`), R-27 đến R-31; kết luận R-19 đến R-26 (K-GEOSOL258) | (Tech Lead) Ben |
 | v1.03 | 29/12/2026 22:35 | Thêm Phần 4: soát mã thẻ sửa B (`ebff095b`), R-19 đến R-26; kết luận R-02, R-03, R-05 đến R-08, R-10, R-11, R-15 đến R-18 (K-GEOSOL251) | (Tech Lead) Ben |
 | v1.02 | 29/12/2026 21:42 | Thêm Phần 3: soát mã thẻ sửa A (`ba5802ff`), R-15 đến R-18; kết luận R-01, R-04, R-09, R-11 đến R-14 (K-GEOSOL250) | (Tech Lead) Ben |
 | v1.01 | 29/12/2026 17:25 | Thêm Phần 2: soát mã BE-3 (`8f7ea505`, `f6304cc7`), R-11 đến R-14 (K-GEOSOL239) | (Tech Lead) Ben |
