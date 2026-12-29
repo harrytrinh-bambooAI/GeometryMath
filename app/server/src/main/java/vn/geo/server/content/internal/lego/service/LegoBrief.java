@@ -80,20 +80,34 @@ final class LegoBrief {
   private static final Pattern COMPUTE =
       Pattern.compile(
           "((?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi|bỏ|tránh)(?: (?:cần|phải|muốn|yêu cầu))* )?"
-              + "(?<![\\p{L}])(?:(?<!máy )tính(?! chất)|tìm(?! (?:tòi|bài|đề|câu))|xác định"
-              + "|viết phương trình)(?![\\p{L}])",
+              + "(?<![\\p{L}])(?:viết phương trình(?![\\p{L}])"
+              // R-27: sau động từ phải là đại lượng / đối tượng ("dễ tính", "tìm bài khác" thì
+              // không)
+              + "|(?:(?<!máy )tính|tìm|xác định)"
+              + "(?:[ :]+(?:theo [a-z](?![\\p{L}])|giúp|cho|mình|em|ra|được|luôn|xem|cả|các|cái|giá trị"
+              + "|số đo|độ lớn))*[ :]+"
+              + "(?:(?:thể tích|khoảng cách|góc|diện tích|bán kính|đường kính|độ dài|chiều cao"
+              + "|đường cao|đường sinh|tỉ số|giao tuyến|giao điểm|thiết diện|hình chiếu|toạ độ"
+              + "|tọa độ|phương trình|vectơ|tâm|cạnh|đoạn|sin|cos|côsin|cosin|tan|cot|lớn nhất"
+              + "|nhỏ nhất|max|min|gtln|gtnn|v|s|m(?= (?:để|sao)))(?![\\p{L}])"
+              // tên đoạn / điểm: "tính SA"
+              + "|(?!ra(?![\\p{L}]))[a-ikmnopqs]'?[a-ikmnopqs]'?(?=\\s*(?:$|[,.;!?=)]| theo| biết| và))))",
           FLAGS);
   // tin nói thêm ý: không thay yêu cầu trước
   private static final Pattern ADDENDUM =
       Pattern.compile(
-          "^\\s*(?:thêm|và|rồi)(?![\\p{L}])|(?<![\\p{L}])(?:ý|câu) b(?![\\p{L}])", FLAGS);
+          "^\\s*(?:(?:thêm|và|rồi)(?![\\p{L}])|b ?\\))"
+              + "|(?<![\\p{L}])(?:(?:ý|câu) b|ý 2|tính thêm|hỏi thêm|thêm (?:một )?(?:ý|câu)"
+              + "|bổ sung|sau đó)(?![\\p{L}\\p{N}])",
+          FLAGS);
 
   private LegoBrief() {}
 
   /**
    * PO-134 điểm 2: yêu cầu mới nhất có phải chứng minh không. {@code read} mỗi dòng một tin. Tin có
    * "chứng minh" (kể cả kèm "tính") là chứng minh, "không cần chứng minh" là bỏ; tin chỉ tính / tìm
-   * / xác định / viết phương trình thì thôi chứng minh, trừ tin nói thêm ý; tin khác không thay gì.
+   * / xác định một đại lượng, đối tượng (R-27) hoặc viết phương trình thì thôi chứng minh, trừ tin
+   * nói thêm ý; tin khác không thay gì.
    */
   static boolean proof(String read) {
     boolean wanted = false;

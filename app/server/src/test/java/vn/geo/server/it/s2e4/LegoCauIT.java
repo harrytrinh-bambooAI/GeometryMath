@@ -887,6 +887,21 @@ class LegoCauIT extends AbstractE1IT {
   }
 
   @Test
+  @DisplayName("R-30: chọn lại đúng miền của hình đang có thì giữ hình và các thẻ con")
+  void chonLaiMienCuaHinhGiuTheCon() throws Exception {
+    String id = call(30, "/sessions", Map.of()).path("id").asString();
+    say(30, id, "trong không gian Oxyz cho hình chóp S.ABCD đáy hình vuông, tính thể tích");
+    Map<String, String> the = giuThe(view(30, id));
+    assertThat(the).containsEntry("M", "M.OXYZ").containsKeys("H", "D");
+    var chon = new java.util.LinkedHashMap<>(the);
+    chon.put("M", "M.KHOI");
+    JsonNode s = ok(layers(30, id, chon));
+    chon.remove("M"); // đã có hình thì thẻ Miền (không phải Oxyz) không hiện
+    assertThat(giuThe(s)).containsExactlyInAnyOrderEntriesOf(chon);
+    assertThat(actions(s)).contains("tao-moi");
+  }
+
+  @Test
   @DisplayName("R-26 · câu trả lời chat cũ về sau lúc bấm tạo không làm bỏ đề mới")
   void traLoiChatCuVeMuonKhongBoDeMoi() throws Exception {
     String id = open(31, DKC);

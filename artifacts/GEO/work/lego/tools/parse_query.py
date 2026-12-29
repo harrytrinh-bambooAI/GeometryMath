@@ -28,8 +28,8 @@ NAME = {n[0]: n[1] for f in T.TAX['facets'] for n in f['nodes']}
 
 # viết tắt giáo viên hay gõ (cả dạng có dấu và không dấu)
 # "ko", "k" trước động từ mong muốn hay tên loại câu là "không" (R-22); đứng đầu ABBR
-PHU_DINH_TAT = [(r'\b(ko|hok|k0)\b', r'không'),
-        (r'(?<!\d)(?<!\d )\b(kg|k)\b(?= +(?:cần|can|muốn|muon|lấy|lay|dùng|dung|tự luận|tu luan|trắc nghiệm|trac nghiem|chứng minh|chung minh|cmr?\b|đúng sai|trả lời|(?:có|co|ra|cho|làm|chọn|hỏi) (?:bài|bai|câu|cau|dạng|đề|tự|trắc|chứng|cm)))', r'không')]
+PHU_DINH_TAT = [(r'(?i)\b(ko|hok|k0)\b', r'không'),
+        (r'(?<!\d)(?<!\d )(?<!số )(?<!so )(?<!(?<![a-zà-ỹ])m )(?<!=)(?<!= )(?<!ìm )(?<!(?<![a-z])tim )\b(kg|k)\b(?= +(?:cần|can|muốn|muon|lấy|lay|dùng|dung|tự luận|tu luan|trắc nghiệm|trac nghiem|chứng minh|chung minh|cmr?\b|đúng sai|trả lời|(?:có|co|ra|cho|làm|chọn|hỏi) (?:bài|bai|câu|cau|dạng|đề|tự|trắc|chứng|cm)))', r'không')]
 ABBR = PHU_DINH_TAT + [(r'\b(vg|v\.g)\b', 'vuông góc'), (r'\b(tđ|td)\b(?! ?= )', 'trung điểm'), (r'\bkc\b', 'khoảng cách'),
         (r'\b(ttích|tt)\b', 'thể tích'), (r'\b(dtích|dt)\b', 'diện tích'), (r'\b(đt|dgt)\b', 'đường thẳng'),
         (r'\bhcn\b', 'hình chữ nhật'), (r'\bhv\b', 'hình vuông'), (r'\bhbh\b', 'hình bình hành'),
@@ -39,12 +39,12 @@ ABBR = PHU_DINH_TAT + [(r'\b(vg|v\.g)\b', 'vuông góc'), (r'\b(tđ|td)\b(?! ?= 
         (r'\bhc\b', 'hình chiếu'), 
         (r'(?<!\d)\bc/m\b(?![\^\d])', r'chứng minh'),
         (r'\b(câu|ý|phần) ([a-z])\)? cm\b(?![\^\d²³)])', r'\1 \2 chứng minh'),
-        (r'\b(bài|câu|ý|phần|dạng|yêu cầu|yc|không|cần|đừng|hỏi|chưa|bắt|bai|cau|phan|dang|yeu cau|khong|can|dung|chua|bat|hoi) cm\b(?![\^\d²³)])', r'\1 chứng minh'),
-        (r"(?<!\d)(?<!\d )(?<!\()(?<!(?<![a-zà-ỹ])[abhlrxy] )\bcm\b(?=\s*:?\s*(?:thì (?:không|thôi|khỏi|đừng)|rằng|rang\b|đường|duong\b|mặt|mat\b|mp\b|tam giác|tam giac|tứ giác|tu giac|hình|hinh\b|(?:ba|bốn|bon|các|cac|hai) (?:điểm|diem|đường|duong|đt|mặt|mat|mp|tam|góc|goc|vectơ|đoạn|doan)|điểm|diem\b|góc|goc\b|đẳng thức|dang thuc|hệ thức|he thuc|d ?\(|\((?!dv)[a-z][a-z0-9\']{2,7}\)|[a-z]'?[a-z0-9']{0,5} ?(?:⊥|//|∥|=|[+<>²]|vuông|vuong|song song|thẳng|thang hang|cắt|cat\b|đi qua|di qua|đồng|dong\b|cùng|cung\b|là\b|la\b|bằng|bang\b|, ?[a-z][a-z'](?![a-zà-ỹ])|(?:và|va) [a-z][a-z'](?![a-zà-ỹ]))))", r'chứng minh'),
+        (r'\b(bài|câu|ý|phần|dạng|yêu cầu|yc|không|cần|đừng|hỏi|chưa|bắt|bai|cau|phan|dang|yeu cau|khong|can|dung|chua|bat|hoi) cm\b(?![\^\d²³)])(?!(?<=(?:hỏi|cần|hoi|can) cm)\s*(?:=|bằng|bang\b))', r'\1 chứng minh'),
+        (r"(?<!\d)(?<!\d )(?<!\()(?<!(?<![a-zà-ỹ])[abhlrxy] )(?<!bằng )(?<!bang )(?<!theo )(?<!đơn vị )(?<!don vi )(?<!là )(?<!la )\bcm\b(?=\s*:?\s*(?:thì (?:không|thôi|khỏi|đừng)|rằng|rang\b|đường|duong\b|mặt|mat\b|mp\b|tam giác|tam giac|tứ giác|tu giac|hình|hinh\b|(?:ba|bốn|bon|các|cac|hai) (?:điểm|diem|đường|duong|đt|mặt|mat|mp|tam|góc|goc|vectơ|đoạn|doan)|điểm|diem\b|góc|goc\b|đẳng thức|dang thuc|hệ thức|he thuc|d ?\(|\((?!dv)[a-z][a-z0-9\']{2,7}\)|[a-z]'?[a-z0-9']{0,5} ?(?:⊥|//|∥|=|[+<>²]|vuông|vuong|song song|thẳng|thang hang|cắt|cat\b|đi qua|di qua|đồng|dong\b|cùng|cung\b|là\b|la\b|bằng|bang\b|, ?[a-z][a-z'](?![a-zà-ỹ])|(?:và|va) [a-z][a-z'](?![a-zà-ỹ]))))", r'chứng minh'),
         (r'(?<!\()\btln\b', r'trả lời ngắn'),
         (r'\btl (?=ngắn|ngan)', r'trả lời '),
         (r'\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tl\b', r'\1 tự luận'),
-        (r'\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tn\b(?! ?(?://|∥|⊥|vuông|song))', r'\1 trắc nghiệm'),
+        (r'\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tn\b(?! ?(?://|∥|⊥|vuông|song))(?!(?<=(?:đề|de) tn) ?(?:(?:19|20)\d\d|thpt))', r'\1 trắc nghiệm'),
         (r'\b(câu|bài|dạng|loại|cau|bai|dang|loai) đ ?/ ?s\b', r'\1 đúng sai'),
         (r'\bđ ?/ ?s\b', 'mệnh đề'), (r'\bvtpt\b', 'vectơ pháp tuyến'),
         (r'\bvtcp\b', 'vectơ chỉ phương'), (r'\bpt\b', 'phương trình'), (r'\bbk\b', 'bán kính'), (r'\bvs\b', 'và'),
@@ -191,7 +191,12 @@ ONLY_THAT = re.compile(r',(?=\s*' + _WORD + r'\s*1[012]\s*(?:thôi|thoi)(?![^\W\
 
 def grade_said(q):
     '''(lớp được chọn, lớp bị loại, có bỏ lọc, phần còn lại của câu)'''
-    s = ONLY_THAT.sub(';', unicodedata.normalize('NFC', q))
+    raw = s = unicodedata.normalize('NFC', q)
+    for a, b in PHU_DINH_TAT:  # R-31
+        s = re.sub(a, b, s)
+    if raw == strip_accents(raw):
+        s = s.replace('không', 'khong')
+    s = ONLY_THAT.sub(';', s)
     s, dropped = DROP.subn(' ', s)
     excluded = {int(n) for m in EXCLUDE.finditer(s) for n in re.findall('1[012]', m.group())}
     s = EXCLUDE.sub(' ', s)

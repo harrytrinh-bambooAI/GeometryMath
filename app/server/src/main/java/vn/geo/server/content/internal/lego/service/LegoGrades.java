@@ -142,7 +142,13 @@ final class LegoGrades {
   }
 
   static Said said(String text) {
-    String s = ONLY_THAT.matcher(nfc(text)).replaceAll(";");
+    // R-31: "ko lấy bài lớp 12" là "không lấy"; câu gõ không dấu thì mở ra cũng không dấu
+    String raw = nfc(text);
+    String open = LegoParser.moPhuDinh(raw);
+    if (raw.equals(LegoText.stripAccents(raw))) {
+      open = open.replace("không", "khong");
+    }
+    String s = ONLY_THAT.matcher(open).replaceAll(";");
     // đọc và cắt lời bỏ / loại TRƯỚC, kẻo số lớp trong đó bị đọc thành chọn lớp
     Matcher drop = DROP.matcher(s);
     boolean dropped = drop.find();

@@ -122,7 +122,9 @@ GRADE_QUERIES = ['lớp 11', 'toán 12', 'khối 11', 'LỚP 12', 'lop 11', 'toa
                  'các loại bài lớp 12', 'bộ đề lớp 12', 'thể tích khối chóp, không lấy các bài lớp 12',
                  'không lấy lớp 12, lớp 11 thôi', 'bỏ lọc lớp và tìm hình trụ', 'không lọc lớp nữa', 'bỏ lọc lớp giúp tôi',
                  'đừng lọc lớp', 'không cần lọc lớp nhé', 'bỏ lớp sơn trên hình trụ', 'bài tập lớp 10', 'hình học lớp 10',
-                 'đề thi lớp 10', 'không lấy bài lớp 10']
+                 'đề thi lớp 10', 'không lấy bài lớp 10',
+                 # R-31
+                 'ko lấy bài lớp 12']
 # CR-S4-15: mỗi câu có dấu có thêm bản không dấu
 GRADE_QUERIES = list(dict.fromkeys(GRADE_QUERIES + [P.strip_accents(q.lower()) for q in GRADE_QUERIES]))
 

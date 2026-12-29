@@ -421,7 +421,11 @@ public class LegoSessionService {
 
   /** Đổi Hình / Câu hỏi / Miền thì lớp con đem theo từ trước bị xoá (demo {@code set()}). */
   private static void clearChildren(Map<String, List<String>> old, Map<String, List<String>> next) {
-    if (next.containsKey("M") && changed(old, next, "M")) {
+    // R-30: chọn lại đúng miền của hình đang giữ thì như xoá thẻ Miền, hình và thẻ con còn nguyên
+    if (next.containsKey("M")
+        && changed(old, next, "M")
+        && !(next.containsKey("H")
+            && next.get("M").get(0).equals(CauPhieu.mien(next.get("H").get(0))))) {
       dropCarried(old, next, "H", "D", "Q", "C", "P", "O", "E", "K");
     }
     if (changed(old, next, "H")) {

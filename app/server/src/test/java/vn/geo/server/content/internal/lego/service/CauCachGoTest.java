@@ -132,6 +132,35 @@ class CauCachGoTest {
       TN = tn
       TL = tự luận
       TN = đường thẳng TN song song (SAB)
+      # R-27: chỉnh số, xin bài khác không phải yêu cầu tính
+      TL = chứng minh BC vuông góc SA | sửa số liệu cho dễ tính
+      TL = chứng minh BC vuông góc SA | cho số đẹp dễ tính toán
+      TL = chứng minh BC vuông góc SA | đáp số tính theo a
+      TL = chứng minh BC vuông góc SA | tìm giúp mình bài khác
+      TL = chứng minh BC vuông góc SA | tìm thêm bài
+      TL = chứng minh BC vuông góc SA | giả thiết xác định rõ hơn
+      TL = chứng minh BC vuông góc SA | góc giữa SC và đáy
+      # R-27: các cách nói thêm ý (chốt tạm của phiên điều phối)
+      TL = chứng minh BC vuông góc SA | tính thêm thể tích khối chóp
+      TL = chứng minh BC vuông góc SA | hỏi thêm ý tính thể tích
+      TL = chứng minh BC vuông góc SA | bổ sung ý tính thể tích
+      TL = chứng minh BC vuông góc SA | cho thêm câu tính thể tích
+      TL = chứng minh BC vuông góc SA | sau đó tính thể tích
+      TL = chứng minh BC vuông góc SA | b) tính thể tích
+      TL = chứng minh BC vuông góc SA | ý 2 tính thể tích
+      # R-27: còn đại lượng / đối tượng sau động từ thì vẫn là yêu cầu tính
+      TN = chứng minh BC vuông góc SA | tính theo a thể tích khối chóp
+      TN = chứng minh BC vuông góc SA | tính SA
+      TN = chứng minh BC vuông góc SA | tìm m để thể tích bằng 8
+      # R-28: "cm" sau "bằng", "đơn vị"; đoạn CM sau "hỏi", "cần"
+      TN = kích thước tính bằng cm: AB = 3, AD = 4, tính thể tích hình hộp
+      TN = đơn vị cm: AB = 3, AD = 4, tính thể tích hình hộp
+      TN = cho hình chóp S.ABC, hỏi CM bằng bao nhiêu
+      TN = cần CM = 2, tính thể tích khối chóp
+      # R-29: k, kg là tham số / đơn vị; "đề tn" là đề thi tốt nghiệp
+      TN = tỉ số k trắc nghiệm
+      TL = chứng minh BC vuông góc SA như đề tn 2024
+      TL = chứng minh BC vuông góc SA theo đề tn thpt
       """;
 
   private final LegoParser parser = LegoParserTest.parser();
@@ -166,6 +195,26 @@ class CauCachGoTest {
     assertThat(LegoBrief.realLife("ko thực tế")).isFalse();
     assertThat(LegoBrief.realLife("k cần thực tế")).isFalse();
     assertThat(LegoBrief.realLife("bài thực tế")).isTrue();
+  }
+
+  @Test
+  @DisplayName("R-29 · k, kg là tham số hoặc đơn vị thì không đổi thành \"không\"")
+  void thamSoVaDonViGiuNguyen() {
+    assertThat(doc("tỉ số k cần tính thể tích")).doesNotContain("không");
+    assertThat(doc("m kg cần treo")).doesNotContain("không");
+  }
+
+  @Test
+  @DisplayName("R-31 · \"ko lấy bài lớp 12\" lọc như \"không lấy bài lớp 12\"")
+  void loaiLopGoTat() {
+    for (String said :
+        List.of(
+            "không lấy bài lớp 12",
+            "ko lấy bài lớp 12",
+            "Ko lấy bài lớp 12",
+            "ko lay bai lop 12")) {
+      assertThat(LegoGrades.said(said).filter()).as(said).isEqualTo("G.11");
+    }
   }
 
   @Test

@@ -164,9 +164,11 @@ public final class LegoParser {
   // "ko", "k" trước động từ mong muốn hay tên loại câu là "không" (R-22); đứng đầu ABBR
   private static final List<Sub> PHU_DINH_TAT =
       List.of(
-          sub("\\b(ko|hok|k0)\\b", "không"),
+          sub("(?i)\\b(ko|hok|k0)\\b", "không"),
           sub(
-              "(?<!\\d)(?<!\\d )\\b(kg|k)\\b(?= +(?:cần|can|muốn|muon|lấy|lay|dùng|dung|tự luận|tu luan|trắc nghiệm|trac nghiem|chứng minh|chung minh|cmr?\\b|đúng sai|trả lời|(?:có|co|ra|cho|làm|chọn|hỏi) (?:bài|bai|câu|cau|dạng|đề|tự|trắc|chứng|cm)))",
+              // R-29: "tỉ số k", "m kg", "tìm k" là tham số / đơn vị
+              "(?<!\\d)(?<!\\d )(?<!số )(?<!so )(?<!(?<![a-zà-ỹ])m )(?<!=)(?<!= )(?<!ìm )(?<!(?<![a-z])tim )"
+                  + "\\b(kg|k)\\b(?= +(?:cần|can|muốn|muon|lấy|lay|dùng|dung|tự luận|tu luan|trắc nghiệm|trac nghiem|chứng minh|chung minh|cmr?\\b|đúng sai|trả lời|(?:có|co|ra|cho|làm|chọn|hỏi) (?:bài|bai|câu|cau|dạng|đề|tự|trắc|chứng|cm)))",
               "không"));
 
   private static final List<Sub> ABBR =
@@ -194,16 +196,22 @@ public final class LegoParser {
           sub("(?<!\\d)\\bc/m\\b(?![\\^\\d])", "chứng minh"),
           sub("\\b(câu|ý|phần) ([a-z])\\)? cm\\b(?![\\^\\d²³)])", "$1 $2 chứng minh"),
           sub(
-              "\\b(bài|câu|ý|phần|dạng|yêu cầu|yc|không|cần|đừng|hỏi|chưa|bắt|bai|cau|phan|dang|yeu cau|khong|can|dung|chua|bat|hoi) cm\\b(?![\\^\\d²³)])",
+              "\\b(bài|câu|ý|phần|dạng|yêu cầu|yc|không|cần|đừng|hỏi|chưa|bắt|bai|cau|phan|dang|yeu cau|khong|can|dung|chua|bat|hoi) cm\\b(?![\\^\\d²³)])"
+                  // "hỏi CM bằng bao nhiêu", "cần CM = 2" là đoạn CM
+                  + "(?!(?<=(?:hỏi|cần|hoi|can) cm)\\s*(?:=|bằng|bang\\b))",
               "$1 chứng minh"),
           sub(
-              "(?<!\\d)(?<!\\d )(?<!\\()(?<!(?<![a-zà-ỹ])[abhlrxy] )\\bcm\\b(?=\\s*:?\\s*(?:thì (?:không|thôi|khỏi|đừng)|rằng|rang\\b|đường|duong\\b|mặt|mat\\b|mp\\b|tam giác|tam giac|tứ giác|tu giac|hình|hinh\\b|(?:ba|bốn|bon|các|cac|hai) (?:điểm|diem|đường|duong|đt|mặt|mat|mp|tam|góc|goc|vectơ|đoạn|doan)|điểm|diem\\b|góc|goc\\b|đẳng thức|dang thuc|hệ thức|he thuc|d ?\\(|\\((?!dv)[a-z][a-z0-9']{2,7}\\)|[a-z]'?[a-z0-9']{0,5} ?(?:⊥|//|∥|=|[+<>²]|vuông|vuong|song song|thẳng|thang hang|cắt|cat\\b|đi qua|di qua|đồng|dong\\b|cùng|cung\\b|là\\b|la\\b|bằng|bang\\b|, ?[a-z][a-z'](?![a-zà-ỹ])|(?:và|va) [a-z][a-z'](?![a-zà-ỹ]))))",
+              // R-28: "bằng cm:", "đơn vị cm:" là đơn vị
+              "(?<!\\d)(?<!\\d )(?<!\\()(?<!(?<![a-zà-ỹ])[abhlrxy] )"
+                  + "(?<!bằng )(?<!bang )(?<!theo )(?<!đơn vị )(?<!don vi )(?<!là )(?<!la )\\bcm\\b(?=\\s*:?\\s*(?:thì (?:không|thôi|khỏi|đừng)|rằng|rang\\b|đường|duong\\b|mặt|mat\\b|mp\\b|tam giác|tam giac|tứ giác|tu giac|hình|hinh\\b|(?:ba|bốn|bon|các|cac|hai) (?:điểm|diem|đường|duong|đt|mặt|mat|mp|tam|góc|goc|vectơ|đoạn|doan)|điểm|diem\\b|góc|goc\\b|đẳng thức|dang thuc|hệ thức|he thuc|d ?\\(|\\((?!dv)[a-z][a-z0-9']{2,7}\\)|[a-z]'?[a-z0-9']{0,5} ?(?:⊥|//|∥|=|[+<>²]|vuông|vuong|song song|thẳng|thang hang|cắt|cat\\b|đi qua|di qua|đồng|dong\\b|cùng|cung\\b|là\\b|la\\b|bằng|bang\\b|, ?[a-z][a-z'](?![a-zà-ỹ])|(?:và|va) [a-z][a-z'](?![a-zà-ỹ]))))",
               "chứng minh"),
           sub("(?<!\\()\\btln\\b", "trả lời ngắn"),
           sub("\\btl (?=ngắn|ngan)", "trả lời "),
           sub("\\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tl\\b", "$1 tự luận"),
           sub(
-              "\\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tn\\b(?! ?(?://|∥|⊥|vuông|song))",
+              "\\b(câu|bài|dạng|đề|loại|ra|không|cau|bai|dang|de|loai|khong) tn\\b(?! ?(?://|∥|⊥|vuông|song))"
+                  // R-29: "đề tn 2024", "đề tn thpt" là đề tốt nghiệp
+                  + "(?!(?<=(?:đề|de) tn) ?(?:(?:19|20)\\d\\d|thpt))",
               "$1 trắc nghiệm"),
           sub("\\b(câu|bài|dạng|loại|cau|bai|dang|loai) đ ?/ ?s\\b", "$1 đúng sai"),
           sub("\\bđ ?/ ?s\\b", "mệnh đề"),

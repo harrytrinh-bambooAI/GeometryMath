@@ -821,6 +821,7 @@
 {"set":"lop","q":"hình học lớp 10","layers":{},"wish":{}}
 {"set":"lop","q":"đề thi lớp 10","layers":{},"wish":{}}
 {"set":"lop","q":"không lấy bài lớp 10","layers":{},"wish":{}}
+{"set":"lop","q":"ko lấy bài lớp 12","layers":{"G":"G.11"},"wish":{}}
 {"set":"lop","q":"lop 12","layers":{"G":"G.12"},"wish":{}}
 {"set":"lop","q":"the tich khoi chop lop 11","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.TT.KHOI","A":"A.TINH","G":"G.11"},"wish":{}}
 {"set":"lop","q":"mat cau ngoai tiep hinh chop, khoi 11","layers":{"M":"M.KHOI","H":"H.CHOP","C":"C.MC.NGOAI","A":"A.TINH","G":"G.11"},"wish":{}}
@@ -881,3 +882,4 @@
 {"set":"lop","q":"hinh hoc lop 10","layers":{},"wish":{}}
 {"set":"lop","q":"de thi lop 10","layers":{},"wish":{}}
 {"set":"lop","q":"khong lay bai lop 10","layers":{},"wish":{}}
+{"set":"lop","q":"ko lay bai lop 12","layers":{"G":"G.11"},"wish":{}}
