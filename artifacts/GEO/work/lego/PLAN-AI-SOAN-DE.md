@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.04 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.06 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -374,6 +374,39 @@ Báo cáo đầy đủ: `aigen/REPORT-AI-GEN.md` v1.01 (đã soát độc lập:
 - Tiền API: 5,66 USD trên trần 8. Mỗi câu khi chạy thật: soạn 3,0 xu và giải độc lập 1,4 xu (gọi dồn), khoảng 24 giây.
 - Chặng kế (đưa lệnh chốt vào app, chặng 2 của bảng B7) chờ Harry trả lời thẻ H-22.
 
+#### B9.12 Chặng 2: bản lệnh cuối và phép đo cuối trên bộ thử T3 (ghi 29/12/2026 14:50, TRƯỚC khi đo)
+Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final prompt". Ý hiểu: đưa bộ lệnh vào app, và làm tiếp tới khi có bản lệnh cuối.
+
+**Bản lệnh cuối là gì** (đủ cả ba):
+- F1. Chữ lệnh soạn và lệnh chấm đóng băng theo mã băm. Ứng viên: `soan_cau.v1.03` giữ nguyên chữ; lệnh chấm lên `cham_cau.v1.02` nếu bản sửa qua được luật giữ bên dưới, nếu không thì giữ `cham_cau.v1.01`.
+- F2. Chính bản đóng băng đó được đo MỘT lần qua API thật trên bộ thử mới T3 và đạt ngưỡng.
+- F3. Luồng "Tạo mới với AI" của app chạy đúng bộ lệnh đó kèm bốn cổng app chặn được (đúng khuôn, máy tính lại, giải độc lập, dò trùng); `make verify` xanh; có lượt thử khói qua app bằng AI thật.
+
+**Bộ thử T3** (không gọi AI khi lập):
+- 60 bài mới, 6 bài mỗi nhóm dạng, chọn bằng `aigen/bench_select.py` từ các bài đủ điều kiện CHƯA nằm trong 100 bài mốc cũ; hạt giống mới `geo-bench-t3-v1`; mã phiếu C001 đến C060.
+- Kho chỉ còn đủ bài cho một bộ cân đối (bài còn lại theo nhóm: G01 166, G02 135, G03 73, G04 36, G05 30, G06 20, G07 7, G08 9, G09 42, G10 34). Vì vậy T3 chỉ dùng MỘT lần, cho bản lệnh đóng băng; không chỉnh lệnh theo T3.
+
+**Cách chạy:** lệnh soạn đóng băng, phiếu trắc nghiệm ghi sẵn chữ của phương án đúng; `claude-sonnet-5-6`, mức suy nghĩ `medium`, trần 16.000 token; mỗi phiếu một lượt gọi, không gọi lại.
+
+**Cách chấm:** sáu cổng như B9.10. Trọng tài chính thức là Opus (agent trong phiên, quy ước `aigen/DONG-VAI-AGENT.md`) dùng lệnh chấm đóng băng. Cổng đúng dạng theo máy dùng bộ luật gắn nhãn sau khi dọn (ghi phiên bản trong báo cáo). QC có công cụ tính đọc 30 câu đạt trọn, 3 câu mỗi nhóm, rút ngẫu nhiên với hạt giống `20261229-T3`; nhóm không đủ 3 câu đạt trọn thì lấy hết câu của nhóm rồi bù bằng câu đạt trọn của các nhóm khác theo thứ tự rút.
+
+**Phân xử cổng đúng dạng** (thêm 29/12/2026 14:57, trước khi có bất kỳ đầu ra nào của T3). Lý do: ở lượt trước bộ luật gắn nhãn của máy gắn sai nhãn quan hệ ở 4 / 60 câu thử, làm 3 câu trượt oan (B045, B059, B080), và một câu trượt vì trọng tài gắn mã chi tiết hơn phiếu (B081).
+- Số THÔ tính như B9.10: máy và trọng tài đều phải trùng phiếu. Vẫn in ra như cũ.
+- Mỗi câu trượt số thô được một QC thứ ba phân xử. QC chỉ nhận đề AI viết và bảng mã của đúng lớp nhãn đang lệch; tự chọn một mã trong danh sách các mã đang tranh chấp (xếp theo bảng chữ cái, không ghi mã nào của ai) hoặc chọn "mã khác". QC không được biết phiếu, máy hay trọng tài nói gì.
+- QC chọn trùng mã của phiếu thì câu qua cổng đúng dạng sau phân xử; chọn mã khác thì trượt.
+- Số CHÍNH THỨC của cổng đúng dạng và của "đạt trọn" trên T3 là số sau phân xử; ngưỡng 54 và 48 áp cho số này. Số thô in bên cạnh, kèm danh sách từng câu được phân xử, mã của từng bên và kết quả.
+- Ba lỗi đã biết của bộ luật máy (B045, B059, B048) được sửa trước khi chấm T3; phiên bản bộ luật ghi trong báo cáo.
+
+**Ngưỡng** (giữ nguyên như lượt trước): đúng khuôn từ 57 / 60; đúng dạng từ 54 / 60; đạt trọn từ 48 / 60; QC đọc 30 câu: 0 câu sai đáp án; mọi câu trắc nghiệm đặt phương án đúng ở chữ phiếu ghi và trọng tài thấy đúng một phương án đúng.
+
+**Luật giữ cho `cham_cau.v1.02`** (đo bằng agent Opus trên 40 bài mốc chỉnh, phép đo 1): đáp án không dưới 40 / 40 hợp lệ và đúng như v1.01; nhãn câu hỏi không dưới 35 / 40. Đạt cả hai thì giữ v1.02, không thì giữ v1.01.
+
+**Nếu T3 không đạt ngưỡng:** báo đúng số; không sửa lệnh rồi đo lại trên T3.
+
+**Tiền API:** giữ trần cứng 8 USD đã duyệt (sổ 5,66; còn 2,34). T3 soạn qua API ước 1,82 USD; phần còn lại cho thử khói qua app. Trọng tài và QC là agent trong phiên, không tốn tiền API.
+
+**Phần app:** theo bản thiết kế `aigen/DESIGN-CHANG-2.md` (Tech Lead Ben), Dev BE Justin làm, QC và Tester kiểm. Ngoài chặng này: màn sửa từng phần (chặng 3), nạp câu AI vào kho, môi trường thật.
+
 ## C. Đọc đề từ ảnh (Sonnet)
 - Đã có trong app, dùng Sonnet 5.6: 15/15 ảnh đọc được, đúng trung bình 96,5 % chữ, 2,5 giây, dưới 1 xu mỗi ảnh.
 - Giới hạn: 12 ảnh cắt từ PDF và 3 ảnh làm giả ảnh điện thoại. Chưa đo ảnh chụp thật, chữ viết tay, trang có nhiều câu.
@@ -381,7 +414,7 @@ Báo cáo đầy đủ: `aigen/REPORT-AI-GEN.md` v1.01 (đã soát độc lập:
 - Nếu không có ảnh chụp thật: đo bằng ảnh làm giả (xoay, mờ, đổ bóng) và ghi rõ giới hạn trong báo cáo.
 
 ## D. Cần anh
-1. Thẻ H-18: anh đã trả lời 29/12 12:29, B9 đã chạy xong (B9.11). Thẻ mới H-22: có đưa bộ lệnh chốt vào app không (chặng 2 của bảng B7). Trả lời "đưa vào app" hoặc "chưa". Mặc định: chưa.
+1. Thẻ H-18: anh đã trả lời 29/12 12:29, B9 đã chạy xong (B9.11). Thẻ H-22 (đưa bộ lệnh chốt vào app): anh đã trả lời 29/12 14:36 "Go, continue ultil final prompt"; chặng 2 đang chạy theo mục B9.12.
 2. Hai điểm tôi tự chốt ở B9.1 (lệnh mỗi lượt không kèm bài kho; bộ mốc không lấy tự luận và bài chương trình cũ): anh sửa nếu khác ý.
 3. Nếu được: 30 ảnh chụp đề bằng điện thoại, để vào `artifacts/GEO/materials/input-raw/anh-chup/` ở thư mục dự án chính. Không có thì đo bằng ảnh làm giả.
 
@@ -398,3 +431,5 @@ Báo cáo đầy đủ: `aigen/REPORT-AI-GEN.md` v1.01 (đã soát độc lập:
 | v1.01 | 2026-12-29 | Thêm B9 theo lời Harry 29/12 11:23: model, hai phép đo neo vào bài kho, 100 bài mốc đã chọn, khuôn lệnh, khuôn JSON `cau.v1`, khoá băm, cỡ mẫu, kế hoạch 0 USD; sửa B3, B4, B7, D cho khớp | (Delivery Lead) Jarvis |
 | v1.03 | 2026-12-29 | Thêm B9.11: kết quả lượt thử thật và lệnh chốt (trỏ sang `aigen/REPORT-AI-GEN.md` v1.00, `aigen/LENH-CHOT.md` v1.01); mục D đổi thẻ H-18 thành đã xong, thêm thẻ H-22 | (Delivery Lead) Jarvis |
 | v1.04 | 2026-12-29 | B9.11: nói rõ v1.03 được giữ theo luật riêng, khác luật dừng của B9.10 (37 so với 39); trỏ sang báo cáo v1.01 đã soát độc lập và LENH-CHOT v1.02 | (Delivery Lead) Jarvis |
+| v1.05 | 2026-12-29 | Harry duyệt H-22 (14:36). Thêm B9.12: định nghĩa bản lệnh cuối, bộ thử T3 (60 bài mới, dùng một lần), cách chấm, ngưỡng, luật giữ cho lệnh chấm v1.02, tiền; ghi trước khi đo | (Delivery Lead) Jarvis |
+| v1.06 | 2026-12-29 | B9.12: thêm luật phân xử cổng đúng dạng cho T3 (QC thứ ba chọn mã mà không biết bên nào nói gì; số chính thức là số sau phân xử, số thô in kèm) và cách bù mẫu QC; ghi 29/12/2026 14:57, trước khi có đầu ra của T3 | (Delivery Lead) Jarvis |
