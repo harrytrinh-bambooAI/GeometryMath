@@ -1,5 +1,5 @@
 # Soát độc lập mã chặng 2: BE-1 (`82bbc81b`) và BE-2 (`94d6af38`)
-Phiên bản: v1.01 · 29/12/2026 17:25 · (Tech Lead) Ben
+Phiên bản: v1.02 · 29/12/2026 21:42 · (Tech Lead) Ben
 
 Thẻ: K-GEOSOL235. Chỉ báo lỗi, không sửa mã. Soát bằng đọc mã ở đúng hai commit, chạy hàm Python để lấy kết quả mong đợi, và sinh lại bảng vàng ra thư mục tạm. Không build, không chạy ca kiểm Java.
 
@@ -153,9 +153,63 @@ Tổng phần 2: Chặn 0 · Vừa 2 · Thấp 2.
 - Kịch bản trong `MockCauReplies.java`: đã đọc, chưa đối chiếu từng kịch bản với mục 4 của TEST-CAU-V1.
 - Proxy của môi trường thật, và lượt gọi API thật.
 
+## Phần 3. Mã thẻ sửa A
+
+Thẻ: K-GEOSOL250. Soát `git diff f6304cc7..ba5802ff -- app/server app/docs` (13 tệp) cùng mã mà diff gọi tới. Số dòng theo commit `ba5802ff`. Chỉ đọc mã; không build, không chạy ca kiểm, không gọi AI. Phần đã xếp ở thẻ sửa B không nhắc lại.
+
+Kết luận: **không có lỗi mức Chặn**. Sáu trong bảy yêu cầu đã đóng. R-11 **chưa đóng hẳn**: hai lỗi mới R-15 và R-16 đều nằm ở dấu thay đổi của phiên. R-15 nên sửa trước lượt thử khói.
+
+Tên tắt thêm: `SessionRepo` = `app/server/src/main/java/vn/geo/server/content/internal/lego/repo/LegoSessionRepository.java`; `Cổng AI` = `AI/InstrumentedAiGateway.java`; `IT` = `T/it/s2e4/LegoCauIT.java`.
+
+### 3.1 Từng yêu cầu
+
+| Mã | Kết luận | Bằng chứng (`ba5802ff`) |
+|---|---|---|
+| R-01 | Đóng | Bài toạ độ bị loại khi bốc khuôn (`LEGO/CauPhieu.java:88`); miền Oxyz bị thay kể cả khi phiên gửi vào (`:128-130`); `O` luôn null (`:161`). Bài khuôn chỉ còn là bài không Oxyz, nên `K`, `X` cũng không kéo nhãn toạ độ theo. Ca kiểm: `CauPhieuTest`, `phieuKhongBaoGioMangMienOxyzHayMaNhomO` |
+| R-04 | Đóng | Hai việc soạn, chấm lấy trần 150 giây rồi cắt theo phần giờ người gọi còn lại (`Cổng AI:130-134`); việc khác vẫn theo `geo.ai.timeout`. Mỗi lần gọi vẫn có hạn 90 giây; quá hạn đó thì không gọi lại (`AI/AnthropicAiProvider.java:107-108`) |
+| R-09 | Đóng | `AiGatewayTest`, `cauTasksWaitAsLongAsTheCallerEvenPastTheConfiguredTimeout` đi qua cổng thật với trần cấu hình 50 ms, trả lời sau 400 ms: bản cũ sẽ đỏ |
+| R-11 | **Chưa đóng hẳn** | Đúng ở các ca: đổi thẻ (kể cả đổi rồi trả lại), sửa đề, chat đang chờ AI khi đã có nháp (tin thầy cô được ghi trước khi gọi AI), hai lượt mà lượt bấm sau xong trước. So dấu nằm trong giao dịch đã khoá hàng phiên (`Session:934-941`). Còn hở: R-15, R-16; R-18 là ca hiếm |
+| R-12 | Đóng | `Session:823` kiểm trần trước cả hai luồng, trước lượt AI đầu; lúc lưu vẫn kiểm lại (`DRAFT/DraftService.java:195`). Ca kiểm: `chamTranNhapThiKhongGoiAi` |
+| R-13 | Đóng | `CauService:254` dừng khi đã dùng 2 lượt chấm, giữ câu và lý do của lần 1. Ca kiểm: `hetLuotChamOLanMot_khongSoanLai` |
+| R-14 | Đóng ở luồng mới | Tạo nháp, lời giải, ghi phiên, xoá dấu đã lưu cùng một giao dịch (`Session:934-987`). Các lớp được gọi không mở giao dịch riêng. Ca kiểm: `luuNhapLaNguyenTu`. Luồng `cu` vẫn ghi rời (`:861-893`), đúng chủ ý "giữ nguyên" |
+
+### 3.2 Lỗi mới
+
+| Mã | Mức | Chỗ (`ba5802ff`) | Hiện tượng, cách tái hiện | Gợi ý sửa |
+|---|---|---|---|---|
+| R-15 | **Cao** | `SessionRepo:70`; `Session:938-940` | Lượt về muộn làm hỏng luôn lượt tạo hợp lệ bấm sau nó. Dấu lấy `max(seq)` của **mọi** tin, còn lượt bị bỏ lại ghi thêm tin trợ lý vào chính phiên đó. Tái hiện: bấm tạo (lượt 1); sau 20 giây bấm "Dừng"; đổi đáy; bấm tạo (lượt 2). Lượt 1 xong trước, bị bỏ đúng luật và ghi tin "Đề AI soạn xong muộn…". Lượt 2 xong thì dấu đã khác, nên cũng bị bỏ, dù từ lúc bấm lượt 2 thầy cô không đổi gì. Thầy cô nhận hai tin về muộn, không có đề, mất tiền cả hai lượt. Đây là đúng việc câu báo khuyên làm ("bấm tạo lại"). `IT` `bamHaiLan_…` chỉ thử chiều ngược lại (lượt bấm sau xong trước) nên vẫn xanh | Trong dấu chỉ tính tin của thầy cô: thêm `m.role = 'teacher'`. Lượt gắn thành công vẫn đổi dấu qua `updated_at`. Thêm ca: lượt 1 về giữa lúc lượt 2 chờ, lượt 2 phải được gắn |
+| R-16 | Vừa | `Session:466-467` (`understand`), `:221-224` | Tin thầy cô gõ khi phiên **chưa có nháp** chỉ được ghi sau khi AI đọc xong, nên lượt tạo không thấy. Tái hiện: phiên ở pha tìm đề; bấm tạo; "Dừng"; gõ "đáy hình vuông"; lượt tạo xong trong lúc `lego_understand` còn chờ AI. Dấu chưa đổi nên đề theo điều kiện cũ được gắn, phiên sang pha chỉnh đề; sau đó thẻ mới và tin mới mới được ghi vào, đề không còn khớp thẻ. Trái PO-131 điểm 6. Khi đã có nháp thì đúng, vì `DraftChatService.send` ghi tin trước khi gọi AI. `IT` `thayCoGoTinTrongLucCho_boKetQua` chờ tin xử lý xong hẳn nên không chạm tới | Đánh dấu phiên đã đổi (cập nhật `updated_at`) trong một giao dịch ngắn trước khi gọi `fromAi`; thêm ca làm chậm lượt đọc |
+| R-17 | Vừa | `Session:804-806` (`toaDo`), gốc ở `:474-490` (`understand`) | Phiên đã chuyển sang hình khối vẫn mất quyền tạo. Tái hiện: gõ "viết phương trình mặt phẳng trong Oxyz" (miền Oxyz, thẻ `O.MP.PT`, đều do luật đọc); gõ tiếp "hình chóp S.ABCD đáy hình vuông, tính thể tích". Miền đổi sang `M.KHOI`, có hình và câu hỏi mới, nhưng thẻ `O` cũ còn lại: `:481` chỉ xoá `O` khi phiên **đã có hình từ trước**. Kết quả: 0 bài gợi ý, không có nút tạo, gọi API thì nhận "Chưa hỗ trợ tạo bài toạ độ". Thẻ sót có từ trước, nhưng ở `f6304cc7` phiên này vẫn tạo được. Thoát ra bằng cách tự xoá thẻ `O` | Trong `understand`, khi miền đổi khỏi `M.OXYZ` mà tin mới không nêu `O` thì bỏ thẻ `O`. Giữ nguyên luật chặn của PO-130 |
+| R-18 | Thấp | `Session:1536` gọi `settle` (`:1171-1193`) | Lời gọi chỉ đọc có một nhánh ghi phiên, nên đổi dấu, trái PO-133 điểm 4. Chỉ gặp khi lượt dựng bốn bước (nhận đề xuất có sửa tay) kéo quá 120 giây và chưa ai mở lại phiên: việc dựng xong, thầy cô bấm tạo từ màn cũ rồi tải lại trong lúc chờ, thì đề bị bỏ. Nhánh này còn đọc phiên không khoá rồi ghi đè cả dòng: nếu xen đúng lúc lượt tạo vừa gắn thì phiên bị trả về nháp cũ. Nhánh có từ trước thẻ này | Gắn lời giải trong `change` (khoá hàng, đọc lại, kiểm lại điều kiện); và gọi nó ở đầu `create`, trước khi lấy dấu |
+
+Tổng phần 3: Chặn 0 · Cao 1 · Vừa 2 · Thấp 1.
+
+### 3.3 Đã soát, không thấy lỗi
+
+- **Giao dịch và AI:** `create`, `createCau`, `soan` không nằm trong giao dịch; lấy dấu, đọc phiên, kiểm trần đều là câu lệnh rời, nên không giữ kết nối CSDL trong lúc chờ AI. Thứ tự khoá là phiên rồi nháp, giống bước lưu đề.
+- **Thứ tự lấy dấu:** lấy trước khi đọc phiên (`Session:810-811`), nên thay đổi xen giữa hai câu lệnh làm bỏ kết quả, không lọt.
+- **Mọi chỗ ghi phiên:** cả hai câu `UPDATE lego_session` đều đặt `updated_at = now()`. Mở phiên, xem nháp, xem "Của tôi" không ghi gì, trừ R-18.
+- **Hai lượt bấm cùng lúc:** hàng phiên bị khoá, lượt sau đọc dấu sau khi lượt trước đã ghi xong nên không đè.
+- **Chương trình cũ:** bài mới được ưu tiên, chỉ còn bài cũ thì vẫn tạo; nháp luôn "Cần xem lại" kèm dòng lý do, kể cả khi không có bài khuôn. Dấu mới trong `traits` không ảnh hưởng xếp hạng gợi ý.
+- **Chữ:** sáu chuỗi của PO-130, PO-131 trong mã (ca so không được đáp án, chương trình cũ, ghi chú chưa chắc, về muộn, chặn toạ độ, chạm trần nháp) khớp nguyên văn, so bằng script. Nội dung `chua_chac` không còn lọt ra màn.
+- **`CONFIG.md`** khớp mã.
+
+### 3.4 Còn ngờ
+
+- Bấm "Chốt đề" cho nháp đang mở trong lúc chờ cũng đổi `updated_at` (`LegoContributionRepository.java:321`), nên lượt tạo bị bỏ. PO-131 điểm 6 chỉ kể đề, lời giải, đáp số, điều kiện, tin thầy cô; PO-133 lại nói "có đụng là bỏ". Cần PO nói rõ, chưa coi là lỗi.
+- Bác một đề xuất trong lúc chờ thì không đổi dấu (chỉ đổi trạng thái của tin). PO không nhắc; nội dung nháp cũng không đổi.
+- Dấu đọc nháp mà không khoá hàng nháp: sửa đề ghi xong đúng giữa lúc so dấu và lúc gắn thì không bị phát hiện. Khe cỡ mili giây; nháp cũ vẫn còn nguyên ở "Của tôi".
+- Dấu chương trình cũ đọc trên cả chữ phương án và mệnh đề. Câu hình chóp có mệnh đề nhắc "mặt cầu" mà phiên không giữ thẻ câu hỏi sẽ bị tính là chương trình cũ. Cùng luật xếp lớp đang dùng khi lưu; chưa đếm tần suất.
+
+### 3.5 Chưa soát
+
+- Không chạy ca kiểm nào. R-15 đến R-18 suy ra bằng cách lần theo mã, chưa tái hiện trên app.
+- Thời gian thật của `lego_understand`, tức khe hở của R-16 rộng bao nhiêu.
+
 ## Lịch sử
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 29/12/2026 21:42 | Thêm Phần 3: soát mã thẻ sửa A (`ba5802ff`), R-15 đến R-18; kết luận R-01, R-04, R-09, R-11 đến R-14 (K-GEOSOL250) | (Tech Lead) Ben |
 | v1.01 | 29/12/2026 17:25 | Thêm Phần 2: soát mã BE-3 (`8f7ea505`, `f6304cc7`), R-11 đến R-14 (K-GEOSOL239) | (Tech Lead) Ben |
 | v1.00 | 29/12/2026 15:53 | Bản đầu | (Tech Lead) Ben |
