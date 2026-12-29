@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cham.v1",
+  "title": "Kết quả của người chấm: giải độc lập từng ý, gắn nhãn dạng, báo cờ đề hỏng",
+  "description": "Phiên bản: v1.00 · 2026-12-29 · (Tech Lead) Ben. Cùng bộ từ khoá cơ bản với cau.v1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "khuon",
+    "y",
+    "phuong_an_dung",
+    "nhan_bai",
+    "co",
+    "chua_chac"
+  ],
+  "properties": {
+    "khuon": {
+      "type": "string",
+      "enum": [
+        "cham.v1"
+      ]
+    },
+    "y": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "nhan",
+          "buoc",
+          "ket_qua"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "_",
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f"
+            ]
+          },
+          "nhan": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "A",
+              "C",
+              "O",
+              "P"
+            ],
+            "properties": {
+              "A": {
+                "type": "string"
+              },
+              "C": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "O": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "P": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "buoc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ket_qua": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kieu",
+              "gia_tri",
+              "cau_chot"
+            ],
+            "properties": {
+              "kieu": {
+                "type": "string",
+                "enum": [
+                  "lua-chon",
+                  "dung-sai",
+                  "so",
+                  "bieu-thuc",
+                  "chung-minh",
+                  "xac-dinh"
+                ]
+              },
+              "gia_tri": {
+                "type": "string"
+              },
+              "cau_chot": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "phuong_an_dung": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    },
+    "nhan_bai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "M",
+        "H",
+        "D",
+        "Q",
+        "K",
+        "E",
+        "X"
+      ],
+      "properties": {
+        "M": {
+          "type": "string"
+        },
+        "H": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "D": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Q": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "K": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "E": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "X": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "co": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ma",
+        "ly_do"
+      ],
+      "properties": {
+        "ma": {
+          "type": "string",
+          "enum": [
+            "khong",
+            "de-thieu-du-kien",
+            "de-mau-thuan",
+            "nhieu-dap-an",
+            "phu-thuoc-lam-tron"
+          ]
+        },
+        "ly_do": {
+          "type": "string"
+        }
+      }
+    },
+    "chua_chac": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

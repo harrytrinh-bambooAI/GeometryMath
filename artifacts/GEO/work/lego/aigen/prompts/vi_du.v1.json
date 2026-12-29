@@ -1,0 +1,536 @@
+{
+ "phien_ban": "v1.00 · 2026-12-29 · (Tech Lead) Ben",
+ "ghi_chu": "Mã bài kho chỉ nằm ở tệp này, không vào chữ lệnh.",
+ "cau": [
+  {
+   "code": "lop11c7-pnl-p15-trcnghimc19",
+   "sua": [
+    "cau_chot viết thành câu",
+    "thêm kiem_may"
+   ],
+   "cau": {
+    "khuon": "cau.v1",
+    "loai_cau": "TN",
+    "lop": 11,
+    "de": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Biết $AB=AA'=a$, $AD=a\\sqrt2$. Tính góc giữa $A'C$ và $DD'$.",
+    "y": [
+     {
+      "id": "_",
+      "noi_dung": "",
+      "nhan": {
+       "A": "A.TINH",
+       "C": "C.GOC.DT-DT",
+       "O": null,
+       "P": [
+        "P.MAT-BEN",
+        "P.MAT-CHEO"
+       ]
+      },
+      "buoc": [
+       "Vì $AA'D'D$ là chữ nhật nên $DD'\\parallel AA'\\Rightarrow(A'C,DD')=(A'C,AA')=\\widehat{AA'C}$.",
+       "Ta có $AC=\\sqrt{AB^2+BC^2}=a\\sqrt3$.",
+       "Khi đó: $\\tan\\widehat{AA'C}=\\dfrac{AC}{AA'}=\\sqrt3\\Rightarrow\\widehat{AA'C}=60^\\circ$."
+      ],
+      "ket_qua": {
+       "kieu": "lua-chon",
+       "gia_tri": "C",
+       "cau_chot": "Vậy góc giữa $A'C$ và $DD'$ bằng $60^\\circ$, chọn C."
+      }
+     }
+    ],
+    "lua_chon": [
+     "$90^\\circ$",
+     "$30^\\circ$",
+     "$60^\\circ$",
+     "$45^\\circ$"
+    ],
+    "nhan_bai": {
+     "M": "M.KHOI",
+     "H": "H.HOP.CN",
+     "D": "D.TUG.CN",
+     "Q": "Q.DUNG",
+     "K": [
+      "K.DAI"
+     ],
+     "E": [],
+     "X": []
+    },
+    "kiem_may": {
+     "don_vi": "a",
+     "diem": [
+      {
+       "ten": "A",
+       "toa_do": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "ten": "B",
+       "toa_do": [
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "ten": "C",
+       "toa_do": [
+        1,
+        1.414214,
+        0
+       ]
+      },
+      {
+       "ten": "D",
+       "toa_do": [
+        0,
+        1.414214,
+        0
+       ]
+      },
+      {
+       "ten": "A'",
+       "toa_do": [
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "ten": "D'",
+       "toa_do": [
+        0,
+        1.414214,
+        1
+       ]
+      }
+     ],
+     "hoi": [
+      {
+       "y": "_",
+       "kieu": "goc_dt_dt",
+       "diem": [
+        "A'",
+        "C",
+        "D",
+        "D'"
+       ],
+       "gia_tri": 60
+      }
+     ]
+    },
+    "chua_chac": []
+   }
+  },
+  {
+   "code": "oxyz-060",
+   "sua": [
+    "bỏ chữ Đúng / Sai ở đầu bước, đưa kết luận xuống cau_chot",
+    "thống nhất chữ vectơ",
+    "thêm kiem_may (P1, P2, P3 là ba điểm tự lấy trên mặt phẳng (P))"
+   ],
+   "cau": {
+    "khuon": "cau.v1",
+    "loai_cau": "DS",
+    "lop": 12,
+    "de": "Trong không gian với hệ tọa độ $Oxyz$, cho ba điểm $A(1;2;0)$, $B(1;0;2)$, $C(2;1;3)$, và mặt phẳng $(P): x-y+2z+7=0$.",
+    "y": [
+     {
+      "id": "a",
+      "noi_dung": "Mặt phẳng $(ABC)$ có một vectơ pháp tuyến là $(2;1;1)$.",
+      "nhan": {
+       "A": "A.MENH-DE",
+       "C": null,
+       "O": "O.MP.VTPT",
+       "P": []
+      },
+      "buoc": [
+       "Ta có: $\\overrightarrow{AB}(0;-2;2)$, $\\overrightarrow{BC}(1;1;1)\\Rightarrow\\left[\\overrightarrow{AB},\\overrightarrow{BC}\\right]=(-4;2;2)=2(-2;1;1)=2\\cdot\\vec n$",
+       "Mặt phẳng $(ABC)$ có một vectơ pháp tuyến: $\\vec n(-2;1;1)$."
+      ],
+      "ket_qua": {
+       "kieu": "dung-sai",
+       "gia_tri": "S",
+       "cau_chot": "Vậy mệnh đề a) sai."
+      }
+     },
+     {
+      "id": "b",
+      "noi_dung": "Mặt phẳng $(ABC)$ đi qua điểm $M(3;1;5)$.",
+      "nhan": {
+       "A": "A.MENH-DE",
+       "C": null,
+       "O": "O.MP.VTPT",
+       "P": []
+      },
+      "buoc": [
+       "Phương trình mặt phẳng $(ABC):-2(x-1)+1(y-2)+1(z-0)=0\\Leftrightarrow-2x+y+z=0$.",
+       "Thay toạ độ điểm $M(3;1;5)$ vào phương trình mặt phẳng $(ABC):-2\\cdot3+1+5=0$: thoả mãn."
+      ],
+      "ket_qua": {
+       "kieu": "dung-sai",
+       "gia_tri": "Đ",
+       "cau_chot": "Vậy mệnh đề b) đúng."
+      }
+     },
+     {
+      "id": "c",
+      "noi_dung": "Mặt phẳng $(ABC)$ vuông góc với mặt phẳng $(P)$.",
+      "nhan": {
+       "A": "A.MENH-DE",
+       "C": null,
+       "O": "O.VTTD",
+       "P": []
+      },
+      "buoc": [
+       "Ta có vectơ pháp tuyến của mặt phẳng $(P):\\overrightarrow{n_P}=(1;-1;2)$.",
+       "$\\overrightarrow{n_P}\\cdot\\vec n=-2\\cdot1-1\\cdot1+1\\cdot2=-1\\ne0\\Rightarrow$ Mặt phẳng $(ABC)$ không vuông góc với mặt phẳng $(P)$."
+      ],
+      "ket_qua": {
+       "kieu": "dung-sai",
+       "gia_tri": "S",
+       "cau_chot": "Vậy mệnh đề c) sai."
+      }
+     },
+     {
+      "id": "d",
+      "noi_dung": "Khoảng cách từ điểm $A$ đến mặt phẳng $(P)$ bằng $6$.",
+      "nhan": {
+       "A": "A.MENH-DE",
+       "C": null,
+       "O": "O.KC",
+       "P": []
+      },
+      "buoc": [
+       "$d(A;(P))=\\dfrac{|1-2+2\\cdot0+7|}{\\sqrt{1+1+4}}=\\sqrt6$."
+      ],
+      "ket_qua": {
+       "kieu": "dung-sai",
+       "gia_tri": "S",
+       "cau_chot": "Vậy mệnh đề d) sai."
+      }
+     }
+    ],
+    "lua_chon": [],
+    "nhan_bai": {
+     "M": "M.OXYZ",
+     "H": null,
+     "D": null,
+     "Q": null,
+     "K": [],
+     "E": [],
+     "X": []
+    },
+    "kiem_may": {
+     "don_vi": "so",
+     "diem": [
+      {
+       "ten": "A",
+       "toa_do": [
+        1,
+        2,
+        0
+       ]
+      },
+      {
+       "ten": "B",
+       "toa_do": [
+        1,
+        0,
+        2
+       ]
+      },
+      {
+       "ten": "C",
+       "toa_do": [
+        2,
+        1,
+        3
+       ]
+      },
+      {
+       "ten": "M",
+       "toa_do": [
+        3,
+        1,
+        5
+       ]
+      },
+      {
+       "ten": "P1",
+       "toa_do": [
+        -7,
+        0,
+        0
+       ]
+      },
+      {
+       "ten": "P2",
+       "toa_do": [
+        0,
+        7,
+        0
+       ]
+      },
+      {
+       "ten": "P3",
+       "toa_do": [
+        -5,
+        0,
+        -1
+       ]
+      }
+     ],
+     "hoi": [
+      {
+       "y": "d",
+       "kieu": "kc_diem_mp",
+       "diem": [
+        "A",
+        "P1",
+        "P2",
+        "P3"
+       ],
+       "gia_tri": 2.44949
+      }
+     ]
+    },
+    "chua_chac": []
+   }
+  },
+  {
+   "code": "thithu-2025-gialai10-p4-phaniiicau1",
+   "sua": [
+    "cau_chot viết thành câu",
+    "thêm kiem_may"
+   ],
+   "cau": {
+    "khuon": "cau.v1",
+    "loai_cau": "TLN",
+    "lop": 11,
+    "de": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $2$, đường thẳng $SA$ vuông góc với mặt phẳng $(ABCD)$, góc giữa đường thẳng $SB$ và mặt phẳng $(ABCD)$ bằng $60^\\circ$. Tính khoảng cách giữa hai đường thẳng $SC$ và $AD$. (Kết quả làm tròn đến hàng phần trăm)",
+    "y": [
+     {
+      "id": "_",
+      "noi_dung": "",
+      "nhan": {
+       "A": "A.TINH",
+       "C": "C.KC.CHEO",
+       "O": null,
+       "P": [
+        "P.DAY",
+        "P.MAT-BEN"
+       ]
+      },
+      "buoc": [
+       "$SA\\perp(ABCD)$ nên $(SB,(ABCD))=\\widehat{SBA}=60^\\circ\\Rightarrow SA=AB.\\tan60^\\circ=2\\sqrt3$.",
+       "$(SBC)$ chứa $SC$ và song song với $AD$ nên $d(AD,SC)=d(A,(SBC))$.",
+       "Gọi $H$ là hình chiếu của $A$ lên $SB$ thì $d(A,(SBC))=AH=\\dfrac{SA.AB}{SB}=\\dfrac{2\\sqrt3.2}{4}=\\sqrt3\\approx1,73$."
+      ],
+      "ket_qua": {
+       "kieu": "so",
+       "gia_tri": "1,73",
+       "cau_chot": "Vậy $d(SC,AD)=\\sqrt3\\approx1,73$."
+      }
+     }
+    ],
+    "lua_chon": [],
+    "nhan_bai": {
+     "M": "M.KHOI",
+     "H": "H.CHOP.TUG",
+     "D": "D.TUG.VUONG",
+     "Q": "Q.CHAN.DINH",
+     "K": [
+      "K.DAI",
+      "K.GOC-KG"
+     ],
+     "E": [],
+     "X": [
+      "X.LAM-TRON"
+     ]
+    },
+    "kiem_may": {
+     "don_vi": "so",
+     "diem": [
+      {
+       "ten": "A",
+       "toa_do": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "ten": "B",
+       "toa_do": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "ten": "C",
+       "toa_do": [
+        2,
+        2,
+        0
+       ]
+      },
+      {
+       "ten": "D",
+       "toa_do": [
+        0,
+        2,
+        0
+       ]
+      },
+      {
+       "ten": "S",
+       "toa_do": [
+        0,
+        0,
+        3.464102
+       ]
+      }
+     ],
+     "hoi": [
+      {
+       "y": "_",
+       "kieu": "kc_dt_dt",
+       "diem": [
+        "S",
+        "C",
+        "A",
+        "D"
+       ],
+       "gia_tri": 1.732051
+      }
+     ]
+    },
+    "chua_chac": []
+   }
+  },
+  {
+   "code": "l11d3-41",
+   "sua": [
+    "ý a: gia_tri rỗng (chỉ chứng minh)",
+    "ý b bước 3: thêm phép tính AH mà tài liệu bỏ qua",
+    "cau_chot viết thành câu",
+    "thêm kiem_may"
+   ],
+   "cau": {
+    "khuon": "cau.v1",
+    "loai_cau": "TL",
+    "lop": 11,
+    "de": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $SA=a\\sqrt3$, tam giác $ABC$ vuông cân tại $B$, $AB=a$.",
+    "y": [
+     {
+      "id": "a",
+      "noi_dung": "Chứng minh mặt phẳng $(SBC)$ vuông góc với mặt phẳng $(SAB)$.",
+      "nhan": {
+       "A": "A.CM",
+       "C": "C.VG.MP-MP",
+       "O": null,
+       "P": []
+      },
+      "buoc": [
+       "Ta có $BC\\perp AB$ (gt), $BC\\perp SA$ (vì $SA\\perp(ABC)$) $\\Rightarrow BC\\perp(SAB)\\Rightarrow(SBC)\\perp(SAB)$."
+      ],
+      "ket_qua": {
+       "kieu": "chung-minh",
+       "gia_tri": "",
+       "cau_chot": "Vậy $(SBC)\\perp(SAB)$."
+      }
+     },
+     {
+      "id": "b",
+      "noi_dung": "Tính khoảng cách từ điểm $A$ đến mặt phẳng $(SBC)$.",
+      "nhan": {
+       "A": "A.TINH",
+       "C": "C.KC.DIEM-MP",
+       "O": null,
+       "P": [
+        "P.MAT-BEN"
+       ]
+      },
+      "buoc": [
+       "Gọi $H$ là hình chiếu vuông góc của $A$ lên $SB$.",
+       "$(SBC)\\perp(SAB)$ (cmt), $AH\\perp SB$, $AH\\subset(SAB)$ $\\Rightarrow AH\\perp(SBC)$.",
+       "Tam giác $SAB$ vuông tại $A$ nên $AH=\\dfrac{SA\\cdot AB}{\\sqrt{SA^2+AB^2}}=\\dfrac{a\\sqrt3\\cdot a}{2a}=\\dfrac{a\\sqrt3}{2}$."
+      ],
+      "ket_qua": {
+       "kieu": "bieu-thuc",
+       "gia_tri": "$\\dfrac{a\\sqrt3}{2}$",
+       "cau_chot": "Vậy $d(A,(SBC))=\\dfrac{a\\sqrt3}{2}$."
+      }
+     }
+    ],
+    "lua_chon": [],
+    "nhan_bai": {
+     "M": "M.KHOI",
+     "H": "H.CHOP.TG",
+     "D": "D.TG.VUONG-CAN",
+     "Q": "Q.CHAN.DINH",
+     "K": [
+      "K.DAI"
+     ],
+     "E": [],
+     "X": []
+    },
+    "kiem_may": {
+     "don_vi": "a",
+     "diem": [
+      {
+       "ten": "A",
+       "toa_do": [
+        1,
+        0,
+        0
+       ]
+      },
+      {
+       "ten": "B",
+       "toa_do": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "ten": "C",
+       "toa_do": [
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "ten": "S",
+       "toa_do": [
+        1,
+        0,
+        1.732051
+       ]
+      }
+     ],
+     "hoi": [
+      {
+       "y": "b",
+       "kieu": "kc_diem_mp",
+       "diem": [
+        "A",
+        "S",
+        "B",
+        "C"
+       ],
+       "gia_tri": 0.866025
+      }
+     ]
+    },
+    "chua_chac": []
+   }
+  }
+ ]
+}
