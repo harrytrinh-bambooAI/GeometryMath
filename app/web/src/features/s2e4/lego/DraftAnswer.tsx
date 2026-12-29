@@ -1,6 +1,7 @@
 /** Ô đáp số của bài và bản nháp: đáp số (hoặc câu không có đáp số chung) và các dòng cờ của bài gốc. */
 import { MathText } from '../../../shared/math/MathText.tsx';
 import { typesetPlain } from '../../../shared/math/math.ts';
+import { draftAnswerLabel } from './logic.ts';
 import { draftFlags } from './solution.ts';
 import { Warnings } from './SolutionSteps.tsx';
 import type { Draft } from './types.ts';
@@ -22,7 +23,7 @@ export function DraftAnswer({ draft }: { draft: Draft }) {
   return (
     <>
       {draft.answer ? (
-        <Answer answer={draft.answer} checked={draft.machine === 'ok'} />
+        <Answer answer={draft.answer} checked={draft.machine === 'ok'} label={draftAnswerLabel(draft)} />
       ) : (
         draft.solution &&
         !blocked && (

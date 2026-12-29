@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, machineLabel, machineLines, facetName, gradeEmptyButtons, noticeLine, bubbleText, mockTag } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, machineLabel, machineLines, draftAnswerLabel, facetName, gradeEmptyButtons, noticeLine, bubbleText, mockTag } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -330,6 +330,18 @@ test('PO-128: nháp cũ cần xem lại hay chưa kiểm không đổi gì', () 
   assert.equal(machineLines({ machine: 'review', machineNote: null }).length, 1);
   assert.equal(machineLabel({ machine: 'unchecked' }), 'Máy chưa kiểm');
   assert.deepEqual(machineLines({ machine: 'unchecked' }), []);
+});
+
+test('PO-129 điểm 5: chữ ô đáp số của nháp theo luồng và kết quả máy', () => {
+  const cases = [
+    [true, 'ok', 'Đáp số:'],
+    [true, 'review', 'Đáp số (cần thầy cô kiểm):'],
+    [false, 'ok', 'Đáp số:'],
+    [undefined, 'review', 'Đáp số (máy chưa kiểm):'],
+    [true, 'unchecked', 'Đáp số (máy chưa kiểm):'],
+    [undefined, 'unchecked', 'Đáp số (máy chưa kiểm):'],
+  ] as const;
+  for (const [gen, machine, label] of cases) assert.equal(draftAnswerLabel({ gen, machine }), label, `${gen} ${machine}`);
 });
 
 test('chữ đọc từ ảnh: trần 4.000 ký tự (điểm mã), bỏ ô rỗng khi nối', () => {

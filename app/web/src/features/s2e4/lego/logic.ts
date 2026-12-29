@@ -38,6 +38,12 @@ export function machineHint(d: Pick<Draft, 'machine' | 'machineNote'>): string |
 export const machineLabel = (d: Pick<Draft, 'machine' | 'gen'>): string =>
   ({ ok: d.gen ? 'Đáp số: đã kiểm bằng máy' : 'Đáp số: đã kiểm chứng', review: 'Cần xem lại', unchecked: 'Máy chưa kiểm' })[d.machine];
 
+/** PO-129 điểm 5: chữ ở ô đáp số của nháp. "Cần thầy cô kiểm" chỉ cho nháp luồng mới "Cần xem lại". */
+export const draftAnswerLabel = (d: Pick<Draft, 'machine' | 'gen'>): string => {
+  if (d.machine === 'ok') return 'Đáp số:';
+  return d.gen && d.machine === 'review' ? 'Đáp số (cần thầy cô kiểm):' : 'Đáp số (máy chưa kiểm):';
+};
+
 /** Các hàng dưới nhãn. Nháp luồng mới: hiện cả khi đạt, mỗi dòng máy chủ viết là một hàng; nháp cũ như `machineHint`. */
 export function machineLines(d: Pick<Draft, 'machine' | 'machineNote' | 'gen'>): string[] {
   const hint = d.gen ? d.machineNote || machineHint(d) : machineHint(d);
