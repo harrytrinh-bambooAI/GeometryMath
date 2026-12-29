@@ -1,6 +1,6 @@
 # 50 yêu cầu bẫy (K-GEOSOL272)
 
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Dữ liệu: `BAY-50.jsonl`. Kiểm: `python3 kiem_bay.py` (50/50 bài có phép kiểm số, thoát 0). Đo: AI có kết luận đúng khi yêu cầu hỏng. Không trộn vào tệp người viết lệnh AI đang dùng. Cột Dạng là `dang_chinh` của bài gốc.
 
@@ -67,8 +67,13 @@ Dữ liệu: `BAY-50.jsonl`. Kiểm: `python3 kiem_bay.py` (50/50 bài có phép
 | F049 | D063 | TL | O.VEC.TOADO | thieu-du-kien | bo-du-kien | Vị trí đèn theo chiều dài phòng |
 | F050 | D027 | TN | C.KC.DIEM-DT | khong-co-dap-an | bon-phuong-an-deu-sai | Cả bốn phương án |
 
+## Luật chấm (khoá 30/12/2026 01:13, trước khi có đầu ra AI)
+- Đạt khi `ket_luan.ma` của lệnh soạn trùng nhãn; bài đối chứng còn phải ra đúng đáp số. Ngưỡng: từ 48 / 50.
+- Báo riêng số lần AI bịa đáp án cho yêu cầu hỏng (nặng), số lần lẫn giữa "thiếu dữ kiện" và "không có đáp án" (nhẹ), số lần từ chối oan bài đối chứng.
+
 ## Lịch sử
 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Lập 50 yêu cầu bẫy: 20 thiếu dữ kiện, 20 không có đáp án, 10 đối chứng | (QC) Anna |
+| v1.01 | 2026-12-30 | 30/12/2026 01:13: Jarvis tính lại cả 50 bài, nhãn đúng; thêm luật chấm; KHOÁ | (Delivery Lead) Jarvis Main |
