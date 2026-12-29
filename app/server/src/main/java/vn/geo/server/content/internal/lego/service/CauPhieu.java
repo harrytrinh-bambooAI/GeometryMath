@@ -259,7 +259,7 @@ final class CauPhieu {
     return -1;
   }
 
-  private static String mien(String h) {
+  static String mien(String h) {
     boolean round = h.startsWith("H.TRU") || h.startsWith("H.NON") || h.startsWith("H.CAU");
     return round ? "M.TRON-XOAY" : "M.KHOI";
   }

@@ -70,7 +70,8 @@ public class LegoSessionRepository {
               (SELECT max(m.seq) FROM lego_message m WHERE m.org_id = :orgId AND m.session_id = s.id
                 AND m.role = 'teacher'),
               d.updated_at,
-              (SELECT count(*) FROM problem_draft_chat c WHERE c.org_id = :orgId AND c.draft_id = d.id),
+              (SELECT count(*) FROM problem_draft_chat c WHERE c.org_id = :orgId AND c.draft_id = d.id
+                AND c.role = 'teacher'),
               sd.latest_version)::text
             FROM lego_session s
             LEFT JOIN problem_draft d ON d.org_id = :orgId AND d.id = s.draft_id

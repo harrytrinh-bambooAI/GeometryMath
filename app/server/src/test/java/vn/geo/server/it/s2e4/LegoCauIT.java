@@ -63,6 +63,7 @@ class LegoCauIT extends AbstractE1IT {
   @Autowired LegoImportService importer;
   @Autowired MockAiControl control;
   @Autowired LegoCauService cau;
+  @Autowired vn.geo.server.aigateway.internal.AiSettings settings;
   private Object realClock;
   private final HttpClient http = HttpClient.newHttpClient();
 
@@ -792,6 +793,8 @@ class LegoCauIT extends AbstractE1IT {
     assertThat(p.path("maHinh").asString()).startsWith("H.CHOP");
     assertThat(p.path("maCauHoi").get(0).asString()).startsWith("C.");
     assertThat(p.path("mucDo").asString()).isEqualTo("vua");
+    assertThat(p.path("hanhDong").size()).isEqualTo(p.path("maCauHoi").size());
+    assertThat(p.path("hanhDong").get(0).asString()).startsWith("A.");
     assertThat(p.path("maBaiKhuon").asString()).isNotBlank();
     assertThat(p.path("baiKhuonChuongTrinhCu").asBoolean()).isFalse();
     assertThat(p.propertyNames())
@@ -800,6 +803,7 @@ class LegoCauIT extends AbstractE1IT {
             "mien",
             "maHinh",
             "maCauHoi",
+            "hanhDong",
             "mucDo",
             "maBaiKhuon",
             "baiKhuonChuongTrinhCu");
@@ -825,6 +829,112 @@ class LegoCauIT extends AbstractE1IT {
     for (int i = 0; i < 3; i++) {
       draft(act(38, open(38, vuong), "create").path("draft"), "ok", OK_MAY);
       assertThat(phieu(38).path("baiKhuonChuongTrinhCu").asBoolean()).isFalse();
+    }
+  }
+
+  // ---- thẻ sửa C: PO-134
+
+  private static Map<String, String> giuThe(JsonNode session) {
+    Map<String, String> out = new java.util.LinkedHashMap<>();
+    session
+        .path("layers")
+        .forEach(l -> out.put(l.path("facet").asString(), l.path("code").asString()));
+    return out;
+  }
+
+  private JsonNode boThe(int tc, String id, String layer) throws Exception {
+    Map<String, String> the = giuThe(view(tc, id));
+    assertThat(the).containsKey(layer);
+    the.remove(layer);
+    return ok(layers(tc, id, the));
+  }
+
+  @Test
+  @DisplayName("R-24: phiên toạ độ kèm hình thì thẻ Miền hiện; xoá thẻ đó thì miền suy từ hình")
+  void theMienOxyzHienVaXoaDuoc() throws Exception {
+    // đường 1: gõ Oxyz kèm hình rồi xoá thẻ câu hỏi: miền không tự đổi
+    String id = call(30, "/sessions", Map.of()).path("id").asString();
+    say(
+        30,
+        id,
+        "trong không gian Oxyz cho hình chóp S.ABCD đáy hình vuông, viết phương trình mặt phẳng"
+            + " (SBC)");
+    JsonNode s = boThe(30, id, "O");
+    assertThat(giuThe(s)).containsEntry("M", "M.OXYZ").containsKey("H");
+    assertThat(actions(s)).doesNotContain("tao-moi");
+    s = boThe(30, id, "M");
+    assertThat(giuThe(s)).doesNotContainKey("M").containsKey("H");
+    assertThat(actions(s)).contains("tao-moi");
+    assertThat(actions(view(30, id))).contains("tao-moi");
+    // đường 2: bấm chọn Oxyz rồi gõ hình
+    id = open(30, Map.of("M", "M.OXYZ"));
+    s = say(30, id, "hình chóp S.ABCD đáy hình vuông, tính thể tích");
+    assertThat(giuThe(s)).containsEntry("M", "M.OXYZ").containsKey("H");
+    assertThat(actions(s)).doesNotContain("tao-moi");
+    s = boThe(30, id, "M");
+    assertThat(actions(s)).contains("tao-moi");
+    // còn thẻ nhóm O thì xoá thẻ Miền chưa đủ
+    id = call(30, "/sessions", Map.of()).path("id").asString();
+    say(
+        30,
+        id,
+        "trong không gian Oxyz cho hình chóp S.ABCD đáy hình vuông, viết phương trình mặt phẳng"
+            + " (SBC)");
+    s = boThe(30, id, "M");
+    assertThat(giuThe(s)).containsKey("O").doesNotContainKey("M");
+    assertThat(actions(s)).doesNotContain("tao-moi");
+    assertThat(actions(boThe(30, id, "O"))).contains("tao-moi");
+  }
+
+  @Test
+  @DisplayName("R-26 · câu trả lời chat cũ về sau lúc bấm tạo không làm bỏ đề mới")
+  void traLoiChatCuVeMuonKhongBoDeMoi() throws Exception {
+    String id = open(31, DKC);
+    assertThat(act(31, id, "create").path("phase").asString()).isEqualTo("chinh-de");
+    var chat = new java.util.concurrent.atomic.AtomicReference<Thread>();
+    var go = new java.util.concurrent.atomic.AtomicReference<JsonNode>();
+    trongLucCho(() -> {
+      chat.get().join(); // câu trả lời cũ về trong lúc lượt tạo đang chờ
+      return null;
+    });
+    var body = mapper.createObjectNode().put("userId", teacher(31).toString()).put("delayMs", 3000);
+    post("/test-hooks/ai", null, body.toString());
+    int sent = control.receivedPrompts().size();
+    chat.set(
+        new Thread(() -> {
+          try {
+            go.set(say(31, id, "sửa đáp số thành 80°"));
+          } catch (Exception e) {
+            throw new AssertionError(e);
+          }
+        }));
+    chat.get().start();
+    long end = System.currentTimeMillis() + 10_000;
+    while (control.receivedPrompts().size() == sent && System.currentTimeMillis() < end) {
+      Thread.sleep(20);
+    }
+    // tin thầy cô đã vào phiên trước khi AI trả lời
+    assertThat(view(31, id).path("messages").toString()).contains("sửa đáp số thành 80°");
+    post("/test-hooks/ai", null, body.put("delayMs", 0).toString());
+    JsonNode s = act(31, id, "create");
+    assertThat(go.get()).isNotNull();
+    assertThat(veMuon(s)).isZero();
+  }
+
+  @Test
+  @DisplayName("TC-CAU-68: chat giả lập chậm hơn trần chờ vẫn về được đề xuất")
+  void chatGiaLapChamVanVeDeXuat() throws Exception {
+    String id = open(32, DKC);
+    act(32, id, "create");
+    var body = mapper.createObjectNode().put("userId", teacher(32).toString()).put("delayMs", 1500);
+    long tran = settings.timeout().toMillis();
+    try {
+      post("/test-hooks/ai", null, body.put("timeoutMs", 500).toString());
+      JsonNode s = say(32, id, "sửa đáp số thành 80°");
+      assertThat(s.path("messages").toString())
+          .contains("Tôi đề xuất một thay đổi, thầy cô xem trước và sau.");
+    } finally {
+      post("/test-hooks/ai", null, body.put("delayMs", 0).put("timeoutMs", tran).toString());
     }
   }
 }

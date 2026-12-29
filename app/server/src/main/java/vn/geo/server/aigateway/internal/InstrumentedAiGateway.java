@@ -153,6 +153,10 @@ public class InstrumentedAiGateway implements AiGateway {
               scenario);
     }
     long delay = control.delayFor(who == null ? null : who.userId().toString(), currentLane());
+    // móc độ trễ của kiểm thử: lượt chat chỉnh đề trả lời muộn như lượt soạn, không bị trần cắt
+    if (delay > 0 && "authoring_chat".equals(request.task()) && "mock".equals(provider.name())) {
+      waitMs = Math.max(waitMs, delay + 5_000);
+    }
     ProviderCall call =
         new ProviderCall(request.task(), model, request.prompt(), sim, scenario, delay);
     Future<AiProvider.Result> future = executor.submit(() -> provider.call(call));

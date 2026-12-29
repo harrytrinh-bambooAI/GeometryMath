@@ -223,18 +223,14 @@ public class LegoSessionService {
       String notice = understand(id, me, t, true);
       return render(owned(id, me, false), null, notice);
     }
+    // tin thầy cô vào phiên trước khi gọi AI: câu trả lời về muộn không đổi dấu của phiên (R-26)
+    Runnable ghiTin = () -> change(id, me, r -> repo.addMessage(id, "teacher", t));
     List<vn.geo.server.content.internal.authoring.service.AuthoringViews.MessageView> messages =
-        chat.send(row.draftId(), t, MAX_CHARS).messages();
+        chat.send(row.draftId(), t, MAX_CHARS, ghiTin).messages();
     var last = messages.get(messages.size() - 1);
     boolean proposed = "proposal".equals(last.kind());
     String reply = proposed ? "Tôi đề xuất một thay đổi, thầy cô xem trước và sau." : last.text();
-    change(
-        id,
-        me,
-        r -> {
-          repo.addMessage(id, "teacher", t);
-          repo.addMessage(id, "assistant", reply);
-        });
+    change(id, me, r -> repo.addMessage(id, "assistant", reply));
     return render(owned(id, me, false), proposed ? null : reply);
   }
 
@@ -276,14 +272,25 @@ public class LegoSessionService {
           // lớp không lên thẻ thì giữ, trừ khi lớp cha đổi
           s.labels.forEach((f, v) -> {
             if (!SHOWN.contains(f)
-                || (f.equals("M") && s.labels.containsKey("H"))) { // Miền không lên thẻ
+                || (f.equals("M")
+                    && s.labels.containsKey("H")
+                    && !toaDoMien(s.labels))) { // Miền không lên thẻ
               merged.put(f, v);
             }
           });
           clearChildren(s.labels, merged);
+          // xoá thẻ Miền "Oxyz" khi đang có hình: miền suy lại từ hình (PO-134 điểm 4)
+          boolean boOxyz =
+              toaDoMien(s.labels) && !merged.containsKey("M") && merged.containsKey("H");
+          if (boOxyz) {
+            merged.put("M", List.of(CauPhieu.mien(merged.get("H").get(0))));
+          }
           Map<String, String> by = new HashMap<>();
           merged.forEach(
               (f, v) -> by.put(f, v.equals(s.labels.get(f)) ? s.by.getOrDefault(f, "gv") : "gv"));
+          if (boOxyz) {
+            by.put("M", "luat"); // miền suy ra, chữ gõ sau vẫn thay được
+          }
           asked.removeIf(f -> !merged.containsKey(f));
           save(r, merged, by, new ArrayList<>(asked));
           if (!merged.equals(s.labels)) {
@@ -427,9 +434,7 @@ public class LegoSessionService {
       dropCarried(old, next, "H", "D", "Q", "C", "P", "E", "K");
       next.put("M", List.of("M.OXYZ"));
     } else if (next.containsKey("H") && changed(old, next, "H")) {
-      String h = next.get("H").get(0);
-      boolean round = h.startsWith("H.TRU") || h.startsWith("H.NON") || h.startsWith("H.CAU");
-      next.put("M", List.of(round ? "M.TRON-XOAY" : "M.KHOI"));
+      next.put("M", List.of(CauPhieu.mien(next.get("H").get(0))));
     }
   }
 
@@ -811,6 +816,10 @@ public class LegoSessionService {
           + " chờ. Thầy cô cần đề khác thì bấm tạo lại.";
 
   /** PO-130 điểm 4: miền toạ độ hoặc đang giữ thẻ câu hỏi nhóm O đều là xin bài toạ độ. */
+  private static boolean toaDoMien(Map<String, List<String>> layers) {
+    return List.of(LegoIndex.TOA_DO).equals(layers.get("M"));
+  }
+
   private static boolean toaDo(Map<String, List<String>> layers, LegoLabels sel) {
     return "M.OXYZ".equals(sel.m()) || layers.containsKey("O");
   }
@@ -1440,7 +1449,9 @@ public class LegoSessionService {
     List<LegoViews.Layer> layers = new ArrayList<>();
     for (String f : SHOWN) {
       List<String> codes = s.labels.get(f);
-      if (codes == null || (f.equals("M") && sel.h() != null)) {
+      // miền toạ độ chặn nút tạo nên thẻ phải hiện, kể cả khi đã có hình (R-24)
+      if (codes == null
+          || (f.equals("M") && sel.h() != null && !LegoIndex.TOA_DO.equals(sel.m()))) {
         continue;
       }
       List<LegoViews.Choice> choices = null;

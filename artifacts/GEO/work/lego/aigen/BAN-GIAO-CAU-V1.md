@@ -1,12 +1,12 @@
 # Bàn giao QC và Tester: "Tạo mới với AI" bản mới (`cau-v1`)
-Phiên bản: v1.00 · 2026-12-29 22:26 · (Dev BE) Justin
+Phiên bản: v1.01 · 2026-12-29 22:47 · (Dev BE) Justin
 
 Chỉ dùng AI giả lập. Công tắc mặc định vẫn là `cu`; bật luồng mới bằng `GEO_LEGO_CREATE_FLOW=cau-v1`. Móc chỉ có ở profile dev và test.
 
 ## (a) Kịch bản AI giả lập và cách bật
 
 Bật cho một người: `POST /test-hooks/ai` với `{"userId":"<uuid>","scenario":"cau:<tên>"}`; bỏ: `"scenario":""`; đặt lại mọi thứ: `POST /test-hooks/ai/reset`. Đặt lại kịch bản thì số thứ tự lượt gọi đếm lại từ 1.
-Kèm theo: `"mode":"error"` hoặc `"timeout"`; `"delayMs":<tối đa 30000>` (đọc theo từng lượt gọi); đếm lượt: `GET /test-hooks/ai/calls?userId=`.
+Kèm theo: `"mode":"error"` hoặc `"timeout"`; `"delayMs":<tối đa 30000>` (đọc theo từng lượt gọi, áp cho cả lượt chat chỉnh đề: chat giả lập chờ đủ `delayMs` rồi vẫn trả đề xuất, không bị trần 10 giây cắt; TC-CAU-68); đếm lượt: `GET /test-hooks/ai/calls?userId=`.
 
 | Kịch bản | Cho ra |
 |---|---|
@@ -40,10 +40,10 @@ Hình trụ, hình nón (mới): AI giả lập ra một câu mẫu đúng hình
 `GET /test-hooks/ai/phieu?userId=<uuid>`: phiếu gần nhất app đã gửi lượt soạn cho người đó; chưa có thì 404. Chỉ có mã, không có đề, lời giải, đáp án. Ví dụ dạng kết quả:
 
 ```json
-{"loaiCau":"TN","mien":"M.KHOI","maHinh":"H.CHOP.TG","maCauHoi":["C.TT.KHOI"],"mucDo":"vua","maBaiKhuon":"ck5-v34","baiKhuonChuongTrinhCu":false}
+{"loaiCau":"TN","mien":"M.KHOI","maHinh":"H.CHOP.TG","maCauHoi":["C.TT.KHOI"],"hanhDong":["A.TINH"],"mucDo":"vua","maBaiKhuon":"ck5-v34","baiKhuonChuongTrinhCu":false}
 ```
 
-`mucDo` là `ngan`, `vua`, `dai`; `maBaiKhuon` là `null` khi không có bài khớp đủ đúng loại câu.
+`hanhDong` là hành động từng ý, cùng thứ tự với `maCauHoi` (TC-CAU-66). `mucDo` là `ngan`, `vua`, `dai`; "bài khó" rồi "đừng khó quá" ra `vua` (TC-CAU-65); `maBaiKhuon` là `null` khi không có bài khớp đủ đúng loại câu.
 
 ## (c) Luồng cũ cho TC-CAU-29
 
@@ -80,9 +80,10 @@ Dò qua API trên `geo_test` (cùng bộ nạp kho với `geo_e2e`); cờ chươ
 | Bộ thẻ nhóm O cho 0 bài (32, 34) | `O=O.VTTD`, `G=G.11` | 0 bài |
 | Không toạ độ, mở nháp từ bài kho (60 phiên 2) | `H=H.CHOP`, `D=D.TG.CAN`, "Dùng bài này" | mã bài `ck5-v34` |
 
-Giáo viên thử: TC 1 đến 60 ở cả hai nhóm (nạp lại dữ liệu trước lượt chạy). Trần 20 nháp mỗi giờ mỗi người.
+Giáo viên thử: TC 1 đến 70 ở cả hai nhóm (nạp lại dữ liệu trước lượt chạy). Trần 20 nháp mỗi giờ mỗi người.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-29 22:26 | Tạo tệp bàn giao (K-GEOSOL247) | (Dev BE) Justin |
+| v1.01 | 2026-12-29 22:47 | `delayMs` áp cho cả chat chỉnh đề; móc xem phiếu trả `hanhDong`; giáo viên thử tới TC 70 (K-GEOSOL254) | (Dev BE) Justin |

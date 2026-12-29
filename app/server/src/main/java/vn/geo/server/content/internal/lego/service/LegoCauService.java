@@ -89,6 +89,7 @@ public class LegoCauService {
       String mien,
       String maHinh,
       List<String> maCauHoi,
+      List<String> hanhDong,
       String mucDo,
       String maBaiKhuon,
       boolean baiKhuonChuongTrinhCu) {}
@@ -293,6 +294,7 @@ public class LegoCauService {
         dang.path("M").asString(null),
         dang.path("H").asString(null),
         j.path("y").valueStream().map(y -> y.path("C").asString()).toList(),
+        j.path("y").valueStream().map(y -> y.path("A").asString()).toList(),
         j.path("do_dai_loi_giai").asString(),
         bai,
         baiCu);

@@ -171,6 +171,11 @@ public class DraftChatService {
 
   /** Màn "Soạn đề" (PO-LEGO-05) cho tin dài hơn màn chỉnh nháp. */
   public ChatView send(UUID draftId, String text, int maxChars) {
+    return send(draftId, text, maxChars, () -> {});
+  }
+
+  /** {@code daNhan} chạy sau khi tin đã được nhận và ghi, trước khi gọi AI. */
+  public ChatView send(UUID draftId, String text, int maxChars, Runnable daNhan) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
     String t = text == null ? "" : text.strip();
     if (t.isEmpty()) {
@@ -189,6 +194,7 @@ public class DraftChatService {
           repo.insertChat(Uuid7.next(), draftId, me.userId(), "teacher", "message", t, null);
           return row;
         });
+    daNhan.run();
     String stated =
         d.docId() == null
             ? null

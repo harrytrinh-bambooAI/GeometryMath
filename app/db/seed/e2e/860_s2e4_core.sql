@@ -4,12 +4,12 @@
 --
 -- Hai tổ chức riêng (Kho chung của S2-E6 tính theo tổ chức):
 --   "Nhóm thử S2-E4"          F-S2-860001: Kho chung RỖNG. Giáo viên theo (TC, làn): F-S2-(861000000 + TC × 100 + làn),
---                             tên "Cô Trang", TC 1…60 (1…27 = TC-S2E4-001…027; 28…60 dành cho ca viết thêm, gồm TC-CAU), làn 0…5 = api,
+--                             tên "Cô Trang", TC 1…70 (1…27 = TC-S2E4-001…027; 28…70 dành cho ca viết thêm, gồm TC-CAU), làn 0…5 = api,
 --                             ui-chromium, ui-webkit, ui-iphone, mobile-iphone, mobile-pixel. Mỗi ca một tài khoản vì nháp,
 --                             lượt chat và giới hạn thêm đề tính theo người.
 --   "Nhóm thử S2-E4 có kho"   F-S2-860002: Kho chung có ĐÚNG đề FX-10 (bản F-S2-860120, do Cô Hà F-S2-860005 gửi, Mai
 --                             F-S2-860004 soát); Cô Lan F-S2-860003 có đề FX-12 trong "Của tôi" của riêng cô (sổ F-S2-860111,
---                             KHÔNG ở Kho chung). Giáo viên theo (TC, làn): F-S2-(862000000 + TC × 100 + làn), TC 1…60.
+--                             KHÔNG ở Kho chung). Giáo viên theo (TC, làn): F-S2-(862000000 + TC × 100 + làn), TC 1…70.
 INSERT INTO org (id, parent_id, kind, name) VALUES
   ('00000000-0000-7000-8002-000000860001', '00000000-0000-7000-8000-00000000f001', 'group', 'Nhóm thử S2-E4'),
   ('00000000-0000-7000-8002-000000860002', '00000000-0000-7000-8000-00000000f001', 'group', 'Nhóm thử S2-E4 có kho');
@@ -17,11 +17,11 @@ INSERT INTO org (id, parent_id, kind, name) VALUES
 INSERT INTO app_user (id, org_id, role, account_kind, display_name)
 SELECT format('00000000-0000-7000-8002-%s', lpad((861000000 + tc * 100 + l)::text, 12, '0'))::uuid,
        '00000000-0000-7000-8002-000000860001', 'teacher', 'sample', 'Cô Trang'
-FROM generate_series(1, 60) tc, generate_series(0, 5) l;
+FROM generate_series(1, 70) tc, generate_series(0, 5) l;
 INSERT INTO app_user (id, org_id, role, account_kind, display_name)
 SELECT format('00000000-0000-7000-8002-%s', lpad((862000000 + tc * 100 + l)::text, 12, '0'))::uuid,
        '00000000-0000-7000-8002-000000860002', 'teacher', 'sample', 'Cô Trang'
-FROM generate_series(1, 60) tc, generate_series(0, 5) l;
+FROM generate_series(1, 70) tc, generate_series(0, 5) l;
 INSERT INTO app_user (id, org_id, role, account_kind, display_name) VALUES
   ('00000000-0000-7000-8002-000000860003', '00000000-0000-7000-8002-000000860002', 'teacher', 'sample', 'Cô Lan'),
   ('00000000-0000-7000-8002-000000860004', '00000000-0000-7000-8002-000000860002', 'teacher', 'sample', 'Mai'),
