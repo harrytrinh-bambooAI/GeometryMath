@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Dựng chữ lệnh gửi model và dữ liệu vào cho các phép đo AI soạn đề. Không gọi AI.
-Phiên bản: v1.01 · 2026-12-29 · (Tech Lead) Ben
+Phiên bản: v1.02 · 2026-12-29 · (Tech Lead) Ben
 Chạy:
   python3 build_lenh.py build      mọi prompts/<lệnh>.md -> prompts/out/<lệnh>.system.txt (điền {{VI_DU}}, {{BANG_MA}})
-  python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>]
+  python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri]
                                    -> runs/<run_id>/meta.json và runs/<run_id>/in/<ma>.json
   python3 build_lenh.py selftest   thoát 0 khi mẫu đúng, tin người dùng không lộ bài mốc, lệnh không còn chỗ chèn
 do1 = giải bài mốc (cham_cau) · do2 = soạn theo phiếu (soan_cau) · cham = giải câu AI soạn (cham_cau, cần --tu).
 Tệp lệnh: <soan_cau|cham_cau>.vM.NN.md, mỗi bản một tệp. Sửa lệnh = chép bản mới nhất sang số kế tiếp rồi sửa ở đó;
 build từ chối dựng lại một bản đã có run dùng mà chữ khác đi. --lenh bỏ trống thì lấy bản số lớn nhất.
-Lịch sử: v1.01 · 2026-12-29 · tên lệnh theo vM.NN, chọn bản mới nhất, khoá bản đã có run · Ben
+--vi-tri (chỉ do2): phiếu trắc nghiệm mang thêm vi_tri_dung, rải đều A–D; cần bản lệnh có nói tới trường này.
+Lịch sử: v1.02 · 2026-12-29 · in --vi-tri: giao sẵn chữ của phương án đúng cho phiếu trắc nghiệm · Ben
+         v1.01 · 2026-12-29 · tên lệnh theo vM.NN, chọn bản mới nhất, khoá bản đã có run · Ben
          v1.00 · 2026-12-29 · bản đầu · Ben
 """
 import argparse, copy, hashlib, json, math, re, sys, tempfile
@@ -119,11 +121,18 @@ def user_cham(c):
     return '<de_bai>\n' + '\n'.join(out) + '\n</de_bai>'
 
 
-def tins(phep_do, bench, phieu, tu=None):
+def rai_vi_tri(mas):
+    """{ma: chữ của phương án đúng}: xếp theo sha256 của mã rồi xoay vòng A–D, nên đều, tất định, không theo thứ tự mã."""
+    return {ma: 'ABCD'[i % 4] for i, ma in enumerate(sorted(mas, key=lambda m: sha(m.encode())))}
+
+
+def tins(phep_do, bench, phieu, tu=None, vi_tri=False):
     """-> ({ma: user}, bo_qua)"""
     if phep_do == 'do2':
         by = {p['phieu']: p for p in phieu}
-        return {b['ma']: user_soan(by[b['ma']], b['so_buoc']) for b in bench}, []
+        chu = rai_vi_tri([b['ma'] for b in bench if by[b['ma']]['loai_cau'] == 'TN']) if vi_tri else {}
+        them = {ma: {'vi_tri_dung': c} for ma, c in chu.items()}
+        return {b['ma']: user_soan(by[b['ma']] | them.get(b['ma'], {}), b['so_buoc']) for b in bench}, []
     if phep_do == 'do1':
         cau = {
             b['ma']: {'lop': b['lop'], 'loai_cau': b['loai_cau'], 'de': b['de'],
@@ -142,12 +151,14 @@ def tins(phep_do, bench, phieu, tu=None):
     return users, bo_qua
 
 
-def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS):
+def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS, vi_tri=False):
     lenh = lenh or lenh_co(HO[phep_do])[-1]
     if lenh not in lenh_co(HO[phep_do]):
         sys.exit(f'phép đo {phep_do} chỉ dùng lệnh {lenh_co(HO[phep_do])}')
     if (phep_do == 'cham') != bool(tu):
         sys.exit('--tu bắt buộc với cham và chỉ dùng cho cham')
+    if vi_tri and 'vi_tri_dung' not in render(lenh):
+        sys.exit(f'--vi-tri cần bản lệnh có nói tới vi_tri_dung, {lenh} thì không')
     if tu and not (runs / tu / 'out').is_dir():
         sys.exit(f'run {tu} chưa có thư mục out')
     d = runs / run
@@ -157,7 +168,7 @@ def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS):
     if not system.exists() or system.read_text(encoding='utf-8') != render(lenh):
         sys.exit(f'{system.name} chưa dựng hoặc cũ hơn nguồn, chạy: python3 build_lenh.py build')
     bench = [b for b in rows(BENCH) if tap in ('all', b['tap'])]
-    users, bo_qua = tins(phep_do, bench, rows(PHIEU), runs / tu if tu else None)
+    users, bo_qua = tins(phep_do, bench, rows(PHIEU), runs / tu if tu else None, vi_tri)
     (d / 'in').mkdir(parents=True, exist_ok=True)
     for f in (d / 'in').glob('*.json'):
         f.unlink()
@@ -166,6 +177,8 @@ def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS):
     meta = {'run_id': run, 'phep_do': phep_do, 'lenh': lenh, 'system_file': f'prompts/out/{lenh}.system.txt',
             'schema_file': SCHEMA[HO[phep_do]], 'tap': tap, 'nguon_run': tu, 'system_sha256': sha(system.read_bytes()),
             'bench_key': sha(BENCH.read_bytes())}
+    if vi_tri:
+        meta['vi_tri'] = True
     if phep_do == 'cham':
         meta['bo_qua'] = bo_qua
     (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -281,6 +294,42 @@ def selftest():
         assert tins('do2', ban, phieu)[0] == u2
         print('do2: 100 tin cho mỗi lệnh; không trùng 25 ký tự với bài mốc, không mã bài, đổi mọi chữ bài mốc thì tin không đổi')
 
+        # 3b. --vi-tri: chỉ phiếu trắc nghiệm có trường, rải đều, chạy lại như cũ, tắt cờ thì tin không đổi
+        by = {p['phieu']: p for p in phieu}
+        cat = lambda u: json.loads(u.split('<phieu>\n')[1].split('\n</phieu>')[0])
+        byte = lambda d: {f.name: f.read_bytes() for f in (d / 'in').glob('*.json')}
+        for tap in ('dev', 'test', 'all'):
+            tat, m_tat = make_in('do2', tap, f'V0-{tap}', moi, runs=t)
+            bat, m_bat = make_in('do2', tap, f'V1-{tap}', moi, runs=t, vi_tri=True)
+            assert 'vi_tri' not in m_tat and m_bat['vi_tri'] is True
+            assert byte(bat) == byte(make_in('do2', tap, f'V2-{tap}', moi, runs=t, vi_tri=True)[0])
+            u0, uv = doc(tat), doc(bat)
+            assert set(u0) == set(uv) == {b['ma'] for b in bench if tap in ('all', b['tap'])}
+            chu = []
+            for b in bench:
+                if (ma := b['ma']) not in uv:
+                    continue
+                assert u0[ma] == user_soan(by[ma], b['so_buoc']) and 'vi_tri_dung' not in u0[ma], ma
+                if by[ma]['loai_cau'] != 'TN':
+                    assert uv[ma] == u0[ma], ma
+                    continue
+                q = cat(uv[ma])
+                chu.append(q.pop('vi_tri_dung'))
+                assert q == by[ma] and uv[ma].split('</phieu>')[1] == u0[ma].split('</phieu>')[1], ma
+            dem = [chu.count(c) for c in 'ABCD']
+            assert sum(dem) == len(chu) > 0 and max(dem) - min(dem) <= 1, (tap, dem)
+            assert chu != ['ABCD'[i % 4] for i in range(len(chu))], tap
+            print(f'vi_tri {tap}: {len(chu)} phiếu trắc nghiệm, A/B/C/D = {dem}; phiếu khác và lúc tắt cờ không đổi')
+        for phep_do, lenh in (('do2', 'soan_cau.v1.02'), ('do2', 'soan_cau.p0'), ('do1', None)):
+            try:
+                make_in(phep_do, 'dev', 'V-SAI', lenh, runs=t, vi_tri=True)
+            except SystemExit as e:
+                assert 'vi_tri_dung' in str(e.code), e.code
+            else:
+                raise AssertionError(f'{phep_do} {lenh}: bật --vi-tri mà không bị từ chối')
+            assert not (t / 'V-SAI').exists()
+        print('vi_tri: lệnh không nói tới vi_tri_dung (v1.02, p0, cham_cau) bị từ chối, không để lại run')
+
         # 4. do1: có đủ đề, không lộ đáp án hay lời giải
         assert make_in('do2', 'dev', 'T3', runs=t)[1]['lenh'] == moi != 'soan_cau.p0'
         u1 = doc(make_in('do1', 'all', 'T1', runs=t)[0])
@@ -344,9 +393,10 @@ def main():
     p.add_argument('--run', required=True)
     p.add_argument('--lenh', choices=lenh_co())
     p.add_argument('--tu')
+    p.add_argument('--vi-tri', action='store_true')
     a = ap.parse_args()
     if a.cmd == 'in':
-        d, meta = make_in(a.phep_do, a.tap, a.run, a.lenh, a.tu)
+        d, meta = make_in(a.phep_do, a.tap, a.run, a.lenh, a.tu, vi_tri=a.vi_tri)
         print(f"{d}: {len(list((d / 'in').glob('*.json')))} tin · lệnh {meta['lenh']} · bỏ qua {len(meta.get('bo_qua', []))}")
     else:
         {'build': build, 'selftest': selftest}[a.cmd]()
