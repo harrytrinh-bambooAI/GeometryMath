@@ -1,5 +1,5 @@
 # Chặng 1 và phần đầu chặng 2 của B10: kết quả
-Phiên bản: v1.03 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
+Phiên bản: v1.04 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
 
 ## Kết quả (bước 4 luôn là Sonnet 5.6)
 | Model bước 3 | Đáp số khớp chuẩn | Máy tự cho đạt | Lỗi khuôn | Báo nhầm thiếu dữ kiện ở bước 3 | USD mỗi câu, cả hai bước |
@@ -68,6 +68,83 @@ Lý do đổi thứ tự: nếu trượt ở đây thì phải sửa lệnh, và
 - Giới hạn: yêu cầu do QC viết lại từ bài kho, không phải lời thầy cô thật; người đọc là agent AI, một người một lượt; chưa xem trên màn hình app; bài kho có thể nằm trong dữ liệu mà model đã học.
 - Việc cho app: ý hỏi "có hay không" đôi khi mang kiểu chung-minh nên ô kết quả trống (E077 b, E134 b, E156 a, b, E323 c); app phải hiện `cau_chot`. `chua_chac` đôi khi nhắc "bản mô tả" (E204, E214, E220), không nên hiện nguyên văn.
 
+## Chặng 6: dạng ít bài (30/12/2026 02:15)
+- T6: 120 bài kho có đáp án tài liệu (CHANG6.json). Lệnh mô tả v1.00 soạn được 114; QC Helen đọc cả 114: đáp số khớp 114, nặng 0, vừa 0, nhẹ 2. 6 bài lực, công bị bước 3 từ chối oan vì tưởng là vật lí.
+- Sửa `mo_ta_bai.v1.01`, chỉ câu phạm vi. Bộ thử mới PV (50 yêu cầu, khoá trước): từ chối oan 0 / 30, nhận nhầm 0 / 20, đáp số 30 / 30.
+- Soát lùi bước 3 bằng v1.01 trên 563 yêu cầu cũ: không bài nào đang nhận bị từ chối. G092 (F = m.a, 0,5 × 50, không có vectơ) vẫn bị từ chối, giữ nguyên. E193 gõ "tu luan ngan" nay đọc thành trả lời ngắn: app nên cho thầy cô chọn loại câu.
+- 5 bài lực còn lại soạn được, khớp cả 5. QC June đọc 30 câu PV và 5 câu này: khớp 35, nặng 0, vừa 0, nhẹ 1.
+- Chưa làm: chạy lại cả hai bước của T4 với v1.01.
+
+## Bộ lệnh chốt
+`mo_ta_bai.v1.01` (Haiku 5.5) → `soan_cau.v1.06` + các gói ở `prompts/goi/` (Sonnet 5.6). Khoảng 0,02–0,03 USD mỗi câu.
+
+## Từng dạng (T4 + T6)
+Tổng 434 / 437 câu đạt, 0 đáp số sai. Hai câu "TL ngắn" và G092 tính trượt. O.VEC.LUC tính lượt soạn lại bằng v1.01 (lần đầu 5 / 11).
+
+### Đủ căn cứ riêng: từ 11 bài, từ 90 % (8 dạng)
+| Dạng | Nghĩa | Đạt |
+|---|---|---|
+| C.VEC | Vectơ trong hình khối (tổng, tích vô hướng, độ dài) | 18 / 18 |
+| O.DT.VTCP | Đọc vectơ chỉ phương / điểm thuộc đường thẳng | 19 / 19 |
+| O.HC-DX | Hình chiếu vuông góc, điểm đối xứng | 20 / 20 |
+| O.MC.PT | Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc) | 19 / 20 |
+| O.MP.VTPT | Đọc vectơ pháp tuyến / điểm thuộc mặt phẳng | 20 / 20 |
+| O.VEC.LUC | Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công | 10 / 11 |
+| O.VEC.TCH | Tích có hướng, diện tích, thể tích bằng tọa độ | 16 / 16 |
+| O.VEC.TVH | Tích vô hướng, độ dài, góc hai vectơ | 18 / 19 |
+
+### Chỉ có căn cứ chung của cả bộ: 6 đến 10 bài (36 dạng)
+| Dạng | Nghĩa | Đạt |
+|---|---|---|
+| C.DAI | Độ dài đoạn / tỉ số độ dài | 8 / 8 |
+| C.DT.TG | Diện tích tam giác / tứ giác trong hình | 8 / 8 |
+| C.DT.THIET-DIEN | Diện tích thiết diện | 8 / 8 |
+| C.DT.XQ-TP | Diện tích xung quanh / toàn phần | 8 / 8 |
+| C.GOC.DT-DT | Góc đường thẳng – đường thẳng | 7 / 7 |
+| C.GOC.DT-MP | Góc đường thẳng – mặt phẳng | 8 / 8 |
+| C.GOC.MP-MP | Góc hai mặt phẳng / góc nhị diện | 8 / 8 |
+| C.GT.DIEM | Giao điểm đường thẳng – mặt phẳng | 8 / 8 |
+| C.GT.DONG-QUY | Đồng quy / thẳng hàng / cố định | 7 / 7 |
+| C.GT.HINH-CHIEU | Hình chiếu / ảnh qua phép chiếu song song; quỹ tích | 8 / 8 |
+| C.GT.HINH-GI | Một tứ giác / thiết diện là hình gì (hỏi hoặc chứng minh là hình bình hành, hình thang…) | 8 / 8 |
+| C.GT.THIET-DIEN | Thiết diện (dựng, hình dạng) | 8 / 8 |
+| C.GT.TUYEN | Giao tuyến hai mặt phẳng | 7 / 7 |
+| C.KC.CHEO | Khoảng cách hai đường thẳng chéo nhau | 8 / 8 |
+| C.KC.DIEM-DT | Khoảng cách điểm – đường thẳng | 8 / 8 |
+| C.KC.DIEM-MP | Khoảng cách điểm – mặt phẳng | 8 / 8 |
+| C.KC.SS | Khoảng cách đường ∥ mặt, hai mặt song song | 8 / 8 |
+| C.MC.NGOAI | Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích) | 8 / 8 |
+| C.SS.DT-DT | Hai đường thẳng song song | 6 / 6 |
+| C.SS.DT-MP | Đường thẳng song song mặt phẳng | 8 / 8 |
+| C.SS.MP-MP | Hai mặt phẳng song song | 8 / 8 |
+| C.TT.CAT | Thể tích phần khối bị mặt phẳng chia | 8 / 8 |
+| C.TT.KHOI | Thể tích khối (chóp, lăng trụ, hộp, tròn xoay) | 8 / 8 |
+| C.TT.TI-SO | Tỉ số thể tích | 8 / 8 |
+| C.VG.DT-DT | Hai đường thẳng vuông góc | 8 / 8 |
+| C.VG.DT-MP | Đường thẳng vuông góc mặt phẳng | 8 / 8 |
+| C.VG.MP-MP | Hai mặt phẳng vuông góc | 7 / 7 |
+| C.VT | Vị trí tương đối / hình biểu diễn / đếm (lý thuyết) | 8 / 8 |
+| O.CUC-TRI | Cực trị hình học Oxyz | 8 / 8 |
+| O.DT.PT | Viết phương trình đường thẳng (tham số, chính tắc, giao tuyến, vuông góc mặt) | 8 / 8 |
+| O.GOC | Góc (đường–đường, đường–mặt, mặt–mặt) bằng tọa độ | 8 / 8 |
+| O.KC | Khoảng cách (điểm–mặt, điểm–đường, hai mặt song song, chéo nhau) | 8 / 8 |
+| O.MC.DOC | Đọc tâm, bán kính; điều kiện là mặt cầu | 8 / 8 |
+| O.MP.PT | Viết phương trình mặt phẳng (qua điểm + VTPT, 3 điểm, song song / vuông góc, trung trực, đoạn chắn) | 8 / 8 |
+| O.VEC.TOADO | Tọa độ điểm / vectơ, trung điểm, trọng tâm, hình bình hành | 8 / 8 |
+| O.VTTD | Vị trí tương đối, giao điểm, tiếp xúc | 8 / 8 |
+
+### Chưa kiểm chứng: dưới 6 bài (6 dạng)
+| Dạng | Nghĩa | Đạt |
+|---|---|---|
+| C.KC.DT-SS | Khoảng cách hai đường thẳng song song | 5 / 5 |
+| C.MC.NOI | Mặt cầu nội tiếp / tiếp xúc cạnh, mặt | 4 / 4 |
+| C.VEC.LUC | Ứng dụng vectơ: hợp lực, cân bằng, công | 1 / 1 |
+| C.VT.THUA-NHAN | Tính chất thừa nhận, cách xác định mặt phẳng | 0 / 0 |
+| O.MC | Mặt cầu | 0 / 0 |
+| O.VEC | Điểm – vectơ | 2 / 2 |
+
+Bài ứng dụng vectơ có thêm 24 bài mới do QC viết, đúng cả 24 (bộ PV, chưa phân theo mã dạng). Các dạng O.DT.VTCP, O.MP.VTPT, O.HC-DX, O.MC.PT phần lớn là câu nhận biết, chưa nói gì về câu vận dụng cao.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -75,3 +152,4 @@ Lý do đổi thứ tự: nếu trượt ở đây thì phải sửa lệnh, và
 | v1.01 | 2026-12-30 | Thêm chặng 2 vòng 2 và chặng 5 | (Delivery Lead) Jarvis Main |
 | v1.02 | 2026-12-30 | Thêm chặng 4 | (Delivery Lead) Jarvis Main |
 | v1.03 | 2026-12-30 | Thêm chặng 3 | (Delivery Lead) Jarvis Main |
+| v1.04 | 2026-12-30 | Thêm chặng 6, bộ lệnh chốt, bảng từng dạng | (Delivery Lead) Jarvis Main |
