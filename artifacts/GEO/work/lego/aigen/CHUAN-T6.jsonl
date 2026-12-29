@@ -1,0 +1,122 @@
+{"ma": "G001", "dap_an_tai_lieu": {"a": "$a\\sqrt{10}$; $a\\sqrt{13}$", "b": "$\\dfrac{6\\sqrt{13}}{13}a$", "c": "$\\dfrac67a$", "d": "$\\dfrac67a$"}, "dap_an_chuan": {"a": "$a\\sqrt{10}$; $a\\sqrt{13}$", "b": "$\\dfrac{6\\sqrt{13}}{13}a$; $\\dfrac{3\\sqrt{10}}{10}a$", "c": "$\\dfrac67a$", "d": "$\\dfrac67a$"}, "trang_thai": "sua", "ly_do": "Ý b hỏi hai khoảng cách, tài liệu chỉ ghi khoảng cách thứ nhất; thêm khoảng cách thứ hai. BB' // AA' nên BB' // (ACC'A') và d(BB',(ACC'A')) = d(B,(ACC'A')). (ACC'A') ⟂ (ABCD) theo giao tuyến AC nên kẻ BH ⟂ AC thì BH ⟂ (ACC'A'). Tam giác ABC vuông tại B: AC = √(a² + 9a²) = a√10, BH = AB·BC/AC = 3a²/(a√10) = 3a√10/10. Các đáp số khác khớp bài giải mù. Khi chấm phải đủ hai số ở ý a và hai số ở ý b."}
+{"ma": "G002", "dap_an_tai_lieu": "B. $64-\\dfrac{32}{3}\\pi$", "dap_an_chuan": "$64-\\dfrac{32}{3}\\pi$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G003", "dap_an_tai_lieu": "A. $\\dfrac{a\\sqrt6}{12}$.", "dap_an_chuan": "$\\dfrac{a\\sqrt6}{12}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G004", "dap_an_tai_lieu": "B. $\\dfrac{\\sqrt2a}{2}$.", "dap_an_chuan": "$\\dfrac{\\sqrt2a}{2}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Tài liệu có hai phương án bằng nhau (A: a/√2, B: √2a/2). Chấm theo giá trị, nhận mọi cách viết bằng nhau."}
+{"ma": "G005", "dap_an_tai_lieu": "11,8", "dap_an_chuan": "11,8", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G006", "dap_an_tai_lieu": "D. $a\\sqrt3$", "dap_an_chuan": "$a\\sqrt3$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G007", "dap_an_tai_lieu": "A. $\\sqrt2$", "dap_an_chuan": "$\\sqrt2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G008", "dap_an_tai_lieu": "A. $\\overrightarrow{BD}$", "dap_an_chuan": "$\\overrightarrow{BD}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G009", "dap_an_tai_lieu": "D. $\\overrightarrow{AM}=-\\vec a+\\vec b+\\dfrac12\\vec c$.", "dap_an_chuan": "$\\overrightarrow{AM}=-\\vec a+\\vec b+\\dfrac12\\vec c$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G010", "dap_an_tai_lieu": "C. $\\overrightarrow{AC'}=\\vec a+\\vec b+\\vec c$", "dap_an_chuan": "$\\overrightarrow{AC'}=\\vec a+\\vec b+\\vec c$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G011", "dap_an_tai_lieu": "120", "dap_an_chuan": "120", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G012", "dap_an_tai_lieu": "C. $\\vec{GA}+\\vec{GB}+\\vec{GC}+\\vec{GD}=\\vec 0$", "dap_an_chuan": "$\\vec{GA}+\\vec{GB}+\\vec{GC}+\\vec{GD}=\\vec 0$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Yêu cầu hỏi khẳng định sai, đây là đẳng thức sai."}
+{"ma": "G013", "dap_an_tai_lieu": "A. $a^2$", "dap_an_chuan": "$a^2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G014", "dap_an_tai_lieu": "A. 0", "dap_an_chuan": "0", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G015", "dap_an_tai_lieu": "B. $\\overrightarrow{A'D'}$", "dap_an_chuan": "$\\overrightarrow{A'D'}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận A'D', AD, BC, B'C' và mọi vectơ cùng hướng với AD."}
+{"ma": "G016", "dap_an_tai_lieu": "A. $\\vec{SA}+\\vec{SC}=\\vec{SB}+\\vec{SD}$", "dap_an_chuan": "$\\vec{SA}+\\vec{SC}=\\vec{SB}+\\vec{SD}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G017", "dap_an_tai_lieu": "B. $\\overrightarrow{BC'}=\\vec a-\\vec b+\\vec c$", "dap_an_chuan": "$\\overrightarrow{BC'}=\\vec a-\\vec b+\\vec c$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G018", "dap_an_tai_lieu": "A. $\\vec{SD}$", "dap_an_chuan": "$\\vec{SD}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G019", "dap_an_tai_lieu": "C. $|\\vec{BA}+\\vec{BB_1}+\\vec{BC}|=|\\vec{BD_1}|$", "dap_an_chuan": "$|\\vec{BA}+\\vec{BB_1}+\\vec{BC}|=|\\vec{BD_1}|$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G020", "dap_an_tai_lieu": "B. $\\overrightarrow{SA}+\\overrightarrow{SC}=\\overrightarrow{SB}+\\overrightarrow{SD}$", "dap_an_chuan": "$\\overrightarrow{SA}+\\overrightarrow{SC}=\\overrightarrow{SB}+\\overrightarrow{SD}$", "trang_thai": "bo", "ly_do": "Bài giải mù ra cùng kết quả. Trùng G016: cùng hình chóp đáy hình bình hành, cùng câu hỏi, cùng đẳng thức đúng, ba trong bốn đẳng thức giống nhau, chỉ khác một đẳng thức gây nhiễu. Giữ G016."}
+{"ma": "G021", "dap_an_tai_lieu": "D. $4\\sqrt3$", "dap_an_chuan": "$4\\sqrt3$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G022", "dap_an_tai_lieu": "B. $8\\sqrt3$", "dap_an_chuan": "$8\\sqrt3$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G023", "dap_an_tai_lieu": "C. $(1;-2;0)$", "dap_an_chuan": "$(1;-2;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G024", "dap_an_tai_lieu": {"a": "S", "b": "Đ", "c": "Đ", "d": "S"}, "dap_an_chuan": {"a": "S", "b": "Đ", "c": "Đ", "d": "S"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý d, c, b, a của tài liệu."}
+{"ma": "G025", "dap_an_tai_lieu": "B. $\\vec{u}=(2;-5;3)$.", "dap_an_chuan": "$(2;-5;3)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G026", "dap_an_tai_lieu": "B. $\\vec a_1=(1;-6;3)$", "dap_an_chuan": "$(1;-6;3)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G027", "dap_an_tai_lieu": "B. $(-1;1;-1)$", "dap_an_chuan": "$(-1;1;-1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không. Tài liệu ghi (−1; 1; −1), bài giải mù ghi (1; −1; 1), hai vectơ đối nhau."}
+{"ma": "G028", "dap_an_tai_lieu": {"a": "Đ", "b": "Đ", "c": "S", "d": "Đ"}, "dap_an_chuan": {"a": "Đ", "b": "Đ", "c": "S", "d": "Đ"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý d, c, a, b của tài liệu."}
+{"ma": "G029", "dap_an_tai_lieu": "C. $\\vec u_1=(3;2;-1)$", "dap_an_chuan": "$(3;2;-1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G030", "dap_an_tai_lieu": "D. $\\vec{u_1}=(2;-3;5)$", "dap_an_chuan": "$(2;-3;5)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G031", "dap_an_tai_lieu": "D. $\\vec v=(4;-5;2)$", "dap_an_chuan": "$(4;-5;2)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G032", "dap_an_tai_lieu": "A. $(3;1;-4)$.", "dap_an_chuan": "$(3;1;-4)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G033", "dap_an_tai_lieu": "A. $P(1;-4;-5)$.", "dap_an_chuan": "$P(1;-4;-5)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi điểm (−1 − t; 2 + 3t; 1 + 3t), ví dụ (−1; 2; 1). Tài liệu chọn t = −2."}
+{"ma": "G034", "dap_an_tai_lieu": "2", "dap_an_chuan": "2", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G035", "dap_an_tai_lieu": "B. $M(3;4;-5)$", "dap_an_chuan": "$M(3;4;-5)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi điểm (3 + 2t; 4 − 5t; −5 + 3t)."}
+{"ma": "G036", "dap_an_tai_lieu": "A. $\\vec{a}=(-1;2;1)$.", "dap_an_chuan": "$(-1;2;1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G037", "dap_an_tai_lieu": "C. $\\vec{u_3}=(-1;2;1)$", "dap_an_chuan": "$(-1;2;1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G038", "dap_an_tai_lieu": "C. $\\vec{u_3}=(1;-2;3)$", "dap_an_chuan": "$(1;-2;3)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G039", "dap_an_tai_lieu": "C. $(-1;0;-2)$", "dap_an_chuan": "$(-1;0;-2)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không. Tài liệu ghi (−1; 0; −2), bài giải mù ghi (1; 0; 2), hai vectơ đối nhau."}
+{"ma": "G040", "dap_an_tai_lieu": "B. $\\vec{u_4}=(-1;2;1)$", "dap_an_chuan": "$(-1;2;1)$", "trang_thai": "bo", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không. Trùng hẳn G036: cùng phương trình x = 2 − t, y = 1 + 2t, z = 3 + t, cùng câu hỏi, cùng đáp số. Giữ G036."}
+{"ma": "G041", "dap_an_tai_lieu": "D. $M'(0;5;6)$.", "dap_an_chuan": "$M'(0;5;6)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G042", "dap_an_tai_lieu": "B. $(3;0;0)$", "dap_an_chuan": "$(3;0;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G043", "dap_an_tai_lieu": {"a": "S", "b": "Đ", "c": "Đ", "d": "Đ"}, "dap_an_chuan": {"a": "S", "b": "Đ", "c": "Đ", "d": "Đ"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý d, a, c, b của tài liệu."}
+{"ma": "G044", "dap_an_tai_lieu": "D. $A'(2025;2026;2027)$.", "dap_an_chuan": "$A'(2025;2026;2027)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G045", "dap_an_tai_lieu": "C. $(-2;0;1)$", "dap_an_chuan": "$(-2;0;1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G046", "dap_an_tai_lieu": "6", "dap_an_chuan": "6", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G047", "dap_an_tai_lieu": "C. $(1;0;0)$.", "dap_an_chuan": "$(1;0;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G048", "dap_an_tai_lieu": "B. $(0;0;-1)$", "dap_an_chuan": "$(0;0;-1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G049", "dap_an_tai_lieu": "3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G050", "dap_an_tai_lieu": {"a": "Đ", "b": "Đ", "c": "S", "d": "S"}, "dap_an_chuan": {"a": "Đ", "b": "Đ", "c": "S", "d": "S"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý c, d, b, a của tài liệu."}
+{"ma": "G051", "dap_an_tai_lieu": "A. $(7;6;0)$.", "dap_an_chuan": "$(7;6;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G052", "dap_an_tai_lieu": "3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G053", "dap_an_tai_lieu": "C. $(1;2;0)$", "dap_an_chuan": "$(1;2;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G054", "dap_an_tai_lieu": {"a": "S", "b": "Đ", "c": "Đ", "d": "Đ"}, "dap_an_chuan": {"a": "S", "b": "Đ", "c": "Đ", "d": "Đ"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý d, c, b, a của tài liệu."}
+{"ma": "G055", "dap_an_tai_lieu": "C. $(2;0;0)$", "dap_an_chuan": "$(2;0;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G056", "dap_an_tai_lieu": "A. $(1;0;3)$.", "dap_an_chuan": "$(1;0;3)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G057", "dap_an_tai_lieu": "A. $(x-1)^2+(y+2)^2+(z-3)^2=1$.", "dap_an_chuan": "$(x-1)^2+(y+2)^2+(z-3)^2=1$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G058", "dap_an_tai_lieu": "A. $(x-1)^2+(y-1)^2+(z+2)^2=6$", "dap_an_chuan": "$(x-1)^2+(y-1)^2+(z+2)^2=6$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G059", "dap_an_tai_lieu": "C. $(x+1)^2+(y-2)^2+z^2=9$", "dap_an_chuan": "$(x+1)^2+(y-2)^2+z^2=9$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G060", "dap_an_tai_lieu": "14", "dap_an_chuan": "14", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G061", "dap_an_tai_lieu": "C. $x^2+(y+2)^2+(z-1)^2=25$.", "dap_an_chuan": "$x^2+(y+2)^2+(z-1)^2=25$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G062", "dap_an_tai_lieu": {"a": "S", "b": "Đ", "c": "S", "d": "Đ"}, "dap_an_chuan": {"a": "S", "b": "Đ", "c": "S", "d": "Đ"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý d, c, b, a của tài liệu."}
+{"ma": "G063", "dap_an_tai_lieu": "A. $(x-1)^2+y^2+z^2=13$", "dap_an_chuan": "$(x-1)^2+y^2+z^2=13$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G064", "dap_an_tai_lieu": "C. $(x-2)^2+(y-1)^2+z^2=8$", "dap_an_chuan": "$(x-2)^2+(y-1)^2+z^2=8$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G065", "dap_an_tai_lieu": "B. $(x-1)^2+(y+4)^2+z^2=9$", "dap_an_chuan": "$(x-1)^2+(y+4)^2+z^2=9$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G066", "dap_an_tai_lieu": "A. $(x-1)^2+(y-2)^2+(z+1)^2=4$", "dap_an_chuan": "$(x-1)^2+(y-2)^2+(z+1)^2=4$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G067", "dap_an_tai_lieu": "2,4", "dap_an_chuan": "2,4", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G068", "dap_an_tai_lieu": "C. $(x-3)^2+(y-1)^2+(z-1)^2=5$", "dap_an_chuan": "$(x-3)^2+(y-1)^2+(z-1)^2=5$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G069", "dap_an_tai_lieu": "A. $\\overrightarrow{n_2}=(1;0;2)$", "dap_an_chuan": "$(1;0;2)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G070", "dap_an_tai_lieu": "D. $\\vec{n}=(2;4;-1)$.", "dap_an_chuan": "$(2;4;-1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G071", "dap_an_tai_lieu": "A. $\\overrightarrow{n_1}=(3;4;-1)$", "dap_an_chuan": "$(3;4;-1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G072", "dap_an_tai_lieu": "C. $\\vec n=(2;-4;5)$", "dap_an_chuan": "$(2;-4;5)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G073", "dap_an_tai_lieu": "B. $(2;-1;3)$", "dap_an_chuan": "$(2;-1;3)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G074", "dap_an_tai_lieu": "C. $\\vec{n_1}=(2;-1;1)$.", "dap_an_chuan": "$(2;-1;1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G075", "dap_an_tai_lieu": "B. $\\vec k=(0;0;1)$", "dap_an_chuan": "$(0;0;1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G076", "dap_an_tai_lieu": "A. $\\vec{n}=\\left[\\overrightarrow{AB},\\overrightarrow{AC}\\right]$.", "dap_an_chuan": "$\\vec{n}=\\left[\\overrightarrow{AB},\\overrightarrow{AC}\\right]$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Nhận cả [AC, AB]."}
+{"ma": "G077", "dap_an_tai_lieu": "A. Điểm $P(-1;1;1)$.", "dap_an_chuan": "$P(-1;1;1)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G078", "dap_an_tai_lieu": "B. $\\vec{n_2}=(3;-1;2)$", "dap_an_chuan": "$(3;-1;2)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G079", "dap_an_tai_lieu": "D. $\\vec n=(2;-3;4)$", "dap_an_chuan": "$(2;-3;4)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G080", "dap_an_tai_lieu": {"a": "S", "b": "Đ", "c": "S", "d": "S"}, "dap_an_chuan": {"a": "S", "b": "Đ", "c": "S", "d": "S"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý d, c, a, b của tài liệu."}
+{"ma": "G081", "dap_an_tai_lieu": "C. $\\vec n_4=(2;-4;3)$", "dap_an_chuan": "$(2;-4;3)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G082", "dap_an_tai_lieu": "D. $\\vec{n_2}=(1;2;3)$", "dap_an_chuan": "$(1;2;3)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G083", "dap_an_tai_lieu": "B. $\\vec{n}=(4;7;6)$.", "dap_an_chuan": "$(4;7;6)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Đáp số không duy nhất: nhận mọi vectơ cùng phương khác vectơ không."}
+{"ma": "G084", "dap_an_tai_lieu": "D. $M(1;1;6)$", "dap_an_chuan": "$M(1;1;6)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G085", "dap_an_tai_lieu": "C. $\\vec a=-\\vec b$.", "dap_an_chuan": "$\\vec a=-\\vec b$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Nhận cả b = −a."}
+{"ma": "G086", "dap_an_tai_lieu": "A. $17{,}34N$", "dap_an_chuan": "$17{,}34N$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G087", "dap_an_tai_lieu": "A. $\\left(0;\\dfrac{50}{3};-100\\right)$", "dap_an_chuan": "$\\left(0;\\dfrac{50}{3};-100\\right)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G088", "dap_an_tai_lieu": "A. $200$N", "dap_an_chuan": "$200$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Tài liệu ghi đơn vị công là N, đúng là J. Yêu cầu không nêu đơn vị lực và mét nên chấm theo số 200; ghi J thì đúng."}
+{"ma": "G089", "dap_an_tai_lieu": "346", "dap_an_chuan": "346", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G090", "dap_an_tai_lieu": "A. $294J$", "dap_an_chuan": "$294J$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G091", "dap_an_tai_lieu": "A. $k\\approx0{,}96$", "dap_an_chuan": "$k\\approx0{,}96$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G092", "dap_an_tai_lieu": "A. $25$N", "dap_an_chuan": "$25$N", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G093", "dap_an_tai_lieu": "A. $7$.", "dap_an_chuan": "$7$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G094", "dap_an_tai_lieu": "D. $\\vec a$ và $\\vec b$ là hai vectơ đối nhau.", "dap_an_chuan": "$\\vec a$ và $\\vec b$ là hai vectơ đối nhau", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G095", "dap_an_tai_lieu": "A. $38$kJ", "dap_an_chuan": "$38$kJ", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G096", "dap_an_tai_lieu": "A. $510J$", "dap_an_chuan": "$510J$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G097", "dap_an_tai_lieu": "D. $(-2;2)$.", "dap_an_chuan": "$(-2;2)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G098", "dap_an_tai_lieu": "D. $\\dfrac73$.", "dap_an_chuan": "$\\dfrac73$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Tài liệu có phương án gây nhiễu chưa rút gọn (42/3, 21/3), không ảnh hưởng đáp án."}
+{"ma": "G099", "dap_an_tai_lieu": "A. $-6$.", "dap_an_chuan": "$-6$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G100", "dap_an_tai_lieu": {"a": "S", "b": "Đ", "c": "S", "d": "Đ"}, "dap_an_chuan": {"a": "S", "b": "Đ", "c": "S", "d": "Đ"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý d, c, b, a của tài liệu."}
+{"ma": "G101", "dap_an_tai_lieu": "D. $m=6$.", "dap_an_chuan": "$m=6$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G102", "dap_an_tai_lieu": "A. $3a+b=7$.", "dap_an_chuan": "$3a+b=7$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Tương đương D nằm trên đường BC trong mặt phẳng z = 0."}
+{"ma": "G103", "dap_an_tai_lieu": "A. $\\vec p=(9;-12;0)$.", "dap_an_chuan": "$\\vec p=(9;-12;0)$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G104", "dap_an_tai_lieu": "A. $V=\\dfrac56$.", "dap_an_chuan": "$V=\\dfrac56$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G105", "dap_an_tai_lieu": "C. $\\sqrt{349}$.", "dap_an_chuan": "$\\sqrt{349}$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G106", "dap_an_tai_lieu": "C. $m+2n=13$.", "dap_an_chuan": "$m+2n=13$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G107", "dap_an_tai_lieu": "D. $7x+y=0$.", "dap_an_chuan": "$7x+y=0$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Nhận mọi hệ thức tương đương với y = −7x."}
+{"ma": "G108", "dap_an_tai_lieu": "D. $m=2$.", "dap_an_chuan": "$m=2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Ba toạ độ của [b, c] = (−5; m + 1; 3 − 2m) đều khớp a khi m = 2."}
+{"ma": "G109", "dap_an_tai_lieu": {"a": "S", "b": "Đ", "c": "Đ", "d": "S"}, "dap_an_chuan": {"a": "S", "b": "Đ", "c": "Đ", "d": "S"}, "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Cả hai cột ghi theo thứ tự ý trong yêu cầu; ý a, b, c, d (hoặc 1, 2, 3, 4) của yêu cầu là ý d, c, b, a của tài liệu."}
+{"ma": "G110", "dap_an_tai_lieu": "C. $m=1\\text{ hoặc }m=-3$.", "dap_an_chuan": "$m=1\\text{ hoặc }m=-3$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G111", "dap_an_tai_lieu": "4", "dap_an_chuan": "4", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G112", "dap_an_tai_lieu": "C. $-\\frac12$", "dap_an_chuan": "$-\\frac12$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G113", "dap_an_tai_lieu": "B. $17{,}9$", "dap_an_chuan": "$17{,}9$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G114", "dap_an_tai_lieu": "C. $m=6$.", "dap_an_chuan": "$m=6$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G115", "dap_an_tai_lieu": "5,22", "dap_an_chuan": "5,22", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G116", "dap_an_tai_lieu": "37,7", "dap_an_chuan": "37,7", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G117", "dap_an_tai_lieu": "C. $1615{,}55$ km/h", "dap_an_chuan": "$1615{,}55$ km/h", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G118", "dap_an_tai_lieu": "7,93", "dap_an_chuan": "7,93", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G119", "dap_an_tai_lieu": "20", "dap_an_chuan": "20", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả. Yêu cầu chỉ cho vectơ chỉ phương, chiều bay suy từ điều kiện trúng trong tầm 30 km: bay theo +u thì trúng ở 46,13 km (loại), theo −u thì trúng sau 40 s, cách bệ 20 km. AI chọn chiều +u mà ra 46,1 là sai vì vượt tầm."}
+{"ma": "G120", "dap_an_tai_lieu": "B. $2\\sqrt2$", "dap_an_chuan": "$2\\sqrt2$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G121", "dap_an_tai_lieu": "A. $8$", "dap_an_chuan": "$8$", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
+{"ma": "G122", "dap_an_tai_lieu": "3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "Bài giải mù ra cùng kết quả."}
