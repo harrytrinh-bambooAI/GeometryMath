@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Dựng chữ lệnh gửi model và dữ liệu vào cho các phép đo AI soạn đề. Không gọi AI.
-Phiên bản: v1.07 · 2026-12-30 · (Dev BE) Justin
+Phiên bản: v1.08 · 2026-12-30 · (Tech Lead) Ben
 Chạy:
   python3 build_lenh.py build      mọi prompts/<lệnh>.md -> prompts/out/<lệnh>.system.txt (điền {{VI_DU}}, {{BANG_MA}})
-  python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri] [--bo t3|t4c|t4]
+  python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri] [--bo t3|t4c|t4|t6]
                                    -> runs/<run_id>/meta.json và runs/<run_id>/in/<ma>.json
   python3 build_lenh.py in --phep-do mota --run <run_id> --bo t4c              lời thầy cô (YEU-CAU-T4C.jsonl) -> tin mô tả bài
   python3 build_lenh.py in --phep-do soan --run <run_id> --tu <run mota> [--vi-tri] [--tru t4]   bản mô tả -> tin soạn (đọc kho ở CSDL dev)
@@ -15,8 +15,9 @@ do1 = giải bài mốc (cham_cau) · do2 = soạn theo phiếu (soan_cau tới 
 Tệp lệnh: <soan_cau|cham_cau|mo_ta_bai>.vM.NN.md, mỗi bản một tệp. Sửa lệnh = chép bản mới nhất sang số kế tiếp rồi sửa ở đó;
 build từ chối dựng lại một bản đã có run dùng mà chữ khác đi. --lenh bỏ trống thì lấy bản số lớn nhất.
 --vi-tri (chỉ do2): phiếu trắc nghiệm mang thêm vi_tri_dung, rải đều A–D; cần bản lệnh có nói tới trường này.
---bo t3 (t4c, t4): dùng BENCH-T3 / PHIEU-T3 (T4C, T4) và ghi "bo" vào meta.json; bỏ trống là bộ 100. cham không cần --bo (theo run soạn).
-Lịch sử: v1.07 · 2026-12-30 · từ soan_cau v1.06, câu mẫu có lời yêu cầu đúng / sai và viết 1{,}73 trong công thức · Justin
+--bo t3 (t4c, t4, t6): dùng BENCH-T3 / PHIEU-T3 (T4C, T4) và ghi "bo" vào meta.json; bỏ trống là bộ 100. cham không cần --bo (theo run soạn).
+Lịch sử: v1.08 · 2026-12-30 · bộ t6; tự thử tin soạn và tin giải của bộ này · Ben
+         v1.07 · 2026-12-30 · từ soan_cau v1.06, câu mẫu có lời yêu cầu đúng / sai và viết 1{,}73 trong công thức · Justin
          v1.06 · 2026-12-30 · soan: chỉ bản mô tả hỏng khuôn hoặc ngoai_pham_vi mới không dựng tin; chỗ lệch khác ghi vào meta mo_ta_canh_bao · Justin
          v1.05 · 2026-12-30 · phép đo mota, soan, soan: bản mô tả, gói luật theo dạng, bài mẫu; selftest --khong-t4 · Justin
          v1.04 · 2026-12-30 · bộ t4c, t4; tự thử tin soạn và tin giải của hai bộ này · Ben
@@ -664,10 +665,10 @@ def selftest(khong_t4=False):
                 raise AssertionError('--bo khác bộ của run soạn mà không bị từ chối')
     print('bộ t3: 60 tin, meta ghi bộ, lệnh không mang đề T3; run chấm theo bộ của run soạn')
 
-    # 5c. bộ t4c, t4: đủ tin, không lộ bài mốc, phiếu gửi đi không mang trường riêng của tệp bài mốc
+    # 5c. bộ t4c, t4, t6: đủ tin, không lộ bài mốc, phiếu gửi đi không mang trường riêng của tệp bài mốc
     ten = '\n'.join(f': {x}' for x in TEN.values())  # như dòng <giai_nghia>: tên mã là chữ chung, không phải chữ của bài mốc
     cu = {b['code'] for x in (None, 't3') for b in rows(check_cau.tep_bo(x)[0])} | {v['code'] for v in vd}
-    for bo, tap in (('t4c', 'dev'), ('t4', 'test'))[:1 if khong_t4 else 2]:
+    for bo, tap in (('t4c', 'dev'), ('t4', 'test'), ('t6', 'test'))[:1 if khong_t4 else 3]:
         b4, p4 = (rows(x) for x in check_cau.tep_bo(bo))
         assert (n := len(b4)) == len(p4) > 0 and {b['tap'] for b in b4} == {tap} and not {b['code'] for b in b4} & cu
         cu |= {b['code'] for b in b4}

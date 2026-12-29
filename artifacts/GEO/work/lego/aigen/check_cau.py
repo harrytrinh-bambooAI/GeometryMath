@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Kiểm một câu theo khuôn cau.v1 (cau.v1.schema.json) + luật máy; đổi bài kho sang khuôn để thử độ phủ.
-Phiên bản: v1.03 · 2026-12-30 · (Dev BE) Justin
+Phiên bản: v1.04 · 2026-12-30 · (Tech Lead) Ben
 Chạy:
   python3 check_cau.py --selftest        tự thử: câu đúng qua, 8 kiểu câu hỏng bị bắt đúng luật
   python3 check_cau.py --bench           đổi 100 bài mốc (BENCH-100.jsonl) sang khuôn rồi kiểm
-  python3 check_cau.py --bench --bo t3  như trên với bộ thử T3 (BENCH-T3.jsonl); t4c, t4 cũng vậy
+  python3 check_cau.py --bench --bo t3  như trên với bộ thử T3 (BENCH-T3.jsonl); t4c, t4, t6 cũng vậy
   python3 check_cau.py --kho             đổi MỌI bài kho đang nạp ở CSDL dev sang khuôn rồi kiểm (chỉ đọc)
   python3 check_cau.py <tệp.jsonl>       kiểm tệp kết quả AI soạn, mỗi dòng một câu
 Không gọi AI. Thoát 0 khi không có lỗi.
@@ -14,7 +14,8 @@ Luật máy (ngoài khuôn):
   R04 mỗi ý có ít nhất 1 bước, bước không rỗng, cả bài không quá 40 bước
   R05 mã nhãn có trong taxonomy.json                         R06 mỗi ý có nhãn C hoặc O
   R07 có giá trị kết quả (trừ ý chỉ chứng minh)              R08 phần kiem_may tự khớp (tên điểm, 3 toạ độ)
-Lịch sử: v1.03 · 2026-12-30 · ca tự thử: chữ có 1{,}5 hay 1,5 đều đạt, gia_tri kiểu "so" chỉ nhận 1,5 · Justin
+Lịch sử: v1.04 · 2026-12-30 · thêm bộ t6 · Ben
+         v1.03 · 2026-12-30 · ca tự thử: chữ có 1{,}5 hay 1,5 đều đạt, gia_tri kiểu "so" chỉ nhận 1,5 · Justin
          v1.02 · 2026-12-30 · thêm bộ t4c, t4 · Ben
          v1.01 · 2026-12-29 · chọn bộ bài mốc: tep_bo, --bench --bo t3 · Justin
          v1.00 · 2026-12-29 · bản đầu · Jarvis
@@ -159,7 +160,7 @@ def from_kho(it):
             'kiem_may': {'don_vi': 'so', 'diem': [], 'hoi': []}, 'chua_chac': []}
 
 
-BO = {None: '100', 't3': 'T3', 't4c': 'T4C', 't4': 'T4', 'bay': 'BAY'}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
+BO = {None: '100', 't3': 'T3', 't4c': 'T4C', 't4': 'T4', 't6': 'T6', 'bay': 'BAY'}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
 
 
 def tep_bo(bo=None):
