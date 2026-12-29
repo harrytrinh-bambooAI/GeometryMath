@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cau.v1_1",
+  "title": "Một câu AI soạn theo lời thầy cô: kết luận, đề, các ý, đáp án, lời giải từng ý",
+  "description": "Phiên bản: v1.01 · 2026-12-30 · (Dev BE) Justin. Khác cau.v1: thêm ket_luan; bỏ nhan và nhan_bai (nhãn do máy gắn từ bản mô tả và chữ đề, build_lenh.ve_v1 đổi về cau.v1). Kết luận khác co-dap-an thì de rỗng, y và lua_chon là []. Chỉ dùng từ khoá cơ bản; số lượng phần tử do so_t4.kiem_cau kiểm.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "khuon",
+    "ket_luan",
+    "loai_cau",
+    "lop",
+    "de",
+    "y",
+    "lua_chon",
+    "kiem_may",
+    "chua_chac"
+  ],
+  "properties": {
+    "khuon": {
+      "type": "string",
+      "enum": [
+        "cau.v1_1"
+      ]
+    },
+    "ket_luan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ma",
+        "ly_do",
+        "de_nghi"
+      ],
+      "properties": {
+        "ma": {
+          "type": "string",
+          "enum": [
+            "co-dap-an",
+            "khong-co-dap-an",
+            "thieu-du-kien"
+          ]
+        },
+        "ly_do": {
+          "type": "string",
+          "description": "Rỗng khi co-dap-an; ngược lại nêu dữ kiện hỏng và phép tính cho thấy"
+        },
+        "de_nghi": {
+          "type": "string",
+          "description": "Rỗng khi co-dap-an; ngược lại một câu nói thầy cô cần sửa hay thêm gì"
+        }
+      }
+    },
+    "loai_cau": {
+      "type": "string",
+      "enum": [
+        "TN",
+        "DS",
+        "TLN",
+        "TL"
+      ],
+      "description": "TN trắc nghiệm 4 phương án · DS đúng/sai 4 mệnh đề · TLN trả lời ngắn · TL tự luận"
+    },
+    "lop": {
+      "type": "integer",
+      "enum": [
+        11,
+        12
+      ]
+    },
+    "de": {
+      "type": "string",
+      "description": "Phần dẫn của đề. Công thức LaTeX trong $…$. Đủ dữ kiện, không dựa vào hình vẽ."
+    },
+    "y": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "noi_dung",
+          "buoc",
+          "ket_qua"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "_",
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f"
+            ],
+            "description": "'_' khi bài chỉ có một ý"
+          },
+          "noi_dung": {
+            "type": "string",
+            "description": "Chữ của ý (mệnh đề đúng/sai, câu hỏi a, b…); rỗng khi id là '_'"
+          },
+          "buoc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Một bước của lời giải, 1–2 câu"
+            }
+          },
+          "ket_qua": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kieu",
+              "gia_tri",
+              "cau_chot"
+            ],
+            "properties": {
+              "kieu": {
+                "type": "string",
+                "enum": [
+                  "lua-chon",
+                  "dung-sai",
+                  "so",
+                  "bieu-thuc",
+                  "chung-minh",
+                  "xac-dinh"
+                ]
+              },
+              "gia_tri": {
+                "type": "string",
+                "description": "TN: A–D · DS: Đ hoặc S · TLN: số, dấu phẩy thập phân · TL: biểu thức; xac-dinh: chỉ tên đường, điểm, hình; rỗng khi chỉ chứng minh"
+              },
+              "cau_chot": {
+                "type": "string",
+                "description": "Câu kết luận của ý, ví dụ 'Vậy $V=2\\sqrt3a^3$.'"
+              }
+            }
+          }
+        }
+      }
+    },
+    "lua_chon": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Chỉ TN: đúng 4 phương án, KHÔNG ghi chữ A. B. C. D."
+      }
+    },
+    "kiem_may": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "don_vi",
+        "diem",
+        "hoi"
+      ],
+      "properties": {
+        "don_vi": {
+          "type": "string",
+          "enum": [
+            "a",
+            "so"
+          ],
+          "description": "'a': đáp số theo a, máy thay a = 1 · 'so': số cụ thể"
+        },
+        "diem": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ten",
+              "toa_do"
+            ],
+            "properties": {
+              "ten": {
+                "type": "string"
+              },
+              "toa_do": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "hoi": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "y",
+              "kieu",
+              "diem",
+              "gia_tri"
+            ],
+            "properties": {
+              "y": {
+                "type": "string"
+              },
+              "kieu": {
+                "type": "string",
+                "enum": [
+                  "do_dai",
+                  "goc_3_diem",
+                  "goc_dt_dt",
+                  "goc_dt_mp",
+                  "goc_mp_mp",
+                  "kc_diem_dt",
+                  "kc_diem_mp",
+                  "kc_dt_dt",
+                  "the_tich_chop",
+                  "the_tich_lang_tru",
+                  "dien_tich"
+                ]
+              },
+              "diem": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gia_tri": {
+                "type": "number",
+                "description": "Giá trị số AI tính (với a = 1 nếu don_vi là 'a'); góc tính bằng độ"
+              }
+            }
+          }
+        }
+      }
+    },
+    "chua_chac": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Chỗ AI chưa chắc, mỗi chỗ một câu"
+      }
+    }
+  }
+}

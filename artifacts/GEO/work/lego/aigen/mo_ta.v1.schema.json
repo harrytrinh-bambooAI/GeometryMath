@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mo_ta.v1",
+  "title": "Bản mô tả một bài theo lời thầy cô, dùng chung cho mọi dạng",
+  "description": "Phiên bản: v1.00 · 2026-12-30 · (Dev BE) Justin. Chỉ dùng từ khoá cơ bản để gửi được làm khuôn ép đầu ra của API; quan hệ giữa các trường do build_lenh.kiem_mo_ta kiểm.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "khuon",
+    "y_thay_co",
+    "ngoai_pham_vi",
+    "lop",
+    "chuong_trinh",
+    "loai_cau",
+    "so_y",
+    "hinh",
+    "du_kien",
+    "quan_he",
+    "hoi",
+    "phuong_an",
+    "dang",
+    "kien_thuc",
+    "tu_doan",
+    "so_lieu",
+    "van_de",
+    "can_hoi"
+  ],
+  "properties": {
+    "khuon": {
+      "type": "string",
+      "enum": [
+        "mo_ta.v1"
+      ]
+    },
+    "y_thay_co": {
+      "type": "string",
+      "description": "Một câu: thầy cô muốn bài gì"
+    },
+    "ngoai_pham_vi": {
+      "type": "string",
+      "description": "Rỗng khi trong phạm vi; ngược lại nêu vì sao"
+    },
+    "lop": {
+      "type": "integer",
+      "enum": [
+        11,
+        12
+      ]
+    },
+    "chuong_trinh": {
+      "type": "string",
+      "enum": [
+        "moi",
+        "cu"
+      ]
+    },
+    "loai_cau": {
+      "type": "string",
+      "enum": [
+        "TN",
+        "DS",
+        "TLN",
+        "TL"
+      ]
+    },
+    "so_y": {
+      "type": "integer"
+    },
+    "hinh": {
+      "type": "string",
+      "description": "Hình, đáy, tên đỉnh thầy cô đã đặt"
+    },
+    "du_kien": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Mỗi số đo, toạ độ, phương trình, tỉ số thầy cô cho; chép đúng số"
+    },
+    "quan_he": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Quan hệ không có số"
+    },
+    "hoi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "y",
+          "chu",
+          "A",
+          "gan_nhat"
+        ],
+        "properties": {
+          "y": {
+            "type": "string",
+            "enum": [
+              "_",
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f"
+            ]
+          },
+          "chu": {
+            "type": "string",
+            "description": "Điều phải tìm, chứng minh, hoặc mệnh đề"
+          },
+          "A": {
+            "type": "string",
+            "description": "Mã hành động"
+          },
+          "gan_nhat": {
+            "type": "string",
+            "description": "Mã C hoặc O gần nhất, hoặc khong-co"
+          }
+        }
+      }
+    },
+    "phuong_an": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Phương án thầy cô cho sẵn, bỏ chữ A. B. C. D."
+    },
+    "dang": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "M",
+        "H",
+        "D",
+        "Q"
+      ],
+      "properties": {
+        "M": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "H": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "D": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Q": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "kien_thuc": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tu_doan": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Trường tự chọn vì thầy cô không nói"
+    },
+    "so_lieu": {
+      "type": "string",
+      "enum": [
+        "du",
+        "ai-chon",
+        "thieu"
+      ]
+    },
+    "van_de": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "loai",
+          "mo_ta"
+        ],
+        "properties": {
+          "loai": {
+            "type": "string",
+            "enum": [
+              "thieu",
+              "mau-thuan",
+              "khong-co-dap-an"
+            ]
+          },
+          "mo_ta": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "can_hoi": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Câu hỏi lại thầy cô; rỗng khi đủ"
+    }
+  }
+}
