@@ -1,6 +1,6 @@
 # Soát 81 yêu cầu T4 lô b (E082–E162) bằng giải mù (K-GEOSOL273)
 
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Tệp: `GIAI-MU-T4-b.jsonl` (bài giải, commit f07f9ead, trước khi mở bài gốc) · `CHUAN-T4-b.jsonl` (đáp án chuẩn đề nghị khoá). Không đưa tệp này cho người viết lệnh AI.
 
@@ -100,3 +100,4 @@ Không yêu cầu nào thiếu dữ kiện hoặc lệch đề gốc. Hai chỗ 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu: giải mù 81 bài, đối chiếu, đề nghị đáp án chuẩn | (QC) Alice |
+| v1.01 | 2026-12-30 | 30/12/2026 01:15: Jarvis tính tay lại 6 bài "sua" (E117, E119, E120b, E131c, E143, E155c), đồng ý cả 6; đồng ý bỏ E099, E153; E093 thêm chữ "lồi". KHOÁ lô b | (Delivery Lead) Jarvis Main |
