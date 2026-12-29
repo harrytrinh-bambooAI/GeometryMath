@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Kiểm YEU-CAU-T4C.jsonl so với BENCH-T4C.jsonl. Thoát 0 khi đạt."""
+"""Kiểm tệp yêu cầu so với bộ bài thật. Thoát 0 khi đạt.
+
+kiem_yeu_cau.py                                          bộ T4C (68 bài)
+kiem_yeu_cau.py BENCH-T4.jsonl <tệp yêu cầu> E001 E081   một lô của bộ T4, theo khoảng mã
+"""
 import collections, json, pathlib, re, sys, unicodedata
 
 D = pathlib.Path(__file__).parent
@@ -27,10 +31,12 @@ def gon(s):
     return re.sub(r"[\s$\\{}]", "", bo_dau(s))
 
 
-bench, yc = load("BENCH-T4C.jsonl"), load("YEU-CAU-T4C.jsonl")
+F = sys.argv[1:] or ["BENCH-T4C.jsonl", "YEU-CAU-T4C.jsonl", "D001", "D068"]
+bench = [r for r in load(F[0]) if F[2] <= r["ma"] <= F[3]]
+yc = load(F[1])
 loi = []
-if [r["ma"] for r in bench] != [r["ma"] for r in yc] or len({r["ma"] for r in yc}) != 68:
-    loi.append("không đủ 68 mã theo đúng thứ tự")
+if [r["ma"] for r in bench] != [r["ma"] for r in yc] or not bench:
+    loi.append("không đủ mã theo đúng thứ tự")
 by = {r["ma"]: r for r in bench}
 dai_nhat = 0
 for r in yc:
