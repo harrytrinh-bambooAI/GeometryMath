@@ -1,37 +1,28 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 29/12/2026 07:57
-Mục tiêu hiện tại: SOL-ALL GIAI ĐOẠN 4 (lời Harry 28/12 23:5x + trả lời 29/12 00:1x), 8 yêu cầu: (1) bài đã soạn vào kho; (2) lớp 11 / 12 là BỘ LỌC; (3) "AI soạn 100%" CHỈ cho bài AI soạn cả đề + đáp án + lời giải; (4) icon AI ở từng bước; (5) 128 bài chờ lời giải; (6) đẩy nhánh; (7) thử khoá API; (8) giải thích H-18 + kế hoạch `artifacts/GEO/work/lego/PLAN-AI-SOAN-DE.md` v1.00. CÒN LẠI: lượt bấm 4 đang chạy → lượt kiểm cuối trên HEAD cuối → story v1.10 → dọn → báo cáo + dòng result.
+# PROGRESS · GeometryMath (GEO) · cập nhật 29/12/2026 08:24
+Mục tiêu hiện tại: SOL-ALL GIAI ĐOẠN 4 (lời Harry 28/12 23:5x + trả lời 29/12 00:1x), 8 yêu cầu: (1) bài đã soạn vào kho; (2) lớp 11 / 12 là BỘ LỌC; (3) "AI soạn 100%" CHỈ cho bài AI soạn cả đề + đáp án + lời giải; (4) icon AI ở từng bước; (5) 128 bài chờ lời giải; (6) đẩy nhánh; (7) thử khoá API; (8) giải thích H-18 + kế hoạch `artifacts/GEO/work/lego/PLAN-AI-SOAN-DE.md` v1.00.
+TRẠNG THÁI: việc của giai đoạn đã làm xong và qua lượt kiểm cuối. CÒN LẠI: lượt soát mã độc lập lần 5 (thẻ K-GEOSOL176, (Tech Lead) Ben, giao 08:22) → đẩy nhánh → báo cáo bảng 8 yêu cầu.
 
-QUY ƯỚC SỐ (L-10, L-12, L-16): "N câu hỏi (M bài)". Số tra CSDL 07:57 (dev và bản thử vừa nạp từ bản cuối giống nhau): kho 5.656 câu hỏi (3.650 bài); lớp 11: 2.539 bài (3.931 câu hỏi), lớp 12: 1.111 bài (1.725 câu hỏi), lớp 10: 0. LƯU Ý: lớp đọc ở bảng `lego_item_grade` (bảng bộ lọc dùng); cột `lego_item.grade` là lớp thô cũ của dữ liệu đầu vào (2.219 / 1.431), KHÔNG dùng để báo cáo. Lời giải: 3.650 / 3.650 bài (từ tài liệu 2.396, AI 1.176, trộn 78); 95 bài lời giải mang cờ; 491 bài đáp số chung rỗng; 597 bài có cờ hình; lô bosung1 64 bài, bosung2 120 bài.
+QUY ƯỚC SỐ (L-10, L-12, L-16): "N câu hỏi (M bài)". Số tra CSDL dev 08:22: kho 5.656 câu hỏi (3.650 bài); lớp 11: 2.539 bài (3.931 câu hỏi), lớp 12: 1.111 bài (1.725 câu hỏi), lớp 10: 0; lớp "chưa chắc" 211. LƯU Ý: lớp đọc ở bảng `lego_item_grade` (bảng bộ lọc dùng); cột `lego_item.grade` là lớp thô cũ (2.219 / 1.431), KHÔNG dùng để báo cáo. Lời giải: 3.650 / 3.650 bài (từ tài liệu 2.396, AI 1.176, trộn 78); 95 bài lời giải mang cờ; 597 bài có cờ hình; lô bosung1 64 bài (81 câu hỏi), bosung2 120 bài (129 câu hỏi). 128 bài chờ = 21 chép từ tài liệu + 100 AI giải (87 có đáp án đề: khớp 85, lệch 2 giữ đáp án đề kèm cờ; 13 AI giải cả đáp án) + 7 loại vì trùng.
 
-ĐÃ XONG + NGHIỆM THU từ 07:25 (chi tiết `.claude/DECISIONS.md` các dòng 29/12 07:31 → 07:55):
-- 167 (Dev BE Justin, d7d9587): câu 409 của "Chốt đề" theo PO-126 điểm 1, hợp đồng v1.22; chuỗi khớp từng ký tự với tệp PO (script).
-- 168 (Dev FE Will, b3f70f6), 169 (BA Celine, 9b7f6c4: story v1.09, SOL-S4 183 tiêu chí, đủ NỢ-SOL-S4-18…23).
+LƯỢT KIỂM CUỐI phiên chính TỰ CHẠY (AI giả lập, `env -u GEO_AI_API_KEY`); mã app của HEAD giống a316a9f (`git diff a316a9f..HEAD -- app` rỗng):
+- `cd app && make verify` 08:05–08:12: thoát 0, VERIFY OK, 436 ca đơn vị (1 bỏ qua) + 460 ca tích hợp, 0 lỗi; 22 / 22 ca nêu tên trong story có mặt và xanh.
+- `cd app && scripts/e2e.sh tests/s2e4` 08:13–08:18: thoát 0, 184/184, 0 chập chờn, 32/32 mã TC; bằng chứng `app/e2e/evidence/20261229-081253/`.
+- `cd app && make web-build` 07:30 (web không đổi từ đó): thoát 0, 247/247.
+- Lượt bấm 4 trên bản cuối (Tester Anna + Helen, 34 mục): Đạt 30 · Lỗi 1 (BUG-S4-18 màu dòng cờ, PO-127 nhận, story đã sửa câu) · TBD 0 · Ghi nhận 3; ngoài danh mục: BUG-S4-16 (ghi vào NỢ-SOL-S4-22). Báo cáo: `artifacts/GEO/work/lego/ux/sol-s4/tester/TEST-SOL-S4.md` v1.04, `TEST-SOL-S4-SO-CHUOI.md` v1.02; ảnh `R4-*.png`, `SC4-*.png` cùng thư mục.
 
-LƯỢT KIỂM phiên chính TỰ CHẠY (AI giả lập):
-- `make verify` trên 73bc4bf (07:16–07:29): VERIFY OK, 436 ca đơn vị (1 bỏ qua) + 458 ca tích hợp, 0 lỗi.
-- `make web-build` trên e7ec3ba (07:30): 247/247, dựng sạch.
-- `scripts/e2e.sh tests/s2e4` trên d7d9587 (07:38–07:47): 182/184, hỏng MỘT ca mới ở hai trình duyệt (`lego-sol.ui.spec.ts:500`, ca của PO-125 điểm 2) → thẻ 173. Bằng chứng `app/e2e/evidence/20261229-073854/`.
-- CHƯA CÓ: verify và trọn bộ ca màn trên HEAD cuối (chờ thẻ 170, 173).
+TÀI LIỆU CHỐT: PO `artifacts/GEO/work/lego/SOL-PROVENANCE-PO.md` v1.20 (PO-127, có dòng "Những điều phải nói khi demo"; mọi mục TẠM, lời Harry thắng) · story `SOL-STORIES.md` v1.10 (SOL-S4 183 tiêu chí) · hợp đồng `ux/FE-BE-CONTRACT.md` v1.22 · bản soát mã `REVIEW-CODE-S4.md` v1.03 (v1.04 đang soát).
 
-ĐANG CHẠY (07:53, bốn suất Sonnet):
-- 170 (Dev BE Justin): viết ca cho hai tiêu chí mở lại AC-S4-68, 71 (story ghi "đã kiểm ở tầng API" mà không có ca).
-- 171 (Tester Anna): lượt bấm 4, J-01…J-17 (chốt đề và bản lưu) → TEST-SOL-S4.md v1.04.
-- 172 (Tester Helen): lượt bấm 4, L4-01…L4-17 (dòng cờ và trao đổi, có 390 px) → TEST-SOL-S4-SO-CHUOI.md v1.02.
-- 173 (Dev FE Will): sửa ca màn hỏng; chạy riêng ca trên app thử với `GEO_E2E_RESET=0`.
-- APP THỬ ĐANG BẬT từ bản cuối d7d9587 (07:52): web 5195, API 8095, pid trong `~/.claude/jobs/74cc88b7/tmp/anna-app/{server,web}.pid`; tắt bằng `anna-app/stop.sh`.
+NỢ CÓ TÊN (story v1.10, NỢ-SOL-S4-01…25): High 02 (hai nguồn đáp số "Soạn đề" / "Chỉnh nháp"), 06 (bản nháp / bản lưu chưa có icon AI từng bước), 22 (chưa ghi đè được bản lưu; kèm BUG-S4-16), 23 ("Kho của tôi" / "Soát lời giải" gắn "AI soạn" cho bản lưu từ tài liệu) · Medium 09, 10, 13, 17, 18, 19, 21 · Low 07, 08, 11, 12, 14, 15, 16, 20, 24, 25 · PO chưa xếp mức 01, 03, 04, 05.
 
-KẾ TIẾP (tự làm, không hỏi):
-1. 170 về → `cd app && env -u GEO_AI_API_KEY make verify` (xem maven rảnh trước; chạy song song với người bấm được vì khác CSDL).
-2. 171 + 172 về → nghiệm thu hai báo cáo; lỗi mới → PO phân loại (PO-127) → sửa hoặc ghi nợ.
-3. `anna-app/stop.sh` → sau commit của 173: `env -u GEO_AI_API_KEY scripts/e2e.sh tests/s2e4` (KHÔNG chạy khi còn người bấm: chung CSDL geo_e2e).
-4. BA story v1.10: kết quả lượt 4, tên ca của AC-S4-68 / 71, hiện tượng ở mục J-10 vào NỢ-SOL-S4-22.
-5. Dọn (chuyển `artifacts/GEO/evidence/MVP-METRICS-20261229-0134/` sang thư mục tạm của job; `make down` chỉ khi không phiên khác dùng cụm dev) → PROGRESS, inbox → báo Harry bảng 8 yêu cầu + nợ + thẻ chờ → dòng result.
-
-NỢ có tên: NỢ-SOL-S4-01…23. High: 02 (đáp số "Chỉnh nháp" không sang "Soạn đề"), 06 (bản nháp / bản lưu chưa có icon AI từng bước), 22 (sổ lời giải của bản lưu bị bản nháp cùng chữ đề ghi đè; làm cùng 02), 23 ("Kho của tôi" / "Soát lời giải" gắn "AI soạn" cho bản từ tài liệu). Hạn chế khác: CR-S4-21, 26; ItemPanel.tsx 505 dòng (trần 500); 252 bài lớp "chưa chắc"; AI thật chưa thử; AC-S4-87 gõ không dấu (NỢ-20).
-
-MẪU GIAO VIỆC: `subagent_type` = "(Vai) Tên", Sonnet; description "(Vai) Tên XX% Task" (người bấm "n/Tổng"); Bước 0 whoami; lệnh hàng đợi chạy RIÊNG `ps -axo command | grep '[P]ython.*queue\.py'`; mã bài trong brief phải vừa tra (L-16). Thẻ kế: K-GEOSOL174.
-
-Inbox còn: việc con 225–228 (gđ 4) + nợ cũ (.claude/inbox.md).
-Quyết định đã chốt: `.claude/DECISIONS.md` (mới nhất 29/12 07:55); PO-110…126 đều TẠM.
-Chờ Harry (boards/OWNER.md v1.29, 11 thẻ): H-18 (chạy thử AI soạn đề chặng 1, 10–15 USD; mặc định CHƯA chạy), H-21, H-19, H-20, H-03, 06, 07, 08, 10, 12, 14.
-Rủi ro / chặn: khoá API chỉ dùng cho việc Harry duyệt; bộ ca màn dùng chung geo_e2e với app thử; maven không chạy chồng.
+Đang dở: K-GEOSOL176 soát mã lần 5, phần `git diff fd14cf2..HEAD -- app/web/src app/server/src/main` (12 tệp, +166 −55). Luật dừng đã ghi DECISIONS: lỗi mức cao trở lên → PO phân loại + Dev sửa + kiểm lại; vừa / thấp → ghi bản soát v1.04 cho đợt kế.
+Bước tiếp theo: (1) đọc báo cáo Ben, nghiệm thu commit bản soát; (2) quét mẫu khoá trong `git diff origin/worktree-geo-input-lego..HEAD` rồi `git push -q origin worktree-geo-input-lego` (origin đang ở 1e4c548); (3) báo Harry Xong · Lỗi · Còn lại + bảng 8 yêu cầu.
+Sau giai đoạn: AI soạn đề TỪ ĐẦU chặng 1 (100 lượt, 10–15 USD) CHỈ chạy khi Harry trả lời thẻ H-18 "chạy"; mặc định chưa chạy.
+Inbox còn: mục "AI soạn đề + lời giải TỪ ĐẦU theo dạng" chờ H-18 (`.claude/inbox.md` của repo chính).
+Chờ Harry (`.claude/boards/OWNER.md` v1.29, 11 thẻ): H-18, H-19, H-20, H-21, H-03, H-06, H-07, H-08, H-10, H-12, H-14.
+Quyết định đã chốt: `.claude/DECISIONS.md` của repo chính (mới nhất 29/12/2026 08:24); bài học `.claude/LESSONS.md` L-01…L-17.
+Rủi ro / chặn:
+- AI thật chưa thử trên luồng soạn đề (mọi lượt kiểm dùng AI giả lập); 50 bài AI của lô bosung2 chưa ai đọc từng bước; 211 bài lớp "chưa chắc".
+- Bước triển khai bắt buộc: sau khi chạy di trú V894 phải nạp lại kho (`make lego-import`), kiểm `itemsWithFigure` = 597.
+- App thử (cổng 8095 / 5195) đã tắt 08:12. Cụm dev (postgres 54329, redis 6389) vẫn chạy, KHÔNG `make down` (phiên khác có thể dùng).
+- Thư mục chưa theo dõi `artifacts/GEO/evidence/MVP-METRICS-20261229-0134/` không rõ ai sinh: để nguyên. KHÔNG commit `artifacts/GEO/materials/input/solutions/COMPARE.jsonl`, `…/REPORT.md`, mp4 trong `artifacts/GEO/work/lego/demo/`, `.claude/queue.md.lock`.
+- Mở phiên mới: gõ `đọc PROGRESS.md và làm tiếp`.
