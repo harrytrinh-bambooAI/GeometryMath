@@ -1,6 +1,6 @@
 # Soát 81 yêu cầu T4 lô a (E001–E081) bằng giải mù (K-GEOSOL269)
 
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Tệp: `GIAI-MU-T4-a.jsonl` (bài giải, commit 987dc0a5, trước khi mở bài gốc) · `CHUAN-T4-a.jsonl` (đáp án chuẩn đề nghị khoá). Không đưa tệp này cho người viết lệnh AI.
 
@@ -79,3 +79,4 @@ Không yêu cầu nào thiếu dữ kiện hoặc lệch đề gốc. Một ch�
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu: giải mù 81 bài, đối chiếu, đề nghị đáp án chuẩn | (QC) Alice |
+| v1.01 | 2026-12-30 | 30/12/2026 01:09: Jarvis tính tay lại 6 bài "sua" (E009a, E015c, E019, E032, E057b, E073b), đồng ý cả 6; E064 sửa chữ yêu cầu; E073 b nhận cả hai cách ghi; E071 bỏ vì trùng E065. KHOÁ lô a | (Delivery Lead) Jarvis Main |
