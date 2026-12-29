@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Chấm một run đo AI soạn đề theo định nghĩa B9.10 của PLAN-AI-SOAN-DE.md v1.02.
 
-Phiên bản: v1.00 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.01 · 2026-12-29 · (Dev BE) Justin
 Chạy:
   python3 score.py do1 <run_id>                                  đáp án, nhãn so với bài mốc của kho
   python3 score.py do2 <run soạn> --cham <run chấm> [--cham2 <run>]   sáu cổng
   python3 score.py --selftest                                    không mạng; cần CSDL dev (cổng 5, chỉ đọc)
 Ghi runs/<run>/score.json và SCORE.md. Bài không có đầu ra hoặc đầu ra hỏng là trượt, không bỏ khỏi mẫu số.
-Lịch sử: v1.00 · 2026-12-29 · bản đầu · Justin
+Lịch sử:
+  v1.01 · 2026-12-29 · cổng 5 so phần dẫn + chữ các ý ở cả hai phía; bảng chữ phương án đúng (chỉ báo) · Justin
+  v1.00 · 2026-12-29 · bản đầu · Justin
 """
 import argparse, copy, json, re, subprocess, sys, tempfile, unicodedata
 from collections import Counter
@@ -153,16 +155,22 @@ def cum5(s):
     return {tuple(toks[i:i + 5]) for i in range(max(1, len(toks) - 4))}
 
 
+def chu_day_du(dan, chu_y):
+    """Phần dẫn + chữ từng ý, bỏ phần rỗng (không tính phương án trắc nghiệm)."""
+    return ' '.join(x for x in [dan, *chu_y] if x and x.strip())
+
+
 def load_kho():
-    sql = "select json_agg(json_build_array(code, stem) order by code) from lego_item"
+    sql = "select json_agg(json_build_array(code, stem, parts) order by code) from lego_item"
     p = subprocess.run(check_cau.PSQL + [sql], capture_output=True, text=True)
     if p.returncode or not p.stdout.strip():
         sys.exit('cổng 5: không đọc được kho ở CSDL dev: ' + p.stderr.strip()[:200])
-    return [(c, khoa_chu(s), cum5(s)) for c, s in json.loads(p.stdout)]
+    full = [(c, chu_day_du(s, [x.get('text') for x in parts or []])) for c, s, parts in json.loads(p.stdout)]
+    return [(c, khoa_chu(s), cum5(s)) for c, s in full]
 
 
-def gate5(de, kho):
-    key, mine = khoa_chu(de), cum5(de)
+def gate5(chu, kho):
+    key, mine = khoa_chu(chu), cum5(chu)
     best, code = 0.0, None
     for c, k, sh in kho:
         j = 1.0 if k == key else len(mine & sh) / len(mine | sh)
@@ -269,7 +277,9 @@ def do2_item(o, err, ch, cherr, ch2, b, p, kho):
     r['c3'], notes = gate3(o)
     if notes:
         r['ly_do']['c3'] = '; '.join(notes)
-    r['c5'], r['c5_so'] = gate5(o['de'], kho)
+    r['c5'], r['c5_so'] = gate5(chu_day_du(o['de'], [y['noi_dung'] for y in o['y']]), kho)
+    if o['loai_cau'] == 'TN' and o['y']:
+        r['chu_dung'] = val(o['y'][0])
     if not r['c5']:
         r['ly_do']['c5'] = f"giống bài {r['c5_so']['bai']} {r['c5_so']['giong_nhat']}"
     steps = sum(len(y['buoc']) for y in o['y'])
@@ -323,6 +333,8 @@ def report(d, run_id, phep, res, B, extra):
         md += ['', f'## {title}', *table(['Nhóm'] + [TEN[k] for k in short], [[g] + [cell(t, k) for k in short] for g, t in data[key].items()])]
     if phep == 'do2':
         md += ['', f"Câu có độ giống kho từ 0,5: {data['so_cau_giong_tu_05']}"]
+        dem = data['chu_phuong_an_dung']
+        md += ['', '## Chữ của phương án đúng (trắc nghiệm, chỉ để biết)', *table(list(dem), [list(dem.values())])]
         if 'hai_nguoi_cham' in data:
             md += ['', '## Hai người chấm', *table(['Cổng', 'Cùng đạt', 'Cùng trượt', 'Chỉ người 1 đạt', 'Chỉ người 2 đạt', 'Thiếu'],
                                               [[k] + v for k, v in data['hai_nguoi_cham'].items()])]
@@ -367,7 +379,9 @@ def score_do2(runs, run_id, cham, cham2=None, kho=None):
         ch, cherr = read_cham(graders[0], m)
         ch2 = read_cham(graders[1], m)[0] if cham2 else None
         res[m] = do2_item(o, err, ch, cherr, ch2, B[m], P[m], kho)
-    extra = {'cham': cham, 'so_cau_giong_tu_05': sum(r.get('c5_so', {}).get('giong_nhat', 0) >= 0.5 for r in res.values())}
+    chu = Counter(r['chu_dung'] for r in res.values() if 'chu_dung' in r)
+    extra = {'cham': cham, 'so_cau_giong_tu_05': sum(r.get('c5_so', {}).get('giong_nhat', 0) >= 0.5 for r in res.values()),
+             'chu_phuong_an_dung': {**{k: chu.pop(k, 0) for k in 'ABCD'}, 'khác': sum(chu.values())}}
     if cham2:
         def agree(a, b):
             c = Counter((r.get(a), r.get(b)) for r in res.values())
@@ -432,7 +446,10 @@ def selftest():
         t = r['tong']
         assert all(t[k]['dat'] == 100 for k in ('c1', 'c4', 'c6')) and t['c5']['dat'] == 0 and t['dat_tron']['dat'] == 0, t
         assert r['hai_nguoi_cham']['c4 giải độc lập'] == [100, 0, 0, 0, 0]
-        n += 1
+        letters = Counter(b['dap_an'] for b in B.values() if b['loai_cau'] == 'TN')
+        assert r['chu_phuong_an_dung'] == {**{k: letters[k] for k in 'ABCD'}, 'khác': 0}, r['chu_phuong_an_dung']
+        assert '## Chữ của phương án đúng' in (runs / 's' / 'SCORE.md').read_text(encoding='utf-8')
+        n += 2
 
         def one(name, ma, change_soan=None, change_cham=None):
             o, c = copy.deepcopy(soan[ma]), copy.deepcopy(good[ma])
@@ -445,6 +462,15 @@ def selftest():
         fresh = 'Một mô hình thử nghiệm hoàn toàn khác được dựng để kiểm tra bộ chấm, không giống câu nào đã có trong ngân hàng.'
         r = one('new', tn, lambda o: o.update(de=fresh))
         assert r['c5'] and r['c1'] and r['c4'] and r['c6'] and r['c3'] is None, r
+        moi = ['Mặt cầu ngoại tiếp khối đã cho có bán kính nhỏ hơn hai lần độ dài cạnh đáy.',
+               'Trung điểm cạnh bên cách đều bốn đỉnh còn lại của hình được dựng thêm.',
+               'Thiết diện qua trọng tâm và song song với đáy là một đa giác có chu vi không đổi.',
+               'Hai đường chéo của mặt bên tạo với nhau một góc tù khi kéo dài chiều cao.']
+        r = one('dan-trung', ds, lambda o: [y.update(noi_dung=t) for y, t in zip(o['y'], moi)] and None)
+        assert r['c5'] is True, r['c5_so']
+        r = one('chep-het', ds)
+        assert r['c5'] is False and r['c5_so']['giong_nhat'] == 1.0, r['c5_so']
+        n += 2
         r = one('thieu', ds, lambda o: o.update(y=o['y'][:-1]))
         assert r['c6'] is False and r['c4'] is False, r
         r = one('hai', tn, None, lambda c: c.update(phuong_an_dung=['A', 'B']))
@@ -471,7 +497,7 @@ def selftest():
         ok, notes = c3('một đáp án bằng chữ', 1.7320508)
         assert ok is True and 'không so được' in notes[0]
         n += 5
-    print(f'score selftest: {n} ca đạt (do1 100 bài mốc + 5 ca hỏng; do2 100 bài mốc + 5 ca cổng + 5 ca cổng 3); kho {len(kho)} bài')
+    print(f'score selftest: {n} ca đạt (do1 100 bài mốc + 5 ca hỏng; do2 100 bài mốc + bảng chữ đúng + 7 ca cổng + 5 ca cổng 3); kho {len(kho)} bài')
 
 
 def main(argv=None):
