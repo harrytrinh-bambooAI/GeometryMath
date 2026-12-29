@@ -10,7 +10,7 @@ import { Icon } from '../../../shared/ui/Icon.tsx';
 import { SoonButton } from '../../../shared/ui/Soon.tsx';
 import { ProposalPanel } from '../ProposalPanel.tsx';
 import { FigureText } from './FigureText.tsx';
-import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineHint, mockTag, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
+import { answerChecked, canConfirm, canFinalize, canRecheck, canReport, machineLabel, machineLines, mockTag, plainFigureNotes, solutionLabel, type Primary } from './logic.ts';
 import { legoClient } from './client.ts';
 import { AI_FULL, answerBox, draftHead, mixedAiParts, NOT_COMPARED, solutionGroups, solutionHead, warningLines } from './solution.ts';
 import { GradeChip } from './GradeChip.tsx';
@@ -321,9 +321,9 @@ export function ItemPanel({
 }
 
 const MACHINE = {
-  ok: ['grn', 'check', 'Đáp số: đã kiểm chứng'],
-  review: ['yel', 'warn', 'Cần xem lại'],
-  unchecked: ['yel', 'warn', 'Máy chưa kiểm'],
+  ok: ['grn', 'check'],
+  review: ['yel', 'warn'],
+  unchecked: ['yel', 'warn'],
 } as const;
 
 export function DraftPanel({
@@ -361,8 +361,8 @@ export function DraftPanel({
   onDiscard: () => void;
 }) {
   const p = draft.proposal;
-  const [tone, icon, machine] = MACHINE[draft.machine];
-  const hint = machineHint(draft);
+  const [tone, icon] = MACHINE[draft.machine];
+  const lines = machineLines(draft);
   const waiting = accepting && (
     <p className="lg-small" role="status" data-testid="s2e4-lego-accepting">
       Đang soạn lại lời giải cho đề mới, có thể mất một lúc…
@@ -382,7 +382,7 @@ export function DraftPanel({
           <span className="s2e4-grow" />
           <span className={`chip ${tone}`} data-testid="s2e4-lego-machine">
             <Icon name={icon} />
-            {machine}
+            {machineLabel(draft)}
           </span>
           {mockTag(aiMock, draft) && <span className="chip yel">AI soạn (giả lập)</span>}
         </div>
@@ -392,10 +392,14 @@ export function DraftPanel({
             {draft.gradeWarning}
           </p>
         )}
-        {hint && (
-          <p className="lg-small" data-testid="s2e4-lego-machine-note">
-            {hint}
-          </p>
+        {lines.length > 0 && (
+          <div data-testid="s2e4-lego-machine-note">
+            {lines.map((line, i) => (
+              <p key={i} className="lg-small">
+                {line}
+              </p>
+            ))}
+          </div>
         )}
         <Statement stem={draft.stem} parts={draft.parts} figureNotice={draft.figureNotice} />
         <DraftAnswer draft={draft} />

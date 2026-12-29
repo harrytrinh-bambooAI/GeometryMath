@@ -34,6 +34,17 @@ export function machineHint(d: Pick<Draft, 'machine' | 'machineNote'>): string |
   return d.machine === 'review' ? 'Máy không tính lại được. Thầy cô xem kỹ lời giải trước khi chốt.' : null;
 }
 
+/** PO-128: nhãn "đã kiểm bằng máy" chỉ cho nháp của luồng mới (`gen`). */
+export const machineLabel = (d: Pick<Draft, 'machine' | 'gen'>): string =>
+  ({ ok: d.gen ? 'Đáp số: đã kiểm bằng máy' : 'Đáp số: đã kiểm chứng', review: 'Cần xem lại', unchecked: 'Máy chưa kiểm' })[d.machine];
+
+/** Các hàng dưới nhãn. Nháp luồng mới: hiện cả khi đạt, mỗi dòng máy chủ viết là một hàng; nháp cũ như `machineHint`. */
+export function machineLines(d: Pick<Draft, 'machine' | 'machineNote' | 'gen'>): string[] {
+  const hint = d.gen ? d.machineNote || machineHint(d) : machineHint(d);
+  if (!hint) return [];
+  return d.gen ? hint.split('\n').filter((l) => l.trim()) : [hint];
+}
+
 /** Máy chủ soạn lại lời giải khi nhận đề xuất nên lượt này lâu hơn hẳn. */
 export const ACCEPT_BUSY = 'Đang nhận đề xuất và soạn lại lời giải…';
 

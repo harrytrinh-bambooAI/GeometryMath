@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, facetName, gradeEmptyButtons, noticeLine, bubbleText, mockTag } from './logic.ts';
+import { canConfirm, canFinalize, layerRequest, missingCondition, primaryAction, solutionLabel, sortSuggestions, tierLabel, viewKind , checkBody, statementCells, chatIssue, openSession, asBusyTurn, canRecheck, savedPlace, answerChecked, asRetryable, retryingClient, splitFigureNotes, plainFigureNotes, FIGURE_NOTE, canReport, imageText, imageOverflow, machineHint, machineLabel, machineLines, facetName, gradeEmptyButtons, noticeLine, bubbleText, mockTag } from './logic.ts';
 import { ApiError } from '../../../shared/api/errors.ts';
 import { messageIssue } from '../logic.ts';
 import type { Draft, Layer, Session, Suggestion } from './types.ts';
@@ -298,6 +298,38 @@ test('lý do nhãn máy: ưu tiên lời máy chủ; khớp thì không ghi gì'
   assert.match(machineHint({ machine: 'review', machineNote: null })!, /Máy không tính lại được/);
   assert.equal(machineHint({ machine: 'unchecked' }), null);
   assert.equal(machineHint({ machine: 'ok', machineNote: 'x' }), null);
+});
+
+const RECOUNTED = 'Máy tính lại đúng đáp số, và AI giải lại độc lập cũng ra như vậy.';
+
+test('PO-128: nháp của luồng mới đạt thì nhãn "đã kiểm bằng máy" và có dòng dưới nhãn', () => {
+  const d = { gen: true, machine: 'ok' as const, machineNote: RECOUNTED };
+  assert.equal(machineLabel(d), 'Đáp số: đã kiểm bằng máy');
+  assert.deepEqual(machineLines(d), [RECOUNTED]);
+  assert.deepEqual(machineLines({ ...d, machineNote: null }), []);
+});
+
+test('PO-128: nháp mới cần xem lại nhiều lý do, mỗi dòng của máy chủ một hàng', () => {
+  const d = { gen: true, machine: 'review' as const, machineNote: 'Máy tính lại không khớp đáp số.\nAI giải lại ra đáp án khác ở ý b.\n' };
+  assert.equal(machineLabel(d), 'Cần xem lại');
+  assert.deepEqual(machineLines(d), ['Máy tính lại không khớp đáp số.', 'AI giải lại ra đáp án khác ở ý b.']);
+});
+
+test('PO-128: nháp cũ đạt giữ nhãn cũ và vẫn giấu dòng', () => {
+  for (const gen of [undefined, false]) {
+    const d = { gen, machine: 'ok' as const, machineNote: 'x' };
+    assert.equal(machineLabel(d), 'Đáp số: đã kiểm chứng');
+    assert.deepEqual(machineLines(d), []);
+  }
+});
+
+test('PO-128: nháp cũ cần xem lại hay chưa kiểm không đổi gì', () => {
+  const review = { machine: 'review' as const, machineNote: 'Toạ độ do AI tự đặt.' };
+  assert.equal(machineLabel(review), 'Cần xem lại');
+  assert.deepEqual(machineLines(review), ['Toạ độ do AI tự đặt.']);
+  assert.equal(machineLines({ machine: 'review', machineNote: null }).length, 1);
+  assert.equal(machineLabel({ machine: 'unchecked' }), 'Máy chưa kiểm');
+  assert.deepEqual(machineLines({ machine: 'unchecked' }), []);
 });
 
 test('chữ đọc từ ảnh: trần 4.000 ký tự (điểm mã), bỏ ô rỗng khi nối', () => {

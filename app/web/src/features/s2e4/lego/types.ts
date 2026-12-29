@@ -159,6 +159,8 @@ export interface Draft {
   answerPrinted?: string | null;
   /** Vì sao máy để "Cần xem lại" (vd. toạ độ do AI tự đặt); null = không có lý do riêng. */
   machineNote?: string | null;
+  /** PO-128: nháp do luồng "Tạo mới với AI" bản mới; `machineNote` khi đó có thể nhiều dòng. */
+  gen?: boolean;
   proposal: Proposal | null;
   undoSteps: number;
 }

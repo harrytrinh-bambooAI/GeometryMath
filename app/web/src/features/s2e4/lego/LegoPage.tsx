@@ -160,7 +160,7 @@ export function LegoPage() {
     if (prefill !== undefined) setText(prefill);
     input.current?.focus();
   };
-  const create = () => apply(() => legoClient.create(id), 'AI đang soạn bản nháp…', () => setSimilar(false));
+  const create = () => apply(() => legoClient.create(id), 'AI đang soạn và kiểm đề, thường khoảng nửa phút, có khi lâu hơn…', () => setSimilar(false));
   const act = (a: LegoAction) => {
     if (a.type === 'use') apply(() => legoClient.use(id, a.itemCode), undefined, () => setSimilar(false));
     else if (a.type === 'edit')
