@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.14 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.15 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -469,6 +469,14 @@ Cộng thêm 32–71 USD nếu giữ Sonnet, 47–104 USD nếu phải dùng Opu
 
 *Tiền:* thêm chặng thi giải 6–16 USD; tổng thêm 38–87 USD nếu giữ Sonnet. Trần 100 USD cộng dồn giữ nguyên. Vẫn chờ Harry đồng ý (H-26) mới gọi API.
 
+**Trọng tâm mới (30/12/2026 00:28, lời Harry; thắng các đoạn trên của B10 khi lệch).** Dạng đã có: tìm bài trong kho bằng luật hoặc model nhỏ, không soạn. AI chỉ soạn khi kho KHÔNG có dạng đó. Thứ được đo trước hết là CÂU HỎI (đúng yêu cầu, đủ dữ kiện, đúng chương trình, không chép); đáp số và lời giải đi kèm.
+
+Luồng: (1) hiểu yêu cầu: luật trước, model nhỏ khi luật không đọc được; (2) tìm kho, có thì trả bài thật; (3) không có thì lập bản mô tả bài: ý thầy cô, dạng gần nhất, 2–3 bài thật gần nhất, kiến thức cần dùng, thiếu ý quan trọng thì hỏi lại một câu; (4) một lượt soạn ra đề, đáp số, lời giải; (5) kiểm đề và giải lại; (6) thầy cô dùng, sửa hoặc báo sai, phản hồi được lưu.
+
+Cách thử: A. *Giấu dạng:* chọn dạng ĐANG có trong kho, giấu thẻ và mọi bài của dạng đó, đưa yêu cầu bằng lời, cho AI soạn như gặp dạng lạ, rồi so với bài thật đã giấu. Chỉnh lệnh ở bước này. B. *Dạng lạ thật:* yêu cầu không có trong kho, giáo viên đánh giá. Bộ T4 300 phiếu phủ mọi thẻ KHÔNG chạy nữa; T4C và THI-GIAI dùng lại một phần.
+
+Tiền, ước lại: thi giải 200 bài 3–8; giấu dạng 10 dạng × 10 yêu cầu, tối đa 3 vòng 12–25; đo cuối 100 yêu cầu 5–10; dạng lạ thật 30 yêu cầu 2–3. Cộng 22–46 USD. Trần 100 cộng dồn giữ nguyên, chờ H-26.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -487,3 +495,4 @@ Cộng thêm 32–71 USD nếu giữ Sonnet, 47–104 USD nếu phải dùng Opu
 | v1.12 | 2026-12-30 | 30/12/2026 00:20: B10 thêm kế hoạch chi theo chặng, điểm dừng và trần từng chặng | (Delivery Lead) Jarvis Main |
 | v1.13 | 2026-12-30 | 30/12/2026 00:25: B10 đổi thước chuẩn sang đáp án tài liệu và đáp án máy tính, thêm lõi chung + gói luật theo dạng, cách xử lý đề ngoài dạng (lời Harry) | (Delivery Lead) Jarvis Main |
 | v1.14 | 2026-12-30 | 30/12/2026 00:26: bỏ thước "đổi số có đáp án do máy tính", thay bằng viết lại bài thật giữ số liệu; không xây máy giải (lời Harry) | (Delivery Lead) Jarvis Main |
+| v1.15 | 2026-12-30 | 30/12/2026 00:28: B10 đổi trọng tâm: dạng có sẵn thì tìm kho, AI chỉ soạn dạng chưa có; thử bằng cách giấu dạng; ước tiền giảm còn 22–46 USD (lời Harry) | (Delivery Lead) Jarvis Main |
