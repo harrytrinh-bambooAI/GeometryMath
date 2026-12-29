@@ -139,6 +139,14 @@ public class InstrumentedAiGateway implements AiGateway {
         control.simulationFor(who == null ? null : who.userId().toString(), currentLane());
     String scenario =
         control.scenarioFor(who == null ? null : who.userId().toString(), currentLane());
+    if (scenario != null && scenario.startsWith("cau:") && LENH_TASKS.contains(request.task())) {
+      scenario =
+          control.numbered(
+              who == null ? null : who.userId().toString(),
+              currentLane(),
+              request.task(),
+              scenario);
+    }
     long delay = control.delayFor(who == null ? null : who.userId().toString(), currentLane());
     ProviderCall call =
         new ProviderCall(request.task(), model, request.prompt(), sim, scenario, delay);

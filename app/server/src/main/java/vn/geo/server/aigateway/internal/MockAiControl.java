@@ -24,6 +24,7 @@ public class MockAiControl {
   private final Map<String, java.util.List<String>> qaScripts = new ConcurrentHashMap<>();
   private final Map<String, Integer> qaCursor = new ConcurrentHashMap<>();
   private final Deque<String> received = new ArrayDeque<>();
+  private final Map<String, Integer> calls = new ConcurrentHashMap<>();
 
   public static String key(String userId, String lane) {
     return (userId == null ? "*" : userId) + "|" + (lane == null ? "" : lane);
@@ -49,6 +50,7 @@ public class MockAiControl {
    * khai nhãn) theo người dùng và làn; null hoặc rỗng = bỏ.
    */
   public void setScenario(String userId, String lane, String scenario) {
+    calls.keySet().removeIf(k -> k.startsWith((userId == null ? "*" : userId) + "|"));
     if (scenario == null || scenario.isBlank()) {
       scenarios.remove(key(userId, lane));
     } else {
@@ -59,6 +61,14 @@ public class MockAiControl {
   public String scenarioFor(String userId, String lane) {
     String s = scenarios.get(key(userId, lane));
     return s != null ? s : scenarios.get(key(userId, null));
+  }
+
+  /**
+   * Kịch bản kèm số thứ tự lượt gọi của việc này ({@code "cau:x#2"}), đếm lại từ 1 mỗi lần đặt kịch
+   * bản: "chỉ hỏng lần 1" không nhìn được vào chữ tin vì tin gửi lại giống hệt.
+   */
+  String numbered(String userId, String lane, String task, String scenario) {
+    return scenario + "#" + calls.merge(key(userId, lane) + "|" + task, 1, Integer::sum);
   }
 
   /** Độ trễ trả lời (ms) của nhà cung cấp giả lập theo người dùng và làn (E4); 0 hoặc null = bỏ. */
@@ -140,5 +150,6 @@ public class MockAiControl {
     qaScripts.clear();
     qaCursor.clear();
     received.clear();
+    calls.clear();
   }
 }

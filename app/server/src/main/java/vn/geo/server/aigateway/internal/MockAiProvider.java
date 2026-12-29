@@ -80,6 +80,9 @@ public class MockAiProvider implements AiProvider {
         // tiếp tục
       }
     }
+    if (MockCauReplies.handles(call.task())) {
+      return new MockCauReplies(mapper).reply(call.task(), call.prompt(), call.scenario());
+    }
     if (MockLegoReplies.handles(call.task())) {
       return new MockLegoReplies(mapper)
           .reply(call.task(), call.prompt(), call.scenario()); // BE-4 chat Lego
