@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.12 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.13 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -456,6 +456,19 @@ Lý do: `aigen/do_phu.py` đếm trên CSDL dev: kho có 95 mã (mảng, hình, 
 
 Cộng thêm 32–71 USD nếu giữ Sonnet, 47–104 USD nếu phải dùng Opus. Trần cộng dồn 100 USD; mỗi chặng có trần riêng bằng số trên của ước tính, chạm là dừng.
 
+**Thước chuẩn và cách chọn lệnh theo dạng (30/12/2026 00:25, theo lời Harry 30/12; thắng các đoạn trên của B10 khi lệch).** "Tôi không muốn AI gen ra và đối chiếu AI".
+
+1. *Thi giải bài thật:* 400 bài trong kho có đáp án tài liệu, che đáp án, AI giải, máy so với đáp án tài liệu theo từng dạng. AI giải lại chỉ được dùng làm bộ lọc ở dạng đã qua bài thi này (từ 95 %). Mốc cũ trên 60 bài: Sonnet 58, Opus 59, Haiku 55.
+2. *Đề đổi số có đáp án do máy tính:* lấy bài thật; phép tính của máy phải ra đúng đáp án tài liệu trước; sau đó mới đổi số, đáp án mới do phép tính đó cho ra. So câu AI soạn và giải với đáp án này.
+3. *Dạng máy không tính được* (chứng minh, giao tuyến, mệnh đề): giáo viên đọc mẫu. Chưa có giáo viên đọc thì ghi "chưa xác nhận", không tính là đạt.
+4. AI chấm AI chỉ là lớp lọc thêm, không vào con số đạt.
+
+*Lệnh theo dạng:* lõi chung (khuôn vào, ra, cách trình bày, ký hiệu, luật dữ kiện) + gói luật riêng theo nhóm dạng + bảng chọn (dạng → gói luật, model, cách kiểm). Chỉ tách gói hay đổi model khi số đo của nhóm đó tăng rõ; nhóm nào lệnh chung đã đạt thì giữ lệnh chung.
+
+*Đề ngoài các dạng:* (a) ghép mới từ thẻ có sẵn: dùng gói gần nhất; (b) gần một dạng có sẵn: gửi kèm bài thật gần nhất trong kho và lý thuyết liên quan làm mẫu, gắn "Dạng mới, cần thầy cô duyệt"; (c) ngoài hình học không gian THPT: từ chối và nói rõ. Đủ bài được giáo viên duyệt thì thành dạng chính thức và phải đo. Phần (b) chưa có trong app.
+
+*Tiền:* thêm chặng thi giải 6–16 USD; tổng thêm 38–87 USD nếu giữ Sonnet. Trần 100 USD cộng dồn giữ nguyên. Vẫn chờ Harry đồng ý (H-26) mới gọi API.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -472,3 +485,4 @@ Cộng thêm 32–71 USD nếu giữ Sonnet, 47–104 USD nếu phải dùng Opu
 | v1.10 | 2026-12-29 | 29/12/2026 23:54: đổi mọi khoản tiền ghi bằng "xu" sang USD (sáu chỗ); không đổi số, không đổi tiêu chí | (Delivery Lead) Jarvis Main |
 | v1.11 | 2026-12-30 | 30/12/2026 00:19: thêm B10, đo phủ đủ dạng của kho sau khi Harry duyệt chi; viết trước khi đo | (Delivery Lead) Jarvis Main |
 | v1.12 | 2026-12-30 | 30/12/2026 00:20: B10 thêm kế hoạch chi theo chặng, điểm dừng và trần từng chặng | (Delivery Lead) Jarvis Main |
+| v1.13 | 2026-12-30 | 30/12/2026 00:25: B10 đổi thước chuẩn sang đáp án tài liệu và đáp án máy tính, thêm lõi chung + gói luật theo dạng, cách xử lý đề ngoài dạng (lời Harry) | (Delivery Lead) Jarvis Main |
