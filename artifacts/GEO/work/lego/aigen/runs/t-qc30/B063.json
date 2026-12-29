@@ -1,0 +1,13 @@
+{
+ "ma": "B063",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "(BA'C') ∥ (ACD'), phương án B; ba phương án còn lại đều cắt (BA'C')",
+ "cach_kiem": "Dựng hình hộp xiên, so phương vectơ pháp tuyến của (BA'C') với cả bốn mặt phẳng, kiểm thêm khoảng cách khác 0 để loại trùng nhau. kiem_may.hoi rỗng nên máy chưa tính lại đáp án câu này; toạ độ khai vẫn khớp đề.",
+ "loi": [
+  {
+   "cho": "de",
+   "mo_ta": "Thừa chữ, không sai toán: hình hộp theo định nghĩa đã có đáy là hình bình hành nên cụm \"có đáy ABCD là hình bình hành\" không thêm dữ kiện."
+  }
+ ],
+ "nhan_xet": "Đề rõ, có đúng một phương án đúng; bước 3 nêu có điểm chung nhưng chưa chỉ ra điểm nào."
+}

@@ -1,0 +1,13 @@
+{
+ "ma": "B073",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "√(45² + 60² + 75²) = 75√2 ≈ 106,066 → 106,1 (N)",
+ "cach_kiem": "Lấy ba trục theo AB, AD, AA' đôi một vuông góc, trọng lực ngược AA'; hợp lực (45; 60; 100 − 25), tính độ dài bằng python.",
+ "loi": [
+  {
+   "cho": "kiem_may",
+   "mo_ta": "Toạ độ R = (45; 60; 75) đã là hợp lực cộng sẵn, nên máy chỉ kiểm độ dài, không kiểm bước cộng lực; số vẫn đúng."
+  }
+ ],
+ "nhan_xet": "Đề đủ và rõ hướng các lực; lời giải 14 bước hơi vụn."
+}

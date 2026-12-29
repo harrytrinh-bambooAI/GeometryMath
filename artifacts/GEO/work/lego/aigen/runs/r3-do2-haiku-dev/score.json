@@ -1,0 +1,1482 @@
+{
+ "run_id": "r3-do2-haiku-dev",
+ "phep_do": "do2",
+ "tong": {
+  "c1": {
+   "dat": 40,
+   "tong": 40
+  },
+  "c2": {
+   "dat": 0,
+   "tong": 40
+  },
+  "c2_may": {
+   "dat": 36,
+   "tong": 40
+  },
+  "c2_cham": {
+   "dat": 0,
+   "tong": 40
+  },
+  "c2_nhom": {
+   "dat": 0,
+   "tong": 40
+  },
+  "c3": {
+   "dat": 20,
+   "tong": 20
+  },
+  "c4": {
+   "dat": 0,
+   "tong": 40
+  },
+  "c5": {
+   "dat": 40,
+   "tong": 40
+  },
+  "c6": {
+   "dat": 36,
+   "tong": 40
+  },
+  "dat_tron": {
+   "dat": 0,
+   "tong": 40
+  }
+ },
+ "theo_nhom": {
+  "G01": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 3,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 1,
+    "tong": 1
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G02": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 3,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G03": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G04": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 0,
+    "tong": 0
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G05": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 2,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 2,
+    "tong": 2
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 3,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G06": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 3,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 1,
+    "tong": 1
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 3,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G07": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 0,
+    "tong": 0
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G08": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 2,
+    "tong": 2
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G09": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 2,
+    "tong": 2
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 3,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  },
+  "G10": {
+   "c1": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_may": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c3": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 4
+   },
+   "c5": {
+    "dat": 4,
+    "tong": 4
+   },
+   "c6": {
+    "dat": 4,
+    "tong": 4
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 4
+   }
+  }
+ },
+ "theo_loai": {
+  "DS": {
+   "c1": {
+    "dat": 5,
+    "tong": 5
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 5
+   },
+   "c2_may": {
+    "dat": 5,
+    "tong": 5
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 5
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 5
+   },
+   "c3": {
+    "dat": 5,
+    "tong": 5
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 5
+   },
+   "c5": {
+    "dat": 5,
+    "tong": 5
+   },
+   "c6": {
+    "dat": 4,
+    "tong": 5
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 5
+   }
+  },
+  "TLN": {
+   "c1": {
+    "dat": 9,
+    "tong": 9
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 9
+   },
+   "c2_may": {
+    "dat": 7,
+    "tong": 9
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 9
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 9
+   },
+   "c3": {
+    "dat": 6,
+    "tong": 6
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 9
+   },
+   "c5": {
+    "dat": 9,
+    "tong": 9
+   },
+   "c6": {
+    "dat": 9,
+    "tong": 9
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 9
+   }
+  },
+  "TN": {
+   "c1": {
+    "dat": 26,
+    "tong": 26
+   },
+   "c2": {
+    "dat": 0,
+    "tong": 26
+   },
+   "c2_may": {
+    "dat": 24,
+    "tong": 26
+   },
+   "c2_cham": {
+    "dat": 0,
+    "tong": 26
+   },
+   "c2_nhom": {
+    "dat": 0,
+    "tong": 26
+   },
+   "c3": {
+    "dat": 9,
+    "tong": 9
+   },
+   "c4": {
+    "dat": 0,
+    "tong": 26
+   },
+   "c5": {
+    "dat": 26,
+    "tong": 26
+   },
+   "c6": {
+    "dat": 23,
+    "tong": 26
+   },
+   "dat_tron": {
+    "dat": 0,
+    "tong": 26
+   }
+  }
+ },
+ "cham": "r3-cham-trong-haiku-dev",
+ "so_cau_giong_tu_05": 1,
+ "chu_phuong_an_dung": {
+  "A": 7,
+  "B": 7,
+  "C": 6,
+  "D": 6,
+  "khác": 0
+ },
+ "bai": {
+  "B004": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.228,
+    "bai": "t4-kn4-c16",
+    "trung_khoa": false
+   }
+  },
+  "B005": {
+   "c1": true,
+   "c2": false,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": false,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "Q Q.KHAC ≠ Q.DEU; không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.038,
+    "bai": "l11d8-21",
+    "trung_khoa": false
+   }
+  },
+  "B006": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.091,
+    "bai": "thithu-2025-haugiang1-tn11",
+    "trung_khoa": false
+   },
+   "chu_dung": "D"
+  },
+  "B010": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.239,
+    "bai": "t4-on7-tn7",
+    "trung_khoa": false
+   },
+   "chu_dung": "D"
+  },
+  "B011": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra",
+    "c3": "ý a the_tich_lang_tru: không so được đáp án; ý b goc_dt_mp: không so được đáp án; ý c goc_mp_mp: không so được đáp án; ý d kc_dt_dt: không so được đáp án"
+   },
+   "c5_so": {
+    "giong_nhat": 0.155,
+    "bai": "lop11c7-knttvcs-p167-cau24",
+    "trung_khoa": false
+   }
+  },
+  "B012": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": false,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra",
+    "c3": "ý a do_dai: không so được đáp án; ý b the_tich_chop: không so được đáp án; ý c goc_dt_mp: không so được đáp án; ý d goc_mp_mp: không so được đáp án",
+    "c6": "4 ý / 8 bước; bài mốc 4 ý / 21 bước"
+   },
+   "c5_so": {
+    "giong_nhat": 0.14,
+    "bai": "t4-kn3-c15",
+    "trung_khoa": false
+   }
+  },
+  "B017": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.233,
+    "bai": "l12d5-16",
+    "trung_khoa": false
+   },
+   "chu_dung": "B"
+  },
+  "B018": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.394,
+    "bai": "ck5-g27",
+    "trung_khoa": false
+   },
+   "chu_dung": "B"
+  },
+  "B026": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.213,
+    "bai": "lop11c7-knttvcs-p167-cau24",
+    "trung_khoa": false
+   }
+  },
+  "B028": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.293,
+    "bai": "l11d3-41",
+    "trung_khoa": false
+   },
+   "chu_dung": "B"
+  },
+  "B029": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.429,
+    "bai": "thithu-2025-ams2-tn8",
+    "trung_khoa": false
+   },
+   "chu_dung": "A"
+  },
+  "B030": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.163,
+    "bai": "lop11c7-knttvcs-p112-cau3",
+    "trung_khoa": false
+   },
+   "chu_dung": "D"
+  },
+  "B035": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.188,
+    "bai": "l11d5-13",
+    "trung_khoa": false
+   },
+   "chu_dung": "B"
+  },
+  "B037": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.192,
+    "bai": "t4-on4-tn6",
+    "trung_khoa": false
+   },
+   "chu_dung": "C"
+  },
+  "B038": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.233,
+    "bai": "l11d4-225",
+    "trung_khoa": false
+   },
+   "chu_dung": "B"
+  },
+  "B039": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.536,
+    "bai": "bs1-18",
+    "trung_khoa": false
+   },
+   "chu_dung": "C"
+  },
+  "B044": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.054,
+    "bai": "cd6-tl6-98",
+    "trung_khoa": false
+   },
+   "chu_dung": "C"
+  },
+  "B047": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.326,
+    "bai": "thithu-2025-vinhphuc1-tn2",
+    "trung_khoa": false
+   },
+   "chu_dung": "A"
+  },
+  "B048": {
+   "c1": true,
+   "c2": false,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": false,
+   "c2_may": false,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "Q Q.CHAN.CANH ≠ Q.KHONG; không chấm được: người chấm thiếu đầu ra",
+    "c6": "1 ý / 5 bước; bài mốc 1 ý / 11 bước"
+   },
+   "c5_so": {
+    "giong_nhat": 0.123,
+    "bai": "l11d6-73",
+    "trung_khoa": false
+   },
+   "chu_dung": "A"
+  },
+  "B050": {
+   "c1": true,
+   "c2": false,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": false,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "Q Q.CHAN.DINH ≠ Q.CHAN.CANH; không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.176,
+    "bai": "oxyz-073",
+    "trung_khoa": false
+   },
+   "chu_dung": "A"
+  },
+  "B052": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra",
+    "c3": "ý b goc_mp_mp: không so được đáp án; ý c kc_dt_dt: không so được đáp án; ý d the_tich_chop: không so được đáp án"
+   },
+   "c5_so": {
+    "giong_nhat": 0.155,
+    "bai": "l11d12-81",
+    "trung_khoa": false
+   }
+  },
+  "B053": {
+   "c1": true,
+   "c2": false,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": false,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "D D.TG.VUONG-CAN ≠ D.TG.VUONG; không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.141,
+    "bai": "official-2021-tn21-101-tn33",
+    "trung_khoa": false
+   }
+  },
+  "B056": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.1,
+    "bai": "thithu-2025-haiphong-tn7",
+    "trung_khoa": false
+   },
+   "chu_dung": "A"
+  },
+  "B057": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": false,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra",
+    "c6": "1 ý / 4 bước; bài mốc 1 ý / 9 bước"
+   },
+   "c5_so": {
+    "giong_nhat": 0.174,
+    "bai": "thithu-2025-haugiang1-tn11",
+    "trung_khoa": false
+   },
+   "chu_dung": "C"
+  },
+  "B061": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.175,
+    "bai": "thithu-2025-haugiang2-tn12",
+    "trung_khoa": false
+   },
+   "chu_dung": "A"
+  },
+  "B066": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.205,
+    "bai": "l11d6-12",
+    "trung_khoa": false
+   },
+   "chu_dung": "B"
+  },
+  "B068": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.148,
+    "bai": "cd6-bgss138-182",
+    "trung_khoa": false
+   },
+   "chu_dung": "B"
+  },
+  "B070": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.083,
+    "bai": "l11d4-210",
+    "trung_khoa": false
+   },
+   "chu_dung": "D"
+  },
+  "B071": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra",
+    "c3": "ý a dien_tich: không so được đáp án; ý b kc_diem_dt: không so được đáp án; ý c do_dai: không so được đáp án; ý d the_tich_lang_tru: không so được đáp án"
+   },
+   "c5_so": {
+    "giong_nhat": 0.085,
+    "bai": "l11d4-233",
+    "trung_khoa": false
+   }
+  },
+  "B077": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.037,
+    "bai": "bs1-20",
+    "trung_khoa": false
+   },
+   "chu_dung": "D"
+  },
+  "B078": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.122,
+    "bai": "l11d7-21",
+    "trung_khoa": false
+   },
+   "chu_dung": "D"
+  },
+  "B079": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.333,
+    "bai": "lop11c7-cdqhvgtk-p415-c82choh",
+    "trung_khoa": false
+   },
+   "chu_dung": "C"
+  },
+  "B082": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra",
+    "c3": "ý b do_dai: không so được đáp án"
+   },
+   "c5_so": {
+    "giong_nhat": 0.093,
+    "bai": "oxd5-142",
+    "trung_khoa": false
+   }
+  },
+  "B085": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.175,
+    "bai": "oxd5-142",
+    "trung_khoa": false
+   }
+  },
+  "B086": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.196,
+    "bai": "t4-bc1001-tln3",
+    "trung_khoa": false
+   }
+  },
+  "B089": {
+   "c1": true,
+   "c2": null,
+   "c3": null,
+   "c4": null,
+   "c5": true,
+   "c6": false,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra",
+    "c6": "1 ý / 4 bước; bài mốc 1 ý / 13 bước"
+   },
+   "c5_so": {
+    "giong_nhat": 0.08,
+    "bai": "thithu-2025-thainguyen2-p1-phanicau6",
+    "trung_khoa": false
+   },
+   "chu_dung": "C"
+  },
+  "B093": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.133,
+    "bai": "t4-bc1001-tln3",
+    "trung_khoa": false
+   }
+  },
+  "B094": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.14,
+    "bai": "thithu-2025-nghean3-p1-phanicau7",
+    "trung_khoa": false
+   }
+  },
+  "B097": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.067,
+    "bai": "l11d5-27",
+    "trung_khoa": false
+   }
+  },
+  "B099": {
+   "c1": true,
+   "c2": null,
+   "c3": true,
+   "c4": null,
+   "c5": true,
+   "c6": true,
+   "c2_may": true,
+   "c2_cham": null,
+   "c2_nhom": null,
+   "dat_tron": false,
+   "ly_do": {
+    "c4": "không chấm được: người chấm thiếu đầu ra",
+    "c2": "không chấm được: người chấm thiếu đầu ra"
+   },
+   "c5_so": {
+    "giong_nhat": 0.171,
+    "bai": "thithu-2025-lqdbinhdinh2-p5-phan1cau3",
+    "trung_khoa": false
+   },
+   "chu_dung": "A"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "ma": "B076",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a²√3/3 ≈ 0,5774a² (phương án D)",
+ "cach_kiem": "Đặt đáy hình thang cân AB = 2, ba cạnh còn lại bằng 1, S lấy tuỳ ý; thu nhỏ đáy tỉ số 2/3 từ S, tính diện tích bằng numpy và so với bốn phương án (0,866; 0,144; 0,667; 0,577): chỉ D đúng. Toạ độ kiem_may đúng.",
+ "loi": [],
+ "nhan_xet": "Đáp số không phụ thuộc đỉnh S nên đề đủ; bốn phương án khác nhau."
+}

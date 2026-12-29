@@ -1,0 +1,8 @@
+{
+ "ma": "B054",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "5 cặp: SA-AB, SA-CA, SA-BC, AB-BC, SB-BC",
+ "cach_kiem": "Đặt B ở gốc với AB = p, BC = q, SA = h tổng quát, tính tích vô hướng cả 15 cặp cạnh bằng sympy: đúng 5 cặp bằng 0 với mọi p, q, h > 0. kiem_may.hoi rỗng nên máy chưa tính lại đáp án câu này; toạ độ khai vẫn khớp đề.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, đã nói tính cả cặp cắt nhau và chéo nhau nên không nước đôi."
+}

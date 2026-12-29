@@ -1,0 +1,13 @@
+{
+ "ma": "B040",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Hình thang không phải hình bình hành (phương án B)",
+ "cach_kiem": "Sinh 500 hình chóp ngẫu nhiên có đáy tứ giác lồi, giữ các trường hợp mặt phẳng cắt trong cạnh CD, tính thiết diện bằng numpy: 500/500 là tứ giác có MN ∥ PQ và MQ không song song NP. Toạ độ kiem_may thoả đề.",
+ "loi": [
+  {
+   "cho": "buoc 3",
+   "mo_ta": "Trình bày: chưa nói vì sao mặt phẳng không cắt cạnh SA, SD (thiết diện không có thêm đỉnh); kết luận tứ giác vẫn đúng."
+  }
+ ],
+ "nhan_xet": "Điều kiện N khác C và D giúp thiết diện luôn là tứ giác, đề không nước đôi."
+}

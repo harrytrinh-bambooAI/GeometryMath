@@ -1,0 +1,8 @@
+{
+ "ma": "B041",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "MN = √37 ≈ 6,0828, làm tròn 6,08",
+ "cach_kiem": "Dựng tứ diện với hai khả năng của góc 60° bằng sympy: góc MPN = 60° cho √13, góc MPN = 120° cho √37; điều kiện góc tù chọn √37. Toạ độ khai ở kiem_may khớp đề.",
+ "loi": [],
+ "nhan_xet": "Điều kiện góc MPN tù là cần thiết và làm đáp số duy nhất."
+}

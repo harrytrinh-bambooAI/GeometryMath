@@ -1,0 +1,8 @@
+{
+ "ma": "B090",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "D(-3;-2;9), phương án B",
+ "cach_kiem": "Tính D = A + C - B, kiểm A, B, C không thẳng hàng, so cả bốn phương án: A là A+B-C, C là B+C-A, D là đối dấu của D. kiem_may.hoi rỗng nên máy chưa tính lại đáp án câu này; toạ độ khai vẫn khớp đề.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, hai phương án nhiễu bắt đúng lỗi sai thứ tự đỉnh."
+}

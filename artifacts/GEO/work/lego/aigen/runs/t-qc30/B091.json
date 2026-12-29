@@ -1,0 +1,13 @@
+{
+ "ma": "B091",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a) Đ; b) ngắn nhất 13 km (t = 30), không phải 12 → S; c) IB = √6569 ≈ 81,05 < 85 → Đ; d) 130 + 85 = 215 → Đ",
+ "cach_kiem": "Tính từ toạ độ trong đề: hình chiếu của I lên đường bay, độ dài IB, IK; quét lưới nửa mặt cầu z ≥ 0 cho khoảng cách lớn nhất 215,0.",
+ "loi": [
+  {
+   "cho": "y a",
+   "mo_ta": "Cách dùng từ: vùng phát hiện chỉ gồm phần z ≥ 0 (nửa khối cầu); hiểu 'ranh giới' theo nghĩa chặt thì còn có hình tròn trên mặt đất, không thuộc mặt cầu. Theo nghĩa thường dùng (các điểm cách I đúng 85 km) mệnh đề đúng; nên ghi rõ 'các điểm cách trạm đúng 85 km'. Ý d không đổi (vẫn 215)."
+  }
+ ],
+ "nhan_xet": "Số đẹp, ý b nhiễu tốt (12 là độ cao bay); chữ 'ranh giới' nên viết chặt hơn."
+}

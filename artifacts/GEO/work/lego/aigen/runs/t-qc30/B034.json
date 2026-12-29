@@ -1,0 +1,8 @@
+{
+ "ma": "B034",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Lục giác có ba cặp cạnh đối song song, phương án B",
+ "cach_kiem": "Dựng hình hộp xiên không vuông, cắt cả 12 cạnh bằng mặt phẳng (α) với AM/AB = 1/100, 1/3, 1/2, 4/5, 99/100: luôn đúng 6 giao điểm trên AB, BB', B'C', C'D', DD', DA và 3 cặp cạnh đối song song. kiem_may.hoi rỗng nên máy chưa tính lại đáp án câu này; toạ độ khai vẫn khớp đề.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, kết luận đúng với mọi vị trí M trong đoạn AB; phương án đúng dài và chi tiết hơn các phương án nhiễu."
+}

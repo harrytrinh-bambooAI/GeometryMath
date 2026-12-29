@@ -1,57 +1,79 @@
 # Lệnh chốt cho AI soạn đề (AI-GEN)
-Phiên bản: v1.00 · 29/12/2026 13:27 · (Delivery Lead) Jarvis Main
+Phiên bản: v1.01 · 29/12/2026 14:00 · (Delivery Lead) Jarvis Main
 
-Chốt TRƯỚC lượt thử thật trên 60 bài thử: tới giờ này chưa gọi API lần nào. Từ đây không sửa chữ lệnh theo kết quả của 60 bài thử.
+Bản chốt cuối, sau lượt thử thật qua API:
+- Soạn câu: `soan_cau.v1.03`, gọi kèm phiếu yêu cầu. Phiếu trắc nghiệm ghi sẵn chữ của phương án đúng ở trường `vi_tri_dung`.
+- Chấm câu (giải độc lập và gắn nhãn): `cham_cau.v1.01`.
+
+Số đo đầy đủ và cách đọc: `REPORT-AI-GEN.md`. Tệp này chỉ ghi bản nào là bản chốt, gọi thế nào, và luật nào đã áp để chốt.
+
+## Các bản lệnh
 
 | Vai | Bản lệnh | Tệp nguồn | Tệp gửi model | sha256 của tệp gửi model | Khuôn đầu ra (sha256) |
 |---|---|---|---|---|---|
-| Soạn câu | `soan_cau.v1.02` | `prompts/soan_cau.v1.02.md` | `prompts/out/soan_cau.v1.02.system.txt` (15.525 ký tự) | `ca7ffde8ee94088836c8ea2144003346f4347858c39d959d01765af8f1eeb610` | `cau.v1.schema.json` (`3ab62e1390e7c701…`) |
-| Chấm câu: giải độc lập và gắn nhãn | `cham_cau.v1.01` | `prompts/cham_cau.v1.01.md` | `prompts/out/cham_cau.v1.01.system.txt` (13.574 ký tự) | `085c45fcd4bdb77719eb1ca89dd43a79969761e73c50b750e38f8299d61b088a` | `cham.v1.schema.json` (`bf6b7ff15d199ff7…`) |
+| Soạn câu, BẢN CHỐT | `soan_cau.v1.03` | `prompts/soan_cau.v1.03.md` | `prompts/out/soan_cau.v1.03.system.txt` (15.863 ký tự) | `da0a503a35191ad94e140ee9ab1cab5dd8174473b447837c4a42fadc82f75c7a` | `cau.v1.schema.json` (`3ab62e1390e7c701…`) |
+| Soạn câu, bản đã đo trên 60 phiếu thử | `soan_cau.v1.02` | `prompts/soan_cau.v1.02.md` | `prompts/out/soan_cau.v1.02.system.txt` (15.525 ký tự) | `ca7ffde8ee94088836c8ea2144003346f4347858c39d959d01765af8f1eeb610` | `cau.v1.schema.json` |
+| Chấm câu, BẢN CHỐT | `cham_cau.v1.01` | `prompts/cham_cau.v1.01.md` | `prompts/out/cham_cau.v1.01.system.txt` (13.574 ký tự) | `085c45fcd4bdb77719eb1ca89dd43a79969761e73c50b750e38f8299d61b088a` | `cham.v1.schema.json` (`bf6b7ff15d199ff7…`) |
 | Mốc thấp, chỉ để so, không dùng trong app | `soan_cau.p0` | `prompts/soan_cau.p0.md` | `prompts/out/soan_cau.p0.system.txt` (1.455 ký tự) | `c6c80d29c3b5605890bcb80836939a2c04a6605b170523aa9d623f984fce0747` | `cau.v1.schema.json` |
 
-Bộ mốc: `BENCH-100.jsonl`, bench_key `a36ae0288e37593d9c6b6498c35a17f75d6e6be76f70184dfb87715e094e7886`. Dựng lại tệp gửi model: `python3 build_lenh.py build` (lệnh từ chối dựng lại một bản đã có run nếu chữ khác đi).
+Bộ mốc: `BENCH-100.jsonl`, bench_key `a36ae0288e37593d9c6b6498c35a17f75d6e6be76f70184dfb87715e094e7886`. Dựng lại tệp gửi model: `python3 build_lenh.py build` (lệnh từ chối dựng lại một bản đã có lượt chạy nếu chữ khác đi).
+
+`soan_cau.v1.03` khác `soan_cau.v1.02` đúng hai dòng:
+- Thêm ở phần đọc phiếu: "`vi_tri_dung` (chỉ có thể có ở phiếu trắc nghiệm): chữ A, B, C hoặc D, là chỗ đứng của phương án đúng trong `lua_chon`. Nó không nói gì về dạng hay nội dung câu."
+- Trong luật trắc nghiệm, câu "Vị trí phương án đúng thay đổi giữa các câu, đừng theo chữ quen tay." đổi thành: "Phiếu ghi `vi_tri_dung` thì phương án đúng PHẢI đứng ở đúng chữ đó (A là phần tử đầu của `lua_chon`, D là phần tử cuối); `gia_tri`, `cau_chot` và mọi chỗ lời giải gọi tên phương án đúng đều theo chữ ấy. Phiếu không ghi thì bạn tự chọn vị trí."
+
+## Cách gọi (đúng như lượt đo)
+- Model soạn: `claude-sonnet-5-6`. Mức suy nghĩ `effort: medium`, `max_tokens` 16000. Không đặt `temperature`, không đặt `thinking`.
+- Lệnh hệ thống: nguyên văn tệp gửi model, đánh dấu lưu đệm (`cache_control: ephemeral`). Khuôn đầu ra: `output_config.format` kiểu `json_schema` với `cau.v1.schema.json`.
+- Tin người dùng: `<phieu>{…}</phieu>` + `<giai_nghia>` (nghĩa của từng mã trong phiếu) + `<so_buoc>` (số bước của bài mẫu). Dựng bằng `python3 build_lenh.py in --phep-do do2 --tap <tập> --run <tên lượt> --lenh soan_cau.v1.03 --vi-tri`.
+- Phiếu trắc nghiệm phải có `vi_tri_dung`. Khi đo, `build_lenh.py` rải đều bốn chữ. Trong app, app tự chọn ngẫu nhiên một trong bốn chữ cho mỗi lần soạn.
+- Đầu ra hỏng khuôn hoặc bị cắt vì hết `max_tokens`: gọi lại đúng một lần; vẫn hỏng thì tính là trượt.
+- Mỗi câu là một lượt gọi riêng. Lệnh không dựa vào trí nhớ giữa các câu.
+- Gọi bằng `run_api.py --run <tên lượt> --model claude-sonnet-5-6 --max-usd <trần>`; khoá đọc từ biến môi trường, không ghi vào tệp nào.
 
 ## Số đo dẫn tới bản chốt
-Đo trên 40 phiếu chỉnh; agent trong phiên đóng vai model (Sonnet soạn, Opus chấm), 0 USD tiền API. Định nghĩa sáu cổng: `../PLAN-AI-SOAN-DE.md` mục B9.10.
+Định nghĩa sáu cổng: `../PLAN-AI-SOAN-DE.md` mục B9.10. Vòng 1 và vòng 2 dùng agent trong phiên đóng vai model (0 USD tiền API). Vòng 3 và tập thử gọi API thật.
 
-| Lượt | Lệnh soạn | Lệnh chấm | Đúng khuôn | Đúng dạng | Máy tính lại | Giải độc lập khớp | Không chép | Ngang bài mốc | Đạt trọn |
-|---|---|---|---|---|---|---|---|---|---|
-| Vòng 1 | v1.01 | v1.00 | 40 / 40 | 33 / 40 | 20 / 20 | 40 / 40 | 40 / 40 | 40 / 40 | 33 / 40 |
-| Câu vòng 1, chấm lại | v1.01 | v1.01 | 40 / 40 | 33 / 40 | 20 / 20 | 40 / 40 | 40 / 40 | 40 / 40 | 33 / 40 |
-| Vòng 2 | v1.02 | v1.01 | 40 / 40 | 39 / 40 | 19 / 19 | 40 / 40 | 40 / 40 | 40 / 40 | 39 / 40 |
+| Lượt | Tập phiếu | Lệnh soạn | Ai soạn | Đúng khuôn | Đúng dạng | Máy tính lại | Giải độc lập khớp | Không chép | Ngang bài mốc | Đạt trọn |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Vòng 1 | 40 phiếu chỉnh | v1.01 | agent Sonnet | 40 / 40 | 33 / 40 | 20 / 20 | 40 / 40 | 40 / 40 | 40 / 40 | 33 / 40 |
+| Vòng 2 | 40 phiếu chỉnh | v1.02 | agent Sonnet | 40 / 40 | 39 / 40 | 19 / 19 | 40 / 40 | 40 / 40 | 40 / 40 | 39 / 40 |
+| Lượt thử thật, số chính thức | 60 phiếu thử | v1.02 | Sonnet 5.6 qua API | 60 / 60 | 54 / 60 | 33 / 33 | 60 / 60 | 59 / 60 | 60 / 60 | 53 / 60 |
+| Vòng 3 | 40 phiếu chỉnh | v1.03 + `vi_tri_dung` | Sonnet 5.6 qua API | 40 / 40 | 37 / 40 | 18 / 18 | 40 / 40 | 40 / 40 | 40 / 40 | 37 / 40 |
 
-- Vòng 2 theo nhóm dạng: 9 nhóm đạt 4 / 4; nhóm G05 đạt 3 / 4. Theo loại câu: trắc nghiệm 25 / 26, trả lời ngắn 9 / 9, đúng / sai 5 / 5.
-- Độ giống bài kho ở vòng 2: lớn nhất 0,75 (phiếu B057), kế đó 0,655 (B018); trung vị 0,182. Ngưỡng trượt là 0,8.
-- Chữ của phương án đúng ở 26 câu trắc nghiệm vòng 2: A 5, B 7, C 7, D 7.
+Người chấm ở mọi lượt là Opus chạy bằng agent, lệnh `cham_cau.v1.01` (vòng 1: `cham_cau.v1.00`).
 
-Người chấm giải 40 bài mốc của kho (phép đo 1, Opus):
+Chữ của phương án đúng ở các câu trắc nghiệm:
 
-| Lệnh chấm | Đáp án trùng kho | Nhãn câu hỏi trùng kho | Báo nhầm đề hỏng |
-|---|---|---|---|
-| v1.00 | 40 / 40 | 34 / 40 | 2 / 40 |
-| v1.01 | 40 / 40 | 35 / 40 | 1 / 40 |
+| Lượt | Số câu trắc nghiệm | A | B | C | D |
+|---|---|---|---|---|---|
+| Vòng 2, agent viết 20 câu liền | 26 | 5 | 7 | 7 | 7 |
+| Lượt thử thật, v1.02, Sonnet qua API | 31 | 0 | 26 | 0 | 5 |
+| Lượt thử thật, v1.02, Haiku qua API | 31 | 2 | 12 | 17 | 0 |
+| Vòng 3, v1.03, Sonnet qua API | 26 | 7 | 7 | 6 | 6 |
+| Vòng 3, v1.03, Haiku qua API | 26 | 7 | 7 | 6 | 6 |
 
-Mốc thấp (lệnh một đoạn `soan_cau.p0`) trên 20 phiếu nửa đầu, cùng người soạn là agent Sonnet:
-
-| Lệnh soạn | Đạt trọn trên 20 phiếu | Máy tính lại |
-|---|---|---|
-| `soan_cau.p0`, nguyên trạng | 10 / 20 (7 câu hỏng khuôn ở trường đơn vị) | 8 / 10 |
-| `soan_cau.p0`, đã chuẩn hoá trường đơn vị | 16 / 20 | 15 / 17 |
-| `soan_cau.v1.01` | 16 / 20 | 11 / 11 |
-| `soan_cau.v1.02` | 19 / 20 | 11 / 11 |
+Ở vòng 3, cả 26 / 26 câu của Sonnet và 26 / 26 câu của Haiku đặt phương án đúng ở đúng chữ phiếu ghi. Với 26 câu của Sonnet, trọng tài giải độc lập cũng thấy đúng một phương án đúng và trùng chữ ở 26 / 26 câu.
 
 ## Luật đã áp
-Ghi ở `runs/r1-GHI-CHU.md` trước khi có số vòng 2.
-- Giữ `soan_cau.v1.02` nếu đạt trọn lớn hơn 33 / 40. Kết quả 39 / 40: giữ.
-- Giữ `cham_cau.v1.01` nếu nhãn câu hỏi lớn hơn 34 / 40, đáp án không tụt quá 1 bài, báo nhầm không tăng. Kết quả 35 / 40, 40 / 40, 1 / 40: giữ. Mức tăng chỉ 1 bài (sửa được B012, B071; lệch thêm B039), nằm trong độ dao động giữa hai lượt chạy.
-- Dùng 2 trong tối đa 3 vòng. Không mở vòng 3: câu còn trượt không sửa được bằng chữ lệnh, nên không bản sửa nào qua được luật "số đạt trọn phải tăng".
+Mỗi luật được ghi trước khi có số của lượt mà nó phán (`runs/r1-GHI-CHU.md` và tệp quyết định của dự án, các dòng 29/12 13:25, 13:27, 13:42, 14:00).
+- Vòng 2: giữ `soan_cau.v1.02` nếu đạt trọn lớn hơn 33 / 40. Kết quả 39 / 40: giữ.
+- Vòng 2: giữ `cham_cau.v1.01` nếu ở phép đo 1 nhãn câu hỏi lớn hơn 34 / 40, đáp án không tụt quá 1 bài, số bài mốc bị gắn cờ không tăng. Kết quả 35 / 40, 40 / 40, 1 / 40: giữ. Mức tăng chỉ 1 bài, nằm trong độ dao động giữa hai lượt chạy.
+- Lượt thử thật: không sửa chữ lệnh theo các câu trượt cổng của 60 phiếu thử. Số chính thức của tập thử là số của `soan_cau.v1.02`.
+- Vòng 3 chỉ mở cho một lỗi nằm ngoài sáu cổng: qua API, phương án đúng dồn vào một chữ (26 / 31 câu là B). Giữ `soan_cau.v1.03` nếu đủ cả ba: (a) phương án đúng nằm đúng chữ phiếu ghi ở ít nhất 25 / 26 câu; (b) trọng tài thấy đúng một phương án đúng và trùng chữ ở ít nhất 25 / 26 câu; (c) trên 40 phiếu chỉnh: đúng khuôn từ 38, đúng dạng từ 36, đạt trọn từ 32. Kết quả 26 / 26, 26 / 26, và 40, 37, 37: giữ.
+- Luật "số đạt trọn phải tăng" không áp cho vòng 3, vì lỗi được sửa nằm ngoài sáu cổng. Đã dùng đủ 3 vòng; không mở thêm.
+
+## Giới hạn của bản chốt
+- `soan_cau.v1.03` chưa chạy trên 60 phiếu thử. Tập thử chỉ dùng một lần, cho `soan_cau.v1.02`. Số 37 / 40 của v1.03 và số 53 / 60 của v1.02 đo trên hai tập phiếu khác nhau, nên không so trực tiếp được.
+- Vòng 2 (agent) và vòng 3 (API) cũng không so trực tiếp được: khác người soạn.
 
 ## Điều chữ lệnh không sửa được
-- Phiếu B048 (trượt cổng đúng dạng ở cả hai vòng): phiếu ghi "không có quan hệ đặc biệt", bộ luật gắn nhãn của máy (`tools/tag_input.py`) gặp chữ "tam giác SAB" thì đoán là "cạnh bên vuông góc đáy". Đây là nhầm của thước đo.
-- Phép đo 1 còn lệch nhãn ở 5 bài: B010, B039, B077, B085, B093. B085 và B093 là bài kho gắn mảng Oxyz nhưng đề không có toạ độ; B010 và B077 thuộc chỗ kho gắn nhãn không nhất quán.
-- Người chấm còn lúng túng ở các nhãn không dùng để tính cổng: nhãn kiểu câu khi phương án là tên hình hoặc tên mặt phẳng, nhãn số đo chỉ xuất hiện trong mệnh đề, nhãn đường chéo mặt bên.
+- Cổng đúng dạng phụ thuộc bộ luật gắn nhãn của máy (`tools/tag_input.py`). Phiếu B048 trượt ở cả ba vòng vì bộ luật gặp chữ "tam giác SAB" thì đoán là "cạnh bên vuông góc đáy", trong khi phiếu ghi "không có quan hệ đặc biệt". Đây là nhầm của thước đo, không phải của câu.
+- Phép đo 1 trên 40 bài mốc chỉnh còn lệch nhãn ở 5 bài: B010, B039, B077, B085, B093. B085 và B093 là bài kho gắn mảng Oxyz nhưng đề không có toạ độ; B010 và B077 thuộc chỗ kho gắn nhãn không nhất quán.
+- Người chấm còn lúng túng ở các nhãn không dùng để tính cổng: nhãn kiểu câu khi phương án là tên hình hoặc tên mặt phẳng, nhãn số đo chỉ xuất hiện trong mệnh đề, nhãn đường chéo mặt bên, mặt phẳng qua ba điểm phụ. Ghi làm việc về sau cho lệnh chấm.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 29/12/2026 13:27 | Chốt hai bản lệnh sau vòng chỉnh 2, trước lượt API | (Delivery Lead) Jarvis Main |
+| v1.01 | 29/12/2026 14:00 | Sau lượt thử thật: lệnh soạn chốt đổi sang `soan_cau.v1.03` (sửa lỗi phương án đúng dồn một chữ); thêm số tập thử, số vòng 3, cách gọi, giới hạn; bảng số chi tiết của mốc thấp và phép đo 1 chuyển sang `REPORT-AI-GEN.md`; đổi cách gọi "báo nhầm đề hỏng" thành "bài mốc bị gắn cờ" | (Delivery Lead) Jarvis Main |

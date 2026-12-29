@@ -1,0 +1,8 @@
+{
+ "ma": "B015",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "SA = √6; góc = arccos(√21/7) ≈ 49,1066°, làm tròn 49,1",
+ "cach_kiem": "Đặt gốc ở tâm đáy, giải SA từ góc SC với đáy bằng 30°, tính góc giữa hai vectơ pháp tuyến bằng sympy. Toạ độ khai ở kiem_may khớp đề.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, đủ dữ kiện; đáp số không phụ thuộc cạnh đáy 3."
+}

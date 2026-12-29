@@ -1,0 +1,8 @@
+{
+ "ma": "B043",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "SA = 6√5/5; SM = √(101/5) ≈ 4,4944, làm tròn 4,49",
+ "cach_kiem": "Đặt A ở gốc, giải SA từ d(A,(SBC)) = 2 bằng sympy rồi tính SM; kiểm chéo SM² = SA² + AB² + BM² = 20,2. Toạ độ khai ở kiem_may khớp đề.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, đủ dữ kiện, không thừa."
+}

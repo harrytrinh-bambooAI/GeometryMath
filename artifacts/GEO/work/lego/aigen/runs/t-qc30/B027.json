@@ -1,0 +1,8 @@
+{
+ "ma": "B027",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a√6/3 ≈ 0,8165a, phương án B; các phương án khác 0,8944a; 1,4142a; 0,4082a",
+ "cach_kiem": "Đặt gốc ở tâm đáy, tính d(C,(SBD)) bằng sympy, so giá trị cả bốn phương án. Toạ độ khai ở kiem_may khớp đề.",
+ "loi": [],
+ "nhan_xet": "Đề ngắn gọn, bốn phương án khác giá trị, phương án D bắt lỗi chia đôi khoảng cách."
+}

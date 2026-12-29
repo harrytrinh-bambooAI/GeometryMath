@@ -1,0 +1,8 @@
+{
+ "ma": "B021",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "Cạnh đáy 2a; a) a, đúng; b) a/2 nên sai; c) a√3/2, đúng; d) 2a√39/13 ≈ 0,9608a nên sai (mệnh đề ghi a√39/13)",
+ "cach_kiem": "Đặt BC trên Ox, giải cạnh đáy từ d(AA',(BCC'B')) = a√3, tính từng khoảng cách bằng sympy; ở ý c, d kiểm cả hai đầu mút của đoạn đều cách mặt phẳng như nhau. Toạ độ khai ở kiem_may khớp đề.",
+ "loi": [],
+ "nhan_xet": "Đề rõ, bốn mệnh đề tách bạch; ý d nhiễu bằng cách chia đôi đáp số đúng."
+}

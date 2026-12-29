@@ -1,0 +1,8 @@
+{
+ "ma": "B065",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "(BCC'B') (phương án B)",
+ "cach_kiem": "Sinh 200 lăng trụ ngẫu nhiên, tính pháp tuyến (IJK) và so với cả bốn mặt phẳng bằng numpy: 200/200 chỉ song song (BCC'B'). Trọng tâm ở kiem_may đúng.",
+ "loi": [],
+ "nhan_xet": "Đề rõ; lời giải bác đủ các phương án nhiễu."
+}

@@ -1,0 +1,13 @@
+{
+ "ma": "B083",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a) đúng; b) IA² = 405 > 225 nên sai; c) t = 2 cho (-10;0;10), đúng (ra khỏi vùng tại t = 9); d) IK² = t² + 244 > 225 nên sai",
+ "cach_kiem": "Lập đường bay từ A và vectơ hướng, giải phương trình khoảng cách tới I bằng 15 bằng sympy, khai triển IK² theo t. kiem_may.hoi rỗng nên máy chưa tính lại đáp án câu này; toạ độ khai vẫn khớp đề.",
+ "loi": [
+  {
+   "cho": "de",
+   "mo_ta": "Chữ chưa gọn, không đổi đáp án: \"xuất phát quan sát tại điểm A\" tối nghĩa, nên viết \"bắt đầu được theo dõi từ điểm A\"."
+  }
+ ],
+ "nhan_xet": "Bốn mệnh đề xét được rõ ràng, số liệu đẹp; chỉ có một cụm từ trong đề còn gượng."
+}

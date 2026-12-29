@@ -1,0 +1,8 @@
+{
+ "ma": "B002",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a) góc = 30° → S; b) CM = a√6/2 ≈ 1,2247a → Đ; c) V = a³√2/6 ≈ 0,2357a³ → Đ; d) V = a³√2/6, không phải a³√2/3 → S",
+ "cach_kiem": "Đặt B làm gốc, BA, BC theo hai trục, a = 1; suy SA = √2 từ góc 45°, AD = 2 từ thể tích rồi tính góc, độ dài, thể tích bằng numpy. Khoảng cách giữa các điểm khớp kiem_may.",
+ "loi": [],
+ "nhan_xet": "Đề đủ dữ kiện; phải tự suy AD = 2a nên có độ phân hoá."
+}

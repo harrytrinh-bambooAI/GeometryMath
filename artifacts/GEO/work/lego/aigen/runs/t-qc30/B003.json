@@ -1,0 +1,8 @@
+{
+ "ma": "B003",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "SA = 6√5/5; V = 18√5/5 ≈ 8,0498, làm tròn 8,05",
+ "cach_kiem": "Đặt C ở gốc, giải chiều cao từ d(A,(SBC)) = 2 bằng sympy rồi tính thể tích. Toạ độ khai ở kiem_may khớp đề.",
+ "loi": [],
+ "nhan_xet": "Đề đủ dữ kiện, rõ yêu cầu làm tròn."
+}

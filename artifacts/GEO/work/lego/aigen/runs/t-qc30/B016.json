@@ -1,0 +1,8 @@
+{
+ "ma": "B016",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "30° (phương án B)",
+ "cach_kiem": "Đặt C làm gốc, CD = 1, CB = √3, SA = √2; tính góc SB với (SAC) bằng numpy, so với cả bốn phương án (60, 30, 45, 90): chỉ B đúng.",
+ "loi": [],
+ "nhan_xet": "Đề rõ; phương án nhiễu là các góc đặc biệt, khác nhau."
+}

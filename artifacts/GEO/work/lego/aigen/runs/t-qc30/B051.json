@@ -1,0 +1,13 @@
+{
+ "ma": "B051",
+ "ket_luan": "dung",
+ "dap_an_tinh_lai": "a) Đ; b) V = 2√3a³/3, không phải 2√3a³ → S; c) 60° → Đ; d) khoảng cách = a√3, không phải a√3/2 → S",
+ "cach_kiem": "Đặt trung điểm AC làm gốc, S trên trục đứng cao √3, a = 1 (SA = SB = SC = √5); tính tích vô hướng, thể tích, góc hai mặt, khoảng cách bằng numpy. Khớp kiem_may.",
+ "loi": [
+  {
+   "cho": "y a",
+   "mo_ta": "Trình bày: buoc 1 dùng góc SHA = góc SHC = 90° mà không nêu lý do (SA = SC, H là trung điểm AC); khẳng định vẫn đúng."
+  }
+ ],
+ "nhan_xet": "Ý d nhiễu tốt: a√3/2 chính là khoảng cách từ H, bắt lỗi quên nhân 2."
+}
