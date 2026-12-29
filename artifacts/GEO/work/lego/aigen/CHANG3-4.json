@@ -1,0 +1,34 @@
+{
+ "phien_ban": "v1.00",
+ "khoa_luc": "2026-12-30 01:25",
+ "chang_4": {
+  "yeu_cau": "50 mã của CHANG1.json",
+  "so_lan": 5,
+  "model": "Haiku 5.5 rồi Sonnet 5.6, lệnh v1.06, mỗi lần chạy lại cả hai bước",
+  "dat": "từ 48 / 50 yêu cầu ra đáp số khớp chuẩn ở cả 5 lần",
+  "lua_chon": "lần nào sai khuôn, sai đáp số, từ chối hoặc kết luận không có đáp án đều là trượt lần đó"
+ },
+ "chang_3": {
+  "so_bai": 317,
+  "bo": [
+   "E033",
+   "E071",
+   "E099",
+   "E153",
+   "E218",
+   "E311"
+  ],
+  "model": "như chặng 4, chạy đúng một lần, không chạy lại câu trượt",
+  "dat": "từ 302 / 317 câu đạt",
+  "dap_so_sai_toi_da": 3,
+  "bao_rieng": "chương trình cũ; ý chứng minh; từng dạng; số thô so với tài liệu gốc và số so với chuẩn đã khoá",
+  "doc": "câu máy không so được do QC đọc theo CHUAN; ý chứng minh ghi chưa xác nhận tới khi có người đọc"
+ },
+ "yeu_cau_sha256": "3ce3f10019775432",
+ "chuan_sha256": {
+  "a": "32bbc63960742b49",
+  "b": "89416c5e7fd68421",
+  "c": "04b24f76410e1756",
+  "d": "848970931af149b9"
+ }
+}

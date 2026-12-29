@@ -1,6 +1,6 @@
 # Soát 80 yêu cầu T4 lô d (E244–E323) bằng giải mù (K-GEOSOL276)
 
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Tệp: `GIAI-MU-T4-d.jsonl` (bài giải, commit 6fd7eaeb, trước khi mở bài gốc) · `CHUAN-T4-d.jsonl` (đáp án chuẩn đề nghị khoá). Không đưa tệp này cho người viết lệnh AI.
 
@@ -82,3 +82,4 @@ Chỉ so trong lô d; chưa so với lô a, b, c và bộ chỉnh T4C (ngoài ph
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu: giải mù 80 bài, đối chiếu, đề nghị đáp án chuẩn | (QC) Alice |
+| v1.01 | 2026-12-30 | 30/12/2026 01:25: Jarvis tính tay lại E265, E285 b, E295 a, E306 a, đồng ý cả bốn; đồng ý bỏ E311. KHOÁ lô d | (Delivery Lead) Jarvis Main |
