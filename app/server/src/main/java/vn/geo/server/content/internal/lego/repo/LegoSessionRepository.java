@@ -67,7 +67,8 @@ public class LegoSessionRepository {
     return jdbc.sql(
             """
             SELECT ROW(s.updated_at, s.draft_id,
-              (SELECT max(m.seq) FROM lego_message m WHERE m.org_id = :orgId AND m.session_id = s.id),
+              (SELECT max(m.seq) FROM lego_message m WHERE m.org_id = :orgId AND m.session_id = s.id
+                AND m.role = 'teacher'),
               d.updated_at,
               (SELECT count(*) FROM problem_draft_chat c WHERE c.org_id = :orgId AND c.draft_id = d.id),
               sd.latest_version)::text
@@ -80,6 +81,23 @@ public class LegoSessionRepository {
         .query(String.class)
         .optional()
         .orElse("");
+  }
+
+  /** Đánh dấu phiên đã đổi trước khi có gì để ghi (R-16). */
+  public void touch(UUID id) {
+    jdbc.sql("UPDATE lego_session SET updated_at = now() WHERE org_id = :orgId AND id = :id")
+        .param("id", id)
+        .update();
+  }
+
+  /** Ghi sổ lời giải mà không đổi dấu của phiên: lời gọi đọc dùng (PO-133 điểm 4). */
+  public void attachSolutions(UUID id, String solutions) {
+    jdbc.sql(
+            "UPDATE lego_session SET solutions = CAST(:solutions AS jsonb)"
+                + " WHERE org_id = :orgId AND id = :id")
+        .param("id", id)
+        .param("solutions", solutions)
+        .update();
   }
 
   public void update(Row r) {

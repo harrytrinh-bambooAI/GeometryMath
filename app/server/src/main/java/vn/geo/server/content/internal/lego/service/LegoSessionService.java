@@ -463,6 +463,10 @@ public class LegoSessionService {
     }
     // "bài khác" chỉ là lật trang; câu chỉ nói lớp thì không còn gì để AI đọc: nhãn khỏi đổi
     boolean nothing = MORE.matcher(text).matches() || grade.only();
+    // thầy cô đã gõ: lượt tạo đang chờ phải thấy ngay, không đợi AI đọc xong (R-16)
+    if (record) {
+      change(id, me, r -> repo.touch(id));
+    }
     Map<String, List<String>> filled = nothing ? Map.of() : fromAi(kho, text, read);
     change(
         id,
@@ -487,6 +491,12 @@ public class LegoSessionService {
           }
           if (changed(s.labels, next, "C") && !read.containsKey("P")) {
             next.remove("P");
+          }
+          // đã rời toạ độ mà tin này không hỏi câu nhóm O: thẻ O còn sót sẽ chặn tạo mới (R-17)
+          if (!read.containsKey("O")
+              && "M.OXYZ".equals(one(s.labels, "M"))
+              && !"M.OXYZ".equals(one(next, "M"))) {
+            next.remove("O");
           }
           if (record && grade.clears()) {
             next.remove("G");
@@ -1169,19 +1179,28 @@ public class LegoSessionService {
 
   /** Bốn bước xong mà phiên chưa gắn lời giải thì gắn. */
   private Row settle(Row r, DraftRow d) {
-    JsonNode pending = mapper.readTree(r.solutions()).path(PENDING);
-    if (!pending.isString()
-        || !pending.asString().equals(hash(d.statement()))
-        || d.docId() == null
-        || !drafts.lastJob(d.id()).map(j -> "done".equals(j.state())).orElse(false)) {
+    if (!waiting(r, d)) {
       return r;
     }
-    DocRow doc = solutionRepo.doc(d.docId()).orElse(null);
-    if (doc == null) {
-      return r;
-    }
-    attach(r, d.statement(), doc, "ai");
+    // khoá hàng rồi đọc lại: không ghi đè lượt tạo vừa gắn nháp khác (R-18)
+    tx.executeWithoutResult(t ->
+        repo.find(r.id(), true)
+            .filter(cur -> waiting(cur, d))
+            .ifPresent(cur ->
+                solutionRepo
+                    .doc(d.docId())
+                    .ifPresent(doc -> attach(cur, d.statement(), doc, "ai"))));
     return repo.find(r.id(), false).orElseThrow();
+  }
+
+  /** Phiên đang chờ lời giải của đúng nháp này và bốn bước đã xong. */
+  private boolean waiting(Row r, DraftRow d) {
+    JsonNode pending = mapper.readTree(r.solutions()).path(PENDING);
+    return d.id().equals(r.draftId())
+        && d.docId() != null
+        && pending.isString()
+        && pending.asString().equals(hash(d.statement()))
+        && drafts.lastJob(d.id()).map(j -> "done".equals(j.state())).orElse(false);
   }
 
   private void attach(Row r, String statement, DocRow doc, String source) {
@@ -1189,7 +1208,7 @@ public class LegoSessionService {
     map.remove(PENDING);
     List<String> steps = solutions.stepsOf(doc.id(), doc.latestVersion());
     put(map, statement, doc.id(), doc.latestVersion(), answerOf(r.draftId(), steps), source);
-    repo.update(withSolutions(r, map));
+    repo.attachSolutions(r.id(), mapper.writeValueAsString(map));
   }
 
   /** Đáp số AI tóm ở bước giải; không có thì lấy giá trị cuối của lời giải. */
@@ -1543,8 +1562,8 @@ public class LegoSessionService {
         new LegoViews.Matched(exact, empty(sel) ? 0 : step.forms()),
         next,
         suggestions,
-        // màn 0 bài của bài toạ độ không có nút tạo mới (PO-130 điểm 4)
-        empty(sel) || exact == 0 && toaDo(s.labels, sel) ? List.of() : List.of("tao-moi"),
+        // bài toạ độ không có nút tạo mới ở mọi trạng thái của phiên (PO-132 điểm 2, PO-133 điểm 1)
+        empty(sel) || toaDo(s.labels, sel) ? List.of() : List.of("tao-moi"),
         messages.stream().map(m -> new LegoViews.Message(m.role(), m.text())).toList(),
         "mock".equals(ai.provider()),
         draft,

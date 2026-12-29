@@ -572,4 +572,165 @@ class LegoCauIT extends AbstractE1IT {
     assertThat(nhap(38)).isEqualTo(truoc);
     assertThat(view(38, id).path("phase").asString()).isEqualTo("tim-de");
   }
+
+  // ---- thẻ sửa B: nút tạo mới ở phiên toạ độ (PO-132 điểm 2, PO-133 điểm 1)
+
+  private static String actions(JsonNode session) {
+    return session.path("actions").toString();
+  }
+
+  @Test
+  @DisplayName("B8: phiên Oxyz hoặc giữ thẻ nhóm O không có tao-moi ở mọi trạng thái")
+  void phienToaDoKhongCoNutTaoMoi() throws Exception {
+    assertThat(actions(view(30, open(30, DKC)))).contains("tao-moi");
+    assertThat(actions(view(31, open(31, Map.of("O", "O.VTTD"))))).doesNotContain("tao-moi");
+    String id = open(32, Map.of("O", "O.VTTD"));
+    JsonNode s = view(32, id);
+    assertThat(s.path("matched").path("items").asInt()).isPositive(); // còn bài khớp đủ
+    assertThat(actions(s)).isEqualTo("[]");
+    String code = s.path("suggestions").get(0).path("code").asString();
+    JsonNode used = call(32, "/sessions/" + id + "/use", Map.of("itemCode", code));
+    assertThat(used.path("phase").asString()).isEqualTo("chinh-de");
+    assertThat(actions(used)).isEqualTo("[]");
+    JsonNode saved = call(32, "/sessions/" + id + "/save", Map.of("force", true));
+    assertThat(actions(saved)).isEqualTo("[]");
+  }
+
+  // ---- dấu thay đổi của phiên (B14, B15)
+
+  @Test
+  @DisplayName("B14, R-18: tải lại phiên trong lúc chờ (kể cả lượt gắn lời giải muộn) không bỏ đề")
+  void taiLaiTrongLucCho_deVanDuocGan() throws Exception {
+    String id = open(33, DKC);
+    ReflectionTestUtils.setField(cau, "enabled", false); // nháp luồng cũ: có lượt dựng bốn bước
+    act(33, id, "create");
+    ReflectionTestUtils.setField(cau, "enabled", true);
+    // như lượt dựng xong sau hạn chờ mà chưa ai mở lại phiên: lần đọc kế tiếp gắn lời giải
+    jdbc.sql(
+            "UPDATE lego_session s SET solutions = jsonb_set(s.solutions, '{pending}',"
+                + " to_jsonb(encode(sha256(convert_to(btrim(d.statement, E' \\n\\r\\t'), 'UTF8')), 'hex')))"
+                + " FROM problem_draft d WHERE d.id = s.draft_id AND s.id = CAST(:id AS uuid)")
+        .param("id", id)
+        .update();
+    String old = view(33, id).path("draft").path("stem").asString();
+    jdbc.sql(
+            "UPDATE lego_session s SET solutions = jsonb_set(s.solutions, '{pending}',"
+                + " to_jsonb(encode(sha256(convert_to(btrim(d.statement, E' \\n\\r\\t'), 'UTF8')), 'hex')))"
+                + " FROM problem_draft d WHERE d.id = s.draft_id AND s.id = CAST(:id AS uuid)")
+        .param("id", id)
+        .update();
+    trongLucCho(() -> view(33, id));
+    JsonNode s = act(33, id, "create");
+    assertThat(veMuon(s)).isZero();
+    assertThat(s.path("draft").path("stem").asString()).isNotEqualTo(old);
+    assertThat(
+            jdbc.sql(
+                    "SELECT solutions -> 'pending' IS NULL FROM lego_session WHERE id = CAST(:id AS uuid)")
+                .param("id", id)
+                .query(Boolean.class)
+                .single())
+        .isTrue();
+  }
+
+  @Test
+  @DisplayName("R-15: lượt 1 về muộn trong lúc lượt 2 đang chờ thì lượt 2 vẫn được gắn")
+  void luotVeMuonKhongLamHongLuotBamSau() throws Exception {
+    String id = open(34, DKC);
+    var steps = new java.util.concurrent.atomic.AtomicInteger();
+    var luot1 = new java.util.concurrent.atomic.AtomicReference<Thread>();
+    var first = new java.util.concurrent.atomic.AtomicReference<JsonNode>();
+    var go = new java.util.concurrent.CountDownLatch(1);
+    var waiting = new java.util.concurrent.CountDownLatch(1);
+    ReflectionTestUtils.setField(
+        cau,
+        "clockMs",
+        (LongSupplier)
+            () -> {
+              int n = steps.incrementAndGet();
+              try {
+                if (n == 1) { // lượt 1 dừng lại trước khi gọi AI
+                  waiting.countDown();
+                  go.await();
+                } else if (luot1.get() != null && Thread.currentThread() != luot1.get()) {
+                  // lượt 2 đang chờ: cho lượt 1 về xong rồi mới đi tiếp
+                  Thread t = luot1.getAndSet(null);
+                  go.countDown();
+                  t.join();
+                }
+              } catch (Exception e) {
+                throw new AssertionError(e);
+              }
+              return 0;
+            });
+    luot1.set(
+        new Thread(() -> {
+          try {
+            first.set(act(34, id, "create"));
+          } catch (Exception e) {
+            throw new AssertionError(e);
+          }
+        }));
+    luot1.get().start();
+    assertThat(waiting.await(20, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
+    ok(layers(34, id, Map.of("H", "H.CHOP")));
+    ok(layers(34, id, DKC));
+    JsonNode s = act(34, id, "create");
+    assertThat(veMuon(first.get())).isEqualTo(1);
+    assertThat(s.path("phase").asString()).isEqualTo("chinh-de");
+    assertThat(veMuon(s)).isEqualTo(1);
+  }
+
+  @Test
+  @DisplayName("R-16: tin gõ khi chưa có nháp, AI còn đang đọc, cũng làm lượt tạo đang chờ bị bỏ")
+  void tinDangDocCungTinhLaThayDoi() throws Exception {
+    long truoc = nhap(35);
+    String id = open(35, DKC);
+    var reader = new java.util.concurrent.atomic.AtomicReference<Thread>();
+    trongLucCho(() -> {
+      var body =
+          mapper.createObjectNode().put("userId", teacher(35).toString()).put("delayMs", 4000);
+      post("/test-hooks/ai", null, body.toString());
+      int sent = control.receivedPrompts().size();
+      Thread t =
+          new Thread(() -> {
+            try {
+              say(35, id, "đáy là hình vuông cạnh a, tính thể tích giúp tôi");
+            } catch (Exception e) {
+              throw new AssertionError(e);
+            }
+          });
+      t.start();
+      reader.set(t);
+      long end = System.currentTimeMillis() + 10_000;
+      while (control.receivedPrompts().size() == sent && System.currentTimeMillis() < end) {
+        Thread.sleep(20);
+      }
+      // AI đang đọc tin; bỏ trễ để lượt soạn về trước
+      post(
+          "/test-hooks/ai",
+          null,
+          mapper
+              .createObjectNode()
+              .put("userId", teacher(35).toString())
+              .put("delayMs", 0)
+              .toString());
+      return null;
+    });
+    JsonNode s = act(35, id, "create");
+    reader.get().join();
+    assertThat(veMuon(s)).isEqualTo(1);
+    assertThat(s.path("phase").asString()).isEqualTo("tim-de");
+    assertThat(nhap(35)).isEqualTo(truoc);
+  }
+
+  @Test
+  @DisplayName("R-17: chuyển từ Oxyz sang hình khối thì bỏ thẻ nhóm O còn sót")
+  void doiSangHinhKhoiThiBoTheNhomO() throws Exception {
+    String id = call(36, "/sessions", Map.of()).path("id").asString();
+    JsonNode s = say(36, id, "viết phương trình mặt phẳng trong Oxyz");
+    assertThat(actions(s)).isEqualTo("[]");
+    s = say(36, id, "hình chóp S.ABCD đáy hình vuông, tính thể tích");
+    assertThat(s.path("layers").toString()).doesNotContain("\"O\"", "M.OXYZ");
+    assertThat(actions(s)).contains("tao-moi");
+  }
 }
