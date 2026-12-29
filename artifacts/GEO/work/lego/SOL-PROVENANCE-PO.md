@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.19 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.20 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -747,9 +747,51 @@ Không có điểm nào cần chủ sản phẩm.
 
 Không có điểm nào cần chủ sản phẩm trả lời; NỢ-SOL-S4-22, 23 phải được nêu khi demo.
 
+### PO-127 · Phân loại các điểm của lượt bấm thử 4 trên bản cuối (29/12; K-GEOSOL174; TEST-SOL-S4 v1.04, SO-CHUOI v1.02; bản d7d9587; tất cả TẠM; lời Harry thắng)
+
+Không điểm nào SỬA NGAY, không đổi mã chạy.
+
+**1 · BUG-S4-16, xin đổi sang đúng số sổ đang ghi ngầm thì máy trả "Tôi chưa rõ ý": GHI NỢ, vào NỢ-SOL-S4-22** (High như nợ gốc; lỗi Vừa; tin cậy vừa, nguyên nhân suy từ mã)
+- Lý do: biểu hiện của NỢ-SOL-S4-22 và 02, không mất dữ liệu, có đường vòng; so với số trên màn (phương án b) vẫn để hai nguồn đáp số lệch nhau mà tốn thêm một vòng kiểm trọn trên bản đã qua bốn lượt bấm.
+- Người dùng: sau khi đã đổi đáp số một lần (kể cả lần bị từ chối lưu), "Dùng bài" lại rồi xin đúng số đó thì nhận "Tôi chưa rõ ý. …", không có đề xuất; bản nháp có thể ghi số khác hoặc không ghi số. Đường vòng: đổi chữ đề rồi chốt, hoặc mở việc khác; xin một số khác thì được nhưng không ra đúng số muốn.
+- Ai làm gì: BA ghi BUG-S4-16 vào NỢ-SOL-S4-22. Đợt kế: Dev BE sửa gốc (sổ riêng cho bản nháp), so với số đang hiện; xét lại câu "Tôi chưa rõ ý…" khi số xin trùng số đang hiện. Đợt này không đổi câu.
+- Ví dụ: bản lưu `lop11-021` 80°, "Dùng bài", đổi 70° bị từ chối, "Dùng bài" lại bản lưu, nhắn "sửa đáp số thành 70°".
+
+**2 · BUG-S4-18, dòng cờ không vàng: NHẬN** (Low; tin cậy cao)
+- Lý do: cùng kiểu với dòng cờ ở thẻ bài kho; chữ "màu vàng" là chữ trong story, không phải thiết kế (thay chữ "Màu vàng" ở PO-125 điểm 1).
+- Người dùng: chữ đậm, vạch trái cam đỏ, không nền. Ai làm gì: BA sửa AC-S4-161 và BR-S4-21 thành "cùng kiểu cảnh báo với dòng cờ ở thẻ bài kho". Ví dụ: `oxd5-116`.
+
+**3 · NX-12, "giống hệt bài kho" ở AC-S4-168: NHẬN cách hiểu là các dòng của CỜ** (Low; tin cậy cao)
+- Lý do: băng nguồn AI đã có luật riêng (PO-121: bản nháp chữ liền, chưa có icon từng bước).
+- Người dùng: `lop11-056` ở thẻ kho "Có phần AI soạn (ý a, b) — … các bước có biểu tượng AI", ở bản nháp "Có bước AI soạn — thầy cô kiểm lại cả lời giải". Ai làm gì: BA sửa câu AC-S4-168.
+
+**4 · NX-10, LaTeX thô màu đỏ ở "Soát lời giải" và đáp số thừa dấu `$`: GHI NỢ NỢ-SOL-S4-24** (Low; tin cậy thấp, chưa rõ nguyên nhân)
+- Lý do: màn ngoài phạm vi, đề ở J-07 do AI giả lập soạn; tách khỏi NỢ-SOL-S4-23 vì là lỗi hiển thị công thức, không phải nhãn nguồn.
+- Người dùng: dòng "AI giải" có thể hiện mã công thức thô; đáp số có thể lẫn dấu `$`. Ai làm gì: BA ghi nợ; đợt kế Dev FE (hiển thị) và Dev BE (dấu `$`), thử lại với AI thật. Ví dụ: `lop11-021`, "Soát lời giải" của bản lưu.
+
+**5 · NX-11, "Thầy cô chọn hình trước khi chốt đề" mà không có chỗ chọn: NHẬN, ghi nhận, không phải lỗi** (Low; tin cậy vừa)
+- Lý do: chỉ tới được bằng lối tắt của script (phiên không có nhãn lọc); đường thầy cô lưu được.
+- Người dùng: không gặp. Ai làm gì: không ai; thấy đường thầy cô dẫn tới thì mở lỗi. Ví dụ: tìm bản lưu bằng chữ ở "Tìm đề", đổi đề, chốt → lưu được.
+
+**6 · NX-13, người dùng không có trong CSDL thì mở phiên trả 500: GHI NỢ NỢ-SOL-S4-25** (Low; tin cậy vừa)
+- Lý do: mới thấy với đường đăng nhập thử của chế độ dev; ca người dùng thật bị xoá khi phiên còn hạn chưa kiểm.
+- Người dùng: "Hệ thống gặp lỗi, vui lòng thử lại sau.". Ai làm gì: BA ghi nợ kỹ thuật; Dev BE đợt kế kiểm ca người dùng bị xoá. Ví dụ: thẻ `/dev/token` cho người dùng chưa gieo.
+
+**7 · AC-S4-68 và AC-S4-71 bị mở lại vì thiếu ca: NHẬN ở tầng API** (Low; tin cậy vừa)
+- Lý do: Dev BE đã viết `LegoGradeIT.noWarningWhenMadeGradeCoversFilterOrIsUnknown` và `LegoGradeIT.oldSavedCopyShowsCatalogGradeInSuggestions`.
+- Điều kiện: hai ca xanh trong lượt kiểm trọn (Dev báo xanh, PO chưa thấy lượt trọn). Giới hạn ghi vào bảng kiểm tầng dưới: AC-S4-68 nhánh "không tính được lớp" chỉ dựng bằng bài kho lớp rỗng, chưa dựng đường máy tự tính ra rỗng; chữ trên màn chưa kiểm.
+- Ai làm gì: BA ghi bảng. Ví dụ: AC-S4-71, bản lưu chữ đề trùng bài kho hiện thẻ lớp như bài kho.
+
+Sự thật đã biết, không phân loại lại: bản lưu `oxd5-116`, `bs2-118` không có dòng cờ (NỢ-SOL-S4-18); AI giả lập không soạn lại được mọi ý thêm (J-07), AI thật chưa thử.
+
+**Những điều phải nói khi demo (PO-125, 126, 127):** (1) bản lưu mở ở "Tìm đề" chưa mang dòng cờ; (2) chưa ghi đè được bản lưu, muốn lưu bản mới thì đổi chữ đề; (3) "Đề ghi" ở "Soát lời giải" có thể đổi theo số chưa lưu, và xin lại đúng số đó có thể bị "Tôi chưa rõ ý"; đổi đáp số ở "Chỉnh nháp" không sang "Soạn đề" (NỢ-SOL-S4-02); (4) "Kho của tôi" và "Soát lời giải" còn gắn "AI soạn" cho bản từ tài liệu, công thức có thể hiện thô; (5) tìm bài bằng tên hình, đại lượng và thẻ, đừng gõ nguyên đề; (6) mới thử với AI giả lập.
+
+Không có điểm nào cần chủ sản phẩm trả lời.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.20 | 2026-12-29 | Thêm PO-127: lượt bấm 4 không có điểm sửa ngay; BUG-S4-16 vào NỢ-SOL-S4-22; nhận BUG-S4-18, NX-11, NX-12, AC-S4-68, 71; ghi nợ NỢ-SOL-S4-24, 25; danh sách điều phải nói khi demo (K-GEOSOL174) | (PO) Mia |
 | v1.19 | 2026-12-29 | Thêm PO-126: ghi nợ NỢ-SOL-S4-22 (sổ lời giải dùng chung) và 23 (nhãn nguồn ở hai màn thư viện), đổi câu báo "Chưa lưu thay đổi" (thay câu ở PO-125 điểm 2); nhận BUG-S4-14, 15, AC-S4-149; mở rộng NỢ-SOL-S4-21 (K-GEOSOL166) | (PO) Mia |
 | v1.18 | 2026-12-29 | Thêm PO-125: sửa ngay cảnh báo cờ trên bản nháp, BUG-S4-12 (báo chưa lưu), NG-13, NG-14; nhận thẻ giả lập, bản lưu không đáp số, NG-12; ghi nợ NỢ-SOL-S4-18…21 (K-GEOSOL162) | (PO) Mia |
 | v1.17 | 2026-12-29 | Thêm PO-124: sửa ngay BUG-S4-06 (chốt được bài không có đáp số chung) và nhãn đáp số của bản lưu (thay một phần PO-123 điểm 2); nhận mục chỉ kiểm tầng API; ghi nợ NỢ-SOL-S4-16, 17 (K-GEOSOL155) | (PO) Mia |
