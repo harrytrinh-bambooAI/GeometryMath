@@ -1,5 +1,5 @@
 # TEST-SOL-S4 · Lọc theo lớp, dấu "AI soạn", icon nguồn và hai lô bài mới trên app thật
-Phiên bản: v1.03 · 2026-12-29 · (Tester) Anna · thẻ K-GEOSOL160 (lượt 3, mục I), K-GEOSOL132 (lượt đầu), K-GEOSOL138 (thử lại lần 1, mục G), K-GEOSOL150 (thử lại lần 2, mục H)
+Phiên bản: v1.04 · 2026-12-29 · (Tester) Anna · thẻ K-GEOSOL171 (lượt 4, mục J), K-GEOSOL160 (lượt 3, mục I), K-GEOSOL132 (lượt đầu), K-GEOSOL138 (thử lại lần 1, mục G), K-GEOSOL150 (thử lại lần 2, mục H)
 
 ## Cách chạy
 - Bản đóng băng: jar `anna-app/geo-server-0.1.0-SNAPSHOT.jar` (máy chủ tại `8168773`), web `anna-app/dist-e2e` (`5da3493`). Không dựng lại.
@@ -312,6 +312,53 @@ Cách chạy: app do phiên điều phối bật 06:24 (web `fd14cf2` cổng 519
 ### Nhận xét lượt 3
 - NX-09: bản lưu `bs1-0` ở "Tìm đề" ghi "Từ tài liệu" / "Lời giải theo đề gốc", còn "Kho của tôi" và "Soát lời giải" gắn "AI soạn" ("v1 · AI soạn"). Một lời giải, hai nguồn. Trang chi tiết "Kho của tôi" cũng không hiện lời giải lẫn đáp số (AC-S4-145 ghi "có đề và lời giải": đang tính Đạt vì xem được qua "Soát lời giải"; PO / BA soát).
 
+## J · Lượt bấm 4 (bản cuối d7d9587) · K-GEOSOL171
+
+App thử đang bật (web 5195, API 8095, AI giả lập, kho 3.650 bài, đặt lại 07:52). Chromium ẩn 1280 px. Ảnh `R4-<mục>-….png` cùng thư mục.
+
+**Tổng: 17 mục · Đạt 15 · Lỗi 0 · TBD 0 · Ghi nhận 2.** Ngoài 17 mục: 1 lỗi mới BUG-S4-16 (đề nghị Vừa), thấy khi bấm J-07 và J-10; 2 ý ghi nhận NX-10, NX-11.
+
+| Mục | Tiêu chí | Bước | Mong đợi | Thấy gì | Kết quả | Ảnh (R4-) |
+|--|--|--|--|--|--|--|
+| J-01 | AC181 | `lop11-021` "Dùng bài này", đổi đáp số 80°, "Chốt đề"; mở bản lưu ở "Tìm đề", "Dùng bài" | Bản nháp ghi "Đáp số (máy chưa kiểm):" 80° | Đúng: "Đáp số (máy chưa kiểm): 80°" (nút trên màn tên "Dùng bài này") | Đạt | J01-a, b, c, d |
+| J-02 | AC182 | Bản nháp J-01, không đổi gì, "Chốt đề" | Màn sau chốt ghi "Đáp số (máy chưa kiểm):", không có "Chưa lưu thay đổi" | Đúng: nhãn kèm 80°, không câu báo | Đạt | J02-sau-chot |
+| J-03 | AC172 | Mở lại bản lưu, "Dùng bài", đổi đáp số 70°, "Nhận", "Chốt đề" | Đúng câu báo, nguyên văn | Câu báo khớp nguyên văn story, kèm "(mã yêu cầu: …)"; API save 409 | Đạt | J03-cau-bao |
+| J-04 | AC175 | Xem màn ngay sau J-03 | Vẫn ở bản nháp, số mới còn; không sang "đã chốt" | Bản nháp còn 70°, không có khối "Đề đã chốt" | Đạt | J04-ban-nhap-giu-70 |
+| J-05 | AC176 | Mở lại bản lưu ở "Tìm đề" | Vẫn số cũ | 80° | Đạt | J05-tim-de-van-80 |
+| J-06 | NỢ-SOL-S4-22 | Sau J-03: "Kho của tôi", "Soát lời giải" | Ghi sự thật | Dòng "Đề ghi" ghi **70°** (số bị từ chối) trong khi "Tìm đề" là 80°. Câu báo ("có thể đã đổi, thầy cô kiểm lại") tả đúng điều thấy. Hệ quả mới: BUG-S4-16 | Ghi nhận | J06-a, b |
+| J-07 | Hướng dẫn của câu báo | Từ bản nháp bị từ chối: nhắn "thêm ý tính khoảng cách", "Sửa tay" thành "d) Xác định giao tuyến của (SAB) và (SCD).", "Nhận", "Chốt đề" | Lưu thành bản mới; "Tìm đề" có cả hai | Lưu được (`added: true`); "Tìm đề" có bản cũ (80°) và bản mới (4 ý) | Đạt | J07-a, b, d, e, f |
+| J-08 | AC177 | "Dùng bài" bản lưu của mình, không đổi, "Chốt đề" | Chốt như thường, không câu báo | "Đã lưu vào "Kho của tôi"" · "Đề đã chốt", không câu báo | Đạt | J08-chot-khong-doi |
+| J-09 | AC178, BUG-S4-12 | (a) lưu `lop11-056`, "Dùng bài này" lại bài kho, "Chốt đề"; (b) mở bản lưu, đổi đáp số "b) 7a" ("Sửa tay"), "Nhận", "Chốt đề" | (a) "Đề này đã lưu rồi nên không lưu thêm."; (b) câu báo, "Tìm đề" giữ số cũ | (a) đúng câu; (b) đúng câu báo, bản nháp còn "b) 7a", "Tìm đề" vẫn "a) chứng minh; b) 8a√22/33". BUG-S4-12 không còn | Đạt | J09-a, b, c |
+| J-10 | Ca tự động vừa vấp | Đã có bản lưu 80° của `lop11-021`; "Dùng bài này" lại bài kho; nhắn 80° rồi 70° | Ghi sự thật | Xem "Sự thật J-10" bên dưới | Ghi nhận (lỗi: BUG-S4-16) | J10-a, b-80, c-70 |
+| J-11 | AC183 | "Tạo mới với AI", đổi đáp số 80°, "Nhận" | Bản nháp ghi "Đáp số (máy chưa kiểm):" | Đúng, 80° | Đạt | J11-doi-dap-so |
+| J-12 | AC160 | (a) nháp bài kho `lop11-056`; (b) "Tạo mới với AI"; (c) đề (b) sau đổi đáp số | Thẻ "AI soạn (giả lập)" khi và chỉ khi "AI soạn 100%" | (a) đầu khối "Từ tài liệu · có bước AI bổ sung", không thẻ; (b) "AI soạn 100%", có thẻ; (c) đầu khối "AI soạn", thẻ mất | Đạt | J12-a, b, c |
+| J-13 | AC142 | `bs1-0` "Dùng bài này", nhắn "đổi AB thành 3a" | Đề xuất chờ: không có "Chốt đề" | Không có nút "Chốt đề" | Đạt | J13-khong-co-nut-chot |
+| J-14 | AC144 | Chốt `bs1-0` nguyên trạng; mở bản lưu ở "Tìm đề" | Mở được, đề + lời giải, không ô đáp số, không lỗi | Đúng; không ô đáp số, không lỗi, mọi lời gọi API 2xx | Đạt | J14-tim-de-mo-ban-luu |
+| J-15 | AC145 | Mở bản lưu từ "Kho của tôi", rồi "Soát lời giải" | Mở được, có đề; lời giải xem được; không lỗi | Đúng (chi tiết "Kho của tôi" chỉ có đề; lời giải nằm ở "Soát lời giải", NX-09 vẫn còn) | Đạt | J15-a, b |
+| J-16 | Hồi quy | Bản nháp `bs1-0` và màn sau chốt | Có câu "Bài không có đáp số chung — …" | Cả hai màn đều có, đúng chữ | Đạt | J16-a, b |
+| J-17 | Hồi quy | "Tạo mới với AI", "Chốt đề"; tìm lại ở "Tìm đề" | Chốt bình thường; bản lưu hiện và mở được | "Đề đã chốt" (dạng mới, chờ soát); bản lưu hiện ở "Tìm đề", mở được, 60° | Đạt | J17-a, b |
+
+### Cách bấm và giới hạn
+- Tài khoản: dải TC 400–499 chưa được gieo (mở phiên trả 500, log: khoá ngoại `lego_session_org_id_owner_user_id_fkey`); dùng người dùng gieo sẵn TC 33–36 và 40. Làn 1 của TC 40 và 34 đã có bản lưu của phiên khác trước khi bấm (không phải của lượt này); J-10 bấm lại trên TC 36 làn 0 sạch.
+- Mở bài kho: thay danh sách gợi ý của phiên như lượt 3. Mở bản lưu: J-01…J-05 theo cách đó; J-07, J-08, J-09 (b) gõ chữ đề ở "Tìm đề" rồi bấm thẻ (đường của thầy cô).
+- J-07: AI giả lập không soạn lại được lời giải cho ý "khoảng cách đến (SBC)" ("Đã nhận đề xuất nhưng chưa soạn lại được lời giải…", "Chốt đề" mờ) nên đổi ý thêm bằng "Sửa tay" sang câu giả lập giải được.
+
+### Sự thật J-10 (nguyên văn)
+1. "Dùng bài này" lại bài kho: bản nháp ghi "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." (không hiện 80° của bản lưu).
+2. Nhắn "sửa đáp số thành 80°": máy trả "Tôi chưa rõ ý. Cô muốn chỉnh phần nào của đề: số liệu, điều kiện hay câu hỏi?", không có đề xuất.
+3. Nhắn "sửa đáp số thành 70°": "Tôi đề xuất một thay đổi, thầy cô xem trước và sau.", đề xuất ghi "TRƯỚC · đáp số đề ghi 80°", "SAU · đề xuất 70°", trong khi bản nháp ngay trên ghi không có đáp số chung.
+
+#### BUG-S4-16 (đề nghị mức Vừa) · Xin đổi đáp số sang đúng số "đề ghi" ngầm thì máy trả "Tôi chưa rõ ý" dù màn đang ghi số khác
+- Bước (đường thầy cô): `lop11-021` "Dùng bài này" → "sửa đáp số thành 80°" → "Nhận" → "Chốt đề" → "Tìm đề" mở bản lưu → "Dùng bài này" → "sửa đáp số thành 70°" → "Nhận" → "Chốt đề" (bị từ chối, đúng) → mở lại bản lưu, "Dùng bài này" (màn ghi 80°) → "sửa đáp số thành 70°".
+- Mong đợi: có đề xuất 80° → 70°.
+- Thực tế: "Tôi chưa rõ ý. Cô muốn chỉnh phần nào của đề: số liệu, điều kiện hay câu hỏi?", không đề xuất; đổi sang số khác (60°) thì được. Cùng kiểu ở J-10: xin 80° trên bài kho dùng lại cũng "chưa rõ ý".
+- Nguyên nhân đọc từ mã (chỉ để tham khảo): `DraftChatService.send` so đáp số xin đổi với `statedAnswer` của sổ đề ("Đề ghi": giá trị do lần lưu trước hoặc lần chốt bị từ chối để lại, NỢ-SOL-S4-22), không so với đáp số trên bản nháp; trùng thì bỏ đề xuất và dùng câu hỏi lại chung.
+- Ảnh: R4-BUG16-a-ban-luu-70, R4-J10-b-80, R4-J10-c-70.
+
+### Nhận xét lượt 4
+- NX-10: "Soát lời giải", dòng "AI giải" hiện mã LaTeX thô màu đỏ `\dfrac{a\sqrt2}{2}$` (ảnh R4-J06-b). Đáp số bản mới ở J-07 cũng được API trả là `SF$` (thừa dấu `$`).
+- NX-11: mở bản lưu bằng cách thay danh sách gợi ý (phiên không có nhãn lọc), đổi đề rồi "Chốt đề" thì báo "Thầy cô chọn hình trước khi chốt đề" mà màn không có chỗ chọn hình. Đi đúng đường "Tìm đề" bằng chữ thì lưu được; chưa tìm thấy đường thầy cô nào dẫn tới, chưa tính lỗi.
+
 ## Lỗi
 ### BUG-S4-01 (vừa) · Hoàn tác đổi đáp số không đưa đáp số cũ về (= CR-S4-17)
 - **Trạng thái (thử lại lần 1): Đã sửa, thử lại Đạt** (mục G-A).
@@ -371,3 +418,4 @@ Lỗi đã biết (CR-S4-15, 18–25): không mở lại; trong các câu đã t
 | v1.01 | 2026-12-29 | Thử lại lần 1 (mục G): 36 mục, Đạt 33, Lỗi 1 (BUG-S4-05), TBD 2 (AC93, AC94); BUG-S4-01, 03 đã sửa; NX-05 jar thiếu GRADE-MAP.json (K-GEOSOL138) | (Tester) Anna |
 | v1.02 | 2026-12-29 | Thử lại lần 2 (mục H): 29 mục, Đạt 26, Lỗi 1, TBD 2; BUG-S4-05 đã sửa; lỗi mới BUG-S4-06; NX-06…08 (K-GEOSOL150) | (Tester) Anna |
 | v1.03 | 2026-12-29 | Lượt 3 (mục I): 22 mục, Đạt 19, Lỗi 2, TBD 1, Ghi nhận 2; lỗi mới BUG-S4-12 (chốt lại bản lưu mất đáp số mới), 13, 14; NX-09 (K-GEOSOL160) | (Tester) Anna |
+| v1.04 | 2026-12-29 | Lượt bấm 4 (mục J), bản d7d9587: 17 mục, Đạt 15, Lỗi 0, TBD 0, Ghi nhận 2; lỗi mới BUG-S4-16; NX-10, NX-11 (K-GEOSOL171) | (Tester) Anna |
