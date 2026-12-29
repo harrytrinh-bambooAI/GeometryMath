@@ -16,6 +16,7 @@ def bo_dau(s):
 
 
 def cac_so(s):
+    s = s.replace("{,}", ",")
     s = re.sub(r"\\d?frac\s*(\d)\s*(\d)", r" \1 \2 ", s)
     return set(re.findall(r"\d+(?:[.,]\d+)*", unicodedata.normalize("NFKC", s)))
 

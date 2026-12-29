@@ -1,0 +1,3 @@
+{"ma": "D001", "model": "claude-sonnet-5-6", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 151, "cache_creation_input_tokens": 10582, "cache_read_input_tokens": 0, "output_tokens": 833, "usd": 0.035087, "giay": 6.0}
+{"ma": "D031", "model": "claude-sonnet-5-6", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 227, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 10582, "output_tokens": 1274, "usd": 0.014252, "giay": 8.2}
+{"ma": "D012", "model": "claude-sonnet-5-6", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 246, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 10582, "output_tokens": 1274, "usd": 0.01429, "giay": 8.7}

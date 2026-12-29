@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 
 KEY_ENV = 'GEO_AI_API_KEY'
-TRAN_TONG = 22.7  # USD cộng dồn cả sổ API-LEDGER.jsonl. Harry duyệt 140 (30/12/2026); mở theo chặng B10: chặng 1 tới 22,7
+TRAN_TONG = 33.7  # USD cộng dồn cả sổ API-LEDGER.jsonl. Harry duyệt 140 (30/12/2026); chặng 1 hết 13,63; mở tới hết chặng 2 (thêm tối đa 20)
 # USD / 1 triệu token (bảng giá 10/12/2026): vào, ra, đọc đệm. Ghi đệm 5 phút = 1,25 x giá vào;
 # đọc đệm Haiku = 0,1 x giá vào; Haiku có prompt trên 100K token tính giá x5.
 GIA = {'claude-sonnet-5-6': (2.00, 10.00, 0.10), 'claude-haiku-5-5': (0.10, 0.50, 0.01), 'claude-opus-5-6': (4.00, 20.00, 0.20)}

@@ -1,0 +1,893 @@
+{
+ "run_id": "B10-C0-soan-son",
+ "dem": {
+  "Đạt": 1,
+  "Trượt": 65,
+  "Cần người đọc": 2,
+  "Bài": 68
+ },
+ "bai": {
+  "D001": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DAI",
+   "cu": false
+  },
+  "D002": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DAI",
+   "cu": false
+  },
+  "D003": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DT.THIET-DIEN",
+   "cu": false
+  },
+  "D004": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DT.THIET-DIEN",
+   "cu": true
+  },
+  "D005": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DT.XQ-TP",
+   "cu": true
+  },
+  "D006": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DT.XQ-TP",
+   "cu": true
+  },
+  "D007": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.DT-DT",
+   "cu": false
+  },
+  "D008": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.DT-DT",
+   "cu": false
+  },
+  "D009": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.DT-MP",
+   "cu": false
+  },
+  "D010": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.DT-MP",
+   "cu": false
+  },
+  "D011": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.MP-MP",
+   "cu": false
+  },
+  "D012": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý a: đáp số $\\widehat{M'MO}$, tài liệu góc phẳng nhị diện $\\widehat{O'I'I}$ (đáy trên), $\\widehat{OII'}$ (đáy lớn) (không so được bằng luật)"
+   ],
+   "ket_qua": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GOC.MP-MP",
+   "cu": false
+  },
+  "D013": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.DIEM",
+   "cu": false
+  },
+  "D014": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.DIEM",
+   "cu": false
+  },
+  "D015": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.DONG-QUY",
+   "cu": false
+  },
+  "D016": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.DONG-QUY",
+   "cu": false
+  },
+  "D017": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.HINH-CHIEU",
+   "cu": false
+  },
+  "D018": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.HINH-CHIEU",
+   "cu": false
+  },
+  "D019": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.HINH-GI",
+   "cu": false
+  },
+  "D020": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.HINH-GI",
+   "cu": false
+  },
+  "D021": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.THIET-DIEN",
+   "cu": false
+  },
+  "D022": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.THIET-DIEN",
+   "cu": false
+  },
+  "D023": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.TUYEN",
+   "cu": false
+  },
+  "D024": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.GT.TUYEN",
+   "cu": false
+  },
+  "D025": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.CHEO",
+   "cu": false
+  },
+  "D026": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.CHEO",
+   "cu": false
+  },
+  "D027": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.DIEM-DT",
+   "cu": false
+  },
+  "D028": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.DIEM-DT",
+   "cu": false
+  },
+  "D029": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.DIEM-MP",
+   "cu": false
+  },
+  "D030": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.DIEM-MP",
+   "cu": false
+  },
+  "D031": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "cần người đọc",
+   "ly_do": [
+    "ý b: mệnh đề viết khác bài gốc, chưa so được Đ / S"
+   ],
+   "ket_qua": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.SS",
+   "cu": false
+  },
+  "D032": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.KC.SS",
+   "cu": false
+  },
+  "D033": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.MC.NGOAI",
+   "cu": true
+  },
+  "D034": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.MC.NGOAI",
+   "cu": true
+  },
+  "D035": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.SS.DT-MP",
+   "cu": false
+  },
+  "D036": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.SS.DT-MP",
+   "cu": false
+  },
+  "D037": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.SS.MP-MP",
+   "cu": false
+  },
+  "D038": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.CAT",
+   "cu": false
+  },
+  "D039": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.CAT",
+   "cu": false
+  },
+  "D040": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.KHOI",
+   "cu": false
+  },
+  "D041": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.KHOI",
+   "cu": false
+  },
+  "D042": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.TI-SO",
+   "cu": false
+  },
+  "D043": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.TT.TI-SO",
+   "cu": false
+  },
+  "D044": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.DT-DT",
+   "cu": false
+  },
+  "D045": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.DT-DT",
+   "cu": false
+  },
+  "D046": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.DT-MP",
+   "cu": false
+  },
+  "D047": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.DT-MP",
+   "cu": false
+  },
+  "D048": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.MP-MP",
+   "cu": false
+  },
+  "D049": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VG.MP-MP",
+   "cu": false
+  },
+  "D050": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VT",
+   "cu": false
+  },
+  "D051": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.CUC-TRI",
+   "cu": false
+  },
+  "D052": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.CUC-TRI",
+   "cu": false
+  },
+  "D053": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.GOC",
+   "cu": false
+  },
+  "D054": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.GOC",
+   "cu": false
+  },
+  "D055": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.KC",
+   "cu": false
+  },
+  "D056": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.KC",
+   "cu": false
+  },
+  "D057": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MC.DOC",
+   "cu": false
+  },
+  "D058": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MC.DOC",
+   "cu": false
+  },
+  "D059": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MC.PT",
+   "cu": false
+  },
+  "D060": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MC.PT",
+   "cu": false
+  },
+  "D061": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MP.PT",
+   "cu": false
+  },
+  "D062": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MP.PT",
+   "cu": false
+  },
+  "D063": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TOADO",
+   "cu": false
+  },
+  "D064": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TOADO",
+   "cu": false
+  },
+  "D065": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TVH",
+   "cu": false
+  },
+  "D066": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TVH",
+   "cu": false
+  },
+  "D067": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VTTD",
+   "cu": false
+  },
+  "D068": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "không dựng được tin soạn: không có tệp out"
+   ],
+   "ket_qua": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VTTD",
+   "cu": false
+  }
+ }
+}
