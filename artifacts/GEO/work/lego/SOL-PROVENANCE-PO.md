@@ -1,5 +1,5 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
-Phiên bản: v1.23 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230, K-GEOSOL237 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
+Phiên bản: v1.24 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230, K-GEOSOL237, K-GEOSOL240 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
@@ -928,9 +928,42 @@ Dùng lại, giữ nguyên văn:
 2. AI soạn chưa dò trùng giữa các câu nó vừa soạn; một thầy cô tạo nhiều lần có thể gặp hai câu cùng phần dẫn.
 3. Chọn thẻ câu hỏi toạ độ thì không tạo mới được, như Oxyz.
 
+### PO-131 · Bảy điểm sau BE-3 và bản soát mã BE-3 của "Tạo mới với AI" bản mới (29/12; K-GEOSOL240; REVIEW-CHANG-2 v1.01 phần 2; bổ sung PO-128, PO-129, PO-130; tất cả TẠM; lời Harry thắng)
+
+Chữ của hai lệnh AI đã đo không đổi. Không quyết việc bật luồng mới hay hạn mức mỗi ngày (thẻ H-23). Riêng dòng "AI còn chưa chắc: …" của PO-128 được thay bằng điểm 1; các chuỗi khác giữ nguyên văn.
+
+| Điểm | Quyết định (TẠM) | Chuỗi nguyên văn thầy cô thấy | Lý do | Mức chắc |
+|---|---|---|---|---|
+| 1 · Ghi chú `chua_chac` ở nháp "Cần xem lại" | **Thay bằng một câu chung**, đúng một dòng dù AI ghi bao nhiêu mục; không hiện nguyên văn. Không có mục nào có chữ thì không thêm dòng. Vị trí như cũ (sau các lý do, trước câu báo chữ gõ) | "AI còn có chỗ chưa chắc về câu này, thầy cô nên xem kỹ đề và lời giải." (mới) | Nguyên văn có chữ nội bộ ("phiếu", "người soát") và lệnh đã đóng băng nên không sửa được từ gốc; bỏ hẳn thì thầy cô mất tín hiệu phải xem kỹ | Vừa |
+| 2 · Nháp ĐẠT mà AI có ghi `chua_chac` | **Cố ý không hiện.** Không đổi mã | Không | Câu đã qua các cổng, gồm lượt giải lại độc lập; dòng "chưa chắc" dưới nhãn xanh nói ngược nhãn; băng "Lời giải của AI — cần thầy cô kiểm lại" vẫn còn | Thấp: chưa đếm bao nhiêu câu đạt có ghi chú và ghi gì |
+| 3 · Lệch ở nhiều ý; nhiều mục chưa chắc | **Giữ** cách nối tên ý trong một dòng. Phần "mỗi mục một dòng, tối đa 3 mục" không còn, theo điểm 1 | "AI giải lại ra đáp án khác ở ý a, b." (giữ) | Một dòng đủ chỉ chỗ phải xem | Cao |
+| 4 · Đáp án dài quá 100 ký tự | **Giữ: ô đáp số để trống**, không cắt chữ, không thêm chuỗi, nhãn kiểm giữ theo kết quả các cổng. Đáp án đọc ở lời giải. Ghi là giới hạn | Không | Cắt giữa công thức cho ra đáp số sai; nới ô là việc ngoài chặng 2 | Vừa: chưa đếm tần suất, chưa xem trên màn ca nhãn xanh mà ô trống |
+| 5 · Thầy cô tự đổi đáp số | **Xác nhận.** Nháp mất dấu `gen` và mất "AI soạn 100%" (PO-111, PO-114 điểm 1); ô và nhãn theo trạng thái chưa kiểm, các dòng kiểm của đáp số cũ không còn hiện. Hoàn tác và dựng lại dấu giữ luật đang có (PO-115, PO-116) | "Máy chưa kiểm" và "Đáp số (máy chưa kiểm):" (đang có) | Đáp số đó không phải của AI và chưa qua cổng nào; "100%" chỉ cho bài AI soạn cả đề, đáp án, lời giải (Harry 29/12) | Cao |
+| 6 · R-11, lượt tạo về muộn | **Bỏ kết quả về muộn.** Chỉ gắn vào phiên khi từ lúc bấm đến lúc xong không có gì đổi: nháp đang mở (đề, lời giải, đáp số), điều kiện đã chọn, tin của thầy cô. Có đổi thì không tạo nháp, không lưu vào "Của tôi", phiên giữ nguyên, thêm một tin trợ lý. Bấm hai lần hoặc hai tab: lượt xong trước được gắn, lượt sau bị bỏ. Giới hạn còn lại: bấm "Dừng" rồi không làm gì thì máy chủ không biết, kết quả vẫn được gắn. Luồng cũ (`cu`) không đổi | "Đề AI soạn xong muộn nên không được đưa vào, vì bản nháp hoặc điều kiện đã đổi trong lúc chờ. Thầy cô cần đề khác thì bấm tạo lại." (mới) | Việc thầy cô đang làm quý hơn câu về muộn; giữ câu đó ở chỗ khác là tính năng mới. Tiền AI của lượt đó vẫn mất | Vừa |
+| 7 · R-12, trần 20 nháp mỗi giờ | **Kiểm trước khi gọi AI**, cả hai luồng; chạm trần thì không gọi lượt nào, không tạo nháp, giữ điều kiện. Kiểm lúc lưu vẫn giữ. Trần vẫn là 20, không thêm hạn mức mới | "Bạn thêm đề hơi nhanh, thử lại sau" (đang có) | Trả tiền cho câu chắc chắn bị từ chối là phí; chữ không đổi, chỉ báo sớm hơn | Cao |
+
+**Chữ đã chốt**
+
+Mới (2 chuỗi, máy chủ):
+- "AI còn có chỗ chưa chắc về câu này, thầy cô nên xem kỹ đề và lời giải."
+- "Đề AI soạn xong muộn nên không được đưa vào, vì bản nháp hoặc điều kiện đã đổi trong lúc chờ. Thầy cô cần đề khác thì bấm tạo lại."
+
+Bỏ: "AI còn chưa chắc: …".
+
+**Ai phải đổi gì**
+
+| Ai | Việc |
+|---|---|
+| Dev BE | Điểm 1: thay dòng ghép ghi chú bằng câu chung. Điểm 6: so phiên với lúc bấm trước khi tạo nháp và khi ghi phiên (luồng mới). Điểm 7: kiểm trần trước `cau.soan` và trước lượt AI đầu của luồng cũ. Điểm 2 đến 5: không làm |
+| Dev FE | Không đổi mã. Kiểm tin trợ lý mới hiện ở ô trao đổi |
+| QC | TC-CAU-13: đổi sang câu chung, đúng một dòng, không lọt nội dung ghi chú. Thêm ca về muộn (đổi điều kiện; sửa đề; hai lượt cùng chạy) và ca chạm trần (0 lượt gọi AI). Ghi hai giới hạn: điểm 4, và "Dừng" ở điểm 6 |
+
+**Điều phải nói với Harry:** Nháp "Cần xem lại" không còn đọc ghi chú riêng của AI, chỉ còn một câu chung nhắc xem kỹ; câu soạn xong muộn sau khi thầy cô đã làm việc khác thì bị bỏ (tiền AI lượt đó vẫn mất). Trần 20 nháp mỗi giờ không phải hạn mức chi AI: lượt soạn hỏng vẫn tốn tiền mà không bị đếm (hạn mức chờ anh ở thẻ H-23).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.24 | 2026-12-29 | Thêm PO-131: chốt tạm bảy điểm sau BE-3 và bản soát mã BE-3 (ghi chú chưa chắc, lượt tạo về muộn, trần nháp kiểm trước khi gọi AI, các xác nhận); hai chuỗi mới, bỏ một chuỗi (K-GEOSOL240) | (PO) Mia |
 | v1.23 | 2026-12-29 | Thêm PO-130: chốt tạm năm điểm sau bản soát mã của luồng "Tạo mới với AI" bản mới (chữ khi không so được đáp án, ô đáp số luồng cũ, trùng phần dẫn, Oxyz, chương trình cũ); hai chuỗi mới; một dòng trỏ ở PO-129 (K-GEOSOL237) | (PO) Mia |
 | v1.22 | 2026-12-29 | Thêm PO-129: chốt tạm bảy điểm còn mở của luồng "Tạo mới với AI" bản mới (chữ gõ, hai lần hỏng khác kiểu, giải lại câu được giữ, ô đáp số, chữ chờ, lớp 10); một chuỗi mới; một dòng trỏ ở PO-128 (K-GEOSOL230) | (PO) Mia |
 | v1.21 | 2026-12-29 | Thêm PO-128: chốt tạm loại câu mặc định (trắc nghiệm), chữ gõ tự do (báo rõ, không đưa vào phiếu), giữ chặn Oxyz, chữ nhãn và câu báo của luồng "Tạo mới với AI" bản mới (K-GEOSOL221) | (PO) Mia |
