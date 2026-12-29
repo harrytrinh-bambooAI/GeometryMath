@@ -1,0 +1,68 @@
+{
+ "phieu": "C004",
+ "layers": {
+  "H": "H.CHOP.TG",
+  "D": "D.TG.VUONG-CAN",
+  "Q": "Q.CHAN.TRONG"
+ },
+ "session": "01a2c23f-81d8-727d-aabd-d89bf4fe4cb5",
+ "http": 200,
+ "giay": 17.2,
+ "luot_goi": [
+  {
+   "id": 645,
+   "purpose": "lego_create",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "soan_cau.v1.03",
+   "tokens_in": 14755,
+   "tokens_out": 1855,
+   "cost_micro_usd": 55153,
+   "latency_ms": 10811,
+   "status": "ok",
+   "usd_ghi_so": 0.055153
+  },
+  {
+   "id": 646,
+   "purpose": "lego_create",
+   "model": "claude-sonnet-5-6",
+   "prompt_version": "cham_cau.v1.01",
+   "tokens_in": 10913,
+   "tokens_out": 889,
+   "cost_micro_usd": 36004,
+   "latency_ms": 5853,
+   "status": "ok",
+   "usd_ghi_so": 0.036004
+  }
+ ],
+ "usd": 0.091157,
+ "noi": null,
+ "draft": {
+  "id": "01a2c23f-c53d-7085-82c1-520c98c26932",
+  "stem": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông cân tại $A$, $AB=3a$. Hình chiếu vuông góc của $S$ trên mặt phẳng $(ABC)$ là trọng tâm $G$ của tam giác $ABC$. Góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$ bằng $60^\\circ$. Thể tích của khối chóp $S.ABC$ bằng\nA. $\\dfrac{9\\sqrt{15}a^3}{2}$\nB. $\\dfrac{3\\sqrt{15}a^3}{2}$\nC. $\\dfrac{3\\sqrt{6}a^3}{2}$\nD. $\\dfrac{9\\sqrt{15}a^3}{4}$",
+  "parts": [],
+  "answer": "B",
+  "solution": "Vì $SG\\perp(ABC)$ nên $BG$ là hình chiếu của $SB$ trên $(ABC)$, do đó $(SB,(ABC))=\\widehat{SBG}=60^\\circ$.\nGọi $N$ là trung điểm của $AC$. Tam giác $ABN$ vuông tại $A$ nên $BN=\\sqrt{AB^2+AN^2}=\\sqrt{9a^2+\\dfrac{9a^2}{4}}=\\dfrac{3a\\sqrt5}{2}$.\nVì $G$ là trọng tâm tam giác $ABC$ nên $BG=\\dfrac23BN=a\\sqrt5$.\nTam giác $SGB$ vuông tại $G$ nên $SG=BG\\cdot\\tan60^\\circ=a\\sqrt{15}$.\nDiện tích đáy là $S_{ABC}=\\dfrac12AB\\cdot AC=\\dfrac{9a^2}{2}$, suy ra $V=\\dfrac13\\cdot\\dfrac{9a^2}{2}\\cdot a\\sqrt{15}=\\dfrac{3\\sqrt{15}a^3}{2}$.\nVậy $V_{S.ABC}=\\dfrac{3\\sqrt{15}a^3}{2}$, chọn B.",
+  "solutionSource": "ai",
+  "confirmed": 0,
+  "threshold": 3,
+  "machine": "ok",
+  "machineNote": "Máy tính lại đúng đáp số, và AI giải lại độc lập cũng ra như vậy.",
+  "proposal": null,
+  "undoSteps": 0,
+  "solutionStale": false,
+  "staleSolution": null,
+  "staleAnswer": null,
+  "myVerdict": null,
+  "reported": false,
+  "aiComposed": true,
+  "solutionOrigin": "ai",
+  "gradeWarning": null,
+  "figureNotice": null,
+  "flag": null,
+  "warnings": null,
+  "answerPrinted": null,
+  "gen": true
+ },
+ "tra_ve": null,
+ "tin_tro_ly": []
+}
