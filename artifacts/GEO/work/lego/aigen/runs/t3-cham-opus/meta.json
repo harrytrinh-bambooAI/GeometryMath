@@ -1,0 +1,13 @@
+{
+ "run_id": "t3-cham-opus",
+ "phep_do": "cham",
+ "lenh": "cham_cau.v1.01",
+ "system_file": "prompts/out/cham_cau.v1.01.system.txt",
+ "schema_file": "cham.v1.schema.json",
+ "tap": "test",
+ "nguon_run": "t3-do2-sonnet",
+ "system_sha256": "085c45fcd4bdb77719eb1ca89dd43a79969761e73c50b750e38f8299d61b088a",
+ "bench_key": "4efafabbd82af2d1e7bc324333ce433bc83a3a0c94847eaf6420f900bd9231d0",
+ "bo": "t3",
+ "bo_qua": []
+}

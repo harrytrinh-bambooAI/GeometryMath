@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.08 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.09 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -397,6 +397,17 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 - Số CHÍNH THỨC của cổng đúng dạng và của "đạt trọn" trên T3 là số sau phân xử; ngưỡng 54 và 48 áp cho số này. Số thô in bên cạnh, kèm danh sách từng câu được phân xử, mã của từng bên và kết quả.
 - Sửa lúc 29/12/2026 15:01, vẫn trước khi đo: bộ luật máy `tools/tag_input.py` GIỮ NGUYÊN bản v1.02 như lượt trước, để số thô của T3 so được với số thô của lượt trước. Ba lỗi đã biết của bộ luật (B045, B059, B048) không sửa trong lượt đo này: bộ luật `tag_input.py` dùng chung tệp `taxonomy.json` với bộ đọc câu hỏi của app (`LegoParser.java`, có tệp golden), và nhãn của kho do chính bộ luật này sinh rồi nạp vào CSDL; sửa luật có thể làm đổi nhãn kho ở lần nạp sau và làm lệch tệp golden, nên là việc riêng của BA Kane cùng Dev BE (thẻ K-GEOSOL219, hoãn).
 
+**Cách thi hành luật phân xử** (ghi 29/12/2026 15:13: đã có 60 đầu ra thô của T3, commit `b3ea3e29`; CHƯA chạy lệnh chấm nào và chưa mở đầu ra nào).
+- Câu được phân xử: câu đúng khuôn mà trượt số thô của cổng đúng dạng (máy lệch phiếu, hoặc trọng tài lệch phiếu, hoặc cả hai).
+- Chỗ lệch phía máy: mỗi lớp nhãn của bài (M, H, D, Q) mà mã của máy khác mã của phiếu là một chỗ lệch; hai mã tranh chấp là mã của máy và mã của phiếu. Bên nào không gắn mã thì hiện thành lựa chọn "không gắn mã nào của lớp này".
+- Chỗ lệch phía trọng tài: cổng thô coi một ý là khớp khi trọng tài trùng phiếu ở ít nhất một trong hai lớp C (đại lượng), O (đối tượng). Với mỗi ý không khớp, mỗi lớp C, O mà phiếu có mã là một chỗ lệch; hai mã tranh chấp là mã của trọng tài và mã của phiếu. Ý qua sau phân xử khi QC chọn trùng mã của phiếu ở ít nhất một lớp, đúng luật "ít nhất một" của cổng thô.
+- QC phân xử nhận: lớp học, loại câu, chữ đề, chữ từng ý, các phương án; với mỗi chỗ lệch: tên lớp nhãn, các mã tranh chấp xếp theo bảng chữ cái kèm nghĩa, lựa chọn "mã khác", và bảng mã đầy đủ của lớp nhãn đó. Không nhận lời giải, đáp án, phiếu, nhãn của máy hay của trọng tài.
+- Câu qua cổng đúng dạng sau phân xử khi MỌI chỗ lệch phía máy được QC chọn trùng phiếu và MỌI ý không khớp phía trọng tài qua. Chọn "mã khác" là trượt. Một lượt, không hỏi lại.
+- Người phân xử: (QC) June, model Opus; không làm trọng tài và không đọc câu của T3.
+- Số chính thức: cổng đúng dạng = số thô cộng các câu qua phân xử; đạt trọn tính lại với cổng đúng dạng chính thức, năm cổng còn lại giữ nguyên.
+- Mẫu 30 câu cho QC đọc rút từ danh sách đạt trọn CHÍNH THỨC: xếp mã theo bảng chữ cái, xáo một lần bằng `random.Random('20261229-T3')`; mỗi nhóm lấy 3 mã đứng đầu theo thứ tự đã xáo; nhóm thiếu thì lấy hết, phần thiếu bù bằng các mã chưa được chọn đứng sớm nhất trong thứ tự đã xáo. Hai QC đọc, model Opus như lượt trước, mỗi người 15 câu (mã ở vị trí lẻ và chẵn của danh sách đã chọn, xếp theo bảng chữ cái).
+- Công cụ: `aigen/phanxu.py` (Tech Lead Ben), viết và tự kiểm trên lượt thử CŨ (`t-do2-sonnet`); người viết không mở đầu ra của T3.
+
 **Ngưỡng** (giữ nguyên như lượt trước): đúng khuôn từ 57 / 60; đúng dạng từ 54 / 60; đạt trọn từ 48 / 60; QC đọc 30 câu: 0 câu sai đáp án; mọi câu trắc nghiệm đặt phương án đúng ở chữ phiếu ghi và trọng tài thấy đúng một phương án đúng.
 
 **Nếu T3 không đạt ngưỡng:** báo đúng số; không sửa lệnh rồi đo lại trên T3.
@@ -433,3 +444,4 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 | v1.06 | 2026-12-29 | B9.12: thêm luật phân xử cổng đúng dạng cho T3 (QC thứ ba chọn mã mà không biết bên nào nói gì; số chính thức là số sau phân xử, số thô in kèm) và cách bù mẫu QC; ghi 29/12/2026 14:57, trước khi có đầu ra của T3 | (Delivery Lead) Jarvis |
 | v1.07 | 2026-12-29 | B9.12 (29/12/2026 15:01, trước khi đo): giữ nguyên bộ luật máy v1.02 và lệnh chấm v1.01 cho lượt đo T3 (không sửa bộ luật, không làm cham_cau.v1.02), để thước đo giống lượt trước; hai việc đó chuyển thành việc sau | (Delivery Lead) Jarvis |
 | v1.08 | 2026-12-29 | B9.12 (29/12/2026 15:02, trước khi đo): sửa cho đúng lý do hoãn sửa bộ luật máy sau khi tra mã (app không có bộ gắn nhãn câu bằng Java; cái dùng chung là `taxonomy.json` với bộ đọc câu hỏi `LegoParser.java`) | (Delivery Lead) Jarvis |
+| v1.09 | 2026-12-29 | B9.12 (29/12/2026 15:13, đã có đầu ra thô của T3 nhưng chưa chấm, chưa mở): thêm đoạn "Cách thi hành luật phân xử" (chỗ lệch phía máy, phía trọng tài, QC nhận gì, luật qua, người phân xử, cách rút mẫu 30 câu, công cụ) | (Delivery Lead) Jarvis |
