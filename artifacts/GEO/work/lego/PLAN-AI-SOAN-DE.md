@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.15 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.16 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -477,6 +477,25 @@ Cách thử: A. *Giấu dạng:* chọn dạng ĐANG có trong kho, giấu thẻ
 
 Tiền, ước lại: thi giải 200 bài 3–8; giấu dạng 10 dạng × 10 yêu cầu, tối đa 3 vòng 12–25; đo cuối 100 yêu cầu 5–10; dạng lạ thật 30 yêu cầu 2–3. Cộng 22–46 USD. Trần 100 cộng dồn giữ nguyên, chờ H-26.
 
+**Cách validate đã chốt hướng (30/12/2026 00:33, lời Harry; thắng các đoạn trên của B10 khi lệch).** Dùng bài CÓ trong kho, có đáp án và lời giải tài liệu, coi như chưa có trong hệ thống; phủ đủ các dạng hiện có rồi mới sang dạng ngoài. Đáp án và lời giải bắt buộc đúng; bài không có đáp án thì phải kết luận là không có.
+
+- *Dạng* = mã câu hỏi (C và O) trong kho, khoảng 50. Mỗi dạng lấy nhiều hình, đáy, quan hệ khác nhau.
+- *Đầu vào:* yêu cầu bằng lời như thầy cô gõ, lập từ bài thật: dạng, hình, số liệu, điều hỏi. AI không được thấy bài gốc; bài gốc không nằm trong mẫu gửi kèm.
+- *So với kho:* đáp số trùng tài liệu (so bằng luật, vì giữ nguyên số liệu); đề hỏi đúng điều và đủ dữ kiện như bài gốc; lời giải ra đúng kết quả, không sai bước.
+- *Bản mô tả bài (bước 3):* MỘT khung chung cho mọi dạng: ý thầy cô, lớp, loại câu, hình, dữ kiện, điều hỏi, dạng gần nhất, bài mẫu, kiến thức, chỗ còn thiếu. Dạng khác nhau chỉ khác phần tài liệu gửi kèm.
+
+| Chặng | Lượt soạn | Ước (USD) | Đi tiếp khi |
+|---|---|---|---|
+| 1. Chọn model bước 3: Haiku, Sonnet, Opus trên cùng 50 yêu cầu | 150 | 7–15 | chọn model rẻ nhất không thua model tốt nhất quá 1 câu |
+| 2. Chỉnh lệnh trên 100 bài, tối đa 3 vòng | 200 | 9–20 | số đạt tăng, câu đang đạt không hỏng |
+| 3. Đo cuối: 50 dạng × 8 bài mới | 400 | 18–40 | đạt từ 380 / 400; đáp số sai không quá 4 câu |
+| 4. Chạy lặp: 50 yêu cầu × thêm 4 lần | 200 | 9–20 | từ 48 / 50 yêu cầu đạt cả 5 lần |
+| 5. Bẫy: thiếu dữ kiện, mâu thuẫn, không có đáp án | 50 | 2–5 | kết luận đúng từ 48 / 50 |
+| 6. Dạng có câu trượt: đo thêm cho đủ 20 lượt | khoảng 200 | 9–20 | dạng dưới 90 % thì thêm gói luật riêng hoặc đổi model, chưa mở |
+| 7. Dạng ngoài kho, giáo viên đánh giá | 50 | 2–5 | báo tỉ lệ, chưa đặt ngưỡng |
+
+Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD cộng dồn (gồm 7,70). Fable (giá khoảng 4 lần Sonnet) chỉ thử ở dạng mà Opus vẫn trượt. Chờ Harry đồng ý (H-26).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -496,3 +515,4 @@ Tiền, ước lại: thi giải 200 bài 3–8; giấu dạng 10 dạng × 10 y
 | v1.13 | 2026-12-30 | 30/12/2026 00:25: B10 đổi thước chuẩn sang đáp án tài liệu và đáp án máy tính, thêm lõi chung + gói luật theo dạng, cách xử lý đề ngoài dạng (lời Harry) | (Delivery Lead) Jarvis Main |
 | v1.14 | 2026-12-30 | 30/12/2026 00:26: bỏ thước "đổi số có đáp án do máy tính", thay bằng viết lại bài thật giữ số liệu; không xây máy giải (lời Harry) | (Delivery Lead) Jarvis Main |
 | v1.15 | 2026-12-30 | 30/12/2026 00:28: B10 đổi trọng tâm: dạng có sẵn thì tìm kho, AI chỉ soạn dạng chưa có; thử bằng cách giấu dạng; ước tiền giảm còn 22–46 USD (lời Harry) | (Delivery Lead) Jarvis Main |
+| v1.16 | 2026-12-30 | 30/12/2026 00:33: B10 chốt hướng validate bằng bài thật có đáp án, phủ đủ khoảng 50 dạng, chạy lặp, bài bẫy; 1.250 lượt, 56–125 USD (lời Harry) | (Delivery Lead) Jarvis Main |
