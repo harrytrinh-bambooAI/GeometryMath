@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.06 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.07 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -378,7 +378,7 @@ Báo cáo đầy đủ: `aigen/REPORT-AI-GEN.md` v1.01 (đã soát độc lập:
 Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final prompt". Ý hiểu: đưa bộ lệnh vào app, và làm tiếp tới khi có bản lệnh cuối.
 
 **Bản lệnh cuối là gì** (đủ cả ba):
-- F1. Chữ lệnh soạn và lệnh chấm đóng băng theo mã băm. Ứng viên: `soan_cau.v1.03` giữ nguyên chữ; lệnh chấm lên `cham_cau.v1.02` nếu bản sửa qua được luật giữ bên dưới, nếu không thì giữ `cham_cau.v1.01`.
+- F1. Chữ lệnh soạn và lệnh chấm đóng băng theo mã băm. Ứng viên: `soan_cau.v1.03` và `cham_cau.v1.01`, cả hai giữ nguyên chữ (sửa lúc 29/12/2026 15:01, trước khi đo: không làm `cham_cau.v1.02` trong lượt này, để bộ lệnh được đo đúng là bộ đã chốt; việc làm rõ bốn loại nhãn mập mờ để sau). Chỉ đổi chữ nếu bản thiết kế phần app chỉ ra chỗ bắt buộc.
 - F2. Chính bản đóng băng đó được đo MỘT lần qua API thật trên bộ thử mới T3 và đạt ngưỡng.
 - F3. Luồng "Tạo mới với AI" của app chạy đúng bộ lệnh đó kèm bốn cổng app chặn được (đúng khuôn, máy tính lại, giải độc lập, dò trùng); `make verify` xanh; có lượt thử khói qua app bằng AI thật.
 
@@ -395,11 +395,9 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 - Mỗi câu trượt số thô được một QC thứ ba phân xử. QC chỉ nhận đề AI viết và bảng mã của đúng lớp nhãn đang lệch; tự chọn một mã trong danh sách các mã đang tranh chấp (xếp theo bảng chữ cái, không ghi mã nào của ai) hoặc chọn "mã khác". QC không được biết phiếu, máy hay trọng tài nói gì.
 - QC chọn trùng mã của phiếu thì câu qua cổng đúng dạng sau phân xử; chọn mã khác thì trượt.
 - Số CHÍNH THỨC của cổng đúng dạng và của "đạt trọn" trên T3 là số sau phân xử; ngưỡng 54 và 48 áp cho số này. Số thô in bên cạnh, kèm danh sách từng câu được phân xử, mã của từng bên và kết quả.
-- Ba lỗi đã biết của bộ luật máy (B045, B059, B048) được sửa trước khi chấm T3; phiên bản bộ luật ghi trong báo cáo.
+- Sửa lúc 29/12/2026 15:01, vẫn trước khi đo: bộ luật máy `tools/tag_input.py` GIỮ NGUYÊN bản v1.02 như lượt trước, để số thô của T3 so được với số thô của lượt trước. Ba lỗi đã biết của bộ luật (B045, B059, B048) không sửa trong lượt đo này: bộ luật Python đi đôi với bộ gắn nhãn Java của app qua tệp golden, sửa phải làm đồng bộ ở phần app (thẻ K-GEOSOL219, hoãn).
 
 **Ngưỡng** (giữ nguyên như lượt trước): đúng khuôn từ 57 / 60; đúng dạng từ 54 / 60; đạt trọn từ 48 / 60; QC đọc 30 câu: 0 câu sai đáp án; mọi câu trắc nghiệm đặt phương án đúng ở chữ phiếu ghi và trọng tài thấy đúng một phương án đúng.
-
-**Luật giữ cho `cham_cau.v1.02`** (đo bằng agent Opus trên 40 bài mốc chỉnh, phép đo 1): đáp án không dưới 40 / 40 hợp lệ và đúng như v1.01; nhãn câu hỏi không dưới 35 / 40. Đạt cả hai thì giữ v1.02, không thì giữ v1.01.
 
 **Nếu T3 không đạt ngưỡng:** báo đúng số; không sửa lệnh rồi đo lại trên T3.
 
@@ -433,3 +431,4 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 | v1.04 | 2026-12-29 | B9.11: nói rõ v1.03 được giữ theo luật riêng, khác luật dừng của B9.10 (37 so với 39); trỏ sang báo cáo v1.01 đã soát độc lập và LENH-CHOT v1.02 | (Delivery Lead) Jarvis |
 | v1.05 | 2026-12-29 | Harry duyệt H-22 (14:36). Thêm B9.12: định nghĩa bản lệnh cuối, bộ thử T3 (60 bài mới, dùng một lần), cách chấm, ngưỡng, luật giữ cho lệnh chấm v1.02, tiền; ghi trước khi đo | (Delivery Lead) Jarvis |
 | v1.06 | 2026-12-29 | B9.12: thêm luật phân xử cổng đúng dạng cho T3 (QC thứ ba chọn mã mà không biết bên nào nói gì; số chính thức là số sau phân xử, số thô in kèm) và cách bù mẫu QC; ghi 29/12/2026 14:57, trước khi có đầu ra của T3 | (Delivery Lead) Jarvis |
+| v1.07 | 2026-12-29 | B9.12 (29/12/2026 15:01, trước khi đo): giữ nguyên bộ luật máy v1.02 và lệnh chấm v1.01 cho lượt đo T3 (không sửa bộ luật, không làm cham_cau.v1.02), để thước đo giống lượt trước; hai việc đó chuyển thành việc sau | (Delivery Lead) Jarvis |
