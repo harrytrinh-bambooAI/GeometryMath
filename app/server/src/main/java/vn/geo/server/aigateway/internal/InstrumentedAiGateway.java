@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import vn.geo.server.aigateway.api.AiCallException;
 import vn.geo.server.aigateway.api.AiGateway;
 import vn.geo.server.aigateway.api.AiRequest;
 import vn.geo.server.aigateway.api.AiResponse;
@@ -69,6 +70,8 @@ public class InstrumentedAiGateway implements AiGateway {
    */
   public static final String REFUSAL_MESSAGE = "AI không xử lý được yêu cầu này.";
 
+  private static final Set<String> LENH_TASKS = Set.of(CauLenh.SOAN_TASK, CauLenh.CHAM_TASK);
+
   private static final Set<String> DRAFT_SCENE = Set.of("draft_ocr", "draft_read", "draft_build");
 
   private final AiProvider provider;
@@ -102,6 +105,12 @@ public class InstrumentedAiGateway implements AiGateway {
   }
 
   @Override
+  public String promptVersion(String task) {
+    String taskVersion = AnthropicPrompts.taskVersion(task);
+    return taskVersion != null ? taskVersion : settings.promptVersion();
+  }
+
+  @Override
   public String provider() {
     return provider.name();
   }
@@ -120,9 +129,12 @@ public class InstrumentedAiGateway implements AiGateway {
     }
     String outcome = "success";
     AuthPrincipal who = RequestContext.isAuthenticated() ? RequestContext.principal() : null;
-    String model = settings.model();
-    String taskVersion = AnthropicPrompts.taskVersion(request.task());
-    String promptVersion = taskVersion != null ? taskVersion : settings.promptVersion();
+    // lệnh đo riêng ghim model (CauLenh); nhà cung cấp giả lập giữ tên model của nó
+    String model =
+        "anthropic".equals(provider.name()) && LENH_TASKS.contains(request.task())
+            ? CauLenh.MODEL
+            : settings.model();
+    String promptVersion = promptVersion(request.task());
     Simulation sim =
         control.simulationFor(who == null ? null : who.userId().toString(), currentLane());
     String scenario =
@@ -143,15 +155,22 @@ public class InstrumentedAiGateway implements AiGateway {
     } catch (TimeoutException e) {
       future.cancel(true);
       outcome = "timeout";
-      throw new AppException(ErrorCode.TIMEOUT, "AI phản hồi quá thời gian cho phép.", e);
+      throw timedOut(e);
     } catch (ExecutionException e) {
       if (e.getCause() instanceof java.net.http.HttpTimeoutException) {
         outcome = "timeout"; // nhà cung cấp thật hết giờ ở mọi lần thử: cùng lỗi quá thời gian
-        throw new AppException(ErrorCode.TIMEOUT, "AI phản hồi quá thời gian cho phép.", e);
+        throw timedOut(e);
       }
       outcome = "error";
+      boolean retryable = true; // lỗi không rõ loại: coi là tạm thời
+      if (e.getCause() instanceof AiProvider.ProviderException failed) {
+        retryable = failed.retryable();
+        usage = failed.usage();
+        servedModel = failed.model();
+      }
       if (isRefusal(e.getCause())) {
-        throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, REFUSAL_MESSAGE, e);
+        throw new AiCallException(
+            ErrorCode.DEPENDENCY_UNAVAILABLE, REFUSAL_MESSAGE, e, retryable, true);
       }
       // không đưa thông điệp của nhà cung cấp ra ngoài (có thể chứa nội dung phản hồi thô)
       log.warn(
@@ -159,7 +178,8 @@ public class InstrumentedAiGateway implements AiGateway {
           provider.name(),
           request.task(),
           why(e.getCause()));
-      throw new AppException(ErrorCode.DEPENDENCY_UNAVAILABLE, "AI tạm thời chưa sẵn sàng.", e);
+      throw new AiCallException(
+          ErrorCode.DEPENDENCY_UNAVAILABLE, "AI tạm thời chưa sẵn sàng.", e, retryable, false);
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       outcome = "error";
@@ -193,6 +213,11 @@ public class InstrumentedAiGateway implements AiGateway {
     }
   }
 
+  private static AiCallException timedOut(Exception cause) {
+    return new AiCallException(
+        ErrorCode.TIMEOUT, "AI phản hồi quá thời gian cho phép.", cause, false, false);
+  }
+
   private void record(
       AuthPrincipal who,
       AiRequest request,
@@ -209,7 +234,10 @@ public class InstrumentedAiGateway implements AiGateway {
             ? "scene"
             : "draft_solve".equals(request.task())
                 ? "solution"
-                : PURPOSES.contains(request.task()) ? request.task() : "qa";
+                // hai việc soạn câu dùng mục đích có sẵn, phân biệt bằng prompt_version
+                : LENH_TASKS.contains(request.task())
+                    ? "lego_create"
+                    : PURPOSES.contains(request.task()) ? request.task() : "qa";
     String status =
         switch (outcome) {
           case "success" -> "ok";
@@ -229,7 +257,8 @@ public class InstrumentedAiGateway implements AiGateway {
                   ? tokens(request.prompt())
                   : usage.inputTokens() + usage.cacheReadTokens() + usage.cacheWriteTokens(),
               usage == null ? tokens(content) : usage.outputTokens(),
-              !"ok".equals(status) ? 0L : settings.costMicro(model, usage),
+              // lượt hỏng có usage thật vẫn tính tiền; không có usage thì 0
+              !"ok".equals(status) && usage == null ? 0L : settings.costMicro(model, usage),
               ms,
               status));
     } catch (RuntimeException e) {

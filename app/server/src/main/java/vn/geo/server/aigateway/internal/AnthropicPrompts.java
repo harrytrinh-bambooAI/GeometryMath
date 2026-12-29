@@ -317,6 +317,8 @@ public final class AnthropicPrompts {
     return switch (task == null ? "" : task) {
       case "lesson_plan", "lesson_patch" -> LESSON_PLAN_VERSION;
       case "draft_ocr", "lego_create" -> "a3";
+      case CauLenh.SOAN_TASK -> CauLenh.SOAN_VERSION;
+      case CauLenh.CHAM_TASK -> CauLenh.CHAM_VERSION;
       default -> null;
     };
   }
@@ -658,6 +660,8 @@ public final class AnthropicPrompts {
       // --- T-261128-78 (FIX-UAT) ---
       case "draft_ocr", "draft_read", "draft_build", "draft_solve" -> true;
       case "lego_understand", "lego_create" -> true;
+      // chữ lệnh và khuôn của hai việc này ở CauLenh
+      case CauLenh.SOAN_TASK, CauLenh.CHAM_TASK -> true;
       default -> false;
     };
   }

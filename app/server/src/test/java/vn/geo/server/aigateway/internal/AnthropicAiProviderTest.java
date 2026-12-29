@@ -20,6 +20,7 @@ import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.core.io.ClassPathResource;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
+import vn.geo.server.aigateway.api.AiCallException;
 import vn.geo.server.aigateway.api.AiRequest;
 import vn.geo.server.aigateway.internal.FakeAnthropic.Reply;
 import vn.geo.server.common.error.AppException;
@@ -373,5 +374,171 @@ class AnthropicAiProviderTest {
             new java.io.ByteArrayInputStream(
                 java.util.Base64.getDecoder().decode(source.path("data").asString())));
     assertThat(sent.getWidth()).isBetween(1000, 2576);
+  }
+
+  // ------------------------------------------------------------------ BE-1: soan_cau, cham_cau
+
+  private static List<String> keys(JsonNode n) {
+    return List.copyOf(n.propertyNames());
+  }
+
+  @Test
+  void cauTasksSendExactlyTheMeasuredParameters() throws Exception {
+    var cau = new CauLenh();
+    for (String task : List.of("soan_cau", "cham_cau")) {
+      fake.enqueue(Reply.ok(FakeAnthropic.message("{\"b\":1,\"a\":2}", 100, 200)));
+      var r = gateway().complete(new AiRequest(task, "Tin " + task));
+      assertThat(r.content()).isEqualTo("{\"b\":1,\"a\":2}");
+      var seen = fake.seen().get(fake.seen().size() - 1);
+      assertThat(seen.header("anthropic-beta")).as(task).isNull();
+      JsonNode body = mapper.readTree(seen.body());
+      // props của ca kiểm đặt maxTokens 4000, fallbacks default: hai việc này không theo cấu hình
+      assertThat(keys(body))
+          .containsExactly("model", "max_tokens", "system", "messages", "output_config");
+      assertThat(body.path("model").asString()).isEqualTo("claude-sonnet-5-6");
+      assertThat(body.path("max_tokens").asInt()).isEqualTo(16_000);
+      JsonNode sys = body.path("system").get(0);
+      assertThat(sys.path("text").asString()).isEqualTo(cau.get(task).system());
+      assertThat(sys.path("cache_control").path("type").asString()).isEqualTo("ephemeral");
+      JsonNode msg = body.path("messages").get(0);
+      assertThat(msg.path("content").asString()).isEqualTo("Tin " + task);
+      JsonNode out = body.path("output_config");
+      assertThat(keys(out)).containsExactly("effort", "format");
+      assertThat(out.path("effort").asString()).isEqualTo("medium");
+      assertThat(out.path("format").path("type").asString()).isEqualTo("json_schema");
+      assertThat(out.path("format").path("schema")).isEqualTo(cau.get(task).schema());
+      assertThat(out.path("format").path("schema").has("$schema")).isFalse();
+    }
+    assertThat(logged)
+        .extracting(AiCallLog.Entry::purpose)
+        .containsExactly("lego_create", "lego_create");
+    assertThat(logged)
+        .extracting(AiCallLog.Entry::promptVersion)
+        .containsExactly("soan_cau.v1.03", "cham_cau.v1.01");
+  }
+
+  @Test
+  void cauTasksWaitNinetySecondsOtherTasksKeepTheConfiguredAttempt() {
+    var provider = new AnthropicAiProvider(props(Duration.ofSeconds(5), Duration.ofSeconds(2), 0));
+    assertThat(provider.request("{}", "soan_cau").timeout()).contains(Duration.ofSeconds(90));
+    assertThat(provider.request("{}", "cham_cau").timeout()).contains(Duration.ofSeconds(90));
+    assertThat(provider.request("{}", "lego_create").timeout()).contains(Duration.ofSeconds(2));
+  }
+
+  @Test
+  void cauTasksIgnoreTheConfiguredModel() {
+    var base = props(Duration.ofSeconds(5), Duration.ofSeconds(2), 0);
+    var other =
+        new AiProperties(
+            base.provider(),
+            base.timeout(),
+            Duration.ZERO,
+            "claude-opus-5-5",
+            null,
+            null,
+            KEY,
+            base.anthropic(),
+            base.pricing());
+    fake.enqueue(Reply.status(400, "invalid_request_error"));
+    assertThatThrownBy(() -> gateway(other).complete(new AiRequest("soan_cau", "x")))
+        .isInstanceOf(AiCallException.class);
+    assertThat(mapper.readTree(fake.seen().get(0).body()).path("model").asString())
+        .isEqualTo("claude-sonnet-5-6");
+    assertThat(logged.get(0).model()).isEqualTo("claude-sonnet-5-6");
+  }
+
+  /** Việc cũ: thân yêu cầu giữ nguyên từng byte như trước khi thêm hai việc mới. */
+  @Test
+  void legacyTaskBodyIsByteForByteUnchanged() {
+    var base = props(Duration.ofSeconds(5), Duration.ofSeconds(2), 0);
+    var a = base.anthropic();
+    var medium =
+        new AiProperties(
+            base.provider(),
+            base.timeout(),
+            Duration.ZERO,
+            null,
+            null,
+            null,
+            KEY,
+            new AiProperties.Anthropic(
+                a.baseUrl(),
+                null,
+                16000,
+                a.attemptTimeout(),
+                0,
+                a.retryBackoff(),
+                "default",
+                "medium"),
+            base.pricing());
+    fake.enqueue(Reply.ok(FakeAnthropic.message("{\"stem\":\"x\"}", 1, 1)));
+    gateway(medium).complete(new AiRequest("lego_create", "Đề: x"));
+    assertThat(fake.seen().get(0).body())
+        .isEqualTo(
+            "{\"model\":\"claude-sonnet-5-6\",\"max_tokens\":16000,\"system\":[{\"type\":\"text\",\"text\":"
+                + mapper.writeValueAsString(AnthropicPrompts.LEGO_CREATE)
+                + ",\"cache_control\":{\"type\":\"ephemeral\"}}],\"messages\":[{\"role\":\"user\","
+                + "\"content\":[{\"type\":\"text\",\"text\":\"Đề: x\"}]}],"
+                + "\"output_config\":{\"effort\":\"medium\"},\"fallbacks\":\"default\"}");
+    assertThat(fake.seen().get(0).header("anthropic-beta"))
+        .isEqualTo(AnthropicAiProvider.FALLBACK_BETA);
+    assertThat(logged.get(0).promptVersion()).isEqualTo("a3");
+  }
+
+  @Test
+  void failedTurnRecordsRealTokensAndCostAndIsRetryable() {
+    for (String stop : List.of("max_tokens", "refusal", "schema_enforcement_failed")) {
+      logged.clear();
+      fake.enqueue(Reply.ok(FakeAnthropic.message("{\"a", 1200, 300, stop)));
+      assertThatThrownBy(() -> gateway().complete(new AiRequest("soan_cau", "x")))
+          .as(stop)
+          .isInstanceOfSatisfying(
+              AiCallException.class,
+              e -> {
+                assertThat(e.code()).isEqualTo(ErrorCode.DEPENDENCY_UNAVAILABLE);
+                assertThat(e.retryable()).isTrue();
+                assertThat(e.refusal()).isEqualTo("refusal".equals(stop));
+              });
+      assertThat(logged)
+          .singleElement()
+          .satisfies(e -> {
+            assertThat(e.status()).isEqualTo("error");
+            assertThat(e.tokensIn()).isEqualTo(1200);
+            assertThat(e.tokensOut()).isEqualTo(300);
+            assertThat(e.costMicro()).isEqualTo(5400);
+          });
+    }
+  }
+
+  /** Lượt 200 nhưng chữ không phải JSON cũng đã tốn tiền, áp cho cả việc cũ. */
+  @Test
+  void unreadableOutputStillRecordsItsCost() {
+    fake.enqueue(Reply.ok(FakeAnthropic.message("không phải JSON", 1200, 300)));
+    assertThatThrownBy(() -> gateway().complete(new AiRequest("hint", "x")))
+        .isInstanceOfSatisfying(AiCallException.class, e -> assertThat(e.retryable()).isTrue());
+    assertThat(logged.get(0).costMicro()).isEqualTo(5400);
+  }
+
+  @Test
+  void retryableFlagSeparatesTransientFromMisconfiguration() {
+    for (int status : List.of(400, 401, 403, 404)) {
+      fake.enqueue(Reply.status(status, "invalid_request_error"));
+      assertThatThrownBy(() -> gateway().complete(new AiRequest("soan_cau", "x")))
+          .as("HTTP " + status)
+          .isInstanceOfSatisfying(AiCallException.class, e -> assertThat(e.retryable()).isFalse());
+    }
+    fake.fallback(Reply.status(529, "overloaded_error"));
+    assertThatThrownBy(() -> gateway().complete(new AiRequest("soan_cau", "x")))
+        .isInstanceOfSatisfying(AiCallException.class, e -> assertThat(e.retryable()).isTrue());
+    assertThat(logged).allSatisfy(e -> assertThat(e.costMicro()).isZero());
+    fake.fallback(new Reply(200, FakeAnthropic.message("{}", 1, 1), Map.of(), 1_500));
+    var gw = gateway(props(Duration.ofMillis(300), Duration.ofSeconds(2), 0));
+    assertThatThrownBy(() -> gw.complete(new AiRequest("hint", "x")))
+        .isInstanceOfSatisfying(
+            AiCallException.class,
+            e -> {
+              assertThat(e.code()).isEqualTo(ErrorCode.TIMEOUT);
+              assertThat(e.retryable()).isFalse();
+            });
   }
 }

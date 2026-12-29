@@ -35,6 +35,38 @@ public interface AiProvider {
   record Usage(int inputTokens, int outputTokens, int cacheReadTokens, int cacheWriteTokens) {}
 
   /**
+   * Lỗi của một lượt gọi mà nhà cung cấp biết rõ: kèm token thật (nếu lượt đó đã được tính tiền) và
+   * cờ "gọi lại có thể đạt".
+   */
+  class ProviderException extends RuntimeException {
+    private final boolean retryable;
+    private final transient Usage usage;
+    private final String model;
+
+    ProviderException(
+        String message, Throwable cause, boolean retryable, Usage usage, String model) {
+      super(message, cause);
+      this.retryable = retryable;
+      this.usage = usage;
+      this.model = model;
+    }
+
+    boolean retryable() {
+      return retryable;
+    }
+
+    /** Token của lượt hỏng; null = không có. */
+    Usage usage() {
+      return usage;
+    }
+
+    /** Model thực trả lời; null = dùng model đã yêu cầu. */
+    String model() {
+      return model;
+    }
+  }
+
+  /**
    * Nội dung gửi nhà cung cấp.
    *
    * @param task mục đích (qa, solution, scene, hint, lecture)

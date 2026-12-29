@@ -91,4 +91,20 @@ class AiGatewayTest {
             e -> assertThat(e.code()).isEqualTo(ErrorCode.DEPENDENCY_UNAVAILABLE));
     assertThat(meters.get("geo.ai.calls").tag("outcome", "error").counter().count()).isEqualTo(1.0);
   }
+
+  @Test
+  void promptVersionPerTaskFallsBackToTheGeneralOne() {
+    var props = new AiProperties("mock", null, null);
+    var gw =
+        new InstrumentedAiGateway(
+            new MockAiProvider(props, new MockAiControl()),
+            new AiSettings(props),
+            new SimpleMeterRegistry(),
+            LOG,
+            new MockAiControl());
+    assertThat(gw.promptVersion("soan_cau")).isEqualTo("soan_cau.v1.03");
+    assertThat(gw.promptVersion("cham_cau")).isEqualTo("cham_cau.v1.01");
+    assertThat(gw.promptVersion("lego_create")).isEqualTo("a3");
+    assertThat(gw.promptVersion("hint")).isEqualTo("p1");
+  }
 }

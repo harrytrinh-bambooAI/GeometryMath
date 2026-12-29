@@ -29,4 +29,9 @@ public interface AiGateway {
   default String promptVersion() {
     return "unknown";
   }
+
+  /** Phiên bản prompt của một việc (việc có lệnh đo riêng), mặc định là phiên bản chung. */
+  default String promptVersion(String task) {
+    return promptVersion();
+  }
 }

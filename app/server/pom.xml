@@ -126,6 +126,17 @@
         </includes>
         <targetPath>lego</targetPath>
       </resource>
+      <!-- K-GEOSOL220: lệnh và khuôn AI soạn câu, lấy thẳng từ thư mục đã đo; CauLenh kiểm mã băm. Không filtering -->
+      <resource>
+        <directory>${project.basedir}/../../artifacts/GEO/work/lego/aigen</directory>
+        <includes>
+          <include>prompts/out/soan_cau.v1.03.system.txt</include>
+          <include>prompts/out/cham_cau.v1.01.system.txt</include>
+          <include>cau.v1.schema.json</include>
+          <include>cham.v1.schema.json</include>
+        </includes>
+        <targetPath>lego/aigen</targetPath>
+      </resource>
     </resources>
     <plugins>
       <plugin>

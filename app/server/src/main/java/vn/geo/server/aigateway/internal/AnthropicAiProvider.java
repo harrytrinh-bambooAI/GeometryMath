@@ -21,6 +21,7 @@ import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
@@ -58,13 +59,20 @@ public class AnthropicAiProvider implements AiProvider {
   private final JsonMapper mapper = JsonMapper.builder().build();
   private final HttpClient http;
   private final String lectures;
+  private final CauLenh cau;
 
-  public AnthropicAiProvider(AiProperties props) {
+  AnthropicAiProvider(AiProperties props) {
+    this(props, new CauLenh());
+  }
+
+  @Autowired
+  public AnthropicAiProvider(AiProperties props, CauLenh cau) {
     if (props.apiKey() == null || props.apiKey().isBlank()) {
       throw new IllegalStateException(
           "GEO_AI_API_KEY (geo.ai.api-key) chưa đặt; bắt buộc khi geo.ai.provider=anthropic.");
     }
     this.props = props;
+    this.cau = cau;
     this.cfg = props.anthropic();
     this.apiKey = props.apiKey().strip();
     this.http =
@@ -92,12 +100,15 @@ public class AnthropicAiProvider implements AiProvider {
     for (int attempt = 0; ; attempt++) {
       HttpResponse<String> resp;
       try {
-        resp = http.send(request(body), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        resp =
+            http.send(
+                request(body, call.task()),
+                HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
       } catch (HttpTimeoutException e) {
         throw e; // quá thời gian một lần gọi: không thử lại (trần tổng ở cổng)
       } catch (IOException e) {
         if (attempt >= maxRetries) {
-          throw new AnthropicException("lỗi mạng sau " + (attempt + 1) + " lần thử", e);
+          throw new AnthropicException("lỗi mạng sau " + (attempt + 1) + " lần thử", e, true);
         }
         log.info("AI anthropic lỗi mạng, thử lại {}/{}", attempt + 1, maxRetries);
         Thread.sleep(backoff(attempt, null).toMillis());
@@ -120,13 +131,19 @@ public class AnthropicAiProvider implements AiProvider {
         Thread.sleep(wait.toMillis());
         continue;
       }
-      throw new AnthropicException("HTTP " + status + " (" + type + ")", null);
+      // 429/5xx là tạm thời; mã khác (400, 401, 403, 404…) là sai cấu hình, gọi lại vô ích
+      throw new AnthropicException(
+          "HTTP " + status + " (" + type + ")", null, status == 429 || status >= 500);
     }
   }
 
   // ------------------------------------------------------------------ yêu cầu
 
   ObjectNode requestBody(ProviderCall call) {
+    CauLenh.Lenh lenh = cau.get(call.task());
+    if (lenh != null) {
+      return lenhBody(lenh, call.prompt());
+    }
     ObjectNode b = mapper.createObjectNode();
     b.put("model", call.model());
     b.put("max_tokens", cfg.maxTokens());
@@ -165,15 +182,38 @@ public class AnthropicAiProvider implements AiProvider {
     return b;
   }
 
-  private HttpRequest request(String body) {
+  /**
+   * Thân yêu cầu của việc có lệnh đo riêng: đúng các tham số của {@code run_api.py}, không gì thêm.
+   */
+  private ObjectNode lenhBody(CauLenh.Lenh lenh, String prompt) {
+    ObjectNode b = mapper.createObjectNode();
+    b.put("model", lenh.model());
+    b.put("max_tokens", lenh.maxTokens());
+    ObjectNode sys = b.putArray("system").addObject();
+    sys.put("type", "text");
+    sys.put("text", lenh.system());
+    sys.putObject("cache_control").put("type", "ephemeral");
+    ObjectNode msg = b.putArray("messages").addObject();
+    msg.put("role", "user");
+    msg.put("content", prompt == null ? "" : prompt);
+    ObjectNode out = b.putObject("output_config");
+    out.put("effort", lenh.effort());
+    ObjectNode format = out.putObject("format");
+    format.put("type", "json_schema");
+    format.set("schema", lenh.schema().deepCopy());
+    return b;
+  }
+
+  HttpRequest request(String body, String task) {
+    CauLenh.Lenh lenh = cau.get(task);
     HttpRequest.Builder r =
         HttpRequest.newBuilder(URI.create(cfg.baseUrl() + "/v1/messages"))
-            .timeout(cfg.attemptTimeout())
+            .timeout(lenh == null ? cfg.attemptTimeout() : lenh.attemptTimeout())
             .header("content-type", "application/json")
             .header("x-api-key", apiKey)
             .header("anthropic-version", cfg.apiVersion())
             .POST(HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8));
-    if (!cfg.fallbacks().isBlank()) {
+    if (lenh == null && !cfg.fallbacks().isBlank()) {
       r.header("anthropic-beta", FALLBACK_BETA);
     }
     return r.build();
@@ -247,7 +287,8 @@ public class AnthropicAiProvider implements AiProvider {
     if (h.length >= 12 && h[8] == 'W' && h[9] == 'E' && h[10] == 'B' && h[11] == 'P') {
       return "image/webp";
     }
-    throw new AnthropicException("định dạng ảnh không hỗ trợ (chỉ JPEG, PNG, GIF, WebP)", null);
+    throw new AnthropicException(
+        "định dạng ảnh không hỗ trợ (chỉ JPEG, PNG, GIF, WebP)", null, false);
   }
 
   private Duration backoff(int attempt, String retryAfter) {
@@ -269,28 +310,42 @@ public class AnthropicAiProvider implements AiProvider {
     try {
       root = mapper.readTree(body);
     } catch (JacksonException e) {
-      throw new AnthropicException("phản hồi không phải JSON", null);
+      throw new AnthropicException("phản hồi không phải JSON", null, true);
     }
     Usage usage = usage(root.path("usage"));
-    String stop = root.path("stop_reason").asString("");
-    if ("refusal".equals(stop)) {
-      throw new AnthropicException("AI từ chối yêu cầu (refusal)", null);
-    }
-    if ("max_tokens".equals(stop)) {
-      throw new AnthropicException("đầu ra bị cắt (max_tokens)", null);
-    }
-    if (!"end_turn".equals(stop)) {
-      // chỉ end_turn là câu trả lời trọn vẹn; lý do khác (kể cả mới thêm) coi là lỗi
-      throw new AnthropicException("AI dừng bất thường (stop_reason=" + stop + ")", null);
-    }
-    StringBuilder text = new StringBuilder();
-    for (JsonNode c : root.path("content")) {
-      if ("text".equals(c.path("type").asString(""))) {
-        text.append(c.path("text").asString(""));
-      }
-    }
     String served = root.path("model").asString("");
-    return new Result(normalize(task, text.toString()), usage, served.isBlank() ? null : served);
+    String model = served.isBlank() ? null : served;
+    if (cau.get(task) != null) {
+      // ai_call_log không có cột token đệm: ghi nhật ký để kiểm lưu đệm phần cố định
+      log.info(
+          "AI anthropic {}: token đệm đọc={} ghi={}",
+          task,
+          usage.cacheReadTokens(),
+          usage.cacheWriteTokens());
+    }
+    // lượt trả 200 đã tính tiền: mọi lỗi từ đây mang theo usage để cổng ghi token và chi phí thật
+    try {
+      String stop = root.path("stop_reason").asString("");
+      if ("refusal".equals(stop)) {
+        throw new AnthropicException("AI từ chối yêu cầu (refusal)", null, true);
+      }
+      if ("max_tokens".equals(stop)) {
+        throw new AnthropicException("đầu ra bị cắt (max_tokens)", null, true);
+      }
+      if (!"end_turn".equals(stop)) {
+        // chỉ end_turn là câu trả lời trọn vẹn; lý do khác (kể cả mới thêm) coi là lỗi
+        throw new AnthropicException("AI dừng bất thường (stop_reason=" + stop + ")", null, true);
+      }
+      StringBuilder text = new StringBuilder();
+      for (JsonNode c : root.path("content")) {
+        if ("text".equals(c.path("type").asString(""))) {
+          text.append(c.path("text").asString(""));
+        }
+      }
+      return new Result(normalize(task, text.toString()), usage, model);
+    } catch (AnthropicException e) {
+      throw e.billed(usage, model);
+    }
   }
 
   private static Usage usage(JsonNode u) {
@@ -316,7 +371,8 @@ public class AnthropicAiProvider implements AiProvider {
       return mapper.writeValueAsString(obj);
     }
     if (json) {
-      throw new AnthropicException("đầu ra của task " + task + " không phải đối tượng JSON", null);
+      throw new AnthropicException(
+          "đầu ra của task " + task + " không phải đối tượng JSON", null, true);
     }
     return t; // qa: văn bản thuần (TrackingService/PreviewService đọc được)
   }
@@ -344,9 +400,17 @@ public class AnthropicAiProvider implements AiProvider {
   }
 
   /** Lỗi của nhà cung cấp; thông điệp không chứa khóa hay nội dung phản hồi thô. */
-  static final class AnthropicException extends RuntimeException {
-    AnthropicException(String message, Throwable cause) {
-      super("anthropic: " + message, cause);
+  static final class AnthropicException extends ProviderException {
+    AnthropicException(String message, Throwable cause, boolean retryable) {
+      super("anthropic: " + message, cause, retryable, null, null);
+    }
+
+    private AnthropicException(AnthropicException e, Usage usage, String model) {
+      super(e.getMessage(), e.getCause(), e.retryable(), usage, model);
+    }
+
+    AnthropicException billed(Usage usage, String model) {
+      return new AnthropicException(this, usage, model);
     }
   }
 
