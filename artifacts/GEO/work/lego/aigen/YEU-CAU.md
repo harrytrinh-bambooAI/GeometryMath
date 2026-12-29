@@ -1,6 +1,6 @@
 # Yêu cầu bằng lời cho 68 bài T4C (K-GEOSOL263)
 
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Dữ liệu: `YEU-CAU-T4C.jsonl` (68 dòng, lập từ `BENCH-T4C.jsonl`). Kiểm: `python3 kiem_yeu_cau.py`.
 
@@ -60,3 +60,4 @@ Giới hạn: đây **không phải soát mù**. Người soát đã đọc đ�
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu: 68 yêu cầu, luật viết, bài gốc có vấn đề, tự soát 20 bài | (QC) Tiara |
+| v1.01 | 2026-12-30 | 30/12/2026 00:58: D012 ý a ghi rõ "mặt đáy lớn" theo bài giải mù của QC Alice | (Delivery Lead) Jarvis Main |

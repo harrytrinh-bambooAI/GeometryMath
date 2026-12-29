@@ -1,6 +1,6 @@
 # Soát 68 yêu cầu T4C bằng giải mù (K-GEOSOL265)
 
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Tệp: `GIAI-MU-T4C.jsonl` (bài giải, commit 0165556d, trước khi mở bài gốc) · `CHUAN-T4C.jsonl` (đáp án chuẩn đề nghị khoá).
 
@@ -58,3 +58,4 @@ Dữ kiện thừa, không đổi đáp số, giữ được: N ở D036; M, N, 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu: giải mù 68 bài, đối chiếu, đề nghị đáp án chuẩn | (QC) Alice |
+| v1.01 | 2026-12-30 | 30/12/2026 00:58: D012 đã sửa yêu cầu; D018 b nhận cả hai cách ghi; KHOÁ đáp án chuẩn trước khi gọi API | (Delivery Lead) Jarvis Main |
