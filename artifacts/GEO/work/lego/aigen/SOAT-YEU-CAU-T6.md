@@ -1,6 +1,6 @@
 # Soát 122 yêu cầu T6 (G001–G122) bằng giải mù (K-GEOSOL285)
 
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Tệp: `GIAI-MU-T6.jsonl` (bài giải, commit 3e8bc125, trước khi mở bài gốc) · `CHUAN-T6.jsonl` (đáp án chuẩn đề nghị khoá). Không đưa tệp này cho người viết lệnh AI.
 
@@ -81,3 +81,4 @@ Bỏ hai bài thì còn 120 bài tính điểm: dạng vectơ chỉ phương cò
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu: 122 bài giải mù, 121 khớp, 1 sửa (G001 b), 2 đề nghị bỏ (G020, G040) | (QC) Alice |
+| v1.01 | 2026-12-30 | 30/12/2026 02:01: Jarvis tính tay lại G001 b, đồng ý; đồng ý bỏ G020, G040. KHOÁ T6 | (Delivery Lead) Jarvis Main |

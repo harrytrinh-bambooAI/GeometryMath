@@ -1,0 +1,86 @@
+{
+ "phien_ban": "v1.00",
+ "khoa_luc": "2026-12-30 02:01",
+ "so_bai": 120,
+ "bo": [
+  "G020",
+  "G040"
+ ],
+ "lenh": "mo_ta_bai.v1.00 + soan_cau.v1.06, Haiku 5.5 rồi Sonnet 5.6, một lần, không chạy lại câu trượt",
+ "cau_dat": "đáp số khớp chuẩn (nhận theo điều kiện ở ly_do), đúng loại câu, đề đủ, lời giải không có lỗi nặng hay vừa",
+ "luat_dang": "gộp T4 + T6. Từ 11 bài trở lên và từ 90 % đạt: ĐẠT. Dưới 90 %: chưa mở. Dưới 11 bài: CHƯA KIỂM CHỨNG dù đạt hết",
+ "bai_theo_dang": {
+  "C.VEC.LUC": {
+   "T4": 1,
+   "T6": 0,
+   "tong": 1
+  },
+  "O.VEC": {
+   "T4": 1,
+   "T6": 1,
+   "tong": 2
+  },
+  "C.VEC": {
+   "T4": 2,
+   "T6": 16,
+   "tong": 18
+  },
+  "O.DT.VTCP": {
+   "T4": 2,
+   "T6": 17,
+   "tong": 19
+  },
+  "O.VEC.TCH": {
+   "T4": 2,
+   "T6": 14,
+   "tong": 16
+  },
+  "C.KC.DT-SS": {
+   "T4": 4,
+   "T6": 1,
+   "tong": 5
+  },
+  "O.HC-DX": {
+   "T4": 4,
+   "T6": 16,
+   "tong": 20
+  },
+  "O.MP.VTPT": {
+   "T4": 4,
+   "T6": 16,
+   "tong": 20
+  },
+  "C.MC.NOI": {
+   "T4": 0,
+   "T6": 4,
+   "tong": 4
+  },
+  "C.VT.THUA-NHAN": {
+   "T4": 0,
+   "T6": 0,
+   "tong": 0
+  },
+  "O.MC": {
+   "T4": 0,
+   "T6": 0,
+   "tong": 0
+  },
+  "O.VEC.LUC": {
+   "T4": 0,
+   "T6": 11,
+   "tong": 11
+  },
+  "O.MC.PT": {
+   "T4": 8,
+   "T6": 12,
+   "tong": 20
+  },
+  "O.VEC.TVH": {
+   "T4": 7,
+   "T6": 12,
+   "tong": 19
+  }
+ },
+ "yeu_cau_sha256": "98cd3cfacd6f7ca0",
+ "chuan_sha256": "ff54c919caa3930c"
+}
