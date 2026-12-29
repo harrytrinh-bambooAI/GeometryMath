@@ -87,7 +87,7 @@ export const canRecheck = (d: Draft) => !d.solution && !d.proposal;
 export type ViewKind = 'start' | 'unrecognized' | 'ask' | 'matched' | 'near' | 'grade-empty';
 export type Primary = 'send' | 'retry' | 'option' | 'use' | 'create' | 'solve' | 'accept' | 'finalize' | 'similar' | 'use-existing' | 'image' | 'confirm-image' | 'drop-grade' | 'change-conditions' | 'new';
 
-export const FACET_NAMES: Record<string, string> = { M: 'Miền', H: 'Hình', D: 'Đáy', Q: 'Quan hệ', E: 'Dữ kiện', C: 'Câu hỏi', G: 'Lớp' };
+export const FACET_NAMES: Record<string, string> = { M: 'Miền', H: 'Hình', D: 'Đáy', Q: 'Quan hệ', E: 'Dữ kiện', C: 'Câu hỏi', O: 'Câu hỏi toạ độ', P: 'Mặt', G: 'Lớp' };
 export const facetName = (facet: string) => FACET_NAMES[facet] ?? facet;
 
 export function viewKind(s: Session): ViewKind {

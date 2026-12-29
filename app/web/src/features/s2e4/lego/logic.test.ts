@@ -493,3 +493,10 @@ test('PO-132: câu mời ở màn 0 bài bỏ vế "hoặc tạo đề mới" kh
   assert.equal(noMatchHint(session()), 'Thầy cô đổi điều kiện.');
   assert.equal(noMatchHint(session({ actions: ['tao-moi'] })), 'Thầy cô đổi điều kiện, hoặc tạo đề mới.');
 });
+
+// K-GEOSOL256: mọi nhóm thẻ máy chủ đưa lên màn (LegoSessionService SHOWN + tầng đang hỏi, có P) đều có tên, không hiện mã trần
+test('tên nhóm thẻ: không nhóm nào hiện mã', () => {
+  assert.equal(facetName('O'), 'Câu hỏi toạ độ');
+  assert.equal(facetName('P'), 'Mặt');
+  for (const f of ['M', 'H', 'D', 'Q', 'E', 'C', 'O', 'G', 'P']) assert.notEqual(facetName(f), f, f);
+});
