@@ -1,6 +1,6 @@
 # Soát 81 yêu cầu T4 lô c (E163–E243) bằng giải mù (K-GEOSOL274)
 
-Phiên bản: v1.00 · 2026-12-30
+Phiên bản: v1.01 · 2026-12-30
 
 Tệp: `GIAI-MU-T4-c.jsonl` (bài giải, commit 6598063a, trước khi mở bài gốc) · `CHUAN-T4-c.jsonl` (đáp án chuẩn đề nghị khoá). Không đưa tệp này cho người viết lệnh AI.
 
@@ -83,3 +83,4 @@ Không đề nghị `bo` bài nào. Phần chọn cặp dựa vào so chữ đ�
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu: giải mù 81 bài, đối chiếu, đề nghị đáp án chuẩn | (QC) Alice |
+| v1.01 | 2026-12-30 | 30/12/2026 01:21: Jarvis tính tay lại E167 d và E207 b, đồng ý cả hai; bỏ E218 vì trùng D049 của bộ chỉnh. KHOÁ lô c | (Delivery Lead) Jarvis Main |
