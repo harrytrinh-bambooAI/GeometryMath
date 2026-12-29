@@ -36,6 +36,8 @@ final class MockCauReplies {
   private static final String SQUARE_VOLUME = "$\\dfrac{a^3}{3}$";
   private static final List<String> WRONG = List.of("$\\dfrac{a^3}{2}$", "$a^3$", "$2a^3$");
   private static final String ROOT2 = "a\\sqrt{2}";
+  // bằng a√2 nhưng dài hơn 100 ký tự: ô đáp số không chứa nổi (TC-CAU-49)
+  private static final String LONG_ROOT2 = ROOT2 + " + a - a".repeat(13);
   private static final List<String> TRUTH = List.of("Đ", "S", "Đ", "S");
   private static final Pattern PART = Pattern.compile("(?m)^([a-f])\\) ");
 
@@ -122,10 +124,16 @@ final class MockCauReplies {
     if (kind == Soan.SAI_DAY) {
       iso = !iso;
     }
-    return mapper.writeValueAsString(cau(phieu, iso, kind));
+    ObjectNode out = cau(phieu, iso, kind, name);
+    if (name.equals("cau:dat-chua-chac")) {
+      out.withArray("chua_chac").add("Số đo góc lấy theo độ.").add("Đơn vị độ dài là a.");
+    }
+    return mapper.writeValueAsString(out);
   }
 
-  private ObjectNode cau(JsonNode phieu, boolean iso, Soan kind) {
+  private ObjectNode cau(JsonNode phieu, boolean iso, Soan kind, String name) {
+    // đáp án còn chữ a mà đơn vị không phải a: máy tính lại được số, không so được đáp án
+    boolean khongSo = name.equals("cau:khong-so-duoc");
     String loai = phieu.path("loai_cau").asString();
     String base = iso ? ISO : SQUARE;
     ObjectNode out = mapper.createObjectNode();
@@ -140,7 +148,7 @@ final class MockCauReplies {
     bai.putArray("E");
     bai.putArray("X");
     ObjectNode may = out.putObject("kiem_may");
-    may.put("don_vi", "a");
+    may.put("don_vi", khongSo ? "so" : "a");
     points(may.putArray("diem"), iso, kind == Soan.SAI_MAY || kind == Soan.CHUA_CHAC ? 2 : 1);
     ArrayNode hoi = may.putArray("hoi");
     ArrayNode unsure = out.putArray("chua_chac");
@@ -168,9 +176,15 @@ final class MockCauReplies {
         }
       }
       case "TLN" -> {
-        out.put("de", base + " Tính số đo (độ) của góc giữa đường thẳng $SB$ và mặt đáy.");
-        y(ys, asked.path(0), "_", "", "so", "45");
-        hoi(hoi, "_", "goc_3_diem", 45).add("S").add("B").add("A");
+        if (khongSo) {
+          out.put("de", base + " Tính độ dài đoạn thẳng $SB$ theo $a$.");
+          y(ys, asked.path(0), "_", "", "bieu-thuc", ROOT2);
+          hoi(hoi, "_", "do_dai", 1.4142136).add("S").add("B");
+        } else {
+          out.put("de", base + " Tính số đo (độ) của góc giữa đường thẳng $SB$ và mặt đáy.");
+          y(ys, asked.path(0), "_", "", "so", "45");
+          hoi(hoi, "_", "goc_3_diem", 45).add("S").add("B").add("A");
+        }
       }
       case "DS" -> {
         out.put("de", base + " Xét tính đúng sai của các mệnh đề sau.");
@@ -193,7 +207,8 @@ final class MockCauReplies {
         for (int i = 0; i < count; i++) {
           String id = count == 1 ? "_" : String.valueOf((char) ('a' + i));
           String text = count == 1 ? "" : "Tính độ dài đoạn thẳng $SB$ theo cách " + (i + 1) + ".";
-          y(ys, asked.path(i), id, text, "bieu-thuc", ROOT2);
+          String value = name.equals("cau:dap-an-dai") ? LONG_ROOT2 : ROOT2;
+          y(ys, asked.path(i), id, text, "bieu-thuc", value);
         }
       }
     }
@@ -243,12 +258,17 @@ final class MockCauReplies {
   }
 
   private String cham(String prompt, String name, int n) {
+    boolean chamHongRoiLech = name.equals("cau:cham-hong-roi-lech");
+    if (chamHongRoiLech && n == 1) {
+      return "{}";
+    }
     if (name.equals("cau:cham-loi") || name.equals("cau:sai-may-cham-loi")) {
       throw new IllegalStateException("nhà cung cấp giả lập: lượt chấm lỗi");
     }
     boolean wrong =
         name.equals("cau:lech")
             || name.equals("cau:sai-may-lech")
+            || chamHongRoiLech
             || name.equals("cau:lech-1") && n == 1;
     boolean wrongB = name.equals("cau:lech-b");
     String loai = prompt.substring(prompt.indexOf("Loại câu: ") + 10).split(" ")[0];
@@ -271,11 +291,11 @@ final class MockCauReplies {
         solved(ys, "_", letter);
         chosen.add(letter);
       }
-      case "TLN" -> solved(ys, "_", wrong ? "30" : "45");
+      case "TLN" -> solved(ys, "_", wrong ? "30" : name.equals("cau:khong-so-duoc") ? ROOT2 : "45");
       case "DS" -> {
         for (int i = 0; i < 4; i++) {
           String value = TRUTH.get(i);
-          if (wrong || wrongB && i == 1) {
+          if (wrong || wrongB && i == 1 || name.equals("cau:lech-ab") && i < 2) {
             value = "Đ".equals(value) ? "S" : "Đ";
           }
           solved(ys, String.valueOf((char) ('a' + i)), value);
@@ -283,7 +303,8 @@ final class MockCauReplies {
       }
       default -> {
         List<String> ids = PART.matcher(prompt).results().map(m -> m.group(1)).toList();
-        (ids.isEmpty() ? List.of("_") : ids).forEach(id -> solved(ys, id, wrong ? "a" : ROOT2));
+        String right = name.equals("cau:dap-an-dai") ? LONG_ROOT2 : ROOT2;
+        (ids.isEmpty() ? List.of("_") : ids).forEach(id -> solved(ys, id, wrong ? "a" : right));
       }
     }
     ObjectNode bai = out.putObject("nhan_bai").put("M", "M.KHOI");

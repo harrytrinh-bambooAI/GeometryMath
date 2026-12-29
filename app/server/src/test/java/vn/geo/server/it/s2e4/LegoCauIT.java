@@ -733,4 +733,77 @@ class LegoCauIT extends AbstractE1IT {
     assertThat(s.path("layers").toString()).doesNotContain("\"O\"", "M.OXYZ");
     assertThat(actions(s)).contains("tao-moi");
   }
+
+  // ---- thẻ sửa B: kịch bản giả lập mới và móc xem phiếu (TEST-CAU-V1 mục 4)
+
+  private static final String OK_CHUA_SO =
+      "AI giải lại độc lập ra cùng đáp án. Máy chỉ tính lại được số liệu, chưa so được với đáp án,"
+          + " thầy cô nên xem kỹ.";
+
+  /** Phiên chuẩn đã gõ một tin rồi tạo với một kịch bản. */
+  private JsonNode typed(int tc, String scenario, String text) throws Exception {
+    hook(tc, "scenario", scenario);
+    String id = open(tc, DKC);
+    say(tc, id, text);
+    return act(tc, id, "create").path("draft");
+  }
+
+  @Test
+  void dapAnKhongSoDuocVaDatKemChuaChac() throws Exception {
+    draft(create(30, "cau:khong-so-duoc"), "ok", OK_CHUA_SO);
+    draft(typed(31, "cau:khong-so-duoc", "câu trả lời ngắn"), "ok", OK_CHUA_SO, GO_CHU);
+    draft(create(32, "cau:dat-chua-chac"), "ok", OK_MAY);
+    assertThat(soan()).isEqualTo(3);
+    assertThat(cham()).isEqualTo(3);
+  }
+
+  @Test
+  void lechHaiYVaLuotChamHongRoiLech() throws Exception {
+    draft(
+        typed(33, "cau:lech-ab", "cho câu đúng sai"),
+        "review",
+        "AI giải lại ra đáp án khác ở ý a, b.",
+        GO_CHU);
+    control.reset();
+    draft(create(34, "cau:cham-hong-roi-lech"), "review", "AI giải lại ra đáp án khác.");
+    assertThat(soan()).isEqualTo(1);
+    assertThat(cham()).isEqualTo(2);
+  }
+
+  @Test
+  void dapAnDaiThiODapSoDeTrong() throws Exception {
+    JsonNode d = typed(35, "cau:dap-an-dai", "tự luận");
+    draft(d, "review", "Câu tự luận: máy chưa kiểm được phần lập luận.", GO_CHU);
+    assertThat(d.path("answer").asString("")).isEmpty();
+    assertThat(d.path("solution").asString()).contains("a + a - a");
+  }
+
+  private JsonNode phieu(int tc) throws Exception {
+    return ok(get("/test-hooks/ai/phieu?userId=" + teacher(tc), null));
+  }
+
+  @Test
+  @DisplayName("B10: móc trả phiếu gần nhất, không chứa đề, lời giải, đáp án")
+  void mocXemPhieu() throws Exception {
+    create(36, "");
+    JsonNode p = phieu(36);
+    assertThat(p.path("loaiCau").asString()).isEqualTo("TN");
+    assertThat(p.path("mien").asString()).isEqualTo("M.KHOI");
+    assertThat(p.path("maHinh").asString()).startsWith("H.CHOP");
+    assertThat(p.path("maCauHoi").get(0).asString()).startsWith("C.");
+    assertThat(p.path("mucDo").asString()).isEqualTo("vua");
+    assertThat(p.path("maBaiKhuon").asString()).isNotBlank();
+    assertThat(p.path("baiKhuonChuongTrinhCu").asBoolean()).isFalse();
+    assertThat(p.propertyNames())
+        .containsExactlyInAnyOrder(
+            "loaiCau",
+            "mien",
+            "maHinh",
+            "maCauHoi",
+            "mucDo",
+            "maBaiKhuon",
+            "baiKhuonChuongTrinhCu");
+    assertThat(get("/test-hooks/ai/phieu?userId=" + UUID.randomUUID(), null).statusCode())
+        .isEqualTo(404);
+  }
 }

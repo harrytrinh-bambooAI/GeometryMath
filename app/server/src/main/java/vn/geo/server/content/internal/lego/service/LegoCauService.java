@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.LongSupplier;
 import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
@@ -81,6 +82,23 @@ public class LegoCauService {
   private static final String SAI_DIEU_KIEN =
       "AI đã ra đề hai lần vẫn sai điều kiện (%s) nên không nhận đề. Thầy cô bấm tạo lại, hoặc đổi"
           + " điều kiện.";
+
+  /** Phần của phiếu cho móc kiểm thử xem: chỉ mã, không chữ đề, lời giải, đáp án. */
+  public record PhieuGui(
+      String loaiCau,
+      String mien,
+      String maHinh,
+      List<String> maCauHoi,
+      String mucDo,
+      String maBaiKhuon,
+      boolean baiKhuonChuongTrinhCu) {}
+
+  /** Móc dev/test nghe phiếu vừa gửi lượt soạn; mặc định không làm gì. */
+  private Consumer<PhieuGui> ngheGui = p -> {};
+
+  public void ngheGui(Consumer<PhieuGui> nghe) {
+    this.ngheGui = nghe;
+  }
 
   /** Câu đem đưa cho thầy cô. {@code answer} null khi quá dài cho ô đáp số. */
   record Cau(
@@ -200,6 +218,8 @@ public class LegoCauService {
             .orElse(false);
     CauPhieu.Phieu phieu = lapPhieu.lap(layers, said, read, bai.map(this::khuonCua).orElse(null));
 
+    ngheGui.accept(gui(phieu, bai.orElse(null), baiCu));
+
     Ung best = null;
     CauSoDapAn.Cham cham = null;
     boolean daCham = false;
@@ -263,6 +283,19 @@ public class LegoCauService {
     }
     boolean cu = baiCu || chuongTrinhCu.test(CauKhuon.deBai(best.cau()));
     return ketQua(best, cham, typed, cu);
+  }
+
+  private static PhieuGui gui(CauPhieu.Phieu phieu, String bai, boolean baiCu) {
+    JsonNode j = phieu.json();
+    JsonNode dang = j.path("dang");
+    return new PhieuGui(
+        phieu.loaiCau(),
+        dang.path("M").asString(null),
+        dang.path("H").asString(null),
+        j.path("y").valueStream().map(y -> y.path("C").asString()).toList(),
+        j.path("do_dai_loi_giai").asString(),
+        bai,
+        baiCu);
   }
 
   private CauPhieu.Khuon khuonCua(String code) {

@@ -137,4 +137,30 @@ class AiGatewayTest {
         .isInstanceOfSatisfying(
             AppException.class, e -> assertThat(e.code()).isEqualTo(ErrorCode.TIMEOUT));
   }
+
+  @Test
+  void mockDelayIsReadForEveryCall() {
+    var props = new AiProperties("slow", Duration.ofSeconds(5), Duration.ZERO);
+    var seen = new java.util.ArrayList<Long>();
+    AiProvider recorder =
+        new AiProvider() {
+          public String name() {
+            return "slow";
+          }
+
+          public String complete(AiProvider.ProviderCall r) {
+            seen.add(r.delayMs());
+            return "{}";
+          }
+        };
+    var control = new MockAiControl();
+    var gw =
+        new InstrumentedAiGateway(
+            recorder, new AiSettings(props), new SimpleMeterRegistry(), LOG, control);
+    control.setDelay(null, null, 30_000L);
+    gw.complete(new AiRequest("soan_cau", "p"), Duration.ofSeconds(1));
+    control.setDelay(null, null, 1_000L);
+    gw.complete(new AiRequest("soan_cau", "p"), Duration.ofSeconds(1));
+    org.assertj.core.api.Assertions.assertThat(seen).containsExactly(30_000L, 1_000L);
+  }
 }
