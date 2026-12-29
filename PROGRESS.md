@@ -1,4 +1,4 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 29/12/2026 08:28
+# PROGRESS · GeometryMath (GEO) · cập nhật 29/12/2026 08:34
 Mục tiêu hiện tại: SOL-ALL GIAI ĐOẠN 4 (lời Harry 28/12 23:5x + trả lời 29/12 00:1x), 8 yêu cầu: (1) bài đã soạn vào kho; (2) lớp 11 / 12 là BỘ LỌC; (3) "AI soạn 100%" CHỈ cho bài AI soạn cả đề + đáp án + lời giải; (4) icon AI ở từng bước; (5) 128 bài chờ lời giải; (6) đẩy nhánh; (7) thử khoá API; (8) giải thích H-18 + kế hoạch `artifacts/GEO/work/lego/PLAN-AI-SOAN-DE.md` v1.00.
 TRẠNG THÁI: GIAI ĐOẠN 4 ĐÃ CHỐT 29/12/2026 08:28; nhánh `worktree-geo-input-lego` đã đẩy; báo cáo bảng 8 yêu cầu đã gửi Harry. Không còn agent hay tiến trình thử nào của phiên đang chạy.
 
@@ -19,11 +19,12 @@ NỢ CÓ TÊN (story v1.10, NỢ-SOL-S4-01…25): High 02 (đổi đáp số ở
 Bước tiếp theo (phiên mới, chờ Harry gõ Go): việc "ĐỢT KẾ SOL-S4 — trả bốn khoản nợ mức cao + ba mục thấp của bản soát lần 5" đã ghi 4 dòng ở `.claude/inbox.md` của repo chính; việc đầu tiên: giao PO chốt hành vi lưu lại bản lưu (ghi đè hay bản mới) cho NỢ-SOL-S4-22 + 02.
 AI soạn đề TỪ ĐẦU chặng 1 (100 lượt, 10–15 USD) CHỈ chạy khi Harry trả lời thẻ H-18 "chạy"; mặc định chưa chạy.
 Inbox còn: 2 việc (đợt kế SOL-S4; AI soạn đề từ đầu chờ H-18).
-Chờ Harry (`.claude/boards/OWNER.md` v1.29, 11 thẻ): H-18, H-19, H-20, H-21, H-03, H-06, H-07, H-08, H-10, H-12, H-14.
-Quyết định đã chốt: `.claude/DECISIONS.md` của repo chính (mới nhất 29/12/2026 08:28); bài học `.claude/LESSONS.md` L-01…L-17.
+Chờ Harry (`.claude/boards/OWNER.md` v1.30, 11 thẻ): H-18, H-19, H-20, H-21, H-03, H-06, H-07, H-08, H-10, H-12, H-14.
+Quyết định đã chốt: `.claude/DECISIONS.md` của repo chính (mới nhất 29/12/2026 08:34); bài học `.claude/LESSONS.md` L-01…L-18.
 Rủi ro / chặn:
 - AI thật chưa thử trên luồng soạn đề (mọi lượt kiểm dùng AI giả lập); 50 bài AI của lô bosung2 chưa ai đọc từng bước; 211 bài lớp "chưa chắc".
 - Bước triển khai bắt buộc: sau khi chạy di trú V894 phải nạp lại kho (`make lego-import`), kiểm `itemsWithFigure` = 597.
 - App thử (cổng 8095 / 5195) đã tắt 08:12. Cụm dev (postgres 54329, redis 6389) vẫn chạy, KHÔNG `make down` (phiên khác có thể dùng).
 - Thư mục chưa theo dõi `artifacts/GEO/evidence/MVP-METRICS-20261229-0134/` không rõ ai sinh: để nguyên. KHÔNG commit `artifacts/GEO/materials/input/solutions/COMPARE.jsonl`, `…/REPORT.md`, mp4 trong `artifacts/GEO/work/lego/demo/`, `.claude/queue.md.lock`.
+- Bảng việc `.claude/queue.md`: mọi thẻ của giai đoạn 4 đã done; 4 thẻ cũ đã nghiệm thu từ 28/12 (K-GEOSOL4, 5, 57, 58) còn ghi đang chạy vì công cụ không cho đóng (dòng kiểm ghi bằng lời), đã nêu trong thẻ H-21.
 - Mở phiên mới: gõ `đọc PROGRESS.md và làm tiếp`.
