@@ -1,6 +1,6 @@
 # Soát code app SOL-S4: lớp, lọc lớp, "AI soạn 100%", icon nguồn (K-GEOSOL121) · (Tech Lead) Ben
 
-Phiên bản: v1.03 · 2026-12-29
+Phiên bản: v1.04 · 2026-12-29
 
 Phạm vi: `git diff 19f667a..43fccc0 -- app` (commit app cuối: `1efa162`). Commit `9b6d3c9` (Justin, đọc `overrides`) vào sau lúc bắt đầu soát: chỉ đọc diff. Số dòng theo `43fccc0`. Chỉ báo lỗi, không sửa.
 
@@ -323,9 +323,57 @@ Lỗi có từ trước (không tính): `S/LegoSaveService.java:119-139`: "Dùng
 ### Phần chưa soát
 - Không chạy ca, không dựng máy chủ, không mở trình duyệt. Không soát tệp ca mới ngoài việc đọc ca khoá CR-S4-27, 28. "Kho của tôi" (s2e6) chỉ grep, không đọc màn chi tiết; in, xuất không đụng trong dải.
 
+## Soát lần 5 (v1.04)
+
+Phạm vi: `git diff fd14cf2..HEAD -- app/web/src app/server/src/main` (12 tệp, +166 −55; `50619df`, `73bc4bf`, `b3f70f6`, `d7d9587`; HEAD `14cf926`). Ca: `git diff fd14cf2..HEAD -- app/server/src/test app/e2e/tests/s2e4 …/logic.test.ts …/solution.test.ts`. Tiêu chí: PO v1.20 (PO-125, 126, 127), story v1.10 (BR-S4-19…22, AC-S4-161…183), hợp đồng v1.22 §14.8. Chỉ đọc mã và ca, không chạy gì. `S` = `app/server/src/main/java/vn/geo/server/content/internal/lego/service`, `W` = `app/web/src/features/s2e4/lego`, `A` = `app/server/src/main/java/vn/geo/server/content/internal/authoring/service`.
+
+**Tổng: lỗi mới nghiêm trọng 0 · cao 0 · vừa 0 · thấp 1 (CR-S4-35) · nghi ngờ 2 (NG-15, NG-16, thấp).**
+
+### Lỗi mới và nghi ngờ
+
+| Mã | Mức | Tệp:dòng | Mô tả | Lập luận / cách tái hiện | Hậu quả cho người dùng | Đề nghị sửa |
+|---|---|---|---|---|---|---|
+| CR-S4-35 | thấp | `W/logic.ts:60-65`; `W/LegoPage.tsx` `run` (nhánh `catch`), `stop` | Sau khi bấm "Dừng" ở một lượt, câu 409 của "Chốt đề" bị thay bằng câu "lượt trước" | `stop` đặt `stopped.current = true`; chỉ lượt THÀNH CÔNG đặt lại false. `asBusyTurn` đổi MỌI 409 khi `stopped` thành "Đang xử lý lượt trước, thử lại sau ít giây.", loại có nút "Thử lại"; thử lại nhận đúng 409 đó và lại bị thay. Tái hiện: lượt chậm quá 20 giây, "Dừng", rồi "Chốt đề" bản lưu đã đổi đáp số. Cơ chế có từ trước, nay che câu của PO-126 | Không thấy lý do chưa lưu, bấm "Thử lại" mãi cho tới khi một thao tác khác thành công | Chỉ đổi câu khi `message` chứa "đang dựng", hoặc đặt `stopped.current = false` sau lần đổi đầu |
+| NG-15 | thấp (tiềm ẩn) | `W/DraftAnswer.tsx:23-33`; so với `W/solution.ts` `answerBox` | Bài cờ chặn mà bản nháp có đáp số thì ô ghi "Đáp số (máy chưa kiểm):" (hoặc "Đáp số:") cạnh dòng "… chưa ra được đáp số"; thẻ bài kho thì ghi "Đáp án in của đề (chưa có lời giải xác nhận)" (PO-108) | `DraftAnswer` không dùng `blocked` cho nhánh có `draft.answer`. Dữ liệu nay: 7 bài thiếu dữ kiện không có đáp số, nên chỉ tới được khi thầy cô tự đổi đáp số của `oxd5-116` qua trao đổi | Hai dòng nói ngược nhau | Khi `blocked` và có đáp số: đổi nhãn như `answerBox`, hoặc PO nhận |
+| NG-16 | thấp (chưa chứng minh) | `A/DraftEditor.java:150-155` `clearChecks`; `S/LegoSessionService.java:1622-1647` | Đổi đáp số chỉ xoá lượt kiểm của phiên bản MỚI NHẤT, còn bản nháp đọc phiên bản ghi trong sổ phiên, có thể cũ hơn (`versionWith`) | Cần: nháp dùng lại (UAT-05) có ≥ 2 phiên bản, "Dùng bài" trỏ về bản cũ đã máy kiểm đạt, rồi đổi đáp số. Luật mới ở `S` chỉ che nháp từ `gv-…`; chú thích dựa vào `clearChecks` cho phần còn lại | Nếu đúng: "Đáp số:" cho số thầy cô tự gõ, cả màn sau chốt | Xoá lượt kiểm ở mọi phiên bản của sổ, hoặc ở phiên bản sổ phiên đang trỏ; làm cùng NỢ-SOL-S4-22 |
+
+### Năm mục của lần 4
+
+| Mã | Trạng thái | Dẫn chứng |
+|---|---|---|
+| CR-S4-33 | PO ĐÃ NHẬN (PO-125 điểm 3) | `W/logic.ts` `mockTag` = `aiMock && aiComposed`, không đổi |
+| CR-S4-34 | ĐÃ SỬA ĐÚNG (PO-125 điểm 1); bản lưu `gv-…` còn là NỢ-SOL-S4-18 | `S/LegoSessionService.java` `verbatimItem` (1600-1613), `draft` (1718-1721); `W/DraftAnswer.tsx`; dùng ở `ItemPanel.tsx`, `SavePanel.tsx` |
+| NG-12 | PO ĐÃ NHẬN (PO-125 điểm 6, PO-126 điểm 3) | `W/logic.ts` `bubbleText` giữ câu trả lời chỉ là câu hỏi |
+| NG-13 | ĐÃ SỬA ĐÚNG | `W/logic.ts` `bubbleText`: chỉ cắt ở tin `assistant` cuối |
+| NG-14 | ĐÃ SỬA ĐÚNG cho hai trường hợp PO nêu; trường hợp ngoài đó xem NG-16 | `S/LegoSessionService.java` `draft`: nháp `gv-…` không bao giờ `ok`; màn sau chốt đọc cùng `draft.machine` |
+
+### Câu hỏi (a)…(f)
+
+**(a) 409 của "Chốt đề".** `S/LegoSaveService.java` `requireSame`, `same`: đáp số và lời giải (các bước nối bằng xuống dòng) đều qua `squash` (cắt đầu cuối, gộp khoảng trắng), `null` bằng chuỗi rỗng; không chuẩn hoá công thức (`80°` khác `$80°$`, `80 °`). Cả ba đường trả bản cũ (phiên đã lưu; bản lưu đang mở; thua lượt `insert`) đều gọi. Không gọi ở đường trả `duplicate` (chưa ghi gì; "Dùng bài đã có" bỏ số mới là lựa chọn của thầy cô). Chỉ so đáp số và lời giải: đổi thẻ (`layers`) rồi chốt lại vẫn bị bỏ không báo, đúng phạm vi PO-125 điểm 2. Từ chối oan: không tìm thấy đường nào qua màn (bản lưu từ màn luôn có lời giải vì "Chốt đề" đòi lời giải; `use` trỏ đúng phiên bản hoặc phiên bản cùng chữ). Ghi trước 409: `store` chạy trong `tx.execute`, `AppException` là `RuntimeException` nên `insertForm` ở nhánh thua được hoàn lại. Cái đã ghi từ trước vẫn còn: `session.view(id)` đầu `save` gắn lời giải vào sổ phiên, và lượt "Nhận" đã ghi "Đề ghi" của sổ (NỢ-SOL-S4-22).
+
+**(b) Cờ của bài gốc.** Chỉ máy chủ tính (`verbatimItem`, so `squash`); web chỉ hiển thị, không lệch. Sửa chữ đề thì `flag`, `warnings`, `answerPrinted` đều null (tính lại mỗi lượt xem); không thấy đường rò. Bài gốc bị gỡ: `present` false, cả ba null. Lúc chốt, `verbatim` dùng `Dedup.normalize` (bỏ cả hoa thường, dấu câu cuối) rộng hơn `squash`: bỏ dấu chấm cuối thì mất dòng cờ mà vẫn lưu `co-san`; đúng chữ PO-125 ("khác biệt khoảng trắng"). Cờ chặn: câu "không có đáp số chung" bị ẩn (`!blocked`), đúng AC-S4-162.
+
+**(c) `DraftAnswer.tsx`.** Rỗng: không đáp số, không lời giải, không cờ thì không vẽ gì. Dài: cùng `MathText inline` như cũ. Không có trạng thái lỗi riêng (chỉ vẽ dữ liệu phiên). Thẻ "AI soạn (giả lập)" không đổi: hiện khi `aiMock && aiComposed`. Còn đề xuất chờ thì không có nút (`{!p && (`, không đổi). Câu cứng "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." khớp BR-S4-19; câu cờ lấy từ bảng `BLOCKED`, `WARNINGS`.
+
+**(d) Câu 409.** Chuỗi `NOT_OVERWRITTEN` bằng đúng chuỗi PO-126 điểm 1 (so bằng script: `True`). Web không có câu riêng: `ErrorNotice` hiện `message` của máy chủ (kèm "(mã yêu cầu: …)" nếu có), không nút "Thử lại". 409 khác cũng hiện câu máy chủ; ngoại lệ: CR-S4-35.
+
+**(e) Quyền.** Chốt: `Roles.require(TEACHER)`, lọc `ownerId`. Đọc phiên, bản nháp: `owned`. Đọc lời giải: `load` theo `me`, bản lưu lọc `userId`. Trường mới lấy từ bài kho mà chính giáo viên đó mở được ở "Tìm đề"; không lộ thêm.
+
+**(f) Ca tự động.**
+- Chưa có ca: AC-S4-167 (`bs2-74`), AC-S4-169 (dòng đáp án in sau chốt). Phủ một phần: AC-S4-165, 166 (chỉ bản nháp ở tầng API, không màn sau chốt); AC-S4-171 (chỉ bản nháp); AC-S4-161 (không kiểm kiểu cảnh báo và vị trí); AC-S4-178 (`lego.ui.spec.ts` "BUG-LEGO-11" dùng phản hồi giả, chỉ so "đã lưu rồi").
+- AC-S4-173: `changedSolutionOnOwnSavedIsNotSilentlyDropped` đặt `solution_version = NULL` bằng SQL, chỉ kiểm "không có so với có", không kiểm hai lời giải khác chữ.
+- Dựa vào nợ NỢ-SOL-S4-22: `LegoStepSolutionIT.otherSessionOverwritesStatedAnswerDebt` (khẳng định hành vi nợ, đã ghi rõ trong tên); `lego-sol.ui.spec.ts` "PO-125 điểm 2, 6" (story đã ghi chú phải sửa khi trả nợ).
+- Yếu: ca màn dòng cờ lấy chữ mong đợi từ chính `draftFlags` / `warningLines` (sai câu trong bảng thì ca màn vẫn xanh; ca đơn vị chỉ viết tay ba câu cờ); `draftFlags({})` là khẳng định hiển nhiên.
+
+### Chưa soát được
+- Không chạy ca, không dựng máy chủ, không mở trình duyệt; CR-S4-35, NG-15, NG-16 chưa tái hiện.
+- Kiểu CSS của dòng cờ; dữ kiện nền (số tài khoản `tc`) của ca màn; 95 bài có cờ (không nạp lại dữ liệu kho).
+- Không đọc lại `logic.test.ts` và `lego-grade.ui.spec.ts` từng khẳng định ngoài các tên ca của lô.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-29 | Soát lần 5, mã chạy `fd14cf2..HEAD`: CR-S4-34, NG-13, NG-14 sửa đúng, CR-S4-33, NG-12 PO nhận; lỗi mới CR-S4-35 (thấp), NG-15, 16 (K-GEOSOL176). Nội dung cũ giữ nguyên | (Tech Lead) Ben |
 | v1.03 | 2026-12-29 | Soát lần 4, mã chạy `e7e6807..HEAD`: CR-S4-27, 28 sửa đúng; lỗi mới CR-S4-33, 34 (thấp), NG-12…14 (K-GEOSOL159). Nội dung cũ giữ nguyên | (Tech Lead) Ben |
 | v1.02 | 2026-12-29 | Soát lần 3, phần đổi `8168773..e7e6807`: 18 mục cũ (14 đúng, 2 chưa đủ, 2 chưa sửa do PO nhận); lỗi mới CR-S4-27…32, NG-7…11; ý kiến về 5 mã cha, dừng lúc khởi động, phép so chữ đề (K-GEOSOL145). Nội dung v1.00, v1.01 giữ nguyên | (Tech Lead) Ben |
 | v1.01 | 2026-12-29 | Soát lại phần sửa tới `8168773`: 21 đúng, 3 chưa đủ, 1 chưa sửa, 1 không còn áp dụng; lỗi mới CR-S4-15…26, NG-5, NG-6 (K-GEOSOL129). Nội dung v1.00 giữ nguyên | (Tech Lead) Ben |
