@@ -179,6 +179,8 @@ def run(runs, run_id, model, call, *, effort='medium', max_tokens=16000, dong_th
 
 # ---------- tự thử ----------
 def selftest():
+    global TRAN_TONG
+    TRAN_TONG = 8.0  # ca kiểm dùng trần riêng, không phụ thuộc trần đang mở
     import contextlib, io, types
     import score
     B = score.bench()
