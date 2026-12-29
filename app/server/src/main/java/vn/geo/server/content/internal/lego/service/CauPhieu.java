@@ -60,17 +60,21 @@ final class CauPhieu {
     this.random = random;
   }
 
-  /** Chữ thầy cô gõ thắng; không gõ thì câu chứng minh là tự luận, còn lại trắc nghiệm (PO-128). */
-  static String loaiCau(Map<String, List<String>> layers, String read) {
+  /**
+   * PO-128 điểm 1 (chữ ở PO-132) và PO-133 điểm 2, chỉ theo chữ thầy cô gõ: nói loại câu thì theo
+   * đó; đã nói "không tự luận" thì trắc nghiệm; yêu cầu chứng minh hoặc "không trắc nghiệm" thì tự
+   * luận; còn lại trắc nghiệm. Thẻ câu hỏi không đổi loại câu.
+   */
+  static String loaiCau(String read) {
     String said = LegoBrief.loaiCauNoi(read);
     if (said != null) {
       return said;
     }
-    if (layers.getOrDefault("A", List.of()).contains("A.CM")) {
-      return "TL";
+    var kinds = LegoBrief.kinds(read);
+    if (Boolean.FALSE.equals(kinds.get("TL"))) {
+      return "TN";
     }
-    // "không trắc nghiệm" mà không nói loại khác: không được ra đúng loại vừa bị từ chối
-    return Boolean.FALSE.equals(LegoBrief.kinds(read).get("TN")) ? "TL" : "TN";
+    return LegoBrief.proof(read) || Boolean.FALSE.equals(kinds.get("TN")) ? "TL" : "TN";
   }
 
   /**
@@ -105,7 +109,7 @@ final class CauPhieu {
    */
   Phieu lap(Map<String, List<String>> layers, String said, String read, Khuon khuon) {
     JsonNode labels = khuon == null ? mapper.createObjectNode() : khuon.labels();
-    String loai = loaiCau(layers, read);
+    String loai = loaiCau(read);
     JsonNode mau = labels.path("parts");
     int soY =
         switch (loai) {
@@ -123,7 +127,7 @@ final class CauPhieu {
     String h = first(layers, labels, "H");
     // thầy cô chọn hình thì suy miền từ hình; chọn miền thì giữ; còn lại suy từ hình bài khuôn
     String chosenH = ma(one(layers, "H"), "H");
-    String m = chosenH != null ? mien(chosenH) : ma(one(layers, "M"), "M");
+    String m = chosenH != null ? mien(chosenH) : first(layers, labels, "M");
     // phiếu không bao giờ mang miền toạ độ (PO-130 điểm 4)
     if (m == null || LegoIndex.TOA_DO.equals(m)) {
       m = h == null ? "M.KHOI" : mien(h);
@@ -137,11 +141,35 @@ final class CauPhieu {
 
     // bài khuôn lệch số ý: chỉ dùng nhãn bài, phần ý theo mặc định
     boolean theoMau = mau.size() == soY;
+    // ý nhận lựa chọn của thầy cô: ý của bài khuôn đang khớp nó, không có thì ý a (R-05)
+    String chonA = ma(one(layers, "A"), "A");
+    String chonC = ma(one(layers, "C"), "C");
+    int khopA = theoMau ? yKhop(mau, "A", c -> c.equals(chonA)) : -1;
+    int khopC = -1;
+    if (theoMau && chonC != null) {
+      khopC = yKhop(mau, "C", c -> c.equals(chonC));
+      if (khopC < 0) {
+        khopC = yKhop(mau, "C", c -> nhom(c).equals(nhom(chonC)));
+      }
+    }
+    int yC = khopC >= 0 ? khopC : Math.max(khopA, 0);
+    // hành động đã có sẵn ở một ý và không chọn câu hỏi thì không đè lên ý nào
+    int yA = chonC == null && khopA >= 0 ? khopA : yC;
     ArrayNode ys = phieu.putArray("y");
     for (int i = 0; i < soY; i++) {
       JsonNode part = theoMau ? mau.path(i) : mapper.createObjectNode();
-      String a = i == 0 ? ma(one(layers, "A"), "A") : null;
-      a = a != null ? a : ma(text(part, "A"), "A");
+      String a = i == yA ? chonA : null;
+      if (a == null) {
+        a = ma(text(part, "A"), "A");
+        // câu hỏi đại lượng đè vào ý chứng minh thì không còn là "chứng minh"
+        if (i == yC
+            && chonC != null
+            && khopC < 0
+            && "A.CM".equals(a)
+            && !CHUNG_MINH.contains(nhom(chonC))) {
+          a = "A.TINH";
+        }
+      }
       if ("DS".equals(loai)) {
         a = "A.MENH-DE";
       } else if (a == null) {
@@ -150,7 +178,7 @@ final class CauPhieu {
       if ("A.CM".equals(a) && ("TN".equals(loai) || "TLN".equals(loai))) {
         a = "A.MENH-DE";
       }
-      String c = i == 0 ? ma(one(layers, "C"), "C") : null;
+      String c = i == yC ? chonC : null;
       c = c != null ? c : ma(text(part, "C"), "C");
       if (c == null) {
         c = "C.TT.KHOI";
@@ -159,7 +187,7 @@ final class CauPhieu {
       y.put("id", soY == 1 ? "_" : String.valueOf((char) ('a' + i)));
       // câu hỏi nhóm O chỉ thuộc bài toạ độ, không bao giờ vào phiếu
       y.put("A", a).put("C", c).putNull("O");
-      List<String> p = i == 0 ? mas(layers.getOrDefault("P", List.of()), "P") : List.of();
+      List<String> p = i == yC ? mas(layers.getOrDefault("P", List.of()), "P") : List.of();
       p = p.isEmpty() ? mas(strings(part.path("P")), "P") : p;
       p.forEach(y.putArray("P")::add);
     }
@@ -192,14 +220,15 @@ final class CauPhieu {
 
     int doDai = 1;
     String doDaiTen = "vua";
-    for (String level : LegoBrief.levels(said)) {
+    String level = LegoBrief.lastLevel(said);
+    if (level != null) {
       if (level.equals("khó") || level.equals("nâng cao") || level.startsWith("vận dụng")) {
         doDai = 2;
         doDaiTen = "dai";
       } else if (level.endsWith("dễ") || level.equals("cơ bản") || level.equals("nhận biết")) {
         doDai = 0;
         doDaiTen = "ngan";
-      }
+      } // "trung bình", "thông hiểu": vừa
     }
     phieu.put("do_dai_loi_giai", doDaiTen);
     if ("TN".equals(loai)) {
@@ -215,6 +244,25 @@ final class CauPhieu {
       json.put("vi_tri_dung", chuCai());
     }
     return new Phieu(json, cu.soBuoc());
+  }
+
+  /** Nhóm câu hỏi mà một ý chứng minh hỏi được (vuông góc, song song, giao tuyến / thiết diện). */
+  private static final Set<String> CHUNG_MINH = Set.of("C.VG", "C.SS", "C.GT");
+
+  /** {@code C.KC.DIEM-MP} -> {@code C.KC}. */
+  private static String nhom(String code) {
+    int dot = code.indexOf('.', 2);
+    return dot < 0 ? code : code.substring(0, dot);
+  }
+
+  private static int yKhop(JsonNode mau, String facet, java.util.function.Predicate<String> khop) {
+    for (int i = 0; i < mau.size(); i++) {
+      String code = text(mau.path(i), facet);
+      if (code != null && khop.test(code)) {
+        return i;
+      }
+    }
+    return -1;
   }
 
   private static String mien(String h) {

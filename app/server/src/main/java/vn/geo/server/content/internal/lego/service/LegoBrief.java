@@ -61,7 +61,34 @@ final class LegoBrief {
               + ")",
           FLAGS);
 
+  // nhóm 1: lời phủ định đứng ngay trước "chứng minh"
+  private static final Pattern PROOF =
+      Pattern.compile(
+          "((?<![\\p{L}])(?:không|đừng|chẳng|chả|khỏi|bỏ|tránh)(?: (?:cần|muốn|yêu cầu|phải|ra|cho|hỏi))*"
+              + "(?: (?:bài|câu|ý|phần|dạng))* )?(?<![\\p{L}])chứng minh(?![\\p{L}])",
+          FLAGS);
+
   private LegoBrief() {}
+
+  /** Thầy cô gõ yêu cầu chứng minh; lần nhắc sau cùng thắng ("không cần chứng minh" là bỏ). */
+  static boolean proof(String read) {
+    boolean wanted = false;
+    var m = PROOF.matcher(read);
+    while (m.find()) {
+      wanted = m.group(1) == null;
+    }
+    return wanted;
+  }
+
+  /** Mức độ được nhắc sau cùng (đã bỏ mức bị phủ định); null = chưa nói. */
+  static String lastLevel(String said) {
+    String last = null;
+    var m = LEVEL.matcher(NEGATED_LEVEL.matcher(said).replaceAll(" "));
+    while (m.find()) {
+      last = m.group().toLowerCase();
+    }
+    return last;
+  }
 
   static String required(Map<String, List<String>> labels, Map<String, String> names) {
     StringBuilder out = new StringBuilder();

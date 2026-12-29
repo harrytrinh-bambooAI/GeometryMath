@@ -343,9 +343,9 @@ class LegoCauServiceTest {
     gs.add(((ObjectNode) gs.path(0).deepCopy()).put("id", "b"));
     soan.add(tl);
     cham.add(giai);
-    var out = run(Map.of("A", List.of("A.CM")), "");
+    var out = run(Map.of("A", List.of("A.CM")), "tự luận");
     assertThat(out.ok()).isFalse();
-    assertThat(out.dong()).containsExactly(TU_LUAN);
+    assertThat(out.dong()).hasSize(2).startsWith(TU_LUAN);
     assertThat(out.answer()).isEqualTo("a) 8,05; b) 8,05");
     assertThat(count("soan_cau")).isEqualTo(1);
   }

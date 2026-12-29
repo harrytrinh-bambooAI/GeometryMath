@@ -3,7 +3,6 @@ package vn.geo.server.content.internal.lego.service;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 import tools.jackson.databind.JsonNode;
@@ -97,7 +96,7 @@ final class CauMay {
       double[] alts = "goc_mp_mp".equals(kieu) ? new double[] {g, 180 - g} : new double[] {g};
       if (!near(got, alts)) {
         ok = false;
-        notes.add(tag + ": máy tính " + String.format(Locale.ROOT, "%.4f", got) + ", AI khai " + g);
+        notes.add(tag + ": máy tính khác số AI khai");
       }
       String answer = results.get(y);
       if (answer == null) {
@@ -120,12 +119,7 @@ final class CauMay {
         notes.add(tag + ": không so được đáp án");
       } else if (!answerNear(n, alts)) {
         ok = false;
-        notes.add(
-            tag
-                + ": đáp án "
-                + String.format(Locale.ROOT, "%.4f", n.val())
-                + " khác số AI khai "
-                + g);
+        notes.add(tag + ": đáp án khác số AI khai");
       }
     }
     return new May(ok ? KetQua.DAT : KetQua.TRUOT, matched, List.copyOf(notes));
@@ -165,6 +159,9 @@ final class CauMay {
                       m.group(1) != null ? m.group(1) : "{1}"));
     }
     CauSoDapAn.Norm n = CauSoDapAn.normTln(s);
+    if (n == null && CauSoDapAn.soPhuc(s)) {
+      return CauSoDapAn.Norm.num(Double.NaN); // không gần số nào: lệch (R-07)
+    }
     return n != null && n.kind().equals("num") ? n : null;
   }
 

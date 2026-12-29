@@ -67,3 +67,4 @@
 {"ca":"rong","kho":"t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 với $SA = a$.","chu":"","dat":true,"giong_nhat":0.0,"bai":null,"trung_khoa":false}
 {"ca":"dung-0.8","kho":"t0 t1 t2 t3 t4 t5 t6 t7","chu":"t0 t1 t2 t3 t4 t5 t6 t7 t8","dat":false,"giong_nhat":0.8,"bai":"k1","trung_khoa":false}
 {"ca":"duoi-0.8","kho":"t0 t1 t2 t3 t4 t5 t6 t7","chu":"t0 t1 t2 t3 t4 t5 t6 t7 t8 t9","dat":true,"giong_nhat":0.667,"bai":"k1","trung_khoa":false}
+{"ca":"duoi-0.8-sat","kho":"t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22","chu":"t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18","dat":true,"giong_nhat":0.789,"bai":"k1","trung_khoa":false}

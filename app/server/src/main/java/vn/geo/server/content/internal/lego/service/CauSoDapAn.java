@@ -270,6 +270,24 @@ final class CauSoDapAn {
     }
   }
 
+  /** Đọc hỏng vì ra số phức (số âm mũ không nguyên): bản Python vẫn đọc được và so là lệch. */
+  static boolean soPhuc(String v) {
+    try {
+      norm(v);
+      return false;
+    } catch (SoPhuc e) {
+      return true;
+    } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
+      return false;
+    }
+  }
+
+  private static final class SoPhuc extends IllegalArgumentException {
+    SoPhuc() {
+      super("số phức");
+    }
+  }
+
   private static Norm norm(String v) {
     String s = nfc(v).replace("{,}", ",");
     s = NOTE_SOURCE.matcher(s).replaceAll(""); // ghi chú của người chép
@@ -572,6 +590,9 @@ final class CauSoDapAn {
       at += 2;
       double y = unary();
       double v = Math.pow(x, y);
+      if (x < 0 && y != Math.rint(y)) {
+        throw new SoPhuc();
+      }
       if (Math.abs(y) > 12 || Math.abs(x) > 1e9 || Double.isNaN(v) || x == 0 && y < 0) {
         throw new IllegalArgumentException("luỹ thừa không hỗ trợ");
       }

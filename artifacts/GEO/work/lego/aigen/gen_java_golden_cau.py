@@ -211,6 +211,10 @@ def rows_trung():
     base = ' '.join(tu[:8])  # 4 cụm
     for ten, chu in (('dung-0.8', ' '.join(tu[:9])), ('duoi-0.8', ' '.join(tu[:10]))):
         yield hang(ten, chu, [('k1', S.khoa_chu(base), S.cum5(base))], kho=base)
+    # ngay dưới ngưỡng thật: 15 / 19 cụm = 0,789
+    dai = [f't{i}' for i in range(23)]
+    rong = ' '.join(dai)
+    yield hang('duoi-0.8-sat', ' '.join(dai[:19]), [('k1', S.khoa_chu(rong), S.cum5(rong))], kho=rong)
 
 
 def rows_may_tinh():

@@ -194,7 +194,7 @@ public class LegoCauService {
         lapPhieu.chonBai(
             kho.navigator().suggest(LegoSessionService.labels(layers)),
             kho.traits(),
-            CauPhieu.loaiCau(layers, read));
+            CauPhieu.loaiCau(read));
     boolean baiCu =
         bai.map(x -> kho.traits().getOrDefault(x, Set.of()).contains(LegoIndex.CT_CU))
             .orElse(false);

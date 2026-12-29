@@ -138,15 +138,16 @@ class CauPhieuTest {
 
   @Test
   void loaiCauVaSoY() {
-    assertThat(CauPhieu.loaiCau(Map.of(), "")).isEqualTo("TN");
-    assertThat(CauPhieu.loaiCau(Map.of("A", List.of("A.CM")), "")).isEqualTo("TL");
-    assertThat(CauPhieu.loaiCau(Map.of("A", List.of("A.CM")), "trắc nghiệm")).isEqualTo("TN");
-    assertThat(CauPhieu.loaiCau(Map.of(), "cho câu tự luận")).isEqualTo("TL");
-    assertThat(CauPhieu.loaiCau(Map.of(), "tự luận\ntrắc nghiệm\ntự luận")).isEqualTo("TL");
-    assertThat(CauPhieu.loaiCau(Map.of(), "tự luận\nđúng sai")).isEqualTo("DS");
-    assertThat(CauPhieu.loaiCau(Map.of(), "trả lời ngắn")).isEqualTo("TLN");
-    assertThat(CauPhieu.loaiCau(Map.of(), "tự luận\nkhông cần tự luận nữa")).isEqualTo("TN");
-    assertThat(CauPhieu.loaiCau(Map.of(), "không trắc nghiệm")).isEqualTo("TL");
+    assertThat(CauPhieu.loaiCau("")).isEqualTo("TN");
+    // PO-132: thẻ câu hỏi không đổi loại câu
+    assertThat(CauPhieu.loaiCau("")).isEqualTo("TN");
+    assertThat(CauPhieu.loaiCau("trắc nghiệm")).isEqualTo("TN");
+    assertThat(CauPhieu.loaiCau("cho câu tự luận")).isEqualTo("TL");
+    assertThat(CauPhieu.loaiCau("tự luận\ntrắc nghiệm\ntự luận")).isEqualTo("TL");
+    assertThat(CauPhieu.loaiCau("tự luận\nđúng sai")).isEqualTo("DS");
+    assertThat(CauPhieu.loaiCau("trả lời ngắn")).isEqualTo("TLN");
+    assertThat(CauPhieu.loaiCau("tự luận\nkhông cần tự luận nữa")).isEqualTo("TN");
+    assertThat(CauPhieu.loaiCau("không trắc nghiệm")).isEqualTo("TL");
 
     JsonNode ds = phieu.lap(Map.of(), "đúng sai", "đúng sai", khuon(KHUON)).json();
     assertThat(ds.path("so_y").asInt()).isEqualTo(4);
@@ -262,5 +263,93 @@ class CauPhieuTest {
         assertThat(phieu.tinSoan(out)).doesNotContain("M.OXYZ", "O.VTTD");
       }
     }
+  }
+
+  @Test
+  void loaiCauTheoChuGoChungMinhVaTuChoi() {
+    Map<String, String> want = new java.util.LinkedHashMap<>();
+    want.put("chứng minh đường thẳng vuông góc mặt phẳng", "TL");
+    want.put("không trắc nghiệm", "TL");
+    want.put("không tự luận", "TN");
+    want.put("chứng minh đường thẳng vuông góc mặt phẳng, không tự luận", "TN");
+    want.put("không tự luận\nchứng minh hai mặt phẳng vuông góc", "TN");
+    want.put("không tự luận, không trắc nghiệm", "TN");
+    want.put("không trắc nghiệm, không tự luận\nchứng minh", "TN");
+    want.put("chứng minh, cho câu đúng sai", "DS");
+    want.put("không tự luận, câu trả lời ngắn", "TLN");
+    want.put("chứng minh, trắc nghiệm", "TN");
+    want.put("không tự luận\ntự luận", "TL");
+    want.put("không cần chứng minh", "TN");
+    want.forEach((read, loai) -> assertThat(CauPhieu.loaiCau(read)).as(read).isEqualTo(loai));
+    // PO-132: thẻ câu hỏi chứng minh không làm đề thành tự luận
+    JsonNode j = phieu.lap(Map.of("A", List.of("A.CM")), "", "", null).json();
+    assertThat(j.path("loai_cau").asString()).isEqualTo("TN");
+    assertThat(j.path("y").path(0).path("A").asString()).isEqualTo("A.MENH-DE");
+  }
+
+  @Test
+  void khongChonMienVaHinhThiLayMienBaiKhuon() {
+    var lyThuyet = khuon("{\"M\":\"M.LY-THUYET\",\"C\":\"C.VT\",\"parts\":[]}");
+    assertThat(phieu.lap(Map.of(), "", "", lyThuyet).json().path("dang").path("M").asString())
+        .isEqualTo("M.LY-THUYET");
+    // thầy cô chọn hình thì vẫn suy từ hình
+    assertThat(
+            phieu
+                .lap(Map.of("H", List.of("H.TRU")), "", "", lyThuyet)
+                .json()
+                .path("dang")
+                .path("M")
+                .asString())
+        .isEqualTo("M.TRON-XOAY");
+  }
+
+  @Test
+  void mucDoTheoLanNhacCuoi() {
+    Map<String, String> want = new java.util.LinkedHashMap<>();
+    want.put("cho bài dễ\nmức trung bình", "vua");
+    want.put("bài khó\nmức thông hiểu thôi", "vua");
+    want.put("dễ\nkhó\ndễ", "ngan");
+    want.put("khó\ndễ\nvận dụng cao", "dai");
+    want.put("bài khó, không cần dễ", "dai");
+    want.put("vẽ đường trung bình", "vua");
+    want.forEach((said, doDai) ->
+        assertThat(phieu.lap(Map.of(), said, "", null).json().path("do_dai_loi_giai").asString())
+            .as(said)
+            .isEqualTo(doDai));
+  }
+
+  private static final String HAI_Y =
+      """
+      {"M":"M.KHOI","H":"H.CHOP","parts":[
+       {"A":"A.CM","C":"C.VG.DT-MP","P":[]},{"A":"A.TINH","C":"C.KC.DIEM-MP","P":[]}]}
+      """;
+
+  private String cacY(Map<String, List<String>> layers) {
+    StringBuilder out = new StringBuilder();
+    phieu
+        .lap(layers, "tự luận", "tự luận", khuon(HAI_Y))
+        .json()
+        .path("y")
+        .forEach(y ->
+            out.append(y.path("A").asString())
+                .append(' ')
+                .append(y.path("C").asString())
+                .append(';'));
+    return out.toString();
+  }
+
+  @Test
+  void tuLuanNhieuYGhepCauHoiVaoYDangKhop() {
+    assertThat(cacY(Map.of("C", List.of("C.KC.DIEM-MP"))))
+        .isEqualTo("A.CM C.VG.DT-MP;A.TINH C.KC.DIEM-MP;");
+    // cùng nhóm câu hỏi: thay đúng ý đang hỏi khoảng cách
+    assertThat(cacY(Map.of("C", List.of("C.KC.CHEO"))))
+        .isEqualTo("A.CM C.VG.DT-MP;A.TINH C.KC.CHEO;");
+    // hành động đã có ở một ý thì không đè lên ý a
+    assertThat(cacY(Map.of("A", List.of("A.TINH"))))
+        .isEqualTo("A.CM C.VG.DT-MP;A.TINH C.KC.DIEM-MP;");
+    // không ý nào khớp: ý a, và không ra "chứng minh thể tích"
+    assertThat(cacY(Map.of("C", List.of("C.TT.KHOI"))))
+        .isEqualTo("A.TINH C.TT.KHOI;A.TINH C.KC.DIEM-MP;");
   }
 }

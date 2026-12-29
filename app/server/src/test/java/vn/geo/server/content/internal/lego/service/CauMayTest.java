@@ -68,4 +68,32 @@ class CauMayTest {
     assertThat(khongApDung).isEqualTo(27);
     assertThat(truot).isEqualTo(4);
   }
+
+  private static CauMay.May doDai(String dapAn, double khai) {
+    return CauMay.kiem(
+        LegoKho.JSON.readTree(
+            "{\"loai_cau\":\"TLN\",\"y\":[{\"id\":\"_\",\"ket_qua\":{\"gia_tri\":\""
+                + dapAn
+                + "\"}}],\"kiem_may\":{\"don_vi\":\"so\",\"diem\":[{\"ten\":\"A\",\"toa_do\":[0,0,0]},"
+                + "{\"ten\":\"B\",\"toa_do\":[1,0,0]}],\"hoi\":[{\"y\":\"_\",\"kieu\":\"do_dai\","
+                + "\"diem\":[\"A\",\"B\"],\"gia_tri\":"
+                + khai
+                + "}]}}"));
+  }
+
+  @Test
+  void luyThuaPhanSoCuaSoAmLaLechNhuBanPython() {
+    for (String s : List.of("(-8)^{1/3}", "(-8)^{0,5}", "1+(-8)^{1/3}")) {
+      assertThat(doDai(s, 1).ketQua()).as(s).isEqualTo(CauMay.KetQua.TRUOT);
+    }
+    // không đọc được vì lý do khác thì vẫn chỉ là "không so được"
+    assertThat(doDai("vô nghiệm", 1).ketQua()).isEqualTo(CauMay.KetQua.DAT);
+  }
+
+  @Test
+  void ghiChuKhongMangSoDapAn() {
+    assertThat(doDai("7", 3).ghiChu())
+        .hasSize(2)
+        .allSatisfy(n -> assertThat(n).doesNotContainPattern("\\d"));
+  }
 }
