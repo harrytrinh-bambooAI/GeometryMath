@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.00 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đang làm; phần B và C chờ Harry duyệt
+Phiên bản: v1.01 · 2026-12-29 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; phần B (thêm mục B9 theo lời Harry 29/12 11:23) và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -8,8 +8,9 @@ Nguồn đã dùng:
 - Quyết định PO: `artifacts/GEO/work/lego/SOL-PROVENANCE-PO.md` v1.06 (29/12).
 - Cỡ kho: `python3 artifacts/GEO/work/lego/tools/coverage_dang.py` chạy 29/12 00:20.
 - Bảng giá Claude: bản lưu ngày 10/12/2026.
+- Bản v1.01: lời Harry 29/12 11:23; kho đang nạp ở CSDL dev (tra 29/12 11:30–12:00); tệp ở `artifacts/GEO/work/lego/aigen/` (29/12); `app/server/src/main/java/vn/geo/server/aigateway/internal/AnthropicAiProvider.java`, `AiProperties.java` (đọc 29/12); báo cáo so đáp án `artifacts/GEO/materials/input/solutions/REPORT.md` v1.02 (29/12 08:33).
 
-## A. Ba việc anh đã trả lời 29/12 (đang làm, không cần duyệt thêm)
+## A. Ba việc anh đã trả lời 29/12 (đã xong ở giai đoạn 4, chốt 29/12 08:28)
 
 | Việc | Cách làm | Ai làm | Xong khi |
 |---|---|---|---|
@@ -42,7 +43,7 @@ Nguồn đã dùng:
 ### B3. Có cần huấn luyện không
 - Không cần huấn luyện lại model.
 - Bộ đề thật dùng vào hai việc:
-  - Bài mẫu trong prompt: mỗi lượt lấy 2–3 bài thật cùng dạng để AI theo văn phong và mức độ, dặn rõ không chép và không dùng lại số.
+  - Bài mẫu trong prompt: 4 bài mẫu cố định, mỗi loại câu một bài (đổi ở v1.01 theo lời Harry 29/12 11:23: lệnh mỗi lượt không kèm bài kho; xem B9.1, B9.4).
   - Thước đo: 3.069 bài của kho có đáp án của đề, dùng để đo AI giải đúng bao nhiêu phần trăm.
 - Cái cần "luyện" là prompt: chạy prompt hiện tại làm mốc, mỗi bản sửa chạy lại đúng bộ đo đó, chỉ giữ bản làm số tăng.
 
@@ -51,7 +52,7 @@ Nguồn đã dùng:
 | Phần | Nội dung | Ghi chú |
 |---|---|---|
 | Cố định, đặt trước | Luật soạn đề (chương trình 2018, mức độ, ký hiệu), danh sách mã dạng, định dạng đầu ra, một ví dụ hoàn chỉnh cho mỗi loại câu | Được lưu cache, lượt sau rẻ hơn 20 lần cho phần này |
-| Theo lượt | Dạng thầy cô chọn, lớp, loại câu, số câu hỏi, mức độ, bối cảnh; 2–3 bài thật cùng dạng lấy từ kho | Phần duy nhất thay đổi |
+| Theo lượt | Phiếu đặt bài: dạng thầy cô chọn, lớp, loại câu, số câu hỏi, mức độ, bối cảnh (v1.01: không kèm bài kho) | Phần duy nhất thay đổi |
 | Đầu ra | Đúng định dạng một câu của kho: đề, từng câu hỏi a, b, c có đáp án và các bước riêng, hình khai cho máy dựng, nhãn dạng, chỗ AI chưa chắc | Ép bằng schema của API |
 
 Thứ tự gọi AI cho một đề (3–4 lượt, hiện tại là 4):
@@ -78,7 +79,7 @@ Thứ tự gọi AI cho một đề (3–4 lượt, hiện tại là 4):
 | Chặng | Việc | Ai làm | Xong khi | Thời gian | Tiền API |
 |---|---|---|---|---|---|
 | 0 | Thử khoá API | Jarvis | Xong 29/12 00:15: gọi được Sonnet 5.6; khoá thấy cả Haiku 5.5, Opus 5.6, Fable 5.2 trong danh sách model | — | gần 0 |
-| 1. Chạy thử để có số | 100 lượt soạn bằng prompt đang có trên 100 dạng lấy từ kho, thêm một prompt một câu làm mốc thấp; Sonnet và Haiku giải 200 bài có đáp án; 30 ảnh chụp đề | BA Celine lập bộ đo, Dev BE Justin chạy, QC Helen chấm tay 30 đề | Báo cáo một trang có bảng số và 10 đề mẫu | nửa ngày | 10–15 USD |
+| 1. Chạy thử để có số | v1.01: thay bằng bộ đo 100 bài mốc ở B9 (hai phép đo, chạy bằng agent trong phiên); vẫn giữ một prompt một câu làm mốc thấp và 30 ảnh chụp đề | xem B9.8 | Báo cáo một trang có bảng số theo 10 nhóm dạng và 10 câu mẫu | khoảng nửa ngày (ước tính) | 0 USD; qua API thì xem B9.8 |
 | 2. Sửa prompt và máy kiểm | Làm B4 và B5, đo lại đúng bộ đo của chặng 1 | Tech Lead Ben thiết kế, Dev BE Justin làm, QC Helen chấm | Số vượt mốc theo ngưỡng bên dưới; bộ kiểm toàn app xanh | 1–2 ngày | 10–15 USD mỗi vòng đo, dự trù 3 vòng |
 | 3. Màn sửa từng phần, lưu theo dạng | Làm B6 và dấu "AI soạn 100%" cho bài AI tạo | PO Mia, BA Kane, Dev FE Will, Dev BE Justin, Tester Anna | Story có ca kiểm đạt; ảnh màn thật | 2–3 ngày | khoảng 2 USD bấm thử thật |
 | 4. Lấp các dạng còn mỏng hàng loạt | Chỉ làm khi anh mở lại việc soạn thêm bài | — | — | — | giảm 50 % nhờ chạy theo lô |
@@ -106,6 +107,229 @@ Thời gian ở bảng là ước tính, chưa có số đo. Ước tính công 
 - Tiếp theo: đưa danh sách mã dạng (khoảng 5.000 token) vào phần được cache; chỉ gọi lại phần bị sửa; thử Haiku 5.5 (rẻ hơn Sonnet 20 lần) cho việc phân loại, gắn nhãn, đọc ảnh rõ.
 - Chi phí không phải chỗ nghẽn. Chỗ nghẽn là độ tin của đáp số.
 
+### B9. Bộ đo 100 bài mốc và cách chạy không tốn tiền (thêm ở v1.01, lời Harry 29/12 11:23)
+
+#### B9.1 Ý hiểu của tôi
+- Bộ đo chỉ gồm bài của kho đã có sẵn đề và lời giải từ tài liệu. Không dùng bài mà lời giải do AI viết.
+- Đích: với mỗi bài mốc, AI phải làm ra được một câu ngang với bài đó: đúng dạng, đúng loại câu, đáp án đúng, có lời giải từng bước. Một khuôn lệnh và một khuôn JSON chạy cho mọi dạng, không viết riêng cho từng dạng.
+- "Không chi phí": không tốn tiền API. Bảng tiền nếu sau này chạy qua API vẫn có ở B9.8.
+- "Hash value": các khoá băm phải giữ để con số đã đo luôn gắn đúng với công thức đã đo (B9.6).
+- Hai điểm tôi tự chốt, anh sửa nếu khác ý:
+  - Lệnh gửi AI mỗi lượt không kèm bài kho nào: AI soạn từ đầu, bài kho chỉ để đo. Điểm này thay ý "mỗi lượt lấy 2–3 bài thật làm mẫu" của bản v1.00.
+  - "Generate ra bài đó" tôi hiểu là làm ra bài ngang bài mốc, không phải chép lại nguyên văn. Chép lại nguyên văn không chứng minh được gì.
+
+#### B9.2 Dùng model nào, đối chiếu bằng cách nào
+Bản trước chưa đủ rõ. Thẻ H-18 không ghi model. Bản v1.00 ghi Sonnet 5.6 và "đếm đúng / sai", nhưng đúng / sai dựa vào máy tự kiểm và QC chấm tay 30 đề, không neo vào bài kho. Nay ghi rõ:
+
+| Việc | Model | Chốt bằng |
+|---|---|---|
+| Soạn câu | Sonnet 5.6 làm chính: app đang chạy `claude-sonnet-5-6`, mức suy nghĩ `medium`. So trên cùng bộ đo với Opus 5.6 (giá gấp 2) và Haiku 5.5 (rẻ hơn 20 lần) | Lấy model rẻ nhất đạt ngưỡng ở B9.7 |
+| Chấm: giải độc lập và gắn nhãn lại | Model khác model soạn (Sonnet soạn thì Opus chấm), để hai bên ít sai cùng một kiểu | Phép đo 1 |
+| Đọc đề từ ảnh | Sonnet 5.6, theo ý anh (phần C) | Đã đo 26/12 |
+
+Chọn model là quyền của anh; bảng trên là điểm xuất phát để đo.
+
+Hai phép đo, đều chấm bằng máy trên 100 bài mốc.
+
+**Phép đo 1 · Dựng lại bài mốc (có đáp án thật để so)**
+- Đưa AI: chữ đề của bài mốc, kèm 4 phương án nếu là trắc nghiệm. Không đưa đáp án, lời giải, nhãn.
+- AI trả: trọn một câu theo khuôn JSON, gồm nhãn dạng, đáp án từng ý, lời giải từng bước.
+- Máy so với kho: đáp án (hàm `compare` sẵn có trong `artifacts/GEO/materials/input/solutions/check_solutions.py`), nhãn dạng từng tầng, số bước so với lời giải của tài liệu.
+- Cho biết: AI giải đúng và nhận đúng dạng bao nhiêu phần trăm ở từng nhóm dạng, tính bằng sự thật của kho. Đây cũng là phép thử tay nghề của "người chấm" dùng ở phép đo 2.
+- Số đã có sẵn: Fable 5.2 (agent trong phiên) giải 865 bài kho có đáp án, khớp ngay lần đầu 859 bài, tức 99,3 %. Sonnet 5.6 qua API mới có 12 / 12 đề (26/12).
+
+**Phép đo 2 · Soạn bài mới cùng dạng với bài mốc**
+- Đưa AI: chỉ phiếu đặt bài rút từ nhãn của bài mốc (lớp, loại câu, hình, đáy, quan hệ, câu hỏi của từng ý, loại dữ kiện, độ dài lời giải). Không có chữ nào của bài mốc.
+- AI trả: một câu mới theo khuôn JSON.
+- Máy chấm sáu cổng:
+
+| Cổng | Kiểm gì | Bằng gì |
+|---|---|---|
+| 1. Đúng khuôn | Đủ trường, đúng luật của loại câu | `check_cau.py` (đã có) |
+| 2. Đúng dạng | Nhãn do người chấm gắn lại, không thấy phiếu, trùng với phiếu | So mã nhãn |
+| 3. Máy tính lại | Đáp án trùng số máy tính từ toạ độ AI khai: độ dài, góc, khoảng cách, thể tích, diện tích | Bộ tính toạ độ, viết ở chặng 0b |
+| 4. Giải độc lập | Người chấm giải lại, không thấy đáp án và lời giải, ra cùng đáp án; trắc nghiệm có đúng một phương án đúng | Hàm `compare` |
+| 5. Không chép | Chữ đề không trùng bài mốc và không trùng bài nào của kho | Khoá chữ đề + độ giống theo cụm 5 từ |
+| 6. Ngang bài mốc | Cùng số ý; số bước trong khoảng 0,5–2 lần lời giải của bài mốc | Đếm |
+
+- "Đạt trọn" là qua cả sáu cổng. Cổng 3 chỉ tính cho ý mà máy tính được.
+- QC đọc tay 30 câu đạt trọn (mỗi nhóm 3 câu, rút bằng hạt giống cố định) để đếm câu sai lọt lưới.
+
+#### B9.3 100 bài mốc đã chọn (xong 29/12, không gọi AI)
+- Tệp ở `artifacts/GEO/work/lego/aigen/`: `BENCH-100.jsonl` (bài mốc), `PHIEU-100.jsonl` (phiếu đặt bài), `bench_select.py` (script chọn, hạt giống cố định; chạy lại ra đúng danh sách này chừng nào kho chưa đổi).
+- Điều kiện làm mốc: lời giải chép từ tài liệu ở mọi bước; không cờ; loại câu máy so được đáp án và mọi ý đã khớp; không dùng đáp án tính lại; thuộc chương trình hiện hành; nhãn dạng không còn chỗ ngờ; lời giải xếp loại đầy đủ; đề không dựa vào hình vẽ.
+- Kho có 653 bài đủ điều kiện: trắc nghiệm 443, trả lời ngắn 168, đúng / sai 42.
+- Chọn 100 bài (148 câu hỏi): trắc nghiệm 57, trả lời ngắn 27, đúng / sai 16; lớp 11 có 78 bài, lớp 12 có 22 bài; phủ 109 dạng trong 946 dạng của danh mục.
+- Chia sẵn: 40 bài để chỉnh lệnh, 60 bài để thử. Khi chỉnh lệnh không nhìn 60 bài thử.
+
+| Nhóm dạng | Bài đủ điều kiện | Chọn | Trắc nghiệm | Đúng / sai | Trả lời ngắn |
+|---|---|---|---|---|---|
+| Thể tích | 176 | 10 | 5 | 2 | 3 |
+| Góc | 145 | 10 | 5 | 2 | 3 |
+| Khoảng cách | 83 | 10 | 4 | 3 | 3 |
+| Giao tuyến, thiết diện | 46 | 10 | 8 | 1 | 1 |
+| Độ dài, tỉ số | 40 | 10 | 7 | 0 | 3 |
+| Quan hệ vuông góc | 30 | 10 | 6 | 2 | 2 |
+| Quan hệ song song | 17 | 10 | 10 | 0 | 0 |
+| Diện tích, vectơ trong khối, vị trí tương đối | 19 | 10 | 6 | 1 | 3 |
+| Oxyz: phương trình, điểm và vectơ, vị trí | 52 | 10 | 3 | 3 | 4 |
+| Oxyz: khoảng cách, góc, cực trị | 44 | 10 | 3 | 2 | 5 |
+
+Nằm ngoài bộ mốc, kèm lý do:
+- 891 bài tự luận: máy không so được đáp án; để vòng sau, cần người chấm.
+- 211 bài lớp 12 chương trình cũ (mặt cầu ngoại tiếp, nón, trụ, cầu): AI soạn theo chương trình hiện hành.
+- Bài cần hình vẽ, bài mang cờ, bài mà lời giải do AI viết.
+
+#### B9.4 Khuôn lệnh: đổi gì so với đang chạy
+
+| Đang chạy trong app | Đổi thành |
+|---|---|
+| Lệnh `lego_create` chỉ viết đề tự luận nhiều ý, không lời giải; ba lượt sau mới dựng hình và giải | Lệnh `soan_cau` trả trọn một câu theo khuôn `cau.v1` cho cả bốn loại câu; lệnh `cham_cau` giải độc lập và gắn nhãn lại |
+| Dặn "chỉ trả JSON" bằng lời | Ép khuôn bằng API (`output_config.format` kiểu `json_schema`), rồi `check_cau.py` kiểm thêm ở máy chủ |
+| Bảng mã nhãn, khoảng 5.000 token, nằm trong tin theo lượt | Chuyển vào phần cố định để được lưu đệm |
+| Không có bài mẫu | 4 bài mẫu cố định, mỗi loại câu một bài, lấy ngoài 100 bài mốc |
+| Chưa có luật cho trắc nghiệm, đúng / sai, trả lời ngắn | Luật của loại câu nằm trong phần cố định; dạng đi vào bằng dữ liệu của phiếu, không viết luật riêng cho từng dạng |
+
+Bố cục lệnh `soan_cau`:
+
+```
+[Phần cố định, được lưu đệm, giống nhau cho mọi dạng]
+1  Vai và luật chung (giữ đoạn đang dùng trong app)
+2  <khuon>       nghĩa của từng trường trong cau.v1; luật riêng của TN, DS, TLN, TL
+3  <bang_ma>     mã và tên các nhãn: mảng, hình, đáy, quan hệ, dữ kiện, điểm phụ, hành động, câu hỏi, mặt phẳng, Oxyz
+4  <luat_soan>   chương trình hiện hành; đủ dữ kiện, không thừa; không dựa vào hình vẽ; số đẹp;
+                 công thức LaTeX trong $…$; số thập phân dùng dấu phẩy
+5  <thu_tu_lam>  đặt toạ độ → tính đáp số từ toạ độ → viết đề → viết lời giải theo cách của lớp 11 / 12
+                 → điền kiem_may → tự rà: bước cuối, ket_qua và số tính từ toạ độ phải trùng nhau
+6  <vi_du>       4 câu mẫu hoàn chỉnh
+[Phần theo lượt]
+7  Phiếu đặt bài (JSON)
+```
+
+Phiếu đặt bài thật của bài mốc B006 (lập phương, thể tích phần bị cắt, trắc nghiệm):
+
+```json
+{"phieu": "B006", "lop": 11, "loai_cau": "TN", "so_y": 1,
+ "dang": {"M": "M.KHOI", "H": "H.HOP.LP", "D": "D.TUG.VUONG", "Q": "Q.DUNG"},
+ "y": [{"id": "_", "A": "A.TINH", "C": "C.TT.CAT", "O": null, "P": []}],
+ "du_kien": ["K.DAI"], "diem_phu": [["E.GIAO", null], ["E.TI-SO", "S.CANH-BEN"]],
+ "dac_diem": [], "do_dai_loi_giai": "ngan"}
+```
+
+- Thầy cô mô tả một dạng chưa có trong danh mục: phiếu thêm một dòng mô tả tự do; người chấm gắn nhãn; dạng mới vào trạng thái chờ soát (cơ chế đã có).
+- Giá trị cố định khi gọi AI: tên model ghi đủ (`claude-sonnet-5-6`), mức suy nghĩ `medium` (đo thêm `high` nếu chưa đạt ngưỡng), trần 16.000 token, phiên bản API.
+- Không dùng `temperature`: theo bản tra cứu API ngày 10/12/2026, các model này từ chối tham số đó. Độ ổn định đến từ khuôn ép và các cổng kiểm.
+- API báo không ép được khuôn hoặc từ chối: gọi lại một lần, vẫn lỗi thì báo rõ cho thầy cô, không trả JSON hỏng.
+- Tên tham số và giới hạn của khuôn ép: Dev đối chiếu lại tài liệu API lúc làm.
+
+#### B9.5 Cấu trúc JSON của một câu (`cau.v1`)
+Tệp khuôn: `artifacts/GEO/work/lego/aigen/cau.v1.schema.json`. Mỗi trường khớp một chỗ lưu của kho, nên câu AI soạn lưu được thành một câu của hệ thống mà không phải đổi bảng.
+
+| Trường | Nghĩa | Chỗ lưu trong kho |
+|---|---|---|
+| `loai_cau` | TN, DS, TLN, TL | `lego_item.format` |
+| `lop` | 11 hoặc 12 | `lego_item_grade` |
+| `de` | Phần dẫn | `lego_item.stem` |
+| `y[].noi_dung` | Chữ của từng ý | `lego_item.parts` |
+| `y[].nhan` | Hành động, câu hỏi, mặt phẳng của ý | `lego_item_part` |
+| `y[].buoc` | Lời giải từng bước của riêng ý đó | `lego_item_solution.parts[].steps`, nguồn `ai` |
+| `y[].ket_qua` | Kiểu, giá trị, câu chốt | `lego_item_solution.parts[].result`, `lego_item.answer` |
+| `lua_chon` | 4 phương án, chỉ trắc nghiệm | `lego_item.choices` |
+| `nhan_bai` | Mảng, hình, đáy, quan hệ, dữ kiện, điểm phụ, đặc điểm | `lego_item.labels` |
+| `kiem_may` | Toạ độ các điểm và đại lượng hỏi, để máy tính lại | Chưa có cột; dùng lúc kiểm |
+| `chua_chac` | Chỗ AI chưa chắc | Hiện cho thầy cô lúc soát; chưa có cột riêng |
+
+Ví dụ, rút gọn từ bài mốc B006 sau khi đổi sang khuôn:
+
+```json
+{"khuon": "cau.v1", "loai_cau": "TN", "lop": 11,
+ "de": "Cho hình lập phương $ABCD.A'B'C'D'$ có các cạnh bằng $a$, một mặt phẳng $(\\alpha)$ cắt các cạnh $AA',BB',CC',DD'$ lần lượt tại $M,N,P,Q$. Biết $AM=\\frac a3$, $CP=\\frac{2a}{5}$. Thể tích khối đa diện $ABCD.MNPQ$ bằng",
+ "y": [{"id": "_", "noi_dung": "",
+        "nhan": {"A": "A.TINH", "C": "C.TT.CAT", "O": null, "P": []},
+        "buoc": ["Thể tích hình lập phương là $a^3$.", "…", "…"],
+        "ket_qua": {"kieu": "lua-chon", "gia_tri": "D", "cau_chot": ""}}],
+ "lua_chon": ["$\\frac{a^3}{3}$.", "$\\frac{2a^3}{3}$.", "$\\frac{11a^3}{15}$.", "$\\frac{11a^3}{30}$."],
+ "nhan_bai": {"M": "M.KHOI", "H": "H.HOP.LP", "D": "D.TUG.VUONG", "Q": "Q.DUNG",
+              "K": ["K.DAI"], "E": [["E.GIAO", null], ["E.TI-SO", "S.CANH-BEN"]], "X": []},
+ "kiem_may": {"don_vi": "so", "diem": [], "hoi": []},
+ "chua_chac": []}
+```
+
+Bằng chứng khuôn chứa được mọi dạng (chạy 29/12, không gọi AI):
+- `python3 check_cau.py --bench`: 100 / 100 bài mốc đổi sang khuôn và qua mọi luật.
+- `python3 check_cau.py --kho`: 3.591 / 3.650 bài của kho đổi sang khuôn và qua mọi luật: trắc nghiệm 1.871 / 1.883, đúng / sai 406 / 413, trả lời ngắn 461 / 463, tự luận 853 / 891.
+- 59 bài không qua vướng các luật: R01 thiếu trường (36 bài, ví dụ thiếu nhãn hành động), R03 luật loại câu (16 bài, ví dụ phương án trùng nhau), R06 thiếu nhãn câu hỏi (3 bài), R07 thiếu giá trị kết quả (11 bài); 12 trong 59 bài đang mang cờ. Chưa soát tay từng bài.
+- `python3 check_cau.py --selftest`: câu đúng qua, 10 kiểu câu hỏng đều bị bắt đúng luật.
+
+#### B9.6 Khoá băm phải giữ
+
+| Khoá | Băm cái gì | Giữ để làm gì | Đã có chưa |
+|---|---|---|---|
+| `bench_key` | Tệp `BENCH-100.jsonl` | Biết con số đo trên đúng bộ nào. Hiện là `a36ae0288e37593d…` | Có từ 29/12 |
+| `khuon_key` | Tệp `cau.v1.schema.json` | Đổi khuôn là phải đo lại | Chưa |
+| `lenh_key` | Tên model + mức suy nghĩ + trần token + chữ phần cố định của lệnh + khuôn + 4 bài mẫu + bảng mã | Mỗi kết quả đo và mỗi câu AI soạn mang khoá này. App chỉ dùng công thức có `lenh_key` đã đo đạt ngưỡng | Chưa; app mới có số phiên bản lệnh gõ tay (`a3`) |
+| `phieu_key` | Phiếu đặt bài đã chuẩn hoá | Cùng phiếu và cùng `lenh_key` đã có câu đạt thì lấy lại, không gọi AI | Chưa |
+| `text_key` | Chữ đề, bỏ khác biệt khoảng trắng | Dò trùng nguyên văn với kho | Có (`LegoGrades.textKey`) |
+| `version_key` | Chữ đề + mọi ý, bước, kết quả | Trạng thái "máy đã kiểm", "giải độc lập khớp" gắn vào đúng bản chữ này; sửa một chữ là khoá đổi, trạng thái mất | Có (`LegoImportService.versionKey`) |
+| `check_key` | Chữ đề + lời giải | Lượt kiểm của thầy cô gắn vào đúng bản đang xem | Có (`LegoSolutionService.checkKey`) |
+| Khoá từng phần | Đề; từng ý: chữ, đáp án, lời giải | Thầy cô sửa phần nào thì chỉ phần đó và ý phụ thuộc phải kiểm lại | Chưa; làm ở chặng 3 |
+
+Quy tắc: tỉ lệ đúng là thuộc tính của cặp (`bench_key`, `lenh_key`). Đổi model, mức suy nghĩ, chữ lệnh, khuôn hay bảng mã là ra `lenh_key` mới, phải đo lại 60 bài thử rồi mới dùng.
+
+#### B9.7 Cần bao nhiêu mẫu, bao nhiêu dạng, ngưỡng nào
+
+| Thấy được | Nói được gì, với độ tin 95 % |
+|---|---|
+| 10 / 10 đúng ở một nhóm | Tỉ lệ đúng thật của nhóm ít nhất 74 % |
+| 30 / 30 ở một nhóm | Ít nhất 90 % |
+| 57 / 60 ở tập thử | Ít nhất 87 % |
+| 60 / 60 ở tập thử | Ít nhất 95 % |
+| 95 / 100 | Ít nhất 89 % |
+| 100 / 100 | Ít nhất 97 % |
+| 300 / 300 | Ít nhất 99 % |
+
+- Vòng 1, làm bây giờ: 100 bài, 10 nhóm dạng × 10 bài. Đủ để nói tỉ lệ của cả bộ (sai số khoảng ±6 điểm khi tỉ lệ quanh 90 %) và chỉ ra nhóm yếu. Chưa đủ để cam kết cho từng nhóm.
+- Vòng 2, trước khi mở một nhóm dạng cho thầy cô: 30 bài mỗi nhóm. Kho đủ 30 bài mốc ở 8 trong 10 nhóm; hai nhóm thiếu là quan hệ song song (17 bài) và diện tích, vectơ, vị trí (19 bài).
+- Trần của kho: 653 bài mốc. Dùng hết thì sai số còn khoảng ±2 điểm.
+
+Ngưỡng đề xuất, chốt trước khi chạy, tính trên 60 bài thử:
+
+| Chỉ số | Ngưỡng |
+|---|---|
+| Phép đo 1: đáp án trùng kho | Từ 57 / 60 |
+| Phép đo 1: nhãn câu hỏi của mọi ý trùng kho | Từ 54 / 60 |
+| Phép đo 2: đúng khuôn | Từ 57 / 60 |
+| Phép đo 2: đúng dạng | Từ 54 / 60 |
+| Phép đo 2: đạt trọn | Từ 48 / 60 |
+| QC đọc 30 câu đạt trọn | Không câu nào sai đáp án |
+
+- Nhóm nào đạt trọn dưới 6 / 10: sửa lệnh trên 40 bài chỉnh, rồi đo lại 60 bài thử.
+- Luật dừng: sửa lệnh tối đa 3 vòng; bản sửa nào không làm số tăng thì bỏ.
+- Câu không đạt trọn không bị vứt: app ghi "cần xem lại" thay cho "đã kiểm bằng máy". Tỉ lệ đúng giữ được cao vì chữ "đã kiểm" chỉ gắn cho câu qua cổng, không phải vì tin model.
+
+#### B9.8 Kế hoạch chạy không tốn tiền API
+
+| Chặng | Việc | Ai làm | Tiền API | Token của gói Claude Code (ước tính thô, chưa đo) | Trạng thái |
+|---|---|---|---|---|---|
+| 0a | Chọn 100 bài mốc, lập phiếu, khuôn JSON, bộ kiểm khuôn; thử trên cả kho | Jarvis | 0 | Đã tiêu trong lượt 29/12 | Xong 29/12 |
+| 0b | Viết chữ lệnh `soan_cau` và `cham_cau`; bộ chấm sáu cổng (dùng lại hàm `compare`); bộ tính lại từ toạ độ; chạy khô bằng AI giả lập | Dev BE Justin; Tech Lead Ben soát | 0 | Khoảng 0,3 triệu | Chờ anh |
+| 1a | Phép đo 1 trên 100 bài mốc: agent trong phiên đóng vai model | BA Celine điều hành; agent Sonnet và Opus | 0 | Khoảng 0,4 triệu | Chờ anh |
+| 1b | Phép đo 2 trên 100 phiếu: Sonnet soạn, Opus chấm; QC đọc 30 câu | BA Celine; QC Helen | 0 | Khoảng 1 triệu | Chờ anh |
+| 1c | Sửa lệnh trên 40 bài chỉnh, đo lại 60 bài thử; tối đa 3 vòng | Tech Lead Ben; Dev BE Justin | 0 | Khoảng 0,6 triệu mỗi vòng | Sau khi có số 1b |
+| 2, tuỳ anh | Chạy lại 60 bài thử qua API thật, để có số của đúng đường chạy trong app | Dev BE Justin | Khoảng 7 USD với Sonnet 5.6; chạy theo lô còn khoảng 3,5 USD; Haiku 5.5 khoảng 0,35 USD | — | Chỉ khi anh duyệt |
+
+- Tiền API là ước tính từ độ dài bài mốc và bảng giá lưu 10/12/2026, chưa đo. Cả hai phép đo trên đủ 100 bài bằng Sonnet 5.6 khoảng 12 USD.
+- Chặng 0b–1b cộng lại khoảng 2 triệu token của gói, khoảng nửa ngày. Đây là ước tính thô.
+- Mỗi lượt chạy tối đa 4 agent cùng lúc; một agent Opus tính bằng hai agent Sonnet.
+- Kết quả chạy thử nằm ở `artifacts/GEO/work/lego/aigen/runs/`, không nạp vào kho.
+
+#### B9.9 Giới hạn phải nói rõ
+- Agent trong phiên không phải đường gọi API của app: không có khuôn ép của API, không đặt được mức suy nghĩ, một agent làm nhiều phiếu liên tiếp nên bài sau có thể bị bài trước ảnh hưởng. Số của chặng 1 là số chỉ hướng về chất lượng nội dung; số chính thức cho app cần chặng 2.
+- Bài mốc là đề công khai, model có thể đã gặp. Phép đo 1 vì thế có thể đẹp hơn thật. Phép đo 2 không bị ảnh hưởng vì là bài mới.
+- Người chấm và người soạn cùng một hãng model nên vẫn có thể sai cùng kiểu. Vì vậy cần cổng máy tính lại và 30 câu QC đọc tay.
+- Máy tính lại từ toạ độ chỉ áp được cho ý ra số: độ dài, góc, khoảng cách, thể tích, diện tích. Giao tuyến, thiết diện, quan hệ song song / vuông góc, phương trình Oxyz chỉ có cổng giải độc lập.
+- Bộ mốc chưa có tự luận và bài chương trình cũ; mới phủ 109 trong 946 dạng của danh mục.
+
 ## C. Đọc đề từ ảnh (Sonnet)
 - Đã có trong app, dùng Sonnet 5.6: 15/15 ảnh đọc được, đúng trung bình 96,5 % chữ, 2,5 giây, dưới 1 xu mỗi ảnh.
 - Giới hạn: 12 ảnh cắt từ PDF và 3 ảnh làm giả ảnh điện thoại. Chưa đo ảnh chụp thật, chữ viết tay, trang có nhiều câu.
@@ -113,8 +337,9 @@ Thời gian ở bảng là ước tính, chưa có số đo. Ước tính công 
 - Nếu không có ảnh chụp thật: đo bằng ảnh làm giả (xoay, mờ, đổ bóng) và ghi rõ giới hạn trong báo cáo.
 
 ## D. Cần anh
-1. Cho chạy chặng 1 hay chưa (10–15 USD tiền API). Mặc định: chưa chạy.
-2. Nếu được: 30 ảnh chụp đề bằng điện thoại, để vào `artifacts/GEO/materials/input-raw/anh-chup/` ở thư mục dự án chính. Không có thì đo bằng ảnh làm giả.
+1. Thẻ H-18 (viết lại 29/12): cho chạy chặng 0b–1b của B9.8 hay chưa. Trả lời "chạy" (agent trong phiên, 0 USD tiền API, khoảng 2 triệu token của gói), "chạy API" (thêm chặng 2, khoảng 7 USD) hoặc "chưa". Mặc định: chưa chạy.
+2. Hai điểm tôi tự chốt ở B9.1 (lệnh mỗi lượt không kèm bài kho; bộ mốc không lấy tự luận và bài chương trình cũ): anh sửa nếu khác ý.
+3. Nếu được: 30 ảnh chụp đề bằng điện thoại, để vào `artifacts/GEO/materials/input-raw/anh-chup/` ở thư mục dự án chính. Không có thì đo bằng ảnh làm giả.
 
 ## Ngoài phạm vi
 - Huấn luyện lại model.
@@ -125,3 +350,4 @@ Thời gian ở bảng là ước tính, chưa có số đo. Ước tính công 
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-29 | Bản đầu, theo lời Harry 29/12 | (Delivery Lead) Jarvis |
+| v1.01 | 2026-12-29 | Thêm B9 theo lời Harry 29/12 11:23: model, hai phép đo neo vào bài kho, 100 bài mốc đã chọn, khuôn lệnh, khuôn JSON `cau.v1`, khoá băm, cỡ mẫu, kế hoạch 0 USD; sửa B3, B4, B7, D cho khớp | (Delivery Lead) Jarvis |

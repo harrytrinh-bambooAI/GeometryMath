@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cau.v1",
+  "title": "Một câu của kho do AI soạn: đề, các ý, đáp án và lời giải từng bước của từng ý",
+  "description": "Phiên bản: v1.00 · 2026-12-29 · (Delivery Lead) Jarvis. Chỉ dùng từ khoá cơ bản (type, enum, required, items, anyOf, additionalProperties) để gửi được làm khuôn ép đầu ra của API; số lượng phần tử và độ dài do check_cau.py kiểm sau.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "khuon",
+    "loai_cau",
+    "lop",
+    "de",
+    "y",
+    "lua_chon",
+    "nhan_bai",
+    "kiem_may",
+    "chua_chac"
+  ],
+  "properties": {
+    "khuon": {
+      "type": "string",
+      "enum": [
+        "cau.v1"
+      ]
+    },
+    "loai_cau": {
+      "type": "string",
+      "enum": [
+        "TN",
+        "DS",
+        "TLN",
+        "TL"
+      ],
+      "description": "TN trắc nghiệm 4 phương án · DS đúng/sai 4 mệnh đề · TLN trả lời ngắn · TL tự luận"
+    },
+    "lop": {
+      "type": "integer",
+      "enum": [
+        11,
+        12
+      ]
+    },
+    "de": {
+      "type": "string",
+      "description": "Phần dẫn của đề. Công thức LaTeX trong $…$. Đủ dữ kiện, không dựa vào hình vẽ."
+    },
+    "y": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "noi_dung",
+          "nhan",
+          "buoc",
+          "ket_qua"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "_",
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f"
+            ],
+            "description": "'_' khi bài chỉ có một ý"
+          },
+          "noi_dung": {
+            "type": "string",
+            "description": "Chữ của ý (mệnh đề đúng/sai, câu hỏi a, b…); rỗng khi id là '_'"
+          },
+          "nhan": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "A",
+              "C",
+              "O",
+              "P"
+            ],
+            "properties": {
+              "A": {
+                "type": "string"
+              },
+              "C": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "O": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "P": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "buoc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Một bước của lời giải, 1–2 câu"
+            }
+          },
+          "ket_qua": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kieu",
+              "gia_tri",
+              "cau_chot"
+            ],
+            "properties": {
+              "kieu": {
+                "type": "string",
+                "enum": [
+                  "lua-chon",
+                  "dung-sai",
+                  "so",
+                  "bieu-thuc",
+                  "chung-minh",
+                  "xac-dinh"
+                ]
+              },
+              "gia_tri": {
+                "type": "string",
+                "description": "TN: A–D · DS: Đ hoặc S · TLN: số, dấu phẩy thập phân · TL: biểu thức hoặc kết luận; rỗng khi chỉ chứng minh"
+              },
+              "cau_chot": {
+                "type": "string",
+                "description": "Câu kết luận của ý, ví dụ 'Vậy $V=2\\sqrt3a^3$.'"
+              }
+            }
+          }
+        }
+      }
+    },
+    "lua_chon": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Chỉ TN: đúng 4 phương án, KHÔNG ghi chữ A. B. C. D."
+      }
+    },
+    "nhan_bai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "M",
+        "H",
+        "D",
+        "Q",
+        "K",
+        "E",
+        "X"
+      ],
+      "properties": {
+        "M": {
+          "type": "string"
+        },
+        "H": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "D": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Q": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "K": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "E": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "description": "Điểm phụ của đề: cặp [mã E, mã phạm vi hoặc null]"
+        },
+        "X": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "kiem_may": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "don_vi",
+        "diem",
+        "hoi"
+      ],
+      "properties": {
+        "don_vi": {
+          "type": "string",
+          "enum": [
+            "a",
+            "so"
+          ],
+          "description": "'a': đáp số theo a, máy thay a = 1 · 'so': số cụ thể"
+        },
+        "diem": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ten",
+              "toa_do"
+            ],
+            "properties": {
+              "ten": {
+                "type": "string"
+              },
+              "toa_do": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "hoi": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "y",
+              "kieu",
+              "diem",
+              "gia_tri"
+            ],
+            "properties": {
+              "y": {
+                "type": "string"
+              },
+              "kieu": {
+                "type": "string",
+                "enum": [
+                  "do_dai",
+                  "goc_3_diem",
+                  "goc_dt_dt",
+                  "goc_dt_mp",
+                  "goc_mp_mp",
+                  "kc_diem_dt",
+                  "kc_diem_mp",
+                  "kc_dt_dt",
+                  "the_tich_chop",
+                  "the_tich_lang_tru",
+                  "dien_tich"
+                ]
+              },
+              "diem": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "gia_tri": {
+                "type": "number",
+                "description": "Giá trị số AI tính (với a = 1 nếu don_vi là 'a'); góc tính bằng độ"
+              }
+            }
+          }
+        }
+      }
+    },
+    "chua_chac": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Chỗ AI chưa chắc, mỗi chỗ một câu"
+      }
+    }
+  }
+}
