@@ -1,0 +1,152 @@
+{"loai":"DS","a":"S","b":"S","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"DS","a":"Đ","b":"Đ","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"8,05","b":"8,05","ket_qua":"khop","chuan_a":{"kind":"num","val":8.05,"dec":2,"var":false},"chuan_b":{"kind":"num","val":8.05,"dec":2,"var":false}}
+{"loai":"TN","a":"B","b":"B","ket_qua":"khop","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"60","b":"60","ket_qua":"khop","chuan_a":{"kind":"num","val":60.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":60.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"33","b":"33","ket_qua":"khop","chuan_a":{"kind":"num","val":33.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":33.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"49,1","b":"49,1","ket_qua":"khop","chuan_a":{"kind":"num","val":49.1,"dec":1,"var":false},"chuan_b":{"kind":"num","val":49.1,"dec":1,"var":false}}
+{"loai":"TLN","a":"1,66","b":"1,66","ket_qua":"khop","chuan_a":{"kind":"num","val":1.66,"dec":2,"var":false},"chuan_b":{"kind":"num","val":1.66,"dec":2,"var":false}}
+{"loai":"TLN","a":"1,79","b":"1,79","ket_qua":"khop","chuan_a":{"kind":"num","val":1.79,"dec":2,"var":false},"chuan_b":{"kind":"num","val":1.79,"dec":2,"var":false}}
+{"loai":"TLN","a":"5","b":"5","ket_qua":"khop","chuan_a":{"kind":"num","val":5.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":5.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"6,08","b":"6,08","ket_qua":"khop","chuan_a":{"kind":"num","val":6.08,"dec":2,"var":false},"chuan_b":{"kind":"num","val":6.08,"dec":2,"var":false}}
+{"loai":"TLN","a":"5,59","b":"5,59","ket_qua":"khop","chuan_a":{"kind":"num","val":5.59,"dec":2,"var":false},"chuan_b":{"kind":"num","val":5.59,"dec":2,"var":false}}
+{"loai":"TLN","a":"4,49","b":"4,49","ket_qua":"khop","chuan_a":{"kind":"num","val":4.49,"dec":2,"var":false},"chuan_b":{"kind":"num","val":4.49,"dec":2,"var":false}}
+{"loai":"TN","a":"D","b":"D","ket_qua":"khop","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"12,73","b":"12,73","ket_qua":"khop","chuan_a":{"kind":"num","val":12.73,"dec":2,"var":false},"chuan_b":{"kind":"num","val":12.73,"dec":2,"var":false}}
+{"loai":"TLN","a":"106,1","b":"106,1","ket_qua":"khop","chuan_a":{"kind":"num","val":106.1,"dec":1,"var":false},"chuan_b":{"kind":"num","val":106.1,"dec":1,"var":false}}
+{"loai":"TLN","a":"14","b":"14","ket_qua":"khop","chuan_a":{"kind":"num","val":14.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":14.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"-16","b":"-16","ket_qua":"khop","chuan_a":{"kind":"num","val":-16.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":-16.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"2","b":"2","ket_qua":"khop","chuan_a":{"kind":"num","val":2.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":2.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"6","b":"6","ket_qua":"khop","chuan_a":{"kind":"num","val":6.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":6.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"190","b":"190","ket_qua":"khop","chuan_a":{"kind":"num","val":190.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":190.0,"dec":0,"var":false}}
+{"loai":"TN","a":"C","b":"C","ket_qua":"khop","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"$0,71a$","b":"0,71","ket_qua":"lech","chuan_a":{"kind":"expr","val":[0.9229999999999999,1.4909999999999999,0.426,1.349,2.272]},"chuan_b":{"kind":"num","val":0.71,"dec":2,"var":false}}
+{"loai":"TN","a":"A","b":"A","ket_qua":"khop","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"5","b":"4","ket_qua":"lech","chuan_a":{"kind":"num","val":5.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":4.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"1","b":"1","ket_qua":"khop","chuan_a":{"kind":"num","val":1.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":1.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"2,08","b":"2,08","ket_qua":"khop","chuan_a":{"kind":"num","val":2.08,"dec":2,"var":false},"chuan_b":{"kind":"num","val":2.08,"dec":2,"var":false}}
+{"loai":"TLN","a":"13","b":"13","ket_qua":"khop","chuan_a":{"kind":"num","val":13.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":13.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"\\dfrac{1}{3}","b":"0,33","ket_qua":"khop","chuan_a":{"kind":"num","val":0.3333333333333333,"dec":null,"var":false},"chuan_b":{"kind":"num","val":0.33,"dec":2,"var":false}}
+{"loai":"TLN","a":"0,33","b":"\\dfrac{1}{3}","ket_qua":"khop","chuan_a":{"kind":"num","val":0.33,"dec":2,"var":false},"chuan_b":{"kind":"num","val":0.3333333333333333,"dec":null,"var":false}}
+{"loai":"TLN","a":"0,34","b":"\\dfrac{1}{3}","ket_qua":"lech","chuan_a":{"kind":"num","val":0.34,"dec":2,"var":false},"chuan_b":{"kind":"num","val":0.3333333333333333,"dec":null,"var":false}}
+{"loai":"TLN","a":"1,41","b":"\\sqrt2","ket_qua":"khop","chuan_a":{"kind":"num","val":1.41,"dec":2,"var":false},"chuan_b":{"kind":"num","val":1.4142135623730951,"dec":null,"var":false}}
+{"loai":"TLN","a":"\\sqrt2","b":"1,41","ket_qua":"khop","chuan_a":{"kind":"num","val":1.4142135623730951,"dec":null,"var":false},"chuan_b":{"kind":"num","val":1.41,"dec":2,"var":false}}
+{"loai":"TLN","a":"1,155a","b":"≈1,15a","ket_qua":"khop","chuan_a":{"kind":"expr","val":[1.5015,2.4255,0.693,2.1945,3.696]},"chuan_b":{"kind":"num","val":1.15,"dec":2,"var":true}}
+{"loai":"TLN","a":"2a","b":"≈1,15a","ket_qua":"lech","chuan_a":{"kind":"expr","val":[2.6,4.2,1.2,3.8,6.4]},"chuan_b":{"kind":"num","val":1.15,"dec":2,"var":true}}
+{"loai":"TLN","a":"a^2+a","b":"≈1,15a","ket_qua":"lech","chuan_a":{"kind":"expr","val":[2.99,6.51,0.96,5.51,13.440000000000001]},"chuan_b":{"kind":"num","val":1.15,"dec":2,"var":true}}
+{"loai":"TLN","a":"1,15","b":"≈1,15a","ket_qua":"khop","chuan_a":{"kind":"num","val":1.15,"dec":2,"var":false},"chuan_b":{"kind":"num","val":1.15,"dec":2,"var":true}}
+{"loai":"TLN","a":"\\dfrac{a^3}{3}","b":"a^3/3","ket_qua":"khop","chuan_a":{"kind":"expr","val":[0.7323333333333334,3.087,0.072,2.286333333333333,10.92266666666667]},"chuan_b":{"kind":"expr","val":[0.7323333333333334,3.087,0.072,2.286333333333333,10.92266666666667]}}
+{"loai":"TLN","a":"\\dfrac{a^3}{2}","b":"a^3/3","ket_qua":"lech","chuan_a":{"kind":"expr","val":[1.0985,4.6305000000000005,0.10799999999999998,3.4294999999999995,16.384000000000004]},"chuan_b":{"kind":"expr","val":[0.7323333333333334,3.087,0.072,2.286333333333333,10.92266666666667]}}
+{"loai":"TLN","a":"3","b":"a^3/3","ket_qua":"khong-chuan-hoa-duoc","chuan_a":{"kind":"num","val":3.0,"dec":0,"var":false},"chuan_b":{"kind":"expr","val":[0.7323333333333334,3.087,0.072,2.286333333333333,10.92266666666667]}}
+{"loai":"TLN","a":"a^3/3","b":"3","ket_qua":"lech","chuan_a":{"kind":"expr","val":[0.7323333333333334,3.087,0.072,2.286333333333333,10.92266666666667]},"chuan_b":{"kind":"num","val":3.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"M(1;2;3)","b":"(1;2;3)","ket_qua":"khop","chuan_a":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":2.0,"dec":0,"var":false},{"kind":"num","val":3.0,"dec":0,"var":false}]},"chuan_b":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":2.0,"dec":0,"var":false},{"kind":"num","val":3.0,"dec":0,"var":false}]}}
+{"loai":"TLN","a":"(1;2)","b":"(1;2;3)","ket_qua":"lech","chuan_a":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":2.0,"dec":0,"var":false}]},"chuan_b":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":2.0,"dec":0,"var":false},{"kind":"num","val":3.0,"dec":0,"var":false}]}}
+{"loai":"TLN","a":"(1;2;4)","b":"(1;2;3)","ket_qua":"lech","chuan_a":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":2.0,"dec":0,"var":false},{"kind":"num","val":4.0,"dec":0,"var":false}]},"chuan_b":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":2.0,"dec":0,"var":false},{"kind":"num","val":3.0,"dec":0,"var":false}]}}
+{"loai":"TLN","a":"(a;0;0)","b":"(1;0;0)","ket_qua":"lech","chuan_a":{"kind":"point","val":[{"kind":"expr","val":[1.3,2.1,0.6,1.9,3.2]},{"kind":"num","val":0.0,"dec":0,"var":false},{"kind":"num","val":0.0,"dec":0,"var":false}]},"chuan_b":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":0.0,"dec":0,"var":false},{"kind":"num","val":0.0,"dec":0,"var":false}]}}
+{"loai":"TLN","a":"4x-2y+2z=6","b":"2x-y+z=3","ket_qua":"khop","chuan_a":{"kind":"eq","val":[5.199999999999999,-17.0,0.5999999999999996,-4.3999999999999995,5.4]},"chuan_b":{"kind":"eq","val":[2.5999999999999996,-8.5,0.2999999999999998,-2.1999999999999997,2.7]}}
+{"loai":"TLN","a":"2x-y+z=4","b":"2x-y+z=3","ket_qua":"lech","chuan_a":{"kind":"eq","val":[1.5999999999999996,-9.5,-0.7000000000000002,-3.1999999999999997,1.7000000000000002]},"chuan_b":{"kind":"eq","val":[2.5999999999999996,-8.5,0.2999999999999998,-2.1999999999999997,2.7]}}
+{"loai":"TLN","a":"x+y=1","b":"2x-y+z=3","ket_qua":"lech","chuan_a":{"kind":"eq","val":[-2.2,-3.7,3.5999999999999996,-3.8000000000000003,6.4]},"chuan_b":{"kind":"eq","val":[2.5999999999999996,-8.5,0.2999999999999998,-2.1999999999999997,2.7]}}
+{"loai":"TLN","a":"5","b":"2x-y+z=3","ket_qua":"lech","chuan_a":{"kind":"num","val":5.0,"dec":0,"var":false},"chuan_b":{"kind":"eq","val":[2.5999999999999996,-8.5,0.2999999999999998,-2.1999999999999997,2.7]}}
+{"loai":"TLN","a":"12,5","b":"12,50","ket_qua":"khop","chuan_a":{"kind":"num","val":12.5,"dec":1,"var":false},"chuan_b":{"kind":"num","val":12.5,"dec":2,"var":false}}
+{"loai":"TLN","a":"12,504","b":"12,50","ket_qua":"khop","chuan_a":{"kind":"num","val":12.504,"dec":3,"var":false},"chuan_b":{"kind":"num","val":12.5,"dec":2,"var":false}}
+{"loai":"TLN","a":"12,51","b":"12,50","ket_qua":"lech","chuan_a":{"kind":"num","val":12.51,"dec":2,"var":false},"chuan_b":{"kind":"num","val":12.5,"dec":2,"var":false}}
+{"loai":"TLN","a":"","b":"5","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":{"kind":"num","val":5.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"5","b":"","ket_qua":"khong-co-dap-an-nguon","chuan_a":{"kind":"num","val":5.0,"dec":0,"var":false},"chuan_b":null}
+{"loai":"TLN","a":"abc","b":"5","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":{"kind":"num","val":5.0,"dec":0,"var":false}}
+{"loai":"TN","a":"B","b":"$B.$","ket_qua":"khop","chuan_a":null,"chuan_b":null}
+{"loai":"TN","a":"b","b":"B","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TN","a":"AB","b":"A","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TN","a":" C ","b":"C","ket_qua":"khop","chuan_a":null,"chuan_b":null}
+{"loai":"TN","a":"D","b":"A","ket_qua":"lech","chuan_a":null,"chuan_b":null}
+{"loai":"DS","a":"ĐSĐS","b":"đ,s,đ,s","ket_qua":"khop","chuan_a":null,"chuan_b":null}
+{"loai":"DS","a":"a) Đúng; b) Sai; c) Đúng; d) Sai","b":"ĐSĐS","ket_qua":"khop","chuan_a":null,"chuan_b":null}
+{"loai":"DS","a":"ĐSĐĐ","b":"ĐSĐS","ket_qua":"lech","chuan_a":null,"chuan_b":null}
+{"loai":"DS","a":"a) Đúng","b":"ĐSĐS","ket_qua":"lech","chuan_a":null,"chuan_b":null}
+{"loai":"DS","a":"xx a) Đ","b":"ĐSĐS","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"DS","a":"Đ","b":"S","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TL","a":"5","b":"5","ket_qua":"tl-khong-so-may","chuan_a":{"kind":"num","val":5.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":5.0,"dec":0,"var":false}}
+{"loai":"XX","a":"5","b":"5","ket_qua":"khong-chuan-hoa-duoc","chuan_a":{"kind":"num","val":5.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":5.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"-2","b":"-2","ket_qua":"khop","chuan_a":{"kind":"num","val":-2.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":-2.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"1,5","b":"1,5","ket_qua":"khop","chuan_a":{"kind":"num","val":1.5,"dec":1,"var":false},"chuan_b":{"kind":"num","val":1.5,"dec":1,"var":false}}
+{"loai":"TLN","a":"1.5","b":"1.5","ket_qua":"khop","chuan_a":{"kind":"num","val":1.5,"dec":1,"var":false},"chuan_b":{"kind":"num","val":1.5,"dec":1,"var":false}}
+{"loai":"TLN","a":"0,50","b":"0,50","ket_qua":"khop","chuan_a":{"kind":"num","val":0.5,"dec":2,"var":false},"chuan_b":{"kind":"num","val":0.5,"dec":2,"var":false}}
+{"loai":"TLN","a":"$\\dfrac{1}{3}$","b":"$\\dfrac{1}{3}$","ket_qua":"khop","chuan_a":{"kind":"num","val":0.3333333333333333,"dec":null,"var":false},"chuan_b":{"kind":"num","val":0.3333333333333333,"dec":null,"var":false}}
+{"loai":"TLN","a":"\\frac{a^3}{6}","b":"\\frac{a^3}{6}","ket_qua":"khop","chuan_a":{"kind":"expr","val":[0.3661666666666667,1.5435,0.036,1.1431666666666664,5.461333333333335]},"chuan_b":{"kind":"expr","val":[0.3661666666666667,1.5435,0.036,1.1431666666666664,5.461333333333335]}}
+{"loai":"TLN","a":"$\\dfrac{a^3\\sqrt{2}}{6}$","b":"$\\dfrac{a^3\\sqrt{2}}{6}$","ket_qua":"khop","chuan_a":{"kind":"expr","val":[0.5178378660889483,2.1828386335228727,0.050911688245431415,1.616681804052843,7.723491668640265]},"chuan_b":{"kind":"expr","val":[0.5178378660889483,2.1828386335228727,0.050911688245431415,1.616681804052843,7.723491668640265]}}
+{"loai":"TLN","a":"√3","b":"√3","ket_qua":"khop","chuan_a":{"kind":"num","val":1.7320508075688772,"dec":null,"var":false},"chuan_b":{"kind":"num","val":1.7320508075688772,"dec":null,"var":false}}
+{"loai":"TLN","a":"\\sqrt3","b":"\\sqrt3","ket_qua":"khop","chuan_a":{"kind":"num","val":1.7320508075688772,"dec":null,"var":false},"chuan_b":{"kind":"num","val":1.7320508075688772,"dec":null,"var":false}}
+{"loai":"TLN","a":"2√3a^3","b":"2√3a^3","ket_qua":"khop","chuan_a":{"kind":"expr","val":[7.610631248457647,32.081045057790746,0.7482459488697548,23.760272978229853,113.51168172483396]},"chuan_b":{"kind":"expr","val":[7.610631248457647,32.081045057790746,0.7482459488697548,23.760272978229853,113.51168172483396]}}
+{"loai":"TLN","a":"a^3","b":"a^3","ket_qua":"khop","chuan_a":{"kind":"expr","val":[2.197,9.261000000000001,0.21599999999999997,6.858999999999999,32.76800000000001]},"chuan_b":{"kind":"expr","val":[2.197,9.261000000000001,0.21599999999999997,6.858999999999999,32.76800000000001]}}
+{"loai":"TLN","a":"$a^3$","b":"$a^3$","ket_qua":"khop","chuan_a":{"kind":"expr","val":[2.197,9.261000000000001,0.21599999999999997,6.858999999999999,32.76800000000001]},"chuan_b":{"kind":"expr","val":[2.197,9.261000000000001,0.21599999999999997,6.858999999999999,32.76800000000001]}}
+{"loai":"TLN","a":"3a","b":"3a","ket_qua":"khop","chuan_a":{"kind":"expr","val":[3.9000000000000004,6.300000000000001,1.7999999999999998,5.699999999999999,9.600000000000001]},"chuan_b":{"kind":"expr","val":[3.9000000000000004,6.300000000000001,1.7999999999999998,5.699999999999999,9.600000000000001]}}
+{"loai":"TLN","a":"2a(a+1)","b":"2a(a+1)","ket_qua":"khop","chuan_a":{"kind":"expr","val":[5.9799999999999995,13.020000000000001,1.92,11.02,26.880000000000003]},"chuan_b":{"kind":"expr","val":[5.9799999999999995,13.020000000000001,1.92,11.02,26.880000000000003]}}
+{"loai":"TLN","a":"\\dfrac{a\\sqrt3}{2}","b":"\\dfrac{a\\sqrt3}{2}","ket_qua":"khop","chuan_a":{"kind":"expr","val":[1.12583302491977,1.818653347947321,0.5196152422706631,1.6454482671904334,2.7712812921102037]},"chuan_b":{"kind":"expr","val":[1.12583302491977,1.818653347947321,0.5196152422706631,1.6454482671904334,2.7712812921102037]}}
+{"loai":"TLN","a":"$60^\\circ$","b":"$60^\\circ$","ket_qua":"khop","chuan_a":{"kind":"num","val":60.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":60.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"60°","b":"60°","ket_qua":"khop","chuan_a":{"kind":"num","val":60.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":60.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"45^{\\circ}","b":"45^{\\circ}","ket_qua":"khop","chuan_a":{"kind":"num","val":45.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":45.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"4 cm","b":"4 cm","ket_qua":"khop","chuan_a":{"kind":"num","val":4.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":4.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"12 m","b":"12 m","ket_qua":"khop","chuan_a":{"kind":"num","val":12.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":12.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"3 cm^3","b":"3 cm^3","ket_qua":"khop","chuan_a":{"kind":"num","val":3.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":3.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"8 cm²","b":"8 cm²","ket_qua":"khop","chuan_a":{"kind":"num","val":8.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":8.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"(dm$^3$)","b":"(dm$^3$)","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"5 (cm)","b":"5 (cm)","ket_qua":"khop","chuan_a":{"kind":"num","val":5.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":5.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"7 (theo nguồn trang 3)","b":"7 (theo nguồn trang 3)","ket_qua":"khop","chuan_a":{"kind":"num","val":7.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":7.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"≈1,15a","b":"≈1,15a","ket_qua":"khop","chuan_a":{"kind":"num","val":1.15,"dec":2,"var":true},"chuan_b":{"kind":"num","val":1.15,"dec":2,"var":true}}
+{"loai":"TLN","a":"\\approx 2,45","b":"\\approx 2,45","ket_qua":"khop","chuan_a":{"kind":"num","val":2.45,"dec":2,"var":false},"chuan_b":{"kind":"num","val":2.45,"dec":2,"var":false}}
+{"loai":"TLN","a":"$V \\approx 12,5$","b":"$V \\approx 12,5$","ket_qua":"khop","chuan_a":{"kind":"num","val":12.5,"dec":1,"var":false},"chuan_b":{"kind":"num","val":12.5,"dec":1,"var":false}}
+{"loai":"TLN","a":"x ≈ 3","b":"x ≈ 3","ket_qua":"khop","chuan_a":{"kind":"num","val":3.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":3.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"$V=\\dfrac{a^3}{3}$","b":"$V=\\dfrac{a^3}{3}$","ket_qua":"khop","chuan_a":{"kind":"expr","val":[0.7323333333333334,3.087,0.072,2.286333333333333,10.92266666666667]},"chuan_b":{"kind":"expr","val":[0.7323333333333334,3.087,0.072,2.286333333333333,10.92266666666667]}}
+{"loai":"TLN","a":"S = 4\\pi","b":"S = 4\\pi","ket_qua":"khop","chuan_a":{"kind":"num","val":12.566370614359172,"dec":null,"var":false},"chuan_b":{"kind":"num","val":12.566370614359172,"dec":null,"var":false}}
+{"loai":"TLN","a":"2\\pi a^2","b":"2\\pi a^2","ket_qua":"khop","chuan_a":{"kind":"expr","val":[10.618583169133501,27.708847204661975,2.261946710584651,22.682298958918306,64.33981754551897]},"chuan_b":{"kind":"expr","val":[10.618583169133501,27.708847204661975,2.261946710584651,22.682298958918306,64.33981754551897]}}
+{"loai":"TLN","a":"4\\cdot\\sqrt{2}","b":"4\\cdot\\sqrt{2}","ket_qua":"khop","chuan_a":{"kind":"num","val":5.656854249492381,"dec":null,"var":false},"chuan_b":{"kind":"num","val":5.656854249492381,"dec":null,"var":false}}
+{"loai":"TLN","a":"M(1;2;3)","b":"M(1;2;3)","ket_qua":"khop","chuan_a":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":2.0,"dec":0,"var":false},{"kind":"num","val":3.0,"dec":0,"var":false}]},"chuan_b":{"kind":"point","val":[{"kind":"num","val":1.0,"dec":0,"var":false},{"kind":"num","val":2.0,"dec":0,"var":false},{"kind":"num","val":3.0,"dec":0,"var":false}]}}
+{"loai":"TLN","a":"$(0;-1;\\sqrt2)$","b":"$(0;-1;\\sqrt2)$","ket_qua":"khop","chuan_a":{"kind":"point","val":[{"kind":"num","val":0.0,"dec":0,"var":false},{"kind":"num","val":-1.0,"dec":0,"var":false},{"kind":"num","val":1.4142135623730951,"dec":null,"var":false}]},"chuan_b":{"kind":"point","val":[{"kind":"num","val":0.0,"dec":0,"var":false},{"kind":"num","val":-1.0,"dec":0,"var":false},{"kind":"num","val":1.4142135623730951,"dec":null,"var":false}]}}
+{"loai":"TLN","a":"I(a;0;0)","b":"I(a;0;0)","ket_qua":"khop","chuan_a":{"kind":"point","val":[{"kind":"expr","val":[1.3,2.1,0.6,1.9,3.2]},{"kind":"num","val":0.0,"dec":0,"var":false},{"kind":"num","val":0.0,"dec":0,"var":false}]},"chuan_b":{"kind":"point","val":[{"kind":"expr","val":[1.3,2.1,0.6,1.9,3.2]},{"kind":"num","val":0.0,"dec":0,"var":false},{"kind":"num","val":0.0,"dec":0,"var":false}]}}
+{"loai":"TLN","a":"(x;1;2)","b":"(x;1;2)","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"1;2","b":"1;2","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"2x-y+z-3=0","b":"2x-y+z-3=0","ket_qua":"khop","chuan_a":{"kind":"eq","val":[2.5999999999999996,-8.5,0.2999999999999998,-2.1999999999999997,2.7]},"chuan_b":{"kind":"eq","val":[2.5999999999999996,-8.5,0.2999999999999998,-2.1999999999999997,2.7]}}
+{"loai":"TLN","a":"$4x - 2y + 2z = 6$","b":"$4x - 2y + 2z = 6$","ket_qua":"khop","chuan_a":{"kind":"eq","val":[5.199999999999999,-17.0,0.5999999999999996,-4.3999999999999995,5.4]},"chuan_b":{"kind":"eq","val":[5.199999999999999,-17.0,0.5999999999999996,-4.3999999999999995,5.4]}}
+{"loai":"TLN","a":"x+y+z=1","b":"x+y+z=1","ket_qua":"khop","chuan_a":{"kind":"eq","val":[0.09999999999999987,-2.6,2.8,-5.2,6.6000000000000005]},"chuan_b":{"kind":"eq","val":[0.09999999999999987,-2.6,2.8,-5.2,6.6000000000000005]}}
+{"loai":"TLN","a":"z = 0","b":"z = 0","ket_qua":"khop","chuan_a":{"kind":"eq","val":[2.3,1.1,-0.8,-1.4,0.2]},"chuan_b":{"kind":"eq","val":[2.3,1.1,-0.8,-1.4,0.2]}}
+{"loai":"TLN","a":"\\left(\\dfrac{1}{2}\\right)a","b":"\\left(\\dfrac{1}{2}\\right)a","ket_qua":"khop","chuan_a":{"kind":"expr","val":[0.65,1.05,0.3,0.95,1.6]},"chuan_b":{"kind":"expr","val":[0.65,1.05,0.3,0.95,1.6]}}
+{"loai":"TLN","a":"1{,}25","b":"1{,}25","ket_qua":"khop","chuan_a":{"kind":"num","val":1.25,"dec":2,"var":false},"chuan_b":{"kind":"num","val":1.25,"dec":2,"var":false}}
+{"loai":"TLN","a":"12,","b":"12,","ket_qua":"khop","chuan_a":{"kind":"num","val":12.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":12.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"12.","b":"12.","ket_qua":"khop","chuan_a":{"kind":"num","val":12.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":12.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"","b":"","ket_qua":"khong-co-dap-an-nguon","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"abc","b":"abc","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"vô nghiệm","b":"vô nghiệm","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"a b","b":"a b","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"xy","b":"xy","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"1/0","b":"1/0","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"\\sqrt{-1}","b":"\\sqrt{-1}","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"2^13","b":"2^13","ket_qua":"khop","chuan_a":{"kind":"num","val":6.0,"dec":null,"var":false},"chuan_b":{"kind":"num","val":6.0,"dec":null,"var":false}}
+{"loai":"TLN","a":"2^{-1}","b":"2^{-1}","ket_qua":"khop","chuan_a":{"kind":"num","val":0.5,"dec":null,"var":false},"chuan_b":{"kind":"num","val":0.5,"dec":null,"var":false}}
+{"loai":"TLN","a":"-2^2","b":"-2^2","ket_qua":"khop","chuan_a":{"kind":"num","val":-4.0,"dec":null,"var":false},"chuan_b":{"kind":"num","val":-4.0,"dec":null,"var":false}}
+{"loai":"TLN","a":"007","b":"007","ket_qua":"khop","chuan_a":{"kind":"num","val":7.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":7.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"00","b":"00","ket_qua":"khop","chuan_a":{"kind":"num","val":0.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":0.0,"dec":0,"var":false}}
+{"loai":"TLN","a":".5","b":".5","ket_qua":"khop","chuan_a":{"kind":"num","val":0.5,"dec":null,"var":false},"chuan_b":{"kind":"num","val":0.5,"dec":null,"var":false}}
+{"loai":"TLN","a":"5.","b":"5.","ket_qua":"khop","chuan_a":{"kind":"num","val":5.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":5.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"1e3","b":"1e3","ket_qua":"khop","chuan_a":{"kind":"num","val":1000.0,"dec":null,"var":false},"chuan_b":{"kind":"num","val":1000.0,"dec":null,"var":false}}
+{"loai":"TLN","a":"3e","b":"3e","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"((2)","b":"((2)","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"{a","b":"{a","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"\\frac12","b":"\\frac12","ket_qua":"khop","chuan_a":{"kind":"num","val":0.5,"dec":null,"var":false},"chuan_b":{"kind":"num","val":0.5,"dec":null,"var":false}}
+{"loai":"TLN","a":"\\sqrt","b":"\\sqrt","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"sqrt","b":"sqrt","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"pi","b":"pi","ket_qua":"khop","chuan_a":{"kind":"num","val":3.141592653589793,"dec":null,"var":false},"chuan_b":{"kind":"num","val":3.141592653589793,"dec":null,"var":false}}
+{"loai":"TLN","a":"a\\pi","b":"a\\pi","ket_qua":"khop","chuan_a":{"kind":"expr","val":[4.084070449666731,6.5973445725385655,1.8849555921538759,5.969026041820607,10.053096491487338]},"chuan_b":{"kind":"expr","val":[4.084070449666731,6.5973445725385655,1.8849555921538759,5.969026041820607,10.053096491487338]}}
+{"loai":"TLN","a":"5 %","b":"5 %","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"3**2","b":"3**2","ket_qua":"khop","chuan_a":{"kind":"num","val":9.0,"dec":null,"var":false},"chuan_b":{"kind":"num","val":9.0,"dec":null,"var":false}}
+{"loai":"TLN","a":"2(3)","b":"2(3)","ket_qua":"khop","chuan_a":{"kind":"num","val":2.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":2.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"SA","b":"SA","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"b","b":"b","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"1,2,3","b":"1,2,3","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"- 3","b":"- 3","ket_qua":"khop","chuan_a":{"kind":"num","val":-3.0,"dec":null,"var":false},"chuan_b":{"kind":"num","val":-3.0,"dec":null,"var":false}}
+{"loai":"TLN","a":"+4","b":"+4","ket_qua":"khop","chuan_a":{"kind":"num","val":4.0,"dec":null,"var":false},"chuan_b":{"kind":"num","val":4.0,"dec":null,"var":false}}
+{"loai":"TLN","a":"--4","b":"--4","ket_qua":"khop","chuan_a":{"kind":"num","val":4.0,"dec":null,"var":false},"chuan_b":{"kind":"num","val":4.0,"dec":null,"var":false}}
+{"loai":"TLN","a":"90 độ","b":"90 độ","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"$\\dfrac{4}{3}\\pi a^3$","b":"$\\dfrac{4}{3}\\pi a^3$","ket_qua":"khop","chuan_a":{"kind":"expr","val":[9.2027720799157,38.79238608652677,0.9047786842338602,28.730912014629848,137.25827743044047]},"chuan_b":{"kind":"expr","val":[9.2027720799157,38.79238608652677,0.9047786842338602,28.730912014629848,137.25827743044047]}}
+{"loai":"TLN","a":"\\mathrm{m}^3","b":"\\mathrm{m}^3","ket_qua":"khong-chuan-hoa-duoc","chuan_a":null,"chuan_b":null}
+{"loai":"TLN","a":"  7  ","b":"  7  ","ket_qua":"khop","chuan_a":{"kind":"num","val":7.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":7.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"0","b":"0","ket_qua":"khop","chuan_a":{"kind":"num","val":0.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":0.0,"dec":0,"var":false}}
+{"loai":"TLN","a":"−5","b":"−5","ket_qua":"khop","chuan_a":{"kind":"num","val":-5.0,"dec":0,"var":false},"chuan_b":{"kind":"num","val":-5.0,"dec":0,"var":false}}

@@ -103,6 +103,16 @@ public class LegoCatalogRepository {
         .list();
   }
 
+  /** Đề và chữ các ý của một bài kho ({@code parts} là JSON): cho phép dò trùng câu AI soạn. */
+  public record ItemText(String code, String stem, String parts) {}
+
+  public List<ItemText> itemTexts() {
+    return jdbc.sql(
+            "SELECT code, stem, parts::text FROM lego_item ORDER BY code -- sqllint:allow=unbounded ~3 650 mục, nạp vào bộ nhớ một lần")
+        .query((rs, i) -> new ItemText(rs.getString(1), rs.getString(2), rs.getString(3)))
+        .list();
+  }
+
   public int itemsWithoutGrade() {
     return jdbc.sql(
             "SELECT count(*) FROM lego_item i WHERE NOT EXISTS (SELECT 1 FROM lego_item_grade g"

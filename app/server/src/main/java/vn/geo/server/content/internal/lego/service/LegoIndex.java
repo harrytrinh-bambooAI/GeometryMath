@@ -25,6 +25,8 @@ public class LegoIndex {
    * @param traits mã bài -> dạng câu (TN, TL, TLN, DS), X.HINH-VE, M.OXYZ: để xếp theo ý muốn /
    *     không muốn (BUG-LEGO-30)
    * @param catalogItems tổng số bài của kho gợi ý được
+   * @param codeNames {@code names} cộng nhóm {@code S} (nơi điểm phụ nằm, tên "nằm ở / …"): bảng
+   *     giải nghĩa mã của phiếu soạn câu; tách riêng để không đổi danh sách mã ở các lượt đang chạy
    */
   public record Snapshot(
       String hash,
@@ -34,7 +36,8 @@ public class LegoIndex {
       Set<String> realLife,
       Map<String, Set<String>> traits,
       int catalogItems,
-      Map<String, LegoGrades.Tag> statementGrades) {}
+      Map<String, LegoGrades.Tag> statementGrades,
+      Map<String, String> codeNames) {}
 
   private final LegoCatalogRepository repo;
   private final JsonMapper mapper;
@@ -76,6 +79,7 @@ public class LegoIndex {
         .path("facets")
         .forEach(
             f -> f.path("nodes").forEach(n -> names.put(n.get(0).asString(), n.get(1).asString())));
+    Map<String, String> codeNames = codeNames(taxonomy);
     List<LegoNavigator.Item> items = new ArrayList<>();
     Set<String> realLife = new HashSet<>();
     Map<String, String> formats = repo.suggestableFormats();
@@ -112,7 +116,21 @@ public class LegoIndex {
         Set.copyOf(realLife),
         Map.copyOf(traits),
         items.size(),
-        statementGrades());
+        statementGrades(),
+        codeNames);
+  }
+
+  /** Mọi mã của danh mục kể cả {@code subject_nodes}, như {@code TEN} của {@code build_lenh.py}. */
+  static Map<String, String> codeNames(JsonNode taxonomy) {
+    Map<String, String> out = new LinkedHashMap<>();
+    taxonomy
+        .path("facets")
+        .forEach(f -> {
+          f.path("nodes").forEach(n -> out.put(n.get(0).asString(), n.get(1).asString()));
+          f.path("subject_nodes")
+              .forEach(n -> out.put(n.get(0).asString(), "nằm ở / " + n.get(1).asString()));
+        });
+    return Map.copyOf(out);
   }
 
   /** Khoá chữ đề của bài kho -> lớp: bản tự lưu nguyên văn giữ lớp bài gốc (PO-116 điểm 4). */

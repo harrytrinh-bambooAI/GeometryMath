@@ -119,6 +119,27 @@ final class LegoBrief {
     return out;
   }
 
+  /**
+   * Loại câu (TN, DS, TLN, TL) thầy cô muốn: lần nhắc sau thắng, lời phủ định sau đó huỷ lời cũ;
+   * null = chưa nói. {@link #kinds} giữ thứ tự nhắc đầu nên không dùng được cho việc này.
+   */
+  static String loaiCauNoi(String read) {
+    String wanted = null;
+    var m = KIND_MENTION.matcher(read);
+    while (m.find()) {
+      if (m.group(2) != null) {
+        String code = kindCode(m.group(2));
+        wanted = code.contains(".") ? wanted : code;
+      } else if (wanted != null) {
+        String last = wanted;
+        boolean dropped =
+            KIND_TERM.matcher(m.group(1)).results().anyMatch(t -> last.equals(kindCode(t.group())));
+        wanted = dropped ? null : wanted;
+      }
+    }
+    return wanted;
+  }
+
   private static String kindCode(String term) {
     if (term.contains("sai")) {
       return "DS";
@@ -216,7 +237,8 @@ final class LegoBrief {
     return Character.toUpperCase(s.charAt(0)) + s.substring(1);
   }
 
-  private static Set<String> levels(String said) {
+  /** Các mức độ thầy cô nói (đã bỏ mức bị phủ định), theo thứ tự nhắc. */
+  static Set<String> levels(String said) {
     Set<String> levels = new LinkedHashSet<>();
     LEVEL
         .matcher(NEGATED_LEVEL.matcher(said).replaceAll(" "))
