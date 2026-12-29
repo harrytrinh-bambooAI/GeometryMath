@@ -1,5 +1,5 @@
 # TEST-SOL-S4-SO-CHUOI · So đúng từng ký tự 26 tiêu chí đã ghi Đạt
-Phiên bản: v1.01 · 2026-12-29 · (Tester) Helen · thẻ K-GEOSOL151, lượt 3: K-GEOSOL161
+Phiên bản: v1.02 · 2026-12-29 · (Tester) Helen · thẻ K-GEOSOL151, lượt 3: K-GEOSOL161, lượt 4: K-GEOSOL172
 
 ## Cách chạy
 - App đang chạy do phiên chính bật (máy chủ bản dựng `bc8a71b`, web `7cd5230`, AI giả lập, không khoá AI): web `http://127.0.0.1:5195`, API `http://127.0.0.1:8095`, CSDL `geo_e2e`, kho 3650 bài. Không tắt, bật, dựng lại, không đặt lại CSDL, không sửa bảng.
@@ -158,8 +158,49 @@ Cách chạy: app do phiên điều phối bật (web `fd14cf2` cổng 5195, má
 - Bản lưu mở ở "Tìm đề" của bài không đáp số chung không có câu "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." (AC-S4-144 chỉ đòi có đề và lời giải).
 - Gõ nguyên đề không lên cả chính bài kho với `bs2-60`, `bs2-68`, `bs2-57`, `l11d4-44` (gợi ý ra bài khác) và `bs2-73` (máy hỏi "Hỏi về đại lượng nào?").
 
+## Lượt 4 (bản cuối d7d9587)
+Cách chạy: app do phiên điều phối bật (web 5195, máy chủ 8095, AI giả lập, dữ liệu đặt lại 07:52); Chromium ẩn 1280 px và 390 px; bắt đầu 07:54, xong 08:00 (29/12). Tài khoản: người dùng mới theo `uid()` không có trong CSDL nên không mở được phiên (NX-13); dùng các tài khoản seed `F-S2-861000101/102/201/202/301/305/405/505/105`. Bài kho và bản lưu mở bằng cách chỉ thay danh sách gợi ý của phiên mình.
+
+**Tổng 17 mục: Đạt 15 · Lỗi 1 · TBD 0 · Ghi nhận 1.**
+
+| Mục | Tiêu chí | Bước đã bấm | Mong đợi | Thấy gì | Kết quả | Ảnh |
+|--|--|--|--|--|--|--|
+| L4-01 | AC-S4-161 | `oxd5-116` → "Dùng bài này"; 1280 và 390 | dòng "Đề thiếu dữ kiện, chưa ra được đáp số", màu vàng, gần ô đáp số | đúng chữ, nằm ngay dưới phương án (chỗ đáp số), trên nút; 390 px xuống 2 dòng, không tràn. Màu KHÔNG vàng: chữ đen, không nền, vạch trái cam đỏ rgb(201, 52, 0) | Lỗi (BUG-S4-18) | `SC4-L4-01-oxd5-116-nhap.png`, `SC4-L4-01-oxd5-116-nhap-390.png` |
+| L4-02 | AC-S4-162 | bản nháp L4-01 | không có câu "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải."; "Chốt đề" bật | không có câu đó; "Chốt đề" bật | Đạt | `SC4-L4-01-oxd5-116-nhap.png` |
+| L4-03 | AC-S4-163 | "Chốt đề" | màn sau chốt còn dòng cờ, không có câu thay đáp số | "Đề đã chốt", còn "Đề thiếu dữ kiện, chưa ra được đáp số"; không có câu thay đáp số | Đạt | `SC4-L4-03-oxd5-116-chot.png` |
+| L4-04 | AC-S4-164 | `l11d4-108` → "Dùng bài này" → "Chốt đề" | cả hai màn có "Đề tự mâu thuẫn" và câu "Bài không có đáp số chung — thầy cô xem kết quả trong lời giải." | cả hai màn có đủ hai dòng | Đạt | `SC4-L4-04-l11d4-108-nhap.png`, `SC4-L4-04-l11d4-108-chot.png` |
+| L4-05 | AC-S4-165 | `bs2-118` → dùng → chốt | cả hai màn có "Đề có thể có nhiều đáp án" | cả hai màn đúng chữ (kèm câu thay đáp số) | Đạt | `SC4-L4-05-bs2-118-nhap.png`, `SC4-L4-05-bs2-118-chot.png` |
+| L4-06 | AC-S4-166 | `bs2-17` → dùng → chốt | cả hai màn có "Nghi đáp án của đề sai" | cả hai màn đúng chữ; "Đáp số (máy chưa kiểm): A" | Đạt | `SC4-L4-06-bs2-17-nhap.png`, `SC4-L4-06-bs2-17-chot.png` |
+| L4-07 | AC-S4-167 | `bs2-74` → dùng → chốt | cả hai màn có "Đáp án tuỳ cách làm tròn" | cả hai màn đúng chữ; "Đáp số (máy chưa kiểm): 0,21" | Đạt | `SC4-L4-07-bs2-74-nhap.png`, `SC4-L4-07-bs2-74-chot.png` |
+| L4-08 | AC-S4-168 | `lop11-056`: so dòng cờ ở thẻ bài kho với bản nháp | dòng "Đáp án in trong tài liệu: …" và các dòng cảnh báo giống hệt bài kho | dòng cờ giống hệt bài kho (nguyên văn ở dưới bảng) | Đạt | `SC4-L4-08-lop11-056-kho.png`, `SC4-L4-08-lop11-056-nhap.png` |
+| L4-09 | AC-S4-169 | "Chốt đề" | màn sau chốt còn dòng "Đáp án in trong tài liệu: …" | còn, đúng từng chữ như bản nháp | Đạt | `SC4-L4-09-lop11-056-chot.png` |
+| L4-10 | AC-S4-170 | `bs2-118` → dùng → "thêm ý tính thể tích khối chóp S.ABCD" → "Nhận" | dòng "Đề có thể có nhiều đáp án" không còn | lúc đề xuất chờ còn dòng; sau "Nhận" đề thêm ý a), dòng cờ mất khỏi cả màn | Đạt | `SC4-L4-10-bs2-118-truoc.png`, `SC4-L4-10-bs2-118-sau-nhan.png` |
+| L4-11 | AC-S4-171 | `lop11c7-ttsv-p15-vd16`, `l11d3-109`, `bs2-63` → dùng → chốt | không dòng cảnh báo cờ ở cả hai màn | cả 3 bài, cả hai màn: không có dòng cờ; "Chốt đề" bật, chốt được | Đạt | `SC4-L4-11-vd16-nhap.png`, `SC4-L4-11-vd16-chot.png`, `SC4-L4-11-l11d3-109-chot.png`, `SC4-L4-11-bs2-63-chot.png` |
+| L4-12 | AC-S4-64 | phiên mới, "lớp 11 và 12"; 1280 và 390 | có câu báo; câu hỏi đúng một lần trong thẻ; không "Tôi chưa nhận ra hình nào", không thẻ lớp | đúng như mong đợi ở cả hai cỡ; "Thầy cô muốn hình gì?" đếm 1; thẻ câu hỏi có hai nút chọn "Lớp 11", "Lớp 12", chưa lọc lớp nào | Đạt | `SC4-L4-12-1280.png`, `SC4-L4-12-390.png` |
+| L4-13 | AC-S4-65 | phiên mới, "lớp 11 với 12"; 1280 và 390 | như L4-12 | như L4-12 | Đạt | `SC4-L4-13-1280.png`, `SC4-L4-13-390.png` |
+| L4-14 | AC-S4-179 | phiên mới, "hình chóp"; 1280 và 390 | câu hỏi ở cả bong bóng và thẻ | "Thầy cô muốn hình gì?" đếm 2 (bong bóng + thẻ) ở cả hai cỡ | Đạt | `SC4-L4-14-1280.png`, `SC4-L4-14-390.png` |
+| L4-15 | AC-S4-180 | hai lượt "lớp 11 và 12"; 1280 và 390 | bong bóng lượt đầu còn nguyên; chỉ bong bóng cuối bị cắt câu hỏi | lượt 1: "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp. Thầy cô muốn hình gì?"; lượt 2: "Lớp 11 và 12: tìm trong cả hai lớp, không lọc lớp." | Đạt | `SC4-L4-15-1280-luot2.png`, `SC4-L4-15-390-luot2.png` |
+| L4-16 | NỢ-SOL-S4-18 | chốt `oxd5-116`, `bs2-118`; gõ lại đề thấy bản lưu trong gợi ý, mở bản lưu | (ghi sự thật) | thẻ bản lưu KHÔNG có dòng cờ ở cả hai bài (cũng không có câu thay đáp số); có đề và lời giải | Ghi nhận | `SC4-L4-16-oxd5-116-ban-luu.png`, `SC4-L4-16-bs2-118-ban-luu.png` |
+| L4-17 | hồi quy | `l11d3-109` → dùng → chốt → mở bản lưu | đáp số (164 ký tự) hiện đủ ở ba chỗ | chữ trên màn dài 203 ký tự (gồm chữ của công thức) như nhau ở bài kho, bản nháp, sau chốt, bản lưu; đầu "a) chứng minh; b) (", cuối " 2 + 1 ) 2a( 2 +1)"; máy chủ trả đáp số dài 164; không bị cắt | Đạt | `SC4-L4-11-l11d3-109-nhap.png`, `SC4-L4-11-l11d3-109-chot.png`, `SC4-L4-17-l11d3-109-ban-luu.png` |
+
+### Nguyên văn dòng thấy ở L4-08 (`lop11-056`)
+- Thẻ bài kho, bản nháp và màn sau chốt: "Đáp án in trong tài liệu: a) chứng minh; b) 8a√2/33 (phân số). Đang dùng đáp án tính lại — thầy cô kiểm lại." Đáp số đang dùng: "Đáp số (máy chưa kiểm): a) chứng minh; b) 8a√22/33".
+
+### BUG-S4-18 (đề nghị mức Thấp) · Dòng cảnh báo của cờ không có màu vàng (L4-01)
+- Tiêu chí: AC-S4-161, BR-S4-21 ("màu vàng, gần ô đáp số").
+- Bước dựng lại: phiên mới `/gv/soan-de` → mở bài `oxd5-116` → "Dùng bài này" → xem dòng "Đề thiếu dữ kiện, chưa ra được đáp số".
+- Mong đợi: dòng màu vàng (như ô "Đáp số (máy chưa kiểm)", nền vàng rgb(255, 239, 194)).
+- Thực tế: chữ đen đậm, không nền, vạch trái cam đỏ rgb(201, 52, 0) (`.lg-match.warn` dùng `--org`). Cùng kiểu ở mọi dòng cờ, cả thẻ bài kho; chữ và vị trí đúng.
+- Ảnh: `SC4-L4-01-oxd5-116-nhap.png`, `SC4-L4-08-lop11-056-nhap.png`.
+- Ghi chú: nếu PO nhận cam là màu cảnh báo của dòng cờ thì chỉ cần sửa câu trong story.
+
+### Ghi thêm (không tính Lỗi)
+- NX-12: với `lop11-056`, dòng nguồn AI ở thẻ bài kho là "Có phần AI soạn (ý a, b) — thầy cô kiểm lại các bước có biểu tượng AI", ở bản nháp là "Có bước AI soạn — thầy cô kiểm lại cả lời giải". AC-S4-168 được hiểu là các dòng cảnh báo của cờ; BA xác nhận nếu muốn tính cả dòng này.
+- NX-13: thẻ đăng nhập thử cho người dùng không có trong CSDL: `POST /api/v1/teacher/lego/sessions` trả 500 INTERNAL (nhật ký: vi phạm khoá ngoại `lego_session_org_id_owner_user_id_fkey`), màn hiện "Hệ thống gặp lỗi, vui lòng thử lại sau.". Chỉ thấy với đường đăng nhập thử; chưa kiểm ca người dùng thật bị xoá khi phiên còn hạn.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |--|--|--|--|
 | v1.00 | 2026-12-29 | So đúng chuỗi 26 tiêu chí SOL-S4 trên app thật (K-GEOSOL151) | (Tester) Helen |
 | v1.01 | 2026-12-29 | Lượt 3: thử lại lô PO-124, phần trao đổi và bài kho, 20 mục (K-GEOSOL161) | (Tester) Helen |
+| v1.02 | 2026-12-29 | Lượt 4 trên bản cuối d7d9587: nhóm dòng cảnh báo cờ và trao đổi, 17 mục (K-GEOSOL172) | (Tester) Helen |
