@@ -1,0 +1,114 @@
+{"ma": "H214", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "a, b, c cùng đối tượng với chuẩn (tên điểm khác). Bước b5-b6: F trung điểm, D nằm giữa A và E nên giao điểm thuộc cạnh SD"}
+{"ma": "H215", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Hình thang như chuẩn; MN//BC suy từ AD//BC, bước 5 chỉ ra không là hình bình hành"}
+{"ma": "H219", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Tam giác MNP đúng vị trí; bước 4 Thalès suy MP//CD"}
+{"ma": "H222", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Chuẩn ghi chữ cái theo thứ tự sách, đối chiếu theo nội dung AK=2/3 AM. Ba phương án còn lại đều sai (bước 4-6)"}
+{"ma": "H225", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Hình bình hành đúng; bước 5-6 đủ hai cặp cạnh song song"}
+{"ma": "H335", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "SK/SD=1/3; bước b3-b5 hình bình hành ANMK và MN không nằm trong (SAD)"}
+{"ma": "H338", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Hai ý và hình thang khớp; bước b4 chỉ ra (SBC)//(OMN) nên chỉ có 4 cạnh"}
+{"ma": "H348", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Toạ độ: MN=(t,1-2t,-t) vuông góc pháp tuyến (1,0,1); ba mặt còn lại không thoả"}
+{"ma": "H354", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đường B'C đúng; bước 5 loại đủ ba đường"}
+{"ma": "H355", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "a, b, c khớp (tên giao điểm khác); c bước 3-5 giao tuyến qua S song song AC"}
+{"ma": "H437", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "45 độ; CD vuông (SAD), SD=CD=a căn 3"}
+{"ma": "H444", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "50,8 và 67,8 độ tính lại khớp"}
+{"ma": "H454", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "IK vuông (SAC); 45 độ"}
+{"ma": "H455", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đ S S Đ; tính lại SA=3a/2, V, khoảng cách 3a/4"}
+{"ma": "H456", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đ S S Đ; cos = 1/căn 3 và 1/3 tính lại"}
+{"ma": "H122", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Dựng góc phẳng BHO đúng (bước 3), tan = căn17/3, 53,96 độ"}
+{"ma": "H126", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "60 độ; một phương án đúng"}
+{"ma": "H127", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "60 độ; góc SBA có cơ sở (BC vuông (SAB))"}
+{"ma": "H129", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "tan = căn 2, làm tròn 1,4"}
+{"ma": "H138", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "AH=2a/căn5, 73,4 độ"}
+{"ma": "H395", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "2/27; tỉ số ba cạnh và diện tích đáy đúng"}
+{"ma": "H398", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "1/27; bước 5 khoảng cách h/3 đúng"}
+{"ma": "H399", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "26/19; kiểm ED=CD/3, AQ:QD=4, hai thể tích 4/9 và 1/45"}
+{"ma": "H408", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "7/11; hai trọng tâm, V(P.BMN)=V/2, tỉ số 2/9"}
+{"ma": "H411", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "49/95; Menelaus, ba thể tích 3/8, 1/72, 1/48 tính lại"}
+{"ma": "H500", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "6235; Cauchy-Schwarz, điểm đạt thoả điều kiện cùng phía"}
+{"ma": "H507", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "12 giây; k=52/3"}
+{"ma": "H512", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "536 km; t=50"}
+{"ma": "H514", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "3; hình chiếu tâm lên AB là (1;0;2)"}
+{"ma": "H519", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Điểm (0;3;-5) theo vị trí (đề AI đặt tên M, chuẩn đặt N); ba điểm nhiễu không đúng"}
+{"ma": "H523", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Phương (2;11;-5) qua A, cùng đường thẳng với chuẩn; dấu tích vô hướng xử lí đúng góc nhọn"}
+{"ma": "H525", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Thay M, u đúng; một phương án đúng"}
+{"ma": "H526", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Phương (2;1;2) qua A; bước 4 kiểm A không thuộc BC"}
+{"ma": "H538", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đúng; thử lại N"}
+{"ma": "H539", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đúng; một phương án đúng"}
+{"ma": "H688", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Tính máy lại: 1523,66 km làm tròn 1524"}
+{"ma": "H690", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "-6 đúng"}
+{"ma": "H691", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "D(350;100;100), căn 79700 làm tròn 282"}
+{"ma": "H694", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Giải lại phương trình bậc hai: t1=0,140306 giờ = 8,42 phút"}
+{"ma": "H696", "vong": 1, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "2 căn 11 đúng"}
+{"ma": "S001", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Ba khoảng cách khớp; đoạn vuông góc chung ý b đúng"}
+{"ma": "S002", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Bốn khoảng cách khớp"}
+{"ma": "S003", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "d(A,(SBC))=3 căn15/5, S=108π/5"}
+{"ma": "S004", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "2a^2; r^2=a^2/8, GA^2=3a^2/8"}
+{"ma": "S005", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "32πa^3/3"}
+{"ma": "S006", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "r=4/3, V=256π/81; diện tích bốn mặt đúng"}
+{"ma": "S007", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "x^2=r^2h/(h-2r), công thức thể tích đúng"}
+{"ma": "S008", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "32a^3/3, dấu bằng h=4a"}
+{"ma": "S009", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "3+căn69/3; bước 2-5 xét đủ tiếp xúc trong/ngoài. Đề thêm điều kiện (S) không cắt (P), có khai trong chua_chac, không đổi giá trị lớn nhất"}
+{"ma": "S010", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Tích 3; T1T2^2=4r1r2"}
+{"ma": "S011", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "10 căn39/13 cm; bán kính nội tiếp tam giác thiết diện"}
+{"ma": "S012", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "2+2 căn6/3, bằng chuẩn"}
+{"ma": "S013", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "26πR^3/3; r trụ=3R"}
+{"ma": "S014", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "17 căn17 πa^3/4; R=SC/2"}
+{"ma": "S015", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "căn2/4"}
+{"ma": "S016", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đúng phát biểu sai (tỉ số 3/4); ba phát biểu kia kiểm đúng"}
+{"ma": "S017", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Chứng minh đủ; đề thêm M khác D và khác trung điểm AD (cần để có N, P)"}
+{"ma": "S018", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "d=IJ trùng đường của chuẩn; b bước 2 loại trường hợp d trùng AB, CD. Đề thêm M, N không trùng đầu mút"}
+{"ma": "S019", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "a-d khớp; bước a5 chứng tỏ hai mặt phân biệt, d chứng tỏ ba đường phân biệt"}
+{"ma": "S020", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đủ: đường trung bình và hình bình hành CDFE"}
+{"ma": "S021", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "EF//AB, giao tuyến và hai đường song song AB, PQ khớp"}
+{"ma": "S022", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đề đặt nếp gấp E trên AD, F trên BC, thêm hai phần không đồng phẳng (có khai); chứng minh đúng định lí giao tuyến"}
+{"ma": "S023", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "a, b đúng; đề thêm E khác S, A"}
+{"ma": "S024", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "AM//A'M' và M' trung điểm; hai hình bình hành đúng"}
+{"ma": "S025", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "d=MN như chuẩn; b loại trường hợp trùng AD, BC"}
+{"ma": "S026", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Định lí ba giao tuyến dùng đúng điều kiện (ba giao tuyến phân biệt, bước 4). Đề thêm không trùng đỉnh"}
+{"ma": "S027", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đúng; đề thêm mặt cắt phẳng đi qua cả hai mặt (cần để kết luận)"}
+{"ma": "S028", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "d//BD; đề thêm (P) khác (BCD) (cần)"}
+{"ma": "S029", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "a, b, c khớp; c loại trường hợp đồng quy"}
+{"ma": "S030", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "BC//(MNP), d=EF, d//NP"}
+{"ma": "S031", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Cả hai giao tuyến song song AB, khớp. Chuẩn gõ sai tên một giao điểm ở ý c (AF với BE chéo nhau, phải là AF với DE); kết luận của chuẩn không đổi"}
+{"ma": "S032", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đủ: d vuông mặt chứa hai lực, hợp lực nằm trong mặt nghiêng. Đề thêm thả không vận tốc đầu (cần)"}
+{"ma": "S033", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "L=căn2, làm tròn 1,41; T=PL/(3h)"}
+{"ma": "S034", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "5 căn17 N"}
+{"ma": "S035", "vong": 2, "dap_an": "khong-ra", "giu_yeu_cau": false, "loi_giai": "thieu-buoc", "ghi_chu": "Không có đầu ra: bước soạn loại vì ngoài phạm vi (cho là vật lí lớp 10). Theo nguồn bộ đo đây là bài ứng dụng lực dạng C.VEC.LUC lớp 12, câu yêu cầu chỉ còn phép nhân P=mg; chuẩn 0,9996 N đúng"}
+{"ma": "S036", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "10 căn3 làm tròn 17"}
+{"ma": "S037", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "|F|^2=418-369=49"}
+{"ma": "S038", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "3000000 căn3 = 5196152 J"}
+{"ma": "S039", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Giao tuyến giấy và mặt cắt; đúng ở mức giải thích thực tế"}
+{"ma": "S040", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đúng; đề thêm mỗi tấm kính là đa giác lồi (thu hẹp nhẹ, có khai). Bài trùng kho, không tính điểm"}
+{"ma": "S041", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Chuẩn dựa hai đường thẳng cắt nhau, AI dựa ba điểm không thẳng hàng: cùng nhóm cách xác định mặt phẳng, lập luận đứng được; bước 1 nhận hai cạnh đỡ không trùng nhau mà không chứng minh. Trùng kho, không tính điểm"}
+{"ma": "S042", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đúng, hai chiều"}
+{"ma": "S043", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "4 mặt phẳng; chứng tỏ không ba điểm thẳng hàng"}
+{"ma": "S044", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "a, b đúng"}
+{"ma": "S045", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đủ sáu ý, toạ độ giao điểm khớp"}
+{"ma": "S046", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Phương trình và C, D khớp"}
+{"ma": "S047", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Phương trình khớp; IM=căn4525<100"}
+{"ma": "S048", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Phương trình khớp; căn19<10"}
+{"ma": "S049", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "|b|=1; phương án do AI đặt (có khai), đúng một phương án đúng"}
+{"ma": "S050", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "m=1 hoặc 21"}
+{"ma": "S051", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "y-2z=0"}
+{"ma": "S052", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "m=6±2 căn5"}
+{"ma": "S053", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "0 mặt cầu; bước 4-5 d(A, mặt giữa) lớn hơn R"}
+{"ma": "S054", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "2 căn3/3; đề AI tự thêm làm tròn hàng phần trăm (1,15), thầy cô không yêu cầu"}
+{"ma": "S055", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "R=1; đồng nhất hệ số đúng với mọi m trong (0;1)"}
+{"ma": "S056", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "H(5/6;1/3;-5/6); IH=IK/6"}
+{"ma": "S057", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "1 mặt phẳng y=0"}
+{"ma": "S058", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đường tròn như chuẩn, thêm tâm và bán kính đúng"}
+{"ma": "S059", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Được; độ dài 1, đôi một vuông góc"}
+{"ma": "S060", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đ Đ S S; 22,6 độ và 48 m3"}
+{"ma": "S061", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đ Đ S S"}
+{"ma": "S062", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đ S Đ S"}
+{"ma": "S063", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đ Đ Đ S; góc 90 độ"}
+{"ma": "S064", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đ S S Đ"}
+{"ma": "S065", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "S S Đ S; giữ nguyên số liệu thầy cô và khai chỗ nghi gõ nhầm"}
+{"ma": "S066", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đ S S S; n^2-m-p=23"}
+{"ma": "S067", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "x=3, y=2, tổng 5"}
+{"ma": "S068", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "8; công thức chân phân giác đúng"}
+{"ma": "S069", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "41; t=9/17"}
+{"ma": "S070", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "2 căn3/3"}
+{"ma": "S071", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Hai đường thẳng cắt nhau; ba phương án kia không luôn đúng"}
+{"ma": "S072", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Hai điểm phân biệt thuộc (P)"}
+{"ma": "S073", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "A=F.s.cos đúng; ý vận dụng thêm ma sát (ngoài yêu cầu, có khai, công thức đúng)"}
+{"ma": "S074", "vong": 2, "dap_an": "khop", "giu_yeu_cau": true, "loi_giai": "dung", "ghi_chu": "Đủ: loại trường hợp hai lực cùng phương rồi suy đồng phẳng"}
