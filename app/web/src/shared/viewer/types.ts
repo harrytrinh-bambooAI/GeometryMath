@@ -58,7 +58,9 @@ export type ToolId =
   | 'plane'
   | 'extend'
   | 'length'
-  | 'angle';
+  | 'angle'
+  /** Kéo điểm, đỉnh: không phải nút trên thanh công cụ, chỉ để ghi sự kiện. */
+  | 'drag';
 
 /** Mã công cụ ghi vào sự kiện thao tác (event_log.arg, D-GEO-058). */
 export const TOOL_EVENT_CODE: Partial<Record<ToolId, number>> = {
@@ -69,6 +71,7 @@ export const TOOL_EVENT_CODE: Partial<Record<ToolId, number>> = {
   extend: 5,
   length: 6,
   angle: 7,
+  drag: 8,
 };
 
 /** Trạng thái lời giải: khóa thì công cụ đo ẩn giá trị của đại lượng trong danh sách ẩn (BR-GEO-156). */

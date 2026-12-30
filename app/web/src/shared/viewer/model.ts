@@ -224,6 +224,12 @@ export const sameSolid = (a: ViewerSolid, b: ViewerSolid): boolean => a === b ||
 /** Đổi tài liệu (hoàn tác, xoá, kéo): mọi danh sách tính lại, niêm và khung nhìn giữ nguyên. */
 export const withDoc = (s: FigureState, doc: Doc): FigureState => (doc === s.doc ? s : derive({ ...s, doc }));
 
+/** Lấy lại khung nhìn theo hình đang hiện (sau khi kéo ra ngoài khung). */
+export function refit(s: FigureState): FigureState {
+  const { center, radius } = buildBase(baseSolid(s.doc.base, s.given));
+  return derive({ ...s, frame: { center, radius } });
+}
+
 /**
  * Đổi hình gốc. Đỉnh mới trùng tên điểm học sinh đã đặt thì điểm của học sinh thêm số (O → O1) và báo một câu.
  * Khối không dựng được: giữ nguyên.
@@ -497,6 +503,11 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
   // các điểm trên đường mà số đo phụ thuộc, trực tiếp hay gián tiếp
   const used = new Set(refsOf({ t: 'measure', ref: meas }));
   for (const x of [...s.doc.steps].reverse()) if (used.has(x.id)) for (const r of refsOf(x.def)) used.add(r);
+  // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo số đo và các phép dựng nó phụ thuộc
+  const key = JSON.stringify([meas, s.doc.steps.filter((x) => used.has(x.id)).map((x) => [x.id, x.def])]);
+  const known = decisions.get(s.home) ?? decisions.set(s.home, new Map()).get(s.home)!;
+  const cached = known.get(key);
+  if (cached !== undefined) return cached;
   const free: Id[] = [];
   const sliding: Id[] = [];
   for (const x of s.doc.steps) {
@@ -504,7 +515,7 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
     if (x.def.src === 'free') free.push(x.id);
     if (x.def.src === 'free' || (x.def.src === 'ratio' && (x.def.u < 0.05 || x.def.u > 0.95))) sliding.push(x.id);
   }
-  return decide(
+  const hidden = decide(
     c,
     cls,
     {
@@ -514,7 +525,10 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
     },
     s.base.unit,
   );
+  known.set(key, hidden);
+  return hidden;
 }
+const decisions = new WeakMap<Base, Map<string, boolean>>();
 
 function finishMeasure(s: FigureState, ref: Meas): Outcome {
   const id = `m${s.seq + 1}`;
