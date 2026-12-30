@@ -88,6 +88,23 @@ export async function gotoWorkspace(page: Page, assignmentId: string) {
   await expect(page.getByTestId('e3-workspace')).toBeVisible();
   await waitScene(page);
 }
+/**
+ * Chờ hình đứng yên: khung vẽ đổi cỡ (đóng bảng, mở danh sách) thì hình căn lại sau một nhịp, chạm theo toạ độ đọc
+ * trước đó sẽ trượt. Hai lần đọc cách nhau 250 ms giống nhau mới coi là yên.
+ */
+export async function settled(page: Page) {
+  const read = async () => {
+    const s = await snap(page);
+    return JSON.stringify([s.viewport, s.camera, s.points.map((p) => p.screen)]);
+  };
+  await expect
+    .poll(async () => {
+      const a = await read();
+      await page.waitForTimeout(250);
+      return a === (await read());
+    }, { message: 'hình chưa đứng yên' })
+    .toBe(true);
+}
 export async function waitScene(page: Page) {
   await expect.poll(async () => (await scene(page))?.ready ?? false, { timeout: 15_000 }).toBe(true);
 }

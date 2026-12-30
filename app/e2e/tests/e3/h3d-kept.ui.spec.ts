@@ -1,6 +1,6 @@
 import { expect, test } from '../../support/fixtures.ts';
 import { signInPage } from '../e1/e1.ts';
-import { snap, tapEdge, waitScene } from './e3.ts';
+import { settled, snap, tapEdge, waitScene } from './e3.ts';
 
 /** K-GEOH3D62 (THU-DOT-1 L4, L8, L9): Khám phá giữ hình đang dựng; Chia tỉ lệ ra ngay ô tỉ số; điểm chạy có thanh Vị trí. */
 test('Khám phá: ô tỉ số trong thanh công cụ, thanh Vị trí, tải lại còn nguyên, Làm lại từ đầu', async ({ page, request }) => {
@@ -10,6 +10,7 @@ test('Khám phá: ô tỉ số trong thanh công cụ, thanh Vị trí, tải l�
   await waitScene(page);
   const mine = async () => (await snap(page)).points.filter((p) => p.user);
 
+  await settled(page);
   await tapEdge(page, 'SB');
   await page.getByTestId('viewer-tool-ratio').click();
   await expect(page.getByTestId('viewer-point-menu')).toHaveCount(0);
@@ -18,6 +19,7 @@ test('Khám phá: ô tỉ số trong thanh công cụ, thanh Vị trí, tải l�
   await expect.poll(async () => (await mine()).length).toBe(1);
 
   await page.keyboard.press('Escape');
+  await settled(page);
   await tapEdge(page, 'SC');
   await page.getByTestId('viewer-tool-free').click();
   const slider = page.getByTestId('viewer-position');

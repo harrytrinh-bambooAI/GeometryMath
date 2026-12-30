@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { APIRequestContext, Page } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
-import { API, MSG, drag, gotoWorkspace, openWorkspace, snap, tapEdge, tapPoint, tid, toast, tool, type Snap } from './e3.ts';
+import { API, MSG, drag, gotoWorkspace, openWorkspace, settled, snap, tapEdge, tapPoint, tid, toast, tool, type Snap } from './e3.ts';
 
 /**
  * H1-01 (K-GEOH3D11, TECH-HINH-3D 1.1 lỗi 1): 15 đề có đại lượng hỏi nhưng không ghi tay `hidden` từng để "Đo dài"
@@ -282,6 +282,7 @@ for (const [n, at] of [[16, '0.4'], [28, '0.8']] as const) {
       await expect(page.getByTestId(tid('viewer', 'given'))).toHaveCount(0);
       const before = (await snap(page)).measures.length;
       await tool(page, 'length');
+      await settled(page);
       await tapPoint(page, 'A');
       await tapPoint(page, 'B');
       await expect.poll(async () => (await snap(page)).measures.length).toBeGreaterThanOrEqual(Math.max(1, before));
@@ -473,6 +474,7 @@ test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không cho biết gó
   const mirrored = await act(page, ['A', 'B'], 'mirror');
   await page.keyboard.press('Escape');
   await tool(page, 'plane');
+  await settled(page);
   for (const p of ['S', 'C', mirrored]) await tapPoint(page, p);
   await expect.poll(async () => (await snap(page)).faces.filter((f) => f.kind === 'plane').length).toBe(1);
   await page.keyboard.press('Escape');
