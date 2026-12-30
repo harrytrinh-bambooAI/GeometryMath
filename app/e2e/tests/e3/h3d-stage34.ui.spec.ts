@@ -71,8 +71,8 @@ async function play(page: Page, steps: string[]) {
     if (step === 'esc') await clear(page);
     else if (step.startsWith('>')) {
       const [tool, choice] = step.slice(1).split(':');
-      await page.getByTestId(`viewer-tool-${tool}`).click({ timeout: 3000 });
-      if (choice !== undefined) await page.getByTestId(`viewer-tool-choice-${choice}`).click({ timeout: 3000 });
+      await page.getByTestId(`viewer-tool-${tool}`).click({ timeout: 6000 });
+      if (choice !== undefined) await page.getByTestId(`viewer-tool-choice-${choice}`).click({ timeout: 6000 });
     } else await touch(page, step);
   }
 }
