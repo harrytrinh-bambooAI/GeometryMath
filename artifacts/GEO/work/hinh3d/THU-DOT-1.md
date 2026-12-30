@@ -1,10 +1,55 @@
 # Thử đợt 1 màn dựng hình không gian
-Phiên bản: v1.01 · 2026-12-31 · (Tester) Helen · thẻ K-GEOH3D65 (lượt trước K-GEOH3D58)
+Phiên bản: v1.02 · 2026-12-31 · (Tester) Helen · thẻ K-GEOH3D71 (lượt trước K-GEOH3D65, K-GEOH3D58)
 
-**NÊN xin duyệt bật.** Không còn lỗi mức cao. Lỗi L1–L9 đã hết (còn một chi tiết nhỏ của L7). Lỗi mức vừa còn lại (N1: đường giao tuyến trong Oxyz viết bằng số lạ) không làm em mất bài, số vẫn đúng về toán. Cờ tắt giờ chỉ khác trước ở luật khoá số đo và nút "Đăng xuất".
-Kết luận này không gồm việc lách đáp số: `LACH-DAP-SO.md` v1.05 còn ghi CHƯA KÍN ở bản `6345147e`; L11, L12 đã vá ở `a00ddcad`, ca tự động đạt, chưa có lượt QC thử lách lại.
+**NÊN xin duyệt bật trên commit `b46b8394`** (mã app như `3c89c449`). Không có lỗi mức cao hay vừa mới. N1–N5 đã hết. Ca tự động 544/546; 2 ca đỏ không phải lỗi mất bài (1 kỳ vọng cũ, 1 chập chờn). Còn 2 lỗi mức thấp N6, N7 (mục 0b).
+Kết luận này không gồm việc lách đáp số ((QC) Anna giữ, `LACH-DAP-SO.md`).
 
-Ô của bảng (248): **Đạt** 185 · **Lỗi** 0 · **Chưa có** 24 · chưa thử (?) 0 · không áp dụng (–) 39.
+Ô của bảng (248), giữ theo v1.01, lượt này không bấm lại từng ô: **Đạt** 185 · **Lỗi** 0 · **Chưa có** 24 · không áp dụng (–) 39.
+
+## 0a. Lượt v1.02 (bản `b46b83942fba`, giữ nguyên cả lượt)
+Cụm riêng 54375 / 6435 / 8535 / 5535, không gọi AI. Chromium, WebKit, điện thoại giả lập.
+
+| Nhóm ca | Đạt / chạy |
+|---|---|
+| `e2` api + Chromium | 21/21 |
+| `e3` api + Chromium (gồm `h3d-*`) | 218/219 |
+| `e6` + `logout.ui` api + Chromium | 102/102 |
+| `h3d-*`, `lock-asked` WebKit | 162/163 |
+| `e2`, `e3`, `e6` điện thoại (gồm `phone.iphone`, `drag.iphone`) | 41/41 |
+| **Tổng** | **544/546** |
+
+| Ca đỏ | Chạy lại 5 lượt | Phân loại |
+|---|---|---|
+| `points.ui` TC-GEO-0330 (Chromium) | 0/5 đạt | Kỳ vọng cũ: app nay nói "Điểm này đã có trên hình, đó là M." (`33f5b462`), ca chờ đúng câu ngắn. QC sửa ca (hoặc chốt lại MSG-GEO-26) |
+| `h3d-soat` U-06 (WebKit) | 1/5 đạt | Chập chờn: chạm cạnh AB ngay khi bảng "Hình" mở, hình đang căn lại. Bấm lại có chờ hình đứng yên: chọn đúng AB, SA, SB trên WebKit và Chromium. QC thêm chờ |
+
+| Lỗi cũ | Nay | Thấy gì (390) |
+|---|---|---|
+| N1 giao tuyến viết số lạ | **Đã hết** | `x = 0; y = 0; z = t`, (0; 0; 1); hai mặt kia ra `x = 2 + 3t; y = −1 − t; z = −2t` |
+| N2 "đối xứng qua" không hiểu | **Đã hết** | `D đối xứng qua (ABC)` ra D′(72/49; 36/49; 24/49); `A đối xứng qua (P)` ra (1; 0; 2) |
+| N3 câu báo bị cắt nửa dòng (Oxyz) | **Đã hết** | Đọc trọn |
+| N4 điểm mới đè đỉnh | **Đã hết** | 1000000 : 1 báo "đó là B"; kéo "Vị trí" hết cỡ: M dừng cạnh C, có câu giải thích |
+| N5 tứ diện ra đáy lục giác | **Đã hết** | Trang tứ diện không còn chọn kiểu đáy |
+
+Bấm tay:
+- Khổ thấp 390×664, 360×640, cờ bật: hình trọn trong khung, không vật nào đè đỉnh, ba tab nằm trên thanh dưới, mở lời giải vẫn thấy hình. Cờ tắt: xem N7.
+- Kéo đỉnh lên quá mép rồi thả (chóp, nón, lăng trụ, trụ; 390×844, 390×664, 1280×720): mọi điểm còn trong khung.
+- Phép bị khoá (HKN-50, hạ hình chiếu): "Phép vuông góc đang khoá để em tự tính. Em vẫn đo được độ dài giữa hai điểm và dựng được đường song song." Dễ hiểu; bị cắt ở khổ hẹp (N6).
+- Bài đã mở lời giải (HKN-50): đo góc (90°), đo cạnh, khoảng cách tới (SBC) kèm chân H, mặt cầu ngoại tiếp đều dùng được.
+- 3 đề khoá thêm phép, **đều còn dựng được hình để giải**: HKN-01 (nối AC, BD, có giao điểm M, đo AB, SA, AC; góc SCA khoá); HKN-47 (nón có sẵn SO, OM, SM; đo OM = 3, SM = 6; góc OSM khoá); HKN-50 (nối AC, có sẵn O, đo SA = SC = 6, AC = 8,49; góc ASC khoá). 14 đề còn lại chưa bấm tay.
+
+## 0b. Lỗi mới (v1.02)
+| # | Mức | Bước tái hiện | Mong đợi | Thực tế | Ảnh |
+|---|---|---|---|---|---|
+| N6 | Thấp | 390 hoặc 360, bài khoá HKN-48 hoặc HKN-50: chọn điểm và cạnh, bấm hình chiếu | Đọc trọn câu báo khoá | Ô báo cao 62 px, chữ cần 76 px: dòng thứ ba bị cắt nửa. Câu dài khi kéo "Vị trí" hết cỡ cũng bị cắt | `anh/T-khoa-390.png`, `anh/N4-truot.png` |
+| N7 | Thấp | Cờ tắt, 390×664 hoặc 360×640, HKN-50: mở "Lời giải" | Hình đọc được, không bị che | Thẻ `AB = 6 cm`, `SA = 6 cm` đè đỉnh B; ở Khám phá thanh công cụ nằm dưới thanh điều hướng, phải cuộn. Chưa so với bản trước đợt hình 3D | `anh/L-360x640-tat-loigiai.png` |
+
+Chưa thử: điện thoại thật, Safari thật, bàn phím ảo, trình đọc màn hình, máy yếu, AI dựng hình, lách đáp số.
+Ảnh gửi chủ sản phẩm (8 khổ 390, 2 khổ máy tính): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen-h71/so.png`.
+
+---
+
+Các mục dưới đây là kết quả lượt v1.01 (bản `44eab961`), giữ để đối chiếu; phần mới ở mục 0a, 0b thắng.
 
 ## 0. Bản đã thử
 - Bản HEAD tách riêng `44eab961` (có `4ec557fe` K-GEOH3D64), cổng 54375 / 6435 / 8535 / 5535, không gọi AI. Chromium 390×844 và 1366×768; WebKit và điện thoại giả lập trong ca tự động. L1–L9 và 33 ô "?" được bấm trên `44eab961`.
@@ -138,5 +183,6 @@ Ghi chú lượt chạy:
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-31 | Lượt cuối trên `b46b8394`: nên xin duyệt; N1–N5 hết; 544/546 ca; lỗi thấp N6, N7; 3 đề khoá thêm vẫn giải được | (Tester) Helen |
 | v1.01 | 2026-12-31 | Thử lại sau khi sửa L1–L9 và Oxyz: nên xin duyệt; 0 ô "?"; lỗi mới N1–N5; 510/513 ca | (Tester) Helen |
 | v1.00 | 2026-12-31 | Bản đầu: thử trọn đợt, chưa nên xin duyệt | (Tester) Helen |
