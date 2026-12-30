@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import { parseHidden } from './adapter.ts';
 import { add, emptyDoc, evaluate, refsOf, setHidden, type BaseDef, type Def, type Doc, type Id, type Meas } from './doc.ts';
 import { initialState, lengthTap, setFigureBase, withDoc, type FigureState } from './model.ts';
+import { loadDraft, restoreFigure, saveDraft } from './figureDraft.ts';
 import { buildSolid, setParam, specOfTemplate } from './solids.ts';
 import type { ViewerSolid } from './types.ts';
 
@@ -143,15 +144,31 @@ function measured(doc: Doc, solid: ViewerSolid, cls: 'length' | 'angle', rnd: ()
   return out;
 }
 
-/** Số đo dính vật tầng ≥ 2 (dựng từ một vật đã dựng) hoặc điểm tự đặt: tính độc lập với `model.ts`. */
+/** Số đo dính vật tầng ≥ 2 hoặc điểm tự đặt: tính độc lập với `model.ts`. Nối (đoạn, mặt, kéo dài) không tăng tầng. */
 function deep(doc: Doc, step: Doc['steps'][number]): boolean {
-  const need = new Set(refsOf(step.def).map((r) => r.split('/')[0]));
-  for (const x of [...doc.steps].reverse()) if (need.has(x.id)) for (const r of refsOf(x.def)) need.add(r.split('/')[0]);
-  return doc.steps.some(
-    ({ id, def }) =>
-      need.has(id) &&
-      (refsOf(def).some((r) => !r.startsWith('b:')) || (def.t === 'onLine' && def.src !== 'mid') || def.t === 'onSurface' || (def.t === 'cut' && def.offset !== 0)),
-  );
+  const need = new Set(refsOf(step.def).map((r) => r.split('/')[0]!));
+  for (const x of [...doc.steps].reverse()) if (need.has(x.id)) for (const r of refsOf(x.def)) need.add(r.split('/')[0]!);
+  const tier = new Map<Id, number>();
+  return doc.steps.some(({ id, def }) => {
+    const under = Math.max(0, ...refsOf(def).map((r) => tier.get(r.split('/')[0]!) ?? 0));
+    tier.set(id, ['seg', 'by3', 'extend'].includes(def.t) ? under : under + 1);
+    return need.has(id) && (tier.get(id)! >= 2 || (def.t === 'onLine' && def.src !== 'mid') || def.t === 'onSurface' || (def.t === 'cut' && def.offset !== 0));
+  });
+}
+
+/** Hai đoạn chéo nhau của mặt bốn đỉnh đầu tiên: nối rồi trung điểm, giao hai đường chéo, rồi đi tiếp một tầng. */
+function diagonals(solid: ViewerSolid): Doc[] {
+  const face = solid.faces.find((f) => f.length === 4);
+  if (!face) return [];
+  const [a, b, c, d] = face.map((n) => `b:${n}`) as [Id, Id, Id, Id];
+  const one = add(emptyDoc(), { t: 'seg', a, b: c });
+  const two = add(one.doc, { t: 'seg', a: b, b: d });
+  const mid = add(two.doc, { t: 'onLine', line: one.id, u: 0.5, src: 'mid' });
+  const meet = add(two.doc, { t: 'meetLL', l1: one.id, l2: two.id, within: 'segment' });
+  return [mid, meet].flatMap(({ doc, id }) => {
+    const next = add(doc, { t: 'seg', a: id, b: a });
+    return [doc, add(next.doc, { t: 'onLine', line: next.id, u: 0.5, src: 'mid' }).doc];
+  });
 }
 
 /** Cùng hình, cùng phép dựng, chỉ đáp số đổi thành `v`. */
@@ -177,8 +194,9 @@ test('L7: đổi đáp số thì số đo tầng ≥ 2, điểm tự đặt và 
     const explored: BaseDef = { k: 'spec', spec: setParam(solid.model!, p.key, p.value * 1.15) };
     assert.equal(setFigureBase(s0, explored).state.doc.base.k, 'spec', id);
     const rnd = random(1000 + n);
-    for (let i = 0; i < CHAINS; i++) {
-      const doc = measured(chain(solid, rnd), solid, first.cls, rnd);
+    const fixed = diagonals(solid);
+    for (let i = 0; i < CHAINS + fixed.length; i++) {
+      const doc = measured(fixed[i - CHAINS] ?? chain(solid, rnd), solid, first.cls, rnd);
       for (const base of [{ k: 'given' } as BaseDef, explored]) {
         const at = { ...doc, base };
         const open = withDoc({ ...s0, lock: 'open' }, at).measures;
@@ -223,4 +241,56 @@ test('đo trong Khám phá rồi về hình đề: xét lại theo hình đề; 
   const home = setFigureBase(s, { k: 'given' }).state;
   assert.equal(home.measures.at(-1)!.text, '6 cm');
   assert.equal(setFigureBase(home, spec).state.measures.at(-1)!.hidden, true);
+});
+
+/** Độ dài hoặc góc từ điểm vừa dựng tới các đỉnh, trên hình của đề đang khoá. */
+function around(solid: ViewerSolid, doc: Doc, point: Id, meas: (ids: Id[]) => Meas) {
+  const s0 = initialState(solid, 'locked');
+  return s0.base.points.flatMap((p) => withDoc(s0, add(doc, { t: 'measure', ref: meas([point, `b:${p.name}`]) }).doc).measures);
+}
+
+test('nối điểm sẵn có không tăng tầng: trung điểm đường chéo, giao hai đường chéo theo luật hình đề', () => {
+  const solid = bank('HKN-16'); // đáy ABCD vuông 6 cm, hỏi d(O, (SBC)) = 2,4
+  const docs = diagonals(solid);
+  for (const doc of [docs[0]!, docs[2]!]) {
+    const point = doc.steps.at(-1)!.id;
+    const got = around(solid, doc, point, ([a, b]) => ({ kind: 'len', a: a!, b: b! }));
+    assert.ok(got.some((m) => !m.hidden && m.text === '4,24 cm'), got.map((m) => `${m.label} ${m.text}`).join('; '));
+  }
+});
+
+test('phép nhận nhiều điểm từ chối điểm lặp hoặc trùng chỗ, cả khi đọc nháp', () => {
+  const solid = bank('HKN-16');
+  const [a, b, c] = ['b:A', 'b:B', 'b:C'] as const;
+  const twin = add(emptyDoc(), { t: 'centroid', of: [a, a] });
+  assert.deepEqual(evaluate(twin.doc, solid).get(twin.id), { ok: false, why: 'same', root: twin.id });
+  const defs: Def[] = [
+    { t: 'centroid', of: [a, a, b] },
+    { t: 'centroid', of: [a, b, b, b] },
+    { t: 'triPoint', p: [a, a, b], what: 'circum' },
+    { t: 'triFoot', at: a, b, c: b, what: 'med' },
+    { t: 'by3', p: [a, b, a] },
+    { t: 'circleOf', p: [a, b, c, a], what: 'circum' },
+    { t: 'sphereOf', of: [a, a, b, c], what: 'circum' },
+    { t: 'bisector', a, b: a },
+  ];
+  for (const def of defs) {
+    const one = add(emptyDoc(), def);
+    const r = evaluate(one.doc, solid).get(one.id)!;
+    assert.equal(r.ok ? 'ok' : r.why, 'same', JSON.stringify(def));
+  }
+  // hai mã khác nhau nhưng cùng một chỗ
+  const m = add(emptyDoc(), { t: 'seg', a, b: c });
+  const x = add(m.doc, { t: 'onLine', line: m.id, u: 0.5, src: 'mid' });
+  const y = add(x.doc, { t: 'onLine', line: m.id, u: 0.5, src: 'mid' });
+  const z = add(y.doc, { t: 'centroid', of: [x.id, y.id, a] });
+  assert.equal(evaluate(z.doc, solid).get(z.id)!.ok, false);
+  // nháp: đọc lại không ra điểm
+  const kept = new Map<string, string>();
+  const store = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) };
+  const forged = add(emptyDoc(), { t: 'centroid', of: [a, a, b] }, 'G').doc;
+  saveDraft('u', 'l', solid, forged, store as never);
+  const read = loadDraft('u', 'l', solid, store as never);
+  const points = read ? restoreFigure(initialState(solid, 'locked'), read).userPoints : [];
+  assert.deepEqual(points, []);
 });

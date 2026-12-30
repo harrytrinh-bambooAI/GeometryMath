@@ -265,6 +265,11 @@ export function evaluate(doc: Doc, given: ViewerSolid): Map<Id, Res> {
       out.set(s.id, r.ok || 'root' in r ? (r as Res) : { ok: false, why: r.why, root: s.id });
       continue;
     }
+    // phép nhận nhiều điểm: hai điểm trùng chỗ là suy biến (lặp một điểm trong trọng tâm là chọn được tỉ lệ tuỳ ý)
+    if (s.def.t !== 'measure' && repeated(refsOf(s.def).map((id) => out.get(id)))) {
+      out.set(s.id, { ok: false, why: 'same', root: s.id });
+      continue;
+    }
     if (!isStage4(s.def)) {
       out.set(s.id, evalDef(s.id, s.def, out, size));
       continue;
@@ -279,6 +284,12 @@ export function evaluate(doc: Doc, given: ViewerSolid): Map<Id, Res> {
     }
   }
   return out;
+}
+
+/** Trong các vật đưa vào có hai điểm cùng một chỗ. */
+function repeated(inputs: ReadonlyArray<Res | undefined>): boolean {
+  const points = inputs.flatMap((r) => (r?.ok && r.v.kind === 'point' ? [r.v.pos] : []));
+  return points.some((p, i) => points.some((q, j) => j > i && dist(p, q) <= EPS));
 }
 
 /** Cỡ và tâm hình gốc: độ dài đoạn lấy hướng, chỗ đặt đoạn giao tuyến. */

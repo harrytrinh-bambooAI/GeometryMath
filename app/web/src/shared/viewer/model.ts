@@ -666,10 +666,24 @@ function byHand(def: Def): boolean {
   if (def.t === 'sphere') return 'r' in def.by;
   return TYPED.has(def.t);
 }
+/** Phép chỉ nối, kéo dài vật sẵn có: không sinh điểm hay hướng mới nên không tăng tầng. */
+const JOINS = new Set<Def['t']>(['seg', 'by3', 'extend']);
+/**
+ * Tầng dựng, tính từ chính phép dựng (`steps` theo thứ tự dựng): vật của đề là 0; phép nối giữ tầng cao nhất của vật nó
+ * dùng; phép khác cộng một.
+ */
+function highestTier(steps: readonly Step[]): number {
+  const tier = new Map<Id, number>();
+  for (const { id, def } of steps) {
+    const under = Math.max(0, ...refsOf(def).map((r) => tier.get(owner(r)) ?? 0));
+    tier.set(id, JOINS.has(def.t) ? under : under + 1);
+  }
+  return Math.max(0, ...tier.values());
+}
 const decisions = new WeakMap<Base, Map<string, boolean>>();
 /**
  * Vì sao số đo bị ẩn khi lời giải còn khoá (false: hiện). Ổ khoá KHÔNG được mang tin về con số em đang đoán:
- *  - hình đã đổi, số đo dựa trên chỗ em tự đặt (`byHand`), hoặc dính vật tầng ≥ 2 (vật dựng từ vật đã dựng: lặp phép
+ *  - hình đã đổi, số đo dựa trên chỗ em tự đặt (`byHand`), hoặc dính vật tầng ≥ 2 (`highestTier`: lặp phép
  *    dựng là chọn được gần như mọi vị trí): mọi số đo cùng loại với đại lượng đề hỏi đều ẩn ('kind'), không so giá trị;
  *  - còn lại (hình của đề, tầng 0 và 1): luật `conceal.ts` ('asked'); mặt cắt chưa kéo thì xét thêm mọi độ dời.
  */
@@ -680,9 +694,7 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): false | 'a
   // các bước mà số đo phụ thuộc, trực tiếp hay gián tiếp
   const used = needed(s, meas);
   const steps = s.doc.steps.filter((x) => used.has(x.id));
-  // tầng tính từ chính phép dựng: tầng 1 chỉ trỏ tới vật của đề (`b:`), trỏ tới vật đã dựng là tầng ≥ 2
-  const deep = (def: Def) => refsOf(def).some((r) => !r.startsWith('b:'));
-  if (s.doc.base.k !== 'given' || steps.some((x) => byHand(x.def) || deep(x.def))) return 'kind';
+  if (s.doc.base.k !== 'given' || steps.some((x) => byHand(x.def)) || highestTier(steps) >= 2) return 'kind';
   // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo cách dựng
   const key = JSON.stringify([meas, steps.map((x) => [x.id, x.def])]);
   const known = decisions.get(s.home) ?? decisions.set(s.home, new Map()).get(s.home)!;
