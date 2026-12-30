@@ -1,0 +1,45 @@
+/* H1-12: thanh theo vật đang chọn, thanh trên, bảng Hình và danh sách vật đã vẽ. Nút chạm tối thiểu 44 px. */
+.h3d-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.h3d-bar .h3d-gap { flex: 1; }
+.h3d-dock { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: var(--sh); padding: 8px; }
+.h3d-dock-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 32px; }
+.h3d-guide { color: var(--muted); font-size: var(--fs-sm); }
+.h3d-tools { display: flex; gap: 4px; overflow-x: auto; margin-top: 4px; }
+.h3d-tool {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none;
+  min-width: 64px; min-height: 52px; padding: 4px 8px; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--pri-t); font: 600 var(--fs-sm) var(--font); cursor: pointer;
+}
+.h3d-tool svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.h3d-tool[aria-pressed='true'] { background: var(--pri); color: var(--on-pri); }
+.h3d-picked, .h3d-mini {
+  min-height: 44px; min-width: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--panel); color: var(--text); font: 600 var(--fs-sm) var(--font); cursor: pointer;
+}
+.h3d-picked { background: var(--org-s); border-color: var(--org); }
+.h3d-mini[aria-pressed='true'] { background: var(--pri); border-color: var(--pri); color: var(--on-pri); }
+.h3d-mini:disabled { opacity: 0.45; cursor: default; }
+.h3d-rename { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.h3d-rename input { width: 64px; min-height: 44px; font-size: 16px; text-align: center; }
+.gv-viewer.h3d-explore .gv-stage { border: 2px solid var(--pur); }
+.h3d-banner { border: 1px solid var(--pur); border-radius: var(--r-sm); padding: 6px 10px; font-size: var(--fs-sm); color: var(--pur); }
+.h3d-sheet {
+  position: absolute; top: 8px; right: 8px; bottom: 8px; z-index: 6; width: min(300px, calc(100% - 16px)); overflow: auto;
+  padding: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: var(--sh);
+}
+.h3d-sheet h3 { margin: 10px 0 6px; font-size: var(--fs-sm); }
+.h3d-cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.h3d-slider { display: grid; grid-template-columns: 90px 1fr 48px; gap: 6px; align-items: center; min-height: 44px; font-size: var(--fs-sm); }
+.h3d-slider input { width: 100%; min-height: 44px; }
+.h3d-quantities div { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; }
+.h3d-quantities dd { margin: 0; font-family: var(--font-math); font-weight: 700; }
+.h3d-objects { list-style: none; margin: 0; padding: 0; }
+.h3d-objects li { display: flex; gap: 4px; align-items: center; margin-bottom: 4px; }
+.h3d-objects li[data-hidden='true'] .h3d-object { opacity: 0.5; }
+.h3d-object { flex: 1; min-height: 44px; text-align: left; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.h3d-empty { color: var(--muted); font-size: var(--fs-sm); }
+@media (max-width: 600px) {
+  .h3d-sheet { top: auto; left: 8px; width: auto; max-height: 62%; }
+  /* thông báo ở đáy khung để không che đỉnh hình */
+  .h3d-on .gv-toast { top: auto; bottom: 8px; }
+}
