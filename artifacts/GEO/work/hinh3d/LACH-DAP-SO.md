@@ -1,15 +1,45 @@
 # Thử lách đáp số khi lời giải còn khoá (đóng vai học sinh)
-Phiên bản: v1.07 · 2026-12-31
-Người thử: (QC) Anna · thẻ K-GEOH3D70 (lượt tám) · mã thử: `b46b8394` (chứa `3c89c449`), bản HEAD chép riêng. `T` = thư mục tạm của phiên, không commit.
+Phiên bản: v1.08 · 2026-12-31
+**ĐẠT NGƯỠNG** trên commit `fad660f9` (mã app bằng `842d43aa`, chỉ khác `PROGRESS.md`), với đề trong kho. Ngưỡng (31/12 05:41): đường lộ cần từ 5 thao tác và phải tự hiểu tính chất hình mới suy ra thì mức thấp, không chặn; đường dễ hơn thì chặn.
+Người thử lượt này: (QC) Anna · thẻ K-GEOH3D73 · bản chép và cụm dữ liệu riêng (54378/6438/8538/5538), máy chủ và web build từ commit đó.
 
-## 1. Kết luận: CHƯA KÍN, đề góc đường–đường, khi cờ `geo.h3d` BẬT (L14). L1–L13 đã kín; cờ TẮT không thấy đường lộ
-Phạm vi: các đề góc đường–đường HKN-19, 47, 48, 49, 50 (L14 lộ ở HKN-50; HKN-19, 49 cùng nút nhưng chân chiếu chỉ nói điều đã biết về hình lập phương; 47, 48 là nón, không có mặt để chọn), ba đề đường–mặt HKG-01, HKN-01, 26, và các ca đã có.
+## 1. Kết luận
+L1–L14 đã kín trên đề trong kho. Không thấy đường lộ mới.
 
-| Lỗ | Cờ | Mức | Em được gì |
+| Đường còn lại | Điều kiện | Thao tác | Mức | Đối chiếu ngưỡng |
+|---|---|---|---|---|
+| Chia cạnh theo tỉ lệ đoán, màn báo "đó là P" là đoán trúng (mục 3, lượt trước) | chỉ đề **tỉ số** do AI mô tả ở bài tự học; kho không có. Lượt này không thử lại, chưa thử trên màn | 2–3, phải đoán trước tỉ lệ | Trung bình (chấm ở v1.07) | **Dễ hơn ngưỡng 5 thao tác**: PO chốt trước khi mở loại đề này |
+
+Đã chấp nhận từ trước (TECH 5.5b): Pytago đảo trên độ dài đang hiện, so bằng mắt khi xoay, đề `unknown` không khoá phép vuông góc.
+
+### 1.1 Nút ghép trên 5 đề góc đường–đường (HKN-19, 47, 48, 49, 50), cờ `geo.h3d` bật
+| Cách thử | Khi khoá | Khi không khoá |
+|---|---|---|
+| Bấm trên màn (Chromium và WebKit, mỗi bên 41 lượt bấm nút: hình chiếu đoạn lên mặt, vuông góc chung, đường cao, trực tâm, đường tròn ngoại tiếp, hình chiếu, đối xứng) | 82/82: hình không đổi, có câu "Phép vuông góc đang khoá…" | cùng chuỗi bấm: vẽ được hoặc báo "đó là …", không bị khoá nhầm |
+| Mọi nút của màn trên 5 đề, mức mô hình (`lockKinds.test.ts` "L14: mọi nút…") | làm đủ hoặc không thêm gì và nói lý do | đạt |
+| Ca màn "HKN-50: hình chiếu đoạn lên mặt…" (chuỗi L14) | đạt, hai trình duyệt | |
+
+Khi khoá ở ca trên màn, "không khoá" được giả lập bằng cách bỏ `hiddenMeasures` khỏi phản hồi cảnh.
+Chưa bấm được trên màn: hình chiếu SA, SO lên đáy ABCD của HKN-50 (kịch bản không chạm chọn được mặt đáy); chỉ có ca mức mô hình.
+
+**Nút "Trung điểm" khi trung điểm đã có:** chọn hai điểm chưa nối thì vẫn vẽ đoạn nối, kèm "Điểm này đã có trên hình, đó là …" (thử: hai đường chéo đáy hình lập phương; A, C trên HKN-50). Đoạn nối vẽ được bằng công cụ "Đường"; câu báo chỉ nói hai đoạn chung trung điểm, không phụ thuộc góc đề hỏi. Không coi là lộ.
+
+### 1.2 Ca tự động, commit `fad660f9`
+| Bộ | Kết quả |
+|---|---|
+| `npm test` (web) | 702/702 |
+| `e2`, `e3`, `e6`, `logout.ui.spec` (`api` + Chromium) | 344/347; 3 ca đỏ phân loại dưới |
+| `h3d-*`, `lock-asked` (WebKit iPad) + `phone.iphone`, `drag.iphone` | 172/172 (dùng hai tệp ca đã sửa) |
+
+| Ca đỏ | Chạy riêng | Loại | Xử lý |
 |---|---|---|---|
-| **L14** nút "Hình chiếu lên mặt" (chọn một đoạn và một mặt) | bật (tắt: không có bảng "Hình") | Khó: cần biết hình chiếu của một đoạn nói gì về đường vuông góc; 5 thao tác | hai phép hạ chân bị khoá nhưng màn vẫn vẽ đoạn nối hai chân, không báo gì; lộ góc đề hỏi |
+| TC-GEO-0330 | đỏ ổn định trên HEAD | kỳ vọng cũ | đã sửa sang "Điểm này đã có trên hình, đó là M."; sau sửa 10/10 Chromium, 10/10 WebKit |
+| `h3d-soat` U-08 (Chromium) | 3/5 đạt | ca thử chạm khi hình còn căn lại | **chưa sửa tệp ca**; thử trên bản chép, chờ `settled` trước từng bước: 15/15 |
+| `h3d-stage2` "đường tròn dựng thêm chạm chọn được" (Chromium) | 4/5 đạt | như trên | **chưa sửa tệp ca**; thử trên bản chép, `settled` sau Esc: 10/10 |
 
-## 2. L14 (mới)
+U-06 (ca chập chờn ở `THU-DOT-1.md`): thêm chờ sau khi mở bảng "Hình" và trước khi chạm SB; sau sửa 10/10 WebKit, 10/10 Chromium. Chỉ chờ trước SB (chỗ ghi ở `THU-DOT-1.md`) thì WebKit đỏ 10/10: cạnh bị trượt là AB, ngay sau khi mở bảng.
+
+## 2. L14 (đã đóng ở `e7980974`; mục 2–7 là ghi nhận lượt K-GEOH3D70, mã `b46b8394`)
 Đề HKN-50 đang khoá:
 1. Công cụ "Điểm" chạm AD, "Trung điểm" (M).
 2. Chọn B, M, "Đối xứng" B qua M (B′).
@@ -72,6 +102,7 @@ Ghi chú repo công khai: `TECH-HINH-3D.md` 5.5b và vài chú thích trong mã,
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.08 | 2026-12-31 | K-GEOH3D73: ĐẠT NGƯỠNG trên `fad660f9`; L14 đóng, nút ghép bấm trên màn; trọn ca tự động; sửa TC-GEO-0330, U-06 | (QC) Anna |
 | v1.07 | 2026-12-31 | K-GEOH3D70: L1–L13 thử lại; thêm L14 (nút "Hình chiếu lên mặt"); bảng loại phép; đề tỉ số dựng thử; bỏ đáp số khỏi tên ca HKN-50 | (QC) Anna |
 | v1.06 | 2026-12-31 | K-GEOH3D67: L1–L12 kín; thêm L13 (tiếp diện, HKN-50, cờ bật); 15 đề qua ô tỉ số, Vị trí, cắt, Khám phá, Oxyz; sửa ba ca đỏ | (QC) Anna |
 | v1.05 | 2026-12-31 | K-GEOH3D57: L9, L10 đóng; thêm L11, L12 (HKN-50, L12 cả cờ tắt); HKG-02…06; 17 đề góc đủ công cụ; TC-GEO-0332; tách dữ liệu HKN-61 | (QC) Anna |

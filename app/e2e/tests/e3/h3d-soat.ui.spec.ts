@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { signInPage } from '../e1/e1.ts';
 import { expect, test } from '../../support/fixtures.ts';
-import { openWorkspace, snap, tapEdge, waitScene } from './e3.ts';
+import { openWorkspace, settled, snap, tapEdge, waitScene } from './e3.ts';
 import { play } from './h3d-play.ts';
 
 /** K-GEOH3D56: lỗi trong SOAT-UX v1.00 (mã U-xx), sau cờ `geo.h3d`. */
@@ -97,10 +97,12 @@ test('U-04: 390: câu "đang khóa" không che gì', async ({ page, request }) =
 test('U-06: 390: nhập, Thêm cùng hàng; lỗi màu đỏ role=alert; dữ kiện nằm trong bảng', async ({ page }) => {
   await open(page, 'pyramid');
   await page.getByTestId('viewer-bar-params').click();
+  await settled(page); // bảng vừa mở, hình còn căn lại: chạm ngay thì trượt cạnh
   await give(page, 'AB', 'a');
   await give(page, 'SA', 'a√3');
   const message = page.getByTestId('viewer-given-message');
   await expect(message).toHaveAttribute('role', 'status');
+  await settled(page);
   await tapEdge(page, 'SB');
   const input = page.getByTestId('viewer-given-value');
   await input.fill('a/9');

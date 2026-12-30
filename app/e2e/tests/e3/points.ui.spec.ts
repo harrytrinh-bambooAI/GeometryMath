@@ -86,6 +86,6 @@ test('Điểm trùng điểm đã có @TC-GEO-0330', async ({ page, request }) =
   await tool(page, 'point');
   await tapEdge(page, 'SD', 0.3);
   await page.getByTestId('viewer-point-mid').click();
-  await expect(page.getByText(MSG['26'])).toBeVisible();
+  await expect(page.getByText('Điểm này đã có trên hình, đó là M.')).toBeVisible();
   expect((await userPoints(page)).map((p) => p.name)).toEqual(['M']);
 });
