@@ -182,9 +182,15 @@ test('mặt cắt: tên thiết diện, kéo dời, kéo nghiêng, kéo nút tr�
   expect(JSON.stringify((await snap(page)).camera)).toBe(camera);
   await expect(panel).toBeVisible();
   // đỉnh thiết diện chọn và đo được
-  await clear(page);
+  // bỏ chọn bằng nhãn: phím Esc không ăn khi tiêu điểm còn ở thanh trượt
+  await chips(page).first().click();
+  await expect(chips(page)).toHaveCount(0);
   const [m, n] = (await snap(page)).points.filter((p) => p.user).map((p) => p.name);
-  await play(page, [m!, n!, '>length']);
+  await play(page, [m!]);
+  await expect(chips(page)).toHaveCount(1);
+  await play(page, [n!]);
+  await expect(chips(page)).toHaveCount(2);
+  await play(page, ['>length']);
   await expect.poll(async () => (await snap(page)).measures.length).toBe(1);
 });
 
