@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ApiError } from '../../shared/api/errors.ts';
+import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import type { Scene, SelfStudy, SolidTemplate } from '../../shared/scene/types.ts';
 import { tid } from '../../shared/testid.ts';
 import { errorText, fieldError } from '../e1/messages.ts';
@@ -37,16 +38,20 @@ export function SelfStudyPage() {
   const lastImage = useRef<string | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
+  // thẻ hình mẫu: null = đang tải; lỗi thì báo kèm "Thử lại", không để mục trống lặng lẽ (K-GEOH3D25)
+  const [templatesError, setTemplatesError] = useState<unknown>(null);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    if (h3d) return; // sau cờ, thẻ loại hình có sẵn ở trình duyệt
     let alive = true;
     e2Api
       .templates()
       .then((r) => alive && setTemplates(r.items.filter((t) => t.card)))
-      .catch(() => alive && setTemplates([]));
+      .catch((e: unknown) => alive && setTemplatesError(e));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [h3d, attempt]);
 
   const build = async () => {
     // E4: đề rỗng / quá 8000 ký tự báo ngay, không gửi (US-GEO-401-FC1, FC2)
@@ -171,9 +176,22 @@ export function SelfStudyPage() {
               </Link>
             ))}
           </div>
+        ) : templatesError ? (
+          <ErrorNotice
+            error={templatesError}
+            testId={tid('e2', 'templates', 'error')}
+            onRetry={() => {
+              setTemplatesError(null);
+              setAttempt((n) => n + 1);
+            }}
+          />
+        ) : !templates ? (
+          <p className="muted" role="status" data-testid={tid('e2', 'templates', 'loading')}>
+            Đang tải hình mẫu…
+          </p>
         ) : (
         <div className="e2-cards" data-testid={tid('e2', 'templates')}>
-          {(templates ?? []).map((t) => (
+          {templates.map((t) => (
             <button
               key={t.code}
               type="button"
