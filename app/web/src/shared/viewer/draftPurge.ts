@@ -17,6 +17,15 @@ export function deviceStorage(): DraftStorage | undefined {
 
 export const draftOwner = (userId: string): string => `${DRAFT_PREFIX}${encodeURIComponent(userId)}:`;
 
+/** Trên máy còn nháp phần vẽ nào không. */
+export function hasDrafts(storage = deviceStorage()): boolean {
+  try {
+    return Array.from({ length: storage?.length ?? 0 }, (_, i) => storage!.key(i)).some((k) => k?.startsWith(DRAFT_PREFIX));
+  } catch {
+    return false;
+  }
+}
+
 /** Xóa mọi nháp, trừ của `keepUserId`. */
 export function purgeDrafts(keepUserId: string | null = null, storage = deviceStorage()): void {
   try {

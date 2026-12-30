@@ -1,7 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import type { NavItem } from '../features/index.ts';
-import { UNAUTHENTICATED_EVENT } from '../shared/auth/session.ts';
+import { logout } from '../features/e1/e1Session.ts';
+import { clearAllDrafts, countDrafts } from '../features/s5e4/submit/draft.ts';
+import { LOGOUT_ASK, loginPath } from '../shared/auth/logout.ts';
+import { getToken, takeCodeLoginArea, UNAUTHENTICATED_EVENT } from '../shared/auth/session.ts';
+import { hasDrafts } from '../shared/viewer/draftPurge.ts';
 import { tid } from '../shared/testid.ts';
 import { syncAccountTheme } from '../shared/theme/theme.ts';
 import { Icon } from '../shared/ui/Icon.tsx';
@@ -44,6 +48,25 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
     }
   }, [pathname]);
 
+  // Quay lại sau khi đăng xuất mà trình duyệt dựng lại trang cũ từ bộ nhớ đệm: nạp lại để không còn dữ liệu.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted && !getToken()) window.location.reload();
+    };
+    window.addEventListener('pageshow', onShow);
+    return () => window.removeEventListener('pageshow', onShow);
+  }, []);
+
+  const signOut = async () => {
+    const unsent = (await countDrafts().catch(() => 0)) > 0 || hasDrafts();
+    if (unsent && !window.confirm(LOGOUT_ASK)) return;
+    const byCode = takeCodeLoginArea() !== null;
+    await clearAllDrafts().catch(() => undefined);
+    logout();
+    // nạp lại cả trang: bỏ mọi dữ liệu đang giữ trong bộ nhớ, và thay mục lịch sử của màn đang mở
+    window.location.replace(loginPath(area, byCode));
+  };
+
   return (
     <div className="shell" data-testid={tid(area, 'shell')}>
       <nav ref={railRef} className="rail" aria-label={`Điều hướng ${title}`} data-testid={tid(area, 'rail')}>
@@ -76,6 +99,14 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
             <span className="small muted" data-testid={tid(area, 'mock-ai')}>
               {MOCK_AI_NOTE}
             </span>
+          ) : null}
+          {getToken() ? (
+            <>
+              <span className="spacer" />
+              <button type="button" className="btn ghost sm" data-testid={tid(area, 'logout')} onClick={() => void signOut()}>
+                Đăng xuất
+              </button>
+            </>
           ) : null}
         </header>
         <main className="body">

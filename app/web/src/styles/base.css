@@ -113,6 +113,11 @@ h3 {
 .top .spacer {
   flex: 1;
 }
+/* nút "Đăng xuất" và tên vùng không gãy hai dòng ở 390 */
+.top h2,
+.top .btn {
+  white-space: nowrap;
+}
 .body {
   flex: 1;
   padding: 4px 26px 24px;

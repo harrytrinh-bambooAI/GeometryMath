@@ -87,3 +87,6 @@ export async function loadDraft(assignmentId: string): Promise<Draft | undefined
   return { ...d, pages: d.pages.map((p) => ({ ...p, blob: unpack(p.blob), derived: p.derived ? unpack(p.derived) : undefined })) };
 }
 export const clearDraft = (assignmentId: string) => run('readwrite', (s) => s.delete(assignmentId)).then(() => undefined);
+/** Đăng xuất (K-GEOH3D23): máy dùng chung, ảnh bài làm chưa nộp không ở lại. */
+export const countDrafts = (): Promise<number> => run('readonly', (s) => s.count());
+export const clearAllDrafts = () => run('readwrite', (s) => s.clear()).then(() => undefined);
