@@ -199,7 +199,8 @@ export function Figure3DViewer({
     if (!el) return;
     const ro = new ResizeObserver(() => {
       const r = el.getBoundingClientRect();
-      setSize((s) => (Math.abs(s.w - r.width) < 0.5 && Math.abs(s.h - r.height) < 0.5 ? s : { w: r.width, h: r.height }));
+      const h = r.height - (parseFloat(getComputedStyle(el).paddingBottom) || 0); // chỗ chừa cho hàng thẻ số đo nằm dưới hình
+      setSize((s) => (Math.abs(s.w - r.width) < 0.5 && Math.abs(s.h - h) < 0.5 ? s : { w: r.width, h }));
     });
     ro.observe(el);
     return () => ro.disconnect();

@@ -70,6 +70,9 @@
   .e3-workspace:not(:has(.h3d-on)):has(.e3-panel-open) .gv-toolbar { display: none; }
   /* hình thấp: số đo xếp một hàng sát đáy để không đè đỉnh; đang mở bảng thì ẩn nút góc nhìn (vẫn kéo để xoay) */
   .e3-workspace:not(:has(.h3d-on)):not(:has(.e3-panel-open)) .gv-chips { flex-direction: row; max-width: calc(100% - 20px); }
+  /* N7: mở bảng thì khung thấp, thẻ xếp một hàng ở chỗ chừa riêng dưới hình, không đè đỉnh */
+  .e3-workspace:not(:has(.h3d-on)):has(.e3-panel-open) .gv-stage:has(> .gv-chips > *) { padding-bottom: 40px; }
+  .e3-workspace:not(:has(.h3d-on)):has(.e3-panel-open) .gv-chips { flex-direction: row; flex-wrap: nowrap; overflow: hidden; bottom: 6px; max-width: calc(100% - 20px); white-space: nowrap; }
   .e3-workspace:not(:has(.h3d-on)):has(.e3-panel-open) .gv-old-views { display: none; }
   .e3-workspace:not(:has(.h3d-on)) .e3-panel-open { flex: 0 0 min(260px, 50%); min-height: 0; }
   .e3-workspace:not(:has(.h3d-on)) .e3-panel-open .e3-panel-body { flex: 1 1 0; min-height: 0; max-height: none; }

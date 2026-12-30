@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { APIRequestContext, Page } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
-import { API, MSG, drag, gotoWorkspace, openWorkspace, settled, snap, tapEdge, tapPoint, tid, toast, tool, type Snap } from './e3.ts';
+import { API, MSG, drag, gotoWorkspace, openWorkspace, settled, snap, tapEdge, tapPoint, tid, toast, tool, waitScene, type Snap } from './e3.ts';
 
 /**
  * H1-01 (K-GEOH3D11, TECH-HINH-3D 1.1 lỗi 1): 15 đề có đại lượng hỏi nhưng không ghi tay `hidden` từng để "Đo dài"
@@ -647,3 +647,50 @@ test('HKN-50 1280×720: Khám phá kéo đỉnh S lên, thả tay thì hình v�
     expect(y, p.name).toBeLessThanOrEqual(top + height);
   }
 });
+
+/** K-GEOH3D72 N6, N7: khổ thấp còn thanh địa chỉ. Câu báo dài đọc trọn; thẻ số đo không đè đỉnh khi mở lời giải. */
+for (const [w, h] of [[390, 664], [360, 640]] as const) {
+  test(`N6 ${w}×${h}: câu báo khoá và câu báo dài đọc trọn`, async ({ page, request }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await openLocked(page, request, '3f50');
+    await tapPoint(page, 'A');
+    await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('C'))!.id, 0.4);
+    await page.getByTestId('viewer-tool-foot').click();
+    await expect(toast(page)).toContainText('đang khoá');
+    const whole = () => toast(page).evaluate((e) => {
+      const r = e.getBoundingClientRect();
+      return { cut: e.scrollHeight - e.clientHeight, top: r.top >= 0, bottom: r.bottom <= window.innerHeight };
+    });
+    await page.screenshot({ path: test.info().outputPath('n6.png') });
+    expect(await whole()).toMatchObject({ cut: expect.any(Number), top: true, bottom: true });
+    expect((await whole()).cut, 'chữ bị cắt').toBeLessThanOrEqual(1);
+    // câu dài gấp rưỡi câu khoá
+    await toast(page).evaluate((e) => (e.lastChild!.textContent = `${e.textContent} Em thử chọn hai điểm khác rồi đo lại độ dài giữa chúng nhé.`));
+    expect((await whole()).cut, 'câu dài bị cắt').toBeLessThanOrEqual(1);
+    expect((await whole()).bottom, 'câu dài lọt khỏi màn').toBe(true);
+  });
+
+  test(`N7 ${w}×${h}, cờ tắt: mở lời giải, thẻ số đo không đè đỉnh`, async ({ page, request }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await openLocked(page, request, '3f50');
+    await page.evaluate(() => localStorage.removeItem('geo.h3d'));
+    await page.addInitScript(() => localStorage.removeItem('geo.h3d'));
+    await page.reload();
+    await waitScene(page);
+    await settled(page);
+    await page.getByTestId('e3-tab-solution').click();
+    await expect(page.getByTestId('e3-tabpanel-solution')).toBeVisible();
+    await settled(page);
+    await page.screenshot({ path: test.info().outputPath('n7.png') });
+    const chips = await page.locator('.gv-chips .gv-chip').evaluateAll((list) => list.map((e) => e.getBoundingClientRect().toJSON() as DOMRect));
+    expect(chips.length, 'có thẻ số đo').toBeGreaterThan(0);
+    const stage = (await page.locator('.gv-stage').boundingBox())!;
+    const panel = (await page.locator('.e3-panel').boundingBox())!;
+    for (const p of (await snap(page)).points) {
+      const [x, y] = p.screen;
+      expect(y, `đỉnh ${p.name} trong khung`).toBeLessThanOrEqual(stage.y + stage.height);
+      for (const c of chips) expect(x > c.x - 8 && x < c.x + c.width + 8 && y > c.y - 8 && y < c.y + c.height + 8, `thẻ đè đỉnh ${p.name}`).toBe(false);
+    }
+    for (const c of chips) expect(c.y + c.height, 'thẻ không lọt dưới bảng').toBeLessThanOrEqual(panel.y + 1);
+  });
+}
