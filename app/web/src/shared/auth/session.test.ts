@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { clearToken, getToken, markCodeLogin, setToken, signalUnauthenticated } from './session.ts';
+
+// nạp qua chuỗi: session.ts dùng `window`, cấu hình kiểu của tệp kiểm (tsconfig.node) không có DOM
+const path: string = './session.ts';
+const { clearToken, getToken, markCodeLogin, setToken, signalUnauthenticated } = (await import(path)) as {
+  clearToken(): void;
+  getToken(): string | null;
+  markCodeLogin(area: 'gv' | 'hs'): void;
+  setToken(token: string): void;
+  signalUnauthenticated(): void;
+};
 
 const store = new Map<string, string>();
 const calls: { url: string; init: RequestInit; tokenStillThere: boolean }[] = [];
