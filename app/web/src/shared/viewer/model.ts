@@ -481,8 +481,8 @@ export function extendTap(s: FigureState, t: Target | null): Outcome {
 }
 
 // ------------------------------------------------------------------ đo (BR-GEO-16, 155…158)
-/** Số đo trên hình của đề, với vài điểm trên đường được đặt ở tham số `at`; vật không tồn tại ở đó: null. */
-function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>): Sample | null {
+/** Số đo trên hình `shape` (mặc định hình của đề), với vài điểm trên đường ở tham số `at`; vật không tồn tại ở đó: null. */
+function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>, shape: BaseDef = { k: 'given' }): Sample | null {
   const need = new Set(refsOf({ t: 'measure', ref: meas }));
   for (const x of [...s.doc.steps].reverse()) if (need.has(x.id)) for (const r of refsOf(x.def)) need.add(r);
   const steps = s.doc.steps
@@ -491,7 +491,7 @@ function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>): Sample 
       const u = at.get(x.id);
       return { ...x, hiddenByUser: false, def: u === undefined || x.def.t !== 'onLine' ? x.def : { ...x.def, u } };
     });
-  const made = derive({ ...s, doc: { ...s.doc, base: { k: 'given' }, steps }, lock: 'open', sealed: [], selection: null, pending: [] });
+  const made = derive({ ...s, doc: { ...s.doc, base: shape, steps }, lock: 'open', sealed: [], selection: null, pending: [] });
   const shown = new Map<Id, Target>();
   for (const kind of ['point', 'line', 'face'] as const) for (const [name, id] of made.ids[kind]) shown.set(id, { kind, id: name });
   const m = measureOf(made, meas, shown);
@@ -500,8 +500,10 @@ function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>): Sample 
 
 const decisions = new WeakMap<Base, Map<string, boolean>>();
 /**
- * Số đo có lộ đại lượng đề hỏi không (`conceal.ts`). Xét trên hình của đề và theo cách dựng: số đo có điểm tự do thì
- * KHÔNG xét vị trí đang đứng, nên kéo điểm không làm ổ khóa bật, tắt (ổ khóa bật đúng lúc là chỉ ra đáp số).
+ * Số đo có lộ đại lượng đề hỏi không (`conceal.ts`). Xét trên hình của đề và theo cách dựng: điểm chạy và điểm chia tỉ
+ * lệ (mọi tỉ lệ) đều là điểm trượt; số đo có điểm chạy thì KHÔNG xét vị trí đang đứng, nên kéo điểm không làm ổ khóa
+ * bật, tắt (ổ khóa bật đúng lúc là chỉ ra đáp số). Trung điểm và giao điểm là điểm cố định. Đang khám phá hình đã đổi
+ * thì xét thêm trên hình đang hiện: ra đúng giá trị đề hỏi ở đó cũng ẩn.
  */
 function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
   const c = s.base.conceal;
@@ -512,25 +514,29 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
   const sliding: Array<{ id: Id; free: boolean }> = [];
   for (const x of s.doc.steps) {
     if (!used.has(x.id) || x.def.t !== 'onLine') continue;
-    const free = x.def.src === 'free';
-    if (free || (x.def.src === 'ratio' && (x.def.u < 0.05 || x.def.u > 0.95))) sliding.push({ id: x.id, free });
+    if (x.def.src !== 'mid') sliding.push({ id: x.id, free: x.def.src === 'free' });
   }
   // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo cách dựng (vị trí điểm tự do không tham gia)
+  const shape = s.doc.base;
   const key = JSON.stringify([
+    shape,
     meas,
     s.doc.steps.filter((x) => used.has(x.id)).map((x) => [x.id, x.def.t === 'onLine' && x.def.src === 'free' ? { ...x.def, u: 0 } : x.def]),
   ]);
   const known = decisions.get(s.home) ?? decisions.set(s.home, new Map()).get(s.home)!;
   const cached = known.get(key);
   if (cached !== undefined) return cached;
-  const samples = function* () {
-    if (!sliding.some((p) => p.free)) yield probe(s, meas, new Map());
+  const samples = function* (on: BaseDef) {
+    if (!sliding.some((p) => p.free)) yield probe(s, meas, new Map(), on);
     if (!sliding.length) return;
-    const at = (u: number[]) => probe(s, meas, new Map(sliding.map((p, i) => [p.id, u[i]!])));
-    yield* meaningfulSamples(sliding.map((p) => p.free), at);
+    const at = (u: number[]) => probe(s, meas, new Map(sliding.map((p, i) => [p.id, u[i]!])), on);
+    yield* meaningfulSamples(sliding.length, at);
   };
   const given = givenLengths(s.given.chips ?? [], (n) => s.home.points.find((p) => p.name === n)?.pos);
-  const hidden = decide(c, cls, samples(), s.base.unit, given);
+  // trên hình đã đổi chỉ so giá trị: "cùng vật" là chuyện của hình đề, đã xét ở lượt đầu
+  const hidden =
+    decide(c, cls, samples({ k: 'given' }), s.base.unit, given) ||
+    (shape.k !== 'given' && decide({ ...c, geo: [] }, cls, samples(shape), s.base.unit, given));
   known.set(key, hidden);
   return hidden;
 }

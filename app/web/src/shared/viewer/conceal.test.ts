@@ -501,3 +501,58 @@ test('vét vị trí đặc biệt và cực trị của một, hai điểm tự
   assert.ok(hits > 500, `chỉ ${hits} chỗ đạt đáp số`);
   assert.deepEqual([...new Set(leaks.map((l) => l.split(' ')[0]))], [], `${leaks.length}\n${leaks.slice(0, 8).join('\n')}`);
 });
+
+// ------------------------------------------------------------------ K-GEOH3D27: đường lách L1, L2 (LACH-DAP-SO v1.00)
+/** Điểm "Chia tỉ lệ" m : n trên cạnh, tính từ đầu `from`. */
+const ratio = (s: FigureState, line: string, m: number, n: number, from: string) => {
+  const next = addPointOn(s, line, { kind: 'ratio', m, n, from }).state;
+  return { s: next, name: next.userPoints.at(-1)!.name };
+};
+
+test('L1: điểm chia tỉ lệ lệch chút khỏi chỗ bị khóa (49:51…) vẫn ẩn, từ đầu nào cũng vậy', () => {
+  type Ask = (s: FigureState, m: string) => ReturnType<typeof last>;
+  const L = (line: string): Ask => (s, m) => length(taps(s, 'line', P(line[0]!), P(line[1]!)), P(m), Ln(`seg:${line}`));
+  const rows: Array<[string, string, number, number, Ask]> = [
+    ['HKN-03', 'AB', 5, 6, L('SC')],
+    ['HKN-03', 'SB', 49, 51, (s, m) => length(s, P(m), P('A'))],
+    ['HKN-08', 'SB', 49, 51, (s, m) => length(s, P(m), P('A'))],
+    ['HKN-33', 'AB', 19, 21, (s, m) => length(s, P(m), P('C'))],
+    ['HKN-13', 'AB', 9, 11, (s, m) => length(s, P(m), Ln('SD'))],
+    ['HKG-01', 'BC', 49, 51, (s, m) => angle(s, m, 'S', 'D')],
+    ['HKN-02', 'SB', 51, 49, (s, m) => angle(s, 'C', m, 'D')],
+    ['HKN-01', 'SC', 49, 51, (s, m) => angle(s, m, 'B', 'D')],
+  ];
+  const seen: string[] = [];
+  for (const [id, line, m, n, ask] of rows)
+    for (const from of line) {
+      const p = ratio(asks(id), line, m, n, from);
+      const out = ask(p.s, p.name);
+      if (!out.hidden) seen.push(`${id} ${line} ${m}:${n} từ ${from}: ${out.label} = ${out.text}`);
+    }
+  // HKN-07 (30°) chưa đóng được bằng luật đã chốt: góc MDS bằng 30° ở u ≈ 0,511, không phải đầu mút, 1/4…3/4 hay cực trị
+  assert.deepEqual(seen, []);
+});
+
+test('L1: trung điểm thật vẫn là điểm cố định, số đo không liên quan đáp số vẫn hiện', () => {
+  const s = addPointOn(asks('HKG-01'), 'SD', { kind: 'mid' }).state;
+  assert.equal(length(s, P('S'), P(s.userPoints.at(-1)!.name)).hidden, false);
+});
+
+test('L1 còn hở, chờ quyết: HKN-07 chia SB 51 : 49 vẫn đọc 29,9° (đáp số 30° ở giữa hai vị trí đặc biệt)', () => {
+  const p = ratio(asks('HKN-07'), 'SB', 51, 49, 'S');
+  assert.equal(angle(p.s, p.name, 'D', 'S').text, '29,9°');
+});
+
+test('L2: Khám phá đổi kích thước để đỉnh đổi vai (HKN-26), số bằng đáp số trên hình đang hiện cũng ẩn', () => {
+  const s = asks('HKN-26'); // 45° là góc C′AC; trên hình đề góc BAC′ là 69,3°
+  assert.equal(angle(s, 'B', 'A', 'C′').hidden, false);
+  const spec = bank('HKN-26').model!;
+  assert.equal(spec.k, 'prism');
+  const shaped = setFigureBase(s, { k: 'spec', spec: setParam(setParam(spec, 'a', 2), 'h', 1) }).state;
+  assert.ok(hidden(angle(shaped, 'B', 'A', 'C′')), 'BAC′ = 45° trên hình đang hiện');
+  // số đo đã hiện từ trước cũng ẩn khi hình đổi tới đó, và hiện lại khi về hình đề
+  const before = taps(s, 'angle', P('B'), P('A'), P('C′'));
+  const after = setFigureBase(before, { k: 'spec', spec: setParam(setParam(spec, 'a', 2), 'h', 1) }).state;
+  assert.ok(hidden(last(after)));
+  assert.equal(last(setFigureBase(after, { k: 'given' }).state).hidden, false);
+});

@@ -232,19 +232,18 @@ function descend(u: number[], score: (u: number[]) => number, dims: readonly num
 }
 
 /**
- * Các vị trí cần xét của những điểm trượt (R3). `free[i]`: điểm thứ i kéo được; không thì chỉ xét đầu mút (điểm chia tỉ
- * lệ sát đầu mút). `at(u)`: số đo khi điểm thứ i ở tham số `u[i]`. Bộ sinh chạy lười: trúng sớm thì phần sau không tính.
+ * Các vị trí cần xét của `count` điểm trượt (điểm chạy, điểm chia tỉ lệ; R3). `at(u)`: số đo khi điểm thứ i ở tham số `u[i]`. Bộ sinh chạy lười: trúng sớm thì phần sau không tính.
  * Chỗ cực trị chỉ đưa ra ĐIỂM CUỐI của phép dò, không đưa các vị trí đi qua.
  */
-export function* meaningfulSamples(free: readonly boolean[], at: (u: number[]) => Sample | null): Generator<Sample | null> {
-  if (free.length > MAX_SLIDING) return;
+export function* meaningfulSamples(count: number, at: (u: number[]) => Sample | null): Generator<Sample | null> {
+  if (count > MAX_SLIDING) return;
+  const dims = Array.from({ length: count }, (_, i) => i);
   // đúng đầu mút (cùng vật) và sát đầu mút (suy biến)
   for (const d of [0, NUDGE]) {
-    for (const u of product(free.map(() => [d, 1 - d]))) yield at(u);
+    for (const u of product(dims.map(() => [d, 1 - d]))) yield at(u);
   }
-  const dims = free.flatMap((f, i) => (f ? [i] : []));
-  if (!dims.length) return;
-  const axesOf = (middle: number[]) => free.map((f) => (f ? [...ENDS, ...middle] : ENDS));
+  if (!count) return;
+  const axesOf = (middle: number[]) => dims.map(() => [...ENDS, ...middle]);
   const size = (axes: number[][]) => axes.reduce((n, a) => n * a.length, 1);
   const axes = [SPECIAL, [0.5]].map(axesOf).find((a) => size(a) <= MAX_GRID);
   if (!axes) return;
