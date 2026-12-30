@@ -1,0 +1,12 @@
+{
+ "run_id": "B12-VK-mota-t6",
+ "phep_do": "mota",
+ "lenh": "mo_ta_bai.v1.03",
+ "system_file": "prompts/out/mo_ta_bai.v1.03.system.txt",
+ "schema_file": "mo_ta.v1.schema.json",
+ "tap": "all",
+ "nguon_run": null,
+ "system_sha256": "898ede9ba297dd572702f1fa9b51b8c39d48f3801179dfbd07d590a8015aa167",
+ "bench_key": "8f96d9c0a23e55de742ff0d97d70406a97ed362a9cca097ed07aeaf19606e6d3",
+ "bo": "t6"
+}
