@@ -21,7 +21,24 @@ export function setToken(token: string): void {
   }
 }
 
+/**
+ * Đăng xuất: nhờ máy chủ thu hồi thẻ (K-GEOH3D49) rồi xóa ở máy. Không chờ trả lời để mất mạng vẫn đăng xuất
+ * được ngay; `keepalive` cho yêu cầu đi tiếp khi trang nạp lại liền sau đó.
+ */
 export function clearToken(): void {
+  const token = getToken();
+  if (token) {
+    void fetch('/api/v1/auth/logout', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      keepalive: true,
+    }).catch(() => undefined);
+  }
+  dropToken();
+}
+
+/** Chỉ xóa ở máy. */
+function dropToken(): void {
   try {
     sessionStorage.removeItem(KEY);
   } catch {
@@ -35,7 +52,7 @@ export function clearToken(): void {
  */
 export function signalUnauthenticated(): void {
   const area = takeCodeLoginArea();
-  clearToken();
+  dropToken(); // máy chủ đã từ chối thẻ này: không có gì để thu hồi
   if (area) {
     window.location.assign(`/${area}/dang-nhap-ma?het-phien=1`);
     return;

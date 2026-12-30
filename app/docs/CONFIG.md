@@ -25,6 +25,7 @@ Chưa có trong khung (sẽ thêm khi có tác vụ nền thật): nhóm riêng 
 | Thời hạn lệnh | **100 ms**, lỗi thì bỏ qua bộ đệm và đọc CSDL (fail-open; riêng giới hạn tốc độ chuyển sang bộ đếm cục bộ) | `spring.data.redis.timeout: 100ms` | ADR-GEO-05; `05_capacity.md` §7; NFR-GEO-054 |
 | Thời hạn kết nối | 100 ms | `spring.data.redis.connect-timeout` | như trên |
 | Tiền tố khóa | `geo:` (test: `geotest:`) | `geo.redis.key-prefix` | khung mã |
+| Thẻ đã đăng xuất | khóa `revoked:<vân tay thẻ>`, TTL = thời gian sống còn lại; Redis lỗi thì **cho qua**, trừ thẻ đăng xuất ngay tại nút đó; hỏi lại sau 5 giây | `RevokedTokens`; `POST /api/v1/auth/logout` | K-GEOH3D49; ADR-GEO-05 |
 
 ## 3. HTTP
 | Khóa | Giá trị | Ở đâu | Nguồn |

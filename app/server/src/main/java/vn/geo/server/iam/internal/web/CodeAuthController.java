@@ -4,14 +4,18 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.time.Duration;
 import java.util.Map;
 import org.springframework.context.annotation.Profile;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import vn.geo.server.common.security.RequestContext;
 import vn.geo.server.common.web.ClientIp;
 import vn.geo.server.common.web.NoStore;
 import vn.geo.server.iam.internal.service.CodeAuthService;
+import vn.geo.server.iam.internal.service.RevokedTokens;
 
 /**
  * S2-E1: đăng ký bằng tên + vai, đăng nhập bằng mã + mật khẩu, khôi phục bằng mã khôi phục, văn bản
@@ -36,8 +40,10 @@ public class CodeAuthController {
 
   private final CodeAuthService auth;
   private final ClientIp clientIp;
+  private final RevokedTokens revokedTokens;
 
-  public CodeAuthController(CodeAuthService auth, ClientIp clientIp) {
+  public CodeAuthController(CodeAuthService auth, ClientIp clientIp, RevokedTokens revokedTokens) {
+    this.revokedTokens = revokedTokens;
     this.auth = auth;
     this.clientIp = clientIp;
   }
@@ -64,6 +70,19 @@ public class CodeAuthController {
   @PostMapping("/api/v1/auth/first-password")
   public CodeAuthService.CodeSession firstPassword(@RequestBody FirstPassword b) {
     return auth.firstPassword(b.userCode(), b.password(), b.newPassword());
+  }
+
+  /**
+   * Thu hồi thẻ đang gửi (mọi cách đăng nhập). Luôn 204, thân rỗng: thẻ sai, hết hạn, đã đăng xuất
+   * đều trả lời như nhau.
+   */
+  @NoStore
+  @PostMapping("/api/v1/auth/logout")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void logout(@RequestHeader(value = "Authorization", required = false) String header) {
+    if (header != null && header.startsWith("Bearer ")) {
+      revokedTokens.logout(header.substring(7).trim());
+    }
   }
 
   @NoStore

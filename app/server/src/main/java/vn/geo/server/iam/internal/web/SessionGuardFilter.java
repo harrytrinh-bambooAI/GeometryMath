@@ -16,23 +16,30 @@ import vn.geo.server.common.error.ErrorCode;
 import vn.geo.server.common.error.ErrorResponseWriter;
 import vn.geo.server.common.security.AuthPrincipal;
 import vn.geo.server.common.security.RequestContext;
+import vn.geo.server.iam.internal.service.RevokedTokens;
 import vn.geo.server.iam.internal.service.SessionRevocations;
 
 /**
  * Chạy NGAY SAU bộ lọc kiểm thẻ của khung: thẻ đã đúng chữ ký nhưng phát trước mốc hủy phiên của
- * người dùng (đổi mật khẩu bằng mã khôi phục, QA-S2E1-01) thì trả UNAUTHENTICATED như thẻ hết hạn.
+ * người dùng (đổi mật khẩu bằng mã khôi phục, QA-S2E1-01) hoặc thẻ đã đăng xuất (K-GEOH3D49) thì
+ * trả UNAUTHENTICATED như thẻ hết hạn.
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 21)
 public class SessionGuardFilter extends OncePerRequestFilter {
 
   private final SessionRevocations revocations;
+  private final RevokedTokens revokedTokens;
   private final ErrorResponseWriter writer;
   private final JsonMapper mapper;
 
   public SessionGuardFilter(
-      SessionRevocations revocations, ErrorResponseWriter writer, JsonMapper mapper) {
+      SessionRevocations revocations,
+      RevokedTokens revokedTokens,
+      ErrorResponseWriter writer,
+      JsonMapper mapper) {
     this.revocations = revocations;
+    this.revokedTokens = revokedTokens;
     this.writer = writer;
     this.mapper = mapper;
   }
@@ -44,7 +51,9 @@ public class SessionGuardFilter extends OncePerRequestFilter {
     if (RequestContext.isAuthenticated()) {
       AuthPrincipal p = RequestContext.principal();
       long iat = issuedAt(request.getHeader("Authorization"));
-      if (!revocations.isValid(p.userId(), iat)) {
+      // đã đăng nhập thì AuthFilter đã kiểm đúng chuỗi "Bearer " này
+      String token = request.getHeader("Authorization").substring(7).trim();
+      if (!revocations.isValid(p.userId(), iat) || revokedTokens.isRevoked(token)) {
         writer.write(response, ErrorCode.UNAUTHENTICATED);
         return;
       }

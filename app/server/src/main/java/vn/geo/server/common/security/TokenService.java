@@ -44,6 +44,7 @@ public class TokenService {
     long now = clock.instant().getEpochSecond();
     Map<String, Object> claims =
         Map.of(
+            "jti", UUID.randomUUID().toString(), // hai lần đăng nhập cùng giây vẫn là hai thẻ
             "sub", p.userId().toString(),
             "org", p.orgId().toString(),
             "role", p.role().name(),
@@ -56,6 +57,39 @@ public class TokenService {
 
   /** Trả rỗng nếu thẻ sai định dạng, sai chữ ký, hết hạn hoặc thiếu claim. */
   public Optional<AuthPrincipal> verify(String token) {
+    return claims(token)
+        .map(c -> {
+          try {
+            return new AuthPrincipal(
+                UUID.fromString((String) c.get("org")),
+                UUID.fromString((String) c.get("sub")),
+                Role.valueOf((String) c.get("role")));
+          } catch (RuntimeException e) {
+            return null;
+          }
+        });
+  }
+
+  /** Giây hết hạn của thẻ còn hiệu lực; rỗng như {@link #verify}. */
+  public Optional<Long> expiresAt(String token) {
+    return claims(token).map(c -> ((Number) c.get("exp")).longValue());
+  }
+
+  /**
+   * Vân tay của thẻ để thu hồi: băm phần được ký. Không băm cả thẻ vì base64 của chữ ký có nhiều
+   * cách viết cho cùng một giá trị, đổi một ký tự là lách được.
+   */
+  public static String fingerprint(String token) {
+    try {
+      String signed = token.substring(0, token.lastIndexOf('.'));
+      return B64.encodeToString(
+          MessageDigest.getInstance("SHA-256").digest(signed.getBytes(StandardCharsets.UTF_8)));
+    } catch (java.security.NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  private Optional<Map<?, ?>> claims(String token) {
     try {
       String[] parts = token.split("\\.", -1);
       if (parts.length != 3 || !HEADER.equals(parts[0])) {
@@ -70,11 +104,7 @@ public class TokenService {
       if (clock.instant().getEpochSecond() >= exp) {
         return Optional.empty();
       }
-      return Optional.of(
-          new AuthPrincipal(
-              UUID.fromString((String) claims.get("org")),
-              UUID.fromString((String) claims.get("sub")),
-              Role.valueOf((String) claims.get("role"))));
+      return Optional.of(claims);
     } catch (RuntimeException e) {
       return Optional.empty();
     }

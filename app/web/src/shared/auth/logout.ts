@@ -1,5 +1,5 @@
 /**
- * Đăng xuất (K-GEOH3D23). Máy chủ không có đường thu hồi phiên: ở đây chỉ xóa thẻ và nháp trên máy.
+ * Đăng xuất (K-GEOH3D23). Thu hồi phiên ở máy chủ nằm trong `clearToken` (session.ts, K-GEOH3D49).
  */
 export const LOGOUT_ASK = 'Máy này còn phần vẽ thêm hoặc bài chưa nộp, đăng xuất thì mất. Đăng xuất?';
 
