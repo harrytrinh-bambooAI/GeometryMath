@@ -208,7 +208,7 @@ public class SceneService {
                     row.get().coordSource(),
                     spec.path("unit").asString(""),
                     chips(spec.path("chips")),
-                    strings(spec.path("hidden")),
+                    GeometryEngine.conceal(strings(spec.path("hidden")), asked(spec.path("asked"))),
                     status)));
       }
     }
@@ -220,7 +220,7 @@ public class SceneService {
     Figure f = engine.build(s, 1);
     return Optional.of(
         engine.toScene(
-            f, new SceneMeta(sceneId, "engine", s.unit(), s.chips(), s.hidden(), status)));
+            f, new SceneMeta(sceneId, "engine", s.unit(), s.chips(), s.hiddenMeasures(), status)));
   }
 
   private Figure stored(JsonNode spec, JsonNode coords) {
@@ -262,6 +262,16 @@ public class SceneService {
     List<String> out = new ArrayList<>();
     arr.forEach(x -> out.add(x.asString()));
     return List.copyOf(out);
+  }
+
+  private static List<GeometryEngine.AskedQuantity> asked(JsonNode arr) {
+    List<GeometryEngine.AskedQuantity> out = new ArrayList<>();
+    for (JsonNode q : arr) {
+      out.add(
+          new GeometryEngine.AskedQuantity(
+              q.path("name").asString(""), q.path("kind").asString(""), strings(q.path("points"))));
+    }
+    return out;
   }
 
   private static List<SceneDto.SceneChip> chips(JsonNode arr) {

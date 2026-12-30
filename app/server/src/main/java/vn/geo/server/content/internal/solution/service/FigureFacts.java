@@ -85,7 +85,7 @@ public class FigureFacts {
       return geometry.toScene(
           figure,
           new GeometryEngine.SceneMeta(
-              null, "engine", spec.unit(), spec.chips(), spec.hidden(), machineStatus));
+              null, "engine", spec.unit(), spec.chips(), spec.hiddenMeasures(), machineStatus));
     } catch (RuntimeException e) {
       return null;
     }
@@ -101,7 +101,7 @@ public class FigureFacts {
       return geometry.toScene(
           figure,
           new GeometryEngine.SceneMeta(
-              null, "engine", spec.unit(), spec.chips(), spec.hidden(), machineStatus));
+              null, "engine", spec.unit(), spec.chips(), spec.hiddenMeasures(), machineStatus));
     }
     Figure figure = aiFigure(sp);
     return geometry.toScene(

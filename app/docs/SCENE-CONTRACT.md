@@ -1,4 +1,6 @@
-# Hợp đồng dữ liệu cảnh (Scene contract) · v1 · 22/11/2026
+# Hợp đồng dữ liệu cảnh (Scene contract) · schemaVersion 1
+
+Phiên bản: v1.01 · 2026-12-30
 
 Chủ sở hữu: E2 (Hình đúng). Người dùng: E3 (bộ xem 3D, công cụ thao tác), E4 (lời giải đồng bộ hình), E5–E7 (màn có hình).
 Mã nguồn của hợp đồng:
@@ -33,7 +35,7 @@ mặt cong), `epics/E2/stories_ac.md` (BR-GEO-06, 08, 127…140).
 | `faces` | `[[P, Q, R, …]]` | có | mặt phẳng của khối, đỉnh theo thứ tự vòng, đa giác lồi (chia tam giác kiểu quạt từ đỉnh đầu, FR-3D-1) |
 | `surfaces` | `[SceneSurface]` | có (có thể rỗng) | mặt cong: nón, trụ, cầu (mục 2.1) |
 | `chips` | `[{text, points}]` | có (có thể rỗng) | thẻ ràng buộc độ dài ở **góc dưới trái** khung hình (BR-GEO-130), ví dụ `"SA = a"` |
-| `hiddenMeasures` | `[chuỗi]` | có (có thể rỗng) | đại lượng đề hỏi mà công cụ đo phải ẩn giá trị trước giờ mở (D-GEO-024): `ang:S-D-A` = góc tại D giữa DS và DA; `len:O-O′` = độ dài OO′ (cùng cú pháp `fig3d.js`); `dll:A-C|B′-D′` = khoảng cách giữa hai đường thẳng AC và B′D′ (thêm 22/11 theo yêu cầu E3, US-GEO-305-FC3). HKG-01: `["ang:S-D-A", "ang:A-S-D"]` (US-GEO-305-FC2); HKG-02: `["len:O-O′", "dll:A-C|B′-D′"]`. Chỉ có biểu thức, không có giá trị |
+| `hiddenMeasures` | `[chuỗi]` | có (có thể rỗng) | đại lượng đề hỏi mà công cụ đo phải ẩn giá trị trước giờ mở (D-GEO-024). Máy chủ gửi danh sách ghi tay **hợp với** danh sách suy từ đại lượng đề hỏi (mục 2.3). Chỉ có biểu thức, không có giá trị |
 | `axes` | `{available, origin, up}` | có | hệ trục Oxyz bật được trên mọi hình (US-GEO-205-SC1); gốc tại gốc tọa độ của đề; `up = "z"` |
 | `verification` | `{status, label, warning?}` | có | nhãn máy (mục 2.2) |
 
@@ -55,6 +57,41 @@ mặt cong), `epics/E2/stories_ac.md` (BR-GEO-06, 08, 127…140).
 
 Bảng nhãn (US-GEO-203): engine thỏa ràng buộc + mọi đáp số khớp + nguồn engine ⇒ `verified`; còn lại `needs_review`;
 đề lạ (`ai`) luôn `needs_review` kèm `warning`.
+
+### 2.3 Cú pháp và nguồn của `hiddenMeasures`
+
+| Mục | Nghĩa |
+|---|---|
+| `ang:S-D-A` | góc tại D giữa DS và DA |
+| `len:O-O′` | độ dài OO′ (cùng cú pháp `fig3d.js`) |
+| `dll:A-C\|B′-D′` | khoảng cách hai đường thẳng AC và B′D′ |
+| `dpp:A\|S-B-C` | khoảng cách từ A tới mặt phẳng (SBC) |
+| `alp:S-D\|A-B-D` | góc giữa đường thẳng SD và mặt phẳng (ABD) |
+| `vol:*` | mọi thể tích |
+| `area:lat`, `area:tot` | diện tích xung quanh, diện tích toàn phần |
+| `rad:*` | mọi bán kính |
+| `ask:unknown` | đề có đại lượng hỏi nhưng máy chủ không đọc được (bài tự học do AI mô tả) |
+
+Bộ xem còn đọc `dpl:S\|A-B` và `dff:A-B-C-D\|A′-B′-C′-D′` nếu được ghi tay.
+
+Máy chủ gửi **hợp** của danh sách ghi tay (đứng trước, giữ nguyên) và danh sách suy từ `asked`, không lặp. Tính lúc tạo cảnh
+nên áp cho cả đề cũ và bài tự học đã lưu; `scene_build.spec` vẫn chỉ lưu `hidden` ghi tay và `asked`.
+
+| `asked.kind` | Mục thêm |
+|---|---|
+| `length` · `angle` · `dist_lines` · `dist_point_plane` | `len:` · `ang:` · `dll:` · `dpp:` |
+| `angle_line_plane` | `alp:` |
+| `volume_prism`, `pyramid_volume`, `cone_volume`, `cyl_volume` | `vol:*` |
+| `prism_lateral`, `pyramid_lateral`, `cone_lateral`, `cyl_lateral`, `cone_total_area`, `cyl_total_area` | `area:lat`, `area:tot` |
+| `sphere_radius`, `sphere_volume`, `sphere_area` | `rad:*`, `vol:*`, `area:tot` |
+| loại khác hoặc sai số điểm | `ask:unknown` |
+
+Bộ xem hiện hành (`web/src/shared/viewer/adapter.ts`) **bỏ qua** mục `alp:`, `vol:`, `area:`, `rad:`, `ask:` (chưa có công cụ
+tương ứng); riêng góc đường–mặt cần giữ mục `ang:` ghi tay. Bộ xem đợt 1 (H1-08): mục không hiểu hoặc trỏ tới điểm không
+có thì khi khóa ẩn mọi số đo.
+
+Đề lạ dựng bằng tọa độ AI không có `asked` nên danh sách rỗng.
+Đường dựng thử chỉ dành cho giáo viên `POST /api/v1/subjects/{id}/render` vẫn gửi đúng danh sách ghi tay (TC-S2E2-012).
 
 ## 3. Bộ dựng của engine (`template`)
 Ràng buộc kiểm theo BR-GEO-127: sai số ≤ 1e-6 + 1e-12 trên hình đã quy cạnh lớn nhất về 1. Tham số phải > 0 (hình suy biến
@@ -115,7 +152,7 @@ Không có điểm cuối gợi ý trong E2 (đường `/hints/{level}` thuộc 
   "faces": [["A","B","C","D"],["S","A","B"],["S","B","C"],["S","C","D"],["S","D","A"]],
   "surfaces": [],
   "chips": [ { "text": "SA = a", "points": ["S","A"] }, { "text": "AD = a", "points": ["A","D"] } ],
-  "hiddenMeasures": ["ang:S-D-A", "ang:A-S-D"],
+  "hiddenMeasures": ["ang:S-D-A", "ang:A-S-D", "alp:S-D|A-B-D"],
   "axes": { "available": true, "origin": [0, 0, 0], "up": "z" },
   "verification": { "status": "verified", "label": "Đã kiểm chứng" }
 }
@@ -156,3 +193,4 @@ Không có điểm cuối gợi ý trong E2 (đường `/hints/{level}` thuộc 
   topology?: {edges, faces}}`. `scene_build.coords`: `{tên: [x, y, z]}`. Bản dựng của seed E1 (chỉ có `solid`, `params`)
   được engine dựng lại theo mã bài khi đọc (hàm thuần, cùng kết quả).
 - Lịch sử: v1 (22/11/2026, E2) bản đầu. v1 (22/11/2026, E2) sửa tài liệu §4: lỗi tự học ghi câu thông điệp ở `details[0].message` (mô hình lỗi chung `{field, message}`), không đổi DTO. v1 (22/11/2026, E2) thêm giá trị `hiddenMeasures` (`ang:A-S-D` của HKG-01, dạng mới `dll:` cho HKG-02) theo yêu cầu E3; không đổi trường.
+- Lịch sử: v1.01 (30/12/2026, H1-01, Dev BE Justin) `hiddenMeasures` = ghi tay hợp với suy từ `asked`; thêm mục 2.3 (cú pháp `dpp:`, `alp:`, `vol:`, `area:`, `rad:`, `ask:`); không đổi trường, `schemaVersion` giữ 1.

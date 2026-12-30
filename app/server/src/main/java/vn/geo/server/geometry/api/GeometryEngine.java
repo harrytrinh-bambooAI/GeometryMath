@@ -98,6 +98,11 @@ public interface GeometryEngine {
       List<AskedQuantity> asked,
       List<String> hidden) {
 
+    /** Danh sách ẩn gửi trong cảnh: ghi tay hợp với suy từ {@link #asked}. */
+    public List<String> hiddenMeasures() {
+      return conceal(hidden, asked);
+    }
+
     /** Đề có tham số a (BR-GEO-134). */
     public boolean parametric() {
       return params.values().stream()
@@ -110,6 +115,59 @@ public interface GeometryEngine {
       params.forEach((k, v) -> out.put(k, new AnswerMatch.Quantity("", v, 0).valueAt(a)));
       return out;
     }
+  }
+
+  /**
+   * Danh sách ẩn khi đo (SCENE-CONTRACT.md §2.3): mục ghi tay trước, rồi mục suy từ đại lượng đề
+   * hỏi, không trùng. Đại lượng không đọc được (bài tự học do AI mô tả) cho {@code ask:unknown}:
+   * không bao giờ để đề có đại lượng hỏi mà danh sách rỗng.
+   */
+  static List<String> conceal(List<String> hand, List<AskedQuantity> asked) {
+    java.util.Set<String> out = new java.util.LinkedHashSet<>();
+    if (hand != null) {
+      out.addAll(hand);
+    }
+    if (asked != null) {
+      asked.forEach(q -> out.addAll(concealed(q)));
+    }
+    return List.copyOf(out);
+  }
+
+  private static List<String> concealed(AskedQuantity q) {
+    List<String> p = q.points() == null ? List.of() : q.points();
+    int n = p.size();
+    List<String> out =
+        switch (q.kind() == null ? "" : q.kind()) {
+          case "length" -> n == 2 ? List.of("len:" + join(p)) : List.of();
+          case "angle" -> n == 3 ? List.of("ang:" + join(p)) : List.of();
+          case "dist_lines" ->
+              n == 4
+                  ? List.of("dll:" + join(p.subList(0, 2)) + "|" + join(p.subList(2, 4)))
+                  : List.of();
+          case "dist_point_plane" ->
+              n >= 4 ? List.of("dpp:" + p.get(0) + "|" + join(p.subList(1, n))) : List.of();
+          case "angle_line_plane" ->
+              n >= 5
+                  ? List.of("alp:" + join(p.subList(0, 2)) + "|" + join(p.subList(2, n)))
+                  : List.of();
+          case "volume_prism", "pyramid_volume", "cone_volume", "cyl_volume" -> List.of("vol:*");
+          case "prism_lateral",
+              "pyramid_lateral",
+              "cone_lateral",
+              "cyl_lateral",
+              "cone_total_area",
+              "cyl_total_area" ->
+              List.of("area:lat", "area:tot");
+          // cầu: bán kính, diện tích, thể tích suy được lẫn nhau
+          case "sphere_radius", "sphere_volume", "sphere_area" ->
+              List.of("rad:*", "vol:*", "area:tot");
+          default -> List.of();
+        };
+    return out.isEmpty() ? List.of("ask:unknown") : out;
+  }
+
+  private static String join(List<String> points) {
+    return String.join("-", points);
   }
 
   /** Kết quả kiểm ràng buộc. */
