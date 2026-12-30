@@ -104,7 +104,7 @@ test('mặt phẳng ba điểm, ba điểm thẳng hàng, kéo dài cạnh và m
     ([m]) => ({ t: 'by3', p: ['b:S', m!, 'b:D'] }),
     () => ({ t: 'extend', of: 'b:e:AB', k: 1 }),
     () => ({ t: 'extend', of: 'b:f:ABCD', k: 2 }),
-    ([m]) => ({ t: 'measure', ref: { kind: 'ang', a: 'b:S', o: m!, b: 'b:A' } }),
+    ([m]) => ({ t: 'measure', ref: { kind: 'ang3', a: 'b:S', o: m!, b: 'b:A' } }),
   );
   const res = evaluate(doc, given(HKG01));
   const plane = res.get(ids[1]!);
@@ -226,4 +226,31 @@ test('tính lại toàn bộ tài liệu 60 vật dưới 2 ms (trung vị)', (t
   ms.sort((a, b) => a - b);
   t.diagnostic(`60 vật: trung vị ${ms[150]!.toFixed(3)} ms, p95 ${ms[285]!.toFixed(3)} ms`);
   assert.ok(ms[150]! < 2, `trung vị ${ms[150]} ms`);
+});
+
+test('bốn kiểu mới: đoạn hay đường thẳng, mặt có biên hay không, số đo giữa hai vật bất kỳ, xoá cả nhóm', () => {
+  const { doc, ids } = build(
+    emptyDoc(),
+    () => ({ t: 'extend', of: 'b:e:AB', k: 1 }),
+    () => ({ t: 'by3', p: ['b:S', 'b:B', 'b:D'] }),
+    ([, p]) => ({ t: 'extend', of: p!, k: 2 }),
+    ([, p]) => ({ t: 'measure', ref: { kind: 'dist', x: 'b:A', y: p! } }),
+  );
+  const res = evaluate(doc, given(HKG01));
+  const val = (id: string) => {
+    const r = res.get(id);
+    assert.ok(r?.ok, id);
+    return r.v;
+  };
+  assert.deepEqual([val('b:e:AB'), val(ids[0]!)].map((v) => v.kind === 'line' && v.ext), ['segment', 'line']);
+  assert.deepEqual([val('b:f:ABCD'), val(ids[1]!), val(ids[2]!)].map((v) => v.kind === 'plane' && v.bounded), [true, false, false]);
+  const plane = val(ids[1]!);
+  assert.deepEqual(val(ids[2]!), plane);
+  assert.deepEqual(remove(doc, ids[1]!).removed, [ids[1], ids[2], ids[3]]);
+
+  const foot = add(emptyDoc(), mid('b:e:AB'), undefined, 1);
+  const segment = add(foot.doc, { t: 'seg', a: 'b:S', b: foot.id }, undefined, 1);
+  const other = add(segment.doc, mid('b:e:SD'));
+  const on = add(other.doc, mid(segment.id));
+  assert.deepEqual(remove(on.doc, segment.id).removed, [foot.id, segment.id, on.id]);
 });
