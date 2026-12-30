@@ -1,0 +1,2525 @@
+{
+ "run_id": "B12-V3-soan",
+ "bai": {
+  "TS001": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d5-0"
+   ],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS002": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS003": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho thithu-dhvinhlan1-p2-phnic9"
+   ],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS004": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS005": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d4-132"
+   ],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS006": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lục giác đều có hai kiểu cặp cạnh bên không kề nhau (như $AA', CC'$ và $AA', DD'$); câu này chọn cặp $AA', CC'$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS007": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho kích thước nên chúng được chọn là 4a, 2a, 3a và giấu qua ba khoảng cách tới đường chéo BD' để đạt mức vận dụng cao.",
+    "Cặp BC và A'D' cũng đạt khoảng cách lớn nhất 5a, nhưng không có trong các phương án."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS008": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS009": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS010": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d5-62",
+    "gần trùng: bài kho l11d6-38",
+    "gần trùng: câu TS029 cùng lượt"
+   ],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS011": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS012": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS013": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS014": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS015": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS016": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho sẵn mệnh đề nên bốn mệnh đề được soạn theo bản mô tả; các ý a, b, d cùng xoay quanh vị trí trung điểm, thầy cô xem có cần đổi để tăng độ phân hóa không.",
+    "Cụm \"khoảng cách giữa hai cạnh đối giữa các cặp\" được hiểu là so sánh khoảng cách của cặp cạnh đối thứ nhất với khoảng cách của cặp cạnh đối thứ hai trong hình chữ nhật thiết diện."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS017": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS018": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS019": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không nói rõ mép nào trên mặt đất; câu này chọn mép cửa lều (chéo nhau với thanh nóc), không chọn mép dọc song song với thanh nóc."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS020": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô chỉ nói đáy là hình vuông; câu này chọn hình chóp tứ giác đều để khoảng cách từ $GH$ đến hai cạnh đáy song song với nó ($AD$ và $BC$) bằng nhau."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS021": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS022": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [
+    "không dựng được tin soạn: ngoài phạm vi: Đây là bài hình phẳng về hình chữ nhật (diện tích, chiều dài, khoảng cách giữa hai cạnh song song), không có hình không gian, không dùng vectơ hay toạ độ không gian; theo quy định thuộc"
+   ],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "ket_qua": "TRƯỢT"
+  },
+  "TS023": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS024": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho số liệu nên bề rộng 7,2 m và độ cao 2,7 m là số tự chọn; \"bề rộng\" được hiểu là khoảng cách giữa hai mép mái đo theo phương ngang, hai mặt mái bằng nhau."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS025": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS026": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đường nối trung điểm hai cạnh bên (đường trung bình của mặt bên) luôn song song với cạnh đáy tương ứng, nên đây là khoảng cách giữa hai đường thẳng song song, không phải hai đường chéo nhau như bản mô tả gợi ý; thầy cô kiểm tra xem có đúng ý không."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS027": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS028": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nêu rõ khoảng cách giữa hai đối tượng nào, nên câu b được chọn là khoảng cách giữa $MN$ và đường chéo $B'D'$ của mặt trên."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS029": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d5-62",
+    "gần trùng: bài kho l11d6-38",
+    "gần trùng: câu TS010 cùng lượt"
+   ],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "\"Hai cặp đường thẳng song song khác kiểu\" được hiểu là một cặp chứa hai cạnh không cùng thuộc một mặt và một cặp chứa hai đường chéo của hai mặt đối diện."
+   ],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS030": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời \"phân loại\" được hiểu là mức vận dụng cao; số liệu và hai điều kiện (vuông góc, tỉ số thể tích) do người soạn tự chọn."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS031": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS032": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS033": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cụm \"tiếp xúc mặt xung quanh\" được hiểu là mặt cầu nội tiếp hình nón, tức là nằm trong hình nón và tiếp xúc với mọi đường sinh."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS034": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS035": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS036": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Chữ \"vd\" trong lời thầy cô được hiểu là mức vận dụng (cũng có thể là \"ví dụ\"), nên cạnh hình lập phương được cho gián tiếp qua một khoảng cách."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS037": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Bài cực trị hình nón ngoại tiếp mặt cầu là dạng quen thuộc, giải bằng cách lập hàm rồi dùng Cô-si, nên có thể chưa đạt đúng mức vận dụng cao; câu hỏi về $\\sin\\alpha$ được chọn để học sinh không thể chỉ thay từng phương án kích thước vào công thức thể tích."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS038": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nói quả cầu lớn tiếp xúc với đáy nón; đề đã chọn thêm điều kiện này để tỉ số bán kính xác định theo hình nón."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS039": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS040": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS041": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS042": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô ghi \"d/s\" nên câu được soạn dạng đúng / sai (bản mô tả ghi tự luận), và \"vd\" được hiểu là mức vận dụng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS043": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho sẵn bốn mệnh đề; câu dùng bốn mệnh đề theo bản mô tả và đặt độ dài cạnh là a.",
+    "Đề ghi rõ tiếp điểm nằm trên các cạnh, vì nếu chỉ tiếp xúc với các đường thẳng chứa cạnh thì còn một mặt cầu thứ hai bán kính 3a/2.",
+    "Mặt cầu tiếp xúc với các cạnh chủ yếu thuộc chương trình cũ, trong khi bản mô tả tự đoán là chương trình mới."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS044": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS045": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Các mệnh đề a, c được giới hạn ở lăng trụ đứng, vì với lăng trụ xiên có mặt cầu nội tiếp thì đáy không nhất thiết ngoại tiếp được đường tròn.",
+    "Bản mô tả ghi lớp 11 chương trình cũ, nhưng mặt cầu nội tiếp thường được học ở lớp 12 của chương trình này, thầy cô xem lại khối lớp."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS046": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS047": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho số liệu; điểm M trên bóng và điều kiện bán kính lớn hơn 5 cm được thêm vào để bài đạt mức vận dụng và có nghiệm duy nhất."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS048": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô yêu cầu cạnh đáy theo $a$ nên đáp án trả lời ngắn là biểu thức theo $a$; nếu phiếu trả lời chỉ nhận số thì cần cho cạnh đáy bằng số hoặc hỏi hệ số của $a$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS049": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS050": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho độ dài cạnh khung, cạnh 6 dm là số tự chọn; thầy cô thay bằng số mong muốn nếu cần (khi đó bán kính bằng cạnh nhân với căn 2 rồi chia 2).",
+    "Đề coi các thanh khung là đoạn thẳng, bỏ qua bề dày của thanh sắt."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS051": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS052": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô yêu cầu tính theo cạnh đáy nên đáp án trả lời ngắn là biểu thức theo $a$, không phải một số; nếu phiếu trả lời chỉ nhận số thì cần cho cạnh đáy bằng số.",
+    "Đề không cho chiều cao hộp; câu này hiểu là hộp đủ cao (ít nhất bằng bán kính bóng) để bóng chạm được các mặt bên."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS053": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [
+    "AI không soạn (thieu-du-kien): Đề chưa cho kích thước hay góc nào. Hiểu là $SO\\perp(ABCD)$ với $O$ là giao điểm hai đường chéo, gọi $h=SO$ và $d$ là khoảng cách từ $O$ đến cạnh đáy, thì mặt cầu nội tiếp có $R=\\dfrac{hd}{d+\\sqrt{h^2+d^2}}$, phụ thuộc cả $h$ và $d$. Chẳng hạn hình thoi có hai đường chéo $6$ và $8$ (nên $d=2{,}4$): với $h=3{,}2$ thì $R=1{,}2$, còn với $h=1{,}8$ thì $R=0{,}8$."
+   ],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "ket_qua": "TRƯỢT"
+  },
+  "TS054": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS055": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS056": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Bản mô tả ghi lớp 11 (tự đoán) nhưng chương trình cũ dạy mặt cầu ở lớp 12, nên câu này được xếp lớp 12."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS057": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nói rõ kiểu tiếp xúc và thứ tự tỉ số: đã hiểu là mặt cầu nội tiếp hình nón (tiếp xúc mặt đáy và mọi đường sinh), tỉ số là thể tích khối nón chia thể tích khối cầu."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS058": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không nêu đáy nên đề được soạn cho đáy là đa giác đều n cạnh bất kì; nếu muốn đáy cụ thể (ví dụ hình vuông), đáp số vẫn là 4r.",
+    "Đây là dạng cực trị khá quen (nhất là với chóp tứ giác đều), đáy n cạnh chỉ nâng độ khó một phần, nên học sinh đã luyện dạng này có thể thấy bài chỉ ở mức vận dụng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS059": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS060": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Giả thiết các mặt bên nghiêng đều với đáy đã buộc đáy phải ngoại tiếp được đường tròn, nên điều kiện ở ý a cũng là điều kiện để có hình chóp như đề nêu; thầy cô xem cách hỏi này có đúng ý không.",
+    "Số liệu AB = 4a, CD = a và góc 60° do người soạn tự chọn; chữ \"mặt cầu tiếp xúc tất cả các mặt\" được hiểu là mặt cầu nội tiếp."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS061": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS062": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS063": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS064": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Để học sinh không đoán được đáp án chỉ từ tên hai mặt bên, mỗi phương án nêu cả cặp mặt bên và cạnh song song, thay vì chỉ liệt kê tên cạnh."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS065": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS066": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS067": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS068": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không nói mức độ, nhưng câu hỏi theo đúng lời là dùng trực tiếp định lí về ba giao tuyến nên chỉ ở mức nhận biết, thông hiểu, chưa tới mức vận dụng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS069": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS070": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS071": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d12-39"
+   ],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS072": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS073": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS074": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS075": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS076": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS077": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS078": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô chưa nói rõ hai mặt bên nào và hỏi đoạn nào; câu này chọn hai mặt bên chứa hai cạnh bên của hình thang, mặt phẳng song song với đáy, và hỏi tổng độ dài hai đoạn giao tuyến."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS079": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô \"hai mái song song với nền\" được hiểu là thanh giằng song song với nền (hai mái của lăng trụ tam giác là hai mặt nghiêng), khác cách ghi trong bản mô tả là hai mái song song với nền."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS080": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nói điểm nào thay đổi, nên đã chọn đỉnh D thay đổi với điều kiện DA vuông góc với DB và DC."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS081": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS082": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS083": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô chỉ nêu việc đếm mặt phẳng; để đạt mức vận dụng cao, câu được soạn theo hướng hỏi ngược (biết số mặt phẳng tăng thêm, tìm số mặt phẳng ban đầu), thầy cô xem có đúng ý không."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS084": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS085": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS086": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS087": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS088": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Với đúng cấu hình thầy cô mô tả, đường cố định là giao tuyến của hai mặt bên đi qua đỉnh S, là một ý quen thuộc, nên bài có thể chỉ ở mức vận dụng hơn là vận dụng cao."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS089": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô ghi \"các cạnh bóng song song\"; câu này hiểu là các cạnh đối của bóng song song từng đôi một, vì hai cạnh kề nhau cắt nhau."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS090": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đề đúng theo lời thầy cô là bài quen trong sách, chỉ ở mức vận dụng; nếu cần phân hoá cao hơn, thầy cô có thể yêu cầu thêm một ý khai thác điểm đồng quy."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS091": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS092": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS093": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS094": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không cho số đo góc, nên đề cho gián tiếp góc $60^\\circ$ qua độ lớn hợp lực của hai lực để đạt mức vận dụng; nếu thầy cô muốn cho thẳng góc thì thay dữ kiện này bằng góc $60^\\circ$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS095": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nói góc đo giữa hai phương nào; câu này lấy góc giữa mỗi dây và mặt trần, và để đáp án là công thức theo $P$ và $\\alpha$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS096": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đề thêm điều kiện hai điểm buộc không thấp hơn $O$ (cho phép một dây nằm ngang); nếu bỏ điều kiện này thì góc giữa hai dây có thể đạt $180^\\circ$, thầy cô xem điều kiện này có đúng ý không."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS097": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS098": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS099": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không nói lớp; bài dùng vectơ trong không gian nên được xếp lớp 12 (chương trình mới) thay cho lớp 11 mà bản mô tả tự đoán.",
+    "Góc giữa hai lực thứ hai và thứ ba không cho trực tiếp mà phải suy ra từ điều kiện thể tích lớn nhất (khoảng 104,5°) để tăng độ khó; thầy cô xem cách ra này có đúng ý không."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS100": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS101": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cụm \"phản lực ở mỗi chân\" được hiểu là lực mỗi chân đẩy camera dọc theo chân (giá đỡ coi như không có khối lượng), không phải phản lực của sàn gồm cả ma sát tách riêng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS102": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không nói lớp; câu để lớp 11 theo bản mô tả, nhưng phân tích lực theo ba phương trong không gian thuộc phần vectơ của lớp 12 (chương trình mới), thầy cô nên xem lại lớp dùng câu này."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS103": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS104": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS105": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS106": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đề dùng mô hình đơn giản: lực cản ngược hướng vận tốc so với mặt đất và lực gió là một lực ngang riêng. Trong vật lí thực tế, lực của không khí phụ thuộc vận tốc của vật so với không khí, nên thầy cô cân nhắc nếu muốn bám sát vật lí."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS107": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS108": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS109": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS110": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô xin mức khó: bước mấu chốt của bài là nhận ra góc giữa hai lực căng không đổi và dây OA căng ít nhất khi dây OB chịu lực tối đa; thầy cô cân nhắc xem đã đủ mức vận dụng cao với lớp mình chưa.",
+    "Lời thầy cô \"lực thứ ba thay đổi hướng\" được hiểu là trọng lực cố định, còn các lực căng đổi hướng khi xoay thanh (cả hai dây cùng đổi hướng, góc giữa chúng không đổi)."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS111": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Tôi hiểu chữ \"vd\" trong lời thầy cô là mức vận dụng.",
+    "Đề giả thiết phản lực của sàn hướng dọc theo chân (gồm cả ma sát) để mô hình hoá bài toán."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS112": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS113": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS114": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS115": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Chỉ điều kiện cân bằng thì chưa đủ để suy ra bốn phản lực bằng nhau, nên đề đã nêu thêm giả thiết lí tưởng rằng hệ lực có cùng tính đối xứng với bàn.",
+    "Thầy cô chưa cho số liệu và hình dạng cụ thể, nên khối lượng 20 kg, g = 10 m/s², mặt bàn chữ nhật và chân thẳng đứng là do tự chọn."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS116": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS117": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Hiểu \"dang tay rộng hơn\" là hai vòng cách xa nhau hơn, tư thế vẫn đối xứng và hai dây xoè ra phía dưới; các số 60 kg, 2,5 m, 0,5 m và 1,7 m do người soạn tự chọn."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS118": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS119": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nêu cách chia lực; đề yêu cầu an toàn với mọi cách phân bố vì bốn cáp không tự xác định được lực căng từng sợi. Nếu thầy cô muốn giả thiết bốn lực căng bằng nhau thì bài dễ hơn hẳn và đáp số thay đổi.",
+    "Điều kiện khung cách sàn ít nhất 3,5 m và các số liệu là do tự chọn thêm để chiều dài cáp có cả cận dưới và cận trên.",
+    "Việc giá các lực đồng quy (để chỉ cần xét tổng lực) được nêu trong lời giải mà không dùng đến mômen lực, vì mômen lực không thuộc chương trình Toán 12."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS120": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "đáp án lệch kiem_may: ý _ do_dai: đáp án 53.1000 khác số AI khai 50"
+   ],
+   "kiem_may": "lệch",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS121": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS122": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS123": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS124": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô xin mức vận dụng, nhưng bài đếm đúng theo lời này chỉ cần cách xác định mặt phẳng và tổ hợp, nên thực chất ở mức thông hiểu.",
+    "Lời thầy cô không nói đáy lồi hay đặt tên đỉnh; đề chọn tứ giác lồi $ABCD$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS125": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS126": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS127": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cụm \"các giao điểm kéo dài\" được hiểu là giao điểm của đường thẳng chứa cạnh thứ ba (kéo dài) với mặt phẳng, và quan hệ thẳng hàng của nó với hai giao điểm trên hai cạnh kia; tỉ số $MA=2MB$, $NA=NC$ là số liệu tự chọn."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS128": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đây là câu lí thuyết thuần tuý, bước khó là xét đường thẳng cắt cả ba và loại trường hợp đồng quy; thầy cô cân nhắc vì mức độ thực tế có thể chỉ ở khoảng giữa vận dụng và vận dụng cao."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS129": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không nói rõ cấu hình, nên số điểm trên mặt phẳng (là $n-3$) và ba điểm $M$, $N$, $P$ là do người soạn tự chọn để đạt mức vận dụng cao."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS130": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS131": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS132": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS133": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS134": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS135": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô nói \"bốn mặt phẳng bất kì\"; đề hiểu là bốn mặt phẳng phân biệt để số giao tuyến được xác định rõ."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS136": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS137": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [
+    "AI không soạn (thieu-du-kien): Đề chưa cho biết có ba điểm nào thẳng hàng hay bốn điểm nào khác đồng phẳng không. Gọi bốn điểm đồng phẳng là $A,B,C,D$, hai điểm còn lại là $E,F$ nằm ngoài mặt phẳng ấy, không có ba điểm nào thẳng hàng. Nếu không còn bốn điểm nào khác đồng phẳng thì số mặt phẳng là $C_6^3-C_4^3+1=17$. Nếu $EF\\parallel AB$ (nên $A,B,E,F$ đồng phẳng) và không còn bộ bốn đồng phẳng nào khác thì số mặt phẳng là $17-C_4^3+1=14$."
+   ],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "ket_qua": "TRƯỢT"
+  },
+  "TS138": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS139": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS140": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS141": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS142": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô nhắc điểm và đường đã vẽ nhưng không cho biết là điểm, đường nào, nên câu chỉ dùng các đỉnh và cạnh của hình chóp.",
+    "Có vô số mặt phẳng chứa một đường thẳng, nên đề được giới hạn ở các mặt phẳng đi qua thêm ít nhất một đỉnh đáy; nếu thầy cô chỉ muốn đếm mặt của hình chóp chứa $SA$ thì đáp số là 2."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS143": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không nói rõ ba cạnh nào, tôi chọn AB, BC, C'D' để học sinh phải tìm vị trí cho ra lục giác chứ không mặc nhiên có được.",
+    "Mức độ có thể chưa tới vận dụng cao: câu trả lời ngắn chỉ chấm con số, mà học sinh có thể đoán 6 từ số mặt của hình lập phương."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS144": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô \"còn bao nhiêu bộ cần thử\" được hiểu là số bộ 4 đầu cọc chưa suy ra được tính đồng phẳng từ thông tin đã cho, không phải số lần thử ít nhất để biết cả 12 đầu cọc có đồng phẳng hay không (theo cách hiểu đó đáp số là 5)."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS145": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đề bổ sung điều kiện hai giao điểm $M$, $N$ đều khác đỉnh chung $A$ (tức là hai giao điểm phân biệt), vì đường thẳng chỉ đi qua đỉnh $A$ có thể không nằm trong mặt phẳng $(ABC)$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS146": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS147": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS148": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nêu dạng điều kiện đồng quy, nên câu b được chọn hỏi theo tỉ số $k$ và phải loại trường hợp ba đường thẳng đôi một song song.",
+    "Định lí về ba giao tuyến có trong sách giáo khoa, nên với lớp đã luyện kĩ định lí này, câu b có thể chỉ ở mức vận dụng đến vận dụng cao."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS149": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đáp án không duy nhất: học sinh có thể chọn mặt phẳng đáy $(ABC)$ thay cho một trong ba mặt đã nêu, hoặc giải thích bằng cách xác định khác, vẫn được tính đúng nếu lập luận đủ.",
+    "Bản mô tả đoán có 3 ý, nhưng lời cô chỉ có một yêu cầu nên câu được soạn thành một ý, trình bày lần lượt ba mặt phẳng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS150": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đây là kết quả khá quen thuộc; dù đã phát biểu cho n đường thẳng và phải xét riêng các đường nằm trong mặt phẳng của hai đường đầu, mức độ có thể chưa thật sự tới học sinh giỏi.",
+    "Đề thêm điều kiện các đường thẳng phân biệt và n ≥ 3 để bài toán chỉ có một cách hiểu."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS151": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS152": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS153": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS154": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS155": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS156": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS157": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS158": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS159": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho mặt cầu và đường thẳng nên số liệu là tự chọn; điều kiện (P) có điểm chung với đoạn MN được thêm vào để đạt mức khó, vì nếu bỏ điều kiện này thì bài chỉ còn là dạng quen thuộc."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS160": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS161": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [
+    "gần trùng: câu TS168 cùng lượt"
+   ],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS162": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS163": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS164": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS165": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS166": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS167": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS168": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: câu TS161 cùng lượt",
+    "gần trùng: câu TS175 cùng lượt"
+   ],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS169": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS170": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS171": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Chữ \"vd\" trong lời thầy cô được hiểu là mức vận dụng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS172": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Để đạt mức vận dụng cao, đã thêm điểm xuất phát A và hệ số chi phí 2 cho hai chặng sau, nên đại lượng cần tìm là tổng quãng đường có trọng số; nếu thầy cô chỉ muốn tổng MP + PN thuần tuý thì bài chỉ ở mức vận dụng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS173": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Câu trả lời ngắn chỉ nhận một số nên đáp án là phần hở $d-R=3$, còn khoảng cách $d=5$ là bước trung gian trình bày trong lời giải.",
+    "\"Phần hở\" được hiểu là $d-R$, tức khoảng cách ngắn nhất từ một điểm trên mặt cầu đến mặt phẳng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS174": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS175": {
+   "dang": "O.MC",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: câu TS168 cùng lượt"
+   ],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TS176": {
+   "dang": "O.MC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cụm \"nó còn cách một mặt cầu thứ hai bao xa\" được hiểu là khoảng cách nhỏ nhất từ một điểm trên mặt cầu thứ hai đến mặt phẳng tiếp xúc."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS177": {
+   "dang": "O.MC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không cho số liệu; đề dùng mô hình lí tưởng: tâm cố định, hai bong bóng không dính vào nhau hay vỡ khi chạm, để xét được lúc bong bóng này chứa bong bóng kia.",
+    "\"Chạm nhau\" được hiểu là thời điểm chạm đầu tiên (tiếp xúc ngoài); trường hợp tiếp xúc trong được xét ở ý b."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS178": {
+   "dang": "O.MC",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Để đạt mức vận dụng cao, đề có thêm ràng buộc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=16$ ngoài lời thầy cô; nếu bỏ ràng buộc này thì bài chỉ còn là dạng quen thuộc ở mức vận dụng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS179": {
+   "dang": "O.MC",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS180": {
+   "dang": "O.MC",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô chưa cho số liệu nên hệ mặt cầu, được cho qua độ dài tiếp tuyến, là do tôi tự chọn; mức phân loại nằm ở việc tự lập phương trình hệ rồi tách tham số, thầy cô cân nhắc theo trình độ lớp."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS181": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS182": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS183": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS184": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô chưa cho phương án, nên bốn cách chọn gốc và vectơ, cùng cạnh hình lập phương bằng 1, là do tôi tự đặt.",
+    "Tôi hiểu hệ toạ độ hợp lệ là gồm ba vectơ đơn vị đôi một vuông góc; ba phương án nhiễu đều sai ở điều kiện này nên đáp án không phụ thuộc vào quy ước hệ thuận (phương án C cũng là hệ thuận theo thứ tự đỉnh thông thường)."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS185": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS186": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS187": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Để đạt mức vận dụng cao, câu này thêm tham số $k$ vào hệ thức vectơ và hỏi vị trí của $M$ khi $M$ cách đều bốn mặt; thầy cô xem cách hiểu này có đúng ý không."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS188": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS189": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Mức khó của câu đến từ việc nhận ra vế phải là hằng số và đếm nghiệm nguyên có loại trường hợp theo giới hạn hình hộp; thầy cô cân nhắc nếu cần mức khó hơn nữa.",
+    "Cụm \"lưới ô hộp\" được hiểu là các đỉnh của những khối lập phương đơn vị chia hình hộp chữ nhật, kể cả đỉnh trên bề mặt."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS190": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS191": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS192": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho số liệu nên tôi chọn thang máy loại nghiêng để việc xét bằng nhau, cùng phương với băng chuyền không quá hiển nhiên; nếu cần thang máy thẳng đứng thì phải đổi số liệu."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS193": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đề quy ước “lập được hệ toạ độ từ ba vectơ” là giữ nguyên giá của chúng làm ba trục (không tịnh tiến vectơ) và không xét chiều thuận, nghịch của hệ trục; thầy cô xem cách hiểu này có đúng ý không."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS194": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS195": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS196": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS197": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cụm \"đặt cân\" được hiểu là bát diện đều có tâm tại O nhưng các đường chéo không nằm trên trục tọa độ, vì nếu các đỉnh nằm trên trục thì vectơ nối tâm hai mặt kề nhau có hai hệ số bằng 0 và tích luôn bằng 0."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS198": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô chưa nói loại hình hộp và cạnh nào: câu này chọn hình hộp chữ nhật, đặt $AB$ trên trục $Ox$ và hiểu \"vectơ $\\vec{i}$ nhân một cạnh\" là $3\\vec{i}$ với $AB=3$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS199": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS200": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nói hình dạng khối xếp chồng, nên đã chọn dạng tháp 5 tầng đặt chính giữa và đếm cặp có thứ tự (M là điểm đầu, N là điểm cuối của vectơ)."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS201": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS202": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS203": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Mức vận dụng cao dựa vào việc hệ thức có thêm độ dài $OM$, phải xét đồng thời ba phương trình và loại nghiệm; thầy cô cân nhắc xem đã đủ khó với lớp mình chưa."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS204": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [
+    "AI không soạn (thieu-du-kien): Đề chưa cho vectơ vận tốc bay $\\vec v_1$, vectơ vận tốc gió $\\vec v_2$ và chưa nói lấy thành phần nào. Vận tốc tổng là $\\vec v=\\vec v_1+\\vec v_2$, nên với $\\vec v_2=\\vec j$, nếu $\\vec v_1=\\vec i$ thì hệ số của $\\vec i$ bằng $1$, còn nếu $\\vec v_1=2\\vec i$ thì hệ số ấy bằng $2$."
+   ],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "ket_qua": "TRƯỢT"
+  },
+  "TS205": {
+   "dang": "O.VEC",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không cho kích thước nên đã tự chọn $AB=1$, $AD=2$, $AA'=3$ để có cả trường hợp làm được và không làm được vectơ đơn vị.",
+    "Có thể chọn gốc ở đỉnh khác; lời giải trình bày cách chọn thông dụng với gốc tại $A$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS206": {
+   "dang": "O.VEC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS207": {
+   "dang": "O.VEC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Chữ \"vd\" trong lời thầy cô được hiểu là mức vận dụng; nếu ý thầy cô là \"ví dụ\" thì mức độ này vẫn dùng làm ví dụ được."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS208": {
+   "dang": "O.VEC",
+   "loai_cau": "TL",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TS209": {
+   "dang": "O.VEC",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Tại $t=4$ hai điểm M, N trùng nhau tại B nên bốn điểm đồng phẳng một cách tầm thường; nghiệm này vẫn được tính, nếu thầy cô chỉ muốn xét bốn điểm phân biệt thì đổi điều kiện thành $0\\le t<4$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TS210": {
+   "dang": "O.VEC",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Từ \"phân loại\" được hiểu là mức vận dụng có tính phân hóa (chỉ cho trọng tâm các mặt, không cho đỉnh); bài chưa hẳn đạt mức vận dụng cao, vì học sinh cũng có thể giải hệ để tìm tọa độ các đỉnh.",
+    "Đề yêu cầu thêm việc xác định tọa độ điểm đồng quy để dữ kiện trong Oxyz được dùng đến; nếu thầy cô chỉ cần chứng minh thì có thể bỏ phần này."
+   ],
+   "ket_qua": "QUA"
+  }
+ }
+}

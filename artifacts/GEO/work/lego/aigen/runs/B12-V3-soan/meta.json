@@ -1,0 +1,929 @@
+{
+ "run_id": "B12-V3-soan",
+ "phep_do": "soan",
+ "lenh": "soan_cau.v1.07",
+ "system_file": "prompts/out/soan_cau.v1.07.system.txt",
+ "schema_file": "cau.v1_1.schema.json",
+ "tap": "all",
+ "nguon_run": "B12-V3-mota",
+ "system_sha256": "9de743560ab10be6c7cf14259c13449c5c29962138c9a5d0a592ae6e41984616",
+ "bench_key": "df66c1ea3f84f3207d79d161c59d6e7142e1bb91b6d98bda6d99e7fd14b509bf",
+ "bo": "ts",
+ "vi_tri": true,
+ "bo_qua": [
+  {
+   "ma": "TS022",
+   "ly_do": "ngoài phạm vi: Đây là bài hình phẳng về hình chữ nhật (diện tích, chiều dài, khoảng cách giữa hai cạnh song song), không có hình không gian, không dùng vectơ hay toạ độ không gian; theo quy định thuộc"
+  }
+ ],
+ "mo_ta_canh_bao": {},
+ "bai_mau": {
+  "TS001": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TS002": [
+   "lop11c7-pnl-p160-ngsaic16",
+   "cd6-cd216-50",
+   "cd6-tl87-91"
+  ],
+  "TS003": [
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20",
+   "cd6-cd216-50"
+  ],
+  "TS004": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TS005": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TS006": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TS007": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TS008": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TS009": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TS010": [
+   "cd6-cd216-50",
+   "lop11c7-pnl-p162-ngsaic20",
+   "cd6-tl87-91"
+  ],
+  "TS011": [
+   "lop11c7-pnl-p160-ngsaic16",
+   "cd6-cd172-54",
+   "cd6-cd216-50"
+  ],
+  "TS012": [
+   "lop11c7-pnl-p162-ngsaic20",
+   "cd6-cd216-50",
+   "cd6-tl87-91"
+  ],
+  "TS013": [],
+  "TS014": [
+   "cd6-ss49-145",
+   "cd6-ss50-148",
+   "lop11-007"
+  ],
+  "TS015": [
+   "l11d4-221",
+   "l11d4-75",
+   "l11d4-76"
+  ],
+  "TS016": [
+   "lop11c7-pnl-p160-ngsaic16",
+   "cd6-cd172-54",
+   "cd6-cd216-50"
+  ],
+  "TS017": [
+   "cd6-cd172-54",
+   "cd6-cd216-50",
+   "cd6-tl87-91"
+  ],
+  "TS018": [
+   "cd6-cd216-50",
+   "lop11c7-pnl-p160-ngsaic16",
+   "cd6-tl87-91"
+  ],
+  "TS019": [
+   "lop11c7-pnl-p164-trlingnc18",
+   "thithu-2025-lqdbinhdinh2-p8-phan3cau4",
+   "thithu-sonlalan2-p4-phniiic4"
+  ],
+  "TS020": [
+   "lop11c7-pnl-p160-ngsaic16",
+   "cd6-cd216-50",
+   "cd6-tl87-91"
+  ],
+  "TS021": [
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20",
+   "cd6-cd216-50"
+  ],
+  "TS023": [
+   "l11d8-17",
+   "t4-kn5-c6",
+   "l11d6-129"
+  ],
+  "TS024": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p160-ngsaic16"
+  ],
+  "TS025": [
+   "lop11-184",
+   "cd6-dt60-247",
+   "l11d4-221"
+  ],
+  "TS026": [
+   "l11d3-85",
+   "lop11-042",
+   "cd6-tl97-106"
+  ],
+  "TS027": [
+   "cd6-cd172-54",
+   "cd6-cd216-50",
+   "cd6-tl87-91"
+  ],
+  "TS028": [
+   "lop11-184",
+   "cd6-dt60-247",
+   "l11d4-221"
+  ],
+  "TS029": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TS030": [
+   "cd6-cd216-50",
+   "lop11c7-pnl-p160-ngsaic16",
+   "cd6-tl87-91"
+  ],
+  "TS031": [],
+  "TS032": [
+   "l11d14-8",
+   "l11d6-166",
+   "ck5-v75"
+  ],
+  "TS033": [],
+  "TS034": [],
+  "TS035": [],
+  "TS036": [],
+  "TS037": [
+   "l12d4-52",
+   "l12d4-49",
+   "l11d14-9"
+  ],
+  "TS038": [
+   "l11d14-8",
+   "l11d6-166",
+   "ck5-v75"
+  ],
+  "TS039": [
+   "l12d4-52",
+   "l12d4-49",
+   "l11d14-9"
+  ],
+  "TS040": [],
+  "TS041": [],
+  "TS042": [],
+  "TS043": [],
+  "TS044": [],
+  "TS045": [],
+  "TS046": [
+   "l12d4-52",
+   "l12d4-49",
+   "l11d14-9"
+  ],
+  "TS047": [
+   "l11d14-8",
+   "l11d6-166",
+   "l11d6-10"
+  ],
+  "TS048": [],
+  "TS049": [
+   "lop11c7-kda-p59-dng81loi1c1",
+   "ck5-v44",
+   "ck5-v60"
+  ],
+  "TS050": [],
+  "TS051": [
+   "l11d14-14",
+   "l11d14-13",
+   "l11d12-58"
+  ],
+  "TS052": [],
+  "TS053": [],
+  "TS054": [],
+  "TS055": [],
+  "TS056": [],
+  "TS057": [
+   "l12d4-54",
+   "lop11c7-kda-p56-dng6c8",
+   "lop11c7-kda-p59-dng81loi1c1"
+  ],
+  "TS058": [
+   "bs1-38",
+   "lop11c7-kddtt4-p110-c14choh",
+   "lop11-134"
+  ],
+  "TS059": [],
+  "TS060": [],
+  "TS061": [
+   "l11d4-75",
+   "l11d4-76",
+   "l11d6-72"
+  ],
+  "TS062": [
+   "l11d4-221",
+   "l11d4-75",
+   "l11d4-76"
+  ],
+  "TS063": [
+   "l11d4-221",
+   "l11d4-75",
+   "l11d4-76"
+  ],
+  "TS064": [
+   "l11d4-193",
+   "bs1-18",
+   "l11d8-60"
+  ],
+  "TS065": [
+   "l11d4-75",
+   "l11d4-76",
+   "l11d6-72"
+  ],
+  "TS066": [
+   "l11d4-84",
+   "l11d4-219",
+   "l11d4-73"
+  ],
+  "TS067": [
+   "l11d4-207",
+   "l11d4-258",
+   "l11d4-261"
+  ],
+  "TS068": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TS069": [
+   "l11d4-221",
+   "l11d4-75",
+   "l11d4-76"
+  ],
+  "TS070": [
+   "lop11-102",
+   "t4-cd5-c13",
+   "l11d3-116"
+  ],
+  "TS071": [
+   "l11d4-207",
+   "cd6-ss49-145",
+   "lop11-184"
+  ],
+  "TS072": [
+   "l11d4-84",
+   "l11d4-219",
+   "lop11-221"
+  ],
+  "TS073": [
+   "lop11-102",
+   "l11d3-116",
+   "l11d8-55"
+  ],
+  "TS074": [
+   "lop11-227",
+   "l11d3-111",
+   "lop11-226"
+  ],
+  "TS075": [
+   "cd6-bgss18-167",
+   "cd6-cdss292-203",
+   "l11d3-109"
+  ],
+  "TS076": [
+   "l11d6-147",
+   "ck5-v13",
+   "l11d6-144"
+  ],
+  "TS077": [
+   "l11d4-287",
+   "lop11c7-tt-p17-c36",
+   "t4-cd8-c17"
+  ],
+  "TS078": [
+   "cd6-bgss59-208",
+   "lop11-145",
+   "l11d6-100"
+  ],
+  "TS079": [
+   "l11d6-166",
+   "l11d6-10",
+   "cd6-cdss292-203"
+  ],
+  "TS080": [
+   "l11d4-267",
+   "l11d4-266",
+   "l11d4-227"
+  ],
+  "TS081": [
+   "t4-cd4-c17",
+   "cd6-kn247-42",
+   "cd6-ct100-7"
+  ],
+  "TS082": [
+   "lop11-102",
+   "t4-ct2-c4",
+   "t4-cd4-c8"
+  ],
+  "TS083": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TS084": [
+   "l11d6-166",
+   "l11d6-10",
+   "cd6-cdss292-203"
+  ],
+  "TS085": [
+   "lop11-184",
+   "cd6-dt60-247",
+   "l11d4-221"
+  ],
+  "TS086": [
+   "lop11-184",
+   "cd6-dt60-247",
+   "l11d4-221"
+  ],
+  "TS087": [
+   "lop11-184",
+   "cd6-dt60-247",
+   "l11d4-221"
+  ],
+  "TS088": [
+   "cd6-ss6-120",
+   "lop11-132",
+   "lop11-128"
+  ],
+  "TS089": [
+   "lop11-184",
+   "cd6-dt60-247",
+   "l11d4-221"
+  ],
+  "TS090": [
+   "cd6-ss10-123",
+   "lop11-167",
+   "cd6-dt27-267"
+  ],
+  "TS091": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS092": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS093": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS094": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS095": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS096": [
+   "l12d4-8",
+   "lop11c7-pnl-p15-trcnghimc18",
+   "t4-on5-tn3"
+  ],
+  "TS097": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS098": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS099": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS100": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS101": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS102": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS103": [
+   "ck5-w7",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS104": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS105": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS106": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS107": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TS108": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TS109": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TS110": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TS111": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TS112": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TS113": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TS114": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TS115": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS116": [
+   "ck5-w3",
+   "ck5-w7",
+   "ck5-w4"
+  ],
+  "TS117": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS118": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS119": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS120": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TS121": [],
+  "TS122": [],
+  "TS123": [],
+  "TS124": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TS125": [],
+  "TS126": [],
+  "TS127": [
+   "cd6-bgss18-167",
+   "l11d4-187",
+   "l11d3-111"
+  ],
+  "TS128": [
+   "cd6-bgss18-167",
+   "cd6-cdss292-203",
+   "l11d3-109"
+  ],
+  "TS129": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TS130": [],
+  "TS131": [
+   "l11d3-116",
+   "lop11-102",
+   "l11d8-55"
+  ],
+  "TS132": [
+   "cd6-dt85-251",
+   "l11d3-116",
+   "lop11-230"
+  ],
+  "TS133": [],
+  "TS134": [
+   "l11d8-55",
+   "l11d8-56",
+   "lop11-102"
+  ],
+  "TS135": [
+   "cd6-dt85-251",
+   "l11d3-116",
+   "lop11-230"
+  ],
+  "TS136": [
+   "cd6-bgss18-167",
+   "cd6-cdss292-203",
+   "l11d3-109"
+  ],
+  "TS137": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TS138": [
+   "lop11-102",
+   "l11d8-55",
+   "l11d8-56"
+  ],
+  "TS139": [
+   "lop11-102",
+   "t4-ct2-c4",
+   "t4-cd4-c8"
+  ],
+  "TS140": [],
+  "TS141": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TS142": [
+   "l11d3-116",
+   "lop11-102",
+   "l11d8-55"
+  ],
+  "TS143": [
+   "l11d4-268",
+   "lop11-204",
+   "lop11-203"
+  ],
+  "TS144": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TS145": [],
+  "TS146": [
+   "cd6-bgss18-167",
+   "cd6-cdss292-203",
+   "l11d3-109"
+  ],
+  "TS147": [
+   "cd6-ss10-123",
+   "lop11-167",
+   "cd6-dt27-267"
+  ],
+  "TS148": [
+   "cd6-bgss18-167",
+   "cd6-cdss292-203",
+   "l11d3-109"
+  ],
+  "TS149": [],
+  "TS150": [
+   "cd6-bgss18-167",
+   "cd6-cdss292-203",
+   "l11d3-109"
+  ],
+  "TS151": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "TS152": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "TS153": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "TS154": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "TS155": [
+   "t4-cd4-c17",
+   "cd6-ct100-7",
+   "t4-cd1-c5"
+  ],
+  "TS156": [
+   "l11d4-184",
+   "l11d4-93",
+   "l11d8-62"
+  ],
+  "TS157": [
+   "l11d14-6",
+   "l11d14-2",
+   "l11d14-3"
+  ],
+  "TS158": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "TS159": [],
+  "TS160": [
+   "ck5-o60",
+   "ck5-o52",
+   "thithu-2025-haiduong-p3-phaniicau4"
+  ],
+  "TS161": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TS162": [
+   "cd6-ct100-7",
+   "lop11c7-tt-p99-c21",
+   "lop11-153"
+  ],
+  "TS163": [
+   "l11d14-8",
+   "l11d6-166",
+   "l11d6-10"
+  ],
+  "TS164": [
+   "cd6-dt85-251",
+   "l11d4-286",
+   "l11d3-116"
+  ],
+  "TS165": [
+   "ck5-o60",
+   "ck5-o52",
+   "thithu-2025-haiduong-p3-phaniicau4"
+  ],
+  "TS166": [
+   "ck5-o60",
+   "ck5-o52",
+   "thithu-2025-haiduong-p3-phaniicau4"
+  ],
+  "TS167": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "TS168": [
+   "oxyz-090",
+   "ck5-o13",
+   "t4-nt1-tln6"
+  ],
+  "TS169": [
+   "l11d14-8",
+   "l11d6-166",
+   "l11d6-10"
+  ],
+  "TS170": [
+   "oxyz-090",
+   "ck5-o13",
+   "t4-nt1-tln6"
+  ],
+  "TS171": [
+   "cd6-ct100-7",
+   "l11d6-140",
+   "t4-on6-tln4"
+  ],
+  "TS172": [
+   "oxyz-090",
+   "ck5-o13",
+   "t4-nt1-tln6"
+  ],
+  "TS173": [
+   "t4-cd4-c17",
+   "cd6-ct100-7",
+   "lop11c7-pnl-p164-trlingnc15"
+  ],
+  "TS174": [
+   "oxyz-079",
+   "oxyz-084",
+   "oxyz-011"
+  ],
+  "TS175": [
+   "cd6-bgss18-167",
+   "l11d3-111",
+   "lop11-247"
+  ],
+  "TS176": [
+   "oxyz-031",
+   "oxyz-038",
+   "oxyz-101"
+  ],
+  "TS177": [],
+  "TS178": [
+   "cd6-ct43-60",
+   "l11d6-117",
+   "l11d6-134"
+  ],
+  "TS179": [
+   "oxd3-36",
+   "oxyz-122",
+   "ck5-o51"
+  ],
+  "TS180": [
+   "oxyz-104",
+   "oxyz-103",
+   "ck5-o29b"
+  ],
+  "TS181": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "TS182": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "TS183": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "TS184": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "oxyz-035"
+  ],
+  "TS185": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "TS186": [],
+  "TS187": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "TS188": [
+   "oxyz-056",
+   "oxyz-069"
+  ],
+  "TS189": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "TS190": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "TS191": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "TS192": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "TS193": [
+   "oxd5-14",
+   "oxd5-15"
+  ],
+  "TS194": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "TS195": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "TS196": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "TS197": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "TS198": [
+   "oxyz-035",
+   "oxd5-17",
+   "oxyz-037"
+  ],
+  "TS199": [
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10",
+   "thithu-2025-chuyenthaibinh-p1-phanicau3"
+  ],
+  "TS200": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "TS201": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "TS202": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "TS203": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "TS204": [],
+  "TS205": [
+   "oxd5-8",
+   "oxd5-10",
+   "oxyz-105"
+  ],
+  "TS206": [
+   "oxyz-069",
+   "oxyz-056"
+  ],
+  "TS207": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "TS208": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "TS209": [],
+  "TS210": []
+ },
+ "goi": {
+  "ai_chon.v1.00": "ef5438e1dae00db240058fcd56dbae60129fdd8fc4328955a0a06939287bbed1",
+  "ai_chon.v1.01": "1179f3cc8364fa1ca2ffc3e5aa4c04062a2f06095d1c3be1d0c0864a12466d84",
+  "chung_minh.v1.00": "3a5a6d6894c5ac9b045e0f5ef0317e667c051a4ba5f1616c7f30fd98f911548a",
+  "dinh_tinh.v1.00": "d8a6b3469a732e55335b1eb63fb33287d6e2ac877c7776a84f28403ab8dbb7b3",
+  "luc.v1.00": "239a5d3c1c566125031ab2c8c765cf091cc59b5388f5933702538e5e49ec6746",
+  "mat_cau.v1.00": "7bdeeda9f6f036960a2e2a1b3165eda20870f1803fdb1782f4a9cc0bfb28eb08",
+  "oxyz.v1.00": "3d0376526fe6493ff8751f9e03b90979fb0a168b47d6f85f901f9580b042d754",
+  "thiet_dien.v1.00": "03a2ece731a2c82831a92d25a7e7e89e9d7d867940fe06c2754f0206e672a944",
+  "ti_so.v1.00": "2a721f0b646fd4893ff9ab16b1cd6b4d7ddde1aba5d9af124fb2cf1103580e87",
+  "ti_so.v1.01": "0f549f1a46111ba0c83fa0e22a3a2c18d966835614d6915e8f7b0038266d9716",
+  "tron_xoay.v1.00": "54020369fc7c31aa9e374abdcbae11ce526874af382709bcc80859ecd9399307"
+ }
+}

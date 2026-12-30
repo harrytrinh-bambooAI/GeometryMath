@@ -1,0 +1,12 @@
+{
+ "run_id": "B12-V3-mota",
+ "phep_do": "mota",
+ "lenh": "mo_ta_bai.v1.03",
+ "system_file": "prompts/out/mo_ta_bai.v1.03.system.txt",
+ "schema_file": "mo_ta.v1.schema.json",
+ "tap": "all",
+ "nguon_run": null,
+ "system_sha256": "898ede9ba297dd572702f1fa9b51b8c39d48f3801179dfbd07d590a8015aa167",
+ "bench_key": "df66c1ea3f84f3207d79d161c59d6e7142e1bb91b6d98bda6d99e7fd14b509bf",
+ "bo": "ts"
+}
