@@ -13,6 +13,8 @@ import { e2Api } from './api.ts';
 import { SceneFrame } from './SceneFrame.tsx';
 import { MSG_19, parseParam } from './sceneMath.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
+import { h3dEnabled } from '../../shared/viewer/h3dFlag.ts';
+import { SOLID_CARDS } from '../../shared/viewer/panel.ts';
 import { verifyIcon } from '../../shared/ui/icons.ts';
 import { MathText } from '../../shared/math/MathText.tsx';
 
@@ -22,6 +24,7 @@ import { MathText } from '../../shared/math/MathText.tsx';
  */
 export function SelfStudyPage() {
   const navigate = useNavigate();
+  const [h3d] = useState(h3dEnabled);
   const [statement, setStatement] = useState('');
   const [busy, setBusy] = useState(false);
   const [buildError, setBuildError] = useState<string | null>(null);
@@ -160,6 +163,15 @@ export function SelfStudyPage() {
 
       <section className="card">
         <h3>Hoặc chọn một hình mẫu</h3>
+        {h3d ? (
+          <div className="e2-cards" data-testid={tid('e2', 'shapes')}>
+            {SOLID_CARDS.map((c) => (
+              <Link key={c.code} className="e2-card" to={`/hs/kham-pha/${c.code}`} data-testid={tid('e2', 'shape', c.code)}>
+                {c.name}
+              </Link>
+            ))}
+          </div>
+        ) : (
         <div className="e2-cards" data-testid={tid('e2', 'templates')}>
           {(templates ?? []).map((t) => (
             <button
@@ -173,7 +185,8 @@ export function SelfStudyPage() {
             </button>
           ))}
         </div>
-        {picked ? <TemplateExplorer key={picked.code} template={picked} /> : null}
+        )}
+        {!h3d && picked ? <TemplateExplorer key={picked.code} template={picked} /> : null}
       </section>
     </div>
   );

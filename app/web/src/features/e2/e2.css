@@ -103,6 +103,10 @@
   font: inherit;
   cursor: pointer;
 }
+a.e2-card {
+  text-align: center;
+  text-decoration: none;
+}
 .e2-card.on {
   border-color: var(--pri);
   font-weight: 600;

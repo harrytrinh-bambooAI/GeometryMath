@@ -5,6 +5,9 @@ import { tid } from '../../shared/testid.ts';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { fromScene } from '../../shared/viewer/adapter.ts';
 import { Figure3DViewer } from '../../shared/viewer/Figure3DViewer.tsx';
+import { h3dEnabled } from '../../shared/viewer/h3dFlag.ts';
+import { SOLID_CARDS, type SolidCard } from '../../shared/viewer/panel.ts';
+import { buildSolid } from '../../shared/viewer/solids.ts';
 import { e2Api } from '../e2/api.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 
@@ -47,6 +50,31 @@ export function ExploreBlock() {
  */
 export function ExplorePage() {
   const { code = 'pyramid' } = useParams();
+  const [h3d] = useState(h3dEnabled);
+  const card = h3d ? SOLID_CARDS.find((c) => c.code === code) : undefined;
+  return card ? <ShapeExplore key={code} card={card} /> : <TemplateExplore code={code} />;
+}
+
+/**
+ * Sau cờ `geo.h3d` (UX HINH-3D mục 7): khối dựng ngay ở trình duyệt từ thẻ loại hình; đổi loại, đáy, kích thước ở
+ * bảng "Hình" của bộ xem nên không cần ô tham số và không gọi máy chủ.
+ */
+function ShapeExplore({ card }: { card: SolidCard }) {
+  const solid = useMemo(() => {
+    const r = buildSolid(card.spec);
+    return r.ok ? r.solid : null;
+  }, [card]);
+  return (
+    <div className="e3-solo e4-explore" data-testid={tid('e4', 'explore')} data-code={card.code}>
+      <header className="e3-head">
+        <h2>Khám phá hình</h2>
+      </header>
+      <div className="e3-main">{solid ? <Figure3DViewer solid={solid} lock="open" className="e3-viewer" dragVertices="keep" /> : null}</div>
+    </div>
+  );
+}
+
+function TemplateExplore({ code }: { code: string }) {
   const [tpl, setTpl] = useState<SolidTemplate | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [scene, setScene] = useState<Scene | null>(null);
