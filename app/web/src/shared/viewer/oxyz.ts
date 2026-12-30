@@ -280,6 +280,20 @@ export function describe(doc: Doc, id: Id, lock: LockState): { title: string; ro
   return { title, rows };
 }
 
+/** Toạ độ / phương trình rút gọn cho một dòng danh sách; khoá thì rỗng. */
+export function brief(it: Item, lock: LockState): string {
+  const v = it.val;
+  if (lock !== 'open' || !v) return '';
+  const def = it.def;
+  if (v.kind === 'point') return triple(v.pos);
+  if (v.kind === 'vector') return triple(sub(v.to, v.from));
+  if (def.t === 'planeEq') return show(planeText(def.abcd));
+  if (def.t === 'lineEq') return show(lineText(def.at, def.dir).param);
+  if (v.kind !== 'surface') return '';
+  const { center, radius } = v.surface as { center: Vec3; radius: number };
+  return show(sphereText(center, radius).standard);
+}
+
 // ------------------------------------------------------------------ hai vật
 export type Op = 'sum' | 'diff' | 'cross';
 export interface Comparison {

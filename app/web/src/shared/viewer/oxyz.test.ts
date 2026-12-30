@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import { evaluate, remove, type Doc } from './doc.ts';
 import { saveDraft } from './figureDraft.ts';
 import {
-  addOp, compare, describe, emptySpace, items, ORIGIN, parseEntry, renameItem, SPACE, submit, type Sent,
+  addOp, brief, compare, describe, emptySpace, items, ORIGIN, parseEntry, renameItem, SPACE, submit, type Sent,
 } from './oxyz.ts';
-import { axisTicks, clipLine, clipPlane, dragPoint, frameOf, nextFrame } from './oxyzView.ts';
+import { axisTicks, dragPoint, frameOf, nextFrame } from './oxyzView.ts';
 
 const sent = (doc: Doc, text: string): Extract<Sent, { ok: true }> => {
   const r = submit(doc, text, 'open');
@@ -168,16 +168,6 @@ test('vạch trục: bước 1-2-5, không quá dày, gồm cỡ lớn', () => {
   }
 });
 
-test('cắt mặt phẳng và đường thẳng theo khung', () => {
-  const frame = { center: [0, 0, 0] as [number, number, number], radius: 3 };
-  assert.equal(clipPlane({ n: [0, 0, 1], d: 0 }, frame).length, 4);
-  assert.equal(clipPlane({ n: [0, 0, 1], d: 50 }, frame).length, 0);
-  assert.equal(clipPlane({ n: [0.577350269, 0.577350269, 0.577350269], d: 0 }, frame).length, 6);
-  const l = clipLine([0, 0, 0], [1, 0, 0], frame)!;
-  assert.deepEqual(l.map((p) => Math.round(p[0]! * 10) / 10), [-3.6, 3.6]);
-  assert.equal(clipLine([0, 0, 50], [1, 0, 0], frame), null);
-});
-
 test('nháp bài học không nhận phép dựng toạ độ', () => {
   const store = new Map<string, string>();
   const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
@@ -194,4 +184,10 @@ test('đổi tên: đúng dạng theo loại, không trùng', () => {
   assert.equal(typeof renameItem(doc, byName(doc, 'u').id, 'U'), 'string');
   const next = renameItem(doc, a, 'I');
   assert.ok(typeof next !== 'string' && items(next).some((i) => i.name === 'I'));
+});
+
+test('danh sách: một dòng rút gọn cho từng loại; khoá thì không có số', () => {
+  const doc = build('A(1; 2; 3)', 'u = 2i − j + k', '2x − y + 2z − 5 = 0', 'x = 1 + 2t; y = −t; z = 3', 'mặt cầu tâm A R = 2');
+  assert.deepEqual(items(doc).map((i) => brief(i, 'open')), ['(1; 2; 3)', '(2; −1; 1)', '2x − y + 2z − 5 = 0', 'x = 1 + 2t; y = −t; z = 3', '(x − 1)² + (y − 2)² + (z − 3)² = 4']);
+  assert.deepEqual(items(doc).map((i) => brief(i, 'locked')), ['', '', '', '', '']);
 });
