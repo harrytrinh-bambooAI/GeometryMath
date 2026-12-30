@@ -23,6 +23,7 @@ import {
   type Outcome,
 } from './model.ts';
 import { pick } from './pick.ts';
+import { CurveTraces, path, SurfaceBodies, SurfaceEdges } from './SurfaceLayer.tsx';
 import { buildRender, type P2, type RenderModel } from './render.ts';
 import { overlayShapes, overlaySnapshot, SolutionOverlay, type ViewerOverlay } from './overlay.tsx';
 import { TOOL_EVENT_CODE, type LockState, type ToolId, type ViewerSolid } from './types.ts';
@@ -218,12 +219,12 @@ export function Figure3DViewer({
       }
       const opts =
         tool === 'extend'
-          ? { points: false, lines: true, faces: true }
+          ? { points: false, lines: true, faces: true, planes: false }
           : tool === 'plane' || tool === 'angle'
             ? { points: true, lines: false, faces: false }
             : tool === 'line'
               ? { points: true, lines: true, faces: false }
-              : { points: true, lines: true, faces: true };
+              : { points: true, lines: true, faces: true, surfaces: tool === 'select' };
       const hit = pick(rm, x, y, opts);
       commit(applyTap(cur, tool, hit?.target ?? null));
     },
@@ -580,9 +581,6 @@ function PointMenuBox({
 }
 
 // ---------------------------------------------------------------- lớp SVG
-function path(ps: P2[]): string {
-  return ps.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' ');
-}
 const at = (a: P2, b: P2, t: number): P2 => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
 
 function Scene({
@@ -613,6 +611,7 @@ function Scene({
           </text>
         </g>
       ))}
+      <SurfaceBodies surfaces={rm.surfaces} selected={sel?.id} T={T} />
       {rm.faces.map((f) => {
         const selected = sel?.id === f.id;
         const cls =
@@ -628,9 +627,7 @@ function Scene({
           />
         );
       })}
-      {rm.circles.map((c) => (
-        <path key={c.id} d={`${path(c.pts)} Z`} className="gv-circle" />
-      ))}
+      <SurfaceEdges circles={rm.circles} surfaces={rm.surfaces} />
       {rm.lines.map((l) => {
         const selected = sel?.id === l.id;
         const cls = `gv-line gv-${l.kind}${selected ? ' gv-selected' : ''}${hl.e.has(l.id) ? ' gv-hl' : ''}`;
@@ -644,7 +641,8 @@ function Scene({
           </g>
         );
       })}
-      {rm.traces.map((t) => (
+      <CurveTraces traces={rm.traces} T={T} />
+      {rm.traces.filter((t) => !t.face.startsWith('b:s:')).map((t) => (
         <g key={t.id} className="gv-trace" data-testid={T('trace', t.id)}>
           {t.runs.map((r, i) => {
             const a = at(t.a, t.b, r.from);

@@ -1,14 +1,21 @@
+import { add, dot, type Vec3 } from './geometry.ts';
 import type { Target } from './model.ts';
+import { hitSurface } from './quadric.ts';
 import { inPoly, nearestOnSegment, type RenderModel } from './render.ts';
 
 /**
- * Chạm trúng đối tượng nào (BR-GEO-146): ưu tiên điểm, rồi đường, rồi mặt (mặt gần mắt nhất).
+ * Chạm trúng đối tượng nào (BR-GEO-146): điểm, đường, mặt phẳng dựng thêm (dù nằm trong hay sau khối), mặt của khối,
+ * mặt mở rộng, mặt cong.
  * Bán kính chạm theo px màn hình, đủ cho ngón tay (vùng chạm 44 điểm, D-GEO-117).
  */
 export interface PickOptions {
   points?: boolean;
   lines?: boolean;
   faces?: boolean;
+  /** false: bỏ qua mặt phẳng dựng thêm (công cụ Mở rộng chỉ nhắm mặt của khối). */
+  planes?: boolean;
+  /** Thân và đáy của nón, trụ, cầu (chỉ công cụ Chọn). */
+  surfaces?: boolean;
 }
 export const POINT_RADIUS = 18;
 export const LINE_RADIUS = 11;
@@ -44,8 +51,9 @@ export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = {
     // (khoảng cách tới trọng tâm hình chiếu, chia cho cỡ mặt), rồi mặt gần mắt hơn.
     let best: { id: string; score: number; depth: number; rank: number } | null = null;
     for (const f of rm.faces) {
-      if (!inPoly(f.pts, x, y)) continue;
-      const rank = f.kind === 'face' ? 0 : f.kind === 'plane' ? 1 : 2;
+      if ((f.kind === 'plane' && opt.planes === false) || !inPoly(f.pts, x, y)) continue;
+      // mặt phẳng học sinh tự dựng đứng trước: các mặt của khối phủ kín nó trên màn nên xếp sau thì không bao giờ chạm được
+      const rank = f.kind === 'plane' ? 0 : f.kind === 'face' ? 1 : 2;
       const [cx, cy] = areaCentroid(f.pts, f.tris);
       const size = Math.sqrt(Math.max(area2(f.pts), 1));
       const score = Math.hypot(x - cx, y - cy) / size;
@@ -55,7 +63,32 @@ export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = {
     }
     if (best) return { target: { kind: 'face', id: best.id } };
   }
+  if (opt.surfaces) {
+    const id = pickSurface(rm, x, y);
+    if (id) return { target: { kind: 'face', id } };
+  }
   return null;
+}
+
+/** Tia qua điểm chạm: lấy chỗ chạm gần mắt nhất trong các mặt cong; đáy có mã riêng. */
+function pickSurface(rm: RenderModel, x: number, y: number): string | null {
+  const { project, eye, pxPerUnit } = rm.proj;
+  let best: { id: string; near: number } | null = null;
+  for (const s of rm.surfaces) {
+    const o = s.surface.center;
+    const c = project(o);
+    // chiếu song song: ba vectơ đơn vị cho ma trận chiếu, chuyển vị của nó (chia s²) đưa điểm chạm về không gian
+    const axes: Vec3[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    const at = axes.map((e) => {
+      const q = project(add(o, e));
+      return ((q.x - c.x) * (x - c.x) + (q.y - c.y) * (y - c.y)) / pxPerUnit ** 2;
+    }) as [number, number, number];
+    const hit = hitSurface(add(o, at), eye, s.surface);
+    if (!hit) continue;
+    const near = dot(hit.point, eye);
+    if (!best || near > best.near) best = { id: hit.part === 'lateral' ? s.id : `${s.id}:${hit.part}`, near };
+  }
+  return best?.id ?? null;
 }
 
 /**

@@ -38,7 +38,13 @@
 .gv-extface { fill: var(--sky); fill-opacity: 0.12; stroke: var(--sky); stroke-dasharray: 4 4; stroke-width: 1; }
 .gv-face.gv-selected, .gv-plane.gv-selected, .gv-extface.gv-selected { fill: var(--org); fill-opacity: 0.32; }
 .gv-face.gv-hl { fill: var(--org); fill-opacity: 0.2; }
-.gv-circle { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.gv-circle, .gv-silhouette { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; }
+.gv-circle.gv-dash { stroke: var(--muted); stroke-dasharray: 6 5; }
+.gv-silhouette { stroke-width: 2.2; }
+/* thân mặt cong tô chuyển màu (đặt ở SurfaceLayer), đáy đang nhìn thấy đậm hơn một chút */
+.gv-body { stroke: none; }
+.gv-cap { fill: var(--pri); fill-opacity: 0.08; stroke: none; }
+.gv-body.gv-selected, .gv-cap.gv-selected { fill: var(--org); fill-opacity: 0.32; }
 .gv-line line { stroke: var(--text); stroke-width: 2.2; stroke-linecap: round; }
 .gv-line line.gv-dash { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 6 5; }
 .gv-segment line, .gv-segment line.gv-dash { stroke: var(--pur); }
@@ -46,6 +52,8 @@
 .gv-line.gv-selected line, .gv-line.gv-hl line { stroke: var(--org); stroke-width: 4.5; }
 .gv-trace line { stroke: var(--org); stroke-width: 3.4; stroke-linecap: round; }
 .gv-trace line.gv-dash { stroke-dasharray: 7 5; }
+.gv-trace path { fill: none; stroke: var(--org); stroke-width: 3.4; stroke-linecap: round; }
+.gv-trace path.gv-dash { stroke-dasharray: 7 5; }
 .gv-mline { stroke: var(--grn); stroke-width: 3; }
 .gv-perp { stroke-dasharray: 5 4; }
 .gv-arc { fill: none; stroke: var(--grn); stroke-width: 2.4; }

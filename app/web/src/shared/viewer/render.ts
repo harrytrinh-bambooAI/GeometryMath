@@ -1,6 +1,8 @@
 import { makeProjector, type Projector, type ViewState } from './camera.ts';
-import { add, cross, polygonArea, scale, triangulate, unit, type Vec3 } from './geometry.ts';
+import { dot, polygonArea, sub, triangulate, type Vec3 } from './geometry.ts';
 import { allFaces, allLines, allPoints, type FaceKind, type FigureState, type LineKind } from './model.ts';
+import { circleAt, curveRuns, occludingSurfaces, silhouette, surfaceRuns } from './quadric.ts';
+import type { Surface } from './solids.ts';
 import { hiddenRatio, occludersOf, segmentRuns, styleOf, type LineStyle, type Run } from './visibility.ts';
 
 /**
@@ -47,13 +49,32 @@ export interface RTrace {
   b: P2;
   runs: Run[];
 }
+export interface RCircle {
+  id: string;
+  /** Cả vòng (64 điểm), dùng khi cần đa giác. */
+  pts: P2[];
+  /** Từng khúc liền / khuất, điểm lấy trên chính đường tròn. */
+  runs: Array<{ pts: P2[]; hidden: boolean }>;
+  style: LineStyle;
+}
+/** Thân một mặt cong trên màn: đa giác tô, đáy đang nhìn thấy, đường biên. */
+export interface RSurface {
+  id: string;
+  surface: Surface;
+  body: P2[];
+  /** Chỉ cầu: đường biên là hình tròn đúng trên màn. */
+  ball?: P2 & { r: number };
+  caps: Array<{ id: string; pts: P2[] }>;
+  outline: Array<[P2, P2]>;
+}
 export interface RenderModel {
   proj: Projector;
   points: RPoint[];
   lines: RLine[];
   faces: RFace[];
   traces: RTrace[];
-  circles: Array<{ id: string; pts: P2[] }>;
+  circles: RCircle[];
+  surfaces: RSurface[];
   axes: Array<{ axis: 'x' | 'y' | 'z'; from: P2; to: P2 }>;
 }
 
@@ -65,12 +86,15 @@ export function buildRender(s: FigureState, view: ViewState, w: number, h: numbe
   };
   const occ = occludersOf(s.base.faces.map((f) => f.poly));
   const ref = s.base.radius;
+  // mặt cong chỉ che khi hình không có mặt phẳng nào (cầu ngoại tiếp không làm lập phương thành nét đứt)
+  const curved = occludingSurfaces(s.base.surfaces, s.base.faces.length);
+  const runsOf = (a: Vec3, b: Vec3): Run[] => (curved.length ? surfaceRuns(a, b, proj.eye, curved) : segmentRuns(a, b, proj.eye, occ, ref));
   const points = allPoints(s).map((p) => {
     const q = proj.project(p.pos);
     return { name: p.name, pos: p.pos, user: p.user, x: q.x, y: q.y, depth: q.depth };
   });
   const lines = allLines(s).map((l): RLine => {
-    const runs = segmentRuns(l.a, l.b, proj.eye, occ, ref);
+    const runs = runsOf(l.a, l.b);
     return {
       id: l.id,
       label: l.label,
@@ -91,19 +115,20 @@ export function buildRender(s: FigureState, view: ViewState, w: number, h: numbe
     return { id: f.id, label: f.label, kind: f.kind, pts, tris: triangulate(f.poly), depth, area: polygonArea(f.poly) };
   });
   const traces = s.planes.flatMap((p) =>
-    p.traces.map((t) => ({ id: t.id, plane: t.plane, face: t.face, a: pr(t.a), b: pr(t.b), runs: segmentRuns(t.a, t.b, proj.eye, occ, ref) })),
+    p.traces.map((t) => ({ id: t.id, plane: t.plane, face: t.face, a: pr(t.a), b: pr(t.b), runs: runsOf(t.a, t.b) })),
   );
-  const circles = s.base.circles.map((c) => {
-    const n = unit(c.normal);
-    const u = unit(Math.abs(n[0]) < 0.9 ? cross(n, [1, 0, 0]) : cross(n, [0, 1, 0]));
-    const v = cross(n, u);
-    const pts: P2[] = [];
-    for (let i = 0; i < 64; i++) {
-      const t = (i / 64) * Math.PI * 2;
-      pts.push(pr(add(c.center, add(scale(u, c.radius * Math.cos(t)), scale(v, c.radius * Math.sin(t))))));
-    }
-    return { id: c.id, pts };
+  const circles = s.base.circles.map((c): RCircle => {
+    const at3 = circleAt(c.center, c.radius, c.normal);
+    const sample = (from: number, to: number) => {
+      const n = Math.max(1, Math.ceil((to - from) * 64));
+      return Array.from({ length: n + 1 }, (_, i) => pr(at3(from + ((to - from) * i) / n)));
+    };
+    // đường tròn của một mặt cong luôn bị chính khối đó che nửa sau, kể cả khi hình còn có mặt phẳng
+    const own = s.base.surfaces[Number(/-(\d+)$/.exec(c.id)?.[1] ?? NaN)];
+    const runs = curveRuns(at3, proj.eye, curved.length ? curved : own ? [own] : []);
+    return { id: c.id, pts: sample(0, 1).slice(1), runs: runs.map((r) => ({ pts: sample(r.from, r.to), hidden: r.hidden })), style: styleOf(runs) };
   });
+  const surfaces = s.base.surfaces.map((surface, i) => surfaceShape(surface, `b:s:${i}`, proj, pr));
   const L = s.base.radius * 1.4;
   const o: Vec3 = [0, 0, 0];
   const axes = s.axes
@@ -112,7 +137,49 @@ export function buildRender(s: FigureState, view: ViewState, w: number, h: numbe
         return { axis, from: pr(o), to: pr(d) };
       })
     : [];
-  return { proj, points, lines, faces, traces, circles, axes };
+  return { proj, points, lines, faces, traces, circles, surfaces, axes };
+}
+
+function surfaceShape(surface: Surface, id: string, proj: Projector, pr: (p: Vec3) => P2): RSurface {
+  const sil = silhouette(surface, proj.eye);
+  const outline = sil.lines.map(([a, b]): [P2, P2] => [pr(a), pr(b)]);
+  const ring = (center: Vec3, normal: Vec3) => {
+    const at3 = circleAt(center, surface.radius, normal);
+    return Array.from({ length: 64 }, (_, i) => pr(at3(i / 64)));
+  };
+  if (sil.circle) {
+    const c = pr(surface.center);
+    const body = ring(sil.circle.center, sil.circle.normal);
+    return { id, surface, body, ball: { ...c, r: surface.radius * proj.pxPerUnit }, caps: [], outline };
+  }
+  const axis: Vec3 = surface.kind === 'cone' ? sub(surface.apex!, surface.center) : (surface.axis ?? [0, 0, 1]);
+  const facing = dot(proj.eye, axis) / Math.hypot(...axis);
+  const base = ring(surface.center, axis);
+  const caps = facing < -1e-6 ? [{ id: `${id}:base`, pts: base }] : [];
+  let far: P2[];
+  if (surface.kind === 'cone') far = [pr(surface.apex!)];
+  else {
+    const k = surface.height! / Math.hypot(...axis);
+    far = ring([surface.center[0] + axis[0] * k, surface.center[1] + axis[1] * k, surface.center[2] + axis[2] * k], axis);
+    if (facing > 1e-6) caps.push({ id: `${id}:top`, pts: far });
+  }
+  return { id, surface, body: hull2D([...base, ...far]), caps, outline };
+}
+
+/** Bao lồi 2D (chuỗi đơn điệu): đường viền phần tô của thân nón, trụ. */
+function hull2D(ps: P2[]): P2[] {
+  const sorted = [...ps].sort((a, b) => a.x - b.x || a.y - b.y);
+  const turn = (o: P2, a: P2, b: P2) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const half = (list: P2[]) => {
+    const out: P2[] = [];
+    for (const p of list) {
+      while (out.length > 1 && turn(out[out.length - 2]!, out[out.length - 1]!, p) <= 0) out.pop();
+      out.push(p);
+    }
+    out.pop();
+    return out;
+  };
+  return [...half(sorted), ...half(sorted.reverse())];
 }
 
 /** Điểm trên đoạn [a,b] (2D) gần (x,y) nhất: tham số t và khoảng cách. */
