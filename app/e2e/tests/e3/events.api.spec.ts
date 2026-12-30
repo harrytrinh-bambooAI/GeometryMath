@@ -46,8 +46,10 @@ test('Danh sách đại lượng ẩn không mang giá trị @TC-GEO-0340', asyn
   expect(r.status()).toBe(200);
   const text = await r.text();
   const scene = JSON.parse(text) as { hiddenMeasures: string[] };
-  // chỉ nêu đối tượng: góc tại D tạo bởi S, D, A; góc tại S tạo bởi A, S, D
-  expect([...scene.hiddenMeasures].sort()).toEqual(['ang:A-S-D', 'ang:S-D-A']);
+  // chỉ nêu đối tượng: góc tại D tạo bởi S, D, A; góc tại S tạo bởi A, S, D; góc giữa SD và (ABD).
+  // Đổi kỳ vọng 30/12 (H1-01, SCENE-CONTRACT v1.01 mục 2.3): máy chủ gửi danh sách ghi tay HỢP VỚI danh sách suy từ
+  // đại lượng đề hỏi, nên HKG-01 (hỏi góc SD với đáy) có thêm mục "alp:". Vẫn đòi đúng từng mục, không thừa, không giá trị.
+  expect([...scene.hiddenMeasures].sort()).toEqual(['alp:S-D|A-B-D', 'ang:A-S-D', 'ang:S-D-A']);
   expect(text).not.toMatch(forbidden);
   for (const path of ['', '/lock']) {
     const x = await request.get(`${API}/api/v1/student/assignments/${BG('BG-1')}${path}`, { headers: bearer(an) });

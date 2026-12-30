@@ -73,12 +73,19 @@ test('Công cụ không tính @TC-GEO-0727', async ({ request }) => {
   const ha = st(b, 'Hà');
   await send.open(request, ha.token, id);
   // Oxyz, góc nhìn, "Đặt lại", xoay, thu phóng không có mã công cụ (bộ xem không phát, TC-GEO-0309); gửi thẳng mã ngoài
-  // 1…7 thì máy chủ từ chối, không ghi
-  const r = await send.tools(request, ha.token, id, [8, 9, 10]);
-  expect(r.status()).toBe(400);
-  expect((await r.json()).code).toBe('VALIDATION_FAILED');
+  // khoảng công cụ thì máy chủ từ chối, không ghi.
+  // Đổi kỳ vọng 30/12 (H1-02, TECH-HINH-3D 7.3): khoảng cũ 1…7 nay là 1…17 (8…17 là công cụ dựng, đổi hình), nên mã
+  // 8, 9, 10 hợp lệ. Mã ngoài khoảng gửi TỪNG mã để một mã sai không che mã khác.
+  for (const bad of [0, 18, 19, 20]) {
+    const r = await send.tools(request, ha.token, id, [bad]);
+    expect(r.status(), `mã ${bad}`).toBe(400);
+    expect((await r.json()).code).toBe('VALIDATION_FAILED');
+  }
   expect(row(await freshMonitor(request, b.teacher.token, id), 'Hà').toolCount).toBe(0);
   expect((await events(request, id, ha.id)).tool ?? 0).toBe(0);
+  // hai đầu của khoảng mới được ghi
+  expect((await send.tools(request, ha.token, id, [8, 17])).status()).toBe(200);
+  expect(row(await freshMonitor(request, b.teacher.token, id), 'Hà').toolCount).toBe(2);
 });
 
 test('Gửi lại cùng một lô @TC-GEO-0728', async ({ request }) => {
