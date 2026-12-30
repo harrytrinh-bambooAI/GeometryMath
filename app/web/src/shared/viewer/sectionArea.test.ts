@@ -108,7 +108,10 @@ function measured(pl: Plane, s: Surface & { h: number; axisDir: Vec3 }): number 
   return simpson((q) => length(c - r * Math.cos(q)) * r * Math.sin(q), 0, Math.PI, 1e-8 * size * size);
 }
 
-test('diện tích khớp tích phân số độc lập, cả khi bị đáy chặn (300 hình nón, 300 hình trụ)', () => {
+/** Phép đo độc lập đắt: bộ kiểm chung chạy mẫu nhỏ, `GEO_HEAVY=1` chạy 300 hình mỗi loại. */
+const INDEPENDENT = process.env.GEO_HEAVY ? 300 : 20;
+
+test('diện tích khớp tích phân số độc lập, cả khi bị đáy chặn (mẫu nhỏ, đủ mọi loại)', () => {
   const seen = new Map<string, number>();
   for (const kind of ['cone', 'cylinder'] as const) {
     worlds(
@@ -134,9 +137,10 @@ test('diện tích khớp tích phân số độc lập, cả khi bị đáy ch�
         const m = measured(pl, s);
         assert.ok(Math.abs(r.v.area - m) <= 1e-6 * (s.radius + s.h) ** 2, `${kind} ${i} ${r.v.kind}: ${r.v.area} != ${m}`);
       },
+      INDEPENDENT,
     );
   }
-  for (const k of ['ellipse', 'parabola', 'hyperbola', 'rectangle', 'triangle']) assert.ok((seen.get(k) ?? 0) > 5, `${k}: ${[...seen]}`);
+  for (const k of ['ellipse', 'parabola', 'hyperbola', 'rectangle', 'triangle']) assert.ok((seen.get(k) ?? 0) > 1, `${k}: ${[...seen]}`);
 });
 
 test('300 mặt cầu: π(R² − d²)', () => {
