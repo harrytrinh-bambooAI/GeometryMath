@@ -8,7 +8,7 @@ import { frameOf, sectionOf, turn, type Section } from './quadric.ts';
 import type { Surface } from './solids.ts';
 import { got, no, type OnSurface } from './surfaceWhy.ts';
 
-export type SectionKind = 'circle' | 'ellipse' | 'parabola' | 'hyperbola' | 'rectangle' | 'triangle';
+export type SectionKind = 'circle' | 'ellipse' | 'parabola' | 'hyperbola' | 'rectangle' | 'triangle' | 'trapezoid';
 
 export interface SectionInfo {
   kind: SectionKind;
@@ -28,6 +28,7 @@ const NAMES: Record<SectionKind, string> = {
   hyperbola: 'hypebol',
   rectangle: 'hình chữ nhật',
   triangle: 'tam giác',
+  trapezoid: 'hình thang',
 };
 
 /** Nút và trọng số Gauss–Legendre 64 điểm trên [-1, 1]. */
@@ -55,7 +56,7 @@ function lateralSectionArea(s: Surface, plane: Plane): number {
   const d = plane.d - dot(plane.n, s.center);
   const flat = Math.hypot(n[0], n[1]);
   const [c0, z0] = [d * flat, d * n[2]];
-  const taper = f.kind === 'cone' ? f.radius / f.height : 0;
+  const taper = f.kind === 'cone' ? f.radius / f.full : 0;
   const z = (t: number) => z0 + flat * t;
   const c = (t: number) => c0 - n[2] * t;
   const rho = (t: number) => f.radius - taper * z(t);
@@ -90,8 +91,9 @@ export function sectionInfo(plane: Plane, s: Surface): OnSurface<SectionInfo> {
   const cut = sectionOf(plane, s);
   if (cut.kind === 'none') return no('no-section');
   if (cut.kind === 'tangent') return no(cut.points.length > 1 ? 'touch-line' : 'one-point');
-  // đa giác của nón là mặt qua đỉnh (tam giác), của trụ là mặt song song trục (chữ nhật)
-  const kind: SectionKind = cut.kind === 'polygon' ? (s.kind === 'cone' ? 'triangle' : 'rectangle') : cut.kind;
+  // đa giác của nón là mặt qua đỉnh (tam giác; nón cụt thì hình thang), của trụ là mặt song song trục (chữ nhật)
+  const polygon: SectionKind = s.kind !== 'cone' ? 'rectangle' : s.topRadius === undefined ? 'triangle' : 'trapezoid';
+  const kind: SectionKind = cut.kind === 'polygon' ? polygon : cut.kind;
   const { truncated } = cut;
   const area = s.kind === 'sphere' ? cut.area : lateralSectionArea(s, plane);
   return got({ kind, name: truncated && kind === 'ellipse' ? `một phần ${NAMES[kind]}` : NAMES[kind], area, truncated, points: cut.points });

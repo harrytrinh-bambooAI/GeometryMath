@@ -83,13 +83,19 @@ function polyhedron(solid: ViewerSolid): Measures {
   };
 }
 
-function curved({ kind, center, radius: r, apex, height }: Surface): Measures {
+function curved({ kind, center, radius: r, apex, height, topRadius }: Surface): Measures {
   const base = Math.PI * r * r;
   if (kind === 'sphere') {
     return { volume: (4 / 3) * base * r, baseArea: null, lateralArea: null, totalArea: 4 * base };
   }
   // cảnh máy chủ gửi nón kèm đỉnh, không kèm chiều cao
   const h = height ?? dist(center, apex!);
+  if (topRadius !== undefined) {
+    const top = Math.PI * topRadius * topRadius;
+    const lateral = Math.PI * (r + topRadius) * Math.hypot(r - topRadius, h);
+    // baseArea là đáy lớn
+    return { volume: (h * (base + Math.sqrt(base * top) + top)) / 3, baseArea: base, lateralArea: lateral, totalArea: lateral + base + top };
+  }
   if (kind === 'cone') {
     const lateral = Math.PI * r * Math.hypot(r, h);
     return { volume: (base * h) / 3, baseArea: base, lateralArea: lateral, totalArea: lateral + base };

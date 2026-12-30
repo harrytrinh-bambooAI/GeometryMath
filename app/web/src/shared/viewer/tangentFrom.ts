@@ -70,9 +70,11 @@ function touching(s: Surface, n: Vec3, ref: Vec3): TangentPlane {
   const f = frameOf(s);
   const radial = unit(sub(n, scale(f.w, dot(n, f.w))));
   const a = add(s.center, scale(radial, f.radius));
-  const top = s.kind === 'cone' ? s.apex! : add(a, scale(f.w, f.height));
+  // đầu trên của đường sinh: đỉnh, vành trên của nón cụt, hoặc vành trên của trụ
+  const rise = f.height / f.full;
+  const top = s.kind === 'cone' ? add(a, scale(sub(s.apex!, a), rise)) : add(a, scale(f.w, f.height));
   // nón không lấy sát đỉnh: ở đó mọi tiếp diện chạm cùng một điểm
-  const t = clamp(dot(sub(ref, s.center), f.w) / f.height, 0, s.kind === 'cone' ? 0.9 : 1);
+  const t = clamp(dot(sub(ref, s.center), f.w) / f.height, 0, s.kind === 'cone' && rise === 1 ? 0.9 : 1);
   const touch = add(a, scale(sub(top, a), t));
   return { plane: planeAt(n, touch), touch, along: s.kind === 'cone' ? { a: top, b: a } : { a, b: top } };
 }
@@ -111,7 +113,7 @@ export function tangentPlanesThroughLine(s: Surface, line: Seg): OnSurface<Tange
 
   // nón: mọi tiếp diện qua đỉnh, pháp tuyến ngoài hợp với trục góc có cos = r / đường sinh
   const apex = s.apex!;
-  const cos = f.radius / Math.hypot(f.radius, f.height);
+  const cos = f.radius / Math.hypot(f.radius, f.full);
   const rel = sub(line.a, apex);
   if (distPointLine(apex, line.a, dir) > tol) {
     let n = unit(cross(rel, dir));

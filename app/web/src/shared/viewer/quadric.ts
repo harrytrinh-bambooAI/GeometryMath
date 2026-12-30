@@ -19,23 +19,26 @@ export interface Frame {
   radius: number;
   /** Cầu: 0. */
   height: number;
+  /** Nón: độ cao của đỉnh; nón cụt thì lớn hơn `height`. Khối khác: bằng `height`. */
+  full: number;
 }
 export function frameOf(s: Surface): Frame {
   const axis = s.kind === 'cone' ? sub(s.apex!, s.center) : (s.axis ?? [0, 0, 1]);
   const w = unit(axis);
   const u = unit(Math.abs(w[1]) < 0.9 ? cross([0, 1, 0], w) : cross([0, 0, 1], w));
-  const height = s.kind === 'cone' ? Math.hypot(...axis) : s.kind === 'cylinder' ? s.height! : 0;
-  return { kind: s.kind, center: s.center, u, v: cross(w, u), w, radius: s.radius, height };
+  const full = s.kind === 'cone' ? Math.hypot(...axis) : s.kind === 'cylinder' ? s.height! : 0;
+  const height = s.kind === 'cone' && s.topRadius !== undefined ? s.height! : full;
+  return { kind: s.kind, center: s.center, u, v: cross(w, u), w, radius: s.radius, height, full };
 }
 export const turn = (f: Frame, a: Vec3): Vec3 => [dot(a, f.u), dot(a, f.v), dot(a, f.w)];
 export const toLocal = (f: Frame, p: Vec3): Vec3 => turn(f, sub(p, f.center));
 export const toWorld = (f: Frame, [x, y, z]: Vec3): Vec3 => add(f.center, add(scale(f.u, x), add(scale(f.v, y), scale(f.w, z))));
-export const radiusAt = (f: Frame, z: number): number => (f.kind === 'cone' ? f.radius * (1 - z / f.height) : f.radius);
+export const radiusAt = (f: Frame, z: number): number => (f.kind === 'cone' ? f.radius * (1 - z / f.full) : f.radius);
 
 /** F(o + t·d) = A·t² + B·t + C; F < 0 là phía trong mặt bậc hai (chưa xét hai đáy). */
 function coefficients(f: Frame, o: Vec3, d: Vec3): [number, number, number] {
   if (f.kind === 'sphere') return [dot(d, d), 2 * dot(o, d), dot(o, o) - f.radius ** 2];
-  const k = f.kind === 'cone' ? f.radius / f.height : 0;
+  const k = f.kind === 'cone' ? f.radius / f.full : 0;
   const r = radiusAt(f, o[2]);
   return [
     d[0] ** 2 + d[1] ** 2 - (k * d[2]) ** 2,
@@ -226,7 +229,7 @@ export function silhouette(s: Surface, eye: Vec3): { lines: Array<[Vec3, Vec3]>;
   const [x, y, z] = turn(f, unit(eye));
   // pháp tuyến tại đường sinh θ tỉ lệ (h·cos θ, h·sin θ, r) với nón và (cos θ, sin θ, 0) với trụ; biên khi n·eye = 0
   const flat = Math.hypot(x, y);
-  const c = s.kind === 'cone' ? (-f.radius * z) / (f.height * flat) : 0;
+  const c = s.kind === 'cone' ? (-f.radius * z) / (f.full * flat) : 0;
   if (flat < 1e-9 || Math.abs(c) >= 1 - 1e-12) return { lines: [], circle: null };
   const psi = Math.atan2(y, x);
   const lines = [-1, 1].map((side): [Vec3, Vec3] => {
@@ -252,7 +255,8 @@ export function hitSurface(p: Vec3, eye: Vec3, s: Surface): { t: number; point: 
   const t = c[1];
   const z = o[2] + t * d[2];
   const flat = f.kind !== 'sphere';
-  const part = flat && Math.abs(z) < 1e-9 ? 'base' : f.kind === 'cylinder' && Math.abs(z - f.height) < 1e-9 ? 'top' : 'lateral';
+  const capped = f.kind === 'cylinder' || f.height < f.full;
+  const part = flat && Math.abs(z) < 1e-9 ? 'base' : capped && Math.abs(z - f.height) < 1e-9 ? 'top' : 'lateral';
   return { t, point: add(p, scale(eye, t)), part };
 }
 
@@ -349,14 +353,14 @@ export function sectionOf(plane: Plane, s: Surface): Section {
     if (Math.abs(n[2]) < 1e-12) return out('polygon');
     return out('ellipse', truncated ? area : (Math.PI * f.radius ** 2) / Math.abs(n[2]));
   }
-  if (Math.abs(n[2] * f.height - d) <= tol) return out('polygon'); // qua đỉnh
+  if (Math.abs(n[2] * f.full - d) <= tol) return out('polygon'); // qua đỉnh
   if (Math.abs(n[2]) < 1e-12) return out('hyperbola');
-  const k = f.radius / f.height;
+  const k = f.radius / f.full;
   const m = flat / Math.abs(n[2]);
   if (Math.abs(k * m - 1) < 1e-9) return out('parabola');
   if (k * m > 1) return out('hyperbola');
   if (truncated) return out('ellipse');
-  const H = f.height - d / n[2]; // đỉnh nón cao hơn giao điểm của mặt phẳng với trục
+  const H = f.full - d / n[2]; // đỉnh nón cao hơn giao điểm của mặt phẳng với trục
   return out('ellipse', (Math.PI * (k * H) ** 2 * Math.hypot(1, m)) / (1 - (k * m) ** 2) ** 1.5);
 }
 

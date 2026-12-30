@@ -2,24 +2,28 @@
  * Điểm trên mặt nón, trụ, cầu và kéo nó trượt trên mặt (H4-01). Thuần: không DOM.
  *
  * Tham số `uv`: u là phương vị quanh trục, tính bằng vòng (0…1). v đi dọc kinh tuyến từ đáy lên, liên tục qua vành:
- * nón 0 tâm đáy → 1 vành → 2 đỉnh; trụ 0 tâm đáy dưới → 1 vành → 2 vành trên → 3 tâm đáy trên; cầu 0 cực dưới → 1 cực trên.
+ * nón 0 tâm đáy → 1 vành → 2 đỉnh; trụ và nón cụt 0 tâm đáy dưới → 1 vành → 2 vành trên → 3 tâm đáy trên; cầu 0 cực dưới → 1 cực trên.
  * Đổi kích thước khối thì điểm giữ nguyên tỉ lệ.
  */
 import { add, dist, dot, scale, sub, unit, type Vec3 } from './geometry.ts';
-import { frameOf, hitSurface, toLocal, toWorld, type Frame } from './quadric.ts';
+import { frameOf, hitSurface, radiusAt, toLocal, toWorld, type Frame } from './quadric.ts';
 import type { Surface } from './solids.ts';
 
 export type UV = readonly [number, number];
 export type SurfacePart = 'lateral' | 'base' | 'top' | 'rim' | 'apex';
 
-export const vMax = (s: Surface): number => (s.kind === 'sphere' ? 1 : s.kind === 'cone' ? 2 : 3);
+/** Nón nhọn: kinh tuyến kết thúc ở đỉnh; trụ và nón cụt còn đáy trên. */
+const pointed = (s: Surface): boolean => s.kind === 'cone' && s.topRadius === undefined;
+export const vMax = (s: Surface): number => (s.kind === 'sphere' ? 1 : pointed(s) ? 2 : 3);
 /** Cỡ của khối, để đặt ngưỡng. */
 export const sizeOf = (f: Frame): number => Math.max(f.radius, f.height);
 
 /** Đường gấp khúc (ρ, z) mà v đi theo (nón, trụ). */
 function meridian(f: Frame): Array<[number, number]> {
   const { radius: r, height: h } = f;
-  return f.kind === 'cone' ? [[0, 0], [r, 0], [0, h]] : [[0, 0], [r, 0], [r, h], [0, h]];
+  if (f.kind === 'cone' && f.height === f.full) return [[0, 0], [r, 0], [0, h]];
+  const top = radiusAt(f, h);
+  return [[0, 0], [r, 0], [top, h], [0, h]];
 }
 const clampV = (s: Surface, v: number) => Math.min(vMax(s), Math.max(0, v));
 
@@ -45,7 +49,7 @@ export function partAt(s: Surface, [, v]: UV): SurfacePart {
   if (s.kind === 'sphere') return 'lateral';
   const t = clampV(s, v);
   const at = (k: number) => Math.abs(t - k) <= 1e-9;
-  if (s.kind === 'cone') return at(1) ? 'rim' : at(2) ? 'apex' : t < 1 ? 'base' : 'lateral';
+  if (pointed(s)) return at(1) ? 'rim' : at(2) ? 'apex' : t < 1 ? 'base' : 'lateral';
   return at(1) || at(2) ? 'rim' : t < 1 ? 'base' : t > 2 ? 'top' : 'lateral';
 }
 

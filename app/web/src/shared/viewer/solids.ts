@@ -24,6 +24,9 @@ export type BaseShape =
 export type SolidSpec =
   | { k: 'pyramid'; base: BaseShape; h: number; foot: 'center' | 'A' | P2 }
   | { k: 'prism'; base: BaseShape; h: number; shift: P2 }
+  /** Chóp cụt: `h` là chiều cao phần còn lại, `ratio` = cạnh đáy trên / cạnh đáy dưới, `foot` là chân đỉnh đã bỏ. */
+  | { k: 'pyramidFrustum'; base: BaseShape; h: number; ratio: number; foot: 'center' | 'A' | P2 }
+  | { k: 'coneFrustum'; r: number; r2: number; h: number }
   /** Lập phương: một tham số giữ cả ba cạnh bằng nhau. */
   | { k: 'cube'; a: number }
   | { k: 'cone'; r: number; h: number }
@@ -39,6 +42,8 @@ export interface Surface {
   axis?: Vec3;
   apex?: Vec3;
   height?: number;
+  /** Nón cụt: bán kính đáy trên. Khi đó `apex` là đỉnh đã bỏ và `height` là chiều cao phần còn lại. */
+  topRadius?: number;
 }
 export interface SolidParam {
   key: string;
@@ -194,6 +199,7 @@ function baseControls(b: BaseShape, q: readonly P2[]): { values: Array<[string, 
 const COORD_KEYS = new Set(['dx', 'cx', 'cy', 'dy']);
 function limits(key: string): [number, number] {
   if (key === 'deg') return [1, 179];
+  if (key === 'ratio') return [0.05, 0.95];
   return COORD_KEYS.has(key) ? [-1000, 1000] : [0.1, 1000];
 }
 const toParams = (values: Array<[string, number]>): SolidParam[] =>
@@ -267,6 +273,39 @@ function prism(spec: Extract<SolidSpec, { k: 'prism' }>): Body {
   return { points, edges, faces, surfaces: [], values: [...base.values, ['h', spec.h]], controls };
 }
 
+function pyramidFrustum(spec: Extract<SolidSpec, { k: 'pyramidFrustum' }>): Body {
+  positive(spec.h, spec.ratio);
+  if (spec.ratio >= 1 - 1e-9) throw new BuildError('contradictory', 'đáy trên phải nhỏ hơn đáy dưới');
+  const q = basePoints(spec.base);
+  const mean: P2 = [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length];
+  const [fx, fy] = spec.foot === 'center' ? mean : spec.foot === 'A' ? q[0]! : spec.foot;
+  finite(fx, fy);
+  const k = spec.ratio;
+  const { points, edges, faces, names } = polyhedron(q, { h: spec.h, shift: [0, 0] });
+  q.forEach(([x, y], i) => (points[q.length + i]!.pos = [fx + k * (x - fx), fy + k * (y - fy), spec.h]));
+  const base = baseControls(spec.base, q);
+  const controls = { ...base.controls };
+  for (const n of names) controls[`${n}′`] = { params: ['h', 'ratio'], anchor: n };
+  return { points, edges, faces, surfaces: [], values: [...base.values, ['h', spec.h], ['ratio', k]], controls };
+}
+
+function coneFrustum({ r, r2, h }: Extract<SolidSpec, { k: 'coneFrustum' }>): Body {
+  positive(r, r2, h);
+  if (r2 >= r * (1 - 1e-9)) throw new BuildError('contradictory', 'bán kính đáy trên phải nhỏ hơn đáy dưới');
+  return {
+    points: [{ name: 'O', pos: [0, 0, 0] }, { name: 'O′', pos: [0, 0, h] }, { name: 'M', pos: [r, 0, 0] }, { name: 'M′', pos: [r2, 0, h] }],
+    edges: [['O', 'O′'], ['O', 'M'], ['O′', 'M′'], ['M', 'M′']],
+    faces: [],
+    surfaces: [{ kind: 'cone', center: [0, 0, 0], radius: r, axis: UP, apex: [0, 0, (h * r) / (r - r2)], height: h, topRadius: r2 }],
+    values: [['r', r], ['r2', r2], ['h', h]],
+    controls: {
+      M: { params: ['r'], anchor: 'O' },
+      'M′': { params: ['r2', 'h'], anchor: 'O' },
+      'O′': { params: ['h'], anchor: 'O' },
+    },
+  };
+}
+
 function cube(a: number, sphere: boolean): Body {
   positive(a);
   const { points, edges, faces } = polyhedron(basePoints({ k: 'square', a }), { h: a, shift: [0, 0] });
@@ -300,6 +339,10 @@ function body(spec: SolidSpec): Body {
       return pyramid(spec);
     case 'prism':
       return prism(spec);
+    case 'pyramidFrustum':
+      return pyramidFrustum(spec);
+    case 'coneFrustum':
+      return coneFrustum(spec);
     case 'cube':
       return cube(spec.a, false);
     case 'sphereCube':
@@ -344,11 +387,11 @@ function body(spec: SolidSpec): Body {
 function circlesOf(surfaces: readonly Surface[]): NonNullable<ViewerSolid['circles']> {
   return surfaces.flatMap((s, i) => {
     const { center, radius } = s;
-    if (s.kind === 'cone') return [{ id: `đáy-${i}`, center, radius, normal: UP }];
-    if (s.kind === 'cylinder') {
+    if (s.kind === 'cone' && s.topRadius === undefined) return [{ id: `đáy-${i}`, center, radius, normal: UP }];
+    if (s.kind !== 'sphere') {
       return [
         { id: `đáy-dưới-${i}`, center, radius, normal: UP },
-        { id: `đáy-trên-${i}`, center: [center[0], center[1], center[2] + s.height!] as Vec3, radius, normal: UP },
+        { id: `đáy-trên-${i}`, center: [center[0], center[1], center[2] + s.height!] as Vec3, radius: s.topRadius ?? radius, normal: UP },
       ];
     }
     return [
@@ -374,8 +417,9 @@ export function setParam(spec: SolidSpec, key: string, value: number): SolidSpec
   if (!Number.isFinite(value) || !built.ok || !built.solid.params.some((p) => p.key === key)) return spec;
   const [min, max] = limits(key);
   const v = Math.min(max, Math.max(min, value));
-  if (spec.k !== 'pyramid' && spec.k !== 'prism') return { ...spec, [key]: v } as SolidSpec;
+  if (spec.k !== 'pyramid' && spec.k !== 'prism' && spec.k !== 'pyramidFrustum') return { ...spec, [key]: v } as SolidSpec;
   if (key === 'h') return { ...spec, h: v };
+  if (key === 'ratio') return { ...spec, ratio: v } as SolidSpec;
   const base = spec.base;
   if (base.k !== 'quad') return { ...spec, base: { ...base, [key === 'h0' ? 'h' : key]: v } as BaseShape };
   const pts = normalizedQuad(base.pts).map((p) => [...p]) as [number, number][];

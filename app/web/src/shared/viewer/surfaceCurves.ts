@@ -2,7 +2,7 @@
 import type { Circle } from './circles.ts';
 import type { Seg } from './construct.ts';
 import { add, cross, dist, dot, norm, scale, sub, unit, type Vec3 } from './geometry.ts';
-import { frameOf, toLocal, toWorld } from './quadric.ts';
+import { frameOf, radiusAt, toLocal, toWorld } from './quadric.ts';
 import type { Surface } from './solids.ts';
 import { partAt, pointOnSurface, sizeOf, uvOf } from './surfacePoint.ts';
 import { got, no, type OnSurface } from './surfaceWhy.ts';
@@ -20,7 +20,7 @@ export function lateralAt(s: Surface, p: Vec3): OnSurface<number> {
   // điểm sát vành trong sai số vẫn thuộc mặt xung quanh
   const f = frameOf(s);
   const [x, y, z] = toLocal(f, p);
-  const limit = s.kind === 'cone' ? f.radius * (1 - z / f.height) : f.radius;
+  const limit = radiusAt(f, z);
   return Math.abs(Math.hypot(x, y) - limit) <= ON * sizeOf(f) ? got(uv[0]) : no('on-base');
 }
 
@@ -28,7 +28,9 @@ export function generatorAt(s: Surface, p: Vec3): OnSurface<Seg> {
   if (s.kind === 'sphere') return no('no-generator');
   const u = lateralAt(s, p);
   if (!u.ok) return u;
-  return got({ a: pointOnSurface(s, [u.v, s.kind === 'cone' ? 2 : 1]), b: pointOnSurface(s, [u.v, s.kind === 'cone' ? 1 : 2]) });
+  // nón nhọn đi từ đỉnh xuống vành; trụ, nón cụt từ vành dưới lên vành trên
+  const [from, to] = s.kind === 'cone' && s.topRadius === undefined ? [2, 1] : [1, 2];
+  return got({ a: pointOnSurface(s, [u.v, from]), b: pointOnSurface(s, [u.v, to]) });
 }
 
 /** Đường tròn qua `p`, nằm trong mặt vuông góc với trục (cầu: trục đứng, tức vĩ tuyến). */

@@ -22,7 +22,7 @@ function normalAt(s: Surface, t: Vec3): OnSurface<Vec3> {
   const f = frameOf(s);
   const angle = 2 * Math.PI * u.v;
   const [c, sn] = [Math.cos(angle), Math.sin(angle)];
-  const local: Vec3 = s.kind === 'cone' ? unit([f.height * c, f.height * sn, f.radius]) : [c, sn, 0];
+  const local: Vec3 = s.kind === 'cone' ? unit([f.full * c, f.full * sn, f.radius]) : [c, sn, 0];
   return got(sub(toWorld(f, local), f.center));
 }
 
