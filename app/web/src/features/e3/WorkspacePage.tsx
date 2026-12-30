@@ -12,6 +12,7 @@ import { useToolEvents } from './useToolEvents.ts';
 import { useLockState, useWorkspace } from './useWorkspace.ts';
 import { WorkspacePanel, type HintState, type PanelSlots, type PanelTab } from './WorkspacePanel.tsx';
 import './e3.css';
+import { Statement } from '../../shared/ui/Statement.tsx';
 import { MathText } from '../../shared/math/MathText.tsx';
 
 /**
@@ -65,9 +66,13 @@ function Workspace({ id, slots }: { id: string; slots?: PanelSlots }) {
         <h2>
           <MathText text={data.title} inline /> <span className="muted small">· {data.subtitle}</span>
         </h2>
-        <p className="e3-statement" data-testid={tid('e3', 'statement')}>
-          <MathText text={data.statement} />
-        </p>
+        {tools ? (
+          <Statement text={data.statement} testId={tid('e3', 'statement')} />
+        ) : (
+          <p className="e3-statement" data-testid={tid('e3', 'statement')}>
+            <MathText text={data.statement} />
+          </p>
+        )}
         </div>
       </header>
       <div className="e3-main">

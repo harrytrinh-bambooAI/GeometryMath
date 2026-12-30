@@ -47,7 +47,12 @@
 .h3d-sheet h3 { margin: 10px 0 6px; font-size: var(--fs-sm); }
 .h3d-cards { display: flex; flex-wrap: wrap; gap: 6px; }
 .h3d-slider { display: grid; grid-template-columns: 90px 1fr 48px; gap: 6px; align-items: center; min-height: 44px; font-size: var(--fs-sm); }
-.h3d-slider input { width: 100%; min-height: 44px; }
+.h3d-slider input { width: 100%; min-height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+.h3d-slider input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line); }
+.h3d-slider input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+.h3d-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--pri); box-shadow: 0 0 0 1px var(--pri); }
+.h3d-slider input::-moz-range-thumb { width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%; background: var(--pri); box-shadow: 0 0 0 1px var(--pri); }
+.h3d-slider input:disabled { cursor: default; opacity: 0.5; }
 .h3d-quantities div { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; }
 .h3d-quantities dd { margin: 0; font-family: var(--font-math); font-weight: 700; }
 .h3d-objects { list-style: none; margin: 0; padding: 0; }
@@ -64,6 +69,7 @@
 .h3d-host:empty { display: none; }
 .h3d-host .h3d-sheet { flex: 1 1 0; min-height: 0; }
 .h3d-back { display: none; }
+.h3d-more-text { flex: none; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; color: var(--pri-t); font: 600 var(--fs-sm) var(--font); white-space: nowrap; cursor: pointer; }
 @media (min-width: 601px) {
   /* không có ô riêng (hình mẫu, màn giáo viên): bảng là cột phải của bộ xem */
   .gv-viewer.h3d-on:has(> .h3d-sheet) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto minmax(300px, 1fr) auto auto; }
@@ -92,7 +98,11 @@
   .e3-workspace:has(.h3d-on) { display: flex; flex-direction: column; height: calc(100dvh - 16px); overflow: clip; gap: 6px; }
   .e3-workspace:has(.h3d-on) .e3-main { flex: 1 1 0; height: auto; min-height: 0; }
   .e3-workspace:has(.h3d-on) .e3-head { display: flex; gap: 4px; align-items: flex-start; }
-  .e3-workspace:has(.h3d-sheet) .e3-statement { max-height: 1.6em; white-space: nowrap; text-overflow: ellipsis; }
+  .e3-workspace .h3d-statement .e3-statement { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; max-height: none; overflow: hidden; line-height: 1.4; }
+  .e3-workspace:has(.h3d-sheet) .h3d-statement:not(.h3d-full) { display: flex; align-items: center; gap: 4px; }
+  .e3-workspace:has(.h3d-sheet) .h3d-statement:not(.h3d-full) .e3-statement { flex: 1; min-width: 0; -webkit-line-clamp: 1; line-clamp: 1; }
+  .e3-workspace .h3d-statement.h3d-full .e3-statement { display: block; max-height: 32dvh; overflow: auto; }
+  .e3-workspace .e3-head > div { flex: 1; min-width: 0; }
   .e3-workspace:has(.h3d-sheet) .e3-panel { display: none; }
   .e3-solo:has(.h3d-on) { height: calc(100dvh - 16px); min-height: 0; overflow: clip; gap: 6px; }
   .e3-solo:has(.h3d-on) .e3-main { height: auto; min-height: 0; }

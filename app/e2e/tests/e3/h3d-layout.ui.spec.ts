@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
 import { openWorkspace } from './e3.ts';
@@ -101,3 +102,39 @@ for (const [w, h] of SIZES) {
     await shot('4-dong-bang');
   });
 }
+
+test('390: đề nào trong kho bị cắt cũng có nút xem đủ, bảng đóng hay mở', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openWorkspace(page, request);
+  const catalog = JSON.parse(readFileSync(new URL('../../../server/src/main/resources/content/catalog-mvp.json', import.meta.url), 'utf8')) as unknown;
+  const texts: string[] = [];
+  const walk = (o: unknown) => {
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      if (k === 'statement' && typeof v === 'string') texts.push(v);
+      else walk(v);
+    }
+  };
+  walk(catalog);
+  expect(texts.length).toBeGreaterThan(30);
+  /** Đề bị cắt mà không có nút. */
+  const lost = () =>
+    page.evaluate(async (all) => {
+      const box = document.querySelector('.h3d-statement .e3-statement')!;
+      const out: string[] = [];
+      for (const t of all) {
+        box.textContent = t;
+        await new Promise((r) => setTimeout(r, 30));
+        const more = document.querySelector('.h3d-more-text');
+        if (box.scrollHeight > box.clientHeight + 2 && !more) out.push(t);
+      }
+      return out;
+    }, texts);
+  expect(await lost(), 'bảng đóng').toEqual([]);
+  await page.getByTestId('viewer-bar-params').click();
+  expect(await lost(), 'bảng mở').toEqual([]);
+  const more = page.getByTestId('e3-statement-more');
+  await more.click();
+  const full = await page.locator('.h3d-statement .e3-statement').evaluate((el) => el.scrollHeight - el.clientHeight);
+  expect(full, 'bấm xem đủ thì đọc được hết').toBeLessThanOrEqual(2);
+});
