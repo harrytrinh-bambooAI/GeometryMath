@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Kiểm máy câu AI soạn 100 % (vòng 3 của B12, bộ ts / td) và xuất phiếu đọc mù cho QC. Không gọi AI.
-Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOSOL320
+Phiên bản: v1.01 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOSOL320, K-GEOSOL328
 Chạy (đọc kho ở CSDL dev, chỉ đọc):
   python3 kiem_ts.py cham <run soạn>      -> runs/<run>/kiem_ts.json và KIEM-TS.md
   python3 kiem_ts.py phieu <run soạn> --ra <thư mục> --khoa <tệp ngoài thư mục ấy> [--cai <jsonl câu cài sai>] [--lo 7] [--hat <chữ>]
@@ -13,7 +13,8 @@ Kết luận máy cho một câu: TRƯỢT khi có lỗi chắc chắn; CẦN Đ
 Mức độ (muc) và đúng dạng (dang): máy không chấm, QC chấm theo bản đáp án.
 Tệp câu cài sai, mỗi dòng: {"ma", "dang", "loai_cau", "muc", "loi", "loi_sai": "<sai ở đâu>", "cau": {câu theo khuôn cau.v1_1}}.
 Câu cài gần trùng một câu cùng lô thì tự chuyển sang lô khác, vì hai bản đứng cạnh nhau là lộ.
-Lịch sử: v1.00 · 2026-12-30 · bản đầu · Ben
+Lịch sử: v1.01 · 2026-12-30 · đáp án là diện tích, thể tích mà kiem_may khai độ dài, góc thì coi là không so được (TD09 báo lệch oan) · Ben
+         v1.00 · 2026-12-30 · bản đầu · Ben
 """
 import argparse, copy, json, re, sys, tempfile, unicodedata
 from collections import Counter
@@ -67,6 +68,14 @@ def so_dap_an(c):
     if not c['kiem_may']['hoi']:
         return 'không tính được', []
     ok, ghi = score.gate3(c)
+    if not ok:
+        # đáp án có a², a³, cm³… không thể là độ dài hay góc: AI khai đại lượng trung gian (bán kính), không phải đáp án sai
+        dap = {y['id']: c['lua_chon']['ABCD'.index(y['ket_qua']['gia_tri'])] if c['loai_cau'] == 'TN' else y['ket_qua']['gia_tri'] for y in c['y']}
+        khac = {f"ý {h['y']} {h['kieu']}: đáp án" for h in c['kiem_may']['hoi']
+                if not h['kieu'].startswith(('the_tich', 'dien_tich')) and re.search(r'[a-z]\s*\^\s*\{?[23]|[²³]', re.sub(r'\\sqrt\s*\{[^{}]*\}', '', dap[h['y']]))}
+        con = [g for g in ghi if 'không so được' not in g and not any(g.startswith(k) for k in khac)]
+        if not con:
+            return 'không tính được', ghi
     if not ok:
         return 'lệch', [g for g in ghi if 'không so được' not in g]
     return ('không tính được' if any('không so được' in g for g in ghi) else 'khớp'), ghi
@@ -276,6 +285,9 @@ def selftest():
     bat(lambda o: o['T1']['kiem_may']['hoi'][0].update(gia_tri=11.0), 'lệch kiem_may', DOC)
     chu_dung = out['T1']['y'][0]['ket_qua']['gia_tri']
     bat(lambda o: o['T1']['y'][0]['ket_qua'].update(gia_tri='A' if chu_dung != 'A' else 'B'), 'lệch kiem_may', DOC)
+    do = lambda gt, khai=1.5: so_dap_an(cau('TL', 'x', y=[{'id': '_', 'noi_dung': '', 'buoc': ['x'], 'ket_qua': {'kieu': 'bieu-thuc', 'gia_tri': gt, 'cau_chot': 'x'}}],
+        kiem_may={'don_vi': 'a', 'diem': [{'ten': 'I', 'toa_do': [0, 0, 0]}, {'ten': 'H', 'toa_do': [0, 0, 1.5]}], 'hoi': [{'y': '_', 'kieu': 'do_dai', 'diem': ['I', 'H'], 'gia_tri': khai}]}))[0]
+    assert do('$9\\pi a^2$') == 'không tính được' and do('$\\dfrac{3a}{2}$') == 'khớp' and do('$2a$') == 'lệch' and do('$9\\pi a^2$', 2.5) == 'lệch'
     # dò trùng: kho, bài mẫu, câu cùng lượt, câu mẫu của lệnh; đổi số thì vẫn bắt
     day = chu_cau(out['T1'])
     khac_so = re.sub(r'(?<![\\\w^])\d+', '7', day)
