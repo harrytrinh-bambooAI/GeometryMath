@@ -3,7 +3,7 @@
  * phép dựng của bộ dựng hình (`doc.ts`): ở đây chỉ chọn phép, đặt tên, viết kết quả và nói vì sao không dựng được.
  */
 import { add as addStep, evaluate, type Def, type Id, type Doc, type Val } from './doc.ts';
-import { lineText, numberText, planeText, pointText, type Written } from './equationText.ts';
+import { lineText, neatLine, numberText, planeText, pointText, type Written } from './equationText.ts';
 import { formatAngle } from './format.ts';
 import { angleAt, centroid, cross, dist, dot, footOnPlane, norm, planeFrom3, signedDist, sub, type Plane, type Vec3 } from './geometry.ts';
 import { meetLinePlane, meetPlanes } from './meets.ts';
@@ -22,7 +22,10 @@ const show = (w: Written) => (w.exact ? w.text : `≈ ${w.text}`);
 const number = (x: number) => show(numberText(x));
 const coords = (p: Vec3, name = '') => show(pointText(name, p));
 export const planeEquation = (pl: Plane) => show(planeText([pl.n[0], pl.n[1], pl.n[2], -pl.d]));
-const lineEquation = (a: Vec3, b: Vec3) => show(lineText(a, sub(b, a)).param);
+const lineEquation = (a: Vec3, b: Vec3) => {
+  const n = neatLine(a, sub(b, a));
+  return show(lineText(n.at, n.dir).param);
+};
 const refuse = (message: string, at = 0): { ok: false; message: string; at: number } => ({ ok: false, message, at });
 
 /** Vật đang chọn theo thứ tự loại (điểm, đường, mặt, cầu), giữ thứ tự chạm trong cùng loại. */
@@ -400,7 +403,7 @@ export function readings(doc: Doc, ids: readonly Id[], lock: LockState): Row[] {
 
 // ------------------------------------------------------------------ gõ tắt
 export type Said = { ok: true; doc: Doc; pick: Id[]; said: string } | { ok: false; message: string; at: number };
-export const COMMAND_HINT = 'Em gõ theo mẫu: (ABC) · M là trung điểm AB · G là trọng tâm ABC · H là hình chiếu của A lên (P) · d(A, (P)) · S(ABC) · V(ABCD).';
+export const COMMAND_HINT = 'Em gõ theo mẫu: (ABC) · M là trung điểm AB · G là trọng tâm ABC · H là hình chiếu của A lên (P) · A đối xứng qua (P) · d(A, (P)) · S(ABC) · V(ABCD).';
 
 const NAME = "[A-Z][0-9]?[′']*";
 const GROUP = `(?:${NAME}\\s*){2,4}`;
@@ -465,7 +468,7 @@ export function command(doc: Doc, input: string, lock: LockState): Said | null {
     } else if ((m = word(`[Tt]rọng tâm(?: của)?(?: tam giác)? (${NAME} ?${NAME} ?${NAME})`))) {
       ids = pointsOf(all, m[1]!, input).map((i) => i.id);
       key = 'centroid';
-    } else if ((m = word(`(?:[Hh]ình chiếu(?: vuông góc)?(?: của)?|[Đđ](?:iểm đ)?ối xứng(?: với| của)?) (${NAME}) (?:lên|trên|qua|xuống) (\\S+(?: ?${NAME})*)`))) {
+    } else if ((m = word(`(${NAME}) [Đđ]ối xứng (?:qua|với) (\\S+(?: ?${NAME})*)`)) || (m = word(`(?:[Hh]ình chiếu(?: vuông góc)?(?: của)?|[Đđ](?:iểm đ)?ối xứng(?: với| của)?) (${NAME}) (?:lên|trên|qua|xuống) (\\S+(?: ?${NAME})*)`))) {
       const p = pointsOf(all, m[1]!, input)[0]!;
       const t = tidyName(m[2]!.trim());
       const on = all.find((i) => i.label === t || i.label === `(${t})`);

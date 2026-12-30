@@ -5,7 +5,7 @@
  */
 import { dragAlongAxis, MAX_COORD, parseCoords, parseNumber, type Axis } from './coords.ts';
 import { add as addStep, evaluate, rename, setDef, type Def, type Doc, type Id, type Val } from './doc.ts';
-import { lineText, numberText, planeText, pointText, sphereText, type Written } from './equationText.ts';
+import { lineText, neatLine, neatVector, numberText, planeText, pointText, sphereText, type Written } from './equationText.ts';
 import { parseLine, parsePlane, parseSphere } from './equation.ts';
 import { EXPR_HINT, parsePoly, splitTop, type Parsed, type ParseWhy } from './expr.ts';
 import { formatAngle } from './format.ts';
@@ -257,8 +257,11 @@ const abcdOf = (def: Def, v: Extract<Val, { kind: 'plane' }>): [number, number, 
 /** Pháp tuyến gọn, đọc lại từ chính phương trình đã viết. */
 function normalOf(abcd: [number, number, number, number]): Vec3 {
   const p = parsePlane(planeText(abcd).full);
-  return p.ok ? [p.v.abcd[0], p.v.abcd[1], p.v.abcd[2]] : [abcd[0], abcd[1], abcd[2]];
+  return neatVector(p.ok ? [p.v.abcd[0], p.v.abcd[1], p.v.abcd[2]] : [abcd[0], abcd[1], abcd[2]]);
 }
+
+/** Đường nhập bằng phương trình giữ đúng điểm và vectơ đã gõ; đường dựng ra viết theo một quy ước. */
+const written = (def: Def, v: Extract<Val, { kind: 'line' }>) => (def.t === 'lineEq' ? def : neatLine(v.a, sub(v.b, v.a)));
 
 export interface Row {
   label: string;
@@ -297,9 +300,9 @@ export function describe(doc: Doc, id: Id, lock: LockState): { title: string; ro
     row('Vectơ pháp tuyến', triple(def.t === 'planeEq' ? [abcd[0], abcd[1], abcd[2]] : normalOf(abcd)));
   }
   if (v.kind === 'line') {
-    const [from, dir] = def.t === 'lineEq' ? [def.at, def.dir] : [v.a, sub(v.b, v.a)];
-    const t = lineText(from, dir);
-    if (v.ext === 'segment') row('Độ dài', number(length(dir)));
+    const { at, dir } = written(def, v);
+    const t = lineText(at, dir);
+    if (v.ext === 'segment') row('Độ dài', number(length(sub(v.b, v.a))));
     row('Tham số', show(t.param));
     if (t.symmetric) row('Chính tắc', show(t.symmetric));
     row('Vectơ chỉ phương', triple(dir));
@@ -329,7 +332,10 @@ export function brief(it: Item, lock: LockState): string {
   if (v.kind === 'point') return triple(v.pos);
   if (v.kind === 'vector') return triple(sub(v.to, v.from));
   if (v.kind === 'plane') return show(planeText(abcdOf(def, v)));
-  if (v.kind === 'line') return show(lineText(def.t === 'lineEq' ? def.at : v.a, def.t === 'lineEq' ? def.dir : sub(v.b, v.a)).param);
+  if (v.kind === 'line') {
+    const { at, dir } = written(def, v);
+    return show(lineText(at, dir).param);
+  }
   if (v.kind === 'circle') return `tâm ${triple(v.circle.center)}, r = ${number(v.circle.radius)}`;
   if (v.kind !== 'surface') return '';
   const { center, radius } = v.surface as { center: Vec3; radius: number };

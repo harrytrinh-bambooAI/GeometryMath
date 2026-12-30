@@ -29,7 +29,24 @@ function shape(x: number): { k: number; m: number; q: number } | null {
     if (Math.abs(a * q - p) <= EPS * Math.max(1, a)) return { k: p, m: 1, q };
   }
   const s = surd(a);
-  return s && close((s.k * Math.sqrt(s.m)) / s.q, a) ? s : null;
+  if (s && close((s.k * Math.sqrt(s.m)) / s.q, a)) return s;
+  // số thập phân hết sau ≤ 4 chữ số giữ lối thập phân (đúng giá trị); còn lại là phân số có mẫu lớn
+  const r = Math.abs(a * 1e4 - Math.round(a * 1e4)) <= 1e-7 ? null : ratio(a);
+  return r && { k: r.p, m: 1, q: r.q };
+}
+/** Phân số p/q của |x| (liên phân số, q ≤ 100000). Dung sai chặt để căn thức không bị nhận là phân số. */
+function ratio(x: number): { p: number; q: number } | null {
+  let [p0, p1, q0, q1] = [0, 1, 1, 0];
+  let rest = Math.abs(x);
+  for (let i = 0; i < 24; i++) {
+    const n = Math.floor(rest);
+    [p0, p1] = [p1, n * p1 + p0];
+    [q0, q1] = [q1, n * q1 + q0];
+    if (q1 > 100_000 || p1 > 1e9) return null;
+    if (Math.abs(Math.abs(x) - p1 / q1) <= 2e-13 * Math.max(1, Math.abs(x))) return { p: p1, q: q1 };
+    rest = 1 / (rest - n);
+  }
+  return null;
 }
 function abs(x: number, digits: number): Abs {
   const s = shape(x);
@@ -94,6 +111,15 @@ function tidy(values: readonly number[], lead: number): number[] {
     return signed(out.map((v) => v / g));
   };
   if (clean.every((v) => close(v, Math.round(v)) && Math.abs(v) < 1e9)) return reduce(clean.map(Math.round));
+  // tỉ số hữu tỉ, mẫu lớn: quy đồng thành bộ số nguyên
+  for (let p = 0; p < lead; p++) {
+    if (!clean[p]) continue;
+    const parts = clean.map((v) => (v ? ratio(v / clean[p]!) : { p: 0, q: 1 }));
+    if (parts.some((s) => !s)) continue;
+    const m = parts.reduce((acc, s) => (acc * s!.q) / gcd(acc, s!.q), 1);
+    const whole = clean.map((v, i) => (v ? Math.sign(v / clean[p]!) * parts[i]!.p * (m / parts[i]!.q) : 0));
+    if (whole.every((v) => Math.abs(v) <= 1e7)) return reduce(whole);
+  }
   for (let p = 0; p < lead; p++) {
     if (!clean[p]) continue;
     const ratios = clean.map((v) => v / Math.abs(clean[p]!));
@@ -101,11 +127,16 @@ function tidy(values: readonly number[], lead: number): number[] {
     if (shapes.some((s) => !s)) continue;
     const m = shapes.reduce((acc, s) => (acc * s!.q) / gcd(acc, s!.q), 1);
     const scaled = ratios.map((v) => v * m);
+    // bội chung quá lớn: số nguyên khổng lồ không phải cách viết của sách
+    if (scaled.some((v) => Math.abs(v) > 1e7)) continue;
     return scaled.every((v) => close(v, Math.round(v))) ? reduce(scaled.map(Math.round)) : signed(scaled);
   }
   const first = clean.slice(0, lead).find((v) => Math.abs(v) > 1e-3 * top)!;
   return signed(clean.map((v) => v / first));
 }
+
+/** Bộ số cùng phương gọn nhất (nguyên tố cùng nhau khi được, thành phần đầu dương). */
+export const neatVector = (v: Vec3): Vec3 => tidy(v, 3) as Vec3;
 
 /** Ax + By + Cz + D = 0. */
 export function planeText(abcd: readonly [number, number, number, number]): Written {
@@ -114,6 +145,65 @@ export function planeText(abcd: readonly [number, number, number, number]): Writ
     const l = joined([[a, 'x'], [b, 'y'], [c, 'z'], [d, '']], digits);
     return { s: `${l.s} = 0`, exact: l.exact };
   });
+}
+
+/** Độ rối của toạ độ một điểm: càng nhỏ càng gọn (đúng, không căn, mẫu nhỏ, số nhỏ, nhiều số 0). */
+function weight(p: Vec3): number[] {
+  const parts = p.map((v) => (Math.abs(v) <= EPS ? { k: 0, m: 1, q: 1 } : shape(v)));
+  return [
+    parts.filter((s) => !s).length,
+    parts.filter((s) => s && s.m !== 1).length,
+    Math.max(...parts.map((s) => s?.q ?? 1)),
+    parts.reduce((sum, s) => sum + (s?.q ?? 1), 0),
+    p.reduce((sum, v) => sum + Math.abs(v), 0),
+    p.filter((v) => Math.abs(v) > EPS).length,
+    p.filter((v) => v < -EPS).length,
+  ];
+}
+const lighter = (a: number[], b: number[]) => {
+  const i = a.findIndex((v, k) => Math.abs(v - b[k]!) > 1e-7);
+  return i >= 0 && a[i]! < b[i]!;
+};
+
+/**
+ * Một đường thẳng, một cách viết (đường được DỰNG ra): điểm đi qua là điểm gọn nhất trong các giao với x, y, z = 0, ±1…
+ * và chân đường vuông góc từ gốc. Chỉ phụ thuộc đường, không phụ thuộc đầu đoạn vẽ đưa vào.
+ */
+export function neatLine(at: Vec3, dir: Vec3): { at: Vec3; dir: Vec3 } {
+  // danh sách vật vẽ lại liên tục: nhớ kết quả gần đây
+  const key = `${at}|${dir}`;
+  const known = neat.get(key);
+  if (known) return known;
+  if (neat.size > 200) neat.clear();
+  const out = findNeat(at, dir);
+  neat.set(key, out);
+  return out;
+}
+const neat = new Map<string, { at: Vec3; dir: Vec3 }>();
+function findNeat(at: Vec3, dir: Vec3): { at: Vec3; dir: Vec3 } {
+  const u = tidy(dir, 3) as [number, number, number];
+  const size = u[0] ** 2 + u[1] ** 2 + u[2] ** 2;
+  const along = (t: number): Vec3 => at.map((v, i) => {
+    const x = v + u[i]! * t;
+    return Math.abs(x) <= EPS * Math.max(1, Math.abs(v)) ? 0 : x;
+  }) as Vec3;
+  const base = along(-(at[0] * u[0] + at[1] * u[1] + at[2] * u[2]) / size);
+  let best = base;
+  let cost = weight(base);
+  // điểm có toạ độ nguyên (nếu có) lặp lại theo chu kỳ không quá thành phần lớn nhất của vectơ
+  const reach = Math.min(200, Math.max(24, ...u.map((v) => Math.ceil(Math.abs(v)))));
+  for (const i of [2, 1, 0]) {
+    if (!u[i]) continue;
+    for (let k = 0; k <= reach; k++) {
+      for (const v of k ? [k, -k] : [0]) {
+        const p = along((v - at[i]!) / u[i]!);
+        p[i] = v;
+        const c = weight(p);
+        if (lighter(c, cost)) [best, cost] = [p, c];
+      }
+    }
+  }
+  return { at: best, dir: u };
 }
 
 /** Tham số luôn viết được; chính tắc chỉ khi ba thành phần của vectơ chỉ phương đều khác 0. */
