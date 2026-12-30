@@ -353,3 +353,151 @@ test('vét điểm sát đỉnh trên mọi đề kho: không đề nào đọc 
   assert.ok(tried > 20000, `chỉ thử ${tried}`);
   assert.deepEqual([...new Set(leaks.map((l) => l.split(' ')[0]))], [], leaks.slice(0, 5).join('\n'));
 });
+
+test('K-GEOH3D19: điểm tự do kéo tới vị trí có ý nghĩa (trung điểm, 1/3, 1/4…) cũng không lộ đáp số', () => {
+  const on = (id: string, line: string, t = 0.1) => freeNamed(asks(id), line, t);
+  // HKN-03: trung điểm SB là chân đường vuông góc, MA = d(A, (SBC))
+  const m3 = on('HKN-03', 'SB');
+  assert.ok(hidden(length(m3.s, P(m3.name), P('A'))), 'HKN-03');
+  const m4 = on('HKN-04', 'SB');
+  assert.ok(hidden(angle(m4.s, m4.name, 'D', 'C')), 'HKN-04: 2/3');
+  const m5 = on('HKN-05', 'SB');
+  assert.ok(hidden(length(m5.s, P(m5.name), P('A'))), 'HKN-05: 3/4');
+  const m29 = on('HKN-29', 'AA′');
+  assert.ok(hidden(angle(m29.s, m29.name, 'B′', 'C')), 'HKN-29: 1/4');
+});
+
+test('K-GEOH3D19: vị trí làm số đo nhỏ nhất cũng không lộ (cực trị không nằm ở vị trí đặc biệt)', () => {
+  // HKN-28 (hộp 3 x 4 x 5): d(AA′, BD) = 2,4; AM nhỏ nhất khi M ở 9/25 trên BD
+  const bd = taps(asks('HKN-28'), 'line', P('B'), P('D'));
+  const one = freeNamed(bd, 'seg:BD', 0.9);
+  assert.ok(hidden(length(one.s, P('A'), P(one.name))), 'một điểm: AM');
+  // hai điểm: MN nhỏ nhất là đoạn vuông góc chung
+  const m = freeNamed(bd, 'AA′', 0.8);
+  const n = freeNamed(m.s, 'seg:BD', 0.9);
+  assert.ok(hidden(length(n.s, P(m.name), P(n.name))), 'hai điểm: MN');
+  // không vị trí có ý nghĩa nào ra đáp số thì vẫn hiện
+  const other = freeNamed(asks('HKN-28'), 'AB', 0.3);
+  assert.equal(length(other.s, P('A'), P(other.name)).hidden, false);
+});
+
+/**
+ * Vét vị trí có ý nghĩa. Đáp số được tính RIÊNG ở đây từ toạ độ (không dùng mã của bộ xem): một, hai điểm tự do trên
+ * cạnh, đặt ở đầu mút, trung điểm, 1/3, 2/3, 1/4, 3/4 và vị trí cực trị. Chỗ nào ra đúng chữ đáp số thì dựng đúng
+ * số đo đó trong bộ xem, phải thấy bị ẩn.
+ */
+type V = readonly [number, number, number];
+const minus = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const inner = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const len = (a: V) => Math.sqrt(inner(a, a));
+const along = (a: V, b: V, t: number): V => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const degrees = (a: V, o: V, b: V) => {
+  const [x, y] = [minus(a, o), minus(b, o)];
+  const c = inner(x, y) / (len(x) * len(y));
+  return Number.isFinite(c) ? (Math.acos(Math.max(-1, Math.min(1, c))) * 180) / Math.PI : NaN;
+};
+const toPlane = (p: V, [a, b, c]: V[]) => {
+  const [x, y] = [minus(b!, a!), minus(c!, a!)];
+  const n: V = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
+  return Math.abs(inner(minus(p, a!), n)) / len(n);
+};
+/** Đầu mút là giới hạn thật (1e-5): lệch 0,001 mà số chạy qua đáp số là trùng ở vị trí không có nghĩa, được chấp nhận. */
+const END = 1e-5;
+const SPECIAL = [END, 1 - END, 1 / 2, 1 / 3, 2 / 3, 1 / 4, 3 / 4];
+
+/** Các giá trị đáng đọc của `f` trên [0, 1]^k: ở vị trí đặc biệt, nhỏ nhất và lớn nhất (dò lưới rồi thu hẹp). */
+function* readings(f: (u: number[]) => number, k: number): Generator<{ v: number; u: number[] }> {
+  const grid = (axis: number[]): number[][] => (k === 1 ? axis.map((a) => [a]) : axis.flatMap((a) => axis.map((b) => [a, b])));
+  for (const u of grid(SPECIAL)) yield { v: f(u), u };
+  for (const sign of [1, -1]) {
+    let best = { v: Infinity, u: [0] };
+    for (const u of grid(Array.from({ length: 9 }, (_, i) => END + ((1 - 2 * END) * i) / 8))) {
+      const v = sign * f(u);
+      if (v < best.v) best = { v, u };
+    }
+    for (let h = 0.08; h > 2e-4; h /= 2) {
+      for (let moved = true; moved; ) {
+        moved = false;
+        for (let d = 0; d < k; d++)
+          for (const step of [h, -h]) {
+            const u = best.u.with(d, Math.min(1 - END, Math.max(END, best.u[d]! + step)));
+            const v = sign * f(u);
+            if (v < best.v - 1e-12) {
+              best = { v, u };
+              moved = true;
+            }
+          }
+      }
+    }
+    yield { v: sign * best.v, u: best.u };
+  }
+}
+
+test('vét vị trí đặc biệt và cực trị của một, hai điểm tự do trên mọi đề kho: 0 đề lộ', () => {
+  const leaks: string[] = [];
+  let hits = 0;
+  for (const id of PROBLEMS) {
+    const kind = BANK[id]!.asked[0]?.kind ?? '';
+    if (!['length', 'angle', 'dist_lines', 'dist_point_plane', 'angle_line_plane', 'sphere_radius'].includes(kind)) continue;
+    const s0 = asks(id);
+    const c = s0.base.conceal;
+    const unit = s0.base.unit;
+    const cls = kind.startsWith('angle') ? 'angle' : 'length';
+    const radius = Math.max(0, ...c.values.map((v) => v.value)) / 2;
+    const answers = kind === 'sphere_radius' ? [radius, 2 * radius] : [c.values[0]!.value];
+    const given = (BANK[id]!.chips ?? []).map((x) => x.text.split('=')[1]!.trim());
+    const want = answers
+      .map((v) => ({ v, t: cls === 'angle' ? formatAngle(v) : `${formatLength(v, unit)}${unit ? '' : ' cm'}` }))
+      .filter((w) => !given.includes(w.t));
+    const reads = (v: number) =>
+      want.some((w) => Math.abs(v - w.v) <= 0.06 && (cls === 'angle' ? formatAngle(v) : `${formatLength(v, unit)}${unit ? '' : ' cm'}`) === w.t);
+    const pts = s0.base.points.map((p) => ({ name: p.name, pos: p.pos as V }));
+    const at = new Map(pts.map((p) => [p.name, p.pos]));
+    const edges = s0.base.edges;
+    /** Số đo đạt đáp số tại `u`: dựng đúng như học sinh rồi đo, phải bị ẩn. */
+    const check = (lines: string[], u: number[], tool: ToolId, target: (m: string[]) => Target[], label: string) => {
+      hits++;
+      let s = s0;
+      const names: string[] = [];
+      for (const [i, line] of lines.entries()) {
+        const next = freeNamed(s, line, Math.min(1 - END, Math.max(END, u[i]!)));
+        s = next.s;
+        names.push(next.name);
+      }
+      const out = taps(s, tool, ...target(names));
+      if (out.measures.length && !last(out).hidden) leaks.push(`${id} ${label} [${lines}] u=${u.map((x) => x.toFixed(3))} -> ${last(out).text}`);
+    };
+    const scan = (lines: string[], f: (m: V[]) => number, tool: ToolId, target: (m: string[]) => Target[], label: string) => {
+      const ends = lines.map((l) => edges.find((e) => e.id === l)!);
+      const value = (u: number[]) => f(u.map((t, i) => along(ends[i]!.a as V, ends[i]!.b as V, t)));
+      for (const r of readings(value, lines.length))
+        if (reads(r.v)) {
+          check(lines, r.u, tool, target, label);
+          return;
+        }
+    };
+    for (const [i, e] of edges.entries()) {
+      if (cls === 'length') {
+        for (const p of pts) scan([e.id], ([m]) => len(minus(m!, p.pos)), 'length', ([m]) => [P(m!), P(p.name)], `M${p.name}`);
+        for (const fc of s0.base.faces) scan([e.id], ([m]) => toPlane(m!, fc.poly as V[]), 'length', ([m]) => [P(m!), F(fc.id)], `d(M,${fc.id})`);
+      } else {
+        for (const a of pts)
+          for (const b of pts) {
+            if (a === b) continue;
+            scan([e.id], ([m]) => degrees(a.pos, m!, b.pos), 'angle', ([m]) => [P(a.name), P(m!), P(b.name)], `${a.name}M${b.name}`);
+            scan([e.id], ([m]) => degrees(m!, a.pos, b.pos), 'angle', ([m]) => [P(m!), P(a.name), P(b.name)], `M${a.name}${b.name}`);
+          }
+      }
+      for (const g of edges.slice(i + 1)) {
+        if (cls === 'length') scan([e.id, g.id], ([m, n]) => len(minus(m!, n!)), 'length', ([m, n]) => [P(m!), P(n!)], 'MN');
+        else
+          for (const a of pts) {
+            scan([e.id, g.id], ([m, n]) => degrees(m!, at.get(a.name)!, n!), 'angle', ([m, n]) => [P(m!), P(a.name), P(n!)], `M${a.name}N`);
+            scan([e.id, g.id], ([m, n]) => degrees(a.pos, m!, n!), 'angle', ([m, n]) => [P(a.name), P(m!), P(n!)], `${a.name}MN`);
+          }
+      }
+    }
+  }
+  assert.ok(hits > 500, `chỉ ${hits} chỗ đạt đáp số`);
+  assert.deepEqual([...new Set(leaks.map((l) => l.split(' ')[0]))], [], `${leaks.length}\n${leaks.slice(0, 8).join('\n')}`);
+});

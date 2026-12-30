@@ -21,7 +21,7 @@ import {
   type Vec3,
 } from './geometry.ts';
 import { buildBase, type Base, type FaceKind, type FaceObj, type LineKind, type LineObj, type PointObj } from './base.ts';
-import { concealsAnything, decide, givenLengths, type Sample } from './conceal.ts';
+import { concealsAnything, decide, givenLengths, meaningfulSamples, type Sample } from './conceal.ts';
 import { resolveMeasure } from './measures.ts';
 import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val } from './doc.ts';
 import { planeShape } from './section.ts';
@@ -483,8 +483,10 @@ export function extendTap(s: FigureState, t: Target | null): Outcome {
 // ------------------------------------------------------------------ đo (BR-GEO-16, 155…158)
 /** Số đo trên hình của đề, với vài điểm trên đường được đặt ở tham số `at`; vật không tồn tại ở đó: null. */
 function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>): Sample | null {
+  const need = new Set(refsOf({ t: 'measure', ref: meas }));
+  for (const x of [...s.doc.steps].reverse()) if (need.has(x.id)) for (const r of refsOf(x.def)) need.add(r);
   const steps = s.doc.steps
-    .filter((x) => x.def.t !== 'measure')
+    .filter((x) => need.has(x.id))
     .map((x) => {
       const u = at.get(x.id);
       return { ...x, hiddenByUser: false, def: u === undefined || x.def.t !== 'onLine' ? x.def : { ...x.def, u } };
@@ -497,19 +499,6 @@ function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>): Sample 
 }
 
 const decisions = new WeakMap<Base, Map<string, boolean>>();
-/** Quá số điểm trượt này thì không xét hết tổ hợp được (R5: ẩn nếu cùng loại). */
-const MAX_SLIDING = 8;
-/** Sát đầu mút: đúng đầu mút thì vật có thể suy biến (đoạn dài 0), hai đường cắt nhau thay vì chéo nhau. */
-const NUDGE = 1e-7;
-
-/** Số đo ở mọi tổ hợp đầu mút của các điểm trượt. */
-function* atEnds(s: FigureState, meas: Meas, sliding: readonly Id[]): Generator<Sample | null> {
-  if (sliding.length > MAX_SLIDING) return;
-  for (let mask = 0; mask < 1 << sliding.length; mask++) {
-    for (const d of [0, NUDGE]) yield probe(s, meas, new Map(sliding.map((id, i) => [id, mask & (1 << i) ? 1 - d : d])));
-  }
-}
-
 /**
  * Số đo có lộ đại lượng đề hỏi không (`conceal.ts`). Xét trên hình của đề và theo cách dựng: số đo có điểm tự do thì
  * KHÔNG xét vị trí đang đứng, nên kéo điểm không làm ổ khóa bật, tắt (ổ khóa bật đúng lúc là chỉ ra đáp số).
@@ -520,12 +509,11 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
   // các điểm trên đường mà số đo phụ thuộc, trực tiếp hay gián tiếp
   const used = new Set(refsOf({ t: 'measure', ref: meas }));
   for (const x of [...s.doc.steps].reverse()) if (used.has(x.id)) for (const r of refsOf(x.def)) used.add(r);
-  const sliding: Id[] = [];
-  let free = false;
+  const sliding: Array<{ id: Id; free: boolean }> = [];
   for (const x of s.doc.steps) {
     if (!used.has(x.id) || x.def.t !== 'onLine') continue;
-    if (x.def.src === 'free') free = true;
-    if (x.def.src === 'free' || (x.def.src === 'ratio' && (x.def.u < 0.05 || x.def.u > 0.95))) sliding.push(x.id);
+    const free = x.def.src === 'free';
+    if (free || (x.def.src === 'ratio' && (x.def.u < 0.05 || x.def.u > 0.95))) sliding.push({ id: x.id, free });
   }
   // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo cách dựng (vị trí điểm tự do không tham gia)
   const key = JSON.stringify([
@@ -536,8 +524,10 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
   const cached = known.get(key);
   if (cached !== undefined) return cached;
   const samples = function* () {
-    if (!free) yield probe(s, meas, new Map());
-    if (sliding.length) yield* atEnds(s, meas, sliding);
+    if (!sliding.some((p) => p.free)) yield probe(s, meas, new Map());
+    if (!sliding.length) return;
+    const at = (u: number[]) => probe(s, meas, new Map(sliding.map((p, i) => [p.id, u[i]!])));
+    yield* meaningfulSamples(sliding.map((p) => p.free), at);
   };
   const given = givenLengths(s.given.chips ?? [], (n) => s.home.points.find((p) => p.name === n)?.pos);
   const hidden = decide(c, cls, samples(), s.base.unit, given);

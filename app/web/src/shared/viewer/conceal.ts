@@ -2,7 +2,8 @@
  * Luật ẩn đáp số khi lời giải còn khóa (TECH-HINH-3D mục 5.3; BR-GEO-155, 156; PO-56). Thuần: không DOM.
  * Mọi điều xét trên HÌNH CỦA ĐỀ; `model.ts` dựng các bản thử (điểm tự do ở vị trí khác, ở đầu mút) rồi hỏi `decide`.
  *  R1 cùng vật · R2 cùng giá trị hoặc cùng chữ, góc thêm góc phụ và góc bù ·
- *  R3 theo cách dựng, không theo vị trí: có MỘT tổ hợp đầu mút của các điểm trượt cho ra R1 hoặc R2 thì ẩn suốt ·
+ *  R3 theo cách dựng, không theo vị trí: có MỘT vị trí có ý nghĩa của các điểm trượt cho ra R1 hoặc R2 thì ẩn suốt
+ *  (đầu mút; điểm tự do thêm trung điểm, 1/3, 2/3, 1/4, 3/4 và chỗ số đo nhỏ nhất, lớn nhất) ·
  *  R4 cùng nhóm (V; Sxq với Stp; cầu: R, 2R, S, V) · R5 không xét được thì ẩn nếu cùng loại ·
  *  Đại lượng đề đã cho (thẻ dữ kiện) thì hiện, trừ khi chính nó nằm trong danh sách đề hỏi.
  */
@@ -185,6 +186,81 @@ const sameObject = (c: Concealment, s: Sample) => !!s.geo && c.geo.some((h) => s
 function sameValue(c: Concealment, s: Sample, unit: LengthUnit | null | undefined): boolean {
   const text = (v: number) => (s.cls === 'angle' ? formatAngle(v) : formatLength(v, unit));
   return c.values.some((h) => h.cls === s.cls && (Math.abs(s.value - h.value) <= valueTolerance(h.value) || text(s.value) === text(h.value)));
+}
+
+/** Sát đầu mút: đúng đầu mút thì vật suy biến (đoạn dài 0, hai điểm trùng nhau). Phải lớn hơn dung sai trùng điểm 1e-6. */
+const NUDGE = 1e-5;
+const ENDS = [NUDGE, 1 - NUDGE];
+const SPECIAL = [1 / 2, 1 / 3, 2 / 3, 1 / 4, 3 / 4];
+/** Trần số tổ hợp: quá thì bớt vị trí giữa (chỉ còn trung điểm), rồi chỉ còn đầu mút. */
+const MAX_GRID = 1000;
+/** Quá số điểm trượt này thì không xét hết tổ hợp được (R5: ẩn nếu cùng loại). */
+const MAX_SLIDING = 8;
+/** Dò cực trị chỉ với tối đa ba điểm tự do. */
+const MAX_SEARCH = 3;
+
+const product = (axes: readonly number[][]): number[][] =>
+  axes.reduce<number[][]>((out, axis) => out.flatMap((u) => axis.map((v) => [...u, v])), [[]]);
+
+/** Dò tiếp từ `u`: đi theo trục và đường chéo hai trục tới khi `score` hết giảm, rồi chia đôi bước. */
+function descend(u: number[], score: (u: number[]) => number, dims: readonly number[]): number[] {
+  const moves = dims.flatMap((i, k) => [
+    [[i, 1]],
+    [[i, -1]],
+    ...dims.slice(k + 1).flatMap((j) => [[[i, 1], [j, 1]], [[i, 1], [j, -1]], [[i, -1], [j, 1]], [[i, -1], [j, -1]]]),
+  ]);
+  let best = u;
+  let low = score(u);
+  for (let h = 1 / 8; h > 5e-4; h /= 2) {
+    // trần số bước cho mỗi cỡ: hàm trơn thì chỉ cần vài bước
+    for (let n = 0, moved = true; moved && n < 16; n++) {
+      moved = false;
+      for (const move of moves) {
+        const next = best.slice();
+        for (const [i, sign] of move) next[i!] = Math.min(1 - NUDGE, Math.max(NUDGE, next[i!]! + sign! * h));
+        const v = score(next);
+        if (v < low - 1e-12) {
+          best = next;
+          low = v;
+          moved = true;
+          break;
+        }
+      }
+    }
+  }
+  return best;
+}
+
+/**
+ * Các vị trí cần xét của những điểm trượt (R3). `free[i]`: điểm thứ i kéo được; không thì chỉ xét đầu mút (điểm chia tỉ
+ * lệ sát đầu mút). `at(u)`: số đo khi điểm thứ i ở tham số `u[i]`. Bộ sinh chạy lười: trúng sớm thì phần sau không tính.
+ * Chỗ cực trị chỉ đưa ra ĐIỂM CUỐI của phép dò, không đưa các vị trí đi qua.
+ */
+export function* meaningfulSamples(free: readonly boolean[], at: (u: number[]) => Sample | null): Generator<Sample | null> {
+  if (free.length > MAX_SLIDING) return;
+  // đúng đầu mút (cùng vật) và sát đầu mút (suy biến)
+  for (const d of [0, NUDGE]) {
+    for (const u of product(free.map(() => [d, 1 - d]))) yield at(u);
+  }
+  const dims = free.flatMap((f, i) => (f ? [i] : []));
+  if (!dims.length) return;
+  const axesOf = (middle: number[]) => free.map((f) => (f ? [...ENDS, ...middle] : ENDS));
+  const size = (axes: number[][]) => axes.reduce((n, a) => n * a.length, 1);
+  const axes = [SPECIAL, [0.5]].map(axesOf).find((a) => size(a) <= MAX_GRID);
+  if (!axes) return;
+  let low: { u: number[]; v: number } | null = null;
+  let high: { u: number[]; v: number } | null = null;
+  for (const u of product(axes)) {
+    const s = at(u);
+    yield s;
+    if (!s) continue;
+    if (!low || s.value < low.v) low = { u, v: s.value };
+    if (!high || s.value > high.v) high = { u, v: s.value };
+  }
+  if (!low || !high || dims.length > MAX_SEARCH || high.v - low.v < 1e-9) return;
+  for (const [start, sign] of [[low.u, 1], [high.u, -1]] as const) {
+    yield at(descend(start, (u) => sign * (at(u)?.value ?? Infinity * sign), dims));
+  }
 }
 
 /** Độ dài đề đã cho: thẻ dữ kiện dạng "SA = a√2", đo trên hình của đề. */

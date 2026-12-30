@@ -240,3 +240,22 @@ test('HKG-01: đặt điểm tự do sát B rồi đo góc SMA thì khóa', asyn
   expect(JSON.stringify((await snap(page)).measures)).not.toContain('°');
   await expect(toast(page)).toHaveText(MSG['24']);
 });
+
+/** K-GEOH3D19: trung điểm SB là chân đường vuông góc hạ từ A, nên kéo M tới đó thì MA = d(A, (SBC)), đáp số của HKN-03. */
+test('HKN-03: điểm tự do trên SB rồi đo MA thì khóa, dù M đang ở đâu', async ({ page, request }) => {
+  await signIn(page, request);
+  await gotoWorkspace(page, `${P}0303`);
+  expect((await snap(page)).lock).toBe('locked');
+  await tool(page, 'point');
+  await pickOne(page, { line: ['S', 'B'] }, 0, true);
+  await page.getByTestId('viewer-point-free').click();
+  await expect.poll(async () => (await snap(page)).points.some((p) => p.name === 'M')).toBe(true);
+  await tool(page, 'length');
+  await tapPoint(page, 'M');
+  await tapPoint(page, 'A');
+  await expect.poll(async () => (await snap(page)).measures.length).toBe(1);
+  const m = (await snap(page)).measures[0]!;
+  expect(m.hidden).toBe(true);
+  await expect(page.getByTestId(tid('viewer', 'measure', m.id))).not.toContainText(/[=\d√]/);
+  await expect(toast(page)).toHaveText(MSG['24']);
+});
