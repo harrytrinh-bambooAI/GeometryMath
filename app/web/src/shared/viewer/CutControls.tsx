@@ -7,6 +7,7 @@ import { cutInfo, setCut, type CutMoveInput, type FigureState } from './model.ts
 import type { RenderModel } from './render.ts';
 import { cutOffset } from './surfaceTools.ts';
 import type { Id } from './doc.ts';
+import { labelOffsets } from './labels.ts';
 import type { Vec3 } from './geometry.ts';
 
 interface CutProps {
@@ -68,23 +69,47 @@ export function CutBar({ fig, id, preview, done, T }: CutProps) {
   );
 }
 
+/**
+ * Chỗ đặt nút kéo (bán kính 22): giữa thiết diện; đè lên chấm hoặc tên điểm thì dịch về phía một góc của thiết diện,
+ * vẫn đè thì dịch hẳn sang bên.
+ */
+function handleSpot(rm: RenderModel, rings: ReadonlySet<string>, centre: Vec3, mid: { x: number; y: number }, corners: Array<{ x: number; y: number }>) {
+  const offsets = labelOffsets(rm.points, rm.proj.project(centre), rings);
+  const taken = rm.points.flatMap((p, i) => {
+    const half = 5 * p.name.length + 2;
+    const at = { x: p.x + offsets[i]!.dx, y: p.y + offsets[i]!.dy };
+    return [
+      { x0: p.x - 11, x1: p.x + 11, y0: p.y - 11, y1: p.y + 11 },
+      { x0: at.x - half, x1: at.x + half, y0: at.y - 9, y1: at.y + 9 },
+    ];
+  });
+  const free = (s: { x: number; y: number }) => taken.every((t) => s.x + 22 <= t.x0 || t.x1 <= s.x - 22 || s.y + 22 <= t.y0 || t.y1 <= s.y - 22);
+  const step = Math.max(1, Math.floor(corners.length / 8));
+  const around = corners.filter((_, i) => i % step === 0);
+  const spots = [0, 0.45, 0.7].flatMap((k) => (k ? around.map((c) => ({ x: mid.x + (c.x - mid.x) * k, y: mid.y + (c.y - mid.y) * k })) : [mid]));
+  const aside = [48, -48, 80, -80].map((dx) => ({ x: mid.x + dx, y: mid.y }));
+  return [...spots, ...aside].find(free) ?? mid;
+}
+
 /** Nút tròn giữa thiết diện: kéo theo hướng pháp tuyến để dời mặt cắt. Thân mặt không kéo được, để còn xoay hình. */
-export function CutHandle({ fig, id, rm, preview, done, T }: CutProps & { rm: RenderModel }) {
+export function CutHandle({ fig, id, rm, rings, preview, done, T }: CutProps & { rm: RenderModel; rings: ReadonlySet<string> }) {
   const start = useRef<{ x: number; y: number; offset: number; ax: number; ay: number; fig: FigureState } | null>(null);
-  const [held, setHeld] = useState(false);
+  const [pin, setPin] = useState<{ x: number; y: number } | null>(null);
   const name = [...fig.ids.face].find(([, v]) => v === id)?.[0];
   const plane = fig.planes.find((p) => p.id === name);
   const def = fig.doc.steps.find((x) => x.id === id)?.def;
   if (!plane || def?.t !== 'cut') return null;
   const mid = plane.poly.reduce<Vec3>((a, p) => [a[0] + p[0] / plane.poly.length, a[1] + p[1] / plane.poly.length, a[2] + p[2] / plane.poly.length], [0, 0, 0]);
   const at = rm.proj.project(mid);
+  // đang giữ thì đi theo thiết diện, không đổi chỗ đặt giữa chừng
+  const spot = pin ? { x: at.x + pin.x, y: at.y + pin.y } : handleSpot(rm, rings, fig.base.center, at, plane.poly.map((p) => rm.proj.project(p)));
   const down = (e: PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     const n = plane.plane.n;
     const tip = rm.proj.project([mid[0] + n[0], mid[1] + n[1], mid[2] + n[2]]);
     start.current = { x: e.clientX, y: e.clientY, offset: def.offset, ax: tip.x - at.x, ay: tip.y - at.y, fig };
     e.currentTarget.setPointerCapture(e.pointerId);
-    setHeld(true);
+    setPin({ x: spot.x - at.x, y: spot.y - at.y });
   };
   const move = (e: PointerEvent<HTMLButtonElement>) => {
     const s = start.current;
@@ -100,7 +125,7 @@ export function CutHandle({ fig, id, rm, preview, done, T }: CutProps & { rm: Re
   const up = () => {
     if (!start.current) return;
     start.current = null;
-    setHeld(false);
+    setPin(null);
     done();
   };
   return (
@@ -108,9 +133,9 @@ export function CutHandle({ fig, id, rm, preview, done, T }: CutProps & { rm: Re
       type="button"
       className="h3d-cut-handle"
       data-testid={T('cut', 'handle')}
-      data-held={held}
+      data-held={pin !== null}
       aria-label="Kéo để dời mặt cắt"
-      style={{ left: at.x, top: at.y }}
+      style={{ left: spot.x, top: spot.y }}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={up}

@@ -538,7 +538,7 @@ export function Figure3DViewer({
           onPointerCancel={onPointerUp}
           onContextMenu={(e) => e.preventDefault()} // chuột phải kéo là dời khung
         >
-          {rm && <Scene rm={rm} fig={figL} sel={sel} hl={hl} T={T} textbook={h3d.on} />}
+          {rm && <Scene rm={rm} fig={figL} sel={sel} hl={hl} T={T} textbook={h3d.on} rings={new Set(grips)} />}
           {rm &&
             rm.points
               .filter((p) => grips.includes(p.name))
@@ -548,7 +548,7 @@ export function Figure3DViewer({
               ))}
           {rm && shapes.length > 0 && <SolutionOverlay rm={rm} shapes={shapes} T={T} />}
         </svg>
-        {h3d.on && rm && cutPicked && <CutHandle rm={rm} fig={figL} id={cutPicked} preview={setFig} done={() => host().commit({ state: figL })} T={T} />}
+        {h3d.on && rm && cutPicked && <CutHandle rm={rm} rings={new Set(grips)} fig={figL} id={cutPicked} preview={setFig} done={() => host().commit({ state: figL })} T={T} />}
         {banner && (
           <div className="gv-banner" data-testid={T('banner')}>
             {banner}
@@ -795,7 +795,9 @@ function Scene({
   hl,
   T,
   textbook,
+  rings,
 }: {
+  rings: ReadonlySet<string>;
   /** Nét vẽ kiểu sách giáo khoa (lớp công cụ đợt 1): tia của góc, ô vuông ở chân, mảng liền, nhãn né nhau. */
   textbook: boolean;
   rm: RenderModel;
@@ -809,7 +811,7 @@ function Scene({
     const q = rm.proj.project(v);
     return { x: q.x, y: q.y };
   };
-  const dodged = textbook ? labelOffsets(rm.points, center) : null;
+  const dodged = textbook ? labelOffsets(rm.points, center, rings) : null;
   return (
     <g>
       {rm.axes.map((a) => (
@@ -866,7 +868,7 @@ function Scene({
         <MeasureDraw key={m.id} m={m} pr={pr} T={T} rays={textbook} />
       ))}
       {textbook &&
-        rightMarks(fig).map((mark, i) => <path key={i} className="gv-right" data-testid={T('right', i)} d={path([pr(mark[0]!), pr(mark[1]!), pr(mark[2]!)])} />)}
+        rightMarks(fig, pr).map((mark, i) => <path key={i} className="gv-right" data-testid={T('right', i)} d={path([pr(mark[0]!), pr(mark[1]!), pr(mark[2]!)])} />)}
       {rm.points.map((p, i) => {
         const selected = sel?.kind === 'point' && sel.id === p.name;
         let dx = p.x - center.x;

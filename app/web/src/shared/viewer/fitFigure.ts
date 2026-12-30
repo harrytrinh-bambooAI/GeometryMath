@@ -13,11 +13,11 @@ export function fitFigure(fig: FigureState, view: ViewState, w: number, h: numbe
     ...rm.circles.flatMap((c) => c.pts),
     ...balls.flatMap((b) => [{ x: b.x - b.r, y: b.y - b.r }, { x: b.x + b.r, y: b.y + b.r }]),
   ].map(rel);
-  // nhãn đặt cách điểm 16px, hướng ra ngoài tâm hình (như lớp vẽ)
+  // nhãn đặt cách điểm 22px (đủ thoát vòng tròn kéo), hướng ra ngoài tâm hình (như lớp vẽ)
   const c = rm.proj.project(fig.base.center);
   const labels = rm.points.map((p): FitLabel => {
     const l = Math.hypot(p.x - c.x, p.y - c.y) || 1;
-    return { at: rel(p), dx: ((p.x - c.x) / l) * 16, dy: ((p.y - c.y) / l) * 16, w: 12 * p.name.length + 6, h: 22 };
+    return { at: rel(p), dx: ((p.x - c.x) / l) * 22, dy: ((p.y - c.y) / l) * 22, w: 12 * p.name.length + 6, h: 22 };
   });
   return fitView(shape, labels, obstacles, w, h, view);
 }
