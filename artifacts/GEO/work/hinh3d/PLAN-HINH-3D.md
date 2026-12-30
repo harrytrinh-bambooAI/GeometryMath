@@ -1,5 +1,5 @@
 # Hình không gian: review và kế hoạch mở rộng tương tác
-Phiên bản: v1.01 · 2026-12-30 · (Delivery Lead) Jarvis Main
+Phiên bản: v1.02 · 2026-12-30 · (Delivery Lead) Jarvis Main
 
 ## 1. Mục tiêu (lời Harry, 30/12/2026)
 "Hãy review phần hình học không gian, và giúp tăng khả năng tương tác và thay đổi hình đa dạng nhất có thể, mở rộng hình dễ dàng và UI UX dễ dùng cho học sinh"; "học sinh có thể phóng to, thu nhỏ, di chuyển điểm, đổi điểm, lật hình, mặt phẳng cắt, nối điểm, mở rộng mặt phẳng, mở rộng hình, mở rộng hai mặt phẳng cắt nhau, tìm góc, hình dung đường, vẽ thêm, hình dung đường tiếp tuyến, mặt phẳng tiếp tuyến, song song, vuông góc, trung điểm, giao điểm, vân vân. Gần như là mọi thứ giống như điều khiển trong không gian vậy."
@@ -25,11 +25,11 @@ Lời này thắng hai dòng cũ của `STAGES-AFTER-MVP.md`: "Thiết diện đ
 | Song song, vuông góc | THIẾU | dựng đường và mặt phẳng song song, vuông góc |
 | Tiếp tuyến, mặt phẳng tiếp xúc | THIẾU; nón, trụ, cầu vẽ bằng vài đường tròn, chưa cắt được | mặt cong thật, tiếp tuyến, tiếp diện, thiết diện tròn |
 
-Điểm khó dùng: chọn công cụ rồi không có câu hướng dẫn bước kế; điện thoại chỉ có biểu tượng, không chữ; sáu thẻ hình mẫu không có hình minh hoạ; ba nút góc nhìn che góc phải khung hình; bài đang làm không lưu phần vẽ thêm (chờ Ben xác nhận).
+Điểm khó dùng: chọn công cụ rồi không có câu hướng dẫn bước kế; điện thoại chỉ có biểu tượng, không chữ; sáu thẻ hình mẫu không có hình minh hoạ; ba nút góc nhìn che góc phải khung hình; bài đang làm không lưu phần vẽ thêm (Ben đã xác nhận trong mã).
 
 ## 3. Nguyên tắc
 1. **Vật dựng nhớ cách dựng.** Kéo một điểm thì trung điểm, đường vuông góc, thiết diện, số đo tính lại ngay.
-2. **Bài được giao giữ nguyên hình của đề.** Đổi hình chỉ ở chế độ "Khám phá", có nhãn rõ và nút "Về hình của đề". Màn hình mẫu và tự học đổi thẳng.
+2. **Bài được giao giữ nguyên hình của đề.** Đổi hình chỉ ở chế độ "Khám phá", có nhãn rõ và nút "Về hình của đề". Màn hình mẫu đổi thẳng; bài tự học cũng có khoá lời giải nên theo luật như bài được giao.
 3. **Không lộ đáp số.** Đại lượng đề hỏi vẫn ẩn khi lời giải còn khoá, kể cả với công cụ góc mới và khi hình đã bị kéo.
 4. **Chọn vật trước, công cụ hợp với vật hiện ra sau**; mỗi bước có một câu hướng dẫn; mọi thao tác hoàn tác được; làm được bằng ngón tay trên màn 390.
 5. **Mọi loại hình dùng chung một bộ thao tác:** chóp, lăng trụ, hộp, nón, trụ, cầu, đáy tam giác, tứ giác (vuông, chữ nhật, thoi, bình hành, thang, thường), đa giác n cạnh. Công cụ không áp dụng được cho một loại hình thì không hiện, không báo lỗi.
@@ -54,3 +54,4 @@ Bật cho người dùng thật; thực tế ảo; nhiều người cùng dựng
 |---|---|---|---|
 | v1.00 | 2026-12-30 | 30/12/2026 18:05: review hiện trạng, chia bốn đợt | (Delivery Lead) Jarvis Main |
 | v1.01 | 2026-12-30 | 30/12/2026 18:09: nón, trụ, cầu, đa giác vào đợt 1; thêm thể tích, diện tích, toạ độ | (Delivery Lead) Jarvis Main |
+| v1.02 | 2026-12-30 | 30/12/2026 18:17: sửa theo TECH-HINH-3D v1.00: bài tự học theo luật Khám phá. Đợt 1 = 13 thẻ H1-01…13 ở TECH mục 8 | (Delivery Lead) Jarvis Main |
