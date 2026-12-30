@@ -1,5 +1,5 @@
 # Kết quả đợt B12: dạng còn thiếu và đề AI soạn 100 %
-Phiên bản: v0.11 · 2026-12-30 · (Delivery Lead) Jarvis Main · bản đang làm, vòng 3 chưa có số
+Phiên bản: v1.00 · 2026-12-30 · (Delivery Lead) Jarvis Main · đủ ba vòng
 
 Luật và danh sách bài khoá trước khi chạy: `../PLAN-AI-SOAN-DE.md` v1.24 mục B12. Chuẩn vòng 1, 2 là đáp án tài liệu đã soát, không phải đáp án của AI soạn.
 
@@ -39,8 +39,36 @@ Số 707/710 của đợt B11 đo bằng bản lệnh trước; bản mới chư
 | Lời giải đúng từng bước | 38/38 | 41/42 (TD18 thiếu giả thiết) |
 | Dùng ngay | 32/38 | 38/42 |
 
+## 5. Vòng 3: AI soạn 100 %, 210 yêu cầu
+206/210 yêu cầu ra câu. Không ra: TS022 (bước mô tả coi là hình phẳng), TS053, TS137, TS204 (AI báo thiếu dữ kiện dù được tự chọn số).
+
+QC chỉ nhận chữ đề, tự giải và nộp, rồi mới mở đáp án và đọc từng bước. Trong phiếu có 21 câu cố ý làm sai, không báo trước; QC loại đủ 21/21, nên kết quả soát dùng được (ngưỡng 90 %). Bảng chấm từng câu: `QC-V3-B12.jsonl`.
+
+| Dạng | Ra câu | Đáp án đúng | Lời giải đúng | Đúng mức | Đạt trọn /30 | Số phụ /30 | Kết luận (≥ 27, 0 đáp án sai) |
+|---|---|---|---|---|---|---|---|
+| C.VEC.LUC hợp lực, cân bằng, công | 30 | 30 | 29 | 28 | 27 | 28 | ĐẠT |
+| O.MC mặt cầu Oxyz | 30 | 30 | 30 | 28 | 27 | 28 | ĐẠT |
+| C.SS.DT-DT hai đường thẳng song song | 30 | 30 | 30 | 25 | 25 | 29 | chưa đạt |
+| C.KC.DT-SS khoảng cách hai đường song song | 29 | 29 | 29 | 24 | 24 | 27 | chưa đạt |
+| C.VT.THUA-NHAN tính chất thừa nhận | 29 | 29 | 29 | 23 | 23 | 28 | chưa đạt |
+| O.VEC vectơ Oxyz | 29 | 29 | 29 | 24 | 23 | 26 | chưa đạt |
+| C.MC.NOI mặt cầu nội tiếp, tiếp xúc | 29 | 29 | 29 | 20 | 20 | 28 | chưa đạt |
+| **Tổng** | **206/210** | **206/206** | **205/206** | **172/206** | **169/210** | **194/210** | 2/7 dạng |
+
+- "Số phụ" bỏ qua câu lệch mức mà QC cho là do lời yêu cầu định sẵn bài; chỉ để đọc, không dùng kết luận.
+- Đúng mức theo mức xin: NB-TH 60/69, VD 80/89, VDC 32/48. 34 câu lệch: 23 dễ hơn, 11 khó hơn; 26 do lời yêu cầu, 8 do bước soạn (QC xếp).
+- QC xếp loại: 165 dùng ngay, 40 sửa nhỏ, 1 không dùng (TS104: ý b bước 3 viết sai chiều lực rồi tự sửa, đáp án vẫn đúng). Dò từ khoá cả 206 câu: không câu nào khác cùng kiểu. TS195 có câu chữ thừa, toán đúng.
+- Trùng: máy gắn cờ 9 câu; Jarvis đọc từng cặp, chỉ giống phần dựng hình, câu hỏi khác, nên không trừ. Một người đọc.
+- 0/206 đáp án sai: tỉ lệ sai thật (tin cậy 95 %) vẫn có thể tới 1,4 %; với từng dạng 30 câu là khoảng 10 %.
+
+## 6. Giới hạn
+- QC là agent AI, mỗi câu một người chấm; xếp mức là phán đoán, nhiều câu nằm ở ranh giới. Chưa có giáo viên đọc, nên hai dạng trên chỉ "đạt vòng máy và QC" (luật 6). C.VEC.LUC mang thêm nhãn "chưa có bài đối chiếu" (vòng 2 chỉ 8/9).
+- Chưa đo trong app; app vẫn dùng lệnh cũ. Bộ lệnh mới chưa chạy lại trên cả 710 bài thật của đợt B11.
+- Chi phí đợt B12: 23,07 đô (sổ 76,18 lên 99,25).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v0.10 | 2026-12-30 | 30/12/2026 17:12: vòng 1, vòng 2, hai lượt dượt | (Delivery Lead) Jarvis Main |
 | v0.11 | 2026-12-30 | 30/12/2026 17:17: người thứ hai soát vòng 1, 2; đủ 6 bài kho | (Delivery Lead) Jarvis Main |
+| v1.00 | 2026-12-30 | 30/12/2026 17:37: vòng 3 đủ 7 lô QC, kết luận từng dạng | (Delivery Lead) Jarvis Main |
