@@ -1,120 +1,142 @@
 # Thử đợt 1 màn dựng hình không gian
-Phiên bản: v1.00 · 2026-12-31 · (Tester) Helen · thẻ K-GEOH3D58
+Phiên bản: v1.01 · 2026-12-31 · (Tester) Helen · thẻ K-GEOH3D65 (lượt trước K-GEOH3D58)
 
-**CHƯA NÊN xin duyệt bật.** Phép toán và công cụ chạy tốt, nhưng trên điện thoại còn hai lỗi mức cao mà học sinh gặp ngay: mở "Lời giải" thì hình và thanh công cụ đè lên chữ (L1); chạm vào mặt đang thấy thì chọn mặt khuất phía sau (L2). Sửa L1, L2 (nên kèm L3, L4) rồi xin duyệt.
+**NÊN xin duyệt bật.** Không còn lỗi mức cao. Lỗi L1–L9 đã hết (còn một chi tiết nhỏ của L7). Lỗi mức vừa còn lại (N1: đường giao tuyến trong Oxyz viết bằng số lạ) không làm em mất bài, số vẫn đúng về toán. Cờ tắt giờ chỉ khác trước ở luật khoá số đo và nút "Đăng xuất".
+Kết luận này không gồm việc lách đáp số: `LACH-DAP-SO.md` v1.05 còn ghi CHƯA KÍN ở bản `6345147e`; L11, L12 đã vá ở `a00ddcad`, ca tự động đạt, chưa có lượt QC thử lách lại.
 
-Ô của bảng: **Đạt** 135 · **Lỗi** 21 · **Chưa có** 18 · chưa thử (?) 38 · không áp dụng (–) 39. Trong bảng: Đ = đạt, L + số = lỗi ở mục 2, C = chưa có.
+Ô của bảng (248): **Đạt** 185 · **Lỗi** 0 · **Chưa có** 24 · chưa thử (?) 0 · không áp dụng (–) 39.
 
 ## 0. Bản đã thử
-- Bản HEAD tách riêng, cổng 54375 / 6435 / 8535 / 5535, cờ `geo.h3d = 1`, không gọi AI. Chromium, khổ 390×844 và 1366×768.
-- Bấm thử: mã app `6345147e` (ca thử lấy ở `5a0006c4`). Trong lúc thử có `a00ddcad` (K-GEOH3D59) vá L11, L12 lộ đáp số: đã build lại `564b7c75`, chạy lại `h3d-*`, `lock-asked`, `measure` trên Chromium: 133/133 đạt.
-- "Đ" nghĩa là đạt ở cả hai khổ. Số được so với số tự tính (công thức tay, script vectơ riêng trên toạ độ đỉnh), không lấy số của app làm chuẩn.
+- Bản HEAD tách riêng `44eab961` (có `4ec557fe` K-GEOH3D64), cổng 54375 / 6435 / 8535 / 5535, không gọi AI. Chromium 390×844 và 1366×768; WebKit và điện thoại giả lập trong ca tự động. L1–L9 và 33 ô "?" được bấm trên `44eab961`.
+- Số so với số tự tính (công thức tay trên toạ độ), không lấy số của app làm chuẩn. "Đ" là đạt.
+- Script bấm thử: `/Users/harry/.claude/jobs/74cc88b7/tmp/helen-h65/zz-scripts/`. Ảnh: `.../helen-h65/anh/`.
 
 ## 1. Thao tác × hình
 | Thao tác | Chóp | Tứ diện | Lăng trụ | Hộp | Nón | Trụ | Cầu | Oxyz |
 |---|---|---|---|---|---|---|---|---|
 | Phóng to, thu nhỏ | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
 | Xoay, lật, nhìn các phía | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
-| Di chuyển điểm trên cạnh (kéo) | Đ | Đ | Đ | Đ | Đ | Đ | Đ | ? |
+| Di chuyển điểm trên cạnh (kéo) | Đ | Đ | Đ | Đ | Đ | Đ | Đ | C |
 | Kéo đỉnh, đổi kích thước, hoàn tác | Đ | Đ | Đ | Đ | Đ | Đ | Đ | – |
-| Đổi loại hình, kiểu đáy | Đ | ? | ? | ? | ? | ? | ? | – |
-| Đổi tên, ẩn, xoá, hoàn tác | Đ | Đ | Đ | Đ | Đ | Đ | Đ | ? |
-| Tải lại trang còn nguyên (Khám phá) | L4 | L4 | L4 | L4 | L4 | L4 | L4 | Đ |
+| Đổi loại hình, kiểu đáy | Đ | Đ | Đ | Đ | Đ | Đ | Đ | – |
+| Đổi tên, ẩn, xoá, hoàn tác | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
+| Tải lại trang còn nguyên (Khám phá) | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
 | Nối điểm, vẽ thêm đoạn | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
-| Trung điểm | Đ | Đ | Đ | Đ | Đ | Đ | Đ | C |
-| Chia tỉ lệ | L8 | L8 | L8 | L8 | ? | ? | ? | C |
-| Giao điểm, giao tuyến | Đ | Đ | Đ | Đ | – | – | – | ? |
+| Trung điểm | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
+| Chia tỉ lệ | Đ | Đ | Đ | Đ | Đ | Đ | Đ | C |
+| Giao điểm, giao tuyến | Đ | Đ | Đ | Đ | – | – | – | Đ |
 | Mở rộng cạnh, mặt | Đ | Đ | Đ | Đ | Đ | Đ | Đ | – |
-| Mở rộng hai mặt phẳng cắt nhau | Đ | Đ | Đ | Đ | – | – | – | C |
-| Mặt phẳng qua ba điểm | Đ | Đ | Đ | Đ | ? | ? | ? | C |
+| Mở rộng hai mặt phẳng cắt nhau | Đ | Đ | Đ | Đ | – | – | – | Đ |
+| Mặt phẳng qua ba điểm | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
 | Cắt khối, kéo mặt cắt | Đ | Đ | Đ | Đ | Đ | Đ | Đ | – |
 | Tách khối, trải phẳng hình | C | C | C | C | C | C | C | – |
-| Chạm chọn đúng mặt đang thấy | L2 | L2 | L2 | L2 | – | – | – | – |
-| Chọn cạnh bên ở góc nhìn mở đầu | Đ | Đ | L2 | L3 | – | – | – | – |
+| Chạm chọn đúng mặt đang thấy | Đ | Đ | Đ | Đ | – | – | – | – |
+| Chọn cạnh bên ở góc nhìn mở đầu | Đ | Đ | Đ | Đ | – | – | – | – |
 | Đo độ dài, khoảng cách | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
-| Góc ba điểm | Đ | Đ | Đ | Đ | Đ | Đ | – | C |
+| Góc ba điểm | Đ | Đ | Đ | Đ | Đ | Đ | – | Đ |
 | Góc đường-đường, đường-mặt, mặt-mặt | Đ | Đ | Đ | Đ | – | – | – | Đ |
-| Song song, vuông góc, hình chiếu | Đ | Đ | Đ | Đ | ? | ? | ? | ? |
-| Đường cao, trung tuyến, phân giác, trung trực | Đ | Đ | Đ | Đ | ? | ? | ? | C |
-| Trọng tâm, trực tâm | Đ | Đ | Đ | Đ | ? | ? | ? | C |
-| Đường tròn nội tiếp, ngoại tiếp | Đ | Đ | Đ | Đ | ? | ? | ? | C |
-| Mặt cầu ngoại tiếp, nội tiếp | Đ | Đ | Đ | Đ | C | C | – | ? |
+| Song song, vuông góc, hình chiếu | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
+| Đường cao, trung tuyến, phân giác, trung trực | Đ | Đ | Đ | Đ | Đ | Đ | Đ | C |
+| Trọng tâm, trực tâm | Đ | Đ | Đ | Đ | Đ | Đ | Đ | C |
+| Đường tròn nội tiếp, ngoại tiếp | Đ | Đ | Đ | Đ | Đ | Đ | Đ | C |
+| Mặt cầu ngoại tiếp, nội tiếp | Đ | Đ | Đ | Đ | C | C | – | C |
 | Đường sinh, đường tròn song song, cung | – | – | – | – | Đ | Đ | Đ | – |
 | Tiếp tuyến, mặt phẳng tiếp xúc tại điểm | – | – | – | – | Đ | Đ | Đ | – |
-| Tiếp tuyến từ điểm ngoài | – | – | – | – | ? | ? | L6 | – |
-| Thể tích, diện tích | Đ | Đ | Đ | Đ | Đ | Đ | Đ | C |
-| Toạ độ điểm (nhập, đọc, khoảng cách) | ? | ? | ? | ? | ? | ? | ? | Đ |
+| Tiếp tuyến từ điểm ngoài | – | – | – | – | C | C | Đ | – |
+| Thể tích, diện tích | Đ | Đ | Đ | Đ | Đ | Đ | Đ | Đ |
+| Toạ độ điểm (nhập, đọc, khoảng cách) | C | C | C | C | C | C | C | Đ |
 
-Số đã đối chiếu (mọi số khớp): độ dài, sáu loại khoảng cách, góc ba điểm, góc đường-đường / đường-mặt / mặt-mặt, nhị diện của chóp; thể tích và diện tích 7 hình, 9 kiểu đáy chóp; thiết diện; chân đường cao, trung tuyến, phân giác, trọng tâm, trực tâm, tâm nội / ngoại tiếp; cầu nội / ngoại tiếp; đường sinh, cung; tiếp tuyến và mặt tiếp xúc (vuông góc bán kính); toạ độ Oxyz (√17, √11, 2√3, 2/3, 4/3, √5, 4, góc hai mặt 90°); giao điểm hai trung tuyến.
+Ô "?" đã bấm, số khớp: mặt cong (nón S, O, M; trụ O, O′, M; cầu O, M, N trên mặt): chia 1:2, mặt phẳng qua ba điểm, song song, vuông góc, hình chiếu (nón H(1,2; 0; 0,6)), đường cao, trung tuyến, phân giác, trọng tâm, tâm ngoại tiếp. Đổi loại hình rồi đổi lại và đổi kiểu đáy: đúng đỉnh, đúng toạ độ.
 
-Ghi chú cho ô "C": Oxyz chỉ nhập được điểm, vectơ, đường, mặt phẳng (bằng phương trình), mặt cầu. Gõ `(ABC)`, "trung điểm AB", "mặt phẳng qua A, B, C" đều không nhận; chọn ba, bốn điểm chỉ ra khoảng cách của hai điểm cuối, không có diện tích, thể tích tứ diện (ảnh `anh/L5-oxyz.png`).
+Ô "C" còn lại:
+- Tách khối, trải phẳng (7 ô): chưa có.
+- Toạ độ điểm trên 7 hình: nút "Trục Oxyz" chỉ vẽ ba trục, không có bảng hay số toạ độ điểm (UX mục 10 xếp bảng toạ độ vào đợt 2).
+- Tiếp tuyến từ điểm ngoài với nón, trụ: không có nút.
+- Mặt cầu ngoại tiếp, nội tiếp của nón, trụ: không có. Oxyz: ngoại tiếp tứ diện có, nội tiếp chưa.
+- Oxyz: chia tỉ lệ, điểm chạy trên đoạn (điểm tự do thì kéo được theo trục), đường cao / trung tuyến / phân giác, trực tâm (trọng tâm có), đường tròn nội / ngoại tiếp.
 
-## 2. Lỗi
-Ảnh nằm trong `/Users/harry/.claude/jobs/74cc88b7/tmp/helen-h58/anh/`.
+## 2. L1–L9 (thử lại đúng bước cũ, 390 và 1366)
+| # | Lỗi cũ | Nay | Thấy gì |
+|---|---|---|---|
+| L1 | Hình và thanh công cụ đè lời giải | **Đã hết** | 390: không vật nào đè chữ, có nút đóng, chỗ đọc 255 px (cao 844), 166 px (cao 664), cuộn được tới cuối |
+| L2 | Chạm mặt thấy, chọn mặt khuất | **Đã hết** | Lăng trụ 5/5 chỗ ra BCC′B′; chóp SAB (khuất) ra SBC hoặc cạnh SB, đều ở phía trước |
+| L3 | Hộp: C′ đè lên AA′ | **Đã hết** | Góc mở đầu không còn chồng; giữa AA′ có B′C′ (cạnh phía trước) đi ngang là đúng |
+| L4 | Khám phá tải lại mất hình | **Đã hết** | 7/7 hình còn nguyên điểm và số đo |
+| L5 | Oxyz thiếu (ABC), trung điểm, thể tích, giao tuyến | **Đã hết** | Có cả; xem mục 4 |
+| L6 | Cầu: tiếp tuyến không vẽ đoạn | **Đã hết** | Vẽ đoạn O′H, bán kính OH, kèm câu "vô số tiếp tuyến" |
+| L7 | 390: nút "Đo góc", "Đo khoảng cách" bị khuất | **Hết phần chính** | Hai nút nằm trong tầm mắt. "Chọn vật phía sau" khi đang chọn một mặt vẫn phải bấm › ở 390 (mức thấp, ít cần hơn vì L2 đã hết) |
+| L8 | "Chia tỉ lệ" phải bấm hai lần | **Đã hết** | Ra ngay ô m : n |
+| L9 | Thiếu thanh "Vị trí" | **Đã hết** | Có thanh, phím mũi tên chạy điểm, hoàn tác từng nấc |
 
+## 3. Lỗi mới
 | # | Mức | Bước tái hiện | Mong đợi | Thực tế | Ảnh |
 |---|---|---|---|---|---|
-| L1 | Cao | 390, cờ bật, HKG-01 đã mở lời giải, chạm "Lời giải" | Lời giải thế chỗ thanh công cụ, có nút đóng (UX mục 12) | Hình và thanh công cụ dính đè lên lời giải, che "Bước 1"; chỉ còn khe khoảng 180 px để đọc; không có nút đóng | `L1-loi-giai-390.png` (ba ảnh đầu) |
-| L2 | Cao | Lăng trụ, góc nhìn mở đầu, chạm trong mặt trước BCC′B′ tại 4 chỗ | Chọn BCC′B′ (mặt gần mắt, UX mục 3 luật 4) | 3/4 chỗ chọn ABB′A′ hoặc ACC′A′ ở phía sau; tâm mặt trúng cạnh khuất AA′. Chóp: chạm tâm SAB chọn SAB (khuất), không chọn SBC | `L2-cham-mat-truoc-lang-tru.png`, `L2b-lang-tru-mac-dinh.png` |
-| L3 | Vừa | Hình hộp, góc nhìn mở đầu, chạm cạnh AA′ | Chọn cạnh AA′ | AA′ và CC′ chồng nhau trên màn, C′ nằm đúng trên AA′: chạm ra điểm C′ (ở cả hai khổ) | `L3-hop-canh-che.png` |
-| L4 | Vừa | `/hs/kham-pha/pyramid`: đổi đáy chữ nhật 3×2, cao 4, dựng M, mặt (ABM), đo SC; tải lại | Còn nguyên | Mất hết, về chóp vuông 2×2; không báo trước. Bài được giao thì còn; Oxyz còn. TECH 7.4 chỉ yêu cầu lưu theo bài, nên PO quyết | `L4a-truoc-tai-lai.png`, `L4b-sau-tai-lai.png` |
-| L5 | Vừa (chưa có) | Oxyz: nhập A, B, C rồi tìm mặt phẳng (ABC), trung điểm, thể tích ABCD; chọn hai mặt phẳng cắt nhau | Dựng và đọc được | Không có phép nào; hai mặt chỉ báo "cắt nhau" và góc, không vẽ giao tuyến | `L5-oxyz.png` |
-| L6 | Vừa | Cầu: điểm trên mặt, "Điểm ngoài cầu", chọn điểm đó và mặt cầu, "Tiếp tuyến từ điểm" | Thấy đường tiếp tuyến | Chỉ sinh tiếp điểm H (đúng: OH = 2, OH vuông góc O′H), không vẽ đoạn O′H | `L6-tiep-tuyen-khong-co-duong.png` |
-| L7 | Vừa | 390: chọn S, A, B rồi tìm "Đo góc"; chọn A, C tìm "Đo khoảng cách" | Thấy nút | Nút nằm ngoài khung, phải bấm ›; "Chọn vật phía sau" (cách chữa L2) cũng khuất ở 390 | `L7-nut-khuat-390.png` |
-| L8 | Thấp | Chọn cạnh SB, "Chia tỉ lệ" | Ra ô tỉ số | Hiện bảng cũ đè lên hình, phải bấm "Chia tỉ lệ" lần nữa. Kết quả 1:2 đúng | `L8-chia-ti-le.png` |
-| L9 | Thấp | Chọn điểm chạy | Thanh trượt "Vị trí" (UX mục 6) | Không có; vẫn kéo được. Đã biết: SOAT-UX U-11, để đợt sau | `L9-diem-chay-khong-thanh-truot.png` |
+| N1 | Vừa | Oxyz: nhập `x = 0`, `y = 0`; chọn hai mặt; "giao tuyến"; đọc thẻ đường vừa dựng | `x = 0; y = 0; z = t`, vectơ (0; 0; 1) | Thẻ hai mặt ghi `z = −1/2 + t`, thẻ đường ghi `z = −10 + t`, vectơ (0; 0; 20). Với `x+y+z−1=0` và `x−y+2z−3=0`: `≈ x = −7,52 + 3t…`, vectơ (30√14/7; −10√14/7; −20√14/7) | `anh/N-giao-tuyen-xap-xi.png` |
+| N2 | Thấp | Oxyz có D và (ABC): gõ `D đối xứng qua (ABC)`, hoặc `A đối xứng qua (P)` | Dựng điểm đối xứng (TECH 2.6b liệt kê cách gõ này) | "Chưa hiểu câu này"; câu báo cũng không nêu mẫu đối xứng. Gõ `E là đối xứng của D qua (ABC)` hoặc bấm nút thì được | `anh/N-doi-xung.png` |
+| N3 | Thấp | 390, Oxyz: gõ câu sai dạng chữ | Đọc trọn câu báo | Dòng cuối (S(ABC), V(ABCD)) bị cắt nửa | `anh/N-doi-xung.png` |
+| N4 | Thấp | Chóp, cạnh SB, "Chia tỉ lệ" 1000000 : 1; hoặc kéo thanh "Vị trí" hết cỡ | Báo điểm trùng đỉnh | Sinh điểm mới đè đúng lên đỉnh, không báo gì; hoàn tác gỡ được | `anh/n-end-390.png` |
+| N5 | Thấp | Khám phá tứ diện, bảng "Hình", chọn đáy "Lục giác đều" | Tứ diện không có kiểu đáy này | Ra hình chóp lục giác ở trang tứ diện | `anh/t-tetra.png` |
 
-Đã biết, để đợt sau: U-12 (không có "Thử 1/3…"), U-16. L11, L12 (lộ đáp số HKN-50, L12 có cả khi cờ tắt): đã vá ở `a00ddcad`, ca màn đạt trên Chromium.
+Không thấy lỗi ở (mỗi mục đã bấm):
+- Hình lưu ở Khám phá: đổi loại hình rồi đổi lại vẫn còn; tải lại đúng hình; "Làm lại từ đầu" hỏi lại rồi xoá hẳn; đăng xuất (390, 1366) hỏi xác nhận, xoá mọi nháp, người khác đăng nhập thấy hình sạch; 11 kiểu nháp hỏng đều mở hình mới, không lỗi trang.
+- Lời giải 390: ngắn, dài (nhân nội dung), đang khoá đều đọc được, có nút đóng. Xoay ngang 844×390 chuyển sang bố cục cột, đọc được bằng cuộn cả trang (hình chỉ thấy một phần, phải cuộn).
+- Thanh "Vị trí"; ô tỉ số (0, âm, trống, chữ đều báo "Giá trị phải là số lớn hơn 0.", `1,5` nhận).
+- Vật nhỏ sát nhau: năm điểm cách nhau 8–9 px, chạm đâu chọn đó, "Chọn vật phía sau" đổi sang điểm kề.
 
-## 3. Ba kịch bản trọn (390)
-| Kịch bản | Kết quả |
+## 4. Oxyz: phép trong bảng 2.6b (390 và 1366 cho số như nhau)
+| Đang chọn | Đã thấy (khớp số tự tính) |
 |---|---|
-| HKG-01 được giao, từ mở tới lời giải | Đạt về số: SD = a√2, AD = a hiện; góc SDA khoá kèm câu báo; tải lại còn đoạn và số đo; mở bài thì hiện 45° (đúng) và lời giải 3 bước. Phần đọc lời giải vướng L1 |
-| Tự dựng ở Khám phá (chóp đáy 3×2, cao 4) | V = 8, đáy 6, xung quanh 20,91, toàn phần 26,91, SC = 4,39 (đúng); hoàn tác 3, làm lại 3 đạt; **tải lại mất hết (L4)** |
-| Bài toạ độ Oxyz | d(I, (P)) = 4 (đúng), mặt cầu R = 4 đọc được phương trình, tải lại còn đủ 3 vật |
+| Hai điểm | 2√2, trung điểm (2; 2; 2), vectơ (2; 0; −2), đoạn, đường, trung trực x − z = 0, cầu đường kính R² = 2, đối xứng (5; 2; −1) |
+| Ba điểm | S = 7/2; góc 81,9°, 60,3°, 37,9°; G(1/3; 2/3; 1); 6x + 3y + 2z − 6 = 0; ba cạnh |
+| Bốn điểm | V = 1, không đồng phẳng, tâm (1/2; 1; 3/2), R = √14/2, sáu cạnh |
+| Điểm + đường | √5, H(3; 0; 0), đối xứng, song song, vuông góc, mặt x − 3 = 0, mặt chứa cả hai 2y − z = 0 |
+| Điểm + mặt | 7/3, H(20/9; −5/9; 4/9), đối xứng, mặt song song x + 2y + 2z − 9 = 0, đường vuông góc |
+| Đường + mặt | góc 70,5°, giao (3; 2; 4), mặt vuông góc x − y − 1 = 0 |
+| Hai mặt | góc 54,7°, giao tuyến đúng phương và đi qua đúng đường (cách viết: N1) |
+| Điểm + cầu; mặt + cầu; hai cầu | tiếp xúc x + 2y + 2z − 9 = 0; đường tròn tâm (0; 0; 3), r = 4; tâm (3; 0; 0), r = 4 |
+| Hai đường | chéo (d = 2, 90°, vuông góc chung và hai chân, hai mặt z = 0, z = 2), cắt (1; 0; 0), song song (d = 3, mặt z = 0); trường hợp không dựng được thì báo bằng lời |
+| Đường + cầu | hai giao điểm (±3; 0; 0), tiếp xúc (0; 3; 0) |
+| Điểm + hai đường | đường cắt cả hai, mặt z − 1 = 0 |
+| Gõ tắt | (ABC), mp(ABD), trung điểm, trọng tâm, hình chiếu, d = 6/7, S(ABC) = 7/2, V(ABCD) = 1 đạt; "đối xứng qua" trượt (N2) |
+| Sửa, giữ | kéo theo trục, đổi tên, ẩn, xoá, hoàn tác, tải lại còn nguyên |
 
-## 4. Cờ tắt so với trước đợt hình 3D (`fdef0175`)
-Chụp song song hai bản web trên cùng máy chủ: bài được giao, tự học, hình mẫu, khám phá, giáo viên "Xem như học sinh". **Không giống hệt trước**, ngoài luật khoá số đo còn:
-1. Ba nút "Nhìn từ trước / Nhìn từ trên / Xoay tự do" thành nút khối "Góc nhìn" (390 chỉ có biểu tượng), thêm "Vừa khung", phóng / thu; cả màn giáo viên.
-2. Nón, trụ, cầu vẽ khối tô bóng thay vì vài đường tròn.
-3. Hình mẫu có vòng tím, kéo được đỉnh và bán kính.
-4. Có nút "Đăng xuất" (thẻ khác: K-GEOH3D49). Ở 390 tiêu đề thành hai dòng, khung thấp hơn, hàng Gợi ý / Lời giải bị thanh dưới che nhiều hơn.
-5. Luật khoá: góc trung gian SAD = 90° của HKG-01 nay cũng khoá.
+## 5. Cờ tắt so với trước đợt hình 3D (`fdef0175`)
+So hai bản web trên cùng máy chủ, 390 và 1366: bài được giao, tự học, hình mẫu (nón, chóp), Khám phá (chóp, cầu), Oxyz, giáo viên "Xem như học sinh". Nút và chữ giống hệt, trừ:
+1. Luật khoá: góc trung gian SAD của HKG-01 trước ra 90°, nay khoá (cả màn giáo viên xem trước); câu báo đổi theo.
+2. Nút "Đăng xuất" (K-GEOH3D49). Ở 390 dòng đầu trang thành hai dòng, khung tụt xuống, hàng Gợi ý / Lời giải / Hỏi bị thanh dưới che một phần.
 
-Cần PO biết 1-3 trước khi phát hành, vì chúng tới học sinh dù chưa bật cờ.
+Ba khác biệt lượt trước (nút góc nhìn, khối tô bóng, vòng tím kéo đỉnh) đã hết: nay chỉ có khi bật cờ.
 
-## 5. Ca tự động (app `6345147e`, ca `5a0006c4`, không cho chạy lại)
+## 6. Ca tự động (`44eab961`, không cho chạy lại trong lượt)
 | Nhóm | Đạt / chạy |
 |---|---|
 | `e2` api + Chromium | 21/21 |
-| `e3` api + Chromium (gồm `h3d-*`) | 179/179 |
+| `e3` api + Chromium (gồm `h3d-*`) | 202/203 |
 | `e6` + `logout.ui` api + Chromium | 102/102 |
-| `h3d-*`, `lock-asked` WebKit | 122/123 |
-| `e2`, `e3`, `e6` điện thoại (iPhone, Pixel) | 39/40 |
-| **Tổng** | **463/465, 2 đỏ** |
+| `h3d-*`, `lock-asked` WebKit | 146/147 |
+| `e2`, `e3`, `e6` điện thoại (iPhone, Pixel; gồm TC-GEO-0345: đạt) | 39/40 |
+| **Tổng** | **510/513, 3 đỏ** |
 
-Ca đạt gồm cả ca `test.fail` của lỗ L11, L12 (đỏ có đánh dấu ở bản đó).
-- `lock-asked` "HKG-01: chuỗi dựng nhiều bước", WebKit: **chập chờn** (chạy lại nguyên bản 2/5 đạt; Chromium đạt). Số vẫn khoá khi phép đo chạy được; bước đo góc GSA đôi lúc không ghi nhận. QC xem lại nhịp của ca.
-- TC-GEO-0345 (`phone.iphone.spec.ts`), đỏ 3/3: **kỳ vọng cũ**, còn đòi "góc SAD = 90°". TC-GEO-0332 đã sửa theo luật mới, bản iPhone thì chưa.
-
-## 6. Dễ dùng: số lần chạm (390, từ lúc chưa chọn gì)
-| Việc | Lần chạm | Chỗ phải đoán |
+| Ca đỏ | Chạy lại 5 lượt | Phân loại |
 |---|---|---|
-| Nối hai điểm | 3 | Không |
-| Trung điểm | 2 | Không |
-| Cắt khối | 1-2 | Nút bị cắt ở mép, chỉ thấy "Cắ" |
-| Đo góc ba điểm | 4 + 1-2 lần › | Nút khuất; thứ tự chạm: đỉnh góc là điểm thứ hai |
-| Khoảng cách | hai điểm 3 + ›; điểm-mặt 3 | Chạm mặt hay trúng mặt sau (L2) |
-| Giao tuyến | 3 | Như trên |
-| Đường cao | 5 (ba đỉnh, nút, chọn đỉnh) | Không có "đường cao" khi mới chọn một đỉnh và một mặt; phải dùng "Hình chiếu" |
-| Kéo đỉnh | Hình mẫu: 1 lần kéo; bài được giao: bấm "Khám phá" rồi kéo | Vòng tím đủ rõ |
+| `h3d-kept` (Chromium): không thấy nút kéo tự do | 5/5 đạt | Chập chờn: chạm ngay sau khi đóng bảng, hình đang căn lại |
+| `lock-asked` HKN-50 "hình chiếu A lên mặt phẳng chứa SC" (WebKit) | 3/5 đạt | Chập chờn: trượt ở bước dựng mặt phẳng, trước bước kiểm khoá; không lộ số. QC xem lại nhịp ca |
+| `drag.iphone` kéo đỉnh S | 0/5; thêm bật cờ thì 5/5 đạt | Kỳ vọng cũ: ca chưa bật cờ, kéo đỉnh đã về sau cờ (`d469432f`). QC sửa ca |
 
-## 7. Chưa thử
-Điện thoại thật, Safari thật, bàn phím ảo, trình đọc màn hình, độ mượt trên máy yếu (DO-MUOT ghi chưa đạt 16 ms); các ô "?"; trình chiếu; AI dựng hình; L1 trên Gợi ý và Hỏi; ca WebKit cho bản `564b7c75`.
+## 7. Dễ dùng: số lần chạm (390)
+Thay đổi so với lượt trước: chia tỉ lệ bớt một lần chạm (L8); đo góc, đo khoảng cách không còn phải bấm › (L7); chạm mặt trúng mặt đang thấy (L2). Các số còn lại như v1.00: nối hai điểm 3, trung điểm 2, giao tuyến 3, đường cao 5.
 
-Ảnh chọn để gửi chủ sản phẩm: `/Users/harry/.claude/jobs/74cc88b7/tmp/helen-h58/so.png`.
+## 8. Chưa thử
+Điện thoại thật, Safari thật, bàn phím ảo, trình đọc màn hình, độ mượt trên máy yếu (DO-MUOT ghi chưa đạt 16 ms); trình chiếu; AI dựng hình; lách đáp số; bài lời giải thật rất dài (chỉ thử bằng nội dung nhân bản).
+
+Ghi chú lượt chạy:
+- Một lệnh nạp `h3d_phone.sql` của tôi đã chạy nhầm vào `geo_e2e` cổng 54329 (ngoài phạm vi; nạp thêm hai lớp, hai học sinh, một bài thử; không xoá gì). Ca tự động của checkout đó tự đặt lại CSDL này khi chạy.
+- Giữa lượt ổ đĩa đầy (còn 716 MB); tôi xoá bản sao tạm do mình tạo rồi chạy tiếp.
+
+Ảnh chọn để gửi chủ sản phẩm: `/Users/harry/.claude/jobs/74cc88b7/tmp/helen-h65/so.png`.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-31 | Thử lại sau khi sửa L1–L9 và Oxyz: nên xin duyệt; 0 ô "?"; lỗi mới N1–N5; 510/513 ca | (Tester) Helen |
 | v1.00 | 2026-12-31 | Bản đầu: thử trọn đợt, chưa nên xin duyệt | (Tester) Helen |
