@@ -1,0 +1,210 @@
+{"ma": "TS001", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "NB-TH", "loi": "TN mức nhận biết thôi nhé: lăng trụ đứng đáy hình thoi, hỏi hai cạnh bên kề nhau cách nhau bao xa."}
+{"ma": "TS002", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "NB-TH", "loi": "Trắc nghiệm thông hiểu: hình chóp đáy hình vuông, cạnh bên vuông góc đáy, tính khoảng cách giữa hai cạnh đáy đối nhau."}
+{"ma": "TS003", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "NB-TH", "loi": "tn 11 nb: lang tru tam giac deu, k/c giua 2 canh ben"}
+{"ma": "TS004", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "VD", "loi": "Một câu TN vận dụng: hình hộp chữ nhật, khoảng cách giữa đường chéo của đáy dưới và đường chéo tương ứng của đáy trên."}
+{"ma": "TS005", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "VD", "loi": "Cô muốn câu trắc nghiệm mức vận dụng về lăng trụ xiên có hình chiếu của một đỉnh nằm ở trọng tâm đáy, hỏi khoảng cách giữa hai cạnh bên."}
+{"ma": "TS006", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "VD", "loi": "Ra câu TN vd, lục giác đều làm đáy lăng trụ đứng, khoảng cách giữa hai cạnh bên không kề nhau."}
+{"ma": "TS007", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "VDC", "loi": "Trắc nghiệm vận dụng cao: trong một hình hộp chữ nhật kích thước theo a, cặp cạnh song song nào cách nhau xa nhất và xa bao nhiêu."}
+{"ma": "TS008", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "NB-TH", "loi": "TN: tu diem dat tren canh, ke dt // voi 1 duong cheo mat cua hinh lap phuong, k/c 2 dt do, muc de"}
+{"ma": "TS009", "dang": "C.KC.DT-SS", "loai_cau": "TN", "muc": "VDC", "loi": "TN vdc cho lớp chọn: mặt phẳng cắt lập phương qua hai trung điểm, thiết diện là tứ giác, hỏi khoảng cách giữa hai cạnh đáy của thiết diện."}
+{"ma": "TS010", "dang": "C.KC.DT-SS", "loai_cau": "DS", "muc": "NB-TH", "loi": "Câu đúng sai nhận biết: cho hình lập phương, bốn ý so sánh khoảng cách giữa các cặp cạnh song song với khoảng cách từ điểm đến đường thẳng."}
+{"ma": "TS011", "dang": "C.KC.DT-SS", "loai_cau": "DS", "muc": "VD", "loi": "Đúng sai mức vận dụng: tứ diện đều, nối trung điểm hai cạnh của một mặt, xét khoảng cách từ đường đó đến cạnh song song với nó và vài ý liên quan."}
+{"ma": "TS012", "dang": "C.KC.DT-SS", "loai_cau": "DS", "muc": "VD", "loi": "d/s 11 vd: hinh chop cut tam giac deu, xet khoang cach cac cap canh day song song va vai y ve quan he song song"}
+{"ma": "TS013", "dang": "C.KC.DT-SS", "loai_cau": "DS", "muc": "VD", "loi": "Soạn cho tôi câu đúng sai về hình chóp đáy hình bình hành: đường trung bình của một mặt bên song song với cạnh đáy đối diện, hỏi các ý về khoảng cách, mức khá."}
+{"ma": "TS014", "dang": "C.KC.DT-SS", "loai_cau": "DS", "muc": "VDC", "loi": "Một câu đúng sai thật khó: hình chóp có đáy là nửa lục giác đều, các ý đi từ quan hệ song song đến khoảng cách giữa giao tuyến hai mặt bên và cạnh đáy."}
+{"ma": "TS015", "dang": "C.KC.DT-SS", "loai_cau": "DS", "muc": "NB-TH", "loi": "đúng sai thông hiểu, khoảng cách giữa các đường ray và tà vẹt song song trên một đoạn đường sắt thẳng"}
+{"ma": "TS016", "dang": "C.KC.DT-SS", "loai_cau": "DS", "muc": "VDC", "loi": "Đúng sai phân loại: mặt phẳng trượt song song cắt tứ diện đều theo hình chữ nhật, xét khoảng cách giữa hai cạnh đối của thiết diện khi nào bằng nhau giữa các cặp."}
+{"ma": "TS017", "dang": "C.KC.DT-SS", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn lớp 11 vận dụng: hai thanh lan can cầu thang nghiêng song song với nhau, từ kích thước bậc thang tính khoảng cách giữa hai thanh."}
+{"ma": "TS018", "dang": "C.KC.DT-SS", "loai_cau": "TLN", "muc": "NB-TH", "loi": "tln nb: hai mép đối diện của một mặt bàn chữ nhật, hỏi chúng cách nhau bao xa, để AI đặt bối cảnh"}
+{"ma": "TS019", "dang": "C.KC.DT-SS", "loai_cau": "TLN", "muc": "VD", "loi": "Một câu trả lời ngắn mức vận dụng: căn lều hình lăng trụ tam giác, tính khoảng cách giữa thanh nóc và một mép lều trên mặt đất."}
+{"ma": "TS020", "dang": "C.KC.DT-SS", "loai_cau": "TLN", "muc": "VD", "loi": "TLN vd: hình chóp đáy vuông, gọi G, H là trọng tâm hai mặt bên kề đáy đối nhau, tính khoảng cách giữa GH và cạnh đáy song song với nó."}
+{"ma": "TS021", "dang": "C.KC.DT-SS", "loai_cau": "TLN", "muc": "VD", "loi": "trả lời ngắn vd, lăng trụ đứng đáy tam giác vuông, khoảng cách giữa cạnh bên ở đỉnh góc nhọn và cạnh bên ở đỉnh góc vuông, rồi làm tròn"}
+{"ma": "TS022", "dang": "C.KC.DT-SS", "loai_cau": "TLN", "muc": "NB-TH", "loi": "Câu trả lời ngắn mức thông hiểu: sân khấu hình chữ nhật có hai dải đèn chạy dọc hai mép, tính khoảng cách giữa hai dải từ diện tích và chiều dài sân."}
+{"ma": "TS023", "dang": "C.KC.DT-SS", "loai_cau": "TLN", "muc": "VDC", "loi": "Trả lời ngắn khó: biết khoảng cách giữa hai cạnh song song không chung mặt của hình hộp chữ nhật, tìm ngược lại chiều cao."}
+{"ma": "TS024", "dang": "C.KC.DT-SS", "loai_cau": "TLN", "muc": "VD", "loi": "tln vd mai nha 2 doc, mep mai va duong noc song song, biet be rong va do cao mai thi chung cach nhau may met"}
+{"ma": "TS025", "dang": "C.KC.DT-SS", "loai_cau": "TL", "muc": "NB-TH", "loi": "Tự luận thông hiểu: cho hình hộp, chứng minh hai đường chéo của hai mặt đối diện song song rồi tính khoảng cách giữa chúng khi hộp là hộp chữ nhật."}
+{"ma": "TS026", "dang": "C.KC.DT-SS", "loai_cau": "TL", "muc": "VD", "loi": "Bài tự luận vận dụng: hình chóp đáy là tam giác vuông, đường nối trung điểm hai cạnh bên và cạnh đáy tương ứng cách nhau bao xa, có chứng minh."}
+{"ma": "TS027", "dang": "C.KC.DT-SS", "loai_cau": "TL", "muc": "VD", "loi": "tl 11 vd, tu dien, mp song song 2 canh doi cat tu dien, tinh khoang cach giua hai canh doi cua thiet dien"}
+{"ma": "TS028", "dang": "C.KC.DT-SS", "loai_cau": "TL", "muc": "VDC", "loi": "Soạn bài tự luận vận dụng cao: hình hộp, đường nối trung điểm hai cạnh đáy song song với đường chéo mặt trên; chứng minh và tính khoảng cách, đáy để hình thoi cho khó."}
+{"ma": "TS029", "dang": "C.KC.DT-SS", "loai_cau": "TL", "muc": "NB-TH", "loi": "Cô cần bài tự luận cơ bản, hai ý nhỏ: trong hình lập phương tính khoảng cách giữa hai cặp đường thẳng song song khác kiểu nhau."}
+{"ma": "TS030", "dang": "C.KC.DT-SS", "loai_cau": "TL", "muc": "VDC", "loi": "Tự luận phân loại, chóp cụt tứ giác đều: khoảng cách giữa một cạnh đáy lớn và cạnh đáy nhỏ song song không cùng mặt bên."}
+{"ma": "TS031", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "NB-TH", "loi": "Trắc nghiệm nhận biết, chương trình cũ: trong các khối đã cho (chóp đều, hộp chữ nhật, lăng trụ), khối nào chắc chắn có mặt cầu nội tiếp."}
+{"ma": "TS032", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "NB-TH", "loi": "Câu TN thông hiểu: hình nón cụt có mặt cầu tiếp xúc hai đáy và mặt xung quanh, đường sinh liên hệ thế nào với hai bán kính đáy."}
+{"ma": "TS033", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "NB-TH", "loi": "tn ct cu nb: mc tiep xuc mat day va mat xung quanh hinh non, tam cua no nam o dau"}
+{"ma": "TS034", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "VD", "loi": "Trắc nghiệm vận dụng, chương trình cũ: mặt cầu nội tiếp hình nón, biết hình dạng thiết diện qua trục, tính thể tích khối cầu."}
+{"ma": "TS035", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "VD", "loi": "TN lớp 12 vận dụng: hình chóp tam giác đều, tìm bán kính mặt cầu nội tiếp theo cạnh đáy và chiều cao đều tính theo a."}
+{"ma": "TS036", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "VD", "loi": "TN ct cũ vd: mc tiếp xúc 12 cạnh lập phương, tính diện tích mc."}
+{"ma": "TS037", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "VDC", "loi": "Trắc nghiệm vận dụng cao: trong các hình nón cùng ngoại tiếp một mặt cầu cho trước, hình nào có thể tích nhỏ nhất. Chương trình cũ."}
+{"ma": "TS038", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "VDC", "loi": "Câu trắc nghiệm khó: hai quả cầu tiếp xúc nhau cùng nằm trong một hình nón, quả nhỏ ở phía đỉnh, hỏi tỉ số bán kính."}
+{"ma": "TS039", "dang": "C.MC.NOI", "loai_cau": "TN", "muc": "VD", "loi": "trắc nghiệm vận dụng: hộp đựng ba quả bóng tennis xếp chồng khít, hỏi phần thể tích trống chiếm bao nhiêu"}
+{"ma": "TS040", "dang": "C.MC.NOI", "loai_cau": "DS", "muc": "NB-TH", "loi": "Đúng sai thông hiểu, chương trình cũ: khối cầu nội tiếp lăng trụ tứ giác đều, bốn ý về tâm, chiều cao, diện tích, thể tích."}
+{"ma": "TS041", "dang": "C.MC.NOI", "loai_cau": "DS", "muc": "VD", "loi": "Câu đúng sai vận dụng: hình nón có thiết diện qua trục là tam giác đều, chứa một mặt cầu tiếp xúc đáy và mặt xung quanh."}
+{"ma": "TS042", "dang": "C.MC.NOI", "loai_cau": "DS", "muc": "VD", "loi": "d/s vd ct cu: hinh chop tam giac co cac mat ben nghieng deu voi day, xet mat cau noi tiep, tam va ban kinh"}
+{"ma": "TS043", "dang": "C.MC.NOI", "loai_cau": "DS", "muc": "VD", "loi": "Đúng sai: một mặt cầu tiếp xúc với tất cả các cạnh của hình chóp tứ giác đều có mọi cạnh bằng nhau, các ý hỏi vị trí tâm và bán kính."}
+{"ma": "TS044", "dang": "C.MC.NOI", "loai_cau": "DS", "muc": "VDC", "loi": "Đúng sai mức vận dụng cao, chương trình cũ: tứ diện vuông tại một đỉnh, mặt cầu tiếp xúc cả bốn mặt, có ý liên hệ bán kính với thể tích và diện tích toàn phần."}
+{"ma": "TS045", "dang": "C.MC.NOI", "loai_cau": "DS", "muc": "NB-TH", "loi": "đúng sai nhận biết: lăng trụ nào thì có mặt cầu tiếp xúc mọi mặt, xét vài trường hợp"}
+{"ma": "TS046", "dang": "C.MC.NOI", "loai_cau": "DS", "muc": "VDC", "loi": "Cô muốn câu đúng sai phân loại: cốc hình trụ đựng nước, thả viên bi cầu vào vừa ngập, xét mức nước dâng và quan hệ kích thước. CT cũ."}
+{"ma": "TS047", "dang": "C.MC.NOI", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: quả bóng nằm ở góc phòng, tiếp xúc hai bức tường và sàn nhà, tính khoảng cách từ tâm bóng tới góc."}
+{"ma": "TS048", "dang": "C.MC.NOI", "loai_cau": "TLN", "muc": "NB-TH", "loi": "tln thong hieu ct cu: ban kinh mat cau noi tiep lang tru tam giac deu biet canh day theo a"}
+{"ma": "TS049", "dang": "C.MC.NOI", "loai_cau": "TLN", "muc": "VD", "loi": "Một câu trả lời ngắn vận dụng, chương trình cũ: tứ diện đều, tính tỉ số thể tích giữa khối cầu nội tiếp và khối tứ diện."}
+{"ma": "TS050", "dang": "C.MC.NOI", "loai_cau": "TLN", "muc": "NB-TH", "loi": "Trả lời ngắn thông hiểu: quả cầu đá trang trí đặt trong khung sắt hình lập phương, chạm vào giữa mỗi thanh khung, tính bán kính quả cầu."}
+{"ma": "TS051", "dang": "C.MC.NOI", "loai_cau": "TLN", "muc": "VD", "loi": "TLN vd: khúc gỗ hình nón, người thợ tiện thành quả cầu lớn nhất, hỏi phần gỗ bỏ đi. chương trình cũ"}
+{"ma": "TS052", "dang": "C.MC.NOI", "loai_cau": "TLN", "muc": "NB-TH", "loi": "Câu trả lời ngắn mức thông hiểu: quả bóng đặt trong hộp không nắp hình lăng trụ lục giác đều, chạm đáy và các mặt bên, tính bán kính theo cạnh đáy hộp."}
+{"ma": "TS053", "dang": "C.MC.NOI", "loai_cau": "TLN", "muc": "VDC", "loi": "tln vdc ct cũ: mc nội tiếp chóp có đáy là hình thoi, cạnh bên qua giao điểm đường chéo vuông góc đáy, tính R"}
+{"ma": "TS054", "dang": "C.MC.NOI", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn: mặt cầu tiếp xúc với mọi cạnh đáy và cạnh bên của hình chóp tứ giác đều có các cạnh bằng nhau, tính diện tích mặt cầu, vận dụng."}
+{"ma": "TS055", "dang": "C.MC.NOI", "loai_cau": "TL", "muc": "NB-TH", "loi": "Tự luận thông hiểu, chương trình cũ: cho tứ diện đều, chỉ ra điểm cách đều bốn mặt rồi tính bán kính mặt cầu nội tiếp."}
+{"ma": "TS056", "dang": "C.MC.NOI", "loai_cau": "TL", "muc": "VD", "loi": "Bài tự luận vận dụng: hình chóp có đáy là tam giác vuông, một cạnh bên vuông góc đáy, dùng thể tích để tính bán kính mặt cầu nội tiếp."}
+{"ma": "TS057", "dang": "C.MC.NOI", "loai_cau": "TL", "muc": "VD", "loi": "tl vd: hinh non va qua cau ben trong tiep xuc, tim ti so the tich khi biet goc o dinh, chuong trinh cu"}
+{"ma": "TS058", "dang": "C.MC.NOI", "loai_cau": "TL", "muc": "VDC", "loi": "Tự luận vận dụng cao: mặt cầu nội tiếp hình chóp đều, khi bán kính cố định hãy tìm chiều cao để thể tích chóp bé nhất."}
+{"ma": "TS059", "dang": "C.MC.NOI", "loai_cau": "TL", "muc": "NB-TH", "loi": "Soạn bài tự luận ngắn mức cơ bản: mặt cầu tiếp xúc với hai mặt phẳng đáy và các cạnh bên của một lăng trụ tam giác đều, xác định khi nào có và tính bán kính."}
+{"ma": "TS060", "dang": "C.MC.NOI", "loai_cau": "TL", "muc": "VDC", "loi": "Bài tự luận cho học sinh giỏi: hình chóp đáy hình thang cân, khi các mặt bên nghiêng đều với đáy thì đáy phải thoả điều gì để có mặt cầu tiếp xúc tất cả các mặt, rồi tính bán kính."}
+{"ma": "TS061", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "NB-TH", "loi": "Thầy cần câu trắc nghiệm nhận biết: cho hình lăng trụ tam giác, đường thẳng nào song song với một cạnh đáy đã chọn."}
+{"ma": "TS062", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "NB-TH", "loi": "Câu TN thông hiểu về vị trí tương đối: trong hình hộp, chọn đường thẳng song song với một đường chéo của mặt bên."}
+{"ma": "TS063", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "NB-TH", "loi": "tn 11 nb: menh de nao dung ve 2 duong thang song song trong khong gian"}
+{"ma": "TS064", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "VD", "loi": "Trắc nghiệm vận dụng: hình chóp đáy hình thang, giao tuyến của hai mặt bên song song với cạnh nào."}
+{"ma": "TS065", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "VD", "loi": "TN vd, lăng trụ tam giác, đường nối hai trọng tâm song song với đường nào trong các phương án."}
+{"ma": "TS066", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "VD", "loi": "Ra câu trắc nghiệm mức khá: mặt phẳng cắt tứ diện song song với một cạnh, hỏi thiết diện là hình gì nhờ các giao tuyến song song."}
+{"ma": "TS067", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "VDC", "loi": "Câu trắc nghiệm vận dụng cao: hình chóp đáy hình bình hành, điểm di động trên cạnh bên, tìm vị trí để hai giao tuyến tạo thành hình bình hành."}
+{"ma": "TS068", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "NB-TH", "loi": "trac nghiem de: 3 mp cat nhau theo 3 giao tuyen thi co the nhu the nao"}
+{"ma": "TS069", "dang": "C.SS.DT-DT", "loai_cau": "TN", "muc": "VD", "loi": "Cô muốn câu trắc nghiệm có hình ảnh đời sống: các nếp gấp của một tờ giấy gấp làm ba, vận dụng kiến thức về đường thẳng song song."}
+{"ma": "TS070", "dang": "C.SS.DT-DT", "loai_cau": "DS", "muc": "NB-TH", "loi": "Đúng sai thông hiểu: các ý về quan hệ giữa hai đường thẳng song song, chéo nhau, cắt nhau trong một hình lập phương."}
+{"ma": "TS071", "dang": "C.SS.DT-DT", "loai_cau": "DS", "muc": "VD", "loi": "Câu đúng sai vận dụng: chóp đáy hình bình hành, lấy trung điểm bốn cạnh bên, xét tứ giác tạo thành."}
+{"ma": "TS072", "dang": "C.SS.DT-DT", "loai_cau": "DS", "muc": "VD", "loi": "d/s lop 11 vd, tu dien, lay diem chia 4 canh theo cung 1 ti so, cac y ve song song va hinh tao thanh"}
+{"ma": "TS073", "dang": "C.SS.DT-DT", "loai_cau": "DS", "muc": "VD", "loi": "Đúng sai: hai hình bình hành chung một cạnh không đồng phẳng, xét các đường nối đỉnh và nối tâm, mức vận dụng."}
+{"ma": "TS074", "dang": "C.SS.DT-DT", "loai_cau": "DS", "muc": "VDC", "loi": "Soạn câu đúng sai vận dụng cao: mặt phẳng di động cắt hình chóp, ý cuối hỏi khi nào thiết diện là hình thang, hình bình hành."}
+{"ma": "TS075", "dang": "C.SS.DT-DT", "loai_cau": "DS", "muc": "NB-TH", "loi": "đúng sai nhận biết: định lí ba giao tuyến, hai ý đúng hai ý sai"}
+{"ma": "TS076", "dang": "C.SS.DT-DT", "loai_cau": "DS", "muc": "VDC", "loi": "Đúng sai phân loại trên hình lăng trụ tam giác: dựng giao tuyến, xét song song và tỉ số chia cạnh do giao tuyến tạo ra."}
+{"ma": "TS077", "dang": "C.SS.DT-DT", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: tứ diện, mặt phẳng qua một điểm trên cạnh và song song hai cạnh đối, tính chu vi tứ giác thiết diện theo các cạnh."}
+{"ma": "TS078", "dang": "C.SS.DT-DT", "loai_cau": "TLN", "muc": "NB-TH", "loi": "tln th: hinh thang la day chop, mp cat hai mat ben theo doan // day, tinh do dai doan do khi qua trung diem canh ben"}
+{"ma": "TS079", "dang": "C.SS.DT-DT", "loai_cau": "TLN", "muc": "VD", "loi": "Một câu trả lời ngắn lớp 11: mái che hình lăng trụ, thanh giằng nối hai điểm trên hai mái song song với nền, tính chiều dài thanh. Mức vận dụng."}
+{"ma": "TS080", "dang": "C.SS.DT-DT", "loai_cau": "TLN", "muc": "VDC", "loi": "Trả lời ngắn khó: thiết diện qua trọng tâm của một mặt tứ diện và song song với hai cạnh đối, tính diện tích lớn nhất khi vị trí điểm thay đổi."}
+{"ma": "TS081", "dang": "C.SS.DT-DT", "loai_cau": "TLN", "muc": "VD", "loi": "tln vd, hinh hop, mp cat 4 canh ben, biet 3 do cao giao diem tinh do cao diem thu 4"}
+{"ma": "TS082", "dang": "C.SS.DT-DT", "loai_cau": "TLN", "muc": "NB-TH", "loi": "Câu trả lời ngắn mức thông hiểu: đếm trong hình hộp có bao nhiêu cạnh song song với một cạnh đã chọn."}
+{"ma": "TS083", "dang": "C.SS.DT-DT", "loai_cau": "TLN", "muc": "VDC", "loi": "TLN vdc: trong không gian có nhiều đường thẳng đôi một song song, không ba đường nào đồng phẳng, hỏi số mặt phẳng tạo được."}
+{"ma": "TS084", "dang": "C.SS.DT-DT", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: giá sách xiên có các tầng song song, từ vị trí các điểm trên hai thanh đỡ suy ra bề dài tầng giữa."}
+{"ma": "TS085", "dang": "C.SS.DT-DT", "loai_cau": "TL", "muc": "NB-TH", "loi": "Tự luận thông hiểu: hai hình thang có chung một đáy và không đồng phẳng, chứng minh hai đáy còn lại song song."}
+{"ma": "TS086", "dang": "C.SS.DT-DT", "loai_cau": "TL", "muc": "VD", "loi": "Bài tự luận vận dụng: hình hộp, chứng minh hai giao tuyến của một mặt phẳng với hai mặt đối diện song song rồi xác định thiết diện."}
+{"ma": "TS087", "dang": "C.SS.DT-DT", "loai_cau": "TL", "muc": "VD", "loi": "tl 11: tim giao tuyen 2 mat phang bang cach ke duong song song roi chung minh no // mot canh khac, muc vd"}
+{"ma": "TS088", "dang": "C.SS.DT-DT", "loai_cau": "TL", "muc": "VDC", "loi": "Tự luận vận dụng cao: hình chóp đáy hình bình hành, mặt phẳng chứa một đường đi động song song đáy, chứng minh giao điểm của hai đường trong thiết diện chạy trên một đường thẳng cố định song song với cạnh đáy."}
+{"ma": "TS089", "dang": "C.SS.DT-DT", "loai_cau": "TL", "muc": "NB-TH", "loi": "Cô cần bài tự luận cơ bản về bóng nắng của khung cửa sổ hình chữ nhật trên sàn, giải thích vì sao các cạnh bóng song song."}
+{"ma": "TS090", "dang": "C.SS.DT-DT", "loai_cau": "TL", "muc": "VDC", "loi": "Soạn một bài tự luận phân loại: chứng minh ba đoạn thẳng nối trung điểm các cặp cạnh đối của tứ diện đồng quy, dùng các đường song song."}
+{"ma": "TS091", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "NB-TH", "loi": "Trắc nghiệm nhận biết lớp 12: một vật đứng yên chịu hai lực, hỏi quan hệ giữa hai vectơ lực đó."}
+{"ma": "TS092", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "NB-TH", "loi": "TN thông hiểu: hai người kéo một chiếc thuyền bằng hai sợi dây hợp nhau một góc, chọn biểu thức độ lớn hợp lực."}
+{"ma": "TS093", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "NB-TH", "loi": "tn 12 nb: cong cua luc keo cung huong voi do doi"}
+{"ma": "TS094", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "VD", "loi": "Câu trắc nghiệm vận dụng: ba lực cùng đặt vào một điểm, đôi một hợp nhau cùng một góc và có độ lớn bằng nhau theo chữ F, tìm hợp lực."}
+{"ma": "TS095", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "VD", "loi": "TN vd không toạ độ: chiếc đèn treo trần bằng hai dây đối xứng, lực căng mỗi dây tính theo trọng lượng và góc."}
+{"ma": "TS096", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "VDC", "loi": "Trắc nghiệm vận dụng cao: điều chỉnh góc giữa hai dây treo để lực căng không vượt giới hạn dây chịu được, góc lớn nhất là bao nhiêu."}
+{"ma": "TS097", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "VD", "loi": "Ra câu trắc nghiệm về máy bay đang bay bằng với vận tốc ổn định, bốn lực tác dụng cân bằng từng đôi, hỏi lực còn thiếu. Vận dụng."}
+{"ma": "TS098", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "NB-TH", "loi": "trắc nghiệm dễ: công của lực vuông góc với phương chuyển động, ví dụ người xách túi đi ngang"}
+{"ma": "TS099", "dang": "C.VEC.LUC", "loai_cau": "TN", "muc": "VDC", "loi": "TN khó: ba lực có độ lớn khác nhau, từng cặp hợp nhau các góc khác nhau, độ lớn hợp lực."}
+{"ma": "TS100", "dang": "C.VEC.LUC", "loai_cau": "DS", "muc": "NB-TH", "loi": "Đúng sai thông hiểu: cho ba lực đôi một vuông góc tác dụng lên một vật, các ý về tổng từng cặp và hợp lực cả ba."}
+{"ma": "TS101", "dang": "C.VEC.LUC", "loai_cau": "DS", "muc": "VD", "loi": "Câu đúng sai vận dụng: giàn đỡ camera ba chân đều nhau đặt trên sàn, xét phản lực ở mỗi chân và trọng lực."}
+{"ma": "TS102", "dang": "C.VEC.LUC", "loai_cau": "DS", "muc": "VD", "loi": "d/s vd: xe goong bi keo boi day cap xien tren duong ray, xet luc thanh phan, cong, luc can"}
+{"ma": "TS103", "dang": "C.VEC.LUC", "loai_cau": "DS", "muc": "VD", "loi": "Đúng sai: một chiếc hộp đèn hình vuông treo bằng bốn dây từ một móc trên trần, các ý về lực căng, mức vận dụng."}
+{"ma": "TS104", "dang": "C.VEC.LUC", "loai_cau": "DS", "muc": "VDC", "loi": "Đúng sai vận dụng cao, hình chóp lực: vật nặng treo bằng ba dây, hai dây dài bằng nhau còn dây thứ ba khác, xét độ lớn từng lực căng."}
+{"ma": "TS105", "dang": "C.VEC.LUC", "loai_cau": "DS", "muc": "NB-TH", "loi": "đúng sai nhận biết: công dương, công âm, công bằng không khi kéo, hãm và nâng vật"}
+{"ma": "TS106", "dang": "C.VEC.LUC", "loai_cau": "DS", "muc": "VDC", "loi": "Một câu đúng sai phân loại về người nhảy dù có gió ngang: trọng lực, lực cản, lực gió, hỏi trạng thái cân bằng và công khi rơi."}
+{"ma": "TS107", "dang": "C.VEC.LUC", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: hai đội kéo co đổi thành ba đội kéo một vòng dây ở giữa, vòng đứng yên, biết hai lực và hướng thì tính lực đội thứ ba."}
+{"ma": "TS108", "dang": "C.VEC.LUC", "loai_cau": "TLN", "muc": "NB-TH", "loi": "tln th: tong 2 luc hop nhau 1 goc, tinh do lon, de AI chon so dep"}
+{"ma": "TS109", "dang": "C.VEC.LUC", "loai_cau": "TLN", "muc": "VD", "loi": "Một câu trả lời ngắn lớp 12: xe hàng siêu thị được đẩy qua hai đoạn lối đi, lực đẩy mỗi đoạn một hướng, tính tổng công. Vận dụng."}
+{"ma": "TS110", "dang": "C.VEC.LUC", "loai_cau": "TLN", "muc": "VDC", "loi": "Trả lời ngắn khó: ba lực cân bằng có lực thứ ba thay đổi hướng, tìm giá trị nhỏ nhất của một lực thành phần."}
+{"ma": "TS111", "dang": "C.VEC.LUC", "loai_cau": "TLN", "muc": "VD", "loi": "tln vd cái đỉnh đồng đặt trên ba chân xoè đều, biết phản lực ở mỗi chân thì đỉnh nặng bao nhiêu"}
+{"ma": "TS112", "dang": "C.VEC.LUC", "loai_cau": "TLN", "muc": "VDC", "loi": "TLN vdc: cột ăng ten giữ thẳng bằng ba dây néo xuống đất không đều nhau, tính lực nén dọc thân cột"}
+{"ma": "TS113", "dang": "C.VEC.LUC", "loai_cau": "TLN", "muc": "NB-TH", "loi": "Câu trả lời ngắn mức thông hiểu: cần cẩu nâng kiện hàng theo phương thẳng đứng lên một độ cao, tính công."}
+{"ma": "TS114", "dang": "C.VEC.LUC", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn: con diều đứng yên trên trời dưới tác dụng của lực gió, trọng lực và lực kéo dây, tính lực gió. Mức vận dụng."}
+{"ma": "TS115", "dang": "C.VEC.LUC", "loai_cau": "TL", "muc": "NB-TH", "loi": "Tự luận thông hiểu: một chiếc bàn bốn chân đối xứng, giải thích vì sao trọng lực chia đều và tính phản lực ở một chân."}
+{"ma": "TS116", "dang": "C.VEC.LUC", "loai_cau": "TL", "muc": "VD", "loi": "Bài tự luận vận dụng: vẽ và tính hợp lực của ba lực dọc theo ba cạnh xuất phát từ một đỉnh của hình hộp."}
+{"ma": "TS117", "dang": "C.VEC.LUC", "loai_cau": "TL", "muc": "VD", "loi": "tl 12 vd: vong treo tap the duc, hai day khong song song, nguoi dung yen, luc cang moi day khi dang tay rong hon thi doi ra sao"}
+{"ma": "TS118", "dang": "C.VEC.LUC", "loai_cau": "TL", "muc": "VD", "loi": "Tự luận vận dụng, ứng dụng tích vô hướng tính công: người đẩy xe cắt cỏ, tay đẩy xiên, đi hết chiều dài sân nhiều lượt."}
+{"ma": "TS119", "dang": "C.VEC.LUC", "loai_cau": "TL", "muc": "VDC", "loi": "Tự luận vận dụng cao: khung giàn treo loa bằng bốn cáp neo vào bốn góc trần, chỉ dùng vectơ, tìm chiều dài cáp để lực căng nằm trong mức cho phép."}
+{"ma": "TS120", "dang": "C.VEC.LUC", "loai_cau": "TL", "muc": "NB-TH", "loi": "Soạn bài tự luận cơ bản: hai lực ngược hướng và một lực vuông góc cùng tác dụng lên chiếc phao, tìm hợp lực."}
+{"ma": "TS121", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "NB-TH", "loi": "Trắc nghiệm nhận biết lớp 11: nhìn hình chóp, chọn kí hiệu viết đúng việc một điểm, một đường thẳng thuộc hay nằm trong một mặt phẳng."}
+{"ma": "TS122", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "NB-TH", "loi": "Câu TN thông hiểu: cho một đường thẳng và một điểm, khi nào chúng xác định đúng một mặt phẳng."}
+{"ma": "TS123", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "NB-TH", "loi": "tn 11 nb: hai duong thang cat nhau xac dinh may mp"}
+{"ma": "TS124", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "VD", "loi": "Trắc nghiệm vận dụng: cho hình chóp đáy tứ giác, đếm số mặt phẳng đi qua đỉnh và hai trong các đỉnh đáy."}
+{"ma": "TS125", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "VD", "loi": "TN vd, bốn điểm trong đó có đúng ba điểm thẳng hàng, xác định được bao nhiêu mặt phẳng."}
+{"ma": "TS126", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "NB-TH", "loi": "Thầy muốn câu trắc nghiệm dễ gắn với người thợ mộc căng dây kiểm tra mặt bàn có phẳng không."}
+{"ma": "TS127", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "VD", "loi": "Ra câu TN mức khá: tam giác có hai cạnh cắt một mặt phẳng, hỏi vị trí của cạnh thứ ba và các giao điểm kéo dài."}
+{"ma": "TS128", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "VDC", "loi": "Trắc nghiệm vận dụng cao: ba đường thẳng đôi một cắt nhau, chọn kết luận đúng về việc chúng đồng phẳng hay đồng quy."}
+{"ma": "TS129", "dang": "C.VT.THUA-NHAN", "loai_cau": "TN", "muc": "VDC", "loi": "tn vdc: trong khong gian co n diem, mot so diem cung nam tren 1 mp, dem so mat phang (n bang chu)"}
+{"ma": "TS130", "dang": "C.VT.THUA-NHAN", "loai_cau": "DS", "muc": "NB-TH", "loi": "Đúng sai thông hiểu: cho hình chóp, từng ý gọi tên một mặt phẳng bằng điểm và đường, ý nào gọi đúng cùng một mặt."}
+{"ma": "TS131", "dang": "C.VT.THUA-NHAN", "loai_cau": "DS", "muc": "VD", "loi": "Câu đúng sai vận dụng: hình chóp đáy tứ giác lồi, xét điểm trên cạnh bên thuộc hay không thuộc các mặt phẳng."}
+{"ma": "TS132", "dang": "C.VT.THUA-NHAN", "loai_cau": "DS", "muc": "NB-TH", "loi": "d/s nb: hai mp phan biet co diem chung thi sao, cac menh de co ban"}
+{"ma": "TS133", "dang": "C.VT.THUA-NHAN", "loai_cau": "DS", "muc": "VD", "loi": "Đúng sai: chiếc cửa có bản lề và chốt, liên hệ với số điểm cần để cố định một mặt phẳng, vận dụng."}
+{"ma": "TS134", "dang": "C.VT.THUA-NHAN", "loai_cau": "DS", "muc": "VD", "loi": "Cô cần câu đúng sai mức vận dụng về tứ diện: các điểm lấy trên cạnh, đường nào nằm trong mặt nào, đường nào cắt nhau được."}
+{"ma": "TS135", "dang": "C.VT.THUA-NHAN", "loai_cau": "DS", "muc": "VDC", "loi": "Đúng sai vận dụng cao: bốn mặt phẳng bất kì trong không gian, các ý suy luận về số giao tuyến và số điểm chung có thể có."}
+{"ma": "TS136", "dang": "C.VT.THUA-NHAN", "loai_cau": "DS", "muc": "VDC", "loi": "Soạn câu đúng sai phân loại: cho hai mặt phẳng cắt nhau và các điểm trên hai mặt, học sinh phải lập luận ba điểm thẳng hàng."}
+{"ma": "TS137", "dang": "C.VT.THUA-NHAN", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn lớp 11 vận dụng: cho sáu điểm trong đó bốn điểm đồng phẳng, đếm số mặt phẳng tạo được."}
+{"ma": "TS138", "dang": "C.VT.THUA-NHAN", "loai_cau": "TLN", "muc": "NB-TH", "loi": "tln th: hinh chop luc giac co may mat phang chua mat cua no"}
+{"ma": "TS139", "dang": "C.VT.THUA-NHAN", "loai_cau": "TLN", "muc": "VD", "loi": "Một câu trả lời ngắn mức vận dụng: hình hộp, đếm số mặt phẳng đi qua ít nhất bốn đỉnh."}
+{"ma": "TS140", "dang": "C.VT.THUA-NHAN", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn khá: lăng trụ tam giác, chọn ba đỉnh bất kì thì ra được mấy mặt phẳng khác nhau."}
+{"ma": "TS141", "dang": "C.VT.THUA-NHAN", "loai_cau": "TLN", "muc": "VD", "loi": "tln vd, may diem tren 2 duong thang cheo nhau, dem so mp xac dinh duoc"}
+{"ma": "TS142", "dang": "C.VT.THUA-NHAN", "loai_cau": "TLN", "muc": "NB-TH", "loi": "Trả lời ngắn nhận biết: hình chóp đáy tứ giác, điểm và đường đã vẽ, đếm số mặt phẳng chứa một cạnh bên cho trước."}
+{"ma": "TS143", "dang": "C.VT.THUA-NHAN", "loai_cau": "TLN", "muc": "VDC", "loi": "TLN vdc: cắt một khối lập phương bằng mp qua ba điểm trên ba cạnh, hỏi thiết diện nhiều nhất có mấy cạnh và lí giải bằng tính chất giao tuyến"}
+{"ma": "TS144", "dang": "C.VT.THUA-NHAN", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: thợ lát nền căng dây chéo để thử các đầu cọc, từ một nhóm cọc cho trước đếm xem còn bao nhiêu bộ cần thử mới biết chúng có cùng một mặt phẳng."}
+{"ma": "TS145", "dang": "C.VT.THUA-NHAN", "loai_cau": "TL", "muc": "NB-TH", "loi": "Tự luận thông hiểu: cho tam giác và một đường thẳng cắt hai cạnh, giải thích vì sao đường thẳng đó nằm trong mặt phẳng của tam giác."}
+{"ma": "TS146", "dang": "C.VT.THUA-NHAN", "loai_cau": "TL", "muc": "VD", "loi": "Bài tự luận vận dụng: chứng minh ba điểm là giao của các đường thẳng kéo dài với một mặt phẳng thì thẳng hàng."}
+{"ma": "TS147", "dang": "C.VT.THUA-NHAN", "loai_cau": "TL", "muc": "VD", "loi": "tl 11 vd: cho tu dien, chung minh 3 duong thang da cho dong quy"}
+{"ma": "TS148", "dang": "C.VT.THUA-NHAN", "loai_cau": "TL", "muc": "VDC", "loi": "Tự luận vận dụng cao: hai tam giác nằm trên hai mặt phẳng khác nhau có các cạnh tương ứng kéo dài cắt nhau, chứng minh thẳng hàng rồi xét thêm điều kiện đồng quy."}
+{"ma": "TS149", "dang": "C.VT.THUA-NHAN", "loai_cau": "TL", "muc": "NB-TH", "loi": "Cô cần bài tự luận cơ bản: nêu ba mặt phẳng phân biệt tạo được từ hình chóp tam giác và giải thích cách xác định từng mặt."}
+{"ma": "TS150", "dang": "C.VT.THUA-NHAN", "loai_cau": "TL", "muc": "VDC", "loi": "Soạn bài tự luận cho học sinh giỏi: có nhiều đường thẳng, cặp nào cũng cắt nhau mà cả bộ không nằm chung mặt phẳng, hãy lập luận để chỉ ra chúng cùng đi qua một điểm."}
+{"ma": "TS151", "dang": "O.MC", "loai_cau": "TN", "muc": "NB-TH", "loi": "Trắc nghiệm nhận biết lớp 12 hệ Oxyz: cho mặt cầu và một mặt phẳng, xét chúng cắt, tiếp xúc hay rời nhau."}
+{"ma": "TS152", "dang": "O.MC", "loai_cau": "TN", "muc": "NB-TH", "loi": "Câu TN thông hiểu: trong không gian toạ độ, đường thẳng và mặt cầu có bao nhiêu điểm chung."}
+{"ma": "TS153", "dang": "O.MC", "loai_cau": "TN", "muc": "NB-TH", "loi": "tn 12 nb: mc va cac truc toa do, truc nao cat, truc nao tiep xuc"}
+{"ma": "TS154", "dang": "O.MC", "loai_cau": "TN", "muc": "VD", "loi": "Trắc nghiệm vận dụng: mặt phẳng song song với mặt phẳng toạ độ cắt mặt cầu, tính diện tích hình tròn thiết diện."}
+{"ma": "TS155", "dang": "O.MC", "loai_cau": "TN", "muc": "VD", "loi": "TN vd mặt cầu: khoảng cách ngắn nhất từ một điểm trên mặt cầu đến một mặt phẳng không cắt nó."}
+{"ma": "TS156", "dang": "O.MC", "loai_cau": "TN", "muc": "VD", "loi": "Ra câu trắc nghiệm mức khá: từ một điểm ngoài mặt cầu kẻ tiếp tuyến, tính độ dài tiếp tuyến và suy ra tập hợp tiếp điểm."}
+{"ma": "TS157", "dang": "O.MC", "loai_cau": "TN", "muc": "VDC", "loi": "Trắc nghiệm vận dụng cao: từ một điểm ngoài mặt cầu nhìn vào, chỏm cầu thấy được chiếm bao nhiêu và giới hạn bởi đường tròn nằm trên mặt phẳng nào."}
+{"ma": "TS158", "dang": "O.MC", "loai_cau": "TN", "muc": "NB-TH", "loi": "trac nghiem de: thiet bi phat song dat trong oxyz, diem nao nam trong vung phu song"}
+{"ma": "TS159", "dang": "O.MC", "loai_cau": "TN", "muc": "VDC", "loi": "TN khó, mc: mặt phẳng quay quanh một đường thẳng cố định, khi nào đường tròn giao tuyến nhỏ nhất."}
+{"ma": "TS160", "dang": "O.MC", "loai_cau": "DS", "muc": "NB-TH", "loi": "Đúng sai thông hiểu: cho phương trình một mặt cầu, bốn ý về vị trí của các điểm và mặt phẳng toạ độ đối với nó."}
+{"ma": "TS161", "dang": "O.MC", "loai_cau": "DS", "muc": "VD", "loi": "Câu đúng sai vận dụng: hai mặt cầu cắt nhau, xét đường tròn giao tuyến, tâm và mặt phẳng chứa nó."}
+{"ma": "TS162", "dang": "O.MC", "loai_cau": "DS", "muc": "VD", "loi": "d/s 12 vd: den san khau chieu chum sang len qua cau trang tri, xet tia nao cham, tia nao xuyen, tia nao truot ngoai"}
+{"ma": "TS163", "dang": "O.MC", "loai_cau": "DS", "muc": "VD", "loi": "Đúng sai: định vị trên bề mặt Trái Đất coi là mặt cầu, dùng kinh độ, vĩ độ, các ý về khoảng cách dọc theo đường tròn lớn. Vận dụng."}
+{"ma": "TS164", "dang": "O.MC", "loai_cau": "DS", "muc": "VDC", "loi": "Đúng sai vận dụng cao: mặt cầu, mặt phẳng và một điểm di động trên đường tròn giao tuyến, ý cuối là giá trị lớn nhất của một đoạn thẳng."}
+{"ma": "TS165", "dang": "O.MC", "loai_cau": "DS", "muc": "NB-TH", "loi": "đúng sai nhận biết mc: mặt cầu có cắt, chạm hay không tới ba mặt phẳng toạ độ"}
+{"ma": "TS166", "dang": "O.MC", "loai_cau": "DS", "muc": "VDC", "loi": "Cô muốn câu đúng sai phân loại: người đứng trên đài quan sát nhìn ra đường chân trời, mô hình Trái Đất là mặt cầu trong Oxyz."}
+{"ma": "TS167", "dang": "O.MC", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: tàu thăm dò bay thẳng gần một hành tinh hình cầu, tính khoảng cách gần bề mặt nhất trong không gian Oxyz."}
+{"ma": "TS168", "dang": "O.MC", "loai_cau": "TLN", "muc": "NB-TH", "loi": "tln th: khoang cach lon nhat tu goc toa do den mot diem tren mat cau"}
+{"ma": "TS169", "dang": "O.MC", "loai_cau": "TLN", "muc": "VD", "loi": "Một câu trả lời ngắn lớp 12: vòm mái nhà hát là một phần mặt cầu, sàn là một mặt phẳng, tính chu vi chân vòm. Vận dụng."}
+{"ma": "TS170", "dang": "O.MC", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: điểm thay đổi trên mặt cầu, tìm giá trị lớn nhất của một biểu thức bậc nhất theo toạ độ của nó."}
+{"ma": "TS171", "dang": "O.MC", "loai_cau": "TLN", "muc": "VD", "loi": "tln vd, khinh khi cau hinh cau, tia nang theo 1 huong, tia nay co cham vo khi cau khong, tinh khoang cach"}
+{"ma": "TS172", "dang": "O.MC", "loai_cau": "TLN", "muc": "VDC", "loi": "TLN vdc: hai điểm chạy trên hai mặt cầu rời nhau, một điểm trên mặt phẳng toạ độ, tổng quãng đường nhỏ nhất."}
+{"ma": "TS173", "dang": "O.MC", "loai_cau": "TLN", "muc": "NB-TH", "loi": "Câu trả lời ngắn mức thông hiểu: tính khoảng cách từ tâm mặt cầu đến mặt phẳng rồi cho biết phần hở giữa chúng."}
+{"ma": "TS174", "dang": "O.MC", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn: mặt cầu có bán kính chứa tham số, tìm tham số để nó tiếp xúc với một đường thẳng, mức vận dụng."}
+{"ma": "TS175", "dang": "O.MC", "loai_cau": "TL", "muc": "NB-TH", "loi": "Tự luận thông hiểu: cho mặt cầu và một mặt phẳng, chứng tỏ chúng không cắt nhau rồi tìm khoảng hở nhỏ nhất."}
+{"ma": "TS176", "dang": "O.MC", "loai_cau": "TL", "muc": "VD", "loi": "Bài tự luận vận dụng: viết phương trình mặt phẳng tiếp xúc mặt cầu tại một điểm và xét xem nó còn cách một mặt cầu thứ hai bao xa."}
+{"ma": "TS177", "dang": "O.MC", "loai_cau": "TL", "muc": "VD", "loi": "tl 12 vd: hai bong bong xa phong coi la hai mat cau dang lon dan, khi nao cham nhau va khi nao mot cai nuot cai kia"}
+{"ma": "TS178", "dang": "O.MC", "loai_cau": "TL", "muc": "VDC", "loi": "Tự luận vận dụng cao: tìm điểm trên mặt cầu sao cho diện tích tam giác tạo với hai điểm cố định là lớn nhất."}
+{"ma": "TS179", "dang": "O.MC", "loai_cau": "TL", "muc": "NB-TH", "loi": "Soạn bài tự luận cơ bản: kiểm tra một đường thẳng cho bằng tham số có xuyên qua mặt cầu không và chỉ ra các giao điểm."}
+{"ma": "TS180", "dang": "O.MC", "loai_cau": "TL", "muc": "VDC", "loi": "Bài tự luận phân loại: hệ mặt cầu phụ thuộc tham số luôn chứa một đường tròn cố định, hãy chỉ ra và tính bán kính."}
+{"ma": "TS181", "dang": "O.VEC", "loai_cau": "TN", "muc": "NB-TH", "loi": "Trắc nghiệm nhận biết lớp 12, vectơ trong Oxyz: hai vectơ thế nào thì gọi là bằng nhau, đối nhau, nhìn từ hệ trục gắn vào hình hộp."}
+{"ma": "TS182", "dang": "O.VEC", "loai_cau": "TN", "muc": "NB-TH", "loi": "Câu TN thông hiểu: trong hình hộp chữ nhật đã gắn hệ trục, vectơ nào không cùng phương với vectơ đơn vị nào cả."}
+{"ma": "TS183", "dang": "O.VEC", "loai_cau": "TN", "muc": "NB-TH", "loi": "tn 12 nb: vecto don vi tren truc nao, khai niem thoi, ko tinh toan"}
+{"ma": "TS184", "dang": "O.VEC", "loai_cau": "TN", "muc": "VD", "loi": "Trắc nghiệm vận dụng: đặt hệ trục Oxyz vào một hình lập phương, hỏi bộ ba vectơ đơn vị nào tạo thành hệ toạ độ hợp lệ."}
+{"ma": "TS185", "dang": "O.VEC", "loai_cau": "TN", "muc": "VD", "loi": "TN vd Oxyz: một vectơ được phân tích theo ba vectơ cho trước, chọn hệ thức đúng."}
+{"ma": "TS186", "dang": "O.VEC", "loai_cau": "TN", "muc": "VD", "loi": "Ra câu trắc nghiệm mức khá về ba vectơ đồng phẳng trong không gian toạ độ, tìm tham số, không dùng tích có hướng."}
+{"ma": "TS187", "dang": "O.VEC", "loai_cau": "TN", "muc": "VDC", "loi": "Trắc nghiệm vận dụng cao: điểm M thoả một hệ thức vectơ với các đỉnh tứ diện cho trong Oxyz, xác định vị trí của M so với các mặt."}
+{"ma": "TS188", "dang": "O.VEC", "loai_cau": "TN", "muc": "NB-TH", "loi": "trac nghiem thong hieu: ba vecto nao sau day dong phang khi nhin vao cac truc va mat toa do"}
+{"ma": "TS189", "dang": "O.VEC", "loai_cau": "TN", "muc": "VDC", "loi": "TN khó về vectơ Oxyz: có bao nhiêu vị trí của điểm trên một lưới ô hộp thoả một đẳng thức vectơ."}
+{"ma": "TS190", "dang": "O.VEC", "loai_cau": "DS", "muc": "NB-TH", "loi": "Đúng sai nhận biết: hệ trục toạ độ trong không gian, gốc, các trục, mặt phẳng toạ độ và các vectơ đơn vị."}
+{"ma": "TS191", "dang": "O.VEC", "loai_cau": "DS", "muc": "VD", "loi": "Câu đúng sai vận dụng: hình hộp đặt trong Oxyz, các ý về đẳng thức cộng, trừ vectơ giữa các đỉnh."}
+{"ma": "TS192", "dang": "O.VEC", "loai_cau": "DS", "muc": "VD", "loi": "d/s vd: thang may va bang chuyen trong toa nha gan oxyz, vecto do doi co bang nhau, cung phuong khong"}
+{"ma": "TS193", "dang": "O.VEC", "loai_cau": "DS", "muc": "NB-TH", "loi": "Đúng sai thông hiểu: cho ba vectơ có giá đôi một vuông góc, khi nào lập được hệ toạ độ Oxyz từ chúng."}
+{"ma": "TS194", "dang": "O.VEC", "loai_cau": "DS", "muc": "VD", "loi": "Đúng sai: drone bay lần lượt theo ba hướng song song ba trục, các ý về vectơ dịch chuyển tổng và cách viết theo i, j, k. Vận dụng."}
+{"ma": "TS195", "dang": "O.VEC", "loai_cau": "DS", "muc": "VDC", "loi": "Đúng sai vận dụng cao: tứ diện trong Oxyz, các ý về trọng tâm viết dưới dạng hệ thức vectơ và tính đồng phẳng của bốn điểm."}
+{"ma": "TS196", "dang": "O.VEC", "loai_cau": "DS", "muc": "VD", "loi": "đúng sai vận dụng: vectơ phụ thuộc tham số, xét cùng phương, đồng phẳng, phân tích được hay không"}
+{"ma": "TS197", "dang": "O.VEC", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: hình bát diện đặt cân trong Oxyz, viết vectơ nối hai tâm mặt kề nhau qua i, j, k và lấy tích các hệ số."}
+{"ma": "TS198", "dang": "O.VEC", "loai_cau": "TLN", "muc": "NB-TH", "loi": "tln th: gan he truc vao hinh hop, dem so vecto noi 2 dinh ma bang vecto i nhan mot canh"}
+{"ma": "TS199", "dang": "O.VEC", "loai_cau": "TLN", "muc": "VD", "loi": "Một câu trả lời ngắn lớp 12: điểm M chia đường chéo hình hộp, biểu diễn vectơ AM theo ba cạnh trong hệ trục đã gắn, tính tổng hệ số. Vận dụng."}
+{"ma": "TS200", "dang": "O.VEC", "loai_cau": "TLN", "muc": "VDC", "loi": "Trả lời ngắn khó: khối nhiều hộp nhỏ xếp chồng đặt trong Oxyz, đếm số cặp đỉnh nút lưới tạo thành đúng một vectơ cho trước theo i, j, k."}
+{"ma": "TS201", "dang": "O.VEC", "loai_cau": "TLN", "muc": "VD", "loi": "tln vd, oxyz, tim tham so de 4 diem dong phang bang cach bieu dien vecto"}
+{"ma": "TS202", "dang": "O.VEC", "loai_cau": "TLN", "muc": "NB-TH", "loi": "Câu trả lời ngắn mức thông hiểu: hệ trục gắn vào kho hàng, robot đi ngang, đi dọc rồi nâng lên, đọc ra hệ số của vectơ dịch chuyển."}
+{"ma": "TS203", "dang": "O.VEC", "loai_cau": "TLN", "muc": "VDC", "loi": "TLN vdc: hệ thức vectơ có hệ số chứa tham số, hỏi giá trị tham số để điểm thoả mãn nằm trên trục Oz."}
+{"ma": "TS204", "dang": "O.VEC", "loai_cau": "TLN", "muc": "VD", "loi": "Trả lời ngắn vận dụng: vectơ vận tốc của máy bay gồm vận tốc bay và vận tốc gió trong Oxyz, viết theo i, j, k rồi lấy một thành phần."}
+{"ma": "TS205", "dang": "O.VEC", "loai_cau": "TL", "muc": "NB-TH", "loi": "Tự luận thông hiểu: cho hình hộp chữ nhật, chỉ rõ cách chọn hệ trục Oxyz và giải thích vì sao các vectơ đã chọn làm được vectơ đơn vị hoặc không."}
+{"ma": "TS206", "dang": "O.VEC", "loai_cau": "TL", "muc": "VD", "loi": "Bài tự luận vận dụng: trong Oxyz cho bốn vectơ, tìm điều kiện tham số để ba vectơ đầu dùng làm cơ sở được và nói rõ khi đó vectơ thứ tư viết ra sao."}
+{"ma": "TS207", "dang": "O.VEC", "loai_cau": "TL", "muc": "VD", "loi": "tl vd: mo ta he truc gan vao san bong ro, viet cac vecto chuyen bong theo i j k, nhan xet cap vecto doi nhau"}
+{"ma": "TS208", "dang": "O.VEC", "loai_cau": "TL", "muc": "NB-TH", "loi": "Soạn bài tự luận cơ bản về vectơ cùng hướng, ngược hướng với các vectơ đơn vị trong không gian toạ độ."}
+{"ma": "TS209", "dang": "O.VEC", "loai_cau": "TL", "muc": "VDC", "loi": "Tự luận vận dụng cao: các điểm chuyển động trên ba cạnh của hình hộp đặt trong Oxyz, dùng hệ thức vectơ tìm lúc chúng cùng một mặt phẳng với một đỉnh."}
+{"ma": "TS210", "dang": "O.VEC", "loai_cau": "TL", "muc": "VDC", "loi": "Bài tự luận phân loại: chứng minh bằng hệ thức vectơ rằng các đoạn nối đỉnh tứ diện với trọng tâm mặt đối diện đồng quy, đặt trong Oxyz."}
