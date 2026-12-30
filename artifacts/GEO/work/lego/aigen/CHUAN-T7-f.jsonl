@@ -1,0 +1,102 @@
+{"ma": "H515", "dap_an_tai_lieu": "D. $y-z=0$", "dap_an_chuan": "$y-z=0$", "trang_thai": "giu", "ly_do": "(P): by + cz = 0; d = |2b − 2c|/√(b²+c²) lớn nhất khi c = −b: y − z = 0, d = 2√2."}
+{"ma": "H516", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "dap_an_chuan": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "MN = (9;−12;0) đúng; z = 4 nên PTTS có z = 0 sai; hình chiếu O lên MN trên Oxy là (8;6), cách O 10 đơn vị nên cách vành đai √(3² + 4²) = 5 = 50 m, tại (8;6;4) thuộc đoạn MN."}
+{"ma": "H517", "dap_an_tai_lieu": "C. $2$.", "dap_an_chuan": "$2$", "trang_thai": "giu", "ly_do": "Tâm tỉ cự (A − 2B + 3C)/2 = (−19/2; 2; −1/2); chiếu xuống Oxy được tung độ 2."}
+{"ma": "H518", "dap_an_tai_lieu": "B. $11$", "dap_an_chuan": "$11$", "trang_thai": "giu", "ly_do": "M là hình chiếu (1;5;0): 1 + 10 + 0 = 11."}
+{"ma": "H519", "dap_an_tai_lieu": "C. $N(0;3;-5)$", "dap_an_chuan": "$N(0;3;-5)$", "trang_thai": "giu", "ly_do": "Điểm của d trên Oxy thuộc x² + y² = 9, gần (0;4) nhất là (0;3); d qua N(0;3;−5)."}
+{"ma": "H520", "dap_an_tai_lieu": "D. $\\left(2;\\frac52\\right)$", "dap_an_chuan": "$\\left(2;\\frac52\\right)$", "trang_thai": "giu", "ly_do": "sin θ = √7/4, góc tù nên y = −1; (x−1)² + (z+1)² = 7; d(BM,IA) = |z+1|/√((z+1)² + (x−2)²) lớn nhất bằng 1 khi x = 2, z = −1 + √6; a+b+c ≈ 2,449."}
+{"ma": "H521", "dap_an_tai_lieu": "A. $(x+1)^2+y^2+(z-1)^2=6$", "dap_an_chuan": "$(x+1)^2+y^2+(z-1)^2=6$", "trang_thai": "giu", "ly_do": "Đường vuông góc chung: P(1;1;2), Q(−3;−1;0); tâm (−1;0;1), R = √6."}
+{"ma": "H522", "dap_an_tai_lieu": "D. $\\frac{x+1}{1}=\\frac{y-3}{-2}=\\frac{z-2}{4}$", "dap_an_chuan": "$\\frac{x+1}{1}=\\frac{y-3}{-2}=\\frac{z-2}{4}$", "trang_thai": "giu", "ly_do": "Chỉ phương là pháp tuyến (1;−2;4), qua (−1;3;2)."}
+{"ma": "H523", "dap_an_tai_lieu": "C. $x=-1+2t,\\ y=-10+11t,\\ z=6-5t$", "dap_an_chuan": "$x=-1+2t,\\ y=-10+11t,\\ z=6-5t$", "trang_thai": "giu", "ly_do": "(3;4;0)/5 + (−1;2;−2)/3 cùng phương (2;11;−5); đường ở phương án C qua (1;1;1) tại t = 1."}
+{"ma": "H524", "dap_an_tai_lieu": "D. $\\frac{x-1}{1}=\\frac{y-2}{2}=\\frac{z+1}{1}$", "dap_an_chuan": "$\\frac{x-1}{1}=\\frac{y-2}{2}=\\frac{z+1}{1}$", "trang_thai": "giu", "ly_do": "AB × AC = (2;4;2) cùng phương (1;2;1)."}
+{"ma": "H525", "dap_an_tai_lieu": "D. $x=3-2t,\\ y=-1+4t,\\ z=4+5t$", "dap_an_chuan": "$x=3-2t,\\ y=-1+4t,\\ z=4+5t$", "trang_thai": "giu", "ly_do": "Thay trực tiếp M và u."}
+{"ma": "H526", "dap_an_tai_lieu": "D. $x=1+2t,\\ y=-2+t,\\ z=3+2t$", "dap_an_chuan": "$x=1+2t,\\ y=-2+t,\\ z=3+2t$", "trang_thai": "giu", "ly_do": "BC = (2;1;2), qua A(1;−2;3)."}
+{"ma": "H527", "dap_an_tai_lieu": "4", "dap_an_chuan": "4", "trang_thai": "giu", "ly_do": "d: (t; 1+2t; 2−2t); z = 0 thì t = 1, A(1;3;0), a + b = 4."}
+{"ma": "H528", "dap_an_tai_lieu": "A. $x=-1+2t,\\ y=2t,\\ z=3t$", "dap_an_chuan": "$x=-1+2t,\\ y=2t,\\ z=3t$", "trang_thai": "giu", "ly_do": "Giao Ox (m;0;0): (m−1;−2;−3)·(2;1;−2) = 0 nên m = −1; chỉ phương (2;2;3)."}
+{"ma": "H529", "dap_an_tai_lieu": "C. $\\frac{x-1}{2}=\\frac{y+3}{-1}=\\frac{z-5}{1}$", "dap_an_chuan": "$\\frac{x-1}{2}=\\frac{y+3}{-1}=\\frac{z-5}{1}$", "trang_thai": "giu", "ly_do": "Thay trực tiếp M và u."}
+{"ma": "H530", "dap_an_tai_lieu": "B. $\\begin{cases}x=2+3t\\\\y=-1-2t\\\\z=3-5t\\end{cases}$", "dap_an_chuan": "$\\begin{cases}x=2+3t\\\\y=-1-2t\\\\z=3-5t\\end{cases}$", "trang_thai": "giu", "ly_do": "Thay trực tiếp M và u."}
+{"ma": "H531", "dap_an_tai_lieu": "C. $x=-2+4t,\\ y=-4+3t,\\ z=2+t$", "dap_an_chuan": "$x=-2+4t,\\ y=-4+3t,\\ z=2+t$", "trang_thai": "giu", "ly_do": "AB × AD cùng phương (4;3;1); phương án C qua C tại t = 1."}
+{"ma": "H532", "dap_an_tai_lieu": "C. $\\frac{x-2}{1}=\\frac{y+2}{-5}=\\frac{z+1}{1}$", "dap_an_chuan": "$\\frac{x-2}{1}=\\frac{y+2}{-5}=\\frac{z+1}{1}$", "trang_thai": "giu", "ly_do": "AB = (1;−5;1), phương án C qua B."}
+{"ma": "H533", "dap_an_tai_lieu": "C. $\\frac x2=\\frac{y-1}{1}=\\frac{z-2}{-4}$", "dap_an_chuan": "$\\frac x2=\\frac{y-1}{1}=\\frac{z-2}{-4}$", "trang_thai": "giu", "ly_do": "d cắt (P) tại (0;1;2); u − (u·n/6)n = (2/3; 1/3; −4/3) cùng phương (2;1;−4)."}
+{"ma": "H534", "dap_an_tai_lieu": "C. $x=-1+t,\\ y=2+t,\\ z=3-5t$", "dap_an_chuan": "$x=-1+t,\\ y=2+t,\\ z=3-5t$", "trang_thai": "giu", "ly_do": "Thay trực tiếp A và u vào dạng tham số."}
+{"ma": "H535", "dap_an_tai_lieu": "D. $x=3-6t, y=1+t, z=4-t$ $(t\\in\\mathbb{R})$.", "dap_an_chuan": "$x=3-6t, y=1+t, z=4-t$ $(t\\in\\mathbb{R})$", "trang_thai": "giu", "ly_do": "AB = (6;−1;−1); hệ x = 3 − 6t, y = 1 + t, z = 4 − t có chỉ phương (−6;1;−1) không cùng phương."}
+{"ma": "H536", "dap_an_tai_lieu": "A. $x=2+2t, y=-3-3t, z=1+6t$", "dap_an_chuan": "$x=2+2t, y=-3-3t, z=1+6t$", "trang_thai": "giu", "ly_do": "Chỉ phương (2;−3;6), qua A."}
+{"ma": "H537", "dap_an_tai_lieu": "D. $x=1+t, y=-2, z=3-t$.", "dap_an_chuan": "$x=1+t, y=-2, z=3-t$", "trang_thai": "giu", "ly_do": "n_P × n_Q cùng phương (1;0;−1); A không thuộc (P), (Q)."}
+{"ma": "H538", "dap_an_tai_lieu": "A. $\\frac{x+1}{1}=\\frac{y+1}{2}=\\frac{z-2}{1}$", "dap_an_chuan": "$\\frac{x+1}{1}=\\frac{y+1}{2}=\\frac{z-2}{1}$", "trang_thai": "giu", "ly_do": "MN = (2;4;2) cùng phương (1;2;1), qua M."}
+{"ma": "H539", "dap_an_tai_lieu": "C. $x=2+2t, y=-3t, z=-1+t$.", "dap_an_chuan": "$x=2+2t, y=-3t, z=-1+t$", "trang_thai": "giu", "ly_do": "Thay trực tiếp M và a."}
+{"ma": "H540", "dap_an_tai_lieu": "B. $x=1+2t, y=-2-3t, z=-t$.", "dap_an_chuan": "$x=1+2t, y=-2-3t, z=-t$", "trang_thai": "giu", "ly_do": "Chỉ phương (2;−3;−1), qua M."}
+{"ma": "H541", "dap_an_tai_lieu": "C. $\\frac{x-1}{1}=\\frac{y+2}{-2}=\\frac{z}{-2}$", "dap_an_chuan": "$\\frac{x-1}{1}=\\frac{y+2}{-2}=\\frac{z}{-2}$", "trang_thai": "giu", "ly_do": "Chỉ phương (1;−2;−2), qua A."}
+{"ma": "H542", "dap_an_tai_lieu": "C. $x=1+2t, y=2-3t, z=-3+4t$.", "dap_an_chuan": "$x=1+2t, y=2-3t, z=-3+4t$", "trang_thai": "giu", "ly_do": "AB = (2;−3;4), qua A."}
+{"ma": "H543", "dap_an_tai_lieu": "a) Sai, b) Sai, c) Đúng, d) Đúng", "dap_an_chuan": "a) Sai, b) Sai, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "Ý a: đường đã cho không qua N nên sai; ý b: (1;1;0) không thuộc d nên sai; ý c: t = 1 ra M, đúng; ý d: cùng chỉ phương, (1;4;0) không thuộc d, đúng."}
+{"ma": "H544", "dap_an_tai_lieu": "C. $M(1;3;-1)$", "dap_an_chuan": "$M(1;3;-1)$", "trang_thai": "giu", "ly_do": "t = 0 cho M(1;3;−1)."}
+{"ma": "H545", "dap_an_tai_lieu": "B. $C(4;0;3)$", "dap_an_chuan": "$C(4;0;3)$", "trang_thai": "giu", "ly_do": "C(4;0;3) cho ba tỉ số cùng bằng 1."}
+{"ma": "H546", "dap_an_tai_lieu": "D. $\\overrightarrow{u_1}=(-9;12;-6)$", "dap_an_chuan": "$\\overrightarrow{u_1}=(-9;12;-6)$", "trang_thai": "giu", "ly_do": "(−9;12;−6) = −3·(3;−4;2)."}
+{"ma": "H547", "dap_an_tai_lieu": "a) Đúng b) Sai c) Sai d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Sai d) Đúng", "trang_thai": "giu", "ly_do": "Ý a đúng; mp vuông góc d qua A: 2x+y+2z−15 = 0 (b sai); d(M,d) = √101/3 (c sai); hình chiếu A lên d là (3;1;4), (P): x−4y+z−3 = 0, d(M,P) = 11√2/6 (d đúng)."}
+{"ma": "H548", "dap_an_tai_lieu": "B. $P(2;1;-1)$", "dap_an_chuan": "$P(2;1;-1)$", "trang_thai": "giu", "ly_do": "P(2;1;−1) là điểm gốc của d."}
+{"ma": "H549", "dap_an_tai_lieu": "D. $M(-2;1;4)$", "dap_an_chuan": "$M(-2;1;4)$", "trang_thai": "giu", "ly_do": "t = 0 cho M(−2;1;4)."}
+{"ma": "H550", "dap_an_tai_lieu": "a) Sai b) Đúng c) Sai d) Đúng", "dap_an_chuan": "a) Sai b) Đúng c) Sai d) Đúng", "trang_thai": "giu", "ly_do": "AB = (1;2;1): a sai, b đúng; z = 0 tại (3;−2;0) nên c sai; khoảng cách nhỏ nhất từ B đến Δ ⊂ (Oxy) bằng cao độ 2: d đúng (hiểu Δ qua giao điểm thật của d với (Oxy))."}
+{"ma": "H551", "dap_an_tai_lieu": "A. $\\overrightarrow{u_1}=(3;1;-4)$", "dap_an_chuan": "$\\overrightarrow{u_1}=(3;1;-4)$", "trang_thai": "giu", "ly_do": "Đọc mẫu số (3;1;−4)."}
+{"ma": "H552", "dap_an_tai_lieu": "C. $Q(0;4;-4)$", "dap_an_chuan": "$Q(0;4;-4)$", "trang_thai": "giu", "ly_do": "t = 1 cho Q(0;4;−4)."}
+{"ma": "H553", "dap_an_tai_lieu": "A. $\\vec u=(3;2;0)$", "dap_an_chuan": "$\\vec u=(3;2;0)$", "trang_thai": "giu", "ly_do": "Hệ số của t: (3;2;0)."}
+{"ma": "H554", "dap_an_tai_lieu": "a) Đúng b) Đúng c) Sai d) Sai", "dap_an_chuan": "a) Đúng b) Đúng c) Sai d) Sai", "trang_thai": "giu", "ly_do": "A ứng t = 0 (đúng); (Q) đúng; d(O,P) = 4/3 nên r² = 16/9 (sai); sin góc = 4/9, góc ≈ 26° (sai)."}
+{"ma": "H555", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "dap_an_chuan": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "Tích hỗn tạp 9 ≠ 0 (chéo nhau); cos = 3/√84, sin = 5√7/14 (b sai); u×v cùng phương (5;7;−1); khoảng cách 9/√75 = 3√3/5."}
+{"ma": "H556", "dap_an_tai_lieu": "C. $90^\\circ$.", "dap_an_chuan": "$90^\\circ$", "trang_thai": "giu", "ly_do": "(Oxy) ⟂ (Oxz)."}
+{"ma": "H557", "dap_an_tai_lieu": "a) Sai b) Đúng c) Đúng d) Sai", "dap_an_chuan": "a) Sai b) Đúng c) Đúng d) Sai", "trang_thai": "giu", "ly_do": "Pháp tuyến (2;2;−1) nên a sai; b đúng; d(A,P) = 2 nên c đúng; sin = 1/(3√10) nên d sai."}
+{"ma": "H558", "dap_an_tai_lieu": "a) Sai b) Sai c) Đúng d) Đúng", "dap_an_chuan": "a) Sai b) Sai c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "Chỉ phương (1;−1;0) (a sai); z của A là 3 ≠ −2 (b sai); c đúng; sin = 3/(√2·3) = √2/2 (d đúng)."}
+{"ma": "H559", "dap_an_tai_lieu": "a) Đúng b) Sai c) Đúng d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "a đúng; AB có chỉ phương (2;−1;−1) nên b sai; BA² = 6 đúng; sin = 2/√18, góc ≈ 28,1° đúng."}
+{"ma": "H560", "dap_an_tai_lieu": "D. $30^\\circ$.", "dap_an_chuan": "$30^\\circ$", "trang_thai": "giu", "ly_do": "sin = 3/6 = 1/2, góc 30°."}
+{"ma": "H561", "dap_an_tai_lieu": "C. $46{,}69^\\circ$.", "dap_an_chuan": "$46{,}69^\\circ$", "trang_thai": "giu", "ly_do": "MN = (200;100;50), MP = (−100;−150;80) theo trục (nam, đông, cao); cos = −31000/√(52500·38900) ≈ −0,6860, góc giữa hai đường thẳng ≈ 46,69°."}
+{"ma": "H562", "dap_an_tai_lieu": "a) Đúng b) Sai c) Đúng d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "AO' = (−2;0;3) đúng; góc O'A' với AB có cos = 2/√5, ≈ 26°34' (b sai); (ABO'): 3x+6y+2z = 6 đúng; d(AB,OO') = 2/√5 nên R nhỏ nhất √5/5 đúng."}
+{"ma": "H563", "dap_an_tai_lieu": "C. $90^\\circ$.", "dap_an_chuan": "$90^\\circ$", "trang_thai": "giu", "ly_do": "(−2;3;2)·(1;−2;4) = 0."}
+{"ma": "H564", "dap_an_tai_lieu": "a) Đúng, b) Đúng, c) Sai, d) Đúng", "dap_an_chuan": "a) Đúng, b) Đúng, c) Sai, d) Đúng", "trang_thai": "giu", "ly_do": "AB×AC cùng phương (1;1;3); (ABC): x+y+3z−7 = 0 nên c sai; cos = 3/√11."}
+{"ma": "H565", "dap_an_tai_lieu": "a) Đúng b) Đúng c) Sai d) Sai", "dap_an_chuan": "a) Đúng b) Đúng c) Sai d) Sai", "trang_thai": "giu", "ly_do": "a, b đúng ((ABC): 2x−y+2z−4 = 0); d(D) = 1/3 (c sai); sin = 2/3 (d sai)."}
+{"ma": "H566", "dap_an_tai_lieu": "A. $\\frac{1}{3}$.", "dap_an_chuan": "$\\frac{1}{3}$", "trang_thai": "giu", "ly_do": "|1−1−1|/3 = 1/3."}
+{"ma": "H567", "dap_an_tai_lieu": "a) Đúng, b) Đúng, c) Sai, d) Sai", "dap_an_chuan": "a) Đúng, b) Đúng, c) Sai, d) Sai", "trang_thai": "giu", "ly_do": "AB = (−11;9;13) đúng; BM đúng; sin φ = 2/√6 > 0 nên −2/√6 sai; z_M = 7 nên t = 3, M(3;−3;7), a−b−c = −1 (sai)."}
+{"ma": "H568", "dap_an_tai_lieu": "a) Sai b) Sai c) Sai d) Đúng", "dap_an_chuan": "a) Sai b) Sai c) Sai d) Đúng", "trang_thai": "giu", "ly_do": "Chỉ phương Δ là (2;1;−5) (a sai); mặt cầu đường kính AB: tâm (1;2;−1), r = 1 (b sai); đường qua A: x/2 = (y−2) = (z+1)/(−5) (c sai); cos = 2/√30 = √30/15 (d đúng)."}
+{"ma": "H569", "dap_an_tai_lieu": "a) Đúng b) Sai c) Đúng d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "R = 4; IA² = 11 ≠ 16; I(−2;0;1) thuộc (Oxz) nên góc 0; d(I,mp) = 12/3 = 4."}
+{"ma": "H570", "dap_an_tai_lieu": "a) Đúng, b) Đúng, c) Sai, d) Sai", "dap_an_chuan": "a) Đúng, b) Đúng, c) Sai, d) Sai", "trang_thai": "giu", "ly_do": "A thỏa (α); mp song song qua M: 3x−2y+z = 0; cos góc = 7/√84, góc ≈ 40,2° (c sai); (3;−2;−2) không cùng phương (d sai)."}
+{"ma": "H571", "dap_an_tai_lieu": "a) Đúng b) Đúng c) Sai d) Sai", "dap_an_chuan": "a) Đúng b) Đúng c) Sai d) Sai", "trang_thai": "giu", "ly_do": "a đúng; MN = (−3;2;−4) cùng phương (3;−2;4) đúng; MN² = 29 ≠ 21; cos = 5/√29 ≠ 5√21/7."}
+{"ma": "H572", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "dap_an_chuan": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "I(1;2;−1), R = 3; d(I,P) = 4 (b sai); sin α = 2/√14 = √14/7; MN max = (4+3)/sin α = 7√14/2."}
+{"ma": "H573", "dap_an_tai_lieu": "D. $14^\\circ$", "dap_an_chuan": "$14^\\circ$", "trang_thai": "giu", "ly_do": "sin = 5/21, góc ≈ 13,8° làm tròn 14°."}
+{"ma": "H574", "dap_an_tai_lieu": "a) Sai b) Sai c) Đúng d) Đúng", "dap_an_chuan": "a) Sai b) Sai c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "A không thuộc d; (−1;−3;−2) không cùng phương (1;2;2); H ứng t = 2 là (1;1;2); A' = 2H − A = (−1;0;4)."}
+{"ma": "H575", "dap_an_tai_lieu": "ĐĐSS", "dap_an_chuan": "ĐĐSS", "trang_thai": "giu", "ly_do": "A' = (0;0;1); AB·AC = 0; D = A + C − B = (5;1;0) (c sai); G = (1/3; −1; −2/3) (d sai)."}
+{"ma": "H576", "dap_an_tai_lieu": "a) Đúng b) Sai c) Đúng d) Sai", "dap_an_chuan": "a) Đúng b) Sai c) Đúng d) Sai", "trang_thai": "giu", "ly_do": "I(−1;3;0), R = 3; H(0;3;0) đúng; AB = 2 thì d = √8 (b sai); IM² = 5 < 9 nên M nằm trong (d sai)."}
+{"ma": "H577", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Đúng, d) Sai", "dap_an_chuan": "a) Đúng, b) Sai, c) Đúng, d) Sai", "trang_thai": "giu", "ly_do": "a đúng; mp qua A: 2x+y−3z−17 = 0 (b sai); H ứng t = 1 là (3;−1;−4); (P) lớn nhất: x+4y+2z+9 = 0 (d sai)."}
+{"ma": "H578", "dap_an_tai_lieu": "a) Đúng b) Sai c) Đúng d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "a đúng; H = B + (5/9)(1;2;−2), a+b+c = 41/9 (b sai); d(A,P) = 2/3; sin = 3/(3√3) = 1/√3."}
+{"ma": "H579", "dap_an_tai_lieu": "B. $\\dfrac{3\\sqrt2}{2}$.", "dap_an_chuan": "$\\dfrac{3\\sqrt2}{2}$", "trang_thai": "giu", "ly_do": "(BCD): y − z + 1 = 0; d(A) = 3/√2."}
+{"ma": "H580", "dap_an_tai_lieu": "40 cm", "dap_an_chuan": "40 cm", "trang_thai": "giu", "ly_do": "sin góc giữa chân bàn và mặt bàn = 6/(3√2·√6) = 1/√3; độ cao = 40√3/√3 = 40 cm (mặt đất song song mặt bàn)."}
+{"ma": "H581", "dap_an_tai_lieu": "C. $\\dfrac73$", "dap_an_chuan": "$\\dfrac73$", "trang_thai": "giu", "ly_do": "|−2−4−1|/3 = 7/3."}
+{"ma": "H582", "dap_an_tai_lieu": "B. $\\dfrac{|a+2b+4c+d|}{\\sqrt{a^2+b^2+c^2}}$", "dap_an_chuan": "$\\dfrac{|a+2b+4c+d|}{\\sqrt{a^2+b^2+c^2}}$", "trang_thai": "giu", "ly_do": "Công thức khoảng cách chuẩn."}
+{"ma": "H583", "dap_an_tai_lieu": "A. $\\frac{11}{5}$.", "dap_an_chuan": "$\\frac{11}{5}$", "trang_thai": "giu", "ly_do": "|32+12+15−4|/25 = 11/5."}
+{"ma": "H584", "dap_an_tai_lieu": "0,4", "dap_an_chuan": "0,4", "trang_thai": "giu", "ly_do": "d(I,P) = 4; đi 0,002·1800 = 3,6 m về phía (P); R = 0,4."}
+{"ma": "H585", "dap_an_tai_lieu": "A. $5{,}3$ phút", "dap_an_chuan": "$5{,}3$ phút", "trang_thai": "giu", "ly_do": "AB = √50 km; thời gian = √50/80·60 ≈ 5,30 phút."}
+{"ma": "H586", "dap_an_tai_lieu": "C. $\\dfrac{\\sqrt{85}}{2}$.", "dap_an_chuan": "$\\dfrac{\\sqrt{85}}{2}$", "trang_thai": "giu", "ly_do": "MI = (MN + MP)/2 = (−3,5;0;3), dài √85/2."}
+{"ma": "H587", "dap_an_tai_lieu": "5,025", "dap_an_chuan": "5,025", "trang_thai": "giu", "ly_do": "A(4;0;3), B(0;3;2,5): AB = √25,25 ≈ 5,025."}
+{"ma": "H588", "dap_an_tai_lieu": "C. $3|a|$.", "dap_an_chuan": "$3|a|$", "trang_thai": "giu", "ly_do": "AC' = |(a;2a;2a)| = 3|a|."}
+{"ma": "H589", "dap_an_tai_lieu": "a) Đúng b) Đúng c) Đúng d) Đúng", "dap_an_chuan": "a) Đúng b) Đúng c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "I(−1;2;1), R = 1; d(I,P) = 2 > 1; từ (3;0;0) khoảng cách tới đường đạn √33/√2 = √66/2; d hiểu là quãng đạn theo phương u từ (P) tới mục tiêu: max = (2+1)/sin45° = 3√2 (đúng). Đề gốc ý d không nói rõ 'theo phương u'; nếu hiểu là đứng tại điểm của ý c thì max = √21+1 (sai). Yêu cầu đã ghi rõ theo phương u."}
+{"ma": "H590", "dap_an_tai_lieu": "B. $2$", "dap_an_chuan": "$2$", "trang_thai": "giu", "ly_do": "|z_A| = 2."}
+{"ma": "H591", "dap_an_tai_lieu": "69,7", "dap_an_chuan": "69,7", "trang_thai": "giu", "ly_do": "d(C,(P)) = 3; bán kính 3·tan 57,5° ≈ 4,709; diện tích ≈ 69,7."}
+{"ma": "H592", "dap_an_tai_lieu": "5", "dap_an_chuan": "5", "trang_thai": "giu", "ly_do": "(BCD): 2x+2y+z−6 = 0; d(A) = 15/3 = 5."}
+{"ma": "H593", "dap_an_tai_lieu": "A. $14m$", "dap_an_chuan": "$14m$", "trang_thai": "giu", "ly_do": "IM = √(16+36+144) = 14."}
+{"ma": "H594", "dap_an_tai_lieu": "D. 2", "dap_an_chuan": "2", "trang_thai": "giu", "ly_do": "|y_A| = 2."}
+{"ma": "H595", "dap_an_tai_lieu": "D. $d(B,(CDM))=\\sqrt{2}$.", "dap_an_chuan": "$d(B,(CDM))=\\sqrt{2}$", "trang_thai": "giu", "ly_do": "(CDM): x + z − 2 = 0; d(B) = √2."}
+{"ma": "H596", "dap_an_tai_lieu": "D. $|y_0+1|$.", "dap_an_chuan": "$|y_0+1|$", "trang_thai": "giu", "ly_do": "|y0 + 1|."}
+{"ma": "H597", "dap_an_tai_lieu": "B. $1{,}6m$.", "dap_an_chuan": "$1{,}6m$", "trang_thai": "giu", "ly_do": "Hai điểm cùng hình chiếu khi t = 1/3, s = 2/3; độ cao h/6 và 2h/3, chênh h/2 = 1,6."}
+{"ma": "H598", "dap_an_tai_lieu": "A. $550m$", "dap_an_chuan": "$550m$", "trang_thai": "giu", "ly_do": "AB = √(330² + 440² + 10²) ≈ 550,1."}
+{"ma": "H599", "dap_an_tai_lieu": "B. $\\sqrt{29}$.", "dap_an_chuan": "$\\sqrt{29}$", "trang_thai": "giu", "ly_do": "AM = (2;−3;4), dài √29."}
+{"ma": "H600", "dap_an_tai_lieu": "D. $\\frac{4}{3}$.", "dap_an_chuan": "$\\frac{4}{3}$", "trang_thai": "giu", "ly_do": "|−2−4−3+5|/3 = 4/3."}
+{"ma": "H601", "dap_an_tai_lieu": "a) Đúng b) Sai c) Sai d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Sai d) Đúng", "trang_thai": "giu", "ly_do": "I đúng; R = √30 (sai); M(0;0;2) (sai); IM chỉ phương (−1;−2;5) đúng."}
+{"ma": "H602", "dap_an_tai_lieu": "6", "dap_an_chuan": "6", "trang_thai": "giu", "ly_do": "R² = 4+9+1−5 = 9; đường kính 6."}
+{"ma": "H603", "dap_an_tai_lieu": "A. $6$", "dap_an_chuan": "$6$", "trang_thai": "giu", "ly_do": "R = 3, đường kính 6."}
+{"ma": "H604", "dap_an_tai_lieu": "C. $2\\sqrt6$", "dap_an_chuan": "$2\\sqrt6$", "trang_thai": "giu", "ly_do": "Đường kính 2√6."}
+{"ma": "H605", "dap_an_tai_lieu": "a) Sai, b) Sai, c) Đúng, d) Đúng", "dap_an_chuan": "a) Sai, b) Sai, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "I(3;−2;0), R = 5; a sai; K không thuộc (sai); đường kính 10; d(I,P) = 4 nên r = 3."}
+{"ma": "H606", "dap_an_tai_lieu": "A. 8", "dap_an_chuan": "8", "trang_thai": "giu", "ly_do": "R² = 16, đường kính 8."}
+{"ma": "H607", "dap_an_tai_lieu": "a) Sai b) Đúng c) Đúng d) Đúng", "dap_an_chuan": "a) Sai b) Đúng c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "R = 3 (a sai); IM = 1 < 3; r² = 9 − 4/3 = 23/3; tâm đúng."}
+{"ma": "H608", "dap_an_tai_lieu": "D. $I(2;-1;-1)$", "dap_an_chuan": "$I(2;-1;-1)$", "trang_thai": "giu", "ly_do": "Tâm (2;−1;−1)."}
+{"ma": "H609", "dap_an_tai_lieu": "D. $-10$.", "dap_an_chuan": "$-10$", "trang_thai": "giu", "ly_do": "6 − m = 16 nên m = −10."}
+{"ma": "H610", "dap_an_tai_lieu": "D. $3$.", "dap_an_chuan": "$3$", "trang_thai": "giu", "ly_do": "R² = 4 − m² > 0: m ∈ {−1;0;1}."}
+{"ma": "H611", "dap_an_tai_lieu": "a) Đúng b) Sai c) Đúng d) Sai", "dap_an_chuan": "a) Đúng b) Sai c) Đúng d) Sai", "trang_thai": "giu", "ly_do": "a đúng; đường kính 6 (sai); IA = 3 đúng; điểm gần (Oxy) nhất (1;2;−3), tổng 0 (sai)."}
+{"ma": "H612", "dap_an_tai_lieu": "A. $I(1;0;-2)$", "dap_an_chuan": "$I(1;0;-2)$", "trang_thai": "giu", "ly_do": "Tâm (1;0;−2)."}
+{"ma": "H613", "dap_an_tai_lieu": "a) Sai b) Đúng c) Đúng d) Sai", "dap_an_chuan": "a) Sai b) Đúng c) Đúng d) Sai", "trang_thai": "giu", "ly_do": "I(3;4;−2), R = 5; IQ² = 77 > 25 (a sai); JD² = 41, (S1): x²+(y−2)²+(z+1)² = 41 (d sai)."}
+{"ma": "H614", "dap_an_tai_lieu": "C. $I(2;-1;3)$", "dap_an_chuan": "$I(2;-1;3)$", "trang_thai": "giu", "ly_do": "Tâm (2;−1;3)."}
+{"ma": "H615", "dap_an_tai_lieu": "C. 3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "R² = 1+1+7 = 9."}
+{"ma": "H616", "dap_an_tai_lieu": "D. 3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "R = 3."}
