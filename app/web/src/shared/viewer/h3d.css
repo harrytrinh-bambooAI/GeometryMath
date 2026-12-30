@@ -165,3 +165,11 @@
 .h3d-ratio input { width: 52px; height: 44px; text-align: center; }
 .h3d-ratio select { height: 44px; }
 .h3d-noted .h3d-ratio { flex-basis: 100%; }
+/* K-GEOH3D68: màn cao tới 640, hình 41 % đẩy thanh công cụ xuống dưới ba tab; chưa mở bảng thì hình được co tới 220 px */
+@media (max-width: 600px) and (max-height: 640px) {
+  .e3-workspace:not(:has(.h3d-sheet, .e3-panel-open)) .gv-viewer.h3d-on .gv-stage { flex-basis: 220px; }
+}
+/* tay kéo bảng thấp lại để không chồm lên thanh công cụ (WebKit 390×664 chồm 2 px) */
+@media (max-width: 600px) and (max-height: 700px) {
+  .e3-workspace:has(.h3d-on) .e3-grip { min-height: 12px; }
+}
