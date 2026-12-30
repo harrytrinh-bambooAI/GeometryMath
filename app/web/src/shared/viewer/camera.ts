@@ -95,6 +95,17 @@ export function makeProjector(view: ViewState, w: number, h: number, center: Vec
   };
 }
 
+/**
+ * Khung đổi cỡ có cần căn lại hình không (so với cỡ ở lần căn trước, không so từng bước). `foot`: chiều cao phần dưới khung
+ * (nhãn số đo, thanh công cụ, câu báo). Phần đó cao thêm vài chục px thì khung thấp đi đúng chừng ấy: căn lại lúc này làm
+ * vật nhảy khỏi chỗ em sắp chạm, nên giữ nguyên. Xoay máy, mở bảng, bàn phím (đổi bề ngang hoặc cả hai phần) thì căn lại;
+ * phần dưới khung lấn quá 48px (bảng mặt cắt) cũng căn lại để nhãn không bị cắt.
+ */
+export function needsRefit(last: { w: number; h: number; foot: number }, next: { w: number; h: number; foot: number }): boolean {
+  const dh = Math.abs(next.h - last.h);
+  return Math.abs(next.w - last.w) > 20 || dh > 48 || (dh > 20 && Math.abs(next.h + next.foot - last.h - last.foot) > 20);
+}
+
 export interface Rect {
   x: number;
   y: number;

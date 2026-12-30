@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fitView, DEFAULT_VIEW, type FitLabel, type Rect } from './camera.ts';
+import { fitView, needsRefit, DEFAULT_VIEW, type FitLabel, type Rect } from './camera.ts';
 import { initialState } from './model.ts';
 import { quantities } from './panel.ts';
 import { buildSolid } from './solids.ts';
@@ -50,4 +50,12 @@ test('bài còn khóa: không hiện thể tích, diện tích nào, trừ đạ
   assert.deepEqual(quantities(solid, s.base.conceal, 'locked', ['SA = a', 'V = a³']), [{ key: 'volume', label: 'Thể tích', text: 'a³' }]);
   assert.deepEqual(quantities(solid, s.base.conceal, 'locked', ['Sxq = 3a²']).map((q) => [q.key, q.text]), [['lateral', '3a²']]);
   assert.equal(quantities(solid, s.base.conceal, 'open').length, 4);
+});
+
+test('thanh dưới cao thêm (câu báo, nhãn số đo) thì không căn lại; xoay máy, mở bảng, thanh dưới lấn nhiều thì căn', () => {
+  const at = { w: 582, h: 407, foot: 60 };
+  for (const d of [15, 23, 30, 45]) assert.equal(needsRefit(at, { w: 582, h: 407 - d, foot: 60 + d }), false, `${d}`);
+  assert.equal(needsRefit(at, { w: 582, h: 377, foot: 60 }), true, 'mở bảng');
+  assert.equal(needsRefit(at, { w: 582, h: 347, foot: 120 }), true, 'bảng mặt cắt');
+  assert.equal(needsRefit(at, { w: 300, h: 407, foot: 60 }), true, 'xoay máy');
 });

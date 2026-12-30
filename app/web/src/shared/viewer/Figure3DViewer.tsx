@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { ReactNode, PointerEvent as RPointerEvent, Ref } from 'react';
 import { tid } from '../testid.ts';
-import { DEFAULT_VIEW, faceView, panBy, rotateBy, twoFinger, zoomAround, type ViewState } from './camera.ts';
+import { DEFAULT_VIEW, faceView, needsRefit, panBy, rotateBy, twoFinger, zoomAround, type ViewState } from './camera.ts';
 import { ViewControls } from './ViewControls.tsx';
 import { add, dot, norm, scale, sub, unit, type Vec3 } from './geometry.ts';
 import { VIEWER_MSG, VIEWER_TEXT } from './messages.ts';
@@ -447,12 +447,17 @@ export function Figure3DViewer({
     });
     setView((v) => fitFigure(figL, v, size.w, size.h, buttons.filter((r) => r.w > 0)));
   }, [figL, size]);
-  // gọi khi khung đổi cỡ trên 20px, đổi khối hoặc thanh trượt; đang kéo đỉnh thì không, học sinh tự xoay, phóng cũng không
+  // gọi lúc mở, đổi khối hoặc thanh trượt, khung đổi cỡ nhiều; đang kéo đỉnh thì không, học sinh tự xoay, phóng cũng không
   const shape = figL.doc.base.k === 'spec' ? JSON.stringify(figL.doc.base.spec) : figL.doc.base.k;
-  const boxKey = `${Math.round(size.w / 20)}x${Math.round(size.h / 20)}`;
+  const fitted = useRef<{ shape: string; w: number; h: number; foot: number } | null>(null);
   useEffect(() => {
-    if (h3d.on && !drag.current) fit();
-  }, [h3d.on, shape, boxKey]); // eslint-disable-line react-hooks/exhaustive-deps
+    const last = fitted.current;
+    if (!h3d.on || drag.current || !size.w) return;
+    const next = { shape, ...size, foot: wrapRef.current?.closest('.gv-viewer')?.querySelector<HTMLElement>('.h3d-foot')?.offsetHeight ?? 0 };
+    if (last?.shape === shape && !needsRefit(last, next)) return;
+    fitted.current = next;
+    fit();
+  }, [h3d.on, shape, size]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // vật MỚI (đường tròn, mặt cầu, điểm) tràn khung: khung nhìn tự thu vừa, chạy mượt, không xoay hình
   const rounds = [...figL.circles, ...figL.spheres].map((c) => c.id);
