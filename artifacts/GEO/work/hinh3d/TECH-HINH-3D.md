@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.01 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOH3D1, K-GEOH3D9 · theo PLAN-HINH-3D v1.04
+Phiên bản: v1.02 · 2026-12-30 · (Tech Lead) Ben, (Dev FE) Mason · thẻ K-GEOH3D1, K-GEOH3D9, K-GEOH3D28 · theo PLAN-HINH-3D v1.04
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -113,6 +113,13 @@ Số để viết test: tam giác vuông A(0;0) B(4;0) C(0;3): tâm nội tiếp
 - Nhận toạ độ tới ±100.000. Thử 3.000 bộ ngẫu nhiên ở cỡ 1, 800 và 100.000: giao điểm và so mặt phẳng trùng đều 0 sai, nên giữ dung sai hiện có.
 - **Nhập phương trình** (`equation.ts`): mặt phẳng bốn ô A, B, C, D; đường thẳng một điểm và một vectơ chỉ phương; cầu tâm và bán kính, hoặc a, b, c, d của dạng khai triển. Ô dán nhận `2x − y + 2z − 5 = 0`, dạng tham số, dạng chính tắc. Lỗi: "Vectơ pháp tuyến phải khác 0", "Vectơ chỉ phương phải khác 0", "Phương trình này không phải mặt cầu vì R² = −3".
 - **Đọc phương trình:** nhân về hệ số nguyên nhỏ nhất khi được (mẫu ≤ 12), hệ số khác 0 đầu tiên dương. Không được thì hai chữ số thập phân.
+### 2.7 Đã đồng ý cho `doc.ts` sau khi có phần toán đợt 2 (chưa sửa mã, làm khi nối màn)
+- `triFoot.what` thêm `'bisExt'` (phân giác ngoài). Tam giác cân tại đỉnh đó thì không có chân (`parallel`).
+- `centerOf` chỉ nhận mặt có tâm (hình bình hành, đa giác đều); tam giác thường dùng trọng tâm hoặc tâm đường tròn (`no-center`).
+- `lineThrough`, `planeThrough` giữ `inPlane` và danh sách `to` như chữ ký trong `relations.ts`.
+- `Why` thêm các mã của `construct.ts` (câu cho học sinh ở `WHY_HINT`): `in-plane`, `on-line`, `intersect`, `not-unique`, `impossible`, `no-center`, `not-coplanar`, `not-cyclic`, `no-incircle`, `no-insphere`, `flat`, `no-radius`.
+- Phần toán đã có: `triangle.ts`, `relations.ts`, `meets.ts`, `circles.ts`, `angles.ts`, `spheres.ts` (hàm thuần, chưa nối vào `evalDef`).
+
 ## 3. Kéo
 ### 3.1 Từ con trỏ 2D sang vị trí 3D
 Phép chiếu là song song (`camera.ts:5`), nên một điểm trên màn ứng với một đường thẳng theo hướng mắt nhìn. Cần thêm một ràng buộc:
@@ -261,6 +268,15 @@ Kết quả chỉ phụ thuộc cách dựng và vị trí **lúc tạo** của 
 | 15 | Lấy toạ độ từ dữ liệu mạng rồi tự tính | Chấp nhận, D-GEO-154 |
 | 16 | Đo hai nửa SM và MD rồi cộng; nhìn thẳng một mặt rồi đo bằng thước thật | Chấp nhận, cùng mức với PO-56 (SM = SD/2 vẫn hiện) |
 | 17 | Nhập đáp số đoán vào "Đặt theo đề" rồi xem có khớp không | Từ chối dữ kiện trùng đại lượng ẩn (4.3) |
+### 5.5b Đã chốt cho H2-09: phép dựng đợt 2
+| Tình huống | Quyết định |
+|---|---|
+| Đề hỏi d(A, (P)); dựng A′ đối xứng A qua (P) rồi đo AA′ | **Ẩn**, như đường kính với bán kính (R6). R2 hiện nay không bắt được vì AA′ gấp đôi đáp số. |
+| Bán kính đường tròn hoặc mặt cầu dựng thêm bằng đáp số | **Ẩn.** `radii()` trong `conceal.ts` mới có mặt cong và cầu ngoại, nội tiếp của hình; chưa có đường tròn ngoại, nội tiếp của tam giác hay mặt. |
+| Đề hỏi d(A, (P)); đo d(G, (P)) (G: trọng tâm, trung điểm) rồi tự nhân tỉ lệ | **Chấp nhận:** học sinh phải biết tỉ số, đó là lời giải. |
+
+`conceal.ts` / `model.ts` phải dựng lại được phép mới trên hình của đề; không dựng lại được thì rơi vào R5.
+
 ### 5.6 Chế độ Khám phá
 - Prop mới `editing: 'fixed' | 'explore' | 'free'`, mặc định `'fixed'`. `fixed`: không đổi hình, nhưng vẫn dựng thêm và kéo điểm tự do. `explore`: có nút "Khám phá". `free`: đổi thẳng (hình mẫu).
 - Khám phá dùng chung một tài liệu: bật lên thì được đổi `base`. Thoát ra hoặc bấm "Về hình của đề" thì `base` về `given`, phần dựng thêm giữ nguyên, và hoàn tác được.
@@ -440,5 +456,6 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-30 | Mục 2.7: đề nghị đã đồng ý cho `doc.ts`; mục 5.5b: chốt luật ẩn cho đối xứng, bán kính dựng thêm, tỉ lệ qua trọng tâm | (Dev FE) Mason |
 | v1.01 | 2026-12-30 | Đối chiếu mã H1-03, 04, 05, 07; kiểu vật cho đợt 2, 2b, 3, 4; Oxyz trống; "Đặt theo đề"; luật ẩn cho vật mới; brief H1-06; ngày công các đợt sau | (Tech Lead) Ben |
 | v1.00 | 2026-12-30 | Bản đầu, theo PLAN v1.01 (mặt cong, thể tích, diện tích ở đợt 1; toạ độ ở đợt 2) | (Tech Lead) Ben |
