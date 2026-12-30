@@ -10,7 +10,7 @@ import type { Run } from './visibility.ts';
  * Hệ toạ độ riêng của khối: gốc ở tâm đáy (cầu: tâm cầu), z dọc trục.
  * Bán kính tại độ cao z của nón là radius·(1 − z/height).
  */
-interface Frame {
+export interface Frame {
   kind: Surface['kind'];
   center: Vec3;
   u: Vec3;
@@ -20,17 +20,17 @@ interface Frame {
   /** Cầu: 0. */
   height: number;
 }
-function frameOf(s: Surface): Frame {
+export function frameOf(s: Surface): Frame {
   const axis = s.kind === 'cone' ? sub(s.apex!, s.center) : (s.axis ?? [0, 0, 1]);
   const w = unit(axis);
   const u = unit(Math.abs(w[1]) < 0.9 ? cross([0, 1, 0], w) : cross([0, 0, 1], w));
   const height = s.kind === 'cone' ? Math.hypot(...axis) : s.kind === 'cylinder' ? s.height! : 0;
   return { kind: s.kind, center: s.center, u, v: cross(w, u), w, radius: s.radius, height };
 }
-const turn = (f: Frame, a: Vec3): Vec3 => [dot(a, f.u), dot(a, f.v), dot(a, f.w)];
-const toLocal = (f: Frame, p: Vec3): Vec3 => turn(f, sub(p, f.center));
-const toWorld = (f: Frame, [x, y, z]: Vec3): Vec3 => add(f.center, add(scale(f.u, x), add(scale(f.v, y), scale(f.w, z))));
-const radiusAt = (f: Frame, z: number): number => (f.kind === 'cone' ? f.radius * (1 - z / f.height) : f.radius);
+export const turn = (f: Frame, a: Vec3): Vec3 => [dot(a, f.u), dot(a, f.v), dot(a, f.w)];
+export const toLocal = (f: Frame, p: Vec3): Vec3 => turn(f, sub(p, f.center));
+export const toWorld = (f: Frame, [x, y, z]: Vec3): Vec3 => add(f.center, add(scale(f.u, x), add(scale(f.v, y), scale(f.w, z))));
+export const radiusAt = (f: Frame, z: number): number => (f.kind === 'cone' ? f.radius * (1 - z / f.height) : f.radius);
 
 /** F(o + t·d) = A·t² + B·t + C; F < 0 là phía trong mặt bậc hai (chưa xét hai đáy). */
 function coefficients(f: Frame, o: Vec3, d: Vec3): [number, number, number] {
