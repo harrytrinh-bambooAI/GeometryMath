@@ -2,7 +2,9 @@
  * Phần chung của các phép dựng đợt 2 (H2-01…03): kết quả hoặc mã lí do, ngưỡng, tên mặc định. Thuần: không DOM.
  * Không phép nào trả NaN: hình suy biến luôn ra `{ ok: false, why }`.
  */
+import { CUT_HINT } from './cutWhy.ts';
 import { dist, lineRelation, sub, type Vec3 } from './geometry.ts';
+import { SURFACE_HINT } from './surfaceWhy.ts';
 
 /** Đường qua a và b (cùng dạng `Val` kiểu 'line' của `doc.ts`). */
 export interface Seg {
@@ -34,7 +36,10 @@ export const done = <T>(v: T): Built<T> => ({ ok: true, v });
 export const failed = (why: BuildWhy): { ok: false; why: BuildWhy } => ({ ok: false, why });
 
 /** Câu đề xuất cho học sinh; màn có thể viết cụ thể hơn theo tên vật (ví dụ "Đường d song song với mặt (ABC)"). */
+/** Kèm câu của phép trên mặt cong và mặt cắt, để danh sách vật tra một chỗ. */
 export const WHY_HINT: Record<BuildWhy, string> = {
+  ...CUT_HINT,
+  ...SURFACE_HINT,
   collinear: 'Ba điểm này đang thẳng hàng nên không thành tam giác.',
   same: 'Hai vật này đang trùng nhau.',
   parallel: 'Hai vật này đang song song nên không gặp nhau tại một điểm duy nhất.',

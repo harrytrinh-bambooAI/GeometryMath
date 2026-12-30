@@ -1,4 +1,7 @@
-import { formatAngle, formatLength } from './format.ts';
+import { formatAngle, formatDecimal, formatLength } from './format.ts';
+import { measureParts } from './partMeasure.ts';
+import { sectionInfo } from './sectionArea.ts';
+import { formatMeasure } from './solidMeasure.ts';
 import {
   scale,
   add as plus,
@@ -26,11 +29,14 @@ import {
   type Vec3,
 } from './geometry.ts';
 import { buildBase, type Base, type FaceKind, type FaceObj, type LineKind, type LineObj, type PointObj } from './base.ts';
-import { concealsAnything, decide, givenLengths, meaningfulSamples, type Sample } from './conceal.ts';
+import { concealsAnything, concealsQuantity, decide, givenLengths, meaningfulSamples, type Sample } from './conceal.ts';
 import { resolveMeasure, type GeoMeasure } from './measures.ts';
+import { cutSection, type CutSection } from './cutPlane.ts';
+import { cutFrameOf, cutRange, owner, uvAt } from './stage4.ts';
+import { circleArc } from './surfaceCurves.ts';
 import { arcPoint, dihedralAngle, lineLineAngle, linePlaneAngle, planePlaneAngle, type AngleMark } from './angles.ts';
 import { defaultName, WHY_HINT, type BuildWhy, type NameKind } from './construct.ts';
-import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val, type Why } from './doc.ts';
+import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, setDef, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val, type Why } from './doc.ts';
 import { planeShape } from './section.ts';
 import type { Surface } from './solids.ts';
 import { VIEWER_MSG, VIEWER_TEXT, type ViewerMsgCode } from './messages.ts';
@@ -93,7 +99,10 @@ export interface FigureState {
   segments: Array<{ id: string; ends: [string, string] }>;
   planes: Array<{ id: string; label: string; names: string[]; poly: Vec3[]; plane: Plane; traces: Trace[] }>;
   /** Đường, đường tròn, mặt cầu dựng thêm; `step` là mã bước trong `doc`. */
-  lines: Array<{ step: Id; id: string; name: string; a: Vec3; b: Vec3 }>;
+  /** `seg`: hai đầu thật của đoạn (đường sinh), đo được độ dài. */
+  lines: Array<{ step: Id; id: string; name: string; a: Vec3; b: Vec3; seg?: [Vec3, Vec3] }>;
+  /** Thiết diện của từng mặt cắt đa diện ở khung này: khung sau giữ tên đỉnh theo đó. */
+  sections: Map<Id, CutSection>;
   circles: Array<{ step: Id; id: string; label: string; center: Vec3; radius: number; normal: Vec3 }>;
   spheres: Array<{ step: Id; id: string; label: string; center: Vec3; radius: number }>;
   /** Vật đang mất nghĩa: vẫn ở trong `doc` và danh sách vật (hiện mờ kèm lí do), không vẽ. */
@@ -123,7 +132,7 @@ export interface Outcome {
 }
 const msg = (code: ViewerMsgCode, kind: Notice['kind'] = 'toast'): Notice => ({ kind, code, text: VIEWER_MSG[code] });
 
-type Core = Pick<FigureState, 'given' | 'home' | 'frame' | 'doc' | 'sealed' | 'selection' | 'pending' | 'axes' | 'lock' | 'seq'>;
+type Core = Pick<FigureState, 'given' | 'home' | 'frame' | 'doc' | 'sealed' | 'selection' | 'pending' | 'axes' | 'lock' | 'seq'> & { sections?: Map<Id, CutSection> };
 
 export function initialState(solid: ViewerSolid, lock: LockState = 'locked'): FigureState {
   const home = buildBase(solid);
@@ -146,6 +155,7 @@ function derive(core: Core): FigureState {
     extensions: [],
     measures: [],
     lines: [],
+    sections: new Map(),
     circles: [],
     spheres: [],
     broken: [],
@@ -167,6 +177,7 @@ function derive(core: Core): FigureState {
       s.ids[target.kind].set(target.id, step.id);
       shown.set(step.id, target);
     }
+    if (step.def.t === 'cut' && r.v.kind === 'plane' && solid.faces.length) addCorners(s, step.id, r.v.plane, core.sections?.get(step.id), shown);
   }
   const sel = core.selection;
   s.selection = sel ? labelOf(s, { kind: sel.kind === 'point' ? 'point' : isLineKind(sel.kind) ? 'line' : 'face', id: sel.id }) : null;
@@ -174,6 +185,23 @@ function derive(core: Core): FigureState {
   return s;
 }
 const isLineKind = (k: Selection['kind']): k is LineKind => k === 'edge' || k === 'segment' || k === 'extended';
+
+/** Đỉnh mới của thiết diện thành điểm chạm được, đo được; giữ tên theo khung trước, không trùng tên đã dùng. */
+function addCorners(s: FigureState, step: Id, plane: Plane, prev: CutSection | undefined, shown: Map<Id, Target>) {
+  const first = s.base.points[0]!.pos;
+  const used = [...s.userPoints.map((p) => p.name), ...s.doc.steps.flatMap((x) => (x.name && nameGroup(x.def) === 'point' ? [x.name] : []))];
+  const points = [...s.base.points.map((p) => ({ name: p.name, pos: p.pos })), ...used.map((name) => ({ name, pos: first }))];
+  const section = cutSection({ points, faces: s.base.faces.map((f) => f.names) }, plane, prev);
+  if (!section.ok) return;
+  s.sections.set(step, section.v);
+  for (const v of section.v.vertices) {
+    if (!v.key.includes('|')) continue;
+    const id = `${step}/${v.key}`;
+    s.userPoints.push({ name: v.name, pos: v.pos, user: true, origin: 'intersection' });
+    s.ids.point.set(v.name, id);
+    shown.set(id, { kind: 'point', id: v.name });
+  }
+}
 
 /** Thêm một bước vào danh sách tương ứng; trả tên gọi của vật (số đo không chạm được nên không có). */
 function addDerived(s: FigureState, step: Step, v: Val, shown: ReadonlyMap<Id, Target>, surfaces?: readonly Surface[]): Target | null {
@@ -251,9 +279,9 @@ function addBuilt(s: FigureState, step: Step, v: Val, surfaces?: readonly Surfac
   }
   if (v.kind === 'line') {
     // đường thẳng: vẽ dài hơn hai điểm lấy hướng một chút mỗi phía
-    const d = scale(sub(v.b, v.a), 0.25);
+    const d = scale(sub(v.b, v.a), v.ext === 'line' ? 0.25 : 0);
     const id = `ln:${name}`;
-    s.lines.push({ step: step.id, id, name, a: sub(v.a, d), b: plus(v.b, d) });
+    s.lines.push({ step: step.id, id, name, a: sub(v.a, d), b: plus(v.b, d), ...(v.ext === 'segment' ? { seg: [v.a, v.b] as [Vec3, Vec3] } : {}) });
     return { kind: 'line', id };
   }
   if (v.kind === 'plane') {
@@ -548,15 +576,36 @@ export function extendTap(s: FigureState, t: Target | null): Outcome {
 
 // ------------------------------------------------------------------ đo (BR-GEO-16, 155…158)
 /** Số đo trên hình `shape` (mặc định hình của đề), với vài điểm trên đường ở tham số `at`; vật không tồn tại ở đó: null. */
-function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>, shape: BaseDef = { k: 'given' }, half = false): Sample | null {
-  const need = new Set(refsOf({ t: 'measure', ref: meas }));
-  for (const x of [...s.doc.steps].reverse()) if (need.has(x.id)) for (const r of refsOf(x.def)) need.add(r);
-  const steps = s.doc.steps
-    .filter((x) => need.has(x.id))
-    .map((x) => {
-      const u = at.get(x.id);
-      return { ...x, hiddenByUser: false, def: u === undefined || x.def.t !== 'onLine' ? x.def : { ...x.def, u } };
-    });
+/** Các bước mà số đo phụ thuộc, trực tiếp hay gián tiếp. */
+function needed(s: FigureState, meas: Meas): Set<Id> {
+  const need = new Set(refsOf({ t: 'measure', ref: meas }).map(owner));
+  for (const x of [...s.doc.steps].reverse()) if (need.has(x.id)) for (const r of refsOf(x.def)) need.add(owner(r));
+  return need;
+}
+
+/** Đặt một phép dựng kéo được vào vị trí `u` (mỗi chiều 0…1). `res`: giá trị các vật của `shape`. */
+function placed(def: Def, u: readonly number[], res: ReturnType<typeof evaluate>, body: ViewerSolid & { surfaces?: Surface[] }): Def {
+  if (def.t === 'onLine') return { ...def, u: u[0]! };
+  if (def.t === 'onSurface') {
+    const r = res.get(def.s);
+    return r?.ok && r.v.kind === 'surface' ? { ...def, uv: [...uvAt(r.v.surface, u)] as [number, number] } : def;
+  }
+  if (def.t !== 'cut') return def;
+  const vals = refsOf(def).map((id) => res.get(id));
+  const frame = vals.every((r) => r?.ok) ? cutFrameOf(def.at, vals.map((r) => (r as { v: Val }).v)) : null;
+  if (!frame?.ok) return def;
+  const [lo, hi] = cutRange(frame.v, def, body);
+  return { ...def, offset: lo + u[0]! * (hi - lo) };
+}
+
+function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, readonly number[]>, shape: BaseDef = { k: 'given' }, half = false): Sample | null {
+  const need = needed(s, meas);
+  let steps = s.doc.steps.filter((x) => need.has(x.id)).map((x) => ({ ...x, hiddenByUser: false }));
+  if (at.size) {
+    const res = evaluate({ ...s.doc, base: shape, steps }, s.given);
+    const body = baseSolid(shape, s.given);
+    steps = steps.map((x) => (at.has(x.id) ? { ...x, def: placed(x.def, at.get(x.id)!, res, body) } : x));
+  }
   const made = derive({ ...s, doc: { ...s.doc, base: shape, steps }, lock: 'open', sealed: [], selection: null, pending: [] });
   const shown = new Map<Id, Target>();
   for (const kind of ['point', 'line', 'face'] as const) for (const [name, id] of made.ids[kind]) shown.set(id, { kind, id: name });
@@ -590,6 +639,9 @@ function mirrored(s: FigureState, meas: Meas): boolean {
   });
 }
 
+/** Bỏ vị trí đang đứng khỏi khoá nhớ: nó không tham gia quyết định. */
+const still = (def: Def): Def =>
+  def.t === 'onLine' && def.src === 'free' ? { ...def, u: 0 } : def.t === 'onSurface' ? { ...def, uv: [0, 0] } : def.t === 'cut' ? { ...def, offset: 0 } : def;
 const decisions = new WeakMap<Base, Map<string, boolean>>();
 /**
  * Số đo có lộ đại lượng đề hỏi không (`conceal.ts`). Xét trên hình của đề và theo cách dựng: điểm chạy và điểm chia tỉ
@@ -601,19 +653,21 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
   const c = s.base.conceal;
   if (c.all || !concealsAnything(c)) return c.all;
   // các điểm trên đường mà số đo phụ thuộc, trực tiếp hay gián tiếp
-  const used = new Set(refsOf({ t: 'measure', ref: meas }));
-  for (const x of [...s.doc.steps].reverse()) if (used.has(x.id)) for (const r of refsOf(x.def)) used.add(r);
-  const sliding: Array<{ id: Id; free: boolean }> = [];
+  const used = needed(s, meas);
+  // mỗi chiều kéo được là một tham số trượt
+  const sliding: Array<{ id: Id; dim: number; free: boolean }> = [];
   for (const x of s.doc.steps) {
-    if (!used.has(x.id) || x.def.t !== 'onLine') continue;
-    if (x.def.src !== 'mid') sliding.push({ id: x.id, free: x.def.src === 'free' });
+    if (!used.has(x.id)) continue;
+    if (x.def.t === 'onLine' && x.def.src !== 'mid') sliding.push({ id: x.id, dim: 0, free: x.def.src === 'free' });
+    if (x.def.t === 'onSurface') sliding.push({ id: x.id, dim: 0, free: true }, { id: x.id, dim: 1, free: true });
+    if (x.def.t === 'cut') sliding.push({ id: x.id, dim: 0, free: true });
   }
   // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo cách dựng (vị trí điểm tự do không tham gia)
   const shape = s.doc.base;
   const key = JSON.stringify([
     shape,
     meas,
-    s.doc.steps.filter((x) => used.has(x.id)).map((x) => [x.id, x.def.t === 'onLine' && x.def.src === 'free' ? { ...x.def, u: 0 } : x.def]),
+    s.doc.steps.filter((x) => used.has(x.id)).map((x) => [x.id, still(x.def)]),
   ]);
   const known = decisions.get(s.home) ?? decisions.set(s.home, new Map()).get(s.home)!;
   const cached = known.get(key);
@@ -621,7 +675,11 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
   const samples = function* (on: BaseDef, half: boolean) {
     if (!sliding.some((p) => p.free)) yield probe(s, meas, new Map(), on, half);
     if (!sliding.length) return;
-    const at = (u: number[]) => probe(s, meas, new Map(sliding.map((p, i) => [p.id, u[i]!])), on, half);
+    const at = (u: number[]) => {
+      const where = new Map<Id, number[]>();
+      sliding.forEach((p, i) => ((where.get(p.id) ?? where.set(p.id, []).get(p.id)!)[p.dim] = u[i]!));
+      return probe(s, meas, where, on, half);
+    };
     yield* meaningfulSamples(sliding.length, at);
   };
   const given = givenLengths(s.given.chips ?? [], (n) => s.home.points.find((p) => p.name === n)?.pos);
@@ -676,6 +734,23 @@ function measureOf(s: FigureState, meas: Meas, shown: ReadonlyMap<Id, Target>): 
     const l = lineById(s, edge.id)!;
     const m = dihedralAngle(pointPos(s, p.id)!, l, pointPos(s, q.id)!);
     return m.ok ? angleMeasure(s, m.v, `góc [${p.id}, ${lineName(s, l)}, ${q.id}]`) : null;
+  }
+  if (meas.kind === 'size') {
+    const l = s.lines.find((x) => x.step === meas.of);
+    if (!l?.seg) return null;
+    const [a, b] = l.seg;
+    return { kind: 'length', ref: null, label: `độ dài ${l.name}`, value: dist(a, b), draw: { kind: 'segment', a, b }, geo: { kind: 'len', a, b } };
+  }
+  if (meas.kind === 'arc') {
+    const c = s.circles.find((x) => x.step === meas.on);
+    const [a, b] = [meas.a, meas.b].map((id) => shown.get(id));
+    if (!c || a?.kind !== 'point' || b?.kind !== 'point') return null;
+    const arc = circleArc(c, pointPos(s, a.id)!, pointPos(s, b.id)!);
+    if (!arc.ok) return null;
+    const points = Array.from({ length: 17 }, (_, i) => arc.v.at(i / 16));
+    const aux = points.slice(1).map((p, i): [Vec3, Vec3] => [points[i]!, p]);
+    const draw = { kind: 'angle' as const, a: points[0]!, o: c.center, b: points[16]!, aux };
+    return { kind: 'length', ref: null, label: `cung ${a.id}${b.id}`, value: arc.v.length, draw, geo: null };
   }
   if (meas.kind === 'rad') {
     const round = s.circles.find((c) => c.step === meas.of);
@@ -806,7 +881,20 @@ function nameGroup(def: Def): NameGroup {
     case 'meetLP':
     case 'commonPerp':
     case 'centerOf':
+    case 'onSurface':
+    case 'touchFrom':
       return 'point';
+    case 'generator':
+    case 'tangentLine':
+      return 'line';
+    case 'parallel':
+    case 'greatCircle':
+    case 'touchCircle':
+      return 'circle';
+    case 'tangentPlane':
+    case 'tangentThrough':
+    case 'cut':
+      return 'plane';
     case 'lineThrough':
     case 'meetPP':
       return 'line';
@@ -825,7 +913,7 @@ function nameGroup(def: Def): NameGroup {
 }
 const takenNames = (s: FigureState, group: NameGroup, except?: Id) =>
   new Set([
-    ...(group === 'point' ? s.base.points.map((p) => p.name) : []),
+    ...(group === 'point' ? [...s.base.points, ...s.userPoints.filter((p) => s.ids.point.get(p.name)?.includes('/'))].map((p) => p.name) : []),
     ...s.doc.steps.flatMap((x) => (x.id !== except && x.name && nameGroup(x.def) === group ? [x.name] : [])),
   ]);
 const NAMES: Record<'line' | 'plane' | 'circle' | 'sphere', string[]> = { line: ['d'], plane: ['P', 'Q', 'R'], circle: ['C'], sphere: ['S'] };
@@ -850,6 +938,10 @@ function newName(s: FigureState, def: Def): string {
       return defaultName('mirror', used, source(def.p).replace('′', ''));
     case 'foot':
       return def.along === undefined ? defaultName('projection', used) : defaultName('parallelImage', used, source(def.p).replace('′', ''));
+    case 'onSurface':
+      return nextName(s);
+    case 'touchFrom':
+      return defaultName('perpFoot', used);
     default: {
       const kind: NameKind = def.t === 'commonPerp' ? 'perpFoot' : def.t === 'centerOf' ? 'circumcenter' : 'meet';
       return defaultName(kind, used);
@@ -876,7 +968,7 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
   const step = (d: Def): { id: Id } | { why: Why } => {
     const same = cur.doc.steps.find((x) => JSON.stringify(x.def) === JSON.stringify(d));
     if (same) return { id: same.id };
-    if (refsOf(d).some((r) => !r.startsWith('b:') && !cur.doc.steps.some((x) => x.id === r))) return { why: 'base-gone' };
+    if (refsOf(d).some((r) => !r.startsWith('b:') && !cur.doc.steps.some((x) => x.id === owner(r)))) return { why: 'base-gone' };
     const made = add(cur.doc, d, d.t === 'seg' ? undefined : newName(cur, d), group);
     const r = evaluate(made.doc, cur.given).get(made.id)!;
     if (!r.ok) return { why: r.why };
@@ -917,10 +1009,84 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
 
 /** Đo theo mã vật (góc, nhị diện, bán kính và mọi số đo khác). Không đo được lúc này: giữ nguyên. */
 export function addMeasure(s: FigureState, ref: Meas): Outcome {
-  if (refsOf({ t: 'measure', ref }).some((r) => !r.startsWith('b:') && !s.doc.steps.some((x) => x.id === r))) return { state: s };
+  if (refsOf({ t: 'measure', ref }).some((r) => !r.startsWith('b:') && !s.doc.steps.some((x) => x.id === owner(r)))) return { state: s };
   const shown = new Map<Id, Target>();
   for (const kind of ['point', 'line', 'face'] as const) for (const [name, id] of s.ids[kind]) shown.set(id, { kind, id: name });
   return measureOf(s, ref, shown) ? finishMeasure(s, ref) : { state: s };
+}
+
+export interface CutMoveInput {
+  offset?: number;
+  tiltU?: number;
+  tiltV?: number;
+}
+/** Kéo, nghiêng mặt cắt `id`. Ra ngoài khối thì mặt cắt mờ đi (`broken`) và hiện lại khi kéo về. */
+export function setCut(s: FigureState, id: Id, move: CutMoveInput): FigureState {
+  const def = s.doc.steps.find((x) => x.id === id)?.def;
+  return def?.t === 'cut' ? withDoc(s, setDef(s.doc, id, { ...def, ...move })) : s;
+}
+
+/**
+ * Số của thanh kéo mặt cắt. Khi khoá: độ dời chỉ ghi phần trăm; góc nghiêng trùng góc đề hỏi, diện tích, thể tích,
+ * tỉ số là đại lượng đề hỏi thì null (không định dạng ra chuỗi). Thể tích ẩn thì hai phần vẫn có phần trăm.
+ */
+export interface CutInfo {
+  offset: number;
+  /** Hai đầu thanh kéo, cùng đơn vị với hình: chỉ để đặt thanh, không ghi ra DOM. */
+  range: [number, number];
+  percent: number;
+  offsetText: string | null;
+  tiltText: [string | null, string | null];
+  areaText: string | null;
+  /** Thiết diện mặt cong: "elip", "một phần parabol"…; đa diện: tên đỉnh theo vòng. */
+  name: string;
+  parts: Array<{ volumeText: string | null; totalText: string | null; percentText: string | null }>;
+  ratioText: string | null;
+}
+export function cutInfo(s: FigureState, id: Id): CutInfo | null {
+  const step = s.doc.steps.find((x) => x.id === id);
+  if (step?.def.t !== 'cut') return null;
+  const def = step.def;
+  const res = evaluate(s.doc, s.given);
+  const vals = refsOf(def).map((r) => res.get(r));
+  const own = res.get(id);
+  if (!own?.ok || own.v.kind !== 'plane' || !vals.every((r) => r?.ok)) return null;
+  const frame = cutFrameOf(def.at, vals.map((r) => (r as { v: Val }).v));
+  if (!frame?.ok) return null;
+  const body = baseSolid(s.doc.base, s.given);
+  const range = cutRange(frame.v, def, body);
+  const locked = s.lock === 'locked';
+  const c = s.base.conceal;
+  const percent = Math.round((100 * (def.offset - range[0])) / (range[1] - range[0] || 1));
+  const tilt = (deg: number) => {
+    const text = formatAngle(Math.abs(deg));
+    const asked = locked && (c.all || (deg !== 0 && c.values.some((v) => v.cls === 'angle' && formatAngle(v.value) === text)));
+    return asked ? null : `${deg < 0 ? '−' : ''}${text}`;
+  };
+  const write = (v: number, dim: 2 | 3) => formatMeasure(v, dim, s.base.unit, s.base.unitSuffix);
+  const hide = (q: 'volume' | 'lateral' | 'total' | 'radius') => locked && concealsQuantity(c, q);
+  const measured = measureParts({ points: s.base.points.map((p) => ({ name: p.name, pos: p.pos })), faces: s.base.faces.map((f) => f.names), surfaces: body.surfaces }, own.v.plane);
+  const section = s.sections.get(id);
+  const curved = !s.base.faces.length && body.surfaces?.[0] ? sectionInfo(own.v.plane, body.surfaces[0]) : null;
+  const area = measured.ok ? measured.v.cutArea : (section?.area ?? (curved?.ok ? curved.v.area : null));
+  const whole = measured.ok ? measured.v.parts[0].volume + measured.v.parts[1].volume : 0;
+  return {
+    offset: def.offset,
+    range,
+    percent,
+    offsetText: locked ? null : formatLength(def.offset, s.base.unit),
+    tiltText: [tilt(def.tiltU), tilt(def.tiltV)],
+    areaText: area === null || (locked && (c.all || c.area || c.radius)) ? null : write(area, 2),
+    name: section ? section.vertices.map((v) => v.name).join('') : curved?.ok ? curved.v.name : '',
+    parts: measured.ok
+      ? measured.v.parts.map((p) => ({
+          volumeText: hide('volume') ? null : write(p.volume, 3),
+          totalText: hide('total') || hide('lateral') || hide('volume') ? null : write(p.totalArea, 2),
+          percentText: locked && c.all ? null : `${formatDecimal((100 * p.volume) / whole)}%`,
+        }))
+      : [],
+    ratioText: !measured.ok || (locked && c.all) ? null : measured.v.ratioText,
+  };
 }
 
 /** Đổi tên vật dựng thêm. Tên sai dạng hoặc đã dùng: null. Đường ghi chữ thường, vật khác chữ hoa. */

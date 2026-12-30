@@ -118,7 +118,7 @@ export const BASE_SHAPES: ReadonlyArray<{ code: string; name: string; base: Base
 ];
 /** Loại hình để cất phần vẽ thêm: đổi kích thước hoặc kiểu đáy cùng số cạnh thì vẫn là một loại. */
 export function kindKey(spec: SolidSpec): string {
-  if (spec.k !== 'pyramid' && spec.k !== 'prism') return spec.k;
+  if (spec.k !== 'pyramid' && spec.k !== 'prism' && spec.k !== 'pyramidFrustum') return spec.k;
   const b = spec.base;
   const n = b.k === 'ngon' ? b.n : b.k.startsWith('tri') ? 3 : 4;
   return `${spec.k}${n}`;
@@ -133,7 +133,8 @@ export interface ObjectRow {
 }
 /** Tên gọi của một vật trong tài liệu (kể cả vật đang ẩn). */
 function nameOf(doc: Doc, id: Id): string {
-  if (id.startsWith('b:')) return id.replace(/^b:(e:|f:)?/, '');
+  if (id.startsWith('b:')) return id.replace(/^b:(e:|f:)?/, '').replace(/^s:\d+$/, 'mặt cong');
+  if (id.includes('/')) return `đỉnh thiết diện trên ${id.split('/')[1]!.replace('|', '')}`;
   const s = doc.steps.find((x) => x.id === id);
   if (!s) return '?';
   if (s.name && s.def.t !== 'measure') return s.name;
@@ -187,6 +188,26 @@ function howOf(doc: Doc, s: Step): string {
       return `đường tròn ${d.what === 'in' ? 'nội tiếp' : 'ngoại tiếp'} ${d.p.map(n).join('')}`;
     case 'sphere':
       return `mặt cầu tâm ${n(d.c)}`;
+    case 'onSurface':
+      return `điểm trên ${n(d.s)}`;
+    case 'generator':
+      return `đường sinh qua ${n(d.p)}`;
+    case 'parallel':
+      return `đường tròn song song đáy qua ${n(d.p)}`;
+    case 'greatCircle':
+      return `đường tròn lớn qua ${d.p.map(n).join(', ')}`;
+    case 'tangentPlane':
+      return `mặt phẳng tiếp xúc tại ${n(d.at)}`;
+    case 'tangentLine':
+      return `tiếp tuyến tại ${n(d.at)}`;
+    case 'touchFrom':
+      return `tiếp điểm của tiếp tuyến kẻ từ ${n(d.p)}`;
+    case 'touchCircle':
+      return `đường tròn tiếp điểm kẻ từ ${n(d.p)}`;
+    case 'tangentThrough':
+      return `mặt phẳng tiếp xúc ${d.pick ? 'thứ hai' : 'thứ nhất'} qua ${n(d.through)}`;
+    case 'cut':
+      return 'mặt cắt';
     case 'sphereOf':
       return d.what === 'in' ? 'mặt cầu nội tiếp' : `mặt cầu ngoại tiếp ${d.of.map(n).join('')}`;
     case 'measure': {
@@ -194,6 +215,8 @@ function howOf(doc: Doc, s: Step): string {
       if (r.kind === 'angle') return `góc giữa ${n(r.x)} và ${n(r.y)}`;
       if (r.kind === 'dihedral') return `góc nhị diện [${n(r.p)}, ${n(r.edge)}, ${n(r.q)}]`;
       if (r.kind === 'rad') return `bán kính ${n(r.of)}`;
+      if (r.kind === 'size') return `độ dài ${n(r.of)}`;
+      if (r.kind === 'arc') return `độ dài cung ${n(r.a)}${n(r.b)}`;
       if (r.kind === 'ang3') return `góc ${n(r.a)}${n(r.o)}${n(r.b)}`;
       return r.kind === 'len' ? `đo ${n(r.a)}${n(r.b)}` : `khoảng cách ${n(r.x)} và ${n(r.y)}`;
     }

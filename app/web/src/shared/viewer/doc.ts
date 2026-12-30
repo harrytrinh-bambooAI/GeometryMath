@@ -8,12 +8,16 @@
 import { add as plus, enlarge, lerp, lineRelation, planeFrom3, polygonPlane, scale, sub, dist, type Plane, type Vec3 } from './geometry.ts';
 import { buildBase } from './base.ts';
 import { buildSolid, type SolidSpec, type Surface } from './solids.ts';
+import { cutSection } from './cutPlane.ts';
 import type { Circle, CircleKind } from './circles.ts';
 import { polygonCircle, triangleCircle } from './circles.ts';
 import type { Built, BuildWhy } from './construct.ts';
 import { commonPerpendicular, meetLinePlane, meetPlanes } from './meets.ts';
 import { lineThrough, mirror, perpBisector, perpBisectorInPlane, planeThrough, project, type LineOrPlane, type Rel } from './relations.ts';
 import { circumSphere, inSphere, sphereAt } from './spheres.ts';
+import type { CutWhy } from './cutWhy.ts';
+import { evalStage4, isStage4, owner, stage4Refs, type Stage4Def } from './stage4.ts';
+import type { SurfaceWhy } from './surfaceWhy.ts';
 import { centroidOf, faceCenter, triFoot, triPoint, type TriCenter, type TriFootKind } from './triangle.ts';
 import type { ViewerSolid } from './types.ts';
 
@@ -54,6 +58,7 @@ export type Def =
   | { t: 'sphere'; c: Id; by: { r: number } | { through: Id } | { tangent: Id } }
   /** Ngoại tiếp: `of` là các điểm. Nội tiếp: `of` là các mặt của khối. */
   | { t: 'sphereOf'; of: Id[]; what: 'in' | 'circum' }
+  | Stage4Def
   /** Số đo giữ mã vật (không phải tên, không giữ giá trị). */
   | { t: 'measure'; ref: Meas };
 /** Đại lượng được đo, theo mã vật. Đợt sau thêm nhánh (TECH mục 2.5) và thêm dòng ở `measRefs`. */
@@ -67,7 +72,11 @@ export type Meas =
   /** Nhị diện [P, d, Q]: 0…180°. */
   | { kind: 'dihedral'; p: Id; edge: Id; q: Id }
   /** Bán kính đường tròn hoặc mặt cầu. */
-  | { kind: 'rad'; of: Id };
+  | { kind: 'rad'; of: Id }
+  /** Độ dài một đoạn dựng thêm (đường sinh). */
+  | { kind: 'size'; of: Id }
+  /** Độ dài cung ngắn AB của đường tròn `on`. */
+  | { kind: 'arc'; on: Id; a: Id; b: Id };
 export interface Step {
   id: Id;
   name?: string;
@@ -91,7 +100,7 @@ export type Val =
   | { kind: 'surface'; surface: Surface }
   | { kind: 'circle'; circle: Circle }
   | { kind: 'measure'; ref: Meas };
-export type Why = BuildWhy | 'base-gone' | 'parent';
+export type Why = BuildWhy | SurfaceWhy | CutWhy | 'base-gone' | 'parent';
 /** `root` là vật gây ra lỗi: chính nó, hoặc vật đứng trước mà nó phụ thuộc. */
 export type Res = { ok: true; v: Val } | { ok: false; why: Why; root: Id };
 
@@ -99,6 +108,7 @@ export const emptyDoc = (): Doc => ({ base: { k: 'given' }, steps: [], nextId: 1
 const isBase = (id: Id) => id.startsWith('b:');
 
 export function refsOf(def: Def): Id[] {
+  if (isStage4(def)) return stage4Refs(def);
   switch (def.t) {
     case 'onLine':
       return [def.line];
@@ -158,13 +168,16 @@ function measRefs(m: Meas): Id[] {
     case 'dihedral':
       return [m.p, m.edge, m.q];
     case 'rad':
+    case 'size':
       return [m.of];
+    case 'arc':
+      return [m.on, m.a, m.b];
   }
 }
 
 // ------------------------------------------------------------------ sửa tài liệu
 function assertRefs(def: Def, before: readonly Step[]) {
-  const missing = refsOf(def).find((r) => !isBase(r) && !before.some((s) => s.id === r));
+  const missing = refsOf(def).find((r) => !isBase(r) && !before.some((s) => s.id === owner(r)));
   if (missing) throw new Error(`phép dựng trỏ tới vật chưa có: ${missing}`);
 }
 export function add(doc: Doc, def: Def, name?: string, group?: number): { doc: Doc; id: Id } {
@@ -193,7 +206,7 @@ export function remove(doc: Doc, id: Id): { doc: Doc; removed: Id[] } {
   for (let size = -1; size !== gone.size; ) {
     size = gone.size;
     for (const s of doc.steps) {
-      if (s.id !== id && !(s.group !== undefined && groups.has(s.group)) && !refsOf(s.def).some((r) => gone.has(r))) continue;
+      if (s.id !== id && !(s.group !== undefined && groups.has(s.group)) && !refsOf(s.def).some((r) => gone.has(owner(r)))) continue;
       gone.add(s.id);
       if (s.group !== undefined) groups.add(s.group);
     }
@@ -237,7 +250,20 @@ export function evaluate(doc: Doc, given: ViewerSolid): Map<Id, Res> {
   }
   (solid.surfaces ?? []).forEach((surface, i) => set(`b:s:${i}`, { kind: 'surface', surface }));
   const size = { center: base.center, radius: base.radius };
-  for (const s of doc.steps) out.set(s.id, evalDef(s.id, s.def, out, size));
+  for (const s of doc.steps) {
+    if (!isStage4(s.def)) {
+      out.set(s.id, evalDef(s.id, s.def, out, size));
+      continue;
+    }
+    const got = inputs(s.id, s.def, out);
+    const r = Array.isArray(got) ? evalStage4(s.def, got, solid, size.radius, s.id) : got;
+    out.set(s.id, r);
+    // đỉnh mới của thiết diện (trên cạnh bị cắt) là điểm, mã theo cạnh nên không đổi khi kéo
+    if (s.def.t === 'cut' && r.ok && r.v.kind === 'plane' && solid.faces.length) {
+      const section = cutSection(solid, r.v.plane);
+      if (section.ok) for (const v of section.v.vertices) if (v.key.includes('|')) set(`${s.id}/${v.key}`, { kind: 'point', pos: v.pos });
+    }
+  }
   return out;
 }
 
@@ -247,14 +273,22 @@ type Size = { center: Vec3; radius: number };
 /** Mặt phẳng dựng thêm (vô hạn): `poly` là các điểm phải nằm trong miếng vẽ. */
 const openPlane = (plane: Plane, poly: Vec3[]): Val => ({ kind: 'plane', plane, poly, bounded: false });
 
-function evalDef(self: Id, def: Def, done: ReadonlyMap<Id, Res>, size: Size): Res {
+/** Giá trị của các vật đứng trước mà phép dựng cần, hoặc lí do không tính được. */
+function inputs(self: Id, def: Def, done: ReadonlyMap<Id, Res>): Val[] | Extract<Res, { ok: false }> {
   const vals: Val[] = [];
   for (const ref of refsOf(def)) {
     const r = done.get(ref);
+    // đỉnh thiết diện vắng mặt: mặt cắt đã trượt sang cạnh khác
     if (!r) return { ok: false, why: isBase(ref) ? 'base-gone' : 'parent', root: self };
     if (!r.ok) return { ok: false, why: 'parent', root: r.root };
     vals.push(r.v);
   }
+  return vals;
+}
+
+function evalDef(self: Id, def: Exclude<Def, Stage4Def>, done: ReadonlyMap<Id, Res>, size: Size): Res {
+  const vals = inputs(self, def, done);
+  if (!Array.isArray(vals)) return vals;
   const fail = (why: Why): Fail => ({ ok: false, why, root: self });
   const ok = (v: Val): Res => ({ ok: true, v });
   const as = <K extends Val['kind']>(i: number, kind: K) => (vals[i]!.kind === kind ? (vals[i] as Got<K>) : null);
@@ -305,7 +339,7 @@ function evalDef(self: Id, def: Def, done: ReadonlyMap<Id, Res>, size: Size): Re
   }
 }
 
-type Stage2 = Exclude<Def, { t: 'onLine' | 'meetLL' | 'seg' | 'by3' | 'extend' | 'measure' }>;
+type Stage2 = Exclude<Def, Stage4Def | { t: 'onLine' | 'meetLL' | 'seg' | 'by3' | 'extend' | 'measure' }>;
 
 /** Phép dựng đợt 2: phần toán nằm ở `triangle.ts`, `relations.ts`, `meets.ts`, `circles.ts`, `spheres.ts`. */
 function evalStage2(def: Stage2, vals: Val[], size: Size, self: Id): Res {

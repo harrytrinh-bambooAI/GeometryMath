@@ -7,7 +7,8 @@
  * Mặc định không kéo được đỉnh: bài còn khóa chỉ kéo điểm học sinh tự đặt.
  */
 import { makeProjector, rightDir, upDir, type Projector, type ViewState } from './camera.ts';
-import { setBase, setDef } from './doc.ts';
+import { evaluate, setBase, setDef } from './doc.ts';
+import { dragOnSurface } from './surfacePoint.ts';
 import { add, cross, dist, dot, norm, polygonNormal, scale, sub, unit, type Vec3 } from './geometry.ts';
 import { pointPos, refit, withDoc, type FigureState } from './model.ts';
 import { buildSolid, setParam, type BuiltSolid, type SolidSpec } from './solids.ts';
@@ -37,6 +38,7 @@ export interface Drag {
 }
 type Target =
   | { k: 'slide'; step: string }
+  | { k: 'surface'; step: string }
   | { k: 'keep'; spec: SolidSpec; params: string[]; anchor: string }
   | { k: 'free'; way: Way; partner?: string };
 /** Đỉnh được đi thế nào khi kéo tự do. */
@@ -103,7 +105,10 @@ function freeTarget(s: FigureState, name: string, vertical: boolean): Extract<Ta
 
 function targetOf(s: FigureState, name: string, opt: DragOptions): Target | null {
   const step = s.doc.steps.find((x) => x.id === s.ids.point.get(name));
-  if (step) return step.def.t === 'onLine' && step.def.src === 'free' ? { k: 'slide', step: step.id } : null;
+  if (step) {
+    if (step.def.t === 'onSurface' || step.def.t === 'touchFrom') return { k: 'surface', step: step.id };
+    return step.def.t === 'onLine' && step.def.src === 'free' ? { k: 'slide', step: step.id } : null;
+  }
   if (!opt.vertices || !s.base.points.some((p) => p.name === name)) return null;
   if (opt.vertices === 'free') return freeTarget(s, name, !!opt.vertical);
   const spec = specOf(s);
@@ -131,6 +136,8 @@ export function dragTo(d: Drag, x: number, y: number): Drag {
   switch (d.target.k) {
     case 'slide':
       return slide(d, d.target, to);
+    case 'surface':
+      return onSurface(d, d.target, to);
     case 'keep':
       return keep(d, d.target, to);
     case 'free':
@@ -155,6 +162,26 @@ function slide(d: Drag, t: Extract<Target, { k: 'slide' }>, to: { x: number; y: 
   else if ((1 - u) * len < END_SNAP) u = 1;
   else u = MARKS.find((m) => Math.abs(u - m) * len < MARK_SNAP) ?? u;
   return moved(d, withDoc(d.from, setDef(d.from.doc, t.step, { ...step.def, u })));
+}
+
+/** Điểm trên mặt cong (và tiếp điểm) trượt theo tia nhìn; bắt đầu ở mặt sau thì ở lại mặt sau. */
+function onSurface(d: Drag, t: Extract<Target, { k: 'surface' }>, to: { x: number; y: number }): Drag {
+  const def = d.from.doc.steps.find((x) => x.id === t.step)!.def;
+  if (def.t !== 'onSurface' && def.t !== 'touchFrom') return d;
+  const r = evaluate(d.from.doc, d.from.given).get(def.s);
+  if (!r?.ok || r.v.kind !== 'surface') return d;
+  const { project, eye, pxPerUnit } = projector(d.from, d.ctx);
+  const o = r.v.surface.center;
+  const c = project(o);
+  // chiếu song song: ba vectơ đơn vị cho ma trận chiếu, chuyển vị của nó đưa điểm chạm về không gian
+  const at = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as Vec3[]).map((e) => {
+    const q = project(add(o, e));
+    return ((q.x - c.x) * (to.x - c.x) + (q.y - c.y) * (to.y - c.y)) / pxPerUnit ** 2;
+  }) as [number, number, number];
+  // tính từ vị trí ở khung trước để không nhảy sang mặt bên kia
+  const prev = pointPos(d.state, d.name);
+  const { uv } = dragOnSurface(r.v.surface, add(o, at), eye, prev);
+  return moved(d, withDoc(d.from, setDef(d.from.doc, t.step, { ...def, uv })));
 }
 
 /** Hai đầu đoạn mà điểm chạy trên đó, theo tên đường đang hiện. */

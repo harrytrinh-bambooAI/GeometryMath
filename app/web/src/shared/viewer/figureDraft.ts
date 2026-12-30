@@ -6,6 +6,7 @@
 import type { Def, Doc, Meas, Step } from './doc.ts';
 import { deviceStorage, draftOwner, type DraftStorage } from './draftPurge.ts';
 import { setLock, withDoc, type FigureState } from './model.ts';
+import { owner, type CutAt } from './stage4.ts';
 import type { ViewerSolid } from './types.ts';
 
 export const DRAFT_MAX_AGE_MS = 30 * 24 * 3600 * 1000;
@@ -45,7 +46,7 @@ function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
   const d = obj(raw);
   const t = oneOf<Def['t']>(
     d.t,
-    ...(['onLine', 'meetLL', 'seg', 'by3', 'extend', 'measure', 'triPoint', 'centroid', 'triFoot', 'foot', 'mirror', 'meetLP', 'commonPerp', 'centerOf', 'lineThrough', 'bisector', 'meetPP', 'planeThrough', 'circleOf', 'sphere', 'sphereOf'] as const),
+    ...(['onLine', 'meetLL', 'seg', 'by3', 'extend', 'measure', 'triPoint', 'centroid', 'triFoot', 'foot', 'mirror', 'meetLP', 'commonPerp', 'centerOf', 'lineThrough', 'bisector', 'meetPP', 'planeThrough', 'circleOf', 'sphere', 'sphereOf', 'onSurface', 'generator', 'parallel', 'greatCircle', 'tangentPlane', 'tangentLine', 'touchFrom', 'touchCircle', 'tangentThrough', 'cut'] as const),
   );
   const refs = (x: unknown, max = 64): string[] => {
     need(Array.isArray(x) && x.length <= max);
@@ -107,12 +108,58 @@ function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
     }
     case 'sphereOf':
       return { t, of: refs(d.of), what: oneOf(d.what, 'in', 'circum') };
+    case 'onSurface':
+      return { t, s: ref(d.s), uv: uv(d.uv) };
+    case 'generator':
+    case 'parallel':
+    case 'touchCircle':
+      return { t, s: ref(d.s), p: ref(d.p) };
+    case 'greatCircle': {
+      const p = refs(d.p, 2);
+      need(p.length === 2);
+      return { t, s: ref(d.s), p: p as [string, string] };
+    }
+    case 'tangentPlane':
+      return { t, s: ref(d.s), at: ref(d.at) };
+    case 'tangentLine':
+      return { t, s: ref(d.s), at: ref(d.at), turn: num(d.turn) };
+    case 'touchFrom':
+      return { t, s: ref(d.s), p: ref(d.p), ...(d.uv === undefined ? {} : { uv: uv(d.uv) }) };
+    case 'tangentThrough':
+      need(d.pick === 0 || d.pick === 1);
+      return { t, s: ref(d.s), through: ref(d.through), pick: d.pick as 0 | 1 };
+    case 'cut':
+      return { t, at: cleanAt(d.at, ref), offset: num(d.offset), tiltU: num(d.tiltU), tiltV: num(d.tiltV) };
+  }
+}
+
+const uv = (x: unknown): [number, number] => {
+  need(Array.isArray(x) && x.length === 2);
+  const [u, v] = x as unknown[];
+  return [num(u), num(v)];
+};
+
+function cleanAt(raw: unknown, ref: (x: unknown) => string): CutAt {
+  const a = obj(raw);
+  const k = oneOf<CutAt['k']>(a.k, 'three', 'point', 'edge', 'face');
+  switch (k) {
+    case 'three': {
+      need(Array.isArray(a.p) && a.p.length === 3);
+      const [x, y, z] = a.p as unknown[];
+      return { k, p: [ref(x), ref(y), ref(z)] };
+    }
+    case 'point':
+      return { k, at: ref(a.at), ...(a.along === undefined ? {} : { along: ref(a.along) }) };
+    case 'edge':
+      return { k, e: ref(a.e), toward: ref(a.toward) };
+    case 'face':
+      return { k, face: ref(a.face), ...(a.through === undefined ? {} : { through: ref(a.through) }) };
   }
 }
 
 function cleanMeas(raw: unknown, ref: (x: unknown) => string): Meas {
   const m = obj(raw);
-  const kind = oneOf<Meas['kind']>(m.kind, 'len', 'dist', 'ang3', 'angle', 'dihedral', 'rad');
+  const kind = oneOf<Meas['kind']>(m.kind, 'len', 'dist', 'ang3', 'angle', 'dihedral', 'rad', 'size', 'arc');
   switch (kind) {
     case 'len':
       return { kind, a: ref(m.a), b: ref(m.b) };
@@ -125,7 +172,10 @@ function cleanMeas(raw: unknown, ref: (x: unknown) => string): Meas {
     case 'dihedral':
       return { kind, p: ref(m.p), edge: ref(m.edge), q: ref(m.q) };
     case 'rad':
+    case 'size':
       return { kind, of: ref(m.of) };
+    case 'arc':
+      return { kind, on: ref(m.on), a: ref(m.a), b: ref(m.b) };
   }
 }
 
@@ -135,7 +185,7 @@ function cleanDoc(steps: unknown, nextId: unknown): Doc {
   const next = num(nextId);
   const seen = new Set<string>();
   const ref = (x: unknown) => {
-    need(typeof x === 'string' && x.length <= 40 && (x.startsWith('b:') || seen.has(x)));
+    need(typeof x === 'string' && x.length <= 40 && (x.startsWith('b:') || seen.has(owner(x as string))));
     return x as string;
   };
   const out = (steps as unknown[]).map((raw): Step => {
