@@ -21,7 +21,13 @@ export type BuildWhy =
   | 'intersect'
   | 'not-unique'
   | 'impossible'
-  | 'no-center';
+  | 'no-center'
+  | 'not-coplanar'
+  | 'not-cyclic'
+  | 'no-incircle'
+  | 'no-insphere'
+  | 'flat'
+  | 'no-radius';
 
 export type Built<T> = { ok: true; v: T } | { ok: false; why: BuildWhy };
 export const done = <T>(v: T): Built<T> => ({ ok: true, v });
@@ -40,6 +46,12 @@ export const WHY_HINT: Record<BuildWhy, string> = {
   'not-unique': 'Có vô số đường hoặc mặt thoả yêu cầu. Em chọn thêm một điều kiện nữa.',
   impossible: 'Không có đường hay mặt nào thoả yêu cầu này.',
   'no-center': 'Mặt này không có tâm. Với tam giác, em chọn trọng tâm hoặc tâm đường tròn.',
+  'not-coplanar': 'Các điểm này không cùng nằm trên một mặt phẳng.',
+  'not-cyclic': 'Các đỉnh này không cùng nằm trên một đường tròn hay mặt cầu nên không có hình ngoại tiếp.',
+  'no-incircle': 'Đa giác này không có đường tròn chạm mọi cạnh.',
+  'no-insphere': 'Khối này không có mặt cầu chạm mọi mặt.',
+  flat: 'Các điểm này cùng nằm trên một mặt phẳng nên chưa xác định được mặt cầu.',
+  'no-radius': 'Bán kính phải lớn hơn 0.',
 };
 
 /** Sin của góc nhỏ hơn ngưỡng này thì coi là song song (TECH mục 2.3, như `lineRelation`). */
@@ -95,4 +107,24 @@ export function defaultName(kind: NameKind, used: Iterable<string>, source = 'M'
   if (free) return free;
   const stem = image ? source.replace(/[0-9′]/g, '') : wanted[0]!;
   for (let k = 1; ; k++) if (!taken.has(`${stem}${k}`)) return `${stem}${k}`;
+}
+
+/**
+ * Nghiệm của hệ nhiều phương trình hơn ẩn (mỗi hàng: hệ số rồi vế phải, đã quy về cỡ 1), lấy `n` hàng trội nhất.
+ * Thiếu hạng: null. Nơi gọi tự kiểm các hàng còn lại bằng tính chất hình học.
+ */
+export function solveRows(rows: readonly (readonly number[])[], n: number): number[] | null {
+  const m = rows.map((r) => [...r]);
+  for (let c = 0; c < n; c++) {
+    let p = c;
+    for (let r = c + 1; r < m.length; r++) if (Math.abs(m[r]![c]!) > Math.abs(m[p]![c]!)) p = r;
+    if (p >= m.length || Math.abs(m[p]![c]!) < 1e-9) return null;
+    [m[c], m[p]] = [m[p]!, m[c]!];
+    for (let r = 0; r < m.length; r++) {
+      if (r === c) continue;
+      const k = m[r]![c]! / m[c]![c]!;
+      for (let j = c; j <= n; j++) m[r]![j]! -= k * m[c]![j]!;
+    }
+  }
+  return Array.from({ length: n }, (_, i) => m[i]![n]! / m[i]![i]!);
 }
