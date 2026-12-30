@@ -1,0 +1,266 @@
+{"id": "S001", "ma": "I002", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Lăng trụ ngũ giác ghép chóp ngũ giác ở đáy trên; hai bản cùng nói đúng", "doi_dap_so": false}
+{"id": "S002", "ma": "I002", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Đỉnh chóp nối 5 đỉnh ngũ giác giữa, 5 cạnh bên xuống đáy dưới", "doi_dap_so": false}
+{"id": "S003", "ma": "I002", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: SP5, P5P1, P5P4, P5Q5, Q5Q1, Q5Q4 (các đoạn qua đỉnh khuất phía sau)", "doi_dap_so": false}
+{"id": "S004", "ma": "I004", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz từ O thẳng lên, qua I rồi A, mũi tên trên A", "doi_dap_so": false}
+{"id": "S005", "ma": "I004", "ban_1": "dung", "ban_2": "dung", "dung_ra": "O, I, A thẳng hàng trên Oz; O trên mặt đất, A cao nhất mặt cầu", "doi_dap_so": false}
+{"id": "S006", "ma": "I004", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Ba ký hiệu vuông tại O: xOy, xOz, yOz", "doi_dap_so": false}
+{"id": "S007", "ma": "I004", "ban_1": "thieu", "ban_2": "thieu", "dung_ra": "Nét đứt: OI, IA, đoạn Ox và đoạn Oy từ O ra tới mép đường tròn, nửa sau đường tròn giao, cạnh sau mặt đất bị cầu che", "doi_dap_so": false}
+{"id": "S008", "ma": "I008", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Từ trái sang phải (P), (Q), (R); (P) thấp nhất, (R) cao nhất", "doi_dap_so": false}
+{"id": "S009", "ma": "I009", "ban_1": "dung", "ban_2": "dung", "dung_ra": "M trên BB', N trên CC', P trên DD'; ABCD là mặt trên", "doi_dap_so": false}
+{"id": "S010", "ma": "I009", "ban_1": "dung", "ban_2": "dung", "dung_ra": "BB' nét đứt (BM, MB')", "doi_dap_so": false}
+{"id": "S011", "ma": "I010", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt còn gồm hai cạnh mặt trên hộp phía SA, bốn cạnh đứng, bốn cạnh mặt dưới hộp", "doi_dap_so": false}
+{"id": "S012", "ma": "I011", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O dọc cạnh dài bên trái (13,4 m) về phía cột A", "doi_dap_so": false}
+{"id": "S013", "ma": "I011", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O dọc cạnh ngắn đầu xa, sang phải", "doi_dap_so": false}
+{"id": "S014", "ma": "I011", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S015", "ma": "I011", "ban_1": "dung", "ban_2": "dung", "dung_ra": "O góc xa bên trái; A chân cột lưới trái; B đỉnh cột lưới phải", "doi_dap_so": false}
+{"id": "S016", "ma": "I011", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Chiều dài sân 13,4 m", "doi_dap_so": false}
+{"id": "S017", "ma": "I011", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Chiều rộng sân 6,1 m", "doi_dap_so": false}
+{"id": "S018", "ma": "I011", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cột lưới phải cao 1,55 m", "doi_dap_so": false}
+{"id": "S019", "ma": "I012", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox đi xuống trái, ghi x và Bắc", "doi_dap_so": false}
+{"id": "S020", "ma": "I012", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang phải, ghi y và Tây", "doi_dap_so": false}
+{"id": "S021", "ma": "I012", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S022", "ma": "I012", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt có đoạn từ Oz tới điểm chấm xanh và đoạn trong mặt Oxy tới trục Ox", "doi_dap_so": false}
+{"id": "S023", "ma": "I013", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng, qua Q", "doi_dap_so": false}
+{"id": "S024", "ma": "I014", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz đi dọc tháp, thẳng đứng lên", "doi_dap_so": false}
+{"id": "S025", "ma": "I018", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "A'E nét đứt (đoạn A'D'E)", "doi_dap_so": false}
+{"id": "S026", "ma": "I020", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Có ba hình 88a, 88b, 88c, mỗi hình 4 đỉnh 6 đoạn", "doi_dap_so": false}
+{"id": "S027", "ma": "I020", "ban_1": "dung", "ban_2": "dung", "dung_ra": "a) đường chéo trái-phải nét đứt, còn lại liền; b) sáu đoạn liền; c) ba đoạn tới điểm trong nét đứt", "doi_dap_so": false}
+{"id": "S028", "ma": "I020", "ban_1": "dung", "ban_2": "dung", "dung_ra": "b) tam giác có điểm trong, sáu đoạn đều liền", "doi_dap_so": false}
+{"id": "S029", "ma": "I020", "ban_1": "dung", "ban_2": "dung", "dung_ra": "c) ba đoạn nối điểm trong với ba đỉnh nét đứt", "doi_dap_so": false}
+{"id": "S030", "ma": "I020", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: trái-phải (hình a), trên-trong, trong-dưới trái, trong-dưới phải (hình c)", "doi_dap_so": false}
+{"id": "S031", "ma": "I025", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cả đoạn O-M-I nét đứt", "doi_dap_so": false}
+{"id": "S032", "ma": "I031", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Mặt dưới ABCD (D, C trước; A, B sau), mặt trên A'B'C'D' tương ứng", "doi_dap_so": false}
+{"id": "S033", "ma": "I032", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên từ O", "doi_dap_so": false}
+{"id": "S034", "ma": "I032", "ban_1": "dung", "ban_2": "dung", "dung_ra": "A chân trụ, B đỉnh trụ phía phải, lưới căng ngang sân; O góc sân trái", "doi_dap_so": false}
+{"id": "S035", "ma": "I032", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Trục ngang thứ nhất đi từ O sang phải, xuống, về phía người nhìn; trục thứ hai sang phải, lên, ra xa", "doi_dap_so": false}
+{"id": "S036", "ma": "I032", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Như trên; bản chỉ ghi \"Oy\" thiếu hướng", "doi_dap_so": false}
+{"id": "S037", "ma": "I032", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh dài 13,40 m", "doi_dap_so": false}
+{"id": "S038", "ma": "I032", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh ngắn 6,10 m", "doi_dap_so": false}
+{"id": "S039", "ma": "I032", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cột lưới 1,55 m ở đầu phải lưới", "doi_dap_so": false}
+{"id": "S040", "ma": "I033", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S041", "ma": "I036", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh trên của đáy sau = 21,5 cm", "doi_dap_so": false}
+{"id": "S042", "ma": "I036", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh bên phía phải = 4 cm", "doi_dap_so": false}
+{"id": "S043", "ma": "I036", "ban_1": "sai", "ban_2": "thieu", "dung_ra": "Cạnh bên trên-trái (đỉnh sau-trên-trái tới đỉnh trước-trên-trái) là nét LIỀN; nét đứt chỉ gồm hai cạnh bên trái và dưới-trái cùng ba cạnh đáy sau qua hai đỉnh khuất", "doi_dap_so": false}
+{"id": "S044", "ma": "I037", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Tại A có ký hiệu góc với cả AB và AC (SAB và SAC)", "doi_dap_so": false}
+{"id": "S045", "ma": "I041", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Có ký hiệu vuông mờ giữa AI và IB (góc AIB)", "doi_dap_so": false}
+{"id": "S046", "ma": "I041", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Có ký hiệu vuông mờ giữa A'I và IB (góc A'IB)", "doi_dap_so": false}
+{"id": "S047", "ma": "I044", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O sang phải, lên, qua A", "doi_dap_so": false}
+{"id": "S048", "ma": "I044", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O sang trái, lên, qua D", "doi_dap_so": false}
+{"id": "S049", "ma": "I044", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng qua O, nét liền", "doi_dap_so": false}
+{"id": "S050", "ma": "I044", "ban_1": "dung", "ban_2": "dung", "dung_ra": "OAGD đáy dưới, BCFE đáy trên; B trên O, C trên A, F trên G, E trên D", "doi_dap_so": false}
+{"id": "S051", "ma": "I045", "ban_1": "dung", "ban_2": "dung", "dung_ra": "ABCD mặt trên, A'B'C'D' mặt dưới, A' phía sau", "doi_dap_so": false}
+{"id": "S052", "ma": "I048", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Bốn cạnh bên có vạch bằng nhau", "doi_dap_so": false}
+{"id": "S053", "ma": "I048", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: cạnh bên tới đỉnh đáy sau và hai cạnh đáy qua đỉnh sau", "doi_dap_so": false}
+{"id": "S054", "ma": "I049", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O qua B, xuống trái", "doi_dap_so": false}
+{"id": "S055", "ma": "I049", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O qua C sang phải, kéo về trái qua A", "doi_dap_so": false}
+{"id": "S056", "ma": "I049", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S057", "ma": "I049", "ban_1": "dung", "ban_2": "dung", "dung_ra": "A, O, C trên Oy; B trên Ox; A', B', C' thẳng trên A, B, C", "doi_dap_so": false}
+{"id": "S058", "ma": "I049", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt còn gồm OB và đoạn Oz từ O lên giao với A'C'", "doi_dap_so": false}
+{"id": "S059", "ma": "I050", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng dọc tháp", "doi_dap_so": false}
+{"id": "S060", "ma": "I054", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O xuống trái qua M", "doi_dap_so": false}
+{"id": "S061", "ma": "I054", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy ngang sang phải", "doi_dap_so": false}
+{"id": "S062", "ma": "I054", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng qua P", "doi_dap_so": false}
+{"id": "S063", "ma": "I055", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox xuống trái, ra trước", "doi_dap_so": false}
+{"id": "S064", "ma": "I055", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang phải", "doi_dap_so": false}
+{"id": "S065", "ma": "I055", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng dọc tháp", "doi_dap_so": false}
+{"id": "S066", "ma": "I056", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O≡A qua B xuống trái", "doi_dap_so": false}
+{"id": "S067", "ma": "I056", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy qua D sang phải", "doi_dap_so": false}
+{"id": "S068", "ma": "I056", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua A' lên trên", "doi_dap_so": false}
+{"id": "S069", "ma": "I056", "ban_1": "dung", "ban_2": "dung", "dung_ra": "O trùng A; B trên Ox, D trên Oy, A' trên Oz", "doi_dap_so": false}
+{"id": "S070", "ma": "I057", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ A qua B", "doi_dap_so": false}
+{"id": "S071", "ma": "I057", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ A qua D", "doi_dap_so": false}
+{"id": "S072", "ma": "I057", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz từ A qua A'", "doi_dap_so": false}
+{"id": "S073", "ma": "I059", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Hình tứ diện ghi B≡C", "doi_dap_so": false}
+{"id": "S074", "ma": "I061", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt: cạnh bên tới đỉnh sau-trái và hai cạnh đáy qua đỉnh đó", "doi_dap_so": false}
+{"id": "S075", "ma": "I069", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Chín đoạn bát diện nét đứt đúng như bản liệt kê", "doi_dap_so": false}
+{"id": "S076", "ma": "I075", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O xuống trái qua vạch 10 rồi 550", "doi_dap_so": false}
+{"id": "S077", "ma": "I075", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy ngang sang phải", "doi_dap_so": false}
+{"id": "S078", "ma": "I075", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S079", "ma": "I075", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: B tới x_B=550 trên Ox, A tới vạch 10 trên Ox", "doi_dap_so": false}
+{"id": "S080", "ma": "I075", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Chân đoạn đứt từ A trên Ox ghi 10", "doi_dap_so": false}
+{"id": "S081", "ma": "I075", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Chân đoạn đứt từ A trên Oy ghi 3", "doi_dap_so": false}
+{"id": "S082", "ma": "I075", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Chân đoạn đứt từ B trên Ox ghi x_B và 550", "doi_dap_so": false}
+{"id": "S083", "ma": "I076", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox xuống phải ghi x (Đ), kéo dài về phía ngược", "doi_dap_so": false}
+{"id": "S084", "ma": "I076", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy lên phải ghi y (B)", "doi_dap_so": false}
+{"id": "S085", "ma": "I076", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S086", "ma": "I076", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Đường nét đứt ngang qua G, F", "doi_dap_so": false}
+{"id": "S087", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "O(0;0;0)", "doi_dap_so": false}
+{"id": "S088", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "A(10;0;9)", "doi_dap_so": false}
+{"id": "S089", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "B(10;20;10)", "doi_dap_so": false}
+{"id": "S090", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "C(0;20;10)", "doi_dap_so": false}
+{"id": "S091", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "D(0;0;9)", "doi_dap_so": false}
+{"id": "S092", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Q(5;20;7)", "doi_dap_so": false}
+{"id": "S093", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O sang phải qua chân tường dưới A", "doi_dap_so": false}
+{"id": "S094", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O lên trái qua chân tường dưới C", "doi_dap_so": false}
+{"id": "S095", "ma": "I077", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng lên qua D", "doi_dap_so": false}
+{"id": "S096", "ma": "I077", "ban_1": "sai", "ban_2": "dung", "dung_ra": "Oz chỉ cắt hình ảnh PQ tại điểm không đánh dấu; CD gặp Oz đúng tại đỉnh D đã đánh dấu", "doi_dap_so": false}
+{"id": "S097", "ma": "I077", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: cạnh đứng dưới B và hai đoạn đáy từ chân đó tới chân tường dưới C, dưới A", "doi_dap_so": false}
+{"id": "S098", "ma": "I078", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox hướng ra trước, xuống trái", "doi_dap_so": false}
+{"id": "S099", "ma": "I078", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang phải", "doi_dap_so": false}
+{"id": "S100", "ma": "I078", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz lên trên", "doi_dap_so": false}
+{"id": "S101", "ma": "I078", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt: BC, nửa sau đường tròn giao, phần Ox trong hình cầu", "doi_dap_so": false}
+{"id": "S102", "ma": "I079", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox xiên xuống trái", "doi_dap_so": false}
+{"id": "S103", "ma": "I079", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang phải", "doi_dap_so": false}
+{"id": "S104", "ma": "I079", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng dọc thân tháp", "doi_dap_so": false}
+{"id": "S105", "ma": "I080", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O qua A, lên phải", "doi_dap_so": false}
+{"id": "S106", "ma": "I080", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O qua D, lên trái", "doi_dap_so": false}
+{"id": "S107", "ma": "I080", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S108", "ma": "I084", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox qua B xuống trái", "doi_dap_so": false}
+{"id": "S109", "ma": "I084", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy qua D sang phải", "doi_dap_so": false}
+{"id": "S110", "ma": "I084", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua A' lên trên", "doi_dap_so": false}
+{"id": "S111", "ma": "I085", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox qua A xuống trái", "doi_dap_so": false}
+{"id": "S112", "ma": "I085", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy qua B sang phải", "doi_dap_so": false}
+{"id": "S113", "ma": "I085", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua C lên trên", "doi_dap_so": false}
+{"id": "S114", "ma": "I085", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Góc MOC = 65°", "doi_dap_so": false}
+{"id": "S115", "ma": "I085", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Góc NOB = 32°", "doi_dap_so": false}
+{"id": "S116", "ma": "I086", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox hướng vào trong cabin, lên sang trái", "doi_dap_so": false}
+{"id": "S117", "ma": "I086", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang trái dọc cạnh trước sàn", "doi_dap_so": false}
+{"id": "S118", "ma": "I086", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng lên dọc cạnh trước bên phải", "doi_dap_so": false}
+{"id": "S119", "ma": "I086", "ban_1": "dung", "ban_2": "dung", "dung_ra": "O góc sàn phía trước bên phải", "doi_dap_so": false}
+{"id": "S120", "ma": "I086", "ban_1": "dung", "ban_2": "dung", "dung_ra": "P trên cao, gần góc trước bên trái", "doi_dap_so": false}
+{"id": "S121", "ma": "I087", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox qua A xuống trái", "doi_dap_so": false}
+{"id": "S122", "ma": "I087", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy qua B sang phải", "doi_dap_so": false}
+{"id": "S123", "ma": "I087", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua C lên trên", "doi_dap_so": false}
+{"id": "S124", "ma": "I087", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ký hiệu vuông tại B giữa BH và trục Oy (OBH và yBH cùng nói BH vuông góc Oy)", "doi_dap_so": false}
+{"id": "S125", "ma": "I088", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O sang phải qua A", "doi_dap_so": false}
+{"id": "S126", "ma": "I088", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O lên phải qua C", "doi_dap_so": false}
+{"id": "S127", "ma": "I088", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua E", "doi_dap_so": false}
+{"id": "S128", "ma": "I088", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt trên Oy từ O qua C đến sát mũi tên y", "doi_dap_so": false}
+{"id": "S129", "ma": "I089", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox dọc vạch biên sang phải, lên", "doi_dap_so": false}
+{"id": "S130", "ma": "I089", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy dọc vạch còn lại sang trái, lên", "doi_dap_so": false}
+{"id": "S131", "ma": "I089", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S132", "ma": "I089", "ban_1": "dung", "ban_2": "dung", "dung_ra": "A chân trụ lưới, B đỉnh trụ", "doi_dap_so": false}
+{"id": "S133", "ma": "I089", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh ngắn 9 m", "doi_dap_so": false}
+{"id": "S134", "ma": "I089", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Nửa sân trái 9 m", "doi_dap_so": false}
+{"id": "S135", "ma": "I089", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Hai nét đứt kéo xuống dưới sân ở hai vạch kề vạch giữa", "doi_dap_so": false}
+{"id": "S136", "ma": "I089", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Mũi tên nửa sân phải = 9 m", "doi_dap_so": false}
+{"id": "S137", "ma": "I090", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox dọc phương cạnh 8 m, ra trước trái", "doi_dap_so": false}
+{"id": "S138", "ma": "I090", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy dọc phương cạnh 10 m, sang phải", "doi_dap_so": false}
+{"id": "S139", "ma": "I090", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz dọc cạnh 4 m", "doi_dap_so": false}
+{"id": "S140", "ma": "I090", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh theo Oy = 10 m", "doi_dap_so": false}
+{"id": "S141", "ma": "I090", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh theo Ox = 8 m", "doi_dap_so": false}
+{"id": "S142", "ma": "I090", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh đứng trên Oz = 4 m", "doi_dap_so": false}
+{"id": "S143", "ma": "I090", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt còn gồm cạnh đáy từ O dọc Ox", "doi_dap_so": false}
+{"id": "S144", "ma": "I091", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ảnh in \"S(;0;0;3)\" (lỗi in), nghĩa là S(0;0;3)", "doi_dap_so": false}
+{"id": "S145", "ma": "I091", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O sang trái qua I", "doi_dap_so": false}
+{"id": "S146", "ma": "I091", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O xuống phải qua A", "doi_dap_so": false}
+{"id": "S147", "ma": "I091", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua S lên trên", "doi_dap_so": false}
+{"id": "S148", "ma": "I092", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O qua B xuống trái", "doi_dap_so": false}
+{"id": "S149", "ma": "I092", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang phải, hơi xuống, trên đường AO kéo dài", "doi_dap_so": false}
+{"id": "S150", "ma": "I092", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng từ O", "doi_dap_so": false}
+{"id": "S151", "ma": "I092", "ban_1": "dung", "ban_2": "dung", "dung_ra": "A'C nét đứt", "doi_dap_so": false}
+{"id": "S152", "ma": "I093", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox ra trước bên trái", "doi_dap_so": false}
+{"id": "S153", "ma": "I093", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang phải", "doi_dap_so": false}
+{"id": "S154", "ma": "I093", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S155", "ma": "I093", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: máy bay tới Oz, máy bay xuống H, OH", "doi_dap_so": false}
+{"id": "S156", "ma": "I093", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Ký hiệu vuông trên Oz tại điểm gióng từ máy bay", "doi_dap_so": false}
+{"id": "S157", "ma": "I093", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Ký hiệu vuông trên Ox tại điểm gióng từ H", "doi_dap_so": false}
+{"id": "S158", "ma": "I099", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: cung MN qua K, nửa sau đường tròn đáy nón", "doi_dap_so": false}
+{"id": "S159", "ma": "I099", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nửa đường kính phải ghi r", "doi_dap_so": false}
+{"id": "S160", "ma": "I100", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Chiều cao nón 2", "doi_dap_so": false}
+{"id": "S161", "ma": "I100", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cột chất lỏng ly 1 cao 1", "doi_dap_so": false}
+{"id": "S162", "ma": "I100", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cột chất lỏng ly 2 cao h", "doi_dap_so": false}
+{"id": "S163", "ma": "I100", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Đoạn đứt từ đỉnh nón xuống chân ly", "doi_dap_so": false}
+{"id": "S164", "ma": "I101", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nửa sau đường tròn đáy nét đứt", "doi_dap_so": false}
+{"id": "S165", "ma": "I102", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt: ba cạnh khuất của hộp, trục trụ, nửa sau đường tròn đáy, đường kính đáy", "doi_dap_so": false}
+{"id": "S166", "ma": "I104", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: hai cạnh đáy khuất và phần dưới cạnh bên phía sau", "doi_dap_so": false}
+{"id": "S167", "ma": "I106", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Đáy lớn hình thang 2x", "doi_dap_so": false}
+{"id": "S168", "ma": "I106", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Đáy nhỏ hình thang x", "doi_dap_so": false}
+{"id": "S169", "ma": "I106", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Chiều cao hình chữ nhật 3x", "doi_dap_so": false}
+{"id": "S170", "ma": "I106", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Góc 60° ở đầu trái đáy lớn", "doi_dap_so": false}
+{"id": "S171", "ma": "I113", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Cạnh đáy sau từ đỉnh trên-trái đến đỉnh trái nét đứt", "doi_dap_so": false}
+{"id": "S172", "ma": "I115", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Ngoài tấm phẳng còn hình lăng trụ gập: đáy E, G, A≡B và D, C, F≡H; DC nét đứt", "doi_dap_so": false}
+{"id": "S173", "ma": "I115", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Đoạn DF và HC cùng ghi x", "doi_dap_so": false}
+{"id": "S174", "ma": "I116", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Góc SAC (SAO) = 60°", "doi_dap_so": false}
+{"id": "S175", "ma": "I117", "ban_1": "dung", "ban_2": "dung", "dung_ra": "ABCD đáy trên lớn, A'B'C'D' đáy dưới", "doi_dap_so": false}
+{"id": "S176", "ma": "I117", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Chiều cao 60 cm", "doi_dap_so": false}
+{"id": "S177", "ma": "I119", "ban_1": "dung", "ban_2": "dung", "dung_ra": "E, I trên SB; F, J trên SC; G, K trên SD; H, L trên SA", "doi_dap_so": false}
+{"id": "S178", "ma": "I119", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Từ đáy lên đỉnh: H, L trên SA; E, I trên SB; F, J trên SC; G, K trên SD", "doi_dap_so": false}
+{"id": "S179", "ma": "I123", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh đáy nhỏ 1,5 cm", "doi_dap_so": false}
+{"id": "S180", "ma": "I123", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Chiều cao 3 cm", "doi_dap_so": false}
+{"id": "S181", "ma": "I123", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh đáy lớn 3 cm", "doi_dap_so": false}
+{"id": "S182", "ma": "I123", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: cạnh sau và trái đáy lớn, hai đường chéo đáy lớn, cạnh bên sau trái, đoạn nối hai tâm", "doi_dap_so": false}
+{"id": "S183", "ma": "I125", "ban_1": "dung", "ban_2": "dung", "dung_ra": "H trên BC", "doi_dap_so": false}
+{"id": "S184", "ma": "I126", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Hình có cả A1 và O1", "doi_dap_so": false}
+{"id": "S185", "ma": "I126", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Hình có cả D1 và O1", "doi_dap_so": false}
+{"id": "S186", "ma": "I126", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Hình có cả F1 và O1", "doi_dap_so": false}
+{"id": "S187", "ma": "I126", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Hình có cả C1 và O1", "doi_dap_so": false}
+{"id": "S188", "ma": "I126", "ban_1": "dung", "ban_2": "dung", "dung_ra": "O1 (hai bản cùng một điểm)", "doi_dap_so": false}
+{"id": "S189", "ma": "I126", "ban_1": "dung", "ban_2": "dung", "dung_ra": "FF', A1D1, F1C1 nét đứt", "doi_dap_so": false}
+{"id": "S190", "ma": "I127", "ban_1": "dung", "ban_2": "dung", "dung_ra": "AA' nét đứt", "doi_dap_so": false}
+{"id": "S191", "ma": "I128", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Hình A toàn nét liền; bố trí đỉnh bốn hình như bản dài", "doi_dap_so": false}
+{"id": "S192", "ma": "I128", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Hình B: AD, DC, DD' nét đứt", "doi_dap_so": false}
+{"id": "S193", "ma": "I128", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Hình C: BD, A'D, DC' nét đứt, AD nét liền", "doi_dap_so": false}
+{"id": "S194", "ma": "I128", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Hình D: D, B trên A'C'; D', B' trên AC; DD' nét đứt", "doi_dap_so": false}
+{"id": "S195", "ma": "I145", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O qua A sang phải", "doi_dap_so": false}
+{"id": "S196", "ma": "I145", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O qua C, nét đứt", "doi_dap_so": false}
+{"id": "S197", "ma": "I145", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua E lên trên", "doi_dap_so": false}
+{"id": "S198", "ma": "I145", "ban_1": "dung", "ban_2": "dung", "dung_ra": "A trên Ox, C trên Oy, E trên Oz; P, Q là hai đầu nóc mái", "doi_dap_so": false}
+{"id": "S199", "ma": "I145", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt trên Oy từ O qua C đến mũi tên y", "doi_dap_so": false}
+{"id": "S200", "ma": "I146", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox sang phải, hơi lên", "doi_dap_so": false}
+{"id": "S201", "ma": "I146", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang trái, hơi lên", "doi_dap_so": false}
+{"id": "S202", "ma": "I146", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên", "doi_dap_so": false}
+{"id": "S203", "ma": "I147", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt: elip phía trên, ba cạnh đáy nhỏ, hai cạnh sau đáy lớn, hai đoạn gạch chấm hai bên", "doi_dap_so": false}
+{"id": "S204", "ma": "I148", "ban_1": "dung", "ban_2": "dung", "dung_ra": "E trên CD, M trên AD, N trên AA'", "doi_dap_so": false}
+{"id": "S205", "ma": "I149", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox sang phải, hơi lên", "doi_dap_so": false}
+{"id": "S206", "ma": "I149", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang trái, hơi lên", "doi_dap_so": false}
+{"id": "S207", "ma": "I149", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng xuống", "doi_dap_so": false}
+{"id": "S208", "ma": "I149", "ban_1": "dung", "ban_2": "dung", "dung_ra": "1,6 m thuộc đoạn đứt bên trái A, 1,2 m đoạn chếch xuống phải, 0,5 m đoạn đứng", "doi_dap_so": false}
+{"id": "S209", "ma": "I149", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Đèn cách trần 0,5 m", "doi_dap_so": false}
+{"id": "S210", "ma": "I149", "ban_1": "dung", "ban_2": "dung", "dung_ra": "1,6 m đoạn bên trái", "doi_dap_so": false}
+{"id": "S211", "ma": "I149", "ban_1": "dung", "ban_2": "dung", "dung_ra": "1,2 m đoạn bên phải", "doi_dap_so": false}
+{"id": "S212", "ma": "I149", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Đoạn đứng từ đế đèn xuống A nét đứt, ghi 0,5 m", "doi_dap_so": false}
+{"id": "S213", "ma": "I150", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Có điểm A'1 (cùng B'1, D'1)", "doi_dap_so": false}
+{"id": "S214", "ma": "I150", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Có điểm B'1", "doi_dap_so": false}
+{"id": "S215", "ma": "I150", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Có điểm D'1", "doi_dap_so": false}
+{"id": "S216", "ma": "I150", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt còn gồm tâm đĩa - C và đoạn đứng từ tâm đĩa xuống mép đĩa", "doi_dap_so": false}
+{"id": "S217", "ma": "I151", "ban_1": "dung", "ban_2": "dung", "dung_ra": "S trên Oz; F1 từ S dọc SA; A trên Oy phía âm, B phía trước, C phía sau", "doi_dap_so": false}
+{"id": "S218", "ma": "I151", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: SO và đường tròn (elip) qua A, B, C", "doi_dap_so": false}
+{"id": "S219", "ma": "I152", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Góc 30° tại B với phương ngang", "doi_dap_so": false}
+{"id": "S220", "ma": "I152", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: đoạn đứng từ A và đoạn ngang tới B", "doi_dap_so": false}
+{"id": "S221", "ma": "I152", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Ký hiệu vuông tại chân đường đứng từ A", "doi_dap_so": false}
+{"id": "S222", "ma": "I154", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ G qua A sang trái", "doi_dap_so": false}
+{"id": "S223", "ma": "I154", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz thẳng đứng lên qua O", "doi_dap_so": false}
+{"id": "S224", "ma": "I154", "ban_1": "sai", "ban_2": "dung", "dung_ra": "Không có đoạn GB; nét đứt là đoạn OI kéo dưới I, AH, đoạn Gy trong tam giác ABC", "doi_dap_so": false}
+{"id": "S225", "ma": "I155", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: tâm đĩa - C và phần đoạn đứng trong đĩa", "doi_dap_so": false}
+{"id": "S226", "ma": "I156", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Elip trên mặt Oxy nét đứt", "doi_dap_so": false}
+{"id": "S227", "ma": "I159", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ A qua B xuống trái", "doi_dap_so": false}
+{"id": "S228", "ma": "I159", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ A qua D sang phải", "doi_dap_so": false}
+{"id": "S229", "ma": "I159", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz từ A qua A' lên", "doi_dap_so": false}
+{"id": "S230", "ma": "I161", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Tại A có ký hiệu vuông với cả AB (SAB) và AC (SAC)", "doi_dap_so": false}
+{"id": "S231", "ma": "I163", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ô vuông tại H có một cạnh theo HS, cạnh kia không nằm rõ trên đường nào; hiểu là SH vuông góc đáy (AB)", "doi_dap_so": false}
+{"id": "S232", "ma": "I163", "ban_1": "dung", "ban_2": "dung", "dung_ra": "SA và AB nét đứt", "doi_dap_so": false}
+{"id": "S233", "ma": "I170", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt: ba cạnh khuất của hộp và bốn cạnh bên chóp", "doi_dap_so": false}
+{"id": "S234", "ma": "I174", "ban_1": "dung", "ban_2": "dung", "dung_ra": "x_B = 550 trên Ox", "doi_dap_so": false}
+{"id": "S235", "ma": "I174", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Góc yOz vuông", "doi_dap_so": false}
+{"id": "S236", "ma": "I174", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Đoạn đứt ngắn từ A sang trái tới Ox", "doi_dap_so": false}
+{"id": "S237", "ma": "I176", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz từ O qua S", "doi_dap_so": false}
+{"id": "S238", "ma": "I177", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox từ O qua A sang phải", "doi_dap_so": false}
+{"id": "S239", "ma": "I177", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy từ O qua C chếch lên phải", "doi_dap_so": false}
+{"id": "S240", "ma": "I177", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua E lên trên", "doi_dap_so": false}
+{"id": "S241", "ma": "I177", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt trên Oy từ O qua C đến mũi tên y", "doi_dap_so": false}
+{"id": "S242", "ma": "I178", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Đoạn nối hai con kiến và phần dưới của Δ nét đứt", "doi_dap_so": false}
+{"id": "S243", "ma": "I181", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox qua A lên phải", "doi_dap_so": false}
+{"id": "S244", "ma": "I181", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy qua C sang trái", "doi_dap_so": false}
+{"id": "S245", "ma": "I181", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Oz thẳng đứng lên từ O", "doi_dap_so": false}
+{"id": "S246", "ma": "I185", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: cạnh bên sau và hai cạnh đáy tới góc sau", "doi_dap_so": false}
+{"id": "S247", "ma": "I185", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Bốn cạnh bên có vạch bằng nhau", "doi_dap_so": false}
+{"id": "S248", "ma": "I186", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cạnh đứng từ A' = 35 cm", "doi_dap_so": false}
+{"id": "S249", "ma": "I186", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt: cạnh đứng từ A', cạnh đáy sau, đường bao và xích đạo hình cầu", "doi_dap_so": false}
+{"id": "S250", "ma": "I188", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Đoạn đứt từ D qua G tới điểm trên BC", "doi_dap_so": false}
+{"id": "S251", "ma": "I189", "ban_1": "dung", "ban_2": "dung", "dung_ra": "x_B = 550", "doi_dap_so": false}
+{"id": "S252", "ma": "I189", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Góc yOz vuông", "doi_dap_so": false}
+{"id": "S253", "ma": "I189", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Hai đoạn đứt ngắn từ A tới Oy và tới Ox", "doi_dap_so": false}
+{"id": "S254", "ma": "I191", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt như bản liệt kê dài (cạnh khuất, hai đường chéo đáy, khối tô xám)", "doi_dap_so": false}
+{"id": "S255", "ma": "I195", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Ox xuống trái qua 7, Hướng Nam", "doi_dap_so": false}
+{"id": "S256", "ma": "I195", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oy sang phải qua 3, Hướng Đông", "doi_dap_so": false}
+{"id": "S257", "ma": "I195", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Nét đứt: đường dóng của A, B xuống mặt đất và từ O tới hình chiếu", "doi_dap_so": false}
+{"id": "S258", "ma": "I196", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Nét đứt qua K vuông góc AB, nối hai giao điểm cung trong với đường tròn", "doi_dap_so": false}
+{"id": "S259", "ma": "I196", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Miền tô giữa cung tâm A và phần đường tròn phía B", "doi_dap_so": false}
+{"id": "S260", "ma": "I196", "ban_1": "thieu", "ban_2": "dung", "dung_ra": "Dây cung đứng qua K nét đứt", "doi_dap_so": false}
+{"id": "S261", "ma": "I199", "ban_1": "dung", "ban_2": "dung", "dung_ra": "MH = 1 m", "doi_dap_so": false}
+{"id": "S262", "ma": "I199", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cả đoạn từ H tới OA và đoạn HK đều ghi 1m", "doi_dap_so": false}
+{"id": "S263", "ma": "I199", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Cả đoạn từ H tới OB và đoạn HJ đều ghi 1m", "doi_dap_so": false}
+{"id": "S264", "ma": "I199", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Nét đứt: MI, MH, OH, HK, HJ", "doi_dap_so": false}
+{"id": "S265", "ma": "I200", "ban_1": "dung", "ban_2": "dung", "dung_ra": "Oz qua S lên trên", "doi_dap_so": false}
+{"id": "S266", "ma": "I200", "ban_1": "dung", "ban_2": "thieu", "dung_ra": "Trục Ox nét đứt", "doi_dap_so": false}
