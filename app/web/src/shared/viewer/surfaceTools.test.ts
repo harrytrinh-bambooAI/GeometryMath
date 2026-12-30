@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { parseHidden } from './adapter.ts';
 import { addBuild, cutInfo, initialState, select, type FigureState, type Target } from './model.ts';
 import { buildSolid, type SolidSpec } from './solids.ts';
-import { itemsOf, type Entry } from './stage2Tools.ts';
+import { itemsOf } from './stage2Tools.ts';
 import { cutOffset, moreEntries } from './surfaceTools.ts';
 
 const start = (spec: SolidSpec, ...hidden: string[]) => {

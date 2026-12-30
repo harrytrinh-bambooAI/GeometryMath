@@ -2,7 +2,7 @@
  * Danh mục công cụ đợt 1 theo kiểu "chọn vật trước" (UX-HINH-3D mục 3, 4). Thuần: không DOM, không React.
  * Mỗi công cụ ghép từ các phép dựng sẵn có của `model.ts`; chạm thêm vật thì ghép vào nhóm đang chọn.
  */
-import { addPointOn, allFaces, allLines, angleTap, extendTap, lengthTap, lineTap, planeTap, type FigureState, type Outcome, type Target } from './model.ts';
+import { addPointOn, allLines, angleTap, extendTap, lengthTap, lineTap, planeTap, type FigureState, type Outcome, type Target } from './model.ts';
 
 export type ActionId = 'point' | 'mid' | 'free' | 'ratio' | 'segment' | 'meet' | 'extend' | 'length' | 'angle' | 'plane';
 
