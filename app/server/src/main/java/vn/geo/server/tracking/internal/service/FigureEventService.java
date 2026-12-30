@@ -20,10 +20,11 @@ import vn.geo.server.tracking.internal.repo.FigureEventRepository;
 
 /**
  * Thao tác trên hình (E3): chỉ công cụ Chọn, Điểm, Đường, Mặt phẳng, Mở rộng, Đo dài, Đo góc (mã
- * 1…7) là "thao tác trên hình"; xoay, thu phóng, đặt lại không gửi sự kiện (BR-GEO-144, 147;
- * D-GEO-058). Lô lũy đẳng theo batchId (bền trong CSDL, V85; Redis một ngày là đường nhanh). Mở
- * bài: sự kiện 'open' lũy đẳng theo requestId. Gợi ý: ủy quyền cho HintApi của E4 (module learning:
- * fn_get_hint, gợi ý AI của bài tự học, thông điệp MSG-GEO-32, 34).
+ * 1…7) và công cụ dựng, đổi hình (mã 8…17) là "thao tác trên hình"; xoay, thu phóng, đặt lại không
+ * gửi sự kiện (BR-GEO-144, 147; D-GEO-058). Lô lũy đẳng theo batchId (bền trong CSDL, V85; Redis
+ * một ngày là đường nhanh). Mở bài: sự kiện 'open' lũy đẳng theo requestId. Gợi ý: ủy quyền cho
+ * HintApi của E4 (module learning: fn_get_hint, gợi ý AI của bài tự học, thông điệp MSG-GEO-32,
+ * 34).
  */
 @Service
 public class FigureEventService {
@@ -33,6 +34,10 @@ public class FigureEventService {
   public record Recorded(int inserted) {}
 
   static final int MAX_BATCH = 200;
+
+  /** 1–7: công cụ MVP; 8–17: hình dựng và đổi được (TECH-HINH-3D 7.3). CSDL nhận 1–20. */
+  static final int MAX_TOOL = 17;
+
   private static final Duration BATCH_TTL = Duration.ofDays(1);
   private static final String DONE = "done";
 
@@ -66,8 +71,8 @@ public class FigureEventService {
     List<Map<String, Object>> rows = new ArrayList<>();
     Instant now = Instant.now();
     for (ToolEvent e : events) {
-      if (e == null || e.tool() == null || e.tool() < 1 || e.tool() > 7) {
-        throw AppException.invalidField("events", "Mã công cụ từ 1 đến 7.");
+      if (e == null || e.tool() == null || e.tool() < 1 || e.tool() > MAX_TOOL) {
+        throw AppException.invalidField("events", "Mã công cụ từ 1 đến " + MAX_TOOL + ".");
       }
       rows.add(Map.of("tool", e.tool(), "at", (e.at() == null ? now : e.at()).toString()));
     }

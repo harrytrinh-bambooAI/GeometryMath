@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import vn.geo.server.common.db.TenantJdbc;
+import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.redis.RedisKeys;
 import vn.geo.server.common.security.AuthPrincipal;
 import vn.geo.server.common.security.RequestContext;
@@ -66,5 +67,29 @@ class FigureBatchE3IT extends AbstractE1IT {
     var third = RequestContext.callAs(an, () -> service.recordTools(BG1, batch, events));
     assertThat(third.inserted()).isZero();
     assertThat(count("SELECT count(*) FROM event_log WHERE kind = 'tool'")).isEqualTo(before + 2);
+  }
+
+  @Test
+  @DisplayName("H1-02 mã công cụ 8–17 được ghi; mã 0 và 18 bị từ chối cả lô")
+  void h102_toolCodes8To17() throws Exception {
+    FigureEventService service =
+        new FigureEventService(new FigureEventRepository(tenantJdbc), redis, keys, mapper, hints);
+    AuthPrincipal an = new AuthPrincipal(ORG_A, AN, Role.STUDENT);
+    long before = count("SELECT count(*) FROM event_log WHERE kind = 'tool'");
+
+    var ok =
+        RequestContext.callAs(
+            an, () -> service.recordTools(BG1, UUID.randomUUID(), events(1, 8, 17)));
+    assertThat(ok.inserted()).isEqualTo(3);
+    for (List<ToolEvent> bad : List.of(events(1, 18), events(0))) {
+      assertThatThrownBy(() ->
+              RequestContext.callAs(an, () -> service.recordTools(BG1, UUID.randomUUID(), bad)))
+          .isInstanceOf(AppException.class);
+    }
+    assertThat(count("SELECT count(*) FROM event_log WHERE kind = 'tool'")).isEqualTo(before + 3);
+  }
+
+  private static List<ToolEvent> events(int... tools) {
+    return java.util.Arrays.stream(tools).mapToObj(t -> new ToolEvent(t, Instant.now())).toList();
   }
 }
