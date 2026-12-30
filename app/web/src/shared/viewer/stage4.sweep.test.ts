@@ -9,7 +9,6 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseHidden } from './adapter.ts';
 import { add, emptyDoc, evaluate, type Def, type Doc, type Id, type Meas } from './doc.ts';
-import { formatAngle, formatLength } from './format.ts';
 import { cross, dist, dot, norm, signedDist, sub, unit, type Plane, type Vec3 } from './geometry.ts';
 import { addMeasure, cutInfo, initialState, withDoc, type FigureState } from './model.ts';
 import { buildSolid, specOfTemplate } from './solids.ts';
@@ -190,7 +189,7 @@ function measure(s0: FigureState, r: Reading) {
   return out === s ? null : out.measures.at(-1)!;
 }
 
-test('vét mặt cong và mặt cắt trên đề kho: không số đo nào, không số nào của thanh kéo đọc ra đáp số', { timeout: FULL ? 0 : 60_000 }, () => {
+test('vét mặt cong và mặt cắt trên đề kho: số đo theo loại đề hỏi, thanh kéo không ghi đại lượng đề hỏi', { timeout: FULL ? 0 : 60_000 }, () => {
   const leaks: string[] = [];
   let hits = 0;
   let problems = 0;
@@ -218,28 +217,22 @@ test('vét mặt cong và mặt cắt trên đề kho: không số đo nào, kh�
       if (/area|lateral|sphere/.test(kind) && (info.areaText !== null || info.parts.some((q) => q.totalText !== null))) leaks.push(`${id} diện tích ${info.areaText}`);
     }
     if (!measurable) continue;
-    const unit_ = s0.base.unit;
-    const values = s0.base.conceal.values;
-    const radius = Math.max(0, ...values.map((v) => v.value)) / 2;
-    const answers = kind === 'sphere_radius' ? [radius, 2 * radius] : [values[0]!.value];
     const cls = kind.startsWith('angle') ? 'angle' : 'length';
-    const text = (v: number) => (cls === 'angle' ? formatAngle(v) : `${formatLength(v, unit_)}${unit_ ? '' : ' cm'}`);
-    const given = BANK[id]!.chips.map((x) => x.text.split('=')[1]!.trim());
-    const want = answers.map((v) => ({ v, t: text(v) })).filter((w) => !given.includes(w.t));
-    const reads = (v: number) => want.some((w) => Math.abs(v - w.v) <= 0.06 && text(v) === w.t);
+    const given = BANK[id]!.chips.map((x) => x.text.split('=')[0]!.trim());
+    const card = (label: string) => given.some((g) => label === `độ dài ${g}` || label === `độ dài ${[...g].reverse().join('')}`);
     const done = new Set<string>();
     for (const r of readings(s0, ops)) {
-      if (r.cls !== cls || !reads(r.v)) continue;
-      const group = `${r.uses.map((u) => u.of?.def.t ?? '-').join()}|${r.meas(r.uses.map(() => '')).kind}`;
-      if (!FULL && done.has(group)) continue;
+      const group = `${r.cls}|${r.uses.map((u) => u.of?.def.t ?? '-').join()}|${r.meas(r.uses.map(() => '')).kind}`;
+      if (done.has(group)) continue;
       done.add(group);
-      hits++;
       const m = measure(s0, r);
-      if (m && !m.hidden) leaks.push(`${id} ${JSON.stringify(r.uses.map((u) => u.of?.def ?? u.ref))} -> ${m.label} = ${m.text}`);
+      if (!m) continue;
+      hits++;
+      if (m.hidden !== (r.cls === cls && !card(m.label))) leaks.push(`${id} ${JSON.stringify(r.uses.map((u) => u.of?.def ?? u.ref))} -> ${m.label} ${m.hidden ? 'ẩn' : 'hiện'}`);
     }
   }
   const used = process.cpuUsage(cpu);
-  console.log(`vét mặt cong, mặt cắt: ${problems} đề, ${hits} chỗ đo đạt đáp số, ${cuts} mặt cắt, ${new Set(leaks.map((l) => l.split(' ')[0])).size} đề lộ (${leaks.length} chỗ), CPU ${((used.user + used.system) / 1e6).toFixed(1)} s`);
+  console.log(`vét mặt cong, mặt cắt: ${problems} đề, ${hits} số đo, ${cuts} mặt cắt, ${new Set(leaks.map((l) => l.split(' ')[0])).size} đề lộ (${leaks.length} chỗ), CPU ${((used.user + used.system) / 1e6).toFixed(1)} s`);
   assert.ok(problems > 30 && hits > 100 && cuts > 100, `chỉ ${problems} đề, ${hits} chỗ, ${cuts} mặt cắt`);
   assert.deepEqual([...new Set(leaks.map((l) => l.split(' ')[0]))], [], leaks.join('\n'));
 });

@@ -129,10 +129,10 @@ test('lập phương: AC và B′D′ chéo nhau, không tạo giao điểm (US-
   assert.equal(m.state.measures[0]!.text, null);
 });
 
-test('đo: SD = a√2, góc SAD = 90°, d(S, (ABCD)) = a; góc SDA và ASD ẩn khi khóa, hiện 45° khi mở', () => {
+test('đo: SD = a√2, góc SAD = 90°, d(S, (ABCD)) = a; mọi góc ẩn khi khóa, hiện 45° khi mở', () => {
   const s = pyramid();
   assert.equal(taps(s, 'length', P('S'), P('D')).state.measures[0]!.text, 'a√2');
-  assert.equal(taps(s, 'angle', P('S'), P('A'), P('D')).state.measures[0]!.text, '90°');
+  assert.equal(taps(s, 'angle', P('S'), P('A'), P('D')).state.measures[0]!.hidden, true);
   const d = taps(s, 'length', P('S'), F('ABCD')).state.measures[0]!;
   assert.equal(`${d.label} = ${d.text}`, 'd(S, (ABCD)) = a');
   for (const [a, o, b] of [['S', 'D', 'A'], ['A', 'S', 'D'], ['A', 'D', 'S']] as const) {

@@ -11,7 +11,15 @@ export type ViewerMsgCode = keyof typeof VIEWER_MSG;
 /** Câu không có mã trong từ điển (hướng dẫn thao tác, không phải lỗi nghiệp vụ). */
 export const VIEWER_TEXT = {
   hardDirection: 'Hướng này khó kéo. Em xoay hình một chút rồi kéo tiếp.',
-  lockedKind: 'Lời giải còn khoá nên số này chưa hiện.',
+  /** Cạnh ổ khoá: còn đo được gì. */
+  lockedKind: (angle: boolean, length: boolean): string =>
+    angle && length
+      ? 'Lời giải còn khoá nên chưa đo được góc và độ dài.'
+      : angle
+        ? 'Lời giải còn khoá nên chưa đo được góc. Độ dài vẫn đo được.'
+        : length
+          ? 'Lời giải còn khoá nên chưa đo được độ dài. Góc vẫn đo được.'
+          : 'Lời giải còn khoá nên số này chưa hiện.',
   unknownAsked: 'Chưa xác định được đại lượng đề hỏi nên số đo được giữ kín đến khi lời giải mở.',
   parallel: 'Hai đường thẳng này song song nên không có giao điểm.',
   pickTwoPoints: 'Chạm điểm thứ hai để vẽ đoạn, hoặc chạm hai đường để tìm giao điểm.',

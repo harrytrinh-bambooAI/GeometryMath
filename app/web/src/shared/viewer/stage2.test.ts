@@ -203,7 +203,7 @@ test('khóa: ảnh đối xứng đo tới điểm gốc bằng gấp đôi kho�
   assert.ok(hidden(measure(via.s, { kind: 'len', a: via.id, b: p(s0, 'A') })), 'qua điểm');
 });
 
-test('khóa: bán kính đường tròn, mặt cầu dựng thêm bằng đáp số thì ẩn; bán kính tự gõ thì luôn ẩn', () => {
+test('khóa: bán kính đường tròn, mặt cầu dựng thêm là độ dài: ẩn khi đề hỏi độ dài, hiện khi đề hỏi góc', () => {
   // cạnh đáy 4: đường tròn nội tiếp đáy r = 2
   const s0 = start(SPEC, 'len:S-A');
   for (const r of [3, 2]) {
@@ -212,20 +212,23 @@ test('khóa: bán kính đường tròn, mặt cầu dựng thêm bằng đáp s
   }
   const half = start(SPEC, 'dll:S-A|B-C'); // = 4
   const { s, id } = make(half, { t: 'circleOf', p: ['A', 'B', 'C', 'D'].map((n) => p(half, n)), what: 'in' });
-  assert.equal(measure(s, { kind: 'rad', of: id }).text, '2');
+  assert.ok(hidden(measure(s, { kind: 'rad', of: id })));
+  const angles = start(SPEC, 'ang:S-B-A');
+  const inside = make(angles, { t: 'circleOf', p: ['A', 'B', 'C', 'D'].map((n) => p(angles, n)), what: 'in' });
+  assert.equal(measure(inside.s, { kind: 'rad', of: inside.id }).text, '2');
   const asked = start(CUBE, 'len:A-B');
   const ball = make(asked, { t: 'sphere', c: p(asked, 'A'), by: { through: p(asked, 'B') } });
   assert.ok(hidden(measure(ball.s, { kind: 'rad', of: ball.id })));
 });
 
-test('khóa: góc giữa các vật dựng thêm bằng góc đề hỏi (kể cả góc bù, góc phụ) thì ẩn; đo từ trọng tâm thì hiện', () => {
+test('khóa: góc giữa các vật dựng thêm ẩn khi đề hỏi góc; đề hỏi khoảng cách thì khoảng cách từ trọng tâm cũng ẩn', () => {
   const s0 = start(CUBE, 'ang:B′-A-B'); // 45°
   const diagonal = make(s0, { t: 'seg', a: p(s0, 'A'), b: p(s0, 'B′') });
   const a = make(diagonal.s, { t: 'lineThrough', p: p(s0, 'C'), rel: 'par', to: diagonal.id });
   assert.ok(hidden(measure(a.s, { kind: 'angle', x: a.id, y: 'b:e:AB' })));
   const d = start(SPEC, 'dpp:A|S-B-C');
   const g = make(d, { t: 'centroid', of: ['A', 'B', 'C'].map((n) => p(d, n)) });
-  assert.equal(measure(g.s, { kind: 'dist', x: g.id, y: 'b:f:SBC' }).hidden, false);
+  assert.ok(hidden(measure(g.s, { kind: 'dist', x: g.id, y: 'b:f:SBC' })));
 });
 
 test('20 vật đợt 2: kéo vẫn tính được mọi khung', () => {

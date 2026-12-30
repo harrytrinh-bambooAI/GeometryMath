@@ -99,7 +99,7 @@ export function buildBase(solid: ViewerSolid): Base {
   }
   const center: Vec3 = all.length ? scale(add(lo, hi), 0.5) : [0, 0, 0];
   const radius = Math.max(1e-6, ...all.map((p) => dist(p, center)));
-  const conceal = concealmentOf(solid.hiddenMeasures ?? [], (n) => pos.get(n), solid.faces, solid.surfaces);
+  const conceal = concealmentOf(solid.hiddenMeasures ?? [], (n) => pos.get(n), solid.faces, solid.surfaces, solid.chips);
   return { points, edges, faces, circles: solid.circles ?? [], surfaces: solid.surfaces ?? [], unit: solid.unit ?? null, unitSuffix: solid.unitSuffix ?? '', conceal, center, radius, rank };
 }
 function circleBox(c: { center: Vec3; radius: number; normal: Vec3 }): Vec3[] {

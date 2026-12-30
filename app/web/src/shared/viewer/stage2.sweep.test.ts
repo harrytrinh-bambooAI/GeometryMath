@@ -9,7 +9,6 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseHidden } from './adapter.ts';
 import { add, emptyDoc, evaluate, type Def, type Doc, type Id, type Meas, type Val } from './doc.ts';
-import { formatAngle, formatLength } from './format.ts';
 import { cross, dist, dot, footOnLine, norm, scale, signedDist, sub, unit, type Plane, type Vec3 } from './geometry.ts';
 import { addMeasure, initialState, withDoc, type FigureState } from './model.ts';
 import { buildSolid, specOfTemplate } from './solids.ts';
@@ -190,55 +189,37 @@ function measure(s0: FigureState, r: Reading) {
   return out === s ? null : out.measures.at(-1)!;
 }
 
-test('vét phép dựng đợt 2 trên mọi đề kho: không số đo nào đọc ra đáp số', { timeout: FULL ? 0 : 60_000 }, () => {
+test('vét phép dựng đợt 2 trên mọi đề kho: số đo cùng loại đề hỏi đều ẩn, khác loại đều hiện', { timeout: FULL ? 0 : 60_000 }, () => {
   const leaks: string[] = [];
   let hits = 0;
   let problems = 0;
-  let sampled = 0;
-  let sampledHidden = 0;
-  let sampledAnswer = 0;
   const cpu = process.cpuUsage();
   for (const id of Object.keys(BANK)) {
     const kind = BANK[id]!.asked?.[0]?.kind ?? '';
     if (!KINDS.includes(kind)) continue;
     problems++;
     const s0 = initialState(bank(id), 'locked');
-    const unit_ = s0.base.unit;
-    const values = s0.base.conceal.values;
-    const radius = Math.max(0, ...values.map((v) => v.value)) / 2;
-    const answers = kind === 'sphere_radius' ? [radius, 2 * radius] : [values[0]!.value];
+    // loại đề hỏi: mọi số đo cùng loại phải ẩn (trừ đúng dữ kiện trên thẻ), khác loại phải hiện
     const cls = kind.startsWith('angle') ? 'angle' : 'length';
-    const text = (v: number) => (cls === 'angle' ? formatAngle(v) : `${formatLength(v, unit_)}${unit_ ? '' : ' cm'}`);
-    const given = BANK[id]!.chips.map((x) => x.text.split('=')[1]!.trim());
-    const want = answers.map((v) => ({ v, t: text(v) })).filter((w) => !given.includes(w.t));
-    const reads = (v: number) => want.some((w) => Math.abs(v - w.v) <= 0.06 && text(v) === w.t);
+    const given = BANK[id]!.chips.map((x) => x.text.split('=')[0]!.trim());
+    const card = (label: string) => given.some((g) => label === `độ dài ${g}` || label === `độ dài ${[...g].reverse().join('')}`);
     const all = things(s0, operations(s0));
     const done = new Set<string>();
     let n = 0;
     for (const r of readings(all)) {
       const made = r.uses.flatMap((u) => (u.def ? [u.def.t] : []));
-      // lấy mẫu đều để đếm tỉ lệ ẩn của số đo có vật đợt 2
-      if (FULL && made.length && n++ % 997 === 0) {
-        const m = measure(s0, r);
-        if (m) {
-          sampled++;
-          if (m.hidden) sampledHidden++;
-          if (r.cls === cls && reads(r.v)) sampledAnswer++;
-        }
-      }
-      if (r.cls !== cls || !made.length || !reads(r.v)) continue;
-      const group = `${made.join()}|${r.meas(r.uses.map(() => '')).kind}|${r.uses.map((u) => u.ref.slice(0, 3)).join()}`;
-      if (!FULL && done.has(group)) continue;
+      if (!made.length) continue;
+      const group = `${r.cls}|${made.join()}|${r.meas(r.uses.map(() => '')).kind}|${r.uses.map((u) => u.ref.slice(0, 3)).join()}`;
+      if (done.has(group) && (!FULL || n++ % 997)) continue;
       done.add(group);
-      hits++;
       const m = measure(s0, r);
-      // nửa đoạn tới ảnh đối xứng: số hiện ra là gấp đôi, cũng phải ẩn
-      if (m && !m.hidden) leaks.push(`${id} ${JSON.stringify(r.uses.map((u) => u.def ?? u.ref))} -> ${m.label} = ${m.text}`);
+      if (!m) continue;
+      hits++;
+      if (m.hidden !== (r.cls === cls && !card(m.label))) leaks.push(`${id} ${JSON.stringify(r.uses.map((u) => u.def ?? u.ref))} -> ${m.label} ${m.hidden ? 'ẩn' : 'hiện'}`);
     }
   }
   const used = process.cpuUsage(cpu);
-  console.log(`vét đợt 2: ${problems} đề, ${hits} chỗ đạt đáp số, ${new Set(leaks.map((l) => l.split(' ')[0])).size} đề lộ (${leaks.length} chỗ), CPU ${((used.user + used.system) / 1e6).toFixed(1)} s`);
-  if (FULL) console.log(`số đo có vật đợt 2 (mẫu ${sampled}): ẩn ${sampledHidden} (${((100 * sampledHidden) / sampled).toFixed(1)} %), trong đó mẫu đọc ra đáp số ${sampledAnswer}`);
+  console.log(`vét đợt 2: ${problems} đề, ${hits} số đo, ${leaks.length} chỗ sai loại, CPU ${((used.user + used.system) / 1e6).toFixed(1)} s`);
   assert.ok(problems > 40 && hits > 300, `chỉ ${problems} đề, ${hits} chỗ`);
   assert.deepEqual([...new Set(leaks.map((l) => l.split(' ')[0]))], [], leaks.slice(0, 8).join('\n'));
 });

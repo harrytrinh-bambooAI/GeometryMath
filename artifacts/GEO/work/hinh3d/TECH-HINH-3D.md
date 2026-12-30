@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.05 · 2026-12-30 · (Tech Lead) Ben, (Dev FE) Mason · thẻ K-GEOH3D1, K-GEOH3D9, K-GEOH3D28 · theo PLAN-HINH-3D v1.04
+Phiên bản: v1.06 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -268,26 +268,22 @@ Kết quả chỉ phụ thuộc cách dựng và vị trí **lúc tạo** của 
 | 15 | Lấy toạ độ từ dữ liệu mạng rồi tự tính | Chấp nhận, D-GEO-154 |
 | 16 | Đo hai nửa SM và MD rồi cộng; nhìn thẳng một mặt rồi đo bằng thước thật | Chấp nhận, cùng mức với PO-56 (SM = SD/2 vẫn hiện) |
 | 17 | Nhập đáp số đoán vào "Đặt theo đề" rồi xem có khớp không | Từ chối dữ kiện trùng đại lượng ẩn (4.3) |
-### 5.5b Đã chốt cho H2-09: phép dựng đợt 2
-| Tình huống | Quyết định |
-|---|---|
-| Đề hỏi d(A, (P)); dựng A′ đối xứng A qua (P) rồi đo AA′ | **Ẩn**, như đường kính với bán kính (R6). R2 hiện nay không bắt được vì AA′ gấp đôi đáp số. |
-| Bán kính đường tròn hoặc mặt cầu dựng thêm bằng đáp số | **Ẩn.** `radii()` trong `conceal.ts` mới có mặt cong và cầu ngoại, nội tiếp của hình; chưa có đường tròn ngoại, nội tiếp của tam giác hay mặt. |
-| Đề hỏi d(A, (P)); đo d(G, (P)) (G: trọng tâm, trung điểm) rồi tự nhân tỉ lệ | **Chấp nhận:** học sinh phải biết tỉ số, đó là lời giải. |
+### 5.5b Luật ổ khoá: ẩn theo loại (chốt 31/12/2026, Jarvis, K-GEOH3D52)
+Thay các luật ngày 30/12 (đối xứng, bán kính dựng thêm, tỉ lệ qua trọng tâm, vị trí đặc biệt, điểm tự đặt, tầng dựng). Lý do: luật nào còn so số đo với giá trị đáp số thì chính ổ khoá mách đáp số (lỗ L8, `LACH-DAP-SO.md` v1.03). Ẩn hay hiện chỉ theo thứ học sinh đã biết. Mã: `conceal.ts` (`concealmentOf`, `lockReason`, `concealsQuantity`).
 
-`conceal.ts` / `model.ts` phải dựng lại được phép mới trên hình của đề; không dựng lại được thì rơi vào R5.
-
-Chốt 30/12/2026 (Jarvis, K-GEOH3D41, lỗ L5): ổ khoá không được mang tin về con số đang đoán. Khi lời giải còn khoá, "cùng loại" = cùng là góc, hoặc cùng là độ dài / khoảng cách, với đại lượng đề hỏi (thể tích, diện tích vốn luôn ẩn).
-| Tình huống | Quyết định |
+| Tình huống, lời giải còn khoá | Quyết định |
 |---|---|
-| Hình đã đổi (`base` khác `given`) | Ẩn mọi số đo cùng loại, kể cả dữ kiện đề cho; không so giá trị. |
-| Hình của đề, số đo dựa trên chỗ em tự đặt (điểm chạy, điểm chia, điểm trên mặt cong, mặt cắt đã kéo, tiếp tuyến đã xoay, toạ độ, bán kính tự gõ) | Ẩn mọi số đo cùng loại; không so giá trị. Thay cho R3 với các điểm này. |
-| Hình của đề, số đo dính vật tầng ≥ 2 | Ẩn mọi số đo cùng loại; không so giá trị (lỗ L7). Tầng 0: đỉnh, cạnh, mặt, mặt cong có sẵn của đề. Tầng 1: vật dựng chỉ từ tầng 0. Phép chỉ nối hoặc kéo dài vật sẵn có (đoạn, đường thẳng, mặt phẳng qua ba điểm, mở rộng) giữ tầng lớn nhất của vật nó dùng. Phép sinh điểm hoặc hướng mới: 1 + tầng lớn nhất. Tính từ chính phép dựng, không lưu vào nháp. |
-| Hình của đề, tầng 0 và 1 | Luật R1…R5 như cũ; mặt cắt chưa kéo thì xét thêm mọi độ dời. |
-| Độ dài có trên thẻ dữ kiện, hình của đề | Luôn hiện, trừ khi chính nó là đại lượng đề hỏi (đề hỏi thể tích, diện tích, bán kính thì độ dài trên thẻ không phải đại lượng hỏi: HKN-74, 75). |
-| Số đo tạo trong Khám phá | Không niêm: về "Hình của đề" thì xét lại theo luật hình đề.
-| Phép nhận nhiều điểm có hai điểm trùng chỗ | Không dựng được, mã `same` (kể cả đọc từ nháp): điểm lặp trong trọng tâm cho tỉ lệ tuỳ ý. |
+| Số đo cùng loại với một đại lượng đề hỏi (góc; độ dài, khoảng cách, bán kính, đường sinh, cung), đỉnh sẵn có hay vật dựng, hình đề hay Khám phá | Ẩn. Hỏi nhiều đại lượng thì hợp các loại. |
+| Dữ kiện trên thẻ (`SA = …`, `∠SAO = …`), đúng vật đó, hình của đề, không phải đại lượng được hỏi | Hiện. |
+| Số đo khác loại | Hiện. |
+| Đề hỏi diện tích, thể tích | Ẩn các diện tích, thể tích cùng nhóm (`concealsQuantity`). Đoạn máy chủ ghi kèm vì nói thẳng ra đáp số (đường sinh khi hỏi Sxq) ẩn đúng vật đó; mọi đường sinh của nón là một vật. Đoạn ấy đã ghi trên thẻ thì hiện (HKN-74, 75). |
+| Đề mặt cầu mà thẻ chưa ghi bán kính (kể cả chỉ hỏi S) | Bán kính là thứ phải tìm: ẩn mọi độ dài. |
+| Đề hỏi tỉ số, đại lượng không đọc được (`unknown`) | Ẩn mọi số đo (hợp đồng cảnh chưa có loại tỉ số). |
+| Ô nhập dữ kiện, thanh tham số | Cùng luật: từ chối theo loại, không nhìn số em nhập. |
 | Độ nghiêng mặt cắt khi đề hỏi góc | Giấu mọi độ nghiêng khác 0. |
+| Phép nhận nhiều điểm có hai điểm trùng chỗ | Không dựng được, mã `same`. |
+
+Câu cạnh ổ khoá: đúng vật đề hỏi giữ MSG-GEO-24; vật khác cùng loại nói loại nào chưa đo được và loại nào vẫn đo được. Lời giải đã mở và hình tự do: hiện hết. Luật nằm trong `model.ts` dùng chung nên áp cả khi cờ `geo.h3d` tắt.
 
 ### 5.6 Chế độ Khám phá
 - Prop mới `editing: 'fixed' | 'explore' | 'free'`, mặc định `'fixed'`. `fixed`: không đổi hình, nhưng vẫn dựng thêm và kéo điểm tự do. `explore`: có nút "Khám phá". `free`: đổi thẳng (hình mẫu).
@@ -468,6 +464,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.06 | 2026-12-31 | Mục 5.5b viết lại: ẩn theo loại, bỏ so giá trị, lỗ L8 (K-GEOH3D52) | (Dev FE) Mason |
 | v1.05 | 2026-12-30 | Mục 5.5b: phép nối không tăng tầng; từ chối điểm trùng (K-GEOH3D48) | (Dev FE) Mason |
 | v1.04 | 2026-12-30 | Mục 5.5b: luật tầng dựng, dữ kiện trên thẻ, số đo trong Khám phá (K-GEOH3D45) | (Dev FE) Mason |
 | v1.03 | 2026-12-30 | Mục 5.5b: chốt luật ổ khoá không mách đáp số (K-GEOH3D41) | (Dev FE) Mason |

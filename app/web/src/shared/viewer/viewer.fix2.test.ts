@@ -21,11 +21,11 @@ function taps(s: FigureState, tool: Parameters<typeof applyTap>[1], ...ts: Targe
 }
 const last = (s: FigureState) => s.measures[s.measures.length - 1]!;
 
-test('Dev-E3-01 PO-56: khóa thì ẩn số đo gián tiếp trùng giá trị đại lượng ẩn (điểm–mặt thay mặt–mặt, điểm–đường thay đường–đường)', () => {
+test('Dev-E3-01 PO-56: khóa thì ẩn số đo gián tiếp cùng loại với đại lượng ẩn (điểm–mặt thay mặt–mặt, điểm–đường thay đường–đường)', () => {
   const cube = initialState(fromCoords('cube', CUBE, { params: { a: 1 }, hiddenMeasures: ['d((ABCD), (A′B′C′D′))'] }), 'locked');
   // trực tiếp (cùng hình học)
   assert.equal(taps(cube, 'length', F('ABCD'), F('A′B′C′D′')).state.measures[0]!.hidden, true);
-  // gián tiếp: d(A′, (ABCD)) = 1, cạnh AA′ = 1, d(B′, AB) = 1 — đều bằng đại lượng ẩn
+  // gián tiếp: d(A′, (ABCD)) = 1, cạnh AA′ = 1, d(B′, AB) = 1 — cùng là độ dài
   for (const r of [taps(cube, 'length', P('A′'), F('ABCD')), taps(cube, 'length', P('A'), P('A′')), taps(cube, 'length', P('B′'), Ln('AB'))]) {
     const m = last(r.state);
     assert.equal(m.hidden, true, m.label);
@@ -33,24 +33,25 @@ test('Dev-E3-01 PO-56: khóa thì ẩn số đo gián tiếp trùng giá trị �
     assert.ok(Number.isNaN(m.value));
     assert.equal(r.notice?.code, '24');
   }
-  // giá trị khác vẫn hiện: đường chéo mặt AC = a√2
-  assert.equal(last(taps(cube, 'length', P('A'), P('C')).state).text, 'a√2');
+  // giá trị khác cũng ẩn (đường chéo mặt), góc thì hiện
+  assert.equal(last(taps(cube, 'length', P('A'), P('C')).state).hidden, true);
+  assert.equal(last(taps(cube, 'angle', P('A'), P('B'), P('C')).state).text, '90°');
   // mở khóa: hiện bình thường
   const open = initialState(fromCoords('cube', CUBE, { params: { a: 1 }, hiddenMeasures: ['d((ABCD), (A′B′C′D′))'] }), 'open');
   assert.equal(last(taps(open, 'length', P('A′'), F('ABCD')).state).text, 'a');
 });
 
-test('Dev-E3-02 PO-56: ẩn SD thì SB (= SD) cũng ẩn; SM = SD/2 (giá trị khác) vẫn hiện; góc không so với độ dài', () => {
+test('Dev-E3-02 PO-56: ẩn SD thì mọi độ dài (SB, SM, SC) ẩn; góc vẫn hiện', () => {
   const s = initialState(fromCoords('pyramid', HKG01, { params: { a: 1 }, hiddenMeasures: ['SD'] }), 'locked');
   assert.equal(last(taps(s, 'length', P('S'), P('D')).state).hidden, true);
   assert.equal(last(taps(s, 'length', P('S'), P('B')).state).hidden, true);
   const withM = addPointOn(s, 'SD', { kind: 'mid' }).state;
-  assert.equal(last(taps(withM, 'length', P('S'), P('M')).state).text, 'a√2/2');
-  assert.equal(last(taps(s, 'length', P('S'), P('C')).state).text, 'a√3');
+  assert.equal(last(taps(withM, 'length', P('S'), P('M')).state).hidden, true);
+  assert.equal(last(taps(s, 'length', P('S'), P('C')).state).hidden, true);
   assert.equal(last(taps(s, 'angle', P('S'), P('A'), P('D')).state).text, '90°');
 });
 
-test('Dev-E3-03 khóa lại thì số đo đã hiện trùng đại lượng ẩn bị ẩn lại ngay; mở lại không tự hiện (US-GEO-305-SC6)', () => {
+test('Dev-E3-03 khóa lại thì số đo đã hiện cùng loại đại lượng ẩn bị ẩn lại ngay; mở lại không tự hiện (US-GEO-305-SC6)', () => {
   const open = initialState(fromCoords('pyramid', HKG01, { params: { a: 1 }, hiddenMeasures: ['góc SDA'] }), 'open');
   let s = taps(open, 'angle', P('S'), P('D'), P('A')).state;
   s = taps(s, 'angle', P('S'), P('A'), P('D')).state;
@@ -60,7 +61,7 @@ test('Dev-E3-03 khóa lại thì số đo đã hiện trùng đại lượng ẩ
   assert.equal(s.measures[0]!.text, null);
   assert.ok(Number.isNaN(s.measures[0]!.value));
   assert.ok(!JSON.stringify(s.measures).includes('45'));
-  assert.equal(s.measures[1]!.text, '90°');
+  assert.equal(s.measures[1]!.text, null);
   s = setLock(s, 'open');
   assert.equal(s.measures[0]!.hidden, true);
   assert.equal(last(taps(s, 'angle', P('S'), P('D'), P('A')).state).text, '45°');

@@ -4,9 +4,9 @@
  * Khi còn khoá, dữ kiện trùng đại lượng đề hỏi bị từ chối TRƯỚC khi nhìn tới số nhập vào, và chỉ xét trên hình của đề.
  */
 import { dihedralAngle } from './angles.ts';
-import { concealmentOf, decide, givenLengths } from './conceal.ts';
+import { concealmentOf, lockReason } from './conceal.ts';
 import { centroid, cross, dist, dot, lineLineDistance, norm, planeFrom3, polygonPlane, signedDist, sub, type Vec3 } from './geometry.ts';
-import { resolveMeasure, sameMeasure, type GeoMeasure } from './measures.ts';
+import { resolveMeasure } from './measures.ts';
 import { buildSolid, setParam, type BuiltSolid, type P2, type SolidSpec } from './solids.ts';
 import { triPoint, type TriCenter } from './triangle.ts';
 import type { MeasureRef, ViewerSolid } from './types.ts';
@@ -365,26 +365,13 @@ function refOf(m: GivenMeas): MeasureRef | null {
 function guard(given: ViewerSolid) {
   const at = positions(given);
   const pos = (n: string) => at.get(n);
-  const chips = given.chips ?? [];
-  const c = concealmentOf(given.hiddenMeasures ?? [], pos, given.faces, given.surfaces);
-  const stated: GeoMeasure[] = [
-    ...givenLengths(chips, pos),
-    ...chips.flatMap((text) => {
-      const [, a, o, b] = /^\s*∠([A-Z]′*)([A-Z]′*)([A-Z]′*)\s*=/.exec(text) ?? [];
-      const g = a && o && b ? resolveMeasure({ kind: 'ang', a, o, b }, pos) : null;
-      return g ? [g] : [];
-    }),
-  ];
+  const c = concealmentOf(given.hiddenMeasures ?? [], pos, given.faces, given.surfaces, given.chips);
+  const surfaces = { now: given.surfaces ?? [], home: given.surfaces ?? [] };
   return (m: GivenMeas | null): boolean => {
-    const cls = m && isAngle(m) ? 'angle' : 'length';
-    const value = m ? valueAt(at, m) : null;
-    // không xét được trên hình của đề: giấu nếu đề đang giấu đại lượng cùng loại
-    if (!m || value === null) return c.all || c.values.some((h) => h.cls === cls);
-    const ref = refOf(m);
+    // không ứng với đại lượng nào (toạ độ chân đường cao): tính như độ dài
+    const ref = m ? refOf(m) : null;
     const geo = ref ? resolveMeasure(ref, pos) : null;
-    const asked = !!geo && c.geo.some((h) => sameMeasure(h, geo));
-    if (!asked && geo && stated.some((s) => sameMeasure(s, geo))) return false; // đề đã cho
-    return decide(c, cls, [{ cls, geo, value }], given.unit, stated);
+    return !!lockReason(c, m && isAngle(m) ? 'angle' : 'length', geo, null, surfaces, true);
   };
 }
 
