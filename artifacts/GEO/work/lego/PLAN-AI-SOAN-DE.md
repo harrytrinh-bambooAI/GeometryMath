@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.18 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.19 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -416,6 +416,20 @@ Harry trả lời thẻ H-22 lúc 29/12/2026 14:36: "Go, continue ultil final pr
 
 **Phần app:** theo bản thiết kế `aigen/DESIGN-CHANG-2.md` (Tech Lead Ben), Dev BE Justin làm, QC và Tester kiểm. Ngoài chặng này: màn sửa từng phần (chặng 3), nạp câu AI vào kho, môi trường thật.
 
+### B11. Đo mở rộng: 700 bài thật và 200 bài có hình (30/12/2026 14:10, Harry duyệt thẻ H-28)
+Trần cứng cả đợt 40 USD (sổ 36,4937 → tối đa 76,49). Chia: phần chữ 23, phần ảnh 17. Chạm trần thì dừng, không tự nâng.
+
+**Phần chữ (T7).** Mỗi dạng thêm bài tới khi T4 + T6 + T7 = 30 bài hoặc kho hết bài. Điều kiện một bài và luật bỏ gần trùng như T6. Lệnh giữ nguyên: mo_ta_bai.v1.01 (Haiku) → soan_cau.v1.06 (Sonnet), chạy một lần. Đáp án chuẩn là đáp án tài liệu, khoá trước khi chạy; câu lệch thì QC giải lại không xem lời giải của AI, báo hai số. QC đọc mọi câu lệch, mọi câu tự luận và mẫu ngẫu nhiên các câu còn lại.
+Luật từng dạng như CHANG6.json: từ 11 bài và từ 90 % là đạt.
+
+**Phần ảnh (IMG).** Bài kho có dấu "có hình", ảnh cắt từ trang PDF gốc gồm chữ đề và hình, KHÔNG lẫn đáp án hay lời giải. Ảnh để ngoài git (`input-raw/cat-anh/` ở repo chính).
+- 200 bài: ưu tiên bài mà dữ kiện chỉ có trên hình. Chia 60 bài chỉnh lệnh, 140 bài đo cuối; người viết lệnh không mở 140 bài đo cuối.
+- Mỗi ảnh có bản rõ; một phần có thêm bản làm xấu: thu nhỏ, mờ, nghiêng, bóng đổ, nén mạnh, mất một góc. Mỗi bản ghi mức làm xấu và số đo ảnh.
+- So hai lệnh đọc ảnh trên 60 bài chỉnh: lệnh app đang dùng (chỉ chép chữ) và lệnh mới (chép chữ, tả hình, chỉ ra chỗ không đọc được).
+- Đo: (1) dữ kiện của đề đọc đúng; (2) đi hết luồng thì đáp số khớp tài liệu; (3) ảnh xấu thì có báo đúng chỗ mờ hay bịa.
+- Trả lời câu hỏi của Harry bằng số: với từng số đo ảnh (chiều cao chữ theo điểm ảnh, độ nét, tương phản, độ nghiêng), số nào báo trước được ảnh đọc sai và ngưỡng ở đâu. Tiêu cự và thông tin máy ảnh chỉ đo được khi có ảnh chụp thật (chưa có).
+- Đầu ra: lệnh đọc ảnh chốt, ngưỡng chặn / nhắc chụp lại, câu hỏi app hỏi thầy cô khi mờ. Chưa sửa app.
+
 ## C. Đọc đề từ ảnh (Sonnet)
 - Đã có trong app, dùng Sonnet 5.6: 15/15 ảnh đọc được, đúng trung bình 96,5 % chữ, 2,5 giây, dưới 0,01 USD mỗi ảnh.
 - Giới hạn: 12 ảnh cắt từ PDF và 3 ảnh làm giả ảnh điện thoại. Chưa đo ảnh chụp thật, chữ viết tay, trang có nhiều câu.
@@ -529,3 +543,4 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 | v1.16 | 2026-12-30 | 30/12/2026 00:33: B10 chốt hướng validate bằng bài thật có đáp án, phủ đủ khoảng 50 dạng, chạy lặp, bài bẫy; 1.250 lượt, 56–125 USD (lời Harry) | (Delivery Lead) Jarvis Main |
 | v1.17 | 2026-12-30 | 30/12/2026 00:42: B10 ghi số bài thật có (323 + 68), ngưỡng theo tỉ lệ, cách xử lý chương trình cũ và ý chứng minh | (Delivery Lead) Jarvis Main |
 | v1.18 | 2026-12-30 | 30/12/2026 00:52: B10 thêm luật xử lý bài có đáp án tài liệu sai, ghi trước khi đo | (Delivery Lead) Jarvis Main |
+| v1.19 | 2026-12-30 | 30/12/2026 14:10: thêm mục B11 (Harry duyệt H-28: 700 bài thật, 200 bài có hình, trần 40 USD) | (Delivery Lead) Jarvis Main |
