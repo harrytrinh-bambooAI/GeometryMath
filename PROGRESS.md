@@ -1,9 +1,9 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 30/12/2026 15:11
 ## HÌNH 3D, bản gọn · 30/12/2026 22:49 (đọc mục này trước; dòng dài bên dưới là lịch sử)
-- Nhánh worktree-geo-input-lego, CHƯA đẩy từ fdef0175. Mọi thứ sau cờ `geo.h3d`, mặc định tắt; Harry duyệt mới bật.
-- Đợt 1: 13/13 việc có mã; K-GEOH3D3 (H1-01, H1-02) chỉ đóng khi trọn `make verify` xanh. Lượt 22:28: 1.022 ca, 8 đỏ (LegoGradeIT 1, LegoStepSolutionIT 7), gốc: giao dịch nạp kho để không quá lâu.
+- Nhánh worktree-geo-input-lego, ĐÃ đẩy tới 85d8de81 (23:2x). Mọi thứ sau cờ `geo.h3d`, mặc định tắt; Harry duyệt mới bật.
+- Đợt 1: 13/13 việc có mã; máy chủ XANH HẾT: make verify lượt 4 lúc 23:19, 1.024 ca, 0 đỏ (494457bc); K-34, H1-01, H1-02 đã đóng (K-46).
 - Toán: đợt 2, 2b, 3, 4 xong. Đã thành vật trong mô hình: đợt 2 (ed149d3f), mặt cắt + mặt cong (a3812180). Viewer 364/364.
-- ĐANG CHẠY: K-42 Hank (sửa nét vẽ đợt 2: nhị diện, mảng mặt phẳng, ký hiệu vuông góc; rồi nút mặt cắt + mặt cong; K-37 nút đợt 2 XONG 557a0e06) · K-45 Mason (L7 chuỗi trung điểm: luật tầng dựng; L1–L6 đã đóng, Anna lần 3 CHƯA KÍN vì L7) · make verify lượt 4 từ 23:05 (log tmp/verify-h3d-4.log; Justin nộp K-34 494457bc, IT liên quan 151/151) · K-44 Will (Oxyz lượt hai: giao diện, nét khuất, lưu; bản đầu XONG ccecfe34). Tệp tiến độ: .claude/progress/{hank-h42,mason-h41,will-h44}.md ở repo chính.
+- ĐANG CHẠY: K-42 Hank (sửa nét vẽ đợt 2: nhị diện, mảng mặt phẳng, ký hiệu vuông góc; rồi nút mặt cắt + mặt cong; K-37 nút đợt 2 XONG 557a0e06) · K-45 Mason (L7 chuỗi trung điểm: luật tầng dựng; L1–L6 đã đóng, Anna lần 3 CHƯA KÍN vì L7) · K-47 Justin (H2b-06 cảnh Oxyz cho bài được giao) · K-44 Will (Oxyz lượt hai: giao diện, nét khuất, lưu; bản đầu XONG ccecfe34). Tệp tiến độ: .claude/progress/{hank-h42,mason-h41,will-h44}.md ở repo chính.
 - KẾ TIẾP: lượt 4 xanh → đóng K-GEOH3D3, K-34. Hank nộp K-42 → soát ảnh, Anna thử lách đợt 2–4. Mason nộp K-45 → Anna thử lách lần 4 (ngắn: chuỗi nhiều bước, nút đợt 2 trên màn). Rồi: đo p95 lúc máy nhẹ, Tester thử trọn đợt 1 (1366 + 390), quét khoá, đẩy nhánh, xin Harry duyệt bật đợt 1.
 - SAU NỮA: tách khối thật (THU-TACH-KHOI.md, 2–2,5 ngày công), trải hình H3-06, bài Oxyz được giao (H2b-06), Dom soát bảng Đặt theo đề, đo 60 bài mới; việc lẻ trong .claude/inbox.md.
 
