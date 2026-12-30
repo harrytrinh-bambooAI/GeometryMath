@@ -8,6 +8,13 @@
 import { add as plus, enlarge, lerp, lineRelation, planeFrom3, polygonPlane, scale, sub, dist, type Plane, type Vec3 } from './geometry.ts';
 import { buildBase } from './base.ts';
 import { buildSolid, type SolidSpec, type Surface } from './solids.ts';
+import type { Circle, CircleKind } from './circles.ts';
+import { polygonCircle, triangleCircle } from './circles.ts';
+import type { Built, BuildWhy } from './construct.ts';
+import { commonPerpendicular, meetLinePlane, meetPlanes } from './meets.ts';
+import { lineThrough, mirror, perpBisector, perpBisectorInPlane, planeThrough, project, type LineOrPlane, type Rel } from './relations.ts';
+import { circumSphere, inSphere, sphereAt } from './spheres.ts';
+import { centroidOf, faceCenter, triFoot, triPoint, type TriCenter, type TriFootKind } from './triangle.ts';
 import type { ViewerSolid } from './types.ts';
 
 export type Id = string;
@@ -26,6 +33,27 @@ export type Def =
   | { t: 'by3'; p: [Id, Id, Id] }
   /** Kéo dài đường (thêm `k` lần độ dài mỗi phía) hoặc mở rộng mặt (phóng `k` lần quanh trọng tâm). */
   | { t: 'extend'; of: Id; k: number }
+  // ------ đợt 2 (TECH mục 2.5, 2.7): điểm
+  | { t: 'triPoint'; p: [Id, Id, Id]; what: TriCenter }
+  | { t: 'centroid'; of: Id[] }
+  | { t: 'triFoot'; at: Id; b: Id; c: Id; what: TriFootKind }
+  /** Hình chiếu lên đường hoặc mặt; có `along`: chiếu song song theo đường đó. */
+  | { t: 'foot'; p: Id; on: Id; along?: Id }
+  | { t: 'mirror'; p: Id; over: Id }
+  | { t: 'meetLP'; l: Id; p: Id }
+  | { t: 'commonPerp'; l1: Id; l2: Id; end: 0 | 1 }
+  /** Tâm của mặt, đường tròn hoặc mặt cầu. */
+  | { t: 'centerOf'; of: Id }
+  // ------ đường, mặt, đường tròn, cầu
+  | { t: 'lineThrough'; p: Id; rel: Rel; to: Id; inPlane?: Id }
+  /** Có `plane`: đường trung trực trong mặt đó; không: mặt phẳng trung trực. */
+  | { t: 'bisector'; a: Id; b: Id; plane?: Id }
+  | { t: 'meetPP'; p1: Id; p2: Id }
+  | { t: 'planeThrough'; p?: Id; l?: Id; rel: Rel; to: Id[] }
+  | { t: 'circleOf'; p: Id[]; what: CircleKind }
+  | { t: 'sphere'; c: Id; by: { r: number } | { through: Id } | { tangent: Id } }
+  /** Ngoại tiếp: `of` là các điểm. Nội tiếp: `of` là các mặt của khối. */
+  | { t: 'sphereOf'; of: Id[]; what: 'in' | 'circum' }
   /** Số đo giữ mã vật (không phải tên, không giữ giá trị). */
   | { t: 'measure'; ref: Meas };
 /** Đại lượng được đo, theo mã vật. Đợt sau thêm nhánh (TECH mục 2.5) và thêm dòng ở `measRefs`. */
@@ -33,7 +61,13 @@ export type Meas =
   | { kind: 'len'; a: Id; b: Id }
   /** Khoảng cách giữa hai vật bất kỳ: điểm, đường, mặt. */
   | { kind: 'dist'; x: Id; y: Id }
-  | { kind: 'ang3'; a: Id; o: Id; b: Id };
+  | { kind: 'ang3'; a: Id; o: Id; b: Id }
+  /** Đường–đường, đường–mặt, mặt–mặt: 0…90°. */
+  | { kind: 'angle'; x: Id; y: Id }
+  /** Nhị diện [P, d, Q]: 0…180°. */
+  | { kind: 'dihedral'; p: Id; edge: Id; q: Id }
+  /** Bán kính đường tròn hoặc mặt cầu. */
+  | { kind: 'rad'; of: Id };
 export interface Step {
   id: Id;
   name?: string;
@@ -55,8 +89,9 @@ export type Val =
   /** `bounded`: `poly` là đa giác phải vẽ. Không: `poly` là các điểm phải nằm trong miếng vẽ, miếng do `section.ts` tính. */
   | { kind: 'plane'; plane: Plane; poly: Vec3[]; bounded: boolean }
   | { kind: 'surface'; surface: Surface }
+  | { kind: 'circle'; circle: Circle }
   | { kind: 'measure'; ref: Meas };
-export type Why = 'parallel' | 'skew' | 'same' | 'collinear' | 'outside' | 'base-gone' | 'parent';
+export type Why = BuildWhy | 'base-gone' | 'parent';
 /** `root` là vật gây ra lỗi: chính nó, hoặc vật đứng trước mà nó phụ thuộc. */
 export type Res = { ok: true; v: Val } | { ok: false; why: Why; root: Id };
 
@@ -77,6 +112,36 @@ export function refsOf(def: Def): Id[] {
       return [def.of];
     case 'measure':
       return measRefs(def.ref);
+    case 'triPoint':
+      return [...def.p];
+    case 'centroid':
+      return [...def.of];
+    case 'triFoot':
+      return [def.at, def.b, def.c];
+    case 'foot':
+      return def.along === undefined ? [def.p, def.on] : [def.p, def.on, def.along];
+    case 'mirror':
+      return [def.p, def.over];
+    case 'meetLP':
+      return [def.l, def.p];
+    case 'commonPerp':
+      return [def.l1, def.l2];
+    case 'centerOf':
+      return [def.of];
+    case 'lineThrough':
+      return def.inPlane === undefined ? [def.p, def.to] : [def.p, def.to, def.inPlane];
+    case 'bisector':
+      return def.plane === undefined ? [def.a, def.b] : [def.a, def.b, def.plane];
+    case 'meetPP':
+      return [def.p1, def.p2];
+    case 'planeThrough':
+      return [...(def.p === undefined ? [] : [def.p]), ...(def.l === undefined ? [] : [def.l]), ...def.to];
+    case 'circleOf':
+      return [...def.p];
+    case 'sphere':
+      return 'r' in def.by ? [def.c] : [def.c, 'through' in def.by ? def.by.through : def.by.tangent];
+    case 'sphereOf':
+      return [...def.of];
   }
 }
 
@@ -88,6 +153,12 @@ function measRefs(m: Meas): Id[] {
       return [m.x, m.y];
     case 'ang3':
       return [m.a, m.o, m.b];
+    case 'angle':
+      return [m.x, m.y];
+    case 'dihedral':
+      return [m.p, m.edge, m.q];
+    case 'rad':
+      return [m.of];
   }
 }
 
@@ -165,11 +236,18 @@ export function evaluate(doc: Doc, given: ViewerSolid): Map<Id, Res> {
     if (plane) set(`b:f:${f.id}`, { kind: 'plane', plane, poly: f.poly, bounded: true });
   }
   (solid.surfaces ?? []).forEach((surface, i) => set(`b:s:${i}`, { kind: 'surface', surface }));
-  for (const s of doc.steps) out.set(s.id, evalDef(s.id, s.def, out));
+  const size = { center: base.center, radius: base.radius };
+  for (const s of doc.steps) out.set(s.id, evalDef(s.id, s.def, out, size));
   return out;
 }
 
-function evalDef(self: Id, def: Def, done: ReadonlyMap<Id, Res>): Res {
+/** Cỡ và tâm hình gốc: độ dài đoạn lấy hướng, chỗ đặt đoạn giao tuyến. */
+type Size = { center: Vec3; radius: number };
+
+/** Mặt phẳng dựng thêm (vô hạn): `poly` là các điểm phải nằm trong miếng vẽ. */
+const openPlane = (plane: Plane, poly: Vec3[]): Val => ({ kind: 'plane', plane, poly, bounded: false });
+
+function evalDef(self: Id, def: Def, done: ReadonlyMap<Id, Res>, size: Size): Res {
   const vals: Val[] = [];
   for (const ref of refsOf(def)) {
     const r = done.get(ref);
@@ -222,5 +300,112 @@ function evalDef(self: Id, def: Def, done: ReadonlyMap<Id, Res>): Res {
     }
     case 'measure':
       return ok({ kind: 'measure', ref: def.ref });
+    default:
+      return evalStage2(def, vals, size, self);
+  }
+}
+
+type Stage2 = Exclude<Def, { t: 'onLine' | 'meetLL' | 'seg' | 'by3' | 'extend' | 'measure' }>;
+
+/** Phép dựng đợt 2: phần toán nằm ở `triangle.ts`, `relations.ts`, `meets.ts`, `circles.ts`, `spheres.ts`. */
+function evalStage2(def: Stage2, vals: Val[], size: Size, self: Id): Res {
+  const wrong: Res = { ok: false, why: 'parent', root: self };
+  const of = <K extends Val['kind']>(v: Val | undefined, kind: K) => (v?.kind === kind ? (v as Got<K>) : null);
+  const points = (vs: Val[]) => (vs.every((v) => v.kind === 'point') ? vs.map((v) => (v as Got<'point'>).pos) : null);
+  const target = (v: Val): LineOrPlane | null => (v.kind === 'line' ? { line: v } : v.kind === 'plane' ? { plane: v.plane } : null);
+  const wrap = <T>(b: Built<T>, f: (v: T) => Val): Res => (b.ok ? { ok: true, v: f(b.v) } : { ok: false, why: b.why, root: self });
+  const point = (pos: Vec3): Val => ({ kind: 'point', pos });
+  const line = (s: { a: Vec3; b: Vec3 }): Val => ({ kind: 'line', a: s.a, b: s.b, ext: 'line' });
+  const ball = (s: Surface): Val => ({ kind: 'surface', surface: s });
+  const round = (circle: Circle): Val => ({ kind: 'circle', circle });
+  switch (def.t) {
+    case 'triPoint': {
+      const p = points(vals);
+      return p ? wrap(triPoint(p[0]!, p[1]!, p[2]!, def.what), point) : wrong;
+    }
+    case 'centroid': {
+      const p = points(vals);
+      return p ? wrap(centroidOf(p), point) : wrong;
+    }
+    case 'triFoot': {
+      const p = points(vals);
+      return p ? wrap(triFoot(p[0]!, p[1]!, p[2]!, def.what), point) : wrong;
+    }
+    case 'foot': {
+      const p = of(vals[0], 'point');
+      const on = target(vals[1]!);
+      const along = of(vals[2], 'line');
+      return p && on && (def.along === undefined || along) ? wrap(project(p.pos, on, along ?? undefined), point) : wrong;
+    }
+    case 'mirror': {
+      const p = of(vals[0], 'point');
+      const v = vals[1]!;
+      const over = v.kind === 'point' ? { point: v.pos } : target(v);
+      return p && over ? wrap(mirror(p.pos, over), point) : wrong;
+    }
+    case 'meetLP': {
+      const l = of(vals[0], 'line');
+      const p = of(vals[1], 'plane');
+      return l && p ? wrap(meetLinePlane(l, p.plane), point) : wrong;
+    }
+    case 'commonPerp': {
+      const l = of(vals[0], 'line');
+      const m = of(vals[1], 'line');
+      return l && m ? wrap(commonPerpendicular(l, m), (s) => point(def.end ? s.b : s.a)) : wrong;
+    }
+    case 'centerOf': {
+      const v = vals[0]!;
+      if (v.kind === 'plane') return wrap(faceCenter(v.poly), point);
+      if (v.kind === 'circle') return { ok: true, v: point(v.circle.center) };
+      return v.kind === 'surface' ? { ok: true, v: point(v.surface.center) } : wrong;
+    }
+    case 'lineThrough': {
+      const p = of(vals[0], 'point');
+      const to = target(vals[1]!);
+      const inPlane = of(vals[2], 'plane');
+      if (!p || !to || (def.inPlane !== undefined && !inPlane)) return wrong;
+      return wrap(lineThrough(p.pos, def.rel, to, inPlane?.plane, size.radius), line);
+    }
+    case 'bisector': {
+      const a = of(vals[0], 'point');
+      const b = of(vals[1], 'point');
+      if (!a || !b) return wrong;
+      if (def.plane === undefined) return wrap(perpBisector(a.pos, b.pos), (pl) => openPlane(pl, [a.pos, b.pos]));
+      const pl = of(vals[2], 'plane');
+      return pl ? wrap(perpBisectorInPlane(a.pos, b.pos, pl.plane), line) : wrong;
+    }
+    case 'meetPP': {
+      const p = of(vals[0], 'plane');
+      const q = of(vals[1], 'plane');
+      return p && q ? wrap(meetPlanes(p.plane, q.plane, size.center, 2 * size.radius), line) : wrong;
+    }
+    case 'planeThrough': {
+      const p = def.p === undefined ? null : of(vals[0], 'point');
+      const l = def.l === undefined ? null : of(vals[def.p === undefined ? 0 : 1], 'line');
+      const to = vals.slice((def.p === undefined ? 0 : 1) + (def.l === undefined ? 0 : 1)).map(target);
+      const through = p ? { p: p.pos } : l ? { l } : null;
+      if (!through || to.some((t) => !t)) return wrong;
+      return wrap(planeThrough(through, def.rel, to as LineOrPlane[]), (pl) => openPlane(pl, p ? [p.pos] : [l!.a, l!.b]));
+    }
+    case 'circleOf': {
+      const p = points(vals);
+      if (!p) return wrong;
+      return wrap(p.length === 3 ? triangleCircle(p[0]!, p[1]!, p[2]!, def.what) : polygonCircle(p, def.what), round);
+    }
+    case 'sphere': {
+      const c = of(vals[0], 'point');
+      const through = of(vals[1], 'point');
+      const tangent = of(vals[1], 'plane');
+      const by = 'r' in def.by ? def.by : 'through' in def.by ? through && { through: through.pos } : tangent && { tangent: tangent.plane };
+      return c && by ? wrap(sphereAt(c.pos, by), ball) : wrong;
+    }
+    case 'sphereOf': {
+      if (def.what === 'circum') {
+        const p = points(vals);
+        return p ? wrap(circumSphere(p), ball) : wrong;
+      }
+      const faces = vals.map((v) => (v.kind === 'plane' && v.bounded ? v.poly : null));
+      return faces.every((f) => f) ? wrap(inSphere(faces as Vec3[][]), ball) : wrong;
+    }
   }
 }

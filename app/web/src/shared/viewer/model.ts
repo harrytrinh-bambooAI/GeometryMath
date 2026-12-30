@@ -1,5 +1,7 @@
 import { formatAngle, formatLength } from './format.ts';
 import {
+  scale,
+  add as plus,
   angleAt,
   centroid,
   collinear,
@@ -9,8 +11,11 @@ import {
   footOnLine,
   footOnPlane,
   lerp,
+  cross,
   lineRelation,
+  norm,
   planeFrom3,
+  polygonNormal,
   polygonPlane,
   samePlane,
   samePoint,
@@ -22,8 +27,10 @@ import {
 } from './geometry.ts';
 import { buildBase, type Base, type FaceKind, type FaceObj, type LineKind, type LineObj, type PointObj } from './base.ts';
 import { concealsAnything, decide, givenLengths, meaningfulSamples, type Sample } from './conceal.ts';
-import { resolveMeasure } from './measures.ts';
-import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val } from './doc.ts';
+import { resolveMeasure, type GeoMeasure } from './measures.ts';
+import { arcPoint, dihedralAngle, lineLineAngle, linePlaneAngle, planePlaneAngle, type AngleMark } from './angles.ts';
+import { defaultName, WHY_HINT, type BuildWhy, type NameKind } from './construct.ts';
+import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val, type Why } from './doc.ts';
 import { planeShape } from './section.ts';
 import type { Surface } from './solids.ts';
 import { VIEWER_MSG, VIEWER_TEXT, type ViewerMsgCode } from './messages.ts';
@@ -47,7 +54,8 @@ export interface Trace {
 export interface Measure {
   id: string;
   kind: 'length' | 'angle';
-  ref: MeasureRef;
+  /** null: góc, bán kính của vật dựng thêm (không có dạng ghi theo tên đỉnh). */
+  ref: MeasureRef | null;
   label: string;
   value: number;
   /** null khi đại lượng bị ẩn (BR-GEO-156): giá trị không bao giờ được định dạng ra chuỗi. */
@@ -55,7 +63,8 @@ export interface Measure {
   hidden: boolean;
   draw:
     | { kind: 'segment'; a: Vec3; b: Vec3 }
-    | { kind: 'angle'; a: Vec3; o: Vec3; b: Vec3 }
+    /** `aux`: đoạn phụ vẽ nét đứt (chân đường vuông góc, đường song song phụ). */
+    | { kind: 'angle'; a: Vec3; o: Vec3; b: Vec3; aux?: Array<[Vec3, Vec3]> }
     | { kind: 'perp'; from: Vec3; foot: Vec3 }
     | { kind: 'none' };
 }
@@ -82,7 +91,13 @@ export interface FigureState {
   base: Base;
   userPoints: PointObj[];
   segments: Array<{ id: string; ends: [string, string] }>;
-  planes: Array<{ id: string; label: string; names: [string, string, string]; poly: Vec3[]; traces: Trace[] }>;
+  planes: Array<{ id: string; label: string; names: string[]; poly: Vec3[]; plane: Plane; traces: Trace[] }>;
+  /** Đường, đường tròn, mặt cầu dựng thêm; `step` là mã bước trong `doc`. */
+  lines: Array<{ step: Id; id: string; name: string; a: Vec3; b: Vec3 }>;
+  circles: Array<{ step: Id; id: string; label: string; center: Vec3; radius: number; normal: Vec3 }>;
+  spheres: Array<{ step: Id; id: string; label: string; center: Vec3; radius: number }>;
+  /** Vật đang mất nghĩa: vẫn ở trong `doc` và danh sách vật (hiện mờ kèm lí do), không vẽ. */
+  broken: Array<{ id: Id; why: Why; root: Id }>;
   extensions: Array<{ id: string; kind: 'face' | 'edge'; target: string; label: string; poly?: Vec3[]; a?: Vec3; b?: Vec3 }>;
   measures: Measure[];
   /** Tên đang hiện (điểm, đường, mặt) → mã vật trong `doc`. */
@@ -130,6 +145,10 @@ function derive(core: Core): FigureState {
     planes: [],
     extensions: [],
     measures: [],
+    lines: [],
+    circles: [],
+    spheres: [],
+    broken: [],
     ids: {
       point: new Map(base.points.map((p) => [p.name, `b:${p.name}`])),
       line: new Map(base.edges.map((e) => [e.id, `b:e:${e.id}`])),
@@ -141,6 +160,7 @@ function derive(core: Core): FigureState {
   const res = evaluate(doc, given);
   for (const step of doc.steps) {
     const r = res.get(step.id)!;
+    if (!r.ok) s.broken.push({ id: step.id, why: r.why, root: r.root });
     if (!r.ok || step.hiddenByUser) continue;
     const target = addDerived(s, step, r.v, shown, solid.surfaces);
     if (target) {
@@ -184,7 +204,7 @@ function addDerived(s: FigureState, step: Step, v: Val, shown: ReadonlyMap<Id, T
       const id = `(${names.join('')})`;
       const shape = planeShape(v.plane, v.poly, { ...s.base, surfaces });
       const traces = shape.traces.map((t) => ({ id: `${id}∩${t.on}`, plane: id, face: t.on, a: t.a, b: t.b }));
-      s.planes.push({ id, label: `Mặt phẳng ${id}`, names, poly: shape.poly, traces });
+      s.planes.push({ id, label: `Mặt phẳng ${id}`, names, poly: shape.poly, plane: v.plane, traces });
       return { kind: 'face', id };
     }
     case 'extend': {
@@ -212,10 +232,54 @@ function addDerived(s: FigureState, step: Step, v: Val, shown: ReadonlyMap<Id, T
         : m.kind === 'angle'
           ? formatAngle(m.value)
           : `${formatLength(m.value, s.base.unit)}${s.base.unitSuffix && !s.base.unit ? ` ${s.base.unitSuffix}` : ''}`;
-      s.measures.push({ id, ...m, value: hidden ? NaN : m.value, text, hidden });
+      const { geo: _, ...shownMeasure } = m;
+      s.measures.push({ id, ...shownMeasure, value: hidden ? NaN : m.value, text, hidden });
       return null;
     }
+    default:
+      return addBuilt(s, step, v, surfaces);
   }
+}
+
+/** Tên của vật đợt 2 khi bước chưa đặt tên (mã bước là duy nhất). */
+const stepName = (step: Step) => step.name ?? step.id.replace(':', '');
+
+function addBuilt(s: FigureState, step: Step, v: Val, surfaces?: readonly Surface[]): Target | null {
+  const name = stepName(step);
+  if (v.kind === 'point') {
+    s.userPoints.push({ name, pos: v.pos, user: true, origin: 'intersection' });
+    return { kind: 'point', id: name };
+  }
+  if (v.kind === 'line') {
+    // đường thẳng: vẽ dài hơn hai điểm lấy hướng một chút mỗi phía
+    const d = scale(sub(v.b, v.a), 0.25);
+    const id = `ln:${name}`;
+    s.lines.push({ step: step.id, id, name, a: sub(v.a, d), b: plus(v.b, d) });
+    return { kind: 'line', id };
+  }
+  if (v.kind === 'plane') {
+    const id = `(${name})`;
+    const shape = drawnPlane(s, v.plane, v.poly, surfaces);
+    const traces = shape.traces.map((t) => ({ id: `${id}∩${t.on}`, plane: id, face: t.on, a: t.a, b: t.b }));
+    s.planes.push({ id, label: `Mặt phẳng ${id}`, names: [], poly: shape.poly, plane: v.plane, traces });
+    return { kind: 'face', id };
+  }
+  // đường tròn, mặt cầu chưa chạm chọn được như điểm, đường, mặt
+  if (v.kind === 'circle') s.circles.push({ step: step.id, id: `c:${name}`, label: `Đường tròn (${name})`, ...v.circle });
+  if (v.kind === 'surface') s.spheres.push({ step: step.id, id: `sph:${name}`, label: `Mặt cầu (${name})`, center: v.surface.center, radius: v.surface.radius });
+  return null;
+}
+
+/** Miếng vẽ của mặt phẳng; không cắt hình (miếng suy biến) thì vẽ một ô vuông nằm cạnh tâm hình. */
+function drawnPlane(s: FigureState, plane: Plane, through: Vec3[], surfaces?: readonly Surface[]) {
+  const size = s.base.radius;
+  const mid = footOnPlane(plane, s.base.center);
+  const u = unit(cross(plane.n, Math.abs(plane.n[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]));
+  const w = cross(plane.n, u);
+  const shape = planeShape(plane, through.length > 1 ? through : [...through, plus(through[0] ?? mid, scale(u, size))], { ...s.base, surfaces });
+  if (shape.poly.length >= 3 && norm(polygonNormal(shape.poly)) > 1e-3 * size * size) return shape;
+  const corner = (i: number, j: number) => plus(mid, plus(scale(u, (i * size) / 2), scale(w, (j * size) / 2)));
+  return { traces: shape.traces, poly: [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)] };
 }
 
 /** Hai đề vào cùng nội dung (màn dựng lại đối tượng `solid`) thì giữ phần đã vẽ. */
@@ -240,8 +304,8 @@ export function setFigureBase(s: FigureState, def: BaseDef): Outcome {
   const taken = new Set(baseSolid(def, s.given).points.map((p) => p.name));
   const used = new Set([...taken, ...doc.steps.map((x) => x.name)]);
   const renamed: string[] = [];
-  for (const { id, name } of doc.steps) {
-    if (!name || !taken.has(name)) continue;
+  for (const { id, name, def: made } of doc.steps) {
+    if (!name || !taken.has(name) || nameGroup(made) !== 'point') continue;
     let k = 1;
     while (used.has(`${name}${k}`)) k++;
     used.add(`${name}${k}`);
@@ -281,7 +345,8 @@ export function allLines(s: FigureState): LineObj[] {
       const src = findLine(s, e.target, [...s.base.edges, ...segs]);
       return { id: e.id, label: e.label, kind: 'extended', ends: src?.ends ?? ['', ''], a: e.a!, b: e.b! };
     });
-  return [...s.base.edges, ...segs, ...ext];
+  const built: LineObj[] = s.lines.map((l) => ({ id: l.id, label: `Đường thẳng ${l.name}`, kind: 'extended', ends: ['', ''], a: l.a, b: l.b }));
+  return [...s.base.edges, ...segs, ...ext, ...built];
 }
 function findLine(_s: FigureState, id: string, lines: LineObj[]) {
   return lines.find((l) => l.id === id);
@@ -290,7 +355,7 @@ function findLine(_s: FigureState, id: string, lines: LineObj[]) {
 export function allFaces(s: FigureState): FaceObj[] {
   return [
     ...s.base.faces,
-    ...s.planes.map((p): FaceObj => ({ id: p.id, label: p.label, kind: 'plane', names: p.names, poly: p.poly })),
+    ...s.planes.map((p): FaceObj => ({ id: p.id, label: p.label, kind: 'plane', names: p.names, poly: p.poly, plane: p.plane })),
     ...s.extensions
       .filter((e) => e.kind === 'face')
       .map((e): FaceObj => ({ id: e.id, label: e.label, kind: 'extended', names: [], poly: e.poly! })),
@@ -299,8 +364,10 @@ export function allFaces(s: FigureState): FaceObj[] {
 const lineById = (s: FigureState, id: string) => allLines(s).find((l) => l.id === id);
 const faceById = (s: FigureState, id: string) => allFaces(s).find((f) => f.id === id);
 function planeOfFace(f: FaceObj): Plane | null {
-  return polygonPlane(f.poly);
+  return f.plane ?? polygonPlane(f.poly);
 }
+/** Tên để ghi số đo: tên đường dựng thêm, không thì hai đầu mút. */
+const lineName = (s: FigureState, l: LineObj) => s.lines.find((x) => x.id === l.id)?.name ?? lineEndsRef(s, l).join('');
 const shortFace = (f: FaceObj) => (f.kind === 'face' ? f.id : f.id.replace(/^ext:/, '').replace(/[()]/g, ''));
 
 function labelOf(s: FigureState, t: Target): Selection | null {
@@ -311,7 +378,7 @@ function labelOf(s: FigureState, t: Target): Selection | null {
   }
   const f = faceById(s, t.id);
   if (f) return { kind: f.kind, id: f.id, label: f.label };
-  const label = surfaceLabel(s.base.surfaces, t.id);
+  const label = s.spheres.find((x) => x.id === t.id)?.label ?? surfaceLabel(s.base.surfaces, t.id);
   return label ? { kind: 'surface', id: t.id, label } : null;
 }
 /** Tên của thân (`b:s:0`) hoặc đáy (`b:s:0:base`, `b:s:0:top`) của một khối tròn xoay; mã khác: null. */
@@ -326,7 +393,7 @@ function surfaceLabel(surfaces: Base['surfaces'], id: string): string | null {
 
 /** Chữ cái in hoa kế tiếp chưa dùng, bắt đầu từ M (BR-GEO-153, D-GEO-118). */
 export function nextName(s: FigureState): string {
-  const used = new Set([...allPoints(s).map((p) => p.name), ...s.doc.steps.map((x) => x.name)]);
+  const used = new Set([...allPoints(s).map((p) => p.name), ...s.doc.steps.filter((x) => nameGroup(x.def) === 'point').map((x) => x.name)]);
   const order = 'MNOPQRSTUVWXYZABCDEFGHIJKL'.split('');
   for (let k = 0; ; k++) {
     for (const c of order) {
@@ -457,7 +524,7 @@ export function planeTap(s: FigureState, t: Target | null): Outcome {
   const [a, b, c] = ns.map((n) => pointPos(s, n)!) as [Vec3, Vec3, Vec3];
   if (collinear(a, b, c)) return { state: { ...s, pending: [] }, notice: msg('25') };
   const pl = planeFrom3(a, b, c)!;
-  if (s.planes.some((p) => samePlane(planeFrom3(...(p.names.map((n) => pointPos(s, n)!) as [Vec3, Vec3, Vec3]))!, pl))) {
+  if (s.planes.some((p) => samePlane(p.plane, pl))) {
     return { state: { ...s, pending: [] } };
   }
   const next = build(s, { t: 'by3', p: ns.map((n) => s.ids.point.get(n)!) as [Id, Id, Id] });
@@ -482,7 +549,7 @@ export function extendTap(s: FigureState, t: Target | null): Outcome {
 
 // ------------------------------------------------------------------ đo (BR-GEO-16, 155…158)
 /** Số đo trên hình `shape` (mặc định hình của đề), với vài điểm trên đường ở tham số `at`; vật không tồn tại ở đó: null. */
-function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>, shape: BaseDef = { k: 'given' }): Sample | null {
+function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>, shape: BaseDef = { k: 'given' }, half = false): Sample | null {
   const need = new Set(refsOf({ t: 'measure', ref: meas }));
   for (const x of [...s.doc.steps].reverse()) if (need.has(x.id)) for (const r of refsOf(x.def)) need.add(r);
   const steps = s.doc.steps
@@ -495,7 +562,33 @@ function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>, shape: B
   const shown = new Map<Id, Target>();
   for (const kind of ['point', 'line', 'face'] as const) for (const [name, id] of made.ids[kind]) shown.set(id, { kind, id: name });
   const m = measureOf(made, meas, shown);
-  return m && { cls: m.kind, value: m.value, geo: resolveMeasure(m.ref, (n) => pointPos(made, n)) };
+  if (!m) return null;
+  // nửa đoạn nối điểm với ảnh đối xứng của nó là đại lượng gốc
+  if (half) {
+    const { a, b } = m.geo as Extract<GeoMeasure, { kind: 'len' }>;
+    return { cls: 'length', value: m.value / 2, geo: { kind: 'len', a, b: lerp(a, b, 0.5) } };
+  }
+  return { cls: m.kind, value: m.value, geo: (m.ref && resolveMeasure(m.ref, (n) => pointPos(made, n))) ?? m.geo };
+}
+
+/** Số đo dài nối một điểm với ảnh đối xứng của nó (qua điểm, đường hoặc mặt), xét theo vị trí đang hiện. */
+function mirrored(s: FigureState, meas: Meas): boolean {
+  const ends = meas.kind === 'len' ? [meas.a, meas.b] : meas.kind === 'dist' ? [meas.x, meas.y] : null;
+  if (!ends || !s.doc.steps.some((x) => x.def.t === 'mirror')) return false;
+  const res = evaluate(s.doc, s.given);
+  const pos = (id: Id) => {
+    const r = res.get(id);
+    return r?.ok && r.v.kind === 'point' ? r.v.pos : null;
+  };
+  const [a, b] = ends.map(pos);
+  if (!a || !b) return false;
+  const tol = 1e-6 * Math.max(1, s.base.radius);
+  return s.doc.steps.some((x) => {
+    if (x.def.t !== 'mirror') return false;
+    const from = pos(x.def.p);
+    const to = pos(x.id);
+    return !!from && !!to && ((samePoint(a, from, tol) && samePoint(b, to, tol)) || (samePoint(b, from, tol) && samePoint(a, to, tol)));
+  });
 }
 
 const decisions = new WeakMap<Base, Map<string, boolean>>();
@@ -526,17 +619,19 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
   const known = decisions.get(s.home) ?? decisions.set(s.home, new Map()).get(s.home)!;
   const cached = known.get(key);
   if (cached !== undefined) return cached;
-  const samples = function* (on: BaseDef) {
-    if (!sliding.some((p) => p.free)) yield probe(s, meas, new Map(), on);
+  const samples = function* (on: BaseDef, half: boolean) {
+    if (!sliding.some((p) => p.free)) yield probe(s, meas, new Map(), on, half);
     if (!sliding.length) return;
-    const at = (u: number[]) => probe(s, meas, new Map(sliding.map((p, i) => [p.id, u[i]!])), on);
+    const at = (u: number[]) => probe(s, meas, new Map(sliding.map((p, i) => [p.id, u[i]!])), on, half);
     yield* meaningfulSamples(sliding.length, at);
   };
   const given = givenLengths(s.given.chips ?? [], (n) => s.home.points.find((p) => p.name === n)?.pos);
   // trên hình đã đổi chỉ so giá trị: "cùng vật" là chuyện của hình đề, đã xét ở lượt đầu
-  const hidden =
-    decide(c, cls, samples({ k: 'given' }), s.base.unit, given) ||
-    (shape.k !== 'given' && decide({ ...c, geo: [] }, cls, samples(shape), s.base.unit, given));
+  const hidden = (mirrored(s, meas) ? [false, true] : [false]).some(
+    (half) =>
+      decide(c, cls, samples({ k: 'given' }, half), s.base.unit, given) ||
+      (shape.k !== 'given' && decide({ ...c, geo: [] }, cls, samples(shape, half), s.base.unit, given)),
+  );
   known.set(key, hidden);
   return hidden;
 }
@@ -547,7 +642,7 @@ function finishMeasure(s: FigureState, ref: Meas): Outcome {
   const m = made.measures.find((x) => x.id === id)!;
   const state = bump({ ...made, sealed: m.hidden ? [...made.sealed, id] : made.sealed });
   const why: Notice = s.base.conceal.all ? { kind: 'toast', code: '24', text: VIEWER_TEXT.unknownAsked } : msg('24');
-  return { state, op: ref.kind === 'ang3' ? 'angle' : 'length', notice: m.hidden ? why : undefined };
+  return { state, op: m.kind === 'angle' ? 'angle' : 'length', notice: m.hidden ? why : undefined };
 }
 
 function lineEndsRef(s: FigureState, l: LineObj): [string, string] {
@@ -557,7 +652,8 @@ function faceRefNames(f: FaceObj): string[] {
   return f.kind === 'face' ? f.names : f.kind === 'plane' ? f.names : shortFace(f).split(/(?=[A-Z])/);
 }
 
-type Measured = Pick<Measure, 'kind' | 'ref' | 'label' | 'value' | 'draw'>;
+/** `geo`: dạng hình học để so với đại lượng ẩn khi số đo không ghi được theo tên đỉnh. */
+type Measured = Pick<Measure, 'kind' | 'ref' | 'label' | 'value' | 'draw'> & { geo: GeoMeasure | null };
 
 /** Tính một số đo từ mã vật. Vật không còn hiện hoặc góc suy biến: null. */
 function measureOf(s: FigureState, meas: Meas, shown: ReadonlyMap<Id, Target>): Measured | null {
@@ -569,20 +665,64 @@ function measureOf(s: FigureState, meas: Meas, shown: ReadonlyMap<Id, Target>): 
     const pb = pointPos(s, b)!;
     if (samePoint(pa, po) || samePoint(pb, po)) return null;
     const draw = { kind: 'angle' as const, a: pa, o: po, b: pb };
-    return { kind: 'angle', ref: { kind: 'ang', a, o, b }, label: `góc ${a}${o}${b}`, value: angleAt(pa, po, pb), draw };
+    return { kind: 'angle', ref: { kind: 'ang', a, o, b }, label: `góc ${a}${o}${b}`, value: angleAt(pa, po, pb), draw, geo: null };
+  }
+  if (meas.kind === 'angle') {
+    const [x, y] = [shown.get(meas.x), shown.get(meas.y)];
+    return x && y ? angleBetween(s, x, y) : null;
+  }
+  if (meas.kind === 'dihedral') {
+    const [p, edge, q] = [meas.p, meas.edge, meas.q].map((id) => shown.get(id));
+    if (p?.kind !== 'point' || edge?.kind !== 'line' || q?.kind !== 'point') return null;
+    const l = lineById(s, edge.id)!;
+    const m = dihedralAngle(pointPos(s, p.id)!, l, pointPos(s, q.id)!);
+    return m.ok ? angleMeasure(s, m.v, `góc [${p.id}, ${lineName(s, l)}, ${q.id}]`) : null;
+  }
+  if (meas.kind === 'rad') {
+    const round = s.circles.find((c) => c.step === meas.of);
+    const ball = s.spheres.find((c) => c.step === meas.of);
+    const of = round ?? ball;
+    if (!of) return null;
+    const out = round ? unit(cross(round.normal, Math.abs(round.normal[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0])) : ([1, 0, 0] as Vec3);
+    const draw = { kind: 'segment' as const, a: of.center, b: plus(of.center, scale(out, of.radius)) };
+    return { kind: 'length', ref: null, label: `R ${of.label.slice(of.label.indexOf('('))}`, value: of.radius, draw, geo: null };
   }
   const [x, y] = (meas.kind === 'len' ? [meas.a, meas.b] : [meas.x, meas.y]).map((id) => shown.get(id));
   if (!x || !y) return null;
   return lengthOf(s, x, y);
 }
 
+/** Cung vẽ bằng hai điểm trên hai tia, dài bằng bán kính hình. */
+function angleMeasure(s: FigureState, m: AngleMark, label: string): Measured {
+  const r = s.base.radius;
+  const aux: Array<[Vec3, Vec3]> = [...m.feet.map((f): [Vec3, Vec3] => [f.from, f.foot]), ...(m.helper ? [[m.helper.a, m.helper.b] as [Vec3, Vec3]] : [])];
+  const draw = { kind: 'angle' as const, a: arcPoint(m, 0, r), o: m.vertex, b: arcPoint(m, 1, r), aux };
+  return { kind: 'angle', ref: null, label, value: m.deg, draw, geo: null };
+}
+
+/** Góc đường–đường, đường–mặt, mặt–mặt. Song song, trùng nhau: không có số đo. */
+function angleBetween(s: FigureState, x: Target, y: Target): Measured | null {
+  if (x.kind === 'face' && y.kind === 'line') return angleBetween(s, y, x);
+  if (x.kind === 'point' || y.kind === 'point') return null;
+  const named = (t: Target) => (t.kind === 'line' ? lineName(s, lineById(s, t.id)!) : `(${shortFace(faceById(s, t.id)!)})`);
+  const plane = (t: Target) => planeOfFace(faceById(s, t.id)!)!;
+  const m =
+    x.kind === 'face'
+      ? planePlaneAngle(plane(x), plane(y), s.base.center)
+      : y.kind === 'face'
+        ? linePlaneAngle(lineById(s, x.id)!, plane(y))
+        : lineLineAngle(lineById(s, x.id)!, lineById(s, y.id)!);
+  return m.ok ? angleMeasure(s, m.v, `góc (${named(x)}, ${named(y)})`) : null;
+}
+
 /** Điểm–điểm, điểm–mặt, điểm–đường, đường–đường, mặt–mặt, đường–mặt. `x`, `y` đã xếp theo thứ tự của `lengthTap`. */
 function lengthOf(s: FigureState, x: Target, y: Target): Measured {
-  const length = (ref: MeasureRef, label: string, value: number, draw: Measure['draw']): Measured => ({ kind: 'length', ref, label, value, draw });
+  const length = (ref: MeasureRef, label: string, value: number, draw: Measure['draw'], geo: GeoMeasure): Measured => ({ kind: 'length', ref, label, value, draw, geo });
+  const asLine = (l: LineObj) => ({ p: l.a, d: unit(sub(l.b, l.a)) });
   if (x.kind === 'point' && y.kind === 'point') {
     const a = pointPos(s, x.id)!;
     const b = pointPos(s, y.id)!;
-    return length({ kind: 'len', a: x.id, b: y.id }, `${x.id}${y.id}`, dist(a, b), { kind: 'segment', a, b });
+    return length({ kind: 'len', a: x.id, b: y.id }, `${x.id}${y.id}`, dist(a, b), { kind: 'segment', a, b }, { kind: 'len', a, b });
   }
   if (x.kind === 'point' && y.kind === 'face') {
     const p = pointPos(s, x.id)!;
@@ -590,14 +730,14 @@ function lengthOf(s: FigureState, x: Target, y: Target): Measured {
     const pl = planeOfFace(f)!;
     const foot = footOnPlane(pl, p);
     const ref: MeasureRef = { kind: 'dpp', p: x.id, plane: faceRefNames(f) };
-    return length(ref, `d(${x.id}, (${shortFace(f)}))`, Math.abs(signedDist(pl, p)), { kind: 'perp', from: p, foot });
+    return length(ref, `d(${x.id}, (${shortFace(f)}))`, Math.abs(signedDist(pl, p)), { kind: 'perp', from: p, foot }, { kind: 'dpp', p, plane: pl });
   }
   if (x.kind === 'point' && y.kind === 'line') {
     const p = pointPos(s, x.id)!;
     const l = lineById(s, y.id)!;
     const foot = footOnLine(p, l.a, sub(l.b, l.a));
     const le = lineEndsRef(s, l);
-    return length({ kind: 'dpl', p: x.id, line: le }, `d(${x.id}, ${le.join('')})`, dist(p, foot), { kind: 'perp', from: p, foot });
+    return length({ kind: 'dpl', p: x.id, line: le }, `d(${x.id}, ${lineName(s, l)})`, dist(p, foot), { kind: 'perp', from: p, foot }, { kind: 'dpl', p, line: asLine(l) });
   }
   if (x.kind === 'line' && y.kind === 'line') {
     const l1 = lineById(s, x.id)!;
@@ -606,7 +746,7 @@ function lengthOf(s: FigureState, x: Target, y: Target): Measured {
     const v = r.kind === 'skew' || r.kind === 'parallel' ? r.distance : 0;
     const e1 = lineEndsRef(s, l1);
     const e2 = lineEndsRef(s, l2);
-    return length({ kind: 'dll', l1: e1, l2: e2 }, `d(${e1.join('')}, ${e2.join('')})`, v, { kind: 'none' });
+    return length({ kind: 'dll', l1: e1, l2: e2 }, `d(${lineName(s, l1)}, ${lineName(s, l2)})`, v, { kind: 'none' }, { kind: 'dll', l1: asLine(l1), l2: asLine(l2) });
   }
   if (x.kind === 'face' && y.kind === 'face') {
     const f1 = faceById(s, x.id)!;
@@ -616,7 +756,7 @@ function lengthOf(s: FigureState, x: Target, y: Target): Measured {
     const parallel = Math.abs(Math.abs(dot(p1.n, p2.n)) - 1) < 1e-9;
     const v = parallel ? Math.abs(signedDist(p2, centroid(f1.poly))) : 0;
     const ref: MeasureRef = { kind: 'dff', f1: faceRefNames(f1), f2: faceRefNames(f2) };
-    return length(ref, `d((${shortFace(f1)}), (${shortFace(f2)}))`, v, { kind: 'none' });
+    return length(ref, `d((${shortFace(f1)}), (${shortFace(f2)}))`, v, { kind: 'none' }, { kind: 'dff', f1: p1, f2: p2 });
   }
   // đường – mặt: khoảng cách khi song song, 0 khi cắt
   const l = lineById(s, x.id)!;
@@ -625,7 +765,7 @@ function lengthOf(s: FigureState, x: Target, y: Target): Measured {
   const par = Math.abs(dot(unit(sub(l.b, l.a)), pl.n)) < 1e-9;
   const v = par ? Math.abs(signedDist(pl, l.a)) : 0;
   const le = lineEndsRef(s, l);
-  return length({ kind: 'dpp', p: le[0], plane: faceRefNames(f) }, `d(${le.join('')}, (${shortFace(f)}))`, v, { kind: 'none' });
+  return length({ kind: 'dpp', p: le[0], plane: faceRefNames(f) }, `d(${lineName(s, l)}, (${shortFace(f)}))`, v, { kind: 'none' }, { kind: 'dpp', p: pointPos(s, le[0]) ?? l.a, plane: pl });
 }
 
 /** "Đo dài": hai lần chạm. */
@@ -650,6 +790,147 @@ export function angleTap(s: FigureState, t: Target | null): Outcome {
   const po = pointPos(s, o)!;
   if (samePoint(pointPos(s, a)!, po) || samePoint(pointPos(s, b)!, po)) return { state: { ...s, pending: [] } };
   return finishMeasure(s, { kind: 'ang3', a: s.ids.point.get(a)!, o: s.ids.point.get(o)!, b: s.ids.point.get(b)! });
+}
+
+// ------------------------------------------------------------------ phép dựng đợt 2 (H2-09)
+type NameGroup = 'point' | 'line' | 'plane' | 'circle' | 'sphere' | 'other';
+/** Vật cùng nhóm thì không được trùng tên. */
+function nameGroup(def: Def): NameGroup {
+  switch (def.t) {
+    case 'onLine':
+    case 'meetLL':
+    case 'triPoint':
+    case 'centroid':
+    case 'triFoot':
+    case 'foot':
+    case 'mirror':
+    case 'meetLP':
+    case 'commonPerp':
+    case 'centerOf':
+      return 'point';
+    case 'lineThrough':
+    case 'meetPP':
+      return 'line';
+    case 'bisector':
+      return def.plane === undefined ? 'plane' : 'line';
+    case 'planeThrough':
+      return 'plane';
+    case 'circleOf':
+      return 'circle';
+    case 'sphere':
+    case 'sphereOf':
+      return 'sphere';
+    default:
+      return 'other';
+  }
+}
+const takenNames = (s: FigureState, group: NameGroup, except?: Id) =>
+  new Set([
+    ...(group === 'point' ? s.base.points.map((p) => p.name) : []),
+    ...s.doc.steps.flatMap((x) => (x.id !== except && x.name && nameGroup(x.def) === group ? [x.name] : [])),
+  ]);
+const NAMES: Record<'line' | 'plane' | 'circle' | 'sphere', string[]> = { line: ['d'], plane: ['P', 'Q', 'R'], circle: ['C'], sphere: ['S'] };
+
+function newName(s: FigureState, def: Def): string {
+  const group = nameGroup(def) as Exclude<NameGroup, 'other'>;
+  const used = takenNames(s, group);
+  if (group !== 'point') {
+    const free = NAMES[group].find((n) => !used.has(n));
+    if (free) return free;
+    for (let k = 1; ; k++) if (!used.has(`${NAMES[group][0]}${k}`)) return `${NAMES[group][0]}${k}`;
+  }
+  const source = (id: Id) => s.doc.steps.find((x) => x.id === id)?.name ?? id.replace('b:', '');
+  switch (def.t) {
+    case 'triPoint':
+      return defaultName(({ centroid: 'centroid', ortho: 'orthocenter', in: 'incenter', circum: 'circumcenter' } as const)[def.what], used);
+    case 'centroid':
+      return defaultName('centroid', used);
+    case 'triFoot':
+      return defaultName(({ alt: 'altFoot', med: 'medianFoot', bis: 'bisectorFoot', bisExt: 'extBisectorFoot' } as const)[def.what], used);
+    case 'mirror':
+      return defaultName('mirror', used, source(def.p).replace('′', ''));
+    case 'foot':
+      return def.along === undefined ? defaultName('projection', used) : defaultName('parallelImage', used, source(def.p).replace('′', ''));
+    default: {
+      const kind: NameKind = def.t === 'commonPerp' ? 'perpFoot' : def.t === 'centerOf' ? 'circumcenter' : 'meet';
+      return defaultName(kind, used);
+    }
+  }
+}
+
+export interface BuildOptions {
+  /** Kẻ thêm đoạn từ điểm này tới điểm vừa dựng (đường cao, trung tuyến, hình chiếu); cùng nhóm. */
+  join?: Id;
+  /** Đường tròn, mặt cầu: thêm luôn điểm tâm; cùng nhóm. */
+  center?: boolean;
+}
+
+/**
+ * Một thao tác dựng của đợt 2. Không dựng được lúc này: giữ nguyên và báo một câu. Điểm trùng điểm đã có thì dùng điểm
+ * đó. `commonPerp` dựng luôn hai chân và đoạn nối. Vật vừa dựng là các bước mới của `doc`.
+ */
+export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outcome {
+  let cur = s;
+  const group = s.doc.nextId;
+  const fail = (why: Why): Outcome => ({ state: s, notice: { kind: 'toast', text: WHY_HINT[why as BuildWhy] ?? WHY_HINT.impossible } });
+  /** Thêm một bước; trả mã vật (vật đã có nếu trùng) hoặc lí do không dựng được. */
+  const step = (d: Def): { id: Id } | { why: Why } => {
+    const same = cur.doc.steps.find((x) => JSON.stringify(x.def) === JSON.stringify(d));
+    if (same) return { id: same.id };
+    if (refsOf(d).some((r) => !r.startsWith('b:') && !cur.doc.steps.some((x) => x.id === r))) return { why: 'base-gone' };
+    const made = add(cur.doc, d, d.t === 'seg' ? undefined : newName(cur, d), group);
+    const r = evaluate(made.doc, cur.given).get(made.id)!;
+    if (!r.ok) return { why: r.why };
+    if (r.v.kind === 'point') {
+      const at = existingAt(cur, r.v.pos);
+      if (at) return { id: cur.ids.point.get(at.name)! };
+    }
+    cur = derive({ ...cur, doc: made.doc, pending: [] });
+    return { id: made.id };
+  };
+  const join = (a: Id, b: Id) => {
+    const [x, y] = [a, b].map((id) => [...cur.ids.point].find(([, v]) => v === id)?.[0]);
+    if (x && y && x !== y && !allLines(cur).some((l) => l.kind !== 'extended' && l.ends.includes(x) && l.ends.includes(y))) step({ t: 'seg', a, b });
+  };
+  if (def.t === 'commonPerp') {
+    const one = step({ ...def, end: 0 });
+    if ('why' in one) return fail(one.why);
+    const two = step({ ...def, end: 1 });
+    if ('why' in two) return fail(two.why);
+    join(one.id, two.id);
+  } else {
+    const one = step(def);
+    if ('why' in one) return fail(one.why);
+    if (opt.join !== undefined) join(opt.join, one.id);
+    if (opt.center) step({ t: 'centerOf', of: one.id });
+  }
+  const added = cur.doc.steps.slice(s.doc.steps.length);
+  if (!added.length) return { state: s, notice: msg('26') };
+  // một bước thì không cần nhóm
+  if (added.length === 1) {
+    const { group: _, ...alone } = added[0]!;
+    cur = { ...cur, doc: { ...cur.doc, steps: [...s.doc.steps, alone] } };
+  }
+  const kind = nameGroup(added[0]!.def);
+  return { state: bump(cur), op: kind === 'point' ? 'point' : kind === 'line' || kind === 'other' ? 'line' : 'plane' };
+}
+
+/** Đo theo mã vật (góc, nhị diện, bán kính và mọi số đo khác). Không đo được lúc này: giữ nguyên. */
+export function addMeasure(s: FigureState, ref: Meas): Outcome {
+  if (refsOf({ t: 'measure', ref }).some((r) => !r.startsWith('b:') && !s.doc.steps.some((x) => x.id === r))) return { state: s };
+  const shown = new Map<Id, Target>();
+  for (const kind of ['point', 'line', 'face'] as const) for (const [name, id] of s.ids[kind]) shown.set(id, { kind, id: name });
+  return measureOf(s, ref, shown) ? finishMeasure(s, ref) : { state: s };
+}
+
+/** Đổi tên vật dựng thêm. Tên sai dạng hoặc đã dùng: null. Đường ghi chữ thường, vật khác chữ hoa. */
+export function renameObject(s: FigureState, id: Id, name: string): FigureState | null {
+  const step = s.doc.steps.find((x) => x.id === id);
+  const group = step && nameGroup(step.def);
+  if (!group || group === 'other') return null;
+  const form = group === 'line' ? /^[a-z]\d?′?$/ : /^[A-Z]\d?′?$/;
+  if (!form.test(name) || takenNames(s, group, id).has(name)) return null;
+  return withDoc(s, rename(s.doc, id, name));
 }
 
 /** Một lần chạm theo công cụ đang bật. */

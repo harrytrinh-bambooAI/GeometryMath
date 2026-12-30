@@ -1,6 +1,7 @@
 import { makeProjector, type Projector, type ViewState } from './camera.ts';
 import { dot, polygonArea, sub, triangulate, type Vec3 } from './geometry.ts';
 import { allFaces, allLines, allPoints, type FaceKind, type FigureState, type LineKind } from './model.ts';
+import { circleRuns } from './circles.ts';
 import { circleAt, curveRuns, occludingSurfaces, silhouette, surfaceRuns } from './quadric.ts';
 import type { Surface } from './solids.ts';
 import { hiddenRatio, occludersOf, segmentRuns, styleOf, type LineStyle, type Run } from './visibility.ts';
@@ -129,6 +130,27 @@ export function buildRender(s: FigureState, view: ViewState, w: number, h: numbe
     return { id: c.id, pts: sample(0, 1).slice(1), runs: runs.map((r) => ({ pts: sample(r.from, r.to), hidden: r.hidden })), style: styleOf(runs) };
   });
   const surfaces = s.base.surfaces.map((surface, i) => surfaceShape(surface, `b:s:${i}`, proj, pr));
+  // đường tròn, mặt cầu dựng thêm (đợt 2); mặt cầu dựng thêm không che cạnh, chỉ tự che xích đạo của nó
+  const ring = (id: string, center: Vec3, radius: number, normal: Vec3, runs: Run[]): RCircle => {
+    const at3 = circleAt(center, radius, normal);
+    const sample = (from: number, to: number) => {
+      const n = Math.max(1, Math.ceil((to - from) * 64));
+      return Array.from({ length: n + 1 }, (_, i) => pr(at3(from + ((to - from) * i) / n)));
+    };
+    return { id, pts: sample(0, 1).slice(1), runs: runs.map((r) => ({ pts: sample(r.from, r.to), hidden: r.hidden })), style: styleOf(runs) };
+  };
+  const hides = curved.length ? { surfaces: curved } : { occluders: occ, scaleRef: ref };
+  for (const c of s.circles) circles.push(ring(c.id, c.center, c.radius, c.normal, circleRuns(c, proj.eye, hides)));
+  for (const b of s.spheres) {
+    const surface: Surface = { kind: 'sphere', center: b.center, radius: b.radius };
+    surfaces.push(surfaceShape(surface, b.id, proj, pr));
+    circles.push(ring(b.id, b.center, b.radius, [0, 0, 1], curveRuns(circleAt(b.center, b.radius, [0, 0, 1]), proj.eye, [surface])));
+  }
+  // đoạn phụ của số đo góc: luôn nét đứt
+  for (const m of s.measures) {
+    if (m.draw.kind !== 'angle') continue;
+    m.draw.aux?.forEach(([a, b], i) => traces.push({ id: `${m.id}~${i}`, plane: m.id, face: 'aux', a: pr(a), b: pr(b), runs: [{ from: 0, to: 1, hidden: true }] }));
+  }
   const L = s.base.radius * 1.4;
   const o: Vec3 = [0, 0, 0];
   const axes = s.axes

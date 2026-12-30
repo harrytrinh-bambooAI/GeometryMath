@@ -1,7 +1,7 @@
 /**
  * Hình gốc của bộ xem (thuần): đỉnh, cạnh, mặt kèm mã và thứ tự tên ổn định. `model.ts` xuất lại các mục này.
  */
-import { add, cross, dist, scale, unit, type Vec3 } from './geometry.ts';
+import { add, cross, dist, scale, unit, type Vec3, type Plane } from './geometry.ts';
 import { concealmentOf, type Concealment } from './conceal.ts';
 import type { ViewerSolid } from './types.ts';
 
@@ -30,6 +30,8 @@ export interface FaceObj {
   kind: FaceKind;
   names: string[];
   poly: Vec3[];
+  /** Mặt dựng thêm: mặt phẳng đúng (miếng vẽ có thể chỉ là một phần nhỏ). */
+  plane?: Plane;
 }
 export interface Base {
   points: PointObj[];

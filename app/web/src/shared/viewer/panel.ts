@@ -141,7 +141,7 @@ function nameOf(doc: Doc, id: Id): string {
   if (d.t === 'seg') return nameOf(doc, d.a) + nameOf(doc, d.b);
   if (d.t === 'by3') return `(${d.p.map((p) => nameOf(doc, p)).join('')})`;
   if (d.t === 'extend') return nameOf(doc, d.of);
-  return '?';
+  return s.id.replace(':', '');
 }
 function howOf(doc: Doc, s: Step): string {
   const n = (id: Id) => nameOf(doc, id);
@@ -157,8 +157,43 @@ function howOf(doc: Doc, s: Step): string {
       return `mặt phẳng qua ${d.p.map(n).join(', ')}`;
     case 'extend':
       return `kéo rộng ${n(d.of)}`;
+    case 'triPoint':
+      return `${{ centroid: 'trọng tâm', ortho: 'trực tâm', in: 'tâm đường tròn nội tiếp', circum: 'tâm đường tròn ngoại tiếp' }[d.what]} tam giác ${d.p.map(n).join('')}`;
+    case 'centroid':
+      return `trọng tâm ${d.of.map(n).join('')}`;
+    case 'triFoot':
+      return `chân ${{ alt: 'đường cao', med: 'trung tuyến', bis: 'phân giác', bisExt: 'phân giác ngoài' }[d.what]} kẻ từ ${n(d.at)} tới ${n(d.b)}${n(d.c)}`;
+    case 'foot':
+      return d.along === undefined ? `hình chiếu của ${n(d.p)} lên ${n(d.on)}` : `hình chiếu song song của ${n(d.p)} lên ${n(d.on)} theo ${n(d.along)}`;
+    case 'mirror':
+      return `đối xứng của ${n(d.p)} qua ${n(d.over)}`;
+    case 'meetLP':
+      return `giao điểm của ${n(d.l)} và ${n(d.p)}`;
+    case 'commonPerp':
+      return `chân đường vuông góc chung của ${n(d.l1)} và ${n(d.l2)}`;
+    case 'centerOf':
+      return `tâm của ${n(d.of)}`;
+    case 'lineThrough':
+      return `qua ${n(d.p)}, ${d.rel === 'par' ? 'song song' : 'vuông góc'} với ${n(d.to)}`;
+    case 'bisector':
+      return d.plane === undefined ? `mặt phẳng trung trực của ${n(d.a)}${n(d.b)}` : `đường trung trực của ${n(d.a)}${n(d.b)} trong ${n(d.plane)}`;
+    case 'meetPP':
+      return `giao tuyến của ${n(d.p1)} và ${n(d.p2)}`;
+    case 'planeThrough': {
+      const through = d.p !== undefined ? `qua ${n(d.p)}` : `chứa ${n(d.l!)}`;
+      return `${through}, ${d.rel === 'par' ? 'song song' : 'vuông góc'} với ${d.to.map(n).join(' và ')}`;
+    }
+    case 'circleOf':
+      return `đường tròn ${d.what === 'in' ? 'nội tiếp' : 'ngoại tiếp'} ${d.p.map(n).join('')}`;
+    case 'sphere':
+      return `mặt cầu tâm ${n(d.c)}`;
+    case 'sphereOf':
+      return d.what === 'in' ? 'mặt cầu nội tiếp' : `mặt cầu ngoại tiếp ${d.of.map(n).join('')}`;
     case 'measure': {
       const r = d.ref;
+      if (r.kind === 'angle') return `góc giữa ${n(r.x)} và ${n(r.y)}`;
+      if (r.kind === 'dihedral') return `góc nhị diện [${n(r.p)}, ${n(r.edge)}, ${n(r.q)}]`;
+      if (r.kind === 'rad') return `bán kính ${n(r.of)}`;
       if (r.kind === 'ang3') return `góc ${n(r.a)}${n(r.o)}${n(r.b)}`;
       return r.kind === 'len' ? `đo ${n(r.a)}${n(r.b)}` : `khoảng cách ${n(r.x)} và ${n(r.y)}`;
     }
@@ -170,7 +205,7 @@ export const objectRows = (doc: Doc): ObjectRow[] =>
     name: s.def.t === 'measure' ? 'Số đo' : nameOf(doc, s.id),
     how: howOf(doc, s),
     hidden: !!s.hiddenByUser,
-    renamable: s.def.t === 'onLine' || s.def.t === 'meetLL',
+    renamable: s.def.t !== 'measure' && s.def.t !== 'seg' && s.def.t !== 'by3' && s.def.t !== 'extend',
   }));
 /** Tên điểm hợp lệ: một chữ in hoa, có thể thêm số, chưa dùng. */
 export const validName = (name: string, used: ReadonlySet<string>): boolean => /^[A-Z]\d?$/.test(name) && !used.has(name);

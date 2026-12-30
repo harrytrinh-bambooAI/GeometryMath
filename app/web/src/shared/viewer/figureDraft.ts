@@ -43,7 +43,21 @@ const oneOf = <T extends string>(x: unknown, ...all: T[]): T => {
 
 function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
   const d = obj(raw);
-  const t = oneOf<Def['t']>(d.t, 'onLine', 'meetLL', 'seg', 'by3', 'extend', 'measure');
+  const t = oneOf<Def['t']>(
+    d.t,
+    ...(['onLine', 'meetLL', 'seg', 'by3', 'extend', 'measure', 'triPoint', 'centroid', 'triFoot', 'foot', 'mirror', 'meetLP', 'commonPerp', 'centerOf', 'lineThrough', 'bisector', 'meetPP', 'planeThrough', 'circleOf', 'sphere', 'sphereOf'] as const),
+  );
+  const refs = (x: unknown, max = 64): string[] => {
+    need(Array.isArray(x) && x.length <= max);
+    return (x as unknown[]).map(ref);
+  };
+  const three = (x: unknown) => {
+    const p = refs(x, 3);
+    need(p.length === 3);
+    return p as [string, string, string];
+  };
+  /** Trường mã vật không bắt buộc: chỉ chép khi có. */
+  const opt = <K extends string>(key: K) => (d[key] === undefined ? {} : ({ [key]: ref(d[key]) } as Record<K, string>));
   switch (t) {
     case 'onLine':
       return { t, line: ref(d.line), u: num(d.u), src: oneOf(d.src, 'mid', 'ratio', 'free') };
@@ -60,12 +74,45 @@ function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
       return { t, of: ref(d.of), k: num(d.k) };
     case 'measure':
       return { t, ref: cleanMeas(d.ref, ref) };
+    case 'triPoint':
+      return { t, p: three(d.p), what: oneOf(d.what, 'centroid', 'ortho', 'in', 'circum') };
+    case 'centroid':
+      return { t, of: refs(d.of) };
+    case 'triFoot':
+      return { t, at: ref(d.at), b: ref(d.b), c: ref(d.c), what: oneOf(d.what, 'med', 'alt', 'bis', 'bisExt') };
+    case 'foot':
+      return { t, p: ref(d.p), on: ref(d.on), ...opt('along') };
+    case 'mirror':
+      return { t, p: ref(d.p), over: ref(d.over) };
+    case 'meetLP':
+      return { t, l: ref(d.l), p: ref(d.p) };
+    case 'commonPerp':
+      need(d.end === 0 || d.end === 1);
+      return { t, l1: ref(d.l1), l2: ref(d.l2), end: d.end as 0 | 1 };
+    case 'centerOf':
+      return { t, of: ref(d.of) };
+    case 'lineThrough':
+      return { t, p: ref(d.p), rel: oneOf(d.rel, 'par', 'perp'), to: ref(d.to), ...opt('inPlane') };
+    case 'bisector':
+      return { t, a: ref(d.a), b: ref(d.b), ...opt('plane') };
+    case 'meetPP':
+      return { t, p1: ref(d.p1), p2: ref(d.p2) };
+    case 'planeThrough':
+      return { t, ...opt('p'), ...opt('l'), rel: oneOf(d.rel, 'par', 'perp'), to: refs(d.to, 2) };
+    case 'circleOf':
+      return { t, p: refs(d.p), what: oneOf(d.what, 'in', 'circum') };
+    case 'sphere': {
+      const by = obj(d.by);
+      return { t, c: ref(d.c), by: by.r !== undefined ? { r: num(by.r) } : by.through !== undefined ? { through: ref(by.through) } : { tangent: ref(by.tangent) } };
+    }
+    case 'sphereOf':
+      return { t, of: refs(d.of), what: oneOf(d.what, 'in', 'circum') };
   }
 }
 
 function cleanMeas(raw: unknown, ref: (x: unknown) => string): Meas {
   const m = obj(raw);
-  const kind = oneOf<Meas['kind']>(m.kind, 'len', 'dist', 'ang3');
+  const kind = oneOf<Meas['kind']>(m.kind, 'len', 'dist', 'ang3', 'angle', 'dihedral', 'rad');
   switch (kind) {
     case 'len':
       return { kind, a: ref(m.a), b: ref(m.b) };
@@ -73,6 +120,12 @@ function cleanMeas(raw: unknown, ref: (x: unknown) => string): Meas {
       return { kind, x: ref(m.x), y: ref(m.y) };
     case 'ang3':
       return { kind, a: ref(m.a), o: ref(m.o), b: ref(m.b) };
+    case 'angle':
+      return { kind, x: ref(m.x), y: ref(m.y) };
+    case 'dihedral':
+      return { kind, p: ref(m.p), edge: ref(m.edge), q: ref(m.q) };
+    case 'rad':
+      return { kind, of: ref(m.of) };
   }
 }
 

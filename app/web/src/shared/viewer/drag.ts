@@ -159,7 +159,7 @@ function slide(d: Drag, t: Extract<Target, { k: 'slide' }>, to: { x: number; y: 
 
 /** Hai đầu đoạn mà điểm chạy trên đó, theo tên đường đang hiện. */
 function lineEnds(s: FigureState, line: string): [Vec3, Vec3] | null {
-  const edge = s.base.edges.find((e) => e.id === line);
+  const edge = s.base.edges.find((e) => e.id === line) ?? s.lines.find((l) => l.id === line);
   if (edge) return [edge.a, edge.b];
   const seg = s.segments.find((g) => `seg:${g.id}` === line);
   return seg ? [pointPos(s, seg.ends[0])!, pointPos(s, seg.ends[1])!] : null;
