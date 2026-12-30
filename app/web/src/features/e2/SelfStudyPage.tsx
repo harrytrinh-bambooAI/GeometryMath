@@ -168,6 +168,14 @@ export function SelfStudyPage() {
 
       <section className="card">
         <h3>Hoặc chọn một hình mẫu</h3>
+        {h3d && (
+          // ngoài lưới hình mẫu: đây là không gian trống, không phải một loại hình
+          <p>
+            <Link className="btn ghost" to="/hs/kham-pha/oxyz" data-testid={tid('e2', 'oxyz')}>
+              Không gian Oxyz
+            </Link>
+          </p>
+        )}
         {h3d ? (
           <div className="e2-cards" data-testid={tid('e2', 'shapes')}>
             {SOLID_CARDS.map((c) => (

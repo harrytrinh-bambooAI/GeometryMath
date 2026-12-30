@@ -1,0 +1,62 @@
+/* Không gian Oxyz (đợt 2b). Khung hình dùng lại lớp `.gv-*` của bộ xem; màu lấy từ token. */
+.ox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'input' 'stage' 'side';
+  gap: 10px;
+}
+.ox-input { grid-area: input; min-width: 0; }
+.ox-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ox .gv-viewer { grid-area: stage; height: auto; }
+.ox .gv-stage { height: 52dvh; min-height: 280px; flex: none; }
+@media (min-width: 900px) {
+  .ox {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'stage input' 'stage side';
+    height: calc(100dvh - 130px);
+    min-height: 460px;
+  }
+  .ox .gv-viewer { height: 100%; min-height: 0; }
+  .ox .gv-stage { height: 100%; }
+  .ox-side { overflow: auto; }
+}
+.ox button, .ox input, .ox summary { min-height: 44px; }
+.ox button { min-width: 44px; }
+.ox-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ox-line { display: flex; gap: 6px; }
+.ox-line input { flex: 1 1 auto; min-width: 0; width: 100%; font-size: 16px; }
+.ox-examples summary { display: inline-flex; align-items: center; cursor: pointer; color: var(--pri-t); }
+.ox-error { color: var(--red); margin: 6px 0 0; }
+.ox-error code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.ox-error mark { background: var(--red-s); color: var(--red); text-decoration: underline wavy; }
+.ox-info dl { margin: 0; }
+.ox-info dt { color: var(--muted); font-size: var(--fs-sm); }
+.ox-info dd { margin: 0 0 6px; overflow-wrap: anywhere; }
+.ox-list { list-style: none; margin: 0; padding: 0; }
+.ox-list li { display: flex; align-items: center; gap: 4px; }
+.ox-list li > .ox-name { flex: 1 1 auto; min-width: 0; text-align: left; justify-content: flex-start; overflow-wrap: anywhere; }
+.ox-list li.ox-off > .ox-name { color: var(--muted); }
+.ox button[aria-pressed='true'] { border-color: var(--pri); color: var(--pri-t); background: var(--pri-s); }
+
+/* lớp hình */
+.ox-axis { stroke: var(--muted); stroke-width: 1.4; }
+.ox-axis.ox-neg { stroke-dasharray: 4 4; stroke-opacity: 0.7; }
+.ox-tick { stroke: var(--muted); stroke-width: 1.4; }
+.ox-num { fill: var(--muted); font-size: 11px; }
+.ox-axis-name { fill: var(--text); font-weight: 700; }
+.ox-svg text { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.ox-plane { fill: var(--pur); fill-opacity: 0.14; stroke: var(--pur); stroke-opacity: 0.45; }
+.ox-ball { fill: var(--sky); fill-opacity: 0.1; stroke: var(--sky); stroke-width: 1.6; }
+.ox-equator { fill: none; stroke: var(--sky); stroke-dasharray: 5 4; }
+.ox-stroke { stroke: var(--text); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.ox-vec .ox-stroke { stroke: var(--pur); stroke-width: 2.8; }
+.ox-head { fill: var(--pur); }
+.ox-hit { stroke: transparent; stroke-width: 22; fill: none; }
+.ox-dot { fill: var(--text); stroke: var(--panel); stroke-width: 1.5; }
+.ox-touch { fill: transparent; }
+.ox-guide { stroke: var(--org); stroke-width: 1.2; stroke-dasharray: 3 4; fill: none; }
+.ox-sel .ox-stroke, .ox-sel.ox-ball, .ox-sel .ox-ball { stroke: var(--org); stroke-width: 4; }
+.ox-sel .ox-plane { fill: var(--org); fill-opacity: 0.3; stroke: var(--org); }
+.ox-sel .ox-dot, .ox-sel .ox-head { fill: var(--org); }
+.ox .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

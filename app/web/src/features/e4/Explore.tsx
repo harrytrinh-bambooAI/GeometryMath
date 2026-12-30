@@ -5,6 +5,7 @@ import { tid } from '../../shared/testid.ts';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { fromScene } from '../../shared/viewer/adapter.ts';
 import { Figure3DViewer } from '../../shared/viewer/Figure3DViewer.tsx';
+import { OxyzSpace } from '../../shared/viewer/OxyzSpace.tsx';
 import { h3dEnabled } from '../../shared/viewer/h3dFlag.ts';
 import { SOLID_CARDS, type SolidCard } from '../../shared/viewer/panel.ts';
 import { buildSolid } from '../../shared/viewer/solids.ts';
@@ -37,6 +38,11 @@ export function ExploreBlock() {
           </Link>
         ))}
       </div>
+      {h3dEnabled() && (
+        <Link className="btn ghost" to="/hs/kham-pha/oxyz" data-testid={tid('e4', 'open', 'oxyz')}>
+          Không gian Oxyz
+        </Link>
+      )}
       <Link className="btn" to="/hs/tu-hoc" data-testid={tid('e4', 'open', 'self-study')}><Icon name="cube" />
         Mở chế độ tự học
       </Link>
@@ -52,7 +58,23 @@ export function ExplorePage() {
   const { code = 'pyramid' } = useParams();
   const [h3d] = useState(h3dEnabled);
   const card = h3d ? SOLID_CARDS.find((c) => c.code === code) : undefined;
+  if (h3d && code === 'oxyz') return <OxyzExplore />;
   return card ? <ShapeExplore key={code} card={card} /> : <TemplateExplore code={code} />;
+}
+
+/** Không gian Oxyz trống (đợt 2b): không gắn với đề nào nên không có gì để khoá. */
+function OxyzExplore() {
+  return (
+    <div className="e3-solo e4-explore" data-testid={tid('e4', 'explore')} data-code="oxyz">
+      <header className="e3-head">
+        <Link className="h3d-back" to="/hs/tu-hoc" aria-label="Quay lại" data-testid={tid('e4', 'back')}>
+          ‹
+        </Link>
+        <h2>Không gian Oxyz</h2>
+      </header>
+      <OxyzSpace lock="open" />
+    </div>
+  );
 }
 
 /**

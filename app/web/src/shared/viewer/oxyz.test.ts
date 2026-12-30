@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { evaluate, remove, type Doc } from './doc.ts';
 import { saveDraft } from './figureDraft.ts';
 import {
-  addOp, compare, describe, emptySpace, items, ORIGIN, parseEntry, SPACE, submit, type Sent,
+  addOp, compare, describe, emptySpace, items, ORIGIN, parseEntry, renameItem, SPACE, submit, type Sent,
 } from './oxyz.ts';
 import { axisTicks, clipLine, clipPlane, dragPoint, frameOf, nextFrame } from './oxyzView.ts';
 
@@ -184,4 +184,14 @@ test('nháp bài học không nhận phép dựng toạ độ', () => {
   for (const line of ['A(1;2;3)', 'u = (1;0;0)', 'z = 1', 'x = t; y = 0; z = 0']) {
     assert.equal(saveDraft('u1', 'l1', SPACE, build(line), storage as never), false, line);
   }
+});
+
+test('đổi tên: đúng dạng theo loại, không trùng', () => {
+  const doc = build('A(1;1;1)', 'B(2;2;2)', 'u = (1;0;0)');
+  const a = byName(doc, 'A').id;
+  assert.equal(typeof renameItem(doc, a, 'B'), 'string');
+  assert.equal(typeof renameItem(doc, a, 'abc'), 'string');
+  assert.equal(typeof renameItem(doc, byName(doc, 'u').id, 'U'), 'string');
+  const next = renameItem(doc, a, 'I');
+  assert.ok(typeof next !== 'string' && items(next).some((i) => i.name === 'I'));
 });

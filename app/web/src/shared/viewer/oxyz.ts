@@ -4,7 +4,7 @@
  * không kéo, không trả phương trình, toạ độ, độ dài, vị trí tương đối, dù giao diện có gọi.
  */
 import { dragAlongAxis, MAX_COORD, parseCoords, parseNumber, type Axis } from './coords.ts';
-import { add as addStep, evaluate, setDef, type Def, type Doc, type Id, type Val } from './doc.ts';
+import { add as addStep, evaluate, rename, setDef, type Def, type Doc, type Id, type Val } from './doc.ts';
 import { lineText, numberText, planeText, pointText, sphereText, type Written } from './equationText.ts';
 import { parseLine, parsePlane, parseSphere } from './equation.ts';
 import { EXPR_HINT, parsePoly, splitTop, type Parsed, type ParseWhy } from './expr.ts';
@@ -215,6 +215,16 @@ export function submit(doc: Doc, input: string, lock: LockState): Sent {
       return centre.ok ? push(centre.doc, { t: 'sphere', c: centre.select, by }, 'sphere', e.name, group) : centre;
     }
   }
+}
+
+/** Đổi tên: điểm, mặt phẳng, mặt cầu chữ in hoa; vectơ, đường thẳng chữ thường. Trả câu báo khi không được. */
+export function renameItem(doc: Doc, id: Id, name: string): Doc | string {
+  const it = items(doc).find((i) => i.id === id);
+  if (!it) return 'Không còn vật này.';
+  const lower = it.kind === 'vector' || it.kind === 'line';
+  if (!(lower ? /^[a-zΔ]\d?′?$/ : /^[A-Z]\d?′?$/).test(name)) return lower ? 'Tên là một chữ thường, ví dụ u hoặc d1.' : 'Tên là một chữ in hoa, ví dụ A hoặc P1.';
+  if (used({ ...doc, steps: doc.steps.filter((s) => s.id !== id) }, it.kind).has(name)) return `Tên ${name} đã có, em đặt tên khác.`;
+  return rename(doc, id, name);
 }
 
 // ------------------------------------------------------------------ đọc số của vật
