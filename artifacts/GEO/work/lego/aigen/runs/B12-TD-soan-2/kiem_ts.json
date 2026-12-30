@@ -1,0 +1,503 @@
+{
+ "run_id": "B12-TD-soan-2",
+ "bai": {
+  "TD01": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d4-274",
+    "gần trùng: bài kho l11d4-275",
+    "gần trùng: bài kho l11d4-56",
+    "gần trùng: bài kho l11d4-57",
+    "gần trùng: bài kho l11d4-59",
+    "gần trùng: bài kho t4-on4-tn6"
+   ],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TD02": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD03": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD04": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đề cho đáy là tứ giác lồi (chưa nói là hình thang) để việc chứng minh hai đáy song song không hiển nhiên; điều kiện $AB<CD$ được thêm để tứ giác chắc chắn là hình thang, không phải hình bình hành."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD05": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Mức khó: bước mấu chốt là chặn khoảng cách bằng khoảng cách từ F đến mặt phẳng (ACC'A'), nhưng học sinh vẫn có thể giải bằng cách tính khoảng cách theo CM rồi khảo sát hàm phân thức, nên thầy cô cân nhắc xem đã đủ khó chưa."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD06": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD07": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD08": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD09": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD10": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD11": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD12": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD13": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d12-3",
+    "gần trùng: bài kho l11d6-2"
+   ],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TD14": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "\"Đường trung bình trong tứ diện\" được hiểu chủ yếu là đường trung bình của các tam giác mặt; mệnh đề d) xét thêm hai đoạn nối trung điểm các cạnh đối diện."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD15": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD16": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d4-209"
+   ],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cô chưa nói đáy và hai mặt bên nào, nên em chọn đáy là hình thang và hai mặt bên đối diện $SAB$, $SCD$."
+   ],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TD17": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Đề không nêu sẵn vị trí đặc biệt để học sinh tự tìm; nếu thầy muốn cho sẵn thì ghi rõ $(\\alpha)$ song song với $AC$ và $BD$ vào đề.",
+    "Đây là tính chất khá quen về thiết diện của tứ diện, nên độ khó có thể chỉ ở mức vận dụng đối với học sinh giỏi, chưa hẳn vận dụng cao."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD18": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD19": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD20": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD21": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD22": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cụm \"một phần lực nâng thẳng đứng\" được hiểu là một lực thẳng đứng hướng lên, đỡ bớt một phần trọng lượng sà lan; trọng lực, lực đẩy của nước và lực cản không tính vào hợp lực được hỏi.",
+    "\"Lực tổng hợp\" được hiểu là hỏi độ lớn hợp lực của bốn lực."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD23": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không nói cách gắn biển, nên đề mô hình hoá biển được treo tại đầu M của thanh chống, là nơi hai dây cáp và thanh đồng quy."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD24": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lớp 11 là do bản mô tả tự đoán; theo chương trình mới, ứng dụng vectơ trong không gian vào công của lực nằm ở lớp 12 (tích vô hướng đã học từ lớp 10), thầy cô xem lại lớp nếu cần."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD25": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD26": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD27": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD28": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD29": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD30": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD31": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD32": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD33": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD34": {
+   "dang": "O.MC",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô xin bài khó: bài này ghép việc tìm mặt cầu từ điều kiện NE = 2NF với cực trị qua trung điểm, nhưng cả hai đều là kỹ thuật khá quen, nên với học sinh giỏi có thể chỉ ở mức vận dụng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD35": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Câu trả lời ngắn chỉ nhận một số, nên hai yêu cầu (khoảng cách tâm và số điểm chung) được gộp thành $d+n$."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD36": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD37": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD38": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD39": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD40": {
+   "dang": "O.VEC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD41": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD42": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Chữ \"vd\" trong lời thầy cô được hiểu là mức vận dụng (bản mô tả hiểu là \"ví dụ\"), nên câu được soạn ở mức vận dụng với số liệu tự chọn."
+   ],
+   "ket_qua": "QUA"
+  }
+ }
+}

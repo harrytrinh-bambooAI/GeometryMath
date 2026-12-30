@@ -1,0 +1,212 @@
+{
+ "run_id": "B12-TD-soan-2",
+ "phep_do": "soan",
+ "lenh": "soan_cau.v1.07",
+ "system_file": "prompts/out/soan_cau.v1.07.system.txt",
+ "schema_file": "cau.v1_1.schema.json",
+ "tap": "all",
+ "nguon_run": "B12-TD-mota-2",
+ "system_sha256": "9de743560ab10be6c7cf14259c13449c5c29962138c9a5d0a592ae6e41984616",
+ "bench_key": "8164c91e7a24ac529d486ca4d51761f63ee6a8971c2cc2c402cb87437903ebcf",
+ "bo": "td",
+ "vi_tri": true,
+ "bo_qua": [],
+ "mo_ta_canh_bao": {},
+ "bai_mau": {
+  "TD01": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TD02": [
+   "lop11c7-pnl-p160-ngsaic16",
+   "cd6-cd216-50",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TD03": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p160-ngsaic16"
+  ],
+  "TD04": [
+   "lop11-184",
+   "cd6-dt60-247",
+   "l11d4-221"
+  ],
+  "TD05": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TD06": [
+   "cd6-cd216-50",
+   "cd6-tl87-91",
+   "lop11c7-pnl-p162-ngsaic20"
+  ],
+  "TD07": [],
+  "TD08": [
+   "l12d4-54",
+   "l11d14-38",
+   "l11d14-22"
+  ],
+  "TD09": [],
+  "TD10": [
+   "l11d5-116",
+   "l11d4-287",
+   "lop11c7-tt-p17-c36"
+  ],
+  "TD11": [],
+  "TD12": [
+   "l11d14-38",
+   "l11d14-22",
+   "l12d5-27"
+  ],
+  "TD13": [
+   "bs1-23",
+   "l11d4-221",
+   "cd6-dt60-247"
+  ],
+  "TD14": [
+   "l11d4-75",
+   "l11d4-76",
+   "l11d4-77"
+  ],
+  "TD15": [
+   "ck5-v51",
+   "ck5-v58",
+   "l11d5-114"
+  ],
+  "TD16": [
+   "cd6-ss49-145",
+   "cd6-ss50-148",
+   "lop11-007"
+  ],
+  "TD17": [
+   "lop11-221",
+   "lop11-220",
+   "cd6-ss50-146"
+  ],
+  "TD18": [
+   "l11d6-166",
+   "l11d6-10",
+   "cd6-cdss292-203"
+  ],
+  "TD19": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TD20": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TD21": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TD22": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TD23": [
+   "ck5-w9",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "TD24": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "TD25": [],
+  "TD26": [],
+  "TD27": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TD28": [],
+  "TD29": [],
+  "TD30": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "TD31": [
+   "oxyz-018",
+   "oxyz-022",
+   "thithu-2025-hoabinh2-p1-phanicau7"
+  ],
+  "TD32": [
+   "l11d14-8",
+   "l11d6-166",
+   "l11d6-10"
+  ],
+  "TD33": [
+   "oxyz-079",
+   "oxyz-084",
+   "oxyz-011"
+  ],
+  "TD34": [
+   "l11d14-8",
+   "l11d6-10",
+   "l11d6-166"
+  ],
+  "TD35": [
+   "oxyz-079",
+   "oxyz-084",
+   "oxyz-011"
+  ],
+  "TD36": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "TD37": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "TD38": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "TD39": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "TD40": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "TD41": [
+   "oxyz-121",
+   "thithu-2025-binhphuoc2-p2-phanicau12",
+   "oxyz-120"
+  ],
+  "TD42": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ]
+ },
+ "goi": {
+  "ai_chon.v1.00": "ef5438e1dae00db240058fcd56dbae60129fdd8fc4328955a0a06939287bbed1",
+  "ai_chon.v1.01": "1179f3cc8364fa1ca2ffc3e5aa4c04062a2f06095d1c3be1d0c0864a12466d84",
+  "chung_minh.v1.00": "3a5a6d6894c5ac9b045e0f5ef0317e667c051a4ba5f1616c7f30fd98f911548a",
+  "dinh_tinh.v1.00": "d8a6b3469a732e55335b1eb63fb33287d6e2ac877c7776a84f28403ab8dbb7b3",
+  "luc.v1.00": "239a5d3c1c566125031ab2c8c765cf091cc59b5388f5933702538e5e49ec6746",
+  "mat_cau.v1.00": "7bdeeda9f6f036960a2e2a1b3165eda20870f1803fdb1782f4a9cc0bfb28eb08",
+  "oxyz.v1.00": "3d0376526fe6493ff8751f9e03b90979fb0a168b47d6f85f901f9580b042d754",
+  "thiet_dien.v1.00": "03a2ece731a2c82831a92d25a7e7e89e9d7d867940fe06c2754f0206e672a944",
+  "ti_so.v1.00": "2a721f0b646fd4893ff9ab16b1cd6b4d7ddde1aba5d9af124fb2cf1103580e87",
+  "ti_so.v1.01": "0f549f1a46111ba0c83fa0e22a3a2c18d966835614d6915e8f7b0038266d9716",
+  "tron_xoay.v1.00": "54020369fc7c31aa9e374abdcbae11ce526874af382709bcc80859ecd9399307"
+ }
+}
