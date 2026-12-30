@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.21 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.22 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -439,6 +439,35 @@ Luật từng dạng như CHANG6.json: từ 11 bài và từ 90 % là đạt.
   6. Người sửa lệnh đọc ảnh chỉ được xem ảnh I001–I060.
 - Đầu ra: lệnh đọc ảnh chốt, ngưỡng chặn / nhắc chụp lại, câu hỏi app hỏi thầy cô khi mờ. Chưa sửa app.
 
+
+### B12. Dạng còn thiếu và đề AI soạn 100 % (30/12/2026 16:37, viết trước khi đo)
+Harry duyệt 30/12/2026: "duyệt kinh phí cần thiết, có thể hơn 8 usd, tối đa 100usd, bổ sung dạng đề, kiểm tra review lại prompting và thử nghiệm với đề bài AI soạn 100%, review lại mẫu output 105 bài có đủ không".
+
+**Tiền.** Sổ lúc bắt đầu 76,18. Trần làm việc của đợt 40 USD (sổ tối đa 116,18); trần của Harry 100 USD (sổ 176,18). Muốn vượt 40 thì ghi lí do vào DECISIONS và báo Harry; không bao giờ vượt 100.
+
+| Phần | Lượt | Ước (USD) |
+|---|---|---|
+| Chỉnh prompt trên yêu cầu tập dượt (tối đa 3 vòng, 42 yêu cầu) | 126 | 5–8 |
+| Vòng 1, giấu dạng: 40 bài thật của 8 dạng, không đưa bài mẫu cùng dạng | 40 | 1–2 |
+| Vòng 2, bài thật của dạng thiếu, có đáp án tài liệu | 60–80 | 2–3 |
+| Vòng 3, đề AI soạn 100 % | 210 | 8–12 |
+| Nợ phần ảnh: 56 ảnh xấu chưa chạy; doc_anh.v1.01 trên 140 ảnh cuối | 196 | 3–4 |
+
+**Vì sao 210 câu, không phải 105.** Với n câu và 0 câu sai, tỉ lệ sai thật (tin cậy 95 %) vẫn có thể tới 1 − 0,05^(1/n): 15 câu 18,1 %; 30 câu 9,5 %; 105 câu 2,8 %; 210 câu 1,4 %. Muốn kết luận cho TỪNG dạng ở mức dưới 10 % thì cần 30 câu mỗi dạng.
+
+**Dạng đo.** Bảy dạng thiếu, nghĩa theo `BO-T4.md`: C.KC.DT-SS khoảng cách hai đường thẳng song song; C.MC.NOI mặt cầu nội tiếp hoặc tiếp xúc cạnh, mặt; C.SS.DT-DT hai đường thẳng song song; C.VEC.LUC ứng dụng vectơ: hợp lực, cân bằng, công; C.VT.THUA-NHAN tính chất thừa nhận, cách xác định mặt phẳng; O.MC mặt cầu Oxyz ngoài đọc tâm bán kính và viết phương trình (vị trí tương đối, giao tuyến, cực trị); O.VEC điểm – vectơ Oxyz ngoài toạ độ, tích vô hướng, tích có hướng, lực. Dạng mới gặp trong sách ("chứng minh đồng phẳng", "cực trị thể tích") chỉ ghi nhận, PO Mia quyết mã.
+
+**Luật khoá.**
+1. Vòng 2: chuẩn là đáp án tài liệu, khoá trước khi chạy; bài trùng hay gần trùng bộ đo cũ, bài sách in sai (SOAT-SACH-SBT11) thì loại. Dạng ĐẠT khi có từ 11 bài và từ 90 % khớp. Lệch thì người giải lại, báo cả hai số.
+2. Vòng 3: 210 yêu cầu do BA viết, khoá trước khi chạy: mỗi dạng 30, đủ TN, DS, TLN, TL và ba mức (nhận biết – thông hiểu, vận dụng, vận dụng cao); yêu cầu chỉ nêu dạng và ý muốn, để AI tự chọn số. Người sửa prompt KHÔNG được xem 210 yêu cầu này; họ chỉ dùng 42 yêu cầu tập dượt.
+3. Chấm vòng 3, không lấy AI soạn làm chuẩn cho chính nó: QC chỉ nhận chữ ĐỀ, tự giải rồi mới mở đáp án; sau đó đọc từng bước lời giải. Trộn 21 câu cố ý làm sai (3 mỗi dạng), không báo cho QC; QC bắt dưới 90 % số câu cài thì kết quả soát đó không dùng được, phải soát lại.
+4. Mỗi câu ghi: đáp án đúng; lời giải đúng từng bước; đề đủ dữ kiện và dựng được hình; đúng dạng và mức được xin; đúng chương trình lớp; không trùng hay chỉ đổi số từ bài kho, bài mẫu, hoặc câu khác trong cùng lượt.
+5. Dạng ĐẠT khi 30 câu có 0 đáp án sai và từ 27 câu đạt trọn mọi mục ở luật 4. Có 1 đáp án sai thì dạng chưa mở: tìm nguyên nhân, sửa, đo lại bằng 30 yêu cầu MỚI. Không gộp dạng để che.
+6. Giáo viên đọc ít nhất 35 câu (5 mỗi dạng) cộng mọi câu QC còn bất đồng, trước khi mở cho thầy cô. Chưa có tên giáo viên thì kết quả chỉ gọi là "đạt vòng máy và QC". Dạng mở ra luôn kèm nhãn "AI soạn 100%, chưa có bài đối chiếu" khi vòng 2 không đủ 11 bài.
+7. Dạng thuộc chương trình cũ (C.MC.NOI) dù đạt vẫn hỏi Harry có mở hay không.
+
+**Ngoài phạm vi:** nạp câu AI soạn hoặc bài sách vào kho; sửa app; bật cho thầy cô (H-23); đưa chữ sách vào git.
+
 ## C. Đọc đề từ ảnh (Sonnet)
 - Đã có trong app, dùng Sonnet 5.6: 15/15 ảnh đọc được, đúng trung bình 96,5 % chữ, 2,5 giây, dưới 0,01 USD mỗi ảnh.
 - Giới hạn: 12 ảnh cắt từ PDF và 3 ảnh làm giả ảnh điện thoại. Chưa đo ảnh chụp thật, chữ viết tay, trang có nhiều câu.
@@ -555,3 +584,4 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 | v1.19 | 2026-12-30 | 30/12/2026 14:10: thêm mục B11 (Harry duyệt H-28: 700 bài thật, 200 bài có hình, trần 40 USD) | (Delivery Lead) Jarvis Main |
 | v1.20 | 2026-12-30 | 30/12/2026 14:18: B11 phần ảnh: chỉ 28 bài bắt buộc hình, thêm phép đo đọc hình không kèm chữ | (Delivery Lead) Jarvis Main |
 | v1.21 | 2026-12-30 | 30/12/2026 15:11: khoá luật đo phần ảnh trước khi chạy | (Delivery Lead) Jarvis Main |
+| v1.22 | 2026-12-30 | 30/12/2026 16:37: thêm B12 (dạng thiếu, đề AI soạn 100 %, 210 câu thay 105), khoá luật trước khi đo | (Delivery Lead) Jarvis Main |
