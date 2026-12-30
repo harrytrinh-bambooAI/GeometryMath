@@ -3,13 +3,23 @@
  * đang chọn ra danh sách phép; mỗi phép gọi `addBuild` / `addMeasure`.
  */
 import { evaluate, type Def, type Id, type Val } from './doc.ts';
-import { addBuild, addMeasure, cutInfo, type FigureState, type Outcome } from './model.ts';
+import { addBuild, addMeasure, cutInfo, pointPos, type FigureState, type Outcome } from './model.ts';
+import { concealsAnything } from './conceal.ts';
+import { add, dot, norm, scale, sub as diff, unit, type Vec3 } from './geometry.ts';
+import type { Surface } from './solids.ts';
 import { baseSolid } from './doc.ts';
 import type { Entry, Item } from './stage2Tools.ts';
 import { cutFrameOf, cutRange, cutRefs, type CutAt } from './stage4.ts';
 import { vMax } from './surfacePoint.ts';
 
 const build = (def: Def) => (s: FigureState): Outcome => addBuild(s, def);
+
+/** Điểm giữa khối tròn xoay: nửa đường từ tâm đáy lên đỉnh hoặc đáy trên. */
+function middleOf(s: Surface): Vec3 {
+  if (s.kind === 'sphere') return s.center;
+  if (s.apex && s.topRadius === undefined) return scale(add(s.center, s.apex), 0.5);
+  return add(s.center, scale(unit(s.axis ?? [0, 0, 1]), s.height! / 2));
+}
 
 /** Mặt cắt mới. Không đi qua các điểm đã chọn (`middle`) thì đặt giữa khối để thấy ngay thiết diện. */
 const cut = (at: CutAt, middle: boolean) => (s: FigureState): Outcome => {
@@ -37,7 +47,10 @@ const cut = (at: CutAt, middle: boolean) => (s: FigureState): Outcome => {
     });
     const frame = vals.every((v) => v) ? cutFrameOf(at, vals as Val[]) : null;
     if (frame?.ok) {
-      const [lo, hi] = cutRange(frame.v, flat, baseSolid(s.doc.base, s.given));
+      // mặt cong: khoảng dời tính quanh một điểm của khối, lấy điểm ở nửa chiều cao (tâm cầu là tâm sẵn)
+      const body = baseSolid(s.doc.base, s.given);
+      const half = body.faces.length ? body : { ...body, surfaces: body.surfaces?.map((x) => ({ ...x, center: middleOf(x) })) };
+      const [lo, hi] = cutRange(frame.v, flat, half);
       offset = (lo + hi) / 2;
     }
   }
@@ -57,6 +70,38 @@ const pointOn = (id: Id) => (s: FigureState): Outcome => {
   const v = !surface || surface.kind === 'sphere' || !id.startsWith('b:') ? 0.65 - 0.13 * (n % 3) : vMax(surface) === 2 ? 1.45 : 1.5;
   return addBuild(s, { t: 'onSurface', s: id, uv: [(0.12 + 0.19 * n) % 1, v] });
 };
+
+/** Dựng đường tròn `def` (đã có thì dùng lại) rồi đo cung ngắn AB trên nó. */
+const arcOn = (def: Def, a: Id, b: Id) => (s: FigureState): Outcome => {
+  const made = addBuild(s, def);
+  const on = made.state.doc.steps.find((x) => JSON.stringify(x.def) === JSON.stringify(def));
+  if (!on) return made;
+  const measured = addMeasure(made.state, { kind: 'arc', on: on.id, a, b });
+  return measured.state === made.state ? made : { ...measured, op: 'length' };
+};
+
+/** Điểm mới trên đường tròn đáy của nón, trụ (v = 1 là vành đáy), mỗi lần một chỗ khác. */
+const rimPoint = (id: Id) => (s: FigureState): Outcome => {
+  const n = s.doc.steps.filter((x) => x.def.t === 'onSurface').length;
+  return addBuild(s, { t: 'onSurface', s: id, uv: [(0.62 + 0.23 * n) % 1, 1] });
+};
+
+/** Hai điểm cùng nằm trên một đường tròn đáy (đáy dưới, hoặc đáy trên của trụ). */
+function onSameRim(s: FigureState, surface: Surface, a: Id, b: Id): boolean {
+  const axis = unit(surface.apex ? diff(surface.apex, surface.center) : (surface.axis ?? [0, 0, 1]));
+  const eps = 1e-6 * surface.radius;
+  const at = (id: Id): number | null => {
+    const name = [...s.ids.point].find(([, v]) => v === id)?.[0];
+    const p = name === undefined ? undefined : pointPos(s, name);
+    if (!p) return null;
+    const d = diff(p, surface.center);
+    const h = dot(d, axis);
+    const top = surface.kind === 'cylinder' && Math.abs(h - surface.height!) <= eps;
+    return (Math.abs(h) <= eps || top) && Math.abs(norm(diff(d, scale(axis, h))) - surface.radius) <= eps ? h : null;
+  };
+  const [ha, hb] = [at(a), at(b)];
+  return ha !== null && hb !== null && Math.abs(ha - hb) <= eps;
+}
 
 interface Round {
   id: Id;
@@ -120,6 +165,7 @@ export function moreEntries(s: FigureState, items: readonly Item[]): Entry[] {
   if (round && items.length === 1) {
     if (s.base.points[0]) out.push({ id: 'cut-across', label: 'Cắt ngang khối', run: cut({ k: 'point', at: `b:${s.base.points[0].name}` }, true) });
     out.push({ id: 'on-surface', label: 'Điểm trên mặt', run: pointOn(round.id) });
+    if (round.kind !== 'sphere') out.push({ id: 'rim-point', label: 'Điểm trên đường tròn đáy', run: rimPoint(round.id) });
     return out;
   }
   if (round && items.length === 2 && points.length === 1) {
@@ -144,21 +190,18 @@ export function moreEntries(s: FigureState, items: readonly Item[]): Entry[] {
     }
     return [];
   }
+  if (kinds === 'point+point' && only && only.kind !== 'sphere' && onSameRim(s, surfaces[0]!, points[0]!.id, points[1]!.id)) {
+    const [a, b] = [points[0]!.id, points[1]!.id];
+    // bài còn khoá có đại lượng ẩn: cung = bán kính × góc ở tâm, không cho đo để khỏi mách
+    if (s.lock === 'locked' && concealsAnything(s.base.conceal)) return out;
+    return [{ id: 'base-arc', label: 'Đo cung', run: arcOn({ t: 'parallel', s: only.id, p: a }, a, b) }];
+  }
   if (kinds === 'point+point' && only?.kind === 'sphere') {
     const [a, b] = [points[0]!.id, points[1]!.id];
     const great: Def = { t: 'greatCircle', s: only.id, p: [a, b] };
     return [
       { id: 'great-circle', label: 'Đường tròn lớn', run: build(great) },
-      {
-        id: 'great-arc', label: 'Đo cung lớn',
-        run: (now) => {
-          const made = addBuild(now, great);
-          const on = made.state.doc.steps.find((x) => JSON.stringify(x.def) === JSON.stringify(great));
-          if (!on) return made;
-          const measured = addMeasure(made.state, { kind: 'arc', on: on.id, a, b });
-          return measured.state === made.state ? made : { ...measured, op: 'length' };
-        },
-      },
+      { id: 'great-arc', label: 'Đo cung lớn', run: arcOn(great, a, b) },
     ];
   }
   if (kinds === 'point+point+point') {
