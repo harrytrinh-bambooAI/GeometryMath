@@ -1,0 +1,102 @@
+{"ma": "H617", "dap_an_tai_lieu": "C. $I(4;-1;0),R=4$.", "dap_an_chuan": "$I(4;-1;0),R=4$", "trang_thai": "giu", "ly_do": "Giải lại khớp. a=-4;b=1;c=0;d=1 → I(4;−1;0), R=√(16+1−1)=4."}
+{"ma": "H618", "dap_an_tai_lieu": "C. $4$.", "dap_an_chuan": "$4$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Chia 4: x²+(y−3)²+(z+4)²=16, R=4."}
+{"ma": "H619", "dap_an_tai_lieu": "A. $(2;-1;2)$", "dap_an_chuan": "$(2;-1;2)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Trung điểm AB = (2;−1;2)."}
+{"ma": "H620", "dap_an_tai_lieu": "C. $(1;-1;0)$", "dap_an_chuan": "$(1;-1;0)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. I(1;−1;0)."}
+{"ma": "H621", "dap_an_tai_lieu": "a) Sai, b) Đúng, c) Sai, d) Đúng", "dap_an_chuan": "a) Sai, b) Đúng, c) Sai, d) Đúng", "trang_thai": "giu", "ly_do": "Giải lại khớp. I(1;1;−2), R=3. (đề gốc) a) B(−1;3;−1): IB²=9 → nằm trên mặt cầu: S; b) I'A²=4+1=5: Đ; c) đường kính 6: S; d) Đ."}
+{"ma": "H622", "dap_an_tai_lieu": "D. $I(4;-5;6), R=3$", "dap_an_chuan": "$I(4;-5;6), R=3$", "trang_thai": "giu", "ly_do": "Giải lại khớp. I(4;−5;6), R=3."}
+{"ma": "H623", "dap_an_tai_lieu": "B. $(x-a)^2+(y-b)^2+(z-c)^2=R^2$.", "dap_an_chuan": "$(x-a)^2+(y-b)^2+(z-c)^2=R^2$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Công thức chuẩn."}
+{"ma": "H624", "dap_an_tai_lieu": "D. $(x-1)^2+(y-1)^2+z^2=4$.", "dap_an_chuan": "$(x-1)^2+(y-1)^2+z^2=4$", "trang_thai": "giu", "ly_do": "Giải lại khớp. d(I,P)=3/√3=√3; R²=3+1=4."}
+{"ma": "H625", "dap_an_tai_lieu": "B. $x^2+(y+2)^2+(z-3)^2=9$.", "dap_an_chuan": "$x^2+(y+2)^2+(z-3)^2=9$", "trang_thai": "giu", "ly_do": "Giải lại khớp. 4πR²=36π → R=3."}
+{"ma": "H626", "dap_an_tai_lieu": "a) Sai, b) Đúng, c) Sai, d) Sai", "dap_an_chuan": "a) Sai, b) Đúng, c) Sai, d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. R=4000 m. a) vế phải 4² sai đơn vị: S; b) IB²=13096100<16·10⁶: Đ; c) IC²=844345 → thấy được: S; d) điểm xa nhất còn thấy là (3220;35;2460): S."}
+{"ma": "H627", "dap_an_tai_lieu": "a) Sai, b) Đúng, c) Sai, d) Đúng", "dap_an_chuan": "a) Sai, b) Đúng, c) Sai, d) Đúng", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) vế phải phải là 4: S; b) IM=√2≤2: Đ; c) IN=3>2: S; d) 3−2=1: Đ."}
+{"ma": "H628", "dap_an_tai_lieu": "D. $x^2+y^2+z^2-4x+6y+8z+13=0$.", "dap_an_chuan": "$x^2+y^2+z^2-4x+6y+8z+13=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. R²=16; khai triển hằng số 4+9+16−16=13."}
+{"ma": "H629", "dap_an_tai_lieu": "C. $x^2+y^2+(z+3)^2=25$.", "dap_an_chuan": "$x^2+y^2+(z+3)^2=25$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Thế trực tiếp."}
+{"ma": "H630", "dap_an_tai_lieu": "B. $(C):x^2+y^2+z^2-2y+6z-8=0$.", "dap_an_chuan": "$(C):x^2+y^2+z^2-2y+6z-8=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. R²=1+1+16=18; hằng số 10−18=−8."}
+{"ma": "H631", "dap_an_tai_lieu": "A. $x^2+y^2+z^2+4x-2z-15=0$.", "dap_an_chuan": "$x^2+y^2+z^2+4x-2z-15=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. d(I,Oz)=2; R²=4+16=20."}
+{"ma": "H632", "dap_an_tai_lieu": "A. $(x-3)^2+(y-3)^2+(z-1)^2=9$.", "dap_an_chuan": "$(x-3)^2+(y-3)^2+(z-1)^2=9$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Tâm (3;3;1), R²=36/4=9."}
+{"ma": "H633", "dap_an_tai_lieu": "B. $(Q):x+y-z-6=0$.", "dap_an_chuan": "$(Q):x+y-z-6=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Thay (x;y;z) bởi (−x;−y;−z): x+y−z−6=0."}
+{"ma": "H634", "dap_an_tai_lieu": "3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "Giải lại khớp. a×b=(−4;−4;−4) → x+y+z−3=0, tổng 3."}
+{"ma": "H635", "dap_an_tai_lieu": "B. $\\frac x3+\\frac y1+\\frac z{-2}=1$", "dap_an_chuan": "$\\frac x3+\\frac y1+\\frac z{-2}=1$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Phương trình đoạn chắn."}
+{"ma": "H636", "dap_an_tai_lieu": "-6", "dap_an_chuan": "-6", "trang_thai": "giu", "ly_do": "Giải lại khớp. Q: 6x+5y+z−12=0 → A+C=−6."}
+{"ma": "H637", "dap_an_tai_lieu": "A. $2x-2y+z-11=0$", "dap_an_chuan": "$2x-2y+z-11=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. D=−11."}
+{"ma": "H638", "dap_an_tai_lieu": "a) $2x+y-2z=0$; b) $4x-3y-2z+3=0$", "dap_an_chuan": "a) $2x+y-2z=0$; b) $4x-3y-2z+3=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) n=(2;1;−2); b) n=AB×nQ=(−4;3;2)."}
+{"ma": "H639", "dap_an_tai_lieu": "C. $3x-2y+z-12=0$", "dap_an_chuan": "$3x-2y+z-12=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. n=(3;−2;1), D=−12."}
+{"ma": "H640", "dap_an_tai_lieu": "-9", "dap_an_chuan": "-9", "trang_thai": "giu", "ly_do": "Giải lại khớp. (α): 2x−3y=0 → b=−3, c=0."}
+{"ma": "H641", "dap_an_tai_lieu": "C. $3x+4y-2=0$", "dap_an_chuan": "$3x+4y-2=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. (M−I)·(A−I)=R²: 3x+4y−2=0."}
+{"ma": "H642", "dap_an_tai_lieu": "a) $x-1=0$; b) $z+1=0$", "dap_an_chuan": "a) $x-1=0$; b) $z+1=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) x−1=0; b) z+1=0."}
+{"ma": "H643", "dap_an_tai_lieu": "11", "dap_an_chuan": "11", "trang_thai": "giu", "ly_do": "Giải lại khớp. x/a+y/2a+z/4a=1, qua M: 4x+2y+z−8=0 → 2+1+8=11."}
+{"ma": "H644", "dap_an_tai_lieu": "a) $x-2y+z-2=0$; b) $2x-3y-2z-6=0$", "dap_an_chuan": "a) $x-2y+z-2=0$; b) $2x-3y-2z-6=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Đoạn chắn: a) x−2y+z−2=0; b) 2x−3y−2z−6=0. Đề gốc ghi (ABC) nhưng điểm là M, N, P."}
+{"ma": "H645", "dap_an_tai_lieu": "B. $x-2y+3z+12=0$", "dap_an_chuan": "$x-2y+3z+12=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. x−2y+3z+12=0."}
+{"ma": "H646", "dap_an_tai_lieu": "A. $3(x-2)+2(y-1)-(z+4)=0$", "dap_an_chuan": "$3(x-2)+2(y-1)-(z+4)=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Thế trực tiếp."}
+{"ma": "H647", "dap_an_tai_lieu": "D. $2x-y+3z-9=0$", "dap_an_chuan": "$2x-y+3z-9=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. D=−9."}
+{"ma": "H648", "dap_an_tai_lieu": "$x-2y+4z+18=0$", "dap_an_chuan": "$x-2y+4z+18=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Trung điểm (2;4;−3), n=(1;−2;4)."}
+{"ma": "H649", "dap_an_tai_lieu": "5", "dap_an_chuan": "5", "trang_thai": "giu", "ly_do": "Giải lại khớp. D=−6 (D=0 qua O bị loại) → 1+2+2=5."}
+{"ma": "H650", "dap_an_tai_lieu": "A. $\\frac x2+\\frac y{-3}+\\frac z5=1$", "dap_an_chuan": "$\\frac x2+\\frac y{-3}+\\frac z5=1$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Đoạn chắn."}
+{"ma": "H651", "dap_an_tai_lieu": "A. $x-2y+z+6=0$", "dap_an_chuan": "$x-2y+z+6=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. D=6."}
+{"ma": "H652", "dap_an_tai_lieu": "$x+2y-2z-8=0$ và $x+2y-2z+10=0$", "dap_an_chuan": "$x+2y-2z-8=0$ và $x+2y-2z+10=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. |D−1|=9 → D=10 hoặc −8; phải đủ hai mặt phẳng."}
+{"ma": "H653", "dap_an_tai_lieu": "D. $x-2y+3z+9=0$", "dap_an_chuan": "$x-2y+3z+9=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. x−2y+3z+9=0."}
+{"ma": "H654", "dap_an_tai_lieu": "7", "dap_an_chuan": "7", "trang_thai": "giu", "ly_do": "Giải lại khớp. M,N,P thỏa x/2−y/3+z=2 ⇔ 3x−2y+6z−12=0 → 7."}
+{"ma": "H655", "dap_an_tai_lieu": "B. $(1;-3;-4)$", "dap_an_chuan": "$(1;-3;-4)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Nhận mọi vectơ cùng phương (1;−3;−4)."}
+{"ma": "H656", "dap_an_tai_lieu": "B. $\\vec n=(1;-2;0)$", "dap_an_chuan": "$\\vec n=(1;-2;0)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Nhận mọi vectơ cùng phương (1;−2;0)."}
+{"ma": "H657", "dap_an_tai_lieu": "B. $3x+y-7z-3=0$", "dap_an_chuan": "$3x+y-7z-3=0$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Chỉ 3x+y−7z−3=0 có pháp tuyến (3;1;−7)."}
+{"ma": "H658", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Đúng, d) Sai", "dap_an_chuan": "a) Đúng, b) Sai, c) Đúng, d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. (đề gốc) a) Đ; b) điều kiện m<17 (m=17 bán kính 0): S; c) tâm (−1;2;3), Đ; d) d=2, r=4 → 17−m=20, chỉ m=−3: S."}
+{"ma": "H659", "dap_an_tai_lieu": "a) Đúng b) Sai c) Sai d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Sai d) Đúng", "trang_thai": "giu", "ly_do": "Giải lại khớp. AB×AC=(13;5;−2). a) Đ; b) đúng là 13x+5y−2z−27=0: S; c) đúng là (x−1)−3(y−2)−(z+2)=0: S; d) E(1;0;0),F(0;2;0),K(0;0;−2): Đ."}
+{"ma": "H660", "dap_an_tai_lieu": "D. $(1;-2;3)$", "dap_an_chuan": "$(1;-2;3)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Nhận mọi vectơ cùng phương (1;−2;3)."}
+{"ma": "H661", "dap_an_tai_lieu": "a) Sai, b) Đúng, c) Đúng, d) Sai", "dap_an_chuan": "a) Sai, b) Đúng, c) Đúng, d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) 2x+y−2z tại A = −6≠0: S; b) Đ; c) OA×n=(−2;2;−1): Đ; d) |D−6|=6 → D=0 (trùng P) hoặc 12, chỉ một mặt phẳng song song phân biệt: S."}
+{"ma": "H662", "dap_an_tai_lieu": "B. $\\vec n=(2;2;-1)$", "dap_an_chuan": "$\\vec n=(2;2;-1)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. n=(1;1;−1/2) ∥ (2;2;−1); nhận mọi vectơ cùng phương."}
+{"ma": "H663", "dap_an_tai_lieu": "D. $\\vec n(1;0;-2)$", "dap_an_chuan": "$\\vec n(1;0;-2)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Nhận mọi vectơ cùng phương (1;0;−2)."}
+{"ma": "H664", "dap_an_tai_lieu": "D. $\\vec n_4(1;0;0)$", "dap_an_chuan": "$\\vec n_4(1;0;0)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Nhận mọi vectơ (k;0;0), k≠0."}
+{"ma": "H665", "dap_an_tai_lieu": "C. $\\vec x=2\\vec a+3\\vec b-\\vec c$.", "dap_an_chuan": "$\\vec x=2\\vec a+3\\vec b-\\vec c$", "trang_thai": "giu", "ly_do": "Giải lại khớp. 2a+3b−c=(−3;22;5)."}
+{"ma": "H666", "dap_an_tai_lieu": "$x=-4$, $y=7$", "dap_an_chuan": "$x=-4$, $y=7$", "trang_thai": "giu", "ly_do": "Giải lại khớp. AB=(3;−4;2), AM=−2AB."}
+{"ma": "H667", "dap_an_tai_lieu": "A. $(2;-2;0)$", "dap_an_chuan": "$(2;-2;0)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. (2;−2;0)."}
+{"ma": "H668", "dap_an_tai_lieu": "C. $(-1;5;-5)$", "dap_an_chuan": "$(-1;5;-5)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. (−1;5;−5)."}
+{"ma": "H669", "dap_an_tai_lieu": "875", "dap_an_chuan": "875", "trang_thai": "giu", "ly_do": "Giải lại khớp. N+(N−M)/4=(875;325;10,5)."}
+{"ma": "H670", "dap_an_tai_lieu": "a) $x=6$, $y=2$; b) $x=-\\dfrac73$, $y=\\dfrac83$", "dap_an_chuan": "a) $x=6$, $y=2$; b) $x=-\\dfrac73$, $y=\\dfrac83$", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) k=2: x=6,y=2; b) m=(−15;7;−8), k=−1/3<0: x=−7/3,y=8/3."}
+{"ma": "H671", "dap_an_tai_lieu": "B. $(2;1;-2)$.", "dap_an_chuan": "$(2;1;-2)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. A'(0;0;−3), B'(3;0;−3), C(3;3;0) → G(2;1;−2)."}
+{"ma": "H672", "dap_an_tai_lieu": "D. $(-2;-3;4)$", "dap_an_chuan": "$(-2;-3;4)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. (−2;−3;4)."}
+{"ma": "H673", "dap_an_tai_lieu": "$\\left(925;650;\\frac{29}{2}\\right)$", "dap_an_chuan": "$\\left(925;650;\\frac{29}{2}\\right)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. N+(N−M)/4=(925;650;14,5)."}
+{"ma": "H674", "dap_an_tai_lieu": "B. $G(3;1;1)$", "dap_an_chuan": "$G(3;1;1)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. G(3;1;1)."}
+{"ma": "H675", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "dap_an_chuan": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "Giải lại khớp. AB=106(8;−1;4), AB=954 m. a) Đ; b) u=(8;1;4) sai dấu: S; c) 954/6=159 s: Đ; d) z=2+424·360/954=162: Đ."}
+{"ma": "H676", "dap_an_tai_lieu": "$A(4;4;3)$", "dap_an_chuan": "$A(4;4;3)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Ba mặt cầu cho hai điểm (4;4;3) (cách O 6,4) và (6,34;5,87;6,12) (cách O 10,6, loại). Tính lại bằng máy."}
+{"ma": "H677", "dap_an_tai_lieu": "D. $B'(13;0;17)$.", "dap_an_chuan": "$B'(13;0;17)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. D=A+C−B=(−3;8;−7); B'=B+(D'−D)=(13;0;17)."}
+{"ma": "H678", "dap_an_tai_lieu": "Chiếc 1: $(2;1;0{,}5)$; chiếc 2: $(-1;-1{,}5;0{,}8)$", "dap_an_chuan": "Chiếc 1: $(2;1;0{,}0005)$; chiếc 2: $(-1;-1{,}5;0{,}8)$", "trang_thai": "sua", "ly_do": "Đề ghi quả thứ nhất cách mặt đất 0,5 m (các độ dài khác là km, trục đơn vị km) → cao độ 0,0005. Tài liệu ghi 0,5 là đổi đơn vị sai (hoặc đề gõ nhầm \"km\"). Chiếc 2 khớp."}
+{"ma": "H679", "dap_an_tai_lieu": "A. $(1;-2;2)$", "dap_an_chuan": "$(1;-2;2)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. AB=(1;−2;2)."}
+{"ma": "H680", "dap_an_tai_lieu": "a) $\\vec a=-3\\vec i+2\\vec j-\\vec k$, $\\vec b=3\\vec i+12\\vec k$; b) $\\overrightarrow{OA}=-5\\vec i-2\\vec j+\\vec k$, $\\overrightarrow{OB}=4\\vec j-11\\vec k$", "dap_an_chuan": "a) $\\vec a=-3\\vec i+2\\vec j-\\vec k$, $\\vec b=3\\vec i+12\\vec k$; b) $\\overrightarrow{OA}=-5\\vec i-2\\vec j+\\vec k$, $\\overrightarrow{OB}=4\\vec j-11\\vec k$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Thế trực tiếp."}
+{"ma": "H681", "dap_an_tai_lieu": "C. $(3;0;1)$", "dap_an_chuan": "$(3;0;1)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. (3;0;1)."}
+{"ma": "H682", "dap_an_tai_lieu": "A. $(-2;3;5)$", "dap_an_chuan": "$(-2;3;5)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. (−2;3;5)."}
+{"ma": "H683", "dap_an_tai_lieu": "B. $(3;6;4)$", "dap_an_chuan": "$(3;6;4)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. (3;6;4)."}
+{"ma": "H684", "dap_an_tai_lieu": "a) $\\vec a=(2;3;-5)$, $\\vec b=(0;-3;4)$, $\\vec c=(-1;-2;0)$; b) $M(5;-1;2)$, $N(1;0;-3)$", "dap_an_chuan": "a) $\\vec a=(2;3;-5)$, $\\vec b=(0;-3;4)$, $\\vec c=(-1;-2;0)$; b) $M(5;-1;2)$, $N(1;0;-3)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Thế trực tiếp."}
+{"ma": "H685", "dap_an_tai_lieu": "10,5", "dap_an_chuan": "10,5", "trang_thai": "giu", "ly_do": "Giải lại khớp. 10+2/4=10,5."}
+{"ma": "H686", "dap_an_tai_lieu": "$D(2;4;-2)$", "dap_an_chuan": "$D(2;4;-2)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. D=A+C−B=(2;4;−2)."}
+{"ma": "H687", "dap_an_tai_lieu": "A. $2$.", "dap_an_chuan": "$2$", "trang_thai": "giu", "ly_do": "Giải lại khớp. a·b=3m−9<0 → m=1,2 (không ngược hướng)."}
+{"ma": "H688", "dap_an_tai_lieu": "1524", "dap_an_chuan": "1524", "trang_thai": "giu", "ly_do": "Giải lại khớp. d=6371·arccos(OP·OQ)=1523,66 → 1524 (tính bằng máy)."}
+{"ma": "H689", "dap_an_tai_lieu": "D. $\\text{Tam giác }BCD\\text{ là tam giác vuông}$.", "dap_an_chuan": "$\\text{Tam giác }BCD\\text{ là tam giác vuông}$", "trang_thai": "giu", "ly_do": "Giải lại khớp. BC=BD=CD=√2: BCD đều, không vuông. Ba mệnh đề còn lại đúng."}
+{"ma": "H690", "dap_an_tai_lieu": "C. $-6$", "dap_an_chuan": "$-6$", "trang_thai": "giu", "ly_do": "Giải lại khớp. −2+0−4=−6."}
+{"ma": "H691", "dap_an_tai_lieu": "282", "dap_an_chuan": "282", "trang_thai": "giu", "ly_do": "Giải lại khớp. D=(B+4C)/5=(350;100;100); AD=√79700=282,3."}
+{"ma": "H692", "dap_an_tai_lieu": "A. $9$", "dap_an_chuan": "$9$", "trang_thai": "giu", "ly_do": "Giải lại khớp. 6+6−3=9."}
+{"ma": "H693", "dap_an_tai_lieu": "16,8", "dap_an_chuan": "16,8", "trang_thai": "giu", "ly_do": "Giải lại khớp. Hướng (−120;35;−5); 50 s dịch (−96;28;−4); sau 75 s ở (56;112;112), cách O 168 đơn vị = 16,8 km."}
+{"ma": "H694", "dap_an_tai_lieu": "8,42", "dap_an_chuan": "8,42", "trang_thai": "giu", "ly_do": "Giải lại khớp. r0=(31;−25;1), v_tđ=(−19/6;2;0) km/phút; |r0+vt|=9,3 → t=8,418 → 8,42 (tính bằng máy). Nếu lấy 5 hải lý = 9,26 km thì 8,43; yêu cầu đã chốt 9,3."}
+{"ma": "H695", "dap_an_tai_lieu": "761", "dap_an_chuan": "761", "trang_thai": "giu", "ly_do": "Giải lại khớp. Theo hướng u, |A+su/|u||=500 → s=760,5 → 761 (tính bằng máy)."}
+{"ma": "H696", "dap_an_tai_lieu": "B. $2\\sqrt{11}$", "dap_an_chuan": "$2\\sqrt{11}$", "trang_thai": "giu", "ly_do": "Giải lại khớp. √44=2√11."}
+{"ma": "H697", "dap_an_tai_lieu": "D. Chéo nhau.", "dap_an_chuan": "Chéo nhau", "trang_thai": "giu", "ly_do": "Giải lại khớp. Không cùng phương, hệ vô nghiệm → chéo nhau."}
+{"ma": "H698", "dap_an_tai_lieu": "A. $\\dfrac{AM}{BM}=\\dfrac12$.", "dap_an_chuan": "$\\dfrac{AM}{BM}=\\dfrac12$", "trang_thai": "giu", "ly_do": "Giải lại khớp. M=A−AB=(−9;0;0): AM/BM=1/2."}
+{"ma": "H699", "dap_an_tai_lieu": "a) Không bắn trúng; b) Bắn trúng", "dap_an_chuan": "a) Không bắn trúng; b) Không bắn trúng", "trang_thai": "sua", "ly_do": "a) M không thuộc đường thẳng đạn bay: không trúng. b) N=A−2v, ứng t=−2<0, nằm phía sau nòng súng (đạn chỉ đi t∈[0;3]): KHÔNG trúng. Tài liệu ghi b) trúng là sai vì chỉ xét thẳng hàng."}
+{"ma": "H700", "dap_an_tai_lieu": "a) Đúng b) Sai c) Đúng d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Đúng d) Đúng", "trang_thai": "giu", "ly_do": "Giải lại khớp. A(4;4;3), |A|²=41. a) Đ; b) vế phải phải là 41: S; c) Đ; d) AB=0,01·10³ km=10 km, 0,5 giờ: Đ."}
+{"ma": "H701", "dap_an_tai_lieu": "a) Sai b) Đúng c) Sai d) Sai", "dap_an_chuan": "a) Sai b) Đúng c) Sai d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) 550−√240000=60,10 m, không phải 60,3: S; b) BA=559>500: Đ; c) khoảng cách từ A tới d ≈553>500: S; d) d là x=t,y=−490,z=0: S."}
+{"ma": "H702", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "dap_an_chuan": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "Giải lại khớp. Trong tầm khi t∈[4;9] (M+tu). a) Đ (min ≈294,9); b) P ứng t=9 là điểm cuối, điểm đầu (−415;40;8): S; c) 5 đơn vị = 30 phút, t=9 → 54 phút: Đ; d) N=M+2u: Đ. (thứ tự a–d theo đề gốc: a=N, b=P, c=54 phút, d=294 km.)"}
+{"ma": "H703", "dap_an_tai_lieu": "B. $12\\sqrt3$", "dap_an_chuan": "$12\\sqrt3$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Giải hệ (tiếp xúc, bán kính mặt cầu ngoại tiếp) bằng máy: AM·AN=20,785=12√3."}
+{"ma": "H704", "dap_an_tai_lieu": "a) Đúng; b) Đúng; c) Sai; d) Sai", "dap_an_chuan": "a) Đúng; b) Đúng; c) Sai; d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) Đ; b) Đ; c) trong tầm t∈[−2;−1] theo x=4+2t, UAV đi theo t giảm nên điểm đầu là (2;1;2): S; d) đoạn dài 10√6 km, 80 km/h → 18,37 phút: S."}
+{"ma": "H705", "dap_an_tai_lieu": "a) Sai b) Sai c) Đúng d) Sai", "dap_an_chuan": "a) Sai b) Sai c) Đúng d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) hằng số đúng là −1146: S; b) IN=34, trên mặt biên vẫn nhận sóng: S; c) IP=35: Đ; d) IM=50>34: S."}
+{"ma": "H706", "dap_an_tai_lieu": "-48", "dap_an_chuan": "-48", "trang_thai": "giu", "ly_do": "Giải lại khớp. m+2n=−3 và n=3m−9 → m=15/7, n=−18/7, P=−48."}
+{"ma": "H707", "dap_an_tai_lieu": "a) Đúng b) Sai c) Đúng d) Sai", "dap_an_chuan": "a) Đúng b) Sai c) Đúng d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) AM=√8≤4: Đ; b) S; c) d(A,P)=2/√3<4, mp cắt vùng phủ sóng nên tấm sắt chắn một phần sóng: Đ; d) bán kính giao √(44/3)≠4: S. Ý c của đề gốc viết mơ hồ (\"đặt gần đó\"); yêu cầu đã thêm \"tấm sắt rất rộng nằm trên (P)\"."}
+{"ma": "H708", "dap_an_tai_lieu": "B. $d_1\\equiv d_2$.", "dap_an_chuan": "$d_1\\equiv d_2$", "trang_thai": "giu", "ly_do": "Giải lại khớp. Cùng phương và (2;0;−3) thuộc d2 (t=−1) → trùng nhau."}
+{"ma": "H709", "dap_an_tai_lieu": "-1", "dap_an_chuan": "-1", "trang_thai": "giu", "ly_do": "Giải lại khớp. 1+(m−1)²+9<14 → −1<m<3 → (−1)^3=−1."}
+{"ma": "H710", "dap_an_tai_lieu": "a) Sai, b) Đúng, c) Đúng, d) Đúng", "dap_an_chuan": "a) Sai, b) Đúng, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) S (dấu tâm sai); b) IA=√2: Đ; c) IB=5>3: Đ; d) 5+3=8: Đ. (thứ tự theo đề gốc: phương trình, A, B, khoảng cách.)"}
+{"ma": "H711", "dap_an_tai_lieu": "a) Đúng b) Đúng c) Đúng d) Sai", "dap_an_chuan": "a) Đúng b) Đúng c) Đúng d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) Đ; b) E(2;2;2): Đ; c) Đ; d) quỹ tích I là elip u²/6+(c−6)²/18=1, diện tích 6√3π ≠ 3π√6: S."}
+{"ma": "H712", "dap_an_tai_lieu": "a) Đúng b) Sai c) Sai d) Đúng", "dap_an_chuan": "a) Đúng b) Sai c) Sai d) Đúng", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) Đ; b) phải là (x−2)²+y²+(z+2)²=9: S; c) IM²=14>9: S; d) d=4/3<3: Đ."}
+{"ma": "H713", "dap_an_tai_lieu": "a) Đúng, b) Đúng, c) Sai, d) Sai", "dap_an_chuan": "a) Đúng, b) Đúng, c) Sai, d) Sai", "trang_thai": "giu", "ly_do": "Giải lại khớp. a) Đ; b) Đ; c) t=0 cách O √130100>300: S; d) trong tầm t∈[0,072;0,624] giờ, dài 33,1 phút: S."}
+{"ma": "H714", "dap_an_tai_lieu": "1,4", "dap_an_chuan": "1,4", "trang_thai": "giu", "ly_do": "Giải lại khớp. 2t²−2t≤0 → t∈[0;1], dài √2≈1,4."}
+{"ma": "H715", "dap_an_tai_lieu": "B. $\\left(\\frac32;2\\right)$", "dap_an_chuan": "$\\left(\\frac32;2\\right)$", "trang_thai": "giu", "ly_do": "Giải lại khớp. d(I,d)=√2: (2−a)²+5=2(2a²−2a+2) → a²=5/3."}
+{"ma": "H716", "dap_an_tai_lieu": "3", "dap_an_chuan": "3", "trang_thai": "giu", "ly_do": "Giải lại khớp. 4m−2−6n=0 và 4+m−6n=0 → m=2, n=1."}
+{"ma": "H717", "dap_an_tai_lieu": "-367", "dap_an_chuan": "-367", "trang_thai": "giu", "ly_do": "Giải lại khớp. Điểm đầu (−415;40;8), tổng −367."}
+{"ma": "H718", "dap_an_tai_lieu": "D. 5", "dap_an_chuan": "5", "trang_thai": "giu", "ly_do": "Giải lại khớp. Đường tròn giao (Oyz) bán kính r=√(R²−16), OI'=√208; góc giữa hai tiếp tuyến ≥60° ⇔ 30°≤θ≤60° ⇔ 68≤R²≤172 → R=9..13: 5 giá trị."}
