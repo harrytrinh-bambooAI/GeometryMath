@@ -495,3 +495,29 @@ test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không cho biết gó
   await expect(toast(page)).toBeVisible();
   await expect(toast(page)).not.toContainText('đó là S');
 });
+
+/**
+ * K-GEOH3D57 L12: HKN-50 hỏi góc ASC. Chóp đều nên góc BSD bằng đúng góc ASC, mà luật chỉ khoá phép vuông góc trên cặp
+ * SA, SC. "Hình chiếu" B lên SD trùng S: màn báo "đó là S", tức BS ⊥ SD.
+ */
+test('HKN-50: hình chiếu B lên SD (cặp đối xứng) không cho biết góc ASC vuông', async ({ page, request }) => {
+  test.fail(true, 'L12: còn hở (LACH-DAP-SO v1.05)');
+  await openLocked(page, request, '3f50');
+  await tapPoint(page, 'B');
+  await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('D'))!.id, 0.4);
+  await page.getByTestId('viewer-tool-foot').click();
+  await expect(toast(page)).toBeVisible();
+  await expect(toast(page)).not.toContainText('đó là S');
+});
+
+/** K-GEOH3D57 L12, màn cờ TẮT (đang dùng): công cụ "Đo dài" từ B xuống SD vẽ chân trùng S và ghi 6 cm = SB. */
+test('HKN-50 cờ tắt: đo từ B tới SD không cho biết góc ASC vuông', async ({ page, request }) => {
+  test.fail(true, 'L12: còn hở (LACH-DAP-SO v1.05)');
+  await signIn(page, request, '00000000-0000-7000-8000-0000003f');
+  await gotoWorkspace(page, '00000000-0000-7000-8000-0000003f0350');
+  await tool(page, 'length');
+  await tapPoint(page, 'B');
+  await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('D'))!.id, 0.4);
+  await expect.poll(async () => (await snap(page)).measures.length).toBe(1);
+  expect((await snap(page)).measures[0]!.hidden).toBe(true);
+});
