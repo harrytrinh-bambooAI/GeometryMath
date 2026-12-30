@@ -58,6 +58,8 @@ for (const [w, h, ops] of RUNS) {
     await flag(page);
     await page.setViewportSize({ width: w, height: h });
     await signInPage(page, request, 'F-GEO-020', '11A1');
+    // Khám phá giữ hình đang dựng (K-GEOH3D62): mỗi phép mở trang mới phải bắt đầu từ hình mẫu
+    await page.addInitScript(() => Object.keys(localStorage).filter((k) => k.startsWith('geo.h3d.draft:')).forEach((k) => localStorage.removeItem(k)));
     const failed: string[] = [];
     for (const op of ops) {
       await page.goto(`/hs/kham-pha/${op.tpl}`);
