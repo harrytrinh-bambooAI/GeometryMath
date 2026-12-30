@@ -1,5 +1,5 @@
 # Bản mock 1: đề trắc nghiệm từ kho, giao, em làm trên app, máy chấm
-Phiên bản: v1.00 · 2026-12-31 · (BA) Celine · thẻ K-GEOEX3 · nguồn: `KE-HOACH.md` v1.00, `HIEN-TRANG.md` v1.00, đọc mã (không chạy app) · chưa được Harry duyệt, chưa viết mã
+Phiên bản: v1.01 · 2026-12-31 · (BA) Celine, nghiệm thu (PO) Mia · thẻ K-GEOEX3, K-GEOEX4 · nguồn: `KE-HOACH.md` v1.00, `HIEN-TRANG.md` v1.00, đọc mã (không chạy app) · chưa được Harry duyệt, chưa viết mã
 
 ## 0. Đọc trước
 - Viết tắt: `S/` = `app/server/src/main/java/vn/geo/server/` · `W/` = `app/web/src/features/` · **thư viện** = 3.650 câu (`lego_item`) · **ngân hàng** = 1.774 câu máy sinh (`exam_bank_item`).
@@ -300,7 +300,28 @@ Theo chủ đề (TN/ĐS/TLN): đạo hàm 61/12/72 · dãy số 57/0/57 · đ�
 | Q9 | Phương án thư viện có đảo thứ tự A–D không? | Không đảo ở bản 1 (lời giải nhắc theo chữ A–D) | cao |
 | Q10 | Trước công bố có giấu tên nguồn của câu với em không? (A03 chỉ nói thầy thấy) | Giấu (tên đề dễ tra ra đáp án) | vừa |
 
+## 9. Nghiệm thu của PO (K-GEOEX4)
+Câu trả lời Q1–Q10: `KE-HOACH.md` v1.01 mục 8; khi khác mặc định ở mục 8 tệp này thì theo PO. **Trả lại** = phải thêm hoặc đổi G/W/T trước khi Dev làm và QC viết ca cho phần đó. Designer làm được ngay theo cột "phải sửa".
+
+| Story | Kết luận | Lý do | Phải sửa |
+|---|---|---|---|
+| A01 | Nhận | đủ luồng, tiêu chí kiểm được | nguồn "Thư viện" theo công tắc riêng (F04) |
+| A02 | Trả lại | thiếu bước kiểm đáp án AI (Q2) | câu đáp án chỉ do AI: cảnh báo + ô "Tôi đã kiểm đáp án", thiếu thì không duyệt (thêm FC); màn duyệt hiện đáp án, yêu cầu làm tròn và số chữ số, sửa được |
+| A03 | Nhận | bốn luật loại rõ, có số đối chiếu | L1 thêm câu đề nhắc "hình vẽ / hình bên" (7 câu TN); sửa script đếm và mục 6: TN 1.523, ĐS 321, TLN 351, cộng 2.195 |
+| B01 | Trả lại | B01-SC2 đọc được hai nghĩa; công bố bằng hạn nộp lộ đáp án trong 120 giây nhận bản muộn | công bố thực không sớm hơn hạn nộp + 120 giây (mặc định đặt đúng mức này), sửa dữ liệu mẫu 09:00 thành 09:02; chỉ gia hạn khi chưa công bố, giờ công bố tự lùi theo hạn mới |
+| B02 | Nhận | đủ trạng thái, có ca gọi thẳng API | M1 không có hình |
+| B03 | Nhận | mất mạng, hết giờ, chỉnh giờ máy đều có ca | nói rõ: bản tới trong 120 giây sau hạn riêng được ghi và chấm lại cả khi đã tự nộp; phân biệt với B02-FC1 (em bấm nộp thì khoá ngay) |
+| B04 | Trả lại | chưa có chặn AI trong giờ (Q7); thiếu ca công bố và bản muộn | thêm MSG-DT-13 "Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được."; FC cho tự học (gõ, chụp), hỏi về bài, gợi ý, lời giải, hỏi đáp kiến thức, thư viện; FC: trước hạn nộp + 120 giây API kết quả từ chối |
+| D01 | Nhận | ca 9,00 và 6,00 khớp tính tay | không |
+| D02 | Trả lại | chỉ cho "chấp nhận cách viết" trên câu chờ, câu chấm sai không có đường sửa (kế hoạch D02(4) không giới hạn) | cho chấp nhận cả trên câu sai, có ghi ai / lúc nào, thêm SC; BR-C2, C3 đã chốt, bỏ "cần xác nhận" |
+| E01 | Nhận | không xếp hạng, đúng PO-04 | E01-SC3 ghi rõ "theo thứ tự danh sách lớp" |
+| E02 | Nhận | rút công bố, tạm tính đủ | giờ công bố theo luật mới ở B01 |
+| F04 | Trả lại | một công tắc không làm được "lớp ngoài đội chỉ dùng ngân hàng" (DT-1) | thêm `geo.dethi.library.enabled` (mặc định tắt ở prod) và SC: tắt thì chỉ còn nguồn ngân hàng, đề đã duyệt giữ nguyên |
+
+Nhận 7: A01, A03, B02, B03, D01, E01, E02. Trả lại 5: A02, B01, B04, D02, F04. BR-S3, S4, S7 chốt theo mặc định (Q5, Q6).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-31 | Thêm mục 9 nghiệm thu PO: nhận 7, trả lại 5 | (PO) Mia |
 | v1.00 | 2026-12-31 | Bản đầu: 12 story, luật chấm, 53 ca đáp số, trạng thái, đếm kho, 8 điểm vênh, 10 câu hỏi PO | (BA) Celine |
