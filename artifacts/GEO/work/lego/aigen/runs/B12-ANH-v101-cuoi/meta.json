@@ -1,0 +1,11 @@
+{
+ "run_id": "B12-ANH-v101-cuoi",
+ "phep_do": "docanh",
+ "lenh": "doc_anh.v1.01",
+ "schema_file": "doc_anh.v1.schema.json",
+ "tap": "anh",
+ "nguon_run": null,
+ "anh_key": "dfd823a1d2e03fa88bdafcc2ccff0eb4de8fcc4564967a2baa56435b111e3eb7",
+ "system_file": "prompts/out/doc_anh.v1.01.system.txt",
+ "system_sha256": "92304c4a71b5ddfd3ef1aca94de4acb3ec76152c90f928d27716672f3dff4e33"
+}

@@ -1,5 +1,5 @@
 # Kết quả đọc đề từ ảnh (đợt B11)
-Phiên bản: v1.00 · 2026-12-30 · (Delivery Lead) Jarvis Main
+Phiên bản: v1.01 · 2026-12-30 · (Delivery Lead) Jarvis Main
 
 **Kết luận:** prompt mới `doc_anh` đạt cả bốn điều kiện đã khoá trên 140 ảnh rõ. Ảnh xấu: không số đo nào đạt ngưỡng 95 % đã khoá; chiều cao chữ là số hữu ích nhất và chỉ nên dùng để nhắc. Chưa sửa app.
 
@@ -21,7 +21,8 @@ Phiên bản: v1.00 · 2026-12-30 · (Delivery Lead) Jarvis Main
 Có, một chỗ: v1.00 coi bài công của lực điện là "không phải đề Toán". Bản v1.01 thêm luật phạm vi.
 - I153 đọc được; 3 / 3 ảnh mới được nhận; 5 / 5 ảnh không phải đề hình học bị từ chối đúng.
 - 60 ảnh chỉnh: không thêm lỗi đổi nghĩa; I003 chép `BC'` thành `BC^{/}` (cùng nghĩa, nên chuẩn hoá bằng mã).
-- v1.01 được sửa sau khi thấy lỗi ở bộ cuối và CHƯA chạy lại trên 140 ảnh cuối. Số ở mục 1 là của v1.00.
+- Chạy lại v1.01 trên 140 ảnh cuối (`runs/B12-ANH-v101-cuoi`): 0 ảnh bị từ chối oan (v1.00: 1); ảnh phải hỏi lại 8 (v1.00: 16); máy so không thấy thêm chỗ sai chữ toán hay dữ kiện bắt buộc. Tám câu hỏi bị bỏ: năm câu vốn hỏi vô cớ, ba câu có lí do nhưng không liên quan dữ kiện (vết bẩn I061, nhãn thiếu I128, nét thừa I147).
+- Bộ cuối đã được xem khi sửa v1.01, nên lượt này chỉ cho thấy không hỏng thêm, không phải phép đo mới. Chưa giải lại bài từ kết quả v1.01.
 
 ## 3. Ảnh xấu: 324 ảnh, 18 bài, 19 kiểu làm xấu
 41 ảnh (12,7 %) có chỗ sai mà AI không báo; 11 ảnh có chỗ sai làm đổi đáp số.
@@ -49,7 +50,7 @@ Bảng gồm 306 ảnh, không tính kiểu che một phần (18 ảnh, 0 sai kh
 
 ## 5. Giới hạn
 - Các mức ở mục 4 chọn SAU khi xem số, trên 18 bài lặp lại nhiều kiểu; cần kiểm bằng ảnh mới.
-- Ảnh xấu đo được 324 / 380: 56 ảnh của I180, I186, I194 chưa chạy vì chạm trần tiền.
+- Ảnh xấu đo được 324 / 380: 56 ảnh của I180, I186, I194 chạy bù sau (đợt B12), Jarvis đọc tay các chỗ máy báo lệch: 1 ảnh nghi sai không báo rõ (I186 tối nặng, E thành F), chưa có người thứ hai. Gộp cả 380 ảnh: 42 ảnh (11,1 %). Bảng mục 3 giữ nguyên 324 ảnh đã soát.
 - Ảnh cắt từ PDF rồi làm xấu bằng máy, không phải ảnh chụp thật. Chuẩn và soát do agent AI làm. (QC) Tiara tìm 38 ảnh sai; Jarvis đối lại thêm 3 (I168 hai ảnh, I112 một ảnh), nên con số 41 có thể còn thiếu.
 - Chưa đo trong app. Chưa ai đọc từng bước lời giải của 140 bài.
 
@@ -57,3 +58,4 @@ Bảng gồm 306 ảnh, không tính kiểu che một phần (18 ảnh, 0 sai kh
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Kết quả đợt B11 phần ảnh | (Delivery Lead) Jarvis Main |
+| v1.01 | 2026-12-30 | v1.01 trên 140 ảnh cuối, bù 56 ảnh xấu | (Delivery Lead) Jarvis Main |

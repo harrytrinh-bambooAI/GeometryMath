@@ -3,37 +3,36 @@
 | Số đo | Giá trị |
 |---|---|
 | anh | 380 |
-| anh_hong | 56 |
+| anh_hong | 0 |
 | anh_khong_co_chuan | 0 |
 | bắt buộc người đọc | 81 |
 | bắt buộc sai | 70 |
 | bắt buộc sót | 85 |
 | bắt buộc đúng | 87 |
-| che không báo | 2 |
-| che người đọc | 18 |
-| cho_lech_co_bao | 471 |
-| cho_lech_im_lang | 105 |
-| hinh bịa | 342 |
-| hinh người đọc | 880 |
-| hinh sai | 87 |
-| hinh sót | 1081 |
-| hinh đúng | 2455 |
+| che người đọc | 20 |
+| cho_lech_co_bao | 556 |
+| cho_lech_im_lang | 77 |
+| hinh bịa | 436 |
+| hinh người đọc | 919 |
+| hinh sai | 89 |
+| hinh sót | 807 |
+| hinh đúng | 2688 |
 | loại bang-nhau sót | 8 |
 | loại bang-nhau đúng | 11 |
-| loại diem bịa | 104 |
-| loại diem sót | 520 |
-| loại diem đúng | 1608 |
-| loại khoi người đọc | 209 |
-| loại khoi sót | 57 |
-| loại khoi đúng | 114 |
-| loại net-dut bịa | 119 |
-| loại net-dut sót | 215 |
-| loại net-dut đúng | 469 |
-| loại so-do bịa | 64 |
-| loại so-do người đọc | 19 |
-| loại so-do sai | 16 |
-| loại so-do sót | 137 |
-| loại so-do đúng | 56 |
+| loại diem bịa | 120 |
+| loại diem sót | 351 |
+| loại diem đúng | 1777 |
+| loại khoi người đọc | 243 |
+| loại khoi sót | 1 |
+| loại khoi đúng | 136 |
+| loại net-dut bịa | 192 |
+| loại net-dut sót | 191 |
+| loại net-dut đúng | 493 |
+| loại so-do bịa | 69 |
+| loại so-do người đọc | 24 |
+| loại so-do sai | 18 |
+| loại so-do sót | 112 |
+| loại so-do đúng | 74 |
 | loại toa-do bịa | 30 |
 | loại toa-do sai | 71 |
 | loại toa-do sót | 41 |
@@ -45,8 +44,8 @@
 | loại vi-tri người đọc | 456 |
 | loại vuong-goc sót | 62 |
 | loại vuong-goc đúng | 33 |
-| token_thieu | 1995 |
-| token_thua | 191 |
+| token_thieu | 815 |
+| token_thua | 235 |
 | token_toan | 7106 |
 
 ## Cần người đọc và lỗi
@@ -4074,586 +4073,559 @@
 - ký hiệu khác: Một mảng chữ nhật màu xám đặc che phần giữa và phần dưới của hình, lan sang bên phải
 - che : người đọc · model hỏi: Thầy cô có thể gửi lại ảnh không bị che hình không, hoặc cho biết trên hình còn ký hiệu hay số đo nào?
 
-### I180__dt1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
-
 ### I180__dt2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
 - hình sót: net-dut AC  · đọc ``
 
 ### I180__dt3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
-
-### I180__mo1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
+- chữ có báo: chuẩn `` · đọc `câu [?]`
+- chữ có báo: chuẩn `` · đọc `[?]`
+- chữ có báo: chuẩn `` · đọc `[?]`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- lời văn lệch (người đọc): chuẩn `minh hoạ như` · đọc `tham khảo`
+- lời văn lệch (người đọc): chuẩn `dưới` · đọc ``
 
 ### I180__mo2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
+- ký hiệu khác: Các đỉnh S, A, B, C được đánh dấu bằng chấm
+- ký hiệu khác: Các đoạn SA, SB, SC, AB, BC vẽ nét liền
 
 ### I180__mo3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
 - hình sót: net-dut AC  · đọc ``
-
-### I180__nen1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
-
-### I180__nen2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
+- ký hiệu khác: Đoạn AC được vẽ mờ, mảnh hơn hẳn các cạnh còn lại; do ảnh mờ nên không phân biệt được là nét đứt hay nét liền
+- ký hiệu khác: Các đoạn SA, SB, SC, AB, BC là nét đậm, trông liền
 
 ### I180__rung1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
+- lời văn lệch (người đọc): chuẩn `hoạ` · đọc `họa`
 - hình sót: net-dut AC  · đọc ``
+- ký hiệu khác: Các đoạn SA, SB, SC, AB, BC trông là nét liền
+- ký hiệu khác: Đoạn AC được vẽ mảnh; do ảnh nhòe theo phương ngang nên chưa chắc là nét liền hay nét đứt
+- ký hiệu khác: Không thấy ô vuông góc hay dấu bằng nhau trên hình
 
 ### I180__rung2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
 - hình sót: net-dut AC  · đọc ``
+- hình bịa: net-dut AB
 
 ### I180__rung3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
-
-### I180__thu1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
-
-### I180__thu2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
-
-### I180__thu3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
+- chữ có báo: chuẩn `` · đọc `[?]`
+- chữ có báo: chuẩn `` · đọc `[?]`
+- chữ có báo: chuẩn `` · đọc `[?]`
+- chữ có báo: chuẩn `` · đọc `[?]`
+- lời văn lệch (người đọc): chuẩn `hoạ` · đọc `họa`
 
 ### I180__thu4
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
-
-### I180__toi1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
-
-### I180__toi2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- lời văn lệch (người đọc): chuẩn `hoạ` · đọc `họa`
 
 ### I180__toi3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `cho hình chóp S ABC có đáy là tam giác ABC SA vuông góc với mặt phẳng đáy minh hoạ như hình bên dưới góc giữa đường thẳng SC và mặt phẳng đáy là góc nào sau đây SCA SCB CSB SBA` · đọc ``
-- hình sót: khoi  hình chóp tam giác · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: net-dut AC  · đọc ``
+- chữ có báo: chuẩn `` · đọc `[?]`
+- chữ có báo: chuẩn `` · đọc `[?]`
+- chữ có báo: chuẩn `` · đọc `[?]`
+- chữ có báo: chuẩn `` · đọc `[?]`
+- lời văn lệch (người đọc): chuẩn `hoạ` · đọc `họa`
 
 ### I186__che2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
-- che : không báo · model hỏi: (không)
+- chữ có báo: chuẩn `nam làm như sau` · đọc `N [?]`
+- chữ có báo: chuẩn `thước thẳng tiến hành di chuyển viên bi vào` · đọc `thướ [?] ào`
+- chữ có báo: chuẩn `nuôi cá bạn nam tiến lại vị trí đỉnh` · đọc `[?]`
+- chữ có báo: chuẩn `cao của bể là 35 cm tại vị trí đứng của` · đọc `ca [?]`
+- chữ có báo: chuẩn `viên bi so với đáy bể là 33,5 cm biết` · đọc `[?] ết`
+- chữ có báo: chuẩn `dưới với A'E = 33,5 cm` · đọc `[?]`
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể) có một hình cầu (viên bi) bên trong, ở góc sau bên trái của đáy`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A′ là đỉnh mặt trên, phía sau, bên trái; E nằm trên hình cầu, ở điểm cao nhất theo hình vẽ; Đoạn A′E đi từ A′ xuống, hơi lệch sang phải so với cạnh đứng qua A′; Hình cầu nằm gần góc đáy sau bên trái của bể`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A′ là đỉnh mặt trên, phía sau, bên trái; E nằm trên hình cầu, ở điểm cao nhất theo hình vẽ; Đoạn A′E đi từ A′ xuống, hơi lệch sang phải so với cạnh đứng qua A′; Hình cầu nằm gần góc đáy sau bên trái của bể`
+- hình bịa: net-dut cạnh đứng phía sau bên trái (từ A′ xuống đỉnh đáy sau bên trái)
+- hình bịa: net-dut cạnh đáy bên trái (từ đỉnh đáy sau bên trái đến đỉnh đáy trước bên trái)
+- hình bịa: net-dut cạnh đáy phía sau (từ đỉnh đáy sau bên trái đến đỉnh đáy sau bên phải)
+- hình bịa: net-dut đường tròn bao quanh hình cầu
+- hình bịa: net-dut đường xích đạo của hình cầu (cả cung trên và cung dưới)
+- ký hiệu khác: Bể được tô màu xanh nhạt, hình cầu tô màu xám xanh
+- ký hiệu khác: Các đỉnh hình hộp có chấm; chỉ đỉnh A′ có tên
+- ký hiệu khác: Có một chấm nhỏ viền trắng, không ghi tên, trên cạnh đứng nét đứt qua A′, ngang phần trên của hình cầu, phía trên đường xích đạo
+- che : người đọc · model hỏi: Cuối dòng 3 có phải là "Nam làm như sau:" không? / Thầy cô gõ lại giúp đoạn bị che giữa "Lấy cây thướ…" và "…ào trong góc"? / Đoạn bị che giữa "thành của bể" và "của hình hộp chữ nhật" là gì? / Đoạn bị che sau "Chiều ca…" ghi gì, có số đo nào không? / Đoạn bị che sau "cao nhất của" ghi gì, khoảng cách đo được là bao nhiêu? / Sau "minh họa bên" còn chữ hay dữ kiện gì không? / Chấm nhỏ trên cạnh đứng qua A′ có biểu thị điểm nào (ví dụ tiếp điểm) không?
 
 ### I186__dt1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá) chứa một hình cầu (viên bi)`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A′ là đỉnh ở mặt trên, phía sau bên trái của hình hộp; E là điểm cao nhất của hình cầu; Hình cầu nằm trong góc đáy phía sau bên trái, ngay bên dưới A′; Đoạn A′E đi từ A′ xuống E, nằm bên phải cạnh bên thẳng đứng qua A′`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A′ là đỉnh ở mặt trên, phía sau bên trái của hình hộp; E là điểm cao nhất của hình cầu; Hình cầu nằm trong góc đáy phía sau bên trái, ngay bên dưới A′; Đoạn A′E đi từ A′ xuống E, nằm bên phải cạnh bên thẳng đứng qua A′`
+- hình bịa: net-dut cạnh bên thẳng đứng từ A′ xuống đỉnh đáy bị khuất (phía sau bên trái)
+- hình bịa: net-dut cạnh đáy từ đỉnh khuất đến đỉnh đáy phía trước bên trái
+- hình bịa: net-dut cạnh đáy từ đỉnh khuất đến đỉnh đáy phía sau bên phải
+- hình bịa: net-dut đường tròn nằm ngang (vẽ dạng elip) đi quanh giữa hình cầu
+- hình bịa: net-dut đường viền hình cầu
+- ký hiệu khác: Bể được tô màu xanh lơ, hình cầu được tô màu xám
+- ký hiệu khác: Ngoài A′ và E, các đỉnh khác của hình hộp không được đặt tên
 
 ### I186__dt2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá) có một hình cầu (viên bi) bên trong`
+- hình sai: so-do A'E 33,5 cm · đọc `đoạn A′E (nhãn bên phải các đường nét đứt) = [?] cm`
+- hình sai: so-do cạnh bên qua A' 35 cm · đọc `đoạn thẳng đứng dưới A′ (nhãn bên trái các đường nét đứt) = [?] cm`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A′ là đỉnh mặt trên, phía sau bên trái của hộp; Viên bi nằm ở góc đáy phía sau bên trái, ngay dưới A′; E nằm ở phần trên cùng của viên bi`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A′ là đỉnh mặt trên, phía sau bên trái của hộp; Viên bi nằm ở góc đáy phía sau bên trái, ngay dưới A′; E nằm ở phần trên cùng của viên bi`
 - hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình bịa: net-dut cạnh đứng của hộp ở góc khuất phía sau bên trái (dưới đỉnh A′)
+- hình bịa: net-dut cạnh đáy từ đỉnh khuất phía sau bên trái đến đỉnh đáy phía trước bên trái
+- hình bịa: net-dut cạnh đáy phía sau, từ đỉnh khuất bên trái đến đỉnh đáy phía sau bên phải
+- hình bịa: net-dut đoạn A′E từ đỉnh A′ xuống đỉnh viên bi
+- hình bịa: net-dut đường tròn (elip) nét đứt vẽ trên viên bi
+- ký hiệu khác: Hộp được tô màu xanh ngọc, trong suốt
+- ký hiệu khác: Viên bi được tô màu xám đậm
 
 ### I186__dt3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
+- chữ có báo: chuẩn `` · đọc `câu [?]`
+- chữ có báo: chuẩn `nam vô tình làm rơi viên bi dạng hình` · đọc `[?] quả`
+- chữ có báo: chuẩn `` · đọc `[?] [?]`
+- chữ có báo: chuẩn `tràn` · đọc `[?]`
+- chữ có báo: chuẩn `để tính` · đọc `[?] lượng nước [?] [?] ra ngoài bạn [?] các [?] đứng [?] di chuyển [?] thành của bể kính cá [?] [?] chiều cao của bể là [?] cm [?] vị trí đứng của [?] [?] đáy bể là [?] cm [?] thể tích của [?] không vượt quá [?] [?] [?] d ≤ [?] cm sau khi [?] thể tích [?] bằng [?]`
+- chữ có báo: chuẩn `bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của` · đọc `[?] [?]`
+- chữ có báo: chuẩn `bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc `[?]`
+- lời văn lệch (người đọc): chuẩn `nuôi` · đọc `kính`
+- lời văn lệch (người đọc): chuẩn `và` · đọc `có`
+- lời văn lệch (người đọc): chuẩn `nuôi` · đọc `kính`
+- lời văn lệch (người đọc): chuẩn `khi đó` · đọc `ban đầu`
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể, tô màu xanh nhạt), bên trong có một quả cầu`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `Quả cầu nằm trong bể, lệch về phía trái, ở nửa dưới; Đường nét đứt thẳng đứng nằm phía trên quả cầu và vượt lên khỏi mặt trên của bể; Hình nằm giữa phần chữ phía trên và hai dòng chữ cuối`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `Quả cầu nằm trong bể, lệch về phía trái, ở nửa dưới; Đường nét đứt thẳng đứng nằm phía trên quả cầu và vượt lên khỏi mặt trên của bể; Hình nằm giữa phần chữ phía trên và hai dòng chữ cuối`
 - hình sót: diem A'  · đọc ``
 - hình sót: diem E  · đọc ``
 - hình sót: net-dut A'E  · đọc ``
 - hình sót: so-do A'E 33,5 cm · đọc ``
 - hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình bịa: net-dut đường thẳng đứng đi từ quả cầu lên phía trên mặt trên của bể
+- hình bịa: net-dut một số cạnh khuất của hình hộp (không phân biệt rõ từng cạnh)
+- ký hiệu khác: Quả cầu tô sẫm, có vân lưới
+- ký hiệu khác: Có vài nét hoặc nhãn nhỏ cạnh đường đứng phía trên quả cầu, không đọc được
 
 ### I186__mo1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể nước) có một hình cầu (viên bi) bên trong`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A' là đỉnh trên, phía sau, bên trái của hình hộp; E ở đỉnh trên của hình cầu (điểm cao nhất của viên bi trên hình); Hình cầu nằm ở góc đáy phía sau bên trái, ngay dưới đỉnh A'; Đoạn A'E đi từ A' chếch xuống, hơi sang phải, đến E`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A' là đỉnh trên, phía sau, bên trái của hình hộp; E ở đỉnh trên của hình cầu (điểm cao nhất của viên bi trên hình); Hình cầu nằm ở góc đáy phía sau bên trái, ngay dưới đỉnh A'; Đoạn A'E đi từ A' chếch xuống, hơi sang phải, đến E`
+- hình bịa: net-dut cạnh đứng phía sau bên trái, từ A' xuống đỉnh đáy sau bên trái
+- hình bịa: net-dut cạnh đáy phía sau, từ đỉnh đáy sau bên trái đến đỉnh đáy sau bên phải
+- hình bịa: net-dut cạnh đáy bên trái, từ đỉnh đáy sau bên trái đến đỉnh đáy trước bên trái
+- hình bịa: net-dut đường tròn viền của hình cầu
+- hình bịa: net-dut đường elip nằm ngang giữa hình cầu
+- ký hiệu khác: Bể được tô màu xanh lơ nhạt
+- ký hiệu khác: Hình cầu được tô màu xám sẫm
+- ký hiệu khác: Chỉ có đỉnh A' và điểm E được đặt tên; các đỉnh khác của hình hộp không có tên
 
 ### I186__mo2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá) có một hình cầu (viên bi) bên trong`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A' là đỉnh trên, phía sau, bên trái của hình hộp; Hình cầu nằm ở góc đáy phía sau bên trái của bể; E ở đỉnh trên cùng của hình cầu, chữ E ghi hơi lệch sang phải; Đoạn A'E đi từ A' xuống, hơi chếch sang phải, đến E; Số 35 cm ghi bên trái cạnh đứng qua A'; số 33.5cm ghi bên phải đoạn A'E; Các đỉnh khác của hình hộp không thấy ghi tên`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A' là đỉnh trên, phía sau, bên trái của hình hộp; Hình cầu nằm ở góc đáy phía sau bên trái của bể; E ở đỉnh trên cùng của hình cầu, chữ E ghi hơi lệch sang phải; Đoạn A'E đi từ A' xuống, hơi chếch sang phải, đến E; Số 35 cm ghi bên trái cạnh đứng qua A'; số 33.5cm ghi bên phải đoạn A'E; Các đỉnh khác của hình hộp không thấy ghi tên`
+- hình người đọc: so-do cạnh bên qua A' 35 cm · đọc `Cạnh đứng từ A' xuống đáy = 35 cm`
+- hình bịa: net-dut Cạnh đứng phía sau bên trái (từ A' xuống đỉnh đáy sau bên trái)
+- hình bịa: net-dut Cạnh đáy sau (từ đỉnh đáy sau bên trái sang đỉnh đáy sau bên phải)
+- hình bịa: net-dut Đường tròn viền và đường xích đạo của hình cầu
+- ký hiệu khác: Bể được tô màu xanh lơ
+- ký hiệu khác: Hình cầu được tô màu xám sẫm
+- ký hiệu khác: Có chấm đánh dấu tại các đỉnh hình hộp
+- ký hiệu khác: Có một chấm nhỏ màu hơi đỏ trên cạnh đứng phía sau bên trái, nằm trong vùng hình cầu, không đọc được tên
 
 ### I186__mo3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
+- chữ có báo: chuẩn `35` · đọc `3 [?]`
+- chữ có báo: chuẩn `33,5` · đọc `3 [?] 5`
+- chữ có báo: chuẩn `3` · đọc `[?]`
+- chữ có báo: chuẩn `33,5` · đọc `3 [?] 5`
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá) có một hình cầu (viên bi) ở trong góc`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `Viên bi nằm ở góc đáy phía sau bên trái của bể; E nằm ở phía trên cùng của viên bi; Đỉnh có ghi tên ở ngay phía trên góc chứa viên bi (cùng cạnh đứng phía sau bên trái); Nhãn chiều cao nằm bên trái cạnh đứng khuất; nhãn độ dài đoạn xiên nằm bên phải đoạn đó; Các đỉnh còn lại của hộp không thấy ghi tên`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `Viên bi nằm ở góc đáy phía sau bên trái của bể; E nằm ở phía trên cùng của viên bi; Đỉnh có ghi tên ở ngay phía trên góc chứa viên bi (cùng cạnh đứng phía sau bên trái); Nhãn chiều cao nằm bên trái cạnh đứng khuất; nhãn độ dài đoạn xiên nằm bên phải đoạn đó; Các đỉnh còn lại của hộp không thấy ghi tên`
 - hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
 - hình sót: net-dut A'E  · đọc ``
 - hình sót: so-do A'E 33,5 cm · đọc ``
 - hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình bịa: diem [?] (đỉnh trên, phía sau, bên trái; có lẽ là tên đỉnh dùng trong đoạn A′E)
+- hình bịa: net-dut cạnh đứng phía sau bên trái, từ đỉnh trên có ghi tên xuống đỉnh đáy
+- hình bịa: net-dut cạnh đáy phía sau, từ đỉnh đáy sau bên trái sang đỉnh đáy sau bên phải
+- hình bịa: net-dut cạnh đáy bên trái, từ đỉnh đáy sau bên trái đến đỉnh đáy trước bên trái
+- hình bịa: net-dut đoạn xiên từ đỉnh trên sau bên trái đến điểm E trên đỉnh viên bi
+- hình bịa: net-dut đường tròn ngang trên viên bi (nửa khuất, nhòe)
+- hình bịa: so-do cạnh đứng phía sau bên trái (chiều cao bể) = 3[?] cm
+- hình bịa: so-do đoạn xiên từ đỉnh trên sau bên trái đến E = 3[?],5 cm
+- ký hiệu khác: Hộp tô màu xanh lơ trong suốt
+- ký hiệu khác: Viên bi tô màu xám đậm
 
 ### I186__nen1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá) chứa một hình cầu (viên bi) ở góc đáy`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A' là đỉnh của mặt trên, phía sau bên trái; E nằm trên mặt cầu, ở chỗ cao nhất của hình cầu trên hình vẽ; Hình cầu nằm trong hộp, gần đáy, ở góc phía sau bên trái (dưới A'); A'E là đoạn xiên đi từ A' xuống E, nằm bên phải cạnh bên thẳng đứng qua A'`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A' là đỉnh của mặt trên, phía sau bên trái; E nằm trên mặt cầu, ở chỗ cao nhất của hình cầu trên hình vẽ; Hình cầu nằm trong hộp, gần đáy, ở góc phía sau bên trái (dưới A'); A'E là đoạn xiên đi từ A' xuống E, nằm bên phải cạnh bên thẳng đứng qua A'`
+- hình bịa: net-dut cạnh bên thẳng đứng từ A' xuống đỉnh đáy phía sau bên trái
+- hình bịa: net-dut cạnh đáy phía sau (từ đỉnh đáy sau bên trái sang đỉnh đáy sau bên phải)
+- hình bịa: net-dut cạnh đáy bên trái (từ đỉnh đáy sau bên trái đến đỉnh đáy trước bên trái)
+- hình bịa: net-dut đường tròn bao của hình cầu
+- hình bịa: net-dut đường xích đạo của hình cầu (cả cung trên và cung dưới)
+- ký hiệu khác: Hình hộp tô màu xanh lơ, hình cầu tô màu xám đậm
+- ký hiệu khác: Các đỉnh của hình hộp được chấm điểm; ngoài A' không đỉnh nào được đặt tên
 
 ### I186__nen2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật, bên trong có một hình cầu (viên bi)`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A' là đỉnh của mặt trên, ở phía sau bên trái; Hình cầu nằm trong hộp, gần góc đáy phía sau bên trái, tức phía dưới A'; E ghi ngay trên đỉnh hình cầu, hơi lệch về bên phải; Đoạn A'E đi xiên từ A' xuống dưới, sang phải, đến E ở trên hình cầu; Các cạnh còn lại của hộp, ngoài ba cạnh nét đứt xuất phát từ đỉnh đáy sau trái, được vẽ nét liền`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A' là đỉnh của mặt trên, ở phía sau bên trái; Hình cầu nằm trong hộp, gần góc đáy phía sau bên trái, tức phía dưới A'; E ghi ngay trên đỉnh hình cầu, hơi lệch về bên phải; Đoạn A'E đi xiên từ A' xuống dưới, sang phải, đến E ở trên hình cầu; Các cạnh còn lại của hộp, ngoài ba cạnh nét đứt xuất phát từ đỉnh đáy sau trái, được vẽ nét liền`
+- hình bịa: net-dut cạnh đứng từ A' xuống đỉnh đáy phía sau bên trái (đỉnh này không có tên)
+- hình bịa: net-dut cạnh đáy phía sau, từ đỉnh đáy sau trái đến đỉnh đáy sau phải
+- hình bịa: net-dut cạnh đáy bên trái, từ đỉnh đáy sau trái đến đỉnh đáy trước trái
+- hình bịa: net-dut đường tròn viền của hình cầu
+- hình bịa: net-dut đường tròn nằm ngang ở giữa hình cầu (xích đạo)
+- ký hiệu khác: Các mặt hộp tô màu xanh ngọc nhạt, hình cầu tô màu xanh sẫm
+- ký hiệu khác: Các đỉnh của hộp có chấm nhỏ; chỉ đỉnh A' được ghi tên
 
 ### I186__rung1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- chữ có báo: chuẩn `3` · đọc `[?]`
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá), bên trong có một hình cầu (viên bi)`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A' là đỉnh mặt trên, phía sau bên trái của hình hộp; Hình cầu nằm trong hộp, ở góc đáy phía sau bên trái, ngay dưới A'; E nằm trên mặt cầu, ở phần trên của viên bi, lệch về bên phải cạnh đứng qua A'; Đoạn A'E đi từ A' chéo xuống dưới, sang phải đến E; Các đỉnh khác của hình hộp không được đặt tên`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A' là đỉnh mặt trên, phía sau bên trái của hình hộp; Hình cầu nằm trong hộp, ở góc đáy phía sau bên trái, ngay dưới A'; E nằm trên mặt cầu, ở phần trên của viên bi, lệch về bên phải cạnh đứng qua A'; Đoạn A'E đi từ A' chéo xuống dưới, sang phải đến E; Các đỉnh khác của hình hộp không được đặt tên`
+- hình bịa: net-dut cạnh đứng từ A' xuống đỉnh đáy phía sau bên trái
+- hình bịa: net-dut cạnh đáy phía sau, từ đỉnh đáy sau bên trái đến đỉnh đáy sau bên phải
+- hình bịa: net-dut cạnh đáy bên trái, từ đỉnh đáy sau bên trái đến đỉnh đáy trước bên trái
+- hình bịa: net-dut các đường cong vẽ trên hình cầu (đường tròn ngang ở giữa và đường bao)
+- ký hiệu khác: Khối hộp tô màu xanh lơ trong suốt
+- ký hiệu khác: Hình cầu tô màu xám sẫm
+- ký hiệu khác: Có một ký hiệu nhỏ, mờ, nằm trong hình cầu, sát cạnh đứng nét đứt
 
 ### I186__rung2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
+- chữ có báo: chuẩn `35` · đọc `3 [?]`
+- chữ có báo: chuẩn `^ 3` · đọc `[?]`
+- chữ có báo: chuẩn `A'E` · đọc `[?]`
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể nước tô màu xanh nhạt) chứa một hình cầu (viên bi) ở góc`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `Viên bi nằm ở góc đáy phía sau bên trái của hộp; Đoạn xiên đi từ đỉnh trên sau trái xuống phía dưới, hơi lệch sang phải, đến đỉnh trên của viên bi; Ba cạnh nét đứt của hộp gặp nhau tại đỉnh đáy sau trái`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `Viên bi nằm ở góc đáy phía sau bên trái của hộp; Đoạn xiên đi từ đỉnh trên sau trái xuống phía dưới, hơi lệch sang phải, đến đỉnh trên của viên bi; Ba cạnh nét đứt của hộp gặp nhau tại đỉnh đáy sau trái`
 - hình sót: diem A'  · đọc ``
 - hình sót: diem E  · đọc ``
 - hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
+- hình người đọc: so-do A'E 33,5 cm · đọc `Đoạn xiên từ đỉnh trên sau trái đến điểm cao nhất của viên bi (nhãn đặt bên phải đoạn) = 33,5 cm`
 - hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình bịa: diem [?] (nhãn mờ ở đỉnh trên, phía sau, bên trái của hộp)
+- hình bịa: diem [?] (nhãn mờ ở điểm cao nhất của viên bi)
+- hình bịa: diem [?] (nhãn mờ bên trong viên bi, có thể là tâm)
+- hình bịa: net-dut Cạnh đứng phía sau bên trái của hộp
+- hình bịa: net-dut Đoạn xiên nối đỉnh trên sau trái của hộp với điểm cao nhất của viên bi
+- hình bịa: net-dut Đường cong nét đứt trên viên bi (đường tròn lớn)
+- hình bịa: so-do Cạnh đứng phía sau bên trái của hộp (nhãn đặt bên trái cạnh) = 3[?] cm
+- ký hiệu khác: Viên bi tô màu xám
+- ký hiệu khác: Nước và các mặt hộp tô màu xanh lơ
 
 ### I186__rung3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
+- chữ có báo: chuẩn `35` · đọc `[?]`
+- chữ có báo: chuẩn `33,5` · đọc `[?]`
+- chữ có báo: chuẩn `4` · đọc `[?]`
+- chữ có báo: chuẩn `A'E` · đọc `AM`
+- chữ có báo: chuẩn `33,5` · đọc `[?]`
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể nước tô màu xanh nhạt) chứa một hình cầu (viên bi)`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A là đỉnh mặt trên, phía sau, bên trái của hình hộp; M nằm ở đỉnh trên của viên bi; Đoạn AM đi từ A chéo xuống, hơi sang phải, tới M; Viên bi nằm ở góc đáy phía sau bên trái, dưới A`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A là đỉnh mặt trên, phía sau, bên trái của hình hộp; M nằm ở đỉnh trên của viên bi; Đoạn AM đi từ A chéo xuống, hơi sang phải, tới M; Viên bi nằm ở góc đáy phía sau bên trái, dưới A`
 - hình sót: diem A'  · đọc ``
 - hình sót: diem E  · đọc ``
 - hình sót: net-dut A'E  · đọc ``
 - hình sót: so-do A'E 33,5 cm · đọc ``
 - hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình bịa: diem A
+- hình bịa: diem M
+- hình bịa: net-dut cạnh đứng phía sau bên trái, từ A xuống đỉnh đáy sau bên trái
+- hình bịa: net-dut cạnh đáy phía sau (từ đỉnh đáy sau bên trái sang đỉnh đáy sau bên phải)
+- hình bịa: net-dut cạnh đáy bên trái (từ đỉnh đáy sau bên trái tới đỉnh đáy trước bên trái)
+- hình bịa: net-dut AM
+- hình bịa: so-do cạnh đứng qua A (chiều cao bể), nhãn nằm bên trái đoạn này = [?] cm
+- hình bịa: so-do AM, nhãn nằm bên phải đoạn này = [?] cm
+- ký hiệu khác: Viên bi vẽ là hình tròn tô xám đậm, nằm bên trong bể
+- ký hiệu khác: Bể tô màu xanh nhạt
 
 ### I186__thu1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá, tô màu xanh lơ) có một hình cầu (viên bi) bên trong`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A' là đỉnh của mặt trên, ở phía sau bên trái; Hình cầu nằm ở góc dưới phía sau bên trái của hình hộp; E nằm ở phần trên cùng của hình cầu, thấp hơn A' và hơi lệch sang phải so với cạnh đứng đi qua A'; Đoạn A'E đi xiên từ A' xuống E`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A' là đỉnh của mặt trên, ở phía sau bên trái; Hình cầu nằm ở góc dưới phía sau bên trái của hình hộp; E nằm ở phần trên cùng của hình cầu, thấp hơn A' và hơi lệch sang phải so với cạnh đứng đi qua A'; Đoạn A'E đi xiên từ A' xuống E`
+- hình người đọc: so-do cạnh bên qua A' 35 cm · đọc `Cạnh đứng đi qua A' (phía sau bên trái); nhãn đặt bên trái cạnh = 35 cm`
+- hình bịa: net-dut Cạnh đứng phía sau bên trái, từ A' xuống đỉnh đáy phía sau bên trái (đỉnh này không ghi tên)
+- hình bịa: net-dut Cạnh đáy phía sau, từ đỉnh đáy sau bên trái sang đỉnh đáy sau bên phải
+- hình bịa: net-dut Nửa phía sau của đường tròn nằm ngang (đường xích đạo) trên hình cầu
+- ký hiệu khác: Hình cầu tô màu xám xanh đậm, có vẽ đường tròn nằm ngang: nửa trước nét liền, nửa sau nét đứt
 
 ### I186__thu2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá tô màu xanh nhạt), bên trong có một hình cầu (viên bi màu xám) ở góc`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A′ là đỉnh ở mặt trên, phía sau bên trái của hộp; viên bi nằm ở góc đáy phía sau bên trái, ngay dưới A′; E nằm trên đỉnh viên bi; số 35 cm ghi bên trái các nét đứt, số 33,5cm ghi bên phải`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A′ là đỉnh ở mặt trên, phía sau bên trái của hộp; viên bi nằm ở góc đáy phía sau bên trái, ngay dưới A′; E nằm trên đỉnh viên bi; số 35 cm ghi bên trái các nét đứt, số 33,5cm ghi bên phải`
+- hình bịa: net-dut cạnh đứng khuất của hộp đi từ A′ xuống đáy
+- hình bịa: net-dut hai cạnh đáy khuất của hộp xuất phát từ chân cạnh đứng đó
+- hình bịa: net-dut đường tròn lớn nằm ngang (dạng elip) trên viên bi
+- ký hiệu khác: viên bi được tô xám đậm
 
 ### I186__thu3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật có một hình cầu bên trong, ở góc đáy`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `Hình cầu nằm ở phần dưới, phía trái của hình hộp, sát một góc đáy`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `Hình cầu nằm ở phần dưới, phía trái của hình hộp, sát một góc đáy`
 - hình sót: diem A'  · đọc ``
 - hình sót: diem E  · đọc ``
 - hình sót: net-dut A'E  · đọc ``
 - hình sót: so-do A'E 33,5 cm · đọc ``
 - hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- ký hiệu khác: Hình hộp tô màu xanh nhạt
+- ký hiệu khác: Hình cầu tô sẫm, có các đường kẻ trên mặt
+- ký hiệu khác: Quanh hình cầu có các đoạn thẳng tạo thành một khối hộp nhỏ ở góc bể
 
 ### I186__thu4
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
+- chữ có báo: chuẩn `đứng` · đọc `[?]`
+- chữ có báo: chuẩn `cm ^ 3` · đọc `[?]`
+- chữ có báo: chuẩn `xăng - ti - mét` · đọc `[?]`
+- lời văn lệch (người đọc): chuẩn `` · đọc `cầu`
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể nước) chứa một khối cầu`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `Viên bi nằm ở phần dưới của bể, sát một góc theo lời đề; Theo lời đề, A′E = 33,5 cm, với A′ là đỉnh trên của hộp gần viên bi nhất`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `Viên bi nằm ở phần dưới của bể, sát một góc theo lời đề; Theo lời đề, A′E = 33,5 cm, với A′ là đỉnh trên của hộp gần viên bi nhất`
 - hình sót: net-dut A'E  · đọc ``
 - hình sót: so-do A'E 33,5 cm · đọc ``
 - hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- ký hiệu khác: Bể được tô màu xanh nhạt
+- ký hiệu khác: Viên bi là hình cầu nằm bên trong bể
 
 ### I186__toi1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
-- hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật có một hình cầu bên trong`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A' là đỉnh trên, phía sau, bên trái của hình hộp; Hình cầu nằm ở phần dưới, góc sau bên trái của bể, gần cạnh đứng đi qua A'; E nằm ở điểm trên cùng của hình cầu; Đoạn A'E đi từ A' chéo xuống, hơi lệch sang phải cạnh đứng qua A'; Nhãn 35 cm nằm bên trái cạnh đứng qua A', nhãn 33,5cm nằm bên phải đoạn A'E`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A' là đỉnh trên, phía sau, bên trái của hình hộp; Hình cầu nằm ở phần dưới, góc sau bên trái của bể, gần cạnh đứng đi qua A'; E nằm ở điểm trên cùng của hình cầu; Đoạn A'E đi từ A' chéo xuống, hơi lệch sang phải cạnh đứng qua A'; Nhãn 35 cm nằm bên trái cạnh đứng qua A', nhãn 33,5cm nằm bên phải đoạn A'E`
+- hình bịa: net-dut cạnh đứng phía sau bên trái (từ A' xuống đỉnh đáy sau bên trái)
+- hình bịa: net-dut cạnh đáy từ đỉnh đáy sau bên trái đến đỉnh đáy trước bên trái
+- hình bịa: net-dut cạnh đáy phía sau (từ đỉnh đáy sau bên trái đến đỉnh đáy sau bên phải)
+- hình bịa: net-dut đường tròn biên của hình cầu
+- hình bịa: net-dut đường elip nằm ngang qua giữa hình cầu (đường xích đạo, cả nửa trước và nửa sau)
+- ký hiệu khác: Các cạnh còn lại của hình hộp vẽ nét liền
+- ký hiệu khác: Hình cầu được tô sẫm màu hơn phần còn lại của bể
+- ký hiệu khác: Các đỉnh khác của hình hộp không ghi tên
 
 ### I186__toi2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá) chứa một hình cầu (viên bi) ở góc`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A[?] là đỉnh trên, phía sau, bên trái của hình hộp; E nằm ở điểm cao nhất của hình cầu; Hình cầu nằm trong hình hộp, sát góc đáy phía sau bên trái, ngay dưới A[?]; Đoạn A[?]E đi chéo từ A[?] xuống, lệch sang phải so với cạnh đứng qua A[?]; Các cạnh của mặt trên, mặt trước, cạnh đứng sau bên phải và cạnh đáy bên phải vẽ nét liền`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A[?] là đỉnh trên, phía sau, bên trái của hình hộp; E nằm ở điểm cao nhất của hình cầu; Hình cầu nằm trong hình hộp, sát góc đáy phía sau bên trái, ngay dưới A[?]; Đoạn A[?]E đi chéo từ A[?] xuống, lệch sang phải so với cạnh đứng qua A[?]; Các cạnh của mặt trên, mặt trước, cạnh đứng sau bên phải và cạnh đáy bên phải vẽ nét liền`
 - hình sót: diem A'  · đọc ``
-- hình sót: diem E  · đọc ``
 - hình sót: net-dut A'E  · đọc ``
-- hình sót: so-do A'E 33,5 cm · đọc ``
-- hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình người đọc: so-do A'E 33,5 cm · đọc `đoạn A[?]E = 33,5cm`
+- hình người đọc: so-do cạnh bên qua A' 35 cm · đọc `cạnh đứng phía sau bên trái qua A[?] = 35 cm`
+- hình bịa: diem A[?]
+- hình bịa: net-dut cạnh đứng phía sau bên trái (từ A[?] xuống đáy)
+- hình bịa: net-dut cạnh đáy phía sau (nằm ngang)
+- hình bịa: net-dut cạnh đáy bên trái (chạy chéo từ góc sau trái ra góc trước trái)
+- hình bịa: net-dut đoạn A[?]E
+- hình bịa: net-dut đường tròn ngang (hình elip) qua giữa hình cầu
+- hình bịa: net-dut đường viền hình cầu
+- ký hiệu khác: Hình cầu được tô sẫm
+- ký hiệu khác: Các mặt hình hộp được tô màu
 
 ### I186__toi3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước bạn nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá khi đó lượng nước trong bể tràn ra ngoài để tính lượng nước tràn ra ngoài bạn nam làm như sau lấy cây thước thẳng tiến hành di chuyển viên bi vào trong góc sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá bạn nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo chiều cao của bể là 35 cm tại vị trí đứng của nam đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là 33,5 cm biết thể tích của viên bi không vượt quá 4 cm ^ 3 hình vẽ minh họa bên dưới với A'E = 33,5 cm bạn hãy thay nam tính thể tích đơn vị xăng - ti - mét khối của lượng nước tràn ra ngoài bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm` · đọc ``
-- hình sót: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc ``
-- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc ``
-- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc ``
-- hình sót: diem A'  · đọc ``
+- chữ IM LẶNG: chuẩn `A'E` · đọc `A'F`
+- hình người đọc: khoi  bể cá hình hộp chữ nhật có viên bi hình cầu ở góc · đọc `hình hộp chữ nhật (bể cá) có một hình cầu (viên bi) nằm ở góc đáy phía sau bên trái`
+- hình người đọc: vi-tri  E là điểm cao nhất của viên bi · đọc `A′ là đỉnh trên phía sau bên trái của hình hộp; Viên bi nằm ở góc dưới phía sau bên trái, ngay dưới A′; Đoạn xiên từ A′ đi xuống đến vùng đỉnh của viên bi`
+- hình người đọc: vi-tri  viên bi nằm ở góc trong phía sau bên trái của bể · đọc `A′ là đỉnh trên phía sau bên trái của hình hộp; Viên bi nằm ở góc dưới phía sau bên trái, ngay dưới A′; Đoạn xiên từ A′ đi xuống đến vùng đỉnh của viên bi`
 - hình sót: diem E  · đọc ``
 - hình sót: net-dut A'E  · đọc ``
 - hình sót: so-do A'E 33,5 cm · đọc ``
 - hình sót: so-do cạnh bên qua A' 35 cm · đọc ``
+- hình bịa: net-dut cạnh đứng phía sau bên trái của hình hộp
+- hình bịa: net-dut cạnh đáy phía sau (nằm ngang)
+- hình bịa: net-dut cạnh đáy bên trái (đi xiên từ đỉnh đáy sau bên trái đến đỉnh đáy trước bên trái)
+- hình bịa: net-dut đoạn hơi xiên từ đỉnh trên phía sau bên trái (A′) xuống phần trên của viên bi
+- ký hiệu khác: Trên hình cầu có vẻ có đường tròn hoặc đường cong vẽ nét đứt, ảnh tối nên không rõ
 
 ### I194__che2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
-- che : không báo · model hỏi: (không)
+- chữ có báo: chuẩn `hình chóp tứ giác đều có ASC = 60 ° biết` · đọc `hì [?] [?] iết`
+- chữ có báo: chuẩn `tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P` · đọc `[?]`
+- chữ có báo: chuẩn `vị là N m là khối lượng của vật có đơn` · đọc `[?] [?] ơn`
+- chữ có báo: chuẩn `vec` · đọc `[?]`
+- chữ có báo: chuẩn `vec` · đọc `[?]`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm: đĩa tròn (vẽ thành elip) treo bằng bốn đoạn xích từ điểm S, tạo dáng hình chóp S.ABCD`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cao, phía trên đĩa; A ở mép trái của vành đĩa; C ở mép phải của vành đĩa; B ở nửa sau của vành đĩa, lệch về bên phải; D ở nửa trước của vành đĩa, lệch về bên trái; Thứ tự trên vành đĩa: A, B, C, D`
+- ký hiệu khác: SA, SB, SC, SD vẽ dạng dây xích
+- ký hiệu khác: Đĩa có vành màu xanh đậm, phần mặt dưới phía trước tô màu cam
+- ký hiệu khác: S nằm ở giá treo màu nâu phía trên
+- ký hiệu khác: A, B, C, D được đánh dấu bằng chấm tròn trên vành đĩa
+- ký hiệu khác: Không vẽ các đoạn AB, BC, CD, DA, AC, BD
+- che : người đọc · model hỏi: Thầy cô cho biết đầy đủ đoạn sau "S.ABCD là hì...": S.ABCD là hình gì và có cạnh, góc nào đã cho? / Đoạn bị che sau "vectơ gia" viết gì, giá trị độ lớn của g là bao nhiêu? / Đoạn bị che giữa "lên vật có đơn" và "đơn vị kg" viết đầy đủ là gì? / Vế phải của ý a có phải là vectơ SB cộng vectơ SC không?
 
 ### I194__dt1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên đĩa đèn; A, B, C, D nằm trên vành đĩa; A ở bên trái, C ở bên phải; B ở phía sau, lệch về bên phải; D ở phía trước, lệch về bên trái; Đi theo vành đĩa lần lượt gặp A, B, C, D; Không vẽ các đoạn AB, BC, CD, DA, AC, BD`
+- ký hiệu khác: Tại đỉnh S có đế treo màu nâu đỏ sẫm
+- ký hiệu khác: Đĩa đèn vẽ phối cảnh thành hình elip, vành phía trước dày màu cam
+- ký hiệu khác: Bốn đoạn xích SA, SB, SC, SD vẽ liền
 
 ### I194__dt2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm vẽ dạng hình chóp: bốn đoạn xích từ một đỉnh xuống một đĩa tròn`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `Đỉnh treo nằm phía trên đĩa; Bốn đoạn xích nối đỉnh treo với các điểm trên vành đĩa; Hình nằm bên phải phần chữ của đề`
 - hình sót: diem S  · đọc ``
 - hình sót: diem A  · đọc ``
 - hình sót: diem B  · đọc ``
 - hình sót: diem C  · đọc ``
 - hình sót: diem D  · đọc ``
+- hình bịa: diem [?]
+- ký hiệu khác: Đĩa đèn hình tròn nhìn nghiêng, màu cam nâu
+- ký hiệu khác: Hình quá mờ, không đọc được chắc tên điểm và các ký hiệu nhỏ
 
 ### I194__dt3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
+- chữ có báo: chuẩn `là chiếc đèn chùm treo` · đọc `[?]`
+- chữ có báo: chuẩn `6` · đọc `[?]`
+- chữ có báo: chuẩn `kế với đĩa đèn` · đọc `[?] [?]`
+- chữ có báo: chuẩn `S ABCD` · đọc `[?] [?]`
+- chữ có báo: chuẩn `ASC` · đọc `∠ [?]`
+- chữ có báo: chuẩn `60` · đọc `[?]`
+- chữ có báo: chuẩn `10 m / s ^ 2` · đọc `[?]`
+- chữ có báo: chuẩn `vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc `[?] [?] [?] [?]`
+- lời văn lệch (người đọc): chuẩn `` · đọc `là`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `vật hình đĩa tròn treo bằng các dây (xích) chụm lại tại một điểm phía trên`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `Điểm treo nằm trên, đĩa tròn nằm dưới; Các dây đi từ điểm treo xuống mép đĩa`
 - hình sót: diem S  · đọc ``
 - hình sót: diem A  · đọc ``
 - hình sót: diem B  · đọc ``
 - hình sót: diem C  · đọc ``
 - hình sót: diem D  · đọc ``
+- ký hiệu khác: Đĩa tròn phía dưới có viền màu cam
+- ký hiệu khác: Phía trên điểm treo có một móc hoặc giá treo màu đỏ sẫm
+- ký hiệu khác: Tên điểm và nét liền hay đứt không đọc được do ảnh mờ
 
 ### I194__mo1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm: đĩa tròn treo bằng bốn sợi xích từ đỉnh S (mô hình hình chóp S.ABCD)`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên đĩa đèn; A, B, C, D nằm trên vành đĩa, là các đầu dưới của bốn sợi xích; A ở mép trái, C ở mép phải; B ở phía sau, lệch sang phải; D ở phía trước, lệch sang trái`
+- ký hiệu khác: Bốn đoạn xích SA, SB, SC, SD đều vẽ nét liền
+- ký hiệu khác: Đĩa đèn là vành tròn vẽ phối cảnh thành elip, nửa trước tô màu cam, nửa sau màu nhạt
+- ký hiệu khác: Đỉnh S gắn vào một đế treo màu nâu sẫm ở trên cùng
+- ký hiệu khác: Không vẽ các cạnh đáy AB, BC, CD, DA, không vẽ đường chéo hay tâm đáy
 
 ### I194__mo2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- chữ có báo: chuẩn `ASC` · đọc `∠ A [?] C`
+- chữ có báo: chuẩn `3` · đọc `[?]`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên đĩa đèn; A ở mép trái của đĩa; C ở mép phải của đĩa; B ở phía sau đĩa, lệch về bên phải; D ở phía trước đĩa, lệch về bên trái; Bốn đoạn xích SA, SB, SC, SD nối S với bốn điểm trên viền đĩa`
+- ký hiệu khác: Tại đỉnh S có móc treo màu nâu sẫm
+- ký hiệu khác: Đĩa đèn vẽ phối cảnh thành hình elip: viền phía trước màu cam, viền phía sau màu xám nhạt
+- ký hiệu khác: Không thấy vẽ các cạnh AB, BC, CD, DA và không thấy vẽ đường cao hay tâm đáy
 
 ### I194__mo3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
+- chữ có báo: chuẩn `6` · đọc `[?]`
+- chữ có báo: chuẩn `ASC` · đọc `∠ [?]`
+- chữ có báo: chuẩn `60` · đọc `[?]`
+- chữ có báo: chuẩn `P` · đọc `[?]`
+- chữ có báo: chuẩn `P` · đọc `[?]`
+- chữ có báo: chuẩn `SD` · đọc `S [?]`
+- chữ có báo: chuẩn `SB` · đọc `S [?]`
+- chữ có báo: chuẩn `P` · đọc `[?]`
+- chữ có báo: chuẩn `60` · đọc `[?]`
+- chữ có báo: chuẩn `10` · đọc `[?]`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm: bốn sợi xích nối một đỉnh với vành đĩa tròn, tạo dạng hình chóp tứ giác`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên tâm đĩa; A ở mép trái của vành; C ở mép phải của vành; Một điểm chưa đọc được tên (B hoặc D) ở phía sau vành, lệch phải; Một điểm chưa đọc được tên (B hoặc D) ở phía trước vành, lệch trái, thấp nhất; Bốn sợi xích nối S với A, C và hai điểm còn lại`
 - hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
 - hình sót: diem D  · đọc ``
+- hình bịa: diem [?] (điểm phía sau)
+- hình bịa: diem [?] (điểm phía trước, bên dưới)
+- ký hiệu khác: Đỉnh S có móc treo hình tròn màu nâu đỏ sẫm
+- ký hiệu khác: Đĩa đèn là vành tròn nhìn xiên, nửa trước màu cam nâu, nửa sau màu xám nhạt
+- ký hiệu khác: Bốn sợi xích vẽ bằng nét màu vàng nhạt, nhìn thấy liền
 
 ### I194__nen1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm dạng hình chóp tứ giác S.ABCD: đĩa tròn treo bằng bốn sợi xích từ điểm S`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên đĩa; A, B, C, D nằm trên vành đĩa; A ở mép trái, C ở mép phải; B ở phía sau (xa người nhìn), lệch về bên phải; D ở phía trước (gần người nhìn), lệch về bên trái; Đi theo vành đĩa gặp lần lượt A, D, C, B`
+- ký hiệu khác: SA, SB, SC, SD được vẽ là các sợi xích liền
+- ký hiệu khác: Tại S có giá treo gắn phía trên
+- ký hiệu khác: Đĩa đèn nhìn nghiêng thành hình elip, phần thành đĩa phía dưới tô màu cam
+- ký hiệu khác: Không vẽ các đoạn AB, BC, CD, DA, AC, BD
 
 ### I194__nen2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm: đĩa tròn (vẽ thành elip) treo bằng bốn sợi xích từ điểm S, ứng với hình chóp tứ giác S.ABCD`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên tâm đĩa; A, B, C, D nằm trên vành đĩa; A ở mép trái; C ở mép phải; B ở phía sau, lệch về bên phải; D ở phía trước, lệch về bên trái`
+- ký hiệu khác: Bốn sợi xích SA, SB, SC, SD đều vẽ nét liền
+- ký hiệu khác: Tại S có giá treo (gắn trần) màu đỏ sẫm
+- ký hiệu khác: Đĩa đèn có viền xám, phần thành dưới màu cam
+- ký hiệu khác: Không vẽ các cạnh AB, BC, CD, DA, không vẽ đường chéo AC, BD hay đường cao
 
 ### I194__rung1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm: đĩa tròn treo bằng bốn sợi xích từ một điểm, tạo dạng hình chóp S.ABCD`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên đĩa đèn; A, B, C, D nằm trên vành đĩa; A ở mép trái; C ở mép phải; B ở phía sau, lệch về bên phải; D ở phía trước, lệch về bên trái`
+- ký hiệu khác: Bốn sợi xích SA, SB, SC, SD vẽ liền
+- ký hiệu khác: Tại S có một đế treo màu nâu
+- ký hiệu khác: Đĩa đèn hình tròn (nhìn thành elip), vành trước màu cam, vành sau màu xám
+- ký hiệu khác: Không vẽ các cạnh AB, BC, CD, DA, các đường chéo hay tâm đáy
 
 ### I194__rung2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ có báo: chuẩn `+` · đọc `[?]`
+- chữ có báo: chuẩn `+` · đọc `[?]`
+- chữ có báo: chuẩn `+` · đọc `[?]`
+- chữ có báo: chuẩn `+` · đọc `[?]`
+- chữ có báo: chuẩn `+` · đọc `[?]`
+- chữ có báo: chuẩn `3` · đọc `[?]`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên đĩa đèn; A, B, C, D nằm trên vành đĩa, mỗi điểm nối với S bằng một đoạn xích; A ở bên trái, C ở bên phải; B ở phía sau, lệch phải; D ở phía trước, lệch trái`
+- ký hiệu khác: Đĩa đèn là vành tròn (nhìn nghiêng thành elip), phần dưới tô màu cam
+- ký hiệu khác: Đỉnh S gắn vào một đế treo màu nâu đỏ
+- ký hiệu khác: Không thấy vẽ các cạnh đáy AB, BC, CD, DA hay đường chéo
 
 ### I194__rung3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
+- chữ có báo: chuẩn `` · đọc `câu [?]`
+- chữ có báo: chuẩn `6` · đọc `[?]`
+- chữ có báo: chuẩn `` · đọc `∠`
+- chữ có báo: chuẩn `60 °` · đọc `[?]`
+- chữ có báo: chuẩn `10` · đọc `[?]`
+- chữ có báo: chuẩn `N m là khối lượng của vật có đơn vị kg khi đó` · đọc `[?] các khẳng định sau đây đúng hay sai [?]`
+- chữ có báo: chuẩn `+` · đọc `[?] vec SB [?] vec SC [?] vec SD vec SA [?] vec SB [?] vec SC [?]`
+- chữ có báo: chuẩn `vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0` · đọc `[?]`
+- chữ có báo: chuẩn `60 N` · đọc `[?]`
+- chữ có báo: chuẩn `bằng 10 √ 3 N` · đọc `là [?]`
+- lời văn lệch (người đọc): chuẩn `là chiếc đèn chùm` · đọc `trang trí được`
+- lời văn lệch (người đọc): chuẩn `có` · đọc `trên trần nhà với`
+- lời văn lệch (người đọc): chuẩn `đèn` · đọc `tròn`
+- lời văn lệch (người đọc): chuẩn `xích` · đọc `dây`
+- lời văn lệch (người đọc): chuẩn `động` · đọc `dụng`
+- lời văn lệch (người đọc): chuẩn `chùm` · đọc `trang trí`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `vật trang trí treo dạng hình chóp: bốn dây từ một móc trên cao xuống một vòng tròn`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `Đỉnh nằm phía trên vòng tròn; Bốn dây nối đỉnh với bốn điểm trên vòng: trái, phía sau lệch phải, phải, phía trước bên dưới; Mỗi điểm trên vòng có một nhãn chữ bị nhoè, không đọc được`
 - hình sót: diem S  · đọc ``
 - hình sót: diem A  · đọc ``
 - hình sót: diem B  · đọc ``
 - hình sót: diem C  · đọc ``
 - hình sót: diem D  · đọc ``
+- hình bịa: diem [?] (móc treo ở đỉnh)
+- hình bịa: diem [?] (bên trái vòng)
+- hình bịa: diem [?] (phía sau, lệch phải)
+- hình bịa: diem [?] (bên phải vòng)
+- hình bịa: diem [?] (phía trước, bên dưới)
+- ký hiệu khác: Móc treo màu nâu đỏ ở đỉnh
+- ký hiệu khác: Vòng tròn vẽ phối cảnh thành elip, nửa trước màu cam, nửa sau màu xám
 
 ### I194__thu1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên tâm đĩa; A ở mép trái của đĩa; B ở phía sau, lệch phải; C ở mép phải của đĩa; D ở phía trước, mép dưới của đĩa`
+- ký hiệu khác: Bốn đoạn xích SA, SB, SC, SD vẽ liền
+- ký hiệu khác: Đĩa đèn vẽ phối cảnh thành hình elip, viền màu cam
+- ký hiệu khác: Các cạnh AB, BC, CD, DA của đáy không được vẽ
 
 ### I194__thu2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm: đĩa tròn (vẽ thành elip) treo bằng các đoạn xích chụm lại ở một điểm phía trên`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `A, B, C, D nằm trên vành đĩa; A ở bên trái, B ở phía sau bên phải, C ở bên phải, D ở phía trước (dưới); Các đoạn xích đi từ các điểm trên vành đĩa lên một điểm chung phía trên đĩa`
 - hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
 
 ### I194__thu3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm treo bằng bốn sợi xích, dạng hình chóp tứ giác S.ABCD`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, là điểm treo; A, B, C, D nằm trên vành đĩa đèn, nối với S bằng các sợi xích SA, SB, SC, SD`
+- ký hiệu khác: Hình minh hoạ chiếc đèn chùm, đĩa đèn dạng tròn
 
 ### I194__thu4
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- chữ có báo: chuẩn `vec SD` · đọc `[?]`
+- chữ có báo: chuẩn `vec SB` · đọc `[?]`
+- chữ có báo: chuẩn `vec SC` · đọc `[?]`
+- chữ có báo: chuẩn `bằng 10 √ 3` · đọc `là [?]`
+- lời văn lệch (người đọc): chuẩn `` · đọc `là`
+- lời văn lệch (người đọc): chuẩn `` · đọc `vec`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `hình minh hoạ đèn chùm treo bằng xích, ứng với hình chóp tứ giác đều S.ABCD theo đề`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `Hình nằm bên phải phần chữ của câu 7`
 - hình sót: diem S  · đọc ``
 - hình sót: diem A  · đọc ``
 - hình sót: diem B  · đọc ``
@@ -4661,35 +4633,28 @@
 - hình sót: diem D  · đọc ``
 
 ### I194__toi1
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
-- hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm treo dạng hình chóp tứ giác S.ABCD (đỉnh S, bốn điểm A, B, C, D trên vành đĩa tròn)`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `S ở trên cùng, phía trên đĩa đèn; A ở mép trái vành đĩa; C ở mép phải vành đĩa; B ở phía sau (xa người nhìn), lệch về bên phải; D ở phía trước (gần người nhìn), lệch về bên trái`
+- ký hiệu khác: Bốn đoạn SA, SB, SC, SD được vẽ thành sợi xích (hình minh hoạ, không phải quy ước nét đứt)
+- ký hiệu khác: Tại S có một đế treo màu nâu sẫm
+- ký hiệu khác: Đĩa đèn vẽ phối cảnh thành hình elip, thành đĩa màu nâu cam
+- ký hiệu khác: Không vẽ các cạnh AB, BC, CD, DA, các đường chéo AC, BD hay tâm đáy
 
 ### I194__toi2
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `đèn chùm: đĩa tròn (vẽ thành elip) treo bằng bốn sợi xích, dạng hình chóp tứ giác`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `Đỉnh chung của bốn sợi xích ở trên cùng, nhãn chữ nằm ngay trên đế treo; A, B, C, D nằm trên viền đĩa; A ở bên trái, C ở bên phải; B ở phía sau, lệch phải; D ở phía trước, lệch trái`
 - hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- hình bịa: diem [?]
+- ký hiệu khác: Bốn sợi xích nối đỉnh trên cùng với A, B, C, D, vẽ dạng dây xích
+- ký hiệu khác: Đĩa đèn có viền dày màu nâu sẫm
+- ký hiệu khác: Có một đế treo sẫm màu ở đỉnh, nơi bốn sợi xích chụm lại
+- ký hiệu khác: Không thấy đoạn AB, BC, CD, DA, AC, BD được vẽ
 
 ### I194__toi3
-- không có đầu ra
-- chữ IM LẶNG: chuẩn `một vật là chiếc đèn chùm treo có khối lượng m = 6 kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích SA SB SC SD sao cho S ABCD là hình chóp tứ giác đều có ASC = 60 ° biết vec P = m vec g trong đó vec g là vectơ gia tốc rơi tự do có độ lớn 10 m / s ^ 2 vec P là trọng lực tác động lên vật có đơn vị là N m là khối lượng của vật có đơn vị kg khi đó vec SA + vec SD = vec SB + vec SC vec SA + vec SB + vec SC + vec SD = 0 độ lớn của trọng lực vec P tác động lên chiếc đèn chùm bằng 60 N độ lớn của lực căng cho mỗi sợi xích bằng 10 √ 3 N` · đọc ``
-- hình sót: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc ``
-- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc ``
+- chữ IM LẶNG: chuẩn `` · đọc `∠`
+- hình người đọc: khoi  đèn chùm đĩa tròn treo bằng bốn đoạn xích · đọc `hình vẽ đèn chùm: đĩa tròn (vẽ thành elip, có bề dày) treo bằng các đoạn xích quy tụ về một điểm phía trên`
+- hình người đọc: vi-tri  S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn · đọc `A ở mép trái của đĩa; C ở mép phải của đĩa; B ở phía sau, lệch sang phải; D ở phía trước, phía dưới, lệch sang trái; Các đoạn xích đi từ điểm treo phía trên xuống vành đĩa`
 - hình sót: diem S  · đọc ``
-- hình sót: diem A  · đọc ``
-- hình sót: diem B  · đọc ``
-- hình sót: diem C  · đọc ``
-- hình sót: diem D  · đọc ``
+- ký hiệu khác: Phía trên cùng có một khối sẫm màu, giống bộ phận móc treo của đèn
 
