@@ -108,6 +108,27 @@ test('tách khối cong: hai phần kín, viền mặt cắt trùng sectionOf', 
   }
 });
 
+test('mặt cắt đặc biệt của khối cong: qua trục, qua đỉnh nón, song song trục, song song đường sinh', () => {
+  const base = { center: [0, 0, 0] as Vec3, radius: 3 };
+  const cone = { ...base, kind: 'cone' as const, axis: [0, 0, 1] as Vec3, apex: [0, 0, 4] as Vec3 };
+  const cyl = { ...base, kind: 'cylinder' as const, axis: [0, 0, 1] as Vec3, height: 4 };
+  const cases = [
+    [cone, [1, 0, 0], [0, 0, 0], (Math.PI * 9 * 4) / 6],
+    [cone, [1, 0, 0.3], [0, 0, 4], null],
+    [cone, [4, 0, 3], [0, 0, 0], null],
+    [cyl, [1, 0, 0], [0, 0, 0], (Math.PI * 9 * 4) / 2],
+    [cyl, [1, 0, 0], [1.5, 0, 0], null],
+  ] as const;
+  for (const [s, n, p, half] of cases) {
+    const u = unit(n);
+    const parts = must(splitSurface(s, { n: u, d: dot(u, p) }));
+    parts.forEach(closed);
+    assert.ok(volume(parts[0]) > 0 && volume(parts[1]) > 0);
+    // lưới 96 đường sinh: hai nửa bằng nhau, hụt khối tròn chưa tới 0,2 %
+    if (half) for (const part of parts) assert.ok(Math.abs(volume(part) - half) <= 2e-3 * half, `${volume(part)} != ${half}`);
+  }
+});
+
 test('thứ tự vẽ: phần phía xa trước, trong mỗi phần mặt quay lưng trước', () => {
   let done = 0;
   worlds(73, (w, i) => {
