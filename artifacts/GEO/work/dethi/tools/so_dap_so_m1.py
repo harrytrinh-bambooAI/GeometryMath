@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bộ ca so đáp số trả lời ngắn của M1-STORY.md mục 4. Phiên bản: v1.00 · (BA) Celine.
+"""Bộ ca so đáp số trả lời ngắn của M1-STORY.md mục 4. Phiên bản: v1.01 · (BA) Celine (thêm SA-54, SA-55).
 Chạy: python3 artifacts/GEO/work/dethi/tools/so_dap_so_m1.py
 Cột A = bản chép sang Python của AnswerCompare.value + same (đọc mã Java, KHÔNG chạy Java).
 Cột B = gọi thật hàm compare() của solutions/check_solutions.py (CauSoDapAn là bản viết lại Java của nó)."""
@@ -156,6 +156,8 @@ CASES = [
     ('50%', '0,5', 0, C, 'phần trăm: thầy cô quyết'),
     ('2π', '6,28', 1, C, 'biểu thức π chưa làm tròn'),
     ('', '2', 0, S, 'bỏ trống: 0 điểm'),
+    ('12 cm3', '12', 0, D, 'cm3 có khoảng trắng: mã Java hiện đọc thành 123'),
+    ('12cm^3', '12', 0, D, 'cm^3 viết liền: mã Java hiện đọc thành 12^3 = 1728'),
 ]
 
 if __name__ == '__main__':

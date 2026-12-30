@@ -1,12 +1,12 @@
 # Bản mock 1: đề trắc nghiệm từ kho, giao, em làm trên app, máy chấm
-Phiên bản: v1.01 · 2026-12-31 · (BA) Celine, nghiệm thu (PO) Mia · thẻ K-GEOEX3, K-GEOEX4 · nguồn: `KE-HOACH.md` v1.00, `HIEN-TRANG.md` v1.00, đọc mã (không chạy app) · chưa được Harry duyệt, chưa viết mã
+Phiên bản: v1.02 · 2026-12-31 · (BA) Celine · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5 · nguồn: `KE-HOACH.md` v1.01, `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · 5 story trả lại cần nghiệm thu lại · chưa được Harry duyệt, chưa viết mã
 
 ## 0. Đọc trước
 - Viết tắt: `S/` = `app/server/src/main/java/vn/geo/server/` · `W/` = `app/web/src/features/` · **thư viện** = 3.650 câu (`lego_item`) · **ngân hàng** = 1.774 câu máy sinh (`exam_bank_item`).
 - Từ dùng: **đề** = bộ đề đã duyệt (`exam_set`) · **bài giao** = đề giao cho một lớp · **lượt làm** = một em làm một bài giao · **công bố** = giờ em được xem điểm, đáp án, lời giải · **chờ thầy cô** = máy không tự kết luận đúng / sai.
 - M1 chỉ có ba loại câu: một đáp án (TN), đúng / sai 4 ý (ĐS), trả lời ngắn (TLN). Một mã đề. Không tự luận, ảnh, AI.
 - Dạng "Dev xác nhận" là gợi ý kỹ thuật; kết quả người dùng thấy (G/W/T) mới là tiêu chí.
-- Dữ liệu mẫu cho mọi G/W/T: lớp `11A-thử`, thầy `GV-1`, em `HS-1`, `HS-2`; đề `Đ-1` gồm 2 TN × 1,0 (đáp án B, C), 1 ĐS × 4,0 (đáp án Đ,S,Đ,S), 2 TLN × 2,0 (đáp án `0,5`; `1,41` làm tròn); tổng 10; thời gian 15 phút; mở 08:00, hạn 09:00, công bố 09:00.
+- Dữ liệu mẫu cho mọi G/W/T: lớp `11A-thử`, thầy `GV-1`, em `HS-1`, `HS-2`; đề `Đ-1` gồm 2 TN × 1,0 (đáp án B, C), 1 ĐS × 4,0 (đáp án Đ,S,Đ,S), 2 TLN × 2,0 (đáp án `0,5`; `1,41` làm tròn); tổng 10; thời gian 15 phút; mở 08:00, hạn 09:00, công bố 09:02 (= hạn nộp + 120 giây, BR-P1).
 
 Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `A01-FC1` (luồng lỗi).
 
@@ -25,84 +25,155 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 | MSG-DT-10 | Hết hạn làm bài. |
 | MSG-DT-11 | Câu này chờ thầy cô xem. |
 | MSG-DT-12 | Điểm tạm tính: còn {n} câu chờ thầy cô. |
+| MSG-DT-13 | Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được. |
+| MSG-DT-14 | Đáp án này do AI giải, tài liệu gốc không ghi. Thầy cô kiểm trước khi duyệt đề. |
+| MSG-DT-15 | Còn {n} câu đáp án do AI chưa kiểm. Đánh dấu "Tôi đã kiểm đáp án" rồi duyệt. |
+| MSG-DT-16 | Đề này đang giao cho lớp {lớp}, hạn {giờ, ngày}. Công bố ở lớp này có thể để lộ đáp án cho lớp kia. |
+| MSG-DT-17 | Giờ công bố sớm nhất là {giờ, ngày} (hạn nộp + 2 phút). |
+| MSG-DT-18 | Bài đã công bố đáp án, không gia hạn được. |
+| MSG-DT-19 | Thầy cô chưa công bố điểm. |
 
 ## 2. Story
 ### US-DT-A01 · Lấy câu từ hai kho vào đề
-**Luồng chính:** thầy mở `/gv/ra-de` → chọn nguồn "Thư viện" (lọc chuyên đề, loại câu, chữ trong đề) hoặc "Ngân hàng" (theo ma trận đang có) → chọn câu → câu được chép nguyên vào mã đề.
+**Luồng chính:** thầy mở `/gv/ra-de` → chọn nguồn "Thư viện" (chỉ có khi bật công tắc thư viện, F04) (lọc chuyên đề, loại câu, chữ trong đề) hoặc "Ngân hàng" (theo ma trận đang có) → chọn câu → câu được chép nguyên vào mã đề.
 **Luồng lỗi:** lọc không ra câu → danh sách trống, giữ bộ lọc; thiếu câu → MSG-DT-01; kho chưa nạp → nguồn đó mờ, ghi "Kho chưa nạp".
-- **A01-SC1** Given thư viện đã nạp; When GV-1 lọc "Oxyz" + "Trả lời ngắn"; Then chỉ thấy TLN Oxyz còn dùng được (luật A03), mỗi câu ghi tên nguồn, mức "chưa gắn".
+- **A01-SC1** Given công tắc thư viện bật, thư viện đã nạp; When GV-1 lọc "Oxyz" + "Trả lời ngắn"; Then chỉ thấy TLN Oxyz còn dùng được (luật A03), mỗi câu ghi tên nguồn, mức "chưa gắn".
 - **A01-SC2** Given đề đã duyệt có câu thư viện X; When kho sửa chữ / đáp án của X rồi nạp lại; Then đề, màn em làm và điểm vẫn theo bản chép.
 - **A01-SC3** Given ma trận `TN-THPT-764`; When chọn "Ngân hàng"; Then đề có 12 TN, 4 ĐS, 6 TLN, 1 mã.
+- **A01-SC4** Given câu TN thư viện có phương án A–D; When thêm vào đề; Then đề, màn duyệt và màn em làm giữ đúng thứ tự A–D của kho (M1 không đảo).
 - **A01-FC1** Given câu X đã trong đề; When thêm X lần nữa; Then không thêm, nút ghi "Đã có trong đề".
 - **Dữ liệu:** `lego_item` (format, stem, parts, choices, answer, solution, source_label, has_figure), lời giải từng bước (đáp án AI khi nguồn không ghi), nhãn chuyên đề `M`; `exam_bank_item.body`.
 - **Dùng lại:** `S/content/internal/lego/repo/LegoCatalogRepository.java`, `S/exam/internal/domain/Assembler.java`, `ExamSetService`, `exam_variant.body` (cùng hình dạng `cau[]`), `W/s5e2/ExamFormPage.tsx`.
 - **Thêm:** API liệt kê / lọc thư viện cho đề (hiện chỉ tìm qua phiên soạn đề); hàm đổi câu thư viện sang `cau[]` (bỏ tiền tố "A. " trong `choices`, giữ thứ tự A–D; ĐS 4 ý a–d); đáp án chuẩn = đáp án nguồn, thiếu thì `final` của lời giải và gắn "đáp án AI".
 
 ### US-DT-A02 · Lập, xem, đổi câu, duyệt đề
-**Luồng chính:** đặt tên, số câu và điểm mỗi câu từng phần, thời gian (phút, số nguyên 5–180) → máy lắp hoặc thầy chọn tay → xem trước như em thấy → đổi câu → duyệt.
-**Luồng lỗi:** tổng ≠ 10 → MSG-DT-02; thiếu câu → MSG-DT-01, không lấy câu ngoài kho / bộ lọc; đổi câu khi không còn câu thay → MSG-DT-01, giữ câu cũ.
+**Luồng chính:** đặt tên, số câu và điểm mỗi câu từng phần, thời gian (phút, số nguyên 5–180) → máy lắp hoặc thầy chọn tay → **Xem trước** (như em thấy) hoặc **Màn duyệt** (từng câu kèm đáp án) → đổi câu, sửa yêu cầu làm tròn → đánh dấu đã kiểm đáp án AI → duyệt.
+**Luồng lỗi:** tổng ≠ 10 → MSG-DT-02; thiếu câu → MSG-DT-01, không lấy câu ngoài kho / bộ lọc; đổi câu khi không còn câu thay → MSG-DT-01, giữ câu cũ; còn câu đáp án AI chưa kiểm → MSG-DT-15.
+"Đáp án AI" = đáp án (hoặc ít nhất một ý của câu ĐS) do AI giải vì tài liệu gốc không ghi.
 - **A02-SC1** Given đề nháp Đ-1; When xem trước; Then thấy đúng chữ, công thức, thứ tự phương án như màn em làm; đáp án chỉ hiện khi thầy bật "Xem đáp án".
 - **A02-SC2** Given đề nháp; When đổi câu 2; Then câu 2 thành câu khác cùng loại, điểm giữ nguyên, câu khác không đổi.
-- **A02-SC3** Given đề tổng 10; When duyệt; Then nhãn "Giáo viên đã duyệt", không đổi câu được nữa.
+- **A02-SC3** Given đề tổng 10, mọi câu đáp án AI đã đánh dấu; When duyệt; Then nhãn "Giáo viên đã duyệt", không đổi câu, đáp án, yêu cầu làm tròn được nữa.
+- **A02-SC4** Given đề nháp; When mở Màn duyệt; Then mỗi câu hiện đáp án đúng (ĐS: từng ý); câu TLN hiện thêm "Làm tròn: Có / Không" và "Số chữ số thập phân" (điền sẵn theo đề), thầy sửa được và giá trị đã sửa là giá trị máy chấm dùng.
+- **A02-SC5** Given câu 1 đáp án AI; When mở Màn duyệt; Then tại câu có MSG-DT-14 và ô "Tôi đã kiểm đáp án" chưa đánh dấu; When đánh dấu; Then lưu người và giờ, mở lại đề vẫn còn dấu. Câu có đáp án của tài liệu không có ô này.
 - **A02-FC1** Given tổng 9,5; When duyệt; Then MSG-DT-02, đề vẫn nháp.
-- **Dữ liệu:** như A01; `exam_set` (status, params), `exam_variant`.
+- **A02-FC2** Given còn 1 câu đáp án AI chưa đánh dấu; When duyệt (nút hoặc API); Then từ chối, MSG-DT-15 với n = 1, đề vẫn nháp.
+- **A02-FC3** Given đã đánh dấu câu 2; When đổi câu 2 sang một câu đáp án AI; Then ô của câu mới chưa đánh dấu, duyệt bị chặn như FC2.
+- **A02-FC4** Given câu TLN chọn "Làm tròn: Có"; When để trống số chữ số hoặc gõ số âm / không nguyên rồi duyệt; Then báo tại ô, đề vẫn nháp.
+- **Dữ liệu:** như A01; `exam_set` (status, params), `exam_variant`; theo câu: đáp án AI, người / giờ đã kiểm, làm tròn, số chữ số.
 - **Dùng lại:** `ExamFormService` (ràng buộc), `Replacer`, `/api/exams`, `/preview`, `/{id}/replace`, `/{id}/approve`, `W/s5e2/ExamSetPage.tsx`.
 - **Thêm:** lập đề không ma trận (thư viện; `matrix_code` đặt giá trị riêng, Dev xác nhận); số mã đề khoá ở 1; loại ma trận `CK2-L11` khỏi M1 (có 2 câu tự luận).
 
 ### US-DT-A03 · Lọc câu không dùng được, ghi nguồn
-**Luồng chính:** kho chỉ trả câu qua bốn luật loại, theo thứ tự: (L1) đề cần hình; (L2) đáp án lệch, đề tự mâu thuẫn hoặc cờ `nghi-dap-an-nguon-sai`, `de-mau-thuan`, `nhieu-dap-an`, `de-thieu-du-kien`, `khong-giai-duoc`, `can-hinh`; (L3) TN ≠ 4 phương án, ĐS ≠ 4 ý; (L4) không có đáp án máy đọc được.
+**Luồng chính:** kho chỉ trả câu qua bốn luật loại, theo thứ tự: (L1) đề cần hình: `has_figure = true` (có hay không có tệp hình), hoặc `has_figure = false` mà chữ đề / ý / phương án có "hình vẽ", "hình bên" hay "hình minh hoạ sơ đồ" (chữ "hình minh hoạ" đơn thuần không tính); (L2) đáp án lệch, đề tự mâu thuẫn hoặc cờ `nghi-dap-an-nguon-sai`, `de-mau-thuan`, `nhieu-dap-an`, `de-thieu-du-kien`, `khong-giai-duoc`, `can-hinh`; (L3) TN ≠ 4 phương án, ĐS ≠ 4 ý; (L4) không có đáp án máy đọc được.
 **Luồng lỗi:** tệp so đáp án / lời giải chưa nạp → không coi là "sạch": nguồn thư viện đóng.
-- **A03-SC1** Given thư viện đã nạp; When mở nguồn "Thư viện"; Then đầu danh sách ghi số câu bị loại theo từng lý do, khớp script mục 6.
+- **A03-SC1** Given thư viện đã nạp; When mở nguồn "Thư viện"; Then đầu danh sách ghi số câu bị loại theo từng lý do, và số còn dùng được là 2.194 (TN 1.523, ĐS 320, TLN 351), khớp script mục 6.
 - **A03-SC2** Given câu có lời giải hoặc đáp án AI; When duyệt đề hoặc xem lời giải sau công bố; Then có nhãn "AI soạn".
 - **A03-FC1** Given câu `has_figure = true` (kể cả có `figure_file`); When lọc hoặc tìm theo mã; Then không hiện, không thêm được vào đề.
+- **A03-FC2** Given câu `oxd5-61` (đề ghi "hình vẽ bên", không có hình); When lọc, tìm theo mã hoặc thêm bằng API; Then không hiện, không thêm được.
 - **Dữ liệu:** `has_figure`, `figure_file`, cờ lời giải, `solutions/COMPARE.jsonl` (trạng thái `lech`), `choices`, `parts`.
 - **Dùng lại:** `LegoStepSolutions.blocksAnswer`, `answerMatch` (`LegoAnswerMatch`), nhãn nguồn `origin`, `source_label`.
-- **Thêm:** bộ lọc L1–L4 ở máy chủ (không lọc ở web). L1 rộng hơn KE-HOACH vì app chưa phát tệp hình (mục 7, V1).
+- **Thêm:** bộ lọc L1–L4 ở máy chủ (không lọc ở web). phát tệp hình để M2 (KE-HOACH Q1).
 
 ### US-DT-B01 · Giao đề cho lớp
-**Luồng chính:** `/gv/bai-co-cham` → chọn đề đã duyệt, lớp của mình, giờ mở, hạn nộp, thời gian làm (mặc định theo đề), giờ công bố (mặc định = hạn nộp) → giao. Trắc nghiệm không hỏi rubric, không hỏi chế độ chấm.
-**Luồng lỗi:** đề nháp → MSG-DT-03; lớp người khác → không thấy (NOT_FOUND); giờ mở ≥ hạn, hạn ≤ bây giờ, công bố < hạn → báo tại ô, không tạo bài; lớp lưu trữ → không có trong danh sách chọn.
+**Luồng chính:** `/gv/bai-co-cham` → chọn đề đã duyệt, lớp của mình, giờ mở, hạn nộp, thời gian làm (mặc định theo đề), giờ công bố (mặc định và sớm nhất = hạn nộp + 120 giây, BR-P1) → giao. Trắc nghiệm không hỏi rubric, không hỏi chế độ chấm.
+**Luồng lỗi:** đề nháp → MSG-DT-03; lớp người khác → không thấy (NOT_FOUND); giờ mở ≥ hạn, hạn ≤ bây giờ → báo tại ô, không tạo bài; công bố < hạn + 120 giây → MSG-DT-17; lớp lưu trữ → không có trong danh sách chọn.
+**Sửa bài đã giao:** chưa em nào bắt đầu → sửa được mọi trường, cùng luật kiểm như khi giao. Đã có em bắt đầu → chỉ hai việc: (1) gia hạn (hạn mới muộn hơn hạn cũ), chỉ khi bài **chưa từng công bố**; (2) đổi giờ công bố, không sớm hơn hạn + 120 giây. Đề và thời gian làm không đổi.
 - **B01-SC1** Given Đ-1 đã duyệt; When giao cho 11A-thử như dữ liệu mẫu; Then HS-1 thấy bài trong "Bài cần làm"; trước 08:00 chỉ có tên, lớp, giờ mở, hạn (MSG-DT-04).
-- **B01-SC2** Given đã có em bắt đầu; When thầy sửa bài giao; Then chỉ kéo dài được hạn, lùi muộn hơn giờ công bố; không đổi đề, không rút ngắn thời gian.
+- **B01-SC2** Given đã có em bắt đầu, hạn 09:00, công bố 09:02, bây giờ 08:30; When đổi hạn thành 09:30; Then hạn = 09:30 và giờ công bố tự thành 09:32.
+- **B01-SC3** Given hạn 09:00, thầy đặt công bố 10:00; When gia hạn tới 09:30; Then công bố vẫn 10:00; gia hạn tới 10:30 thì công bố thành 10:32.
+- **B01-SC4** Given thầy không sửa ô giờ công bố, hạn 09:00; Then bài được tạo với công bố 09:02.
+- **B01-SC5** Given Đ-1 đang giao cho lớp `11B-thử`, hạn 10:00; When giao Đ-1 cho 11A-thử công bố 09:02; Then hiện MSG-DT-16, thầy bấm "Vẫn giao" mới tạo bài (mặc định BA, mục 11 Q-BA1).
 - **B01-FC1** Given đề nháp; When gọi API giao; Then 409 + MSG-DT-03, không có bài giao.
-- **Dữ liệu:** `graded_assignment` (class, exam_set_id, exam_code, due_at, release_mode, release_at) + cần thêm giờ mở, số phút.
+- **B01-FC2** Given đã có em bắt đầu; When đổi đề, đổi thời gian làm, đổi giờ mở hoặc rút ngắn hạn (kể cả bằng API); Then 409, bài giữ nguyên.
+- **B01-FC3** Given hạn 09:00; When đặt công bố 09:01:59 (giao hoặc sửa); Then MSG-DT-17, không lưu.
+- **B01-FC4** Given bài đã công bố lúc 09:02 (kể cả thầy đã rút); When gia hạn; Then 409 + MSG-DT-18.
+- **Dữ liệu:** `graded_assignment` (class, exam_set_id, exam_code, due_at, release_mode, release_at) + cần thêm giờ mở, số phút, **lần công bố đầu** (để biết đã từng công bố).
 - **Dùng lại:** `/api/v1/teacher/graded-assignments`, `ExamSetGuard.requireAssignable`, `ownedClass`, `W/s5e4/assign/GradedPage.tsx`.
-- **Thêm:** chỗ chọn đề; bỏ bắt buộc rubric khi đề không có tự luận (cột `rubric_version_id` đang `NOT NULL`; Dev xác nhận sửa bảng này hay bảng riêng); giờ mở, số phút; mặc định `at_time` = hạn nộp.
+- **Thêm:** chỗ chọn đề; bỏ bắt buộc rubric khi đề không có tự luận (cột `rubric_version_id` đang `NOT NULL`; Dev xác nhận sửa bảng này hay bảng riêng); giờ mở, số phút.
 
 ### US-DT-B02 · Em làm đề trên điện thoại / iPad
 **Luồng chính:** mở bài → "Bắt đầu" (đồng hồ chạy) → đọc câu, chọn A–D / bấm Đúng–Sai từng ý / gõ đáp số (có phím `√ π a / - ,`) → nhảy giữa câu, thấy câu chưa làm → "Nộp bài" → xác nhận.
 **Luồng lỗi:** chưa đến giờ → MSG-DT-04; quá hạn chưa bắt đầu → MSG-DT-10; đã nộp → MSG-DT-09; không thuộc lớp → NOT_FOUND.
-- **B02-SC1** Given 08:10; When HS-1 bắt đầu Đ-1; Then thấy 5 câu đủ chữ và công thức, chưa câu nào có đáp án chọn sẵn.
+- **B02-SC1** Given 08:10; When HS-1 bắt đầu Đ-1; Then thấy 5 câu đủ chữ và công thức, không câu nào cần hình (M1), chưa câu nào có đáp án chọn sẵn.
 - **B02-SC2** Given câu 3 (ĐS) còn thiếu một ý và câu 5 trống; When bấm "Nộp bài"; Then MSG-DT-05 với n = 2 (câu ĐS thiếu ≥ 1 ý tính là chưa làm); "Huỷ" quay lại bài.
 - **B02-SC3** Given đã nộp; When mở lại trên máy bất kỳ; Then thấy MSG-DT-08, không sửa được.
-- **B02-FC1** Given đã nộp; When gửi thêm đáp án bằng API; Then 409 + MSG-DT-09, điểm không đổi.
+- **B02-SC4** Given HS-1 đang làm trên điện thoại; When mở bài trên iPad cùng tài khoản; Then cùng một lượt, cùng đồng hồ, cùng đáp án đã lưu; không có lượt thứ hai.
+- **B02-FC1** Given đã bấm nộp; When gửi thêm đáp án bằng API (dù chưa tới hạn riêng + 120 giây); Then 409 + MSG-DT-09, điểm không đổi.
+- **Giới hạn ghi cho thầy cô:** "một em một lượt" tính theo tài khoản; vào lớp bằng tên không mật khẩu thì không chứng minh được ai đang cầm máy.
 - **Dữ liệu:** bản em được nhận (mục 5); lượt làm (em, bài, bắt đầu, hạn riêng, nộp); đáp án theo câu / ý (chuỗi em gõ tối đa 40 ký tự).
 - **Dùng lại:** `GradedAssignmentService.studentList()` (đang trả `statement = null` với bộ đề), ô đáp số và kiểu chọn của `S/assignment/internal/service/ChoiceService.java` (không dùng luật nhiều lượt thử của nó).
 - **Thêm:** bảng lượt làm + đáp án (UNIQUE em + bài); API bắt đầu / lưu / nộp; màn làm bài.
 
 ### US-DT-B03 · Giờ làm và mất mạng
 **Luồng chính:** hạn riêng = sớm hơn của (bắt đầu + số phút) và hạn nộp, do máy chủ tính; mỗi lần đổi đáp án tự lưu trong ≤ 3 giây; hết giờ tự nộp bản đã lưu.
-**Luồng lỗi:** mất mạng → MSG-DT-06, làm tiếp, có mạng thì gửi lại (lũy đẳng theo câu); bản tới sau hạn riêng ≤ 120 giây được nhận, ghi "nộp muộn"; > 120 giây bị bỏ, giữ bản máy chủ đã có.
+**Luồng lỗi:** mất mạng → MSG-DT-06, làm tiếp, có mạng thì gửi lại (lũy đẳng theo câu); bản tự lưu tới khi chưa đủ 120 giây sau hạn riêng được ghi và chấm lại (cả khi đã tự nộp), ghi "nộp muộn"; từ giây thứ 120 trở đi bị bỏ, giữ bản máy chủ đã có (BR-P2). Em đã **bấm** "Nộp bài" thì khoá ngay, không có cửa sổ 120 giây (B02-FC1).
 - **B03-SC1** Given bắt đầu 08:10, 15 phút; When đóng app, mở lại 08:18; Then còn 7 phút, đáp án đã lưu còn nguyên.
 - **B03-SC2** Given bắt đầu 08:55, hạn 09:00; Then đồng hồ còn 5 phút.
 - **B03-SC3** Given mất mạng 08:12–08:20 có chọn 2 câu; When có mạng lại 08:20; Then 2 câu được lưu, MSG-DT-06 tắt.
 - **B03-SC4** Given hạn riêng 08:25, em tắt máy; Then bài tự nộp với bản đã lưu; mở lại thấy MSG-DT-07.
-- **B03-FC1** Given hạn riêng 08:25; When bản lưu tới 08:28; Then bị từ chối, điểm tính theo bản đã lưu.
+- **B03-SC5** Given hạn riêng 08:25, bài đã tự nộp với câu 1 sai; When 08:26:30 bản lưu chọn đúng câu 1 tới; Then được ghi, điểm chấm lại, bài ghi "nộp muộn", thầy thấy điểm mới.
+- **B03-FC1** Given hạn riêng 08:25; When bản lưu tới 08:27:00 hoặc muộn hơn; Then bị từ chối, điểm tính theo bản đã lưu.
 - **B03-FC2** Given đổi giờ máy em lùi 1 giờ; Then thời gian còn lại không tăng.
 - **Dữ liệu:** bắt đầu, hạn riêng, giờ máy chủ, số thứ tự bản lưu (bản cũ không đè bản mới), cờ nộp muộn.
 - **Dùng lại:** cách gửi lại lũy đẳng `W/s5e4/submit/draft.ts`, `requestKey` của `ChoiceService`.
 - **Thêm:** tự nộp khi hết giờ (job hoặc chốt ở lần đọc đầu sau hạn; Dev xác nhận, kết quả như SC4); hàng đợi gửi trên máy em; mở máy thứ hai dùng chung một lượt, bản lưu sau cùng thắng.
 
-### US-DT-B04 · Không lộ đáp án trước công bố
-**Luồng chính:** API học sinh dựng dữ liệu theo **danh sách trường được phép** (mục 5), không lọc bớt từ `exam_variant.body`.
-**Luồng lỗi:** em gọi API giáo viên (`/api/exams/**`, `/api/v1/teacher/lego/**`) → 403 / NOT_FOUND.
-- **B04-SC1** Given Đ-1 đang mở; When soát mọi phản hồi mạng của HS-1 (danh sách, bắt đầu, lưu, nộp); Then không có trường nào trong danh sách cấm (mục 5), không có đúng / sai từng câu.
-- **B04-SC2** Given đã nộp, trước 09:00; Then chỉ có MSG-DT-08.
-- **B04-SC3** Given công bố 09:00; When 08:59:59 gọi API kết quả; Then từ chối, dù đồng hồ máy em là 09:05.
+### US-DT-B04 · Không lộ đáp án trước công bố, khoá AI khi đang làm
+**Luồng chính:** API học sinh dựng dữ liệu theo **danh sách trường được phép** (mục 5), không lọc bớt từ `exam_variant.body`. Em có **lượt làm mở** thì máy chủ từ chối mọi đường ở bảng dưới, trước khi gọi AI, không trừ hạn mức AI.
+**Luồng lỗi:** em gọi API giáo viên → 403 / NOT_FOUND; gọi đường bị khoá → 409 + MSG-DT-13 (màn hiện đúng chữ này, không hiện nội dung cũ).
+**Lượt làm mở** (BR-K1) = em đã bấm "Bắt đầu", chưa bấm "Nộp bài", và giờ máy chủ < hạn riêng + 120 giây. **Mở khoá** (BR-K2): bấm nộp → ngay; hết giờ (tự nộp) → đúng mốc hạn riêng + 120 giây, vì tới lúc đó em còn gửi được bản muộn; **bỏ dở** (tắt máy, đóng app, đăng xuất, mất mạng) → không mở sớm, như hết giờ; chưa bấm "Bắt đầu" → không khoá. Nhiều bài: còn một lượt mở là còn khoá. Máy chủ tự tính từ giờ, không chờ job; tắt công tắc làm đề giữa chừng vẫn khoá tới mốc.
+- **B04-SC1** Given Đ-1 đang mở; When soát mọi phản hồi mạng của HS-1 (danh sách, bắt đầu, lưu, nộp, trạng thái bài); Then không có trường nào trong danh sách cấm (mục 5), không có đúng / sai từng câu, không có điểm; phản hồi nộp chỉ có trạng thái, giờ nộp, giờ công bố.
+- **B04-SC2** Given đã nộp, trước 09:02; Then chỉ có MSG-DT-08 với giờ 09:02.
+- **B04-SC3** Given công bố 09:02; When 09:01:59 gọi API kết quả; Then từ chối, dù đồng hồ máy em là 09:05.
+- **B04-SC4** Given HS-1 vừa bấm "Nộp bài"; When mở tự học và gõ đề; Then chạy bình thường.
+- **B04-SC5** Given hạn riêng 08:25, HS-1 không nộp; When hỏi đáp lúc 08:27:00; Then trả lời bình thường.
+- **B04-SC6** Given HS-2 cùng lớp chưa bấm "Bắt đầu"; When hỏi đáp; Then trả lời bình thường.
+- **B04-SC7** Given HS-1 đang làm; When soát đề đang nhận; Then không có tên nguồn, tên tệp, số trang, mã kho; thầy cô mở cùng đề thì thấy tên nguồn.
 - **B04-FC1** Given token học sinh; When gọi `GET /api/exams/{id}`; Then không nhận được nội dung đề.
-- **Dữ liệu:** `release_at`, vai trò, thành viên lớp.
-- **Dùng lại:** `Roles.require` ở `ExamSetService`, `LegoSessionService` (đã chỉ cho giáo viên); `@NoStore`.
-- **Thêm:** DTO học sinh riêng; test quét khoá JSON. Câu trong đề không phải `problem_version` nên khoá lời giải cũ (`AnswerGuard`) không phủ: xem V5.
+- **B04-FC2** Given HS-1 có lượt mở; When tự học bằng cách gõ đề; Then 409 + MSG-DT-13, không tạo bài tự học, không gọi AI.
+- **B04-FC3** Given lượt mở; When chụp đề (đọc chữ từ ảnh) hoặc mở lại bài tự học cũ; Then 409 + MSG-DT-13.
+- **B04-FC4** Given lượt mở; When hỏi về một bài đang được giao; Then 409 + MSG-DT-13.
+- **B04-FC5** Given lượt mở; When xin gợi ý bất kỳ mức nào, hoặc mở lại gợi ý đã xem; Then 409 + MSG-DT-13.
+- **B04-FC6** Given lượt mở; When mở / xem lời giải ở bài giao, bộ bài, bài đã chấm hoặc kết quả bài nộp; Then 409 + MSG-DT-13.
+- **B04-FC7** Given lượt mở; When hỏi đáp kiến thức hoặc mở nguồn của câu trả lời; Then 409 + MSG-DT-13.
+- **B04-FC8** Given lượt mở; When xem bài thư viện, gợi ý hoặc lời giải thư viện; Then 409 + MSG-DT-13.
+- **B04-FC9** Given hạn 09:00, công bố 09:02; When trước 09:02:00 gọi API kết quả (em đã nộp, chưa nộp hay không làm); Then từ chối, không điểm, đáp án, lời giải.
+- **B04-FC10** Given lượt mở; When đọc lại câu trả lời AI cũ (nhật ký hỏi đáp, "câu hỏi của em", một câu trả lời theo mã); Then 409 + MSG-DT-13.
+- **B04-FC11** Given lượt mở; When mở bài luyện, bấm "Kiểm tra" hoặc xem kết quả bài luyện; Then 409 + MSG-DT-13 (mặc định BA, mục 11 Q-BA2).
+- **B04-FC12** Given lượt mở; When mở khám phá hình / hình mẫu; Then 409 + MSG-DT-13 (mặc định BA, mục 11 Q-BA3).
+- **B04-FC13** Given hạn riêng 08:25, HS-1 tắt máy lúc 08:12, 08:20 đăng nhập máy khác; When hỏi đáp; Then 409 + MSG-DT-13.
+- **B04-FC14** Given bài trắc nghiệm chưa công bố; When gọi đường lời giải bài có chấm hoặc kết quả bài nộp (đường cũ) với mã bài này; Then NOT_FOUND, không có nội dung đề.
+
+**Mọi đường em gọi được AI hoặc xem lời giải / gợi ý** (`S/` như mục 0; đọc mã 31/12, chưa chạy):
+
+| # | Đường API | Mã | Em thấy | Khi có lượt mở | Ca |
+|---|---|---|---|---|---|
+| K01 | `POST /api/v1/student/self-study` | `content/internal/web/GeometryController` → `SelfStudyService.create` (AI) | hình, lời giải cho đề em gõ | chặn | FC2 |
+| K02 | `POST …/self-study/ocr` | `SelfStudyService.ocr` (AI) | chữ đề đọc từ ảnh | chặn | FC3 |
+| K03 | `GET …/self-study/{assignmentId}` | `SelfStudyService.get` | bài tự học cũ | chặn | FC3 |
+| K04 | `POST /api/v1/student/assignments/{id}/questions` | `TrackingService.ask` (AI) | trả lời câu hỏi em gõ tự do | chặn | FC4 |
+| K05 | `GET /api/v1/questions/{id}/answer` | `TrackingService.answer` | câu trả lời cũ | chặn | FC10 |
+| K06 | `GET /api/v1/student/qa-log` | `TrackingService.log` | nhật ký hỏi đáp | chặn | FC10 |
+| K07 | `GET /api/v1/student/qa/mine` | `knowledge/internal/kb/history/web/QaHistoryController` | hỏi đáp kiến thức cũ | chặn | FC10 |
+| K08 | `POST /api/v1/student/kb-qa` | `KbQaService.ask` (AI) | trả lời kiến thức | chặn | FC7 |
+| K09 | `GET …/kb-qa/{interactionId}/source` | `KbQaService.source` | đoạn tài liệu nguồn | chặn | FC7 |
+| K10 | `POST /api/v1/student/assignments/{id}/hints/{level}` | `tracking/internal/web/FigureEventController` → `learning/…/HintService` (AI) | gợi ý | chặn | FC5 |
+| K11 | `GET …/assignments/{id}/help` | `learning/internal/web/HelpController` → `SolutionService.state` | gợi ý đã xem | chặn | FC5 |
+| K12 | `POST …/assignments/{id}/solution/open` | `SolutionService.open` | lời giải | chặn | FC6 |
+| K13 | `GET …/assignments/{id}/solution` | `AssignmentService.mySolution` | lời giải | chặn | FC6 |
+| K14 | `GET …/assignment-sets/{id}/items/{position}/solution` | `AssignmentSetService.studentSolution` | lời giải | chặn | FC6 |
+| K15 | `GET …/assignments/{id}/solution-labels` | `content/internal/solution/web/SolutionController` | lời giải ghim kèm nhãn | chặn | FC6 |
+| K16 | `GET …/graded-assignments/{id}/solution` | `ReturnService.solution` | lời giải bài đã trả | chặn | FC6, FC14 |
+| K17 | `GET /api/v1/submissions/{id}/result` | `ReturnService.result` | kết quả bài nộp ảnh | chặn | FC6, FC14 |
+| K18 | `GET /api/v1/student/library/{id}`, `…/hint`, `…/solution` | `content/internal/library/web/LibraryController` | đề, gợi ý, lời giải thư viện | chặn | FC8 |
+| K19 | `GET /api/v1/student/practice-sets/{id}`, `…/result`; `GET …/{id}/choices`; `POST …/practice-items/{id}/attempts`, `…/choice-attempts` | `PracticeService`, `ChoiceService` | gợi ý sau khi sai, đúng / sai, đáp số chuẩn, lời giải | chặn (Q-BA2) | FC11 |
+| K20 | `GET /api/v1/geometry/templates`, `POST …/{code}/scene` (màn `/hs/kham-pha/:code`, `/hs/hinh-mau/:code`) | `SceneService.templateScene` (máy dựng hình, không AI) | hình theo số em nhập, đo được | chặn với học sinh, giáo viên không đổi (Q-BA3) | FC12 |
+
+**Không chặn:** `GET …/assignments/{id}/scene`, `…/plane` (hình của bài đã giao, không sinh lời giải); `GET /api/v1/lectures/*` (bài giảng soạn sẵn); nộp ảnh bài làm và đọc chữ ảnh của chính em (`/api/v1/submissions*`, chỉ chép chữ, đề xuất chấm chỉ thầy thấy). **Chỉ giáo viên** (em nhận 403, không cần thêm khoá): `/api/v1/subjects/*/solve|render`, `…/teacher/**` (gồm lego, thư viện, xem thử hỏi đáp), `/api/exams/**`, `/api/copilot/**`.
+**Không chặn được:** AI ngoài app, tài khoản khác, em đã nộp đọc đề cho bạn.
+- **Dữ liệu:** `release_at`, vai trò, thành viên lớp, lượt làm (bắt đầu, hạn riêng, nộp).
+- **Dùng lại:** `Roles.require`; `@NoStore`; kiểu bộ lọc chặn đường của `aigateway/internal/web/ClassAiSwitchFilter` (hiện chỉ khớp đường K04).
+- **Thêm:** DTO học sinh riêng; test quét khoá JSON; một phép kiểm "em có lượt mở" dùng chung cho K01–K20; test liệt kê mọi đường `/api/v1/student/**` để đường mới phải được xếp chặn / không chặn.
 
 ### US-DT-D01 · Máy chấm một đáp án và đúng / sai
 **Luồng chính:** khi nộp (hoặc tự nộp) máy chủ chấm theo mục 3, lưu điểm từng câu, từng ý; không gọi AI.
@@ -116,15 +187,22 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 - **Thêm:** hàm chấm thuần (BigDecimal) + bảng ca; hiện chưa có hàm thang ĐS.
 
 ### US-DT-D02 · Chấm trả lời ngắn nhiều cách viết
-**Luồng chính:** chuẩn hoá chữ em gõ và đáp án theo BR-C1–C4 → ra **đúng / sai / chờ thầy cô**. Thầy bấm "Chấp nhận cách viết này" (hoặc "Không chấp nhận") trên một câu chờ → áp cho mọi em cùng câu, cùng bài giao, cùng chữ sau chuẩn hoá.
+**Luồng chính:** chuẩn hoá chữ em gõ và đáp án theo BR-C1–C4 → ra **đúng / sai / chờ thầy cô**. Thầy cô bấm "Chấp nhận cách viết này" trên một câu **chờ hoặc sai** (hoặc "Không chấp nhận" trên câu chờ) → áp cho mọi em cùng câu, cùng bài giao, cùng chữ sau chuẩn hoá; điểm tính lại; ghi người, giờ, kết quả trước / sau; bấm lại thì quyết định sau cùng thắng.
 **Luồng lỗi:** không đọc được, nhập sai cú pháp → chờ (MSG-DT-11), không tự cho 0; bỏ trống → 0.
 - **D02-SC1** Given đáp án `0,5`; When em gõ `1/2`, `0,5`, `0.5`; Then đều đúng.
 - **D02-SC2** Given đáp án `a√2/2`; When em gõ `√2a/2`; Then đúng.
-- **D02-SC3** Given đề làm tròn 2 chữ số, đáp án `1,41`; When `1,4142`; Then sai.
+- **D02-SC3** Given đề làm tròn 2 chữ số, đáp án `1,41`; When `1,4142`; Then sai, thầy cô vẫn thấy nút "Chấp nhận cách viết này".
 - **D02-SC4** Given 3 em gõ `50%`; When thầy chấp nhận một lần; Then cả 3 được điểm, tổng tính lại, ghi ai / lúc nào.
+- **D02-SC5** Given 2 em gõ `1,4142` đang bị chấm sai (đề làm tròn, đáp án `1,41`); When thầy cô chấp nhận một lần; Then cả 2 được điểm câu, tổng tính lại, ghi ai / lúc nào / sai → đúng.
+- **D02-SC6** Given đáp án `1/3`, đề không yêu cầu làm tròn; When em gõ `0,33`; Then chờ thầy cô (MSG-DT-11), không đúng, không sai.
+- **D02-SC7** Given câu chờ; When thầy cô bấm "Không chấp nhận"; Then mọi em cùng chữ thành sai, 0 điểm câu, ghi ai / lúc nào.
+- **D02-SC8** Given đáp án `12`; When em gõ `12 cm3` hoặc `12cm^3`; Then đúng (không đọc thành 123 hay 1.728).
 - **D02-FC1** Given `1,2,3`; Then chờ, điểm câu chưa cộng, tổng "tạm tính".
-- **Dữ liệu:** đáp án chuẩn, cờ "làm tròn" + số chữ số của từng câu (suy từ đề, thầy sửa được khi duyệt), danh sách cách viết đã chấp nhận.
+- **D02-FC2** Given giáo viên khác; When gọi API chấp nhận; Then NOT_FOUND, điểm không đổi.
+- **D02-FC3** Given ô trả lời bỏ trống; Then 0 điểm, không có nút chấp nhận.
+- **Dữ liệu:** đáp án chuẩn, cờ "làm tròn" + số chữ số của từng câu (suy từ đề, thầy sửa được khi duyệt (A02-SC4)), danh sách cách viết đã chấp nhận.
 - **Dùng lại:** `CauSoDapAn` (`S/content/internal/lego/service/`, biến a x y z, `sqrt`, `pi`) làm nền; `AnswerCompare` / `AnswerExpr` **không đạt** nếu dùng nguyên (mục 4).
+- **Lỗi có thật, đã tái hiện 31/12** (chạy Java đúng biểu thức của `S/content/internal/service/AnswerExpr.stripUnits`, không chạy cả app): `12 cm3` → `123`; `12cm^3` → `12^3` = 1.728. Nguyên nhân: mẫu `cm[²³]?` chỉ ăn chữ "cm", để lại `3` / `^3`. Ca SA-54, SA-55.
 - **Thêm:** so ba kết quả theo BR-C; bộ ca mục 4 là test chấp nhận (100 %).
 
 ### US-DT-E01 · Thầy cô xem kết quả đề
@@ -132,49 +210,63 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 **Luồng lỗi:** giáo viên khác → NOT_FOUND; chưa ai nộp → bảng trống, tỉ lệ "—".
 - **E01-SC1** Given HS-1 đã nộp, HS-2 chưa bắt đầu; Then HS-1 "9,00", HS-2 "Chưa bắt đầu", không có điểm 0.
 - **E01-SC2** Given 2 em đã nộp; Then tỉ lệ câu = số bài đúng / số bài đã nộp; câu chờ không tính đúng cũng không tính sai, ghi số chờ.
-- **E01-SC3** Then danh sách xếp theo tên lớp học, không có thứ hạng, không nút xếp theo điểm (PO-04).
+- **E01-SC3** Then danh sách học sinh theo thứ tự danh sách lớp, không có thứ hạng, không nút xếp theo điểm (PO-04).
 - **E01-FC1** Given GV khác; When gọi API kết quả; Then NOT_FOUND.
 - **Dữ liệu:** lượt làm, đáp án, điểm, thành viên lớp.
 - **Dùng lại:** bố cục Kết quả lớp (`W/s3e3/`), quyền chủ lớp của `GradedAssignmentService`.
 - **Thêm:** API + màn kết quả theo đề (màn cũ đọc dữ liệu bài luyện, không đọc đề).
 
 ### US-DT-E02 · Công bố và em xem bài
-**Luồng chính:** đến giờ công bố em thấy điểm tổng, từng câu, đáp án em chọn, đáp án đúng, lời giải có nhãn nguồn. Thầy bấm "Rút công bố" → em về lại MSG-DT-08; bấm công bố lại (đặt giờ mới ≥ bây giờ).
-**Luồng lỗi:** chưa đến giờ → MSG-DT-08; không làm bài → sau công bố thấy đề, đáp án, "Chưa làm", không điểm; câu chờ → MSG-DT-11 + MSG-DT-12.
-- **E02-SC1** Given 09:00; When HS-1 mở; Then 9,00 và câu 2 ghi "Em chọn D · Đáp án C".
+**Luồng chính:** đến giờ công bố (BR-P1) em thấy điểm tổng, từng câu, đáp án em chọn, đáp án đúng, lời giải có nhãn nguồn. Thầy bấm "Rút công bố" → em thấy MSG-DT-19; công bố lại: đặt giờ mới ≥ bây giờ và ≥ hạn nộp + 120 giây. Đã từng công bố thì không gia hạn được nữa (BR-P3).
+**Luồng lỗi:** chưa đến giờ → MSG-DT-08 (em đã nộp); giờ công bố lại sớm hơn mốc → MSG-DT-17; không làm bài → sau công bố thấy đề, đáp án, "Chưa làm", không điểm; câu chờ → MSG-DT-11 + MSG-DT-12.
+- **E02-SC1** Given 09:02; When HS-1 mở; Then 9,00 và câu 2 ghi "Em chọn D · Đáp án C".
 - **E02-SC2** Given còn 1 câu chờ; Then tổng ghi "tạm tính", câu đó không ghi đúng / sai.
 - **E02-SC3** Given đã công bố; When thầy rút; Then lần tải kế tiếp của em không còn điểm, đáp án.
+- **E02-SC4** Given đã rút; When thầy công bố lại "ngay" (sau 09:02); Then em thấy lại điểm, đáp án, lời giải.
+- **E02-FC2** Given hạn 09:00; When đặt công bố lại 09:01; Then MSG-DT-17, trạng thái không đổi.
 - **E02-FC1** Given chưa công bố; When gọi API kết quả; Then không trả điểm, đáp án, lời giải.
 - **Dữ liệu:** `release_at`, điểm, bản chép đề (kèm lời giải lúc duyệt).
 - **Dùng lại:** `W/s5e4/return/ResultPage.tsx`, lịch công bố (PO-22).
 - **Thêm:** kết quả cho bài không có ảnh nộp; công bố theo cả bài (đường cũ trả từng bài nộp).
 
 ### US-DT-F04 · Công tắc riêng cho làm đề
-**Luồng chính:** `geo.dethi.quiz.enabled` (`GEO_DETHI_QUIZ_ENABLED`, mặc định `false` mọi môi trường prod) bật tạo đề từ thư viện, giao trắc nghiệm, làm, chấm, kết quả.
+**Luồng chính:** hai công tắc, mặc định `false` mọi môi trường prod. `geo.dethi.quiz.enabled` (`GEO_DETHI_QUIZ_ENABLED`): giao trắc nghiệm, làm, chấm, kết quả. `geo.dethi.library.enabled` (`GEO_DETHI_LIBRARY_ENABLED`): nguồn "Thư viện" khi tạo đề (liệt kê, lọc, thêm, đổi câu); chỉ có tác dụng khi công tắc làm đề cũng bật.
 **Luồng lỗi:** tắt giữa lúc em đang làm → API 404, máy em giữ bản đang gõ; bật lại trong hạn thì gửi được.
 - **F04-SC1** Given tắt; Then menu ẩn, mọi API mới trả 404, không job nào chạy.
 - **F04-SC2** Given bật `quiz`, tắt `geo.s5.grading.enabled`; Then làm đề chạy; `/nop-bai`, rubric, hàng chờ vẫn 404.
 - **F04-SC3** Given có bài đã nộp; When tắt rồi bật; Then bài và điểm còn nguyên.
+- **F04-SC4** Given quiz bật, library tắt; When GV-1 tạo đề; Then chỉ còn nguồn "Ngân hàng".
+- **F04-SC5** Given đề đã duyệt có câu thư viện; When tắt library; Then đề giữ nguyên, vẫn giao, làm, chấm, công bố được.
+- **F04-SC6** Given đề nháp đã có câu thư viện; When tắt library; Then câu giữ nguyên, không thêm / đổi thêm câu thư viện.
 - **F04-FC1** Given tắt; When mở đường dẫn màn bằng tay; Then trang "không có tính năng".
+- **F04-FC2** Given library tắt; When gọi API liệt kê hoặc thêm câu thư viện vào đề; Then 404, đề không đổi.
 - **Dữ liệu:** cấu hình; danh sách tính năng gửi cho web.
 - **Dùng lại:** kiểu `@ConditionalOnProperty` + `FeatureGate` (`W/s5e4/index.tsx`), `application.yml` mục chặng 5.
-- **Thêm:** khoá mới; tách đường giao / xem bài của học sinh khỏi điều kiện `geo.s5.grading.enabled` (hiện gắn cả `GradedAssignmentController`). `/gv/ra-de` hiện không sau cờ: phần ngân hàng giữ nguyên, phần thư viện theo cờ mới.
+- **Thêm:** khoá mới; tách đường giao / xem bài của học sinh khỏi điều kiện `geo.s5.grading.enabled` (hiện gắn cả `GradedAssignmentController`). `/gv/ra-de` hiện không sau cờ: phần ngân hàng giữ nguyên, phần thư viện theo `geo.dethi.library.enabled`. Công tắc theo cả môi trường, không theo lớp: DT-1 "ngoài đội chỉ dùng ngân hàng" thực hiện bằng cách tắt ở môi trường cho người ngoài đội.
 
 ## 3. Luật chấm
 | Mã | Luật | Nguồn |
 |---|---|---|
 | BR-S1 | TN: đúng = điểm câu; sai = 0 | KE-HOACH D01(1); `materials/de-thi/README.md` dòng 41 |
 | BR-S2 | ĐS theo số ý đúng 0 / 1 / 2 / 3 / 4: 0 / 0,1 / 0,25 / 0,5 / 1,0 × điểm câu | `ma-tran/TN-THPT-764.json` `thang_diem_y`; README dòng 41. Mức 0 ý = 0: suy ra |
-| BR-S3 | TLN: đúng = điểm câu; sai = 0; không có điểm một phần | README dòng 41 (× 0,5). "Không điểm một phần": **cần xác nhận**, mặc định vậy |
-| BR-S4 | Bỏ trống câu / ý = 0 và ý đó không tính là đúng; không trừ điểm | TN: KE-HOACH D01(1). Ý ĐS trống, không trừ điểm: **cần xác nhận**, mặc định vậy |
+| BR-S3 | TLN: đúng = điểm câu; sai = 0; không có điểm một phần | README dòng 41 (× 0,5); PO Q6 |
+| BR-S4 | Bỏ trống câu / ý = 0 và ý đó không tính là đúng; không trừ điểm | KE-HOACH D01(1); PO Q6 |
 | BR-S5 | Điểm chuẩn: TN 0,25 · ĐS 1,0 · TLN 0,5 (đề TN THPT); đề khác thầy đặt | `TN-THPT-764.json` |
 | BR-S6 | Tổng điểm đề = 10 | `ExamFormService` (MSG_10); README `tong_diem` cố định |
-| BR-S7 | Giữ đủ chữ số thập phân cho từng câu; chỉ làm tròn **tổng** tới 2 chữ số, nửa lên (6,125 → 6,13); hiện dấu phẩy | **cần xác nhận**, mặc định vậy |
+| BR-S7 | Giữ đủ chữ số thập phân cho từng câu; chỉ làm tròn **tổng** tới 2 chữ số, nửa lên (6,125 → 6,13); hiện dấu phẩy | PO Q5 |
 | BR-S8 | Câu chờ chưa cộng; tổng = phần đã chấm, ghi "tạm tính" | KE-HOACH E02(4) |
 | BR-C1 | Chuẩn hoá: bỏ khoảng trắng đầu cuối và quanh phép tính; bỏ `$`, `{,}`; `,` = `.` = thập phân; `−`,`–` = `-`; `sqrt(` = `√`, `pi` = `π`; bỏ "X =" đầu chuỗi; bỏ đơn vị ở CUỐI: mm, cm, dm, m (kèm ², ³, ^2, ^3, 2, 3), `°`, "độ"; không đổi đơn vị | KE-HOACH D02(1); BA đề xuất |
-| BR-C2 | Đề không yêu cầu làm tròn: đúng khi bằng giá trị (sai số tương đối ≤ 1e-9; có `a` thì so tại nhiều giá trị a), ngược lại sai. Ngoại lệ: em gõ số thập phân mà đáp án là số thập phân vô hạn (1/3, √2/2, π) thì không tự cho đúng: lệch ≤ 0,01 → **chờ**, hơn → sai | **cần xác nhận**, mặc định vậy (mã đang dùng dung sai 0,01, PO-66 cho soát lời giải, không phải chấm em) |
-| BR-C3 | Đề yêu cầu làm tròn d chữ số: đúng khi số em viết bằng đáp án (cho phép thêm số 0); số thập phân khác → sai; biểu thức chưa làm tròn → chờ | KE-HOACH D02(2); phần "biểu thức → chờ": **cần xác nhận** |
+| BR-C2 | Đề không yêu cầu làm tròn: đúng khi bằng giá trị (sai số tương đối ≤ 1e-9; có `a` thì so tại nhiều giá trị a), ngược lại sai. Ngoại lệ: em gõ số thập phân mà đáp án là số thập phân vô hạn (1/3, √2/2, π) thì không tự cho đúng: lệch ≤ 0,01 → **chờ**, hơn → sai | PO Q3 (mã đang dùng dung sai 0,01, PO-66 cho soát lời giải, không phải chấm em) |
+| BR-C3 | Đề yêu cầu làm tròn d chữ số: đúng khi số em viết bằng đáp án (cho phép thêm số 0); số thập phân khác (kể cả thừa chữ số) → sai, thầy cô được chấp nhận; biểu thức chưa làm tròn → chờ | KE-HOACH D02(2); PO Q4. Phần "biểu thức → chờ": mặc định BA, không tự cho điểm, không tự cho 0 |
 | BR-C4 | Chờ (không tự cho 0): không phân tích được, hai giá trị, hỗn số, hai số cách nhau bởi khoảng trắng, `1.000` khi đáp án ≥ 1000, `%`, chia cho 0, thiếu `a` | KE-HOACH D02(3) |
+
+### 3b. Luật công bố
+| Mã | Luật |
+|---|---|
+| BR-P1 | Giờ công bố ≥ hạn nộp + 120 giây; mặc định đúng mức này. Máy chủ chỉ trả điểm, đáp án, lời giải khi giờ máy chủ ≥ giờ công bố, giờ công bố ≥ hạn nộp + 120 giây, và chưa bị rút; kiểm ở mỗi lần đọc, mọi API |
+| BR-P2 | Bản tự lưu tới khi giờ máy chủ < hạn riêng + 120 giây được nhận; từ mốc đó bị bỏ. Hạn riêng ≤ hạn nộp nên không bản nào được nhận sau giờ công bố sớm nhất |
+| BR-P3 | Bài đã từng công bố: không gia hạn, không mở lượt mới, kể cả khi đã rút |
+| BR-P4 | Đổi hạn hoặc đổi / đặt lại giờ công bố phải qua BR-P1 |
 
 ## 4. Bộ ca so đáp số trả lời ngắn (test chấp nhận của D02)
 Chạy lại: `python3 artifacts/GEO/work/dethi/tools/so_dap_so_m1.py`. **A** = `AnswerCompare.value` + `same` (bản chép Python do đọc mã Java, chưa chạy Java). **B** = `compare()` của `check_solutions.py` (chạy thật; `CauSoDapAn.java` là bản viết lại, chưa đối chiếu từng ca trên Java). Chữ **đậm** = mã hiện chưa đáp ứng. Ca bỏ trống không qua hàm so.
@@ -234,8 +326,10 @@ Chạy lại: `python3 artifacts/GEO/work/dethi/tools/so_dap_so_m1.py`. **A** = 
 | SA-51 | `50%` | `0,5` |  | chờ | chờ | chờ | phần trăm: thầy cô quyết |
 | SA-52 | `2π` | `6,28` | có | chờ | **đúng** | chờ | biểu thức π chưa làm tròn |
 | SA-53 | `` | `2` |  | sai | sai | sai | bỏ trống: 0 điểm |
+| SA-54 | `12 cm3` | `12` |  | đúng | **sai** | đúng | cm3 có khoảng trắng: mã Java đọc thành 123 |
+| SA-55 | `12cm^3` | `12` |  | đúng | **sai** | đúng | cm^3 viết liền: mã Java đọc thành 12^3 = 1.728 |
 
-Tổng 53 ca · A chưa đáp ứng 23 · B chưa đáp ứng 13
+Tổng 55 ca · A chưa đáp ứng 25 · B chưa đáp ứng 13
 
 ## 5. Trạng thái bài làm và ai thấy gì
 | Trạng thái | Vào khi | Em thấy | Thầy của lớp thấy | Máy chủ nhận |
@@ -243,30 +337,32 @@ Tổng 53 ca · A chưa đáp ứng 23 · B chưa đáp ứng 13
 | Chưa mở | trước giờ mở | tên, lớp, giờ mở, hạn | đề, đáp án; 0 bài | không |
 | Đã mở, chưa bắt đầu | tới giờ mở | thêm số phút, số câu, nút "Bắt đầu" | "Chưa bắt đầu" | bắt đầu |
 | Đang làm | bấm "Bắt đầu" | đề, đáp án của mình, đồng hồ | "Đang làm" (chưa cho điểm) | lưu, nộp |
-| Mất mạng | máy không gửi được | như đang làm + MSG-DT-06 | vẫn "Đang làm" (máy chủ không biết) | bản tới trễ ≤ 120 giây sau hạn riêng |
-| Hết giờ | qua hạn riêng | MSG-DT-07 | "Đã nộp (hết giờ)" | chỉ bản trễ ≤ 120 giây |
-| Đã nộp | bấm nộp / tự nộp | MSG-DT-08 | điểm, từng câu, câu chờ | không (MSG-DT-09) |
-| Đã công bố | tới `release_at` | điểm, đáp án đúng, lời giải | như trên + nút rút | không |
-| Không làm | quá hạn, chưa bắt đầu | MSG-DT-10; sau công bố xem đề + đáp án | "Không làm" | không |
+| Mất mạng | máy không gửi được | như đang làm + MSG-DT-06 | vẫn "Đang làm" (máy chủ không biết) | bản tới trước hạn riêng + 120 giây |
+| Hết giờ | qua hạn riêng | MSG-DT-07 | "Đã nộp (hết giờ)" | chỉ bản tới trước hạn riêng + 120 giây; khoá AI tới mốc đó |
+| Đã nộp | bấm nộp / tự nộp | MSG-DT-08 (đã rút công bố: MSG-DT-19) | điểm, từng câu, câu chờ | bấm nộp: không (MSG-DT-09); tự nộp: bản muộn theo BR-P2 |
+| Đã công bố | tới giờ công bố, sớm nhất hạn nộp + 120 giây (BR-P1) | điểm, đáp án đúng, lời giải | như trên + nút rút | không |
+| Không làm | quá hạn, chưa bắt đầu | MSG-DT-10; sau công bố (≥ hạn nộp + 120 giây) xem đề + đáp án | "Không làm" | không |
 
-**Trường ĐƯỢC gửi về máy em trước công bố:** bài (id, tên, lớp, giờ mở, hạn, số phút, giờ công bố, giờ máy chủ, hạn riêng, trạng thái); câu (số thứ tự, mã câu mờ của bài giao, loại, điểm, chữ đề, phương án A–D, chữ 4 ý, yêu cầu làm tròn); đáp án em đã lưu. Trước "Bắt đầu" không gửi câu nào.
+**Trường ĐƯỢC gửi về máy em trước công bố:** bài (id, tên, lớp, giờ mở, hạn, số phút, giờ công bố hiệu lực, giờ máy chủ, hạn riêng, trạng thái); câu (số thứ tự, mã câu mờ của bài giao, loại, điểm, chữ đề, phương án A–D, chữ 4 ý, yêu cầu làm tròn); đáp án em đã lưu. Trước "Bắt đầu" không gửi câu nào. Lưu và nộp chỉ trả trạng thái, giờ máy chủ, giờ công bố.
 **CẤM gửi trước công bố:** `dap_an`, `dap_so`, `dap_so_hien`, `dap_so_engine`, `answer`, `final`, `first_final`, `solution`, `parts[].steps`, `huong_dan_cham`, `y[].dung`, `y[].gia_tri_dung`, `y[].so`, `lua_chon[].dung`, `loi`, `nhieu`, `flag`, `check`, `note`, `confidence`, `answerMatch`; `id_cau` / mã kho, `mau_cau`, `bien_the`, `seed`; `source_label`, tên tệp, trang; `muc_do`, `do_kho`, `yccd`, `dang`; điểm đạt, đúng / sai, thống kê lớp.
 
 ## 6. Số câu còn dùng được cho bản 1
-Lệnh: `python3 artifacts/GEO/work/dethi/tools/dem_cau_m1.py` (chỉ đọc tệp kho trong repo, chạy 31/12; đếm ở tệp nguồn, chưa đối chiếu bảng đã nạp).
+Lệnh: `python3 artifacts/GEO/work/dethi/tools/dem_cau_m1.py` (chỉ đọc tệp kho trong repo, script v1.01 chạy 31/12; đếm ở tệp nguồn, chưa đối chiếu bảng đã nạp).
 
 | Thư viện (không tính 891 tự luận) | TN | ĐS | TLN | Cộng |
 |---|---|---|---|---|
 | Tổng | 1.883 | 413 | 463 | 2.759 |
 | Loại: cần hình, thiếu tệp hình (L1a) | 261 | 50 | 62 | 373 |
 | Loại: đáp án lệch / mâu thuẫn / cờ chặn (L2, sau L1a) | 33 | 17 | 18 | 68 |
-| Còn theo đúng chữ KE-HOACH A03 | 1.589 | 346 | 383 | 2.318 |
+| Còn sau L1a, L2 | 1.589 | 346 | 383 | 2.318 |
 | Loại nốt: có tệp hình nhưng app chưa hiện được (L1b) | 59 | 25 | 32 | 116 |
-| **Dùng được cho bản 1 (mặc định)** | **1.530** | **321** | **351** | **2.202** |
+| Loại nốt: đề nhắc hình vẽ / hình bên / sơ đồ mà không có hình (L1c) | 7 | 1 | 0 | 8 |
+| **Dùng được cho bản 1** | **1.523** | **320** | **351** | **2.194** |
 
 - L3, L4 không loại thêm câu nào (7 câu không có đáp án đọc được đều đã rơi ở L1a / L2).
-- Theo chuyên đề (2.202): khối đa diện, Oxyz chiếm phần lớn; script in bảng chuyên đề ở mức 2.318 (khối đa diện 1.493 · Oxyz 686 · tròn xoay 69 · lý thuyết 54 · không nhãn 16); ở mức 2.202 chưa tách theo chuyên đề.
-- Trong 2.318: 962 câu lời giải do AI (cả bài hoặc một phần); 194 câu đáp án dựa vào AI; 164 TLN đề có chữ "làm tròn"; 31 đáp án TLN `AnswerCompare` không đọc được nguyên văn.
+- Theo chuyên đề (2.194): khối đa diện 1.419 · Oxyz 647 · tròn xoay 67 · lý thuyết 52 · không nhãn 9.
+- Trong 2.194: 933 câu lời giải do AI (cả bài hoặc một phần); 194 câu đáp án dựa vào AI (bỏ hết thì còn 2.000); 143 TLN đề có chữ "làm tròn"; 31 đáp án TLN `AnswerCompare` không đọc được nguyên văn.
+- Lệch với PO (2.195): PO chỉ trừ 7 câu TN ghi "hình vẽ / hình bên"; script loại thêm 1 câu ĐS `ck5-w30` ("Hình minh hoạ sơ đồ một ngôi nhà", các ý hỏi điểm A, H, F, G chỉ có trên hình) theo đúng Q1 "loại mọi câu cần hình".
 
 | Ngân hàng (còn dùng được theo chủ đề) | TN | ĐS | TLN |
 |---|---|---|---|
@@ -277,31 +373,20 @@ Theo chủ đề (TN/ĐS/TLN): đạo hàm 61/12/72 · dãy số 57/0/57 · đ�
 ## 7. Điểm vênh giữa KE-HOACH và mã
 | # | Vênh | Đã xử lý trong story |
 |---|---|---|
-| V1 | A01 / B02 đòi "đủ hình", A03 chỉ loại câu thiếu tệp. App không phát tệp hình (`LegoViews.FIGURE_NOTICE`), 128 tệp nằm ở `materials/input-raw/` bị `.gitignore`, không có trong nhánh làm việc | L1 loại mọi câu cần hình |
+| V1 | A01 / B02 đòi "đủ hình", A03 chỉ loại câu thiếu tệp. App không phát tệp hình (`LegoViews.FIGURE_NOTICE`), 128 tệp nằm ở `materials/input-raw/` bị `.gitignore`, không có trong nhánh làm việc | L1 loại mọi câu cần hình (PO Q1) |
 | V2 | B01 "đã nhận `exam_set_id`" đúng, nhưng bắt buộc rubric, chế độ chấm, chỉ có hạn nộp: không có giờ mở, số phút | B01 "Thêm" |
 | V3 | F04 "công tắc không kéo theo nộp ảnh": giao bài và danh sách bài của em đang nằm sau `geo.s5.grading.enabled` | F04 |
-| V4 | D02 "có sẵn `AnswerCompare`": dung sai 0,01, không đọc biểu thức theo `a`, chỉ lấy giá trị đầu, `12 cm3` thành 123; trượt 23 / 53 ca. Đường `check_solutions` trượt 13 / 53 | D02 |
-| V5 | B04(2)(3) "tự học, hỏi đáp AI không trả đáp án câu đang trong bài": câu của đề không phải `problem_version`, không có cách khớp chữ em tự gõ với câu trong đề | chỉ bảo đảm API không phát đáp án; hỏi Q7 |
+| V4 | D02 "có sẵn `AnswerCompare`": dung sai 0,01, không đọc biểu thức theo `a`, chỉ lấy giá trị đầu, `12 cm3` thành 123, `12cm^3` thành 1.728 (đã tái hiện); trượt 25 / 55 ca. Đường `check_solutions` trượt 13 / 55 | D02 |
+| V5 | B04(2)(3) "tự học, hỏi đáp AI không trả đáp án câu đang trong bài": câu của đề không phải `problem_version`, không có cách khớp chữ em tự gõ với câu trong đề | không khớp chữ: khoá cả đường theo lượt làm mở (B04, PO Q7) |
 | V6 | A02 "có sẵn ma trận": chỉ cho ngân hàng (cần mức độ); thư viện chưa có đường lập đề, chưa có API liệt kê | A01, A02 "Thêm" |
 | V7 | E01 "màn Kết quả lớp", E02 `/ket-qua`: viết cho bài luyện và bài nộp ảnh | E01, E02 "Thêm" |
 | V8 | Ma trận `CK2-L11` (KE-HOACH DT-4 7 + 3) có tự luận, M1 chưa có | ẩn ở M1 |
 
-## 8. Câu hỏi cho PO (chưa trả lời thì theo mặc định)
-| # | Câu hỏi | Mặc định | Tin cậy |
-|---|---|---|---|
-| Q1 | Bản 1 loại luôn 116 câu có tệp hình, hay thêm việc phát hình (M, ảnh cắt từ sách, liên quan H-10)? | Loại; phát hình để bản 2 | cao |
-| Q2 | Câu chỉ có đáp án AI (194) có cho vào đề? | Cho, nhãn "đáp án AI" ở màn duyệt để thầy kiểm | vừa |
-| Q3 | BR-C2: gần đúng khi đề không cho làm tròn (`0,33` cho 1/3) | Chờ thầy cô | vừa |
-| Q4 | BR-C3: thừa chữ số khi đề yêu cầu làm tròn (`1,4142`) | Sai | vừa |
-| Q5 | BR-S7: làm tròn tổng 2 chữ số nửa lên | Theo mặc định | vừa |
-| Q6 | BR-S3, S4: không điểm một phần TLN, ý trống không tính, không trừ điểm | Theo mặc định | cao |
-| Q7 | V5: trong giờ bài đang mở có chặn "tự học / hỏi AI" của em trong lớp đó không? | Không chặn ở bản 1, ghi giới hạn cho thầy | thấp |
-| Q8 | Em vào lớp bằng tên không mật khẩu: "một em một lượt" tính theo tài khoản; hai máy chung tài khoản dùng chung lượt | Theo mặc định | vừa |
-| Q9 | Phương án thư viện có đảo thứ tự A–D không? | Không đảo ở bản 1 (lời giải nhắc theo chữ A–D) | cao |
-| Q10 | Trước công bố có giấu tên nguồn của câu với em không? (A03 chỉ nói thầy thấy) | Giấu (tên đề dễ tra ra đáp án) | vừa |
+## 8. Q1–Q10
+Đã trả lời: `KE-HOACH.md` v1.01 mục 8. Nội dung đã đưa vào story và bảng luật ở trên.
 
 ## 9. Nghiệm thu của PO (K-GEOEX4)
-Câu trả lời Q1–Q10: `KE-HOACH.md` v1.01 mục 8; khi khác mặc định ở mục 8 tệp này thì theo PO. **Trả lại** = phải thêm hoặc đổi G/W/T trước khi Dev làm và QC viết ca cho phần đó. Designer làm được ngay theo cột "phải sửa".
+Bảng này là nghiệm thu bản v1.01 (giữ nguyên chữ của PO; "B02-FC1", số 2.195 theo bản đó). v1.02 đã sửa 5 story bị trả lại và các dòng "phải sửa" khác. **Trả lại** = phải thêm hoặc đổi G/W/T trước khi Dev làm và QC viết ca cho phần đó. Designer làm được ngay theo cột "phải sửa".
 
 | Story | Kết luận | Lý do | Phải sửa |
 |---|---|---|---|
@@ -320,8 +405,44 @@ Câu trả lời Q1–Q10: `KE-HOACH.md` v1.01 mục 8; khi khác mặc định 
 
 Nhận 7: A01, A03, B02, B03, D01, E01, E02. Trả lại 5: A02, B01, B04, D02, F04. BR-S3, S4, S7 chốt theo mặc định (Q5, Q6).
 
+## 10. Ai làm tiêu chí nào
+Số = việc ở `KE-HOACH.md` mục 7 (2 Designer · 3, 4, 5 Dev BE · 6, 7, 8 Dev FE · 9 QC · 10 Tester). `-` = vai đó không có việc cho tiêu chí này. `*` = bảng việc chưa ghi story này ở số đó, BA đề nghị, PO xác nhận và bổ sung.
+
+| Story | Tiêu chí | Designer | Dev BE | Dev FE | QC, Tester |
+|---|---|---|---|---|---|
+| A01 | SC1, SC3, SC4, FC1 | - | 3 | 6* | 9, 10 |
+| A01 | SC2 | - | 3 | - | 9, 10 |
+| A02 | SC1, SC2, SC3, SC4, SC5, FC1, FC2, FC3, FC4 | 2 | 3* | 6 | 9, 10 |
+| A03 | SC1, SC2, FC1, FC2 | - | 3 | 6* | 9, 10 |
+| B01 | SC1, SC2, SC3, SC4, SC5, FC1, FC2, FC3, FC4 | 2 | 4 | 6 | 9, 10 |
+| B02 | SC1, SC2, SC3, SC4, FC1 | 2 | 4 | 7 | 9, 10 |
+| B03 | SC1, SC2, SC3, SC4, SC5, FC1, FC2 | 2 | 4 | 7 | 9, 10 |
+| B04 | SC1, SC3, SC4, SC5, SC6, SC7, FC1, FC9, FC14 | - | 4 | - | 9, 10 |
+| B04 | SC2, FC2, FC3, FC4, FC5, FC6, FC7, FC8, FC10, FC11, FC12, FC13 | 2* | 4 | 7* | 9, 10 |
+| D01 | SC1, SC2, SC3, SC4 | - | 5 | - | 9, 10 |
+| D02 | SC1, SC2, SC8 | - | 5 | - | 9, 10 |
+| D02 | SC3, SC4, SC5, SC6, SC7, FC1, FC2 | 2* | 5 | 8* | 9, 10 |
+| D02 | FC3 | - | 5 | 8* | 9, 10 |
+| E01 | SC1, SC2, SC3, FC1 | 2 | 4* hoặc 5* | 8 | 9, 10 |
+| E02 | SC1, SC2, SC3, SC4, FC1, FC2 | 2 | 4* hoặc 5* | 8 | 9, 10 |
+| F04 | SC1, SC4, SC5, SC6, FC1 | - | 4 | 6*, 7* | 9, 10 |
+| F04 | SC2, SC3 | - | 4 | - | 9, 10 |
+| F04 | FC2 | - | 3* | - | 9, 10 |
+
+Tổng 93 tiêu chí, tiêu chí nào cũng có Dev (BE hoặc FE) và QC.
+
+**Chỗ bảng việc còn thiếu (PO sửa `KE-HOACH.md` mục 7):** A02 phần máy chủ (đề nghị vào việc 3); E01, E02 phần máy chủ (việc 4 hoặc 5); A01, A03, F04 phần giao diện (việc 6, riêng menu và trang em vào việc 7); thông báo khoá AI ở màn học sinh (việc 7); nút chấp nhận cách viết (việc 8). Việc 4 thêm khoá AI K01–K20 của B04 (ước lượng Q7 "dưới 1 ngày" nên xem lại: 20 nhóm đường).
+
+## 11. Mặc định BA mới, PO cần xác nhận (không chặn Dev)
+| Mã | Điểm | Mặc định đang ghi trong story | Vì sao |
+|---|---|---|---|
+| Q-BA1 | Cùng một đề giao hai lớp: lớp này công bố trong khi lớp kia còn làm | Cảnh báo MSG-DT-16, thầy vẫn giao được (B01-SC5) | BR-P1 chỉ che trong một bài giao |
+| Q-BA2 | Bài luyện (gợi ý, kiểm đáp số, lời giải) khi em đang làm kiểm tra | Chặn (B04-FC11) | có "gợi ý, xem lời giải" mà Q7 đòi chặn |
+| Q-BA3 | Khám phá hình / hình mẫu (đo được độ dài, góc) | Chặn với học sinh (B04-FC12) | Q7 không nêu; máy tính hộ số hình học |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-31 | Sửa A02, B01, B04, D02, F04 theo mục 9; đưa Q1–Q10 vào story và luật (BR-P1–P4, BR-K1–K2); bảng đường AI / lời giải; câu dùng được 2.194; SA-54, SA-55; ma trận việc | (BA) Celine |
 | v1.01 | 2026-12-31 | Thêm mục 9 nghiệm thu PO: nhận 7, trả lại 5 | (PO) Mia |
 | v1.00 | 2026-12-31 | Bản đầu: 12 story, luật chấm, 53 ca đáp số, trạng thái, đếm kho, 8 điểm vênh, 10 câu hỏi PO | (BA) Celine |

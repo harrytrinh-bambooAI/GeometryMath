@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Đếm câu còn dùng được cho bản mock 1 (M1-STORY.md mục 6). Phiên bản: v1.00 · (BA) Celine.
+"""Đếm câu còn dùng được cho bản mock 1 (M1-STORY.md mục 6). Phiên bản: v1.01 · (BA) Celine.
+v1.01: thêm lọc câu nhắc hình mà không có hình; "trong số còn dùng được" và chuyên đề tính trên tập cuối của bản 1.
 Chạy từ gốc repo: python3 artifacts/GEO/work/dethi/tools/dem_cau_m1.py
 Chỉ đọc, không ghi tệp."""
-import collections as C, glob, json, os, sys
+import collections as C, glob, json, os, re, sys
 sys.dont_write_bytecode = True
 M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../materials')
 sys.path.insert(0, os.path.join(M, 'input/solutions'))
@@ -10,6 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_solutions as cs
 from so_dap_so_m1 import java_value
 
+# đề nhắc tới hình mà câu không có hình (has_figure = false); 'hình minh hoạ' đơn thuần không tính, 'sơ đồ' thì tính
+FIG_MENTION = re.compile(r'hình (vẽ|bên)\b|hình minh ho[aạ] sơ đồ')
 BAD_FLAGS = {'nghi-dap-an-nguon-sai', 'de-mau-thuan', 'nhieu-dap-an', 'de-thieu-du-kien', 'khong-giai-duoc', 'can-hinh'}
 FMT = [('TN', 'một đáp án'), ('DS', 'đúng/sai'), ('TLN', 'trả lời ngắn')]
 TOPIC = {'M.KHOI': 'khối đa diện', 'M.OXYZ': 'Oxyz', 'M.TRON-XOAY': 'tròn xoay', 'M.LY-THUYET': 'lý thuyết', None: 'không nhãn'}
@@ -37,6 +40,7 @@ def library():
                 sol.setdefault(r['id'], {})[folder] = r
     lech = {r['id'] for r in rows('input/solutions/COMPARE.jsonl') if r['status'] == 'lech'}
     total, ok, why, any_why, extra = C.Counter(), C.Counter(), C.Counter(), C.Counter(), C.Counter()
+    final_ok, cut, mentioned = C.Counter(), C.Counter(), []
     by_topic = C.Counter()
     for i, it in items.items():
         fmt = it['format']
@@ -72,8 +76,15 @@ def library():
                 any_why[(b, fmt)] += 1
             continue
         ok[fmt] += 1
+        if it.get('has_figure'):
+            cut[('L1b có tệp hình nhưng app chưa hiện được', fmt)] += 1
+            continue
+        if FIG_MENTION.search(json.dumps([it['stem'], it.get('parts'), it.get('choices')], ensure_ascii=False).lower()):
+            cut[('L1c đề nhắc hình mà câu không có hình', fmt)] += 1
+            mentioned.append(i)
+            continue
+        final_ok[fmt] += 1
         by_topic[(topic.get(i), fmt)] += 1
-        extra[('cần hình, có tệp nhưng app chưa hiện được (mặc định bản 1: loại nốt)', fmt)] += bool(it.get('has_figure'))
         extra[('đáp án chỉ do AI (nguồn không ghi đủ)', fmt)] += not from_src
         extra[('lời giải do AI soạn (cả bài hoặc một phần)', fmt)] += 'ai' in s and ('source' not in s or s['source'].get('flag') == 'nguon-giai-mot-phan')
         extra[('chưa có lời giải', fmt)] += not s
@@ -82,15 +93,17 @@ def library():
             raw = src if not empty(src) and cs.norm_tln(src) else ai
             extra[('đáp án: hàm Java AnswerCompare không đọc được nguyên văn', fmt)] += java_value(str(raw)) is None
     print('== THƯ VIỆN (không tính tự luận) ==')
-    print('loại | tổng | còn dùng được')
+    print('loại | tổng | còn sau L1a, L2, L3, L4')
     for f, name in FMT:
         print(f'{name} | {total[f]} | {ok[f]}')
     print(f'cộng | {sum(total.values())} | {sum(ok.values())}')
-    for title, c in (('loại (tính một lần, lý do đầu tiên)', why), ('mọi lý do (một câu có thể nhiều)', any_why), ('trong số còn dùng được', extra)):
+    for title, c in (('loại (tính một lần, lý do đầu tiên)', why), ('mọi lý do (một câu có thể nhiều)', any_why), ('loại nốt cho bản 1', cut), ('trong số dùng được cho bản 1', extra)):
         print(f'\n{title}: lý do | một đáp án | đúng/sai | trả lời ngắn | cộng')
         for k in sorted({k for k, _ in c}):
             v = [c[(k, f)] for f, _ in FMT]
             print(f'{k} | {v[0]} | {v[1]} | {v[2]} | {sum(v)}')
+    print(f'\nDÙNG ĐƯỢC CHO BẢN 1: TN {final_ok["TN"]} · ĐS {final_ok["DS"]} · TLN {final_ok["TLN"]} · cộng {sum(final_ok.values())}')
+    print('câu loại theo L1c: ' + ', '.join(sorted(mentioned)))
     print('\nchuyên đề | một đáp án | đúng/sai | trả lời ngắn | cộng')
     for t, name in TOPIC.items():
         v = [by_topic[(t, f)] for f, _ in FMT]
