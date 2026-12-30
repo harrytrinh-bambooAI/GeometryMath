@@ -11,7 +11,9 @@ INSERT INTO t_h3d VALUES
   (14, 'HKN-14', 'thpt', 'pyramid', 'Ca QC K-GEOH3D50: đề HKN-14.'),
   (47, 'HKN-47', 'thpt', 'cone', 'Ca QC K-GEOH3D50: đề HKN-47.'),
   (48, 'HKN-48', 'thpt', 'cone', 'Ca QC K-GEOH3D50: đề HKN-48.'),
-  (21, 'HKN-21', 'thpt', 'pyramid', 'Ca QC K-GEOH3D50: đề HKN-21.');
+  (21, 'HKN-21', 'thpt', 'pyramid', 'Ca QC K-GEOH3D50: đề HKN-21.'),
+  (61, 'HKN-61', 'thpt', 'cone', 'Ca QC K-GEOH3D53: đề HKN-61.'),
+  (50, 'HKN-50', 'thcs', 'pyramid', 'Ca QC K-GEOH3D53: đề HKN-50.');
 
 INSERT INTO org (id, parent_id, kind, name) VALUES
   ('00000000-0000-7000-8000-0000003f0001', '00000000-0000-7000-8000-00000000f001', 'group', 'Nhóm thử H3D QC');
