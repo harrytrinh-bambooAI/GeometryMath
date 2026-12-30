@@ -61,10 +61,28 @@ async function touch(page: Page, what: string) {
   else await tapEdge(page, what);
 }
 
+/** Esc đóng bảng "Hình" làm khung rộng ra rồi hình căn lại: đợi hình đứng yên mới lấy toạ độ để chạm. */
+async function still(page: Page) {
+  let last = '';
+  await expect
+    .poll(async () => {
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const s = await snap(page);
+      const now = JSON.stringify([s.viewport, s.camera, await page.locator('.h3d-sheet').count()]);
+      const same = now === last;
+      last = now;
+      return same;
+    }, { intervals: [120] })
+    .toBe(true);
+}
+
 /** Bước: vật để chạm, ">nút" hoặc ">nút:n" (chọn cách thứ n), "esc". */
 export async function play(page: Page, steps: string[]) {
   for (const step of steps) {
-    if (step === 'esc') await clear(page);
+    if (step === 'esc') {
+      await clear(page);
+      await still(page);
+    }
     else if (step.startsWith('>')) {
       const [tool, choice] = step.slice(1).split(':');
       await page.getByTestId(`viewer-tool-${tool}`).click({ timeout: 6000 });
