@@ -8,6 +8,7 @@ import { Figure3DViewer } from '../../shared/viewer/Figure3DViewer.tsx';
 import { OxyzSpace } from '../../shared/viewer/OxyzSpace.tsx';
 import { h3dEnabled } from '../../shared/viewer/h3dFlag.ts';
 import { SOLID_CARDS, type SolidCard } from '../../shared/viewer/panel.ts';
+import { clearExplore } from '../../shared/viewer/exploreDraft.ts';
 import { buildSolid } from '../../shared/viewer/solids.ts';
 import { getMe } from '../e1/e1Session.ts';
 import { e2Api } from '../e2/api.ts';
@@ -87,6 +88,16 @@ function ShapeExplore({ card }: { card: SolidCard }) {
     const r = buildSolid(card.spec);
     return r.ok ? r.solid : null;
   }, [card]);
+  const userId = getMe()?.userId;
+  const [round, setRound] = useState(0);
+  // bấm hai lần mới xoá: chạm nhầm một lần không mất hình
+  const [sure, setSure] = useState(false);
+  const restart = () => {
+    setSure(!sure);
+    if (!sure) return;
+    if (userId) clearExplore(userId, card.code);
+    setRound((n) => n + 1);
+  };
   return (
     <div className="e3-solo e4-explore" data-testid={tid('e4', 'explore')} data-code={card.code}>
       <header className="e3-head">
@@ -95,8 +106,13 @@ function ShapeExplore({ card }: { card: SolidCard }) {
           ‹
         </Link>
         <h2>Khám phá hình</h2>
+        <button type="button" className="btn ghost" data-testid={tid('e4', 'explore', 'restart')} onClick={restart} onBlur={() => setSure(false)}>
+          {sure ? 'Bấm lần nữa để xoá' : 'Làm lại từ đầu'}
+        </button>
       </header>
-      <div className="e3-main">{solid ? <Figure3DViewer solid={solid} lock="open" className="e3-viewer" dragVertices="keep" /> : null}</div>
+      <div className="e3-main">
+        {solid ? <Figure3DViewer key={round} solid={solid} lock="open" className="e3-viewer" dragVertices="keep" keep={userId ? { userId, code: card.code } : undefined} /> : null}
+      </div>
     </div>
   );
 }

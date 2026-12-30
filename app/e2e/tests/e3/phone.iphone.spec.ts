@@ -58,7 +58,8 @@ test('Sáu nút chính và nút "Thêm" trên iPhone @TC-GEO-0345', async ({ pag
   expect(s.edges.some((e) => e.id === 'seg:AC')).toBe(true);
   expect(s.planes).toHaveLength(1);
   expect(s.extensions).toEqual([expect.objectContaining({ kind: 'edge', target: 'SC' })]);
-  expect(s.measures.map((m) => `${m.label} = ${m.text}`)).toEqual(['SB = a√2', 'góc SAD = 90°']);
+  // đề hỏi góc nên mọi số đo góc khoá theo loại, kể cả góc trung gian SAD (như TC-GEO-0332)
+  expect(s.measures.map((m) => `${m.label} = ${m.text}`)).toEqual(['SB = a√2', 'góc SAD = null']);
   expect(s.axes).toHaveLength(3);
   await page.getByTestId('viewer-view-top').click();
   await tool(page, 'reset');

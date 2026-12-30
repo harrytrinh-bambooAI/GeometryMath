@@ -189,7 +189,7 @@ function cleanMeas(raw: unknown, ref: (x: unknown) => string): Meas {
 }
 
 /** Phép dựng chỉ trỏ tới vật của hình gốc hoặc vật đứng trước, như `add` của `doc.ts`. Sai dạng: ném `Bad`. */
-function cleanDoc(steps: unknown, nextId: unknown): Doc {
+export function cleanDoc(steps: unknown, nextId: unknown): Doc {
   need(Array.isArray(steps) && steps.length <= MAX_STEPS);
   const next = num(nextId);
   const seen = new Set<string>();

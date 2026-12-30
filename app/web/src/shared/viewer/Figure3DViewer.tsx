@@ -39,6 +39,7 @@ import { Icon } from '../../shared/ui/Icon.tsx';
 import { H3dPart, useH3d, type H3dHost } from './useH3d.tsx';
 import { createPortal } from 'react-dom';
 import { fitFigure } from './fitFigure.ts';
+import { loadExplore, saveExplore } from './exploreDraft.ts';
 import { loadDraft, restoreFigure, saveDraft } from './figureDraft.ts';
 import { kindKey } from './panel.ts';
 
@@ -84,6 +85,8 @@ export interface Figure3DViewerProps {
   dragVertices?: DragOptions['vertices'];
   /** Bài của học sinh: phần vẽ thêm lưu trên máy theo người và bài, tải lại trang vẫn còn (figureDraft.ts). */
   draft?: { userId: string; lessonId: string };
+  /** Khám phá hình mẫu: hình đang dựng lưu trên máy theo người và loại hình (exploreDraft.ts). */
+  keep?: { userId: string; code: string };
   /** Cho thanh công cụ bên ngoài gọi hoàn tác, làm lại. */
   historyRef?: Ref<ViewerHistory>;
   /** Công cụ đợt 1: ô của màn để đặt bảng "Hình" (từ 601px); không có thì bảng là cột hoặc khối của bộ xem. */
@@ -121,12 +124,18 @@ export function Figure3DViewer({
   historyRef,
   sheetHost,
   draft,
+  keep,
 }: Figure3DViewerProps) {
   const T = useCallback((...parts: Array<string | number>) => tid(testId, ...parts), [testId]);
+  const [explored] = useState(() => (keep ? loadExplore(keep.userId, keep.code, solid) : null));
   const load = (): FigureState => {
     const fresh = initialState(solid, lock);
-    const saved = draft && loadDraft(draft.userId, draft.lessonId, solid);
-    return saved ? restoreFigure(fresh, saved) : fresh;
+    const saved = explored?.doc ?? (draft && loadDraft(draft.userId, draft.lessonId, solid));
+    try {
+      return saved ? restoreFigure(fresh, saved) : fresh;
+    } catch {
+      return fresh; // nháp đúng dạng mà không dựng được: mở hình mới, không trắng màn
+    }
   };
   const [fig, setFig] = useState<FigureState>(load);
   const [solidRef, setSolidRef] = useState(solid);
@@ -164,7 +173,12 @@ export function Figure3DViewer({
 
   const figL = useMemo(() => setLock(fig, lock), [fig, lock]);
   // công cụ đợt 1 (H1-12) sau cờ; màn hình mẫu (cho kéo đỉnh) được đổi hình thẳng, bài giao phải vào Khám phá
-  const h3d = useH3d(readOnly, !!dragVertices);
+  const h3d = useH3d(readOnly, !!dragVertices, explored?.kept);
+  const keepUser = keep?.userId;
+  const keepCode = keep?.code;
+  useEffect(() => {
+    if (keepUser && keepCode) saveExplore(keepUser, keepCode, solid, past.present, h3d.stash.current);
+  }, [past.present, solid, keepUser, keepCode, h3d.stash]);
   const allowed = dragVertices ?? (h3d.explore ? 'keep' : undefined);
   const vertices = allowed && h3d.free ? 'free' : allowed;
   const dragOptions = useMemo((): DragOptions => ({ vertices, vertical: h3d.vertical }), [vertices, h3d.vertical]);

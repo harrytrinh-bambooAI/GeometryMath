@@ -3,10 +3,12 @@
  * vật đã vẽ, bảng Hình. Bộ xem giữ trạng thái hình và lịch sử; tệp này chỉ gọi lại.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { remove, setHidden, baseSolid, type Id } from './doc.ts';
+import { remove, setHidden, baseSolid, type Id, type Step } from './doc.ts';
+import { freePoint, slideTo } from './pointBar.ts';
+import { PositionBar, RatioBar } from './PointBars.tsx';
 import { concealsQuantity } from './conceal.ts';
 import { h3dEnabled } from './h3dFlag.ts';
-import { allFaces, allLines, clearAll, renameObject, select, setFigureBase, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
+import { addPointOn, allFaces, allLines, clearAll, renameObject, select, setFigureBase, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
 import { ObjectList } from './ObjectList.tsx';
 import { kindKey, objectRows, quantities, ratioSliders, sliders } from './panel.ts';
 import { ParamPanel } from './ParamPanel.tsx';
@@ -50,7 +52,8 @@ const targetOf = (fig: FigureState, id: Id): Target | null => {
   return null;
 };
 
-export function useH3d(readOnly: boolean, template: boolean) {
+/** `kept`: phần vẽ của loại hình khác đã lưu trên máy (exploreDraft.ts). */
+export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<string, Step[]>) {
   const [on] = useState(() => !readOnly && h3dEnabled());
   const [explore, setExplore] = useState(false);
   const [picked, setPicked] = useState<Target[]>([]);
@@ -62,7 +65,7 @@ export function useH3d(readOnly: boolean, template: boolean) {
   const [free, setFree] = useState(false);
   const [vertical, setVertical] = useState(false);
   const saved = useRef<FigureState['doc']['base'] | null>(null);
-  const stash = useRef(new Map<string, FigureState['doc']['steps']>());
+  const stash = useRef(new Map<string, Step[]>(kept));
 
   // "Đặt theo đề": dữ kiện gắn với đúng mô tả hình đã giải ra, nên hoàn tác, làm lại đưa danh sách về theo
   const [solved] = useState(() => new WeakMap<object, GivenState>());
@@ -79,7 +82,9 @@ export function useH3d(readOnly: boolean, template: boolean) {
   };
   /** Chạy công cụ rồi tự chọn vật vừa dựng để nối thao tác được. */
   const run = (h: H3dHost, id: ActionId, targets: Target[]) => {
-    if (id === 'ratio' || (id === 'point' && targets[0])) {
+    // ô tỉ số hiện ngay trên thanh công cụ, cạnh vẫn đang chọn
+    if (id === 'ratio') return setAsked('ratio');
+    if (id === 'point' && targets[0]) {
       h.openPointMenu(targets[0]!.id, FREE_AT);
       return reset();
     }
@@ -184,7 +189,7 @@ export function useH3d(readOnly: boolean, template: boolean) {
     setPicked(t ? [t] : []);
   };
 
-  return { asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
+  return { stash, asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
 }
 export type H3d = ReturnType<typeof useH3d>;
 
@@ -244,6 +249,8 @@ export function H3dPart({ part, h3d, host: h, note }: { part: 'bar' | 'dock' | '
     };
 
     const locked = fig.lock === 'locked';
+    const dividing = asked === 'ratio' && live.length === 1 ? allLines(fig).find((l) => l.id === live[0]!.id) : undefined;
+    const sliding = live.length === 1 && live[0]!.kind === 'point' ? freePoint(fig, live[0]!.id) : null;
     // bài còn khóa: thanh trượt chỉ mang tỉ lệ so với hình của đề, cả trong thuộc tính DOM
     const hideRadius = locked && concealsQuantity(fig.base.conceal, 'radius');
     const scaled = spec && !template && locked ? ratioSliders(spec, fig.given.model, hideRadius) : null;
@@ -347,7 +354,21 @@ export function H3dPart({ part, h3d, host: h, note }: { part: 'bar' | 'dock' | '
         armed={armed}
         own={own}
         head={
-          step?.def.t === 'cut' ? (
+          dividing ? (
+            <RatioBar
+              key={dividing.id}
+              ends={dividing.ends}
+              onAdd={(m, n, from) => {
+                const out = addPointOn({ ...fig, pending: [] }, dividing.id, { kind: 'ratio', m, n, from });
+                if (out.notice?.kind === 'inline') return out.notice.text;
+                build(h, () => out);
+                return null;
+              }}
+              T={T}
+            />
+          ) : sliding ? (
+            <PositionBar at={sliding} locked={locked} onMove={(u) => h.preview(slideTo(fig, sliding.step, u))} onDone={() => h.commit({ state: h.fig })} T={T} />
+          ) : step?.def.t === 'cut' ? (
             <CutBar fig={fig} id={step.id} preview={h.preview} done={() => h.commit({ state: h.fig })} T={T} />
           ) : undefined
         }

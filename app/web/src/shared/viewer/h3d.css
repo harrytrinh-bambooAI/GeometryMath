@@ -158,3 +158,10 @@
   .h3d-cut-slider input { width: 100%; margin: 0; }
 }
 .h3d-cut-handle { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--panel); background: var(--pur); color: var(--panel); font-size: 18px; line-height: 1; cursor: grab; touch-action: none; }
+
+/* ô tỉ số trong hàng đầu thanh công cụ */
+.h3d-dock-head:has(.h3d-ratio) { height: auto; min-height: 44px; flex-wrap: wrap; }
+.h3d-ratio { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.h3d-ratio input { width: 52px; height: 44px; text-align: center; }
+.h3d-ratio select { height: 44px; }
+.h3d-noted .h3d-ratio { flex-basis: 100%; }
