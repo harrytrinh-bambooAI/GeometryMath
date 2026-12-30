@@ -8,7 +8,8 @@ import { test } from 'node:test';
 import { parseHidden } from './adapter.ts';
 import { add, emptyDoc, evaluate, refsOf, setHidden, type BaseDef, type Def, type Doc, type Id, type Meas } from './doc.ts';
 import { loadDraft, restoreFigure, saveDraft } from './figureDraft.ts';
-import { addPointOn, angleTap, cutInfo, initialState, lengthTap, setFigureBase, withDoc, type FigureState, type Target } from './model.ts';
+import { rightMarks } from './marks.ts';
+import { addBuild, addPointOn, angleTap, cutInfo, initialState, lengthTap, setFigureBase, setLock, withDoc, type FigureState, type Target } from './model.ts';
 import { buildSolid, setParam, specOfTemplate, type SolidSpec } from './solids.ts';
 import type { ViewerSolid } from './types.ts';
 
@@ -120,6 +121,8 @@ function chain(solid: ViewerSolid, rnd: () => number): Doc {
     () => ({ t: 'centroid', of: pts() }),
     () => ({ t: 'triPoint', p: pts(), what: (['circum', 'in', 'ortho'] as const)[int(3)]! }) as Def,
     () => ({ t: 'commonPerp', l1: pick(have.line), l2: pick(have.line), end: int(2) as 0 | 1 }),
+    () => ({ t: 'triFoot', at: pick(have.point), b: pick(have.point), c: pick(have.point), what: 'alt' }),
+    () => ({ t: 'cut', at: { k: 'point', at: pick(have.point), along: pick(have.line) }, offset: 0, tiltU: 0, tiltV: 0 }),
     () => ({ t: 'centerOf', of: pick(rnd() < 0.5 ? have.plane : [...have.circle, ...have.surface, ...have.plane]) }),
     () => ({ t: 'lineThrough', p: pick(have.point), rel: rel(), to: flat() }),
     () => ({ t: 'bisector', a: pick(have.point), b: pick(have.point) }),
@@ -195,6 +198,7 @@ function diagonals(solid: ViewerSolid): Doc[] {
 function status(s: FigureState): Map<string, string> {
   const out = new Map(s.measures.map((m) => [m.id, `${m.hidden} ${m.note ?? ''}`]));
   for (const step of s.doc.steps) {
+    out.set(`${step.id} dựng`, String(s.broken.some((b) => b.id === step.id && b.why === 'locked')));
     const info = step.def.t === 'cut' ? cutInfo(s, step.id) : null;
     if (info) out.set(step.id, [info.offsetText, ...info.tiltText, info.areaText, info.ratioText, ...info.parts.flatMap((p) => [p.volumeText, p.totalText, p.percentText])].map((t) => t === null).join());
   }
@@ -206,6 +210,7 @@ test('tính chất: đổi đáp số (5 bộ kích thước khác) không đổ
   let compared = 0;
   let shown = 0;
   let cuts = 0;
+  let blocked = 0;
   for (const [n, id] of PROBLEMS.entries()) {
     const solid = bank(id)!;
     const others = [0.7, 0.85, 1.15, 1.4, 1.9].flatMap((f, i) => bank(id, i, f) ?? []);
@@ -224,8 +229,9 @@ test('tính chất: đổi đáp số (5 bộ kích thước khác) không đổ
         };
         const first = status(open(solid));
         for (const [key, value] of first) {
-          if (value.startsWith('false')) shown++;
-          if (!key.startsWith('m')) cuts++;
+          if (key.endsWith(' dựng') && value === 'true') blocked++;
+          if (value.startsWith('false') && !key.endsWith(' dựng')) shown++;
+          if (!key.startsWith('m') && !key.endsWith(' dựng')) cuts++;
         }
         for (const other of others) {
           for (const [key, value] of status(open(other))) {
@@ -239,6 +245,8 @@ test('tính chất: đổi đáp số (5 bộ kích thước khác) không đổ
       }
     }
   }
+  assert.ok(blocked > 500, `chuỗi không chạm phép vuông góc: ${blocked}`);
+  console.log(`bước dựng bị khoá: ${blocked}`);
   console.log(`ổ khoá không mang tin: ${PROBLEMS.length} đề, ${compared} lần so, ${shown} số đo hiện, ${cuts} mặt cắt, ${differ.length} chỗ khác`);
   assert.ok(compared > 20_000 && shown > 1000 && cuts > 100, `phép thử quá hẹp: ${compared}, ${shown}, ${cuts}`);
   assert.deepEqual(differ.slice(0, 8), [], `${differ.length} chỗ khác`);
@@ -324,4 +332,69 @@ test('phép nhận nhiều điểm từ chối điểm lặp hoặc trùng chỗ
   const read = loadDraft('u', 'l', solid, store as never);
   const points = read ? restoreFigure(initialState(solid, 'locked'), read).userPoints : [];
   assert.deepEqual(points, []);
+});
+
+const P = (id: string) => ({ kind: 'point', id }) as const;
+const edgeOf = (s: FigureState, a: string, b: string) => s.base.edges.find((e) => e.ends.includes(a) && e.ends.includes(b))!.id;
+const idOf = (s: FigureState, a: string) => s.ids.point.get(a)!;
+
+test('L10 HKN-50 hỏi góc ASC: phép vuông góc trên đúng cặp SA, SC bị khoá, không báo trùng S, không dấu vuông', () => {
+  const s = initialState(bank('HKN-50')!, 'locked');
+  const sc = s.ids.line.get(edgeOf(s, 'S', 'C'))!;
+  const sa = s.ids.line.get(edgeOf(s, 'S', 'A'))!;
+  const defs: Def[] = [
+    { t: 'foot', p: idOf(s, 'A'), on: sc },
+    { t: 'foot', p: idOf(s, 'C'), on: sa },
+    { t: 'mirror', p: idOf(s, 'A'), over: sc },
+    { t: 'lineThrough', p: idOf(s, 'A'), rel: 'perp', to: sc },
+    { t: 'planeThrough', p: idOf(s, 'A'), rel: 'perp', to: [sc] },
+    { t: 'cut', at: { k: 'point', at: idOf(s, 'A'), along: sc }, offset: 0, tiltU: 0, tiltV: 0 },
+    { t: 'triFoot', at: idOf(s, 'A'), b: idOf(s, 'S'), c: idOf(s, 'C'), what: 'alt' },
+    { t: 'triPoint', p: [idOf(s, 'A'), idOf(s, 'S'), idOf(s, 'C')], what: 'ortho' },
+    { t: 'triPoint', p: [idOf(s, 'A'), idOf(s, 'S'), idOf(s, 'C')], what: 'circum' },
+    { t: 'circleOf', p: [idOf(s, 'A'), idOf(s, 'S'), idOf(s, 'C')], what: 'circum' },
+    { t: 'bisector', a: idOf(s, 'S'), b: idOf(s, 'C') },
+  ];
+  for (const def of defs) {
+    const out = addBuild(s, def);
+    assert.equal(out.existing, undefined, JSON.stringify(def));
+    assert.equal(out.state.doc.steps.length, 0, JSON.stringify(def));
+    assert.match(out.notice!.text, /còn khoá/, JSON.stringify(def));
+    // nháp đã có sẵn bước đó (dựng lúc mở, khoá lại): không hiện, không dấu vuông
+    const draft = withDoc(s, add(s.doc, def).doc);
+    assert.equal(rightMarks(draft).length, 0, JSON.stringify(def));
+    assert.equal(draft.userPoints.length + draft.lines.length + draft.planes.length + draft.circles.length, 0, JSON.stringify(def));
+  }
+  // đo khoảng cách từ A tới SC vẽ chân đường vuông góc: cũng khoá
+  const d = lengthTap(lengthTap(s, P('A')).state, { kind: 'line', id: edgeOf(s, 'S', 'C') });
+  assert.equal(d.state.measures.length, 0);
+  assert.equal(rightMarks(d.state).length, 0);
+  // đi đường vòng qua tâm đáy (trung điểm AC): OM ∥ SA
+  const centre = idOf(s, 'O');
+  assert.equal(addBuild(s, { t: 'foot', p: centre, on: sc }).state.doc.steps.length, 0);
+  // chân xuống mặt phẳng và chân từ điểm ngoài mặt (SAC) vẫn dựng được; mở lời giải thì dựng được hết
+  assert.ok(addBuild(s, { t: 'foot', p: idOf(s, 'S'), on: s.ids.face.get(s.base.faces[0]!.id)! }).state.doc.steps.length);
+  assert.ok(addBuild(s, { t: 'foot', p: idOf(s, 'B'), on: sc }).state.doc.steps.length);
+  assert.equal(addBuild(setLock(s, 'open'), { t: 'foot', p: idOf(s, 'A'), on: sc }).existing, 'S');
+});
+
+test('L9 HKN-41, 61 hỏi Sxq: nửa đường sinh, đoạn chia đường sinh khoá như đường sinh', () => {
+  for (const id of ['HKN-41', 'HKN-61']) {
+    let s = initialState(bank(id)!, 'locked');
+    s = addPointOn(s, edgeOf(s, 'S', 'M'), { kind: 'ratio', m: 1, n: 3, from: 'S' }).state;
+    const q = s.userPoints.at(-1)!.name;
+    for (const end of ['S', 'M']) {
+      const out = lengthTap(lengthTap(s, P(end)).state, P(q));
+      assert.equal(out.state.measures.at(-1)!.hidden, true, `${id} ${end}${q}`);
+    }
+  }
+});
+
+test('HKN-16 hỏi độ dài: thanh mặt cắt không in diện tích thiết diện, tỉ lệ hai phần vẫn như cũ', () => {
+  const s = initialState(bank('HKN-16')!, 'locked');
+  const made = addBuild(s, { t: 'cut', at: { k: 'point', at: idOf(s, 'A') }, offset: 3, tiltU: 0, tiltV: 0 }).state;
+  const info = cutInfo(made, made.doc.steps.at(-1)!.id)!;
+  assert.equal(info.areaText, null);
+  assert.ok(info.parts.length && info.parts.every((p) => p.totalText === null && p.percentText !== null));
+  assert.ok(cutInfo(setLock(made, 'open'), made.doc.steps.at(-1)!.id)!.areaText);
 });

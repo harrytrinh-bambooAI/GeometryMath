@@ -29,7 +29,7 @@ import {
   type Vec3,
 } from './geometry.ts';
 import { buildBase, type Base, type FaceKind, type FaceObj, type LineKind, type LineObj, type PointObj } from './base.ts';
-import { concealsQuantity, lockReason } from './conceal.ts';
+import { concealsQuantity, lockReason, revealsRight, type Probe } from './conceal.ts';
 import { resolveMeasure, type GeoMeasure } from './measures.ts';
 import { cutSection, type CutSection } from './cutPlane.ts';
 import { cutFrameOf, cutRange, owner } from './stage4.ts';
@@ -37,7 +37,7 @@ import { circleArc } from './surfaceCurves.ts';
 import { arcPoint, dihedralAngle, lineLineAngle, linePlaneAngle, planePlaneAngle, type AngleMark } from './angles.ts';
 import { defaultName, WHY_HINT, type BuildWhy, type NameKind } from './construct.ts';
 import { parallelogramAround } from './marks.ts';
-import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, setDef, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val, type Why } from './doc.ts';
+import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, setDef, type BaseDef, type Def, type Doc, type Id, type Meas, type Res, type Step, type Val, type Why } from './doc.ts';
 import { planeShape } from './section.ts';
 import type { Surface } from './solids.ts';
 import { VIEWER_MSG, VIEWER_TEXT, type ViewerMsgCode } from './messages.ts';
@@ -175,8 +175,15 @@ function derive(core: Core): FigureState {
   const shown = new Map<Id, Target>();
   for (const kind of ['point', 'line', 'face'] as const) for (const [name, id] of s.ids[kind]) shown.set(id, { kind, id: name });
   const res = evaluate(doc, given);
+  const locked = new Set<Id>();
   for (const step of doc.steps) {
     const r = res.get(step.id)!;
+    // còn khoá: bước làm lộ góc vuông (dựng lúc mở, đọc nháp, kéo điểm tới) và bước dựng tiếp trên nó đều không hiện
+    if (refsOf(step.def).some((x) => locked.has(owner(x))) || tellsRight(s, step.def, res)) {
+      locked.add(step.id);
+      s.broken.push({ id: step.id, why: 'locked', root: step.id });
+      continue;
+    }
     if (!r.ok) s.broken.push({ id: step.id, why: r.why, root: r.root });
     if (!r.ok || step.hiddenByUser) continue;
     const target = addDerived(s, step, r.v, shown, solid.surfaces);
@@ -191,6 +198,69 @@ function derive(core: Core): FigureState {
   s.pending = core.pending.filter((t) => labelOf(s, t));
   return s;
 }
+/**
+ * Bước này, khi lời giải còn khoá, có cho biết góc đang hỏi vuông hay không (`revealsRight`). Xét trước cả việc nó dựng
+ * được hay không: câu báo lỗi cũng không được mang tin.
+ */
+function tellsRight(s: FigureState, def: Def, res: ReadonlyMap<Id, Res>): boolean {
+  if (s.lock !== 'locked' || !s.base.conceal.pairs.length) return false;
+  const val = (id: Id): Val | undefined => {
+    const r = res.get(id);
+    return r?.ok ? r.v : undefined;
+  };
+  const pt = (id: Id) => {
+    const v = val(id);
+    return v?.kind === 'point' ? v.pos : undefined;
+  };
+  const tells = (probe: Probe) => revealsRight(s.base.conceal, (n) => s.base.points.find((p) => p.name === n)?.pos, s.base.faces.map((f) => f.names), probe);
+  const drop = (from: Id, onto: Id) => {
+    const [p, l] = [pt(from), val(onto)];
+    return !!p && l?.kind === 'line' && tells({ k: 'drop', p, a: l.a, d: sub(l.b, l.a) });
+  };
+  const perp = (id: Id) => {
+    const l = val(id);
+    return l?.kind === 'line' && tells({ k: 'perp', d: sub(l.b, l.a) });
+  };
+  const tri = (ids: readonly Id[]) => {
+    const p = ids.map(pt);
+    return ids.length === 3 && p.every((x) => !!x) && tells({ k: 'tri', p: p as Vec3[] });
+  };
+  switch (def.t) {
+    case 'foot':
+      return def.along === undefined && drop(def.p, def.on);
+    case 'rightAt':
+      return drop(def.p, def.on);
+    case 'mirror':
+      return drop(def.p, def.over);
+    case 'triFoot': {
+      const [p, b, c] = [def.at, def.b, def.c].map(pt);
+      return def.what === 'alt' && !!p && !!b && !!c && tells({ k: 'drop', p, a: b, d: sub(c, b) });
+    }
+    case 'triPoint':
+      return def.what !== 'in' && tri(def.p);
+    case 'circleOf':
+      return def.what === 'circum' && tri(def.p);
+    case 'lineThrough':
+      return def.rel === 'perp' && perp(def.to);
+    case 'planeThrough':
+      return def.rel === 'perp' && def.to.some(perp);
+    case 'bisector': {
+      const [a, b] = [def.a, def.b].map(pt);
+      return !!a && !!b && tells({ k: 'perp', d: sub(b, a) });
+    }
+    case 'cut':
+      return def.at.k === 'point' && def.at.along !== undefined && perp(def.at.along);
+    case 'measure': {
+      const m = def.ref;
+      if (m.kind === 'dist') return drop(m.x, m.y) || drop(m.y, m.x);
+      return m.kind === 'dihedral' && (drop(m.p, m.edge) || drop(m.q, m.edge));
+    }
+    default:
+      return false;
+  }
+}
+const lockedNotice: Notice = { kind: 'toast', code: '24', text: WHY_HINT.locked };
+
 const isLineKind = (k: Selection['kind']): k is LineKind => k === 'edge' || k === 'segment' || k === 'extended';
 
 /** Đỉnh mới của thiết diện thành điểm chạm được, đo được; giữ tên theo khung trước, không trùng tên đã dùng. */
@@ -604,6 +674,7 @@ function concealed(s: FigureState, m: Measured): false | 'asked' | 'kind' {
 }
 
 function finishMeasure(s: FigureState, ref: Meas): Outcome {
+  if (tellsRight(s, { t: 'measure', ref }, evaluate(s.doc, s.given))) return { state: { ...s, pending: [] }, notice: lockedNotice };
   const id = `m${s.seq + 1}`;
   const made = build(s, { t: 'measure', ref }, id).state;
   const m = made.measures.find((x) => x.id === id)!;
@@ -914,14 +985,16 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
   let cur = s;
   let existing: string | undefined;
   const group = s.doc.nextId;
-  const fail = (why: Why): Outcome => ({ state: s, notice: { kind: 'toast', text: WHY_HINT[why as BuildWhy] ?? WHY_HINT.impossible } });
+  const fail = (why: Why): Outcome => ({ state: s, notice: why === 'locked' ? lockedNotice : { kind: 'toast', text: WHY_HINT[why as BuildWhy] ?? WHY_HINT.impossible } });
   /** Thêm một bước; trả mã vật (vật đã có nếu trùng) hoặc lí do không dựng được. */
   const step = (d: Def): { id: Id } | { why: Why } => {
     const same = cur.doc.steps.find((x) => JSON.stringify(x.def) === JSON.stringify(d));
     if (same) return { id: same.id };
     if (refsOf(d).some((r) => !r.startsWith('b:') && !cur.doc.steps.some((x) => x.id === owner(r)))) return { why: 'base-gone' };
     const made = add(cur.doc, d, d.t === 'seg' || d.t === 'rightAt' ? undefined : newName(cur, d), group);
-    const r = evaluate(made.doc, cur.given).get(made.id)!;
+    const res = evaluate(made.doc, cur.given);
+    if (tellsRight(cur, d, res)) return { why: 'locked' };
+    const r = res.get(made.id)!;
     if (!r.ok) return { why: r.why };
     if (r.v.kind === 'point') {
       const at = existingAt(cur, r.v.pos);
@@ -1006,7 +1079,7 @@ export interface CutInfo {
 }
 export function cutInfo(s: FigureState, id: Id): CutInfo | null {
   const step = s.doc.steps.find((x) => x.id === id);
-  if (step?.def.t !== 'cut') return null;
+  if (step?.def.t !== 'cut' || s.broken.some((b) => b.id === id && b.why === 'locked')) return null;
   const def = step.def;
   const res = evaluate(s.doc, s.given);
   const vals = refsOf(def).map((r) => res.get(r));
@@ -1037,12 +1110,12 @@ export function cutInfo(s: FigureState, id: Id): CutInfo | null {
     percent,
     offsetText: locked ? null : formatLength(def.offset, s.base.unit),
     tiltText: [tilt(def.tiltU), tilt(def.tiltV)],
-    areaText: area === null || (locked && (c.all || c.area || c.radius)) ? null : write(area, 2),
+    areaText: area === null || (locked && (c.all || c.area || c.radius || c.length || c.volume)) ? null : write(area, 2),
     name: section ? section.vertices.map((v) => v.name).join('') : curved?.ok ? curved.v.name : '',
     parts: measured.ok
       ? measured.v.parts.map((p) => ({
           volumeText: hide('volume') ? null : write(p.volume, 3),
-          totalText: hide('total') || hide('lateral') || hide('volume') ? null : write(p.totalArea, 2),
+          totalText: hide('total') || hide('lateral') || hide('volume') || (locked && c.length) ? null : write(p.totalArea, 2),
           percentText: locked && c.all ? null : `${formatDecimal((100 * p.volume) / whole)}%`,
         }))
       : [],

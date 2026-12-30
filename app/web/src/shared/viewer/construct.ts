@@ -29,7 +29,8 @@ export type BuildWhy =
   | 'no-incircle'
   | 'no-insphere'
   | 'flat'
-  | 'no-radius';
+  | 'no-radius'
+  | 'locked';
 
 export type Built<T> = { ok: true; v: T } | { ok: false; why: BuildWhy };
 export const done = <T>(v: T): Built<T> => ({ ok: true, v });
@@ -57,6 +58,7 @@ export const WHY_HINT: Record<BuildWhy, string> = {
   'no-insphere': 'Khối này không có mặt cầu chạm mọi mặt.',
   flat: 'Các điểm này cùng nằm trên một mặt phẳng nên chưa xác định được mặt cầu.',
   'no-radius': 'Bán kính phải lớn hơn 0.',
+  locked: 'Lời giải còn khoá nên chưa dùng được phép vuông góc này. Các phép khác vẫn dùng được.',
 };
 
 /** Sin của góc nhỏ hơn ngưỡng này thì coi là song song (TECH mục 2.3, như `lineRelation`). */

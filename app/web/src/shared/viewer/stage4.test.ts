@@ -138,7 +138,9 @@ test('khóa: thanh kéo mặt cắt chỉ ghi phần trăm; diện tích, thể 
   assert.equal(angle.tiltText[1], '0°');
   const volume = info(['vol:*'], 1, 0);
   assert.deepEqual(volume.parts.map((x) => [x.volumeText, x.percentText]), [[null, '50%'], [null, '50%']]);
-  assert.notEqual(volume.areaText, null);
+  // K-GEOH3D55: hỏi thể tích thì diện tích thiết diện (số trung gian) cũng không in; hỏi góc thì vẫn in
+  assert.equal(volume.areaText, null);
+  assert.notEqual(angle.areaText, null);
   assert.equal(info(['area:lat'], 1, 0).areaText, null);
   assert.equal(info(['ask:unknown'], 1, 0).ratioText, null);
   const open = make(initialState(solid(CUBE, ['vol:*']), 'open'), { ...cut, offset: 1, tiltU: 0 });

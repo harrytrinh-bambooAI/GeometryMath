@@ -7,7 +7,7 @@
  *  - khác loại: hiện, trừ đúng vật máy chủ ghi ẩn (số nói thẳng ra đáp số, ví dụ đường sinh khi hỏi Sxq).
  * Diện tích, thể tích: `concealsQuantity`.
  */
-import { add, centroid, dist, dot, samePoint, scale, sub, unit as unitVec, type Vec3 } from './geometry.ts';
+import { add, centroid, cross, dist, dot, norm, samePoint, scale, sub, unit as unitVec, type Vec3 } from './geometry.ts';
 import { resolveMeasure, sameMeasure, type GeoMeasure } from './measures.ts';
 import type { Surface } from './solids.ts';
 import type { HiddenRef } from './types.ts';
@@ -19,6 +19,8 @@ export interface Concealment {
   /** Đề hỏi một góc, một độ dài: ẩn mọi số đo cùng loại. */
   angle: boolean;
   length: boolean;
+  /** Góc đường–đường bị giấu, `[a, o, b]`: phép vuông góc trên đúng cặp oa, ob cũng khoá (`revealsRight`). */
+  pairs: Array<[string, string, string]>;
   /** Đúng vật bị ẩn, kể cả khi loại của nó không bị hỏi. */
   geo: GeoMeasure[];
   /** Dữ kiện độ dài, góc ghi trên thẻ, đo trên hình của đề. */
@@ -65,7 +67,7 @@ export function concealmentOf(
   chips: readonly string[] = [],
 ): Concealment {
   const at = withCentres(pos, faces);
-  const out: Concealment = { all: false, angle: false, length: false, geo: [], stated: statedOn(chips, at), volume: false, area: false, radius: false };
+  const out: Concealment = { all: false, angle: false, length: false, pairs: [], geo: [], stated: statedOn(chips, at), volume: false, area: false, radius: false };
   // đề hỏi đại lượng cả khối thì đoạn máy chủ ghi kèm chỉ là vật phải giấu, không làm cả loại độ dài thành đại lượng hỏi;
   // đoạn thẻ đã ghi (HKN-74, 75: OM) thì không giấu
   const whole = refs.some((r) => r.kind === 'vol' || r.kind === 'area' || r.kind === 'rad');
@@ -92,6 +94,7 @@ export function concealmentOf(
         if (!g) out.all = true;
         else if (!(whole && out.stated.some((s) => sameMeasure(s, g)))) {
           out.geo.push(g);
+          if (ref.kind === 'ang') out.pairs.push([ref.a, ref.o, ref.b]);
           if (g.kind === 'ang') out.angle = true;
           else if (!whole) out.length = true;
         }
@@ -101,6 +104,43 @@ export function concealmentOf(
   // thẻ chưa ghi bán kính thì bán kính là thứ em phải tìm (hỏi R, hoặc S, V của mặt cầu ngoại tiếp)
   if (out.radius && !radiusStated(out.stated, surfaces)) out.length = true;
   return out;
+}
+
+/** Phần hình học của một phép dựng có thể cho biết hai đường có vuông góc hay không. */
+export type Probe =
+  /** Hạ vuông góc (hình chiếu, đường cao, đối xứng, khoảng cách) từ `p` xuống đường qua `a`, chỉ phương `d`. */
+  | { k: 'drop'; p: Vec3; a: Vec3; d: Vec3 }
+  /** Đường, mặt, mặt cắt dựng vuông góc với phương `d`. */
+  | { k: 'perp'; d: Vec3 }
+  /** Trực tâm, tâm ngoại tiếp: rơi vào đỉnh, trung điểm cạnh khi và chỉ khi tam giác vuông. */
+  | { k: 'tri'; p: readonly Vec3[] };
+
+const flat = (u: Vec3, v: Vec3) => norm(cross(u, v)) <= 1e-6 * norm(u) * norm(v);
+
+/**
+ * L10: đề hỏi góc giữa oa và ob (vuông hay không đều như nhau) thì không dùng được phép vuông góc trên đúng cặp đó,
+ * kể cả đi vòng: đường song song với một trong hai cạnh, điểm ngoài hai cạnh mà cùng mặt phẳng (trung điểm AC).
+ * Chỉ xét phương và vị trí của vật, không đọc số đo góc. Chân xuống MẶT PHẲNG không vào đây: bước làm bài chuẩn của
+ * góc đường–mặt.
+ */
+export function revealsRight(c: Concealment, pos: Pos, faces: readonly string[][], probe: Probe): boolean {
+  const at = withCentres(pos, faces);
+  return c.pairs.some(([a, o, b]) => {
+    const [pa, po, pb] = [at(a), at(o), at(b)];
+    if (!pa || !po || !pb) return false;
+    const [u, v] = [sub(pa, po), sub(pb, po)];
+    const along = (d: Vec3) => norm(d) > 1e-9 && (flat(d, u) || flat(d, v));
+    if (probe.k === 'perp') return along(probe.d);
+    if (probe.k === 'tri') {
+      const edges = probe.p.map((p, i) => sub(probe.p[(i + 1) % probe.p.length]!, p)).filter((e) => norm(e) > 1e-9);
+      return edges.some((e) => flat(e, u)) && edges.some((e) => flat(e, v));
+    }
+    const w = sub(probe.p, probe.a);
+    // điểm nằm sẵn trên đường thì chân là chính nó, không nói gì
+    // sai số so theo cỡ đường, không theo |w|: điểm dựng trùng đầu mút lệch vài bit thì w bé tí, hướng ngẫu nhiên
+    const eps = 1e-6 * norm(probe.d);
+    return along(probe.d) && norm(cross(w, probe.d)) > eps * norm(probe.d) && Math.abs(dot(cross(u, v), w)) <= eps * norm(cross(u, v));
+  });
 }
 
 /** Đại lượng cả khối (công cụ thể tích, diện tích của thẻ sau) có bị ẩn không. */
@@ -115,15 +155,26 @@ export function concealsQuantity(c: Concealment, q: 'volume' | 'base' | 'lateral
 /** Có đại lượng độ dài hoặc góc nào cần giấu không. */
 export const concealsAnything = (c: Concealment): boolean => c.all || c.angle || c.length || c.geo.length > 0;
 
-/** Đường sinh của hình nón: nối đỉnh với một điểm trên đường tròn đáy. Mọi đường sinh là một vật. */
-function slant(g: GeoMeasure, surfaces: readonly Surface[]): boolean {
+/**
+ * Đường sinh của hình nón: nối đỉnh với một điểm trên đường tròn đáy. Mọi đường sinh là một vật. `part`: cả đoạn nằm
+ * trên một đường sinh (nửa đường sinh, đoạn chia) cũng tính, vì nhân lên là ra đường sinh (L9).
+ */
+function slant(g: GeoMeasure, surfaces: readonly Surface[], part = false): boolean {
   if (g.kind !== 'len') return false;
   return surfaces.some((s) => {
     if (s.kind !== 'cone') return false;
     const axis = unitVec(s.axis ?? [0, 0, 1]);
     const apex = s.apex ?? add(s.center, scale(axis, s.height ?? 0));
     const rim = (p: Vec3) => Math.abs(dist(p, s.center) - s.radius) < 1e-6 && Math.abs(dot(sub(p, s.center), axis)) < 1e-6;
-    return (samePoint(g.a, apex) && rim(g.b)) || (samePoint(g.b, apex) && rim(g.a));
+    if (!part) return (samePoint(g.a, apex) && rim(g.b)) || (samePoint(g.b, apex) && rim(g.a));
+    // điểm trên đường sinh: đi từ đỉnh t phần chiều cao thì cách trục t lần bán kính
+    const ray = (p: Vec3) => {
+      const v = sub(p, apex);
+      const t = -dot(v, axis) / dist(apex, s.center);
+      return t > -1e-6 && t < 1 + 1e-6 && Math.abs(norm(add(v, scale(axis, -dot(v, axis)))) - t * s.radius) < 1e-6 ? v : null;
+    };
+    const [u, v] = [ray(g.a), ray(g.b)];
+    return !!u && !!v && !samePoint(g.a, g.b) && norm(cross(u, v)) < 1e-6 && dot(u, v) > -1e-9;
   });
 }
 
@@ -141,7 +192,7 @@ export function lockReason(
 ): false | 'asked' | 'kind' {
   if (c.all) return 'asked';
   const hit = (g: GeoMeasure | null, at: readonly Surface[]) =>
-    !!g && c.geo.some((h) => sameMeasure(h, g) || (slant(h, surfaces.home) && slant(g, at)));
+    !!g && c.geo.some((h) => sameMeasure(h, g) || (slant(h, surfaces.home) && slant(g, at, true)));
   if (hit(geo, surfaces.now) || hit(home, surfaces.home)) return 'asked';
   if (onGiven && geo && c.stated.some((s) => sameMeasure(s, geo))) return false;
   return c[cls] && 'kind';

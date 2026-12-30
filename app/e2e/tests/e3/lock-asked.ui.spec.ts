@@ -433,10 +433,9 @@ for (const [id, code] of [['3f47', 'HKN-47'], ['3f48', 'HKN-48']] as const) {
 
 /**
  * K-GEOH3D53 L9 (nhẹ, không lộ đáp số): HKN-61 hỏi Sxq, máy chủ giấu đường sinh SM. Trung điểm I của SM rồi đo SI thì
- * ra 2,5 cm, nhân đôi là đường sinh. Đang hở: `test.fail`.
+ * ra 2,5 cm, nhân đôi là đường sinh. Đóng ở K-GEOH3D55.
  */
 test('HKN-61: nửa đường sinh không cho biết đường sinh đang giấu', async ({ page, request }) => {
-  test.fail(true, 'K-GEOH3D53 L9: SM khoá nhưng SI = SM/2 hiện số');
   await openLocked(page, request, '3f61');
   expect((await measured(page, ['S', 'M'])).hidden).toBe(true);
   await page.keyboard.press('Escape');
@@ -450,10 +449,9 @@ test('HKN-61: nửa đường sinh không cho biết đường sinh đang giấu
 
 /**
  * K-GEOH3D53 L10: HKN-50 hỏi góc ASC = 90°. "Hình chiếu" của A lên SC trùng S nên màn báo "đó là S" và vẽ dấu góc vuông:
- * hai lần chạm, một nút là ra đáp số. Đang hở: `test.fail`.
+ * hai lần chạm, một nút là ra đáp số. Đóng ở K-GEOH3D55.
  */
 test('HKN-50: hình chiếu A lên SC không cho biết góc ASC vuông', async ({ page, request }) => {
-  test.fail(true, 'K-GEOH3D53 L10: dựng hình chiếu báo trùng S và vẽ dấu vuông');
   await openLocked(page, request, '3f50');
   await tapPoint(page, 'A');
   await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('C'))!.id, 0.4);

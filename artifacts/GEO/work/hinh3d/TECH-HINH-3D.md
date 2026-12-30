@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.06 · 2026-12-31
+Phiên bản: v1.07 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -285,6 +285,28 @@ Thay các luật ngày 30/12 (đối xứng, bán kính dựng thêm, tỉ lệ 
 
 Câu cạnh ổ khoá: đúng vật đề hỏi giữ MSG-GEO-24; vật khác cùng loại nói loại nào chưa đo được và loại nào vẫn đo được. Lời giải đã mở và hình tự do: hiện hết. Luật nằm trong `model.ts` dùng chung nên áp cả khi cờ `geo.h3d` tắt.
 
+**Phép dựng cũng không được mách (K-GEOH3D55: L10, L9, diện tích thiết diện).** Mã: `revealsRight` (`conceal.ts`), `tellsRight` (`model.ts`).
+
+Đề hỏi góc giữa hai đường X, Y (mục `ang:` trong danh sách ẩn, kể cả mục ghi tay cho góc đường–mặt) thì khoá mọi phép vuông góc trên đúng cặp đó, góc vuông hay không đều như nhau. "Trên đúng cặp" xét theo phương và vị trí: đường đích song song (hoặc trùng) một trong hai cạnh, điểm hạ nằm ngoài đường đó và cùng mặt phẳng phương với X, Y (gồm mọi điểm thuộc cạnh kia, và đường vòng như tâm O, trung điểm AC). Bước bị khoá thì không thêm gì, không báo trùng, không dấu vuông; bước đã có trong nháp thì mờ trong danh sách Hình kèm một câu, mở lời giải là hiện lại.
+
+Ngoại lệ góc đường–mặt: chân hình chiếu, đường và mặt vuông góc **xuống mặt phẳng** vẫn dựng được, vì đó là bước làm bài chuẩn. Kho 90 đề: 12 đề `angle_line_plane` đều 30°, 45°, 60°, không đề nào 90°; 5 đề góc đường–đường có một đề 90° (HKN-50). Đề góc đường–mặt bằng 90° gần như vô nghĩa nên chấp nhận.
+
+| Phép dựng | Xác nhận được đáp số không | Xử lý khi còn khoá |
+|---|---|---|
+| Hình chiếu lên đường, đường cao tam giác, đối xứng qua đường | Có (L10) | Khoá trên cặp X, Y |
+| Đo khoảng cách điểm–đường (vẽ chân và dấu vuông), góc nhị diện có cạnh là X hoặc Y | Có | Khoá như trên |
+| Đường vuông góc, mặt vuông góc, cắt vuông góc **theo đường**, trung trực | Có (trùng hoặc song song cạnh kia) | Khoá khi phương đích song song X hoặc Y |
+| Trực tâm, tâm và đường tròn ngoại tiếp tam giác | Có (rơi vào đỉnh, trung điểm cạnh) | Khoá khi tam giác có hai cạnh song song X và Y |
+| Dấu vuông `rightAt`, bước dựng tiếp trên bước đã khoá | Có | Theo bước gốc |
+| Chân, đối xứng, đường / mặt vuông góc **với mặt phẳng** | Chỉ khi có mặt chứa Y mà X vuông góc | Để mở (ngoại lệ trên) |
+| Trung điểm, chia tỉ lệ, giao điểm, song song, "Điểm này đã có" của các phép này | Không: quan hệ afin, không nói góc | Giữ nguyên |
+| Trọng tâm, tâm mặt, phân giác, đường vuông góc chung, tiếp tuyến, mặt tiếp xúc, mặt cầu, đường tròn nội tiếp | Không nói cặp X, Y vuông hay không | Giữ nguyên |
+| Đo cung | Đã khoá khi có đại lượng ẩn | Giữ nguyên |
+| Đo đoạn nằm trên đường sinh khi hỏi Sxq (L9) | Ra đường sinh sau một phép nhân | Ẩn như đường sinh |
+| Thanh mặt cắt khi hỏi độ dài, khoảng cách, thể tích, diện tích | Số trung gian (d = 3V/S) | Không in diện tích thiết diện; hỏi độ dài thì không in cả diện tích toàn phần từng phần. Tỉ lệ hai phần giữ luật cũ |
+
+Còn hở, chấp nhận hoặc chờ quyết: đề không đọc được đại lượng hỏi (`unknown`) không khoá phép vuông góc; mặt phẳng chứa Y vuông góc với X (kho hiện không có ca như vậy ở HKN-50); so bằng mắt sau khi xoay hình.
+
 ### 5.6 Chế độ Khám phá
 - Prop mới `editing: 'fixed' | 'explore' | 'free'`, mặc định `'fixed'`. `fixed`: không đổi hình, nhưng vẫn dựng thêm và kéo điểm tự do. `explore`: có nút "Khám phá". `free`: đổi thẳng (hình mẫu).
 - Khám phá dùng chung một tài liệu: bật lên thì được đổi `base`. Thoát ra hoặc bấm "Về hình của đề" thì `base` về `given`, phần dựng thêm giữ nguyên, và hoàn tác được.
@@ -464,6 +486,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.07 | 2026-12-31 | Mục 5.5b: khoá phép vuông góc trên cặp đang hỏi (L10), đoạn trên đường sinh (L9), diện tích thiết diện; bảng theo phép dựng (K-GEOH3D55) | (Dev FE) Mason |
 | v1.06 | 2026-12-31 | Mục 5.5b viết lại: ẩn theo loại, bỏ so giá trị, lỗ L8 (K-GEOH3D52) | (Dev FE) Mason |
 | v1.05 | 2026-12-30 | Mục 5.5b: phép nối không tăng tầng; từ chối điểm trùng (K-GEOH3D48) | (Dev FE) Mason |
 | v1.04 | 2026-12-30 | Mục 5.5b: luật tầng dựng, dữ kiện trên thẻ, số đo trong Khám phá (K-GEOH3D45) | (Dev FE) Mason |
