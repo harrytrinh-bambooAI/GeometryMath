@@ -1,8 +1,10 @@
 /**
  * Luật ẩn đáp số khi lời giải còn khóa (TECH-HINH-3D mục 5.3; BR-GEO-155, 156; PO-56). Thuần: không DOM.
  * Mọi điều xét trên HÌNH CỦA ĐỀ; `model.ts` dựng các bản thử (điểm tự do ở vị trí khác, ở đầu mút) rồi hỏi `decide`.
- *  R1 cùng vật · R2 cùng giá trị hoặc cùng chữ, góc thêm góc phụ và góc bù · R3 điểm tự do, đầu mút ·
- *  R4 cùng nhóm (V; Sxq với Stp; cầu: R, S, V) · R5 không xét được thì ẩn nếu cùng loại.
+ *  R1 cùng vật · R2 cùng giá trị hoặc cùng chữ, góc thêm góc phụ và góc bù ·
+ *  R3 theo cách dựng, không theo vị trí: có MỘT tổ hợp đầu mút của các điểm trượt cho ra R1 hoặc R2 thì ẩn suốt ·
+ *  R4 cùng nhóm (V; Sxq với Stp; cầu: R, 2R, S, V) · R5 không xét được thì ẩn nếu cùng loại ·
+ *  Đại lượng đề đã cho (thẻ dữ kiện) thì hiện, trừ khi chính nó nằm trong danh sách đề hỏi.
  */
 import { formatAngle, formatLength, type LengthUnit } from './format.ts';
 import { centroid, cross, dist, dot, polygonNormal, scale, sub, unit as unitVec, type Vec3 } from './geometry.ts';
@@ -83,9 +85,13 @@ function common(rows: number[][], unknowns: number): number[] | null {
   return x && rows.every(fits) ? x : null;
 }
 
-/** Bán kính mặt cong, mặt cầu ngoại tiếp và nội tiếp của hình: mọi cách "dựng tâm rồi đo" đều ra một trong số này. */
+/**
+ * Bán kính mặt cong, mặt cầu ngoại tiếp và nội tiếp của hình: mọi cách "dựng tâm rồi đo" đều ra một trong số này.
+ * Mặt cong và cầu ngoại tiếp kèm đường kính (đo thẳng được, chia đôi là ra); cầu nội tiếp không kèm, vì đường kính
+ * của nó thường là một cạnh đã cho.
+ */
 function radii(pos: Pos, faces: readonly string[][], surfaces: readonly Surface[]): number[] {
-  const out = surfaces.map((s) => s.radius);
+  const out = surfaces.flatMap((s) => [s.radius, 2 * s.radius]);
   const names = [...new Set(faces.flat())];
   const pts = names.map(pos).filter((p): p is Vec3 => !!p);
   if (pts.length < 4) return out;
@@ -94,7 +100,10 @@ function radii(pos: Pos, faces: readonly string[][], surfaces: readonly Surface[
     pts.slice(1).map((p) => [...scale(sub(p, o), 2), dot(p, p) - dot(o, o)]),
     3,
   );
-  if (circum) out.push(dist(circum as unknown as Vec3, o));
+  if (circum) {
+    const r = dist(circum as unknown as Vec3, o);
+    out.push(r, 2 * r);
+  }
   const mid = centroid(pts);
   const inside = common(
     faces.map((f) => {
@@ -178,20 +187,34 @@ function sameValue(c: Concealment, s: Sample, unit: LengthUnit | null | undefine
   return c.values.some((h) => h.cls === s.cls && (Math.abs(s.value - h.value) <= valueTolerance(h.value) || text(s.value) === text(h.value)));
 }
 
+/** Độ dài đề đã cho: thẻ dữ kiện dạng "SA = a√2", đo trên hình của đề. */
+export function givenLengths(chips: readonly string[], pos: Pos): GeoMeasure[] {
+  return chips.flatMap((text) => {
+    const [, a, b] = /^\s*([A-Z][0-9]*′*)([A-Z][0-9]*′*)\s*=/.exec(text) ?? [];
+    const g = a && b ? resolveMeasure({ kind: 'len', a, b }, pos) : null;
+    return g ? [g] : [];
+  });
+}
+
 /**
- * `home`: số đo trên hình của đề (null: có vật không tồn tại ở đó). `free`: cùng số đo khi điểm tự do ở vị trí khác —
- * trùng ở mọi vị trí mới là trùng do cách dựng. `ends`: khi một điểm chạy tới đầu mút.
+ * `samples`: số đo trên hình của đề ở mọi vị trí cần xét (null: có vật không tồn tại ở đó). Một vị trí trúng đại
+ * lượng ẩn là đủ; vị trí trúng đúng một đại lượng đã cho thì không tính (trừ khi đề hỏi chính nó). Đọc lần lượt và
+ * dừng ở lần trúng đầu, nên nơi gọi nên đưa vào một bộ sinh.
  */
 export function decide(
   c: Concealment,
   cls: MeasureClass,
-  { home, free, ends }: { home: Sample | null; free: Array<Sample | null>; ends: Array<Sample | null> },
+  samples: Iterable<Sample | null>,
   unit?: LengthUnit | null,
+  given: readonly GeoMeasure[] = [],
 ): boolean {
   if (c.all) return true;
-  if (!home) return c.values.some((h) => h.cls === cls);
-  if (sameObject(c, home)) return true;
-  const moved = free.filter((s): s is Sample => !!s);
-  if (moved.length ? moved.every((s) => sameObject(c, s) || sameValue(c, s, unit)) : sameValue(c, home, unit)) return true;
-  return ends.some((s) => !!s && sameObject(c, s));
+  let seen = false;
+  for (const s of samples) {
+    if (!s) continue;
+    seen = true;
+    if (sameObject(c, s)) return true;
+    if (sameValue(c, s, unit) && !given.some((g) => !!s.geo && sameMeasure(g, s.geo))) return true;
+  }
+  return !seen && c.values.some((h) => h.cls === cls);
 }

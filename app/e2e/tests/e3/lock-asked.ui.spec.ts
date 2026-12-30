@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { APIRequestContext, Page } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
-import { API, MSG, drag, gotoWorkspace, snap, tapPoint, tid, toast, tool, type Snap } from './e3.ts';
+import { API, MSG, drag, gotoWorkspace, openWorkspace, snap, tapEdge, tapPoint, tid, toast, tool, type Snap } from './e3.ts';
 
 /**
  * H1-01 (K-GEOH3D11, TECH-HINH-3D 1.1 lỗi 1): 15 đề có đại lượng hỏi nhưng không ghi tay `hidden` từng để "Đo dài"
@@ -221,3 +221,22 @@ for (const c of CASES) {
     }
   });
 }
+
+/** K-GEOH3D16: điểm tự do sát đỉnh B biến SMA thành SBA = SDA = 45° (đề HKG-01 hỏi góc SD với đáy). */
+test('HKG-01: đặt điểm tự do sát B rồi đo góc SMA thì khóa', async ({ page, request }) => {
+  await openWorkspace(page, request);
+  expect((await snap(page)).lock).toBe('locked');
+  await tool(page, 'point');
+  await tapEdge(page, 'AB', 0.9); // AB đọc từ A; 0,9 còn cách nút B đủ xa để chạm trúng cạnh
+  await page.getByTestId('viewer-point-free').click();
+  await expect.poll(async () => (await snap(page)).points.some((p) => p.name === 'M')).toBe(true);
+  await tool(page, 'angle');
+  for (const n of ['S', 'M', 'A']) await tapPoint(page, n);
+  await expect.poll(async () => (await snap(page)).measures.length).toBe(1);
+  const m = (await snap(page)).measures[0]!;
+  expect(m.label).toBe('góc SMA');
+  expect(m.hidden).toBe(true);
+  await expect(page.getByTestId(tid('viewer', 'measure', m.id))).not.toContainText(/\d/);
+  expect(JSON.stringify((await snap(page)).measures)).not.toContain('°');
+  await expect(toast(page)).toHaveText(MSG['24']);
+});

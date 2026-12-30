@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { Scene } from '../scene/types.ts';
 import { fromCoords, fromScene, parseHidden } from './adapter.ts';
 import { concealmentOf, concealsQuantity } from './conceal.ts';
-import { add as addStep, setDef } from './doc.ts';
+import { add as addStep, setDef, type Def } from './doc.ts';
+import { formatAngle, formatLength } from './format.ts';
 import { addPointOn, applyTap, initialState, sameSolid, setFigureBase, setLock, withDoc, type FigureState, type Target } from './model.ts';
-import { buildSolid, setParam, type SolidSpec } from './solids.ts';
+import { buildSolid, setParam, specOfTemplate, type SolidSpec } from './solids.ts';
 import type { ToolId, ViewerSolid } from './types.ts';
 
 const HKG01: SolidSpec = { k: 'pyramid', base: { k: 'square', a: 1 }, h: 1, foot: 'A' };
@@ -62,10 +64,14 @@ test('đổi sa thành 1,001 lúc khám phá: SDA, ASD vẫn ẩn (xét trên h�
   assert.ok(hidden(angle(s, 'A', 'S', 'D')));
 });
 
-test('ẩn SD: kéo M trên AC, AM đi qua 1,4142 mà không lần nào ẩn', () => {
+test('ẩn SD: đầu mút C cho AM = AC = SD, nên AM ẩn suốt, dù M đang ở đâu (không bật khóa đúng lúc khi kéo)', () => {
   let s = free(taps(locked(HKG01, 'len:S-D'), 'line', P('A'), P('C')), 'seg:AC', 0.2);
   s = taps(s, 'length', P('A'), P('M'));
-  for (const u of [0.2, 0.31, 0.77, 0.9999, 1]) assert.equal(last(drag(s, 'M', u)).hidden, false, `u = ${u}`);
+  for (const u of [0.2, 0.31, 0.77, 0.9999, 1]) assert.ok(hidden(last(drag(s, 'M', u))), `u = ${u}`);
+  // không tổ hợp đầu mút nào ra đáp số thì vẫn hiện, ở mọi vị trí
+  let t = free(locked(HKG01, 'len:S-C'), 'AB', 0.2);
+  t = taps(t, 'length', P('A'), P('M'));
+  for (const u of [0.2, 0.5, 0.999]) assert.equal(last(drag(t, 'M', u)).hidden, false, `u = ${u}`);
 });
 
 test('HKG-02: M tự do trên AB, d(M, (A′B′C′D′)) ẩn vì bằng đại lượng ẩn ở mọi vị trí', () => {
@@ -173,4 +179,177 @@ test('cách dựng quyết định, không phải tên: danh sách ẩn rỗng t
   assert.equal(angle(s, 'S', 'D', 'A').text, '45°');
   assert.equal(concealmentOf([], () => undefined, []).all, false);
   assert.equal(length(s, Ln('AB'), Ln('CD')).hidden, false);
+});
+
+// ------------------------------------------------------------------ đề kho thật (problem-specs.json)
+interface Spec {
+  template: string;
+  params: Record<string, number | string>;
+  unit: string;
+  chips: Array<{ text: string }>;
+  asked: Array<{ kind: string; points: string[] }>;
+  hidden: string[];
+}
+const BANK = JSON.parse(
+  readFileSync(new URL('../../../../server/src/main/resources/geometry/problem-specs.json', import.meta.url), 'utf8'),
+) as Record<string, Spec>;
+const PROBLEMS = Object.keys(BANK).filter((k) => k !== '_doc');
+
+/** Như `GeometryEngine.conceal` của máy chủ (SCENE-CONTRACT mục 2.3), cho các loại có trong kho. */
+function serverHidden({ hidden: hand, asked }: Spec): string[] {
+  const out = new Set(hand);
+  for (const { kind, points: p } of asked) {
+    const j = (xs: string[]) => xs.join('-');
+    const add = (...xs: string[]) => xs.forEach((x) => out.add(x));
+    if (kind === 'length') add(`len:${j(p)}`);
+    else if (kind === 'angle') add(`ang:${j(p)}`);
+    else if (kind === 'dist_lines') add(`dll:${j(p.slice(0, 2))}|${j(p.slice(2))}`);
+    else if (kind === 'dist_point_plane') add(`dpp:${p[0]}|${j(p.slice(1))}`);
+    else if (kind === 'angle_line_plane') add(`alp:${j(p.slice(0, 2))}|${j(p.slice(2))}`);
+    else if (/volume$|^volume_/.test(kind) && !kind.startsWith('sphere')) add('vol:*');
+    else if (/_lateral$|_total_area$/.test(kind)) add('area:lat', 'area:tot');
+    else if (kind.startsWith('sphere_')) add('rad:*', 'vol:*', 'area:tot');
+    else add('ask:unknown');
+  }
+  return [...out];
+}
+const bank = (id: string): ViewerSolid => {
+  const d = BANK[id]!;
+  const value = (e: number | string) =>
+    typeof e === 'number' ? e : (Function(`return ${e.replace(/√(\d+)/g, '*Math.sqrt($1)').replace(/^\*/, '').replace(/(\d)a/g, '$1*a').replace(/a/g, '1').replace(/M1th/g, 'Math')}`)() as number);
+  const r = buildSolid(specOfTemplate(d.template, Object.fromEntries(Object.entries(d.params).map(([k, v]) => [k, value(v)])))!);
+  assert.ok(r.ok, id);
+  return {
+    ...r.solid,
+    unit: d.unit === 'a' ? { symbol: 'a', value: 1 } : null,
+    unitSuffix: d.unit === 'cm' ? 'cm' : '',
+    chips: d.chips.map((c) => c.text),
+    hiddenMeasures: parseHidden(serverHidden(d)),
+  };
+};
+const asks = (id: string) => initialState(bank(id), 'locked');
+const freeNamed = (s: FigureState, line: string, t: number) => {
+  const next = free(s, line, t);
+  return { s: next, name: next.userPoints.at(-1)!.name };
+};
+
+test('C1: điểm tự do sát đỉnh không đọc được đáp số, ở mọi vị trí', () => {
+  // HKG-01 (45°): M trên AB sát B, góc SMA; M trên SB sát B, góc MAC
+  for (const u of [0.999, 0.9, 0.5]) {
+    assert.ok(hidden(angle(freeNamed(asks('HKG-01'), 'AB', u).s, 'S', 'M', 'A')), `SMA ${u}`);
+    assert.ok(hidden(angle(freeNamed(asks('HKG-01'), 'SB', u).s, 'M', 'A', 'C')), `MAC ${u}`);
+  }
+  // HKN-22 (AC′): hai điểm cùng sát đỉnh
+  const m = freeNamed(asks('HKN-22'), 'AB', 0.001);
+  const n = freeNamed(m.s, 'CC′', 0.999);
+  assert.ok(hidden(length(n.s, P(m.name), P(n.name))), 'MN');
+  // HKN-16 (d(O, (SBC))): M trên SO sát O, đo tới mặt bên đối xứng
+  assert.ok(hidden(length(freeNamed(asks('HKN-16'), 'SO', 0.999).s, P('M'), F('SAB'))), 'd(M, (SAB))');
+});
+
+test('N1: đề hỏi bán kính, thể tích, diện tích cầu thì đường kính cũng ẩn', () => {
+  assert.ok(hidden(length(asks('HKG-06'), P('A'), P('C′'))), 'HKG-06 AC′');
+  assert.ok(hidden(length(asks('HKN-45'), P('B'), P('D′'))), 'HKN-45 BD′');
+  assert.ok(hidden(length(asks('HKN-83'), P('B′'), P('C'))), 'HKN-83 B′C');
+  // chỉ đường kính cầu ngoại tiếp: cạnh lập phương (đường kính cầu nội tiếp) là dữ kiện, vẫn hiện
+  assert.equal(length(asks('HKG-06'), P('A'), P('B')).text, 'a');
+});
+
+test('N2: đại lượng đề đã cho thì hiện, trừ khi chính nó nằm trong danh sách đề hỏi', () => {
+  assert.equal(length(asks('HKN-46'), P('O'), P('M')).text, '2a');
+  assert.equal(length(asks('HKN-76'), P('O'), P('M')).text, '10 cm');
+  assert.equal(length(asks('HKN-77'), P('O'), P('M')).text, '6 cm');
+  // HKN-79: R = a = AB, cạnh đáy đã cho; HKN-74 ghi tay ẩn OM thì vẫn ẩn
+  assert.equal(length(asks('HKN-79'), P('A'), P('B')).text, 'a');
+  assert.ok(hidden(length(asks('HKN-74'), P('O'), P('M'))));
+});
+
+const EPS = [0.001, 0.005, 0.02, 0.1];
+
+/**
+ * Phép vét điểm sát đỉnh (soát K-GEOH3D15): mọi số đo trên đỉnh đang bị giấu, thay một hoặc hai đỉnh bằng điểm tự do
+ * cách đỉnh đó `eps` (tính theo cạnh); không lần nào được hiện đúng chữ của đáp số.
+ */
+test('vét điểm sát đỉnh trên mọi đề kho: không đề nào đọc được đáp số', () => {
+  const leaks: string[] = [];
+  let tried = 0;
+  for (const id of PROBLEMS) {
+    const asked = BANK[id]!.asked.filter((q) => ['length', 'angle', 'dist_lines', 'dist_point_plane', 'angle_line_plane', 'sphere_radius'].includes(q.kind));
+    if (!asked.length) continue;
+    const s0 = asks(id);
+    const c = s0.base.conceal;
+    const unit = s0.base.unit;
+    // đáp số: giá trị đầu của danh sách; bán kính thì là bán kính lớn nhất (cầu ngoại tiếp) và đường kính
+    const radius = Math.max(0, ...c.values.map((v) => v.value)) / 2;
+    const answers = asked[0]!.kind === 'sphere_radius' ? [radius, 2 * radius] : [c.values[0]!.value];
+    const cls = asked[0]!.kind.startsWith('angle') ? 'angle' : 'length';
+    const given = (BANK[id]!.chips ?? []).map((x) => x.text.split('=')[1]!.trim());
+    const want = new Set(
+      answers
+        .map((v) => (cls === 'angle' ? formatAngle(v) : `${formatLength(v, unit)}${unit ? '' : ' cm'}`))
+        // đáp số trùng chữ với một độ dài đề đã cho (HKN-79: R = a = AB) thì chữ đó không lộ gì
+        .filter((t) => !given.includes(t)),
+    );
+    const names = s0.base.points.map((p) => p.name);
+    const cands: Array<{ tool: ToolId; names: string[]; face?: string }> = [];
+    const measure = (s: FigureState, tool: ToolId, ns: string[], face?: string) => {
+      const out = taps(s, tool, ...ns.map(P), ...(face ? [F(face)] : []));
+      return out.measures.length > s.measures.length ? last(out) : null;
+    };
+    const consider = (tool: ToolId, ns: string[], face?: string) => {
+      const m = measure(s0, tool, ns, face);
+      if (m?.hidden) cands.push({ tool, names: ns, ...(face ? { face } : {}) });
+    };
+    for (const [i, a] of names.entries()) {
+      for (const b of names.slice(i + 1)) if (cls === 'length') consider('length', [a, b]);
+      if (cls === 'length') for (const f of s0.base.faces) consider('length', [a], f.id);
+      if (cls === 'angle') for (const o of names) for (const b of names.slice(i + 1)) if (o !== a && o !== b) consider('angle', [a, o, b]);
+    }
+    // điểm tự do sát `vertex` trên từng cạnh đi qua nó; dựng một lần cho mỗi (trạng thái, đỉnh)
+    const made = new Map<FigureState, Map<string, Array<{ s: FigureState; name: string; line: string; end: number }>>>();
+    const near = (s: FigureState, vertex: string) => {
+      const of = made.get(s) ?? made.set(s, new Map()).get(s)!;
+      const known = of.get(vertex);
+      if (known) return known;
+      const out = s0.base.edges.flatMap((e) => {
+        const end = e.ends.indexOf(vertex);
+        if (end < 0) return [];
+        const next = addPointOn(s, e.id, { kind: 'free', t: end === 0 ? EPS[0]! : 1 - EPS[0]! }).state;
+        return next === s ? [] : [{ s: next, name: next.userPoints.at(-1)!.name, line: e.id, end }];
+      });
+      of.set(vertex, out);
+      return out;
+    };
+    for (const cand of cands) {
+      // đo một lần rồi KÉO các điểm ra từng khoảng cách `eps`, đúng như học sinh kéo
+      const attempt = (s: FigureState, ns: string[], at: Array<{ name: string; end: number }>, how: string) => {
+        let out = taps(s, cand.tool, ...ns.map(P), ...(cand.face ? [F(cand.face)] : []));
+        if (out.measures.length === s.measures.length) return;
+        for (const eps of EPS) {
+          if (eps !== EPS[0]) {
+            out = withDoc(
+              out,
+              at.reduce((doc, p) => {
+                const id = out.ids.point.get(p.name)!;
+                const def = doc.steps.find((x) => x.id === id)!.def as Extract<Def, { t: 'onLine' }>;
+                return setDef(doc, id, { ...def, u: p.end === 0 ? eps : 1 - eps });
+              }, out.doc),
+            );
+          }
+          tried++;
+          const m = last(out);
+          if (!m.hidden && want.has(m.text!)) leaks.push(`${id} eps=${eps} ${how} -> ${m.label} = ${m.text}`);
+        }
+      };
+      for (const [i, v] of cand.names.entries())
+        for (const f of near(s0, v)) {
+          const one = cand.names.with(i, f.name);
+          attempt(f.s, one, [f], `${f.line} sát ${v}`);
+          for (let k = i + 1; k < cand.names.length; k++)
+            for (const g of near(f.s, cand.names[k]!)) attempt(g.s, one.with(k, g.name), [f, g], `${f.line} sát ${v}, ${g.line} sát ${cand.names[k]}`);
+        }
+    }
+  }
+  assert.ok(tried > 20000, `chỉ thử ${tried}`);
+  assert.deepEqual([...new Set(leaks.map((l) => l.split(' ')[0]))], [], leaks.slice(0, 5).join('\n'));
 });
