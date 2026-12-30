@@ -100,15 +100,15 @@ test('kéo 500 bước: đỉnh còn trên cùng cạnh giữ tên, đỉnh đi 
   let prev: CutSection | undefined;
   for (let i = 0; i <= 500; i++) {
     const t = i / 500;
-    const now = must(cutSection(solid, cutPlane(f, { offset: -0.8 + 1.6 * t, tiltU: 50 * t, tiltV: 20 * Math.sin(6 * t) }), prev));
+    const now: CutSection = must(cutSection(solid, cutPlane(f, { offset: -0.8 + 1.6 * t, tiltU: 50 * t, tiltV: 20 * Math.sin(6 * t) }), prev));
     if (prev) {
       for (const v of now.vertices) {
-        const same = prev.vertices.find((x) => x.key === v.key);
+        const same: CutSection['vertices'][number] | undefined = prev.vertices.find((x) => x.key === v.key);
         if (same) assert.equal(v.name, same.name, `bước ${i}: ${v.key} đổi tên`);
       }
       // điểm mang cùng tên không nhảy xa
       for (const v of now.vertices) {
-        const was = prev.vertices.find((x) => x.name === v.name);
+        const was: CutSection['vertices'][number] | undefined = prev.vertices.find((x) => x.name === v.name);
         if (was) assert.ok(dist(was.pos, v.pos) < 0.5, `bước ${i}: ${v.name} nhảy ${dist(was.pos, v.pos)}`);
       }
       if (now.vertices.length === prev.vertices.length) assert.deepEqual(names(now), names(prev), `bước ${i}`);

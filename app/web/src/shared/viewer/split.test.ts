@@ -6,7 +6,7 @@ import { worlds } from './fixtures/randomShapes.ts';
 import { add, centroid, cross, dist, dot, polygonNormal, scale, signedDist, sub, unit, type Plane, type Vec3 } from './geometry.ts';
 import { sectionOf } from './quadric.ts';
 import { measureBody } from './solidMeasure.ts';
-import { paintOrder, splitSolid, splitSurface, type Part } from './split.ts';
+import { paintOrder, splitSolid, splitSurface, type Part, type Parts } from './split.ts';
 import { buildSolid } from './solids.ts';
 
 const must = <T>(r: { ok: true; v: T } | { ok: false; why: string }): T => {
@@ -70,7 +70,7 @@ test('mặt cắt qua đỉnh, qua cạnh vẫn tách kín; chạm hoặc không
   assert.ok(r.ok);
   const plane = (n: Vec3, d: number): Plane => ({ n: unit(n), d: d / Math.hypot(...n) });
   for (const [n, d, a, b] of [[[1, -1, 0], 0, 4, 4], [[1, 1, 1], 2, 4 / 3, 20 / 3], [[0, 0, 1], 0.5, 2, 6]] as const) {
-    const parts = must(splitSolid(r.solid, plane(n as Vec3, d)));
+    const parts: Parts = must(splitSolid(r.solid, plane(n as Vec3, d)));
     parts.forEach(closed);
     assert.ok(Math.abs(volume(parts[0]) - a) < 1e-9 && Math.abs(volume(parts[1]) - b) < 1e-9, `${volume(parts[0])} ${volume(parts[1])}`);
   }
@@ -127,7 +127,7 @@ test('thứ tự vẽ: phần phía xa trước, trong mỗi phần mặt quay l
     }
     // mặt quay về mắt của một khối lồi: tâm mặt không bị mặt nào khác của cùng khối che
     for (const x of order.filter((o) => o.front)) {
-      const part = r.v[x.part]!;
+      const part: Part = r.v[x.part]!;
       const c = centroid(part.faces[x.face]!.map((n) => at(part, n)));
       const outside = part.faces.some((f) => {
         const q = f.map((n) => at(part, n));
