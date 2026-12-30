@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.23 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.24 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -468,6 +468,11 @@ Harry duyệt 30/12/2026: "duyệt kinh phí cần thiết, có thể hơn 8 usd
 
 **Khoá thêm trước khi chạy (2026-12-30 17:01).** Vòng 1: `VONG1-B12.json`, 40 bài. Vòng 2: `VONG2-B12.json`; bỏ khỏi điểm 4 bài trùng đề với kho (S022, S039, S040, S041). Ba dạng không đủ 11 bài thật sau khi tìm hết 9 sách và 6 tài liệu, nên vòng 2 KHÔNG kết luận được cho chúng: C.VT.THUA-NHAN, C.VEC.LUC, C.KC.DT-SS; chạy để tham khảo, và luật 6 (nhãn "chưa có bài đối chiếu") áp dụng.
 
+**Chốt lệnh và cách tính vòng 3 (30/12/2026 17:11, viết trước khi chạy).** Dượt 1: 38/42 ra câu, đáp án 38/38, lời giải 38/38. Dượt 2: 42/42 ra câu, đáp án 42/42, lời giải 41/42, đúng mức 36/42 (4 trong 6 câu lệch do lời yêu cầu đã định sẵn bài). Dừng dượt ở lượt 2, không dùng lượt 3. Mô tả bằng Haiku 5.5, soạn bằng Sonnet 5.6. Mã sha256 (16 chữ đầu): `prompts/mo_ta_bai.v1.03.md` 1b886ebd1d79a040, `prompts/soan_cau.v1.07.md` 060689c7d4a056d8, `prompts/goi/ai_chon.v1.01.md` 1179f3cc8364fa1c, `prompts/goi/dinh_tinh.v1.00.md` d8a6b3469a732e55, `prompts/goi/luc.v1.00.md` 239a5d3c1c566125, `prompts/goi/mat_cau.v1.00.md` 7bdeeda9f6f03696, `YEU-CAU-TS.jsonl` df66c1ea3f84f320, `build_lenh.py` 8b4aab386a39b4b4.
+- Số chính theo đúng luật 4, 5: câu lệch mức vì bất cứ lí do gì đều tính là chưa đạt trọn. Số phụ, chỉ để đọc: bỏ các câu lệch mức mà QC xác định do lời yêu cầu định sẵn bài.
+- Yêu cầu không ra được câu tính là chưa đạt trọn, không tính là đáp án sai; ghi riêng.
+- Không chạy lại riêng câu nào vì kết quả xấu; chỉ gọi lại khi lỗi mạng hoặc hỏng khuôn, tối đa 2 lượt gọi như run_api.
+
 **Ngoài phạm vi:** nạp câu AI soạn hoặc bài sách vào kho; sửa app; bật cho thầy cô (H-23); đưa chữ sách vào git.
 
 ## C. Đọc đề từ ảnh (Sonnet)
@@ -588,3 +593,4 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 | v1.21 | 2026-12-30 | 30/12/2026 15:11: khoá luật đo phần ảnh trước khi chạy | (Delivery Lead) Jarvis Main |
 | v1.22 | 2026-12-30 | 30/12/2026 16:37: thêm B12 (dạng thiếu, đề AI soạn 100 %, 210 câu thay 105), khoá luật trước khi đo | (Delivery Lead) Jarvis Main |
 | v1.23 | 2026-12-30 | 30/12/2026 17:01: khoá danh sách bài vòng 1, vòng 2 của B12; ba dạng không đủ bài thật | (Delivery Lead) Jarvis Main |
+| v1.24 | 2026-12-30 | 30/12/2026 17:11: chốt lệnh sau hai lượt dượt, cách tính vòng 3 | (Delivery Lead) Jarvis Main |
