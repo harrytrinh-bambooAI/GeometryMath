@@ -42,7 +42,7 @@ test('L6: nón, trụ không có "Tiếp tuyến từ điểm" (chỉ có tiếp
   for (const spec of [{ k: 'cone', r: 3, h: 4 }, { k: 'cylinder', r: 2, h: 3 }] as SolidSpec[]) {
     let s = run(start(spec), [], 'Điểm trên mặt').state;
     const p = s.base.points.find((x) => x.name === 'M')!.name;
-    const labels = moreEntries(s, itemsOf(s, [point(p), BALL])).map((e) => e.label);
+    const labels: string[] = moreEntries(s, itemsOf(s, [point(p), BALL])).map((e) => e.label);
     assert.ok(!labels.includes('Tiếp tuyến từ điểm'), String(labels));
   }
 });
