@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """So câu AI soạn theo lời thầy cô (khuôn cau.v1_1) với bài thật của tài liệu, chỉ bằng luật. Không gọi AI.
-Phiên bản: v1.02 · 2026-12-30 · (Dev BE) Justin
+Phiên bản: v1.03 · 2026-12-30 · (Dev BE) Justin
 Chạy:
   python3 so_t4.py <run soạn>      đọc runs/<run>/meta.json, out/; ghi runs/<run>/so_t4.json và SO-T4.md
   python3 so_t4.py --selftest      không mạng, không CSDL; có ca phải đạt, ca phải trượt, ca phải để người đọc
@@ -15,8 +15,10 @@ Bài không có đầu ra, đầu ra hỏng hoặc không dựng được tin l�
 Hai số: so với tài liệu gốc (mọi bài) và so với đáp án chuẩn CHUAN-<bộ>.jsonl (bộ t4: mọi CHUAN-T4-*.jsonl). trang_thai của chuẩn:
   giu  đạt khi khớp tài liệu hoặc khớp chuẩn          sua  chỉ so với dap_an_chuan
   bay  kết luận đúng là khác "co-dap-an"              bo   không tính vào mẫu số so chuẩn
+Run soạn từ ảnh (meta tu_anh): yêu cầu là giữ số liệu của bài gốc, chuẩn ở CHUAN-ANH-DAPSO.jsonl; mã I001__che2 dùng dòng chuẩn của I001.
 Không có tệp chuẩn, hay bài chưa có dòng chuẩn, thì in và ghi ra; số "so với chuẩn" không mượn kết quả so tài liệu.
-Lịch sử: v1.02 · 2026-12-30 · thêm ca tự thử 1{,}5 và 1,5 · Justin
+Lịch sử: v1.03 · 2026-12-30 · run soạn từ ảnh: chuẩn CHUAN-ANH-DAPSO.jsonl, mã có đuôi làm xấu, không cần YEU-CAU (K-GEOSOL301) · Ben
+         v1.02 · 2026-12-30 · thêm ca tự thử 1{,}5 và 1,5 · Justin
          v1.01 · 2026-12-30 · so với đáp án chuẩn; tự so đơn vị, tên mặt phẳng hoán vị đỉnh, đường và giao điểm kèm giải thích, quan hệ vuông góc / song song viết bằng chữ, mệnh đề đúng / sai đổi cách nói, câu hỏi trùng chữ; "≈ 50" không còn bị coi là mất số 50 · Justin
          v1.00 · 2026-12-30 · bản đầu · Justin
 """
@@ -518,9 +520,20 @@ def so_bai(c, b, giu, dung='co-dap-an', chuan_=None):
 
 
 # ---------- cả run ----------
+def yc_anh(d, meta, bench):
+    """Run soạn từ ảnh không có YEU-CAU: mỗi ảnh (kể cả ảnh rớt trước bước soạn) phải giữ số liệu của bài gốc."""
+    mas = {f.stem for f in (d / 'in').glob('*.json')} | {x['ma'] for x in meta['bo_qua']}
+    out = []
+    for ma in sorted(mas):
+        b = bl.goc_cua(ma, bench) or {}
+        so = [*b.get('so_lieu', []), *(x for h in b.get('dieu_hoi', []) for x in h['so_lieu'])]
+        out.append({'ma': ma, 'giu_nguyen': {'so_lieu': list(dict.fromkeys(so))}})
+    return out
+
+
 def doc_chuan(bo, thu_muc=HERE):
     """-> ({mã: dòng chuẩn}, tên tệp đã đọc, tên tệp cần có)."""
-    ten = 'CHUAN-T4-*.jsonl' if bo == 't4' else f'CHUAN-{check_cau.BO.get(bo) or "100"}.jsonl'
+    ten = {'t4': 'CHUAN-T4-*.jsonl', 'anh': 'CHUAN-ANH-DAPSO.jsonl'}.get(bo) or f'CHUAN-{check_cau.BO.get(bo) or "100"}.jsonl'
     tep, out = sorted(thu_muc.glob(ten)), {}
     for f in tep:
         for x in bl.rows(f):
@@ -547,12 +560,12 @@ def so_run(runs, run, yc=None, thu_muc_chuan=HERE):
             return json.loads(p.read_text(encoding='utf-8'))
         except (FileNotFoundError, ValueError):
             return None
-    for y in yc or bl.doc_yeu_cau(meta.get('bo')):
+    for y in yc or (yc_anh(d, meta, bench) if meta.get('tu_anh') else bl.doc_yeu_cau(meta.get('bo'))):
         ma, b = y['ma'], bl.goc_cua(y['ma'], bench)
         dung = y.get('ket_luan', 'co-dap-an')
         if b is None and dung == 'co-dap-an':
             sys.exit(f'{ma}: không thấy bài gốc trong bộ')
-        c, x = doc(d / 'out' / f'{ma}.json'), chuan_.get(ma)
+        c, x = doc(d / 'out' / f'{ma}.json'), chuan_.get(ma) or chuan_.get(ma.split('__')[0])
         tl[ma] = so_bai(c, b, y['giu_nguyen'], dung)
         if not tep:
             r = tl[ma]
@@ -800,6 +813,27 @@ def selftest():
         assert so_bai(goc[b['ma']], b, giu[b['ma']], chuan_={'trang_thai': 'sua', 'dap_an_chuan': cau(b)})['ket_qua'] == DAT
         assert so_bai(bay, b, giu[b['ma']], chuan_={'trang_thai': 'bay', 'dap_an_chuan': 'x'})['ket_qua'] == DOC
         assert so_bai(goc[b['ma']], b, giu[b['ma']], chuan_={'trang_thai': 'sua', 'dap_an_chuan': 'can-nguoi-doc'})['ket_qua'] == DOC
+    # 6. run soạn từ ảnh: mã có đuôi, ảnh rớt trước bước soạn vẫn trong mẫu số
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        b = next(b for b in B if r0[b['ma']]['ket_qua'] == DAT)
+        for x in ('M', 'S/in', 'S/out'):
+            (t / x).mkdir(parents=True)
+        for ma in (b['ma'], b['ma'] + '__che2'):
+            (t / 'S' / 'in' / f'{ma}.json').write_text('{}', encoding='utf-8')
+            (t / 'S' / 'out' / f'{ma}.json').write_text(json.dumps(goc[b['ma']], ensure_ascii=False), encoding='utf-8')
+        rot = B[0]['ma'] if B[0] is not b else B[1]['ma']
+        meta = {'phep_do': 'soan', 'bo': 'anh', 'tu_anh': True, 'nguon_run': 'M', 'bo_qua': [{'ma': rot, 'ly_do': 'x'}]}
+        (t / 'S' / 'meta.json').write_text(json.dumps(meta), encoding='utf-8')
+        (t / 'CHUAN-ANH-DAPSO.jsonl').write_text(json.dumps({'ma': b['ma'], 'dap_an_tai_lieu': None, 'dap_an_chuan': None, 'trang_thai': 'giu'}) + '\n', encoding='utf-8')
+        that = check_cau.tep_bo
+        check_cau.tep_bo = lambda bo=None: that('t4c' if bo == 'anh' else bo)
+        try:
+            res = so_run(t, 'S', thu_muc_chuan=t)
+        finally:
+            check_cau.tep_bo = that
+        assert res[b['ma']]['ket_qua'] == res[b['ma'] + '__che2']['ket_qua'] == DAT, res
+        assert res[rot]['tai_lieu'] == TRUOT and len(res) == 3
     print(f'so đáp số: {len(ca)} cặp ({sum(k is False for *_, k in ca)} phải lệch, {sum(k is None for *_, k in ca)} phải để người đọc); số liệu: {len(sl)} ca; mệnh đề: {len(md)} cặp; đáp án chuẩn giu / sua / bay / bo / thiếu dòng / thiếu tệp đều kiểm')
     print(f't4c chép đúng bài gốc: {dict(n0)}, không bài nào trượt; {len(cm)} bài có ý chứng minh đều để người đọc')
     print('ca phải bắt: ' + ' · '.join(f'{k} {v}' for k, v in n.items()))

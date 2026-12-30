@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Dựng chữ lệnh gửi model và dữ liệu vào cho các phép đo AI soạn đề. Không gọi AI.
-Phiên bản: v1.10 · 2026-12-30 · (Tech Lead) Ben
+Phiên bản: v1.11 · 2026-12-30 · (Tech Lead) Ben
 Chạy:
   python3 build_lenh.py build      mọi prompts/<lệnh>.md -> prompts/out/<lệnh>.system.txt (điền {{VI_DU}}, {{BANG_MA}})
   python3 build_lenh.py in --phep-do do1|do2|cham --tap dev|test|all --run <run_id> [--lenh <lệnh>] [--tu <run soạn>] [--vi-tri] [--bo t3|t4c|t4|t6|t7]
@@ -11,7 +11,8 @@ Chạy:
   python3 build_lenh.py in --phep-do docanh --anh <tệp jsonl {ma, anh}> --run <run_id> [--lenh doc_anh.p0]   mỗi ảnh một tin
   python3 build_lenh.py in --phep-do mota --run <run_id> --tu <run docanh>      chữ và hình đọc từ ảnh -> tin mô tả bài
 docanh = đọc ảnh đề (doc_anh; p0 = lệnh app đang dùng, khuôn riêng). "anh": một đường dẫn hay danh sách, tuyệt đối hoặc tính từ thư mục của tệp jsonl.
-mota = mô tả bài (mo_ta_bai) · soan = soạn theo lời thầy cô (soan_cau từ v1.04, khuôn cau.v1_1); PLAN mục B10.
+mota = mô tả bài (mo_ta_bai) · soan --tu <run mota từ ảnh>: <loi_thay_co> là đúng lời đã đưa vào bước mô tả, không đọc YEU-CAU; bộ mặc định là anh (BENCH-ANH).
+soan = soạn theo lời thầy cô (soan_cau từ v1.04, khuôn cau.v1_1); PLAN mục B10.
 Bài mẫu của soan: 0–3 bài kho cùng dạng, lời giải tài liệu, chọn bằng luật (chon_mau); bỏ bài gốc và mọi bài gần trùng chữ với nó (gan_trung).
 --tru <bộ>: không lấy bài của bộ ấy làm bài mẫu (chỉnh lệnh trên t4c thì --tru t4 để người chỉnh không thấy bài của bộ đo cuối).
 do1 = giải bài mốc (cham_cau) · do2 = soạn theo phiếu (soan_cau tới v1.03) · cham = giải câu AI soạn (cham_cau, cần --tu).
@@ -19,7 +20,8 @@ Tệp lệnh: <soan_cau|cham_cau|mo_ta_bai|doc_anh>.vM.NN.md, mỗi bản một 
 build từ chối dựng lại một bản đã có run dùng mà chữ khác đi. --lenh bỏ trống thì lấy bản số lớn nhất.
 --vi-tri (chỉ do2): phiếu trắc nghiệm mang thêm vi_tri_dung, rải đều A–D; cần bản lệnh có nói tới trường này.
 --bo t3 (t4c, t4, t6, t7): dùng BENCH-T3 / PHIEU-T3 (T4C, T4) và ghi "bo" vào meta.json; bỏ trống là bộ 100. cham không cần --bo (theo run soạn).
-Lịch sử: v1.10 · 2026-12-30 · phép đo docanh (ảnh đề), lời từ ảnh cho bước mô tả (mota --tu run docanh) · Ben
+Lịch sử: v1.11 · 2026-12-30 · soan từ ảnh: lời lấy từ run mota của run docanh, lời dẫn "soạn lại đúng bài này" (K-GEOSOL301) · Ben
+         v1.10 · 2026-12-30 · phép đo docanh (ảnh đề), lời từ ảnh cho bước mô tả (mota --tu run docanh) · Ben
          v1.09 · 2026-12-30 · bộ t7; tự thử tin soạn và tin giải của bộ này · Ben
          v1.08 · 2026-12-30 · bộ t6; tự thử tin soạn và tin giải của bộ này · Ben
          v1.07 · 2026-12-30 · từ soan_cau v1.06, câu mẫu có lời yêu cầu đúng / sai và viết 1{,}73 trong công thức · Justin
@@ -412,16 +414,27 @@ def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS, vi_tri=False, bo=N
     system = OUT / f'{lenh}.system.txt'
     if not system.exists() or system.read_text(encoding='utf-8') != render(lenh):
         sys.exit(f'{system.name} chưa dựng hoặc cũ hơn nguồn, chạy: python3 build_lenh.py build')
+    tu_anh = None
     if tu:  # run chấm dùng đúng bộ của run soạn
         nguon = runs / tu / 'meta.json'
-        bo_nguon = json.loads(nguon.read_text(encoding='utf-8')).get('bo') if nguon.exists() else None
+        m_nguon = json.loads(nguon.read_text(encoding='utf-8')) if nguon.exists() else {}
+        bo_nguon = m_nguon.get('bo')
+        if phep_do == 'soan' and m_nguon.get('phep_do') == 'mota' and m_nguon.get('nguon_run'):  # mota đọc từ ảnh
+            tu_anh, bo_nguon = m_nguon, bo or 'anh'
         if bo and bo != bo_nguon:
             sys.exit(f'--bo {bo} khác bộ của run soạn {tu} ({bo_nguon or "100"})')
         bo = bo_nguon
     tep_bench, tep_phieu = check_cau.tep_bo(bo)
     bench = [b for b in rows(tep_bench) if tap in ('all', b['tap'])]
     mau_dung = None
-    if phep_do in ('mota', 'soan'):
+    if tu_anh:
+        ca_bo = rows(tep_bench)
+        yc = loi_tu_mota(runs / tu)
+        # không thấy bài gốc thì không loại được nó khỏi bài mẫu: dừng
+        if la := [r['ma'] for r in yc if not goc_cua(r['ma'], ca_bo)]:
+            sys.exit(f'mã không có bài gốc trong {tep_bench.name}: {la}')
+        yc = [r for r in yc if tap in ('all', goc_cua(r['ma'], ca_bo)['tap'])]
+    elif phep_do in ('mota', 'soan'):
         yc = yc or doc_yeu_cau(bo)
     if phep_do == 'mota':
         users, bo_qua = {r['ma']: user_mo_ta(r['yeu_cau']) for r in yc}, []
@@ -453,6 +466,8 @@ def make_in(phep_do, tap, run, lenh=None, tu=None, runs=RUNS, vi_tri=False, bo=N
         meta['vi_tri'] = True
     if phep_do in ('cham', 'soan'):
         meta['bo_qua'] = bo_qua
+    if tu_anh:  # ảnh rớt từ bước đọc vẫn phải nằm trong mẫu số
+        meta |= {'tu_anh': True, 'bo_qua': tu_anh.get('bo_qua', []) + bo_qua}
     if phep_do == 'soan':
         meta |= {'mo_ta_canh_bao': canh_bao, 'bai_mau': mau_dung, 'goi': {f.stem: sha(f.read_bytes()) for f in sorted((PROMPTS / 'goi').glob('*.md'))}, **({'tru': tru} if tru else {})}
     (d / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -495,7 +510,8 @@ def loi_tu_anh(o):
     la_de, dong, chua, hinh = doc_ra(o)
     if not la_de:
         return ''
-    out = ['Thầy cô gửi ảnh đề và muốn dùng đúng bài này. Dưới đây là chữ và hình đọc từ ảnh; [?] là chỗ không đọc được, không được tự điền.']
+    out = ['Thầy cô gửi ảnh đề và muốn soạn lại đúng bài này kèm đáp án và lời giải; giữ nguyên số liệu và điều hỏi.',
+           'Chữ và hình đọc từ ảnh ở dưới; [?] là chỗ không đọc được, không được tự điền.']
     out += ['Đề:', *dong] if dong else ['Ảnh không có chữ đề.']
     for h in hinh:
         out += ta_hinh(h)
@@ -569,6 +585,15 @@ def make_mota_anh(tu, run, lenh=None, runs=RUNS):
     return ghi_run(runs / run, users, {'phep_do': 'mota', 'lenh': lenh, 'schema_file': SCHEMA['mota'], 'tap': 'anh', 'nguon_run': tu, 'bo_qua': bo_qua})
 
 
+def loi_tu_mota(d):
+    """Run mota sinh từ run docanh -> các dòng yêu cầu {ma, yeu_cau}: đúng chữ đã đưa vào bước mô tả."""
+    out = []
+    for f in sorted((d / 'in').glob('*.json')):
+        u = json.loads(f.read_text(encoding='utf-8'))['user']
+        out.append({'ma': f.stem, 'yeu_cau': u.removeprefix('<loi_thay_co>\n').removesuffix('\n</loi_thay_co>')})
+    return out
+
+
 def khuon_chat(s, cho='khuon'):
     """Quy tắc structured output: mọi object đóng và đủ required; không dùng ràng buộc API không nhận."""
     assert not {'minimum', 'maximum', 'minLength', 'maxLength', 'maxItems'} & set(s), cho
@@ -613,6 +638,36 @@ def selftest_anh():
         (t / 'V' / 'out' / 'A1.json').write_text(json.dumps(MAU_ANH, ensure_ascii=False), encoding='utf-8')
         d, meta = make_mota_anh('V', 'M', runs=t)
         assert [f.stem for f in (d / 'in').glob('*.json')] == ['A1'] and [x['ma'] for x in meta['bo_qua']] == ['A2']
+        # mô tả -> soạn: ảnh rõ, ảnh xấu, ảnh ngoài phạm vi; kho giả chứa đúng bài gốc nên nó phải bị loại
+        b = next(x for x in rows(check_cau.tep_bo('t4c')[0]) if x['loai_cau'] == 'TLN')
+        anh = {**MAU_ANH, 'cau': [{'so': '', 'dong': [b['de']]}]}
+        (t / 'D' / 'out').mkdir(parents=True)
+        (t / 'D' / 'in').mkdir()
+        mas = ['I001', 'I001__che2', 'I002', 'I003']
+        for ma in mas:
+            (t / 'D' / 'in' / f'{ma}.json').write_text('{}', encoding='utf-8')
+            if ma != 'I003':
+                (t / 'D' / 'out' / f'{ma}.json').write_text(json.dumps(anh, ensure_ascii=False), encoding='utf-8')
+        d, m = make_mota_anh('D', 'MA', runs=t)
+        (d / 'out').mkdir()
+        for ma in mas[:3]:
+            mt = mo_ta_tu_bench(b) | ({'ngoai_pham_vi': 'thử'} if ma == 'I002' else {})
+            (d / 'out' / f'{ma}.json').write_text(json.dumps(mt, ensure_ascii=False), encoding='utf-8')
+        that = check_cau.tep_bo
+        gia = t / 'BENCH-ANH.jsonl'
+        gia.write_text(''.join(json.dumps(b | {'ma': ma, 'code': b['code'] if ma == 'I001' else ma}, ensure_ascii=False) + '\n' for ma in ('I001', 'I002', 'I003')), encoding='utf-8')
+        check_cau.tep_bo = lambda bo=None: (gia, gia) if bo == 'anh' else that(bo)
+        try:
+            kho = [dict(next(it for c, it in check_cau.bench_items('t4c') if c == b['code']), code=b['code'])]
+            ds, ms = make_in('soan', 'all', 'SA', tu='MA', runs=t, kho=kho)
+        finally:
+            check_cau.tep_bo = that
+        u = {f.stem: json.loads(f.read_text(encoding='utf-8'))['user'] for f in (ds / 'in').glob('*.json')}
+        assert set(u) == {'I001', 'I001__che2'} and ms['bo'] == 'anh' and ms['tu_anh'], u.keys()
+        assert sorted(x['ma'] for x in ms['bo_qua']) == ['I002', 'I003'] and ms['bai_mau']['I001__che2'] == []
+        for ma, x in u.items():
+            loi = json.loads((d / 'in' / f'{ma}.json').read_text(encoding='utf-8'))['user']
+            assert loi in x and 'soạn lại đúng bài này' in loi, ma
         (t / 'hong.jsonl').write_text('{"ma": "A3", "anh": "khong-co.png"}\n', encoding='utf-8')
         try:
             make_docanh(t / 'hong.jsonl', 'H', runs=t)

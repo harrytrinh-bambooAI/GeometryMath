@@ -1,8 +1,8 @@
 # Đáp án chuẩn cho phép đo đọc ảnh đề
-Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOSOL300 · máy đọc: `so_anh.py`
+Phiên bản: v1.01 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOSOL300 · máy đọc: `so_anh.py`
 
 ## Tệp
-`CHUAN-ANH*.jsonl`, mỗi dòng một dữ kiện: `{"ma", "loai", "doi_tuong", "gia_tri", "can"}`.
+`CHUAN-ANH*.jsonl` (trừ `CHUAN-ANH-DAPSO.jsonl`, là đáp số của phép đo đi hết luồng, khuôn CHUAN-T7), mỗi dòng một dữ kiện: `{"ma", "loai", "doi_tuong", "gia_tri", "can"}`.
 - `ma`: mã bài, không có đuôi. Ảnh làm xấu mang mã `<mã>__<kiểu><mức>` (ví dụ `x1__che2`) dùng chung dòng chuẩn của `<mã>`.
 - `can`: `bat-buoc` (thiếu thì không ra đúng đáp số) hoặc `phu`.
 - QC ghi từ ảnh RÕ, trước khi chạy model. Đã ghi hình thì ghi HẾT mọi tên điểm, nét đứt, dấu, số, toạ độ, trục trên hình: model nêu thêm gì ngoài danh sách bị tính là bịa.
@@ -31,4 +31,5 @@ Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOSOL300 · má
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-30 | Tách tệp đáp số `CHUAN-ANH-DAPSO.jsonl` | (Tech Lead) Ben |
 | v1.00 | 2026-12-30 | Bản đầu | (Tech Lead) Ben |

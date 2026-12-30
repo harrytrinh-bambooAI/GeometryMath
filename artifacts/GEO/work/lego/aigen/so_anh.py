@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """So đầu ra đọc ảnh đề (p0 hay doc_anh.v1) với đáp án chuẩn (ANH-CHUAN.md), chỉ bằng luật. Không gọi AI.
-Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben
+Phiên bản: v1.01 · 2026-12-30 · (Tech Lead) Ben
 Chạy:
   python3 so_anh.py <run docanh> [--chuan a.jsonl b.jsonl]   mặc định mọi CHUAN-ANH*.jsonl; ghi runs/<run>/so_anh.json và SO-ANH.md
   python3 so_anh.py --selftest
 Chữ: token toán (toạ độ, số, tên điểm, ký hiệu) thiếu / thừa. Mỗi chỗ lệch được xem là "có báo" (có [?] hay có mục chưa chắc ở đó)
 hay "im lặng". Hình: mỗi dữ kiện đúng / sai / sót / người đọc, và số dữ kiện bịa thêm. Không so chắc được thì vào danh sách người đọc.
 Ảnh không có đầu ra hay đầu ra hỏng tính là sót hết, không bỏ khỏi mẫu số.
-Lịch sử: v1.00 · 2026-12-30 · bản đầu · Ben
+Lịch sử: v1.01 · 2026-12-30 · bỏ CHUAN-ANH-DAPSO.jsonl khỏi chuẩn mặc định · Ben
+         v1.00 · 2026-12-30 · bản đầu · Ben
 """
 import argparse, json, re, sys, tempfile, unicodedata
 from collections import Counter
@@ -368,7 +369,7 @@ def main():
         return selftest()
     if not a.run:
         ap.error('cần run_id hoặc --selftest')
-    chuan = a.chuan or sorted(HERE.glob('CHUAN-ANH*.jsonl'))
+    chuan = a.chuan or sorted(f for f in HERE.glob('CHUAN-ANH*.jsonl') if 'DAPSO' not in f.name)
     if not chuan:
         sys.exit('chưa có CHUAN-ANH*.jsonl (khuôn: ANH-CHUAN.md)')
     print(json.dumps(chay(bl.RUNS / a.run, chuan), ensure_ascii=False, indent=1))
