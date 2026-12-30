@@ -161,7 +161,7 @@ async function signIn(page: Page, request: APIRequestContext, p = P) {
 
 /** Nạp 15 bài khóa vào geo_e2e của lượt này (cổng theo scripts/env.sh như make e2e); đã nạp thì tệp SQL tự bỏ qua. */
 test.beforeAll(() => {
-  for (const sql of ['data/h3d_lock.sql', 'data/h3d_qc50.sql'])
+  for (const sql of ['data/h3d_lock.sql', 'data/h3d_qc50.sql', 'data/h3d_curved.sql'])
     execFileSync(
       'bash',
       ['-c', 'source scripts/env.sh && "$PGBIN/psql" -h 127.0.0.1 -p "$GEO_PG_PORT" -U geo -d geo_e2e -v ON_ERROR_STOP=1 -q -f "$1"', 'h3d', path.resolve(import.meta.dirname, sql)],
@@ -329,7 +329,7 @@ async function measured(page: Page, names: string[]) {
   return { hidden: m.hidden, text: (await page.getByTestId(tid('viewer', 'measure', m.id)).textContent())! };
 }
 
-/** `id` bắt đầu `3f`: bài của h3d_qc50.sql; còn lại là số đề HKN trong h3d_lock.sql. */
+/** `id` bắt đầu `3f` / `3e`: bài của h3d_qc50.sql / h3d_curved.sql; còn lại là số đề HKN trong h3d_lock.sql. */
 async function openLocked(page: Page, request: APIRequestContext, id: string) {
   await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
   if (id === 'bg1') {
@@ -337,8 +337,9 @@ async function openLocked(page: Page, request: APIRequestContext, id: string) {
     expect((await snap(page)).lock).toBe('locked');
     return;
   }
-  await signIn(page, request, id.startsWith('3f') ? '00000000-0000-7000-8000-0000003f' : P);
-  await gotoWorkspace(page, id.startsWith('3f') ? `00000000-0000-7000-8000-0000003f03${id.slice(2)}` : `${P}03${id}`);
+  const own = /^3[ef]/.test(id) ? `00000000-0000-7000-8000-0000${'00'}${id.slice(0, 2)}` : undefined;
+  await signIn(page, request, own ?? P);
+  await gotoWorkspace(page, own ? `${own}03${id.slice(2)}` : `${P}03${id}`);
   expect((await snap(page)).lock).toBe('locked');
 }
 
@@ -436,7 +437,7 @@ for (const [id, code] of [['3f47', 'HKN-47'], ['3f48', 'HKN-48']] as const) {
  * ra 2,5 cm, nhân đôi là đường sinh. Đóng ở K-GEOH3D55.
  */
 test('HKN-61: nửa đường sinh không cho biết đường sinh đang giấu', async ({ page, request }) => {
-  await openLocked(page, request, '3f61');
+  await openLocked(page, request, '3e61');
   expect((await measured(page, ['S', 'M'])).hidden).toBe(true);
   await page.keyboard.press('Escape');
   await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('M'))!.id, 0.4);
@@ -459,4 +460,38 @@ test('HKN-50: hình chiếu A lên SC không cho biết góc ASC vuông', async 
   await expect(toast(page)).toBeVisible();
   await expect(toast(page)).not.toContainText('đó là S');
   await expect(page.locator('[data-testid^="viewer-right-"]')).toHaveCount(0);
+});
+
+/**
+ * K-GEOH3D57 L11: cùng lỗ L10 đi qua mặt phẳng. A đối xứng qua B được A′; mặt (SCA′) chứa SC và vuông góc với SA.
+ * "Hình chiếu" A lên mặt đó trùng S: màn báo "đó là S" và vẽ dấu vuông, tức AS ⊥ SC. Chân xuống MẶT PHẲNG đang để mở
+ * (TECH 5.5b, ngoại lệ góc đường–mặt) nên đề góc đường–đường 90° lọt theo.
+ */
+test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không cho biết góc ASC vuông', async ({ page, request }) => {
+  test.fail(true, 'L11: còn hở (LACH-DAP-SO v1.05)');
+  test.setTimeout(90_000);
+  await openLocked(page, request, '3f50');
+  const mirrored = await act(page, ['A', 'B'], 'mirror');
+  await page.keyboard.press('Escape');
+  await tool(page, 'plane');
+  for (const p of ['S', 'C', mirrored]) await tapPoint(page, p);
+  await expect.poll(async () => (await snap(page)).faces.filter((f) => f.kind === 'plane').length).toBe(1);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await tapPoint(page, 'A');
+  const foot = page.getByTestId('viewer-tool-foot');
+  const s = await snap(page);
+  const f = s.faces.find((x) => x.kind === 'plane')!;
+  const [xs, ys] = [f.screen.map((q) => q[0]!), f.screen.map((q) => q[1]!)];
+  const spots: XY[] = [];
+  for (let y = Math.min(...ys); y < Math.max(...ys); y += 14)
+    for (let x = Math.min(...xs); x < Math.max(...xs); x += 14)
+      if (inside([x, y], f.screen) && clear(s, [x, y]) && x > s.viewport.left && y > s.viewport.top) spots.push([x, y]);
+  for (const [x, y] of spots.filter((_, i) => i % 3 === 0)) {
+    await page.mouse.click(x!, y!);
+    if (await foot.isVisible()) break;
+  }
+  await foot.click({ timeout: 5_000 });
+  await expect(toast(page)).toBeVisible();
+  await expect(toast(page)).not.toContainText('đó là S');
 });

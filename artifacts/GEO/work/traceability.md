@@ -188,7 +188,7 @@ Case không bám tiêu chí của E1 (loại X, trỏ NFR / BR / REQ / D):
 | US-GEO-304-FC1 | Tỉ lệ không hợp lệ | Active | TC-GEO-0329 (E2E-UI) |
 | US-GEO-304-FC2 | Điểm trùng điểm đã có | Active | TC-GEO-0330 (E2E-UI) |
 | US-GEO-305-SC1 | Đo độ dài một yếu tố trung gian khi đang khóa | Active | TC-GEO-0331 (E2E-UI) |
-| US-GEO-305-SC2 | Đo một góc trung gian khi đang khóa | Active | TC-GEO-0332 (E2E-UI) |
+| US-GEO-305-SC2 | Đo một góc trung gian khi đang khóa (đổi hành vi theo TECH 5.5b: góc SAD nay khoá; chờ chủ sản phẩm biết) | Active | TC-GEO-0332 (E2E-UI) |
 | US-GEO-305-SC3 | Đo khoảng cách từ điểm tới mặt | Active | TC-GEO-0333 (E2E-UI) |
 | US-GEO-305-SC4 | Sau giờ mở, đại lượng đề hỏi đo được | Active | TC-GEO-0334 (E2E-UI) |
 | US-GEO-305-SC5 | Số đo dùng dấu phẩy | Active | TC-GEO-0335 (E2E-UI) |

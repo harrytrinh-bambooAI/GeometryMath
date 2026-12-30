@@ -52,8 +52,12 @@ test('Đo độ dài một yếu tố trung gian khi đang khóa @TC-GEO-0331', 
 
 test('Đo một góc trung gian khi đang khóa @TC-GEO-0332', async ({ page, request }) => {
   await openWorkspace(page, request);
+  // Đổi hành vi (TECH-HINH-3D 5.5b v1.06, ẩn theo loại, K-GEOH3D52): HKG-01 hỏi góc nên MỌI số đo góc khoá, kể cả góc
+  // trung gian SAD (trước đây hiện "góc SAD = 90°"). Chờ chủ sản phẩm biết (US-GEO-305-SC2).
   await angle(page, 'S', 'A', 'D');
-  await expect(await measureChip(page)).toHaveText('góc SAD = 90°');
+  expect((await lastMeasure(page)).hidden).toBe(true);
+  await expect(toast(page)).toHaveText('Số đo góc đang khoá để em tự tính. Em vẫn đo được độ dài.');
+  await expect(await measureChip(page)).not.toContainText(/\d/);
 });
 
 test('Đo khoảng cách từ điểm tới mặt @TC-GEO-0333', async ({ page, request }) => {

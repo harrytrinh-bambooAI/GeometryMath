@@ -1,0 +1,3 @@
+# E3 — chỉnh của QC trên case sinh ra (AC US-GEO-305-SC2 của BA chưa đổi theo luật khoá mới).
+TC-GEO-0332 | Expected output | set | • Không hiện số đo góc SAD<br/>• Hiện câu "Số đo góc đang khoá để em tự tính. Em vẫn đo được độ dài." | TECH 5.5b
+TC-GEO-0332 | Remark | add | đổi hành vi (đề HKG-01 hỏi góc nên mọi số đo góc khoá, kể cả góc trung gian), chờ chủ sản phẩm biết; TECH 5.5b (ẩn theo loại, K-GEOH3D52) | TECH 5.5b

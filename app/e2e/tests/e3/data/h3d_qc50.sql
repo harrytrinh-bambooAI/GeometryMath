@@ -1,5 +1,6 @@
 -- K-GEOH3D50 (QC): bài giao khoá cho các đề mà ca dò của lock-asked.ui.spec.ts cần ngoài h3d_lock.sql (chép khung).
--- Cảnh dựng theo mã đề. UUID 00000000-0000-7000-8000-0000003fxxxx. KHÔNG đặt vào app/db/seed/e2e.
+-- Cảnh dựng theo mã đề. HKN-61 nằm ở h3d_curved.sql (mã đề duy nhất: nạp hai nơi thì chạy chung cả bộ bị trượt).
+-- UUID 00000000-0000-7000-8000-0000003fxxxx. KHÔNG đặt vào app/db/seed/e2e.
 BEGIN;
 SELECT pg_advisory_xact_lock(hashtext('e2e-h3d-qc50'));
 SELECT EXISTS (SELECT 1 FROM org WHERE id = '00000000-0000-7000-8000-0000003f0001') AS loaded \gset
@@ -12,7 +13,6 @@ INSERT INTO t_h3d VALUES
   (47, 'HKN-47', 'thpt', 'cone', 'Ca QC K-GEOH3D50: đề HKN-47.'),
   (48, 'HKN-48', 'thpt', 'cone', 'Ca QC K-GEOH3D50: đề HKN-48.'),
   (21, 'HKN-21', 'thpt', 'pyramid', 'Ca QC K-GEOH3D50: đề HKN-21.'),
-  (61, 'HKN-61', 'thpt', 'cone', 'Ca QC K-GEOH3D53: đề HKN-61.'),
   (50, 'HKN-50', 'thcs', 'pyramid', 'Ca QC K-GEOH3D53: đề HKN-50.');
 
 INSERT INTO org (id, parent_id, kind, name) VALUES
