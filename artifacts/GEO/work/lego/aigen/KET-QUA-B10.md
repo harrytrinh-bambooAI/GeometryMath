@@ -1,5 +1,5 @@
 # Chặng 1 và phần đầu chặng 2 của B10: kết quả
-Phiên bản: v1.04 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
+Phiên bản: v1.05 · 2026-12-30 · (Delivery Lead) Jarvis Main · 30/12/2026 01:08
 
 ## Kết quả (bước 4 luôn là Sonnet 5.6)
 | Model bước 3 | Đáp số khớp chuẩn | Máy tự cho đạt | Lỗi khuôn | Báo nhầm thiếu dữ kiện ở bước 3 | USD mỗi câu, cả hai bước |
@@ -145,6 +145,74 @@ Tổng 434 / 437 câu đạt, 0 đáp số sai. Hai câu "TL ngắn" và G092 t�
 
 Bài ứng dụng vectơ có thêm 24 bài mới do QC viết, đúng cả 24 (bộ PV, chưa phân theo mã dạng). Các dạng O.DT.VTCP, O.MP.VTPT, O.HC-DX, O.MC.PT phần lớn là câu nhận biết, chưa nói gì về câu vận dụng cao.
 
+## Đợt B11: 718 bài thật thêm (30/12/2026 14:58)
+Luật khoá trước ở `CHANG-T7.json`; lệnh mo_ta_bai.v1.01 + soan_cau.v1.06, chạy một lần, 19,68 USD (0,027 USD mỗi câu).
+- 7 bài đề hỏng để riêng: AI kết luận thiếu dữ kiện hoặc không có đáp án ở 6 bài; H261 đổi thành tính hệ số k và báo rõ.
+- H313: chuẩn đã khoá ghi "giữ" là SAI, tứ diện có các cặp cạnh đối 3, 5, 6 không tồn tại; AI kết luận đúng. Theo chuẩn đã khoá: 707 / 711 đạt, 1 câu lệch đáp án. Sau khi bỏ H313: 707 / 710 đạt, 0 câu sai đáp số.
+- QC đọc từng bước 553 câu (mọi câu tự luận, mọi câu máy không cho đạt, 60 câu ngẫu nhiên): đáp số khớp 553, nặng 0, vừa 3, nhẹ 15. 157 câu máy cho đạt chưa có người đọc lời giải.
+- 3 câu trượt vì một bước lời giải: H254 (sai dấu ở đẳng thức vectơ), H570 (viết −2, đúng là −1), H244 (xét hai trường hợp không thể xảy ra). Đáp số cả ba đúng.
+- 19 đáp án tài liệu sai hoặc thiếu đã sửa trong chuẩn; kho chưa sửa (chờ H-19).
+- Người đọc và người lập chuẩn đều là agent AI; mỗi lô một người đọc.
+
+### Từng dạng, gộp T4 + T6 + T7 (thay bảng ở mục trước)
+1141 / 1147 câu đạt. 43 dạng đủ căn cứ riêng (từ 11 bài, từ 90 %).
+| Dạng | Nghĩa | Đạt |
+|---|---|---|
+| C.DAI | Độ dài đoạn / tỉ số độ dài | 30 / 30 |
+| C.DT.TG | Diện tích tam giác / tứ giác trong hình | 17 / 17 |
+| C.DT.THIET-DIEN | Diện tích thiết diện | 27 / 27 |
+| C.DT.XQ-TP | Diện tích xung quanh / toàn phần | 30 / 30 |
+| C.GOC.DT-DT | Góc đường thẳng – đường thẳng | 29 / 29 |
+| C.GOC.DT-MP | Góc đường thẳng – mặt phẳng | 30 / 30 |
+| C.GOC.MP-MP | Góc hai mặt phẳng / góc nhị diện | 30 / 30 |
+| C.GT.DIEM | Giao điểm đường thẳng – mặt phẳng | 24 / 24 |
+| C.GT.DONG-QUY | Đồng quy / thẳng hàng / cố định | 16 / 16 |
+| C.GT.HINH-CHIEU | Hình chiếu / ảnh qua phép chiếu song song; quỹ tích | 30 / 30 |
+| C.GT.HINH-GI | Một tứ giác / thiết diện là hình gì (hỏi hoặc chứng minh là hình bình hành, hình thang…) | 30 / 30 |
+| C.GT.THIET-DIEN | Thiết diện (dựng, hình dạng) | 27 / 27 |
+| C.GT.TUYEN | Giao tuyến hai mặt phẳng | 28 / 29 |
+| C.KC.CHEO | Khoảng cách hai đường thẳng chéo nhau | 27 / 28 |
+| C.KC.DIEM-DT | Khoảng cách điểm – đường thẳng | 17 / 17 |
+| C.KC.DIEM-MP | Khoảng cách điểm – mặt phẳng | 29 / 29 |
+| C.KC.SS | Khoảng cách đường ∥ mặt, hai mặt song song | 12 / 12 |
+| C.MC.NGOAI | Mặt cầu ngoại tiếp (bán kính, diện tích, thể tích) | 28 / 28 |
+| C.SS.DT-MP | Đường thẳng song song mặt phẳng | 30 / 30 |
+| C.SS.MP-MP | Hai mặt phẳng song song | 12 / 12 |
+| C.TT.CAT | Thể tích phần khối bị mặt phẳng chia | 18 / 18 |
+| C.TT.KHOI | Thể tích khối (chóp, lăng trụ, hộp, tròn xoay) | 30 / 30 |
+| C.TT.TI-SO | Tỉ số thể tích | 29 / 29 |
+| C.VEC | Vectơ trong hình khối (tổng, tích vô hướng, độ dài) | 18 / 18 |
+| C.VG.DT-DT | Hai đường thẳng vuông góc | 30 / 30 |
+| C.VG.DT-MP | Đường thẳng vuông góc mặt phẳng | 30 / 30 |
+| C.VG.MP-MP | Hai mặt phẳng vuông góc | 29 / 29 |
+| C.VT | Vị trí tương đối / hình biểu diễn / đếm (lý thuyết) | 28 / 28 |
+| O.CUC-TRI | Cực trị hình học Oxyz | 30 / 30 |
+| O.DT.PT | Viết phương trình đường thẳng (tham số, chính tắc, giao tuyến, vuông góc mặt) | 30 / 30 |
+| O.DT.VTCP | Đọc vectơ chỉ phương / điểm thuộc đường thẳng | 29 / 29 |
+| O.GOC | Góc (đường–đường, đường–mặt, mặt–mặt) bằng tọa độ | 27 / 28 |
+| O.HC-DX | Hình chiếu vuông góc, điểm đối xứng | 25 / 25 |
+| O.KC | Khoảng cách (điểm–mặt, điểm–đường, hai mặt song song, chéo nhau) | 30 / 30 |
+| O.MC.DOC | Đọc tâm, bán kính; điều kiện là mặt cầu | 30 / 30 |
+| O.MC.PT | Viết phương trình mặt cầu (tâm + bán kính, đường kính, tiếp xúc) | 29 / 30 |
+| O.MP.PT | Viết phương trình mặt phẳng (qua điểm + VTPT, 3 điểm, song song / vuông góc, trung trực, đoạn chắn) | 30 / 30 |
+| O.MP.VTPT | Đọc vectơ pháp tuyến / điểm thuộc mặt phẳng | 30 / 30 |
+| O.VEC.LUC | Ứng dụng vectơ Oxyz: hợp lực, cân bằng, công | 10 / 11 |
+| O.VEC.TCH | Tích có hướng, diện tích, thể tích bằng tọa độ | 16 / 16 |
+| O.VEC.TOADO | Tọa độ điểm / vectơ, trung điểm, trọng tâm, hình bình hành | 30 / 30 |
+| O.VEC.TVH | Tích vô hướng, độ dài, góc hai vectơ | 28 / 29 |
+| O.VTTD | Vị trí tương đối, giao điểm, tiếp xúc | 30 / 30 |
+
+Chưa kiểm chứng, dưới 11 bài và kho đã hết bài:
+| Dạng | Nghĩa | Đạt |
+|---|---|---|
+| C.KC.DT-SS | Khoảng cách hai đường thẳng song song | 5 / 5 |
+| C.MC.NOI | Mặt cầu nội tiếp / tiếp xúc cạnh, mặt | 4 / 4 |
+| C.SS.DT-DT | Hai đường thẳng song song | 10 / 10 |
+| C.VEC.LUC | Ứng dụng vectơ: hợp lực, cân bằng, công | 1 / 1 |
+| C.VT.THUA-NHAN | Tính chất thừa nhận, cách xác định mặt phẳng | 0 / 0 |
+| O.MC | Mặt cầu | 0 / 0 |
+| O.VEC | Điểm – vectơ | 2 / 2 |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
@@ -153,3 +221,4 @@ Bài ứng dụng vectơ có thêm 24 bài mới do QC viết, đúng cả 24 (b
 | v1.02 | 2026-12-30 | Thêm chặng 4 | (Delivery Lead) Jarvis Main |
 | v1.03 | 2026-12-30 | Thêm chặng 3 | (Delivery Lead) Jarvis Main |
 | v1.04 | 2026-12-30 | Thêm chặng 6, bộ lệnh chốt, bảng từng dạng | (Delivery Lead) Jarvis Main |
+| v1.05 | 2026-12-30 | Thêm đợt B11 phần chữ: 718 bài, bảng từng dạng gộp mới | (Delivery Lead) Jarvis Main |
