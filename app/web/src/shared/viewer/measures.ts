@@ -201,27 +201,3 @@ export const measureClass = (g: GeoMeasure): 'angle' | 'length' => (g.kind === '
 
 /** Dung sai so khớp đáp số (AnswerMatch, đề có tham số): 1e-4·max(1, |q|) + 1e-12 (D-GEO-163). */
 export const valueTolerance = (q: number): number => 1e-4 * Math.max(1, Math.abs(q)) + 1e-12;
-
-/** Giá trị của các đại lượng ẩn, tính một lần từ hình gốc. */
-export interface HiddenValue {
-  cls: 'angle' | 'length';
-  value: number;
-}
-export const hiddenValuesOf = (hidden: readonly GeoMeasure[]): HiddenValue[] =>
-  hidden.map((h) => ({ cls: measureClass(h), value: measureValue(h) })).filter((h) => Number.isFinite(h.value));
-
-/**
- * PO-56 (soát E3 #1): khi lời giải còn khóa, một kết quả đo bị ẩn nếu (a) trùng một đại lượng ẩn theo hình học, HOẶC
- * (b) có giá trị trùng giá trị một đại lượng ẩn cùng loại trong dung sai AnswerMatch — chặn đo gián tiếp (khoảng cách
- * điểm–mặt thay cho mặt–mặt, điểm–đường thay cho đường–đường, đoạn bằng nhau…). Giá trị khác (ví dụ SM = SD/2) vẫn hiện.
- */
-export function revealsHidden(
-  cls: 'angle' | 'length',
-  value: number,
-  g: GeoMeasure | null,
-  hidden: readonly GeoMeasure[],
-  values: readonly HiddenValue[],
-): boolean {
-  if (g && hidden.some((h) => sameMeasure(h, g))) return true;
-  return Number.isFinite(value) && values.some((h) => h.cls === cls && Math.abs(value - h.value) <= valueTolerance(h.value));
-}

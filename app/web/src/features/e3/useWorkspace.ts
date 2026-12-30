@@ -41,7 +41,7 @@ export function useWorkspace(id: string) {
       }
       const scene = info.scene ?? (await e3Api.scene(id));
       if (!alive) return;
-      setData({ ...info, scene, solid: fromScene(scene) });
+      setData({ ...info, scene, solid: fromScene(scene, id) });
       void e3Api.open(id, crypto.randomUUID()).catch(() => undefined);
     })().catch((e: unknown) => alive && setError(e));
     return () => {

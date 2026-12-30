@@ -2,7 +2,7 @@ import type { Scene } from '../scene/types.ts';
 import { add, dist, scale, sub, unit as unitVec, type Vec3 } from './geometry.ts';
 import { parseMeasure } from './measures.ts';
 import { specOfTemplate } from './solids.ts';
-import type { MeasureRef, ViewerSolid } from './types.ts';
+import type { HiddenRef, ViewerSolid } from './types.ts';
 
 /**
  * LỚP CHUYỂN ĐỔI dữ liệu máy chủ → `ViewerSolid`. Bộ xem chỉ biết `ViewerSolid`; đổi hợp đồng dữ liệu cảnh chỉ sửa tệp này.
@@ -85,8 +85,10 @@ export function topologyFor(kind: SolidKind, coords: Coords): Pick<ViewerSolid, 
  * Đại lượng ẩn theo hợp đồng cảnh v1 (`ang:S-D-A`, `len:O-O′`) hoặc dạng chữ (`góc SDA`, `d(AC, B′D′)`).
  * Mở rộng của E3 cùng cú pháp: `dll:A-C|B′-D′`, `dpp:S|A-B-C-D`, `dff:A-B-C-D|A′-B′-C′-D′`, `dpl:S|A-B`.
  */
-export function parseHiddenOne(s: string): MeasureRef | null {
-  const m = /^(ang|len|dll|dpp|dff|dpl):(.+)$/.exec(s.trim());
+export function parseHiddenOne(s: string): HiddenRef | null {
+  const group = /^(vol|area|rad):/.exec(s.trim());
+  if (group) return { kind: group[1] as 'vol' | 'area' | 'rad' };
+  const m = /^(ang|len|dll|dpp|dff|dpl|alp):(.+)$/.exec(s.trim());
   if (!m) return parseMeasure(s);
   const parts = m[2]!.split('|').map((x) => x.split('-').map((n) => n.trim()).filter(Boolean));
   const [x = [], y = []] = parts;
@@ -103,18 +105,20 @@ export function parseHiddenOne(s: string): MeasureRef | null {
       return x.length === 1 && y.length === 2 ? { kind: 'dpl', p: x[0]!, line: [y[0]!, y[1]!] } : null;
     case 'dff':
       return x.length >= 3 && y.length >= 3 ? { kind: 'dff', f1: x, f2: y } : null;
+    case 'alp':
+      return x.length === 2 && y.length >= 3 ? { kind: 'alp', line: [x[0]!, x[1]!], plane: y } : null;
   }
   return null;
 }
-export function parseHidden(list: readonly string[] | undefined): MeasureRef[] {
-  return (list ?? []).flatMap((s) => {
-    const m = parseHiddenOne(s);
-    return m ? [m] : [];
-  });
+/** Mục không đọc được (kể cả `ask:unknown`) không bị bỏ qua: thành `unknown`, khi khóa ẩn mọi số đo. */
+export function parseHidden(list: readonly string[] | undefined): HiddenRef[] {
+  return (list ?? []).map((s) => parseHiddenOne(s) ?? { kind: 'unknown' });
 }
 
 /** Hợp đồng cảnh v1 của E2 (`app/docs/SCENE-CONTRACT.md`) → đầu vào bộ xem. */
-export function fromScene(scene: Scene): ViewerSolid {
+export function fromScene(scene: Scene, problemKey?: string): ViewerSolid {
+  // đề lạ do AI dựng không kèm đại lượng hỏi: không biết phải giấu gì thì giấu hết khi còn khóa
+  const hidden = scene.coordSource === 'ai' && !scene.hiddenMeasures.length ? ['ask:unknown'] : scene.hiddenMeasures;
   const points = scene.points.map((p) => ({ name: p.name, pos: [p.x, p.y, p.z] as Vec3 }));
   const circles: NonNullable<ViewerSolid['circles']> = [];
   for (const [i, sf] of scene.surfaces.entries()) {
@@ -138,7 +142,8 @@ export function fromScene(scene: Scene): ViewerSolid {
     circles,
     unit: scene.unit === 'a' && typeof a === 'number' && a > 0 ? { symbol: 'a', value: a } : null,
     unitSuffix: scene.unit === 'cm' ? 'cm' : '',
-    hiddenMeasures: parseHidden(scene.hiddenMeasures),
+    hiddenMeasures: parseHidden(hidden),
+    ...(problemKey === undefined ? {} : { problemKey }),
     chips: scene.chips.map((c) => c.text),
     surfaces: scene.surfaces.map(({ kind, center, radius, axis, apex, height }) => ({
       kind,

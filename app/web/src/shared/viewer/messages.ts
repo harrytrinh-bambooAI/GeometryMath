@@ -10,6 +10,7 @@ export type ViewerMsgCode = keyof typeof VIEWER_MSG;
 
 /** Câu không có mã trong từ điển (hướng dẫn thao tác, không phải lỗi nghiệp vụ). */
 export const VIEWER_TEXT = {
+  unknownAsked: 'Chưa xác định được đại lượng đề hỏi nên số đo được giữ kín đến khi lời giải mở.',
   parallel: 'Hai đường thẳng này song song nên không có giao điểm.',
   pickTwoPoints: 'Chạm điểm thứ hai để vẽ đoạn, hoặc chạm hai đường để tìm giao điểm.',
   pickLine: 'Chạm một cạnh hoặc đoạn để thêm điểm trên đó.',

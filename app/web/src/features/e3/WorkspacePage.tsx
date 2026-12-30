@@ -23,6 +23,11 @@ import { MathText } from '../../shared/math/MathText.tsx';
  */
 export function WorkspacePage({ slots }: { slots?: PanelSlots }) {
   const { id = '' } = useParams();
+  // mỗi bài một trang mới: trạng thái khóa, hình, phần vẽ và số đo của bài trước không đi theo sang bài này
+  return <Workspace key={id} id={id} slots={slots} />;
+}
+
+function Workspace({ id, slots }: { id: string; slots?: PanelSlots }) {
   const { data, error } = useWorkspace(id);
   const lock = useLockState(id, data !== null);
   const onToolEvent = useToolEvents(data ? id : null);

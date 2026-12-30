@@ -21,8 +21,9 @@ import {
   type Vec3,
 } from './geometry.ts';
 import { buildBase, type Base, type FaceKind, type FaceObj, type LineKind, type LineObj, type PointObj } from './base.ts';
-import { resolveMeasure, revealsHidden } from './measures.ts';
-import { add, baseSolid, clearSteps, emptyDoc, evaluate, rename, setBase, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val } from './doc.ts';
+import { concealsAnything, decide, type Sample } from './conceal.ts';
+import { resolveMeasure } from './measures.ts';
+import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val } from './doc.ts';
 import { planeShape } from './section.ts';
 import type { Surface } from './solids.ts';
 import { VIEWER_MSG, VIEWER_TEXT, type ViewerMsgCode } from './messages.ts';
@@ -60,7 +61,7 @@ export interface Measure {
 }
 export type Target = { kind: 'point'; id: string } | { kind: 'line'; id: string } | { kind: 'face'; id: string };
 export interface Selection {
-  kind: 'point' | LineKind | FaceKind;
+  kind: 'point' | LineKind | FaceKind | 'surface';
   id: string;
   label: string;
 }
@@ -120,7 +121,7 @@ function derive(core: Core): FigureState {
   const { given, home, frame, doc } = core;
   const solid = baseSolid(doc.base, given);
   const base: Base =
-    doc.base.k === 'given' ? home : { ...buildBase(solid), ...frame, hidden: home.hidden, hiddenValues: home.hiddenValues };
+    doc.base.k === 'given' ? home : { ...buildBase(solid), ...frame, conceal: home.conceal };
   const s: FigureState = {
     ...core,
     base,
@@ -205,7 +206,7 @@ function addDerived(s: FigureState, step: Step, v: Val, shown: ReadonlyMap<Id, T
       const m = measureOf(s, def.ref, shown);
       if (!m) return null;
       const id = step.name ?? step.id;
-      const hidden = s.sealed.includes(id) || (s.lock === 'locked' && concealed(s, m.kind, m.ref, m.value));
+      const hidden = s.sealed.includes(id) || (s.lock === 'locked' && concealed(s, def.ref, m.kind));
       const text = hidden
         ? null
         : m.kind === 'angle'
@@ -303,7 +304,18 @@ function labelOf(s: FigureState, t: Target): Selection | null {
     return l ? { kind: l.kind, id: l.id, label: l.label } : null;
   }
   const f = faceById(s, t.id);
-  return f ? { kind: f.kind, id: f.id, label: f.label } : null;
+  if (f) return { kind: f.kind, id: f.id, label: f.label };
+  const label = surfaceLabel(s.base.surfaces, t.id);
+  return label ? { kind: 'surface', id: t.id, label } : null;
+}
+/** Tên của thân (`b:s:0`) hoặc đáy (`b:s:0:base`, `b:s:0:top`) của một khối tròn xoay; mã khác: null. */
+function surfaceLabel(surfaces: Base['surfaces'], id: string): string | null {
+  const [, n, part] = /^b:s:(\d+)(?::(base|top))?$/.exec(id) ?? [];
+  const kind = surfaces[Number(n)]?.kind;
+  if (kind === 'sphere') return part ? null : 'Mặt cầu';
+  if (kind === 'cone') return part === 'top' ? null : part ? 'Đáy hình nón' : 'Mặt xung quanh hình nón';
+  if (kind === 'cylinder') return part === 'base' ? 'Đáy dưới hình trụ' : part ? 'Đáy trên hình trụ' : 'Mặt xung quanh hình trụ';
+  return null;
 }
 
 /** Chữ cái in hoa kế tiếp chưa dùng, bắt đầu từ M (BR-GEO-153, D-GEO-118). */
@@ -463,17 +475,54 @@ export function extendTap(s: FigureState, t: Target | null): Outcome {
 }
 
 // ------------------------------------------------------------------ đo (BR-GEO-16, 155…158)
-/** Kết quả đo có lộ đại lượng ẩn không (cùng hình học, hoặc trùng giá trị trong dung sai — PO-56). */
-function concealed(s: FigureState, kind: Measure['kind'], ref: MeasureRef, value: number): boolean {
-  const g = resolveMeasure(ref, (n) => pointPos(s, n));
-  return revealsHidden(kind === 'angle' ? 'angle' : 'length', value, g, s.base.hidden, s.base.hiddenValues);
+/** Số đo trên hình của đề, với vài điểm trên đường được đặt ở tham số `at`; vật không tồn tại ở đó: null. */
+function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>): Sample | null {
+  const steps = s.doc.steps
+    .filter((x) => x.def.t !== 'measure')
+    .map((x) => {
+      const u = at.get(x.id);
+      return { ...x, hiddenByUser: false, def: u === undefined || x.def.t !== 'onLine' ? x.def : { ...x.def, u } };
+    });
+  const made = derive({ ...s, doc: { ...s.doc, base: { k: 'given' }, steps }, lock: 'open', sealed: [], selection: null, pending: [] });
+  const shown = new Map<Id, Target>();
+  for (const kind of ['point', 'line', 'face'] as const) for (const [name, id] of made.ids[kind]) shown.set(id, { kind, id: name });
+  const m = measureOf(made, meas, shown);
+  return m && { cls: m.kind, value: m.value, geo: resolveMeasure(m.ref, (n) => pointPos(made, n)) };
 }
+
+/** Số đo có lộ đại lượng đề hỏi không (`conceal.ts`). Xét trên hình của đề nên kéo hình không làm ổ khóa bật, tắt. */
+function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
+  const c = s.base.conceal;
+  if (c.all || !concealsAnything(c)) return c.all;
+  // các điểm trên đường mà số đo phụ thuộc, trực tiếp hay gián tiếp
+  const used = new Set(refsOf({ t: 'measure', ref: meas }));
+  for (const x of [...s.doc.steps].reverse()) if (used.has(x.id)) for (const r of refsOf(x.def)) used.add(r);
+  const free: Id[] = [];
+  const sliding: Id[] = [];
+  for (const x of s.doc.steps) {
+    if (!used.has(x.id) || x.def.t !== 'onLine') continue;
+    if (x.def.src === 'free') free.push(x.id);
+    if (x.def.src === 'free' || (x.def.src === 'ratio' && (x.def.u < 0.05 || x.def.u > 0.95))) sliding.push(x.id);
+  }
+  return decide(
+    c,
+    cls,
+    {
+      home: probe(s, meas, new Map()),
+      free: free.length ? [0.31, 0.77].map((u) => probe(s, meas, new Map(free.map((id, i) => [id, (u + i * 0.17) % 1])))) : [],
+      ends: sliding.flatMap((id) => [0, 1].map((u) => probe(s, meas, new Map([[id, u]])))),
+    },
+    s.base.unit,
+  );
+}
+
 function finishMeasure(s: FigureState, ref: Meas): Outcome {
   const id = `m${s.seq + 1}`;
   const made = build(s, { t: 'measure', ref }, id).state;
   const m = made.measures.find((x) => x.id === id)!;
   const state = bump({ ...made, sealed: m.hidden ? [...made.sealed, id] : made.sealed });
-  return { state, op: ref.kind === 'ang3' ? 'angle' : 'length', notice: m.hidden ? msg('24') : undefined };
+  const why: Notice = s.base.conceal.all ? { kind: 'toast', code: '24', text: VIEWER_TEXT.unknownAsked } : msg('24');
+  return { state, op: ref.kind === 'ang3' ? 'angle' : 'length', notice: m.hidden ? why : undefined };
 }
 
 function lineEndsRef(s: FigureState, l: LineObj): [string, string] {

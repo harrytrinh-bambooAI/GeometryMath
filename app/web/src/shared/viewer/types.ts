@@ -18,7 +18,9 @@ export interface ViewerSolid {
   unit?: LengthUnit | null;
   /** Đơn vị viết sau số đo khi hình không có tham số (ví dụ "cm"). */
   unitSuffix?: string;
-  hiddenMeasures?: MeasureRef[];
+  hiddenMeasures?: HiddenRef[];
+  /** Mã bài: hai đề có cảnh giống hệt vẫn là hai đề khác nhau (phần vẽ và số đo không đi theo). */
+  problemKey?: string;
   /** Thẻ ràng buộc ở góc dưới trái (BR-GEO-130), ví dụ "SA = a". */
   chips?: string[];
   /** Mặt cong (nón, trụ, cầu) để tính thiết diện và số đo. */
@@ -26,6 +28,18 @@ export interface ViewerSolid {
   /** Mô tả khối của hình mẫu máy chủ; chưa dùng để vẽ, hình của đề luôn theo `points`. */
   model?: SolidSpec;
 }
+
+/**
+ * Một mục trong danh sách ẩn (SCENE-CONTRACT mục 2.3): đại lượng đo được, góc đường–mặt, cả nhóm đại lượng của
+ * khối, hoặc `unknown` (không đọc được đề hỏi gì: ẩn mọi số).
+ */
+export type HiddenRef =
+  | MeasureRef
+  | { kind: 'alp'; line: [string, string]; plane: string[] }
+  | { kind: 'vol' }
+  | { kind: 'area' }
+  | { kind: 'rad' }
+  | { kind: 'unknown' };
 
 /** Một đại lượng đo được, mô tả bằng tên đối tượng (dùng cho danh sách ẩn và cho kết quả đo). */
 export type MeasureRef =

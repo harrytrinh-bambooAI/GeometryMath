@@ -2,7 +2,7 @@
  * Hình gốc của bộ xem (thuần): đỉnh, cạnh, mặt kèm mã và thứ tự tên ổn định. `model.ts` xuất lại các mục này.
  */
 import { add, cross, dist, scale, unit, type Vec3 } from './geometry.ts';
-import { hiddenValuesOf, resolveMeasure, type GeoMeasure, type HiddenValue } from './measures.ts';
+import { concealmentOf, type Concealment } from './conceal.ts';
 import type { ViewerSolid } from './types.ts';
 
 export interface PointObj {
@@ -36,11 +36,12 @@ export interface Base {
   edges: LineObj[];
   faces: FaceObj[];
   circles: NonNullable<ViewerSolid['circles']>;
+  /** Mặt cong của khối (nón, trụ, cầu); mã vật là `b:s:<số thứ tự>`. */
+  surfaces: NonNullable<ViewerSolid['surfaces']>;
   unit: ViewerSolid['unit'];
   unitSuffix: string;
-  hidden: GeoMeasure[];
-  /** Giá trị của các đại lượng ẩn (PO-56: ẩn mọi số đo trùng giá trị trong dung sai khi lời giải còn khóa). */
-  hiddenValues: HiddenValue[];
+  /** Những gì phải giấu khi lời giải còn khóa (`conceal.ts`). */
+  conceal: Concealment;
   center: Vec3;
   radius: number;
   /** Thứ tự tên đỉnh để gọi tên cạnh, mặt ổn định ("Cạnh SD", "Mặt SAD", "Mặt ABCD"). */
@@ -96,12 +97,8 @@ export function buildBase(solid: ViewerSolid): Base {
   }
   const center: Vec3 = all.length ? scale(add(lo, hi), 0.5) : [0, 0, 0];
   const radius = Math.max(1e-6, ...all.map((p) => dist(p, center)));
-  const pt = (n: string) => pos.get(n);
-  const hidden = (solid.hiddenMeasures ?? []).flatMap((m) => {
-    const g = resolveMeasure(m, pt);
-    return g ? [g] : [];
-  });
-  return { points, edges, faces, circles: solid.circles ?? [], unit: solid.unit ?? null, unitSuffix: solid.unitSuffix ?? '', hidden, hiddenValues: hiddenValuesOf(hidden), center, radius, rank };
+  const conceal = concealmentOf(solid.hiddenMeasures ?? [], (n) => pos.get(n), solid.faces, solid.surfaces);
+  return { points, edges, faces, circles: solid.circles ?? [], surfaces: solid.surfaces ?? [], unit: solid.unit ?? null, unitSuffix: solid.unitSuffix ?? '', conceal, center, radius, rank };
 }
 function circleBox(c: { center: Vec3; radius: number; normal: Vec3 }): Vec3[] {
   const n = unit(c.normal);

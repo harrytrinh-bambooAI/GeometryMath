@@ -97,7 +97,7 @@ export function PreviewPage() {
       </header>
       <div className="e3-main">
         {prob.scene ? (
-          <Figure3DViewer solid={fromScene(prob.scene)} lock={data.lock.state === 'open' ? 'open' : 'locked'} className="e3-viewer" />
+          <Figure3DViewer key={versionId} solid={fromScene(prob.scene, versionId)} lock={data.lock.state === 'open' ? 'open' : 'locked'} className="e3-viewer" />
         ) : null}
       </div>
       <WorkspacePanel

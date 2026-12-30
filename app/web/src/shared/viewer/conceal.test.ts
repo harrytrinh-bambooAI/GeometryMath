@@ -1,0 +1,176 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import type { Scene } from '../scene/types.ts';
+import { fromCoords, fromScene, parseHidden } from './adapter.ts';
+import { concealmentOf, concealsQuantity } from './conceal.ts';
+import { add as addStep, setDef } from './doc.ts';
+import { addPointOn, applyTap, initialState, sameSolid, setFigureBase, setLock, withDoc, type FigureState, type Target } from './model.ts';
+import { buildSolid, setParam, type SolidSpec } from './solids.ts';
+import type { ToolId, ViewerSolid } from './types.ts';
+
+const HKG01: SolidSpec = { k: 'pyramid', base: { k: 'square', a: 1 }, h: 1, foot: 'A' };
+const solid = (spec: SolidSpec, hidden: string[] = []): ViewerSolid => {
+  const r = buildSolid(spec);
+  assert.ok(r.ok);
+  return { ...r.solid, unit: { symbol: 'a', value: 1 }, hiddenMeasures: parseHidden(hidden) };
+};
+const locked = (spec: SolidSpec, ...hidden: string[]) => initialState(solid(spec, hidden), 'locked');
+const P = (id: string): Target => ({ kind: 'point', id });
+const Ln = (id: string): Target => ({ kind: 'line', id });
+const F = (id: string): Target => ({ kind: 'face', id });
+const taps = (s: FigureState, tool: ToolId, ...ts: Target[]) => ts.reduce((cur, t) => applyTap(cur, tool, t).state, s);
+const last = (s: FigureState) => s.measures[s.measures.length - 1]!;
+const angle = (s: FigureState, a: string, o: string, b: string) => last(taps(s, 'angle', P(a), P(o), P(b)));
+const length = (s: FigureState, x: Target, y: Target) => last(taps(s, 'length', x, y));
+/** Điểm tự do tại tham số `t` trên đường. */
+const free = (s: FigureState, line: string, t: number) => addPointOn(s, line, { kind: 'free', t }).state;
+/** Kéo điểm trên đường (thẻ kéo sau này làm đúng thế). */
+const drag = (s: FigureState, name: string, u: number) => {
+  const id = s.ids.point.get(name)!;
+  const def = s.doc.steps.find((x) => x.id === id)!.def;
+  assert.equal(def.t, 'onLine');
+  return withDoc(s, setDef(s.doc, id, { ...(def as Extract<typeof def, { t: 'onLine' }>), u }));
+};
+const hidden = (m: { hidden: boolean; text: string | null; value: number }) => {
+  if (!m.hidden) return false;
+  assert.equal(m.text, null);
+  assert.ok(Number.isNaN(m.value));
+  return true;
+};
+
+test('HKG-01 khóa: góc phụ, góc bù và góc bằng do đối xứng (DSA, SBA) đều ẩn; góc vuông vẫn hiện', () => {
+  const s = locked(HKG01, 'ang:S-D-A', 'ang:A-S-D');
+  for (const [a, o, b] of [['D', 'S', 'A'], ['S', 'B', 'A'], ['B', 'S', 'A']] as const) assert.ok(hidden(angle(s, a, o, b)), `${a}${o}${b}`);
+  assert.equal(angle(s, 'S', 'A', 'D').text, '90°');
+  // đề hỏi 60° thì 30° và 120° cũng ẩn
+  const sixty = locked({ k: 'prism', base: { k: 'triEq', a: 1 }, h: Math.sqrt(3), shift: [0, 0] }, 'ang:B′-A-B');
+  assert.ok(hidden(angle(sixty, 'A', 'B′', 'B')), '30°');
+});
+
+test('điểm tự do đặt sát D: góc SMA ẩn ở mọi vị trí, kể cả khi kéo ra giữa', () => {
+  let s = free(locked(HKG01, 'ang:S-D-A', 'ang:A-S-D'), 'SD', 0.999);
+  s = taps(s, 'angle', P('S'), P('M'), P('A'));
+  assert.ok(hidden(last(s)));
+  for (const u of [0.31, 0.5, 0.77]) assert.ok(hidden(last(drag(s, 'M', u))), `u = ${u}`);
+  // mở khóa rồi đo lại thì có số
+  assert.equal(angle(setLock(s, 'open'), 'S', 'M', 'A').hidden, false);
+});
+
+test('đổi sa thành 1,001 lúc khám phá: SDA, ASD vẫn ẩn (xét trên hình của đề)', () => {
+  const s = setFigureBase(locked(HKG01, 'ang:S-D-A', 'ang:A-S-D'), { k: 'spec', spec: setParam(HKG01, 'h', 1.001) }).state;
+  assert.ok(hidden(angle(s, 'S', 'D', 'A')));
+  assert.ok(hidden(angle(s, 'A', 'S', 'D')));
+});
+
+test('ẩn SD: kéo M trên AC, AM đi qua 1,4142 mà không lần nào ẩn', () => {
+  let s = free(taps(locked(HKG01, 'len:S-D'), 'line', P('A'), P('C')), 'seg:AC', 0.2);
+  s = taps(s, 'length', P('A'), P('M'));
+  for (const u of [0.2, 0.31, 0.77, 0.9999, 1]) assert.equal(last(drag(s, 'M', u)).hidden, false, `u = ${u}`);
+});
+
+test('HKG-02: M tự do trên AB, d(M, (A′B′C′D′)) ẩn vì bằng đại lượng ẩn ở mọi vị trí', () => {
+  const s = free(locked({ k: 'cube', a: 1 }, 'len:O-O′', 'dll:A-C|B′-D′'), 'AB', 0.4);
+  assert.ok(hidden(length(s, P('M'), F('A′B′C′D′'))));
+  // O, O′ là tâm hai đáy: đọc được mục ẩn nên số đo khác vẫn hiện
+  assert.equal(length(s, P('A'), P('C')).text, 'a√2');
+});
+
+test('điểm chia tỉ lệ sát đầu mút (ngoài [0,05; 0,95]) cũng xét đầu mút; trung điểm thì không', () => {
+  const base = locked(HKG01, 'ang:S-D-A');
+  const near = addPointOn(base, 'SD', { kind: 'ratio', m: 99, n: 1, from: 'S' }).state;
+  assert.ok(hidden(angle(near, 'S', 'M', 'A')));
+  const middle = addPointOn(base, 'SD', { kind: 'mid' }).state;
+  assert.equal(angle(middle, 'S', 'M', 'A').hidden, false);
+});
+
+test('mục không hiểu hoặc trỏ tới điểm không có: khi khóa ẩn mọi số đo, có một câu giải thích', () => {
+  for (const entry of ['bad:x', 'len:Z-A', 'ask:unknown', 'ang:S-D']) {
+    const s = locked(HKG01, entry);
+    const out = applyTap(taps(s, 'length', P('A')), 'length', P('B'));
+    assert.ok(hidden(last(out.state)), entry);
+    assert.match(out.notice!.text, /đại lượng đề hỏi/);
+    assert.ok(hidden(angle(s, 'S', 'A', 'D')), entry);
+    assert.equal(angle(setLock(s, 'open'), 'S', 'A', 'D').text, '90°');
+  }
+});
+
+test('alp: góc đường–mặt ẩn cả khi đo bằng ba điểm và góc phụ của nó', () => {
+  const s = locked(HKG01, 'alp:S-C|A-B-D');
+  assert.ok(hidden(angle(s, 'S', 'C', 'A')));
+  assert.ok(hidden(angle(s, 'A', 'S', 'C')));
+});
+
+test('đề hỏi thể tích hoặc diện tích: đại lượng cùng nhóm ẩn, độ dài vẫn hiện', () => {
+  const of = (...entries: string[]) => locked({ k: 'prism', base: { k: 'triEq', a: 4 }, h: 6, shift: [0, 0] }, ...entries);
+  const v = of('vol:*');
+  assert.ok(concealsQuantity(v.base.conceal, 'volume'));
+  assert.ok(!concealsQuantity(v.base.conceal, 'base'));
+  assert.ok(!concealsQuantity(v.base.conceal, 'total'));
+  assert.equal(length(v, P('A'), P('A′')).hidden, false);
+  const lat = of('area:lat').base.conceal;
+  assert.ok(concealsQuantity(lat, 'lateral') && concealsQuantity(lat, 'total') && !concealsQuantity(lat, 'volume'));
+  assert.ok(concealsQuantity(of('bad:x').base.conceal, 'base'));
+});
+
+test('đề hỏi bán kính cầu: học sinh dựng tâm rồi đo thì ẩn; cầu ẩn cả bán kính, diện tích, thể tích', () => {
+  let s = locked({ k: 'cube', a: 1 }, 'rad:*');
+  s = taps(s, 'line', P('A'), P('C′'));
+  s = addPointOn(s, 'seg:AC′', { kind: 'mid' }).state;
+  assert.ok(hidden(length(s, P('M'), P('A'))));
+  assert.ok(hidden(length(s, P('M'), P('B′'))));
+  assert.equal(length(s, P('A'), P('B')).text, 'a');
+  for (const q of ['radius', 'volume', 'total'] as const) assert.ok(concealsQuantity(s.base.conceal, q), q);
+  const given = locked({ k: 'sphereCube', a: 1 }, 'rad:*');
+  assert.ok(hidden(length(given, P('I'), P('A'))));
+});
+
+test('vật không có trên hình của đề (đổi sang lục giác): cùng loại với đại lượng ẩn thì ẩn', () => {
+  const hex: SolidSpec = { k: 'pyramid', base: { k: 'ngon', n: 6, a: 1 }, h: 1, foot: 'A' };
+  const s = setFigureBase(locked(HKG01, 'ang:S-D-A'), { k: 'spec', spec: hex }).state;
+  assert.ok(hidden(angle(s, 'S', 'E', 'A')));
+  assert.equal(length(s, P('A'), P('E')).hidden, false);
+});
+
+test('vật bị học sinh ẩn đi không làm số đo lộ ra; xoá rồi dựng lại vẫn ẩn', () => {
+  let s = free(locked(HKG01, 'ang:S-D-A'), 'SD', 0.999);
+  s = taps(s, 'angle', P('S'), P('M'), P('A'));
+  const extra = addStep(s.doc, { t: 'seg', a: 'b:A', b: s.ids.point.get('M')! });
+  assert.ok(hidden(last(withDoc(s, extra.doc))));
+});
+
+const scene = (coordSource: 'engine' | 'ai', hiddenMeasures: string[]): Scene =>
+  ({
+    schemaVersion: 1,
+    figureType: '3d',
+    coordSource,
+    unit: 'a',
+    params: { a: 1 },
+    points: [['A', 0, 0, 0], ['B', 1, 0, 0], ['C', 0, 1, 0], ['S', 0, 0, 1]].map(([name, x, y, z]) => ({ name, x, y, z })),
+    edges: [['A', 'B'], ['B', 'C'], ['C', 'A'], ['S', 'A'], ['S', 'B'], ['S', 'C']],
+    faces: [['A', 'B', 'C'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'A']],
+    surfaces: [],
+    chips: [],
+    hiddenMeasures,
+  }) as unknown as Scene;
+
+test('cảnh AI dựng không có đại lượng đề hỏi: khi khóa ẩn mọi số đo; cảnh engine rỗng thì không', () => {
+  const ai = initialState(fromScene(scene('ai', [])), 'locked');
+  assert.ok(hidden(length(ai, P('A'), P('B'))));
+  assert.equal(length(initialState(fromScene(scene('engine', [])), 'locked'), P('A'), P('B')).text, 'a');
+  assert.equal(length(initialState(fromScene(scene('ai', ['len:S-A'])), 'locked'), P('A'), P('B')).hidden, true, 'cùng giá trị');
+  assert.equal(length(initialState(fromScene(scene('ai', ['len:S-B'])), 'locked'), P('A'), P('B')).text, 'a');
+});
+
+test('hai đề khác nhau có cảnh giống hệt không phải một đề: phần vẽ và số đo không đi theo', () => {
+  const open = fromScene(scene('engine', []), 'bai-1');
+  const other = fromScene(scene('engine', []), 'bai-2');
+  assert.ok(sameSolid(open, fromScene(scene('engine', []), 'bai-1')), 'cùng bài thì giữ');
+  assert.ok(!sameSolid(open, other), 'khác bài thì dựng lại');
+});
+
+test('cách dựng quyết định, không phải tên: danh sách ẩn rỗng thì không ẩn gì', () => {
+  const s = initialState(fromCoords('pyramid', { A: [0, 0, 0], B: [1, 0, 0], C: [1, 1, 0], D: [0, 1, 0], S: [0, 0, 1] }), 'locked');
+  assert.equal(angle(s, 'S', 'D', 'A').text, '45°');
+  assert.equal(concealmentOf([], () => undefined, []).all, false);
+  assert.equal(length(s, Ln('AB'), Ln('CD')).hidden, false);
+});
