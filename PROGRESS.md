@@ -3,8 +3,8 @@
 - Nhánh worktree-geo-input-lego, đẩy lại 31/12 sau 4ec557fe (xem git ls-remote). Mọi thứ sau cờ `geo.h3d`, mặc định tắt; Harry duyệt mới bật.
 - XONG 31/12: K-51…K-61, K-63 (trau chuốt, luật khoá theo loại TECH v1.08, thử lách lần 5 và 6 LACH v1.05, soát giao diện SOAT-UX v1.01, lỗi chạm, L1 L2 L3 L7, cờ tắt về như cũ d469432f, Oxyz dựng 2–4 điểm c60e4c48). Viewer 434/434 trên bản sạch 51c4b221.
 - Helen thử trọn lượt 1: CHƯA NÊN xin duyệt (THU-DOT-1.md v1.00: 135 đạt, 21 lỗi, 18 chưa có, 38 chưa thử).
-- K-62 Mason XONG 45ce7ebe (L4 L6 L8 L9; TECH v1.10). ĐANG CHẠY: K-GEOH3D65 Helen thử lại (hình khối trước, Oxyz + trọn bộ ca sau khi Hank nộp; progress/helen-h65.md) · K-64 Hank XONG 4ec557fe (Oxyz hai đường, đường tròn giao, bố cục 390; TECH v1.11; web-build 683/683, viewer 443/443 bản sạch).
-- KẾ TIẾP: Helen chạy nốt (thẻ K-GEOH3D65: L1–L9, 38 ô chưa thử, cờ tắt so với fdef0175, trọn e2 e3 e6 logout Chromium + WebKit + phone.iphone, thử lách lại 5 đề góc hai đường và các phép vuông góc mới) → đạt thì gửi ảnh + thẻ H-36 xin Harry duyệt bật.
+- K-62 Mason 45ce7ebe, K-64 Hank 4ec557fe (Oxyz hai đường, TECH v1.11), K-65 Helen 070236d3 XONG: NÊN xin duyệt (THU-DOT-1 v1.01: 185 đạt, 0 lỗi, 24 chưa có; ca 510/513). ĐANG CHẠY: K-GEOH3D66 Hank (N1–N5, hai chỗ bố cục 390; progress/hank-h66.md) · K-GEOH3D67 Anna (lách đáp số lần 7, ba ca đỏ; progress/anna-h67.md).
+- KẾ TIẾP: hai người nộp → kiểm bản sạch, quét khoá, đẩy → KÍN thì gửi ảnh + thẻ H-36 xin Harry duyệt bật; CHƯA KÍN thì vá rồi thử lại. Đĩa chật (còn 7,9 GB lúc 03:58): dọn bản chép trong tmp của phiên sau mỗi lượt.
 - KHI XIN DUYỆT phải nêu: US-GEO-305-SC2 đổi (đề hỏi góc thì mọi góc khoá, cả màn đang dùng); máy yếu chưa đạt 16 ms (DO-MUOT v1.00); chưa thử điện thoại thật; tách khối và trải hình chưa có.
 - CHỜ HARRY: H-35 đổi khoá API (khoá lọt vào log phiên; CHƯA đổi thì KHÔNG gọi API), H-33 duyệt kế hoạch đề thi, H-34, H-31, H-32, H-27 và các thẻ cũ.
 - Mọi brief phải có câu cấm liệt kê biến môi trường (L-40).
