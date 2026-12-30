@@ -1,5 +1,5 @@
 # Kết quả đợt B12: dạng còn thiếu và đề AI soạn 100 %
-Phiên bản: v1.00 · 2026-12-30 · (Delivery Lead) Jarvis Main · đủ ba vòng
+Phiên bản: v1.01 · 2026-12-30 · (Delivery Lead) Jarvis Main · đủ ba vòng
 
 Luật và danh sách bài khoá trước khi chạy: `../PLAN-AI-SOAN-DE.md` v1.24 mục B12. Chuẩn vòng 1, 2 là đáp án tài liệu đã soát, không phải đáp án của AI soạn.
 
@@ -66,9 +66,19 @@ QC chỉ nhận chữ đề, tự giải và nộp, rồi mới mở đáp án v
 - Chưa đo trong app; app vẫn dùng lệnh cũ. Bộ lệnh mới chưa chạy lại trên cả 710 bài thật của đợt B11.
 - Chi phí đợt B12: 23,07 đô (sổ 76,18 lên 99,25).
 
+## 7. Vì sao lệch mức và không ra câu (đọc lại dữ liệu vòng 3, không gọi API)
+- 23 câu dễ hơn mức xin: AI tự báo "có thể chưa tới mức" ở `chua_chac` cho 10 câu (TS037, 058, 088, 090, 124, 128, 143, 150, 189, 210); 13 câu không báo.
+- 11 câu khó hơn mức xin: không câu nào được báo. Gói `ai_chon.v1.01` chỉ dặn báo khi "không tới mức", không nói chiều ngược lại.
+- TS053, TS137, TS204: bước mô tả ghi `so_lieu` = "thieu" thay vì "ai-chon", nên bước soạn không nhận gói tự chọn số. TS022: bước mô tả coi là hình phẳng.
+- Hướng sửa (chưa làm): (1) báo mức ở cả hai chiều; (2) mo_ta_bai: yêu cầu soạn bài chỉ nêu ý, không cho số thì là "ai-chon". Sửa xong phải đo bằng yêu cầu MỚI. Làm sau khi có mức do thầy cô chấm, để không chỉnh theo phán đoán của agent.
+
+## 8. Phiếu cho thầy cô
+70 câu (mỗi dạng 10: NB-TH 3, VD 4, VDC 3), rút ngẫu nhiên có hạt cố định trong 206 câu, không lọc theo kết quả QC. Dựng bằng `phieu_gv.py` v1.00; bảng nối mã `GV-B12-KHOA.json`. PDF và Excel ở `input-raw/b12-giao-vien/` (ngoài git). Phiếu không ghi dạng, mức xin hay kết quả QC.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v0.10 | 2026-12-30 | 30/12/2026 17:12: vòng 1, vòng 2, hai lượt dượt | (Delivery Lead) Jarvis Main |
 | v0.11 | 2026-12-30 | 30/12/2026 17:17: người thứ hai soát vòng 1, 2; đủ 6 bài kho | (Delivery Lead) Jarvis Main |
 | v1.00 | 2026-12-30 | 30/12/2026 17:37: vòng 3 đủ 7 lô QC, kết luận từng dạng | (Delivery Lead) Jarvis Main |
+| v1.01 | 2026-12-30 | 30/12/2026 18:01: nguyên nhân lệch mức, phiếu 70 câu cho thầy cô | (Delivery Lead) Jarvis Main |
