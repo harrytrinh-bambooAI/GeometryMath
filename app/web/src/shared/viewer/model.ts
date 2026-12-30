@@ -639,9 +639,11 @@ function mirrored(s: FigureState, meas: Meas): boolean {
   });
 }
 
-/** Bỏ vị trí đang đứng khỏi khoá nhớ: nó không tham gia quyết định. */
-const still = (def: Def): Def =>
-  def.t === 'onLine' && def.src === 'free' ? { ...def, u: 0 } : def.t === 'onSurface' ? { ...def, uv: [0, 0] } : def.t === 'cut' ? { ...def, offset: 0 } : def;
+/** Điểm trên mặt đặt đúng vạch 1/12 (gồm 1/4, 1/3, 1/2) ở cả hai chiều: vị trí có ý nghĩa hình học. */
+const onMark = (uv: readonly number[]) => uv.every((x) => Math.abs(x * 12 - Math.round(x * 12)) <= 1e-9);
+/** Bỏ vị trí đang đứng khỏi khoá nhớ: nó không tham gia quyết định (trừ điểm trên mặt đang ở đúng vạch). */
+const still = (def: Def, marked: boolean): Def =>
+  def.t === 'onLine' && def.src === 'free' ? { ...def, u: 0 } : def.t === 'onSurface' && !marked ? { ...def, uv: [0, 0] } : def.t === 'cut' ? { ...def, offset: 0 } : def;
 const decisions = new WeakMap<Base, Map<string, boolean>>();
 /**
  * Số đo có lộ đại lượng đề hỏi không (`conceal.ts`). Xét trên hình của đề và theo cách dựng: điểm chạy và điểm chia tỉ
@@ -662,18 +664,21 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
     if (x.def.t === 'onSurface') sliding.push({ id: x.id, dim: 0, free: true }, { id: x.id, dim: 1, free: true });
     if (x.def.t === 'cut') sliding.push({ id: x.id, dim: 0, free: true });
   }
+  // nhiều điểm trên mặt thì lưới chung phải thưa: mọi điểm đang đứng đúng vạch thì xét thêm chính vị trí này
+  const spots = s.doc.steps.flatMap((x) => (used.has(x.id) && x.def.t === 'onSurface' ? [x.def.uv] : []));
+  const marked = spots.length > 0 && spots.every(onMark);
   // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo cách dựng (vị trí điểm tự do không tham gia)
   const shape = s.doc.base;
   const key = JSON.stringify([
     shape,
     meas,
-    s.doc.steps.filter((x) => used.has(x.id)).map((x) => [x.id, still(x.def)]),
+    s.doc.steps.filter((x) => used.has(x.id)).map((x) => [x.id, still(x.def, marked)]),
   ]);
   const known = decisions.get(s.home) ?? decisions.set(s.home, new Map()).get(s.home)!;
   const cached = known.get(key);
   if (cached !== undefined) return cached;
   const samples = function* (on: BaseDef, half: boolean) {
-    if (!sliding.some((p) => p.free)) yield probe(s, meas, new Map(), on, half);
+    if (marked || !sliding.some((p) => p.free)) yield probe(s, meas, new Map(), on, half);
     if (!sliding.length) return;
     const at = (u: number[]) => {
       const where = new Map<Id, number[]>();

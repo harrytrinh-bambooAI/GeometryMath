@@ -80,7 +80,9 @@ test('mỗi phép đợt 4 và mặt cắt ra vật vẽ được, hoàn tác đ
 });
 
 test('suy biến có mã, không mất khỏi danh sách; đỉnh thiết diện giữ tên khi kéo và đo được', () => {
-  let { s, id } = make(start(CUBE), { t: 'cut', at: { k: 'face', face: 'b:f:ABCD' }, offset: 0.5, tiltU: 0, tiltV: 0 });
+  const made = make(start(CUBE), { t: 'cut', at: { k: 'face', face: 'b:f:ABCD' }, offset: 0.5, tiltU: 0, tiltV: 0 });
+  const id = made.id;
+  let s = made.s;
   const names = s.sections.get(id)!.vertices.map((v) => v.name);
   assert.deepEqual(names, ['M', 'N', 'P', 'Q']);
   s = addMeasure(s, { kind: 'len', a: p(s, 'M'), b: p(s, 'N') }).state;
