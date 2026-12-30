@@ -31,6 +31,7 @@ import { TOOL_EVENT_CODE, type LockState, type ToolId, type ViewerSolid } from '
 import './viewer.css';
 import { labelOffsets } from './labels.ts';
 import { rightMarks } from './marks.ts';
+import { CutHandle } from './CutControls.tsx';
 import { cancelDrag, dragTo, endDrag, handles, startDrag, type Drag, type DragOptions } from './drag.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { H3dPart, useH3d, type H3dHost } from './useH3d.tsx';
@@ -502,6 +503,12 @@ export function Figure3DViewer({
   // mặt / mặt phẳng đang chọn: nhìn thẳng vào được
   const face = sel ? allFaces(figL).find((f) => f.id === sel.id) : undefined;
 
+  // mặt cắt đang chọn: có nút kéo trên hình
+  const cutPicked = (() => {
+    const id = h3d.picked.length === 1 ? figL.ids.face.get(h3d.picked[0]!.id) : undefined;
+    return figL.doc.steps.some((x) => x.id === id && x.def.t === 'cut') ? id : undefined;
+  })();
+
   const chips = <Chips solid={solid} stale={figL.doc.base.k !== 'given'} measures={figL.measures} T={T} />;
   const note = toast && (
     <div className="gv-toast" role="status" data-testid={T('toast')} data-code={toast.code ? `MSG-GEO-${toast.code}` : ''}><Icon name="info" />
@@ -536,6 +543,7 @@ export function Figure3DViewer({
               ))}
           {rm && shapes.length > 0 && <SolutionOverlay rm={rm} shapes={shapes} T={T} />}
         </svg>
+        {h3d.on && rm && cutPicked && <CutHandle rm={rm} fig={figL} id={cutPicked} preview={setFig} done={() => host().commit({ state: figL })} T={T} />}
         {banner && (
           <div className="gv-banner" data-testid={T('banner')}>
             {banner}

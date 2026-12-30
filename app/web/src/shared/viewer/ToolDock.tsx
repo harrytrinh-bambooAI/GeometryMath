@@ -1,11 +1,13 @@
 /** Thanh dưới theo vật đang chọn và câu hướng dẫn từng bước (UX mục 3, 4). Chỉ vẽ: dữ liệu và lệnh qua props. */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { action, actionsFor, guideFor, type ActionId } from './tools.ts';
 import type { Target } from './model.ts';
 import './h3d.css';
 
 type T = (...p: Array<string | number>) => string;
 export interface ToolDockProps {
+  /** Thanh trượt của vật đang chọn (mặt cắt): đứng chỗ câu hướng dẫn. */
+  head?: ReactNode;
   picked: readonly Target[];
   /** Tên hiện của từng vật đang chọn, cùng thứ tự `picked`. */
   labels: string[];
@@ -77,9 +79,13 @@ export function ToolDock(p: ToolDockProps) {
             {label} ✕
           </button>
         ))}
-        <span className="h3d-guide" role="status" data-testid={T('guide')}>
-          {p.asking ? p.asking.text : !armed && (p.own || p.extra?.length && picked.length) ? 'Chọn việc cần làm, hoặc chạm thêm vật.' : guideFor(armed, picked)}
-        </span>
+        {p.head && !armed && !p.asking ? (
+          p.head
+        ) : (
+          <span className="h3d-guide" role="status" data-testid={T('guide')}>
+            {p.asking ? p.asking.text : !armed && (p.own || (p.extra?.length && picked.length)) ? 'Chọn việc cần làm, hoặc chạm thêm vật.' : guideFor(armed, picked)}
+          </span>
+        )}
         {p.asking && <Button id="cancel" label="Thôi" onClick={p.asking.onCancel} T={T} />}
         {armed && <Button id="cancel" label="Thôi" onClick={() => p.onArm(null)} T={T} />}
       </div>

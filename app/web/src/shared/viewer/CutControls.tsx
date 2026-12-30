@@ -1,0 +1,120 @@
+/**
+ * Điều khiển mặt cắt đang chọn: thanh dời, hai thanh nghiêng (hàng đầu thanh công cụ) và nút kéo trên hình. Vị trí chỉ
+ * ghi theo phần trăm: độ dời và hai đầu thanh kéo không ra DOM.
+ */
+import { useRef, useState, type PointerEvent } from 'react';
+import { cutInfo, setCut, type CutMoveInput, type FigureState } from './model.ts';
+import type { RenderModel } from './render.ts';
+import { cutOffset } from './surfaceTools.ts';
+import type { Id } from './doc.ts';
+import type { Vec3 } from './geometry.ts';
+
+interface CutProps {
+  fig: FigureState;
+  id: Id;
+  /** Đổi hình đang hiện khi đang kéo. */
+  preview: (s: FigureState) => void;
+  /** Nhả tay: một bước hoàn tác. */
+  done: () => void;
+  T: (...p: Array<string | number>) => string;
+}
+
+/** Mặt cắt không còn cắt khối thì đứng yên ở chỗ cũ. */
+function moved(fig: FigureState, id: Id, move: CutMoveInput): FigureState | null {
+  const next = setCut(fig, id, move);
+  return next.broken.some((b) => b.id === id) ? null : next;
+}
+
+export function CutBar({ fig, id, preview, done, T }: CutProps) {
+  const info = cutInfo(fig, id);
+  const def = fig.doc.steps.find((x) => x.id === id)?.def;
+  if (!info || def?.t !== 'cut') return null;
+  const apply = (move: CutMoveInput) => {
+    const next = moved(fig, id, move);
+    if (next) preview(next);
+  };
+  const slider = (key: string, label: string, value: number, min: number, max: number, text: string, onValue: (v: number) => void) => (
+    <label className="h3d-cut-slider">
+      <span>{label}</span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={1}
+        value={value}
+        aria-label={label}
+        aria-valuetext={text}
+        data-testid={T('cut', key)}
+        onChange={(e) => onValue(Number(e.target.value))}
+        onPointerUp={done}
+        onKeyUp={done}
+      />
+    </label>
+  );
+  const parts = info.parts.map((p) => p.percentText).filter(Boolean);
+  return (
+    <div className="h3d-cut" data-testid={T('cut')}>
+      <span className="h3d-cut-name" data-testid={T('cut', 'name')}>
+        Thiết diện {info.name}
+        {info.areaText && ` · S = ${info.areaText}`}
+        {parts.length === 2 && ` · hai phần ${parts.join(' và ')}`}
+      </span>
+      {slider('position', 'Vị trí', info.percent, 0, 100, `${info.percent}%`, (v) => apply({ offset: cutOffset(fig, id, v)! }))}
+      {slider('tilt-u', 'Nghiêng ngang', def.tiltU, -60, 60, info.tiltText[0] ?? 'đang khóa', (v) => apply({ tiltU: v }))}
+      {slider('tilt-v', 'Nghiêng dọc', def.tiltV, -60, 60, info.tiltText[1] ?? 'đang khóa', (v) => apply({ tiltV: v }))}
+    </div>
+  );
+}
+
+/** Nút tròn giữa thiết diện: kéo theo hướng pháp tuyến để dời mặt cắt. Thân mặt không kéo được, để còn xoay hình. */
+export function CutHandle({ fig, id, rm, preview, done, T }: CutProps & { rm: RenderModel }) {
+  const start = useRef<{ x: number; y: number; offset: number; ax: number; ay: number; fig: FigureState } | null>(null);
+  const [held, setHeld] = useState(false);
+  const name = [...fig.ids.face].find(([, v]) => v === id)?.[0];
+  const plane = fig.planes.find((p) => p.id === name);
+  const def = fig.doc.steps.find((x) => x.id === id)?.def;
+  if (!plane || def?.t !== 'cut') return null;
+  const mid = plane.poly.reduce<Vec3>((a, p) => [a[0] + p[0] / plane.poly.length, a[1] + p[1] / plane.poly.length, a[2] + p[2] / plane.poly.length], [0, 0, 0]);
+  const at = rm.proj.project(mid);
+  const down = (e: PointerEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    const n = plane.plane.n;
+    const tip = rm.proj.project([mid[0] + n[0], mid[1] + n[1], mid[2] + n[2]]);
+    start.current = { x: e.clientX, y: e.clientY, offset: def.offset, ax: tip.x - at.x, ay: tip.y - at.y, fig };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setHeld(true);
+  };
+  const move = (e: PointerEvent<HTMLButtonElement>) => {
+    const s = start.current;
+    if (!s) return;
+    e.stopPropagation();
+    const len2 = s.ax * s.ax + s.ay * s.ay;
+    // hướng dời gần trùng hướng nhìn: đứng yên
+    if (len2 < (0.2 * rm.proj.pxPerUnit) ** 2) return;
+    const offset = s.offset + ((e.clientX - s.x) * s.ax + (e.clientY - s.y) * s.ay) / len2;
+    const next = moved(s.fig, id, { offset });
+    if (next) preview(next);
+  };
+  const up = () => {
+    if (!start.current) return;
+    start.current = null;
+    setHeld(false);
+    done();
+  };
+  return (
+    <button
+      type="button"
+      className="h3d-cut-handle"
+      data-testid={T('cut', 'handle')}
+      data-held={held}
+      aria-label="Kéo để dời mặt cắt"
+      style={{ left: at.x, top: at.y }}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+    >
+      ↕
+    </button>
+  );
+}

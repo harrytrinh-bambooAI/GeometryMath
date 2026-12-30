@@ -10,7 +10,7 @@ export type Item =
   | { t: 'point'; id: Id; name: string }
   | { t: 'line'; id: Id; name: string; ends: [Id, Id] | null }
   | { t: 'face'; id: Id; name: string; names: string[] }
-  | { t: 'circle' | 'sphere'; id: Id; name: string };
+  | { t: 'circle' | 'sphere' | 'surface'; id: Id; name: string };
 
 export interface Choice {
   label: string;
@@ -32,6 +32,9 @@ export function itemsOf(s: FigureState, picked: readonly Target[]): Item[] {
     if (round) return [{ t: 'circle', id: round.step, name: round.label }];
     const ball = s.spheres.find((c) => c.id === t.id);
     if (ball) return [{ t: 'sphere', id: ball.step, name: ball.label }];
+    // mặt cong của khối (và đáy của nó) không nằm trong bảng mã vật: mã của nó chính là tên đang hiện
+    const curved = /^b:s:\d+/.exec(t.id);
+    if (curved) return [{ t: 'surface', id: curved[0], name: 'mặt cong' }];
     const id = s.ids[t.kind].get(t.id);
     if (id === undefined) return [];
     if (t.kind === 'point') return [{ t: 'point', id, name: t.id }];

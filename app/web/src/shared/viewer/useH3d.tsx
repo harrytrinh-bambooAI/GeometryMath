@@ -12,6 +12,8 @@ import { kindKey, objectRows, quantities, ratioSliders, sliders } from './panel.
 import { ParamPanel } from './ParamPanel.tsx';
 import { GivenPanel } from './GivenPanel.tsx';
 import { entriesFor, itemsOf, type Choice } from './stage2Tools.ts';
+import { CutBar } from './CutControls.tsx';
+import { moreEntries } from './surfaceTools.ts';
 import { WHY_HINT } from './construct.ts';
 import { addFact, equalEdges, footRule, measOf, solveFacts, staleSetup, type GivenState, type Picked } from './givenPanel.ts';
 import { pick, stackAt } from './pick.ts';
@@ -103,7 +105,10 @@ export function useH3d(readOnly: boolean, template: boolean) {
       return run(h, armed!, next);
     }
     setAsked(null);
-    const next = pickTarget(picked, t, (group) => entriesFor(h.fig, itemsOf(h.fig, group)).length > 0);
+    const next = pickTarget(picked, t, (group) => {
+      const items = itemsOf(h.fig, group);
+      return entriesFor(h.fig, items).length > 0 || moreEntries(h.fig, items).length > 0;
+    });
     setPicked(next);
     setStack(t && next.some((p) => p.id === t.id && p.kind === t.kind) ? stackAt(rm, x, y, t) : []);
     // vật vừa thêm được chọn trong mô hình (nhãn, tô sáng, sự kiện "Chọn")
@@ -208,7 +213,7 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
     const one = live.length === 1 ? items[0]?.id : undefined;
     const step = fig.doc.steps.find((x) => x.id === one);
     const own = step ? { renamable: !['measure', 'seg', 'by3', 'extend'].includes(step.def.t) } : null;
-    const entries = items.length === live.length ? entriesFor(fig, items) : [];
+    const entries = items.length === live.length ? [...entriesFor(fig, items), ...moreEntries(fig, items)] : [];
     const pending = entries.find((e) => e.id === asked);
     const face = live.length === 1 && live[0]!.kind === 'face' ? allFaces(fig).find((f) => f.id === live[0]!.id) : undefined;
     // vật đang mất nghĩa (kéo tới chỗ suy biến) vẫn ở trong danh sách, mờ, kèm lí do
@@ -328,6 +333,11 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
         labels={labels}
         armed={armed}
         own={own}
+        head={
+          step?.def.t === 'cut' ? (
+            <CutBar fig={fig} id={step.id} preview={h.preview} done={() => h.commit({ state: h.fig })} T={T} />
+          ) : undefined
+        }
         offerExplore={!editable && live.some((t) => t.kind === 'point' && idOf(fig, t)?.startsWith('b:'))}
         onAction={(id) => run(h, id, live)}
         extra={[
