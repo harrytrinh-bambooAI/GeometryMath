@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.22 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.23 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -466,6 +466,8 @@ Harry duyệt 30/12/2026: "duyệt kinh phí cần thiết, có thể hơn 8 usd
 6. Giáo viên đọc ít nhất 35 câu (5 mỗi dạng) cộng mọi câu QC còn bất đồng, trước khi mở cho thầy cô. Chưa có tên giáo viên thì kết quả chỉ gọi là "đạt vòng máy và QC". Dạng mở ra luôn kèm nhãn "AI soạn 100%, chưa có bài đối chiếu" khi vòng 2 không đủ 11 bài.
 7. Dạng thuộc chương trình cũ (C.MC.NOI) dù đạt vẫn hỏi Harry có mở hay không.
 
+**Khoá thêm trước khi chạy (2026-12-30 17:01).** Vòng 1: `VONG1-B12.json`, 40 bài. Vòng 2: `VONG2-B12.json`; bỏ khỏi điểm 4 bài trùng đề với kho (S022, S039, S040, S041). Ba dạng không đủ 11 bài thật sau khi tìm hết 9 sách và 6 tài liệu, nên vòng 2 KHÔNG kết luận được cho chúng: C.VT.THUA-NHAN, C.VEC.LUC, C.KC.DT-SS; chạy để tham khảo, và luật 6 (nhãn "chưa có bài đối chiếu") áp dụng.
+
 **Ngoài phạm vi:** nạp câu AI soạn hoặc bài sách vào kho; sửa app; bật cho thầy cô (H-23); đưa chữ sách vào git.
 
 ## C. Đọc đề từ ảnh (Sonnet)
@@ -585,3 +587,4 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 | v1.20 | 2026-12-30 | 30/12/2026 14:18: B11 phần ảnh: chỉ 28 bài bắt buộc hình, thêm phép đo đọc hình không kèm chữ | (Delivery Lead) Jarvis Main |
 | v1.21 | 2026-12-30 | 30/12/2026 15:11: khoá luật đo phần ảnh trước khi chạy | (Delivery Lead) Jarvis Main |
 | v1.22 | 2026-12-30 | 30/12/2026 16:37: thêm B12 (dạng thiếu, đề AI soạn 100 %, 210 câu thay 105), khoá luật trước khi đo | (Delivery Lead) Jarvis Main |
+| v1.23 | 2026-12-30 | 30/12/2026 17:01: khoá danh sách bài vòng 1, vòng 2 của B12; ba dạng không đủ bài thật | (Delivery Lead) Jarvis Main |
