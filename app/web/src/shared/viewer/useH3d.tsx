@@ -342,8 +342,8 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
         onAction={(id) => run(h, id, live)}
         extra={[
           ...entries.map((e) => ({ id: e.id, label: e.label, onClick: () => (e.run ? build(h, e.run) : setAsked(e.id)) })),
-          // điểm vừa dựng (H, A′, E, M) có đường đi tiếp: nối, đo tới vật chạm kế
-          ...(step && items.length === 1 && items[0]!.t === 'point'
+          // một điểm (vừa dựng như H, A′, E, M, hoặc điểm sẵn có) luôn có đường đi tiếp: nối, đo tới vật chạm kế
+          ...(items.length === 1 && items[0]!.t === 'point'
             ? [
                 { id: 'join', label: 'Nối', onClick: () => setArmed('segment') },
                 { id: 'distance', label: 'Đo khoảng cách', onClick: () => setArmed('length') },

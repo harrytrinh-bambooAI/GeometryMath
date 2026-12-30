@@ -454,15 +454,20 @@ export function Figure3DViewer({
     if (h3d.on && !drag.current) fit();
   }, [h3d.on, shape, boxKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // đường tròn, mặt cầu mới dựng mà tràn khung: khung nhìn tự thu vừa, chạy mượt, không xoay hình
-  const rounds = [...figL.circles, ...figL.spheres].map((c) => c.id).join();
+  // vật MỚI (đường tròn, mặt cầu, điểm) tràn khung: khung nhìn tự thu vừa, chạy mượt, không xoay hình
+  const rounds = [...figL.circles, ...figL.spheres].map((c) => c.id);
+  const names = [...rounds, ...figL.userPoints.map((p) => p.name)];
+  const seen = useRef<string[]>([]);
   useEffect(() => {
+    const fresh = new Set(names.filter((n) => !seen.current.includes(n)));
+    seen.current = names;
     const stage = wrapRef.current?.getBoundingClientRect();
-    if (!h3d.on || !rounds || !rm || !stage) return;
+    if (!h3d.on || !fresh.size || !rm || !stage || drag.current) return;
     const spill = (x: number, y: number) => x < 4 || y < 4 || x > size.w - 4 || y > size.h - 4;
     const over =
-      rm.circles.some((c) => c.pts.some((p) => spill(p.x, p.y))) ||
-      rm.surfaces.some((s) => s.ball && (spill(s.ball.x - s.ball.r, s.ball.y - s.ball.r) || spill(s.ball.x + s.ball.r, s.ball.y + s.ball.r)));
+      rm.points.some((p) => fresh.has(p.name) && spill(p.x, p.y)) ||
+      rm.circles.some((c) => fresh.has(c.id) && c.pts.some((p) => spill(p.x, p.y))) ||
+      rm.surfaces.some((s) => fresh.has(s.id) && s.ball && (spill(s.ball.x - s.ball.r, s.ball.y - s.ball.r) || spill(s.ball.x + s.ball.r, s.ball.y + s.ball.r)));
     if (!over) return;
     const buttons = [...wrapRef.current!.querySelectorAll('.gv-ctl > button, .gv-ctl > div > button')].map((b) => {
       const r = b.getBoundingClientRect();
@@ -480,7 +485,7 @@ export function Figure3DViewer({
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [rounds]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [names.join()]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const resetView = () => setView(DEFAULT_VIEW); // BR-GEO-143: không xóa đối tượng vẽ thêm
   const freeRotate = () => {

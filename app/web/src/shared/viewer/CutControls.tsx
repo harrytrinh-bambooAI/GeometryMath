@@ -59,9 +59,11 @@ export function CutBar({ fig, id, preview, done, T }: CutProps) {
         {info.areaText && ` · S = ${info.areaText}`}
         {parts.length === 2 && ` · hai phần ${parts.join(' và ')}`}
       </span>
+      <div className="h3d-cut-sliders">
       {slider('position', 'Vị trí', info.percent, 0, 100, `${info.percent}%`, (v) => apply({ offset: cutOffset(fig, id, v)! }))}
       {slider('tilt-u', 'Nghiêng ngang', def.tiltU, -60, 60, info.tiltText[0] ?? 'đang khóa', (v) => apply({ tiltU: v }))}
       {slider('tilt-v', 'Nghiêng dọc', def.tiltV, -60, 60, info.tiltText[1] ?? 'đang khóa', (v) => apply({ tiltV: v }))}
+      </div>
     </div>
   );
 }

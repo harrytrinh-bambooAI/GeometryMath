@@ -209,6 +209,24 @@ test('nét vẽ: góc có hai tia cùng gốc, chân đường vuông góc có �
   await expect(chips(page)).toContainText('O');
 });
 
+test('mặt cầu vừa dựng tràn khung: khung nhìn tự thu vừa, không xoay hình', async ({ page, request }) => {
+  await flag(page);
+  await signInPage(page, request, 'F-GEO-020', '11A1');
+  await page.goto('/hs/kham-pha/pyramid');
+  await waitScene(page);
+  const before = (await snap(page)).camera;
+  await play(page, ['>solid-sphere:0']);
+  const spill = () =>
+    page.evaluate(() => {
+      const box = document.querySelector('svg.gv-canvas')!.getBoundingClientRect();
+      const ball = document.querySelector('[data-testid^="viewer-surface-sph"]')!.getBoundingClientRect();
+      return Math.max(box.left - ball.left, box.top - ball.top, ball.right - box.right, ball.bottom - box.bottom);
+    });
+  await expect.poll(spill).toBeLessThanOrEqual(0);
+  const after = (await snap(page)).camera;
+  expect([after.yaw, after.pitch]).toEqual([before.yaw, before.pitch]);
+});
+
 const ORG = '00000000-0000-7000-8000-0000003';
 /** Bài giao còn khóa của bộ đề riêng (`h3d_lock.sql`: đề chóp; `h3d_curved.sql`: đề nón, cầu). */
 async function locked(page: Page, request: APIRequestContext, sql: string, set: 'd' | 'e', n: string) {

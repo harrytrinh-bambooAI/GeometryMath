@@ -115,9 +115,11 @@
   .e3-solo:has(.h3d-on) { height: calc(100dvh - 16px); min-height: 0; overflow: clip; gap: 6px; }
   .e3-solo:has(.h3d-on) .e3-main { height: auto; min-height: 0; }
 }
-.h3d-cut { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-width: 0; }
-.h3d-cut-name { font-weight: 700; font-family: var(--font-math); }
-.h3d-cut-slider { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-.h3d-cut-slider input { width: 120px; min-height: 32px; accent-color: var(--pur); }
-@media (max-width: 600px) { .h3d-cut-slider input { width: 84px; } .h3d-cut { gap: 2px 8px; } }
+.h3d-dock-head:has(.h3d-cut) { height: auto; min-height: 44px; }
+.h3d-cut { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.h3d-cut-name { font-weight: 700; font-size: 13px; line-height: 1.35; font-family: var(--font-math); }
+.h3d-cut-sliders { display: flex; gap: 12px; overflow-x: auto; }
+.h3d-cut-slider { display: flex; flex: none; align-items: center; gap: 6px; font-size: 13px; }
+.h3d-cut-slider input { width: 110px; height: 44px; accent-color: var(--pur); }
+@media (max-width: 600px) { .h3d-cut-sliders { gap: 8px; } .h3d-cut-slider { gap: 4px; font-size: 12px; } .h3d-cut-slider input { width: 64px; } }
 .h3d-cut-handle { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2px solid var(--panel); background: var(--pur); color: var(--panel); font-size: 18px; line-height: 1; cursor: grab; touch-action: none; }

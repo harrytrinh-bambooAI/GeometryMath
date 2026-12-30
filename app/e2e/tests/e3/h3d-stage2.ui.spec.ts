@@ -129,6 +129,8 @@ for (const [w, h, ops] of RUNS) {
           .toBe(true);
         const note = (await page.getByTestId('viewer-toast').count()) ? await page.getByTestId('viewer-toast').textContent() : '';
         if (note) console.log(`${w} ${op.name}: ${note}`);
+        // khung nhìn thu vừa chạy mượt trong 240 ms
+        if (shots) await page.waitForTimeout(350);
         if (shots) await page.screenshot({ path: `${shots}/${w}-${op.name}.png` });
       } catch (e) {
         failed.push(`${op.name}: ${String(e).split('\n')[0]}`);
