@@ -42,25 +42,11 @@ for (const [w, h] of [[390, 844], [1024, 768], [1366, 768]] as const) {
   });
 }
 
-test('Bài còn khóa: đại lượng đề hỏi bị từ chối y hệt dù số đúng hay sai, không lộ qua DOM', async ({ page, request }) => {
+test('Bài còn khóa: không có bảng "Đặt theo đề", kể cả trong Khám phá', async ({ page, request }) => {
   await openWorkspace(page, request);
   await page.getByTestId('viewer-bar-explore').click();
-  // HKG-01 hỏi góc giữa SD và mặt đáy (= góc SDA, đáp số 45°)
+  await expect(page.getByTestId('viewer-params')).toBeVisible();
   for (const p of ['S', 'D', 'A']) await tapPoint(page, p);
-  await expect(page.getByTestId('viewer-given-target')).toHaveText('góc SDA =');
-  const state = async () => ({
-    message: await page.getByTestId('viewer-given-message').textContent(),
-    panel: await page.getByTestId('viewer-params').evaluate((el) => el.innerHTML.replace(/value="[^"]*°"/g, '')),
-    points: JSON.stringify((await snap(page)).points),
-  });
-  const seen: Array<Awaited<ReturnType<typeof state>>> = [];
-  for (const value of ['45°', '10°']) {
-    await page.getByTestId('viewer-given-value').fill(value);
-    await page.getByTestId('viewer-given-add').click();
-    await expect(page.getByTestId('viewer-given-message')).toContainText('đang khoá');
-    await page.getByTestId('viewer-given-value').fill('');
-    seen.push(await state());
-  }
-  expect(seen[1]).toEqual(seen[0]);
-  await expect(page.getByTestId('viewer-given-facts').getByRole('listitem')).toHaveCount(0);
+  await expect(page.getByTestId('viewer-given')).toHaveCount(0);
+  await expect(page.getByTestId('viewer-given-value')).toHaveCount(0);
 });

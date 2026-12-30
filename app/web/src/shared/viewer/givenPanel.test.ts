@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { GIVEN_HINT } from './given.ts';
-import { addFact, measOf, parseValue } from './givenPanel.ts';
+import { addFact, measOf, parseValue, solveFacts, staleSetup } from './givenPanel.ts';
 import { buildSolid, type SolidSpec } from './solids.ts';
 
 test('nhận a√3, 2a, a√2/2, 2,5, 60°; chữ lạ thì không', () => {
@@ -45,15 +45,18 @@ test('đủ dữ kiện thì đặt được hình; thiếu thì giữ dữ ki�
   assert.equal(params.length, 2);
 });
 
-test('còn khóa: dữ kiện là đại lượng đề hỏi bị từ chối y hệt dù số đúng hay sai', () => {
-  const given = { ...built.solid, unit: { symbol: 'a', value: 1 }, chips: ['AB = a'], hiddenMeasures: [{ kind: 'len' as const, a: 'S', b: 'A' }] };
+test('còn khóa: hàm xử lý không làm gì, không trả khớp hay mâu thuẫn, dù số đúng hay sai', () => {
+  const lock = { locked: true, given: built.solid };
   const meas = measOf([{ kind: 'line', ends: ['S', 'A'] }])!;
-  const lock = { locked: true, given };
-  const right = addFact(spec, [], meas, '2a', { lock });
-  const wrong = addFact(spec, [], meas, '7a', { lock });
-  assert.equal(right.message, GIVEN_HINT.locked);
-  assert.deepEqual([right.message, right.facts, right.spec, right.hidden], [wrong.message, wrong.facts, wrong.spec, wrong.hidden]);
-  // dữ kiện khác: tham số bị ẩn được báo để thanh trượt không ghi tỉ lệ
-  const other = addFact(spec, [], measOf([{ kind: 'line', ends: ['A', 'B'] }])!, 'a', { lock });
-  assert.ok(other.hidden.includes('h'), `${other.hidden}`);
+  const none = { facts: [], message: '', others: [] };
+  for (const text of ['2a', '7a', 'chữ lạ']) assert.deepEqual(addFact(spec, [], meas, text, { lock }), none, text);
+  assert.deepEqual(solveFacts(spec, [{ meas: meas.meas, value: 2, label: 'SA = 2a' }], { lock }), none);
+});
+
+test('bài khóa lại: hình do "Đặt theo đề" dựng quay về hình của đề; hình khác giữ nguyên', () => {
+  const made = { k: 'spec' as const, spec };
+  const solved = new WeakMap<object, unknown>([[made, {}]]);
+  assert.equal(staleSetup(true, made, solved), true);
+  assert.equal(staleSetup(false, made, solved), false);
+  assert.equal(staleSetup(true, { k: 'spec', spec }, solved), false);
 });

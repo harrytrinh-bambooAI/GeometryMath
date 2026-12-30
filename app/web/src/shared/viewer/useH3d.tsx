@@ -13,7 +13,7 @@ import { ParamPanel } from './ParamPanel.tsx';
 import { GivenPanel } from './GivenPanel.tsx';
 import { entriesFor, itemsOf, type Choice } from './stage2Tools.ts';
 import { WHY_HINT } from './construct.ts';
-import { addFact, measOf, solveFacts, type GivenState, type Picked } from './givenPanel.ts';
+import { addFact, measOf, solveFacts, staleSetup, type GivenState, type Picked } from './givenPanel.ts';
 import type { FootRule } from './given.ts';
 import { pick, stackAt } from './pick.ts';
 import type { RenderModel } from './render.ts';
@@ -64,7 +64,6 @@ export function useH3d(readOnly: boolean, template: boolean) {
 
   // "Đặt theo đề": dữ kiện gắn với đúng mô tả hình đã giải ra, nên hoàn tác, làm lại đưa danh sách về theo
   const [solved] = useState(() => new WeakMap<object, GivenState>());
-  const [secret, setSecret] = useState<ReadonlySet<string>>(() => new Set());
   const [refused, setRefused] = useState<{ base: object; message: string } | null>(null);
   const [foot, setFoot] = useState('');
   // phép đợt 2 đang chờ chọn cách (đỉnh nào, loại nào)
@@ -137,18 +136,19 @@ export function useH3d(readOnly: boolean, template: boolean) {
 
   /** Đổi vật vừa chạm thành vật kế phía sau nó; hết thì quay về vật trước. */
   const behind = (h: H3dHost) => {
-    const [current, next] = stack;
-    if (!current || !next) return;
+    // bỏ qua vật đã nằm trong nhóm: đổi trúng nó thì nhóm mất một vật
+    const current = stack[0];
+    const at = stack.findIndex((t, i) => i > 0 && !picked.some((p) => p.kind === t.kind && p.id === t.id));
+    const next = stack[at];
+    if (!current || at < 0 || !next) return;
     const picks = picked.map((p) => (p.kind === current.kind && p.id === current.id ? next : p));
     setPicked(picks.filter((p, i) => picks.findIndex((q) => q.kind === p.kind && q.id === p.id) === i));
-    setStack([...stack.slice(1), current]);
+    setStack([...stack.slice(at), ...stack.slice(0, at)]);
     h.commit(select(h.fig, next));
   };
 
   /** Đổi hình theo kết quả giải (một bước hoàn tác); không có hình mới thì chỉ báo. */
   const setUp = (h: H3dHost, out: GivenState) => {
-    // đã dính dữ kiện đề hỏi thì giấu tỉ lệ đến hết phiên: kéo thanh khác xong vẫn suy ngược được
-    if (out.hidden.length) setSecret((s) => new Set([...s, ...out.hidden]));
     if (!out.spec) return setRefused({ base: h.fig.doc.base, message: out.message });
     const next = setFigureBase(h.fig, { k: 'spec', spec: out.spec });
     solved.set(next.state.doc.base, out);
@@ -168,13 +168,13 @@ export function useH3d(readOnly: boolean, template: boolean) {
     setPicked(t ? [t] : []);
   };
 
-  return { asked, setAsked, build, solved, secret, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
+  return { asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
 }
 export type H3d = ReturnType<typeof useH3d>;
 
 /** Một phần của lớp công cụ: thanh trên (kèm phím tắt), thanh dưới, hoặc bảng bên trong khung hình. */
 export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side'; h3d: H3d; host: H3dHost }) {
-    const { asked, setAsked, build, solved, secret, refused, setRefused, foot, setFoot, setUp, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
+    const { asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
     useEffect(() => {
       if (part !== 'bar') return;
       const key = (e: KeyboardEvent) => {
@@ -192,6 +192,11 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
       return () => window.removeEventListener('keydown', key);
     });
     const { fig, T } = h;
+    // bài khóa lại (hoặc hoàn tác về hình đã đặt khi còn mở): về hình của đề, không ghi vào lịch sử
+    const stale = part === 'bar' && staleSetup(fig.lock === 'locked', fig.doc.base, solved);
+    useEffect(() => {
+      if (stale) h.preview(setFigureBase(h.fig, { k: 'given' }).state);
+    }, [stale]); // eslint-disable-line react-hooks/exhaustive-deps
     const editable = template || explore;
     const solid = baseSolid(fig.doc.base, fig.given);
     const spec = fig.doc.base.k === 'spec' ? fig.doc.base.spec : (fig.given.model ?? null);
@@ -226,10 +231,9 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
     // bài còn khóa: thanh trượt chỉ mang tỉ lệ so với hình của đề, cả trong thuộc tính DOM
     const hideRadius = locked && concealsQuantity(fig.base.conceal, 'radius');
     const scaled = spec && !template && locked ? ratioSliders(spec, fig.given.model, hideRadius) : null;
-    // kích thước ứng với đại lượng đề hỏi (biết được khi "Đặt theo đề"): không ghi cả tỉ lệ
-    const bars = (scaled ?? (spec ? sliders(spec, hideRadius) : [])).map((s) => (locked && secret.has(s.key) ? { ...s, value: 1, min: 0.4, max: 2.5, text: null } : s));
+    const bars = scaled ?? (spec ? sliders(spec, hideRadius) : []);
 
-    const at = solved.get(fig.doc.base);
+    const at = locked ? undefined : solved.get(fig.doc.base);
     const facts = at?.facts ?? [];
     const chosen = live.flatMap((t): Picked[] => {
       if (t.kind === 'point') return [{ kind: 'point', id: t.id }];
@@ -256,8 +260,9 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
       if (value.startsWith('m:')) return { at: 'mid', of: value.slice(2).split(' ') as [string, string] };
       return undefined;
     };
-    const options = (value: string) => ({ foot: rule(value), lock: locked && !template ? { locked: true, given: fig.given } : undefined });
-    const setup = editable && spec && (
+    const options = (value: string) => ({ foot: rule(value), lock: { locked, given: fig.given } });
+    // còn khóa thì không có bảng này, kể cả trong Khám phá
+    const setup = !locked && editable && spec && (
       <GivenPanel
         target={on?.label ?? null}
         facts={facts.map((f) => f.label)}
