@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.09 · 2026-12-31
+Phiên bản: v1.10 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -382,10 +382,17 @@ Máy chủ nhận mã 1–7 và **từ chối cả lô** nếu có mã khác (`F
 
 Góc đường–mặt, mặt–mặt dùng mã 7. Một lần kéo ghi một sự kiện khi thả tay; thanh trượt ghi sau 800 ms yên. Hoàn tác, xoá, dời khung, lật hình không ghi (như BR-GEO-144). Đường và điểm của tam giác, đường tròn, cầu dựng thêm, điểm đối xứng dùng mã 18; vectơ và vật nhập phương trình dùng mã 12; "Đặt theo đề" dùng mã 9. Mã 19–20 để dành. Máy chủ hiện nhận tới 17, **nâng lên 18 trước đợt 2**.
 ### 7.4 Lưu phần vẽ thêm
-Hiện không lưu ở đâu. Đề xuất đợt 1 lưu trên máy bằng IndexedDB, như bản nháp bài nộp (`features/s5e4/submit/draft.ts:26-34`):
-- Khoá `userId:assignmentId`; nội dung `{schema: 1, sceneKey, steps, savedAt}`, không có giá trị số đo. Ghi sau 1 giây yên. `sceneKey` khác (đề đã sửa) thì bỏ nháp.
-- Mở lại luôn ở hình của đề, có phần dựng thêm. Đăng xuất thì xoá, vì học sinh hay dùng chung máy.
+Lưu trên máy bằng `localStorage`, tiền tố chung `geo.h3d.draft:<userId>:` (`viewer/draftPurge.ts`): đăng nhập người khác, đăng xuất, xoá tài khoản là xoá, vì học sinh hay dùng chung máy. Nháp quá 30 ngày, quá 64 KiB, khác `schema`, khác `sceneKey` hoặc sai dạng thì xoá và mở hình mới, không báo lỗi. Không lưu giá trị số đo, trạng thái khoá, dấu niêm.
+
+| Chỗ | Khoá sau tiền tố | Nội dung | Tệp |
+|---|---|---|---|
+| Bài được giao | `<lessonId>` | phép dựng; mở lại luôn ở hình của đề | `viewer/figureDraft.ts` |
+| Khám phá hình mẫu | `~kp:<mã thẻ>` | `base` (kiểu đáy, kích thước hoặc đỉnh đã kéo), phép dựng, phép dựng cất theo loại khác | `viewer/exploreDraft.ts` |
+| Oxyz | `~oxyz` | phép dựng toạ độ | `viewer/oxyzDraft.ts` |
+
+- Khám phá: một nháp mỗi loại hình (thẻ ở đường dẫn). Đổi sang loại khác rồi tải lại thì vẫn ở đúng hình đang xem. "Làm lại từ đầu" (bấm hai lần) xoá nháp của thẻ đó.
 - Lưu lên máy chủ để giáo viên xem: để sau, cần PO quyết và cần bảng mới.
+
 ## 8. Chia việc đợt 1
 Lệnh kiểm chung (T): `cd app/web && node --test "src/shared/viewer/**/*.test.ts" && npm run typecheck && npm run lint`. Màn: `cd app && make e2e-affected`. Máy chủ: `cd app && make verify`.
 
@@ -495,6 +502,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.10 | 2026-12-31 | Mục 7.4: lưu nháp theo đúng cách đang chạy (localStorage), thêm nháp ở Khám phá (K-GEOH3D62) | (Dev FE) Mason |
 | v1.09 | 2026-12-31 | Mục 2.6b: bảng phép dựng và gõ tắt trong Oxyz (K-GEOH3D63) | (Dev FE) Hank |
 | v1.08 | 2026-12-31 | Mục 5.5b: đề góc đường–đường khoá mọi phép vuông góc theo loại (L11, L12, K-GEOH3D59), bỏ luật theo cặp cho loại đề này; ghi phần chấp nhận | (Dev FE) Mason |
 | v1.07 | 2026-12-31 | Mục 5.5b: khoá phép vuông góc trên cặp đang hỏi (L10), đoạn trên đường sinh (L9), diện tích thiết diện; bảng theo phép dựng (K-GEOH3D55) | (Dev FE) Mason |
