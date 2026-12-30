@@ -20,6 +20,7 @@ export type BuildWhy =
   | 'on-line'
   | 'intersect'
   | 'not-unique'
+  | 'impossible'
   | 'no-center';
 
 export type Built<T> = { ok: true; v: T } | { ok: false; why: BuildWhy };
@@ -37,6 +38,7 @@ export const WHY_HINT: Record<BuildWhy, string> = {
   'on-line': 'Điểm đã nằm trên đường này nên không kẻ thêm được đường song song.',
   intersect: 'Hai đường này cắt nhau nên không có đoạn vuông góc chung cần dựng.',
   'not-unique': 'Có vô số đường hoặc mặt thoả yêu cầu. Em chọn thêm một điều kiện nữa.',
+  impossible: 'Không có đường hay mặt nào thoả yêu cầu này.',
   'no-center': 'Mặt này không có tâm. Với tam giác, em chọn trọng tâm hoặc tâm đường tròn.',
 };
 
