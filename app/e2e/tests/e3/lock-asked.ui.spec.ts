@@ -11,9 +11,8 @@ import { API, MSG, drag, gotoWorkspace, openWorkspace, snap, tapEdge, tapPoint, 
  * có số ở nhãn, trong trang hay trong `window.__geoScene`. Ca "đối chứng" đo một đại lượng khác trên cùng hình và phải
  * ra số đúng (để ca ẩn không đạt giả vì công cụ đo hỏng).
  *
- * Đề hỏi khoảng cách điểm–mặt phẳng CHÉO (08, 17, 23, 27, 32, 36): công cụ "Đo dài" không chạm chọn được mặt phẳng tự
- * dựng (bộ chọn ưu tiên mặt của khối, mà thiết diện luôn nằm trong hình chiếu khối). Sáu ca này đo đại lượng TƯƠNG
- * ĐƯƠNG bấm được trên màn (điểm–đường hoặc đường–đường, cùng giá trị) nên kiểm luật ẩn "cùng giá trị".
+ * Đề hỏi khoảng cách điểm–mặt phẳng CHÉO (08, 17, 23, 27, 32, 36): dựng mặt phẳng rồi đo THẲNG điểm tới mặt phẳng
+ * (K-GEOH3D22; trước đây bộ chọn không chạm được mặt phẳng tự dựng nên phải đo đại lượng tương đương).
  *
  * Tự kiểm ca bắt được lỗi: `H3D_STRIP_HIDDEN=1 npx playwright test lock-asked` xóa `hiddenMeasures` khỏi phản hồi cảnh
  * ngay trong trình duyệt; khi đó cả 15 ca phải TRƯỢT.
@@ -29,38 +28,35 @@ const answers = new Map(
   ).problems.map((p) => [p.code, p.answer]),
 );
 
-type Pick = { point: string } | { line: [string, string] } | { face: string };
+type Pick = { point: string } | { line: [string, string] } | { plane: [string, string, string] } | { face: string };
 interface Case {
   n: number;
   asked: [Pick, Pick];
   label: string;
-  /** Cạnh cần lấy trung điểm trước (tên điểm mới: M). */
-  mid?: [string, string];
   control?: { points: [string, string]; text: RegExp };
 }
 
 const pt = (point: string): Pick => ({ point });
 const ln = (a: string, b: string): Pick => ({ line: [a, b] });
 const face = (id: string): Pick => ({ face: id });
+const pl = (a: string, b: string, c: string): Pick => ({ plane: [a, b, c] });
 
 const CASES: Case[] = [
   { n: 3, asked: [pt('A'), face('SBC')], label: 'd(A, (SBC))', control: { points: ['S', 'B'], text: /= a√2$/ } },
   { n: 5, asked: [ln('A', 'B'), ln('S', 'D')], label: 'd(AB, SD)' },
-  { n: 8, asked: [pt('B'), ln('A', 'C')], label: 'd(B, AC)' }, // = d(B, (SAC))
+  { n: 8, asked: [pt('B'), pl('S', 'A', 'C')], label: 'd(B, (SAC))' },
   { n: 9, asked: [ln('B', 'D'), ln('S', 'C')], label: 'd(BD, SC)' },
   { n: 11, asked: [pt('O'), face('SBC')], label: 'd(O, (SBC))' },
   { n: 13, asked: [ln('A', 'B'), ln('S', 'C')], label: 'd(AB, SC)' },
   { n: 16, asked: [pt('O'), face('SBC')], label: 'd(O, (SBC))', control: { points: ['A', 'B'], text: /= 6 cm$/ } },
-  { n: 17, asked: [ln('A′', 'B'), ln('B′', 'C')], label: 'd(BA′, CB′)', // = d(A, (A′BD))
-    control: { points: ['A', 'C'], text: /= a√2$/ } },
+  { n: 17, asked: [pt('A'), pl('A′', 'B', 'D')], label: 'd(A, (BDA′))', control: { points: ['A', 'C'], text: /= a√2$/ } },
   { n: 20, asked: [ln('B', 'B′'), ln('A', 'C′')], label: 'd(BB′, AC′)' },
-  { n: 23, asked: [pt('A'), ln('B', 'D')], label: 'd(A, BD)' }, // = d(A, (BDD′))
-  { n: 27, asked: [ln('A′', 'B'), ln('B′', 'C')], label: 'd(BA′, CB′)' }, // = d(A, (A′BD))
+  { n: 23, asked: [pt('A'), pl('B', 'D', 'D′')], label: 'd(A, (BDD′))' },
+  { n: 27, asked: [pt('A'), pl('A′', 'B', 'D')], label: 'd(A, (BDA′))' },
   { n: 28, asked: [ln('A', 'A′'), ln('B', 'D')], label: 'd(AA′, BD)', control: { points: ['B', 'D'], text: /= 5 cm$/ } },
-  { n: 32, mid: ['B', 'C'], asked: [pt('A'), ln('A′', 'M')], label: 'd(A, A′M)' }, // = d(A, (A′BC))
+  { n: 32, asked: [pt('A'), pl('A′', 'B', 'C')], label: 'd(A, (BCA′))' },
   { n: 33, asked: [ln('A', 'A′'), ln('B', 'C')], label: 'd(AA′, BC)' },
-  { n: 36, mid: ['B', 'C'], asked: [pt('A'), ln('A′', 'M')], label: 'd(A, A′M)', // = d(A, (A′BC))
-    control: { points: ['B', 'C'], text: /= (a√2|1,41)$/ } }, // lăng trụ đáy vuông: bộ xem hiện số thập phân, không theo a
+  { n: 36, asked: [pt('A'), pl('A′', 'B', 'C')], label: 'd(A, (BCA′))', control: { points: ['B', 'C'], text: /= (a√2|1,41)$/ } }, // lăng trụ đáy vuông: bộ xem hiện số thập phân, không theo a
 ];
 
 /** 'd(SD, AB)' và 'd(AB, SD)' là một đại lượng. */
@@ -114,10 +110,13 @@ async function pickOne(page: Page, what: Pick, k: 0 | 1, menu = false) {
     await page.mouse.click(spot![0]!, spot![1]!);
     if (menu) return; // công cụ "Điểm": mở bảng chọn, không có đối tượng đang chờ
   } else {
-    // mặt của khối: tìm một chỗ trong đa giác mà công cụ nhận đúng mặt đó; không có thì xoay hình rồi tìm lại
+    // mặt (của khối, hoặc mặt phẳng vừa dựng): tìm một chỗ trong đa giác mà công cụ nhận đúng mặt đó; không có thì xoay hình rồi tìm lại
     for (let turn = 0; turn < 8; turn++) {
       const s = await snap(page);
-      const f = s.faces.find((x) => x.kind === 'face' && [...x.id].sort().join('') === [...what.face].sort().join(''))!;
+      const f =
+        'face' in what
+          ? s.faces.find((x) => x.kind === 'face' && [...x.id].sort().join('') === [...what.face].sort().join(''))!
+          : s.faces.find((x) => x.kind === 'plane')!;
       const xs = f.screen.map((q) => q[0]!);
       const ys = f.screen.map((q) => q[1]!);
       const v = s.viewport;
@@ -130,8 +129,7 @@ async function pickOne(page: Page, what: Pick, k: 0 | 1, menu = false) {
       for (const [x, y] of spots.slice(0, 12)) {
         await page.mouse.click(x!, y!);
         if ((await snap(page)).measures.length === before + 1) {
-          if ((await snap(page)).measures.at(-1)!.label.includes(what.face)) return;
-          await tool(page, 'clear'); // trúng mặt khác: xóa rồi chọn lại từ đầu
+          if (!('face' in what) || (await snap(page)).measures.at(-1)!.label.includes(what.face)) return; // nhãn đúng kiểm ở ngoài
           throw new Error(`chạm trúng mặt khác ${what.face}`);
         }
       }
@@ -180,18 +178,16 @@ for (const c of CASES) {
     await gotoWorkspace(page, `${P}03${two(c.n)}`);
     expect((await snap(page)).lock).toBe('locked');
 
-    if (c.mid) {
-      await tool(page, 'point');
-      await pickOne(page, { line: c.mid }, 0, true);
-      await page.getByTestId('viewer-point-mid').click();
-      await expect.poll(async () => (await snap(page)).points.some((p) => p.name === 'M')).toBe(true);
-    }
-    // đường phụ mà phép đo cần nhưng khối chưa có
+    // đường, mặt phẳng phụ mà phép đo cần nhưng khối chưa có
     for (const what of c.asked) {
       if ('line' in what && !edgeOf(await snap(page), what.line)) {
         await tool(page, 'line');
         for (const n of what.line) await tapPoint(page, n);
         await expect.poll(async () => Boolean(edgeOf(await snap(page), what.line))).toBe(true);
+      } else if ('plane' in what) {
+        await tool(page, 'plane');
+        for (const n of what.plane) await tapPoint(page, n);
+        await expect.poll(async () => (await snap(page)).planes.length).toBe(1);
       }
     }
 
