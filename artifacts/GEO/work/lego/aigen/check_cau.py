@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Kiểm một câu theo khuôn cau.v1 (cau.v1.schema.json) + luật máy; đổi bài kho sang khuôn để thử độ phủ.
-Phiên bản: v1.06 · 2026-12-30 · (Tech Lead) Ben
+Phiên bản: v1.07 · 2026-12-30 · (Tech Lead) Ben
 Chạy:
   python3 check_cau.py --selftest        tự thử: câu đúng qua, 8 kiểu câu hỏng bị bắt đúng luật
   python3 check_cau.py --bench           đổi 100 bài mốc (BENCH-100.jsonl) sang khuôn rồi kiểm
@@ -14,7 +14,8 @@ Luật máy (ngoài khuôn):
   R04 mỗi ý có ít nhất 1 bước, bước không rỗng, cả bài không quá 40 bước
   R05 mã nhãn có trong taxonomy.json                         R06 mỗi ý có nhãn C hoặc O
   R07 có giá trị kết quả (trừ ý chỉ chứng minh)              R08 phần kiem_may tự khớp (tên điểm, 3 toạ độ)
-Lịch sử: v1.06 · 2026-12-30 · thêm bộ anh (BENCH-ANH, K-GEOSOL301) · Ben
+Lịch sử: v1.07 · 2026-12-30 · bộ t8 (BENCH-T8 hoặc BO-T8.jsonl), ts, td chỉ có yêu cầu, không có bài gốc (K-GEOSOL320) · Ben
+         v1.06 · 2026-12-30 · thêm bộ anh (BENCH-ANH, K-GEOSOL301) · Ben
          v1.05 · 2026-12-30 · bộ kiểm khuôn nhận boolean (khuôn đọc ảnh) · Ben
          v1.05 · 2026-12-30 · thêm bộ t7 · Ben
          v1.04 · 2026-12-30 · thêm bộ t6 · Ben
@@ -163,13 +164,19 @@ def from_kho(it):
             'kiem_may': {'don_vi': 'so', 'diem': [], 'hoi': []}, 'chua_chac': []}
 
 
-BO = {None: '100', 't3': 'T3', 't4c': 'T4C', 't4': 'T4', 't6': 'T6', 't7': 'T7', 'bay': 'BAY', 'pv': 'PV', 'anh': 'ANH'}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
+BO = {None: '100', 't3': 'T3', 't4c': 'T4C', 't4': 'T4', 't6': 'T6', 't7': 'T7', 'bay': 'BAY', 'pv': 'PV', 'anh': 'ANH', 't8': 'T8', 'ts': 'TS', 'td': 'TD'}  # tên bộ (--bo, meta.json) -> đuôi tên tệp; None là bộ 100 bài
+
+KHONG_GOC = ('ts', 'td')  # đề AI soạn 100 %: chỉ có YEU-CAU-<bộ>.jsonl
 
 
 def tep_bo(bo=None):
     """-> (tệp bài mốc, tệp phiếu) của một bộ."""
     if bo not in BO:
         sys.exit(f'không có bộ {bo!r}, chỉ có: {[b for b in BO if b]}')
+    if bo in KHONG_GOC:
+        sys.exit(f'bộ {bo} không có bài gốc, chỉ có YEU-CAU-{BO[bo]}.jsonl')
+    if bo == 't8' and (f := HERE / 'BO-T8.jsonl').exists():  # tên tệp theo thẻ K-GEOSOL320
+        return f, HERE / 'PHIEU-T8.jsonl'
     return HERE / f'BENCH-{BO[bo]}.jsonl', HERE / f'PHIEU-{BO[bo]}.jsonl'
 
 
