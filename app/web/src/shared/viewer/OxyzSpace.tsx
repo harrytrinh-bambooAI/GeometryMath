@@ -39,6 +39,8 @@ interface Press {
   moved: boolean;
   /** Đang kéo điểm: phép chiếu và tài liệu lúc bắt đầu. */
   drag: { proj: Projector; from: Doc } | null;
+  /** Kết quả kéo mới nhất: thả tay có thể tới trước lần vẽ lại. */
+  result?: Doc;
 }
 
 export function OxyzSpace({ lock }: { lock: LockState }) {
@@ -165,7 +167,8 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
         const s = p.drag!.proj.project(q);
         return [s.x, s.y] as const;
       };
-      setPreview(dragPoint(p.drag.from, p.oid, mode, screen, at.x - p.x, at.y - p.y, niceStep(frame.radius / 30), lock));
+      p.result = dragPoint(p.drag.from, p.oid, mode, screen, at.x - p.x, at.y - p.y, niceStep(frame.radius / 30), lock);
+      setPreview(p.result);
     } else setView((v) => rotateBy(v, at.x - before.x, at.y - before.y));
   };
   const onUp = (e: RPointerEvent) => {
@@ -174,8 +177,8 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
     press.current = null;
     if (!p) return;
     if (p.moved) {
-      if (preview) {
-        record(preview);
+      if (p.result) {
+        record(p.result);
         setPicked([p.oid!]);
       }
       setPreview(null);
@@ -458,7 +461,7 @@ function Scene({ proj, frame, items: all, picked, guides }: { proj: Projector; f
               <line className="ox-stroke" {...seg(v.from, v.to)} />
               <line className="ox-hit" {...seg(v.from, v.to)} />
               <polygon className="ox-head" points={`${b.x},${b.y} ${wing(0.4)} ${wing(-0.4)}`} />
-              <text x={(a.x + b.x) / 2 + 8} y={(a.y + b.y) / 2 - 8}>{it.label}⃗</text>
+              <text className="ox-vname" x={(a.x + b.x) / 2 + 8} y={(a.y + b.y) / 2 - 8}>{it.label}</text>
             </g>
           );
         }

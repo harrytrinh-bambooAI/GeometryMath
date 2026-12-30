@@ -26,7 +26,7 @@
 .ox-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ox-line { display: flex; gap: 6px; }
 .ox-line input { flex: 1 1 auto; min-width: 0; width: 100%; font-size: 16px; }
-.ox-examples summary { display: inline-flex; align-items: center; cursor: pointer; color: var(--pri-t); }
+.ox-examples summary { display: inline-flex; min-width: 44px; justify-content: center; padding: 0 6px; align-items: center; cursor: pointer; color: var(--pri-t); }
 .ox-error { color: var(--red); margin: 6px 0 0; }
 .ox-error code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
 .ox-error mark { background: var(--red-s); color: var(--red); text-decoration: underline wavy; }
@@ -60,3 +60,5 @@
 .ox-sel .ox-plane { fill: var(--org); fill-opacity: 0.3; stroke: var(--org); }
 .ox-sel .ox-dot, .ox-sel .ox-head { fill: var(--org); }
 .ox .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ox .ox-svg { width: 100%; height: 100%; } /* svg không tự giãn theo inset */
+.ox-vname { text-decoration: overline; font-style: italic; }
