@@ -1,5 +1,5 @@
 # Thiết kế thao tác hình không gian
-Phiên bản: v1.01 · 2026-12-30 · (Designer) Dom · thẻ K-GEOH3D2
+Phiên bản: v1.02 · 2026-12-31 · (Designer) Dom · thẻ K-GEOH3D2, K-GEOH3D54
 Nguồn: `PLAN-HINH-3D.md` (30/12/2026); ảnh bản chạy thật đợt 1 `hank-h12/*.png` (30/12/2026 20:50); mã `app/web/src/shared/viewer` và `styles/tokens.css` theme C (đọc 30/12/2026); 10 ảnh màn bản dựng 29/12. Bản mẫu bấm được: `mock/index.html`. Khi hai nơi lệch nhau, tệp này thắng.
 
 ## 1. Người dùng và việc chính
@@ -36,7 +36,7 @@ Luật chọn:
 6. Công cụ không áp dụng được cho loại hình đang mở thì không hiện.
 
 ## 4. Nhóm công cụ
-**Đợt 1**, khi chưa chọn gì: Điểm, Đường, Giao điểm, Mặt phẳng, Đo dài, Đo góc, Mở rộng; bấm là vào từng bước. Từ đợt 2, số công cụ vượt một hàng nên gom thành nhóm: Điểm, Đường, Mặt phẳng, Cắt khối, Đo, Toạ độ, Tiếp xúc (chỉ nón, trụ, cầu). "Cắt khối" chạy ngay, không mở danh sách. Luôn hiện: hoàn tác, làm lại, Hình, Góc nhìn, Vừa khung.
+**Đợt 1**, khi chưa chọn gì: Điểm, Đường, Giao điểm, Mặt phẳng, Đo dài, Đo góc, Mở rộng; bấm là vào từng bước. Từ đợt 2 vẫn một hàng, không gom nhóm; thứ tự theo `SOAT-UX.md` mục 3. "Cắt khối" chạy ngay, không mở danh sách. Luôn hiện: hoàn tác, làm lại, Hình, Góc nhìn, Vừa khung.
 
 | Đang chọn | Nút hiện ra (đợt) |
 |---|---|
@@ -45,7 +45,9 @@ Luật chọn:
 | Một đỉnh, khi ở Hình của đề | Khám phá để kéo (1) |
 | Một cạnh | Trung điểm, Điểm chạy, Chia tỉ lệ, Đo dài, Mở rộng (1) |
 | Một mặt phẳng | Mở rộng mặt, Nhìn thẳng (1); Tâm mặt (2); Cắt song song (3) |
-| Mặt cong | Cắt ngang khối (3); Đường tiếp tuyến, Mặt phẳng tiếp xúc, Điểm trên mặt cong (4) |
+| Mặt cong | Cắt ngang khối (3); Điểm trên mặt (4); nón, trụ thêm **Điểm trên đường tròn đáy** (4) |
+| Điểm trên mặt cong | Đường sinh, Nối, Mặt tiếp xúc, Tiếp tuyến tại điểm, Đường tròn song song đáy (4) |
+| Hai điểm cùng một đường tròn đáy | Thêm Đo cung (4) |
 | Hai điểm | Nối, Đo dài, Trung điểm (1) |
 | Ba điểm | Mặt phẳng, Đo góc (1); Trọng tâm (2) |
 | Điểm + đường | Kẻ song song, Kẻ vuông góc, Mặt vuông góc (2) |
@@ -59,9 +61,11 @@ Chỉ trong nhóm: Tâm đường tròn ngoại tiếp, Vectơ, Đặt điểm t
 
 | Loại hình | Khác với đa diện |
 |---|---|
-| Nón | Có đỉnh S, tâm O, đường kính AB. Kéo S đổi đường cao, kéo A đổi bán kính |
-| Trụ | Kéo O′ đổi đường cao, kéo A đổi bán kính |
-| Cầu | Không có mặt phẳng nên ẩn Tâm mặt, Mở rộng mặt, Cắt song song, Trải phẳng. Kéo A đổi bán kính |
+| Nón | Có đỉnh S, tâm O, bán kính OM. Kéo S đổi đường cao, kéo M đổi bán kính |
+| Trụ | Kéo O′ đổi đường cao, kéo M đổi bán kính |
+| Cầu | Không có mặt phẳng nên ẩn Tâm mặt, Mở rộng mặt, Cắt song song, Trải phẳng. Kéo M đổi bán kính |
+
+**Điểm trên đường tròn đáy** (nón, trụ): đứng ngay sau "Điểm trên mặt" khi chọn mặt cong. Dùng để dựng đường sinh, thiết diện qua trục, đo cung. Mỗi lần bấm đặt một điểm ở chỗ khác trên đường tròn đáy dưới, tự lấy tên và tự được chọn. Điểm chỉ chạy quanh đường tròn, kéo hướng nào cũng không rời. Muốn điểm ở lưng chừng thì dùng "Điểm trên mặt". Khối cầu không có nút này.
 
 ## 5. Cử chỉ
 Chỗ đặt ngón tay lúc bắt đầu quyết định việc xảy ra. Đã bắt đầu thì không đổi giữa chừng.
@@ -133,7 +137,7 @@ Bật, tắt Khám phá không vào hoàn tác. Hoàn tác không tự đổi ch
 
 ## 10. Số đo sống, toạ độ và khoá đáp số
 - **Số đo của hình** trong bảng Hình: Thể tích (chữ lớn nhất), Diện tích đáy, xung quanh, toàn phần; cầu chỉ có Thể tích và Diện tích mặt cầu. Đổi ngay trong lúc kéo. Bài có cạnh a thì ghi theo a: 0,33a³.
-- **Mặt cắt** ghi thể tích hai phần: "Trên 0,01a³ · dưới 0,32a³".
+- **Mặt cắt** ghi hai dòng: tên và diện tích thiết diện; hai phần theo phần trăm thể tích, "Trên 12,5% · dưới 87,5%". Hình tròn, elip luôn ghi theo π; số làm tròn có dấu ≈ (`SOAT-UX.md` mục 3).
 - **Toạ độ:** nút "Trục Oxyz" nằm trong bảng Góc nhìn. Bật thì có trục; đợt 2 thêm bảng toạ độ mọi điểm, phương trình của mặt đang chọn. "Đặt điểm theo toạ độ" có ba ô x, y, z, nhận dấu phẩy và dấu chấm, từ −3 đến 3. Điểm đặt xong chọn x, y hoặc z rồi kéo; có đường gióng xuống mặt Oxy.
 - Số hiện tối đa hai chữ số thập phân, góc một chữ số, dấu phẩy kiểu Việt Nam.
 
@@ -197,7 +201,7 @@ Thứ tự từ trên xuống: đề bài, thanh trên, khung hình, hàng số 
 
 Đo trên bản mẫu, khung hình / hình của đề theo chiều cao màn khi bảng mở: 390×844 là 47 % / 44 %; 390×664 (có thanh trình duyệt) 41 % / 39 %; 1024 là 58 % / 56 %; 1366 là 57 % / 55 %. Khối dẹt hoặc rộng hơn cao (hộp, cầu, đa giác) bị chặn bởi bề ngang 390 nên thấp hơn, nhưng luôn trọn trong khung.
 
-Màu, đều từ token: `--text` khối gốc; `--pur` vật vẽ thêm và tay nắm; `--org` đang chọn và thiết diện; `--grn` số đo và giao tuyến; `--sky` đường kéo dài và trục; Loại vật còn phân biệt bằng nét và hình dạng, không chỉ màu. Nét khuất luôn đứt.
+Màu, đều từ token: `--text` khối gốc; `--pur` vật vẽ thêm và tay nắm; `--org` đang chọn và thiết diện; `--grn` số đo và giao tuyến; `--sky` đường kéo dài và trục. Riêng Oxyz: mỗi vật một màu, vật đang chọn thì nét dày. Loại vật còn phân biệt bằng nét và hình dạng, không chỉ màu. Nét khuất luôn đứt.
 
 ### Tên cho bộ thử và trình đọc màn hình
 | Phần tử | role | Tên |
@@ -288,5 +292,6 @@ Kiểm lại sau khi làm: mở từng thẻ của bảng, kéo từng thanh v�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-31 | Nhận nút "Điểm trên đường tròn đáy" và Đo cung; công cụ một hàng, không gom nhóm; mặt cắt ghi hai dòng, diện tích theo π; điểm bán kính tên M; màu trong Oxyz (K-GEOH3D54) | (Designer) Dom |
 | v1.01 | 2026-12-30 | Bố cục mới cho 390, 1024, 1366: bảng không đè hình; thanh trên một hàng; thanh trượt rời khỏi khung hình; Tự học đổi hình trong Khám phá; Khám phá ngoài hoàn tác; Kéo tự do, Lên xuống; mục 16 bàn giao | (Designer) Dom |
 | v1.00 | 2026-12-30 | Bản đầu, theo kế hoạch v1.01 | (Designer) Dom |
