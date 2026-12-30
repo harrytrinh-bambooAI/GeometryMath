@@ -1,5 +1,5 @@
 # Soát lệnh mô tả và lệnh soạn cho đề AI soạn 100 %
-Phiên bản: v1.01 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOSOL320, K-GEOSOL328 · Ben không gọi AI, không mở YEU-CAU-TS.jsonl
+Phiên bản: v1.02 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOSOL320, K-GEOSOL328, K-GEOSOL330 · Ben không gọi AI, không mở YEU-CAU-TS.jsonl
 
 ## 1. Kết luận
 - Sửa 9 điểm, giữ 7 điểm. Bản mới: `mo_ta_bai.v1.02` (nay là v1.03, mục 5), `soan_cau.v1.07`, bốn gói `ai_chon`, `dinh_tinh`, `luc`, `mat_cau`. Bản cũ không đổi chữ nào.
@@ -95,8 +95,25 @@ python3 so_t4.py B12-K-soan-chang1     # so với runs/B10-C4-soan-1/SO-T4.md; m
 - T4C: đọc từng bài `so_mota.py` in ra. Hai lần chạy cũ v1.00 và v1.01 đã khác nhau sẵn, nên có dòng in ra chưa phải là hỏng; hỏng là đổi phạm vi, đổi "du" thành "ai-chon" ở bài đã có đề cụ thể, hoặc mất số thầy cô cho.
 - CHANG1: 50 / 50 đúng đáp số, không thêm bài trượt so với lần trước.
 
+## 7. Mức độ, sau khi QC đọc 38 câu (QC-TD1.md) và gói `ai_chon.v1.01`
+QC giải mù khớp đáp án 38 / 38, lời giải đúng 38 / 38. Sáu câu thấp hơn mức xin: xin vận dụng cao chỉ đạt 2 / 7, một câu xin vận dụng ra thông hiểu. Gói mới chưa gọi AI.
+
+| Thấy gì | Nguyên nhân trong gói v1.00 | Cách sửa |
+|---|---|---|
+| TD05, TD34, TD41, TD23, TD17: có cực trị, quỹ tích, ba lực, điều kiện cần và đủ, nhưng giải theo quy trình quen | Gói kể "tìm cực trị, xét điểm thay đổi" làm ví dụ cho vận dụng cao, nên AI chỉ cần có mặt các thứ ấy là coi như đủ | Định nghĩa bước mấu chốt và nói rõ những gì không phải bước mấu chốt; vận dụng cao cần một bước như vậy cộng ghép mảng hoặc biện luận; tự thử giải bằng quy trình quen trước khi viết đề |
+| TD27: xin vận dụng ra thông hiểu | Lời thầy cô đã định gần hết bài | Nâng ở phần chưa nói; không được thì soạn đúng lời và ghi vào `chua_chac` |
+| TD11, TD31: phương án nhiễu bị loại ngay | Luật nhiễu ở phần cố định chưa cấm phương án loại được bằng ước lượng | Thêm một dòng |
+| TD22, TD40: số không có thật, điều hỏi luôn đúng | Chưa có luật | Thêm một dòng |
+
+- Phần cố định `soan_cau.v1.07` không đổi, nên lượt kiểm bài thật vẫn dùng được. Trên T7, tin soạn chỉ khác ở năm bài "ai-chon".
+- TD27 được bước mô tả ghi "du", nên không nhận gói này; dòng sửa ở trên chỉ có tác dụng với câu "ai-chon".
+- Rủi ro: bài khó hơn thì dễ sai đáp án hơn. Gói đặt đáp án đúng trên mức độ, nhưng phải đo: ở lượt dượt 2, QC giải mù cả bảy câu vận dụng cao, xem cả mức lẫn đáp án, và xem câu nhận biết có bị nâng lên không.
+- Người chấm mức là một QC, một lượt. TD23 sát ranh, nên 2 / 7 có thể xê dịch một câu.
+- Chạy lại chỉ cần bước soạn: `in --phep-do soan --tu <run mô tả> --run B12-TD-soan-2 --vi-tri`.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-30 | Thêm mục 7: mức độ sau khi QC đọc lượt dượt 1, gói ai_chon v1.01 | (Tech Lead) Ben |
 | v1.01 | 2026-12-30 | Thêm mục 5 (lỗi ở lượt dượt 1, mo_ta_bai v1.03) và mục 6 (kiểm không hỏng phần cũ, `so_mota.py`) | (Tech Lead) Ben |
 | v1.00 | 2026-12-30 | Bản đầu | (Tech Lead) Ben |
