@@ -16,12 +16,13 @@ export interface GivenPanelProps {
   /** true: đã nhận, xóa ô nhập. */
   onAdd: (text: string) => boolean;
   onRemove: (index: number) => void;
+  onEqual?: () => void;
   /** Có hình khác cũng thỏa. */
   onOther?: () => void;
   T: (...p: Array<string | number>) => string;
 }
 
-export function GivenPanel({ target, facts, message, feet, foot, onFoot, onAdd, onRemove, onOther, T }: GivenPanelProps) {
+export function GivenPanel({ target, facts, message, feet, foot, onFoot, onAdd, onRemove, onEqual, onOther, T }: GivenPanelProps) {
   const [text, setText] = useState('');
   const add = () => {
     if (onAdd(text)) setText('');
@@ -66,6 +67,11 @@ export function GivenPanel({ target, facts, message, feet, foot, onFoot, onAdd, 
       <p className="h3d-empty" role="status" data-testid={T('given', 'message')}>
         {message}
       </p>
+      {onEqual && (
+        <button type="button" className="h3d-mini" data-testid={T('given', 'equal')} onClick={onEqual}>
+          Mọi cạnh bằng nhau
+        </button>
+      )}
       {onOther && (
         <button type="button" className="h3d-mini" data-testid={T('given', 'other')} onClick={onOther}>
           Xem hình khác

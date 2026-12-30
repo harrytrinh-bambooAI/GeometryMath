@@ -4,6 +4,7 @@
  */
 import { addBuild, addMeasure, allFaces, allLines, type FigureState, type Outcome, type Target } from './model.ts';
 import type { Def, Id } from './doc.ts';
+import { planeFrom3, signedDist } from './geometry.ts';
 
 export type Item =
   | { t: 'point'; id: Id; name: string }
@@ -57,6 +58,25 @@ const chain = (...runs: Array<(s: FigureState) => Outcome>) => (s: FigureState):
     return { ...next, notice: o.notice ?? next.notice, op: next.op ?? o.op };
   }, { state: s });
 
+/** Hình chiếu của đoạn lên mặt: hai chân (chân trùng điểm có sẵn thì dùng điểm đó) và đoạn nối chúng. */
+const shadow = (ends: [Id, Id], face: Id, names: string[]) => (s: FigureState): Outcome => {
+  const out = chain(build({ t: 'foot', p: ends[0], on: face }, { join: ends[0] }), build({ t: 'foot', p: ends[1], on: face }, { join: ends[1] }))(s);
+  const all = [...out.state.base.points, ...out.state.userPoints];
+  const at = (n: string) => all.find((p) => p.name === n)!.pos;
+  const plane = planeFrom3(at(names[0]!), at(names[1]!), at(names[2]!));
+  if (!plane) return out;
+  const feet = ends.map((id) => {
+    const from = all.find((p) => out.state.ids.point.get(p.name) === id)!.pos;
+    const d = signedDist(plane, from);
+    const foot = from.map((x, i) => x - d * plane.n[i]!);
+    return all.find((p) => Math.hypot(...p.pos.map((x, i) => x - foot[i]!)) < 1e-6);
+  });
+  const [x, y] = feet;
+  if (!x || !y || x === y || allLines(out.state).some((l) => l.kind !== 'extended' && l.ends.includes(x.name) && l.ends.includes(y.name))) return out;
+  const joined = addBuild(out.state, { t: 'seg', a: out.state.ids.point.get(x.name)!, b: out.state.ids.point.get(y.name)! });
+  return { ...joined, op: joined.op ?? out.op };
+};
+
 function triangle(p: Array<{ id: Id; name: string }>): Entry[] {
   const ids = p.map((x) => x.id) as [Id, Id, Id];
   const from = (what: 'med' | 'alt' | 'bis') =>
@@ -97,7 +117,8 @@ export function entriesFor(s: FigureState, items: readonly Item[]): Entry[] {
 
   switch (kinds) {
     case '': {
-      const corners = s.base.points.map((x) => s.ids.point.get(x.name)!);
+      // chỉ đỉnh của khối: tâm đáy O cũng là điểm sẵn có nhưng không nằm trên mặt cầu ngoại tiếp
+      const corners = [...new Set(s.base.faces.flatMap((x) => x.names))].map((n) => s.ids.point.get(n)!);
       const sides = s.base.faces.map((x) => s.ids.face.get(x.id)!);
       if (corners.length < 4) return [];
       return [{
@@ -167,7 +188,7 @@ export function entriesFor(s: FigureState, items: readonly Item[]): Entry[] {
         { id: 'meet-plane', label: 'Giao điểm', run: build({ t: 'meetLP', l: l!.id, p: f!.id }) },
         { id: 'angle', label: 'Góc với mặt', run: measure({ kind: 'angle', x: l!.id, y: f!.id }) },
         ...(ends
-          ? [{ id: 'shadow', label: 'Hình chiếu lên mặt', run: chain(build({ t: 'foot', p: ends[0], on: f!.id }, { join: ends[0] }), build({ t: 'foot', p: ends[1], on: f!.id }, { join: ends[1] })) }]
+          ? [{ id: 'shadow', label: 'Hình chiếu lên mặt', run: shadow(ends, f!.id, f!.names) }]
           : []),
       ];
     }

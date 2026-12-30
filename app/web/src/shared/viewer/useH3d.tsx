@@ -13,8 +13,7 @@ import { ParamPanel } from './ParamPanel.tsx';
 import { GivenPanel } from './GivenPanel.tsx';
 import { entriesFor, itemsOf, type Choice } from './stage2Tools.ts';
 import { WHY_HINT } from './construct.ts';
-import { addFact, measOf, solveFacts, staleSetup, type GivenState, type Picked } from './givenPanel.ts';
-import type { FootRule } from './given.ts';
+import { addFact, equalEdges, footRule, measOf, solveFacts, staleSetup, type GivenState, type Picked } from './givenPanel.ts';
 import { pick, stackAt } from './pick.ts';
 import type { RenderModel } from './render.ts';
 import type { SolidSpec } from './solids.ts';
@@ -252,15 +251,14 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
               const w = baseNames[(i + 1) % baseNames.length]!;
               return [`m:${v} ${w}`, `Trung điểm ${v}${w}`];
             }),
+            ...(['centroid', 'ortho'] as const).map((at): [string, string] => [
+              `${at}:${baseNames.slice(0, 3).join(' ')}`,
+              `${at === 'centroid' ? 'Trọng tâm' : 'Trực tâm'} ${baseNames.slice(0, 3).join('')}`,
+            ]),
+            ['free', 'Chưa biết'],
           ]
         : [];
-    const rule = (value: string): FootRule | undefined => {
-      if (value === 'center') return { at: 'center' };
-      if (value.startsWith('v:')) return { at: 'vertex', v: value.slice(2) };
-      if (value.startsWith('m:')) return { at: 'mid', of: value.slice(2).split(' ') as [string, string] };
-      return undefined;
-    };
-    const options = (value: string) => ({ foot: rule(value), lock: { locked, given: fig.given } });
+    const options = (value: string) => ({ foot: footRule(value), lock: { locked, given: fig.given } });
     // còn khóa thì không có bảng này, kể cả trong Khám phá
     const setup = !locked && editable && spec && (
       <GivenPanel
@@ -285,6 +283,7 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
           return true;
         }}
         onRemove={(i) => setUp(h, solveFacts(spec, facts.filter((_, k) => k !== i), options(foot)))}
+        onEqual={spec.k === 'pyramid' || spec.k === 'prism' ? () => setUp(h, equalEdges(spec, facts, options(foot))) : undefined}
         onOther={
           at?.others.length
             ? () => {

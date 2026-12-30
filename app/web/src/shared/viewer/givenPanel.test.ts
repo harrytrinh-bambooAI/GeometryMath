@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { GIVEN_HINT } from './given.ts';
-import { addFact, measOf, parseValue, solveFacts, staleSetup } from './givenPanel.ts';
+import { addFact, equalEdges, footRule, measOf, parseValue, solveFacts, staleSetup } from './givenPanel.ts';
 import { buildSolid, type SolidSpec } from './solids.ts';
 
 test('nhận a√3, 2a, a√2/2, 2,5, 60°; chữ lạ thì không', () => {
@@ -24,7 +24,8 @@ test('vật đang chọn thành số đo cần nhập', () => {
   assert.equal(measOf([P('A'), P('S'), P('B')])?.label, 'góc ASB');
   assert.equal(measOf([sc, base])?.label, 'góc (SC, (ABCD))');
   assert.equal(measOf([P('A'), base])?.label, 'd(A, (ABCD))');
-  assert.equal(measOf([base, { kind: 'face', names: ['S', 'B', 'C'] }])?.label, 'góc ((ABCD), (SBC))');
+  assert.equal(measOf([base, { kind: 'face', names: ['S', 'B', 'C'] }])?.label, 'nhị diện [A, BC, S]');
+  assert.equal(measOf([base, { kind: 'face', names: ['E', 'F', 'G'] }])?.label, 'góc ((ABCD), (EFG))');
   assert.equal(measOf([sc, { kind: 'line', ends: ['A', 'B'] }])?.label, 'd(SC, AB)');
   assert.equal(measOf([P('S')]), null);
 });
@@ -59,4 +60,17 @@ test('bài khóa lại: hình do "Đặt theo đề" dựng quay về hình củ
   assert.equal(staleSetup(true, made, solved), true);
   assert.equal(staleSetup(false, made, solved), false);
   assert.equal(staleSetup(true, { k: 'spec', spec }, solved), false);
+});
+
+test('mọi cạnh bằng nhau: chóp đáy vuông ra đường cao a√2/2', () => {
+  const out = equalEdges(spec, [], { foot: { at: 'center' } });
+  assert.equal(out.facts.length, 8);
+  assert.ok(out.spec?.k === 'pyramid' && Math.abs(out.spec.h - Math.SQRT1_2) < 1e-6, out.message);
+});
+
+test('chân đường cao: tâm, đỉnh, trung điểm, trọng tâm, trực tâm, chưa biết', () => {
+  assert.deepEqual(['center', 'v:A', 'm:A B', 'centroid:A B C', 'ortho:A B C', 'free', ''].map(footRule), [
+    { at: 'center' }, { at: 'vertex', v: 'A' }, { at: 'mid', of: ['A', 'B'] },
+    { at: 'centroid', of: ['A', 'B', 'C'] }, { at: 'ortho', of: ['A', 'B', 'C'] }, { at: 'free' }, undefined,
+  ]);
 });

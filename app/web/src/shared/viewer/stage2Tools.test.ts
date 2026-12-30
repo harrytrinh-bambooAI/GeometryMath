@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { initialState, select, type FigureState, type Target } from './model.ts';
 import { buildSolid } from './solids.ts';
 import { entriesFor, itemsOf, type Entry } from './stage2Tools.ts';
+import { actionsFor } from './tools.ts';
 
 const built = buildSolid({ k: 'pyramid', base: { k: 'square', a: 1 }, h: 1, foot: 'A' });
 assert.ok(built.ok);
@@ -42,6 +43,14 @@ test('nhóm vật nào ra đúng phép của nhóm đó', () => {
   assert.deepEqual(labels(entries(s, [])), ['Cầu của khối']);
 });
 
+test('cầu ngoại tiếp khối chỉ lấy đỉnh: chóp đáy vuông có tâm đáy O vẫn dựng được', () => {
+  const b = buildSolid({ k: 'pyramid', base: { k: 'square', a: 2 }, h: 2, foot: 'center' });
+  assert.ok(b.ok);
+  const s = initialState(b.solid, 'open');
+  const out = entries(s, [])[0]!.choices![0]!.run(s);
+  assert.equal(out.state.spheres.length, 1, out.notice?.text ?? 'không có cầu');
+});
+
 test('phép nào cũng dựng được hoặc nói lí do', () => {
   const s = open;
   for (const ts of [
@@ -63,4 +72,17 @@ test('đường cao kẻ từ A trong SAB có chân và đoạn; đường tròn
   assert.deepEqual(labels(entries(round, [c])), ['Đo bán kính', 'Tâm']);
   const rad = entries(round, [c])[0]!.run!(round).state;
   assert.equal(rad.measures.length, 1);
+});
+
+test('hình chiếu của đoạn lên mặt ra đoạn nối hai chân, kể cả chân trùng điểm có sẵn', () => {
+  const b = buildSolid({ k: 'pyramid', base: { k: 'square', a: 2 }, h: 2, foot: 'center' });
+  assert.ok(b.ok);
+  const s = initialState(b.solid, 'open');
+  const out = entries(s, [L(s, 'SB'), F(s, 'ABCD')]).find((e) => e.label === 'Hình chiếu lên mặt')!.run!(s);
+  assert.ok(out.state.segments.some((g) => [...g.ends].sort().join('') === 'BO'), JSON.stringify(out.state.segments));
+});
+
+test('đường tròn, mặt cầu dựng thêm không có "Mở rộng"', () => {
+  assert.deepEqual(actionsFor([{ kind: 'face', id: 'c:C' }]), []);
+  assert.deepEqual(actionsFor([{ kind: 'face', id: 'sph:S' }]), []);
 });

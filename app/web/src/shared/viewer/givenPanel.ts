@@ -1,5 +1,5 @@
 /** Phần không đụng DOM của bảng "Đặt theo đề" (H2-08): đọc số học sinh gõ, đổi vật đang chọn thành số đo, gọi bộ giải. */
-import { GIVEN_HINT, solveGiven, type Fact, type GivenMeas, type GivenOptions } from './given.ts';
+import { GIVEN_HINT, solveGiven, type Fact, type FootRule, type GivenMeas, type GivenOptions } from './given.ts';
 import { buildSolid, type SolidSpec } from './solids.ts';
 
 export type Picked =
@@ -27,6 +27,12 @@ export function measOf(picked: readonly Picked[]): { meas: GivenMeas; label: str
   if (picked.length !== 2 || !x || !y) return null;
   if (x.kind === 'point' && y.kind === 'point') return { meas: { kind: 'len', a: x.id, b: y.id }, label: x.id + y.id };
   if (x.kind === 'line' && y.kind === 'line') return { meas: { kind: 'dll', l1: x.ends, l2: y.ends }, label: `d(${name(x)}, ${name(y)})` };
+  if (x.kind === 'face' && y.kind === 'face') {
+    // chung một cạnh thì là góc nhị diện (0…180°), không chung thì góc giữa hai mặt phẳng
+    const edge = x.names.filter((n) => y.names.includes(n));
+    const [p, q] = [x, y].map((f) => f.names.find((n) => !edge.includes(n)));
+    if (edge.length === 2 && p && q) return { meas: { kind: 'dihedral', p, edge: edge as [string, string], q }, label: `nhị diện [${p}, ${edge.join('')}, ${q}]` };
+  }
   if (x.kind === 'face' && y.kind === 'face') return { meas: { kind: 'planePlane', p1: x.names, p2: y.names }, label: `góc (${name(x)}, ${name(y)})` };
   const [other, face] = x.kind === 'face' ? [y, x] : [x, y];
   if (face.kind !== 'face') return null;
@@ -73,5 +79,37 @@ export function addFact(spec: SolidSpec, facts: readonly Fact[], on: { meas: Giv
   if (value === null) return { facts: [...facts], message: 'Em gõ số như a√3, 2a, 2,5 hoặc 60°.', others: [] };
   const out = solveFacts(spec, [...facts, { meas: on.meas, value, label: `${on.label} = ${text.trim()}` }], options);
   // không có hình để đổi: dữ kiện bị từ chối
+  return out.spec ? out : { ...out, facts: [...facts] };
+}
+
+/** Giá trị ô "Chân đường cao" → luật đặt chân. */
+export function footRule(value: string): FootRule | undefined {
+  const [at, rest = ''] = value.split(':');
+  const names = rest.split(' ');
+  if (at === 'center' || at === 'free') return { at };
+  if (at === 'v') return { at: 'vertex', v: rest };
+  if (at === 'm') return { at: 'mid', of: names as [string, string] };
+  if (at === 'centroid' || at === 'ortho') return { at, of: names as [string, string, string] };
+  return undefined;
+}
+
+/** "Mọi cạnh bằng nhau": mỗi cạnh của khối bằng độ dài đã cho đầu tiên, chưa có thì bằng a. */
+export function equalEdges(spec: SolidSpec, facts: readonly Fact[], options: GivenOptions): GivenState {
+  if (options.lock?.locked) return nothing();
+  const built = buildSolid(spec);
+  if (!built.ok) return { facts: [...facts], message: GIVEN_HINT['unknown-object'], others: [] };
+  const value = facts.find((f) => f.meas.kind === 'len')?.value ?? 1;
+  const seen = new Set(facts.flatMap((f) => (f.meas.kind === 'len' ? [[f.meas.a, f.meas.b].sort().join()] : [])));
+  const more: Fact[] = [];
+  for (const face of built.solid.faces) {
+    face.forEach((a, i) => {
+      const b = face[(i + 1) % face.length]!;
+      const key = [a, b].sort().join();
+      if (seen.has(key)) return;
+      seen.add(key);
+      more.push({ meas: { kind: 'len', a, b }, value, label: `${a}${b} = ${value === 1 ? 'a' : value.toFixed(2).replace('.', ',')}` });
+    });
+  }
+  const out = solveFacts(spec, [...facts, ...more], options);
   return out.spec ? out : { ...out, facts: [...facts] };
 }

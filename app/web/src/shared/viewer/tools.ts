@@ -18,7 +18,8 @@ export interface Action {
   steps: string[];
 }
 
-const isSurface = (t: Target) => t.id.startsWith('b:s:');
+// mặt cong, đường tròn và mặt cầu dựng thêm: không mở rộng, không đo dài như mặt phẳng
+const isSurface = (t: Target) => /^(b:s:|sph:|c:)/.test(t.id);
 const kindsOf = (ts: readonly Target[]) => ts.map((t) => (isSurface(t) ? 'surface' : t.kind)).sort().join('+');
 const only = (...kinds: string[]) => (ts: readonly Target[]) => kinds.includes(kindsOf(ts));
 const points = (_: readonly Target[], t: Target) => t.kind === 'point';
