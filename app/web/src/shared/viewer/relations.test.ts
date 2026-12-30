@@ -46,7 +46,7 @@ test('tính tay: đường và mặt qua M, mặt trung trực, đường trung 
   assert.deepEqual(val(perpBisector([0, 0, 0], [0, 0, 6])), { n: [0, 0, 1], d: 3 });
   const bis = val(perpBisectorInPlane([0, 0, 0], [4, 0, 0], Oxy));
   close(bis.a, [2, 0, 0]);
-  along({ zero: (x: number) => assert.ok(Math.abs(x) < 1e-12) } as World, dirOf(bis), [0, 1, 0], 'trung trực theo Oy');
+  assert.ok(norm(cross(dirOf(bis), [0, 1, 0])) < 1e-12, 'trung trực theo Oy');
 });
 
 test('hình chiếu vuông góc: nằm trên đích, đoạn chiếu vuông góc với đích, gần hơn mọi điểm khác', () => {
