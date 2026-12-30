@@ -1,32 +1,46 @@
 # Kế hoạch đợt "tạo đề thi, đọc bài viết tay, chấm điểm"
-Phiên bản: v1.03 · 2026-12-31 · (PO) Mia · thẻ K-GEOEX7 · nguồn: `HIEN-TRANG.md` v1.00, `M1-STORY.md` v1.03, lời anh giao 31/12
+Phiên bản: v1.04 · 2026-12-31 · (PO) Mia · thẻ K-GEOEX9 · nguồn: `HIEN-TRANG.md` v1.00, `M1-STORY.md` v1.05, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), lời anh giao 31/12
 
 ## 1. Trang cho anh Harry
-**Mục tiêu.** Thầy cô lấy câu trong kho tạo đề, giao lớp; em làm bài; máy chấm trắc nghiệm, gợi ý điểm tự luận; thầy cô quyết điểm cuối. Máy không soạn câu mới.
+**Mục tiêu.** Thầy cô lấy câu có sẵn trong kho tạo đề, giao lớp; em làm bài; máy chấm trắc nghiệm, gợi ý điểm tự luận; thầy cô quyết điểm cuối. Máy không soạn câu mới.
 
-| Bản mock (sau công tắc, mặc định tắt) | Anh bấm thử được |
+| Bản dùng thử (mặc định tắt) | Anh bấm thử được |
 |---|---|
 | 1. Đề trắc nghiệm | Tạo đề, giao, em làm trên điện thoại, máy chấm, hai bên xem điểm. |
-| 2. Tự luận chấm tay | Em chụp bài, thầy chấm, trả bài, phúc khảo. |
-| 3. Máy đọc chữ viết | Ảnh bài viết thành chữ, chỗ không chắc tô vàng. |
+| 2. Tự luận chấm tay | Em chụp bài, thầy chấm, trả bài, em xin chấm lại. |
+| 3. Máy đọc chữ viết tay | Ảnh bài viết thành chữ, chỗ không chắc tô vàng. |
 | 4. Máy gợi ý điểm | Thầy chấm trước rồi so với máy. |
-| 5. Một lớp thật | Đồng ý, xoá ảnh, số đo, nút tắt. |
+| 5. Một lớp thật | Xin đồng ý, xoá ảnh, số đo, nút tắt. |
 
-**Bản 1 có:** thư viện 2.194 câu (không cần hình) và ngân hàng 1.696 câu; mất mạng không mất bài; điểm hiện sau hạn nộp 2 phút; đang làm bài thì phần khác của app tạm khoá; đáp án chỉ do AI thì thầy cô kiểm rồi mới duyệt đề.
+**Công cho bản 1: khoảng 22 ngày công** (thấp 16, cao 32), chưa kể sửa lỗi sau khi anh thử. Lần trước tôi ghi 16; người phụ trách kỹ thuật đọc mã xong ước 21 ngày, thêm gần 1 ngày cho nút chốt điểm (số này tôi tự ước). Hai người làm song song thì khoảng 11 ngày làm việc.
+
+**Anh bấm thử được lúc nào** (ngày làm việc, tính từ khi anh duyệt):
+
+| Mốc | Khoảng ngày | Anh làm được gì |
+|---|---|---|
+| 1 | 3–4 | Giao một đề từ ngân hàng câu; mở bằng điện thoại, chọn đáp án. Chưa lưu, chưa có điểm. |
+| 2 | 6–7 | Trọn vòng: làm, nộp, máy chấm, thầy và em xem điểm; rớt mạng không mất bài. |
+| 3 | 10 | Thêm câu của thư viện hình học vào đề. |
+| Xong bản 1 | 11 | Chạy thử từ đầu đến cuối, anh thử. |
+
+**Bản 1 có:** thư viện 2.194 câu hình học (không cần hình vẽ) và ngân hàng 1.696 câu do máy sinh; mỗi đề lấy từ một trong hai kho; điểm hiện sau hạn nộp 2 phút; đang làm bài thì phần khác của app tạm khoá; đáp án chỉ do AI thì thầy cô kiểm rồi mới duyệt đề; câu trả lời ngắn máy không chắc hoặc chấm sai thì thầy cô bấm Đúng / Sai.
 
 **Bản 1 KHÔNG có:**
-- Câu có hình, tự luận, chụp bài, AI đọc hay chấm, nhiều mã đề.
+- Câu có hình vẽ, tự luận, chụp bài, AI đọc hay chấm, nhiều mã đề.
+- **Lời giải cho đề ngân hàng:** em chỉ thấy đáp án đúng (kho này không có lời giải).
 - Sửa hay gia hạn bài đã giao, chọn giờ công bố, rút công bố.
-- Thầy cô sửa điểm: câu máy không chắc ghi "tạm tính" và giữ nguyên.
-- Nút "Thay câu" cho câu thư viện: thầy cô bỏ câu ra rồi chọn câu khác. Câu của ngân hàng máy sinh vẫn thay bằng một nút như hiện nay.
+- Thầy cô sửa điểm câu khác (ngoài trả lời ngắn); chấp nhận một cách viết cho cả lớp một lần.
+- Nút "Thay câu" cho câu thư viện (bỏ ra rồi chọn câu khác). Câu ngân hàng vẫn thay bằng một nút như hiện nay.
 - Xem thử như em thấy, tỉ lệ đúng từng câu.
-- Dùng cho lớp thật hay người ngoài đội: chưa có công tắc riêng cho thư viện; khoá không ngăn được AI ngoài app hay tài khoản thứ hai.
+- Dùng cho lớp thật hay người ngoài đội.
+
+**Muốn gần 16 ngày thì cắt được** (tôi chưa cắt): bỏ thư viện khỏi bản 1, còn khoảng 17 ngày. Mất: bản 1 không có câu hình học thật lấy từ tài liệu, chỉ có câu máy sinh; thư viện dời sang bản 2. Mặc định: giữ thư viện.
 
 **Cần anh** (chưa trả lời thì dùng mặc định, bản 1 và 2 không bị chặn):
-1. Duyệt nội dung kế hoạch (thứ tự bản mock, quyết định tạm mục 5 và 8). Cần anh trả lời: "OK" hoặc chỗ muốn đổi. Mặc định: chưa làm mã.
-2. Thu ảnh bài làm của học sinh, gửi AI ngoài Việt Nam? (H-31) Cần anh trả lời: Có / Chưa, ai xin phụ huynh đồng ý. Mặc định: Chưa.
-3. Xin ít nhất 30 bài tự luận viết tay đã chấm (H-32). Cần anh trả lời: được không, bao giờ. Mặc định: đội tự chép 30 bài, chưa đủ để bật gợi ý điểm cho lớp.
-4. Học sinh được xem nguyên văn đề sưu tầm không? (rộng hơn H-10) Cần anh trả lời: "được" hoặc "chỉ nội bộ". Mặc định: chỉ người trong đội.
+1. Duyệt kế hoạch và số công mới. Cần anh trả lời: "OK", "OK nhưng cắt thư viện", hoặc chỗ muốn đổi. Mặc định: chưa làm mã.
+2. Có được thu ảnh bài làm của học sinh và gửi AI đặt ngoài Việt Nam không? Cần anh trả lời: Có / Chưa, ai xin phụ huynh đồng ý. Mặc định: Chưa.
+3. Xin ít nhất 30 bài tự luận viết tay đã chấm. Cần anh trả lời: được không, bao giờ. Mặc định: đội tự chép 30 bài, chưa đủ để bật gợi ý điểm cho lớp.
+4. Học sinh có được xem nguyên văn đề sưu tầm không? Cần anh trả lời: "được" hoặc "chỉ nội bộ". Mặc định: chỉ người trong đội.
 
 ## 2. Năm bản mock và cách kiểm
 
@@ -46,7 +60,7 @@ Mã `US-DT-<epic><số>`. Cỡ S ≤ 1 ngày, M 2–3 ngày, L 4–6 ngày dev. 
 ### Epic A — Tạo đề từ kho (không gọi AI soạn câu)
 **US-DT-A01 · Lấy câu từ cả hai kho vào đề** · L · M1 · sau: —
 - Là thầy cô, tôi muốn đưa câu của thư viện 3.650 và ngân hàng máy sinh vào đề, để ra đề từ câu thật chứ không chỉ câu sinh mẫu.
-- Nghiệm thu: (1) chọn được nguồn: thư viện (lọc chuyên đề, dạng) hoặc ngân hàng (theo ma trận); (2) câu thư viện vào đề được chụp lại bản cố định, sửa kho sau không đổi đề đã duyệt; (3) đủ ba loại: một đáp án, đúng / sai 4 ý, trả lời ngắn (M1 chỉ câu không cần hình); (4) câu thư viện không có mức độ vẫn chọn được, ô mức ghi "chưa gắn"; (5) một câu không xuất hiện hai lần trong một mã.
+- Nghiệm thu: (1) chọn được nguồn: thư viện (lọc chuyên đề, dạng) hoặc ngân hàng (theo ma trận), bản 1 mỗi đề một nguồn (DT-8); (2) câu thư viện vào đề được chụp lại bản cố định, sửa kho sau không đổi đề đã duyệt; (3) đủ ba loại: một đáp án, đúng / sai 4 ý, trả lời ngắn (M1 chỉ câu không cần hình); (4) câu thư viện không có mức độ vẫn chọn được, ô mức ghi "chưa gắn"; (5) một câu không xuất hiện hai lần trong một mã.
 - Có sẵn: `S/exam/` (bộ đề, lắp mã), `S/content/internal/lego/` (`LegoCauService`, `LegoIndex`); chưa có mã nối, chưa có API liệt kê / lọc thư viện cho đề.
 
 **US-DT-A02 · Lập, xem, đổi câu, duyệt đề** · M · M1 · sau: A01
@@ -134,7 +148,7 @@ Mã `US-DT-<epic><số>`. Cỡ S ≤ 1 ngày, M 2–3 ngày, L 4–6 ngày dev. 
 **US-DT-D02 · Chấm trả lời ngắn nhiều cách viết** · M · M1 · sau: B02
 - Là học sinh, tôi muốn viết `1/2`, `0,5` hay `0.5` đều được tính, để không mất điểm vì cách viết.
 - Nghiệm thu: (1) phân số, số thập phân dấu phẩy và chấm, căn (`a√2/2`, `√2a/2`) được coi là bằng; (2) câu yêu cầu làm tròn thì chấm đúng số chữ số yêu cầu; (3) không so được thì ghi "chờ thầy cô", không tự cho 0; (4) thầy cô bấm "chấp nhận cách viết này" trên câu chờ hoặc câu máy chấm sai, mọi em cùng câu được chấm lại.
-- Có sẵn: `AnswerCompare` không đạt nếu dùng nguyên (dung sai 0,01, không đọc biểu thức theo `a`, trượt 25 / 55 ca); làm hàm so mới dựa trên `CauSoDapAn`, đạt 55 / 55 ca của `M1-STORY.md` mục 4.
+- Có sẵn: `AnswerCompare` không đạt nếu dùng nguyên (dung sai 0,01, không đọc biểu thức theo `a`, trượt 25 / 55 ca); làm hàm so mới dựa trên `CauSoDapAn` (phải đưa ra khỏi module `content`), đạt 55 / 55 ca của `M1-STORY.md` mục 4 và mọi đáp án trong kho tự khớp (DT-9). Tiêu chí (4) là bản 2; bản 1 chốt Đúng / Sai từng câu (DT-10).
 
 **US-DT-D03 · Chấm tay tự luận theo thang từng câu** · M · M2 · sau: A05, B06
 - Là thầy cô, tôi muốn chấm từng tiêu chí cạnh ảnh bài, lần lượt cả lớp theo từng câu, để chấm nhanh và đều tay.
@@ -225,7 +239,7 @@ Chuẩn so luôn là người (bản gõ tay, điểm thầy cô), không dùng 
 
 Không đạt ngưỡng đọc chữ thì không làm tiếp D05 cho lớp: giữ chấm tay (M2 vẫn có giá trị riêng).
 
-## 5. Bảy quyết định tạm của PO
+## 5. Mười quyết định tạm của PO
 Đều TẠM, anh ghi đè được; duyệt xong thì chép vào `PO-DECISIONS.md`.
 
 | # | Câu hỏi | Mặc định chọn | Lý do | Hoàn tác |
@@ -237,6 +251,9 @@ Không đạt ngưỡng đọc chữ thì không làm tiếp D05 cho lớp: gi�
 | DT-5 | Thu ảnh và gửi AI ngoài Việt Nam | Chưa với học sinh thật; M2–M4 dùng bài người lớn chép tay | PO-64 đang cấm; chờ anh (H-31) | đổi công tắc sau khi anh trả lời |
 | DT-6 | Bài đã chấm để đo | Xin ≥ 30 bài thật (H-32); chưa có thì tự chép 30 bài cài lỗi, chỉ để chỉnh, không mở cổng | Số đo tự tạo không đại diện | thay bộ đo, chạy lại |
 | DT-7 | Ai làm thang điểm tự luận | Chia nháp từ bước lời giải trong kho bằng quy tắc, không gọi AI; thầy cô sửa và duyệt trước khi giao | Giữ lời anh "chỉ dùng cái có sẵn"; rẻ, lặp lại được | thêm AI soạn nháp sau, thầy cô vẫn duyệt |
+| DT-8 | Một đề trộn hai kho được không (bản 1) | Không: mỗi đề một kho | Thư viện lập đề tay, ngân hàng lập theo ma trận; trộn là thêm ca mà vòng giao, làm, chấm không cần | bỏ điều kiện chặn; hai kho đã chép cùng một khuôn câu, không đổi dữ liệu |
+| DT-9 | Khi nào nhận phần so đáp số | 55 / 55 ca **và** mọi đáp án trả lời ngắn của ngân hàng (812) và thư viện (351) tự khớp với chính nó; câu không sửa được thì loại khỏi nguồn chọn, quá 1 % thì chưa nhận | Em làm đúng không được kẹt điểm; đo bằng bản Python thấy 106 / 812 đáp án ngân hàng có chữ đơn vị chưa đọc được | hạ điều kiện; chấm lại theo luật mới (lưu chữ em gõ và phiên bản luật) |
+| DT-10 | Gỡ điểm "tạm tính" ở bản 1 | Thầy cô bấm Đúng / Sai từng câu trả lời ngắn của từng em (khoảng 0,75 ngày, PO ước). Không làm "chấp nhận cách viết cho cả lớp" | Câu chờ vẫn còn dù hàm so tốt (ví dụ 0,33 cho 1/3); rẻ hơn mà vẫn trọn vòng | ẩn nút; bản 2 thêm chấp nhận theo cách viết trên cùng dữ liệu |
 
 Quyết định đi kèm: điểm và lời giải mặc định công bố sau hạn nộp; một em một lượt làm; lỗi dây chuyền giữ luật đang cài (bước phụ thuộc bước sai tính 0), thầy cô ghi đè được.
 
@@ -267,35 +284,75 @@ Quyết định đi kèm: điểm và lời giải mặc định công bố sau 
 | Giáo án, kho tri thức và hỏi đáp, nháp thông báo, tổng hợp lỗi sai (S5-E1, E3, E5-01…03) | ngoài đợt này, không sửa |
 
 ## 7. Bảng việc bản mock 1
-BA đã xong (`M1-STORY.md`). Mỗi lát dưới 1 ngày công. "Đợt" là thứ tự: cùng đợt làm song song được nếu cột "Sau" đã xong. QC (Q1, Q2) và Tester (E2E) phủ toàn bộ 72 tiêu chí "Bản 1".
+Ước ngày công (thấp / hợp lý / cao) lấy từ `UOC-LUONG-M1.md` (Tech Lead đọc mã, chưa đo), riêng B12, F7 là PO ước, Dev chưa xác nhận. "Đợt" là thứ tự: cùng đợt làm song song được nếu cột "Sau" đã xong. QC (Q1, Q2) và Tester (E2E) phủ toàn bộ 81 tiêu chí "Bản 1".
 
-| Lát | Vai | Việc | Tiêu chí | Ngày | Đợt | Sau |
-|---|---|---|---|---|---|---|
-| T1 | Designer | Khung màn chọn câu, duyệt đề | - | 0,5 | 1 | - |
-| T2 | Designer | Khung giao bài, làm bài (điện thoại, iPad), mất mạng, hết giờ, chữ khoá | - | 0,75 | 1 | - |
-| T3 | Designer | Khung kết quả của thầy và của em | - | 0,5 | 1 | - |
-| B1 | Dev BE | Công tắc làm đề, tách đường giao / xem bài khỏi cờ chấm ảnh | F04 SC1, SC2, SC3 | 0,5 | 1 | - |
-| B2 | Dev BE | Lọc L1–L4, API liệt kê / lọc thư viện (rủi ro nhất, làm đầu) | A01 SC1; A03 SC1, FC1, FC2 | 0,75 | 1 | - |
-| B5 | Dev BE | Hàm chấm một đáp án, đúng / sai | D01 SC1, SC2, SC3, SC4 | 0,5 | 1 | - |
-| B6 | Dev BE | Hàm so đáp số, đạt 55 / 55 ca mục 4 | D02 SC1, SC2, SC3, SC6, SC8, FC1, FC3 | 0,75 | 1 | - |
-| Q1 | QC | Ca thử A, B01–B03 | - | 0,75 | 1 | - |
-| Q2 | QC | Ca thử B04 (bảng K01–K20), D, E, F | - | 0,75 | 1 | - |
-| B3 | Dev BE | Chép câu từ hai kho vào đề (đổi sang `cau[]`, chống trùng) | A01 SC2, SC3, SC4, FC1 | 0,75 | 2 | B2 |
-| B4 | Dev BE | Lập đề không ma trận, duyệt, dấu "đã kiểm đáp án AI", nhãn AI | A02 SC3, SC4, SC5, FC1, FC2; A03 SC2 | 0,75 | 2 | B3 |
-| B7 | Dev BE | Giao bài: giờ mở, số phút, công bố tự đặt, bỏ bắt buộc rubric, cảnh báo hai lớp | B01 SC1, SC4, SC5, FC1 | 0,75 | 2 | B1, B4 |
-| F1 | Dev FE | Chọn câu từ thư viện / ngân hàng, menu theo công tắc | A01 SC1, SC3, FC1; A03 SC1; F04 FC1 | 0,75 | 3 | T1, B3 |
-| F2 | Dev FE | Màn duyệt đề | A02 SC3, SC4, SC5, FC1, FC2; A03 SC2 | 0,75 | 3 | T1, B4 |
-| F3 | Dev FE | Màn giao bài | B01 SC1, SC4, SC5, FC1 | 0,5 | 3 | T2, B7 |
-| B8 | Dev BE | Lượt làm, bắt đầu, dữ liệu gửi em chỉ gồm trường được phép | B02 SC1, SC4; B04 SC1, SC7, FC1 | 0,75 | 3 | B7 |
-| B9 | Dev BE | Tự lưu, nộp, hạn riêng, bản muộn, tự nộp, chấm khi nộp | B02 SC3, FC1; B03 SC2, SC4, SC5, FC1, FC2 | 0,75 | 4 | B8, B5, B6 |
-| B10 | Dev BE | Cổng khoá chung + một test theo bảng | B04 SC4, SC5, SC6, FC2, FC3, FC4, FC5, FC6, FC7, FC8, FC10, FC11, FC12, FC13 | 0,75 | 4 | B8 |
-| B11 | Dev BE | API kết quả của thầy và em, chặn trước công bố (cả đường cũ) | B04 SC2, SC3, FC9, FC14; E01 SC1, SC3, FC1; E02 SC1, SC2, FC1 | 0,75 | 5 | B9 |
-| F4 | Dev FE | Màn làm bài ba loại câu | B02 SC1, SC2, SC3, SC4, FC1 | 0,75 | 5 | T2, B9 |
-| F5 | Dev FE | Tự lưu, mất mạng, đồng hồ, chữ khoá, chữ chờ công bố | B03 SC1, SC3, SC4; B04 SC2 | 0,75 | 6 | F4, B10 |
-| F6 | Dev FE | Màn kết quả của thầy và em, "tạm tính" | E01 SC1, SC3; E02 SC1, SC2; D02 SC6 | 0,75 | 6 | T3, B11 |
-| E2E | Tester | Một vòng trọn vẹn từ mỗi kho, có bằng chứng; anh Harry bấm thử | - | 0,75 | 7 | mọi lát |
+| Lát | Vai | Việc | Story | Tiêu chí | Ngày | Đợt | Sau |
+|---|---|---|---|---|---|---|---|
+| T1 | Designer | Khung màn chọn câu, duyệt đề | A01, A02 | - | 0,5 / 0,5 / 0,75 | 1 | - |
+| T2 | Designer | Khung giao bài, làm bài (điện thoại, iPad), mất mạng, hết giờ, chữ khoá | B01–B04 | - | 0,75 / 0,75 / 1 | 1 | - |
+| T3 | Designer | Khung kết quả của thầy và của em | E01, E02 | - | 0,25 / 0,5 / 0,75 | 1 | - |
+| B1 | Dev BE | Công tắc làm đề, tách đường giao / xem bài khỏi cờ chấm ảnh | F04 | F04 SC1, SC2, SC3 | 0,25 / 0,25 / 0,5 | 1 | - |
+| B2 | Dev BE | Cột "dùng được / lý do loại" tính lúc nạp kho (đổi cơ sở dữ liệu, nạp lại kho), lọc L1–L4, API liệt kê (rủi ro, thử sớm) | A01, A03 | A01 SC1; A03 SC1, FC1, FC2; A03 SC3 | 0,75 / 1,25 / 2 | 1 | - |
+| B3 | Dev BE | Chép câu từ hai kho vào đề (đổi sang `cau[]`, chống trùng) | A01 | A01 SC2, SC3, SC4, FC1, FC2 | 0,75 / 1 / 1,5 | 2 | B2 |
+| B4 | Dev BE | Lập đề không ma trận, duyệt, dấu "đã kiểm đáp án AI", nhãn AI | A02, A03 | A02 SC3, SC4, SC5, FC1, FC2; A03 SC2 | 0,75 / 1 / 1,5 | 3 | B3 |
+| B5 | Dev BE | Hàm chấm một đáp án, đúng / sai | D01 | D01 SC1, SC2, SC3, SC4 | 0,25 / 0,25 / 0,5 | 3 | - |
+| B6 | Dev BE | Đưa phần so đáp số ra ngoài module, 55 / 55 ca và mọi đáp án trong kho tự khớp | D02 | D02 SC1, SC2, SC3, SC6, SC8, SC9, FC1, FC3 | 0,75 / 1 / 1,5 | 1 | - |
+| B7 | Dev BE | Bảng và module `quiz`; giao bài: giờ mở, số phút, công bố tự đặt, cảnh báo hai lớp | B01 | B01 SC1, SC4, SC5, FC1 | 0,5 / 0,75 / 1 | 1 | B1 |
+| B8 | Dev BE | Lượt làm, danh sách bài của em, bắt đầu, dữ liệu gửi em chỉ gồm trường được phép | B02, B04 | B02 SC1, SC4, SC5; B04 SC1, SC7, FC1 | 0,75 / 1 / 1,5 | 2 | B7 |
+| B9 | Dev BE | Tự lưu, nộp kèm trọn đáp án, nộp lại không lỗi, hạn riêng, bản muộn, chốt khi đọc, chấm khi nộp | B02, B03 | B02 SC3, SC6, SC7, FC1; B03 SC2, SC4, SC5, FC1, FC2 | 1 / 1,5 / 2,25 | 3 | B8, B5 (B6 nối sau) |
+| B10 | Dev BE | Cổng khoá chung + một test theo bảng | B04 | B04 SC4, SC5, SC6, FC2, FC3, FC4, FC5, FC6, FC7, FC8, FC10, FC11, FC12, FC13 | 0,5 / 1 / 1,5 | 5 | B8 |
+| B11 | Dev BE | API kết quả của thầy và em, chặn trước công bố (cả đường cũ) | B04, E01, E02 | B04 SC2, SC3, FC9, FC14; E01 SC1, SC3, FC1; E02 SC1, SC2, FC1; E02 SC5 | 0,75 / 1 / 1,5 | 4 | B9 |
+| B12 | Dev BE | API thầy cô chốt Đúng / Sai từng câu trả lời ngắn, tính lại tổng | D02 | D02 SC10, FC4 | 0,25 / 0,5 / 0,5 | 5 | B11, B6 |
+| F1 | Dev FE | Chọn câu từ thư viện / ngân hàng, menu theo công tắc | A01, A03, F04 | A01 SC1, SC3, FC1, FC2; A03 SC1; F04 FC1 | 0,75 / 1 / 1,5 | 6 | T1, B3 |
+| F2 | Dev FE | Màn duyệt đề | A02, A03 | A02 SC3, SC4, SC5, FC1, FC2; A03 SC2 | 0,5 / 0,75 / 1 | 6 | T1, B4 |
+| F3 | Dev FE | Màn giao bài | B01 | B01 SC1, SC4, SC5, FC1 | 0,5 / 0,5 / 0,75 | 2 | T2, B7 |
+| F4 | Dev FE | Danh sách bài của em và màn làm bài ba loại câu | B02 | B02 SC1, SC2, SC3, SC4, SC5, FC1 | 1 / 1,5 / 2 | 3 | T2, B8 |
+| F5 | Dev FE | Tự lưu, mất mạng, đồng hồ, chữ khoá, chữ chờ công bố | B02, B03, B04 | B03 SC1, SC3, SC4; B04 SC2; B02 SC6, SC7 | 1 / 1,5 / 2,5 | 4 | F4, B9, B10 |
+| F6 | Dev FE | Màn kết quả của thầy và em, "tạm tính", câu không có lời giải | D02, E01, E02 | E01 SC1, SC3; E02 SC1, SC2, SC5; D02 SC6 | 0,75 / 1 / 1,5 | 5 | T3, B11 |
+| F7 | Dev FE | Nút Đúng / Sai trên màn kết quả của thầy | D02 | D02 SC10 | 0,25 / 0,25 / 0,5 | 5 | F6, B12 |
+| Q1 | QC | Ca thử A, B01–B03 | A01–A03, B01–B03 | - | 0,75 / 1 / 1,25 | 1 | - |
+| Q2 | QC | Ca thử B04 (bảng K01–K20), D, E, F | B04, D01, D02, E01, E02, F04 | - | 1 / 1,25 / 1,5 | 1 | - |
+| E2E | Tester | Một vòng trọn vẹn từ mỗi kho, có bằng chứng; anh Harry bấm thử | 12 story của bản 1 | - | 0,75 / 1 / 1,5 | 7 | mọi lát |
 
-**Tổng 16 ngày công** (Designer 1,75 · Dev BE 7,75 · Dev FE 4,25 · QC 1,5 · Tester 0,75), chưa kể sửa lỗi sau thử. **Đây là ước lượng của PO, Dev chưa xác nhận**; Dev đọc mã lát B2, B7, B10 trước rồi chỉnh.
+| Vai | Thấp | Hợp lý | Cao |
+|---|---|---|---|
+| Designer | 1,5 | 1,75 | 2,5 |
+| Dev BE | 7,25 | 10,5 | 15,75 |
+| Dev FE | 4,75 | 6,5 | 9,75 |
+| QC | 1,75 | 2,25 | 2,75 |
+| Tester | 0,75 | 1 | 1,5 |
+| **Cộng** | **16** | **22** | **32,25** |
+
+Chưa kể sửa lỗi sau thử.
+
+**Thứ tự làm (theo `UOC-LUONG-M1.md` mục 4):** đi trọn vòng bằng ngân hàng trước, thư viện nối sau. Hai người: một chỉ máy chủ, một chủ yếu màn hình.
+
+| Ngày | Máy chủ | Màn hình | Mốc anh Harry bấm thử |
+|---|---|---|---|
+| 1 | B1, B7 | B6 (gói riêng ở máy chủ) | - |
+| 2 | B8 | F3, bắt đầu F4 | - |
+| 3–4 | B5, B9 | F4 | **Mốc 1** (ngày 3–4): giao đề ngân hàng, mở trên điện thoại, chọn đáp án; chưa lưu, chưa điểm |
+| 4–5 | B11 | F5 | - |
+| 5–7 | B10, B12 | F6, F7, chữ khoá của F5 | **Mốc 2** (ngày 6–7): trọn vòng với ngân hàng |
+| 7–10 | B2, B3, B4 | F1, F2 (dựng trước trên dữ liệu tạm) | **Mốc 3** (ngày 10): thêm thư viện |
+| 10–11 | sửa lỗi | sửa lỗi | E2E, anh Harry thử |
+
+Designer làm T2, T3 trước, T1 sau; QC viết Q1, Q2 từ ngày 1. Không giao cho em nào trước khi có B10. Trước khi vào lát, thử rẻ ba rủi ro (so đáp số, lưu và nộp tranh nhau, chép câu thư viện), tổng 1 ngày, đã nằm trong ước B6, B9, B2; làm phần so đáp số và chép câu ngay khi được duyệt.
+
+**Phương án cắt để gần 16 ngày (chưa cắt, chờ anh Harry):** bỏ nguồn thư viện khỏi bản 1: bỏ B2, B3, phần lớn B4 (giữ kiểm tổng 10 và khoá khi duyệt), thu nhỏ T1, F1, F2. Còn khoảng 17 ngày hợp lý (PO ước, bớt khoảng 5). Mất: 2.194 câu thật (đề chỉ còn câu máy sinh; 11 / 19 chủ đề của ngân hàng không có câu đúng / sai) và mốc 3; 11 tiêu chí chuyển sang bản 2 (A01-SC1, SC2, SC4, FC2; A02-SC5, FC2; A03-SC1, SC2, SC3, FC1, FC2), bản 1 còn 70.
+
+### Đối chiếu bảy điểm của Tech Lead (`UOC-LUONG-M1.md` mục 3)
+| # | Điểm | Xử lý ở đâu |
+|---|---|---|
+| 1 | Hàm so đáp số không gọi được từ ngoài | B6; `M1-STORY.md` D02 "Thêm" |
+| 2 | 106 / 812 đáp án ngân hàng chưa đọc được | DT-9; D02-SC9 (B6) |
+| 3 | Lọc thư viện phải đổi cơ sở dữ liệu, nạp lại kho | B2; A03 "Thêm" |
+| 4 | Luật loại câu không dùng lại được hàm chặn cũ (thiếu 3 cờ) | B2; A03 "Thêm" |
+| 5 | Tệp so đáp số chưa vào git | tính lúc nạp kho; A03-SC3 (B2) |
+| 6 | Không lát nào làm danh sách bài của em | B02-SC5 (B8, F4) |
+| 7 | Đề ngân hàng không có lời giải | E02-SC5, MSG-DT-20 (B11, F6); trang 1 mục "Bản 1 KHÔNG có" |
+
+Các điểm khác của Ben: nộp kèm trọn đáp án và nộp lặp (B02-SC6, SC7; B9, F5) · khoá dòng khi duyệt và khi lưu / nộp (A02 "Thêm", B02 "Thêm") · chốt khi đọc, không job (B03) · danh sách cho phép thêm cài đặt của em, thông báo bị chặn thì im (B04) · cờ phía web đang đòi bật chấm ảnh (B1, F04-SC2) · đường không cần đăng nhập chưa soát (B10) · số mã đề không khoá ở API tạo đề (A02 "Thêm") · lỗi `12 cm3` đã sửa ở K-GEOEX6 (D02 "Thêm") · bảng `quiz` riêng, bản 2 cần thêm cột nối hai bài để cộng tổng (B01 "Thêm").
 
 ## 8. Trả lời Q1–Q10 của BA (`M1-STORY.md` mục 8)
 Đều TẠM, PO quyết, anh ghi đè được.
@@ -327,13 +384,14 @@ BA đã xong (`M1-STORY.md`). Mỗi lát dưới 1 ngày công. "Đợt" là th�
 
 Chỗ còn hở và hạn đóng: `M1-STORY.md` US-DT-B04. Khám phá hình vẫn khoá vì chỉ khoá trong lúc làm bài, không giảm giá trị phần dựng hình; muốn mở thì thêm một dòng vào danh sách cho phép. Chữ hiện ra: "Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được."
 
-**Quyết định tạm thêm ở v1.02** (chờ chép vào `PO-DECISIONS.md`): cắt bản 1 còn 72 / 93 tiêu chí; một cổng khoá chung; cùng đề hai lớp chỉ cảnh báo; khoá cả bài luyện và khám phá hình trong lúc làm; giờ công bố bản 1 luôn là hạn nộp + 2 phút.
+**Quyết định tạm thêm ở v1.02** (chờ chép vào `PO-DECISIONS.md`): cắt bản 1 còn 72 / 93 tiêu chí (v1.04: 81 / 102); một cổng khoá chung; cùng đề hai lớp chỉ cảnh báo; khoá cả bài luyện và khám phá hình trong lúc làm; giờ công bố bản 1 luôn là hạn nộp + 2 phút.
 
 **Phải hỏi anh Harry:** không có câu mới. Vẫn chờ các thẻ cũ H-10 (nguyên văn đề, hình), H-31 đến H-34.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-31 | Theo soát mã của Tech Lead: DT-8–10; ước mới 16 / 22 / 32,25; 25 lát có story; thứ tự theo mốc bấm thử; phương án cắt thư viện; bảng đối chiếu bảy điểm; viết lại trang 1 | (PO) Mia |
 | v1.03 | 2026-12-31 | Trang 1: nói rõ cách đổi câu ở bản 1, giữ nút "Thay câu" đang có của ngân hàng | Jarvis |
 | v1.02 | 2026-12-31 | Nhận 12 story; cắt phạm vi bản 1; một cổng khoá AI; bảng việc chia 23 lát, 16 ngày công chưa được Dev xác nhận; sửa số 2.194, 8 câu, 2.000, 1.419 / 647 / 67 | (PO) Mia |
 | v1.01 | 2026-12-31 | Trả lời Q1–Q10; sửa chỗ vênh V1–V8 ở A01–A03, B01, B02, B04, D02, E01, E02, F04, DT-4; câu thư viện dùng được cho M1: 2.195; trang 1 thêm 4 điểm đổi | (PO) Mia |
