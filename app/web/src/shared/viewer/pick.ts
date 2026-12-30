@@ -46,6 +46,20 @@ export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = {
     }
     if (best) return { target: { kind: 'line', id: best.id }, t: best.t };
   }
+  // đường tròn, xích đạo của mặt cầu dựng thêm (đợt 2): mảnh nên đứng trước mặt, sau điểm và đường
+  if (opt.surfaces) {
+    let best: { id: string; d: number } | null = null;
+    for (const c of rm.circles) {
+      if (!/^(c|sph):/.test(c.id)) continue;
+      for (const r of c.runs) {
+        for (let i = 1; i < r.pts.length; i++) {
+          const { d } = nearestOnSegment(r.pts[i - 1]!, r.pts[i]!, x, y);
+          if (d <= LINE_RADIUS && (!best || d < best.d)) best = { id: c.id, d };
+        }
+      }
+    }
+    if (best) return { target: { kind: 'face', id: best.id } };
+  }
   if (opt.faces !== false) {
     // Mặt vẽ trong suốt nên nhiều mặt chồng nhau trên màn: chọn mặt mà chỗ chạm gần "giữa mặt" nhất
     // (khoảng cách tới trọng tâm hình chiếu, chia cho cỡ mặt), rồi mặt gần mắt hơn.

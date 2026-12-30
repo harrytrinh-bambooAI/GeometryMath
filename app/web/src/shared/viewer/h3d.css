@@ -69,6 +69,7 @@
 .h3d-host:empty { display: none; }
 .h3d-host .h3d-sheet { flex: 1 1 0; min-height: 0; }
 .h3d-back { display: none; }
+.gv-viewer .h3d-picked-ring path { stroke: var(--org); stroke-width: 3; }
 .h3d-given { border-top: 1px solid var(--line); margin-top: 6px; }
 .h3d-given select, .h3d-given input { min-height: 44px; min-width: 0; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--panel); color: var(--text); font: 16px var(--font-math); }
 .h3d-given .h3d-slider select { grid-column: 2 / -1; }

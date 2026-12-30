@@ -789,7 +789,7 @@ function Scene({
           />
         );
       })}
-      <SurfaceEdges circles={rm.circles} surfaces={rm.surfaces} />
+      <SurfaceEdges circles={rm.circles} surfaces={rm.surfaces} picked={hl.f} />
       {rm.lines.map((l) => {
         const selected = sel?.id === l.id;
         const cls = `gv-line gv-${l.kind}${selected ? ' gv-selected' : ''}${hl.e.has(l.id) ? ' gv-hl' : ''}`;

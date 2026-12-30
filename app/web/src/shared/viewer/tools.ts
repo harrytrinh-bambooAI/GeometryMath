@@ -73,11 +73,12 @@ const same = (a: Target, b: Target) => a.kind === b.kind && a.id === b.id;
  * Luật chọn (UX mục 3): chạm lại thì bỏ, chạm chỗ trống thì bỏ hết, chạm thêm thì ghép; nhóm mới không có công cụ nào
  * (và không thể lớn thành nhóm có công cụ) thì vật vừa chạm là lựa chọn mới.
  */
-export function pickTarget(picked: readonly Target[], t: Target | null): Target[] {
+/** `more`: nhóm có phép đợt 2 (stage2Tools) cũng được giữ. */
+export function pickTarget(picked: readonly Target[], t: Target | null, more?: (group: readonly Target[]) => boolean): Target[] {
   if (!t) return [];
   if (picked.some((p) => same(p, t))) return picked.filter((p) => !same(p, t));
   const group = [...picked, t];
-  return group.length === 1 || ACTIONS.some((a) => a.fits(group)) ? group : [t];
+  return group.length === 1 || ACTIONS.some((a) => a.fits(group)) || more?.(group) ? group : [t];
 }
 
 /** Một câu hướng dẫn cho đúng tình trạng hiện tại. */

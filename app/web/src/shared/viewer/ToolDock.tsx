@@ -15,6 +15,10 @@ export interface ToolDockProps {
   /** Đang ở "Hình của đề" và đang chọn đỉnh: mời sang Khám phá để kéo. */
   offerExplore: boolean;
   onAction: (id: ActionId) => void;
+  /** Phép dựng đợt 2 của nhóm đang chọn. */
+  extra?: ReadonlyArray<{ id: string; label: string; onClick: () => void }>;
+  /** Đang chờ chọn một cách trong một phép: câu hỏi, các lựa chọn, thôi. */
+  asking?: { text: string; choices: ReadonlyArray<{ label: string; onClick: () => void }>; onCancel: () => void };
   onArm: (id: ActionId | null) => void;
   onUnpick: (index: number) => void;
   /** Chỗ vừa chạm có vật chồng nhau: đổi sang vật khuất phía sau. */
@@ -74,12 +78,15 @@ export function ToolDock(p: ToolDockProps) {
           </button>
         ))}
         <span className="h3d-guide" role="status" data-testid={T('guide')}>
-          {!armed && p.own ? 'Chọn việc cần làm, hoặc chạm thêm vật.' : guideFor(armed, picked)}
+          {p.asking ? p.asking.text : !armed && (p.own || p.extra?.length && picked.length) ? 'Chọn việc cần làm, hoặc chạm thêm vật.' : guideFor(armed, picked)}
         </span>
+        {p.asking && <Button id="cancel" label="Thôi" onClick={p.asking.onCancel} T={T} />}
         {armed && <Button id="cancel" label="Thôi" onClick={() => p.onArm(null)} T={T} />}
       </div>
       <div className="h3d-row">
       <div className="h3d-tools" ref={row} onScroll={check}>
+        {p.asking ? p.asking.choices.map((c, i) => <Button key={c.label} id={`choice-${i}`} label={c.label} onClick={c.onClick} T={T} />) : (
+        <>
         {ids.map((id) => {
           const a = action(id);
           return (
@@ -94,6 +101,7 @@ export function ToolDock(p: ToolDockProps) {
             />
           );
         })}
+        {!armed && p.extra?.map((e) => <Button key={e.id} id={e.id} label={e.label} onClick={e.onClick} T={T} />)}
         {!armed && p.onBehind && <Button id="behind" label="Chọn vật phía sau" onClick={p.onBehind} T={T} />}
         {!armed && p.onFaceView && <Button id="face-view" label="Nhìn thẳng" onClick={p.onFaceView} T={T} />}
         {!armed && p.drag && <Button id="drag-free" label="Kéo tự do" on={p.drag.free} onClick={p.drag.onFree} T={T} />}
@@ -102,6 +110,8 @@ export function ToolDock(p: ToolDockProps) {
         {!armed && p.own?.renamable && <Button id="rename" label="Đổi tên" onClick={() => setRenaming('')} T={T} />}
         {!armed && p.own && <Button id="hide" label="Ẩn" onClick={p.onHide} T={T} />}
         {!armed && p.own && <Button id="delete" label="Xóa" onClick={p.onDelete} T={T} />}
+        </>
+        )}
       </div>
         {more && (
           <button type="button" className="h3d-more" aria-label="Xem thêm công cụ" data-testid={T('tool-more')} onClick={() => row.current?.scrollBy({ left: row.current.clientWidth * 0.7, behavior: 'smooth' })}>

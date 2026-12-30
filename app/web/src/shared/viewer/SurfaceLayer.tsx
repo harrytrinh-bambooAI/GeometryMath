@@ -44,11 +44,11 @@ export function SurfaceBodies({ surfaces, selected, T }: { surfaces: RSurface[];
 }
 
 /** Nét: đường tròn đáy / xích đạo theo từng khúc thấy - khuất, rồi đường biên. */
-export function SurfaceEdges({ circles, surfaces }: { circles: RCircle[]; surfaces: RSurface[] }) {
+export function SurfaceEdges({ circles, surfaces, picked }: { circles: RCircle[]; surfaces: RSurface[]; picked?: ReadonlySet<string> }) {
   return (
     <>
       {circles.map((c) => (
-        <g key={c.id} data-circle={c.id} data-style={c.style}>
+        <g key={c.id} data-circle={c.id} data-style={c.style} className={picked?.has(c.id) ? 'h3d-picked-ring' : undefined}>
           {c.runs.map((r, i) => (
             <path key={i} d={path(r.pts)} className={r.hidden ? 'gv-circle gv-dash' : 'gv-circle'} />
           ))}

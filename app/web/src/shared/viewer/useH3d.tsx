@@ -3,14 +3,16 @@
  * vật đã vẽ, bảng Hình. Bộ xem giữ trạng thái hình và lịch sử; tệp này chỉ gọi lại.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { remove, rename, setHidden, baseSolid, type Id } from './doc.ts';
+import { remove, setHidden, baseSolid, type Id } from './doc.ts';
 import { concealsQuantity } from './conceal.ts';
 import { h3dEnabled } from './h3dFlag.ts';
-import { allFaces, allLines, clearAll, select, setFigureBase, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
+import { allFaces, allLines, clearAll, renameObject, select, setFigureBase, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
 import { ObjectList } from './ObjectList.tsx';
-import { kindKey, objectRows, quantities, ratioSliders, sliders, validName } from './panel.ts';
+import { kindKey, objectRows, quantities, ratioSliders, sliders } from './panel.ts';
 import { ParamPanel } from './ParamPanel.tsx';
 import { GivenPanel } from './GivenPanel.tsx';
+import { entriesFor, itemsOf, type Choice } from './stage2Tools.ts';
+import { WHY_HINT } from './construct.ts';
 import { addFact, measOf, solveFacts, type GivenState, type Picked } from './givenPanel.ts';
 import type { FootRule } from './given.ts';
 import { pick, stackAt } from './pick.ts';
@@ -40,6 +42,8 @@ export interface H3dHost {
 /** Mã vật trong tài liệu của một đối tượng đang hiện, và ngược lại. */
 const idOf = (fig: FigureState, t: Target) => fig.ids[t.kind].get(t.id);
 const targetOf = (fig: FigureState, id: Id): Target | null => {
+  const ring = fig.circles.find((c) => c.step === id) ?? fig.spheres.find((c) => c.step === id);
+  if (ring) return { kind: 'face', id: ring.id };
   for (const kind of ['point', 'line', 'face'] as const) for (const [name, x] of fig.ids[kind]) if (x === id) return { kind, id: name };
   return null;
 };
@@ -63,9 +67,12 @@ export function useH3d(readOnly: boolean, template: boolean) {
   const [secret, setSecret] = useState<ReadonlySet<string>>(() => new Set());
   const [refused, setRefused] = useState<{ base: object; message: string } | null>(null);
   const [foot, setFoot] = useState('');
+  // phép đợt 2 đang chờ chọn cách (đỉnh nào, loại nào)
+  const [asked, setAsked] = useState<string | null>(null);
 
   const reset = () => {
     setStack([]);
+    setAsked(null);
     setPicked([]);
     setArmed(null);
   };
@@ -97,7 +104,8 @@ export function useH3d(readOnly: boolean, template: boolean) {
       if (next.length < tool.steps.length) return setPicked(next);
       return run(h, armed!, next);
     }
-    const next = pickTarget(picked, t);
+    setAsked(null);
+    const next = pickTarget(picked, t, (group) => entriesFor(h.fig, itemsOf(h.fig, group)).length > 0);
     setPicked(next);
     setStack(t && next.some((p) => p.id === t.id && p.kind === t.kind) ? stackAt(rm, x, y, t) : []);
     // vật vừa thêm được chọn trong mô hình (nhãn, tô sáng, sự kiện "Chọn")
@@ -148,13 +156,25 @@ export function useH3d(readOnly: boolean, template: boolean) {
     h.commit(next);
   };
 
-  return { solved, secret, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
+  /** Chạy một phép đợt 2 rồi chọn vật vừa dựng (không chọn đoạn nối phụ). */
+  const build = (h: H3dHost, runIt: Choice['run']) => {
+    const out = runIt(h.fig);
+    h.commit(out);
+    const added = out.state.doc.steps.slice(h.fig.doc.steps.length);
+    const made = added.find((x) => x.def.t !== 'seg') ?? added[0];
+    const t = made ? targetOf(out.state, made.id) : null;
+    setAsked(null);
+    setStack([]);
+    setPicked(t ? [t] : []);
+  };
+
+  return { asked, setAsked, build, solved, secret, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
 }
 export type H3d = ReturnType<typeof useH3d>;
 
 /** Một phần của lớp công cụ: thanh trên (kèm phím tắt), thanh dưới, hoặc bảng bên trong khung hình. */
 export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side'; h3d: H3d; host: H3dHost }) {
-    const { solved, secret, refused, setRefused, foot, setFoot, setUp, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
+    const { asked, setAsked, build, solved, secret, refused, setRefused, foot, setFoot, setUp, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
     useEffect(() => {
       if (part !== 'bar') return;
       const key = (e: KeyboardEvent) => {
@@ -176,12 +196,21 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
     const solid = baseSolid(fig.doc.base, fig.given);
     const spec = fig.doc.base.k === 'spec' ? fig.doc.base.spec : (fig.given.model ?? null);
     // vật đã chọn mà không còn (hoàn tác, xoá) thì bỏ khỏi nhóm
-    const live = picked.filter((t) => select(fig, t).state.selection);
-    const labels = live.map((t) => select(fig, t).state.selection!.label);
-    const one = live.length === 1 ? idOf(fig, live[0]!) : undefined;
-    const own = one && !one.startsWith('b:') ? { renamable: live[0]!.kind === 'point' } : null;
+    const labelFor = (t: Target) => select(fig, t).state.selection?.label ?? fig.circles.find((c) => c.id === t.id)?.label;
+    const live = picked.filter((t) => labelFor(t));
+    const labels = live.map((t) => labelFor(t)!);
+    const items = itemsOf(fig, live);
+    const one = live.length === 1 ? items[0]?.id : undefined;
+    const step = fig.doc.steps.find((x) => x.id === one);
+    const own = step ? { renamable: !['measure', 'seg', 'by3', 'extend'].includes(step.def.t) } : null;
+    const entries = items.length === live.length ? entriesFor(fig, items) : [];
+    const pending = entries.find((e) => e.id === asked);
     const face = live.length === 1 && live[0]!.kind === 'face' ? allFaces(fig).find((f) => f.id === live[0]!.id) : undefined;
-    const rows = objectRows(fig.doc);
+    // vật đang mất nghĩa (kéo tới chỗ suy biến) vẫn ở trong danh sách, mờ, kèm lí do
+    const rows = objectRows(fig.doc).map((r) => {
+      const gone = fig.broken.find((b) => b.id === r.id);
+      return gone ? { ...r, hidden: true, how: `${r.how}. ${WHY_HINT[gone.why as keyof typeof WHY_HINT] ?? 'Đang không dựng được.'}` } : r;
+    });
     const drop = (id: Id) => {
       const gone = remove(fig.doc, id);
       const names = rows.filter((r) => gone.removed.includes(r.id)).map((r) => r.how);
@@ -296,6 +325,8 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
         own={own}
         offerExplore={!editable && live.some((t) => t.kind === 'point' && idOf(fig, t)?.startsWith('b:'))}
         onAction={(id) => run(h, id, live)}
+        extra={entries.map((e) => ({ id: e.id, label: e.label, onClick: () => (e.run ? build(h, e.run) : setAsked(e.id)) }))}
+        asking={pending?.choices && { text: pending.ask!, choices: pending.choices.map((c) => ({ label: c.label, onClick: () => build(h, c.run) })), onCancel: () => setAsked(null) }}
         onArm={(id) => {
           setArmed(id);
           setPicked([]);
@@ -304,10 +335,12 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
         onUnpick={(i) => setPicked(live.filter((_, k) => k !== i))}
         onBehind={stack.length > 1 && live.some((t) => t.kind === stack[0]!.kind && t.id === stack[0]!.id) ? () => behind(h) : undefined}
         onRename={(name) => {
-          const used = new Set([...allLines(fig).flatMap((l) => l.ends), ...fig.base.points.map((p) => p.name), ...fig.userPoints.map((p) => p.name)]);
-          if (!one || !validName(name, used)) return false;
-          h.commit({ state: withDoc(fig, rename(fig.doc, one, name)) });
-          setPicked([{ kind: 'point', id: name }]);
+          // ô nhập viết hoa sẵn; tên đường ghi chữ thường
+          const next = one ? (renameObject(fig, one, name) ?? renameObject(fig, one, name.toLowerCase())) : null;
+          if (!next) return false;
+          h.commit({ state: next });
+          const t = targetOf(next, one!);
+          setPicked(t ? [t] : []);
           return true;
         }}
         onHide={() => one && hide(one, true)}
