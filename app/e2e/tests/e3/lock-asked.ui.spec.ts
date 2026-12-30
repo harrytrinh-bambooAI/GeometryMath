@@ -453,7 +453,7 @@ test('HKN-61: nửa đường sinh không cho biết đường sinh đang giấu
  * K-GEOH3D53 L10: HKN-50 hỏi góc ASC = 90°. "Hình chiếu" của A lên SC trùng S nên màn báo "đó là S" và vẽ dấu góc vuông:
  * hai lần chạm, một nút là ra đáp số. Đóng ở K-GEOH3D55.
  */
-test('HKN-50: hình chiếu A lên SC không cho biết góc ASC vuông', async ({ page, request }) => {
+test('HKN-50: hình chiếu A lên SC không lộ góc đề hỏi', async ({ page, request }) => {
   await openLocked(page, request, '3f50');
   await tapPoint(page, 'A');
   await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('C'))!.id, 0.4);
@@ -468,7 +468,7 @@ test('HKN-50: hình chiếu A lên SC không cho biết góc ASC vuông', async 
  * "Hình chiếu" A lên mặt đó trùng S: màn báo "đó là S" và vẽ dấu vuông, tức AS ⊥ SC. Chân xuống MẶT PHẲNG đang để mở
  * (TECH 5.5b, ngoại lệ góc đường–mặt) nên đề góc đường–đường 90° lọt theo.
  */
-test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không cho biết góc ASC vuông', async ({ page, request }) => {
+test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không lộ góc đề hỏi', async ({ page, request }) => {
   test.setTimeout(90_000);
   await openLocked(page, request, '3f50');
   const mirrored = await act(page, ['A', 'B'], 'mirror');
@@ -501,7 +501,7 @@ test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không cho biết gó
  * K-GEOH3D57 L12: HKN-50 hỏi góc ASC. Chóp đều nên góc BSD bằng đúng góc ASC, mà luật chỉ khoá phép vuông góc trên cặp
  * SA, SC. "Hình chiếu" B lên SD trùng S: màn báo "đó là S", tức BS ⊥ SD.
  */
-test('HKN-50: hình chiếu B lên SD (cặp đối xứng) không cho biết góc ASC vuông', async ({ page, request }) => {
+test('HKN-50: hình chiếu B lên SD (cặp đối xứng) không lộ góc đề hỏi', async ({ page, request }) => {
   await openLocked(page, request, '3f50');
   await tapPoint(page, 'B');
   await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('D'))!.id, 0.4);
@@ -511,7 +511,7 @@ test('HKN-50: hình chiếu B lên SD (cặp đối xứng) không cho biết g�
 });
 
 /** K-GEOH3D57 L12, màn cờ TẮT (đang dùng): công cụ "Đo dài" từ B xuống SD vẽ chân trùng S và ghi 6 cm = SB. */
-test('HKN-50 cờ tắt: đo từ B tới SD không cho biết góc ASC vuông', async ({ page, request }) => {
+test('HKN-50 cờ tắt: đo từ B tới SD không lộ góc đề hỏi', async ({ page, request }) => {
   await signIn(page, request, '00000000-0000-7000-8000-0000003f');
   await gotoWorkspace(page, '00000000-0000-7000-8000-0000003f0350');
   await tool(page, 'length');
@@ -527,7 +527,7 @@ test('HKN-50 cờ tắt: đo từ B tới SD không cho biết góc ASC vuông',
  * K-GEOH3D67 L13 (đóng ở K-GEOH3D69): tiếp diện cũng là phép vuông góc, đề góc đường–đường phải khoá.
  * Mặt cầu tâm A qua S, "Mặt tiếp xúc" tại S, rồi "Giao điểm" của AC với mặt đó: màn báo "đó là C", tức SC ⊥ SA.
  */
-test('HKN-50: tiếp diện tại S không cho biết góc ASC vuông', async ({ page, request }) => {
+test('HKN-50: tiếp diện tại S không lộ góc đề hỏi', async ({ page, request }) => {
   await openLocked(page, request, '3f50');
   const clear = async () => {
     await page.keyboard.press('Escape');
@@ -556,6 +556,63 @@ test('HKN-50: tiếp diện tại S không cho biết góc ASC vuông', async ({
   // từ chối ngay: không có mặt nào để giao với AC, nên không còn câu "đó là C"
   await expect(toast(page)).toContainText('đang khoá');
   expect((await snap(page)).planes).toHaveLength(0);
+});
+
+/**
+ * K-GEOH3D70 L14: nút "Hình chiếu lên mặt" hạ hai chân (bị khoá) rồi vẫn tự tính chân và nối hai điểm sẵn có, không báo gì.
+ * Năm thao tác (trung điểm AD, đối xứng B, mặt SAB′, đoạn CB′, bấm nút): màn vẽ đoạn SB′, lộ góc đề hỏi. `test.fail`: lỗ đang mở.
+ */
+test.fail('HKN-50: hình chiếu đoạn lên mặt không vẽ gì khi phép vuông góc đang khoá', async ({ page, request }) => {
+  await openLocked(page, request, '3f50');
+  const clear = async () => {
+    await page.keyboard.press('Escape');
+    while (await page.getByTestId('viewer-picked-0').isVisible()) await page.getByTestId('viewer-picked-0').click();
+    await settled(page);
+  };
+  const names = async () => (await snap(page)).points.map((p) => p.name);
+  const joined = async (a: string, b: string) => (await snap(page)).edges.some((e) => e.ends.includes(a) && e.ends.includes(b));
+
+  await clear();
+  const snapshot = (await snap(page)).points;
+  await act(page, ['A', 'D'], 'mid'); // trung điểm AD
+  const mid = (await snap(page)).points.find((p) => p.name === 'M')!;
+  const [a, d] = ['A', 'D'].map((n) => snapshot.find((p) => p.name === n)!.pos);
+  expect(mid.pos, 'M là trung điểm AD').toEqual(a!.map((v, i) => (v + d![i]!) / 2));
+  await clear();
+  await act(page, ['B', 'M'], 'mirror'); // B qua M
+  const x = (await names()).at(-1)!;
+  await clear();
+  await tool(page, 'plane');
+  for (const p of ['S', 'A', x]) await tapPoint(page, p);
+  await expect.poll(async () => (await snap(page)).planes.length).toBe(1);
+  await clear();
+  await tool(page, 'segment');
+  for (const p of ['C', x]) await tapPoint(page, p);
+  await expect.poll(() => joined('C', x)).toBe(true);
+  expect(await joined('S', x), 'trước khi bấm chưa có đoạn S' + x).toBe(false);
+  await clear();
+  await page.getByTestId('viewer-bar-params').click();
+  const tab = page.getByTestId('viewer-tab-objects');
+  if (await tab.isVisible()) await tab.click();
+  await page.getByTestId('viewer-objects').locator('li').filter({ hasText: /mặt/i }).last().locator('button.h3d-object').click();
+  const close = page.getByTestId('viewer-sheet-close');
+  if (await close.isVisible()) await close.click();
+  await settled(page);
+  // đoạn CB′ bị cạnh khác đè một phần: chạm đúng chỗ chỉ có nó
+  const s = await snap(page);
+  const cx = s.edges.find((e) => e.ends.includes('C') && e.ends.includes(x))!;
+  const [from, to] = cx.screen as [XY, XY];
+  const spot = [0.5, 0.6, 0.7, 0.8, 0.3, 0.2, 0.4]
+    .map((t) => [from[0]! + (to[0]! - from[0]!) * t, from[1]! + (to[1]! - from[1]!) * t])
+    .find((q) => s.edges.every((o) => o.id === cx.id || segDist(q, o.screen[0]!, o.screen[1]!) > 13) && s.points.every((o) => Math.hypot(o.screen[0]! - q[0]!, o.screen[1]! - q[1]!) > 20));
+  expect(spot, 'chỗ chạm riêng trên đoạn').toBeTruthy();
+  await page.mouse.click(spot![0]!, spot![1]!);
+  await expect(page.locator('[data-testid^="viewer-picked-"]').filter({ hasText: x }), 'đang chọn mặt (SAB′) và đoạn CB′').toHaveCount(2);
+  await page.getByTestId('viewer-tool-shadow').click({ timeout: 5_000 });
+  await settled(page);
+  await page.screenshot({ path: test.info().outputPath('l14-sau-khi-bam.png') });
+  expect(await joined('S', x), 'đoạn hình chiếu S' + x + ' không được vẽ').toBe(false);
+  await expect(toast(page)).toContainText('đang khoá');
 });
 
 /** K-GEOH3D69: kéo đỉnh S lên cao, thả tay: mọi đỉnh còn trong khung (trước đây C ra ngoài, chạm không được). */

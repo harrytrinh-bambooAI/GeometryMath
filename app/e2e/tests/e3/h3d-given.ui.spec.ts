@@ -1,6 +1,6 @@
 import { signInPage } from '../e1/e1.ts';
 import { expect, test } from '../../support/fixtures.ts';
-import { openWorkspace, snap, tapEdge, tapPoint, waitScene } from './e3.ts';
+import { openWorkspace, settled, snap, tapEdge, tapPoint, waitScene } from './e3.ts';
 
 /** H2-08: bảng "Đặt theo đề" sau cờ `geo.h3d`. */
 test.beforeEach(async ({ page }) => {
@@ -18,6 +18,7 @@ for (const [w, h] of [[390, 844], [1024, 768], [1366, 768]] as const) {
     const height = async () => (await snap(page)).points.find((p) => p.name === 'S')!.pos[2]!;
     const before = await height();
     const add = async (edge: string, value: string) => {
+      await settled(page); // chạm khi khung vẽ còn đổi cỡ thì toạ độ đọc trước bị cũ
       await tapEdge(page, edge);
       await expect(page.getByTestId('viewer-given-target')).toHaveText(`${edge} =`);
       await page.getByTestId('viewer-given-value').fill(value);
