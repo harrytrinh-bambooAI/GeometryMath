@@ -122,7 +122,7 @@ export interface Item {
   val: Val | null;
   def: Def;
 }
-function kindOf(def: Def): Kind | null {
+export function kindOf(def: Def): Kind | null {
   switch (def.t) {
     case 'xyz':
       return 'point';
@@ -131,11 +131,26 @@ function kindOf(def: Def): Kind | null {
     case 'vecOp':
       return 'vector';
     case 'lineEq':
+    case 'line2':
+    case 'seg':
+    case 'lineThrough':
+    case 'meetPP':
       return 'line';
     case 'planeEq':
+    case 'by3':
+    case 'planeThrough':
+    case 'bisector':
+    case 'tangentPlane':
       return 'plane';
     case 'sphere':
+    case 'sphereOf':
       return 'sphere';
+    case 'centroid':
+    case 'foot':
+    case 'mirror':
+    case 'meetLP':
+    case 'centerOf':
+      return 'point';
     default:
       return null;
   }
@@ -155,7 +170,7 @@ export function items(doc: Doc): Item[] {
 const POINT_NAMES = ['M', 'N', 'P', 'Q', 'E', 'F', 'G', 'H', 'K'];
 const NAMES: Record<Kind, string[]> = { point: POINT_NAMES, vector: ['u', 'v', 'w', 'a', 'b', 'c'], line: ['d', 'Δ'], plane: ['P', 'Q', 'R'], sphere: ['S'] };
 const used = (doc: Doc, kind: Kind) => new Set([...(kind === 'point' ? ['O'] : []), ...doc.steps.flatMap((s) => (s.name && kindOf(s.def) === kind ? [s.name] : []))]);
-function freeName(doc: Doc, kind: Kind, wanted = NAMES[kind]): string {
+export function freeName(doc: Doc, kind: Kind, wanted = NAMES[kind]): string {
   const taken = used(doc, kind);
   const free = wanted.find((n) => !taken.has(n));
   if (free) return free;
@@ -228,6 +243,15 @@ export function renameItem(doc: Doc, id: Id, name: string): Doc | string {
 }
 
 // ------------------------------------------------------------------ đọc số của vật
+/** Mặt nhập bằng phương trình giữ đúng hệ số đã gõ; mặt dựng ra lấy từ pháp tuyến đơn vị. */
+const abcdOf = (def: Def, v: Extract<Val, { kind: 'plane' }>): [number, number, number, number] =>
+  def.t === 'planeEq' ? def.abcd : [v.plane.n[0], v.plane.n[1], v.plane.n[2], -v.plane.d];
+/** Pháp tuyến gọn, đọc lại từ chính phương trình đã viết. */
+function normalOf(abcd: [number, number, number, number]): Vec3 {
+  const p = parsePlane(planeText(abcd).full);
+  return p.ok ? [p.v.abcd[0], p.v.abcd[1], p.v.abcd[2]] : [abcd[0], abcd[1], abcd[2]];
+}
+
 export interface Row {
   label: string;
   text: string;
@@ -259,20 +283,23 @@ export function describe(doc: Doc, id: Id, lock: LockState): { title: string; ro
       row('Cách tính', def.op === 'cross' ? `[${a}, ${b}]` : `${a} ${def.op.kv < 0 ? '−' : '+'} ${b}`);
     }
   }
-  if (v.kind === 'plane' && def.t === 'planeEq') {
-    row('Phương trình', show(planeText(def.abcd)));
-    row('Vectơ pháp tuyến', triple([def.abcd[0], def.abcd[1], def.abcd[2]]));
+  if (v.kind === 'plane') {
+    const abcd = abcdOf(def, v);
+    row('Phương trình', show(planeText(abcd)));
+    row('Vectơ pháp tuyến', triple(def.t === 'planeEq' ? [abcd[0], abcd[1], abcd[2]] : normalOf(abcd)));
   }
-  if (v.kind === 'line' && def.t === 'lineEq') {
-    const t = lineText(def.at, def.dir);
+  if (v.kind === 'line') {
+    const [from, dir] = def.t === 'lineEq' ? [def.at, def.dir] : [v.a, sub(v.b, v.a)];
+    const t = lineText(from, dir);
+    if (v.ext === 'segment') row('Độ dài', number(length(dir)));
     row('Tham số', show(t.param));
     if (t.symmetric) row('Chính tắc', show(t.symmetric));
-    row('Vectơ chỉ phương', triple(def.dir));
+    row('Vectơ chỉ phương', triple(dir));
   }
-  if (v.kind === 'surface' && def.t === 'sphere') {
+  if (v.kind === 'surface') {
     const { center, radius } = v.surface as { center: Vec3; radius: number };
     const t = sphereText(center, radius);
-    row('Tâm', show(pointText(def.c === ORIGIN ? 'O' : nameOf(def.c), center)));
+    row('Tâm', show(pointText(def.t !== 'sphere' ? '' : def.c === ORIGIN ? 'O' : nameOf(def.c), center)));
     row('Bán kính', number(radius));
     row('Phương trình', show(t.standard));
     row('Khai triển', show(t.expanded));
@@ -287,8 +314,8 @@ export function brief(it: Item, lock: LockState): string {
   const def = it.def;
   if (v.kind === 'point') return triple(v.pos);
   if (v.kind === 'vector') return triple(sub(v.to, v.from));
-  if (def.t === 'planeEq') return show(planeText(def.abcd));
-  if (def.t === 'lineEq') return show(lineText(def.at, def.dir).param);
+  if (v.kind === 'plane') return show(planeText(abcdOf(def, v)));
+  if (v.kind === 'line') return show(lineText(def.t === 'lineEq' ? def.at : v.a, def.t === 'lineEq' ? def.dir : sub(v.b, v.a)).param);
   if (v.kind !== 'surface') return '';
   const { center, radius } = v.surface as { center: Vec3; radius: number };
   return show(sphereText(center, radius).standard);

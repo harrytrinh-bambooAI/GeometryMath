@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.08 · 2026-12-31
+Phiên bản: v1.09 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -113,6 +113,23 @@ Số để viết test: tam giác vuông A(0;0) B(4;0) C(0;3): tâm nội tiếp
 - Nhận toạ độ tới ±100.000. Thử 3.000 bộ ngẫu nhiên ở cỡ 1, 800 và 100.000: giao điểm và so mặt phẳng trùng đều 0 sai, nên giữ dung sai hiện có.
 - **Nhập phương trình** (`equation.ts`): mặt phẳng bốn ô A, B, C, D; đường thẳng một điểm và một vectơ chỉ phương; cầu tâm và bán kính, hoặc a, b, c, d của dạng khai triển. Ô dán nhận `2x − y + 2z − 5 = 0`, dạng tham số, dạng chính tắc. Lỗi: "Vectơ pháp tuyến phải khác 0", "Vectơ chỉ phương phải khác 0", "Phương trình này không phải mặt cầu vì R² = −3".
 - **Đọc phương trình:** nhân về hệ số nguyên nhỏ nhất khi được (mẫu ≤ 12), hệ số khác 0 đầu tiên dương. Không được thì hai chữ số thập phân.
+#### 2.6b Phép dựng theo vật đang chọn trong Oxyz (K-GEOH3D63, `oxyzBuild.ts`)
+Phép dựng dùng lại nhánh của `doc.ts`; chỉ thêm `{ t: 'line2'; a; b }` (đường thẳng qua hai điểm). Nền trống lấy đoạn lấy hướng dài 10.
+
+| Đang chọn | Dựng (nhánh `Def`) | Số đọc trên thẻ |
+|---|---|---|
+| Hai điểm | trung điểm (`centroid`), đoạn (`seg`), đường thẳng (`line2`), vectơ (`vec`), mặt trung trực (`bisector`), cầu đường kính (`centroid` + `sphere` qua điểm), đối xứng (`mirror`) | khoảng cách, trung điểm, toạ độ vectơ |
+| Ba điểm | mặt phẳng (`by3`), trọng tâm (`centroid`), ba cạnh (`seg`) | diện tích, ba góc, trọng tâm, phương trình |
+| Bốn điểm | cầu ngoại tiếp (`sphereOf`), sáu cạnh | đồng phẳng hay không, thể tích, tâm và R |
+| Điểm + đường | hình chiếu (`foot`), đối xứng, đường song song / vuông góc (`lineThrough`), mặt vuông góc (`planeThrough`) | vị trí, khoảng cách |
+| Điểm + mặt | hình chiếu, đối xứng, mặt song song, đường vuông góc | vị trí, khoảng cách |
+| Đường + mặt | giao điểm (`meetLP`), mặt chứa đường và vuông góc mặt | giao điểm, góc |
+| Hai mặt | giao tuyến (`meetPP`) | giao tuyến (tham số), góc |
+| Điểm + mặt cầu | mặt tiếp xúc (`tangentPlane`) | vị trí |
+| Mặt + mặt cầu | tâm đường tròn giao (`foot`) | tâm và bán kính đường tròn (đường tròn tự vẽ) |
+
+Gõ tắt: `(ABC)`, `mp(ABC)`, `M là trung điểm AB`, `G là trọng tâm ABC`, `H là hình chiếu của A lên (P)`, `A đối xứng qua (P)`, `d(A, (P))`, `S(ABC)`, `V(ABCD)`. Toàn điểm thì chọn được tới bốn vật, còn lại hai. Khoá: không phép, không số.
+
 ### 2.7 Đã đồng ý cho `doc.ts` sau khi có phần toán đợt 2 (chưa sửa mã, làm khi nối màn)
 - `triFoot.what` thêm `'bisExt'` (phân giác ngoài). Tam giác cân tại đỉnh đó thì không có chân (`parallel`).
 - `centerOf` chỉ nhận mặt có tâm (hình bình hành, đa giác đều); tam giác thường dùng trọng tâm hoặc tâm đường tròn (`no-center`).
@@ -478,6 +495,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.09 | 2026-12-31 | Mục 2.6b: bảng phép dựng và gõ tắt trong Oxyz (K-GEOH3D63) | (Dev FE) Hank |
 | v1.08 | 2026-12-31 | Mục 5.5b: đề góc đường–đường khoá mọi phép vuông góc theo loại (L11, L12, K-GEOH3D59), bỏ luật theo cặp cho loại đề này; ghi phần chấp nhận | (Dev FE) Mason |
 | v1.07 | 2026-12-31 | Mục 5.5b: khoá phép vuông góc trên cặp đang hỏi (L10), đoạn trên đường sinh (L9), diện tích thiết diện; bảng theo phép dựng (K-GEOH3D55) | (Dev FE) Mason |
 | v1.06 | 2026-12-31 | Mục 5.5b viết lại: ẩn theo loại, bỏ so giá trị, lỗ L8 (K-GEOH3D52) | (Dev FE) Mason |

@@ -65,7 +65,8 @@ export function Scene({ proj, frame, items: all, picked, guides }: { proj: Proje
   const lines = shown.flatMap((it) => {
     const v = it.val!;
     if (v.kind !== 'line') return [];
-    const ends = clipToSphere(v.a, [v.b[0] - v.a[0], v.b[1] - v.a[1], v.b[2] - v.a[2]], frame);
+    // đoạn thẳng chỉ vẽ đúng hai đầu; đường thẳng vẽ hết khung
+    const ends: [Vec3, Vec3] | null = v.ext === 'segment' ? [v.a, v.b] : clipToSphere(v.a, [v.b[0] - v.a[0], v.b[1] - v.a[1], v.b[2] - v.a[2]], frame);
     return ends ? [{ it, ends }] : [];
   });
   const vectors = shown.flatMap((it) => (it.val!.kind === 'vector' ? [{ it, from: it.val!.from, to: it.val!.to }] : []));
@@ -80,7 +81,8 @@ export function Scene({ proj, frame, items: all, picked, guides }: { proj: Proje
   };
   for (const { it, pos } of points) ask(it.id, at(pos), it.label, it.id);
   for (const { it, from, to } of vectors) ask(it.id, at([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2]), it.label, it.id, 'ox-vname');
-  for (const { it, ends } of lines) ask(it.id, at(ends[1]), it.label, it.id);
+  // đoạn: tên hai đầu đã nằm trên hai điểm
+  for (const { it, ends } of lines) if ((it.val as { ext: string }).ext !== 'segment') ask(it.id, at(ends[1]), it.label, it.id);
   for (const { it, poly } of planes) ask(it.id, poly.map(at).reduce((a, b) => (b.y < a.y ? b : a)), it.label, it.id);
   for (const { it, center, radius } of balls) {
     const c = at(center);

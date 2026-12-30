@@ -2,7 +2,7 @@
  * Phép dựng theo toạ độ (đợt 2b; TECH-HINH-3D mục 2.5): điểm, vectơ, đường, mặt nhập bằng số. Thuần. Mặt cầu dùng
  * phép `sphere` đã có (tâm là một điểm).
  */
-import { add, norm, scale, type Vec3 } from './geometry.ts';
+import { add, norm, scale, sub, type Vec3 } from './geometry.ts';
 import { combine, crossVector } from './vectors.ts';
 import type { Id, Val, Why } from './doc.ts';
 
@@ -12,15 +12,18 @@ export type OxyzDef =
   /** Vectơ theo toạ độ, đặt tại `from` (không có: tại gốc). */
   | { t: 'vecXyz'; from?: Id; v: Vec3 }
   | { t: 'vecOp'; u: Id; v: Id; op: { ku: number; kv: number } | 'cross' }
+  /** Đường thẳng qua hai điểm. */
+  | { t: 'line2'; a: Id; b: Id }
   | { t: 'lineEq'; at: Vec3; dir: Vec3 }
   | { t: 'planeEq'; abcd: [number, number, number, number] };
 
-const OXYZ: ReadonlySet<string> = new Set<OxyzDef['t']>(['xyz', 'vec', 'vecXyz', 'vecOp', 'lineEq', 'planeEq']);
+const OXYZ: ReadonlySet<string> = new Set<OxyzDef['t']>(['xyz', 'vec', 'vecXyz', 'vecOp', 'line2', 'lineEq', 'planeEq']);
 export const isOxyz = (def: { t: string }): def is OxyzDef => OXYZ.has(def.t);
 
 export function oxyzRefs(def: OxyzDef): Id[] {
   switch (def.t) {
     case 'vec':
+    case 'line2':
       return [def.a, def.b];
     case 'vecXyz':
       return def.from === undefined ? [] : [def.from];
@@ -56,6 +59,12 @@ export function evalOxyz(def: OxyzDef, vals: Val[]): { ok: true; v: Val } | { ok
       if (def.op !== 'cross') return ok({ kind: 'vector', ...combine(u, v, def.op.ku, def.op.kv) });
       const c = crossVector(u, v);
       return c.ok ? ok({ kind: 'vector', ...c.v }) : fail(c.why);
+    }
+    case 'line2': {
+      const a = point(0);
+      const b = point(1);
+      if (!a || !b) return fail('parent');
+      return norm(sub(b, a)) > 0 ? ok({ kind: 'line', a, b, ext: 'line' }) : fail('same');
     }
     case 'lineEq':
       return norm(def.dir) > 0 ? ok({ kind: 'line', a: def.at, b: add(def.at, def.dir), ext: 'line' }) : fail('same');

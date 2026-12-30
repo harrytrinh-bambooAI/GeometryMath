@@ -21,7 +21,8 @@ function content(doc: Doc): Array<[Vec3, number]> {
     if (v.kind === 'point') out.push([v.pos, 0]);
     if (v.kind === 'vector') out.push([v.from, 0], [v.to, 0]);
     if (v.kind === 'plane') out.push([scale(v.plane.n, v.plane.d), 0]);
-    if (v.kind === 'line') {
+    if (v.kind === 'line' && v.ext === 'segment') out.push([v.a, 0], [v.b, 0]);
+    else if (v.kind === 'line') {
       const d = unit(sub(v.b, v.a));
       out.push([sub(v.a, scale(d, dot(v.a, d))), 0]);
     }

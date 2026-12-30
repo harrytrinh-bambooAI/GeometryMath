@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, PointerEvent as RPointerEvent } from 'react';
 import { tid } from '../testid.ts';
 import { DEFAULT_VIEW, makeProjector, rotateBy, twoFinger, zoomAround, type Projector, type ViewState } from './camera.ts';
@@ -7,6 +7,7 @@ import type { Vec3 } from './geometry.ts';
 import { commit, canRedo, canUndo, redo, startHistory, undo, type History } from './history.ts';
 import { addOp, brief, compare, describe, emptySpace, items, renameItem, submit, type DragMode, type Kind, type Op, type Sent } from './oxyz.ts';
 import { loadSpace, saveSpace } from './oxyzDraft.ts';
+import { actions, apply as build, command, readings } from './oxyzBuild.ts';
 import { dragStep } from './oxyzDraw.ts';
 import { colorOf, Scene } from './OxyzScene.tsx';
 import { dragPoint, frameOf, nextFrame, type Frame } from './oxyzView.ts';
@@ -29,6 +30,9 @@ const EXAMPLES: Array<[string, string]> = [
   ['Mặt phẳng', '2x − y + 2z − 5 = 0'],
   ['Đường thẳng', 'x = 1 + 2t; y = −t; z = 3'],
   ['Mặt cầu', '(x − 1)² + y² + (z + 2)² = 9'],
+  ['Mặt qua 3 điểm', '(ABC)'],
+  ['Trung điểm', 'M là trung điểm AB'],
+  ['Khoảng cách', 'd(A, (P))'],
 ];
 const DRAG_MODES: Array<[DragMode, string]> = [['xy', 'Oxy'], ['xz', 'Oxz'], ['yz', 'Oyz'], ['x', 'x'], ['y', 'y'], ['z', 'z']];
 const OPS: Record<Op, string> = { sum: 'Vẽ tổng', diff: 'Vẽ hiệu', cross: 'Vẽ tích có hướng' };
@@ -60,6 +64,8 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
   const [viewsOpen, setViewsOpen] = useState(false);
   const [rotateOnly, setRotateOnly] = useState(false);
   const [mode, setMode] = useState<DragMode>('xy');
+  /** Câu trả lời của lệnh đo đã gõ, ví dụ "d(A, (P)) = 3". */
+  const [answer, setAnswer] = useState('');
   const [renaming, setRenaming] = useState<{ id: Id; name: string } | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const sideRef = useRef<HTMLDivElement | null>(null);
@@ -103,7 +109,15 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
     };
   }, []);
 
-  const choose = useCallback((id: Id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id].slice(-2))), []);
+  // toàn điểm thì giữ tới bốn (tam giác, tứ diện); có vật khác thì giữ hai vật chạm sau cùng
+  const choose = (id: Id) => {
+    setAnswer('');
+    setPicked((p) => {
+      if (p.includes(id)) return p.filter((x) => x !== id);
+      const next = [...p, id];
+      return next.slice(next.every((x) => all.find((i) => i.id === x)?.kind === 'point') ? -4 : -2);
+    });
+  };
 
   // ---------------------------------------------------------------- nhập
   const send = (r: Sent, from: string) => {
@@ -114,6 +128,7 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
       return false;
     }
     setError(null);
+    setAnswer('');
     record(r.doc);
     setPicked([r.select]);
     setSaid(`Đã thêm ${items(r.doc).find((i) => i.id === r.select)?.label ?? ''}.`);
@@ -121,7 +136,21 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
   };
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (send(submit(past.present, text, lock), text)) setText('');
+    const said = command(past.present, text, lock);
+    if (!said) {
+      if (send(submit(past.present, text, lock), text)) setText('');
+      return;
+    }
+    if (!said.ok) {
+      send(said, text);
+      return;
+    }
+    setError(null);
+    if (said.doc !== past.present) record(said.doc);
+    setPicked(said.pick);
+    setAnswer(said.said);
+    setSaid(said.said);
+    setText('');
   };
   const insert = (piece: string) => {
     const el = inputRef.current;
@@ -198,7 +227,10 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
       choose(p.oid);
       // chạm trên hình: đưa bảng việc làm được vào tầm mắt
       if (sideRef.current) sideRef.current.scrollTop = 0;
-    } else setPicked([]);
+    } else {
+      setPicked([]);
+      setAnswer('');
+    }
   };
   const onCancel = (e: RPointerEvent) => {
     pointers.current.delete(e.pointerId);
@@ -209,6 +241,8 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
   const onePoint = chosen.length === 1 && all.find((i) => i.id === chosen[0])?.def.t === 'xyz';
   const single = chosen.length === 1 ? describe(doc, chosen[0]!, lock) : null;
   const pair = chosen.length === 2 ? compare(doc, chosen[0]!, chosen[1]!, lock) : null;
+  const todo = actions(doc, chosen, lock);
+  const facts = single?.rows ?? [...(pair?.rows ?? []), ...readings(doc, chosen, lock)];
   const label = (id: Id) => all.find((i) => i.id === id)?.label ?? '';
 
   return (
@@ -294,6 +328,32 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
 
       <div className="ox-side" ref={sideRef}>
         <p className={said.startsWith('Đã xoá') ? 'small muted ox-said' : 'sr-only'} role="status">{said}</p>
+        {(todo.length > 0 || (pair && pair.ops.length > 0)) && (
+          <div className="ox-row ox-todo" role="group" aria-label="Việc làm được" data-testid={T('todo')}>
+            {todo.map((a) => (
+              <button key={a.key} type="button" className="btn ghost" data-testid={T('do', a.key)} onClick={() => send(build(past.present, chosen, a.key, lock), '')}>{a.label}</button>
+            ))}
+            {pair?.ops.map((op) => (
+              <button key={op} type="button" className="btn ghost" data-testid={T('op', op)} onClick={() => send(addOp(past.present, chosen[0]!, chosen[1]!, op, lock), '')}>{OPS[op]}</button>
+            ))}
+          </div>
+        )}
+        {answer && chosen.length > 0 && <p className="ox-answer" data-testid={T('answer')}>{answer}</p>}
+        {chosen.length > 0 && (
+          <section className="card ox-info" data-testid={T('info')} aria-live="polite">
+            <h3>{single ? single.title : chosen.map(label).join(' và ')}</h3>
+            {!open ? <p>Đang khoá.</p> : null}
+            <dl>
+              {facts.map((r) => (
+                <div key={r.label}>
+                  <dt>{r.label}</dt>
+                  <dd>{r.text}</dd>
+                </div>
+              ))}
+            </dl>
+            {open && chosen.length === 2 && !pair && todo.length === 0 && <p>Hai vật này không so được. Em chọn hai vectơ, hoặc hai vật không phải vectơ.</p>}
+          </section>
+        )}
         <div className="ox-row">
           <button type="button" className="btn ghost" disabled={!canUndo(past)} onClick={() => apply(undo(past))} data-testid={T('undo')}>Hoàn tác</button>
           <button type="button" className="btn ghost" disabled={!canRedo(past)} onClick={() => apply(redo(past))} data-testid={T('redo')}>Làm lại</button>
@@ -306,6 +366,9 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
           >
             Xoá hết
           </button>
+          {chosen.length > 0 && (
+            <button type="button" className="btn ghost" onClick={() => (setPicked([]), setAnswer(''))} data-testid={T('unpick')}>Bỏ chọn</button>
+          )}
         </div>
         {onePoint && open && (
           <div className="ox-drags" role="group" aria-label="Kéo điểm theo" data-testid={T('drags')}>
@@ -314,28 +377,6 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
               <button key={m} type="button" className="btn ghost" aria-pressed={mode === m} onClick={() => setMode(m)} data-testid={T('drag', m)}>{name}</button>
             ))}
           </div>
-        )}
-        {chosen.length > 0 && (
-          <section className="card ox-info" data-testid={T('info')} aria-live="polite">
-            <h3>{single ? single.title : chosen.map(label).join(' và ')}</h3>
-            {!open ? <p>Đang khoá.</p> : null}
-            {pair && pair.ops.length > 0 && (
-              <div className="ox-row">
-                {pair.ops.map((op) => (
-                  <button key={op} type="button" className="btn ghost" data-testid={T('op', op)} onClick={() => send(addOp(past.present, chosen[0]!, chosen[1]!, op, lock), '')}>{OPS[op]}</button>
-                ))}
-              </div>
-            )}
-            <dl>
-              {(single?.rows ?? pair?.rows ?? []).map((r) => (
-                <div key={r.label}>
-                  <dt>{r.label}</dt>
-                  <dd>{r.text}</dd>
-                </div>
-              ))}
-            </dl>
-            {open && chosen.length === 2 && !pair && <p>Hai vật này không so được. Em chọn hai vectơ, hoặc hai vật không phải vectơ.</p>}
-          </section>
         )}
         {all.length === 0 ? (
           <p className="muted" data-testid={T('empty')}>Chưa có vật nào. {open ? 'Em nhập vào ô phía trên.' : ''}</p>
@@ -363,8 +404,8 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
                   <>
                     <button type="button" className="btn ghost ox-name" aria-pressed={chosen.includes(it.id)} onClick={() => choose(it.id)} data-testid={T('pick', it.id)}>
                       <span className="ox-swatch" style={colorOf(it.id)} aria-hidden="true" />
-                      <span>{`${KINDS[it.kind]} ${it.label}`}</span>{' '}
-                      <span className="ox-brief">{brief(it, lock)}</span>
+                      <span>{`${it.def.t === 'seg' ? 'Đoạn' : KINDS[it.kind]} ${it.label}`}</span>{' '}
+                      <span className="ox-brief">{it.val ? brief(it, lock) : '(không còn xác định)'}</span>
                       {it.hidden && <span className="ox-brief">(ẩn)</span>}
                     </button>
                     {chosen.includes(it.id) && (
@@ -380,8 +421,10 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
                           {it.hidden ? 'Hiện' : 'Ẩn'}
                         </button>
                         <button type="button" className="btn ghost" aria-label={`Xoá ${it.label}`} onClick={() => {
-                          record(remove(past.present, it.id).doc);
-                          setSaid(`Đã xoá ${it.label}. Bấm Hoàn tác để lấy lại.`);
+                          const gone = remove(past.present, it.id);
+                          record(gone.doc);
+                          const more = gone.removed.length - 1;
+                          setSaid(`Đã xoá ${it.label}${more ? ` và ${more} vật dựng từ nó` : ''}. Bấm Hoàn tác để lấy lại.`);
                         }} data-testid={T('delete', it.id)}
                         >
                           Xoá

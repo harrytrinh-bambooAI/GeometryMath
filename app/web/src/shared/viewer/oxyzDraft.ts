@@ -27,7 +27,20 @@ const nums = <N extends number>(x: unknown, n: N): number[] => {
 };
 const vec = (x: unknown) => nums(x, 3) as [number, number, number];
 
+const nOf = (x: string[], n: number) => {
+  need(x.length === n);
+  return x;
+};
+const rel = (x: unknown) => {
+  need(x === 'par' || x === 'perp');
+  return x;
+};
+
 function cleanDef(d: Raw, ref: (x: unknown) => string): Def {
+  const refs = (x: unknown) => {
+    need(Array.isArray(x) && x.length <= 8);
+    return x.map(ref);
+  };
   switch (d.t) {
     case 'xyz':
       return { t: d.t, at: vec(d.at) };
@@ -43,8 +56,38 @@ function cleanDef(d: Raw, ref: (x: unknown) => string): Def {
       return { t: d.t, at: vec(d.at), dir: vec(d.dir) };
     case 'planeEq':
       return { t: d.t, abcd: nums(d.abcd, 4) as [number, number, number, number] };
-    case 'sphere':
-      return { t: d.t, c: ref(d.c), by: { r: num((d.by as Raw).r) } };
+    case 'sphere': {
+      const by = d.by as Raw;
+      return { t: d.t, c: ref(d.c), by: by.through === undefined ? { r: num(by.r) } : { through: ref(by.through) } };
+    }
+    case 'sphereOf':
+      need(d.what === 'circum');
+      return { t: d.t, of: refs(d.of), what: 'circum' };
+    case 'seg':
+    case 'line2':
+      return { t: d.t, a: ref(d.a), b: ref(d.b) };
+    case 'by3':
+      return { t: d.t, p: nOf(refs(d.p), 3) as [string, string, string] };
+    case 'centroid':
+      return { t: d.t, of: refs(d.of) };
+    case 'foot':
+      return { t: d.t, p: ref(d.p), on: ref(d.on) };
+    case 'mirror':
+      return { t: d.t, p: ref(d.p), over: ref(d.over) };
+    case 'meetLP':
+      return { t: d.t, l: ref(d.l), p: ref(d.p) };
+    case 'centerOf':
+      return { t: d.t, of: ref(d.of) };
+    case 'lineThrough':
+      return { t: d.t, p: ref(d.p), rel: rel(d.rel), to: ref(d.to) };
+    case 'planeThrough':
+      return { t: d.t, rel: rel(d.rel), to: refs(d.to), ...(d.p === undefined ? {} : { p: ref(d.p) }), ...(d.l === undefined ? {} : { l: ref(d.l) }) };
+    case 'bisector':
+      return { t: d.t, a: ref(d.a), b: ref(d.b) };
+    case 'meetPP':
+      return { t: d.t, p1: ref(d.p1), p2: ref(d.p2) };
+    case 'tangentPlane':
+      return { t: d.t, s: ref(d.s), at: ref(d.at) };
     default:
       throw new Error('nháp hỏng');
   }

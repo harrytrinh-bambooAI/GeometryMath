@@ -261,7 +261,8 @@ export function evaluate(doc: Doc, given: ViewerSolid): Map<Id, Res> {
   }
   (solid.surfaces ?? []).forEach((surface, i) => set(`b:s:${i}`, { kind: 'surface', surface }));
   if (doc.base.k === 'empty') set('b:origin', { kind: 'point', pos: [0, 0, 0] });
-  const size = { center: base.center, radius: base.radius };
+  // nền Oxyz trống không có hình nào để lấy cỡ: đoạn lấy hướng dài 10, đủ chữ số khi điểm ở xa
+  const size = doc.base.k === 'empty' ? { center: [0, 0, 0] as Vec3, radius: 10 } : { center: base.center, radius: base.radius };
   for (const s of doc.steps) {
     if (isOxyz(s.def)) {
       const got = inputs(s.id, s.def, out);

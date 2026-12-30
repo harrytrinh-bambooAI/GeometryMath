@@ -177,6 +177,8 @@ function howOf(doc: Doc, s: Step): string {
       return `chân đường vuông góc chung của ${n(d.l1)} và ${n(d.l2)}`;
     case 'centerOf':
       return `tâm của ${n(d.of)}`;
+    case 'line2':
+      return `đường thẳng qua ${n(d.a)}, ${n(d.b)}`;
     case 'lineThrough':
       return `qua ${n(d.p)}, ${d.rel === 'par' ? 'song song' : 'vuông góc'} với ${n(d.to)}`;
     case 'bisector':
