@@ -1,0 +1,722 @@
+{
+ "run_id": "B11-SOAN-v100-cuoi",
+ "phep_do": "soan",
+ "lenh": "soan_cau.v1.06",
+ "system_file": "prompts/out/soan_cau.v1.06.system.txt",
+ "schema_file": "cau.v1_1.schema.json",
+ "tap": "all",
+ "nguon_run": "B11-MOTA-v100-cuoi",
+ "system_sha256": "5aa8971fe7af77a527fe2b7cf41d83c525d7cbaef466b5679dd3d8f4d7997e70",
+ "bench_key": "9f2803ab13cd79599d1dda271b0dea03ad55f19353ba6fef005e445c04c613b3",
+ "bo": "anh",
+ "vi_tri": true,
+ "bo_qua": [
+  {
+   "ma": "I153",
+   "ly_do": "đọc ảnh bảo không phải đề Toán"
+  }
+ ],
+ "tu_anh": true,
+ "mo_ta_canh_bao": {},
+ "bai_mau": {
+  "I061": [
+   "t4-cd1-c18",
+   "l11d5-107",
+   "t4-kn3-c15"
+  ],
+  "I062": [
+   "t4-on9-tn6",
+   "lop11c7-knttvcs-p417-cau84",
+   "l11d5-47"
+  ],
+  "I063": [
+   "t4-on3-tn4",
+   "ck5-g6",
+   "t4-on5-tn4"
+  ],
+  "I064": [
+   "t4-kn2-c13",
+   "l11d6-159",
+   "lop11-047"
+  ],
+  "I065": [
+   "l11d3-85",
+   "lop11-066",
+   "lop11-042"
+  ],
+  "I066": [
+   "t4-cd1-c6",
+   "thithu-2025-dongnai-p1-phanicau8",
+   "l11d6-159"
+  ],
+  "I067": [
+   "lop11c7-pnl-p70-c20",
+   "lop11c7-pnl-p67-c17",
+   "lop11c7-pnl-p73-c25"
+  ],
+  "I068": [
+   "t4-kn3-c6",
+   "t4-ct2-c7",
+   "ck5-v66"
+  ],
+  "I069": [
+   "lop11c7-cdqhvgtk-p528-c81choh",
+   "lop11c7-kda-p56-dng6c6",
+   "l11d5-64"
+  ],
+  "I070": [
+   "l11d5-64",
+   "ck5-v57",
+   "lop11c7-pnl-p197-trcnghimc21"
+  ],
+  "I071": [
+   "t4-on9-tn6",
+   "lop11c7-knttvcs-p417-cau84",
+   "l11d5-28"
+  ],
+  "I072": [
+   "t4-on6-tn5",
+   "t4-cd5-c3",
+   "t4-on7-tn5"
+  ],
+  "I073": [
+   "lop11c7-tt-p8-vd16",
+   "lop11c7-pnl-p13-tluync2",
+   "l11d5-88"
+  ],
+  "I074": [
+   "oxyz-091",
+   "ck5-o16b",
+   "oxyz-005"
+  ],
+  "I075": [
+   "oxd5-8",
+   "oxd5-10",
+   "oxyz-105"
+  ],
+  "I076": [
+   "oxd5-8",
+   "oxd5-10",
+   "oxyz-105"
+  ],
+  "I077": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "I078": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "I079": [
+   "thithu3-34",
+   "oxyz-057",
+   "oxyz-059"
+  ],
+  "I080": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "I081": [
+   "ck5-v56",
+   "lop11-134",
+   "ck5-v82"
+  ],
+  "I082": [
+   "ck5-w4",
+   "ck5-w3",
+   "ck5-w9"
+  ],
+  "I083": [
+   "ck5-w3",
+   "ck5-w4",
+   "ck5-w9"
+  ],
+  "I084": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I085": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I086": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I087": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I088": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "I089": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I090": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "I091": [
+   "oxyz-069",
+   "oxyz-056"
+  ],
+  "I092": [
+   "l11d6-144",
+   "l11d3-96",
+   "l11d6-70"
+  ],
+  "I093": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "I094": [
+   "t4-kn5-c2",
+   "ck5-v35",
+   "l11d9-5"
+  ],
+  "I095": [
+   "l11d8-16",
+   "ck5-v85",
+   "ck5-v65"
+  ],
+  "I096": [
+   "l11d8-16",
+   "ck5-v85",
+   "ck5-v65"
+  ],
+  "I097": [
+   "lop11c7-kddtt4-p403-c50chok",
+   "ck5-v55",
+   "ck5-v49"
+  ],
+  "I098": [
+   "ck5-v52",
+   "l11d8-16",
+   "ck5-v85"
+  ],
+  "I099": [
+   "l11d9-4",
+   "l11d12-51",
+   "lop11c7-kda-p365-c73"
+  ],
+  "I100": [
+   "ck5-v13",
+   "l11d4-103",
+   "l11d8-61"
+  ],
+  "I101": [
+   "l11d14-8",
+   "l11d6-82",
+   "bs1-42"
+  ],
+  "I102": [
+   "l11d14-38",
+   "l11d14-22",
+   "l12d5-27"
+  ],
+  "I103": [
+   "l11d5-29",
+   "l12d5-5",
+   "l12d5-2"
+  ],
+  "I104": [
+   "bs1-38",
+   "l11d5-103",
+   "l11d5-61"
+  ],
+  "I105": [
+   "thithu-2025-chuyenhalong-p2-phanicau10",
+   "t4-on10-tn5",
+   "l11d6-158"
+  ],
+  "I106": [
+   "lop11c7-kda-p56-dng6c8",
+   "lop11c7-kda-p59-dng81loi1c2",
+   "l11d8-16"
+  ],
+  "I107": [
+   "lop11c7-pnl-p153-trcnghimc4",
+   "l11d5-63",
+   "lop11c7-pnl-p158-ngsaic8"
+  ],
+  "I108": [
+   "lop11c7-pnl-p70-c20",
+   "lop11c7-pnl-p67-c17",
+   "lop11c7-pnl-p73-c25"
+  ],
+  "I109": [
+   "l12d4-13",
+   "l12d4-10",
+   "t4-ct4-c21"
+  ],
+  "I110": [
+   "l11d5-31",
+   "lop11-115",
+   "lop11-102"
+  ],
+  "I111": [
+   "l11d11-8",
+   "t4-on8-tn3",
+   "l11d4-88"
+  ],
+  "I112": [
+   "lop11c7-pnl-p160-ngsaic14",
+   "lop11c7-pnl-p158-ngsaic8",
+   "t4-on9-tn6"
+  ],
+  "I113": [
+   "l12d5-26",
+   "lop11c7-pnl-p183-vd30",
+   "lop11c7-tt-p93-vd77"
+  ],
+  "I114": [
+   "thithu-2025-nghean1-p2-phanicau11",
+   "t4-ct3-c10",
+   "t4-cd8-c12"
+  ],
+  "I115": [
+   "t4-kn5-c21",
+   "t4-kn3-c13",
+   "l12d5-15"
+  ],
+  "I116": [
+   "t4-cd4-c14",
+   "cd6-ct43-60",
+   "l11d6-68"
+  ],
+  "I117": [
+   "l11d6-83",
+   "l11d5-116",
+   "t4-ct4-c18"
+  ],
+  "I118": [
+   "lop11-183",
+   "lop11c7-pnl-p70-c20",
+   "lop11-085"
+  ],
+  "I119": [
+   "l11d8-3",
+   "l11d11-8",
+   "l11d6-83"
+  ],
+  "I120": [
+   "lop11c7-pnl-p163-trlingnc8",
+   "t4-cd1-c5",
+   "lop11c7-pnl-p162-ngsaic22"
+  ],
+  "I121": [
+   "bs1-38",
+   "l11d5-103",
+   "l11d5-61"
+  ],
+  "I122": [
+   "thithu-2025-binhphuoc2-p2-phanicau10",
+   "t4-cd10-c9",
+   "t4-ct2-c11"
+  ],
+  "I123": [
+   "bs1-38",
+   "l11d5-103",
+   "l11d5-61"
+  ],
+  "I124": [
+   "l11d5-89",
+   "l11d5-83",
+   "l11d5-88"
+  ],
+  "I125": [
+   "lop11c7-kda-p53-phn1c2",
+   "lop11c7-pnl-p183-vd30",
+   "lop11c7-tt-p93-vd77"
+  ],
+  "I126": [
+   "cd6-bgss59-208",
+   "lop11-145",
+   "cd6-ss3-118"
+  ],
+  "I127": [
+   "l11d4-75",
+   "l11d4-76",
+   "l11d6-72"
+  ],
+  "I128": [
+   "lop11-102",
+   "l11d8-55",
+   "l11d8-56"
+  ],
+  "I129": [
+   "ck5-v48",
+   "ck5-v44",
+   "ck5-v60"
+  ],
+  "I130": [
+   "l11d5-95",
+   "l11d4-168",
+   "l11d4-196"
+  ],
+  "I131": [
+   "cd6-kn183-39",
+   "t4-on3-tn6",
+   "lop11c7-tt-p103-c43"
+  ],
+  "I132": [
+   "lop11c7-pnl-p158-ngsaic8",
+   "lop11c7-pnl-p153-trcnghimc4",
+   "l11d5-63"
+  ],
+  "I133": [
+   "lop11c7-pnl-p160-ngsaic14",
+   "t4-cd8-c13",
+   "l11d5-28"
+  ],
+  "I134": [
+   "ck5-g31",
+   "lop11c7-qhvgtkgp-p91-c14choh",
+   "lop11c7-hoc247-260213-p1-cauhoi"
+  ],
+  "I135": [
+   "l11d5-23",
+   "lop11c7-qhvgtkgp-p91-c14choh",
+   "lop11c7-hoc247-260213-p1-cauhoi"
+  ],
+  "I136": [
+   "l11d5-23",
+   "lop11c7-qhvgtkgp-p91-c14choh",
+   "lop11c7-hoc247-260213-p1-cauhoi"
+  ],
+  "I137": [
+   "t4-on7-tn3",
+   "lop11c7-tt-p17-c39",
+   "lop11c7-pnl-p15-trcnghimc14"
+  ],
+  "I138": [
+   "t4-on5-tn3",
+   "lop11c7-pnl-p15-trcnghimc13",
+   "l11d5-43"
+  ],
+  "I139": [
+   "t4-on9-tn6",
+   "lop11c7-knttvcs-p417-cau84",
+   "lop11c7-cdqhvgtk-p415-c82choh"
+  ],
+  "I140": [
+   "l11d4-196",
+   "l11d4-171",
+   "l11d4-170"
+  ],
+  "I141": [
+   "l11d5-88",
+   "l11d5-78",
+   "lop11c7-pnl-p13-tluync2"
+  ],
+  "I142": [
+   "lop11c7-cdqhvgtk-p271-c25chol",
+   "lop11c7-kpnlq1-p420-c28choh",
+   "l12d5-13"
+  ],
+  "I143": [
+   "lop11-217",
+   "lop11-214",
+   "l11d6-91"
+  ],
+  "I144": [
+   "thithu-2025-chuyenthaibinh-p1-phanicau3",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "I145": [
+   "thithu3-34",
+   "oxyz-057",
+   "oxyz-059"
+  ],
+  "I146": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "I147": [
+   "ck5-w3",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "I148": [
+   "l11d4-86",
+   "l11d5-24",
+   "l12d5-7"
+  ],
+  "I149": [
+   "oxd5-11",
+   "oxd5-22",
+   "oxd5-1"
+  ],
+  "I150": [
+   "ck5-w3",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "I151": [],
+  "I152": [
+   "ck5-w9",
+   "ck5-w3",
+   "ck5-w4"
+  ],
+  "I154": [
+   "l11d11-8",
+   "l11d4-13",
+   "ck5-g36"
+  ],
+  "I155": [
+   "ck5-w3",
+   "ck5-w4",
+   "ck5-w7"
+  ],
+  "I156": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "I157": [
+   "oxd5-8",
+   "oxd5-10",
+   "oxyz-105"
+  ],
+  "I158": [
+   "oxyz-102",
+   "oxd5-26",
+   "oxyz-091"
+  ],
+  "I159": [
+   "oxd5-17",
+   "thithu-2025-chuyenhalong-p3-phaniiicau1",
+   "ck5-o14"
+  ],
+  "I160": [
+   "oxyz-102",
+   "oxd5-26",
+   "oxyz-091"
+  ],
+  "I161": [
+   "ck5-g2",
+   "ck5-g1",
+   "lop11-137"
+  ],
+  "I162": [
+   "t4-on6-tn5",
+   "t4-cd5-c3",
+   "t4-on7-tn5"
+  ],
+  "I163": [
+   "ck5-g35",
+   "t4-on3-tn4",
+   "ck5-g6"
+  ],
+  "I164": [
+   "l11d9-11",
+   "t4-cd1-c5",
+   "lop11c7-pnl-p162-ngsaic22"
+  ],
+  "I165": [
+   "t4-on5-tn3",
+   "lop11c7-tt-p14-c21",
+   "lop11c7-pnl-p15-trcnghimc13"
+  ],
+  "I166": [
+   "t4-on9-tn5",
+   "t4-on7-tn5",
+   "t4-cd5-c3"
+  ],
+  "I167": [
+   "l11d5-36",
+   "t4-on5-tn5",
+   "lop11-120"
+  ],
+  "I168": [
+   "bs1-7",
+   "ck5-v83",
+   "bs1-9"
+  ],
+  "I169": [
+   "lop11c7-pnl-p81-trcnghimc41",
+   "t4-on2-tn4",
+   "lop11c7-pnl-p76-trcnghimc14"
+  ],
+  "I170": [
+   "lop11c7-kda-p365-c74",
+   "lop11c7-kda-p56-dng6c5",
+   "ck5-v62b"
+  ],
+  "I171": [
+   "ck5-g1",
+   "ck5-g2",
+   "t4-kn3-c4"
+  ],
+  "I172": [
+   "t4-on9-tn6",
+   "lop11c7-knttvcs-p417-cau84",
+   "lop11c7-cdqhvgtk-p415-c82choh"
+  ],
+  "I173": [
+   "t4-on3-tn4",
+   "t4-on5-tn4",
+   "t4-on10-tn4"
+  ],
+  "I174": [
+   "t4-nt1-tl3",
+   "oxyz-111",
+   "oxd3-36"
+  ],
+  "I175": [
+   "t4-cd1-c6",
+   "lop11-001",
+   "lop11-058"
+  ],
+  "I176": [
+   "thithu3-34",
+   "oxyz-057",
+   "oxyz-059"
+  ],
+  "I177": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "I178": [
+   "ck5-o29b",
+   "oxyz-094",
+   "oxyz-078"
+  ],
+  "I179": [
+   "thithu-2025-chuyenthaibinh-p1-phanicau3",
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "I180": [
+   "ck5-g2",
+   "ck5-g1",
+   "t4-kn3-c4"
+  ],
+  "I181": [
+   "ck5-o43",
+   "oxd5-21",
+   "ck5-o28"
+  ],
+  "I182": [
+   "l11d3-85",
+   "lop11-066",
+   "lop11-042"
+  ],
+  "I183": [
+   "thithu-2025-dongnai-p3-phaniicau3",
+   "oxd5-15",
+   "oxd5-8"
+  ],
+  "I184": [
+   "t4-kn3-c6",
+   "t4-ct2-c7",
+   "ck5-v66"
+  ],
+  "I185": [
+   "l11d8-3",
+   "cd6-bgss59-208",
+   "lop11-145"
+  ],
+  "I186": [
+   "lop11c7-pnl-p179-vd23",
+   "lop11c7-pnl-p179-vd24",
+   "l11d5-29"
+  ],
+  "I187": [
+   "bs2-4",
+   "thithu-2025-gialai10-p2-phanicau10",
+   "bs1-36"
+  ],
+  "I188": [
+   "bs2-4",
+   "bs1-36",
+   "thithu-2025-gialai10-p2-phanicau10"
+  ],
+  "I189": [
+   "thithu-2025-dongnai-p3-phaniicau3",
+   "oxd5-15",
+   "oxd5-8"
+  ],
+  "I190": [
+   "lop11c7-tt-p14-c21",
+   "lop11c7-knttvcs-p22-cau4",
+   "lop11c7-pnl-p15-trcnghimc13"
+  ],
+  "I191": [
+   "lop11c7-kddtt4-p110-c14choh",
+   "ck5-v2",
+   "t4-cd1-c18"
+  ],
+  "I192": [
+   "lop11c7-tt-p14-c21",
+   "lop11c7-knttvcs-p22-cau4",
+   "lop11c7-pnl-p15-trcnghimc13"
+  ],
+  "I193": [
+   "l11d5-23",
+   "lop11c7-qhvgtkgp-p91-c14choh",
+   "lop11c7-hoc247-260213-p1-cauhoi"
+  ],
+  "I194": [
+   "bs1-36",
+   "thithu-2025-chuyenthaibinh-p1-phanicau3",
+   "bs2-4"
+  ],
+  "I195": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "I196": [
+   "l11d14-9",
+   "l11d14-11",
+   "l11d14-7"
+  ],
+  "I197": [
+   "t4-on9-tn5",
+   "t4-on7-tn5",
+   "l11d3-69"
+  ],
+  "I198": [
+   "cd6-kn183-39",
+   "l11d12-63",
+   "t4-cd1-c6"
+  ],
+  "I199": [
+   "cd6-ct43-60",
+   "l11d6-117",
+   "l11d6-134"
+  ],
+  "I200": [
+   "thithu-2025-haiduong-p3-phaniicau4",
+   "ck5-o60",
+   "ck5-o52"
+  ]
+ },
+ "goi": {
+  "chung_minh.v1.00": "3a5a6d6894c5ac9b045e0f5ef0317e667c051a4ba5f1616c7f30fd98f911548a",
+  "oxyz.v1.00": "3d0376526fe6493ff8751f9e03b90979fb0a168b47d6f85f901f9580b042d754",
+  "thiet_dien.v1.00": "03a2ece731a2c82831a92d25a7e7e89e9d7d867940fe06c2754f0206e672a944",
+  "ti_so.v1.00": "2a721f0b646fd4893ff9ab16b1cd6b4d7ddde1aba5d9af124fb2cf1103580e87",
+  "ti_so.v1.01": "0f549f1a46111ba0c83fa0e22a3a2c18d966835614d6915e8f7b0038266d9716",
+  "tron_xoay.v1.00": "54020369fc7c31aa9e374abdcbae11ce526874af382709bcc80859ecd9399307"
+ },
+ "tru": "anh"
+}

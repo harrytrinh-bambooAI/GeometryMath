@@ -1,0 +1,11 @@
+{
+ "run_id": "B11-MOTA-v100-bbchinh",
+ "phep_do": "mota",
+ "lenh": "mo_ta_bai.v1.01",
+ "schema_file": "mo_ta.v1.schema.json",
+ "tap": "anh",
+ "nguon_run": "B11-ANH-v100-bbchinh",
+ "bo_qua": [],
+ "system_file": "prompts/out/mo_ta_bai.v1.01.system.txt",
+ "system_sha256": "a21361b95e4d936227894432f336e4222860be5c30118b59ee2bdcf0c54f1212"
+}

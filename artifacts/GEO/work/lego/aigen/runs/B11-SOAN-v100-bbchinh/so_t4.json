@@ -1,0 +1,133 @@
+{
+ "run_id": "B11-SOAN-v100-bbchinh",
+ "so_voi": "đáp án chuẩn",
+ "dem": {
+  "Đạt": 4,
+  "Trượt": 3,
+  "Cần người đọc": 1,
+  "Bài": 8
+ },
+ "dem_tai_lieu": {
+  "Đạt": 4,
+  "Trượt": 3,
+  "Cần người đọc": 1,
+  "Bài": 8
+ },
+ "dem_chuan": {
+  "Đạt": 4,
+  "Trượt": 3,
+  "Cần người đọc": 1,
+  "Bài": 8
+ },
+ "chuan": [
+  "CHUAN-ANH-DAPSO.jsonl"
+ ],
+ "bo_theo_chuan": [],
+ "chua_co_chuan": [],
+ "bai": {
+  "I002": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "cần người đọc",
+   "dap_so": "đạt",
+   "ly_do": [
+    "ý _: chưa nhận ra câu hỏi thuộc loại C.VT"
+   ],
+   "ket_qua": "cần người đọc",
+   "tai_lieu": "cần người đọc",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VT",
+   "cu": false
+  },
+  "I004": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": true,
+   "dang": "O.MC.PT",
+   "cu": false
+  },
+  "I009": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.DAI",
+   "cu": false
+  },
+  "I011": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TOADO",
+   "cu": false
+  },
+  "I020": {
+   "ket_luan": "đạt",
+   "so_lieu": "trượt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [
+    "mất số liệu 88"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "C.VT",
+   "cu": false
+  },
+  "I032": {
+   "ket_luan": "đạt",
+   "so_lieu": "trượt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [
+    "mất số liệu 33"
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TOADO",
+   "cu": false
+  },
+  "I049": {
+   "ket_luan": "trượt",
+   "so_lieu": null,
+   "dieu_hoi": null,
+   "dap_so": null,
+   "ly_do": [
+    "kết luận thieu-du-kien, đúng là co-dap-an: Đề không cho biết cột nào trong $AA'$, $BB'$, $CC'$ cao $8$ m, $9$ m, $10$ m, mà đáp án của mệnh đề a) và c) phụ thuộc vào điều này. Với $A(0;-4;0)$, $B(4\\sqrt3;0;0)$, $C(0;4;0)$: nếu $AA'=10$, $BB'=9$, $CC'=8$ thì a) đúng và $(A'B'C'): y+4z-36=0$ nên c) đúng; còn nếu $AA'=8$, $BB'=9$, $CC'=10$ thì $A'(0;-4;8)$ nên a) sai và $(A'B'C'): y-4z+36=0$ nên c) sai."
+   ],
+   "ket_qua": "trượt",
+   "tai_lieu": "trượt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.MP.VTPT",
+   "cu": false
+  },
+  "I056": {
+   "ket_luan": "đạt",
+   "so_lieu": "đạt",
+   "dieu_hoi": "đạt",
+   "dap_so": "đạt",
+   "ly_do": [],
+   "ket_qua": "đạt",
+   "tai_lieu": "đạt",
+   "mo_ta_hoi_lai": false,
+   "dang": "O.VEC.TOADO",
+   "cu": false
+  }
+ }
+}

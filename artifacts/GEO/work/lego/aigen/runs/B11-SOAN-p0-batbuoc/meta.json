@@ -1,0 +1,147 @@
+{
+ "run_id": "B11-SOAN-p0-batbuoc",
+ "phep_do": "soan",
+ "lenh": "soan_cau.v1.06",
+ "system_file": "prompts/out/soan_cau.v1.06.system.txt",
+ "schema_file": "cau.v1_1.schema.json",
+ "tap": "all",
+ "nguon_run": "B11-MOTA-p0-batbuoc",
+ "system_sha256": "5aa8971fe7af77a527fe2b7cf41d83c525d7cbaef466b5679dd3d8f4d7997e70",
+ "bench_key": "9f2803ab13cd79599d1dda271b0dea03ad55f19353ba6fef005e445c04c613b3",
+ "bo": "anh",
+ "vi_tri": true,
+ "bo_qua": [
+  {
+   "ma": "I125",
+   "ly_do": "ngoài phạm vi: Bài này là Toán lớp 8 về lăng trụ đứng tam giác và thể tích, diện tích xung quanh, không thuộc phạm vi lớp 11–12 hình học không gian hay Oxyz. Yêu cầu soạn đáp án và lời giải cũng nằm n"
+  }
+ ],
+ "tu_anh": true,
+ "mo_ta_canh_bao": {},
+ "bai_mau": {
+  "I002": [
+   "t4-ct2-c4",
+   "t4-cd4-c8",
+   "l11d5-120"
+  ],
+  "I004": [
+   "oxyz-071",
+   "ck5-o24",
+   "oxyz-067"
+  ],
+  "I009": [
+   "l11d4-86",
+   "l11d5-24",
+   "l12d5-7"
+  ],
+  "I011": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I020": [
+   "l11d8-55",
+   "l11d8-56",
+   "lop11-102"
+  ],
+  "I032": [
+   "thithu-2025-haiduong-p2-phanicau9",
+   "thithu-2025-chuyenthaibinh-p2-phanicau11",
+   "thithu3-34"
+  ],
+  "I049": [
+   "oxyz-058",
+   "oxyz-060",
+   "oxyz-030"
+  ],
+  "I056": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I077": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I084": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I085": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I086": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I087": [
+   "ck5-w23",
+   "ck5-w32",
+   "oxyz-041"
+  ],
+  "I088": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "I091": [
+   "oxyz-069",
+   "oxyz-056"
+  ],
+  "I106": [
+   "l12d4-54",
+   "lop11c7-kda-p56-dng6c8",
+   "lop11c7-kda-p59-dng81loi1c1"
+  ],
+  "I117": [
+   "l11d5-116",
+   "l11d4-287",
+   "lop11c7-tt-p17-c36"
+  ],
+  "I119": [
+   "l11d8-3",
+   "l11d11-8",
+   "l11d6-83"
+  ],
+  "I128": [
+   "lop11-102",
+   "l11d8-55",
+   "l11d8-56"
+  ],
+  "I145": [
+   "thithu3-34",
+   "oxyz-057",
+   "oxyz-059"
+  ],
+  "I151": [],
+  "I177": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ],
+  "I196": [
+   "l12d4-52",
+   "l12d4-49",
+   "l11d14-9"
+  ],
+  "I200": [
+   "thithu3-34",
+   "oxyz-059",
+   "oxyz-057"
+  ]
+ },
+ "goi": {
+  "chung_minh.v1.00": "3a5a6d6894c5ac9b045e0f5ef0317e667c051a4ba5f1616c7f30fd98f911548a",
+  "oxyz.v1.00": "3d0376526fe6493ff8751f9e03b90979fb0a168b47d6f85f901f9580b042d754",
+  "thiet_dien.v1.00": "03a2ece731a2c82831a92d25a7e7e89e9d7d867940fe06c2754f0206e672a944",
+  "ti_so.v1.00": "2a721f0b646fd4893ff9ab16b1cd6b4d7ddde1aba5d9af124fb2cf1103580e87",
+  "ti_so.v1.01": "0f549f1a46111ba0c83fa0e22a3a2c18d966835614d6915e8f7b0038266d9716",
+  "tron_xoay.v1.00": "54020369fc7c31aa9e374abdcbae11ce526874af382709bcc80859ecd9399307"
+ },
+ "tru": "anh"
+}
