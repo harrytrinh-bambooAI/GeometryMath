@@ -1,0 +1,5 @@
+{"ma": "E129", "model": "claude-haiku-5-5", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 247, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 11745, "output_tokens": 3471, "usd": 0.001878, "giay": 14.6}
+{"ma": "E132", "model": "claude-haiku-5-5", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 173, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 11745, "output_tokens": 2042, "usd": 0.001156, "giay": 8.6}
+{"ma": "E130", "model": "claude-haiku-5-5", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 149, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 11745, "output_tokens": 2355, "usd": 0.00131, "giay": 10.7}
+{"ma": "E198", "model": "claude-haiku-5-5", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 219, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 11745, "output_tokens": 3093, "usd": 0.001686, "giay": 14.1}
+{"ma": "E131", "model": "claude-haiku-5-5", "lan_goi": 1, "stop_reason": "end_turn", "input_tokens": 301, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 11745, "output_tokens": 3867, "usd": 0.002081, "giay": 16.0}

@@ -1,0 +1,1327 @@
+{
+ "run_id": "B12-VK-soan-t4",
+ "phep_do": "soan",
+ "lenh": "soan_cau.v1.07",
+ "system_file": "prompts/out/soan_cau.v1.07.system.txt",
+ "schema_file": "cau.v1_1.schema.json",
+ "tap": "all",
+ "nguon_run": "B12-VK-mota-t4",
+ "system_sha256": "9de743560ab10be6c7cf14259c13449c5c29962138c9a5d0a592ae6e41984616",
+ "bench_key": "1d23aaa036e8ff002ed5c8b6a5d5512a47be7a7ad6d31814d5880a29ae5258ab",
+ "bo": "t4",
+ "vi_tri": true,
+ "bo_qua": [
+  {
+   "ma": "E001",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E002",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E003",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E004",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E005",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E006",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E007",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E008",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E009",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E010",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E011",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E012",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E013",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E014",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E015",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E016",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E017",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E018",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E019",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E020",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E021",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E022",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E023",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E024",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E025",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E026",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E027",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E028",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E029",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E030",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E031",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E032",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E033",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E034",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E035",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E036",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E037",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E038",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E039",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E040",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E041",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E042",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E043",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E044",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E045",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E046",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E047",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E048",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E049",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E050",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E051",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E052",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E053",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E054",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E055",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E056",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E057",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E058",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E059",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E060",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E061",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E062",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E063",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E064",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E065",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E066",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E067",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E068",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E069",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E070",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E071",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E072",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E073",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E074",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E075",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E076",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E077",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E078",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E079",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E080",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E081",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E082",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E083",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E084",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E085",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E086",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E087",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E088",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E089",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E090",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E091",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E092",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E093",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E094",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E095",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E096",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E097",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E098",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E099",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E100",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E101",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E102",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E103",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E104",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E105",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E106",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E107",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E108",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E109",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E110",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E111",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E112",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E113",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E114",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E115",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E116",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E117",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E118",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E119",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E120",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E121",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E122",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E123",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E124",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E125",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E126",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E127",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E128",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E133",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E134",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E135",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E136",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E137",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E138",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E139",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E140",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E141",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E142",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E143",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E144",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E145",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E146",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E147",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E148",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E149",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E150",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E151",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E152",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E153",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E154",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E155",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E156",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E157",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E158",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E159",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E160",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E161",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E162",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E163",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E164",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E165",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E166",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E167",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E168",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E169",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E170",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E171",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E172",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E173",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E174",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E175",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E176",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E177",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E178",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E179",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E180",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E181",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E182",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E183",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E184",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E185",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E186",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E187",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E188",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E189",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E190",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E191",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E192",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E193",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E194",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E195",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E196",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E197",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E199",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E200",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E201",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E202",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E203",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E204",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E205",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E206",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E207",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E208",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E209",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E210",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E211",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E212",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E213",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E214",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E215",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E216",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E217",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E218",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E219",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E220",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E221",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E222",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E223",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E224",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E225",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E226",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E227",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E228",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E229",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E230",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E231",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E232",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E233",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E234",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E235",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E236",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E237",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E238",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E239",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E240",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E241",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E242",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E243",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E244",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E245",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E246",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E247",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E248",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E249",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E250",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E251",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E252",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E253",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E254",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E255",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E256",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E257",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E258",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E259",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E260",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E261",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E262",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E263",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E264",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E265",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E266",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E267",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E268",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E269",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E270",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E271",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E272",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E273",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E274",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E275",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E276",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E277",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E278",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E279",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E280",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E281",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E282",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E283",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E284",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E285",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E286",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E287",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E288",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E289",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E290",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E291",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E292",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E293",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E294",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E295",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E296",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E297",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E298",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E299",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E300",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E301",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E302",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E303",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E304",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E305",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E306",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E307",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E308",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E309",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E310",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E311",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E312",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E313",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E314",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E315",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E316",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E317",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E318",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E319",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E320",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E321",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E322",
+   "ly_do": "không có tệp out"
+  },
+  {
+   "ma": "E323",
+   "ly_do": "không có tệp out"
+  }
+ ],
+ "mo_ta_canh_bao": {},
+ "bai_mau": {
+  "E129": [
+   "l12d5-9",
+   "lop11c7-pnl-p157-ngsaic2",
+   "lop11c7-tt-p103-c44"
+  ],
+  "E130": [
+   "l11d5-36",
+   "l11d5-35",
+   "lop11-120"
+  ],
+  "E131": [
+   "lop11c7-pnl-p160-ngsaic16"
+  ],
+  "E132": [
+   "thithu-sonlalan2-p4-phniiic4",
+   "t4-cd3-c14",
+   "lop11c7-pnl-p160-ngsaic14"
+  ],
+  "E198": [
+   "ck5-w4",
+   "ck5-w7",
+   "ck5-w9"
+  ]
+ },
+ "goi": {
+  "ai_chon.v1.00": "ef5438e1dae00db240058fcd56dbae60129fdd8fc4328955a0a06939287bbed1",
+  "ai_chon.v1.01": "1179f3cc8364fa1ca2ffc3e5aa4c04062a2f06095d1c3be1d0c0864a12466d84",
+  "chung_minh.v1.00": "3a5a6d6894c5ac9b045e0f5ef0317e667c051a4ba5f1616c7f30fd98f911548a",
+  "dinh_tinh.v1.00": "d8a6b3469a732e55335b1eb63fb33287d6e2ac877c7776a84f28403ab8dbb7b3",
+  "luc.v1.00": "239a5d3c1c566125031ab2c8c765cf091cc59b5388f5933702538e5e49ec6746",
+  "mat_cau.v1.00": "7bdeeda9f6f036960a2e2a1b3165eda20870f1803fdb1782f4a9cc0bfb28eb08",
+  "oxyz.v1.00": "3d0376526fe6493ff8751f9e03b90979fb0a168b47d6f85f901f9580b042d754",
+  "thiet_dien.v1.00": "03a2ece731a2c82831a92d25a7e7e89e9d7d867940fe06c2754f0206e672a944",
+  "ti_so.v1.00": "2a721f0b646fd4893ff9ab16b1cd6b4d7ddde1aba5d9af124fb2cf1103580e87",
+  "ti_so.v1.01": "0f549f1a46111ba0c83fa0e22a3a2c18d966835614d6915e8f7b0038266d9716",
+  "tron_xoay.v1.00": "54020369fc7c31aa9e374abdcbae11ce526874af382709bcc80859ecd9399307"
+ },
+ "tru": "t4"
+}
