@@ -660,7 +660,7 @@ function Chips({ solid, stale, measures, T }: { solid: ViewerSolid; stale: boole
           className={`gv-chip gv-measure${m.hidden ? ' gv-hidden' : ''}`}
           data-testid={T('measure', m.id)}
           data-hidden={m.hidden}
-          title={m.hidden ? VIEWER_MSG['24'] : undefined}
+          title={m.hidden ? (m.note ?? VIEWER_MSG['24']) : undefined}
         >
           {m.hidden ? `${m.label} 🔒` : `${m.label} = ${m.text}`}
         </span>

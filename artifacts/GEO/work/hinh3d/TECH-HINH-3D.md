@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.02 · 2026-12-30 · (Tech Lead) Ben, (Dev FE) Mason · thẻ K-GEOH3D1, K-GEOH3D9, K-GEOH3D28 · theo PLAN-HINH-3D v1.04
+Phiên bản: v1.03 · 2026-12-30 · (Tech Lead) Ben, (Dev FE) Mason · thẻ K-GEOH3D1, K-GEOH3D9, K-GEOH3D28 · theo PLAN-HINH-3D v1.04
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -277,6 +277,14 @@ Kết quả chỉ phụ thuộc cách dựng và vị trí **lúc tạo** của 
 
 `conceal.ts` / `model.ts` phải dựng lại được phép mới trên hình của đề; không dựng lại được thì rơi vào R5.
 
+Chốt 30/12/2026 (Jarvis, K-GEOH3D41, lỗ L5): ổ khoá không được mang tin về con số đang đoán. Khi lời giải còn khoá, "cùng loại" = cùng là góc, hoặc cùng là độ dài / khoảng cách, với đại lượng đề hỏi (thể tích, diện tích vốn luôn ẩn).
+| Tình huống | Quyết định |
+|---|---|
+| Hình đã đổi (`base` khác `given`) | Ẩn mọi số đo cùng loại, kể cả dữ kiện đề cho; không so giá trị. |
+| Hình của đề, số đo dựa trên chỗ em tự đặt (điểm chạy, điểm chia, điểm trên mặt cong, mặt cắt đã kéo, tiếp tuyến đã xoay, toạ độ, bán kính tự gõ) | Ẩn mọi số đo cùng loại; không so giá trị. Thay cho R3 với các điểm này. |
+| Hình của đề, số đo giữa đỉnh, trung điểm, chân đường cao, trọng tâm, giao điểm | Luật R1…R5 như cũ; mặt cắt chưa kéo thì xét thêm mọi độ dời. |
+| Độ nghiêng mặt cắt khi đề hỏi góc | Giấu mọi độ nghiêng khác 0. |
+
 ### 5.6 Chế độ Khám phá
 - Prop mới `editing: 'fixed' | 'explore' | 'free'`, mặc định `'fixed'`. `fixed`: không đổi hình, nhưng vẫn dựng thêm và kéo điểm tự do. `explore`: có nút "Khám phá". `free`: đổi thẳng (hình mẫu).
 - Khám phá dùng chung một tài liệu: bật lên thì được đổi `base`. Thoát ra hoặc bấm "Về hình của đề" thì `base` về `given`, phần dựng thêm giữ nguyên, và hoàn tác được.
@@ -456,6 +464,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-30 | Mục 5.5b: chốt luật ổ khoá không mách đáp số (K-GEOH3D41) | (Dev FE) Mason |
 | v1.02 | 2026-12-30 | Mục 2.7: đề nghị đã đồng ý cho `doc.ts`; mục 5.5b: chốt luật ẩn cho đối xứng, bán kính dựng thêm, tỉ lệ qua trọng tâm | (Dev FE) Mason |
 | v1.01 | 2026-12-30 | Đối chiếu mã H1-03, 04, 05, 07; kiểu vật cho đợt 2, 2b, 3, 4; Oxyz trống; "Đặt theo đề"; luật ẩn cho vật mới; brief H1-06; ngày công các đợt sau | (Tech Lead) Ben |
 | v1.00 | 2026-12-30 | Bản đầu, theo PLAN v1.01 (mặt cong, thể tích, diện tích ở đợt 1; toạ độ ở đợt 2) | (Tech Lead) Ben |

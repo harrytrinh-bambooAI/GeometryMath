@@ -203,12 +203,12 @@ test('khóa: ảnh đối xứng đo tới điểm gốc bằng gấp đôi kho�
   assert.ok(hidden(measure(via.s, { kind: 'len', a: via.id, b: p(s0, 'A') })), 'qua điểm');
 });
 
-test('khóa: bán kính đường tròn, mặt cầu dựng thêm bằng đáp số thì ẩn; khác đáp số thì hiện', () => {
+test('khóa: bán kính đường tròn, mặt cầu dựng thêm bằng đáp số thì ẩn; bán kính tự gõ thì luôn ẩn', () => {
   // cạnh đáy 4: đường tròn nội tiếp đáy r = 2
   const s0 = start(SPEC, 'len:S-A');
   for (const r of [3, 2]) {
     const { s, id } = make(s0, { t: 'sphere', c: p(s0, 'A'), by: { r } });
-    assert.equal(measure(s, { kind: 'rad', of: id }).hidden, r === 3, `r = ${r}`);
+    assert.ok(hidden(measure(s, { kind: 'rad', of: id })), `r = ${r}`);
   }
   const half = start(SPEC, 'dll:S-A|B-C'); // = 4
   const { s, id } = make(half, { t: 'circleOf', p: ['A', 'B', 'C', 'D'].map((n) => p(half, n)), what: 'in' });

@@ -120,7 +120,8 @@ test('khóa: đường sinh, đoạn tiếp tuyến, bán kính tiếp điểm, 
   const top = make(ball, { t: 'onSurface', s: 'b:s:0', uv: [0, 1] });
   const far = make(top.s, { t: 'mirror', p: 'b:O', over: top.id });
   const c = make(far.s, { t: 'touchCircle', s: 'b:s:0', p: far.id });
-  assert.equal(measure(c.s, { kind: 'rad', of: c.id }).hidden, false);
+  // K-GEOH3D41: dựng trên điểm em đặt ở mặt cong nên ẩn dù không trùng đáp số
+  assert.ok(hidden(measure(c.s, { kind: 'rad', of: c.id })));
   const plane = make(far.s, { t: 'tangentPlane', s: 'b:s:0', at: top.id });
   assert.ok(hidden(measure(plane.s, { kind: 'dist', x: 'b:O', y: plane.id })), 'tâm tới tiếp diện');
 });

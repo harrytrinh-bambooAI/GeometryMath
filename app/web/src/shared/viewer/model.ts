@@ -32,7 +32,7 @@ import { buildBase, type Base, type FaceKind, type FaceObj, type LineKind, type 
 import { concealsAnything, concealsQuantity, decide, givenLengths, meaningfulSamples, type Sample } from './conceal.ts';
 import { resolveMeasure, type GeoMeasure } from './measures.ts';
 import { cutSection, type CutSection } from './cutPlane.ts';
-import { cutFrameOf, cutRange, owner, uvAt } from './stage4.ts';
+import { cutFrameOf, cutRange, owner } from './stage4.ts';
 import { circleArc } from './surfaceCurves.ts';
 import { arcPoint, dihedralAngle, lineLineAngle, linePlaneAngle, planePlaneAngle, type AngleMark } from './angles.ts';
 import { defaultName, WHY_HINT, type BuildWhy, type NameKind } from './construct.ts';
@@ -73,6 +73,8 @@ export interface Measure {
     | { kind: 'angle'; a: Vec3; o: Vec3; b: Vec3; aux?: Array<[Vec3, Vec3]> }
     | { kind: 'perp'; from: Vec3; foot: Vec3 }
     | { kind: 'none' };
+  /** Câu cạnh ổ khoá khi ẩn không phải vì đây là đại lượng đề hỏi. */
+  note?: string;
 }
 export type Target = { kind: 'point'; id: string } | { kind: 'line'; id: string } | { kind: 'face'; id: string };
 export interface Selection {
@@ -254,13 +256,16 @@ function addDerived(s: FigureState, step: Step, v: Val, shown: ReadonlyMap<Id, T
       const m = measureOf(s, def.ref, shown);
       if (!m) return null;
       const id = step.name ?? step.id;
-      const hidden = s.sealed.includes(id) || (s.lock === 'locked' && concealed(s, def.ref, m.kind));
+      const why = s.lock === 'locked' && concealed(s, def.ref, m.kind);
+      const hidden = s.sealed.includes(id) || !!why;
+      // ẩn không phải vì "đây là đại lượng đề hỏi" thì nói câu khác cạnh ổ khoá
+      const note = hidden && why !== 'asked' && s.lock === 'locked' ? { note: VIEWER_TEXT.lockedKind } : {};
       const text = hidden
         ? null
         : m.kind === 'angle'
           ? formatAngle(m.value)
           : `${formatLength(m.value, s.base.unit)}${s.base.unitSuffix && !s.base.unit ? ` ${s.base.unitSuffix}` : ''}`;
-      s.measures.push({ id, kind: m.kind, ref: m.ref, label: m.label, draw: m.draw, value: hidden ? NaN : m.value, text, hidden });
+      s.measures.push({ id, kind: m.kind, ref: m.ref, label: m.label, draw: m.draw, value: hidden ? NaN : m.value, text, hidden, ...note });
       return null;
     }
     default:
@@ -583,22 +588,19 @@ function needed(s: FigureState, meas: Meas): Set<Id> {
   return need;
 }
 
-/** Đặt một phép dựng kéo được vào vị trí `u` (mỗi chiều 0…1). `res`: giá trị các vật của `shape`. */
-function placed(def: Def, u: readonly number[], res: ReturnType<typeof evaluate>, body: ViewerSolid & { surfaces?: Surface[] }): Def {
-  if (def.t === 'onLine') return { ...def, u: u[0]! };
-  if (def.t === 'onSurface') {
-    const r = res.get(def.s);
-    return r?.ok && r.v.kind === 'surface' ? { ...def, uv: [...uvAt(r.v.surface, u)] as [number, number] } : def;
-  }
+/** Đặt mặt cắt vào vị trí `u` (0…1) trong khoảng dời được. `res`: giá trị các vật của hình đề. */
+function placed(def: Def, u: number, res: ReturnType<typeof evaluate>, body: ViewerSolid & { surfaces?: Surface[] }): Def {
   if (def.t !== 'cut') return def;
   const vals = refsOf(def).map((id) => res.get(id));
   const frame = vals.every((r) => r?.ok) ? cutFrameOf(def.at, vals.map((r) => (r as { v: Val }).v)) : null;
   if (!frame?.ok) return def;
   const [lo, hi] = cutRange(frame.v, def, body);
-  return { ...def, offset: lo + u[0]! * (hi - lo) };
+  return { ...def, offset: lo + u * (hi - lo) };
 }
 
-function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, readonly number[]>, shape: BaseDef = { k: 'given' }, half = false): Sample | null {
+/** Số đo trên hình của đề, các mặt cắt trong `at` dời tới tham số đã cho; vật không tồn tại ở đó: null. */
+function probe(s: FigureState, meas: Meas, at: ReadonlyMap<Id, number>, half: boolean): Sample | null {
+  const shape: BaseDef = { k: 'given' };
   const need = needed(s, meas);
   let steps = s.doc.steps.filter((x) => need.has(x.id)).map((x) => ({ ...x, hiddenByUser: false }));
   if (at.size) {
@@ -639,63 +641,49 @@ function mirrored(s: FigureState, meas: Meas): boolean {
   });
 }
 
-/** Điểm trên mặt đặt đúng vạch 1/12 (gồm 1/4, 1/3, 1/2) ở cả hai chiều: vị trí có ý nghĩa hình học. */
-const onMark = (uv: readonly number[]) => uv.every((x) => Math.abs(x * 12 - Math.round(x * 12)) <= 1e-9);
-/** Bỏ vị trí đang đứng khỏi khoá nhớ: nó không tham gia quyết định (trừ điểm trên mặt đang ở đúng vạch). */
-const still = (def: Def, marked: boolean): Def =>
-  def.t === 'onLine' && def.src === 'free' ? { ...def, u: 0 } : def.t === 'onSurface' && !marked ? { ...def, uv: [0, 0] } : def.t === 'cut' ? { ...def, offset: 0 } : def;
+/**
+ * Phép dựng em đặt được vào chỗ tuỳ ý: điểm chạy, điểm chia tỉ lệ, điểm trên mặt cong, mặt cắt đã kéo, tiếp tuyến đã
+ * xoay, toạ độ và bán kính tự gõ. Trung điểm, chân đường cao, trọng tâm, giao điểm… là chỗ xác định.
+ */
+const TYPED = new Set<string>(['onSurface', 'xyz', 'vecXyz', 'lineEq', 'planeEq']);
+function byHand(def: Def): boolean {
+  if (def.t === 'onLine') return def.src !== 'mid';
+  if (def.t === 'cut') return def.offset !== 0 || def.tiltU !== 0 || def.tiltV !== 0;
+  if (def.t === 'tangentLine') return def.turn % 90 !== 0;
+  if (def.t === 'touchFrom') return def.uv !== undefined;
+  if (def.t === 'sphere') return 'r' in def.by;
+  return TYPED.has(def.t);
+}
 const decisions = new WeakMap<Base, Map<string, boolean>>();
 /**
- * Số đo có lộ đại lượng đề hỏi không (`conceal.ts`). Xét trên hình của đề và theo cách dựng: điểm chạy và điểm chia tỉ
- * lệ (mọi tỉ lệ) đều là điểm trượt; số đo có điểm chạy thì KHÔNG xét vị trí đang đứng, nên kéo điểm không làm ổ khóa
- * bật, tắt (ổ khóa bật đúng lúc là chỉ ra đáp số). Trung điểm và giao điểm là điểm cố định. Đang khám phá hình đã đổi
- * thì xét thêm trên hình đang hiện: ra đúng giá trị đề hỏi ở đó cũng ẩn.
+ * Vì sao số đo bị ẩn khi lời giải còn khoá (false: hiện). Ổ khoá KHÔNG được mang tin về con số em đang đoán:
+ *  - hình đã đổi, hoặc số đo dựa trên chỗ em tự đặt (`byHand`): mọi số đo cùng loại với đại lượng đề hỏi đều ẩn
+ *    ('kind'), không so giá trị;
+ *  - còn lại (hình của đề, chỗ xác định): luật `conceal.ts` ('asked'); mặt cắt chưa kéo thì xét thêm mọi độ dời.
  */
-function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): boolean {
+function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): false | 'asked' | 'kind' {
   const c = s.base.conceal;
-  if (c.all || !concealsAnything(c)) return c.all;
-  // các điểm trên đường mà số đo phụ thuộc, trực tiếp hay gián tiếp
+  if (c.all || !concealsAnything(c)) return c.all && 'asked';
+  if (!c.values.some((h) => h.cls === cls)) return false;
+  // các bước mà số đo phụ thuộc, trực tiếp hay gián tiếp
   const used = needed(s, meas);
-  // mỗi chiều kéo được là một tham số trượt
-  const sliding: Array<{ id: Id; dim: number; free: boolean }> = [];
-  for (const x of s.doc.steps) {
-    if (!used.has(x.id)) continue;
-    if (x.def.t === 'onLine' && x.def.src !== 'mid') sliding.push({ id: x.id, dim: 0, free: x.def.src === 'free' });
-    if (x.def.t === 'onSurface') sliding.push({ id: x.id, dim: 0, free: true }, { id: x.id, dim: 1, free: true });
-    if (x.def.t === 'cut') sliding.push({ id: x.id, dim: 0, free: true });
-  }
-  // nhiều điểm trên mặt thì lưới chung phải thưa: mọi điểm đang đứng đúng vạch thì xét thêm chính vị trí này
-  const spots = s.doc.steps.flatMap((x) => (used.has(x.id) && x.def.t === 'onSurface' ? [x.def.uv] : []));
-  const marked = spots.length > 0 && spots.every(onMark);
-  // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo cách dựng (vị trí điểm tự do không tham gia)
-  const shape = s.doc.base;
-  const key = JSON.stringify([
-    shape,
-    meas,
-    s.doc.steps.filter((x) => used.has(x.id)).map((x) => [x.id, still(x.def, marked)]),
-  ]);
+  const steps = s.doc.steps.filter((x) => used.has(x.id));
+  if (s.doc.base.k !== 'given' || steps.some((x) => byHand(x.def))) return 'kind';
+  // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo cách dựng
+  const key = JSON.stringify([meas, steps.map((x) => [x.id, x.def])]);
   const known = decisions.get(s.home) ?? decisions.set(s.home, new Map()).get(s.home)!;
-  const cached = known.get(key);
-  if (cached !== undefined) return cached;
-  const samples = function* (on: BaseDef, half: boolean) {
-    if (marked || !sliding.some((p) => p.free)) yield probe(s, meas, new Map(), on, half);
-    if (!sliding.length) return;
-    const at = (u: number[]) => {
-      const where = new Map<Id, number[]>();
-      sliding.forEach((p, i) => ((where.get(p.id) ?? where.set(p.id, []).get(p.id)!)[p.dim] = u[i]!));
-      return probe(s, meas, where, on, half);
+  let hidden = known.get(key);
+  if (hidden === undefined) {
+    const cuts = steps.filter((x) => x.def.t === 'cut').map((x) => x.id);
+    const samples = function* (half: boolean) {
+      yield probe(s, meas, new Map(), half);
+      if (cuts.length) yield* meaningfulSamples(cuts.length, (u) => probe(s, meas, new Map(cuts.map((id, i) => [id, u[i]!])), half));
     };
-    yield* meaningfulSamples(sliding.length, at);
-  };
-  const given = givenLengths(s.given.chips ?? [], (n) => s.home.points.find((p) => p.name === n)?.pos);
-  // trên hình đã đổi chỉ so giá trị: "cùng vật" là chuyện của hình đề, đã xét ở lượt đầu
-  const hidden = (mirrored(s, meas) ? [false, true] : [false]).some(
-    (half) =>
-      decide(c, cls, samples({ k: 'given' }, half), s.base.unit, given) ||
-      (shape.k !== 'given' && decide({ ...c, geo: [] }, cls, samples(shape, half), s.base.unit, given)),
-  );
-  known.set(key, hidden);
-  return hidden;
+    const given = givenLengths(s.given.chips ?? [], (n) => s.home.points.find((p) => p.name === n)?.pos);
+    hidden = (mirrored(s, meas) ? [false, true] : [false]).some((half) => decide(c, cls, samples(half), s.base.unit, given));
+    known.set(key, hidden);
+  }
+  return hidden && 'asked';
 }
 
 function finishMeasure(s: FigureState, ref: Meas): Outcome {
@@ -704,7 +692,8 @@ function finishMeasure(s: FigureState, ref: Meas): Outcome {
   const m = made.measures.find((x) => x.id === id)!;
   const state = bump({ ...made, sealed: m.hidden ? [...made.sealed, id] : made.sealed });
   const why: Notice = s.base.conceal.all ? { kind: 'toast', code: '24', text: VIEWER_TEXT.unknownAsked } : msg('24');
-  return { state, op: m.kind === 'angle' ? 'angle' : 'length', notice: m.hidden ? why : undefined };
+  const said: Notice = m.note ? { kind: 'toast', code: '24', text: m.note } : why;
+  return { state, op: m.kind === 'angle' ? 'angle' : 'length', notice: m.hidden ? said : undefined };
 }
 
 function lineEndsRef(s: FigureState, l: LineObj): [string, string] {
@@ -1063,10 +1052,10 @@ export function cutInfo(s: FigureState, id: Id): CutInfo | null {
   const locked = s.lock === 'locked';
   const c = s.base.conceal;
   const percent = Math.round((100 * (def.offset - range[0])) / (range[1] - range[0] || 1));
+  // đề hỏi góc thì giấu mọi độ nghiêng khác 0: giấu riêng số trùng đáp số là mách đáp số
   const tilt = (deg: number) => {
-    const text = formatAngle(Math.abs(deg));
-    const asked = locked && (c.all || (deg !== 0 && c.values.some((v) => v.cls === 'angle' && formatAngle(v.value) === text)));
-    return asked ? null : `${deg < 0 ? '−' : ''}${text}`;
+    const asked = locked && (c.all || (deg !== 0 && c.values.some((v) => v.cls === 'angle')));
+    return asked ? null : `${deg < 0 ? '−' : ''}${formatAngle(Math.abs(deg))}`;
   };
   const write = (v: number, dim: 2 | 3) => formatMeasure(v, dim, s.base.unit, s.base.unitSuffix);
   const hide = (q: 'volume' | 'lateral' | 'total' | 'radius') => locked && concealsQuantity(c, q);

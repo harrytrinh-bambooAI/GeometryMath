@@ -68,10 +68,10 @@ test('ẩn SD: đầu mút C cho AM = AC = SD, nên AM ẩn suốt, dù M đang 
   let s = free(taps(locked(HKG01, 'len:S-D'), 'line', P('A'), P('C')), 'seg:AC', 0.2);
   s = taps(s, 'length', P('A'), P('M'));
   for (const u of [0.2, 0.31, 0.77, 0.9999, 1]) assert.ok(hidden(last(drag(s, 'M', u))), `u = ${u}`);
-  // không tổ hợp đầu mút nào ra đáp số thì vẫn hiện, ở mọi vị trí
+  // K-GEOH3D41: điểm em đặt tự do thì số đo cùng loại ẩn dù không ra đáp số (ổ khoá không mang tin)
   let t = free(locked(HKG01, 'len:S-C'), 'AB', 0.2);
   t = taps(t, 'length', P('A'), P('M'));
-  for (const u of [0.2, 0.5, 0.999]) assert.equal(last(drag(t, 'M', u)).hidden, false, `u = ${u}`);
+  for (const u of [0.2, 0.5, 0.999]) assert.ok(hidden(last(drag(t, 'M', u))), `u = ${u}`);
 });
 
 test('HKG-02: M tự do trên AB, d(M, (A′B′C′D′)) ẩn vì bằng đại lượng ẩn ở mọi vị trí', () => {
@@ -376,9 +376,9 @@ test('K-GEOH3D19: vị trí làm số đo nhỏ nhất cũng không lộ (cực 
   const m = freeNamed(bd, 'AA′', 0.8);
   const n = freeNamed(m.s, 'seg:BD', 0.9);
   assert.ok(hidden(length(n.s, P(m.name), P(n.name))), 'hai điểm: MN');
-  // không vị trí có ý nghĩa nào ra đáp số thì vẫn hiện
+  // K-GEOH3D41: điểm tự do khác cũng vậy, không xét giá trị
   const other = freeNamed(asks('HKN-28'), 'AB', 0.3);
-  assert.equal(length(other.s, P('A'), P(other.name)).hidden, false);
+  assert.ok(hidden(length(other.s, P('A'), P(other.name))));
 });
 
 /**
@@ -538,9 +538,9 @@ test('L1: trung điểm thật vẫn là điểm cố định, số đo không l
   assert.equal(length(s, P('S'), P(s.userPoints.at(-1)!.name)).hidden, false);
 });
 
-test('L1 còn hở, chờ quyết: HKN-07 chia SB 51 : 49 vẫn đọc 29,9° (đáp số 30° ở giữa hai vị trí đặc biệt)', () => {
+test('L1 đã đóng (K-GEOH3D41): HKN-07 chia SB 51 : 49 không đọc được góc nào (trước đọc 29,9°, đáp số 30°)', () => {
   const p = ratio(asks('HKN-07'), 'SB', 51, 49, 'S');
-  assert.equal(angle(p.s, p.name, 'D', 'S').text, '29,9°');
+  assert.ok(hidden(angle(p.s, p.name, 'D', 'S')));
 });
 
 test('L2: Khám phá đổi kích thước để đỉnh đổi vai (HKN-26), số bằng đáp số trên hình đang hiện cũng ẩn', () => {
