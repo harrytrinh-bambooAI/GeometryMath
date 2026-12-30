@@ -22,7 +22,8 @@ MỚI NHẤT 30/12/2026 00:51 (đọc dòng này trước). Bản lệnh v1.03 �
 - ĐỢT B11 (Harry duyệt H-28 30/12 chiều; trần cứng 40 USD cho đợt, sổ 56,1727 / trần tổng 76,49; PLAN v1.20 mục B11; luật chấm CHANG-T7.json).
   - CHỮ: XONG, ĐẠT (KET-QUA-B10.md v1.05): 707 / 710 bài đạt, 0 đáp số sai, 43 / 50 dạng đủ căn cứ riêng. Thẻ 290, 292–305 đã đóng.
   - ẢNH (30/12/2026 15:58): XONG, KET-QUA-ANH.md v1.00, chọn doc_anh.v1.01. Sổ 76,18 / 76,49: KHÔNG gọi API nữa.
-  - SÁCH + TOANMATH (30/12/2026 15:58): 8 sách KNTT ở input-raw/sgk (NGUON.md, ngoài git). ĐANG CHẠY: Jenny 313 SBT11T1, June 314 SBT11T2, Helen 315 SGK12T1, Kane 316 danh mục toanmath. CÒN: SGK 11 tập 2 chương VII, SGK 12 tập 2 chương V. Brief: tmp/brief-sach.md.
+  - SÁCH (30/12/2026 16:07): 6 cuốn KNTT xong, 592 bài, 263 có lời giải hoặc đáp số (DANH-MUC-S*.jsonl/.md; chữ sách ngoài git); 9 bài SBT 11 in sai (SOAT-SACH-SBT11.jsonl). Chưa làm: chuyên đề 11 phần hình chiếu.
+  - TOANMATH: Kane 316 ĐANG CHẠY (chỉ đọc HTML, không tải PDF). CÒN: danh sách tải tay gửi Harry; chờ duyệt H-27.
     BƯỚC KẾ: (1) lập lại đường ảnh tuyệt đối cho docanh (gốc input-raw/); (2) chạy p0 và v1.00 trên I001–I060 rõ + khoảng 40 ảnh xấu của bộ chỉnh; so_anh.py; sửa thành v1.01 nếu cần (chỉ xem bộ chỉnh); (3) đo cuối 140 ảnh rõ, đi hết luồng mota → soan; khoảng 80 hình không kèm chữ cắt theo HOP-HINH; ảnh xấu khoảng 10 bài x 8 kiểu x 3 mức; (4) QC khác nhìn lại chỗ lệch, giấu bên nào là AI; (5) số đo ảnh nào báo trước lỗi. Tiền ước: chỉnh khoảng 4, cuối khoảng 13, trần sổ 76,49. Ảnh chụp thật của Harry (input-raw/anh-chup/) chưa có.
   - Đã đẩy tới 9ba547f9; commit sau đó chưa đẩy (quét khoá trước). Thẻ kế tiếp: K-GEOSOL310.
 - LUẬT Harry: không AI chấm AI làm thước; không xây máy giải; đáp án và lời giải bắt buộc đúng, không có đáp án thì kết luận là không có. CHỜ HARRY: H-23, H-24. CHỜ GO: SOL-S4.
