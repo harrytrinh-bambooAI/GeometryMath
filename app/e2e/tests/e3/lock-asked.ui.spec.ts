@@ -522,3 +522,49 @@ test('HKN-50 cờ tắt: đo từ B tới SD không cho biết góc ASC vuông',
   expect((await snap(page)).measures).toHaveLength(0);
   await expect(page.locator('[data-testid^="viewer-right-"]')).toHaveCount(0);
 });
+
+/**
+ * K-GEOH3D67 L13 (CHƯA đóng): tiếp diện cũng là phép vuông góc nhưng không nằm trong danh sách khoá của đề góc đường–đường.
+ * Mặt cầu tâm A qua S, "Mặt tiếp xúc" tại S, rồi "Giao điểm" của AC với mặt đó: màn báo "đó là C", tức SC ⊥ SA.
+ * Sửa xong thì bỏ `test.fail`.
+ */
+test('HKN-50: tiếp diện tại S không cho biết góc ASC vuông', async ({ page, request }) => {
+  test.fail(true, 'LACH-DAP-SO L13 còn mở');
+  await openLocked(page, request, '3f50');
+  const clear = async () => {
+    await page.keyboard.press('Escape');
+    while (await page.getByTestId('viewer-picked-0').isVisible()) await page.getByTestId('viewer-picked-0').click();
+    await settled(page);
+  };
+  /** Chọn vật trong bảng "Hình" (mục cuối khớp chữ), rồi đóng bảng. */
+  const pickObject = async (re: RegExp) => {
+    await clear();
+    await page.getByTestId('viewer-bar-params').click();
+    const tab = page.getByTestId('viewer-tab-objects');
+    if (await tab.isVisible()) await tab.click();
+    await page.getByTestId('viewer-objects').locator('li').filter({ hasText: re }).last().locator('button.h3d-object').click();
+    const close = page.getByTestId('viewer-sheet-close');
+    if (await close.isVisible()) await close.click();
+    await settled(page);
+  };
+  await clear();
+  await tapPoint(page, 'A');
+  await tapPoint(page, 'S');
+  await page.getByTestId('viewer-tool-ball').click();
+  await page.getByTestId('viewer-tool-choice-0').click(); // tâm A, qua S
+  await pickObject(/mặt cầu tâm A/);
+  await tapPoint(page, 'S');
+  await page.getByTestId('viewer-tool-tangent-plane').click();
+  await expect.poll(async () => (await snap(page)).planes.length).toBe(1);
+  await clear();
+  await tool(page, 'segment');
+  await settled(page);
+  await tapPoint(page, 'A');
+  await tapPoint(page, 'C');
+  await tool(page, 'free');
+  await pickObject(/tiếp xúc/);
+  await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('A') && e.ends.includes('C'))!.id, 0.3);
+  await page.getByTestId('viewer-tool-meet-plane').click();
+  await expect(toast(page)).toBeVisible();
+  await expect(toast(page)).not.toContainText('đó là C');
+});

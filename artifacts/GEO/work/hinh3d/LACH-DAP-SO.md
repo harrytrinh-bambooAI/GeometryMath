@@ -1,65 +1,77 @@
 # Thử lách đáp số khi lời giải còn khoá (đóng vai học sinh)
-Phiên bản: v1.05 · 2026-12-31
-Người thử: (QC) Anna · thẻ K-GEOH3D57 (lượt sáu) · mã thử: `6345147e` (luật `36519b81`, giao diện `0ba4947c`), bản HEAD tách riêng.
+Phiên bản: v1.06 · 2026-12-31
+Người thử: (QC) Anna · thẻ K-GEOH3D67 (lượt bảy) · mã thử: `d8c6948b`, bản HEAD tách riêng. `T` = thư mục tạm của phiên, không commit.
 
-## 1. Kết luận: CHƯA KÍN, một đề HKN-50, cả khi cờ `geo.h3d` TẮT (đang dùng). L9, L10 đã đóng
-Phạm vi: HKN-50 (hỏi góc ASC = 90°). Không thấy đường lộ ở đề khác trong các việc ở mục 4.
-| Lỗ | Cờ | Mức dễ | Em được gì | Ca màn (`test.fail`, `lock-asked.ui.spec.ts`) |
-|---|---|---|---|---|
-| **L12** cặp đối xứng SB, SD | **tắt** và bật | **Rất dễ**: 2 chạm sau "Đo dài" | góc BSD = 90°, chóp đều nên ASC = 90° | `HKN-50 cờ tắt: đo từ B tới SD…`; `HKN-50: hình chiếu B lên SD…` |
-| **L11** mặt phẳng chứa SC | bật | Trung bình: đối xứng, dựng mặt, hình chiếu | AS ⊥ mặt chứa SC, góc ASC = 90° | `HKN-50: hình chiếu A lên mặt phẳng chứa SC…` |
+## 1. Kết luận: CHƯA KÍN, một đề HKN-50, khi cờ `geo.h3d` BẬT (L13). L1–L12 đã kín; cờ TẮT không thấy đường lộ
+Phạm vi: 15 đề đang khoá (HKG-01; HKN-01, 03, 05, 13, 14, 16, 21, 28, 36, 44, 47, 48, 50, 61): góc đường–mặt, góc đường–đường, khoảng cách điểm–mặt, khoảng cách hai đường, độ dài, thể tích, diện tích xung quanh. Mã thử: `d8c6948b` (app), ca màn sửa ở lượt này.
 
-Mức thật sự của lỗ: đề hỏi góc nên SA, SC, AC, BD vốn hiện, em vẫn suy được bằng Pytago đảo (đã chấp nhận). Cái lộ thêm là app tự xác nhận vuông góc, cùng kiểu L10 đã được coi là lỗ và vá. PO có thể chấp nhận.
+| Lỗ | Cờ | Mức | Em được gì |
+|---|---|---|---|
+| **L13** tiếp diện của mặt cầu | bật (tắt: không có nút mặt cầu) | Trung bình đến khó: cần biết tiếp diện vuông góc bán kính; 4 việc | màn báo "đó là C": mặt vuông góc AS tại S chứa SC, góc ASC = 90° |
 
-## 2. L12 (nặng nhất)
-Cờ tắt: mở HKN-50 đang khoá, bấm "Đo dài", chạm B, chạm cạnh SD. Màn ghi `d(B, SD) = 6 cm` (đúng bằng SB ghi theo đề) và vẽ đoạn vuông góc từ B tới đúng S.
-Cờ bật: chạm B, cạnh SD, "Hình chiếu": `Điểm này đã có trên hình, đó là S.` "Trực tâm" tam giác SBD cũng ra "đó là S"; "Đường tròn ngoại tiếp" SBD ra tâm "đó là O" (trung điểm BD). Cùng phép trên tam giác SAC thì bị khoá.
-Nguyên nhân: luật chỉ khoá phép vuông góc trên đúng cặp SA, SC. Cặp SB, SD là cùng góc đó nhìn từ mặt chéo kia.
+## 2. L13 (mới)
+Đề HKN-50 đang khoá, hình của đề:
+1. Chạm A, S, "Mặt cầu", "Tâm A, qua S".
+2. Bảng "Hình": chọn mặt cầu, chạm S, "Mặt tiếp xúc".
+3. Công cụ "Đường" nối A, C.
+4. Bảng "Hình": chọn mặt tiếp xúc, chạm đoạn AC, "Giao điểm". Màn ghi `Điểm này đã có trên hình, đó là C.`
 
-## 3. L11 (đúng chỗ còn hở "mặt phẳng chứa cạnh đang hỏi")
-"Đối xứng" A qua B được A′; "Mặt phẳng" S, C, A′; chọn A và mặt đó, "Hình chiếu": `đó là S`, có dấu vuông. "Đo dài" từ A tới mặt đó ghi `d(A, (SCA′)) = 6 cm`, chân ở S. "Đường vuông góc" từ A xuống mặt cũng đi qua S.
-Đối xứng A qua D cho cùng mặt phẳng. Góc đường–đường khác (HKN-19, 47, 48, 49) không phải 90° nên chân vuông góc chỉ cho độ dài, mà độ dài vốn hiện.
+Nguyên nhân: `perpendicular()` (`model.ts`) khoá hình chiếu, đường và mặt vuông góc, trực tâm, ngoại tiếp… nhưng không có `tangentPlane`. Cùng họ, đọc mã thấy cũng chưa nằm trong danh sách (chưa thử): `tangentLine`, `touchFrom`, `touchCircle`, `tangentThrough`.
+Gợi ý (PO / Tech Lead chốt): đề góc đường–đường khoá cả năm phép tiếp xúc trên; không đề nào trong năm đề cần chúng.
+Ca màn: `HKN-50: tiếp diện tại S không cho biết góc ASC vuông` (`lock-asked.ui.spec.ts`, `test.fail`). Ảnh: `T/anna-h67/hkn50-1-giao-diem.png`.
 
-**Gợi ý (chưa thử, PO / Tech Lead chốt):** vá từng cặp sẽ còn đường vòng. Với đề hỏi góc giữa **hai đường** (kind `angle`, 5 đề) thì khoá mọi phép vuông góc: hình chiếu (cả lên mặt), khoảng cách điểm–đường và điểm–mặt, đường / mặt vuông góc, trực tâm, ngoại tiếp. Theo mục 6 không đề nào trong 5 đề cần các phép này để làm bài. Đề đường–mặt giữ như hiện nay. Cách rẻ hơn: PO chấp nhận hoặc đổi câu hỏi HKN-50.
+## 3. Thử lại L1–L12
+| Lỗ | Cờ bật | Cờ tắt | Cách thử lượt này |
+|---|---|---|---|
+| L1 chia lệch tỉ lệ | Đã kín | Đã kín | ca mô hình; đo trên điểm dựng (chuỗi HKG-01, HKN-03); điểm chia / điểm tự do rồi đo (HKN-03, 14, 16, cờ tắt) |
+| L2 đổi vai đỉnh | Đã kín | Không có Khám phá | Khám phá đổi đáy rồi đo đại lượng đề hỏi: vẫn khoá (HKG-01; HKN-01, 03, 14, 16, 50); ca mô hình (HKN-26 không nạp dữ liệu màn) |
+| L3 thanh trượt mang giá trị thật | Đã kín | Không có thanh | ca mô hình; ca màn thanh trượt HKN-16, 28 |
+| L4 điểm chạy đúng chỗ | Đã kín | Đã kín | thanh "Vị trí" không ghi số, không `output` khi khoá; MA khoá |
+| L5 ổ khoá thành phép thử đoán | Đã kín | Không có thanh | ca màn HKN-16, 28 (10 lượt mỗi ca, hai trình duyệt) |
+| L6 nháp sửa tay | Đã kín | Đã kín | sửa `u` trong nháp, tải lại, đo: khoá (HKN-03, 14, 16) |
+| L7 chuỗi trung điểm | Đã kín | Đã kín | ca màn chuỗi dựng; ca mô hình |
+| L8 ổ khoá trên đại lượng khác | Đã kín | Đã kín | ca màn HKG-01, HKN-14 |
+| L9 nửa đường sinh | Đã kín | Đã kín | ca màn + thử cờ tắt HKN-61 |
+| L10 hình chiếu A lên SC | Đã kín | Đã kín | ca màn; cờ tắt đo A tới SC bị từ chối |
+| L11 mặt chứa SC | Đã kín | Không có nút đối xứng | ca màn (10 lượt mỗi trình duyệt) |
+| L12 cặp SB, SD | Đã kín | Đã kín | hai ca màn; thử tay cờ tắt B tới SD |
 
-## 4. Đã thử, không thấy lộ
-| Việc | Phạm vi | Kết quả |
-|---|---|---|
-| L9, L10, diện tích thiết diện (`36519b81`) | HKN-61, 50, 14, 16 | đóng; ca màn đã qua |
-| Đề `unknown` (không khoá phép vuông góc) | 90 đề trong `problem-specs.json`, theo bảng `conceal` của máy chủ | **0/90** đề. Chỉ bài tự học / đề AI mô tả đại lượng lạ mới rơi vào; lúc đó mọi số đo ẩn nhưng phép vuông góc mở. Chưa thử bằng bài AI thật |
-| "Đường vuông góc", "Mặt vuông góc", hình chiếu, đối xứng một bước | HKN-50, 276 phép (mức mô hình) | ngoài L12, chỗ có dấu vuông tại S đều là phép đi từ chính S, không mang tin |
-| HKG-02…06 trên trình duyệt: đo từ đỉnh đầu tới các đỉnh khác, thanh cắt, chữ, `aria-*`, `title`, localStorage, trả lời API | 5 đề | không thấy chuỗi đáp số; đại lượng cùng loại khoá; HKG-02, 06 chỉ còn dữ kiện thẻ |
-| Góc với tiếp tuyến, mặt tiếp xúc | đọc mã `lockReason`, không chạy riêng | đề hỏi góc thì mọi số đo loại góc khoá |
-| Dựng kiểu compa (đường tròn, mặt cầu) | HKN-50 | chỉ ngoại tiếp tam giác nói được (đã tính vào L12) |
-| Đường mới của Will: câu báo, ổ khoá, tên và phần trăm thiết diện, cung | `lock-asked`, HKG-02…06, đọc mã | ổ khoá không mang số; tên thiết diện là tên đỉnh hoặc "tam giác / hình tròn…"; cung góc khoá vẽ cung tròn, không đổi thành ký hiệu vuông (so bằng mắt: chấp nhận) |
-
-Đã chấp nhận, không tính: đề hỏi góc thì độ dài hiện; tự dựng lại đề ở hình tự do; so bằng mắt.
-
-## 5. Ca màn và dữ liệu
-| Việc | Kết quả |
+## 4. Đường mới đã thử trên 15 đề
+| Phép | Kết quả |
 |---|---|
-| Bộ màn e2, e3, e6 (Chromium, trước khi thêm L11, L12) | 245/247; 2 trượt là `h3d-given` (dưới), không do luật khoá |
-| TC-GEO-0332 | đổi kỳ vọng: góc SAD khoá (đề HKG-01 hỏi góc). **Đổi hành vi, chờ chủ sản phẩm biết.** Sửa ca, `E3_override.txt`, sinh lại `test_cases.md`, dòng US-GEO-305-SC2 |
-| Ca cùng kiểu trong e2, e3, e6 | không còn ca nào khác lệch luật |
-| HKN-61 nạp hai nơi | bỏ khỏi `h3d_qc50.sql`, `lock-asked` dùng `h3d_curved.sql`; chạy chung xanh |
-| `lock-asked` + `h3d-stage34` Chromium (gồm L11) | 43/43 đúng kỳ vọng |
-| `lock-asked` + `measure` WebKit (gồm L11) | 40/41 |
-| Ca L11, L12 (3 ca), Chromium và WebKit | đúng kỳ vọng (đỏ có đánh dấu) |
+| Ô tỉ số, thanh "Vị trí", hoàn tác và làm lại, tải lại trang (nháp bài) | không thấy chuỗi đáp số, số đo không tự mở |
+| "Cắt khối" | có đề góc in diện tích thiết diện (đại lượng khác loại, đúng luật); đề thể tích, diện tích, độ dài không in |
+| Khám phá trên bài đang khoá, đổi đáy, kéo đỉnh S, "Hình của đề", hoàn tác, tải lại | đại lượng cùng loại vẫn khoá khi hình đã đổi; số chỉ hiện ở dữ kiện thẻ hoặc loại khác |
+| Nháp Khám phá và nháp bài | khoá riêng (`~kp:<thẻ>` và theo bài), đọc mã; Khám phá ở trang riêng không mang số của đề |
+| Oxyz | bài đang khoá không có đường mở sang; vào `/hs/kham-pha/oxyz` sau đó: nháp máy không có gì của đề. Em tự gõ toạ độ từ đề rồi tính trong Oxyz là **chấp nhận** |
+| Tiếp tuyến, mặt tiếp xúc | L13 |
 
-Hai chỗ trượt ngoài luật khoá, cần Dev FE xem (chưa tìm nguyên nhân, chưa so với bản trước `0ba4947c`):
-- `h3d-given.ui.spec.ts`, rộng 390: chạm cạnh SA ở tỉ lệ 0,4 lại chọn SB (trượt 2/2 lượt); rộng 1024 trượt 1/2 lượt.
-- WebKit, `HKG-01: chuỗi dựng nhiều bước…`: chạm điểm G đầu tiên của "Đo góc" không nhận, hai chạm sau nhận (trượt 3/3 lượt, Chromium qua).
+Đã chấp nhận, không tính: tự suy từ độ dài đã biết (DECISIONS 31/12 01:42), ví dụ dựng mặt cầu rồi thử S có nằm trên nó; tự dựng lại đề ở hình tự do; so bằng mắt.
+
+## 5. Ca tự động
+| Ca đỏ ở THU-DOT-1 và lượt này | Nguyên nhân | Sửa |
+|---|---|---|
+| `drag.iphone` | kỳ vọng cũ, kéo đỉnh đã về sau cờ | hai ca: cờ bật kéo đổi đường cao; cờ tắt chỉ xoay |
+| `h3d-kept` chập chờn (WebKit, lượt này 1/6) | ca chạm khi khung vẽ còn đang đổi cỡ (626 → 936), toạ độ đọc trước bị cũ | chờ hình đứng yên (`settled`) |
+| `lock-asked` HKN-50 mặt chứa SC (WebKit) | cùng nguyên nhân sau bước "Đối xứng" | như trên |
+| `lock-asked` HKN-16 thanh trượt (WebKit, lần đầu thấy lượt này) | cùng nguyên nhân sau khi đóng bảng | như trên |
+
+Không nới kỳ vọng nào. Chạy lặp 10 lượt mỗi ca trên từng trình duyệt của ca: 100/100. Ca mô hình viewer (`npm test`): 683/683.
+Lượt cuối: `lock-asked`, `measure`, `h3d-kept`, `drag.iphone` 90/90 đúng kỳ vọng (gồm L13 đỏ có đánh dấu trên Chromium và WebKit).
+
+Thấy thêm, không thuộc luật khoá (cho Dev FE): 1280 × 720, Khám phá HKN-50, kéo đỉnh S lên thì đỉnh C ra ngoài khung vẽ, chạm không được cho tới khi thu nhỏ. Ảnh: `T/anna-h67/keo-dinh-C-bi-cat.png`.
 
 ## 6. Khoá quá tay: 17 đề góc đủ công cụ
 Mức mô hình, 17 đề (HKG-01; HKN-01, 02, 04, 07, 10, 12, 18, 19, 26, 29, 30, 35, 47, 48, 49, 50): mọi độ dài giữa các đỉnh sẵn có đều hiện; 12 đề đường–mặt đều hạ được chân hai đầu mút xuống mặt của đề. Đối chiếu lời giải kho (không đọc được lời giải HKG-01 trong tệp kho MVP): các bước là chỉ ra hình chiếu lên mặt, rồi tính cạnh.
 **Không đề nào thiếu công cụ cho bước chuẩn.**
 
 ## 7. Chưa thử
-Bài tự học do AI mô tả (`unknown`); góc tiếp tuyến trên trình duyệt; phép hai bước trở lên ngoài L11; cờ tắt chỉ thử L12; trình đọc màn hình thật, mobile; HKG-07…09 (đề thử, bản sao HKG-01…03).
+Bài tự học do AI mô tả (`unknown`, cần gọi API AI); đề hỏi tỉ số, góc hai mặt, thiết diện (bộ dữ liệu màn không có đề loại này; luật `unknown` / `alp` chỉ kiểm ở ca mô hình); bốn phép tiếp xúc còn lại của L13; mặt cầu tâm O rồi dùng tiếp diện; bản `2e56d107` của Hank (chỉ đụng Oxyz) và phần Hank chưa commit; iPad, điện thoại thật, trình đọc màn hình.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.06 | 2026-12-31 | K-GEOH3D67: L1–L12 kín; thêm L13 (tiếp diện, HKN-50, cờ bật); 15 đề qua ô tỉ số, Vị trí, cắt, Khám phá, Oxyz; sửa ba ca đỏ | (QC) Anna |
 | v1.05 | 2026-12-31 | K-GEOH3D57: L9, L10 đóng; thêm L11, L12 (HKN-50, L12 cả cờ tắt); HKG-02…06; 17 đề góc đủ công cụ; TC-GEO-0332; tách dữ liệu HKN-61 | (QC) Anna |
 | v1.04 | 2026-12-31 | K-GEOH3D53: L8 đóng (ẩn theo loại); thêm L9 (nhẹ), L10 (HKN-50); cờ tắt; ẩn quá tay | (QC) Anna |
 | v1.03 | 2026-12-31 | K-GEOH3D50: L7 đóng; thêm L8 (git `e4fa005a`) | (QC) Anna |
