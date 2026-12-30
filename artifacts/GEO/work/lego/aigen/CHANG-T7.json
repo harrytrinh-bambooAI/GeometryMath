@@ -1,0 +1,26 @@
+{
+ "phien_ban": "v1.00",
+ "khoa_luc": "2026-12-30 14:39",
+ "so_bai": 711,
+ "bo": [
+  "H029",
+  "H045",
+  "H261",
+  "H267",
+  "H290",
+  "H326",
+  "H412"
+ ],
+ "thieu_du_kien_cham_rieng": [
+  "H261",
+  "H267",
+  "H290"
+ ],
+ "lenh": "mo_ta_bai.v1.01 + soan_cau.v1.06, Haiku 5.5 rồi Sonnet 5.6, một lần, không chạy lại câu trượt",
+ "cau_dat": "đáp số khớp chuẩn (nhận theo điều kiện ở ly_do), đúng loại câu, đề đủ, lời giải không có lỗi nặng hay vừa",
+ "dat": "từ 95 % câu đạt và đáp số sai tối đa 7 (1 %)",
+ "luat_dang": "gộp T4 + T6 + T7. Từ 11 bài trở lên và từ 90 % đạt: ĐẠT. Dưới 90 %: chưa mở. Dưới 11 bài: CHƯA KIỂM CHỨNG dù đạt hết",
+ "doc": "QC đọc mọi câu máy không cho đạt, mọi câu tự luận và mẫu ngẫu nhiên các câu còn lại",
+ "yeu_cau_sha256": "71d406db29c7d91f",
+ "chuan_sha256": "b41a4a4eb2ce82bc"
+}
