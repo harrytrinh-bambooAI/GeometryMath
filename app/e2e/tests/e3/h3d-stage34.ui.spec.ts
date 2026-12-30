@@ -59,7 +59,7 @@ async function touch(page: Page, what: string) {
   if (what === '-') {
     const e = s.edges.filter((x) => x.id.startsWith('ln:')).at(-1)!;
     const [a, b] = e.screen as [number[], number[]];
-    return touchArea(page, [0.5, 0.35, 0.65].map((t): [number, number] => [a[0]! + (b[0]! - a[0]!) * t, a[1]! + (b[1]! - a[1]!) * t]), /./);
+    return touchArea(page, [0.25, 0.75, 0.35, 0.65].map((t): [number, number] => [a[0]! + (b[0]! - a[0]!) * t, a[1]! + (b[1]! - a[1]!) * t]), /^(Đoạn|Đường)/);
   }
   if (/^[A-Z][′\d]*$/.test(what)) await tapPoint(page, what);
   else await tapEdge(page, what);
@@ -86,7 +86,7 @@ const ON = ['>on-surface'];
 const AGAIN = ['esc', '~', '>on-surface'];
 const OPS: Op[] = [
   { name: 'cat-khoi', tpl: 'pyramid', steps: ['>cut'] },
-  { name: 'cat-ba-diem', tpl: 'pyramid', steps: ['A', 'B', 'S', '>cut-three'] },
+  { name: 'cat-ba-diem', tpl: 'pyramid', steps: ['A', 'C', 'S', '>cut-three'] },
   { name: 'cat-song-song', tpl: 'pyramid', steps: ['@SBC', '>cut-parallel'] },
   { name: 'cat-vuong-goc', tpl: 'pyramid', steps: ['SC', '>mid', 'SC', '>cut-perp'] },
   { name: 'cat-lang-tru', tpl: 'prism', steps: ['>cut'] },
@@ -112,8 +112,8 @@ const OPS: Op[] = [
   { name: 'chieu-song-song', tpl: 'pyramid', steps: ['A', '@SBC', 'SD', '>foot-along'] },
   { name: 'lang-tru-hinh-chieu', tpl: 'prism', steps: ['A', 'B', 'C', '>tricenter:0'] },
   { name: 'non-cau-khoi', tpl: 'cone', steps: ['S', 'O', '>bisector'] },
-  { name: 'tru-trung-truc', tpl: 'cylinder', steps: ['O', 'A', '>bisector'] },
-  { name: 'cau-mat-cau', tpl: 'sphere', steps: ['O', 'A', '>ball:0'] },
+  { name: 'tru-trung-truc', tpl: 'cylinder', steps: ['O', 'O′', '>bisector'] },
+  { name: 'cau-mat-cau', tpl: 'sphere', steps: [...ON, 'esc', 'O', '*', '>ball:0'] },
 ];
 const PHONE = ['cat-khoi', 'cat-song-song', 'non-cat', 'non-duong-sinh', 'non-tron-day', 'tru-mat-tiep-xuc', 'cau-tiep-tuyen', 'cau-tron-lon'];
 
@@ -133,11 +133,11 @@ for (const [w, h, ops] of RUNS) {
       await waitScene(page);
       try {
         await play(page, op.steps.slice(0, -1));
-        const before = await page.locator('.gv-stage svg').innerHTML();
+        const before = await page.locator('svg.gv-canvas').innerHTML();
         await play(page, op.steps.slice(-1));
         // dựng được thì hình đổi; không được thì có câu lí do
         await expect
-          .poll(async () => (await page.locator('.gv-stage svg').innerHTML()) !== before || (await page.getByTestId('viewer-toast').count()) > 0, { timeout: 3000 })
+          .poll(async () => (await page.locator('svg.gv-canvas').innerHTML()) !== before || (await page.getByTestId('viewer-toast').count()) > 0, { timeout: 3000 })
           .toBe(true);
         const note = (await page.getByTestId('viewer-toast').count()) ? await page.getByTestId('viewer-toast').textContent() : '';
         if (note) console.log(`${w} ${op.name}: ${note}`);
@@ -255,16 +255,16 @@ test('đề khoảng cách còn khóa (HKN-03): cắt song song mặt (SBC), tha
   expect(m.text).toBeNull();
 });
 
-test('đề nón còn khóa (HKN-39): đường sinh đo ra ổ khoá; mặt cắt không ghi độ dời', async ({ page, request }) => {
+test('đề nón còn khóa (HKN-61): đường sinh đo ra ổ khoá; mặt cắt không ghi độ dời', async ({ page, request }) => {
   await flag(page);
-  await locked(page, request, 'h3d_curved.sql', 'e', '39');
+  await locked(page, request, 'h3d_curved.sql', 'e', '61');
   await play(page, ['>on-surface', '>generator', 'esc', '-', '>generator-length']);
   const m = (await snap(page)).measures.at(-1)!;
   expect(m.hidden, m.label).toBe(true);
   expect(m.text).toBeNull();
   await clear(page);
   await play(page, ['>cut']);
-  await onlyPercent(page, ['60π', '96π']);
+  await onlyPercent(page, ['15π', '5 cm']);
   if (shots) await page.screenshot({ path: `${shots}/1366-khoa-non.png` });
 });
 

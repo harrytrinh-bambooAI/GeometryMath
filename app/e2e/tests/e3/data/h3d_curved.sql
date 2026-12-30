@@ -7,7 +7,7 @@ SELECT EXISTS (SELECT 1 FROM org WHERE id = '00000000-0000-7000-8000-0000003e000
 \else
 CREATE TEMP TABLE t_h3d (n int, code text, level edu_level, kind solid_kind, statement text) ON COMMIT DROP;
 INSERT INTO t_h3d VALUES
-  (39, 'HKN-39', 'thpt', 'cone', 'Cho hình nón có bán kính đáy r = 6 cm và chiều cao h = 8 cm. Tính diện tích xung quanh và thể tích của hình nón.'),
+  (61, 'HKN-61', 'thpt', 'cone', 'Cho hình nón có bán kính đáy r = 3 cm và chiều cao h = 4 cm. Tính diện tích xung quanh của hình nón.'),
   (44, 'HKN-44', 'thpt', 'sphere', 'Cho mặt cầu có bán kính r = 3 cm. Tính thể tích khối cầu.');
 
 INSERT INTO org (id, parent_id, kind, name) VALUES
