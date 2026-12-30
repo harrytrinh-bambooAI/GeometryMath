@@ -23,42 +23,86 @@
 }
 .ox button, .ox input, .ox summary { min-height: 44px; }
 .ox button { min-width: 44px; }
+.ox input {
+  padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  background: var(--panel); color: var(--text); font: 16px var(--font-math);
+}
+.ox input:focus-visible { outline: none; box-shadow: var(--focus); }
 .ox-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ox-row .btn, .ox-drags .btn { padding: 0 10px; }
 .ox-line { display: flex; gap: 6px; }
-.ox-line input { flex: 1 1 auto; min-width: 0; width: 100%; font-size: 16px; }
+.ox-line input { flex: 1 1 auto; min-width: 0; width: 100%; }
+.ox-input > .ox-row { margin-top: 6px; }
 .ox-examples summary { display: inline-flex; min-width: 44px; justify-content: center; padding: 0 6px; align-items: center; cursor: pointer; color: var(--pri-t); }
+.ox-examples[open] { max-height: 30dvh; overflow: auto; }
 .ox-error { color: var(--red); margin: 6px 0 0; }
 .ox-error code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
 .ox-error mark { background: var(--red-s); color: var(--red); text-decoration: underline wavy; }
-.ox-info dl { margin: 0; }
+.ox-said { margin: 0; }
+.ox-drags { display: grid; grid-template-columns: auto repeat(6, minmax(44px, 1fr)); align-items: center; gap: 2px; }
+.ox .ox-drags .btn { padding: 0; }
+/* thẻ và danh sách không co lại trong cột bên: cột tự cuộn */
+.ox-side > * { flex: none; }
+.ox .ox-info { padding: 10px 12px; }
+.ox-info h3 { margin: 0 0 6px; }
+.ox-info dl { margin: 6px 0 0; }
 .ox-info dt { color: var(--muted); font-size: var(--fs-sm); }
-.ox-info dd { margin: 0 0 6px; overflow-wrap: anywhere; }
+.ox-info dd { margin: 0 0 4px; overflow-wrap: anywhere; font-family: var(--font-math); }
 .ox-list { list-style: none; margin: 0; padding: 0; }
-.ox-list li { display: flex; align-items: center; gap: 4px; }
-.ox-list li > .ox-name { flex: 1 1 auto; min-width: 0; text-align: left; justify-content: flex-start; overflow-wrap: anywhere; }
-.ox-list li.ox-off > .ox-name { color: var(--muted); }
+.ox-list li { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+.ox-list li > .ox-name { width: 100%; min-width: 0; justify-content: flex-start; gap: 6px; padding: 0 10px; white-space: nowrap; }
+.ox-name > span { flex: none; }
+.ox-name > .ox-brief { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-weight: 400; font-family: var(--font-math); }
+.ox-swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.ox-list li.ox-off .ox-swatch { opacity: 0.35; }
 .ox button[aria-pressed='true'] { border-color: var(--pri); color: var(--pri-t); background: var(--pri-s); }
 
-/* lớp hình */
+/* Điện thoại: cả màn vừa một khung nhìn, bỏ thanh điều hướng như các màn hình 3D khác (h3d.css). */
+@media (max-width: 720px) {
+  .shell:has(.ox) > .rail, .shell:has(.ox) .top { display: none; }
+  .e3-solo:has(.ox) { height: calc(100dvh - 16px); min-height: 0; overflow: clip; gap: 6px; }
+  .e3-solo:has(.ox) .e3-head { display: flex; align-items: center; gap: 4px; }
+  .e3-solo:has(.ox) .e3-head h2 { margin: 0; }
+  .e3-solo:has(.ox) .h3d-back { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--text); font-size: 24px; text-decoration: none; }
+  .shell:has(.ox) .body { padding: 8px; }
+  .ox { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 6px; }
+  .ox .ox-input { flex: none; padding: 8px; margin: 0; }
+  .ox .gv-viewer { flex: 1 0 42dvh; min-height: 0; }
+  .ox .gv-stage { height: 100%; min-height: 0; }
+  .ox-side { flex: 0 1 36dvh; min-height: 0; overflow: auto; }
+}
+
+/* lớp hình. Màu mỗi vật: bảng Okabe–Ito, phân biệt được với người mù màu; nhãn pha thêm màu chữ cho đủ tương phản. */
+.ox { --ox-c0: #0072b2; --ox-c1: #d55e00; --ox-c2: #009e73; --ox-c3: #cc79a7; --ox-c4: #e69f00; --ox-c5: #56b4e9; }
+.ox-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ox-svg path.ox-hidden { stroke-dasharray: 5 5; stroke-opacity: 0.75; }
+.ox-axes { pointer-events: none; }
 .ox-axis { stroke: var(--muted); stroke-width: 1.4; }
-.ox-axis.ox-neg { stroke-dasharray: 4 4; stroke-opacity: 0.7; }
-.ox-tick { stroke: var(--muted); stroke-width: 1.4; }
+.ox-neg { opacity: 0.6; }
+.ox-axis-head, .ox-origin { fill: var(--muted); }
+.ox-tick { fill: var(--muted); }
 .ox-num { fill: var(--muted); font-size: 11px; }
-.ox-axis-name { fill: var(--text); font-weight: 700; }
 .ox-svg text { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
-.ox-plane { fill: var(--pur); fill-opacity: 0.14; stroke: var(--pur); stroke-opacity: 0.45; }
-.ox-ball { fill: var(--sky); fill-opacity: 0.1; stroke: var(--sky); stroke-width: 1.6; }
-.ox-equator { fill: none; stroke: var(--sky); stroke-dasharray: 5 4; }
-.ox-stroke { stroke: var(--text); stroke-width: 2.2; fill: none; stroke-linecap: round; }
-.ox-vec .ox-stroke { stroke: var(--pur); stroke-width: 2.8; }
-.ox-head { fill: var(--pur); }
+.ox-svg text.ox-label { font-size: 16px; font-weight: 700; fill: var(--text); }
+.ox-svg text.ox-label[data-own] { fill: color-mix(in srgb, var(--c) 70%, var(--text)); }
+.ox-plane { fill: var(--c); fill-opacity: 0.13; stroke: none; }
+.ox-plane-edge { stroke: var(--c); stroke-width: 1.4; }
+.ox-ball { fill: var(--c); fill-opacity: 0.08; stroke: none; }
+.ox-ball-edge { stroke: var(--c); stroke-width: 1.8; }
+.ox-equator { stroke: var(--c); stroke-width: 1.2; }
+.ox-cut { pointer-events: none; }
+.ox-cut-edge { stroke: var(--c); stroke-width: 2.4; }
+.ox-stroke { stroke: var(--c); stroke-width: 2.4; }
+.ox-vec .ox-stroke { stroke-width: 2.8; }
+.ox-head { fill: var(--c); }
 .ox-hit { stroke: transparent; stroke-width: 22; fill: none; }
-.ox-dot { fill: var(--text); stroke: var(--panel); stroke-width: 1.5; }
+.ox-dot { fill: var(--c); stroke: var(--panel); stroke-width: 1.5; }
 .ox-touch { fill: transparent; }
-.ox-guide { stroke: var(--org); stroke-width: 1.2; stroke-dasharray: 3 4; fill: none; }
-.ox-sel .ox-stroke, .ox-sel.ox-ball, .ox-sel .ox-ball { stroke: var(--org); stroke-width: 4; }
-.ox-sel .ox-plane { fill: var(--org); fill-opacity: 0.3; stroke: var(--org); }
-.ox-sel .ox-dot, .ox-sel .ox-head { fill: var(--org); }
+.ox-guide { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 4; fill: none; }
+.ox-sel .ox-stroke, .ox-sel .ox-plane-edge, .ox-sel .ox-ball-edge { stroke-width: 4.5; }
+.ox-sel .ox-plane { fill-opacity: 0.3; }
+.ox-sel .ox-ball { fill-opacity: 0.2; }
+.ox-sel .ox-dot { r: 7px; stroke: var(--text); stroke-width: 2.5; }
 .ox .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ox .ox-svg { width: 100%; height: 100%; } /* svg không tự giãn theo inset */
 .ox-vname { text-decoration: overline; font-style: italic; }

@@ -5,8 +5,11 @@ import { DEFAULT_VIEW, makeProjector, rotateBy, twoFinger, zoomAround, type Proj
 import { remove, setHidden, type Doc, type Id } from './doc.ts';
 import type { Vec3 } from './geometry.ts';
 import { commit, canRedo, canUndo, redo, startHistory, undo, type History } from './history.ts';
-import { addOp, compare, describe, emptySpace, items, renameItem, submit, type DragMode, type Item, type Op, type Sent } from './oxyz.ts';
-import { axisTicks, clipLine, clipPlane, dragPoint, frameOf, niceStep, nextFrame, REACH, type Frame } from './oxyzView.ts';
+import { addOp, brief, compare, describe, emptySpace, items, renameItem, submit, type DragMode, type Kind, type Op, type Sent } from './oxyz.ts';
+import { loadSpace, saveSpace } from './oxyzDraft.ts';
+import { dragStep } from './oxyzDraw.ts';
+import { colorOf, Scene } from './OxyzScene.tsx';
+import { dragPoint, frameOf, nextFrame, type Frame } from './oxyzView.ts';
 import type { LockState } from './types.ts';
 import { ViewControls } from './ViewControls.tsx';
 import './viewer.css';
@@ -30,7 +33,7 @@ const EXAMPLES: Array<[string, string]> = [
 const DRAG_MODES: Array<[DragMode, string]> = [['xy', 'Oxy'], ['xz', 'Oxz'], ['yz', 'Oyz'], ['x', 'x'], ['y', 'y'], ['z', 'z']];
 const OPS: Record<Op, string> = { sum: 'Vẽ tổng', diff: 'Vẽ hiệu', cross: 'Vẽ tích có hướng' };
 
-const writeNumber = (x: number) => String(x).replace('.', ',').replace('-', '−');
+const KINDS: Record<Kind, string> = { point: 'Điểm', vector: 'Vectơ', line: 'Đường', plane: 'Mặt phẳng', sphere: 'Mặt cầu' };
 
 interface Press {
   x: number;
@@ -43,11 +46,11 @@ interface Press {
   result?: Doc;
 }
 
-export function OxyzSpace({ lock }: { lock: LockState }) {
+export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }) {
   const open = lock === 'open';
-  const [past, setPast] = useState<History<Doc>>(() => startHistory(emptySpace()));
+  const [past, setPast] = useState<History<Doc>>(() => startHistory((userId && loadSpace(userId)) || emptySpace()));
   const [preview, setPreview] = useState<Doc | null>(null);
-  const [frame, setFrame] = useState<Frame>(() => frameOf(emptySpace()));
+  const [frame, setFrame] = useState<Frame>(() => frameOf(past.present));
   const [view, setView] = useState<ViewState>(DEFAULT_VIEW);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [picked, setPicked] = useState<Id[]>([]);
@@ -59,6 +62,7 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
   const [mode, setMode] = useState<DragMode>('xy');
   const [renaming, setRenaming] = useState<{ id: Id; name: string } | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const sideRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const press = useRef<Press | null>(null);
@@ -74,6 +78,10 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
     setFrame((f) => nextFrame(f, next.present));
   };
   const record = (next: Doc) => apply(commit(past, next));
+
+  useEffect(() => {
+    if (userId) saveSpace(userId, past.present);
+  }, [userId, past.present]);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -133,7 +141,11 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
   };
   const onDown = (e: RPointerEvent<SVGSVGElement>) => {
     const at = local(e);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* con trỏ đã nhấc hoặc do kịch bản tạo: kéo vẫn chạy trong khung */
+    }
     pointers.current.set(e.pointerId, at);
     if (pointers.current.size > 1) {
       // ngón thứ hai: bỏ việc đang làm, chuyển sang thu phóng
@@ -167,7 +179,7 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
         const s = p.drag!.proj.project(q);
         return [s.x, s.y] as const;
       };
-      p.result = dragPoint(p.drag.from, p.oid, mode, screen, at.x - p.x, at.y - p.y, niceStep(frame.radius / 30), lock);
+      p.result = dragPoint(p.drag.from, p.oid, mode, screen, at.x - p.x, at.y - p.y, dragStep(p.drag.proj.pxPerUnit), lock);
       setPreview(p.result);
     } else setView((v) => rotateBy(v, at.x - before.x, at.y - before.y));
   };
@@ -182,8 +194,11 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
         setPicked([p.oid!]);
       }
       setPreview(null);
-    } else if (p.oid) choose(p.oid);
-    else setPicked([]);
+    } else if (p.oid) {
+      choose(p.oid);
+      // chạm trên hình: đưa bảng việc làm được vào tầm mắt
+      if (sideRef.current) sideRef.current.scrollTop = 0;
+    } else setPicked([]);
   };
   const onCancel = (e: RPointerEvent) => {
     pointers.current.delete(e.pointerId);
@@ -206,7 +221,7 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
               value={text}
               onChange={(e) => setText(e.target.value)}
               aria-label="Nhập điểm, vectơ, mặt phẳng, đường thẳng hoặc mặt cầu"
-              placeholder="A(1; 2; 3) hoặc 2x − y + z = 1"
+              placeholder="A(1; 2; 3) hoặc x + y = 1"
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
@@ -277,14 +292,23 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
         </div>
       </div>
 
-      <div className="ox-side">
-        <p className="sr-only" role="status">{said}</p>
+      <div className="ox-side" ref={sideRef}>
+        <p className={said.startsWith('Đã xoá') ? 'small muted ox-said' : 'sr-only'} role="status">{said}</p>
         <div className="ox-row">
           <button type="button" className="btn ghost" disabled={!canUndo(past)} onClick={() => apply(undo(past))} data-testid={T('undo')}>Hoàn tác</button>
           <button type="button" className="btn ghost" disabled={!canRedo(past)} onClick={() => apply(redo(past))} data-testid={T('redo')}>Làm lại</button>
+          <button type="button" className="btn ghost" disabled={all.length === 0} data-testid={T('clear')} onClick={() => {
+            record({ ...emptySpace(), nextId: past.present.nextId });
+            setPicked([]);
+            setRenaming(null);
+            setSaid('Đã xoá hết. Bấm Hoàn tác để lấy lại.');
+          }}
+          >
+            Xoá hết
+          </button>
         </div>
         {onePoint && open && (
-          <div className="ox-row" role="group" aria-label="Kéo điểm theo">
+          <div className="ox-drags" role="group" aria-label="Kéo điểm theo" data-testid={T('drags')}>
             <span className="muted small">Kéo theo</span>
             {DRAG_MODES.map(([m, name]) => (
               <button key={m} type="button" className="btn ghost" aria-pressed={mode === m} onClick={() => setMode(m)} data-testid={T('drag', m)}>{name}</button>
@@ -295,6 +319,13 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
           <section className="card ox-info" data-testid={T('info')} aria-live="polite">
             <h3>{single ? single.title : chosen.map(label).join(' và ')}</h3>
             {!open ? <p>Đang khoá.</p> : null}
+            {pair && pair.ops.length > 0 && (
+              <div className="ox-row">
+                {pair.ops.map((op) => (
+                  <button key={op} type="button" className="btn ghost" data-testid={T('op', op)} onClick={() => send(addOp(past.present, chosen[0]!, chosen[1]!, op, lock), '')}>{OPS[op]}</button>
+                ))}
+              </div>
+            )}
             <dl>
               {(single?.rows ?? pair?.rows ?? []).map((r) => (
                 <div key={r.label}>
@@ -304,13 +335,6 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
               ))}
             </dl>
             {open && chosen.length === 2 && !pair && <p>Hai vật này không so được. Em chọn hai vectơ, hoặc hai vật không phải vectơ.</p>}
-            {pair && pair.ops.length > 0 && (
-              <div className="ox-row">
-                {pair.ops.map((op) => (
-                  <button key={op} type="button" className="btn ghost" data-testid={T('op', op)} onClick={() => send(addOp(past.present, chosen[0]!, chosen[1]!, op, lock), '')}>{OPS[op]}</button>
-                ))}
-              </div>
-            )}
           </section>
         )}
         {all.length === 0 ? (
@@ -338,25 +362,32 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
                 ) : (
                   <>
                     <button type="button" className="btn ghost ox-name" aria-pressed={chosen.includes(it.id)} onClick={() => choose(it.id)} data-testid={T('pick', it.id)}>
-                      {{ point: 'Điểm', vector: 'Vectơ', line: 'Đường', plane: 'Mặt phẳng', sphere: 'Mặt cầu' }[it.kind]} {it.label}
+                      <span className="ox-swatch" style={colorOf(it.id)} aria-hidden="true" />
+                      <span>{`${KINDS[it.kind]} ${it.label}`}</span>{' '}
+                      <span className="ox-brief">{brief(it, lock)}</span>
+                      {it.hidden && <span className="ox-brief">(ẩn)</span>}
                     </button>
-                    <button type="button" className="btn ghost" aria-label={`Đổi tên ${it.label}`} onClick={() => {
-                      setSaid('');
-                      setRenaming({ id: it.id, name: it.label.replace(/[()]/g, '') });
-                    }} data-testid={T('rename', it.id)}
-                    >
-                      Tên
-                    </button>
-                    <button type="button" className="btn ghost" aria-label={`${it.hidden ? 'Hiện' : 'Ẩn'} ${it.label}`} onClick={() => record(setHidden(past.present, it.id, !it.hidden))} data-testid={T('hide', it.id)}>
-                      {it.hidden ? 'Hiện' : 'Ẩn'}
-                    </button>
-                    <button type="button" className="btn ghost" aria-label={`Xoá ${it.label}`} onClick={() => {
-                      record(remove(past.present, it.id).doc);
-                      setSaid(`Đã xoá ${it.label}. Bấm Hoàn tác để lấy lại.`);
-                    }} data-testid={T('delete', it.id)}
-                    >
-                      Xoá
-                    </button>
+                    {chosen.includes(it.id) && (
+                      <div className="ox-row ox-actions">
+                        <button type="button" className="btn ghost" aria-label={`Đổi tên ${it.label}`} onClick={() => {
+                          setSaid('');
+                          setRenaming({ id: it.id, name: it.label.replace(/[()]/g, '') });
+                        }} data-testid={T('rename', it.id)}
+                        >
+                          Đổi tên
+                        </button>
+                        <button type="button" className="btn ghost" aria-label={`${it.hidden ? 'Hiện' : 'Ẩn'} ${it.label}`} onClick={() => record(setHidden(past.present, it.id, !it.hidden))} data-testid={T('hide', it.id)}>
+                          {it.hidden ? 'Hiện' : 'Ẩn'}
+                        </button>
+                        <button type="button" className="btn ghost" aria-label={`Xoá ${it.label}`} onClick={() => {
+                          record(remove(past.present, it.id).doc);
+                          setSaid(`Đã xoá ${it.label}. Bấm Hoàn tác để lấy lại.`);
+                        }} data-testid={T('delete', it.id)}
+                        >
+                          Xoá
+                        </button>
+                      </div>
+                    )}
                   </>
                 )}
               </li>
@@ -365,131 +396,5 @@ export function OxyzSpace({ lock }: { lock: LockState }) {
         )}
       </div>
     </div>
-  );
-}
-
-// ------------------------------------------------------------------ hình
-function Scene({ proj, frame, items: all, picked, guides }: { proj: Projector; frame: Frame; items: Item[]; picked: Id[]; guides: boolean }) {
-  const at = (p: Vec3) => proj.project(p);
-  const pts = (ps: Vec3[]) => ps.map((p) => `${at(p).x},${at(p).y}`).join(' ');
-  const seg = (a: Vec3, b: Vec3) => {
-    const [p, q] = [at(a), at(b)];
-    return { x1: p.x, y1: p.y, x2: q.x, y2: q.y };
-  };
-  const cls = (id: Id, extra: string) => `${extra}${picked.includes(id) ? ' ox-sel' : ''}`;
-  const shown = all.filter((i) => !i.hidden && i.val);
-  const text = (p: Vec3, s: string, key?: string, className = '') => {
-    const q = at(p);
-    return <text key={key} x={q.x + 8} y={q.y - 8} className={className}>{s}</text>;
-  };
-  const axes = [0, 1, 2].map((i) => {
-    const lo = Math.min(0, frame.center[i]! - REACH * frame.radius);
-    const hi = Math.max(0, frame.center[i]! + REACH * frame.radius);
-    const on = (v: number) => [0, 1, 2].map((k) => (k === i ? v : 0)) as unknown as Vec3;
-    const { step, values } = axisTicks(lo, hi);
-    const [o, one] = [at(on(0)), at(on(step))];
-    // trục gần chĩa vào mắt thì số chồng nhau: bỏ số, giữ vạch
-    const gap = Math.hypot(one.x - o.x, one.y - o.y);
-    const wide = 7 * Math.max(...values.map((v) => writeNumber(v).length), 1);
-    const every = Math.max(1, Math.ceil(wide / Math.max(gap, 1e-9)));
-    return (
-      <g key={i}>
-        <line className="ox-axis ox-neg" {...seg(on(lo), on(0))} />
-        <line className="ox-axis" {...seg(on(0), on(hi))} />
-        {values.map((v, n) => {
-          const q = at(on(v));
-          return (
-            <g key={v}>
-              <circle className="ox-tick" cx={q.x} cy={q.y} r={1.6} />
-              {gap >= 6 && n % every === 0 && <text className="ox-num" x={q.x + 4} y={q.y + 13}>{writeNumber(v)}</text>}
-            </g>
-          );
-        })}
-        {text(on(hi), 'xyz'[i]!, 'name', 'ox-axis-name')}
-      </g>
-    );
-  });
-  const origin = at([0, 0, 0]);
-  return (
-    <>
-      {shown.map((it) => {
-        const v = it.val!;
-        if (v.kind === 'plane') {
-          const poly = clipPlane(v.plane, frame);
-          return poly.length ? (
-            <g key={it.id} data-oid={it.id} data-testid={T('obj', it.id)} className={cls(it.id, '')}>
-              <polygon className="ox-plane" points={pts(poly)} />
-              {text(poly[0]!, it.label)}
-            </g>
-          ) : null;
-        }
-        if (v.kind === 'surface') {
-          const s = v.surface as { center: Vec3; radius: number };
-          const c = at(s.center);
-          const ring = Array.from({ length: 49 }, (_, i): Vec3 => [s.center[0] + s.radius * Math.cos((i * Math.PI) / 24), s.center[1] + s.radius * Math.sin((i * Math.PI) / 24), s.center[2]]);
-          return (
-            <g key={it.id} data-oid={it.id} data-testid={T('obj', it.id)} className={cls(it.id, '')}>
-              <circle className="ox-ball" cx={c.x} cy={c.y} r={s.radius * proj.pxPerUnit} />
-              <polyline className="ox-equator" points={pts(ring)} />
-              {text([s.center[0], s.center[1], s.center[2] + s.radius], it.label)}
-            </g>
-          );
-        }
-        return null;
-      })}
-      {axes}
-      <circle className="ox-dot" cx={origin.x} cy={origin.y} r={3} />
-      <text x={origin.x - 14} y={origin.y + 14}>O</text>
-      {shown.map((it) => {
-        const v = it.val!;
-        if (v.kind === 'line') {
-          const ends = clipLine(v.a, [v.b[0] - v.a[0], v.b[1] - v.a[1], v.b[2] - v.a[2]], frame);
-          return ends ? (
-            <g key={it.id} data-oid={it.id} data-testid={T('obj', it.id)} className={cls(it.id, '')}>
-              <line className="ox-stroke" {...seg(...ends)} />
-              <line className="ox-hit" {...seg(...ends)} />
-              {text(ends[1], it.label)}
-            </g>
-          ) : null;
-        }
-        if (v.kind === 'vector') {
-          const [a, b] = [at(v.from), at(v.to)];
-          const turn = Math.atan2(b.y - a.y, b.x - a.x);
-          const wing = (d: number) => `${b.x - 11 * Math.cos(turn + d)},${b.y - 11 * Math.sin(turn + d)}`;
-          return (
-            <g key={it.id} data-oid={it.id} data-testid={T('obj', it.id)} className={cls(it.id, 'ox-vec')}>
-              <line className="ox-stroke" {...seg(v.from, v.to)} />
-              <line className="ox-hit" {...seg(v.from, v.to)} />
-              <polygon className="ox-head" points={`${b.x},${b.y} ${wing(0.4)} ${wing(-0.4)}`} />
-              <text className="ox-vname" x={(a.x + b.x) / 2 + 8} y={(a.y + b.y) / 2 - 8}>{it.label}</text>
-            </g>
-          );
-        }
-        return null;
-      })}
-      {guides && shown.map((it) => {
-        const v = it.val!;
-        if (v.kind !== 'point' || !picked.includes(it.id)) return null;
-        const [x, y, z] = v.pos;
-        return (
-          <g key={`g${it.id}`}>
-            <polyline className="ox-guide" points={pts([[x, y, z], [x, y, 0], [x, 0, 0]])} />
-            <polyline className="ox-guide" points={pts([[x, y, 0], [0, y, 0]])} />
-          </g>
-        );
-      })}
-      {shown.map((it) => {
-        const v = it.val!;
-        if (v.kind !== 'point') return null;
-        const q = at(v.pos);
-        return (
-          <g key={it.id} data-oid={it.id} data-testid={T('obj', it.id)} className={cls(it.id, '')}>
-            <circle className="ox-touch" cx={q.x} cy={q.y} r={22} />
-            <circle className="ox-dot" cx={q.x} cy={q.y} r={5} />
-            <text x={q.x + 8} y={q.y - 8}>{it.label}</text>
-          </g>
-        );
-      })}
-    </>
   );
 }

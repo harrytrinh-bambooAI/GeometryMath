@@ -9,6 +9,7 @@ import { OxyzSpace } from '../../shared/viewer/OxyzSpace.tsx';
 import { h3dEnabled } from '../../shared/viewer/h3dFlag.ts';
 import { SOLID_CARDS, type SolidCard } from '../../shared/viewer/panel.ts';
 import { buildSolid } from '../../shared/viewer/solids.ts';
+import { getMe } from '../e1/e1Session.ts';
 import { e2Api } from '../e2/api.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 
@@ -72,7 +73,7 @@ function OxyzExplore() {
         </Link>
         <h2>Không gian Oxyz</h2>
       </header>
-      <OxyzSpace lock="open" />
+      <OxyzSpace lock="open" userId={getMe()?.userId} />
     </div>
   );
 }

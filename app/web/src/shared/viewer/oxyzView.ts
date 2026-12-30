@@ -1,5 +1,5 @@
 /** Hình học của màn Oxyz (TECH-HINH-3D mục 2.6): khung nhìn tự vừa, vạch trục, phần vẽ của mặt và đường vô hạn. Thuần. */
-import { add, cross, dist, dot, scale, sub, unit, type Plane, type Vec3 } from './geometry.ts';
+import { dist, dot, scale, sub, unit, type Vec3 } from './geometry.ts';
 import type { Doc } from './doc.ts';
 import { items } from './oxyz.ts';
 export { dragPoint } from './oxyz.ts';
@@ -60,51 +60,4 @@ export function axisTicks(lo: number, hi: number): { step: number; values: numbe
   const values: number[] = [];
   for (let k = Math.ceil(lo / step); k * step <= hi; k++) if (k) values.push(Number((k * step).toPrecision(12)));
   return { step, values };
-}
-
-/** Đa giác giao của mặt phẳng với hộp quanh khung; không chạm: []. */
-export function clipPlane(plane: Plane, frame: Frame): Vec3[] {
-  const h = frame.radius * REACH;
-  const corner = (k: number): Vec3 => [0, 1, 2].map((i) => frame.center[i]! + ((k >> i) & 1 ? h : -h)) as unknown as Vec3;
-  const side = (p: Vec3) => dot(plane.n, p) - plane.d;
-  const out: Vec3[] = [];
-  const keep = (p: Vec3) => {
-    if (!out.some((q) => dist(p, q) <= 1e-9 * frame.radius)) out.push(p);
-  };
-  for (let a = 0; a < 8; a++) {
-    for (const bit of [1, 2, 4]) {
-      if (a & bit) continue;
-      const [p, q] = [corner(a), corner(a | bit)];
-      const [s, t] = [side(p), side(q)];
-      if (s === 0) keep(p);
-      if (t === 0) keep(q);
-      if (s * t < 0) keep(add(p, scale(sub(q, p), s / (s - t))));
-    }
-  }
-  if (out.length < 3) return [];
-  const mid = scale(out.reduce((m, p) => add(m, p), [0, 0, 0] as Vec3), 1 / out.length);
-  const u = unit(sub(out[0]!, mid));
-  const v = cross(unit(plane.n), u);
-  const angle = (p: Vec3) => Math.atan2(dot(sub(p, mid), v), dot(sub(p, mid), u));
-  return out.sort((a, b) => angle(a) - angle(b));
-}
-
-/** Đoạn của đường thẳng qua `at` (hướng `dir`) nằm trong hộp quanh khung. */
-export function clipLine(at: Vec3, dir: Vec3, frame: Frame): [Vec3, Vec3] | null {
-  const h = frame.radius * REACH;
-  const d = unit(dir);
-  let lo = -Infinity;
-  let hi = Infinity;
-  for (let i = 0; i < 3; i++) {
-    const from = frame.center[i]! - h - at[i]!;
-    const to = frame.center[i]! + h - at[i]!;
-    if (Math.abs(d[i]!) < 1e-12) {
-      if (from > 0 || to < 0) return null;
-      continue;
-    }
-    const [a, b] = [from / d[i]!, to / d[i]!];
-    lo = Math.max(lo, Math.min(a, b));
-    hi = Math.min(hi, Math.max(a, b));
-  }
-  return lo < hi ? [add(at, scale(d, lo)), add(at, scale(d, hi))] : null;
 }
