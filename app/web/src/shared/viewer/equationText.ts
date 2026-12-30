@@ -136,7 +136,7 @@ function tidy(values: readonly number[], lead: number): number[] {
 }
 
 /** Bộ số cùng phương gọn nhất (nguyên tố cùng nhau khi được, thành phần đầu dương). */
-export const neatVector = (v: Vec3): Vec3 => tidy(v, 3) as Vec3;
+export const neatVector = (v: Vec3): Vec3 => tidy(v, 3) as unknown as Vec3;
 
 /** Ax + By + Cz + D = 0. */
 export function planeText(abcd: readonly [number, number, number, number]): Written {
@@ -183,10 +183,10 @@ const neat = new Map<string, { at: Vec3; dir: Vec3 }>();
 function findNeat(at: Vec3, dir: Vec3): { at: Vec3; dir: Vec3 } {
   const u = tidy(dir, 3) as [number, number, number];
   const size = u[0] ** 2 + u[1] ** 2 + u[2] ** 2;
-  const along = (t: number): Vec3 => at.map((v, i) => {
+  const along = (t: number) => at.map((v, i) => {
     const x = v + u[i]! * t;
     return Math.abs(x) <= EPS * Math.max(1, Math.abs(v)) ? 0 : x;
-  }) as Vec3;
+  }) as [number, number, number];
   const base = along(-(at[0] * u[0] + at[1] * u[1] + at[2] * u[2]) / size);
   let best = base;
   let cost = weight(base);

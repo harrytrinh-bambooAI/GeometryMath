@@ -116,6 +116,12 @@ export const BASE_SHAPES: ReadonlyArray<{ code: string; name: string; base: Base
   { code: 'ngon5', name: 'Ngũ giác đều', base: { k: 'ngon', n: 5, a: 1.5 } },
   { code: 'ngon6', name: 'Lục giác đều', base: { k: 'ngon', n: 6, a: 1.25 } },
 ];
+/** Đang ở trang tứ diện (hình gốc là thẻ tứ diện) và hình đang hiện vẫn là tứ diện: đáy chỉ được là tam giác. */
+export function basesFor(origin: SolidSpec | null | undefined, spec: SolidSpec): typeof BASE_SHAPES {
+  const tetra = SOLID_CARDS.find((c) => c.code === 'tetra')!.spec;
+  const only = JSON.stringify(origin) === JSON.stringify(tetra) && kindKey(spec) === 'pyramid3';
+  return only ? BASE_SHAPES.filter((b) => b.base.k.startsWith('tri')) : BASE_SHAPES;
+}
 /** Loại hình để cất phần vẽ thêm: đổi kích thước hoặc kiểu đáy cùng số cạnh thì vẫn là một loại. */
 export function kindKey(spec: SolidSpec): string {
   if (spec.k !== 'pyramid' && spec.k !== 'prism' && spec.k !== 'pyramidFrustum') return spec.k;

@@ -308,6 +308,19 @@ h3 {
     padding-left: 16px;
     padding-right: 16px;
   }
+  /* Nút "Đăng xuất" cao 44 px: bớt đệm để đầu trang cao như khi chưa có nút, ghi chú dài thu về một dòng. */
+  .top {
+    gap: 8px;
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+  .top > .small {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 /* Ô nhập, ô chọn, nút không có lớp riêng: theo cỡ chữ của khối chứa (mặc định trình duyệt 13,3 px < 14 px, PO-66 G17; T-261126-44). */

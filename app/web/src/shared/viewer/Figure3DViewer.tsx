@@ -34,6 +34,7 @@ import './viewer.css';
 import { labelOffsets } from './labels.ts';
 import { rightMarks } from './marks.ts';
 import { CutHandle } from './CutControls.tsx';
+import { keepOffVertex } from './pointBar.ts';
 import { cancelDrag, dragTo, endDrag, handles, startDrag, type Drag, type DragOptions } from './drag.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { H3dPart, useH3d, type H3dHost } from './useH3d.tsx';
@@ -259,7 +260,8 @@ export function Figure3DViewer({
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
   const commit = useCallback(
-    (o: Outcome) => {
+    (made: Outcome) => {
+      const o = { ...made, ...keepOffVertex(made.state) };
       setFig(o.state);
       setPast((h) => record(h, o.state.doc));
       notify(o.notice);

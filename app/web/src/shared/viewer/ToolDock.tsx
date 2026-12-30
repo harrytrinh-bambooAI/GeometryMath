@@ -71,6 +71,8 @@ function order(tools: Tool[], picked: readonly Target[], round: boolean): Tool[]
     if (LAST.includes(t.id)) return 200 + LAST.indexOf(t.id);
     const lead = idle ? -1 : leadRank(picked, t.id);
     if (lead >= 0) return lead - 10;
+    // đang chọn một mặt có vật chồng phía sau: nút đổi vật phải thấy ngay, không phải cuộn (điện thoại)
+    if (t.id === 'behind' && picked.some((x) => x.kind === 'face')) return -5;
     const i = idle ? list.indexOf(t.id) : PICKED.indexOf(t.label);
     return i < 0 ? 100 : i;
   };

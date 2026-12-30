@@ -10,7 +10,7 @@ import { concealsQuantity } from './conceal.ts';
 import { h3dEnabled } from './h3dFlag.ts';
 import { addPointOn, allFaces, allLines, clearAll, renameObject, select, setFigureBase, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
 import { ObjectList } from './ObjectList.tsx';
-import { kindKey, objectRows, quantities, ratioSliders, sliders } from './panel.ts';
+import { kindKey, objectRows, quantities, ratioSliders, sliders, basesFor } from './panel.ts';
 import { ParamPanel } from './ParamPanel.tsx';
 import { GivenPanel } from './GivenPanel.tsx';
 import { GIVEN_HINT } from './given.ts';
@@ -416,6 +416,7 @@ export function H3dPart({ part, h3d, host: h, note }: { part: 'bar' | 'dock' | '
     return sheet && (
       <div className="h3d-sheet" data-testid={T('sheet', sheet)}>
         <ParamPanel
+          bases={template && spec ? basesFor(fig.given.model, spec) : undefined}
           spec={spec}
           sliders={bars}
           // dữ kiện đề cho chỉ đúng với hình của đề; hình đã đổi mà còn khóa thì không ghi số nào

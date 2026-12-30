@@ -26,6 +26,8 @@ export interface ParamPanelProps {
   given?: { active: boolean; spec: SolidSpec | null; onPick: () => void };
   /** "Đặt theo đề" (đợt 2), nằm dưới các thanh trượt. */
   setup?: ReactNode;
+  /** Kiểu đáy được chọn; không nói: mọi kiểu. */
+  bases?: typeof BASE_SHAPES;
   objects: ReactNode;
   objectCount: number;
   onParam: (key: string, value: number) => void;
@@ -57,7 +59,7 @@ function Thumb({ spec }: { spec: SolidSpec }) {
 
 type Tab = 'size' | 'solid' | 'measure' | 'objects';
 
-export function ParamPanel({ spec, sliders, quantities, locked, editable, onExplore, given, setup, objects, objectCount, onParam, onCommit, onSpec, onClose, T }: ParamPanelProps) {
+export function ParamPanel({ spec, sliders, quantities, locked, editable, onExplore, given, setup, objects, objectCount, bases, onParam, onCommit, onSpec, onClose, T }: ParamPanelProps) {
   const [tab, setTab] = useState<Tab>('size');
   const based = spec && (spec.k === 'pyramid' || spec.k === 'prism') ? spec : null;
   const tabs: Array<[Tab, string]> = [['size', 'Kích thước'], ['solid', 'Đổi hình'], ['measure', 'Số đo'], ['objects', `Vật ${objectCount}`]];
@@ -136,7 +138,7 @@ export function ParamPanel({ spec, sliders, quantities, locked, editable, onExpl
               <>
                 <h3>Đáy</h3>
                 <div className="h3d-cards">
-                  {BASE_SHAPES.map((b) => (
+                  {(bases ?? BASE_SHAPES).map((b) => (
                     <button
                       key={b.code}
                       type="button"

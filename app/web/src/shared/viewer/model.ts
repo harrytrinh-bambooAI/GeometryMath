@@ -594,6 +594,8 @@ export function setLock(s: FigureState, lock: LockState): FigureState {
   return { ...next, sealed: [...new Set([...s.sealed, ...next.measures.filter((m) => m.hidden).map((m) => m.id)])] };
 }
 
+/** Tỉ số tính từ đầu đoạn mà dưới mức này thì điểm coi như trùng đầu mút. */
+export const AT_END = 0.005;
 export type PointMode = { kind: 'mid' } | { kind: 'ratio'; m: number; n: number; from: string } | { kind: 'free'; t: number };
 
 /** "Điểm" (BR-GEO-152): trung điểm, chia tỉ lệ m : n tính từ đầu mút `from`, điểm tự do tại tham số t. */
@@ -609,7 +611,10 @@ export function addPointOn(s: FigureState, lineId: string, mode: PointMode): Out
     const k = mode.m / (mode.m + mode.n);
     u = mode.from === l.ends[1] ? 1 - k : k;
   } else u = Math.min(1, Math.max(0, mode.t));
-  if (existingAt(s, lerp(l.a, l.b, u))) return { state: s, notice: msg('26') };
+  // sát đầu mút (không phân biệt được trên hình): dùng lại đỉnh, không đặt điểm đè lên
+  const end = mode.kind === 'ratio' && (u <= AT_END ? l.a : u >= 1 - AT_END ? l.b : null);
+  const there = existingAt(s, end || lerp(l.a, l.b, u));
+  if (there) return { state: s, notice: { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${there.name}.` } };
   const next = build(s, { t: 'onLine', line: s.ids.line.get(l.id)!, u, src: mode.kind }, nextName(s));
   return { state: bump(next.state), op: 'point' };
 }

@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.11 · 2026-12-31
+Phiên bản: v1.12 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -131,6 +131,8 @@ Phép dựng dùng lại nhánh của `doc.ts`; thêm ở `oxyzDefs.ts`: `line2`
 | Hai đường | giao điểm (`meetLL`), mặt chứa hai đường cắt nhau hoặc song song (`planeLL`), đường vuông góc chung và hai chân (`commonPerp` + `line2`), mặt chứa đường này song song đường kia (`planeThrough`) | vị trí, khoảng cách, góc, giao điểm |
 | Đường + mặt cầu | giao điểm, 1 hoặc 2 (`meetLS`) | vị trí, khoảng cách từ tâm, giao điểm |
 | Điểm + hai đường | đường qua điểm cắt cả hai (`lineCross`), mặt qua điểm song song cả hai (`planeThrough`) | tên ba vật |
+
+Cách viết đường, mặt dựng ra (K-GEOH3D66, `equationText.ts`: `neatLine`, `neatVector`): vectơ chỉ phương và pháp tuyến là bộ số nguyên nguyên tố cùng nhau (bỏ căn chung), thành phần khác 0 đầu tiên dương; điểm đi qua là điểm gọn nhất trên đường (giao với x, y, z = k và chân vuông góc từ gốc), không phụ thuộc đầu đoạn vẽ. Đường nhập bằng phương trình giữ như đã gõ. Số cần bội chung trên 10⁷ (hoặc mẫu trên 10⁵), hay tổng dạng p + q√m, vẫn viết gần đúng có dấu ≈. Điểm chia tỉ lệ sát đầu mút (≤ 0,5 %) dùng lại đỉnh; điểm chạy thả đúng đầu mút được đưa vào 4 % và báo. Trang tứ diện chỉ cho đáy tam giác.
 
 Gõ tắt: `(ABC)`, `mp(ABC)`, `M là trung điểm AB`, `G là trọng tâm ABC`, `H là hình chiếu của A lên (P)`, `A đối xứng qua (P)`, `d(A, (P))`, `S(ABC)`, `V(ABCD)`. Toàn điểm thì chọn được tới bốn vật, một điểm với hai đường được ba, còn lại hai. Trùng, song song, chéo, không cắt: báo bằng lời, không thêm vật. Màn: thanh việc và hàng Đổi tên / Ẩn / Xoá (chỉ khi chọn đúng một vật) đứng ngoài phần cuộn; khung hình từ 300 px khi màn cao từ 600 px. Khoá: không phép, không số.
 
@@ -506,6 +508,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.12 | 2026-12-31 | Mục 2.6b: quy ước viết đường và mặt, gõ đối xứng, điểm trùng đỉnh, đáy tứ diện (K-GEOH3D66) | (Dev FE) Hank |
 | v1.11 | 2026-12-31 | Mục 2.6b: hai đường, đường và mặt cầu, điểm và hai đường, đường tròn giao; bố cục thanh việc (K-GEOH3D64) | (Dev FE) Hank |
 | v1.10 | 2026-12-31 | Mục 7.4: lưu nháp theo đúng cách đang chạy (localStorage), thêm nháp ở Khám phá (K-GEOH3D62) | (Dev FE) Mason |
 | v1.09 | 2026-12-31 | Mục 2.6b: bảng phép dựng và gõ tắt trong Oxyz (K-GEOH3D63) | (Dev FE) Hank |
