@@ -1,0 +1,11 @@
+{
+ "run_id": "B11-ANH-p0-chinh",
+ "phep_do": "docanh",
+ "lenh": "doc_anh.p0",
+ "schema_file": "doc_anh.p0.schema.json",
+ "tap": "anh",
+ "nguon_run": null,
+ "anh_key": "e77c0bae6acdd228576c46d5b885aa772f3665ac061c8c9e8e76c61a2ff8c0b3",
+ "system_file": "prompts/out/doc_anh.p0.system.txt",
+ "system_sha256": "10acee6c2641c7970cb9f7c7084732402a5d103c54534d02ac9cdf1dbe4bea6a"
+}

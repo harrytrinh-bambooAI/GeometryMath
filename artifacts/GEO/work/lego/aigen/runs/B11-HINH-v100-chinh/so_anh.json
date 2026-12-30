@@ -1,0 +1,2348 @@
+{
+ "tong": {
+  "anh": 20,
+  "anh_hong": 1,
+  "hinh đúng": 186,
+  "loại khoi đúng": 2,
+  "loại diem đúng": 121,
+  "loại net-dut đúng": 51,
+  "hinh người đọc": 51,
+  "loại khoi người đọc": 16,
+  "loại vi-tri người đọc": 12,
+  "hinh bịa": 15,
+  "loại net-dut bịa": 13,
+  "bắt buộc đúng": 35,
+  "loại truc người đọc": 17,
+  "bắt buộc người đọc": 18,
+  "loại so-do người đọc": 6,
+  "loại truc đúng": 2,
+  "hinh sót": 5,
+  "loại truc sót": 2,
+  "loại truc bịa": 2,
+  "loại khoi sót": 1,
+  "loại vuong-goc đúng": 1,
+  "loại vuong-goc sót": 1,
+  "loại so-do đúng": 9,
+  "loại net-dut sót": 1,
+  "anh_khong_co_chuan": 0
+ },
+ "khong_co_chuan": [],
+ "anh": [
+  {
+   "ma": "I001",
+   "loi": "",
+   "so_bao": 0,
+   "cau_hoi": [],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình chóp tứ giác S.MNPQ",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "hình chóp tứ giác S.MNPQ"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "S",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "S"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "M",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "M"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "N",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "N"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "P",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "P"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "Q",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "Q"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "SM",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "SM"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "MN",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "MN"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "MQ",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "MQ"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Các điểm S, M, N, P, Q được đánh dấu bằng chấm tròn đỏ",
+    "ký hiệu khác: Các cạnh nét liền: SQ, SP, SN, QP, PN"
+   ]
+  },
+  {
+   "ma": "I010",
+   "loi": "",
+   "so_bao": 1,
+   "cau_hoi": [
+    "Thầy cô gửi thêm lời đề đi kèm hình này được không (dữ kiện và câu hỏi)?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình chóp tứ giác đều S.ABCD và hình hộp chữ nhật nội tiếp",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình chóp tứ giác S.ABCD, bên trong có một hình hộp: đáy trên có 4 đỉnh nằm trên 4 cạnh bên, đáy dưới nằm trong mặt đáy hình chóp"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "S",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "S"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "O",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "O"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "SA",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "SA"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "SO",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "SO"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AC",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AC"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "BD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "BD"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "4 đỉnh trên của hộp nằm trên SA, SB, SC, SD; 4 đỉnh dưới nằm trong đáy trên hai đường chéo; O là giao AC và BD",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "D ở phía trước bên trái, C phía trước bên phải, B phía sau bên phải, A phía sau bên trái; S ở trên cùng; O là giao điểm của AC và BD; đoạn SO nét đứt, trông thẳng đứng; M nằm trên SA, giữa S và A; N nằm trên SB, giữa S và B; P nằm trên SC, giữa S và C; Q nằm trên SD, giữa S và D; M′ nằm trên AC, giữa A và O; MM′ là đoạn thẳng đứng; N′ nằm trên BD, giữa O và B; NN′ là đoạn thẳng đứng; P′ nằm trên AC, giữa O và C; PP′ là đoạn thẳng đứng; Q′ nằm trên BD, giữa D và O; QQ′ là đoạn thẳng đứng; Đáy trên của hình hộp là tứ giác MNPQ, đáy dưới là tứ giác M′N′P′Q′"
+    }
+   ],
+   "bia": [
+    {
+     "loai": "net-dut",
+     "doc_duoc": "MN (đáy trên)"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "MQ (đáy trên)"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "MM′"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "NN′"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "PP′"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "QQ′"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "M′N′"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "N′P′"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "P′Q′"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "Q′M′"
+    }
+   ],
+   "nguoi_doc": [
+    "ký hiệu khác: Các điểm được đánh dấu bằng chấm đậm",
+    "ký hiệu khác: 8 đỉnh của hình hộp không được ghi tên trên hình; M, N, P, Q, M′, N′, P′, Q′ là tên tạm đặt trong bản tả này, không có trong đề",
+    "ký hiệu khác: Nét liền: SB, SC, SD, BC, CD, NP, PQ"
+   ]
+  },
+  {
+   "ma": "I011",
+   "loi": "",
+   "so_bao": 1,
+   "cau_hoi": [
+    "Thầy cô gửi thêm phần lời và câu hỏi của đề được không?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "sân cầu lông có lưới, gắn hệ trục Oxyz",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "mô hình sân cầu lông (mặt sân hình chữ nhật trong không gian) có lưới, hai cột lưới và hệ trục Oxyz"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "O",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "O"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Ox",
+     "gia_tri": "dọc theo chiều dài sân (13,4 m)",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Ox: từ O dọc theo cạnh dài bên trái của sân, hướng về phía điểm A (về phía người nhìn)"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oy",
+     "gia_tri": "dọc theo chiều rộng sân (6,1 m)",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oy: từ O dọc theo cạnh ngắn ở đầu sân phía xa, hướng sang phải"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oz",
+     "gia_tri": "thẳng đứng lên trên",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oz: từ O thẳng đứng lên trên"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "O ở một góc sân; A ở chân cột lưới trên biên dọc trục Ox; B ở đỉnh cột lưới bên kia; lưới căng ở giữa sân",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "O là góc sân ở đầu phía xa, bên trái; A là điểm ở chân cột lưới bên trái, trên mặt sân; B là đỉnh của cột lưới bên phải, ở phía trên mặt sân; Hai cột lưới đứng ở hai cạnh dài của sân, đối diện nhau"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "chiều dài sân",
+     "gia_tri": "13,4 m",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "chiều dài sân (mũi tên hai đầu dọc cạnh bên trái, cạnh đi từ O qua phía A) = 13,4m"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "chiều rộng sân",
+     "gia_tri": "6,1 m",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "chiều rộng sân (mũi tên hai đầu dọc cạnh gần người nhìn) = 6,1m"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "chiều cao cột lưới",
+     "gia_tri": "1,55 m",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "chiều cao cột lưới bên phải, cột có đỉnh B (mũi tên hai đầu thẳng đứng từ chân cột đến ngang B) = 1,55m"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Ba trục Ox, Oy, Oz vẽ bằng mũi tên đỏ, có nhãn x, y, z",
+    "ký hiệu khác: A và B được đánh dấu bằng chấm tròn đỏ, nhãn chữ đỏ",
+    "ký hiệu khác: Ba kích thước được chỉ bằng mũi tên hai đầu màu xanh dương",
+    "ký hiệu khác: Mặt sân màu xanh lá có các vạch kẻ trắng của sân cầu lông",
+    "ký hiệu khác: Lưới căng giữa hai cột, chắn ngang sân theo chiều rộng"
+   ]
+  },
+  {
+   "ma": "I012",
+   "loi": "",
+   "so_bao": 3,
+   "cau_hoi": [
+    "Thầy cô gửi lại giúp toàn bộ phần chữ của đề (đề bài và các câu hỏi) được không?",
+    "Điểm màu xanh và các vạch trên ba trục có tên hay số đo nào không? Nếu có thì là gì?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "ảnh máy bay không người lái và hình hệ trục Oxyz",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hệ trục toạ độ Oxyz trong không gian, có một điểm và các đường gióng tạo dạng khung hình hộp chữ nhật (bên trái là ảnh minh hoạ thiết bị bay không người lái đang bay trên rừng)"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "O",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "O"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Ox",
+     "gia_tri": "hướng Bắc",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Ox: chiều dương từ O đi xuống phía trái, mũi tên ghi x, đầu trục có chữ \"Bắc\" màu đỏ"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oy",
+     "gia_tri": "hướng Tây",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oy: chiều dương từ O đi ngang sang phải, mũi tên ghi y, đầu trục có chữ \"Tây\" màu đỏ"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oz",
+     "gia_tri": "thẳng đứng lên trên",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oz: chiều dương từ O đi thẳng lên, mũi tên ghi z"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "một điểm không tên (máy bay) với các đường gióng nét đứt tới trục Oz và xuống mặt phẳng Oxy, tới Ox, Oy",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Điểm màu xanh nằm phía trên góc xOy, ở bên phải trục Oz; Điểm phía dưới (chân đường thẳng đứng) nằm thẳng dưới điểm màu xanh; Đường gióng từ điểm màu xanh sang trục Oz kết thúc tại một điểm trên tia Oz, gần đầu mũi tên, cao hơn điểm màu xanh trên hình vẽ; Hai đường gióng từ điểm phía dưới cắt tia Ox và tia Oy tại các điểm không ghi tên, không ghi số"
+    }
+   ],
+   "bia": [
+    {
+     "loai": "net-dut",
+     "doc_duoc": "đoạn từ điểm màu xanh (không tên) đến một điểm trên tia Oz"
+    },
+    {
+     "loai": "net-dut",
+     "doc_duoc": "đoạn thẳng đứng từ điểm màu xanh xuống một điểm (không tên) phía dưới, trong góc xOy"
+    }
+   ],
+   "nguoi_doc": [
+    "ký hiệu khác: Một chấm tròn màu xanh, không ghi tên và không ghi toạ độ",
+    "ký hiệu khác: Ảnh bên trái: thiết bị bay có cánh quạt và camera, bay phía trên rừng cây và đồi núi, không có chữ hay số"
+   ]
+  },
+  {
+   "ma": "I014",
+   "loi": "",
+   "so_bao": 1,
+   "cau_hoi": [
+    "Thầy cô gửi thêm phần chữ của đề đi kèm Hình 2 được không (toạ độ điểm A, đơn vị trên trục, câu hỏi)?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "ảnh sân bay có tháp kiểm soát, máy bay, gắn hệ trục Oxyz",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hệ trục toạ độ Oxyz vẽ chồng lên ảnh chụp sân bay (có tháp điều khiển không lưu và máy bay)"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "O",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "O"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Ox",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "Ox: từ O đi chéo xuống về phía trái (trên ảnh), mũi tên ở đầu dưới bên trái, ghi chữ x"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oy",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "Oy: từ O đi ngang sang phải, mũi tên ở đầu bên phải, ghi chữ y"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oz",
+     "gia_tri": "dọc theo tháp",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oz: từ O đi thẳng đứng lên trên, dọc theo thân tháp điều khiển, mũi tên ở đầu trên, ghi chữ z"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "O ở chân tháp; A là chấm ở trên không bên phải tháp",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "O ở chân trục Oz, gần chân tháp điều khiển trên ảnh, chữ O ghi bên phải trục Oz và phía trên trục Oy; A nằm trên nền trời, ở bên phải trục Oz (bên phải tháp), phía trên trục Oy, thấp hơn đỉnh tháp; Máy bay đỗ phía bên phải O, dọc theo phía trên trục Oy; Không có đoạn thẳng hay đường gióng nào nối A với các trục hoặc với O"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Ba trục vẽ bằng nét liền màu đỏ, có mũi tên",
+    "ký hiệu khác: Điểm A được đánh bằng chấm đen, tên A ghi bên phải phía trên chấm",
+    "ký hiệu khác: Chú thích \"Hình 2\" ở dưới ảnh",
+    "ký hiệu khác: Trên trục không có vạch chia hay đơn vị"
+   ]
+  },
+  {
+   "ma": "I023",
+   "loi": "",
+   "so_bao": 1,
+   "cau_hoi": [
+    "Thầy cô gửi giúp phần chữ của đề (dữ kiện, loại khối, câu hỏi) được không?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình lập phương ABCD.A'B'C'D'",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình hộp ABCD.A′B′C′D′ (đáy dưới ABCD, đáy trên A′B′C′D′)"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "BB'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "BB′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "BC",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "BC"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AC",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AC"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AC'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AC′"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "có cung đánh dấu góc tại A giữa AC' và AC",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "A ở dưới, phía trước, bên trái; D ở dưới, phía trước, bên phải; B ở dưới, phía sau, bên trái; C ở dưới, phía sau, bên phải; A′, B′, C′, D′ lần lượt nằm ngay phía trên A, B, C, D; AC là đường chéo của mặt đáy ABCD; AC′ là đường chéo của khối, nối đỉnh A ở đáy dưới với đỉnh C′ ở đáy trên"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Một cung đánh dấu góc tại đỉnh A, nằm giữa hai đoạn AC và AC′ (góc C′AC); không ghi số đo",
+    "ký hiệu khác: Các đoạn vẽ nét liền: AD, DC, AA′, DD′, CC′, A′B′, B′C′, C′D′, D′A′",
+    "ký hiệu khác: Mỗi đỉnh được đánh một chấm đen"
+   ]
+  },
+  {
+   "ma": "I028",
+   "loi": "",
+   "so_bao": 2,
+   "cau_hoi": [
+    "Thầy cô gửi lại phần đề bài phía trên hình (đang bị cắt mất) được không?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình hộp chữ nhật ABCD.A'B'C'D'",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình hộp (lăng trụ tứ giác) ABCD.A′B′C′D′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AA'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AA′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Các đỉnh được đánh dấu bằng chấm đỏ",
+    "ký hiệu khác: Nét liền: A′B′, B′C′, C′D′, D′A′, BB′, CC′, DD′, BC, CD"
+   ]
+  },
+  {
+   "ma": "I029",
+   "loi": "",
+   "so_bao": 0,
+   "cau_hoi": [],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình hộp chữ nhật ABCD.A'B'C'D'",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình hộp ABCD.A′B′C′D′ (trông như hình hộp chữ nhật)"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AA'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AA′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Các đỉnh được đánh dấu bằng chấm tròn nhỏ",
+    "ký hiệu khác: Nét liền: BC, CD, BB′, CC′, DD′, A′B′, B′C′, C′D′, D′A′"
+   ]
+  },
+  {
+   "ma": "I030",
+   "loi": "",
+   "so_bao": 0,
+   "cau_hoi": [],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình hộp ABCD.A'B'C'D'",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "hình hộp ABCD.A′B′C′D′ (nhìn theo hình vẽ, ảnh không ghi tên khối)"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AA'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AA′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Các đỉnh được đánh dấu bằng chấm tròn",
+    "ký hiệu khác: Các cạnh nét liền: BC, CD, BB′, CC′, DD′, A′B′, B′C′, C′D′, D′A′"
+   ]
+  },
+  {
+   "ma": "I031",
+   "loi": "",
+   "so_bao": 0,
+   "cau_hoi": [],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình lập phương ABCD.A'B'C'D'",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình hộp ABCD.A′B′C′D′ (không có ký hiệu cho biết là hộp chữ nhật hay lập phương)"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AA'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AA′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "mặt đáy ABCD: D, C phía trước, A, B phía sau; A' B' C' D' tương ứng ở trên",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Mặt đáy ABCD ở dưới, mặt A′B′C′D′ ở trên; A′, B′, C′, D′ lần lượt nằm phía trên A, B, C, D; Mặt CDD′C′ ở phía trước, mặt ABB′A′ ở phía sau; D và D′ ở bên trái phía trước, C và C′ ở bên phải phía trước; A và A′ ở phía sau bên trái, B và B′ ở phía sau bên phải; Trên hình, A và A′ lệch sang phải và lên cao hơn so với D và D′; B và B′ cũng vậy so với C và C′"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Mỗi đỉnh được đánh dấu bằng một vòng tròn nhỏ",
+    "ký hiệu khác: Các cạnh nét liền: A′B′, B′C′, C′D′, D′A′, BB′, CC′, DD′, BC, CD"
+   ]
+  },
+  {
+   "ma": "I032",
+   "loi": "",
+   "so_bao": 2,
+   "cau_hoi": [
+    "Trên Hình 33b, trục đi từ O về phía cột lưới bên trái là Ox hay Oy?",
+    "Thầy cô gửi thêm phần chữ của đề (dữ kiện và câu hỏi) đi kèm Hình 33 được không?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "sân cầu lông: hình 33a (sơ đồ có kích thước) và 33b (ảnh gắn hệ trục Oxyz)",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "sân cầu lông hình chữ nhật có lưới giăng ngang giữa sân (hình vẽ phối cảnh); ảnh chụp sân cầu lông trong nhà, có gắn hệ trục toạ độ Oxyz"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "O",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "O"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oz",
+     "gia_tri": "thẳng đứng",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oz: từ O đi thẳng đứng lên trên"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "A ở chân trụ lưới, B ở đỉnh trụ lưới, AB song song Oz; O ở góc sân",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Lưới nằm ngang giữa sân, song song với cạnh ngắn theo hình vẽ; Số đo 1,55 m ghi cạnh đầu bên phải của lưới; O ở góc sân phía bên trái ảnh; A ở chân cột lưới bên phải ảnh, trên mặt sân; B ở đầu trên của cột lưới đó, thẳng phía trên A; Lưới căng ngang từ phía cột bên trái (xa hơn) sang cột AB"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Ox",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "sót",
+     "doc_duoc": ""
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oy",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "sót",
+     "doc_duoc": ""
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "chiều dài sân",
+     "gia_tri": "13,40 m",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "cạnh dài của sân (mũi tên hai đầu dọc theo cạnh bên trái) = 13,40 m"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "chiều rộng sân",
+     "gia_tri": "6,10 m",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "cạnh ngắn của sân (mũi tên hai đầu dọc theo cạnh ở phía gần người nhìn) = 6,10 m"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "chiều cao cột lưới",
+     "gia_tri": "1,55 m",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "đoạn thẳng đứng ở đầu bên phải của lưới (mũi tên hai đầu) = 1,55 m"
+    }
+   ],
+   "bia": [
+    {
+     "loai": "truc",
+     "doc_duoc": "Ox [?]: từ O đi dọc mặt sân về phía phải và xuống dưới ảnh (về phía gần người chụp); chữ tên trục mờ, đặt ở phía dưới"
+    },
+    {
+     "loai": "truc",
+     "doc_duoc": "Oy [?]: từ O đi dọc mặt sân về phía phải và lên trên ảnh (ra xa), hướng về phía chân cột lưới bên trái; chữ tên trục mờ, đặt ở phía trên"
+    }
+   ],
+   "nguoi_doc": [
+    "ký hiệu khác: Nhãn dưới hình: a)",
+    "ký hiệu khác: Chú thích chung cho hai hình: Hình 33",
+    "ký hiệu khác: Mặt sân màu xanh lá có các vạch kẻ trắng, viền ngoài màu xanh tím",
+    "ký hiệu khác: Dưới lưới có một vệt đen đậm chạy ngang sân",
+    "ký hiệu khác: Nhãn dưới hình: b)",
+    "ký hiệu khác: Hệ trục và các chữ O, z, A, B được vẽ màu vàng",
+    "ký hiệu khác: Tại A có mũi tên vàng chỉ thẳng đứng lên đến B"
+   ]
+  },
+  {
+   "ma": "I034",
+   "loi": "model bảo không phải đề Toán",
+   "so_bao": 0,
+   "cau_hoi": [],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "ảnh toà vòm hình cầu khung lưới thép",
+     "can": "phu",
+     "ket_qua": "sót",
+     "doc_duoc": ""
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "ảnh minh hoạ, không tên điểm, không trục, không số",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": ""
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": []
+  },
+  {
+   "ma": "I039",
+   "loi": "",
+   "so_bao": 0,
+   "cau_hoi": [],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình chóp S.ABCD",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình chóp tứ giác S.ABCD (đỉnh S, đáy ABCD)"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "S",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "S"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "SD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "SD"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "DA",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "DC",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "DC"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": []
+  },
+  {
+   "ma": "I040",
+   "loi": "",
+   "so_bao": 1,
+   "cau_hoi": [
+    "Thầy cô gửi thêm phần chữ của đề (khối là hình lập phương hay hình hộp, số đo, câu hỏi) được không?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình lập phương ABCD.A'B'C'D'",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình hộp (lăng trụ tứ giác) ABCD.A′B′C′D′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AA'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AA′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": []
+  },
+  {
+   "ma": "I041",
+   "loi": "",
+   "so_bao": 1,
+   "cau_hoi": [
+    "Trên hình có đúng là AI vuông góc với BC tại I không?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình lăng trụ đứng ABC.A'B'C'",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình lăng trụ tam giác ABC.A′B′C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "I",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "I"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AC",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AC"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AI",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AI"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "A'I",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′I"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "A'C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′C"
+    },
+    {
+     "loai": "vuong-goc",
+     "doi_tuong": "AIB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AIB"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "I trên BC; có vẽ A'B nét liền",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Đáy dưới là tam giác ABC, đáy trên là tam giác A′B′C′; các cạnh bên là AA′, BB′, CC′; A′ ở trên A, B′ ở trên B, C′ ở trên C; A ở bên trái, C ở bên phải, B ở phía trước và thấp nhất; I nằm trên đoạn BC, theo thứ tự B, I, C; Các đoạn nối thêm: A′B, A′C, A′I, AI"
+    },
+    {
+     "loai": "vuong-goc",
+     "doi_tuong": "A'IB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "sót",
+     "doc_duoc": ""
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Đoạn vẽ nét liền: A′B′, B′C′, A′C′, AA′, BB′, CC′, AB, BC, A′B",
+    "ký hiệu khác: Ký hiệu góc vuông vẽ mờ tại I, nằm giữa đoạn IA và đoạn IB"
+   ]
+  },
+  {
+   "ma": "I044",
+   "loi": "",
+   "so_bao": 1,
+   "cau_hoi": [
+    "Thầy cô gửi thêm phần đề bài (dữ kiện, số đo và câu hỏi) đi kèm hình này được không?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình chóp cụt OAGD.BCFE gắn hệ trục Oxyz",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "khối đa diện 8 đỉnh, hai đáy tứ giác OAGD (dưới) và BCFE (trên), gắn hệ trục Oxyz (trông giống hình chóp cụt hoặc mái nhà)"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "O",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "O"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "G",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "G"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "F",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "F"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "E",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "E"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Ox",
+     "gia_tri": "qua A",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Ox: từ O đi sang phải và lên phía trên hình, qua điểm A, mũi tên nằm quá A"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oy",
+     "gia_tri": "qua D",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oy: từ O đi sang trái và lên phía trên hình, qua điểm D, mũi tên nằm quá D"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oz",
+     "gia_tri": "thẳng đứng qua O",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oz: từ O đi thẳng đứng lên trên, mũi tên nằm phía trên mặt BCFE"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "DG",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "DG"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "GA",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "GA"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "GF",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "GF"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "OAGD là đáy dưới, BCFE là đáy trên; B ở trên gần O, C gần A, F gần G, E gần D",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "O là gốc toạ độ, ở phía trước, thấp nhất trên hình; A nằm trên tia Ox; D nằm trên tia Oy; G là đỉnh đáy dưới ở phía sau, đối diện với O trong tứ giác OAGD; Đáy dưới theo thứ tự vòng quanh: O, A, G, D; Mặt trên theo thứ tự vòng quanh: B, C, F, E; Các cạnh bên: OB, AC, GF, DE; B nằm phía trước, C bên phải, F phía sau, E bên trái của mặt trên; Trục Oz đi từ O lên, trên hình nằm bên trái điểm B"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Ba trục Ox, Oy, Oz vẽ màu đỏ, có mũi tên",
+    "ký hiệu khác: Các cạnh liền: OA, OD (trùng với trục), OB, AC, DE, BC, CF, FE, EB",
+    "ký hiệu khác: Các mặt tô màu xanh nhạt",
+    "ký hiệu khác: Có một dải bóng mờ màu xám chạy chéo trên hình, không kèm chữ"
+   ]
+  },
+  {
+   "ma": "I045",
+   "loi": "",
+   "so_bao": 1,
+   "cau_hoi": [
+    "Thầy cô gửi thêm lời đề được không (đề hỏi gì, khối này có phải hình hộp chữ nhật không)?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình hộp chữ nhật ABCD.A'B'C'D'",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình hộp (lăng trụ đáy tứ giác) ABCD.A′B′C′D′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "DD'",
+     "gia_tri": "8,2 cm",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "DD′ = 8,2 cm"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "D'C'",
+     "gia_tri": "10,5 cm",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′C′ = 10,5 cm"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "B'C'",
+     "gia_tri": "8,5 cm",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′B′ = 8,5 cm"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AA'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AA′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "A'B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′B′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "A'D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AD'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "B'D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′D′"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "A B C D là mặt trên, A' B' C' D' là mặt dưới; A' ở phía sau",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "ABCD là mặt trên, A′B′C′D′ là mặt dưới; A′, B′, C′, D′ lần lượt nằm thẳng dưới A, B, C, D; Mặt trước là DCC′D′, mặt sau là ABB′A′; A, A′ ở phía sau bên trái; B, B′ ở phía sau bên phải; C, C′ ở phía trước bên phải; D, D′ ở phía trước bên trái; AB′ là đường chéo mặt ABB′A′; AD′ là đường chéo mặt ADD′A′; B′D′ là đường chéo mặt đáy A′B′C′D′"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Cả 8 đỉnh được đánh dấu bằng chấm đậm",
+    "ký hiệu khác: Các đoạn nét liền: AB, BC, CD, DA, BB′, CC′, DD′, B′C′, C′D′",
+    "ký hiệu khác: AB′, AD′, B′D′ là ba đường chéo của ba mặt, cùng tạo thành tam giác AB′D′"
+   ]
+  },
+  {
+   "ma": "I053",
+   "loi": "",
+   "so_bao": 0,
+   "cau_hoi": [],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình lập phương",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "hình hộp (lăng trụ tứ giác) ABCD.A′B′C′D′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "BA",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "BC",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "BC"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "BB'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "BB′"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Mỗi đỉnh được đánh một chấm tròn màu xanh"
+   ]
+  },
+  {
+   "ma": "I056",
+   "loi": "",
+   "so_bao": 2,
+   "cau_hoi": [
+    "Đoạn DD′ ghi đúng là chữ c (ẩn cần tìm), hay là một số đo cụ thể?",
+    "Thầy cô gửi giúp phần lời đề và câu hỏi đi kèm hình này được không?"
+   ],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "diem",
+     "doi_tuong": "O",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "O"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "AA'",
+     "gia_tri": "3",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "AA′ = 3 m"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "BB'",
+     "gia_tri": "4",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "BB′ = 4 m"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "CC'",
+     "gia_tri": "6",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "CC′ = 6 m"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "DD'",
+     "gia_tri": "c",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "DD′ = c"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "BC",
+     "gia_tri": "25",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "BC = 25 m"
+    },
+    {
+     "loai": "so-do",
+     "doi_tuong": "CD",
+     "gia_tri": "15",
+     "can": "bat-buoc",
+     "ket_qua": "đúng",
+     "doc_duoc": "CD = 15 m"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Ox",
+     "gia_tri": "qua B",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Ox: chiều dương đi từ O qua B, hướng xuống phía trước bên trái"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oy",
+     "gia_tri": "qua D",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oy: chiều dương đi từ O qua D, hướng sang phải"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oz",
+     "gia_tri": "qua A'",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oz: chiều dương đi từ O qua A′, hướng lên trên"
+    },
+    {
+     "loai": "vi-tri",
+     "doi_tuong": "",
+     "gia_tri": "O trùng A",
+     "can": "bat-buoc",
+     "ket_qua": "người đọc",
+     "doc_duoc": "B nằm trên tia Ox; D nằm trên tia Oy; A′ nằm trên tia Oz; A′ ở phía trên A, B′ ở phía trên B, C′ ở phía trên C, D′ ở phía trên D; C là đỉnh đáy đối diện với A; Trên hình vẽ, D′ ở cao nhất"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AA'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "sót",
+     "doc_duoc": ""
+    }
+   ],
+   "bia": [
+    {
+     "loai": "net-dut",
+     "doc_duoc": "phần trên của AA′ (từ A′ xuống đến chỗ gặp cạnh B′C′ trên hình vẽ); phần còn lại xuống đến A vẽ liền"
+    }
+   ],
+   "nguoi_doc": [
+    "ký hiệu khác: Ghi O ≡ A: gốc toạ độ trùng điểm A",
+    "ký hiệu khác: Mặt A′B′C′D′ tô màu xanh nhạt, viền xanh",
+    "ký hiệu khác: Mặt ABCD tô màu xám nhạt",
+    "ký hiệu khác: Giữa mặt ABCD có một vết tròn mờ màu xám, không thấy chữ hay ký hiệu"
+   ]
+  },
+  {
+   "ma": "I057",
+   "loi": "",
+   "so_bao": 0,
+   "cau_hoi": [],
+   "chu": null,
+   "hinh": [
+    {
+     "loai": "khoi",
+     "doi_tuong": "",
+     "gia_tri": "hình lập phương",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "khối sáu mặt dạng hình hộp, đáy ABCD, đáy trên A′B′C′D′, gắn hệ trục Oxyz tại A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "A'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "A′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "B'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "B′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "C'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "C′"
+    },
+    {
+     "loai": "diem",
+     "doi_tuong": "D'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "D′"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AB",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AB"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AD",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AD"
+    },
+    {
+     "loai": "net-dut",
+     "doi_tuong": "AA'",
+     "gia_tri": "",
+     "can": "phu",
+     "ket_qua": "đúng",
+     "doc_duoc": "AA′"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Ox",
+     "gia_tri": "qua B",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Ox: Từ A đi qua B, kéo dài quá B, mũi tên hướng xuống dưới bên trái; nhãn x"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oy",
+     "gia_tri": "qua D",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oy: Từ A đi qua D, kéo dài quá D, mũi tên hướng sang phải; nhãn y"
+    },
+    {
+     "loai": "truc",
+     "doi_tuong": "Oz",
+     "gia_tri": "qua A'",
+     "can": "phu",
+     "ket_qua": "người đọc",
+     "doc_duoc": "Oz: Từ A đi qua A′, kéo dài quá A′, mũi tên hướng lên trên; nhãn z"
+    }
+   ],
+   "bia": [],
+   "nguoi_doc": [
+    "ký hiệu khác: Ba trục có mũi tên chỉ chiều dương, nhãn x, y, z",
+    "ký hiệu khác: Không ghi chữ O; ba trục cùng xuất phát tại điểm A",
+    "ký hiệu khác: Phần trục nằm ngoài khối (quá B, quá D, quá A′) vẽ nét liền",
+    "ký hiệu khác: Các cạnh BC, CD, BB′, CC′, DD′, A′B′, B′C′, C′D′, D′A′ vẽ nét liền"
+   ]
+  }
+ ]
+}

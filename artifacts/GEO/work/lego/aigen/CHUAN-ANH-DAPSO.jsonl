@@ -28,7 +28,7 @@
 {"ma": "I028", "dap_an_tai_lieu": "D", "dap_an_chuan": "D", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
 {"ma": "I029", "dap_an_tai_lieu": "D", "dap_an_chuan": "D", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
 {"ma": "I030", "dap_an_tai_lieu": "C", "dap_an_chuan": "C", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
-{"ma": "I031", "dap_an_tai_lieu": "B", "dap_an_chuan": "B", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
+{"ma": "I031", "dap_an_tai_lieu": "B", "dap_an_chuan": "D. $\\vec{B'C'}$", "trang_thai": "sua", "ly_do": "Ảnh hỏi vectơ bằng AD (kho là câu gần giống, hỏi AB): AD = BC = B'C'."}
 {"ma": "I032", "dap_an_tai_lieu": "A", "dap_an_chuan": "A", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
 {"ma": "I033", "dap_an_tai_lieu": "9,7", "dap_an_chuan": "9,7", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
 {"ma": "I034", "dap_an_tai_lieu": "70", "dap_an_chuan": "70", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
@@ -50,7 +50,7 @@
 {"ma": "I050", "dap_an_tai_lieu": "a) Đúng, b) Đúng, c) Sai, d) Sai", "dap_an_chuan": "a) Đúng, b) Đúng, c) Sai, d) Sai", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
 {"ma": "I051", "dap_an_tai_lieu": "A", "dap_an_chuan": "A", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
 {"ma": "I052", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Sai, d) Đúng", "dap_an_chuan": "a) Đúng, b) Sai, c) Sai, d) Đúng", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
-{"ma": "I053", "dap_an_tai_lieu": "A", "dap_an_chuan": "A", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
+{"ma": "I053", "dap_an_tai_lieu": "A", "dap_an_chuan": "A. $AA'$", "trang_thai": "sua", "ly_do": "Ảnh hỏi đường vuông góc BC (kho hỏi AA'): AA' vuông góc đáy nên vuông góc BC; góc của BC với BD, AD', A'C' đều 45°."}
 {"ma": "I054", "dap_an_tai_lieu": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "dap_an_chuan": "a) Đúng, b) Sai, c) Đúng, d) Đúng", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
 {"ma": "I055", "dap_an_tai_lieu": "a) Sai, b) Sai, c) Đúng, d) Sai", "dap_an_chuan": "a) Sai, b) Sai, c) Đúng, d) Sai", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
 {"ma": "I056", "dap_an_tai_lieu": "-45", "dap_an_chuan": "-45", "trang_thai": "giu", "ly_do": "đáp án của kho, chưa giải lại; câu lệch sẽ được giải lại và báo cả hai số"}
