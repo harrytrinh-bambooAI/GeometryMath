@@ -17,7 +17,7 @@ def bo_dau(s):
 
 def cac_so(s):
     s = s.replace("{,}", ",")
-    s = re.sub(r"\\d?frac\s*(\d)\s*(\d)", r" \1 \2 ", s)
+    s = re.sub(r"\\[dt]?frac\s*(\d)\s*(\d)", r" \1 \2 ", s)
     return set(re.findall(r"\d+(?:[.,]\d+)*", unicodedata.normalize("NFKC", s)))
 
 
@@ -28,7 +28,7 @@ def cac_chu(s):
 
 
 def gon(s):
-    s = re.sub(r"\\d?frac\{?([^{}]+?)\}?\{?([^{}]+?)\}?(?=\$|$)", r"\1/\2", s)
+    s = re.sub(r"\\[dt]?frac\{?([^{}]+?)\}?\{?([^{}]+?)\}?(?=\$|$)", r"\1/\2", s)
     return re.sub(r"[\s$\\{}]", "", bo_dau(s))
 
 
