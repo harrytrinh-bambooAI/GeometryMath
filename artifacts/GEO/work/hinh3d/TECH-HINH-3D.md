@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.12 · 2026-12-31
+Phiên bản: v1.13 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -310,11 +310,39 @@ Câu cạnh ổ khoá: đúng vật đề hỏi giữ MSG-GEO-24; vật khác c�
 
 **Phép dựng cũng không được mách (K-GEOH3D55, K-GEOH3D59).** Mã: `concealmentOf` (`conceal.ts`), `tellsRight`, `perpendicular` (`model.ts`). Áp cả khi cờ `geo.h3d` tắt.
 
+**Khai đủ từng loại (K-GEOH3D69, đóng L13).** `perpendicular` và `tellsRight` (`model.ts`), `concealmentOf`, `concealsQuantity` (`conceal.ts`), `refOf` (`given.ts`) không còn `default` trả "không khoá": mọi loại `Def`, loại số đo và biến thể (`what`, `rel`, kiểu neo mặt cắt, cách dựng mặt cầu) phải khai; thêm loại mới mà chưa khai thì `npm run typecheck` đỏ. Ca: `lockKinds.test.ts` duyệt mọi loại trên năm đề góc đường–đường. Cột "Đường–đường": K khoá, – cho phép. Cột "Cặp": đề góc trên một cặp cạnh (`revealsRight`); "cặp" = khoá khi phương vuông góc nằm theo cạnh đang hỏi.
+
+| Phép (`Def.t`) | Đường–đường | Cặp | Lý do |
+|---|---|---|---|
+| `onLine`, `meetLL`, `seg`, `by3`, `extend`, `meetLP`, `meetPP` | – | – | liên thuộc, tỉ lệ; không đụng tới góc |
+| `centroid`; `triPoint` trọng tâm, nội tiếp; `triFoot` trung tuyến, phân giác | – | – | tỉ lệ độ dài |
+| `triPoint` trực tâm, ngoại tiếp; `triFoot` đường cao | K | cặp | hạ góc vuông |
+| `foot` (không chiếu song song), `mirror` (qua đường, mặt) | K | cặp | hình chiếu; chiếu song song và đối xứng qua điểm thì cho |
+| `rightAt` | K | cặp | dấu góc vuông |
+| `commonPerp` | K | – | vuông góc chung |
+| `centerOf` | – | – | tâm mặt đối xứng, hoặc tâm vật đã dựng được |
+| `lineThrough`, `planeThrough` | K khi vuông góc | cặp | song song thì cho |
+| `bisector` | K | cặp | trung trực |
+| `circleOf`, `sphereOf` ngoại tiếp | K | cặp (`circleOf`) / – | nội tiếp thì cho |
+| `sphere` tiếp xúc một vật | K | – | bán kính số, qua một điểm: chỉ là độ dài, cho |
+| `tangentPlane`, `tangentLine` | K | cặp (mặt cầu, bán kính theo cạnh đang hỏi) | vuông góc bán kính (L13) |
+| `touchFrom`, `touchCircle`, `tangentThrough` | K | – | góc vuông tại tiếp điểm; kể cả câu báo "điểm nằm trên mặt" |
+| `parallel`, `greatCircle` | K | – | dựng được hay không = điểm có trên mặt cầu không; cầu đường kính AC chứa S đúng khi góc ASC vuông |
+| `onSurface`, `generator` | – | – | điểm theo tham số; đường sinh chỉ có ở nón, trụ |
+| `cut` vuông góc theo một đường | K | cặp | qua ba điểm, song song mặt, qua cạnh, ngang đáy: cho |
+| `measure` điểm–đường, điểm–mặt, đường–đường, đường–mặt, mặt–mặt; nhị diện | K | cặp | hạ chân vuông góc |
+| `measure` góc đường–mặt, hai mặt | K (mới) | – | số bị ẩn nhưng hình vẫn vẽ hình chiếu, ô vuông |
+| `measure` độ dài điểm–điểm, góc ba điểm, góc hai đường, bán kính, đường sinh, cung | – | – | không dựng thêm góc vuông |
+| `vecOp` tích có hướng, `lineCross`, `meetLS`, `circleCut` (Oxyz) | K | – | vuông góc, hoặc điểm nằm trên mặt cầu; Oxyz không mở được khi bài khoá |
+| `xyz`, `vec`, `vecXyz`, `vecOp` còn lại, `line2`, `lineEq`, `planeEq`, `planeLL`, `planeLP` (Oxyz) | – | – | toạ độ em tự gõ, vật qua vật đã có |
+
+Câu "Điểm này đã có trên hình, đó là …" chỉ sinh ra từ phép đã cho dựng (liên thuộc, tỉ lệ, song song) nên không mang tin vuông góc. Phép bị khoá: bấm thì báo câu khoá, bước có sẵn trong nháp mờ trong bảng "Hình", như các phép vuông góc trước đó. Thả tay sau khi kéo đỉnh mà còn đỉnh ngoài khung thì khung nhìn căn lại (`keepInside`, `fitFigure.ts`); đang kéo thì không.
+
 **Đề góc đường–đường** (theo LOẠI: danh sách ẩn có `ang:` mà không có `alp:`; không theo đáp số; kho 90 đề có 5 đề: HKN-19, 47, 48, 49, 50) khoá MỌI phép cho biết có vuông góc hay không, bất kể vật nào (đóng L10, L11, L12):
 
 | Khoá | Vẫn dùng được |
 |---|---|
-| Hình chiếu lên đường và lên mặt, dấu vuông `rightAt`; khoảng cách điểm–đường, điểm–mặt, đường–đường, đường–mặt, mặt–mặt; đo nhị diện; đối xứng qua đường và qua mặt; đường / mặt vuông góc, cắt vuông góc theo đường, trung trực, đường vuông góc chung; đường cao, trực tâm, tâm và đường tròn ngoại tiếp tam giác, mặt cầu ngoại tiếp (tâm trùng O khi HKN-50 vuông), mặt cầu tiếp xúc một vật; mọi bước dựng tiếp trên bước đã khoá | Độ dài điểm–điểm; đối xứng qua điểm; chiếu song song; trung điểm, chia tỉ lệ, giao điểm, song song; trọng tâm, phân giác, nội tiếp; tiếp tuyến mặt cong |
+| Hình chiếu lên đường và lên mặt, dấu vuông `rightAt`; khoảng cách điểm–đường, điểm–mặt, đường–đường, đường–mặt, mặt–mặt; đo nhị diện; đối xứng qua đường và qua mặt; đường / mặt vuông góc, cắt vuông góc theo đường, trung trực, đường vuông góc chung; đường cao, trực tâm, tâm và đường tròn ngoại tiếp tam giác, mặt cầu ngoại tiếp (tâm trùng O khi HKN-50 vuông), mặt cầu tiếp xúc một vật; mọi bước dựng tiếp trên bước đã khoá | Độ dài điểm–điểm; đối xứng qua điểm; chiếu song song; trung điểm, chia tỉ lệ, giao điểm, song song; trọng tâm, phân giác, nội tiếp |
 
 Bước bị khoá thì không thêm gì, không báo trùng, không dấu vuông; bước đã có trong nháp thì mờ trong danh sách Hình, mở lời giải là hiện lại. Câu báo: "Phép vuông góc đang khoá để em tự tính. Em vẫn đo được độ dài giữa hai điểm và dựng được đường song song."
 
@@ -508,6 +536,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.13 | 2026-12-31 | Mục 5.5b: khai đủ từng loại phép, bảng theo loại; khoá phép tiếp xúc và góc có mặt phẳng ở đề góc đường–đường (L13); căn lại khung khi thả tay (K-GEOH3D69) | (Dev FE) Mason |
 | v1.12 | 2026-12-31 | Mục 2.6b: quy ước viết đường và mặt, gõ đối xứng, điểm trùng đỉnh, đáy tứ diện (K-GEOH3D66) | (Dev FE) Hank |
 | v1.11 | 2026-12-31 | Mục 2.6b: hai đường, đường và mặt cầu, điểm và hai đường, đường tròn giao; bố cục thanh việc (K-GEOH3D64) | (Dev FE) Hank |
 | v1.10 | 2026-12-31 | Mục 7.4: lưu nháp theo đúng cách đang chạy (localStorage), thêm nháp ở Khám phá (K-GEOH3D62) | (Dev FE) Mason |

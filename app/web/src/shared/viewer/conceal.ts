@@ -94,7 +94,12 @@ export function concealmentOf(
         out.angle = true;
         if ([...ref.line, ...ref.plane].some((n) => !at(n))) out.all = true;
         break;
-      default: {
+      case 'len':
+      case 'ang':
+      case 'dpp':
+      case 'dpl':
+      case 'dll':
+      case 'dff': {
         const g = resolveMeasure(ref, at);
         if (!g) out.all = true;
         else if (!(whole && out.stated.some((s) => sameMeasure(s, g)))) {
@@ -103,6 +108,12 @@ export function concealmentOf(
           if (g.kind === 'ang') out.angle = true;
           else if (!whole) out.length = true;
         }
+        break;
+      }
+      // loại mục mới chưa khai thì không biên dịch được; lỡ gặp thì ẩn hết
+      default: {
+        const undeclared: never = ref;
+        out.all = !!undeclared || true;
       }
     }
   }
@@ -151,10 +162,22 @@ export function revealsRight(c: Concealment, pos: Pos, faces: readonly string[][
 /** Đại lượng cả khối (công cụ thể tích, diện tích của thẻ sau) có bị ẩn không. */
 export function concealsQuantity(c: Concealment, q: 'volume' | 'base' | 'lateral' | 'total' | 'radius'): boolean {
   if (c.all) return true;
-  if (q === 'volume') return c.volume || c.radius;
-  if (q === 'radius') return c.radius;
-  if (q === 'total') return c.area || c.radius;
-  return q === 'lateral' && c.area;
+  switch (q) {
+    case 'volume':
+      return c.volume || c.radius;
+    case 'radius':
+      return c.radius;
+    case 'total':
+      return c.area || c.radius;
+    case 'lateral':
+      return c.area;
+    case 'base':
+      return false;
+    default: {
+      const undeclared: never = q;
+      return !!undeclared || true;
+    }
+  }
 }
 
 /** Có đại lượng độ dài hoặc góc nào cần giấu không. */

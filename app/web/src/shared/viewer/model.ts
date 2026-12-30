@@ -32,7 +32,7 @@ import { buildBase, type Base, type FaceKind, type FaceObj, type LineKind, type 
 import { concealsQuantity, lockReason, revealsRight, type Probe } from './conceal.ts';
 import { resolveMeasure, type GeoMeasure } from './measures.ts';
 import { cutSection, type CutSection } from './cutPlane.ts';
-import { cutFrameOf, cutRange, owner } from './stage4.ts';
+import { cutFrameOf, cutRange, owner, type CutAt } from './stage4.ts';
 import { circleArc } from './surfaceCurves.ts';
 import { arcPoint, dihedralAngle, lineLineAngle, linePlaneAngle, planePlaneAngle, type AngleMark } from './angles.ts';
 import { defaultName, WHY_HINT, type BuildWhy, type NameKind } from './construct.ts';
@@ -41,6 +41,9 @@ import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase
 import { planeShape } from './section.ts';
 import type { Surface } from './solids.ts';
 import { VIEWER_MSG, VIEWER_TEXT, type ViewerMsgCode } from './messages.ts';
+import type { TriCenter, TriFootKind } from './triangle.ts';
+import type { CircleKind } from './circles.ts';
+import type { Rel } from './relations.ts';
 import type { LockState, MeasureRef, ToolId, ViewerSolid } from './types.ts';
 
 /**
@@ -252,16 +255,81 @@ function tellsRight(s: FigureState, def: Def, res: ReadonlyMap<Id, Res>): boolea
     }
     case 'cut':
       return def.at.k === 'point' && def.at.along !== undefined && perp(def.at.along);
+    // tiếp diện, tiếp tuyến vuông góc bán kính tại điểm chạm: bán kính nằm theo cạnh đang hỏi thì lộ như đường vuông góc
+    case 'tangentPlane':
+    case 'tangentLine': {
+      const [o, p] = [val(def.s), pt(def.at)];
+      return o?.kind === 'surface' && o.surface.kind === 'sphere' && !!p && tells({ k: 'perp', d: sub(p, o.surface.center) });
+    }
     case 'measure': {
       const m = def.ref;
-      if (m.kind === 'dist') return drop(m.x, m.y) || drop(m.y, m.x);
-      return m.kind === 'dihedral' && (drop(m.p, m.edge) || drop(m.q, m.edge));
+      switch (m.kind) {
+        case 'dist':
+          return drop(m.x, m.y) || drop(m.y, m.x);
+        case 'dihedral':
+          return drop(m.p, m.edge) || drop(m.q, m.edge);
+        // góc đường–mặt, hai mặt là bước làm bài chuẩn; còn lại không dựng chân vuông góc nào
+        case 'angle':
+        case 'len':
+        case 'ang3':
+        case 'rad':
+        case 'size':
+        case 'arc':
+          return false;
+        default:
+          return undeclared(m);
+      }
     }
-    default:
+    // không dựng vuông góc trên cặp đang hỏi: liên thuộc, song song, tỉ lệ
+    case 'onLine':
+    case 'meetLL':
+    case 'seg':
+    case 'by3':
+    case 'extend':
+    case 'centroid':
+    case 'meetLP':
+    case 'meetPP':
+    case 'centerOf':
+    case 'commonPerp': // vuông góc chung, mặt cầu: không theo một cặp cạnh (đề góc đường–đường khoá ở `perpendicular`)
+    case 'sphere':
+    case 'sphereOf':
+    case 'onSurface': // mặt cong: đề góc đường–mặt đều là 30°, 45°, 60°; tiếp điểm kẻ từ điểm ngoài không chọn được phương
+    case 'generator':
+    case 'parallel':
+    case 'greatCircle':
+    case 'touchFrom':
+    case 'touchCircle':
+    case 'tangentThrough':
+    case 'xyz': // Oxyz không mở được khi bài còn khoá
+    case 'vec':
+    case 'vecXyz':
+    case 'vecOp':
+    case 'line2':
+    case 'lineEq':
+    case 'planeEq':
+    case 'planeLL':
+    case 'planeLP':
+    case 'meetLS':
+    case 'lineCross':
+    case 'circleCut':
       return false;
+    default:
+      return undeclared(def);
   }
 }
-/** Phép này hạ, dựng hoặc đánh dấu một góc vuông (kể cả điểm chạm, tâm ngoại tiếp). Chỉ xét loại phép. */
+/** Loại chưa khai thì không biên dịch được; lỡ gặp lúc chạy (nháp lạ) thì khoá. */
+function undeclared(left: never): boolean {
+  return left === undefined || true;
+}
+const TRI_POINT_PERP: Record<TriCenter, boolean> = { ortho: true, circum: true, centroid: false, in: false };
+const TRI_FOOT_PERP: Record<TriFootKind, boolean> = { alt: true, med: false, bis: false, bisExt: false };
+const CIRCLE_PERP: Record<CircleKind, boolean> = { circum: true, in: false };
+const REL_PERP: Record<Rel, boolean> = { perp: true, par: false };
+const CUT_PERP: Record<CutAt['k'], boolean> = { point: true, three: false, edge: false, face: false };
+/**
+ * Kết quả của phép này có cho biết hai thứ vuông góc hay không, kể cả đi thêm vài bước (đề góc đường–đường, mọi vật).
+ * Khai đủ từng loại, không `default`.
+ */
 function perpendicular(def: Def, res: ReadonlyMap<Id, Res>): boolean {
   const kind = (id: Id) => {
     const r = res.get(id);
@@ -277,25 +345,82 @@ function perpendicular(def: Def, res: ReadonlyMap<Id, Res>): boolean {
     case 'commonPerp':
       return true;
     case 'triFoot':
-      return def.what === 'alt';
+      return TRI_FOOT_PERP[def.what];
     case 'triPoint':
-      return def.what === 'ortho' || def.what === 'circum';
+      return TRI_POINT_PERP[def.what];
     case 'circleOf':
+      return CIRCLE_PERP[def.what];
     case 'sphereOf':
-      return def.what === 'circum';
+      return def.what === 'circum'; // nội tiếp: chỉ theo khoảng cách tới các mặt, tiếp diện của nó đã khoá
     case 'sphere':
-      return 'tangent' in def.by;
+      // bán kính số, qua một điểm: chỉ là độ dài
+      return 'tangent' in def.by ? true : 'r' in def.by || 'through' in def.by ? false : undeclared(def.by);
     case 'lineThrough':
     case 'planeThrough':
-      return def.rel === 'perp';
+      return REL_PERP[def.rel];
     case 'cut':
-      return def.at.k === 'point' && def.at.along !== undefined;
+      // qua ba điểm, song song mặt, qua cạnh, ngang đáy: không vuông góc với đường nào em chọn
+      return CUT_PERP[def.at.k] && 'along' in def.at && def.at.along !== undefined;
+    // vuông góc bán kính; giao điểm, câu "đó là C", câu báo lỗi đều nói ra (L13)
+    case 'tangentPlane':
+    case 'tangentLine':
+    case 'touchFrom':
+    case 'touchCircle':
+    case 'tangentThrough':
+      return true;
+    // dựng được hay không = điểm có nằm trên mặt cầu không; cầu đường kính AC chứa S đúng khi góc ASC vuông
+    case 'parallel':
+    case 'greatCircle':
+      return true;
+    // Oxyz: tích có hướng, đường cắt hai đường, giao với mặt cầu cũng nói ra vuông góc hay điểm nằm trên cầu
+    case 'vecOp':
+      return def.op === 'cross';
+    case 'lineCross':
+    case 'meetLS':
+    case 'circleCut':
+      return true;
     case 'measure': {
       const m = def.ref;
-      return m.kind === 'dihedral' || (m.kind === 'dist' && !(kind(m.x) === 'point' && kind(m.y) === 'point'));
+      switch (m.kind) {
+        case 'dihedral':
+          return true;
+        case 'dist':
+          return !(kind(m.x) === 'point' && kind(m.y) === 'point');
+        // số bị ẩn nhưng hình vẫn vẽ chân hình chiếu, ô vuông, hai tia vuông góc cạnh: góc có mặt phẳng phải khoá
+        case 'angle':
+          return kind(m.x) === 'plane' || kind(m.y) === 'plane';
+        case 'len': // độ dài, góc ba điểm, bán kính, đường sinh, cung: không dựng thêm gì
+        case 'ang3':
+        case 'rad':
+        case 'size':
+        case 'arc':
+          return false;
+        default:
+          return undeclared(m);
+      }
     }
-    default:
+    case 'onLine': // liên thuộc, song song, tỉ lệ: không đụng tới góc
+    case 'meetLL':
+    case 'seg':
+    case 'by3':
+    case 'extend':
+    case 'centroid':
+    case 'meetLP':
+    case 'meetPP':
+    case 'centerOf': // tâm của mặt đối xứng, hoặc của vật đã dựng được
+    case 'onSurface': // điểm tại tham số cho trước
+    case 'generator': // chỉ nón, trụ
+    case 'xyz': // toạ độ, phương trình em tự gõ, đường và mặt qua vật đã có
+    case 'vec':
+    case 'vecXyz':
+    case 'line2':
+    case 'lineEq':
+    case 'planeEq':
+    case 'planeLL':
+    case 'planeLP':
       return false;
+    default:
+      return undeclared(def);
   }
 }
 const lockedNotice: Notice = { kind: 'toast', code: '24', text: WHY_HINT.locked };

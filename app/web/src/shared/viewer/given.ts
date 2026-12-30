@@ -356,8 +356,15 @@ function refOf(m: GivenMeas): MeasureRef | null {
       return { kind: 'dpp', p: m.p, plane: m.plane };
     case 'dll':
       return { kind: 'dll', l1: m.l1, l2: m.l2 };
-    default:
+    // không ghi được theo tên đỉnh: so theo giá trị ở chỗ gọi
+    case 'linePlane':
+    case 'planePlane':
+    case 'dihedral':
       return null;
+    default: {
+      const undeclared: never = m;
+      return undeclared;
+    }
   }
 }
 

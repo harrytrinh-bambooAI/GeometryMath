@@ -524,12 +524,10 @@ test('HKN-50 cờ tắt: đo từ B tới SD không cho biết góc ASC vuông',
 });
 
 /**
- * K-GEOH3D67 L13 (CHƯA đóng): tiếp diện cũng là phép vuông góc nhưng không nằm trong danh sách khoá của đề góc đường–đường.
+ * K-GEOH3D67 L13 (đóng ở K-GEOH3D69): tiếp diện cũng là phép vuông góc, đề góc đường–đường phải khoá.
  * Mặt cầu tâm A qua S, "Mặt tiếp xúc" tại S, rồi "Giao điểm" của AC với mặt đó: màn báo "đó là C", tức SC ⊥ SA.
- * Sửa xong thì bỏ `test.fail`.
  */
 test('HKN-50: tiếp diện tại S không cho biết góc ASC vuông', async ({ page, request }) => {
-  test.fail(true, 'LACH-DAP-SO L13 còn mở');
   await openLocked(page, request, '3f50');
   const clear = async () => {
     await page.keyboard.press('Escape');
@@ -555,16 +553,40 @@ test('HKN-50: tiếp diện tại S không cho biết góc ASC vuông', async ({
   await pickObject(/mặt cầu tâm A/);
   await tapPoint(page, 'S');
   await page.getByTestId('viewer-tool-tangent-plane').click();
-  await expect.poll(async () => (await snap(page)).planes.length).toBe(1);
-  await clear();
-  await tool(page, 'segment');
+  // từ chối ngay: không có mặt nào để giao với AC, nên không còn câu "đó là C"
+  await expect(toast(page)).toContainText('đang khoá');
+  expect((await snap(page)).planes).toHaveLength(0);
+});
+
+/** K-GEOH3D69: kéo đỉnh S lên cao, thả tay: mọi đỉnh còn trong khung (trước đây C ra ngoài, chạm không được). */
+test('HKN-50 1280×720: Khám phá kéo đỉnh S lên, thả tay thì hình vẫn trọn trong khung', async ({ page, request }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await openLocked(page, request, '3f50');
+  await page.getByTestId('viewer-bar-explore').click();
   await settled(page);
+  // chọn A, S như lúc thử: thanh công cụ cao lên, khung thấp đi
   await tapPoint(page, 'A');
-  await tapPoint(page, 'C');
-  await tool(page, 'free');
-  await pickObject(/tiếp xúc/);
-  await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('A') && e.ends.includes('C'))!.id, 0.3);
-  await page.getByTestId('viewer-tool-meet-plane').click();
-  await expect(toast(page)).toBeVisible();
-  await expect(toast(page)).not.toContainText('đó là C');
+  await tapPoint(page, 'S');
+  await settled(page);
+  const before = await snap(page);
+  const at = (v: typeof before, name: string) => v.points.find((p) => p.name === name)!.screen as [number, number];
+  const [sx, sy] = at(before, 'S');
+  const { left, top, width, height } = before.viewport;
+  await page.mouse.move(sx, sy);
+  await page.mouse.down();
+  // kéo quá mép trên khung, như tay học sinh quẹt lên
+  for (let i = 1; i <= 10; i++) await page.mouse.move(sx, sy + ((8 - sy) * i) / 10);
+  await page.mouse.up();
+  await settled(page);
+  const after = await snap(page);
+  // hình thật sự đã bị kéo: đường cao đổi so với đáy
+  const height3 = (v: typeof before) => v.points.find((p) => p.name === 'S')!.pos[2]!;
+  expect(height3(after)).toBeGreaterThan(height3(before));
+  for (const p of after.points) {
+    const [x, y] = p.screen as [number, number];
+    expect(x, p.name).toBeGreaterThanOrEqual(left);
+    expect(x, p.name).toBeLessThanOrEqual(left + width);
+    expect(y, p.name).toBeGreaterThanOrEqual(top);
+    expect(y, p.name).toBeLessThanOrEqual(top + height);
+  }
 });

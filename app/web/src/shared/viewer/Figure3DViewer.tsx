@@ -39,7 +39,7 @@ import { cancelDrag, dragTo, endDrag, handles, startDrag, type Drag, type DragOp
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { H3dPart, useH3d, type H3dHost } from './useH3d.tsx';
 import { createPortal } from 'react-dom';
-import { fitFigure } from './fitFigure.ts';
+import { fitFigure, keepInside } from './fitFigure.ts';
 import { loadExplore, saveExplore } from './exploreDraft.ts';
 import { loadDraft, restoreFigure, saveDraft } from './figureDraft.ts';
 import { kindKey } from './panel.ts';
@@ -356,14 +356,31 @@ export function Figure3DViewer({
     setFig(cancelDrag(d));
     setView(d.ctx.view);
   };
+  /** Chỗ các nút nổi trên khung hình, để hình và nhãn tránh ra khi căn. */
+  const buttonRects = () => {
+    const stage = wrapRef.current?.getBoundingClientRect();
+    if (!stage) return [];
+    return [...wrapRef.current!.querySelectorAll('.gv-ctl > button, .gv-ctl > div > button')]
+      .map((b) => b.getBoundingClientRect())
+      .filter((r) => r.width > 0)
+      .map((r) => ({ x: r.left - stage.left, y: r.top - stage.top, w: r.width, h: r.height }));
+  };
+  /** Vừa thả tay sau một lần kéo: tới lần chạm kế, hình hay khung đổi cỡ thì không để đỉnh nào ra ngoài. */
+  const justDragged = useRef(false);
+  // đếm lần thả: lúc thả, hình thường đã là đúng đối tượng đang vẽ nên không đổi gì để effect tự chạy
+  const [drops, setDrops] = useState(0);
   /** Một lần kéo: một bước lịch sử, một sự kiện thao tác. */
   const finishDrag = (d: Drag) => {
     const out = endDrag(d);
-    setView({ ...d.ctx.view, panX: d.ctx.view.panX + out.pan.x, panY: d.ctx.view.panY + out.pan.y });
+    const after = { ...d.ctx.view, panX: d.ctx.view.panX + out.pan.x, panY: d.ctx.view.panY + out.pan.y };
+    setView(after);
+    justDragged.current = !!out.op;
+    setDrops((n) => n + 1);
     commit(out);
   };
   const onPointerDown = (e: RPointerEvent<SVGSVGElement>) => {
     setViewsOpen(false);
+    justDragged.current = false;
     const p = local(e);
     ptrs.current.set(e.pointerId, p);
     try {
@@ -459,13 +476,8 @@ export function Figure3DViewer({
   };
   /** Căn hình vào khung, chừa nhãn đỉnh khỏi mép và nút (công cụ đợt 1). Góc xoay giữ nguyên. */
   const fit = useCallback(() => {
-    const stage = wrapRef.current?.getBoundingClientRect();
-    if (!stage || !size.w) return;
-    const buttons = [...wrapRef.current!.querySelectorAll('.gv-ctl > button, .gv-ctl > div > button')].map((b) => {
-      const r = b.getBoundingClientRect();
-      return { x: r.left - stage.left, y: r.top - stage.top, w: r.width, h: r.height };
-    });
-    setView((v) => fitFigure(figL, v, size.w, size.h, buttons.filter((r) => r.w > 0)));
+    if (!wrapRef.current || !size.w) return;
+    setView((v) => fitFigure(figL, v, size.w, size.h, buttonRects()));
   }, [figL, size]);
   // gọi lúc mở, đổi khối hoặc thanh trượt, khung đổi cỡ nhiều; đang kéo đỉnh thì không, học sinh tự xoay, phóng cũng không
   const shape = figL.doc.base.k === 'spec' ? JSON.stringify(figL.doc.base.spec) : figL.doc.base.k;
@@ -479,6 +491,12 @@ export function Figure3DViewer({
     fit();
   }, [h3d.on, shape, size]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // khung thấp đi ngay trong lúc kéo (thêm nhãn "Khác đề", thanh công cụ cao lên) nên phải xét lại sau khi thả, theo cỡ mới
+  useEffect(() => {
+    if (!justDragged.current || drag.current || !size.w) return;
+    setView((v) => keepInside(figL, v, size.w, size.h, buttonRects()));
+  }, [drops, size]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // vật MỚI (đường tròn, mặt cầu, điểm) tràn khung: khung nhìn tự thu vừa, chạy mượt, không xoay hình
   const rounds = [...figL.circles, ...figL.spheres].map((c) => c.id);
   const names = [...rounds, ...figL.userPoints.map((p) => p.name)];
@@ -486,20 +504,15 @@ export function Figure3DViewer({
   useEffect(() => {
     const fresh = new Set(names.filter((n) => !seen.current.includes(n)));
     seen.current = names;
-    const stage = wrapRef.current?.getBoundingClientRect();
-    if (!h3d.on || !fresh.size || !rm || !stage || drag.current) return;
+    if (!h3d.on || !fresh.size || !rm || !wrapRef.current || drag.current) return;
     const spill = (x: number, y: number) => x < 4 || y < 4 || x > size.w - 4 || y > size.h - 4;
     const over =
       rm.points.some((p) => fresh.has(p.name) && spill(p.x, p.y)) ||
       rm.circles.some((c) => fresh.has(c.id) && c.pts.some((p) => spill(p.x, p.y))) ||
       rm.surfaces.some((s) => fresh.has(s.id) && s.ball && (spill(s.ball.x - s.ball.r, s.ball.y - s.ball.r) || spill(s.ball.x + s.ball.r, s.ball.y + s.ball.r)));
     if (!over) return;
-    const buttons = [...wrapRef.current!.querySelectorAll('.gv-ctl > button, .gv-ctl > div > button')].map((b) => {
-      const r = b.getBoundingClientRect();
-      return { x: r.left - stage.left, y: r.top - stage.top, w: r.width, h: r.height };
-    });
     const from = view;
-    const to = fitFigure(figL, from, size.w, size.h, buttons.filter((r) => r.w > 0));
+    const to = fitFigure(figL, from, size.w, size.h, buttonRects());
     const start = performance.now();
     let frame = 0;
     const step = (now: number) => {

@@ -21,3 +21,13 @@ export function fitFigure(fig: FigureState, view: ViewState, w: number, h: numbe
   });
   return fitView(shape, labels, obstacles, w, h, view);
 }
+
+/**
+ * Thả tay sau khi kéo đỉnh: còn đỉnh nào ngoài khung (hoặc sát mép, không chạm được) thì căn lại, không thì giữ nguyên
+ * khung nhìn của em. Đang kéo thì không gọi.
+ */
+export function keepInside(fig: FigureState, view: ViewState, w: number, h: number, obstacles: readonly Rect[]): ViewState {
+  const out = buildRender(fig, view, w, h).points.some((p) => p.x < EDGE || p.y < EDGE || p.x > w - EDGE || p.y > h - EDGE);
+  return out ? fitFigure(fig, view, w, h, obstacles) : view;
+}
+const EDGE = 12;
