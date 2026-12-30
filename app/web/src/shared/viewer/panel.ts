@@ -208,6 +208,15 @@ function howOf(doc: Doc, s: Step): string {
       return `mặt phẳng tiếp xúc ${d.pick ? 'thứ hai' : 'thứ nhất'} qua ${n(d.through)}`;
     case 'cut':
       return 'mặt cắt';
+    case 'xyz':
+    case 'vecXyz':
+    case 'lineEq':
+    case 'planeEq':
+      return 'đặt theo toạ độ';
+    case 'vec':
+      return `vectơ ${n(d.a)}${n(d.b)}`;
+    case 'vecOp':
+      return d.op === 'cross' ? `tích có hướng của ${n(d.u)} và ${n(d.v)}` : `${n(d.u)} ${d.op.kv < 0 ? '−' : '+'} ${n(d.v)}`;
     case 'sphereOf':
       return d.what === 'in' ? 'mặt cầu nội tiếp' : `mặt cầu ngoại tiếp ${d.of.map(n).join('')}`;
     case 'measure': {

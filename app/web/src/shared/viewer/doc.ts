@@ -16,6 +16,7 @@ import { commonPerpendicular, meetLinePlane, meetPlanes } from './meets.ts';
 import { lineThrough, mirror, perpBisector, perpBisectorInPlane, planeThrough, project, type LineOrPlane, type Rel } from './relations.ts';
 import { circumSphere, inSphere, sphereAt } from './spheres.ts';
 import type { CutWhy } from './cutWhy.ts';
+import { evalOxyz, isOxyz, oxyzRefs, type OxyzDef } from './oxyzDefs.ts';
 import { evalStage4, isStage4, owner, stage4Refs, type Stage4Def } from './stage4.ts';
 import type { SurfaceWhy } from './surfaceWhy.ts';
 import { centroidOf, faceCenter, triFoot, triPoint, type TriCenter, type TriFootKind } from './triangle.ts';
@@ -28,7 +29,9 @@ export type BaseDef =
   /** Đổi tham số hoặc kiểu đáy. */
   | { k: 'spec'; spec: SolidSpec }
   /** Kéo tự do: cạnh và mặt giữ như hình của đề. */
-  | { k: 'moved'; at: Record<string, Vec3> };
+  | { k: 'moved'; at: Record<string, Vec3> }
+  /** Không gian Oxyz trống (đợt 2b): không đỉnh, không mặt, chỉ có gốc `b:origin`. */
+  | { k: 'empty' };
 export type Def =
   /** Điểm trên đường, tham số `u` tính trên phần đang vẽ; chỉ `free` kéo được. */
   | { t: 'onLine'; line: Id; u: number; src: 'mid' | 'ratio' | 'free' }
@@ -59,6 +62,7 @@ export type Def =
   /** Ngoại tiếp: `of` là các điểm. Nội tiếp: `of` là các mặt của khối. */
   | { t: 'sphereOf'; of: Id[]; what: 'in' | 'circum' }
   | Stage4Def
+  | OxyzDef
   /** Số đo giữ mã vật (không phải tên, không giữ giá trị). */
   | { t: 'measure'; ref: Meas };
 /** Đại lượng được đo, theo mã vật. Đợt sau thêm nhánh (TECH mục 2.5) và thêm dòng ở `measRefs`. */
@@ -99,7 +103,8 @@ export type Val =
   | { kind: 'plane'; plane: Plane; poly: Vec3[]; bounded: boolean }
   | { kind: 'surface'; surface: Surface }
   | { kind: 'circle'; circle: Circle }
-  | { kind: 'measure'; ref: Meas };
+  | { kind: 'measure'; ref: Meas }
+  | { kind: 'vector'; from: Vec3; to: Vec3 };
 export type Why = BuildWhy | SurfaceWhy | CutWhy | 'base-gone' | 'parent';
 /** `root` là vật gây ra lỗi: chính nó, hoặc vật đứng trước mà nó phụ thuộc. */
 export type Res = { ok: true; v: Val } | { ok: false; why: Why; root: Id };
@@ -109,6 +114,7 @@ const isBase = (id: Id) => id.startsWith('b:');
 
 export function refsOf(def: Def): Id[] {
   if (isStage4(def)) return stage4Refs(def);
+  if (isOxyz(def)) return oxyzRefs(def);
   switch (def.t) {
     case 'onLine':
       return [def.line];
@@ -226,6 +232,7 @@ export function setBase(doc: Doc, base: BaseDef): Doc | null {
 /** Hình gốc đang hiện. Đơn vị, đại lượng ẩn và thẻ ràng buộc luôn theo đề, không theo hình đã đổi. */
 export function baseSolid(base: BaseDef, given: ViewerSolid): ViewerSolid & { surfaces?: Surface[] } {
   if (base.k === 'given') return given;
+  if (base.k === 'empty') return { ...given, points: [], edges: [], faces: [], circles: [], surfaces: [] };
   if (base.k === 'moved') return { ...given, points: given.points.map((p) => ({ name: p.name, pos: base.at[p.name] ?? p.pos })) };
   const r = buildSolid(base.spec);
   if (!r.ok) throw new Error(r.message);
@@ -249,8 +256,15 @@ export function evaluate(doc: Doc, given: ViewerSolid): Map<Id, Res> {
     if (plane) set(`b:f:${f.id}`, { kind: 'plane', plane, poly: f.poly, bounded: true });
   }
   (solid.surfaces ?? []).forEach((surface, i) => set(`b:s:${i}`, { kind: 'surface', surface }));
+  if (doc.base.k === 'empty') set('b:origin', { kind: 'point', pos: [0, 0, 0] });
   const size = { center: base.center, radius: base.radius };
   for (const s of doc.steps) {
+    if (isOxyz(s.def)) {
+      const got = inputs(s.id, s.def, out);
+      const r = Array.isArray(got) ? evalOxyz(s.def, got) : got;
+      out.set(s.id, r.ok || 'root' in r ? (r as Res) : { ok: false, why: r.why, root: s.id });
+      continue;
+    }
     if (!isStage4(s.def)) {
       out.set(s.id, evalDef(s.id, s.def, out, size));
       continue;
@@ -286,7 +300,7 @@ function inputs(self: Id, def: Def, done: ReadonlyMap<Id, Res>): Val[] | Extract
   return vals;
 }
 
-function evalDef(self: Id, def: Exclude<Def, Stage4Def>, done: ReadonlyMap<Id, Res>, size: Size): Res {
+function evalDef(self: Id, def: Exclude<Def, Stage4Def | OxyzDef>, done: ReadonlyMap<Id, Res>, size: Size): Res {
   const vals = inputs(self, def, done);
   if (!Array.isArray(vals)) return vals;
   const fail = (why: Why): Fail => ({ ok: false, why, root: self });
@@ -339,7 +353,7 @@ function evalDef(self: Id, def: Exclude<Def, Stage4Def>, done: ReadonlyMap<Id, R
   }
 }
 
-type Stage2 = Exclude<Def, Stage4Def | { t: 'onLine' | 'meetLL' | 'seg' | 'by3' | 'extend' | 'measure' }>;
+type Stage2 = Exclude<Def, Stage4Def | OxyzDef | { t: 'onLine' | 'meetLL' | 'seg' | 'by3' | 'extend' | 'measure' }>;
 
 /** Phép dựng đợt 2: phần toán nằm ở `triangle.ts`, `relations.ts`, `meets.ts`, `circles.ts`, `spheres.ts`. */
 function evalStage2(def: Stage2, vals: Val[], size: Size, self: Id): Res {

@@ -6,6 +6,7 @@
 import type { Def, Doc, Meas, Step } from './doc.ts';
 import { deviceStorage, draftOwner, type DraftStorage } from './draftPurge.ts';
 import { setLock, withDoc, type FigureState } from './model.ts';
+import type { OxyzDef } from './oxyzDefs.ts';
 import { owner, type CutAt } from './stage4.ts';
 import type { ViewerSolid } from './types.ts';
 
@@ -44,7 +45,8 @@ const oneOf = <T extends string>(x: unknown, ...all: T[]): T => {
 
 function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
   const d = obj(raw);
-  const t = oneOf<Def['t']>(
+  // phép dựng theo toạ độ chỉ có ở không gian trống, nơi không lưu nháp: nháp bài học mà có là bị sửa tay
+  const t = oneOf<Exclude<Def['t'], OxyzDef['t']>>(
     d.t,
     ...(['onLine', 'meetLL', 'seg', 'by3', 'extend', 'measure', 'triPoint', 'centroid', 'triFoot', 'foot', 'mirror', 'meetLP', 'commonPerp', 'centerOf', 'lineThrough', 'bisector', 'meetPP', 'planeThrough', 'circleOf', 'sphere', 'sphereOf', 'onSurface', 'generator', 'parallel', 'greatCircle', 'tangentPlane', 'tangentLine', 'touchFrom', 'touchCircle', 'tangentThrough', 'cut'] as const),
   );
