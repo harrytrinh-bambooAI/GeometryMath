@@ -31,6 +31,23 @@ public final class AnswerMatch {
   private static final Pattern DEPENDS_ON_A = Pattern.compile(".*(?<![A-Za-z])a(?![A-Za-z]).*");
   private static final Pattern DECIMALS = Pattern.compile("\\d+[.,](\\d+)");
 
+  private static final Pattern DEGREES = Pattern.compile("độ|°");
+  private static final Pattern SPACES = Pattern.compile("(?U)\\s+");
+  private static final String UNIT_EXP = "(?:\\s*\\^\\s*(?:[23]|\\{[23]\\})|[23²³])?";
+  private static final String NOT_M = "(?:(?:km|cm|dm|mm)" + UNIT_EXP + "|đvtt|đvdt|đvđd)";
+  private static final String ANY = "(?:" + NOT_M + "|m" + UNIT_EXP + ")";
+  private static final Pattern TRAILING_UNIT =
+      Pattern.compile(
+          "(?U)(?:(?:(?<=[\\d)²³π⅓])|(?<=\\s))\\s*(?:"
+              + ANY
+              + "|\\(\\s*"
+              + ANY
+              + "\\s*\\))|(?<=(?<![A-Za-z])a)(?:"
+              + NOT_M
+              + "|\\(\\s*"
+              + NOT_M
+              + "\\s*\\)))\\s*\\.?\\s*$");
+
   /** Một đại lượng của đáp số: tên (có thể rỗng), biểu thức đã bỏ đơn vị, số chữ số thập phân. */
   public record Quantity(String name, String expr, int decimals) {
     public boolean dependsOnA() {
@@ -67,8 +84,16 @@ public final class AnswerMatch {
     return out;
   }
 
-  static String stripUnits(String s) {
-    return s.replaceAll("cm[²³23]?|độ|°", "").replace(" ", "").strip();
+  /**
+   * Bỏ đơn vị và khoảng trắng (K-GEOEX6). "độ", "°" bỏ ở mọi chỗ. Đơn vị dài (km cm dm mm m, mũ 2
+   * hoặc 3 viết liền, ², ³, ^2, ^{3}) và đvtt, đvdt, đvđd chỉ bỏ ở CUỐI đại lượng, sau một giá trị,
+   * có hoặc không có ngoặc. "m" trơn không tính là đơn vị khi dính sau chữ ("am") hay đứng đầu
+   * ("m³"): đó là tham số, để bộ phân tích báo không đọc được. Đơn vị ở chỗ khác cũng vậy, không
+   * đoán.
+   */
+  public static String stripUnits(String s) {
+    String v = DEGREES.matcher(s).replaceAll("");
+    return SPACES.matcher(TRAILING_UNIT.matcher(v).replaceFirst("")).replaceAll("");
   }
 
   private static int decimals(String expr) {

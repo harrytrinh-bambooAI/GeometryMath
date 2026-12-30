@@ -3,6 +3,8 @@ package vn.geo.server.geometry.internal.stepcheck;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Bộ tính biểu thức số của một bước lời giải (S2-E5, US-S2E5-02): số thập phân dấu phẩy hoặc chấm,
@@ -72,7 +74,14 @@ final class Expr {
 
   private static final Set<String> FUNCS =
       Set.of("sin", "cos", "tan", "tg", "cot", "cotg", "arctan", "arcsin", "arccos", "sqrt");
-  private static final Set<String> UNITS = Set.of("cm", "dm", "mm", "m", "độ", "đvdt", "đvtt");
+  private static final Set<String> UNITS =
+      Set.of("km", "cm", "dm", "mm", "m", "độ", "đvdt", "đvtt", "đvđd");
+
+  /** Số mũ của đơn vị dài (cm2, cm³, cm^{3}): thuộc đơn vị, không mũ hoá giá trị (K-GEOEX6). */
+  private static final Pattern UNIT_EXP =
+      Pattern.compile("\\s*\\^\\s*(?:[23](?![\\d.,])|\\{[23]\\})|[23](?![\\d.,\\p{L}])|[²³]");
+
+  private static final Pattern PLUS_MINUS = Pattern.compile("\\s*[-+−–]");
 
   static double eval(String text, Names names) {
     List<Tok> toks = tokenize(text);
@@ -165,6 +174,16 @@ final class Expr {
           out.add(new Tok(T.FUNC, lower, 0));
         } else if (UNITS.contains(lower) && !out.isEmpty()) {
           out.add(new Tok(T.UNIT, lower, 0));
+          Matcher exp = UNIT_EXP.matcher(s).region(i, n);
+          if (lower.endsWith("m") && exp.lookingAt()) {
+            i = exp.end();
+          }
+          // "3m^2+6m+5": m dính số rồi cộng trừ tiếp là tham số, không phải mét
+          if (lower.equals("m")
+              && Character.isDigit(s.charAt(j - 2))
+              && PLUS_MINUS.matcher(s).region(i, n).lookingAt()) {
+            throw new Unreadable(w);
+          }
         } else if (lower.equals("pi")) {
           out.add(new Tok(T.NUM, "", Math.PI));
         } else if (Character.isUpperCase(w.charAt(0)) && w.replaceAll("['′]", "").length() >= 2) {

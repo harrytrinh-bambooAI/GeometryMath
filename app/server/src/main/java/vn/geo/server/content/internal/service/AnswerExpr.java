@@ -42,14 +42,10 @@ public final class AnswerExpr {
         name = p.substring(0, eq).strip();
         p = p.substring(eq + 1).strip();
       }
-      String expr = stripUnits(p);
+      String expr = AnswerMatch.stripUnits(p);
       out.add(new Quantity(name, expr, decimals(expr)));
     }
     return out;
-  }
-
-  static String stripUnits(String s) {
-    return s.replaceAll("cm[²³]?|độ|°", "").replace(" ", "").strip();
   }
 
   private static int decimals(String expr) {

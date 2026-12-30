@@ -34,8 +34,6 @@ public final class AnswerRules {
 
   private static final Pattern NUM = Pattern.compile("\\d+(?:[.,]\\d+)?");
   private static final Pattern DEG = Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*(?:°|độ)");
-  private static final Pattern UNIT =
-      Pattern.compile("\\s*(cm²|cm³|cm2|cm3|cm|dm|m²|m³|m|đvdt|đvtt|độ|°)\\s*$");
   private static final Map<String, List<String>> SPECIAL_DEG =
       Map.of(
           "30", List.of("π/6", "pi/6", "ba mươi độ", "thirty degrees"),
@@ -151,7 +149,7 @@ public final class AnswerRules {
         continue; // đáp số ngắn ("a"): chỉ R4
       }
       out.add(v);
-      String bare = UNIT.matcher(v).replaceAll("").strip();
+      String bare = AnswerMatch.stripUnits(v);
       if (bare.length() >= 2) {
         out.add(bare);
         if (bare.contains("π")) {
@@ -188,7 +186,7 @@ public final class AnswerRules {
         out.add(Math.toRadians(deg));
         continue;
       }
-      String bare = UNIT.matcher(v).replaceAll("").strip();
+      String bare = AnswerMatch.stripUnits(v);
       try {
         double x = new AnswerMatch.Quantity("", bare, 0).valueAt(1);
         if (Double.isFinite(x)) {

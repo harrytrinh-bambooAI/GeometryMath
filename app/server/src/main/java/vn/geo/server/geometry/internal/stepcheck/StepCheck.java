@@ -9,6 +9,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import vn.geo.server.geometry.api.AnswerMatch;
 
 /**
  * StepCheck (S2-E5, US-S2E5-02): kiểm số từng bước của một lời giải. Hàm thuần, tất định, không gọi
@@ -83,11 +84,10 @@ public final class StepCheck {
     return false;
   }
 
-  private static final Pattern PLAIN =
-      Pattern.compile("^[-−]?\\d+(?:[.,](\\d+))?\\s*(?:°|độ|cm[²³]?|dm[²³]?|m[²³]?)?$");
+  private static final Pattern PLAIN = Pattern.compile("^[-−]?\\d+(?:[.,](\\d+))?$");
 
   private static int decimals(String text) {
-    Matcher m = PLAIN.matcher(text == null ? "" : text.strip());
+    Matcher m = PLAIN.matcher(text == null ? "" : AnswerMatch.stripUnits(text.strip()));
     return m.matches() && m.group(1) != null ? m.group(1).length() : 0;
   }
 
