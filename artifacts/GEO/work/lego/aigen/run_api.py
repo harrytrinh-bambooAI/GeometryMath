@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chạy một run đo (runs/<run_id>/in/*.json) qua Messages API của Claude, có trần tiền.
 
-Phiên bản: v1.00 · 2026-12-29 · (Dev BE) Justin
+Phiên bản: v1.01 · 2026-12-30 · (Dev BE) Justin
 Chạy thật (cần biến môi trường GEO_AI_API_KEY và SDK trong venv):
   .venv/bin/python run_api.py --run <run_id> --model claude-sonnet-5-6 [--effort medium] [--max-tokens 16000]
                               [--dong-thoi 4] [--limit N] [--ma B001,B002] [--max-usd X]
@@ -9,9 +9,12 @@ Chạy thật (cần biến môi trường GEO_AI_API_KEY và SDK trong venv):
   python3 run_api.py --selftest
 Thoát: 0 xong · 1 có bài lỗi gọi API · 2 thiếu khoá / sai cấu hình · 3 chạm trần tiền.
 Một bài tối đa 2 lượt gọi tính cả những lần chạy trước; bài bị từ chối không gọi lại. Không fallback, không temperature.
-Lịch sử: v1.00 · 2026-12-29 · bản đầu · Justin
+Ảnh: in/<mã>.json có thể thêm "anh": [đường dẫn tuyệt đối JPEG/PNG] -> khối image base64 đứng TRƯỚC phần chữ. Gửi nguyên byte;
+ảnh có cạnh quá 2576 px hoặc quá 5 MB bị từ chối (chuẩn bị như app bằng anh.py chuan-bi). Không có "anh": như cũ.
+Lịch sử: v1.01 · 2026-12-30 · gửi ảnh; trần sổ 76,49 · Justin
+  v1.00 · 2026-12-29 · bản đầu · Justin
 """
-import argparse, json, os, subprocess, sys, tempfile, threading, time
+import argparse, base64, json, os, struct, subprocess, sys, tempfile, threading, time, zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -19,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 
 KEY_ENV = 'GEO_AI_API_KEY'
-TRAN_TONG = 63.9  # USD cộng dồn cả sổ API-LEDGER.jsonl. Harry duyệt 140 (30/12/2026); hết chặng 1, 2, 4, 5 là 23,95; mở tới hết chặng 3 (thêm tối đa 40)
+TRAN_TONG = 76.49  # USD cộng dồn cả sổ API-LEDGER.jsonl. Harry duyệt H-28 (30/12/2026): sổ 36,4937 + 40
 # USD / 1 triệu token (bảng giá 10/12/2026): vào, ra, đọc đệm. Ghi đệm 5 phút = 1,25 x giá vào;
 # đọc đệm Haiku = 0,1 x giá vào; Haiku có prompt trên 100K token tính giá x5.
 GIA = {'claude-sonnet-5-6': (2.00, 10.00, 0.10), 'claude-haiku-5-5': (0.10, 0.50, 0.01), 'claude-opus-5-6': (4.00, 20.00, 0.20)}
@@ -42,6 +45,43 @@ def jsonl(path):
 def append(path, row):
     with path.open('a', encoding='utf-8') as f:
         f.write(json.dumps(row, ensure_ascii=False) + '\n')
+
+
+CANH_MAX, BYTE_MAX = 2576, 5 * 1024 * 1024  # như app (prepareImage.ts)
+
+
+def khoi_anh(duong_dan):
+    """Tệp JPEG / PNG -> khối image base64. Sai đường dẫn, loại hay cỡ thì báo lỗi, không gửi."""
+    p = Path(duong_dan)
+    if not p.is_absolute():
+        raise ValueError(f'ảnh phải là đường dẫn tuyệt đối: {duong_dan}')
+    b = p.read_bytes()
+    loai, co = None, None
+    if b[:8] == b'\x89PNG\r\n\x1a\n':
+        loai, co = 'image/png', struct.unpack('>II', b[16:24])
+    elif b[:2] == b'\xff\xd8':
+        loai, i = 'image/jpeg', 2
+        while i + 9 < len(b) and b[i] == 0xff:
+            m = b[i + 1]
+            if m == 0xff:
+                i += 1
+                continue
+            if 0xc0 <= m <= 0xcf and m not in (0xc4, 0xc8, 0xcc):
+                co = struct.unpack('>HH', b[i + 5:i + 9])
+                break
+            i += 2 + struct.unpack('>H', b[i + 2:i + 4])[0]
+    if not co:
+        raise ValueError(f'không phải JPEG / PNG đọc được: {p}')
+    if max(co) > CANH_MAX or len(b) > BYTE_MAX:
+        raise ValueError(f'{p.name}: {max(co)} px, {len(b)} byte quá giới hạn app ({CANH_MAX} px, 5 MB)')
+    return {'type': 'image', 'source': {'type': 'base64', 'media_type': loai, 'data': base64.b64encode(b).decode()}}
+
+
+def noi_dung(vao):
+    """in/<mã>.json -> content của lượt user. Không có "anh" thì là chuỗi như cũ."""
+    if not vao.get('anh'):
+        return vao['user']
+    return [*(khoi_anh(x) for x in vao['anh']), {'type': 'text', 'text': vao['user']}]
 
 
 def params(model, effort, max_tokens, system, user, schema):
@@ -119,7 +159,13 @@ def run(runs, run_id, model, call, *, effort='medium', max_tokens=16000, dong_th
         return s.replace(secret, '***') if secret else s
 
     def one(ma):
-        user = json.loads((d / 'in' / f'{ma}.json').read_text(encoding='utf-8'))['user']
+        try:
+            user = noi_dung(json.loads((d / 'in' / f'{ma}.json').read_text(encoding='utf-8')))
+        except (OSError, ValueError) as e:
+            with lock:
+                dem['loi'] += 1
+                print(f'{ma}: lỗi đầu vào: {e}'[:400])
+            return
         p = params(model, effort, max_tokens, system, user, schema)
         for lan in range(len(da_goi[ma]) + 1, 3):
             with lock:
@@ -285,10 +331,37 @@ def selftest():
                                                                         cache_creation_input_tokens=None, cache_read_input_tokens=3)))))
         assert api_caller(Fake())('x', {}) == ('{}', 'end_turn', dict(zip(TOKENS, (1, 0, 3, 2))))
         n += 1
-        files = [f for f in runs.rglob('*') if f.is_file()]
+        # ảnh: khối image đứng trước chữ, đúng byte; không có "anh" thì content vẫn là chuỗi
+        (runs / 'API-LEDGER.jsonl').unlink(missing_ok=True)
+        khuc = lambda t, b: struct.pack('>I', len(b)) + t + b + struct.pack('>I', zlib.crc32(t + b))
+        png = lambda w, h: b'\x89PNG\r\n\x1a\n' + khuc(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 0, 0, 0, 0)) + khuc(b'IDAT', zlib.compress((b'\0' * (w + 1)) * h)) + khuc(b'IEND', b'')
+        jpg = b'\xff\xd8\xff\xc0\x00\x0b\x08' + struct.pack('>HH', 7, 9) + b'\x01\x01\x11\x00\xff\xd9'
+        (runs / 'a.png').write_bytes(png(4, 3))
+        (runs / 'b.jpg').write_bytes(jpg)
+        (runs / 'to.png').write_bytes(png(2577, 1))
+        d = mk(runs, 't6', 'do2')
+        anh = {mas[0]: [str(runs / 'a.png'), str(runs / 'b.jpg')], mas[1]: [str(runs / 'to.png')], mas[2]: ['a.png'], mas[3]: [str(runs / 'khong.png')]}
+        for m, a in anh.items():
+            (d / 'in' / f'{m}.json').write_text(json.dumps({'ma': m, 'user': f'bài {m}', 'anh': a}, ensure_ascii=False))
+
+        class Gia:  # máy khách giả: giữ lại đúng tham số SDK nhận
+            seen = []
+            messages = types.SimpleNamespace(stream=lambda **kw: Gia.seen.append(kw) or Fake.messages.stream(**kw))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = run(runs, 't6', 'claude-sonnet-5-6', api_caller(Gia()), dong_thoi=1, chon=mas[:5], secret=fake_key)
+        texts.append(out.getvalue())
+        assert code == 1 and len(Gia.seen) == 2 and out.getvalue().count('lỗi đầu vào') == 3, out.getvalue()
+        c = Gia.seen[0]['messages'][0]['content']
+        assert [x['type'] for x in c] == ['image', 'image', 'text'] and c[2]['text'] == f'bài {mas[0]}'
+        assert [x['source']['media_type'] for x in c[:2]] == ['image/png', 'image/jpeg']
+        assert base64.b64decode(c[0]['source']['data']) == (runs / 'a.png').read_bytes()
+        assert Gia.seen[1]['messages'][0]['content'] == f'bài {mas[4]}'
+        n += 3
+        files = [f for f in runs.rglob('*') if f.is_file() and f.suffix not in ('.png', '.jpg')]
         assert all(fake_key not in s for s in texts) and all(fake_key not in f.read_text(encoding='utf-8') for f in files), 'lộ khoá'
         n += 1
-    print(f'run_api selftest: {n} ca đạt (chạy khô, không gọi trùng, trần tiền, gọi lại, từ chối, giá, không lộ khoá trong {len(files)} tệp)')
+    print(f'run_api selftest: {n} ca đạt (chạy khô, không gọi trùng, trần tiền, gọi lại, từ chối, giá, ảnh, không lộ khoá trong {len(files)} tệp)')
 
 
 def main(argv=None):
