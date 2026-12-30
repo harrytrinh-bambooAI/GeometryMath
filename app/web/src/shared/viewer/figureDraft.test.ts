@@ -159,3 +159,26 @@ test('mở lại rồi đo tiếp: mã số đo mới không trùng mã đã lư
   const more = [P('S'), P('B'), P('A')].reduce((s, t) => applyTap(s, 'angle', t).state, back);
   assert.equal(new Set(more.measures.map((m) => m.id)).size, 2);
 });
+
+// K-GEOH3D36 L6: nháp sửa tay không được đặt điểm lệch khỏi vị trí cố định theo cách dựng
+const tampered = (...defs: Parameters<typeof add>[1][]) => {
+  const st = memory();
+  saveDraft('u1', 'bai1', solid(), defs.reduce((d, def) => add(d, def).doc, emptyDoc()), st);
+  return loadDraft('u1', 'bai1', solid(), st);
+};
+
+test('nháp sửa tay: "trung điểm" đặt lệch được đưa về đúng 0,5; tỉ lệ và điểm tự do giữ nguyên', () => {
+  const doc = tampered(
+    { t: 'onLine', line: 'b:e:SB', u: 0.49, src: 'mid' },
+    { t: 'onLine', line: 'b:e:SC', u: 0.49, src: 'ratio' },
+    { t: 'onLine', line: 'b:e:SD', u: 0.49, src: 'free' },
+  );
+  assert.deepEqual(doc?.steps.map((s) => (s.def.t === 'onLine' ? s.def.u : null)), [0.5, 0.49, 0.49]);
+});
+
+test('nháp sửa tay: điểm ngoài đoạn hoặc trên đường kéo dài (màn không tạo được) thì bỏ nháp', () => {
+  for (const u of [-0.01, 1.01]) assert.equal(tampered({ t: 'onLine', line: 'b:e:SB', u, src: 'free' }), null, String(u));
+  for (const src of ['ratio', 'free', 'mid'] as const) {
+    assert.equal(tampered({ t: 'extend', of: 'b:e:SB', k: 7.3 }, { t: 'onLine', line: 'u:1', u: 0.3, src }), null, src);
+  }
+});

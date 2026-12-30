@@ -62,8 +62,13 @@ function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
   /** Trường mã vật không bắt buộc: chỉ chép khi có. */
   const opt = <K extends string>(key: K) => (d[key] === undefined ? {} : ({ [key]: ref(d[key]) } as Record<K, string>));
   switch (t) {
-    case 'onLine':
-      return { t, line: ref(d.line), u: num(d.u), src: oneOf(d.src, 'mid', 'ratio', 'free') };
+    case 'onLine': {
+      // vị trí cố định theo cách dựng thì lấy theo cách dựng, không tin số trong nháp (luật khoá coi "mid" là đứng yên)
+      const src = oneOf(d.src, 'mid', 'ratio', 'free');
+      const u = src === 'mid' ? 0.5 : num(d.u);
+      need(u >= 0 && u <= 1);
+      return { t, line: ref(d.line), u, src };
+    }
     case 'meetLL':
       return { t, l1: ref(d.l1), l2: ref(d.l2), within: oneOf(d.within, 'segment', 'line') };
     case 'seg':
@@ -186,6 +191,7 @@ function cleanDoc(steps: unknown, nextId: unknown): Doc {
   need(Array.isArray(steps) && steps.length <= MAX_STEPS);
   const next = num(nextId);
   const seen = new Set<string>();
+  const extended = new Set<string>();
   const ref = (x: unknown) => {
     need(typeof x === 'string' && x.length <= 40 && (x.startsWith('b:') || seen.has(owner(x as string))));
     return x as string;
@@ -196,6 +202,9 @@ function cleanDoc(steps: unknown, nextId: unknown): Doc {
     const n = Number(/^u:(\d+)$/.exec(String(id))?.[1]);
     need(n < next && !seen.has(id));
     const step: Step = { id, def: cleanDef(s.def, ref) };
+    // màn không đặt được điểm trên đường kéo dài; độ dài phần kéo (`k`) sửa tay được nên điểm trên đó đi đâu cũng được
+    if (step.def.t === 'onLine') need(!extended.has(step.def.line));
+    if (step.def.t === 'extend') extended.add(id);
     seen.add(id);
     if (s.name !== undefined) {
       need(typeof s.name === 'string' && /^\p{L}\d{0,6}′?$/u.test(s.name));
