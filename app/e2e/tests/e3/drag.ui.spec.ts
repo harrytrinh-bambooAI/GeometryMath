@@ -16,6 +16,11 @@ async function dragFrom(page: Page, name: string, dx: number, dy: number) {
 }
 const history = async (page: Page) => ((await snap(page)) as Snap & { history: { back: number } }).history.back;
 
+// công cụ đợt 1 (cờ geo.h3d): tắt cờ thì màn như trước, không có các nút và cách kéo này
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
+});
+
 test('Hình mẫu: kéo đỉnh S của nón đổi đường cao, một lần kéo một bước', async ({ page, request }) => {
   await signInPage(page, request, 'F-GEO-020', '11A1');
   await page.goto('/hs/hinh-mau/cone?r=3&h=4');
@@ -41,7 +46,6 @@ test('Bài còn khóa: không kéo được đỉnh (kéo từ S là xoay), kéo
   await tool(page, 'point');
   await tapEdge(page, 'SD');
   await page.getByTestId('viewer-point-free').click();
-  await tool(page, 'select');
   expect(await handles(page)).toEqual(['M']);
   const m0 = await point(page, 'M');
   const back = await history(page);

@@ -69,6 +69,22 @@ export const IDLE_ACTIONS: readonly ActionId[] = ['point', 'segment', 'meet', 'p
 export const actionsFor = (picked: readonly Target[]): ActionId[] =>
   picked.length ? ACTIONS.filter((a) => a.fits(picked)).map((a) => a.id) : [...IDLE_ACTIONS];
 
+/** Việc hợp nhất với nhóm đang chọn, đứng đầu thanh (mã nút): điện thoại thấy ngay, không phải bấm ›. */
+const LEAD: Readonly<Record<string, readonly string[]>> = {
+  point: ['segment', 'cut', 'on-surface'],
+  'point+point': ['length', 'segment', 'mid'],
+  'point+point+point': ['angle', 'plane', 'altitude'],
+  'point+point+point+point': ['sphere4', 'cut-three'],
+  line: ['mid', 'ratio', 'length'],
+  'line+line': ['meet', 'angle', 'length'],
+  'face+face': ['meet-faces', 'angle', 'length'],
+  'face+line': ['angle', 'meet-plane', 'length'],
+  'face+point': ['foot', 'length', 'perp'],
+  'line+point': ['length', 'foot', 'parallel'],
+};
+/** Thứ hạng của nút theo nhóm đang chọn; -1: không thuộc nhóm đứng đầu. */
+export const leadRank = (picked: readonly Target[], id: string): number => LEAD[kindsOf(picked)]?.indexOf(id) ?? -1;
+
 const same = (a: Target, b: Target) => a.kind === b.kind && a.id === b.id;
 /**
  * Luật chọn (UX mục 3): chạm lại thì bỏ, chạm chỗ trống thì bỏ hết, chạm thêm thì ghép; nhóm mới không có công cụ nào

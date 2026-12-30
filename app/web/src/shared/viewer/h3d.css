@@ -125,11 +125,17 @@
   .e3-workspace:has(.h3d-on) .e3-main { flex: 1 1 0; height: auto; min-height: 0; }
   .e3-workspace:has(.h3d-on) .e3-head { display: flex; gap: 4px; align-items: flex-start; }
   .e3-workspace .h3d-statement .e3-statement { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; max-height: none; overflow: hidden; line-height: 1.4; }
-  .e3-workspace:has(.h3d-sheet) .h3d-statement:not(.h3d-full) { display: flex; align-items: center; gap: 4px; }
-  .e3-workspace:has(.h3d-sheet) .h3d-statement:not(.h3d-full) .e3-statement { flex: 1; min-width: 0; -webkit-line-clamp: 1; line-clamp: 1; }
+  .e3-workspace:has(.h3d-sheet, .e3-panel-open) .h3d-statement:not(.h3d-full) { display: flex; align-items: center; gap: 4px; }
+  .e3-workspace:has(.h3d-sheet, .e3-panel-open) .h3d-statement:not(.h3d-full) .e3-statement { flex: 1; min-width: 0; -webkit-line-clamp: 1; line-clamp: 1; }
   .e3-workspace .h3d-statement.h3d-full .e3-statement { display: block; max-height: 32dvh; overflow: auto; }
   .e3-workspace .e3-head > div { flex: 1; min-width: 0; }
   .e3-workspace:has(.h3d-sheet) .e3-panel { display: none; }
+  /* Gợi ý / Lời giải / Hỏi: cùng khe với bảng "Hình", thế chỗ thanh công cụ và hàng số đo (UX mục 12) */
+  .e3-workspace:has(.h3d-on):has(.e3-panel-open) .h3d-foot { display: none; }
+  .e3-workspace:has(.h3d-on):has(.e3-panel-open) .e3-main { flex: 1 0 auto; }
+  .e3-workspace:has(.h3d-on) .e3-panel-open { flex: 0 1 330px; min-height: 0; }
+  .e3-workspace:has(.h3d-on) .e3-panel-open .e3-panel-body { flex: 1 1 0; min-height: 0; max-height: none; }
+  .e3-workspace:has(.h3d-on) .e3-close { display: flex; align-items: center; justify-content: center; width: 48px; min-height: 44px; border: 0; background: transparent; color: var(--text); font-size: 18px; cursor: pointer; }
   .e3-solo:has(.h3d-on) { height: calc(100dvh - 16px); min-height: 0; overflow: clip; gap: 6px; }
   .e3-solo:has(.h3d-on) .e3-main { height: auto; min-height: 0; }
 }

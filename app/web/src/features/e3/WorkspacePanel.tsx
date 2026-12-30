@@ -37,6 +37,8 @@ export function WorkspacePanel(props: {
   hints: HintState;
   onHints: (h: HintState) => void;
   slots?: PanelSlots;
+  /** Công cụ đợt 1, điện thoại: bảng thế chỗ thanh công cụ nên cần nút đóng. */
+  closable?: boolean;
 }) {
   const { tab, onTab, open, onToggle } = props;
   return (
@@ -58,6 +60,11 @@ export function WorkspacePanel(props: {
             {t.label}
           </button>
         ))}
+        {props.closable && open && (
+          <button type="button" className="e3-close" aria-label="Đóng" data-testid={tid('e3', 'panel', 'close')} onClick={onToggle}>
+            ✕
+          </button>
+        )}
       </div>
       <div className="e3-panel-body" role="tabpanel" data-testid={tid('e3', 'tabpanel', tab)}>
         {tab === 'hint' && (props.slots?.hint ?? <HintTab id={props.assignmentId} hints={props.hints} onHints={props.onHints} />)}

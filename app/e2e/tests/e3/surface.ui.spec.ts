@@ -7,6 +7,7 @@ import { API, MSG, gotoWorkspace, snap, tapAt, tapPoint, toast, tool, waitScene 
 /** H1-09 (HINH-3D): nón, trụ, cầu đúng khối trong bộ xem: nét khuất, chạm chọn thân, thiết diện qua trục. */
 
 test('Nón r = 3, h = 4: SO nét đứt, chạm thân chọn mặt xung quanh, (SOM) diện tích 12', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
   await signInPage(page, request, 'F-GEO-020', '11A1');
   await page.goto('/hs/hinh-mau/cone?r=3&h=4');
   await expect(page.getByTestId('e3-template-figure')).toBeVisible();
@@ -18,10 +19,9 @@ test('Nón r = 3, h = 4: SO nét đứt, chạm thân chọn mặt xung quanh, (
   const s = await snap(page);
   const [sx, sy] = at('S', s);
   const [, oy] = at('O', s);
-  await tool(page, 'select');
   await tapAt(page, sx - 0.3 * (oy - sy), sy + 0.7 * (oy - sy));
-  await expect(page.getByTestId('viewer-selection')).toHaveAttribute('data-id', 'b:s:0');
-  await expect(page.getByTestId('viewer-selection')).toHaveText('Mặt xung quanh hình nón');
+  await expect(page.locator('.h3d-picked')).toContainText('Mặt xung quanh hình nón');
+  await page.keyboard.press('Escape');
 
   await tool(page, 'plane');
   for (const n of ['S', 'O', 'M']) await tapPoint(page, n);

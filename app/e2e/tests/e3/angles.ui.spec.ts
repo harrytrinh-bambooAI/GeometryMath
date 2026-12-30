@@ -12,6 +12,11 @@ const view = async (page: Page, k: string) => {
 };
 const screen = async (page: Page, n: string) => (await snap(page)).points.find((p) => p.name === n)!.screen;
 
+// công cụ đợt 1 (cờ geo.h3d): tắt cờ thì màn như trước, không có các nút và cách kéo này
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
+});
+
 test('Sáu hướng nhìn, lật úp, góc nhìn ban đầu', async ({ page, request }) => {
   await openWorkspace(page, request);
   const want = { front: [-90, 0], back: [90, 0], left: [180, 0], right: [0, 0], top: [-90, 90], bottom: [-90, -90] } as const;
@@ -38,8 +43,10 @@ test('Nhìn thẳng mặt đang chọn', async ({ page, request }) => {
   await openWorkspace(page, request);
   await open(page);
   await expect(page.getByTestId('viewer-view-face')).toHaveCount(0); // chưa chọn mặt
-  await tool(page, 'select');
+  // đáy ABCD khuất: chạm ra mặt đang thấy trước, rồi "Chọn vật phía sau"
   await tapFace(page, 'ABCD');
+  const base = page.locator('.h3d-picked', { hasText: 'ABCD' });
+  for (let i = 0; i < 4 && !(await base.count()); i += 1) await page.getByTestId('viewer-tool-behind').click();
   await view(page, 'face');
   const s = await snap(page);
   expect(s.camera.pitch).toBe(-90); // mặt đáy: nhìn từ phía ngoài khối
@@ -50,6 +57,9 @@ test('Nhìn thẳng mặt đang chọn', async ({ page, request }) => {
 
 test('Chuột phải hoặc Shift + kéo dời khung; nút phóng to, thu nhỏ, vừa khung; không tính là thao tác', async ({ page, request }) => {
   await openWorkspace(page, request);
+  // công cụ đợt 1 tự căn hình lúc mở: "Vừa khung" đưa về đúng cỡ đã căn
+  await page.getByTestId('viewer-zoom-fit').click();
+  const start = (await snap(page)).camera;
   const v = (await snap(page)).viewport;
   const x = v.left + v.width * 0.3;
   const y = v.top + v.height * 0.8;
@@ -63,22 +73,22 @@ test('Chuột phải hoặc Shift + kéo dời khung; nút phóng to, thu nhỏ,
   await dragBy(60, -20, 'right');
   let cam = (await snap(page)).camera;
   expect([cam.yaw, cam.pitch]).toEqual([30, 20]); // không xoay
-  expect(cam.panX).toBeGreaterThan(40);
-  expect((await screen(page, 'S'))[0]! - s0[0]!).toBeCloseTo(cam.panX, 1);
+  expect(cam.panX - start.panX).toBeGreaterThan(40);
+  expect((await screen(page, 'S'))[0]! - s0[0]!).toBeCloseTo(cam.panX - start.panX, 1);
   await page.keyboard.down('Shift');
   await dragBy(-30, 0, 'left');
   await page.keyboard.up('Shift');
   expect((await snap(page)).camera.panX).toBeLessThan(cam.panX);
   await page.getByTestId('viewer-zoom-fit').click();
-  expect((await snap(page)).camera).toEqual(INITIAL);
+  expect((await snap(page)).camera).toEqual(start);
   const inBtn = page.getByTestId('viewer-zoom-in');
   const phone = !(await inBtn.isVisible());
   if (phone) await open(page);
   await page.getByTestId(phone ? 'viewer-panel-zoom-in' : 'viewer-zoom-in').click();
   cam = (await snap(page)).camera;
-  expect(cam.zoom).toBe(1.25);
+  expect(cam.zoom).toBeCloseTo(start.zoom * 1.25, 6);
   await page.getByTestId(phone ? 'viewer-panel-zoom-out' : 'viewer-zoom-out').click();
-  expect((await snap(page)).camera.zoom).toBe(1);
+  expect((await snap(page)).camera.zoom).toBeCloseTo(start.zoom, 6);
   expect((await snap(page)).opCount).toBe(0);
 });
 

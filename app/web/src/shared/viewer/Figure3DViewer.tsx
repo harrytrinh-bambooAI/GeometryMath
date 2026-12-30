@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { ReactNode, PointerEvent as RPointerEvent, Ref } from 'react';
 import { tid } from '../testid.ts';
-import { DEFAULT_VIEW, faceView, needsRefit, panBy, rotateBy, twoFinger, zoomAround, type ViewState } from './camera.ts';
+import { h3dEnabled } from './h3dFlag.ts';
+import { homeView } from './homeView.ts';
+import { DEFAULT_VIEW, VIEW_PRESETS, faceView, needsRefit, panBy, rotateBy, twoFinger, zoomAround, type ViewState } from './camera.ts';
 import { ViewControls } from './ViewControls.tsx';
 import { add, dot, norm, scale, sub, unit, type Vec3 } from './geometry.ts';
 import { VIEWER_MSG, VIEWER_TEXT } from './messages.ts';
@@ -148,7 +150,8 @@ export function Figure3DViewer({
     if (base.k === 'spec' && !(solid.model && kindKey(base.spec) === kindKey(solid.model))) return;
     saveDraft(userId, lessonId, solid, past.present);
   }, [past.present, solid, userId, lessonId]);
-  const [view, setView] = useState<ViewState>(DEFAULT_VIEW);
+  // công cụ đợt 1: hình bị chồng đỉnh, cạnh ở góc quen thì mở bằng góc gần nhất không chồng (homeView.ts)
+  const [view, setView] = useState<ViewState>(() => (!readOnly && h3dEnabled() ? homeView(fig) : DEFAULT_VIEW));
   const [tool, setTool] = useState<ToolId>('free');
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [toast, setToast] = useState<Notice | null>(null);
@@ -167,11 +170,12 @@ export function Figure3DViewer({
   const dragOptions = useMemo((): DragOptions => ({ vertices, vertical: h3d.vertical }), [vertices, h3d.vertical]);
   // ---------------------------------------------------------------- kéo (drag.ts): chỉ ở công cụ Chọn và Xoay tự do
   const drag = useRef<Drag | null>(null);
-  const canDrag = !readOnly && !h3d.armed && (tool === 'free' || tool === 'select');
+  // kéo trên hình thuộc công cụ đợt 1: cờ tắt thì một ngón chỉ xoay như trước
+  const canDrag = h3d.on && !h3d.armed && (tool === 'free' || tool === 'select');
   const grips = useMemo(() => (canDrag ? handles(figL, dragOptions) : []), [figL, canDrag, dragOptions]);
   const rm = useMemo<RenderModel | null>(
-    () => (size.w > 0 && size.h > 0 ? buildRender(figL, view, size.w, size.h) : null),
-    [figL, view, size],
+    () => (size.w > 0 && size.h > 0 ? buildRender(figL, view, size.w, size.h, !h3d.on) : null),
+    [figL, view, size, h3d.on],
   );
 
   // ---------------------------------------------------------------- kích thước khung
@@ -306,7 +310,7 @@ export function Figure3DViewer({
             ? { points: true, lines: false, faces: false }
             : tool === 'line'
               ? { points: true, lines: true, faces: false }
-              : { points: true, lines: true, faces: true, surfaces: tool === 'select' };
+              : { points: true, lines: true, faces: true };
       const hit = pick(rm, x, y, opts);
       commit(applyTap(cur, tool, hit?.target ?? null));
     }
@@ -492,7 +496,18 @@ export function Figure3DViewer({
     return () => cancelAnimationFrame(frame);
   }, [names.join()]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const resetView = () => setView(DEFAULT_VIEW); // BR-GEO-143: không xóa đối tượng vẽ thêm
+  const home = () => (h3d.on ? homeView(figL) : DEFAULT_VIEW);
+  const resetView = () => setView(home()); // BR-GEO-143: không xóa đối tượng vẽ thêm
+  // đổi loại hình khi chưa tự xoay: lấy góc mở đầu của hình mới
+  const kind = figL.doc.base.k === 'spec' ? kindKey(figL.doc.base.spec) : 'given';
+  const homeRef = useRef(view);
+  useEffect(() => {
+    if (!h3d.on) return;
+    const was = homeRef.current;
+    const next = homeView(figL);
+    homeRef.current = next;
+    setView((v) => (v.yaw === was.yaw && v.pitch === was.pitch ? { ...v, yaw: next.yaw, pitch: next.pitch } : v));
+  }, [kind]); // eslint-disable-line react-hooks/exhaustive-deps
   const freeRotate = () => {
     setTool('free');
     setMenu(null);
@@ -575,7 +590,20 @@ export function Figure3DViewer({
             {sel.label}
           </div>
         )}
-        <ViewControls
+        {!h3d.on && (
+          <div className="gv-old-views">
+            <button type="button" className="gv-view" data-testid={T('view', 'front')} onClick={() => setView((v) => ({ ...v, ...VIEW_PRESETS.front }))}>
+              Nhìn từ trước
+            </button>
+            <button type="button" className="gv-view" data-testid={T('view', 'top')} onClick={() => setView((v) => ({ ...v, ...VIEW_PRESETS.top }))}>
+              Nhìn từ trên
+            </button>
+            <button type="button" className="gv-view" data-testid={T('view', 'free')} aria-pressed={tool === 'free'} onClick={freeRotate}>
+              Xoay tự do
+            </button>
+          </div>
+        )}
+        {h3d.on && <ViewControls
           open={viewsOpen}
           onOpenChange={setViewsOpen}
           flipped={!!view.roll}
@@ -588,7 +616,7 @@ export function Figure3DViewer({
           axes={h3d.on ? { on: figL.axes, toggle: () => setFig((s) => toggleAxes(s)) } : undefined}
           onFit={h3d.on ? fit : undefined}
           T={T}
-        />
+        />}
         {!h3d.on && chips}
         {!h3d.on && note}
         {menu && (
@@ -842,7 +870,7 @@ function Scene({
           </text>
         </g>
       ))}
-      <SurfaceBodies surfaces={rm.surfaces} selected={sel?.id} T={T} />
+      {textbook && <SurfaceBodies surfaces={rm.surfaces} selected={sel?.id} T={T} />}
       {rm.faces.map((f) => {
         const selected = sel?.id === f.id;
         const cls =
@@ -860,7 +888,11 @@ function Scene({
           />
         );
       })}
-      <SurfaceEdges circles={rm.circles} surfaces={rm.surfaces} picked={hl.f} />
+      {textbook ? (
+        <SurfaceEdges circles={rm.circles} surfaces={rm.surfaces} picked={hl.f} />
+      ) : (
+        rm.circles.map((c) => <path key={c.id} d={`${path(c.pts)} Z`} className="gv-circle" />)
+      )}
       {rm.lines.map((l) => {
         const selected = sel?.id === l.id;
         const cls = `gv-line gv-${l.kind}${selected ? ' gv-selected' : ''}${hl.e.has(l.id) ? ' gv-hl' : ''}`;

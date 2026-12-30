@@ -49,7 +49,6 @@ test('Lăn chuột để thu phóng trên máy tính @TC-GEO-0302', async ({ pag
 test('"Nhìn từ trên" @TC-GEO-0303 @smoke', async ({ page, request }) => {
   await openWorkspace(page, request);
   await drag(page, -150, 40);
-  await page.getByTestId('viewer-views-toggle').click();
   await page.getByTestId('viewer-view-top').click();
   const [s, a, b, c, d] = await Promise.all(['S', 'A', 'B', 'C', 'D'].map((n) => pt(page, n)));
   expect(dist(s!, a!)).toBeLessThan(1.5); // S trùng vị trí A
@@ -61,7 +60,6 @@ test('"Nhìn từ trên" @TC-GEO-0303 @smoke', async ({ page, request }) => {
 test('"Nhìn từ trước" @TC-GEO-0304', async ({ page, request }) => {
   await openWorkspace(page, request);
   await drag(page, 120, -30);
-  await page.getByTestId('viewer-views-toggle').click();
   await page.getByTestId('viewer-view-front').click();
   const [s, a, b, c, d] = await Promise.all(['S', 'A', 'B', 'C', 'D'].map((n) => pt(page, n)));
   expect(Math.abs(s![0]! - a![0]!)).toBeLessThan(1); // SA thẳng đứng
@@ -73,7 +71,6 @@ test('"Đặt lại" về góc nhìn ban đầu @TC-GEO-0305', async ({ page, re
   await openWorkspace(page, request);
   await addMidpointSD(page);
   await tool(page, 'point'); // tắt công cụ để kéo là xoay
-  await page.getByTestId('viewer-views-toggle').click();
   await page.getByTestId('viewer-view-free').click();
   await drag(page, -160, 30);
   await pinch(page, 60, 180); // phóng to
@@ -144,7 +141,6 @@ test('"Xóa hết" xóa phần vẽ thêm, giữ hình gốc và góc nhìn @TC-
   await tapPoint(page, 'A');
   await tapPoint(page, 'C');
   await expect.poll(async () => (await snap(page)).edges.some((e) => e.id === 'seg:AC')).toBe(true);
-  await page.getByTestId('viewer-views-toggle').click();
   await page.getByTestId('viewer-view-free').click();
   await drag(page, -140, 20);
   const cam = (await snap(page)).camera;

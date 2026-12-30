@@ -19,7 +19,7 @@
   grid-area: panel; display: flex; flex-direction: column; min-width: 0;
   border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: var(--sh);
 }
-.e3-grip { display: none; }
+.e3-grip, .e3-close { display: none; }
 .e3-tabs { display: flex; border-bottom: 1px solid var(--line); }
 .e3-tab {
   flex: 1; min-height: 48px; min-width: 44px; border: 0; background: transparent; color: var(--muted);

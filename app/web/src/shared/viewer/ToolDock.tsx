@@ -1,6 +1,6 @@
 /** Thanh dưới theo vật đang chọn và câu hướng dẫn từng bước (UX mục 3, 4). Chỉ vẽ: dữ liệu và lệnh qua props. */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { action, actionsFor, guideFor, type ActionId } from './tools.ts';
+import { action, actionsFor, guideFor, leadRank, type ActionId } from './tools.ts';
 import type { Target } from './model.ts';
 import './h3d.css';
 
@@ -64,10 +64,13 @@ const PICKED = [
 ];
 /** Sửa tên, ẩn, xóa đứng cuối. */
 const LAST = ['rename', 'hide', 'delete'];
-function order(tools: Tool[], idle: boolean, round: boolean): Tool[] {
+function order(tools: Tool[], picked: readonly Target[], round: boolean): Tool[] {
+  const idle = !picked.length;
   const list = round ? IDLE_ROUND : IDLE_FLAT;
   const rank = (t: Tool) => {
     if (LAST.includes(t.id)) return 200 + LAST.indexOf(t.id);
+    const lead = idle ? -1 : leadRank(picked, t.id);
+    if (lead >= 0) return lead - 10;
     const i = idle ? list.indexOf(t.id) : PICKED.indexOf(t.label);
     return i < 0 ? 100 : i;
   };
@@ -154,7 +157,7 @@ export function ToolDock(p: ToolDockProps) {
                 p.own && { id: 'hide', label: 'Ẩn', onClick: p.onHide },
                 p.own && { id: 'delete', label: 'Xóa', onClick: p.onDelete },
               ]),
-        ].filter((x): x is Tool => !!x), idle, !!p.extra?.some((e) => e.id === 'on-surface')).map((t) => <Button key={t.id} {...t} T={T} />)}
+        ].filter((x): x is Tool => !!x), picked, !!p.extra?.some((e) => e.id === 'on-surface')).map((t) => <Button key={t.id} {...t} T={T} />)}
         </>
         )}
       </div>

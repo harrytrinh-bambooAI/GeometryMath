@@ -102,6 +102,7 @@ function Workspace({ id, slots }: { id: string; slots?: PanelSlots }) {
         hints={hints}
         onHints={setHints}
         slots={slots ?? e4Slots(id, help)}
+        closable={tools}
       />
     </div>
     </LectureProvider>

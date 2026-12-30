@@ -60,7 +60,6 @@ test('Sáu nút chính và nút "Thêm" trên iPhone @TC-GEO-0345', async ({ pag
   expect(s.extensions).toEqual([expect.objectContaining({ kind: 'edge', target: 'SC' })]);
   expect(s.measures.map((m) => `${m.label} = ${m.text}`)).toEqual(['SB = a√2', 'góc SAD = 90°']);
   expect(s.axes).toHaveLength(3);
-  await page.getByTestId('viewer-views-toggle').click();
   await page.getByTestId('viewer-view-top').click();
   await tool(page, 'reset');
   expect((await snap(page)).camera).toEqual({ yaw: 30, pitch: 20, zoom: 1, panX: 0, panY: 0 });

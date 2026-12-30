@@ -67,6 +67,11 @@
 .gv-axis text { font: 700 15px var(--font-math); fill: var(--sky); }
 
 /* lớp chữ trên khung */
+/* cờ công cụ đợt 1 tắt: ba nút góc nhìn như trước */
+.gv-old-views { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.gv-old-views .gv-view { min-height: 36px; padding: 6px 12px; }
+.gv-old-views .gv-view[aria-pressed='true'] { color: var(--pri-t); border-color: var(--pri); }
+.gv-stage:has(> .gv-old-views) .gv-banner { right: 160px !important; }
 @media (max-width: 1100px) {
   .gv-toggle span { display: none; } /* nút "Góc nhìn" chỉ còn biểu tượng, tên giữ ở aria-label */
   .gv-banner { right: 64px !important; }
@@ -132,6 +137,9 @@
 @media (max-width: 600px) {
   .gv-stage { min-height: 0; }
   .gv-ctl { top: 8px; right: 8px; bottom: 8px; }
+  .gv-old-views { top: 8px; right: 8px; }
+  .gv-old-views .gv-view { min-height: 44px; padding: 4px 8px; }
+  .gv-stage:has(> .gv-old-views) .gv-banner { right: 10px !important; }
   .gv-ctl > .gv-zoom { display: none; } /* điện thoại: phóng/thu nằm trong bảng "Góc nhìn" */
   .gv-views .gv-phone { display: flex; }
   .gv-toolbar { gap: 2px; padding: 4px; justify-content: space-between; }
