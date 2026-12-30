@@ -31,7 +31,7 @@ const NAMES: Record<SectionKind, string> = {
 };
 
 /** Nút và trọng số Gauss–Legendre 64 điểm trên [-1, 1]. */
-const GAUSS: ReadonlyArray<readonly [number, number]> = Array.from({ length: 64 }, (_, i) => {
+export const GAUSS: ReadonlyArray<readonly [number, number]> = Array.from({ length: 64 }, (_, i) => {
   const n = 64;
   let x = Math.cos((Math.PI * (i + 0.75)) / (n + 0.5));
   let slope = 0;
