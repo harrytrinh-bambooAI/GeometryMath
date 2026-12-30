@@ -1,7 +1,7 @@
 import { formatAngle, formatDecimal, formatLength } from './format.ts';
 import { measureParts } from './partMeasure.ts';
 import { sectionInfo } from './sectionArea.ts';
-import { formatMeasure } from './solidMeasure.ts';
+import { formatMeasure, formatSection } from './solidMeasure.ts';
 import {
   scale,
   add as plus,
@@ -72,7 +72,7 @@ export interface Measure {
     | { kind: 'segment'; a: Vec3; b: Vec3 }
     /** `aux`: đoạn phụ vẽ nét đứt (chân đường vuông góc, đường song song phụ). */
     /** `rays`: vẽ luôn hai tia o→a, o→b để cung nằm giữa đúng hai tia. */
-    | { kind: 'angle'; a: Vec3; o: Vec3; b: Vec3; aux?: Array<[Vec3, Vec3]>; rays?: boolean }
+    | { kind: 'angle'; a: Vec3; o: Vec3; b: Vec3; aux?: Array<[Vec3, Vec3]>; rays?: boolean; along?: Vec3[] }
     /** `side`: một điểm trên vật đích, để đặt ký hiệu góc vuông ở chân. */
     | { kind: 'perp'; from: Vec3; foot: Vec3; side?: Vec3 }
     | { kind: 'none' };
@@ -732,7 +732,8 @@ function measureOf(s: FigureState, meas: Meas, shown: ReadonlyMap<Id, Target>): 
     if (!arc.ok) return null;
     const points = Array.from({ length: 17 }, (_, i) => arc.v.at(i / 16));
     const aux = points.slice(1).map((p, i): [Vec3, Vec3] => [points[i]!, p]);
-    const draw = { kind: 'angle' as const, a: points[0]!, o: c.center, b: points[16]!, aux };
+    // `along`: chính đoạn cung, tô xanh trên đường tròn
+    const draw = { kind: 'angle' as const, a: points[0]!, o: c.center, b: points[16]!, along: points, aux };
     return { kind: 'length', ref: null, label: `cung ${a.id}${b.id}`, value: arc.v.length, draw, geo: null };
   }
   if (meas.kind === 'rad') {
@@ -1075,8 +1076,16 @@ export interface CutInfo {
   /** Thiết diện mặt cong: "elip", "một phần parabol"…; đa diện: tên đỉnh theo vòng. */
   name: string;
   parts: Array<{ volumeText: string | null; totalText: string | null; percentText: string | null }>;
+  /** Phần nằm trên mặt cắt (chỉ số trong `parts`); null: mặt cắt đứng, không phân trên dưới. */
+  upper: 0 | 1 | null;
   ratioText: string | null;
 }
+/** Tên đỉnh theo vòng, bắt đầu từ chữ nhỏ nhất: nghiêng mặt cắt thì tên không đổi thứ tự. */
+function fromSmallest(names: string[]): string {
+  const k = names.reduce((best, n, i) => (n < names[best]! ? i : best), 0);
+  return [...names.slice(k), ...names.slice(0, k)].join('');
+}
+
 export function cutInfo(s: FigureState, id: Id): CutInfo | null {
   const step = s.doc.steps.find((x) => x.id === id);
   if (step?.def.t !== 'cut' || s.broken.some((b) => b.id === id && b.why === 'locked')) return null;
@@ -1110,15 +1119,16 @@ export function cutInfo(s: FigureState, id: Id): CutInfo | null {
     percent,
     offsetText: locked ? null : formatLength(def.offset, s.base.unit),
     tiltText: [tilt(def.tiltU), tilt(def.tiltV)],
-    areaText: area === null || (locked && (c.all || c.area || c.radius || c.length || c.volume)) ? null : write(area, 2),
-    name: section ? section.vertices.map((v) => v.name).join('') : curved?.ok ? curved.v.name : '',
+    areaText: area === null || (locked && (c.all || c.area || c.radius || c.length || c.volume)) ? null : formatSection(area, !!curved?.ok && ['hình tròn', 'elip'].includes(curved.v.name), s.base.unit, s.base.unitSuffix),
+    name: section ? fromSmallest(section.vertices.map((v) => v.name)) : curved?.ok ? curved.v.name : '',
     parts: measured.ok
       ? measured.v.parts.map((p) => ({
           volumeText: hide('volume') ? null : write(p.volume, 3),
           totalText: hide('total') || hide('lateral') || hide('volume') || (locked && c.length) ? null : write(p.totalArea, 2),
-          percentText: locked && c.all ? null : `${formatDecimal((100 * p.volume) / whole)}%`,
+          percentText: locked && c.all ? null : `${formatDecimal((100 * p.volume) / whole, 1)}%`,
         }))
       : [],
+    upper: Math.abs(own.v.plane.n[2]) < 1e-9 ? null : own.v.plane.n[2] > 0 ? 1 : 0,
     ratioText: !measured.ok || (locked && c.all) ? null : measured.v.ratioText,
   };
 }

@@ -115,8 +115,8 @@ export function measureBody(solid: ViewerSolid & { surfaces?: readonly Surface[]
  * x = k√m/q. Chỉ nhận khi (x·q)² cách số nguyên không quá 1e-11 lần (và không quá 1e-6): sai số làm tròn của phép
  * tính thì qua, số chỉ tình cờ gần thì không. m ≤ 1000, q ≤ 12: lớn hơn không còn là dạng gọn.
  */
-function exact(x: number): { k: number; m: number; q: number } | null {
-  for (let q = 1; q <= 12; q++) {
+function exact(x: number, most = 12): { k: number; m: number; q: number } | null {
+  for (let q = 1; q <= most; q++) {
     const square = (x * q) ** 2;
     const n = Math.round(square);
     if (n < 1 || n > 1e8 || Math.abs(square - n) > Math.min(1e-11 * n, 1e-6)) continue;
@@ -155,4 +155,21 @@ export function formatMeasure(value: number, dim: 2 | 3, unit?: LengthUnit | nul
   const root = s.m === 1 ? '' : `√${s.m}`;
   const body = (pi ? `${coef}${root}${pi}${symbol}` : `${coef}${symbol}${root}`) || '1';
   return `${body}${s.q === 1 ? '' : `/${s.q}`}${tail}`;
+}
+
+/**
+ * Diện tích thiết diện. Hình tròn, elip trọn (`round`): luôn có π (`4π`, `9π/16`; không gọn: `≈ 0,44π`), số không đổi
+ * kiểu khi kéo. Hình khác: gọn thì như `formatMeasure`, không thì `≈ 1,23`.
+ */
+export function formatSection(value: number, round: boolean, unit?: LengthUnit | null, unitSuffix = ''): string {
+  if (Math.abs(value) < 1e-9) return '0';
+  const x = unit ? value / unit.value ** 2 : value;
+  const symbol = unit ? `${unit.symbol}²` : '';
+  const tail = !unit && unitSuffix ? ` ${unitSuffix}²` : '';
+  if (!round) return exact(x) ? formatMeasure(value, 2, unit, unitSuffix) : `≈ ${formatDecimal(x)}${symbol}${tail}`;
+  const s = exact(x / Math.PI, 100);
+  if (!s) return `≈ ${formatDecimal(x / Math.PI)}π${symbol}${tail}`;
+  const coef = s.k === 1 ? '' : String(s.k);
+  const root = s.m === 1 ? '' : `√${s.m}`;
+  return `${coef}${root}π${symbol}${s.q === 1 ? '' : `/${s.q}`}${tail}`;
 }

@@ -219,7 +219,7 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
             <input
               ref={inputRef}
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => (setText(e.target.value), setError(null))}
               aria-label="Nhập điểm, vectơ, mặt phẳng, đường thẳng hoặc mặt cầu"
               placeholder="A(1; 2; 3) hoặc x + y = 1"
               autoComplete="off"

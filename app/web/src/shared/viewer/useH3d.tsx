@@ -11,6 +11,7 @@ import { ObjectList } from './ObjectList.tsx';
 import { kindKey, objectRows, quantities, ratioSliders, sliders } from './panel.ts';
 import { ParamPanel } from './ParamPanel.tsx';
 import { GivenPanel } from './GivenPanel.tsx';
+import { GIVEN_HINT } from './given.ts';
 import { entriesFor, itemsOf, type Choice } from './stage2Tools.ts';
 import { CutBar } from './CutControls.tsx';
 import { moreEntries } from './surfaceTools.ts';
@@ -178,7 +179,7 @@ export function useH3d(readOnly: boolean, template: boolean) {
 export type H3d = ReturnType<typeof useH3d>;
 
 /** Một phần của lớp công cụ: thanh trên (kèm phím tắt), thanh dưới, hoặc bảng bên trong khung hình. */
-export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side'; h3d: H3d; host: H3dHost }) {
+export function H3dPart({ part, h3d, host: h, note }: { part: 'bar' | 'dock' | 'side'; h3d: H3d; host: H3dHost; note?: ReactNode }) {
     const { asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
     useEffect(() => {
       if (part !== 'bar') return;
@@ -271,6 +272,7 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
         target={on?.label ?? null}
         facts={facts.map((f) => f.label)}
         message={refused?.base === fig.doc.base ? refused.message : (at?.message ?? '')}
+        tone={refused?.base === fig.doc.base ? 'error' : at && at.message !== GIVEN_HINT.missing ? 'ok' : undefined}
         feet={feet}
         foot={foot}
         onFoot={(value) => {
@@ -329,6 +331,7 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
     );
     if (part === 'dock') return (
       <ToolDock
+        note={note}
         picked={live}
         labels={labels}
         armed={armed}

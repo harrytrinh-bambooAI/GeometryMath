@@ -170,7 +170,7 @@ export function ParamPanel({ spec, sliders, quantities, locked, editable, onExpl
         </dl>
         {locked && (
           <p className="h3d-empty" data-testid={T('quantity-locked')}>
-            🔒 Bài còn khóa nên chưa hiện thể tích, diện tích: từ tỉ lệ có thể suy ra đáp số. Lời giải mở thì số đo hiện ra.
+            🔒 Thể tích và diện tích của khối sẽ hiện khi lời giải mở.
           </p>
         )}
       </section>

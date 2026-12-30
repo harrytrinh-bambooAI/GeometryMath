@@ -118,7 +118,7 @@ function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
     case 'sphereOf':
       return { t, of: refs(d.of), what: oneOf(d.what, 'in', 'circum') };
     case 'onSurface':
-      return { t, s: ref(d.s), uv: uv(d.uv) };
+      return { t, s: ref(d.s), uv: uv(d.uv), ...(d.rim === true && t === 'onSurface' ? { rim: true as const } : {}) };
     case 'generator':
     case 'parallel':
     case 'touchCircle':

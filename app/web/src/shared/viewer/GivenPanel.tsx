@@ -9,6 +9,8 @@ export interface GivenPanelProps {
   target: string | null;
   facts: readonly string[];
   message: string;
+  /** 'error': lời từ chối (đỏ, đọc ngay, viền ô nhập); 'ok': đã đặt (xanh, dấu ✓); bỏ trống: còn thiếu. */
+  tone?: 'ok' | 'error';
   /** Khối chóp: chọn chân đường cao. */
   feet: ReadonlyArray<[string, string]>;
   foot: string;
@@ -22,7 +24,7 @@ export interface GivenPanelProps {
   T: (...p: Array<string | number>) => string;
 }
 
-export function GivenPanel({ target, facts, message, feet, foot, onFoot, onAdd, onRemove, onEqual, onOther, T }: GivenPanelProps) {
+export function GivenPanel({ target, facts, message, tone, feet, foot, onFoot, onAdd, onRemove, onEqual, onOther, T }: GivenPanelProps) {
   const [text, setText] = useState('');
   const add = () => {
     if (onAdd(text)) setText('');
@@ -31,7 +33,7 @@ export function GivenPanel({ target, facts, message, feet, foot, onFoot, onAdd, 
     <div className="h3d-given" data-testid={T('given')}>
       <h3>Đặt theo đề</h3>
       {feet.length > 0 && (
-        <label className="h3d-slider">
+        <label className="h3d-given-foot">
           <span>Chân đường cao</span>
           <select value={foot} data-testid={T('given', 'foot')} onChange={(e) => onFoot(e.target.value)}>
             {feet.map(([v, label]) => (
@@ -49,34 +51,30 @@ export function GivenPanel({ target, facts, message, feet, foot, onFoot, onAdd, 
           add();
         }}
       >
-        <span data-testid={T('given', 'target')}>{target ? `${target} =` : 'Chạm cạnh, điểm hoặc mặt trên hình'}</span>
+        <div className="h3d-given-row">
+          <span data-testid={T('given', 'target')}>{target ? `${target} =` : 'Chạm cạnh, điểm hoặc mặt trên hình'}</span>
+          {target && (
+            <>
+              <input aria-label={`Giá trị của ${target}`} aria-invalid={tone === 'error' || undefined} data-testid={T('given', 'value')} value={text} maxLength={16} autoComplete="off" placeholder="a√3, 60°" onChange={(e) => setText(e.target.value)} />
+              <button type="submit" className="btn primary" data-testid={T('given', 'add')}>
+                Thêm
+              </button>
+            </>
+          )}
+        </div>
         {target && (
-          <>
-            <input aria-label={`Giá trị của ${target}`} data-testid={T('given', 'value')} value={text} maxLength={16} autoComplete="off" placeholder="a√3, 60°" onChange={(e) => setText(e.target.value)} />
+          <div className="h3d-given-row">
             {['a', '√', '°'].map((c) => (
               <button key={c} type="button" className="h3d-mini" aria-label={`Chèn ${c}`} onClick={() => setText((t) => t + c)}>
                 {c}
               </button>
             ))}
-            <button type="submit" className="h3d-mini" data-testid={T('given', 'add')}>
-              Thêm
-            </button>
-          </>
+          </div>
         )}
       </form>
-      <p className="h3d-empty" role="status" data-testid={T('given', 'message')}>
+      <p className={`h3d-given-message${tone ? ` h3d-${tone}` : ''}`} role={tone === 'error' ? 'alert' : 'status'} data-testid={T('given', 'message')}>
         {message}
       </p>
-      {onEqual && (
-        <button type="button" className="h3d-mini" data-testid={T('given', 'equal')} onClick={onEqual}>
-          Mọi cạnh bằng nhau
-        </button>
-      )}
-      {onOther && (
-        <button type="button" className="h3d-mini" data-testid={T('given', 'other')} onClick={onOther}>
-          Xem hình khác
-        </button>
-      )}
       <ul className="h3d-facts" data-testid={T('given', 'facts')}>
         {facts.map((f, i) => (
           <li key={f}>
@@ -87,6 +85,16 @@ export function GivenPanel({ target, facts, message, feet, foot, onFoot, onAdd, 
           </li>
         ))}
       </ul>
+      {onOther && (
+        <button type="button" className="h3d-mini" data-testid={T('given', 'other')} onClick={onOther}>
+          Xem hình khác
+        </button>
+      )}
+      {onEqual && (
+        <button type="button" className="h3d-mini" data-testid={T('given', 'equal')} onClick={onEqual}>
+          Mọi cạnh bằng nhau
+        </button>
+      )}
     </div>
   );
 }

@@ -514,12 +514,23 @@ export function Figure3DViewer({
     return figL.doc.steps.some((x) => x.id === id && x.def.t === 'cut') ? id : undefined;
   })();
 
-  const chips = <Chips solid={solid} stale={figL.doc.base.k !== 'given'} measures={figL.measures} T={T} />;
+  const chips = (
+    <Chips
+      solid={solid}
+      stale={figL.doc.base.k !== 'given'}
+      measures={figL.measures}
+      // dựng hình: số đo mới nhất đứng đầu hàng; chạm ổ khoá thì câu giải thích hiện lại (điện thoại không xem được title)
+      onLocked={h3d.on ? (m) => notify({ kind: 'toast', text: m.note ?? VIEWER_MSG['24'], ...(m.note ? {} : { code: '24' as const }) }) : undefined}
+      T={T}
+    />
+  );
   const note = toast && (
     <div className="gv-toast" role="status" data-testid={T('toast')} data-code={toast.code ? `MSG-GEO-${toast.code}` : ''}><Icon name="info" />
       {toast.text}
     </div>
   );
+  // bảng đóng: câu báo nằm trong hàng đầu thanh công cụ, không che hình
+  const noteInDock = h3d.on && !readOnly && !h3d.sheet;
   return (
     <div className={`gv-viewer ${className ?? ''}${h3d.on ? ' h3d-on' : ''}${h3d.explore ? ' h3d-explore' : ''}`} data-testid={T()} data-tool={tool}>
       {h3d.on && <H3dPart part="bar" h3d={h3d} host={host()} />}
@@ -593,14 +604,14 @@ export function Figure3DViewer({
       </div>
       {h3d.on && (
         <div className="h3d-foot">
-          {figL.doc.base.k !== 'given' && (
+          {!h3d.template && figL.doc.base.k !== 'given' && (
             <span className="gv-chip" data-testid={T('differs')}>
               Khác đề
             </span>
           )}
           {chips}
-          <H3dPart part="dock" h3d={h3d} host={host()} />
-          {note}
+          <H3dPart part="dock" h3d={h3d} host={host()} note={noteInDock ? note : null} />
+          {!noteInDock && note}
         </div>
       )}
       {h3d.on && (sheetHost ? createPortal(<H3dPart part="side" h3d={h3d} host={host()} />, sheetHost) : <H3dPart part="side" h3d={h3d} host={host()} />)}
@@ -688,26 +699,30 @@ function ToolButton(props: {
 }
 
 /** `stale`: hình đã đổi so với đề nên dữ kiện của đề gạch ngang. */
-function Chips({ solid, stale, measures, T }: { solid: ViewerSolid; stale: boolean; measures: Measure[]; T: (...p: Array<string | number>) => string }) {
+function Chips({ solid, stale, measures, onLocked, T }: { solid: ViewerSolid; stale: boolean; measures: Measure[]; onLocked?: (m: Measure) => void; T: (...p: Array<string | number>) => string }) {
   if (!solid.chips?.length && !measures.length) return null;
+  const data = (solid.chips ?? []).map((c) => (
+    <span key={c} className="gv-chip" data-testid={T('chip', c)} style={stale ? { textDecoration: 'line-through' } : undefined}>
+      {c}
+    </span>
+  ));
+  const taken = (onLocked ? [...measures].reverse() : measures).map((m) => {
+    const props = { className: `gv-chip gv-measure${m.hidden ? ' gv-hidden' : ''}`, 'data-testid': T('measure', m.id), 'data-hidden': m.hidden };
+    if (m.hidden && onLocked)
+      return (
+        <button key={m.id} type="button" {...props} aria-label={`${m.label}, đang khoá`} onClick={() => onLocked(m)}>
+          {m.label} 🔒
+        </button>
+      );
+    return (
+      <span key={m.id} {...props} title={m.hidden ? (m.note ?? VIEWER_MSG['24']) : undefined}>
+        {m.hidden ? `${m.label} 🔒` : `${m.label} = ${m.text}`}
+      </span>
+    );
+  });
   return (
     <div className="gv-chips" data-testid={T('chips')}>
-      {(solid.chips ?? []).map((c) => (
-        <span key={c} className="gv-chip" data-testid={T('chip', c)} style={stale ? { textDecoration: 'line-through' } : undefined}>
-          {c}
-        </span>
-      ))}
-      {measures.map((m) => (
-        <span
-          key={m.id}
-          className={`gv-chip gv-measure${m.hidden ? ' gv-hidden' : ''}`}
-          data-testid={T('measure', m.id)}
-          data-hidden={m.hidden}
-          title={m.hidden ? (m.note ?? VIEWER_MSG['24']) : undefined}
-        >
-          {m.hidden ? `${m.label} 🔒` : `${m.label} = ${m.text}`}
-        </span>
-      ))}
+      {onLocked ? [...taken, ...data] : [...data, ...taken]}
     </div>
   );
 }
@@ -908,6 +923,7 @@ function MeasureDraw({ m, pr, T, rays }: { m: Measure; pr: (v: Vec3) => P2; T: (
     return <line className="gv-mline gv-perp" data-testid={T('mdraw', m.id)} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
   }
   if (d.kind === 'angle') {
+    if (d.along) return <path className="gv-arc gv-along" data-testid={T('mdraw', m.id)} d={path(d.along.map(pr))} />;
     const u = unit(sub(d.a, d.o));
     const vb = sub(d.b, d.o);
     const w0 = sub(vb, scale(u, dot(vb, u)));

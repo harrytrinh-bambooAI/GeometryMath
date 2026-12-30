@@ -17,6 +17,8 @@
   min-width: 64px; min-height: 52px; padding: 4px 8px; border: 0; border-radius: var(--r-sm);
   background: transparent; color: var(--pri-t); font: 600 var(--fs-sm) var(--font); cursor: pointer;
 }
+/* nút không có biểu tượng: tên dài xuống hai dòng để thấy trọn */
+.h3d-tool:not(:has(svg)) { max-width: 100px; text-align: center; line-height: 1.25; }
 .h3d-tool svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .h3d-tool[aria-pressed='true'] { background: var(--pri); color: var(--on-pri); }
 .h3d-picked, .h3d-mini {
@@ -63,8 +65,14 @@
 .h3d-foot { position: relative; display: flex; flex-direction: column; gap: 6px; }
 .gv-viewer.h3d-on .h3d-foot .gv-chips { position: static; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; max-width: none; align-items: center; }
 .h3d-foot .gv-chip { flex: none; white-space: nowrap; }
+.h3d-foot button.gv-chip { min-width: 44px; min-height: 44px; cursor: pointer; }
 .h3d-foot > .gv-chip { align-self: flex-start; }
 .h3d-foot .gv-toast { top: auto; bottom: calc(100% - 44px); }
+.h3d-foot > .gv-toast { left: 8px; right: 8px; transform: none; max-width: none; }
+/* câu báo trong hàng đầu thanh công cụ: thẻ đang chọn đứng yên bên trái */
+.h3d-dock-head.h3d-noted { height: auto; min-height: 44px; max-height: none; }
+.h3d-dock-head .gv-toast { position: static; transform: none; flex: 1 1 0; min-width: 150px; max-width: none; max-height: 62px; overflow: auto; margin: 0; font-size: 13px; line-height: 1.3; }
+.h3d-noted :is(.h3d-guide, .h3d-cut-name) { display: none; }
 .h3d-host { grid-area: panel; z-index: 2; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .h3d-host:empty { display: none; }
 .h3d-host .h3d-sheet { flex: 1 1 0; min-height: 0; }
@@ -72,9 +80,19 @@
 .gv-viewer .h3d-picked-ring path { stroke: var(--org); stroke-width: 3; }
 .h3d-given { border-top: 1px solid var(--line); margin-top: 6px; }
 .h3d-given select, .h3d-given input { min-height: 44px; min-width: 0; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--panel); color: var(--text); font: 16px var(--font-math); }
-.h3d-given .h3d-slider select { grid-column: 2 / -1; }
-.h3d-given-form { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: var(--fs-sm); }
-.h3d-given-form input { width: 96px; }
+.h3d-given-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-sm); }
+.h3d-given-foot span { white-space: nowrap; }
+.h3d-given-foot select { flex: 1 1 150px; }
+.h3d-given-form { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; font-size: var(--fs-sm); }
+.h3d-given-row { display: flex; align-items: center; gap: 4px; }
+.h3d-given-row > span { min-width: 0; }
+.h3d-given-row input { flex: 1; }
+.h3d-given-row input[aria-invalid] { border-color: var(--red); }
+.h3d-given-row .btn { flex: none; min-height: 44px; }
+.h3d-given-message { margin: 4px 0; min-height: 1.4em; color: var(--muted); font-size: var(--fs-sm); }
+.h3d-given-message.h3d-ok { color: var(--grn); }
+.h3d-given-message.h3d-ok:not(:empty)::before { content: '✓ '; }
+.h3d-given-message.h3d-error { color: var(--red); }
 .h3d-facts { list-style: none; margin: 0; padding: 0; }
 .h3d-facts li { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: var(--font-math); }
 .h3d-more-text { flex: none; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; color: var(--pri-t); font: 600 var(--fs-sm) var(--font); white-space: nowrap; cursor: pointer; }
@@ -118,13 +136,17 @@
 .h3d-dock-head:has(.h3d-cut) { height: auto; min-height: 44px; }
 .h3d-cut { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .h3d-cut-name { font-weight: 700; font-size: 13px; line-height: 1.35; font-family: var(--font-math); }
+.h3d-cut-name > span { display: block; }
 .h3d-cut-sliders { display: flex; gap: 12px; overflow-x: auto; }
 .h3d-cut-slider { display: flex; flex: none; align-items: center; gap: 6px; font-size: 13px; }
 .h3d-cut-slider input { width: 110px; height: 44px; accent-color: var(--pur); }
 /* điện thoại: khối mặt cắt xuống hàng riêng, ba thanh chia đều, chữ đứng trên thanh: thanh nào cũng thấy trọn */
 @media (max-width: 600px) {
   .h3d-dock-head:has(.h3d-cut) { flex-wrap: wrap; }
-  .h3d-cut { flex-basis: 100%; }
+  /* tên thiết diện đứng bên phải thẻ đang chọn, ba thanh xuống hàng riêng */
+  .h3d-cut { display: contents; }
+  .h3d-cut-name { flex: 1 1 0; min-width: 0; }
+  .h3d-cut-sliders { flex-basis: 100%; }
   .h3d-cut-sliders { gap: 8px; }
   .h3d-cut-slider { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 0; font-size: 12px; white-space: nowrap; }
   .h3d-cut-slider input { width: 100%; margin: 0; }

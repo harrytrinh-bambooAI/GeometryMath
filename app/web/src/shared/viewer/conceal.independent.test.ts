@@ -26,13 +26,13 @@ const angle = (s: FigureState, a: string, o: string, b: string) => [a, o, b].red
 test('L8 HKG-01 hỏi góc 45°: góc BAC (cũng 45°) và mọi góc đều ẩn; độ dài hiện, kể cả cạnh bằng đáp số', () => {
   const s = initialState(solid(HKG01, ['ang:S-D-A', 'alp:S-D|A-B-C-D']), 'locked');
   for (const [a, o, b] of [['B', 'A', 'C'], ['A', 'B', 'C'], ['S', 'A', 'D']] as const) assert.equal(angle(s, a, o, b).hidden, true, `${a}${o}${b}`);
-  assert.equal(angle(s, 'B', 'A', 'C').note, 'Lời giải còn khoá nên chưa đo được góc. Độ dài vẫn đo được.');
+  assert.equal(angle(s, 'B', 'A', 'C').note, 'Số đo góc đang khoá để em tự tính. Em vẫn đo được độ dài.');
   assert.equal(length(s, 'A', 'C').hidden, false);
 });
 
 test('L8 HKN-14 hỏi độ dài: mọi độ dài ẩn (kể cả AC), góc hiện; dữ kiện trên thẻ hiện trên hình đề, ẩn trong Khám phá', () => {
   const s = initialState(solid(HKG01, ['len:S-C'], ['AB = a']), 'locked');
-  assert.equal(length(s, 'A', 'C').note, 'Lời giải còn khoá nên chưa đo được độ dài. Góc vẫn đo được.');
+  assert.equal(length(s, 'A', 'C').note, 'Độ dài đang khoá để em tự tính. Em vẫn đo được góc.');
   assert.equal(angle(s, 'B', 'A', 'C').text, '45°');
   assert.equal(length(s, 'A', 'B').text, 'a');
   const explored = setFigureBase(s, { k: 'spec', spec: setParam(HKG01, 'h', 2) }).state;

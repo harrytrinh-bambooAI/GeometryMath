@@ -16,7 +16,7 @@ export { API, HINT1_HKG01, HINT2_HKG01, HKG, LEAK_HKG01, bearer, expectNoLeak };
 export const MSG = {
   '05': 'Danh sách đã thay đổi. Vui lòng tải lại từ đầu.',
   '14': 'Trợ lý đang bận. Em thử lại sau ít phút nhé.',
-  '24': 'Đây là đại lượng đề hỏi. Giá trị sẽ hiện khi lời giải mở.',
+  '24': 'Đây là số đề hỏi, em tự tính nhé. Số sẽ hiện khi lời giải mở.',
   '28': 'Lời giải đang khóa',
   '28b': 'Giáo viên của em chưa đặt giờ mở.',
   '29': 'Lời giải đã mở',

@@ -5,7 +5,7 @@
 import { evaluate, type Def, type Id, type Val } from './doc.ts';
 import { addBuild, addMeasure, cutInfo, pointPos, type FigureState, type Outcome } from './model.ts';
 import { concealsAnything } from './conceal.ts';
-import { add, dot, norm, scale, sub as diff, unit, type Vec3 } from './geometry.ts';
+import { dot, norm, scale, sub as diff, unit } from './geometry.ts';
 import type { Surface } from './solids.ts';
 import { baseSolid } from './doc.ts';
 import type { Entry, Item } from './stage2Tools.ts';
@@ -13,13 +13,6 @@ import { cutFrameOf, cutRange, cutRefs, type CutAt } from './stage4.ts';
 import { vMax } from './surfacePoint.ts';
 
 const build = (def: Def) => (s: FigureState): Outcome => addBuild(s, def);
-
-/** Điểm giữa khối tròn xoay: nửa đường từ tâm đáy lên đỉnh hoặc đáy trên. */
-function middleOf(s: Surface): Vec3 {
-  if (s.kind === 'sphere') return s.center;
-  if (s.apex && s.topRadius === undefined) return scale(add(s.center, s.apex), 0.5);
-  return add(s.center, scale(unit(s.axis ?? [0, 0, 1]), s.height! / 2));
-}
 
 /** Mặt cắt mới. Không đi qua các điểm đã chọn (`middle`) thì đặt giữa khối để thấy ngay thiết diện. */
 const cut = (at: CutAt, middle: boolean) => (s: FigureState): Outcome => {
@@ -47,10 +40,7 @@ const cut = (at: CutAt, middle: boolean) => (s: FigureState): Outcome => {
     });
     const frame = vals.every((v) => v) ? cutFrameOf(at, vals as Val[]) : null;
     if (frame?.ok) {
-      // mặt cong: khoảng dời tính quanh một điểm của khối, lấy điểm ở nửa chiều cao (tâm cầu là tâm sẵn)
-      const body = baseSolid(s.doc.base, s.given);
-      const half = body.faces.length ? body : { ...body, surfaces: body.surfaces?.map((x) => ({ ...x, center: middleOf(x) })) };
-      const [lo, hi] = cutRange(frame.v, flat, half);
+      const [lo, hi] = cutRange(frame.v, flat, baseSolid(s.doc.base, s.given));
       offset = (lo + hi) / 2;
     }
   }
@@ -83,7 +73,7 @@ const arcOn = (def: Def, a: Id, b: Id) => (s: FigureState): Outcome => {
 /** Điểm mới trên đường tròn đáy của nón, trụ (v = 1 là vành đáy), mỗi lần một chỗ khác. */
 const rimPoint = (id: Id) => (s: FigureState): Outcome => {
   const n = s.doc.steps.filter((x) => x.def.t === 'onSurface').length;
-  return addBuild(s, { t: 'onSurface', s: id, uv: [(0.62 + 0.23 * n) % 1, 1] });
+  return addBuild(s, { t: 'onSurface', s: id, uv: [(0.62 + 0.23 * n) % 1, 1], rim: true });
 };
 
 /** Hai điểm cùng nằm trên một đường tròn đáy (đáy dưới, hoặc đáy trên của trụ). */
@@ -103,6 +93,13 @@ function onSameRim(s: FigureState, surface: Surface, a: Id, b: Id): boolean {
   return ha !== null && hb !== null && Math.abs(ha - hb) <= eps;
 }
 
+/** Điểm nằm trong mặt phẳng đáy (đáy có tâm `surface.center`). */
+function atFoot(s: FigureState, surface: Surface, p: Id): boolean {
+  const name = [...s.ids.point].find(([, v]) => v === p)?.[0];
+  const pos = name === undefined ? undefined : pointPos(s, name);
+  const axis = unit(surface.apex ? diff(surface.apex, surface.center) : (surface.axis ?? [0, 0, 1]));
+  return !!pos && Math.abs(dot(diff(pos, surface.center), axis)) <= 1e-6 * surface.radius;
+}
 interface Round {
   id: Id;
   kind: 'cone' | 'cylinder' | 'sphere';
@@ -111,12 +108,15 @@ interface Round {
 function pointOps(s: FigureState, round: Round, p: Id): Entry[] {
   const at = { s: round.id };
   const ball = round.kind === 'sphere';
+  const surface = baseSolid(s.doc.base, s.given).surfaces?.[Number(round.id.slice(4))];
+  // điểm đã ở đường tròn đáy: "đường tròn song song đáy" trùng đúng đường đó
+  const onBase = !ball && !!surface && onSameRim(s, surface, p, p) && atFoot(s, surface, p);
   return [
     ...(ball
       ? []
       : [
           { id: 'generator', label: 'Đường sinh', run: build({ t: 'generator', ...at, p }) },
-          { id: 'parallel-circle', label: 'Đường tròn song song đáy', run: build({ t: 'parallel', ...at, p }) },
+          ...(onBase ? [] : [{ id: 'parallel-circle', label: 'Đường tròn song song đáy', run: build({ t: 'parallel', ...at, p }) }]),
         ]),
     { id: 'tangent-line', label: 'Tiếp tuyến tại điểm', run: build({ t: 'tangentLine', ...at, at: p, turn: 30 }) },
     { id: 'tangent-plane', label: 'Mặt tiếp xúc', run: build({ t: 'tangentPlane', ...at, at: p }) },

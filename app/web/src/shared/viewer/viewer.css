@@ -55,6 +55,7 @@
 .gv-trace path { fill: none; stroke: var(--org); stroke-width: 3.4; stroke-linecap: round; }
 .gv-trace path.gv-dash { stroke-dasharray: 7 5; }
 .gv-mline { stroke: var(--grn); stroke-width: 3; }
+.gv-arc.gv-along { stroke: var(--pri); stroke-width: 4.5; stroke-linecap: round; }
 .gv-perp { stroke-dasharray: 5 4; }
 .gv-arc { fill: none; stroke: var(--grn); stroke-width: 2.4; }
 .gv-point circle { fill: var(--text); stroke: var(--panel); stroke-width: 1.5; }

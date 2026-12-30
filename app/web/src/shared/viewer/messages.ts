@@ -2,7 +2,7 @@
 export const VIEWER_MSG = {
   '19': 'Giá trị phải là số lớn hơn 0.',
   '23': 'Hai đường thẳng này chéo nhau nên không có giao điểm.',
-  '24': 'Đây là đại lượng đề hỏi. Giá trị sẽ hiện khi lời giải mở.',
+  '24': 'Đây là số đề hỏi, em tự tính nhé. Số sẽ hiện khi lời giải mở.',
   '25': 'Ba điểm thẳng hàng nên chưa xác định được mặt phẳng.',
   '26': 'Điểm này đã có trên hình.',
 } as const;
@@ -14,11 +14,11 @@ export const VIEWER_TEXT = {
   /** Cạnh ổ khoá: còn đo được gì. */
   lockedKind: (angle: boolean, length: boolean): string =>
     angle && length
-      ? 'Lời giải còn khoá nên chưa đo được góc và độ dài.'
+      ? 'Góc và độ dài đang khoá để em tự tính. Số sẽ hiện khi lời giải mở.'
       : angle
-        ? 'Lời giải còn khoá nên chưa đo được góc. Độ dài vẫn đo được.'
+        ? 'Số đo góc đang khoá để em tự tính. Em vẫn đo được độ dài.'
         : length
-          ? 'Lời giải còn khoá nên chưa đo được độ dài. Góc vẫn đo được.'
+          ? 'Độ dài đang khoá để em tự tính. Em vẫn đo được góc.'
           : 'Lời giải còn khoá nên số này chưa hiện.',
   unknownAsked: 'Chưa xác định được đại lượng đề hỏi nên số đo được giữ kín đến khi lời giải mở.',
   parallel: 'Hai đường thẳng này song song nên không có giao điểm.',

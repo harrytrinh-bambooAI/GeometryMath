@@ -20,8 +20,8 @@ import { API, MSG, drag, gotoWorkspace, openWorkspace, snap, tapEdge, tapPoint, 
  */
 
 /** Câu cạnh ổ khoá khi khoá theo loại (TECH 5.5b): nói loại nào chưa đo được, loại nào vẫn đo được. */
-const NO_ANGLE = 'Lời giải còn khoá nên chưa đo được góc. Độ dài vẫn đo được.';
-const NO_LENGTH = 'Lời giải còn khoá nên chưa đo được độ dài. Góc vẫn đo được.';
+const NO_ANGLE = 'Số đo góc đang khoá để em tự tính. Em vẫn đo được độ dài.';
+const NO_LENGTH = 'Độ dài đang khoá để em tự tính. Em vẫn đo được góc.';
 const P = '00000000-0000-7000-8000-0000003d';
 const two = (n: number) => String(n).padStart(2, '0');
 const answers = new Map(

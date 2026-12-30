@@ -8,6 +8,8 @@ type T = (...p: Array<string | number>) => string;
 export interface ToolDockProps {
   /** Thanh trượt của vật đang chọn (mặt cắt): đứng chỗ câu hướng dẫn. */
   head?: ReactNode;
+  /** Câu báo đang hiện: thế chỗ câu hướng dẫn, tên thiết diện (CSS). */
+  note?: ReactNode;
   picked: readonly Target[];
   /** Tên hiện của từng vật đang chọn, cùng thứ tự `picked`. */
   labels: string[];
@@ -48,6 +50,30 @@ function Button({ id, label, icon, on, onClick, T }: { id: string; label: string
   );
 }
 
+type Tool = { id: string; label: string; icon?: string; on?: boolean; onClick: () => void };
+
+/** Chưa chọn gì: theo mã nút; khối tròn xoay (có "Điểm trên mặt") dựng điểm trên mặt và cắt trước. */
+const IDLE_FLAT = ['point', 'segment', 'length', 'angle', 'cut', 'plane', 'meet', 'extend', 'solid-sphere'];
+const IDLE_ROUND = ['on-surface', 'cut', 'segment', 'length', 'angle', 'plane', 'point', 'meet', 'extend'];
+/** Đang chọn vật: theo chữ trên nút; một thứ tự chung cho mọi nhóm chọn (SOAT-UX mục 3). */
+const PICKED = [
+  'Cắt song song', 'Tâm mặt', 'Đường cao', 'Trung tuyến', 'Phân giác', 'Tâm tam giác', 'Đường tròn', 'Nhìn thẳng',
+  'Giao tuyến', 'Góc hai mặt', 'Nhị diện', 'Giao điểm', 'Góc hai đường',
+  'Hình chiếu', 'Đường sinh', 'Nối', 'Khoảng cách', 'Vuông góc chung', 'Đường vuông góc', 'Mặt song song', 'Cắt qua điểm', 'Đối xứng',
+  'Mặt tiếp xúc', 'Tiếp tuyến tại điểm', 'Đường tròn song song đáy', 'Đo khoảng cách', 'Mở rộng', 'Chọn vật phía sau',
+];
+/** Sửa tên, ẩn, xóa đứng cuối. */
+const LAST = ['rename', 'hide', 'delete'];
+function order(tools: Tool[], idle: boolean, round: boolean): Tool[] {
+  const list = round ? IDLE_ROUND : IDLE_FLAT;
+  const rank = (t: Tool) => {
+    if (LAST.includes(t.id)) return 200 + LAST.indexOf(t.id);
+    const i = idle ? list.indexOf(t.id) : PICKED.indexOf(t.label);
+    return i < 0 ? 100 : i;
+  };
+  return [...tools].sort((a, b) => rank(a) - rank(b));
+}
+
 export function ToolDock(p: ToolDockProps) {
   const { picked, armed, T } = p;
   const [renaming, setRenaming] = useState<string | null>(null);
@@ -56,10 +82,14 @@ export function ToolDock(p: ToolDockProps) {
   // hàng công cụ cuộn ngang: nút › khi còn công cụ khuất; đổi vật thì về đầu hàng, công cụ đang bật tự cuộn vào chỗ thấy
   const row = useRef<HTMLDivElement | null>(null);
   const [more, setMore] = useState(false);
+  const [less, setLess] = useState(false);
   const check = useCallback(() => {
     const el = row.current;
-    setMore(!!el && el.scrollWidth - el.clientWidth - el.scrollLeft >= 6);
+    // cả hàng vừa khung thì thôi, kể cả khi nút › đang chiếm chỗ (không thì nó tự giữ mình)
+    setMore(!!el && el.scrollWidth > el.parentElement!.clientWidth && el.scrollWidth - el.clientWidth - el.scrollLeft >= 6);
+    setLess(!!el && el.scrollLeft >= 6);
   }, []);
+  const scroll = (way: 1 | -1) => row.current?.scrollBy({ left: way * row.current.clientWidth * 0.7, behavior: 'smooth' });
   const key = picked.map((t) => t.id).join();
   useEffect(() => {
     if (row.current) row.current.scrollLeft = 0;
@@ -73,12 +103,13 @@ export function ToolDock(p: ToolDockProps) {
   const ids = actionsFor(armed ? [] : picked);
   return (
     <div className={`h3d-dock${idle || armed ? '' : ' h3d-has-pick'}`} role="toolbar" aria-label="Công cụ hình" data-testid={T('toolbar')}>
-      <div className="h3d-dock-head">
+      <div className={`h3d-dock-head${p.note ? ' h3d-noted' : ''}`}>
         {p.labels.map((label, i) => (
           <button key={label} type="button" className="h3d-picked" data-testid={T('picked', i)} aria-label={`Bỏ chọn ${label}`} onClick={() => p.onUnpick(i)}>
             {label} ✕
           </button>
         ))}
+        {p.note}
         {p.head && !armed && !p.asking ? (
           p.head
         ) : (
@@ -90,37 +121,45 @@ export function ToolDock(p: ToolDockProps) {
         {armed && <Button id="cancel" label="Thôi" onClick={() => p.onArm(null)} T={T} />}
       </div>
       <div className="h3d-row">
+        {less && (
+          <button type="button" className="h3d-more" aria-label="Công cụ trước" data-testid={T('tool-less')} onClick={() => scroll(-1)}>
+            ‹
+          </button>
+        )}
       <div className="h3d-tools" ref={row} onScroll={check}>
         {p.asking ? p.asking.choices.map((c, i) => <Button key={c.label} id={`choice-${i}`} label={c.label} onClick={c.onClick} T={T} />) : (
         <>
-        {ids.map((id) => {
-          const a = action(id);
-          return (
-            <Button
-              key={id}
-              id={id}
-              label={a.label}
-              icon={a.icon}
-              on={idle || armed ? armed === id : undefined}
-              onClick={() => (idle || armed ? p.onArm(armed === id ? null : id) : p.onAction(id))}
-              T={T}
-            />
-          );
-        })}
-        {!armed && p.extra?.map((e) => <Button key={e.id} id={e.id} label={e.label} onClick={e.onClick} T={T} />)}
-        {!armed && p.onBehind && <Button id="behind" label="Chọn vật phía sau" onClick={p.onBehind} T={T} />}
-        {!armed && p.onFaceView && <Button id="face-view" label="Nhìn thẳng" onClick={p.onFaceView} T={T} />}
-        {!armed && p.drag && <Button id="drag-free" label="Kéo tự do" on={p.drag.free} onClick={p.drag.onFree} T={T} />}
-        {!armed && p.drag?.free && <Button id="drag-vertical" label="Lên xuống" on={p.drag.vertical} onClick={p.drag.onVertical} T={T} />}
-        {!armed && p.offerExplore && <Button id="explore-drag" label="Khám phá để kéo" onClick={p.onExplore} T={T} />}
-        {!armed && p.own?.renamable && <Button id="rename" label="Đổi tên" onClick={() => setRenaming('')} T={T} />}
-        {!armed && p.own && <Button id="hide" label="Ẩn" onClick={p.onHide} T={T} />}
-        {!armed && p.own && <Button id="delete" label="Xóa" onClick={p.onDelete} T={T} />}
+        {order([
+          ...ids.map((id): Tool => {
+            const a = action(id);
+            const far = id === 'length' && (picked.some((t) => t.kind === 'face') || picked.filter((t) => t.kind === 'line').length > 1);
+            return {
+              id,
+              label: far ? 'Khoảng cách' : a.label,
+              icon: a.icon,
+              on: idle || armed ? armed === id : undefined,
+              onClick: () => (idle || armed ? p.onArm(armed === id ? null : id) : p.onAction(id)),
+            };
+          }),
+          ...(armed
+            ? []
+            : [
+                ...(p.extra ?? []),
+                p.onBehind && { id: 'behind', label: 'Chọn vật phía sau', onClick: p.onBehind },
+                p.onFaceView && { id: 'face-view', label: 'Nhìn thẳng', onClick: p.onFaceView },
+                p.drag && { id: 'drag-free', label: 'Kéo tự do', on: p.drag.free, onClick: p.drag.onFree },
+                p.drag?.free && { id: 'drag-vertical', label: 'Lên xuống', on: p.drag.vertical, onClick: p.drag.onVertical },
+                p.offerExplore && { id: 'explore-drag', label: 'Khám phá để kéo', onClick: p.onExplore },
+                p.own?.renamable && { id: 'rename', label: 'Đổi tên', onClick: () => setRenaming('') },
+                p.own && { id: 'hide', label: 'Ẩn', onClick: p.onHide },
+                p.own && { id: 'delete', label: 'Xóa', onClick: p.onDelete },
+              ]),
+        ].filter((x): x is Tool => !!x), idle, !!p.extra?.some((e) => e.id === 'on-surface')).map((t) => <Button key={t.id} {...t} T={T} />)}
         </>
         )}
       </div>
         {more && (
-          <button type="button" className="h3d-more" aria-label="Xem thêm công cụ" data-testid={T('tool-more')} onClick={() => row.current?.scrollBy({ left: row.current.clientWidth * 0.7, behavior: 'smooth' })}>
+          <button type="button" className="h3d-more" aria-label="Xem thêm công cụ" data-testid={T('tool-more')} onClick={() => scroll(1)}>
             ›
           </button>
         )}

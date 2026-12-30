@@ -8,10 +8,10 @@ import type { Plane, Vec3 } from './geometry.ts';
 import { sectionOf } from './quadric.ts';
 import type { Surface } from './solids.ts';
 import { generatorAt, greatCircle, parallelAt } from './surfaceCurves.ts';
-import { pointOnSurface, sizeOf, vMax, type UV } from './surfacePoint.ts';
+import { pointOnSurface, vMax, type UV } from './surfacePoint.ts';
 import { tangentLineAt, tangentPlaneAt } from './tangentAt.ts';
 import { tangentPlanesFromPoint, tangentPlanesThroughLine, tangentsFromPoint } from './tangentFrom.ts';
-import { frameOf } from './quadric.ts';
+import { frameOf, radiusAt } from './quadric.ts';
 import type { OnSurface } from './surfaceWhy.ts';
 
 /** Chỗ bám của mặt cắt, theo mã vật. `point`: không có `along` thì nằm ngang. */
@@ -22,7 +22,8 @@ export type CutAt =
   | { k: 'face'; face: Id; through?: Id };
 
 export type Stage4Def =
-  | { t: 'onSurface'; s: Id; uv: [number, number] }
+  /** `rim`: dựng bằng nút "Điểm trên đường tròn đáy", kéo chỉ đổi u. */
+  | { t: 'onSurface'; s: Id; uv: [number, number]; rim?: true }
   | { t: 'generator'; s: Id; p: Id }
   | { t: 'parallel'; s: Id; p: Id }
   | { t: 'greatCircle'; s: Id; p: [Id, Id] }
@@ -107,10 +108,20 @@ export function cutRange(f: CutFrame, def: { offset: number; tiltU: number; tilt
   const move = { offset: def.offset, tiltU: def.tiltU, tiltV: def.tiltV };
   const corners = new Set(body.faces.flat());
   if (corners.size) return offsetRange(f, move, body.points.filter((p) => corners.has(p.name)).map((p) => p.pos));
+  // hai mặt phẳng tiếp xúc khối theo pháp tuyến đang có: chiếu các đường tròn đáy (cầu: tâm ± bán kính) lên pháp tuyến
   const s = body.surfaces![0]!;
-  const reach = sizeOf(frameOf(s));
-  const [lo] = offsetRange(f, move, [s.center]);
-  return [lo - 2 * reach, lo + 2 * reach];
+  const fr = frameOf(s);
+  const at = (p: Vec3) => offsetRange(f, move, [p])[0];
+  const mid = at(s.center);
+  const tilt = at([f.pivot[0] + fr.w[0], f.pivot[1] + fr.w[1], f.pivot[2] + fr.w[2]]);
+  if (fr.kind === 'sphere') return [mid - fr.radius, mid + fr.radius];
+  const side = Math.sqrt(Math.max(0, 1 - tilt * tilt));
+  const ends = [0, fr.height].flatMap((z) => {
+    const c = mid + tilt * z;
+    const r = radiusAt(fr, z) * side;
+    return [c - r, c + r];
+  });
+  return [Math.min(...ends), Math.max(...ends)];
 }
 
 export const cutFrameOf = (at: CutAt, vals: readonly Val[]) => {

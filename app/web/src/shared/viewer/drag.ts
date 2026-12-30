@@ -8,7 +8,8 @@
  */
 import { makeProjector, rightDir, upDir, type Projector, type ViewState } from './camera.ts';
 import { evaluate, setBase, setDef } from './doc.ts';
-import { dragOnSurface } from './surfacePoint.ts';
+import { dragOnSurface, pointOnSurface } from './surfacePoint.ts';
+import type { Surface } from './solids.ts';
 import { add, cross, dist, dot, norm, polygonNormal, scale, sub, unit, type Vec3 } from './geometry.ts';
 import { pointPos, refit, withDoc, type FigureState } from './model.ts';
 import { buildSolid, setParam, type BuiltSolid, type SolidSpec } from './solids.ts';
@@ -173,6 +174,7 @@ function onSurface(d: Drag, t: Extract<Target, { k: 'surface' }>, to: { x: numbe
   const { project, eye, pxPerUnit } = projector(d.from, d.ctx);
   const o = r.v.surface.center;
   const c = project(o);
+  if (def.t === 'onSurface' && def.rim) return moved(d, withDoc(d.from, setDef(d.from.doc, t.step, { ...def, uv: [nearestOnRim(r.v.surface, def.uv[1], project, to), def.uv[1]] })));
   // chiếu song song: ba vectơ đơn vị cho ma trận chiếu, chuyển vị của nó đưa điểm chạm về không gian
   const at = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as Vec3[]).map((e) => {
     const q = project(add(o, e));
@@ -182,6 +184,17 @@ function onSurface(d: Drag, t: Extract<Target, { k: 'surface' }>, to: { x: numbe
   const prev = pointPos(d.state, d.name);
   const { uv } = dragOnSurface(r.v.surface, add(o, at), eye, prev);
   return moved(d, withDoc(d.from, setDef(d.from.doc, t.step, { ...def, uv })));
+}
+
+/** u của chỗ trên đường tròn (v cố định) mà hình chiếu gần con trỏ nhất. */
+function nearestOnRim(s: Surface, v: number, project: (p: Vec3) => { x: number; y: number }, to: { x: number; y: number }): number {
+  const gap = (u: number) => {
+    const q = project(pointOnSurface(s, [u, v]));
+    return Math.hypot(q.x - to.x, q.y - to.y);
+  };
+  let best = 0;
+  for (let i = 1; i < 720; i++) if (gap(i / 720) < gap(best)) best = i / 720;
+  return best;
 }
 
 /** Hai đầu đoạn mà điểm chạy trên đó, theo tên đường đang hiện. */

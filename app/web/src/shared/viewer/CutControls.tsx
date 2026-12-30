@@ -52,18 +52,25 @@ export function CutBar({ fig, id, preview, done, T }: CutProps) {
       />
     </label>
   );
-  const parts = info.parts.map((p) => p.percentText).filter(Boolean);
+  const parts = info.parts.map((p) => p.percentText);
+  const round = !fig.base.faces.length;
+  const title = round ? info.name.charAt(0).toUpperCase() + info.name.slice(1) : `Thiết diện ${info.name}`;
+  let split = '';
+  if (parts.length === 2 && parts[0] && parts[1])
+    split = info.upper === null ? `Hai phần ${parts[0]} · ${parts[1]}` : `Trên ${parts[info.upper]} · dưới ${parts[1 - info.upper]}`;
   return (
     <div className="h3d-cut" data-testid={T('cut')}>
       <span className="h3d-cut-name" data-testid={T('cut', 'name')}>
-        Thiết diện {info.name}
-        {info.areaText && ` · S = ${info.areaText}`}
-        {parts.length === 2 && ` · hai phần ${parts.join(' và ')}`}
+        <span>
+          {title}
+          {info.areaText && ` · S = ${info.areaText}`}
+        </span>
+        {split && <span>{split}</span>}
       </span>
       <div className="h3d-cut-sliders">
       {slider('position', 'Vị trí', info.percent, 0, 100, `${info.percent}%`, (v) => apply({ offset: cutOffset(fig, id, v)! }))}
-      {slider('tilt-u', 'Nghiêng ngang', def.tiltU, -60, 60, info.tiltText[0] ?? 'đang khóa', (v) => apply({ tiltU: v }))}
-      {slider('tilt-v', 'Nghiêng dọc', def.tiltV, -60, 60, info.tiltText[1] ?? 'đang khóa', (v) => apply({ tiltV: v }))}
+      {slider('tilt-u', 'Nghiêng ngang', def.tiltU, -60, 60, info.tiltText[0] ?? 'đang khoá', (v) => apply({ tiltU: v }))}
+      {slider('tilt-v', 'Nghiêng dọc', def.tiltV, -60, 60, info.tiltText[1] ?? 'đang khoá', (v) => apply({ tiltV: v }))}
       </div>
     </div>
   );

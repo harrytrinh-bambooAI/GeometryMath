@@ -13,7 +13,7 @@ export { API, BG, PV, bearer, devToken };
 export const MSG = {
   '19': 'Giá trị phải là số lớn hơn 0.',
   '23': 'Hai đường thẳng này chéo nhau nên không có giao điểm.',
-  '24': 'Đây là đại lượng đề hỏi. Giá trị sẽ hiện khi lời giải mở.',
+  '24': 'Đây là số đề hỏi, em tự tính nhé. Số sẽ hiện khi lời giải mở.',
   '25': 'Ba điểm thẳng hàng nên chưa xác định được mặt phẳng.',
   '26': 'Điểm này đã có trên hình.',
 } as const;
