@@ -1,7 +1,8 @@
 # Bản mock 1: đề trắc nghiệm từ kho, giao, em làm trên app, máy chấm
-Phiên bản: v1.02 · 2026-12-31 · (BA) Celine · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5 · nguồn: `KE-HOACH.md` v1.01, `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · 5 story trả lại cần nghiệm thu lại · chưa được Harry duyệt, chưa viết mã
+Phiên bản: v1.03 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7 · nguồn: `KE-HOACH.md` v1.01, `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
 
 ## 0. Đọc trước
+- **Phạm vi bản 1 theo mục 9.** Mục 2 tả đủ story; chỗ nào khác mục 9 (tiêu chí "Để sau", nút, ô nhập đi kèm) thì mục 9 thắng, Dev không làm ở bản 1.
 - Viết tắt: `S/` = `app/server/src/main/java/vn/geo/server/` · `W/` = `app/web/src/features/` · **thư viện** = 3.650 câu (`lego_item`) · **ngân hàng** = 1.774 câu máy sinh (`exam_bank_item`).
 - Từ dùng: **đề** = bộ đề đã duyệt (`exam_set`) · **bài giao** = đề giao cho một lớp · **lượt làm** = một em làm một bài giao · **công bố** = giờ em được xem điểm, đáp án, lời giải · **chờ thầy cô** = máy không tự kết luận đúng / sai.
 - M1 chỉ có ba loại câu: một đáp án (TN), đúng / sai 4 ý (ĐS), trả lời ngắn (TLN). Một mã đề. Không tự luận, ảnh, AI.
@@ -169,11 +170,11 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 | K19 | `GET /api/v1/student/practice-sets/{id}`, `…/result`; `GET …/{id}/choices`; `POST …/practice-items/{id}/attempts`, `…/choice-attempts` | `PracticeService`, `ChoiceService` | gợi ý sau khi sai, đúng / sai, đáp số chuẩn, lời giải | chặn (Q-BA2) | FC11 |
 | K20 | `GET /api/v1/geometry/templates`, `POST …/{code}/scene` (màn `/hs/kham-pha/:code`, `/hs/hinh-mau/:code`) | `SceneService.templateScene` (máy dựng hình, không AI) | hình theo số em nhập, đo được | chặn với học sinh, giáo viên không đổi (Q-BA3) | FC12 |
 
-**Không chặn:** `GET …/assignments/{id}/scene`, `…/plane` (hình của bài đã giao, không sinh lời giải); `GET /api/v1/lectures/*` (bài giảng soạn sẵn); nộp ảnh bài làm và đọc chữ ảnh của chính em (`/api/v1/submissions*`, chỉ chép chữ, đề xuất chấm chỉ thầy thấy). **Chỉ giáo viên** (em nhận 403, không cần thêm khoá): `/api/v1/subjects/*/solve|render`, `…/teacher/**` (gồm lego, thư viện, xem thử hỏi đáp), `/api/exams/**`, `/api/copilot/**`.
-**Không chặn được:** AI ngoài app, tài khoản khác, em đã nộp đọc đề cho bạn.
+**Cách làm ở bản 1 (PO chốt tạm, v1.03):** một cổng chung ở máy chủ, chạy sau khi biết ai đăng nhập. Tài khoản học sinh có lượt mở thì **chỉ được gọi danh sách cho phép**: đăng nhập / đăng xuất / thông tin tài khoản, danh sách công tắc, lớp và bài được giao của em, các API làm đề (bắt đầu, lưu, nộp, trạng thái). Đường khác trả 409 + MSG-DT-13. K01–K20 vì vậy bị chặn mà không sửa từng chỗ; bảng trên dùng làm ca thử (một test chạy qua từng dòng). Đường mới sau này mặc định bị chặn. Hình của bài đã giao, bài giảng, nộp ảnh cũng tạm khoá trong lúc làm. **Chỉ giáo viên** (`/api/v1/subjects/*/solve|render`, `…/teacher/**`, `/api/exams/**`, `/api/copilot/**`) em vốn nhận 403.
+**Còn hở, phải đóng trước khi dùng cho lớp thật (bản 5):** (1) đường không cần đăng nhập: em đăng xuất rồi gọi thì cổng không biết là ai (Dev liệt kê ở lát B10); (2) tài khoản thứ hai, kể cả vào lớp bằng tên; (3) nội dung đã tải sẵn ở tab khác vẫn đọc được; (4) cùng đề giao hai lớp chỉ cảnh báo. **Không chặn được bằng app:** AI ngoài app, em đã nộp đọc đề cho bạn.
 - **Dữ liệu:** `release_at`, vai trò, thành viên lớp, lượt làm (bắt đầu, hạn riêng, nộp).
 - **Dùng lại:** `Roles.require`; `@NoStore`; kiểu bộ lọc chặn đường của `aigateway/internal/web/ClassAiSwitchFilter` (hiện chỉ khớp đường K04).
-- **Thêm:** DTO học sinh riêng; test quét khoá JSON; một phép kiểm "em có lượt mở" dùng chung cho K01–K20; test liệt kê mọi đường `/api/v1/student/**` để đường mới phải được xếp chặn / không chặn.
+- **Thêm:** DTO học sinh riêng; test quét khoá JSON; cổng chung "em có lượt mở" với danh sách cho phép; một test theo bảng K01–K20.
 
 ### US-DT-D01 · Máy chấm một đáp án và đúng / sai
 **Luồng chính:** khi nộp (hoặc tự nộp) máy chủ chấm theo mục 3, lưu điểm từng câu, từng ý; không gọi AI.
@@ -385,64 +386,67 @@ Theo chủ đề (TN/ĐS/TLN): đạo hàm 61/12/72 · dãy số 57/0/57 · đ�
 ## 8. Q1–Q10
 Đã trả lời: `KE-HOACH.md` v1.01 mục 8. Nội dung đã đưa vào story và bảng luật ở trên.
 
-## 9. Nghiệm thu của PO (K-GEOEX4)
-Bảng này là nghiệm thu bản v1.01 (giữ nguyên chữ của PO; "B02-FC1", số 2.195 theo bản đó). v1.02 đã sửa 5 story bị trả lại và các dòng "phải sửa" khác. **Trả lại** = phải thêm hoặc đổi G/W/T trước khi Dev làm và QC viết ca cho phần đó. Designer làm được ngay theo cột "phải sửa".
+## 9. Nghiệm thu và phạm vi bản 1 (PO, K-GEOEX7)
+**Nhận cả 12 story.** Năm story trả lại ở v1.01 đã sửa đủ: A02 có ô kiểm đáp án AI và FC; B01 hết hai nghĩa, công bố sau hạn + 120 giây; B04 có MSG-DT-13 và đủ ca lách; D02 có đường sửa cả câu chấm sai; F04 có công tắc thư viện. Nhận story không có nghĩa làm hết ở bản 1.
 
-| Story | Kết luận | Lý do | Phải sửa |
+**93 tiêu chí: 72 "Bản 1", 21 "Để sau" (đều về Bản 2).**
+
+| Story | Nghiệm thu | Bản 1 | Để sau |
 |---|---|---|---|
-| A01 | Nhận | đủ luồng, tiêu chí kiểm được | nguồn "Thư viện" theo công tắc riêng (F04) |
-| A02 | Trả lại | thiếu bước kiểm đáp án AI (Q2) | câu đáp án chỉ do AI: cảnh báo + ô "Tôi đã kiểm đáp án", thiếu thì không duyệt (thêm FC); màn duyệt hiện đáp án, yêu cầu làm tròn và số chữ số, sửa được |
-| A03 | Nhận | bốn luật loại rõ, có số đối chiếu | L1 thêm câu đề nhắc "hình vẽ / hình bên" (7 câu TN); sửa script đếm và mục 6: TN 1.523, ĐS 321, TLN 351, cộng 2.195 |
-| B01 | Trả lại | B01-SC2 đọc được hai nghĩa; công bố bằng hạn nộp lộ đáp án trong 120 giây nhận bản muộn | công bố thực không sớm hơn hạn nộp + 120 giây (mặc định đặt đúng mức này), sửa dữ liệu mẫu 09:00 thành 09:02; chỉ gia hạn khi chưa công bố, giờ công bố tự lùi theo hạn mới |
-| B02 | Nhận | đủ trạng thái, có ca gọi thẳng API | M1 không có hình |
-| B03 | Nhận | mất mạng, hết giờ, chỉnh giờ máy đều có ca | nói rõ: bản tới trong 120 giây sau hạn riêng được ghi và chấm lại cả khi đã tự nộp; phân biệt với B02-FC1 (em bấm nộp thì khoá ngay) |
-| B04 | Trả lại | chưa có chặn AI trong giờ (Q7); thiếu ca công bố và bản muộn | thêm MSG-DT-13 "Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được."; FC cho tự học (gõ, chụp), hỏi về bài, gợi ý, lời giải, hỏi đáp kiến thức, thư viện; FC: trước hạn nộp + 120 giây API kết quả từ chối |
-| D01 | Nhận | ca 9,00 và 6,00 khớp tính tay | không |
-| D02 | Trả lại | chỉ cho "chấp nhận cách viết" trên câu chờ, câu chấm sai không có đường sửa (kế hoạch D02(4) không giới hạn) | cho chấp nhận cả trên câu sai, có ghi ai / lúc nào, thêm SC; BR-C2, C3 đã chốt, bỏ "cần xác nhận" |
-| E01 | Nhận | không xếp hạng, đúng PO-04 | E01-SC3 ghi rõ "theo thứ tự danh sách lớp" |
-| E02 | Nhận | rút công bố, tạm tính đủ | giờ công bố theo luật mới ở B01 |
-| F04 | Trả lại | một công tắc không làm được "lớp ngoài đội chỉ dùng ngân hàng" (DT-1) | thêm `geo.dethi.library.enabled` (mặc định tắt ở prod) và SC: tắt thì chỉ còn nguồn ngân hàng, đề đã duyệt giữ nguyên |
+| A01 | Nhận | SC1, SC2, SC3, SC4, FC1 | - |
+| A02 | Nhận | SC3, SC4, SC5, FC1, FC2 | SC1, SC2, FC3, FC4 |
+| A03 | Nhận | SC1, SC2, FC1, FC2 | - |
+| B01 | Nhận | SC1, SC4, SC5, FC1 | SC2, SC3, FC2, FC3, FC4 |
+| B02 | Nhận | SC1, SC2, SC3, SC4, FC1 | - |
+| B03 | Nhận | SC1, SC2, SC3, SC4, SC5, FC1, FC2 | - |
+| B04 | Nhận | SC1, SC2, SC3, SC4, SC5, SC6, SC7, FC1, FC2, FC3, FC4, FC5, FC6, FC7, FC8, FC9, FC10, FC11, FC12, FC13, FC14 | - |
+| D01 | Nhận | SC1, SC2, SC3, SC4 | - |
+| D02 | Nhận | SC1, SC2, SC3, SC6, SC8, FC1, FC3 | SC4, SC5, SC7, FC2 |
+| E01 | Nhận | SC1, SC3, FC1 | SC2 |
+| E02 | Nhận | SC1, SC2, FC1 | SC3, SC4, FC2 |
+| F04 | Nhận | SC1, SC2, SC3, FC1 | SC4, SC5, SC6, FC2 |
 
-Nhận 7: A01, A03, B02, B03, D01, E01, E02. Trả lại 5: A02, B01, B04, D02, F04. BR-S3, S4, S7 chốt theo mặc định (Q5, Q6).
+| Tiêu chí để sau | Làm ở | Lý do |
+|---|---|---|
+| A02-SC1 | Bản 2 | Màn duyệt đã hiện đủ chữ, công thức, đáp án; màn "xem như em thấy" chưa cần để chạy vòng. |
+| A02-SC2 | Bản 2 | Bỏ câu rồi chọn câu khác là đủ; nút đổi tự động cho câu thư viện là việc thêm. |
+| A02-FC3 | Bản 2 | Đi cùng nút đổi câu; câu mới thêm tay vốn chưa đánh dấu nên A02-FC2 vẫn chặn. |
+| A02-FC4 | Bản 2 | Bản 1 không cho sửa yêu cầu làm tròn (máy suy từ đề), nên không có ô để kiểm. |
+| B01-SC2 | Bản 2 | Bản 1 không sửa bài đã giao; giao sai thì giao bài mới. |
+| B01-SC3 | Bản 2 | Bản 1 không gia hạn, không chọn giờ công bố (luôn là hạn nộp + 2 phút). |
+| B01-FC2 | Bản 2 | Bản 1 không có đường sửa bài đã giao nên chưa có gì để từ chối. |
+| B01-FC3 | Bản 2 | Không có ô và không có tham số giờ công bố; máy chủ tự đặt. |
+| B01-FC4 | Bản 2 | Đi cùng gia hạn. |
+| D02-SC4 | Bản 2 | Nút "Chấp nhận cách viết" để bản 2, làm chung màn chấm tay. |
+| D02-SC5 | Bản 2 | Như D02-SC4. |
+| D02-SC7 | Bản 2 | Nút "Không chấp nhận" để bản 2 cùng D02-SC4. |
+| D02-FC2 | Bản 2 | Chưa có API chấp nhận thì chưa có gì để chặn. |
+| E01-SC2 | Bản 2 | Tỉ lệ đúng từng câu là thống kê, không cần để xem điểm. |
+| E02-SC3 | Bản 2 | Rút công bố là đường sửa sai; bản mock chỉ chạy tài khoản thử. |
+| E02-SC4 | Bản 2 | Đi cùng rút công bố. |
+| E02-FC2 | Bản 2 | Đi cùng rút công bố. |
+| F04-SC4 | Bản 2 | Bản 1 chỉ người trong đội dùng nên một công tắc là đủ; công tắc thư viện phải có trước khi người ngoài đội dùng. |
+| F04-SC5 | Bản 2 | Như F04-SC4. |
+| F04-SC6 | Bản 2 | Như F04-SC4. |
+| F04-FC2 | Bản 2 | Như F04-SC4. |
+
+**Thu hẹp (vẫn Bản 1):** A02-SC4 chỉ **hiện** đáp án, "Làm tròn", số chữ số; không sửa được (sửa: Bản 2). D02-SC3 chỉ cần chấm sai; nút chấp nhận ở Bản 2.
+**Thấy được ở bản 1 do cắt:** không sửa / gia hạn bài đã giao; không rút công bố; câu "chờ thầy cô" giữ nguyên "tạm tính", thầy cô không đổi được điểm trong app; đáp án kho sai thì không chấm lại được; chỉ người trong đội dùng vì một công tắc bật cả thư viện. Tất cả phải đóng trước lớp thật.
 
 ## 10. Ai làm tiêu chí nào
-Số = việc ở `KE-HOACH.md` mục 7 (2 Designer · 3, 4, 5 Dev BE · 6, 7, 8 Dev FE · 9 QC · 10 Tester). `-` = vai đó không có việc cho tiêu chí này. `*` = bảng việc chưa ghi story này ở số đó, BA đề nghị, PO xác nhận và bổ sung.
+Xem `KE-HOACH.md` mục 7 (v1.02): mỗi tiêu chí "Bản 1" nằm ở ít nhất một lát Dev; QC và Tester phủ mọi tiêu chí "Bản 1". Ma trận cũ của BA ở v1.02 (git).
 
-| Story | Tiêu chí | Designer | Dev BE | Dev FE | QC, Tester |
-|---|---|---|---|---|---|
-| A01 | SC1, SC3, SC4, FC1 | - | 3 | 6* | 9, 10 |
-| A01 | SC2 | - | 3 | - | 9, 10 |
-| A02 | SC1, SC2, SC3, SC4, SC5, FC1, FC2, FC3, FC4 | 2 | 3* | 6 | 9, 10 |
-| A03 | SC1, SC2, FC1, FC2 | - | 3 | 6* | 9, 10 |
-| B01 | SC1, SC2, SC3, SC4, SC5, FC1, FC2, FC3, FC4 | 2 | 4 | 6 | 9, 10 |
-| B02 | SC1, SC2, SC3, SC4, FC1 | 2 | 4 | 7 | 9, 10 |
-| B03 | SC1, SC2, SC3, SC4, SC5, FC1, FC2 | 2 | 4 | 7 | 9, 10 |
-| B04 | SC1, SC3, SC4, SC5, SC6, SC7, FC1, FC9, FC14 | - | 4 | - | 9, 10 |
-| B04 | SC2, FC2, FC3, FC4, FC5, FC6, FC7, FC8, FC10, FC11, FC12, FC13 | 2* | 4 | 7* | 9, 10 |
-| D01 | SC1, SC2, SC3, SC4 | - | 5 | - | 9, 10 |
-| D02 | SC1, SC2, SC8 | - | 5 | - | 9, 10 |
-| D02 | SC3, SC4, SC5, SC6, SC7, FC1, FC2 | 2* | 5 | 8* | 9, 10 |
-| D02 | FC3 | - | 5 | 8* | 9, 10 |
-| E01 | SC1, SC2, SC3, FC1 | 2 | 4* hoặc 5* | 8 | 9, 10 |
-| E02 | SC1, SC2, SC3, SC4, FC1, FC2 | 2 | 4* hoặc 5* | 8 | 9, 10 |
-| F04 | SC1, SC4, SC5, SC6, FC1 | - | 4 | 6*, 7* | 9, 10 |
-| F04 | SC2, SC3 | - | 4 | - | 9, 10 |
-| F04 | FC2 | - | 3* | - | 9, 10 |
-
-Tổng 93 tiêu chí, tiêu chí nào cũng có Dev (BE hoặc FE) và QC.
-
-**Chỗ bảng việc còn thiếu (PO sửa `KE-HOACH.md` mục 7):** A02 phần máy chủ (đề nghị vào việc 3); E01, E02 phần máy chủ (việc 4 hoặc 5); A01, A03, F04 phần giao diện (việc 6, riêng menu và trang em vào việc 7); thông báo khoá AI ở màn học sinh (việc 7); nút chấp nhận cách viết (việc 8). Việc 4 thêm khoá AI K01–K20 của B04 (ước lượng Q7 "dưới 1 ngày" nên xem lại: 20 nhóm đường).
-
-## 11. Mặc định BA mới, PO cần xác nhận (không chặn Dev)
-| Mã | Điểm | Mặc định đang ghi trong story | Vì sao |
+## 11. Ba mặc định của BA: PO đã quyết (TẠM, anh ghi đè được)
+| Mã | Điểm | Quyết | Lý do |
 |---|---|---|---|
-| Q-BA1 | Cùng một đề giao hai lớp: lớp này công bố trong khi lớp kia còn làm | Cảnh báo MSG-DT-16, thầy vẫn giao được (B01-SC5) | BR-P1 chỉ che trong một bài giao |
-| Q-BA2 | Bài luyện (gợi ý, kiểm đáp số, lời giải) khi em đang làm kiểm tra | Chặn (B04-FC11) | có "gợi ý, xem lời giải" mà Q7 đòi chặn |
-| Q-BA3 | Khám phá hình / hình mẫu (đo được độ dài, góc) | Chặn với học sinh (B04-FC12) | Q7 không nêu; máy tính hộ số hình học |
+| Q-BA1 | Cùng đề giao hai lớp | Chỉ cảnh báo MSG-DT-16, vẫn giao được | chặn hẳn làm khó thầy cô dạy hai lớp; phải xem lại trước lớp thật |
+| Q-BA2 | Bài luyện khi em đang làm | Khoá | cổng chung khoá sẵn, không tốn thêm; bài luyện cho gợi ý và lời giải |
+| Q-BA3 | Khám phá hình / hình mẫu khi em đang làm | Khoá với học sinh | đo được độ dài, góc; chỉ khoá trong lúc làm bài, ngoài giờ đó phần dựng hình không đổi |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-31 | Nhận 12 story; mục 9 cắt phạm vi bản 1 (72 làm, 21 để sau); B04 chuyển sang một cổng khoá chung; quyết Q-BA1–3; mục 10 trỏ về KE-HOACH | (PO) Mia |
 | v1.02 | 2026-12-31 | Sửa A02, B01, B04, D02, F04 theo mục 9; đưa Q1–Q10 vào story và luật (BR-P1–P4, BR-K1–K2); bảng đường AI / lời giải; câu dùng được 2.194; SA-54, SA-55; ma trận việc | (BA) Celine |
 | v1.01 | 2026-12-31 | Thêm mục 9 nghiệm thu PO: nhận 7, trả lại 5 | (PO) Mia |
 | v1.00 | 2026-12-31 | Bản đầu: 12 story, luật chấm, 53 ca đáp số, trạng thái, đếm kho, 8 điểm vênh, 10 câu hỏi PO | (BA) Celine |
