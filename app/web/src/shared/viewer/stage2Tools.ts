@@ -2,9 +2,8 @@
  * Phép dựng đợt 2 theo "chọn vật trước" (UX HINH-3D mục 3, 4; H2-10). Thuần: nhóm vật đang chọn ra danh sách phép, mỗi
  * phép gọi `addBuild` / `addMeasure`. Phép có nhiều cách (đỉnh nào, loại nào) thì có `choices`: thêm đúng một lần chạm.
  */
-import { addBuild, addMeasure, allFaces, allLines, type FigureState, type Outcome, type Target } from './model.ts';
+import { addBuild, addMeasure, allFaces, allLines, atomic, type FigureState, type Outcome, type Target } from './model.ts';
 import type { Def, Id } from './doc.ts';
-import { planeFrom3, signedDist } from './geometry.ts';
 
 export type Item =
   | { t: 'point'; id: Id; name: string }
@@ -49,34 +48,21 @@ export function itemsOf(s: FigureState, picked: readonly Target[]): Item[] {
 }
 
 const build = (def: Def, opt: Parameters<typeof addBuild>[2] = {}) => (s: FigureState) => addBuild(s, def, opt);
-/** Đo không được thì nói, không im lặng. */
-const measure = (ref: Parameters<typeof addMeasure>[1]) => (s: FigureState): Outcome => {
-  const out = addMeasure(s, ref);
-  return out.state === s && !out.notice ? { state: s, notice: { kind: 'toast', text: 'Chưa đo được: hai vật này đang trùng nhau hoặc suy biến.' } } : out;
-};
-/** Nhiều bước dựng gộp một thao tác; bước đầu không được thì báo lí do của nó. */
-const chain = (...runs: Array<(s: FigureState) => Outcome>) => (s: FigureState): Outcome =>
-  runs.reduce<Outcome>((o, run) => {
-    const next = run(o.state);
-    return { ...next, notice: o.notice ?? next.notice, op: next.op ?? o.op };
-  }, { state: s });
+const measure = (ref: Parameters<typeof addMeasure>[1]) => (s: FigureState): Outcome => addMeasure(s, ref);
 
-/** Hình chiếu của đoạn lên mặt: hai chân (chân trùng điểm có sẵn thì dùng điểm đó) và đoạn nối chúng. */
-const shadow = (ends: [Id, Id], face: Id, names: string[]) => (s: FigureState): Outcome => {
-  const out = chain(build({ t: 'foot', p: ends[0], on: face }, { join: ends[0] }), build({ t: 'foot', p: ends[1], on: face }, { join: ends[1] }))(s);
-  const all = [...out.state.base.points, ...out.state.userPoints];
-  const at = (n: string) => all.find((p) => p.name === n)!.pos;
-  const plane = planeFrom3(at(names[0]!), at(names[1]!), at(names[2]!));
-  if (!plane) return out;
-  const feet = ends.map((id) => {
-    const from = all.find((p) => out.state.ids.point.get(p.name) === id)!.pos;
-    const d = signedDist(plane, from);
-    const foot = from.map((x, i) => x - d * plane.n[i]!);
-    return all.find((p) => Math.hypot(...p.pos.map((x, i) => x - foot[i]!)) < 1e-6);
-  });
-  const [x, y] = feet;
-  if (!x || !y || x === y || allLines(out.state).some((l) => l.kind !== 'extended' && l.ends.includes(x.name) && l.ends.includes(y.name))) return out;
-  const joined = addBuild(out.state, { t: 'seg', a: out.state.ids.point.get(x.name)!, b: out.state.ids.point.get(y.name)! });
+/**
+ * Hình chiếu của đoạn lên mặt: hai chân (chân trùng điểm có sẵn thì dùng điểm đó) và đoạn nối chúng. Đoạn nối lấy mã
+ * chân do phép hạ chân trả về, không tự tính toạ độ; một chân bị từ chối thì dừng (L14).
+ */
+const shadow = (ends: [Id, Id], face: Id) => (s: FigureState): Outcome => {
+  const one = addBuild(s, { t: 'foot', p: ends[0], on: face }, { join: ends[0] });
+  if (one.made === undefined) return one;
+  const two = addBuild(one.state, { t: 'foot', p: ends[1], on: face }, { join: ends[1] });
+  if (two.made === undefined) return two;
+  const out = { ...two, notice: one.notice ?? two.notice, op: two.op ?? one.op };
+  const [x, y] = [one.made, two.made].map((id) => [...out.state.ids.point].find(([, v]) => v === id)?.[0]);
+  if (!x || !y || x === y || allLines(out.state).some((l) => l.kind !== 'extended' && l.ends.includes(x) && l.ends.includes(y))) return out;
+  const joined = addBuild(out.state, { t: 'seg', a: one.made, b: two.made });
   return { ...joined, op: joined.op ?? out.op };
 };
 
@@ -108,7 +94,13 @@ function triangle(p: Array<{ id: Id; name: string }>): Entry[] {
   ];
 }
 
-export function entriesFor(s: FigureState, items: readonly Item[]): Entry[] {
+/** Mọi nút bấm của một nhóm phép chạy qua `atomic`. */
+export const guard = (list: Entry[]): Entry[] =>
+  list.map((e) => ({ ...e, run: e.run && atomic(e.run), choices: e.choices?.map((c) => ({ ...c, run: atomic(c.run) })) }));
+
+export const entriesFor = (s: FigureState, items: readonly Item[]): Entry[] => guard(listFor(s, items));
+
+function listFor(s: FigureState, items: readonly Item[]): Entry[] {
   const points = items.filter((x) => x.t === 'point');
   const lines = items.filter((x) => x.t === 'line');
   const faces = items.filter((x) => x.t === 'face');
@@ -191,7 +183,7 @@ export function entriesFor(s: FigureState, items: readonly Item[]): Entry[] {
         { id: 'meet-plane', label: 'Giao điểm', run: build({ t: 'meetLP', l: l!.id, p: f!.id }) },
         { id: 'angle', label: 'Góc với mặt', run: measure({ kind: 'angle', x: l!.id, y: f!.id }) },
         ...(ends
-          ? [{ id: 'shadow', label: 'Hình chiếu lên mặt', run: shadow(ends, f!.id, f!.names) }]
+          ? [{ id: 'shadow', label: 'Hình chiếu lên mặt', run: shadow(ends, f!.id) }]
           : []),
       ];
     }

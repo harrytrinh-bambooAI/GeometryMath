@@ -139,7 +139,33 @@ export interface Outcome {
   notice?: Notice;
   /** Phép dựng ra đúng một điểm đã có trên hình: tên điểm đó. */
   existing?: string;
+  /** Mã vật phép dựng ra (mới hoặc đã có): bước sau của nút ghép dùng nó, không tự tính lại toạ độ. */
+  made?: Id;
 }
+
+/** Lời từ chối (khoá hoặc lỗi) của các bước đang chạy trong `atomic`; null khi không ở trong nút ghép nào. */
+let refused: Notice[] | null = null;
+const refuse = (state: FigureState, notice: Notice): Outcome => {
+  refused?.push(notice);
+  return { state, notice };
+};
+/**
+ * Một lần bấm nút = một thao tác: có bước nào bị từ chối thì không vẽ gì, trả lý do (ưu tiên câu khoá), kể cả khi nút đó
+ * bỏ qua lời từ chối và đi tiếp. Mọi nút ghép phải chạy qua đây (L14).
+ */
+export const atomic = (run: (s: FigureState) => Outcome) => (s: FigureState): Outcome => {
+  const outer = refused;
+  const mine: Notice[] = [];
+  refused = mine;
+  try {
+    const out = run(s);
+    if (!mine.length) return out;
+    return { state: s.pending.length ? { ...s, pending: [] } : s, notice: mine.find((n) => n === lockedNotice) ?? mine[0] };
+  } finally {
+    outer?.push(...mine);
+    refused = outer;
+  }
+};
 const msg = (code: ViewerMsgCode, kind: Notice['kind'] = 'toast'): Notice => ({ kind, code, text: VIEWER_MSG[code] });
 
 type Core = Pick<FigureState, 'given' | 'home' | 'frame' | 'doc' | 'sealed' | 'selection' | 'pending' | 'axes' | 'lock' | 'seq'> & { sections?: Map<Id, CutSection> };
@@ -368,7 +394,7 @@ function perpendicular(def: Def, res: ReadonlyMap<Id, Res>): boolean {
     case 'touchCircle':
     case 'tangentThrough':
       return true;
-    // dựng được hay không = điểm có nằm trên mặt cầu không; cầu đường kính AC chứa S đúng khi góc ASC vuông
+    // dựng được hay không = điểm có nằm trên mặt cầu không; cầu đường kính AC chứa S đúng khi góc đề hỏi vuông
     case 'parallel':
     case 'greatCircle':
       return true;
@@ -843,7 +869,7 @@ function concealed(s: FigureState, m: Measured): false | 'asked' | 'kind' {
 }
 
 function finishMeasure(s: FigureState, ref: Meas): Outcome {
-  if (tellsRight(s, { t: 'measure', ref }, evaluate(s.doc, s.given))) return { state: { ...s, pending: [] }, notice: lockedNotice };
+  if (tellsRight(s, { t: 'measure', ref }, evaluate(s.doc, s.given))) return refuse({ ...s, pending: [] }, lockedNotice);
   const id = `m${s.seq + 1}`;
   const made = build(s, { t: 'measure', ref }, id).state;
   const m = made.measures.find((x) => x.id === id)!;
@@ -1155,15 +1181,24 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
   let cur = s;
   let existing: string | undefined;
   const group = s.doc.nextId;
-  const fail = (why: Why): Outcome => ({ state: s, notice: why === 'locked' ? lockedNotice : { kind: 'toast', text: WHY_HINT[why as BuildWhy] ?? WHY_HINT.impossible } });
+  const fail = (why: Why): Outcome => refuse(s, why === 'locked' ? lockedNotice : { kind: 'toast', text: WHY_HINT[why as BuildWhy] ?? WHY_HINT.impossible });
+  let hidden = false; // bước phụ (dấu vuông, tâm) bị khoá
   /** Thêm một bước; trả mã vật (vật đã có nếu trùng) hoặc lí do không dựng được. */
   const step = (d: Def): { id: Id } | { why: Why } => {
     const same = cur.doc.steps.find((x) => JSON.stringify(x.def) === JSON.stringify(d));
-    if (same) return { id: same.id };
+    // bước đã có trong nháp mà đang bị khoá, hỏng: không coi là "đã có trên hình"
+    if (same) {
+      const off = cur.broken.find((b) => b.id === same.id);
+      if (off) hidden ||= off.why === 'locked';
+      return off ? { why: off.why } : { id: same.id };
+    }
     if (refsOf(d).some((r) => !r.startsWith('b:') && !cur.doc.steps.some((x) => x.id === owner(r)))) return { why: 'base-gone' };
     const made = add(cur.doc, d, d.t === 'seg' || d.t === 'rightAt' ? undefined : newName(cur, d), group);
     const res = evaluate(made.doc, cur.given);
-    if (tellsRight(cur, d, res)) return { why: 'locked' };
+    if (tellsRight(cur, d, res)) {
+      hidden = true;
+      return { why: 'locked' };
+    }
     const r = res.get(made.id)!;
     if (!r.ok) return { why: r.why };
     if (r.v.kind === 'point') {
@@ -1180,15 +1215,18 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     const [x, y] = [a, b].map((id) => [...cur.ids.point].find(([, v]) => v === id)?.[0]);
     if (x && y && x !== y && !allLines(cur).some((l) => l.kind !== 'extended' && l.ends.includes(x) && l.ends.includes(y))) step({ t: 'seg', a, b });
   };
+  let made: Id | undefined; // vật chính, kể cả khi nó trùng vật đã có
   if (def.t === 'commonPerp') {
     const one = step({ ...def, end: 0 });
     if ('why' in one) return fail(one.why);
     const two = step({ ...def, end: 1 });
     if ('why' in two) return fail(two.why);
+    made = one.id;
     join(one.id, two.id);
   } else {
     const one = step(def);
     if ('why' in one) return fail(one.why);
+    made = one.id;
     if (opt.join !== undefined) join(opt.join, one.id);
     if (opt.center) step({ t: 'centerOf', of: one.id });
     // tiếp tuyến thì phải thấy được: đoạn tới tiếp điểm, bán kính tại đó và dấu vuông góc
@@ -1207,10 +1245,11 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     }
     if (def.t === 'foot' && def.along === undefined && existing !== undefined) step({ t: 'rightAt', p: def.p, at: one.id, on: def.on });
   }
+  if (hidden) return fail('locked');
   const added = cur.doc.steps.slice(s.doc.steps.length);
   if (!added.length) {
-    if (existing === undefined) return { state: s, notice: msg('26') };
-    return { state: s, existing, notice: { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` } };
+    if (existing === undefined) return { state: s, made, notice: msg('26') };
+    return { state: s, made, existing, notice: { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` } };
   }
   const told: Notice | undefined = def.t === 'touchFrom' ? { kind: 'toast', text: VIEWER_TEXT.oneTangent } : undefined;
   const notice: Notice | undefined = existing === undefined ? told : { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` };
@@ -1223,15 +1262,16 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
   const kind = nameGroup(added[0]!.def);
   const op = kind === 'point' ? 'point' : kind === 'line' || kind === 'other' ? 'line' : 'plane';
   // chân trùng điểm sẵn có: vẫn nói đó là điểm nào và chọn điểm đó
-  return { state: bump(cur), op, ...(existing !== undefined && def.t === 'foot' ? { existing, notice } : told ? { notice } : {}) };
+  return { state: bump(cur), made, op, ...(existing !== undefined && def.t === 'foot' ? { existing, notice } : told ? { notice } : {}) };
 }
 
 /** Đo theo mã vật (góc, nhị diện, bán kính và mọi số đo khác). Không đo được lúc này: giữ nguyên. */
 export function addMeasure(s: FigureState, ref: Meas): Outcome {
-  if (refsOf({ t: 'measure', ref }).some((r) => !r.startsWith('b:') && !s.doc.steps.some((x) => x.id === owner(r)))) return { state: s };
+  const not = () => refuse(s, { kind: 'toast', text: 'Chưa đo được: hai vật này đang trùng nhau hoặc suy biến.' });
+  if (refsOf({ t: 'measure', ref }).some((r) => !r.startsWith('b:') && !s.doc.steps.some((x) => x.id === owner(r)))) return not();
   const shown = new Map<Id, Target>();
   for (const kind of ['point', 'line', 'face'] as const) for (const [name, id] of s.ids[kind]) shown.set(id, { kind, id: name });
-  return measureOf(s, ref, shown) ? finishMeasure(s, ref) : { state: s };
+  return measureOf(s, ref, shown) ? finishMeasure(s, ref) : not();
 }
 
 export interface CutMoveInput {

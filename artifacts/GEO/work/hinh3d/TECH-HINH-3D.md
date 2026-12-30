@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.13 · 2026-12-31
+Phiên bản: v1.14 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -327,7 +327,7 @@ Câu cạnh ổ khoá: đúng vật đề hỏi giữ MSG-GEO-24; vật khác c�
 | `sphere` tiếp xúc một vật | K | – | bán kính số, qua một điểm: chỉ là độ dài, cho |
 | `tangentPlane`, `tangentLine` | K | cặp (mặt cầu, bán kính theo cạnh đang hỏi) | vuông góc bán kính (L13) |
 | `touchFrom`, `touchCircle`, `tangentThrough` | K | – | góc vuông tại tiếp điểm; kể cả câu báo "điểm nằm trên mặt" |
-| `parallel`, `greatCircle` | K | – | dựng được hay không = điểm có trên mặt cầu không; cầu đường kính AC chứa S đúng khi góc ASC vuông |
+| `parallel`, `greatCircle` | K | – | dựng được hay không = điểm có trên mặt cầu không; cầu đường kính AC chứa S đúng khi góc đề hỏi vuông |
 | `onSurface`, `generator` | – | – | điểm theo tham số; đường sinh chỉ có ở nón, trụ |
 | `cut` vuông góc theo một đường | K | cặp | qua ba điểm, song song mặt, qua cạnh, ngang đáy: cho |
 | `measure` điểm–đường, điểm–mặt, đường–đường, đường–mặt, mặt–mặt; nhị diện | K | cặp | hạ chân vuông góc |
@@ -338,11 +338,13 @@ Câu cạnh ổ khoá: đúng vật đề hỏi giữ MSG-GEO-24; vật khác c�
 
 Câu "Điểm này đã có trên hình, đó là …" chỉ sinh ra từ phép đã cho dựng (liên thuộc, tỉ lệ, song song) nên không mang tin vuông góc. Phép bị khoá: bấm thì báo câu khoá, bước có sẵn trong nháp mờ trong bảng "Hình", như các phép vuông góc trước đó. Thả tay sau khi kéo đỉnh mà còn đỉnh ngoài khung thì khung nhìn căn lại (`keepInside`, `fitFigure.ts`); đang kéo thì không.
 
+**Nút ghép nhiều bước (K-GEOH3D72, đóng L14).** Một lần bấm là một thao tác: có bước nào bị từ chối (khoá hoặc lỗi) thì không vẽ gì và nói lý do (ưu tiên câu khoá). Chốt chung: `atomic` (`model.ts`) bọc mọi nút của `entriesFor`, `moreEntries`, `runAction` và nơi chạy chung `useH3d.build`; nút thêm sau đặt ở các chỗ đó là được chặn sẵn, kể cả khi nút bỏ qua lời từ chối và đi tiếp. Bước sau lấy mã vật từ `Outcome.made`, không tự tính lại toạ độ. Ca: `lockKinds.test.ts` duyệt mọi nút trên năm đề góc đường–đường, mỗi nút hoặc làm đủ như khi đã mở lời giải, hoặc không thêm gì và có câu báo.
+
 **Đề góc đường–đường** (theo LOẠI: danh sách ẩn có `ang:` mà không có `alp:`; không theo đáp số; kho 90 đề có 5 đề: HKN-19, 47, 48, 49, 50) khoá MỌI phép cho biết có vuông góc hay không, bất kể vật nào (đóng L10, L11, L12):
 
 | Khoá | Vẫn dùng được |
 |---|---|
-| Hình chiếu lên đường và lên mặt, dấu vuông `rightAt`; khoảng cách điểm–đường, điểm–mặt, đường–đường, đường–mặt, mặt–mặt; đo nhị diện; đối xứng qua đường và qua mặt; đường / mặt vuông góc, cắt vuông góc theo đường, trung trực, đường vuông góc chung; đường cao, trực tâm, tâm và đường tròn ngoại tiếp tam giác, mặt cầu ngoại tiếp (tâm trùng O khi HKN-50 vuông), mặt cầu tiếp xúc một vật; mọi bước dựng tiếp trên bước đã khoá | Độ dài điểm–điểm; đối xứng qua điểm; chiếu song song; trung điểm, chia tỉ lệ, giao điểm, song song; trọng tâm, phân giác, nội tiếp |
+| Hình chiếu lên đường và lên mặt, dấu vuông `rightAt`; khoảng cách điểm–đường, điểm–mặt, đường–đường, đường–mặt, mặt–mặt; đo nhị diện; đối xứng qua đường và qua mặt; đường / mặt vuông góc, cắt vuông góc theo đường, trung trực, đường vuông góc chung; đường cao, trực tâm, tâm và đường tròn ngoại tiếp tam giác, mặt cầu ngoại tiếp (vị trí tâm có thể mách góc đề hỏi), mặt cầu tiếp xúc một vật; mọi bước dựng tiếp trên bước đã khoá | Độ dài điểm–điểm; đối xứng qua điểm; chiếu song song; trung điểm, chia tỉ lệ, giao điểm, song song; trọng tâm, phân giác, nội tiếp |
 
 Bước bị khoá thì không thêm gì, không báo trùng, không dấu vuông; bước đã có trong nháp thì mờ trong danh sách Hình, mở lời giải là hiện lại. Câu báo: "Phép vuông góc đang khoá để em tự tính. Em vẫn đo được độ dài giữa hai điểm và dựng được đường song song."
 
@@ -536,6 +538,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.14 | 2026-12-31 | Mục 5.5b: nút ghép nhiều bước làm đủ hoặc không làm gì (L14, `atomic`); câu báo dài đọc trọn (N6), thẻ số đo không đè đỉnh ở khổ thấp (N7); bỏ chỗ nói thẳng số đo góc đề hỏi (K-GEOH3D72) | (Dev FE) Mason |
 | v1.13 | 2026-12-31 | Mục 5.5b: khai đủ từng loại phép, bảng theo loại; khoá phép tiếp xúc và góc có mặt phẳng ở đề góc đường–đường (L13); căn lại khung khi thả tay (K-GEOH3D69) | (Dev FE) Mason |
 | v1.12 | 2026-12-31 | Mục 2.6b: quy ước viết đường và mặt, gõ đối xứng, điểm trùng đỉnh, đáy tứ diện (K-GEOH3D66) | (Dev FE) Hank |
 | v1.11 | 2026-12-31 | Mục 2.6b: hai đường, đường và mặt cầu, điểm và hai đường, đường tròn giao; bố cục thanh việc (K-GEOH3D64) | (Dev FE) Hank |

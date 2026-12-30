@@ -8,7 +8,7 @@ import { freePoint, slideTo } from './pointBar.ts';
 import { PositionBar, RatioBar } from './PointBars.tsx';
 import { concealsQuantity } from './conceal.ts';
 import { h3dEnabled } from './h3dFlag.ts';
-import { addPointOn, allFaces, allLines, clearAll, renameObject, select, setFigureBase, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
+import { addPointOn, allFaces, allLines, atomic, clearAll, renameObject, select, setFigureBase, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
 import { ObjectList } from './ObjectList.tsx';
 import { kindKey, objectRows, quantities, ratioSliders, sliders, basesFor } from './panel.ts';
 import { ParamPanel } from './ParamPanel.tsx';
@@ -178,7 +178,7 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
 
   /** Chạy một phép đợt 2 rồi chọn vật vừa dựng (không chọn đoạn nối phụ). */
   const build = (h: H3dHost, runIt: Choice['run']) => {
-    const out = runIt(h.fig);
+    const out = atomic(runIt)(h.fig); // chốt chung cho mọi nút, kể cả nút khai ở nơi khác
     h.commit(out);
     const added = out.state.doc.steps.slice(h.fig.doc.steps.length);
     const made = added.find((x) => x.def.t !== 'seg') ?? added[0];

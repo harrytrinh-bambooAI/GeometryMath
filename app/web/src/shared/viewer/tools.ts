@@ -2,7 +2,7 @@
  * Danh mục công cụ đợt 1 theo kiểu "chọn vật trước" (UX-HINH-3D mục 3, 4). Thuần: không DOM, không React.
  * Mỗi công cụ ghép từ các phép dựng sẵn có của `model.ts`; chạm thêm vật thì ghép vào nhóm đang chọn.
  */
-import { addPointOn, allLines, angleTap, extendTap, lengthTap, lineTap, planeTap, type FigureState, type Outcome, type Target } from './model.ts';
+import { addPointOn, allLines, angleTap, atomic, extendTap, lengthTap, lineTap, planeTap, type FigureState, type Outcome, type Target } from './model.ts';
 
 export type ActionId = 'point' | 'mid' | 'free' | 'ratio' | 'segment' | 'meet' | 'extend' | 'length' | 'angle' | 'plane';
 
@@ -113,7 +113,9 @@ const between = (s: FigureState, a: string, b: string) =>
 /** Chỗ đặt sẵn của điểm chạy: cố ý không tròn, để không tự ra đúng đáp số (LACH-DAP-SO L4). */
 export const FREE_AT = 0.37;
 
-export function runAction(s: FigureState, id: ActionId, picked: readonly Target[]): Outcome {
+export const runAction = (s: FigureState, id: ActionId, picked: readonly Target[]): Outcome => atomic((now) => act(now, id, picked))(s);
+
+function act(s: FigureState, id: ActionId, picked: readonly Target[]): Outcome {
   const base = { ...s, pending: [] };
   const taps = (tap: (s: FigureState, t: Target) => Outcome, ts: readonly Target[]) =>
     ts.reduce<Outcome>((o, t) => tap(o.state, t), { state: base });

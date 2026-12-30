@@ -7,7 +7,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseHidden } from './adapter.ts';
 import { add, type Def, type Meas } from './doc.ts';
-import { addBuild, initialState, withDoc, type FigureState } from './model.ts';
+import { addBuild, addPointOn, allFaces, allLines, atomic, initialState, lineTap, planeTap, withDoc, type FigureState, type Target } from './model.ts';
+import { entriesFor, itemsOf } from './stage2Tools.ts';
+import { moreEntries } from './surfaceTools.ts';
+import { ACTIONS, runAction } from './tools.ts';
 import { buildSolid, specOfTemplate } from './solids.ts';
 
 const BANK = JSON.parse(readFileSync(new URL('../../../../server/src/main/resources/geometry/problem-specs.json', import.meta.url), 'utf8')) as Record<
@@ -207,4 +210,97 @@ test('đề góc trên một cặp: tiếp diện có bán kính theo cạnh đa
   const def: Def = { t: 'tangentPlane', s: ball.id, at: 'b:S' };
   assert.equal(isLocked(withConceal(s, [['A', 'S', 'C']]), def), true);
   assert.equal(isLocked(withConceal(s, [['B', 'A', 'D']]), def), false);
+});
+
+/** K-GEOH3D70 L14: "Hình chiếu lên mặt" tự nối hai chân sau khi phép hạ chân bị khoá. Đóng ở K-GEOH3D72. */
+test('L14: hình chiếu đoạn lên mặt không nối gì khi phép vuông góc đang khoá', () => {
+  // đúng số của đề (`locked` thay mọi kích thước chữ bằng 3, không ra hình đang hỏi)
+  const made = buildSolid(specOfTemplate('pyramid', { a: 6, h: 3 * Math.SQRT2 })!);
+  assert.ok(made.ok);
+  let s = initialState({ ...made.solid, unit: null, unitSuffix: '', hiddenMeasures: parseHidden(['ang:A-S-C']) }, 'locked');
+  const at = (n: string) => s.ids.point.get(n)!;
+  const line = (a: string, b: string) => allLines(s).find((l) => l.ends.includes(a) && l.ends.includes(b))!;
+  s = addPointOn(s, line('A', 'D').id, { kind: 'mid' }).state;
+  s = addBuild(s, { t: 'mirror', p: at('B'), over: at(s.userPoints.at(-1)!.name) }).state;
+  const x = s.userPoints.at(-1)!.name;
+  for (const id of ['S', 'A', x]) s = planeTap(s, { kind: 'point', id }).state;
+  for (const id of ['C', x]) s = lineTap(s, { kind: 'point', id }).state;
+  const face = allFaces(s).at(-1)! as { id: string; names: string[] };
+  const cx = line('C', x);
+  const items = [
+    { t: 'face' as const, id: s.ids.face.get(face.id)!, name: 'mp', names: face.names },
+    { t: 'line' as const, id: s.ids.line.get(cx.id)!, name: 'CX', ends: [at(cx.ends[0]!), at(cx.ends[1]!)] as [string, string] },
+  ];
+  const out = entriesFor(s, items).find((e) => e.id === 'shadow') as unknown as { run: (f: FigureState) => { state: FigureState } };
+  assert.equal(out.run(s).state.doc.steps.length, s.doc.steps.length);
+});
+
+/**
+ * K-GEOH3D72 (L14, cả nhóm nút ghép): trên 5 đề góc đường–đường, mỗi nút của màn làm ĐỦ như khi lời giải đã mở, hoặc
+ * không thêm gì và có câu báo. Nửa vời (bước bị từ chối mà vẫn vẽ) là lộ đáp số.
+ */
+function* buttons(s: FigureState) {
+  const all: Target[] = [
+    ...[...s.base.points, ...s.userPoints].map((p) => ({ kind: 'point' as const, id: p.name })),
+    ...allLines(s).map((l) => ({ kind: 'line' as const, id: l.id })),
+    ...allFaces(s).map((f) => ({ kind: 'face' as const, id: f.id })),
+  ];
+  for (let i = 0; i < all.length; i++)
+    for (let j = i; j < all.length; j++)
+      for (let k = j; k < all.length; k++) {
+        if (i === j && j !== k) continue;
+        const picked = [...new Set([all[i]!, all[j]!, all[k]!])];
+        const items = itemsOf(s, picked);
+        const key = picked.map((t) => t.id).join(' ');
+        for (const e of [...entriesFor(s, items), ...moreEntries(s, items)])
+          for (const c of e.run ? [{ label: '', run: e.run }] : e.choices!) yield { name: `${e.id} ${c.label} [${key}]`, run: c.run };
+        for (const a of ACTIONS)
+          if (a.id !== 'point' && a.id !== 'ratio' && a.fits(picked)) yield { name: `${a.id} [${key}]`, run: (f: FigureState) => runAction(f, a.id, picked) };
+      }
+}
+
+const added = (from: FigureState, to: FigureState) => to.doc.steps.slice(from.doc.steps.length).map((x) => JSON.stringify(x.def.t === 'measure' ? x.def.ref : x.def));
+
+test('L14: mọi nút của màn hoặc làm đủ, hoặc không thêm gì và nói lý do (5 đề góc đường–đường)', () => {
+  let refused = 0;
+  for (const code of ASKED) {
+    const { s } = stage(code);
+    const free = { ...s, lock: 'open' as const };
+    for (const b of buttons(s)) {
+      const out = b.run(s);
+      const got = added(s, out.state);
+      const want = added(free, b.run(free).state);
+      if (got.length) assert.deepEqual(got, want, `${code} ${b.name}: chỉ làm một phần`);
+      else if (want.length) {
+        assert.ok(out.notice?.text, `${code} ${b.name}: không nói lý do`);
+        refused++;
+      }
+    }
+  }
+  assert.ok(refused > 100, `phải có nhiều nút bị khoá, mới ${refused}`);
+});
+
+test('nút thêm sau này tự ghép và bỏ qua lời từ chối: atomic vẫn không vẽ gì', () => {
+  const { s, a, c, l, top } = stage('HKN-50');
+  const out = atomic((now) => {
+    const one = addBuild(now, { t: 'foot', p: a, on: l });
+    return addBuild(one.state, { t: 'seg', a: top, b: c });
+  })(s);
+  assert.equal(out.state.doc.steps.length, s.doc.steps.length);
+  assert.equal(out.notice?.code, '24');
+});
+
+test('Hình chiếu lên mặt: mặt dựng thêm không có tên đỉnh (mặt song song) vẫn chạy', () => {
+  const made = buildSolid(specOfTemplate('pyramid', { a: 6, h: 4 })!);
+  assert.ok(made.ok);
+  let s = initialState({ ...made.solid, unit: null, unitSuffix: '', hiddenMeasures: [] }, 'open');
+  const at = (n: string) => s.ids.point.get(n)!;
+  const base = allFaces(s).find((f) => ['A', 'B', 'C', 'D'].every((n) => (f as { names: string[] }).names.includes(n)))!;
+  s = addBuild(s, { t: 'planeThrough', p: at('S'), rel: 'par', to: [s.ids.face.get(base.id)!] }).state;
+  const face = allFaces(s).at(-1)!;
+  const sa = allLines(s).find((l) => l.ends.includes('S') && l.ends.includes('A'))!;
+  const items = itemsOf(s, [{ kind: 'face', id: face.id }, { kind: 'line', id: sa.id }]);
+  const out = entriesFor(s, items).find((e) => e.id === 'shadow')!.run!(s);
+  // S nằm trên mặt nên chân của nó là chính nó; A hạ xuống H, nối AH và SH
+  assert.deepEqual(added(s, out.state).map((x) => JSON.parse(x).t), ['foot', 'seg', 'seg']);
 });

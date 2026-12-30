@@ -450,7 +450,7 @@ test('HKN-61: nửa đường sinh không cho biết đường sinh đang giấu
 });
 
 /**
- * K-GEOH3D53 L10: HKN-50 hỏi góc ASC = 90°. "Hình chiếu" của A lên SC trùng S nên màn báo "đó là S" và vẽ dấu góc vuông:
+ * K-GEOH3D53 L10: chạm vào góc đề HKN-50 hỏi. "Hình chiếu" của A lên SC trùng S nên màn báo "đó là S" và vẽ dấu góc vuông:
  * hai lần chạm, một nút là ra đáp số. Đóng ở K-GEOH3D55.
  */
 test('HKN-50: hình chiếu A lên SC không lộ góc đề hỏi', async ({ page, request }) => {
@@ -465,8 +465,8 @@ test('HKN-50: hình chiếu A lên SC không lộ góc đề hỏi', async ({ pa
 
 /**
  * K-GEOH3D57 L11: cùng lỗ L10 đi qua mặt phẳng. A đối xứng qua B được A′; mặt (SCA′) chứa SC và vuông góc với SA.
- * "Hình chiếu" A lên mặt đó trùng S: màn báo "đó là S" và vẽ dấu vuông, tức AS ⊥ SC. Chân xuống MẶT PHẲNG đang để mở
- * (TECH 5.5b, ngoại lệ góc đường–mặt) nên đề góc đường–đường 90° lọt theo.
+ * "Hình chiếu" A lên mặt đó trùng S: màn báo "đó là S" và vẽ dấu vuông, tức lộ góc đề hỏi. Chân xuống MẶT PHẲNG đang để mở
+ * (TECH 5.5b, ngoại lệ góc đường–mặt) nên góc đề hỏi lọt theo.
  */
 test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không lộ góc đề hỏi', async ({ page, request }) => {
   test.setTimeout(90_000);
@@ -498,8 +498,8 @@ test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không lộ góc đ�
 });
 
 /**
- * K-GEOH3D57 L12: HKN-50 hỏi góc ASC. Chóp đều nên góc BSD bằng đúng góc ASC, mà luật chỉ khoá phép vuông góc trên cặp
- * SA, SC. "Hình chiếu" B lên SD trùng S: màn báo "đó là S", tức BS ⊥ SD.
+ * K-GEOH3D57 L12: chóp đều nên cặp đối xứng BSD cho cùng góc đề hỏi, mà luật chỉ khoá phép vuông góc trên cặp
+ * SA, SC. "Hình chiếu" B lên SD trùng S: màn báo "đó là S", tức lộ góc đề hỏi.
  */
 test('HKN-50: hình chiếu B lên SD (cặp đối xứng) không lộ góc đề hỏi', async ({ page, request }) => {
   await openLocked(page, request, '3f50');
@@ -525,7 +525,7 @@ test('HKN-50 cờ tắt: đo từ B tới SD không lộ góc đề hỏi', asyn
 
 /**
  * K-GEOH3D67 L13 (đóng ở K-GEOH3D69): tiếp diện cũng là phép vuông góc, đề góc đường–đường phải khoá.
- * Mặt cầu tâm A qua S, "Mặt tiếp xúc" tại S, rồi "Giao điểm" của AC với mặt đó: màn báo "đó là C", tức SC ⊥ SA.
+ * Mặt cầu tâm A qua S, "Mặt tiếp xúc" tại S, rồi "Giao điểm" của AC với mặt đó: màn báo "đó là C", tức lộ góc đề hỏi.
  */
 test('HKN-50: tiếp diện tại S không lộ góc đề hỏi', async ({ page, request }) => {
   await openLocked(page, request, '3f50');
@@ -560,9 +560,9 @@ test('HKN-50: tiếp diện tại S không lộ góc đề hỏi', async ({ page
 
 /**
  * K-GEOH3D70 L14: nút "Hình chiếu lên mặt" hạ hai chân (bị khoá) rồi vẫn tự tính chân và nối hai điểm sẵn có, không báo gì.
- * Năm thao tác (trung điểm AD, đối xứng B, mặt SAB′, đoạn CB′, bấm nút): màn vẽ đoạn SB′, lộ góc đề hỏi. `test.fail`: lỗ đang mở.
+ * Năm thao tác (trung điểm AD, đối xứng B, mặt SAB′, đoạn CB′, bấm nút): màn vẽ đoạn SB′, lộ góc đề hỏi. Đóng ở K-GEOH3D72.
  */
-test.fail('HKN-50: hình chiếu đoạn lên mặt không vẽ gì khi phép vuông góc đang khoá', async ({ page, request }) => {
+test('HKN-50: hình chiếu đoạn lên mặt không vẽ gì khi phép vuông góc đang khoá', async ({ page, request }) => {
   await openLocked(page, request, '3f50');
   const clear = async () => {
     await page.keyboard.press('Escape');

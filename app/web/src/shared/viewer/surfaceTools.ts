@@ -8,7 +8,7 @@ import { concealsAnything } from './conceal.ts';
 import { dot, norm, scale, sub as diff, unit } from './geometry.ts';
 import type { Surface } from './solids.ts';
 import { baseSolid } from './doc.ts';
-import type { Entry, Item } from './stage2Tools.ts';
+import { guard, type Entry, type Item } from './stage2Tools.ts';
 import { cutFrameOf, cutRange, cutRefs, type CutAt } from './stage4.ts';
 import { vMax } from './surfacePoint.ts';
 
@@ -64,9 +64,8 @@ const pointOn = (id: Id) => (s: FigureState): Outcome => {
 /** Dựng đường tròn `def` (đã có thì dùng lại) rồi đo cung ngắn AB trên nó. */
 const arcOn = (def: Def, a: Id, b: Id) => (s: FigureState): Outcome => {
   const made = addBuild(s, def);
-  const on = made.state.doc.steps.find((x) => JSON.stringify(x.def) === JSON.stringify(def));
-  if (!on) return made;
-  const measured = addMeasure(made.state, { kind: 'arc', on: on.id, a, b });
+  if (made.made === undefined) return made;
+  const measured = addMeasure(made.state, { kind: 'arc', on: made.made, a, b });
   return measured.state === made.state ? made : { ...measured, op: 'length' };
 };
 
@@ -139,7 +138,9 @@ function outsideOps(round: Round, p: Id): Entry[] {
   }];
 }
 
-export function moreEntries(s: FigureState, items: readonly Item[]): Entry[] {
+export const moreEntries = (s: FigureState, items: readonly Item[]): Entry[] => guard(listFor(s, items));
+
+function listFor(s: FigureState, items: readonly Item[]): Entry[] {
   const surfaces = baseSolid(s.doc.base, s.given).surfaces ?? [];
   const roundOf = (x: Item): Round | null => {
     if (x.t === 'sphere') return { id: x.id, kind: 'sphere' };
