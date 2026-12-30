@@ -203,7 +203,9 @@ function derive(core: Core): FigureState {
  * được hay không: câu báo lỗi cũng không được mang tin.
  */
 function tellsRight(s: FigureState, def: Def, res: ReadonlyMap<Id, Res>): boolean {
-  if (s.lock !== 'locked' || !s.base.conceal.pairs.length) return false;
+  if (s.lock !== 'locked') return false;
+  if (s.base.conceal.noPerp) return perpendicular(def, res);
+  if (!s.base.conceal.pairs.length) return false;
   const val = (id: Id): Val | undefined => {
     const r = res.get(id);
     return r?.ok ? r.v : undefined;
@@ -254,6 +256,43 @@ function tellsRight(s: FigureState, def: Def, res: ReadonlyMap<Id, Res>): boolea
       const m = def.ref;
       if (m.kind === 'dist') return drop(m.x, m.y) || drop(m.y, m.x);
       return m.kind === 'dihedral' && (drop(m.p, m.edge) || drop(m.q, m.edge));
+    }
+    default:
+      return false;
+  }
+}
+/** Phép này hạ, dựng hoặc đánh dấu một góc vuông (kể cả điểm chạm, tâm ngoại tiếp). Chỉ xét loại phép. */
+function perpendicular(def: Def, res: ReadonlyMap<Id, Res>): boolean {
+  const kind = (id: Id) => {
+    const r = res.get(id);
+    return r?.ok ? r.v.kind : undefined;
+  };
+  switch (def.t) {
+    case 'foot':
+      return def.along === undefined; // chiếu song song thì không
+    case 'mirror':
+      return kind(def.over) !== 'point'; // đối xứng qua điểm thì không
+    case 'rightAt':
+    case 'bisector':
+    case 'commonPerp':
+      return true;
+    case 'triFoot':
+      return def.what === 'alt';
+    case 'triPoint':
+      return def.what === 'ortho' || def.what === 'circum';
+    case 'circleOf':
+    case 'sphereOf':
+      return def.what === 'circum';
+    case 'sphere':
+      return 'tangent' in def.by;
+    case 'lineThrough':
+    case 'planeThrough':
+      return def.rel === 'perp';
+    case 'cut':
+      return def.at.k === 'point' && def.at.along !== undefined;
+    case 'measure': {
+      const m = def.ref;
+      return m.kind === 'dihedral' || (m.kind === 'dist' && !(kind(m.x) === 'point' && kind(m.y) === 'point'));
     }
     default:
       return false;

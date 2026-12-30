@@ -16,7 +16,7 @@ const CUBE = {
   'A′': [0, 0, 1], 'B′': [1, 0, 1], 'C′': [1, 1, 1], 'D′': [0, 1, 1],
 };
 const pyramid = (lock: 'locked' | 'open' = 'locked') =>
-  initialState(fromCoords('pyramid', HKG01, { params: { a: 1 }, hiddenMeasures: ['góc SDA', 'góc ASD'] }), lock);
+  initialState(fromCoords('pyramid', HKG01, { params: { a: 1 }, hiddenMeasures: ['góc SDA', 'góc ASD', 'alp:S-D|A-B-C-D'] }), lock);
 const P = (id: string): Target => ({ kind: 'point', id });
 const Ln = (id: string): Target => ({ kind: 'line', id });
 const F = (id: string): Target => ({ kind: 'face', id });

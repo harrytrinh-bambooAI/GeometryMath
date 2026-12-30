@@ -19,7 +19,9 @@ export interface Concealment {
   /** Đề hỏi một góc, một độ dài: ẩn mọi số đo cùng loại. */
   angle: boolean;
   length: boolean;
-  /** Góc đường–đường bị giấu, `[a, o, b]`: phép vuông góc trên đúng cặp oa, ob cũng khoá (`revealsRight`). */
+  /** Đề góc đường–đường: khoá MỌI phép vuông góc, bất kể vật nào (TECH 5.5b). */
+  noPerp: boolean;
+  /** Đề góc đường–mặt có ghi tay `ang:`, `[a, o, b]`: khoá phép vuông góc trên đúng cặp oa, ob (`revealsRight`). */
   pairs: Array<[string, string, string]>;
   /** Đúng vật bị ẩn, kể cả khi loại của nó không bị hỏi. */
   geo: GeoMeasure[];
@@ -67,10 +69,13 @@ export function concealmentOf(
   chips: readonly string[] = [],
 ): Concealment {
   const at = withCentres(pos, faces);
-  const out: Concealment = { all: false, angle: false, length: false, pairs: [], geo: [], stated: statedOn(chips, at), volume: false, area: false, radius: false };
+  const out: Concealment = { all: false, angle: false, length: false, noPerp: false, pairs: [], geo: [], stated: statedOn(chips, at), volume: false, area: false, radius: false };
   // đề hỏi đại lượng cả khối thì đoạn máy chủ ghi kèm chỉ là vật phải giấu, không làm cả loại độ dài thành đại lượng hỏi;
   // đoạn thẻ đã ghi (HKN-74, 75: OM) thì không giấu
   const whole = refs.some((r) => r.kind === 'vol' || r.kind === 'area' || r.kind === 'rad');
+  // theo loại đề, không theo đáp số. Góc đường–mặt cũng ghi tay `ang:` nhưng luôn kèm `alp:`
+  const plane = refs.some((r) => r.kind === 'alp');
+  out.noPerp = !plane && refs.some((r) => r.kind === 'ang');
   for (const ref of refs) {
     switch (ref.kind) {
       case 'unknown':
@@ -94,7 +99,7 @@ export function concealmentOf(
         if (!g) out.all = true;
         else if (!(whole && out.stated.some((s) => sameMeasure(s, g)))) {
           out.geo.push(g);
-          if (ref.kind === 'ang') out.pairs.push([ref.a, ref.o, ref.b]);
+          if (ref.kind === 'ang' && plane) out.pairs.push([ref.a, ref.o, ref.b]);
           if (g.kind === 'ang') out.angle = true;
           else if (!whole) out.length = true;
         }

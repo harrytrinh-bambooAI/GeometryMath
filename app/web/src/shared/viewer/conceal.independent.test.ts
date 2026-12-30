@@ -41,6 +41,8 @@ test('L8 HKN-14 hỏi độ dài: mọi độ dài ẩn (kể cả AC), góc hi�
   assert.equal(length(initialState(solid(HKG01, ['len:A-B'], ['AB = a']), 'locked'), 'A', 'B').hidden, true);
 });
 
+const bankConceal = (id: string) => initialState(bank(id)!, 'locked').base.conceal;
+
 type Bank = Record<string, { template: string; params: Record<string, number | string>; unit: string; chips: Array<{ text: string }>; asked: Array<{ kind: string; points: string[] }>; hidden: string[] }>;
 const BANK = JSON.parse(readFileSync(new URL('../../../../server/src/main/resources/geometry/problem-specs.json', import.meta.url), 'utf8')) as Bank;
 const PROBLEMS = Object.keys(BANK).filter((k) => BANK[k]!.asked?.length);
@@ -338,44 +340,61 @@ const P = (id: string) => ({ kind: 'point', id }) as const;
 const edgeOf = (s: FigureState, a: string, b: string) => s.base.edges.find((e) => e.ends.includes(a) && e.ends.includes(b))!.id;
 const idOf = (s: FigureState, a: string) => s.ids.point.get(a)!;
 
-test('L10 HKN-50 hỏi góc ASC: phép vuông góc trên đúng cặp SA, SC bị khoá, không báo trùng S, không dấu vuông', () => {
+const LINE_LINE = ['HKN-19', 'HKN-47', 'HKN-48', 'HKN-49', 'HKN-50'];
+
+test('đề góc đường–đường (theo loại, không theo đáp số) là đúng 5 đề trong 90; đề khác không đổi', () => {
+  const hit = PROBLEMS.filter((id) => bankConceal(id).noPerp);
+  assert.deepEqual(hit, LINE_LINE);
+  assert.deepEqual(LINE_LINE.filter((id) => bankConceal(id).pairs.length), []);
+});
+
+test('L10, L11, L12 HKN-50 còn khoá: mọi phép vuông góc khoá, bất kể vật nào', () => {
   const s = initialState(bank('HKN-50')!, 'locked');
-  const sc = s.ids.line.get(edgeOf(s, 'S', 'C'))!;
-  const sa = s.ids.line.get(edgeOf(s, 'S', 'A'))!;
+  const line = (a: string, b: string) => s.ids.line.get(edgeOf(s, a, b))!;
+  const at = (n: string) => idOf(s, n);
+  const base = s.ids.face.get(s.base.faces[0]!.id)!;
+  const tri: [string, string, string] = [at('B'), at('S'), at('D')];
   const defs: Def[] = [
-    { t: 'foot', p: idOf(s, 'A'), on: sc },
-    { t: 'foot', p: idOf(s, 'C'), on: sa },
-    { t: 'mirror', p: idOf(s, 'A'), over: sc },
-    { t: 'lineThrough', p: idOf(s, 'A'), rel: 'perp', to: sc },
-    { t: 'planeThrough', p: idOf(s, 'A'), rel: 'perp', to: [sc] },
-    { t: 'cut', at: { k: 'point', at: idOf(s, 'A'), along: sc }, offset: 0, tiltU: 0, tiltV: 0 },
-    { t: 'triFoot', at: idOf(s, 'A'), b: idOf(s, 'S'), c: idOf(s, 'C'), what: 'alt' },
-    { t: 'triPoint', p: [idOf(s, 'A'), idOf(s, 'S'), idOf(s, 'C')], what: 'ortho' },
-    { t: 'triPoint', p: [idOf(s, 'A'), idOf(s, 'S'), idOf(s, 'C')], what: 'circum' },
-    { t: 'circleOf', p: [idOf(s, 'A'), idOf(s, 'S'), idOf(s, 'C')], what: 'circum' },
-    { t: 'bisector', a: idOf(s, 'S'), b: idOf(s, 'C') },
+    { t: 'foot', p: at('A'), on: line('S', 'C') },
+    { t: 'foot', p: at('B'), on: line('S', 'D') }, // L12: cặp đối xứng
+    { t: 'foot', p: at('S'), on: base },
+    { t: 'mirror', p: at('A'), over: line('S', 'C') },
+    { t: 'mirror', p: at('S'), over: base },
+    { t: 'lineThrough', p: at('A'), rel: 'perp', to: line('S', 'B') },
+    { t: 'planeThrough', p: at('A'), rel: 'perp', to: [line('S', 'B')] },
+    { t: 'bisector', a: at('A'), b: at('B') },
+    { t: 'triFoot', at: at('B'), b: at('S'), c: at('D'), what: 'alt' },
+    { t: 'triPoint', p: tri, what: 'ortho' },
+    { t: 'triPoint', p: tri, what: 'circum' },
+    { t: 'circleOf', p: tri, what: 'circum' },
+    { t: 'sphereOf', of: [at('S'), at('A'), at('B'), at('C')], what: 'circum' },
+    { t: 'sphere', c: at('B'), by: { tangent: line('S', 'D') } },
+    { t: 'commonPerp', l1: line('S', 'A'), l2: line('B', 'C'), end: 0 },
+    { t: 'cut', at: { k: 'point', at: at('A'), along: line('S', 'B') }, offset: 0, tiltU: 0, tiltV: 0 },
   ];
   for (const def of defs) {
     const out = addBuild(s, def);
     assert.equal(out.existing, undefined, JSON.stringify(def));
     assert.equal(out.state.doc.steps.length, 0, JSON.stringify(def));
-    assert.match(out.notice!.text, /còn khoá/, JSON.stringify(def));
+    assert.match(out.notice!.text, /đang khoá/, JSON.stringify(def));
     // nháp đã có sẵn bước đó (dựng lúc mở, khoá lại): không hiện, không dấu vuông
     const draft = withDoc(s, add(s.doc, def).doc);
     assert.equal(rightMarks(draft).length, 0, JSON.stringify(def));
     assert.equal(draft.userPoints.length + draft.lines.length + draft.planes.length + draft.circles.length, 0, JSON.stringify(def));
   }
-  // đo khoảng cách từ A tới SC vẽ chân đường vuông góc: cũng khoá
-  const d = lengthTap(lengthTap(s, P('A')).state, { kind: 'line', id: edgeOf(s, 'S', 'C') });
-  assert.equal(d.state.measures.length, 0);
-  assert.equal(rightMarks(d.state).length, 0);
-  // đi đường vòng qua tâm đáy (trung điểm AC): OM ∥ SA
-  const centre = idOf(s, 'O');
-  assert.equal(addBuild(s, { t: 'foot', p: centre, on: sc }).state.doc.steps.length, 0);
-  // chân xuống mặt phẳng và chân từ điểm ngoài mặt (SAC) vẫn dựng được; mở lời giải thì dựng được hết
-  assert.ok(addBuild(s, { t: 'foot', p: idOf(s, 'S'), on: s.ids.face.get(s.base.faces[0]!.id)! }).state.doc.steps.length);
-  assert.ok(addBuild(s, { t: 'foot', p: idOf(s, 'B'), on: sc }).state.doc.steps.length);
-  assert.equal(addBuild(setLock(s, 'open'), { t: 'foot', p: idOf(s, 'A'), on: sc }).existing, 'S');
+  // "Đo dài" từ điểm tới đường, tới mặt: vẽ chân và dấu vuông, cũng khoá; điểm–điểm vẫn đo
+  for (const target of [{ kind: 'line', id: edgeOf(s, 'S', 'D') }, { kind: 'face', id: s.base.faces[0]!.id }] as Target[]) {
+    const d = lengthTap(lengthTap(s, P('S')).state, target);
+    assert.equal(d.state.measures.length, 0, JSON.stringify(target));
+    assert.match(d.notice!.text, /đang khoá/);
+  }
+  assert.equal(length(s, 'S', 'B').hidden, false);
+  // L11: đối xứng qua điểm và dựng mặt vẫn được, hạ vuông góc xuống mặt đó thì không
+  const m = addBuild(s, { t: 'mirror', p: at('A'), over: at('B') }).state;
+  const pl = withDoc(m, add(m.doc, { t: 'by3', p: [at('S'), at('C'), m.doc.steps[0]!.id] }).doc);
+  assert.equal(pl.doc.steps.length, 2);
+  assert.equal(addBuild(pl, { t: 'foot', p: at('A'), on: pl.doc.steps[1]!.id }).state.doc.steps.length, 2);
+  assert.equal(addBuild(setLock(s, 'open'), { t: 'foot', p: at('A'), on: line('S', 'C') }).existing, 'S');
 });
 
 test('L9 HKN-41, 61 hỏi Sxq: nửa đường sinh, đoạn chia đường sinh khoá như đường sinh', () => {

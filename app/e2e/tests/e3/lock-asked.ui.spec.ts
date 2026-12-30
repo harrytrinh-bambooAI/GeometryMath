@@ -468,7 +468,6 @@ test('HKN-50: hình chiếu A lên SC không cho biết góc ASC vuông', async 
  * (TECH 5.5b, ngoại lệ góc đường–mặt) nên đề góc đường–đường 90° lọt theo.
  */
 test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không cho biết góc ASC vuông', async ({ page, request }) => {
-  test.fail(true, 'L11: còn hở (LACH-DAP-SO v1.05)');
   test.setTimeout(90_000);
   await openLocked(page, request, '3f50');
   const mirrored = await act(page, ['A', 'B'], 'mirror');
@@ -501,7 +500,6 @@ test('HKN-50: hình chiếu A lên mặt phẳng chứa SC không cho biết gó
  * SA, SC. "Hình chiếu" B lên SD trùng S: màn báo "đó là S", tức BS ⊥ SD.
  */
 test('HKN-50: hình chiếu B lên SD (cặp đối xứng) không cho biết góc ASC vuông', async ({ page, request }) => {
-  test.fail(true, 'L12: còn hở (LACH-DAP-SO v1.05)');
   await openLocked(page, request, '3f50');
   await tapPoint(page, 'B');
   await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('D'))!.id, 0.4);
@@ -512,12 +510,13 @@ test('HKN-50: hình chiếu B lên SD (cặp đối xứng) không cho biết g�
 
 /** K-GEOH3D57 L12, màn cờ TẮT (đang dùng): công cụ "Đo dài" từ B xuống SD vẽ chân trùng S và ghi 6 cm = SB. */
 test('HKN-50 cờ tắt: đo từ B tới SD không cho biết góc ASC vuông', async ({ page, request }) => {
-  test.fail(true, 'L12: còn hở (LACH-DAP-SO v1.05)');
   await signIn(page, request, '00000000-0000-7000-8000-0000003f');
   await gotoWorkspace(page, '00000000-0000-7000-8000-0000003f0350');
   await tool(page, 'length');
   await tapPoint(page, 'B');
   await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('D'))!.id, 0.4);
-  await expect.poll(async () => (await snap(page)).measures.length).toBe(1);
-  expect((await snap(page)).measures[0]!.hidden).toBe(true);
+  // đo điểm–đường vẽ chân vuông góc: từ chối cả phép đo, không thêm số, không dấu vuông
+  await expect(toast(page)).toContainText('đang khoá');
+  expect((await snap(page)).measures).toHaveLength(0);
+  await expect(page.locator('[data-testid^="viewer-right-"]')).toHaveCount(0);
 });
