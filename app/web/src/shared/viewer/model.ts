@@ -232,8 +232,7 @@ function addDerived(s: FigureState, step: Step, v: Val, shown: ReadonlyMap<Id, T
         : m.kind === 'angle'
           ? formatAngle(m.value)
           : `${formatLength(m.value, s.base.unit)}${s.base.unitSuffix && !s.base.unit ? ` ${s.base.unitSuffix}` : ''}`;
-      const { geo: _, ...shownMeasure } = m;
-      s.measures.push({ id, ...shownMeasure, value: hidden ? NaN : m.value, text, hidden });
+      s.measures.push({ id, kind: m.kind, ref: m.ref, label: m.label, draw: m.draw, value: hidden ? NaN : m.value, text, hidden });
       return null;
     }
     default:
@@ -908,7 +907,8 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
   if (!added.length) return { state: s, notice: msg('26') };
   // một bước thì không cần nhóm
   if (added.length === 1) {
-    const { group: _, ...alone } = added[0]!;
+    const alone = { ...added[0]! };
+    delete alone.group;
     cur = { ...cur, doc: { ...cur.doc, steps: [...s.doc.steps, alone] } };
   }
   const kind = nameGroup(added[0]!.def);
