@@ -31,3 +31,9 @@ __pycache__/
 .claude/raw/
 .claude/progress/
 artifacts/GEO/work/lego/aigen/.venv/
+# Bộ kiểm dựng từ sách có bản quyền: không đưa vào repo công khai
+artifacts/GEO/work/lego/aigen/BO-T8.jsonl
+artifacts/GEO/work/lego/aigen/BENCH-T8.jsonl
+artifacts/GEO/work/lego/aigen/YEU-CAU-T8.jsonl
+artifacts/GEO/work/lego/aigen/CHUAN-T8*.jsonl
+artifacts/GEO/work/lego/aigen/runs/B12-V2-*/
