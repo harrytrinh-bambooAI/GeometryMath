@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.20 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.21 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -430,6 +430,13 @@ Luật từng dạng như CHANG6.json: từ 11 bài và từ 90 % là đạt.
 - So hai lệnh đọc ảnh trên 60 bài chỉnh: lệnh app đang dùng (chỉ chép chữ) và lệnh mới (chép chữ, tả hình, chỉ ra chỗ không đọc được).
 - Đo: (1) dữ kiện của đề đọc đúng; (2) đi hết luồng thì đáp số khớp tài liệu; (3) ảnh xấu thì có báo đúng chỗ mờ hay bịa.
 - Trả lời câu hỏi của Harry bằng số: với từng số đo ảnh (chiều cao chữ theo điểm ảnh, độ nét, tương phản, độ nghiêng), số nào báo trước được ảnh đọc sai và ngưỡng ở đâu. Tiêu cự và thông tin máy ảnh chỉ đo được khi có ảnh chụp thật (chưa có).
+- LUẬT KHOÁ 30/12/2026 15:11, trước khi gọi AI (bộ `CHON-ANH.jsonl`: 200 bài chưa từng dùng, 25 bắt buộc hình; I001–I060 chỉnh, I061–I200 cuối):
+  1. Chuẩn chữ và hình do QC ghi từ ảnh rõ phóng to. Chỗ AI khác chuẩn thì một QC khác nhìn lại ảnh, không được biết bên nào là AI; báo số trước và sau khi xem lại.
+  2. Đáp số: so với đáp án của kho. Câu lệch thì giải lại; báo cả hai số.
+  3. ĐẠT trên 140 ảnh rõ: từ 95 % dữ kiện hình bắt buộc đúng; từ 95 % ảnh có chữ toán (số, toạ độ, tên điểm, ký hiệu) đúng hết hoặc chỗ sai có báo; đáp số sai không quá 5 %; ảnh rõ bị hỏi lại vô cớ không quá 10 %.
+  4. Ảnh xấu: đo tỉ lệ ảnh có ít nhất một chỗ sai mà KHÔNG báo. Ngưỡng của một số đo ảnh là mức mà từ đó trở lên có từ 95 % ảnh không sai lặng lẽ; số đo nào không tách được ảnh tốt và xấu thì nói là không dùng được.
+  5. Hình không kèm chữ: cắt theo `HOP-HINH-*.jsonl`, khoảng 80 ảnh, cùng chuẩn hình.
+  6. Người sửa lệnh đọc ảnh chỉ được xem ảnh I001–I060.
 - Đầu ra: lệnh đọc ảnh chốt, ngưỡng chặn / nhắc chụp lại, câu hỏi app hỏi thầy cô khi mờ. Chưa sửa app.
 
 ## C. Đọc đề từ ảnh (Sonnet)
@@ -547,3 +554,4 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 | v1.18 | 2026-12-30 | 30/12/2026 00:52: B10 thêm luật xử lý bài có đáp án tài liệu sai, ghi trước khi đo | (Delivery Lead) Jarvis Main |
 | v1.19 | 2026-12-30 | 30/12/2026 14:10: thêm mục B11 (Harry duyệt H-28: 700 bài thật, 200 bài có hình, trần 40 USD) | (Delivery Lead) Jarvis Main |
 | v1.20 | 2026-12-30 | 30/12/2026 14:18: B11 phần ảnh: chỉ 28 bài bắt buộc hình, thêm phép đo đọc hình không kèm chữ | (Delivery Lead) Jarvis Main |
+| v1.21 | 2026-12-30 | 30/12/2026 15:11: khoá luật đo phần ảnh trước khi chạy | (Delivery Lead) Jarvis Main |
