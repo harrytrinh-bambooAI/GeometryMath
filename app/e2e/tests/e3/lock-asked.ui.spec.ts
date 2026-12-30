@@ -256,3 +256,65 @@ test('HKN-03: điểm tự do trên SB rồi đo MA thì khóa, dù M đang ở 
   await expect(page.getByTestId(tid('viewer', 'measure', m.id))).not.toContainText(/[=\d√]/);
   await expect(toast(page)).toHaveText(MSG['24']);
 });
+
+/**
+ * K-GEOH3D36 L5: "ổ khóa bật là đoán trúng". HKN-16 hỏi d(O, (SBC)) = 2,4 cm. Ở Khám phá em đặt AB bằng số đang đoán rồi
+ * đo AB: đoán trúng thì AB (chính số em vừa gõ) bị khóa, đoán sai thì hiện số. Kỳ vọng đúng: hai lần đối xử như nhau.
+ * Đang lộ nên đánh dấu `test.fail`; sửa xong thì bỏ dòng đó.
+ */
+test('HKN-16: Đặt theo đề rồi đo lại không cho biết số em đoán có phải đáp số', async ({ page, request }) => {
+  test.fail(true, 'K-GEOH3D36 L5: số đo trùng đáp số bị khóa trên hình đã đổi, thành phép thử đoán');
+  const locked: boolean[] = [];
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
+  await signIn(page, request);
+  for (const guess of ['2,64', '2,4']) {
+    await gotoWorkspace(page, `${P}0316`);
+    expect((await snap(page)).lock).toBe('locked');
+    await page.getByTestId(tid('viewer', 'bar', 'explore')).click();
+    await tapPoint(page, 'A');
+    await tapPoint(page, 'B');
+    await expect(page.getByTestId(tid('viewer', 'given', 'target'))).toHaveText('AB =');
+    await page.getByTestId(tid('viewer', 'given', 'value')).fill(guess);
+    await page.getByTestId(tid('viewer', 'given', 'add')).click();
+    await expect(page.getByTestId(tid('viewer', 'given', 'facts'))).toContainText(`AB = ${guess}`);
+    await page.getByTestId(tid('viewer', 'bar', 'params')).click(); // đóng bảng để chạm hình
+    await tool(page, 'length');
+    const n = (await snap(page)).measures.length;
+    await tapPoint(page, 'A');
+    await tapPoint(page, 'B');
+    await expect.poll(async () => (await snap(page)).measures.length).toBe(n + 1);
+    locked.push((await snap(page)).measures.at(-1)!.hidden);
+  }
+  expect(locked[1], `đoán sai khóa=${locked[0]}, đoán trúng khóa=${locked[1]}`).toBe(locked[0]);
+});
+
+/**
+ * K-GEOH3D36 L6: nháp sửa tay. Điểm khai `src: 'mid'` không được coi là điểm trượt dù `u` khác 0,5. HKN-03 hỏi
+ * d(A, (SBC)) = a√2/2 = MA khi M là trung điểm SB; sửa `u` thành 0,49 rồi tải lại thì MA hiện `0,71a`. Cần công cụ nhà phát triển.
+ */
+test('HKN-03: nháp sửa tay (trung điểm đặt lệch 0,49) không làm hiện đáp số gần đúng', async ({ page, request }) => {
+  test.fail(true, 'K-GEOH3D36 L6: figureDraft nhận src mid với u bất kỳ');
+  await signIn(page, request);
+  await gotoWorkspace(page, `${P}0303`);
+  await tool(page, 'point');
+  await pickOne(page, { line: ['S', 'B'] }, 0, true);
+  await page.getByTestId('viewer-point-mid').click();
+  await expect.poll(async () => (await snap(page)).points.some((p) => p.name === 'M')).toBe(true);
+  const edit = () =>
+    page.evaluate(() => {
+      const k = Object.keys(localStorage).find((x) => x.startsWith('geo.h3d.draft:'))!;
+      const d = JSON.parse(localStorage.getItem(k)!);
+      d.steps[0].def.u = 0.49;
+      localStorage.setItem(k, JSON.stringify(d));
+    });
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage).some((x) => x.startsWith('geo.h3d.draft:')))).toBe(true);
+  await edit();
+  await gotoWorkspace(page, `${P}0303`);
+  await expect.poll(async () => (await snap(page)).points.some((p) => p.name === 'M')).toBe(true);
+  await tool(page, 'length');
+  await tapPoint(page, 'M');
+  await tapPoint(page, 'A');
+  await expect.poll(async () => (await snap(page)).measures.length).toBe(1);
+  const m = (await snap(page)).measures[0]!;
+  expect(m.hidden, `MA = ${await page.getByTestId(tid('viewer', 'measure', m.id)).textContent()}`).toBe(true);
+});

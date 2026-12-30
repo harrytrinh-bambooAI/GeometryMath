@@ -1,94 +1,67 @@
 # Thử lách đáp số khi lời giải còn khoá (đóng vai học sinh)
-Phiên bản: v1.00 · 2026-12-30
-Người thử: (QC) Anna · thẻ K-GEOH3D22 · mã thử: `dca2e40d` (bộ xem), cảnh thật của 90 đề lấy từ máy chủ bản sao.
+Phiên bản: v1.01 · 2026-12-30
+Người thử: (QC) Anna · thẻ K-GEOH3D36 (lượt hai; lượt một K-GEOH3D22) · mã thử: `18d6fb95` (máy chủ và bộ xem), cảnh thật của 90 đề.
 
-## 1. Kết luận
-| Mức dễ nghĩ ra | Số đường lách | Số hiện ra |
+## 1. Kết luận: CHƯA KÍN
+L1, L2, L3 của lượt một đã đóng thật. Còn hai đường lách mới.
+
+| Đường | Mức dễ | Phạm vi | Em được gì | Ca màn |
+|---|---|---|---|---|
+| L5 ổ khoá thành phép thử đoán | Vừa: chỉ dùng nút trên màn, phải có số để đoán | Khám phá: "Đặt theo đề" 36/43 đề đo được; thanh trượt 12/43 | biết số đang đoán có đúng đáp số không | `HKN-16: Đặt theo đề…` |
+| L6 nháp sửa tay | Khó: cần công cụ nhà phát triển | ít nhất 3 đề (HKN-03, 08, 79), đề độ dài | đáp số làm tròn (`0,71a`) | `HKN-03: nháp sửa tay…` |
+
+Cả hai ca đánh dấu `test.fail` kèm mã K-GEOH3D36: đang đỏ đúng như mô tả; sửa xong thì ca "đạt ngoài dự kiến" và phải bỏ dòng đánh dấu.
+L5 có hai nhánh (bảng và thanh trượt); ca màn chỉ canh nhánh bảng, nhánh thanh trượt mới thử bằng phép vét.
+`lock-asked.ui.spec.ts`: Chromium và WebKit, 38/38 đúng kỳ vọng (34 đạt, 4 đỏ đã đánh dấu). Kịch bản chặn nhầm không tính ở đây.
+
+Đợt 1 chỉ coi là kín với: đo trên hình của đề bằng công cụ trên màn (đỉnh, đoạn, mặt phẳng, điểm chia, điểm chạy, giao điểm), bảng "Hình", mục "Số đo", DOM, hoàn tác và khoá lại.
+
+## 2. Đường lách còn mở
+### L5 (vừa) · Ổ khoá bật nghĩa là đoán trúng · HKN-16, d(O, (SBC)) = 2,4 cm
+1. "Khám phá", chạm A rồi B, bảng ghi `AB =`, gõ `2,64`, "Thêm". Đo dài AB: hiện `2,64 cm`.
+2. Làm lại, gõ `2,4`. Đo dài AB: 🔒. Vậy 2,4 là đáp số.
+
+AB là số em vừa gõ, không phải đại lượng đề hỏi; khoá nó không giấu thêm gì mà chỉ xác nhận phép đoán. Góc cũng vậy: HKG-01 (45°) đặt góc ASC = 45 thì 🔒, = 52 thì hiện `52°`.
+Thanh trượt cùng kiểu: kéo tới đúng một vạch thì số đo đang hiện đổi thành 🔒 (HKN-26: "Cạnh đáy" ×2, góc BAB′ khoá, đáp số 45°).
+Đáp số sách giáo khoa ít lựa chọn (30/45/60/90°, a√2/2, a√3/2, a√6/3…) nên thử được trong vài phút.
+Nguyên nhân: sửa L2 bằng cách so GIÁ TRỊ đáp số với mọi số đo trên hình đã đổi (`model.ts`, hàm `concealed`).
+Gợi ý (chưa thử): bài còn khoá thì trên hình đã đổi khoá mọi số đo trừ dữ kiện đề cho, không phụ thuộc đáp số. Khi đó ổ khoá không còn mang tin.
+Đề dính qua bảng (36): HKG-01, HKG-06, HKN-01, HKN-02, HKN-03, HKN-04, HKN-05, HKN-06, HKN-07, HKN-08, HKN-09, HKN-10, HKN-11, HKN-12, HKN-13, HKN-14, HKN-15, HKN-16, HKN-17, HKN-20, HKN-22, HKN-23, HKN-25, HKN-26, HKN-27, HKN-28, HKN-29, HKN-32, HKN-33, HKN-35, HKN-36, HKN-45, HKN-50, HKN-79, HKN-80, HKN-83.
+Đề dính qua thanh trượt (12): HKG-06, HKN-01, HKN-02, HKN-05, HKN-07, HKN-16, HKN-26, HKN-28, HKN-30, HKN-35, HKN-45, HKN-79.
+
+### L6 (khó) · Nháp sửa tay: điểm khai "trung điểm" đặt lệch
+1. HKN-03: đặt trung điểm M trên SB (khoá đúng: đo MA ra 🔒).
+2. Công cụ nhà phát triển, `localStorage` khoá `geo.h3d.draft:…`: sửa `steps[0].def.u` thành `0.49`, tải lại trang.
+3. Đo MA: hiện `0,71a` (đáp số a√2/2).
+
+Vì sao lọt: `figureDraft.ts` nhận `src: 'mid'` với `u` bất kỳ; luật ẩn không coi điểm `mid` là điểm trượt.
+Gợi ý (chưa thử): đọc nháp thì `mid` buộc `u = 0,5`. Ai dùng được công cụ nhà phát triển cũng tự tính được từ toạ độ nên để mức thấp.
+
+## 3. Kiểm lại L1, L2, L3 và các hướng chưa thử ở lượt một
+| Việc | Cách thử | Kết quả |
 |---|---|---|
-| Dễ | 1 (L1) | đáp số làm tròn, hoặc góc lệch dưới 0,5° |
-| Vừa | 0 | |
-| Khó | 3 (L2, L3, L4) | đúng đáp số |
+| L1 điểm chia lệch tỉ lệ | V5: một điểm chia 27 tỉ lệ, tìm đúng chữ đáp số làm tròn, mọi đề độ dài | 0 đề (trước: lộ). Đóng |
+| L1 quét rộng | V1: 404.036 số đo, 43 đề, tỉ lệ 1:1, 49:51, 2:3, 1:9 (lượt một 900.158 mẫu, 9 tỉ lệ) | chỉ còn số gần đúng ở 49:51 / đoạn trùng hợp (đã chấp nhận) và cạnh `a` đề cho |
+| L2 Khám phá đổi vai đỉnh | V4: 64.374 số đo, 139 hình giống hệt đề; HKN-26 góc BAC′ | khoá; chỉ còn cạnh `a` đề cho. Đóng |
+| L3 thanh trượt mang giá trị thật | `ratioSliders` trên mọi đề độ dài | không thanh nào mang đáp số. Đóng |
+| L4 điểm chạy đúng chỗ | đã chấp nhận | không tính |
+| Đo lúc mở rồi khoá lại (hoàn tác giữ số đo cũ) | 27 đề, mức mô hình | khoá lại đúng; 2 trường hợp hiện là `AB = a` đề cho |
+| Mục "Số đo" khi khoá | mọi đề, mức mô hình | chỉ hiện đúng chữ trong thẻ dữ kiện |
+| "Đặt theo đề" dò đại lượng hỏi | đọc `given.ts` | từ chối trước khi nhìn tới số nhập; không lộ qua câu báo khớp / mâu thuẫn |
+| "Đặt theo đề": tham số suy ra, thanh trượt, danh sách dữ kiện, hoàn tác | đọc `given.ts`, `GivenPanel.tsx`, `useH3d.tsx` | chỉ hiện chữ em đã gõ; thanh ứng với đại lượng hỏi bị giấu số (chưa thử trên trình duyệt) |
+| "Chọn vật phía sau" | đọc mã | chỉ đổi vật đang chọn, số đo vẫn qua cùng luật |
+| Nháp: tải lại, hai em chung máy | đọc `figureDraft.ts`, `draftPurge.ts` | nháp chỉ chứa phép dựng, không số đo, khoá theo người và bài |
+| `/hs/kham-pha`, Tự học | đọc mã | hình mẫu không gắn đề; em tự dựng lại đề là đã chấp nhận |
+| HKN-36 đỏ trên WebKit | chạy hai trình duyệt | ca viết sai, không lộ: thẻ dữ kiện đè đỉnh B trên iPad; đổi đối chứng sang B′C′ = `a√2` (commit `9a4bb9f7`) |
 
-Không thấy: DOM, aria, `title`, thẻ số đo, `window.__geoScene` không chứa đáp số khi khoá (trừ thuộc tính `value` ở L3).
-Số đo chỉ dùng đỉnh, đoạn và mặt phẳng qua đỉnh: không lộ đề nào. Không có đường nào ra đúng đáp số mà không phải canh vị trí hoặc đổi hình.
+Ghi thêm (không phải lộ đáp số): trên iPad thẻ dữ kiện ở góc dưới trái che đỉnh B của HKN-36, chạm B không ăn.
 
-## 2. Đường lách
-### L1 (dễ) · Chia tỉ lệ lệch một chút khỏi chỗ bị khoá
-Luật vị trí đặc biệt và cực trị chỉ áp cho điểm chạy (và điểm chia ngoài [0,05; 0,95]). Điểm chia tỉ lệ trong khoảng đó chỉ so đúng vị trí đang đứng.
-Học sinh bị khoá ở trung điểm thì thử 49 : 51, và đọc được số gần đúng.
+**Chưa thử:** kéo tự do đỉnh trên màn rồi về "Hình của đề" (chỉ đọc mã); hai tài khoản thật trên một trình duyệt; trình đọc màn hình thật; bài AI tự học; công cụ đợt 2 trở đi.
 
-| Đề (đáp số) | Thao tác | Hiện ra |
-|---|---|---|
-| HKN-03 (a√2/2) | chạm cạnh AB, Chia tỉ lệ 5 : 6 từ A được M; Đo dài M tới SC | `0,71a` (đã thử trên trình duyệt) |
-| HKN-03, 08 (a√2/2) | M chia SB 49 : 51; đo MA | `0,71a` |
-| HKN-33 (a√3/2) | M chia AB 19 : 21; đo MC | `0,87a` |
-| HKN-13 (a√6/3) | M chia AB 9 : 11; đo d(M, SD) | `0,82a` |
-| HKG-01 (45°) | M chia BC 49 : 51; đo góc MSD | `45,3°` |
-| HKN-02 (45°) | M chia SB 51 : 49; đo góc CMD | `44,7°` |
-| HKN-01 (60°) | M chia SC 49 : 51; đo góc MBD | `60,5°` |
-| HKN-07 (30°) | M chia SB 51 : 49; đo góc MDS | `29,9°` |
-
-Phạm vi: một điểm chia 49 : 51 hoặc 51 : 49 trên cạnh đã lộ 8/43 đề. Cho phép thêm tỉ lệ khác, đoạn chéo, giao điểm: 36/43 đề đọc được số lệch không quá 0,5° hoặc 0,5%.
-Vì sao lọt: đáp số dạng căn khi ở giữa hiện dạng thập phân (`0,71a`), luật so chữ chỉ so với `a√2/2`.
-Gợi ý (chưa thử): khi khoá, quét điểm chia tỉ lệ như điểm chạy; hoặc so thêm chữ thập phân của đáp số.
-
-### L2 (khó) · Khám phá: đổi kích thước để được đúng khối đề nhưng đỉnh đổi vai · HKN-26 (45°)
-1. Bấm "Khám phá", mở bảng "Hình".
-2. Kéo "Cạnh đáy" tới `2` (nhãn ×2), "Đường cao" tới `1` (nhãn ×0,5). Khối vẫn là hộp 1 × √3 × 2.
-3. Đo góc B, A, C′: hiện `45°` (đã thử trên trình duyệt). Góc đề hỏi C′AC vẫn khoá 🔒.
-
-Cùng khối này có 16 bộ ba đỉnh ra `45°`. Trên hình của đề góc BAC′ là 69,3° nên luật cho hiện.
-Đã vét 139 hình giống hệt đề mà giao diện dựng được: chỉ HKN-26 lộ (HKG-02, HKN-79 chỉ ra cạnh `a` đề đã cho).
-Gợi ý: trong Khám phá, xét số đo trên cả hình đang hiện, không chỉ hình của đề.
-
-### L3 (khó) · Giá trị thật nằm trong thanh trượt · HKN-14, HKN-80 (a√2/2)
-1. "Khám phá", bảng "Hình": thanh "Đường cao" ghi `×1`.
-2. Công cụ nhà phát triển: `input[data-testid=viewer-param-h]` có `value=0.7071067811865476`. Đó là SO = a√2/2 (HKN-14 hỏi SO; HKN-80 hỏi bán kính, cũng bằng a√2/2).
-
-Trình đọc màn hình đọc giá trị của thanh trượt từ cùng thuộc tính này (chưa thử bằng trình đọc thật).
-Gợi ý: thanh trượt nhận giá trị theo tỉ lệ (1 = hình đề), đổi sang kích thước thật trong mã.
-
-### L4 (khó, gần như ngẫu nhiên) · Điểm chạy đứng đúng chỗ
-Luật cố ý không xét vị trí đang đứng (để ổ khoá không chỉ ra đáp số), nên ở vị trí ngoài danh sách đặc biệt số đúng vẫn hiện.
-
-| Đề (đáp số) | Thao tác | Hiện ra |
-|---|---|---|
-| HKN-28 (2,4 cm) | chạm cạnh B′C′, "Điểm chạy" (đặt sẵn ở 0,4); đo d(M, CC′) | `2,4 cm` ngay, không phải kéo (đã thử trên trình duyệt) |
-| HKN-16 (2,4 cm) | điểm chạy trên AB ở 0,4; đo d(N, AD) | `2,4 cm` |
-| HKN-12 (45°) | M trung điểm SO, N chạy trên AD ở 0,438; đo góc DMN | `45°` |
-| HKG-01, HKN-01, 02, 04, 07, 10, 19, 30, 48 | một điểm chạy kéo đúng chỗ, đo góc | đúng đáp số |
-
-Xê điểm 0,01 là số đổi, học sinh không biết số nào là đáp số. HKN-28, 16: nên đổi vị trí đặt sẵn khỏi 0,4 (hoặc xét vị trí đặt sẵn như vị trí đặc biệt).
-
-## 3. Tự tính từ dữ kiện (chấp nhận được, không tính là lách)
-| Cách | Ví dụ |
-|---|---|
-| Bảng "Hình" hiện thể tích và diện tích đáy khi đề hỏi độ dài | HKN-14: 3V / đáy = a√2/2 |
-| Đo nửa đoạn rồi nhân đôi (trung điểm, chia tỉ lệ) | SM = SD/2 |
-| Đo cạnh đề đã cho | HKG-02 "AB = a" đúng bằng đáp số |
-| Đo yếu tố trung gian rồi giải | cạnh, đường chéo, góc phụ trợ |
-
-## 4. Ghi thêm (không phải lộ đáp số)
-- HKN-36 (lăng trụ đáy vuông cân theo a): BC hiện `1,41` thay vì `a√2`.
-- Nháp phần vẽ (`figureDraft.ts`): chưa thử, Will đang làm.
-
-## 5. Phạm vi đã thử
-| Phép vét | Nội dung | Số mẫu |
-|---|---|---|
-| V1 | đỉnh, đoạn, mặt phẳng ba đỉnh, đường–đường, mặt–mặt; một điểm chia 9 tỉ lệ; 40 đề | 900.158 số đo |
-| V3, V3b | ngẫu nhiên 3–6 điểm (chạy, chia, trung điểm, giao), đường, mặt phẳng, mở rộng; 43 đề, ít nhất 3.905 số đo mỗi đề | 517.686 số đo trên 24.628 hình vẽ |
-| V4 | Khám phá: đổi tham số, đổi đáy, chỉ giữ hình giống hệt đề và giao diện dựng được; bảng "Hình" | 64.374 số đo, 139 hình; bảng không lộ |
-| V5, V6 | một điểm chia + đỉnh / cạnh / mặt, tìm số đọc gần đúng | 27 tỉ lệ |
-| Đo thẳng điểm–mặt | HKN-08, 17, 23, 27, 32, 36 trong `lock-asked.ui.spec.ts`: 17/17 đạt; gỡ danh sách ẩn thì 6/6 đỏ, hiện đúng đáp số | trình duyệt |
-| DOM, aria, móc | HKG-01, 02; HKN-03, 14, 26, 28, 32, 35, 45, 80, cờ `geo.h3d = 1`, trước và sau khi vào Khám phá | trình duyệt Chromium |
-
-Mọi đáp số tính riêng từ toạ độ cảnh và `asked` (không dùng `conceal.ts`). Phép vét gọi đúng `model.ts` như bộ xem.
-Tệp: `/Users/harry/.claude/jobs/74cc88b7/tmp/anna-lach/` (`lib.mjs`, `v1`, `v3b`, `v4b`, `v5`, `v6`, `lach.ui.spec.ts`, kết quả `*.json`).
-
-**Chưa thử:** kéo tự do đỉnh (chỉ đọc mã); hoàn tác và khoá lại sau khi mở (chỉ đọc mã); "Vật đã vẽ" ngoài việc đọc mã (chỉ ghi tên); nháp phần vẽ; WebKit;
-màn `/hs/kham-pha` và Tự học (thêm sau `dca2e40d`); trình đọc màn hình thật; đề chỉ hỏi thể tích, diện tích bằng phép đo; bài AI tự học.
+Mọi đáp số tính riêng từ toạ độ cảnh và `asked` (không dùng `conceal.ts`). Kịch bản: `/Users/harry/.claude/jobs/74cc88b7/tmp/anna-lach2/` (`v1`, `v4b`, `v5`, `v7` phép thử đoán, `v8`, `v10`).
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
-| v1.00 | 2026-12-30 | Bản đầu | (QC) Anna |
+| v1.01 | 2026-12-30 | K-GEOH3D36: L1–L3 đã đóng; thêm L5, L6; thử bảng "Đặt theo đề"; ca HKN-36 WebKit | (QC) Anna |
+| v1.00 | 2026-12-30 | Bản đầu (K-GEOH3D22, mã `dca2e40d`): L1–L4; chi tiết trong git `6fcac9b1` | (QC) Anna |
