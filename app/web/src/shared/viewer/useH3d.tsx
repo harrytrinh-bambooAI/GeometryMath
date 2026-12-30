@@ -93,15 +93,25 @@ export function useH3d(readOnly: boolean, template: boolean) {
 
   const tap = (h: H3dHost, rm: RenderModel, x: number, y: number) => {
     const tool = armed ? action(armed) : null;
-    const hit = pick(rm, x, y, { points: true, lines: true, faces: armed !== 'point', surfaces: !tool, planes: armed !== 'extend' });
-    const t = hit?.target ?? null;
+    const opt = { points: true, lines: true, faces: armed !== 'point', surfaces: !tool, planes: armed !== 'extend' };
+    let hit = pick(rm, x, y, { ...opt, seen: true });
+    let t = hit?.target ?? null;
     if (tool) {
+      // công cụ đang chờ đúng loại vật: vật đang thấy không hợp thì lấy vật hợp ở ngay chỗ đó (cạnh khuất, mặt đáy)
+      if (t && !tool.accepts(picked, t)) {
+        const seen = t;
+        const other = pick(rm, x, y, { ...opt, faces: false });
+        const behind = other && tool.accepts(picked, other.target) ? other.target : stackAt(rm, x, y, seen).find((s) => tool.accepts(picked, s));
+        hit = behind === other?.target ? other : hit;
+        t = behind ?? null;
+      }
       if (!t || !tool.accepts(picked, t)) return;
       if (armed === 'point') {
         h.openPointMenu(t.id, hit!.t ?? 0.5);
         return reset();
       }
-      const next = [...picked.filter((p) => p.id !== t.id || p.kind !== t.kind), t];
+      const got = t;
+      const next = [...picked.filter((p) => p.id !== got.id || p.kind !== got.kind), got];
       if (next.length < tool.steps.length) return setPicked(next);
       return run(h, armed!, next);
     }

@@ -1,7 +1,7 @@
 import { add, dot, scale, sub, type Vec3 } from './geometry.ts';
 import type { Target } from './model.ts';
 import { hitSurface } from './quadric.ts';
-import { inPoly, nearestOnSegment, type RenderModel } from './render.ts';
+import { inPoly, nearestOnSegment, type RenderModel, type RFace } from './render.ts';
 
 /**
  * Chạm trúng đối tượng nào (BR-GEO-146): điểm, đường, mặt phẳng dựng thêm (dù nằm trong hay sau khối), mặt của khối,
@@ -16,9 +16,16 @@ export interface PickOptions {
   planes?: boolean;
   /** Thân và đáy của nón, trụ, cầu (chỉ công cụ Chọn). */
   surfaces?: boolean;
+  /**
+   * Theo thứ đang thấy (công cụ đợt 1): điểm, cạnh khuất chỉ thắng mặt đang thấy khi chạm thật sát, và trong các mặt
+   * chồng nhau thì chọn mặt gần mắt nhất ngay tại chỗ chạm.
+   */
+  seen?: boolean;
 }
 export const POINT_RADIUS = 18;
 export const LINE_RADIUS = 11;
+export const HIDDEN_POINT = 9;
+export const HIDDEN_LINE = 5;
 
 export interface Hit {
   target: Target;
@@ -26,25 +33,64 @@ export interface Hit {
   t?: number;
 }
 
-export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = { points: true, lines: true, faces: true }): Hit | null {
-  if (opt.points !== false) {
-    let best: { name: string; d: number; depth: number } | null = null;
-    for (const p of rm.points) {
-      const d = Math.hypot(p.x - x, p.y - y);
-      if (d > POINT_RADIUS) continue;
-      if (!best || d < best.d - 0.5 || (Math.abs(d - best.d) <= 0.5 && p.depth > best.depth)) best = { name: p.name, d, depth: p.depth };
-    }
-    if (best) return { target: { kind: 'point', id: best.name } };
+type Reach = 'seen' | 'hidden' | 'all';
+
+function pointAt(rm: RenderModel, x: number, y: number, reach: Reach, radius: number): Hit | null {
+  let best: { name: string; d: number; depth: number } | null = null;
+  for (const p of rm.points) {
+    const d = Math.hypot(p.x - x, p.y - y);
+    if (d > radius || (reach !== 'all' && p.hidden !== (reach === 'hidden'))) continue;
+    if (!best || d < best.d - 0.5 || (Math.abs(d - best.d) <= 0.5 && p.depth > best.depth)) best = { name: p.name, d, depth: p.depth };
   }
-  if (opt.lines !== false) {
-    let best: { id: string; d: number; t: number; rank: number } | null = null;
-    for (const l of rm.lines) {
-      const { t, d } = nearestOnSegment(l.a, l.b, x, y);
-      if (d > LINE_RADIUS) continue;
-      const rank = l.kind === 'extended' ? 1 : 0;
-      if (!best || d < best.d - 1 || (Math.abs(d - best.d) <= 1 && rank < best.rank)) best = { id: l.id, d, t, rank };
-    }
-    if (best) return { target: { kind: 'line', id: best.id }, t: best.t };
+  return best && { target: { kind: 'point', id: best.name } };
+}
+
+function lineAt(rm: RenderModel, x: number, y: number, reach: Reach, radius: number): Hit | null {
+  let best: { id: string; d: number; t: number; rank: number } | null = null;
+  for (const l of rm.lines) {
+    const { t, d } = nearestOnSegment(l.a, l.b, x, y);
+    if (d > radius) continue;
+    if (reach !== 'all' && l.runs.some((r) => r.hidden && t >= r.from && t <= r.to) !== (reach === 'hidden')) continue;
+    const rank = l.kind === 'extended' ? 1 : 0;
+    if (!best || d < best.d - 1 || (Math.abs(d - best.d) <= 1 && rank < best.rank)) best = { id: l.id, d, t, rank };
+  }
+  return best && { target: { kind: 'line', id: best.id }, t: best.t };
+}
+
+/** Điểm khuất được đặt tay đúng vào: thua nét đang thấy chỉ khi nét đó gần chỗ chạm hơn hẳn (điểm đứng trước đường). */
+function buried(rm: RenderModel, x: number, y: number, lines: boolean): Hit | null {
+  const hit = pointAt(rm, x, y, 'hidden', HIDDEN_POINT);
+  if (!hit || !lines) return hit;
+  const p = rm.points.find((q) => q.name === hit.target.id)!;
+  return lineAt(rm, x, y, 'seen', Math.hypot(p.x - x, p.y - y) - 1) ? null : hit;
+}
+
+/** Độ sâu của mặt tại đúng chỗ (x, y): nội suy trong tam giác chứa nó (chiếu song song nên tuyến tính trên màn). */
+function depthAt(f: RFace, x: number, y: number): number {
+  for (const [i, j, k] of f.tris) {
+    const [a, b, c] = [f.pts[i]!, f.pts[j]!, f.pts[k]!];
+    const den = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
+    if (Math.abs(den) < 1e-9) continue;
+    const u = ((x - a.x) * (c.y - a.y) - (c.x - a.x) * (y - a.y)) / den;
+    const v = ((b.x - a.x) * (y - a.y) - (x - a.x) * (b.y - a.y)) / den;
+    if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue;
+    return f.depths[i]! * (1 - u - v) + f.depths[j]! * u + f.depths[k]! * v;
+  }
+  return f.depth;
+}
+
+export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = { points: true, lines: true, faces: true }): Hit | null {
+  const points = opt.points !== false;
+  const lines = opt.lines !== false;
+  if (opt.seen) {
+    // vật đang thấy trước; vật khuất chỉ khi đặt tay đúng nó mà không có nét thấy nào sát ngay đó
+    const hit =
+      (points ? (pointAt(rm, x, y, 'seen', POINT_RADIUS) ?? buried(rm, x, y, lines)) : null) ??
+      (lines ? (lineAt(rm, x, y, 'seen', LINE_RADIUS) ?? lineAt(rm, x, y, 'hidden', HIDDEN_LINE)) : null);
+    if (hit) return hit;
+  } else {
+    const hit = (points ? pointAt(rm, x, y, 'all', POINT_RADIUS) : null) ?? (lines ? lineAt(rm, x, y, 'all', LINE_RADIUS) : null);
+    if (hit) return hit;
   }
   // đường tròn, xích đạo của mặt cầu dựng thêm (đợt 2): mảnh nên đứng trước mặt, sau điểm và đường
   if (opt.surfaces) {
@@ -70,9 +116,10 @@ export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = {
       const rank = f.kind === 'plane' ? 0 : f.kind === 'face' ? 1 : 2;
       const [cx, cy] = areaCentroid(f.pts, f.tris);
       const size = Math.sqrt(Math.max(area2(f.pts), 1));
-      const score = Math.hypot(x - cx, y - cy) / size;
-      if (!best || rank < best.rank || (rank === best.rank && (score < best.score - 0.02 || (Math.abs(score - best.score) <= 0.02 && f.depth > best.depth)))) {
-        best = { id: f.id, score, depth: f.depth, rank };
+      const score = opt.seen ? 0 : Math.hypot(x - cx, y - cy) / size;
+      const depth = opt.seen ? depthAt(f, x, y) : f.depth;
+      if (!best || rank < best.rank || (rank === best.rank && (score < best.score - 0.02 || (Math.abs(score - best.score) <= 0.02 && depth > best.depth)))) {
+        best = { id: f.id, score, depth, rank };
       }
     }
     if (best) return { target: { kind: 'face', id: best.id } };
@@ -81,6 +128,8 @@ export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = {
     const id = pickSurface(rm, x, y);
     if (id) return { target: { kind: 'face', id } };
   }
+  // không có gì đang thấy ở đó: vật khuất nhận cả vùng chạm bình thường
+  if (opt.seen) return (points ? pointAt(rm, x, y, 'hidden', POINT_RADIUS) : null) ?? (lines ? lineAt(rm, x, y, 'hidden', LINE_RADIUS) : null);
   return null;
 }
 
@@ -99,7 +148,7 @@ export function stackAt(rm: RenderModel, x: number, y: number, first: Target): T
       return d > LINE_RADIUS ? [] : [{ id: l.id, depth: dot(add(l.a3, scale(sub(l.b3, l.a3), t)), eye) }];
     });
   } else {
-    found = [...rm.faces.filter((f) => inPoly(f.pts, x, y)), ...surfaceHits(rm, x, y).map((h) => ({ id: h.id, depth: h.near }))];
+    found = [...rm.faces.filter((f) => inPoly(f.pts, x, y)).map((f) => ({ id: f.id, depth: depthAt(f, x, y) })), ...surfaceHits(rm, x, y).map((h) => ({ id: h.id, depth: h.near }))];
   }
   const rest = found.filter((f) => f.id !== first.id).sort((a, b) => b.depth - a.depth);
   return [first, ...rest.map((f) => ({ kind: first.kind, id: f.id }))];

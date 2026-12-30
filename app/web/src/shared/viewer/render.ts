@@ -4,7 +4,7 @@ import { allFaces, allLines, allPoints, type FaceKind, type FigureState, type Li
 import { circleRuns } from './circles.ts';
 import { circleAt, curveRuns, occludingSurfaces, silhouette, surfaceRuns } from './quadric.ts';
 import type { Surface } from './solids.ts';
-import { hiddenRatio, occludersOf, segmentRuns, styleOf, type LineStyle, type Run } from './visibility.ts';
+import { hiddenRatio, isHidden, occludersOf, segmentRuns, styleOf, type LineStyle, type Run } from './visibility.ts';
 
 /**
  * Mô hình vẽ: chiếu mọi đối tượng lên màn hình và tính nét đứt. Thuần (không DOM) nên dùng chung cho SVG, cho chọn
@@ -19,6 +19,8 @@ export interface RPoint extends P2 {
   pos: Vec3;
   user: boolean;
   depth: number;
+  /** Bị mặt của khối che. */
+  hidden: boolean;
 }
 export interface RLine {
   id: string;
@@ -40,6 +42,8 @@ export interface RFace {
   pts: P2[];
   tris: Array<[number, number, number]>;
   depth: number;
+  /** Độ sâu từng đỉnh, để biết mặt nào gần mắt tại đúng chỗ chạm. */
+  depths: number[];
   area: number;
 }
 export interface RTrace {
@@ -79,7 +83,8 @@ export interface RenderModel {
   axes: Array<{ axis: 'x' | 'y' | 'z'; from: P2; to: P2 }>;
 }
 
-export function buildRender(s: FigureState, view: ViewState, w: number, h: number): RenderModel {
+/** `plain`: cách vẽ trước công cụ đợt 1 (cờ tắt): mặt cong chỉ là nét đường tròn, không che cạnh. */
+export function buildRender(s: FigureState, view: ViewState, w: number, h: number, plain = false): RenderModel {
   const proj = makeProjector(view, w, h, s.base.center, s.base.radius);
   const pr = (p: Vec3): P2 => {
     const q = proj.project(p);
@@ -88,11 +93,11 @@ export function buildRender(s: FigureState, view: ViewState, w: number, h: numbe
   const occ = occludersOf(s.base.faces.map((f) => f.poly));
   const ref = s.base.radius;
   // mặt cong chỉ che khi hình không có mặt phẳng nào (cầu ngoại tiếp không làm lập phương thành nét đứt)
-  const curved = occludingSurfaces(s.base.surfaces, s.base.faces.length);
+  const curved = plain ? [] : occludingSurfaces(s.base.surfaces, s.base.faces.length);
   const runsOf = (a: Vec3, b: Vec3): Run[] => (curved.length ? surfaceRuns(a, b, proj.eye, curved) : segmentRuns(a, b, proj.eye, occ, ref));
   const points = allPoints(s).map((p) => {
     const q = proj.project(p.pos);
-    return { name: p.name, pos: p.pos, user: p.user, x: q.x, y: q.y, depth: q.depth };
+    return { name: p.name, pos: p.pos, user: p.user, x: q.x, y: q.y, depth: q.depth, hidden: isHidden(p.pos, proj.eye, occ, ref) };
   });
   const lines = allLines(s).map((l): RLine => {
     const runs = runsOf(l.a, l.b);
@@ -112,8 +117,9 @@ export function buildRender(s: FigureState, view: ViewState, w: number, h: numbe
   });
   const faces = allFaces(s).map((f): RFace => {
     const pts = f.poly.map(pr);
-    const depth = f.poly.reduce((acc, p) => acc + proj.project(p).depth, 0) / f.poly.length;
-    return { id: f.id, label: f.label, kind: f.kind, pts, tris: triangulate(f.poly), depth, area: polygonArea(f.poly) };
+    const depths = f.poly.map((p) => proj.project(p).depth);
+    const depth = depths.reduce((acc, d) => acc + d, 0) / depths.length;
+    return { id: f.id, label: f.label, kind: f.kind, pts, tris: triangulate(f.poly), depth, depths, area: polygonArea(f.poly) };
   });
   const traces = s.planes.flatMap((p) =>
     p.traces.map((t) => ({ id: t.id, plane: t.plane, face: t.face, a: pr(t.a), b: pr(t.b), runs: runsOf(t.a, t.b) })),
