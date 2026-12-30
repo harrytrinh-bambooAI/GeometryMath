@@ -58,15 +58,6 @@ test('đề cho r, l thì không có thanh trượt h; bán kính đang khóa kh
   assert.equal(sliders({ k: 'sphere', r: 2 }, true)[0]!.text, null);
 });
 
-test('thể tích, diện tích khi khóa đi qua concealsQuantity', () => {
-  const given = { ...solid(HKG01), unit: { symbol: 'a', value: 1 }, hiddenMeasures: [{ kind: 'vol' as const }] };
-  const s = initialState(given, 'locked');
-  const rows = Object.fromEntries(quantities(given, s.base.conceal, 'locked').map((r) => [r.key, r.text]));
-  assert.equal(rows.volume, null);
-  assert.equal(rows.base, 'a²');
-  assert.equal(quantities(given, s.base.conceal, 'open')[0]!.text, 'a³/3');
-});
-
 test('mọi thẻ hình và kiểu đáy dựng được; đổi đáy cùng số cạnh vẫn một loại', () => {
   for (const c of SOLID_CARDS) assert.ok(buildSolid(c.spec).ok, c.code);
   for (const b of BASE_SHAPES) assert.ok(buildSolid({ k: 'pyramid', base: b.base, h: 2, foot: 'center' }).ok, b.code);

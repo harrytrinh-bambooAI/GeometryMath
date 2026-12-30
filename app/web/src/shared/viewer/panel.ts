@@ -40,8 +40,24 @@ export interface Quantity {
   /** null: đang khóa. */
   text: string | null;
 }
-/** Thể tích, diện tích của khối. Khi khóa, đại lượng nào `concealsQuantity` bảo giấu thì không định dạng ra chuỗi. */
-export function quantities(solid: ViewerSolid, conceal: Concealment, lock: LockState): Quantity[] {
+/** Thẻ dữ kiện cho sẵn thể tích, diện tích: "V = a³", "Sxq = 3a²", "Stp = …", "Sđáy = …". */
+const GIVEN: ReadonlyArray<[Quantity['key'], string, RegExp]> = [
+  ['volume', 'Thể tích', /^\s*V\s*=\s*(.+)$/],
+  ['base', 'Diện tích đáy', /^\s*S\s*_?(?:đáy|đ)\s*=\s*(.+)$/],
+  ['lateral', 'Diện tích xung quanh', /^\s*S\s*_?xq\s*=\s*(.+)$/],
+  ['total', 'Diện tích toàn phần', /^\s*S\s*_?tp\s*=\s*(.+)$/],
+];
+/**
+ * Thể tích, diện tích của khối. Bài còn khóa thì không tính ra số nào, kể cả hình đã đổi trong Khám phá (biết tỉ lệ
+ * ×k là suy ngược ra hình của đề); chỉ đại lượng đề đã cho (thẻ dữ kiện) được ghi lại đúng như đề.
+ */
+export function quantities(solid: ViewerSolid, conceal: Concealment, lock: LockState, chips: readonly string[] = []): Quantity[] {
+  if (lock === 'locked') {
+    return GIVEN.flatMap(([key, label, re]) => {
+      const text = chips.map((c) => re.exec(c)?.[1]).find(Boolean);
+      return text && !concealsQuantity(conceal, key) ? [{ key, label, text }] : [];
+    });
+  }
   const m = measureBody(solid);
   if (!m) return [];
   const ball = !solid.faces.length && solid.surfaces?.[0]?.kind === 'sphere';
@@ -53,8 +69,7 @@ export function quantities(solid: ViewerSolid, conceal: Concealment, lock: LockS
   ] as const;
   return rows.flatMap(([key, label, value, dim]) => {
     if (value === null) return [];
-    const hidden = lock === 'locked' && concealsQuantity(conceal, key);
-    return [{ key, label, text: hidden ? null : formatMeasure(value, dim, solid.unit, solid.unitSuffix) }];
+    return [{ key, label, text: formatMeasure(value, dim, solid.unit, solid.unitSuffix) }];
   });
 }
 

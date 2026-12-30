@@ -95,6 +95,55 @@ export function makeProjector(view: ViewState, w: number, h: number, center: Vec
   };
 }
 
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+/** Nhãn đỉnh: chữ rộng `w`×`h`, lệch (dx, dy) px so với điểm `at` (điểm co giãn theo zoom, chữ thì không). */
+export interface FitLabel {
+  at: { x: number; y: number };
+  dx: number;
+  dy: number;
+  w: number;
+  h: number;
+}
+/**
+ * Căn hình vào khung w×h (UX mục 12). `shape` và `at` là px tính từ tâm khung khi zoom = 1, không dời. Hình vừa phần
+ * khung trừ lề; nhãn nào chạm mép hoặc nút (`obstacles`) thì dời trái, chưa đủ thì thu nhỏ từng 4 %. Góc xoay giữ nguyên.
+ */
+export function fitView(
+  shape: ReadonlyArray<{ x: number; y: number }>,
+  labels: readonly FitLabel[],
+  obstacles: readonly Rect[],
+  w: number,
+  h: number,
+  view: ViewState,
+): ViewState {
+  if (!shape.length || w <= 0 || h <= 0) return view;
+  const side = w <= 420 ? 30 : 60;
+  const xs = shape.map((p) => p.x);
+  const ys = shape.map((p) => p.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  let zoom = clampZoom(Math.min((w - 2 * side) / Math.max(x1 - x0, 1), (h - 66) / Math.max(y1 - y0, 1)));
+  for (;;) {
+    const panX = (-zoom * (x0 + x1)) / 2;
+    const panY = (32 - 34) / 2 - (zoom * (y0 + y1)) / 2;
+    const boxes = labels.map((l) => ({ x: w / 2 + panX + zoom * l.at.x + l.dx - l.w / 2, y: h / 2 + panY + zoom * l.at.y + l.dy - l.h / 2, w: l.w, h: l.h }));
+    // dời trái đủ để nhãn thoát nút và mép phải, miễn không đẩy nhãn khác qua mép trái
+    const over = boxes.map((b) => {
+      const past = obstacles.filter((o) => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h).map((o) => b.x + b.w - o.x + 1);
+      return Math.max(0, b.x + b.w - w, ...past);
+    });
+    const need = Math.max(0, ...over);
+    const room = Math.max(0, Math.min(...boxes.map((b) => b.x), w));
+    const inside = boxes.every((b) => b.x >= 0 && b.y >= 0 && b.y + b.h <= h);
+    if ((inside && need <= room) || zoom <= ZOOM_MIN) return { ...view, zoom, panX: panX - Math.min(need, room), panY };
+    zoom = Math.max(ZOOM_MIN, zoom * 0.96);
+  }
+}
+
 /** Thu phóng quanh điểm (fx, fy) của khung: điểm dưới ngón tay/con trỏ đứng yên. */
 export function zoomAround(view: ViewState, factor: number, fx: number, fy: number, w: number, h: number): ViewState {
   const z = clampZoom(view.zoom * factor);
