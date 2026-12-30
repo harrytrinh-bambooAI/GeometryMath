@@ -6,7 +6,7 @@
  * Vật dựng thêm: `u:<n>`. Đợt 1 có các phép dựng bộ xem đang dùng; đợt sau thêm nhánh vào `Def`, `refsOf`, `evalDef`.
  */
 import { add as plus, enlarge, lerp, lineRelation, planeFrom3, polygonPlane, scale, sub, dist, type Plane, type Vec3 } from './geometry.ts';
-import { buildBase } from './model.ts';
+import { buildBase } from './base.ts';
 import { buildSolid, type SolidSpec, type Surface } from './solids.ts';
 import type { MeasureRef, ViewerSolid } from './types.ts';
 
