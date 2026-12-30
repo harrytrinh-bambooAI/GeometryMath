@@ -16,10 +16,18 @@ function square(at: Vec3, to: Vec3, side: Vec3, size: number): Vec3[] | null {
   return [a, add(a, w), add(at, w)];
 }
 
+/** Diện tích trên màn của ô vuông `q` đặt tại `at` (càng lớn càng dễ thấy). */
+function open(see: (p: Vec3) => { x: number; y: number }, at: Vec3, q: readonly Vec3[]): number {
+  const o = see(at);
+  const [a, b] = [see(q[0]!), see(q[2]!)];
+  return Math.abs((a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x));
+}
+
 /** Một vec-tơ bất kỳ không song song với `u`, ưu tiên hướng `want`. */
 const sideOf = (u: Vec3, ...want: Vec3[]): Vec3 => want.find((w) => norm(cross(u, w)) > 1e-6 * norm(u) * norm(w)) ?? [0, 0, 0];
 
-export function rightMarks(s: FigureState): Vec3[][] {
+/** `see`: phép chiếu lên màn, để chọn phía đặt ô vuông nhìn rõ nhất. */
+export function rightMarks(s: FigureState, see?: (p: Vec3) => { x: number; y: number }): Vec3[][] {
   const size = s.base.radius * 0.09;
   const out: Vec3[][] = [];
   const put = (m: Vec3[] | null) => m && out.push(m);
@@ -49,6 +57,18 @@ export function rightMarks(s: FigureState): Vec3[][] {
       const to = sub(p, H);
       const along = f ? [sub(centroid(f.poly), H), sub(f.poly[0]!, H), sub(f.poly[1]!, H)] : [sub(dist(l!.a, H) > dist(l!.b, H) ? l!.a : l!.b, H)];
       put(square(H, to, sideOf(to, ...along), size));
+    } else if (def.t === 'rightAt') {
+      const [p, at] = [point(def.p), point(def.at)];
+      const f = face(def.on);
+      const l = line(def.on);
+      if (!p || !at || (!f && !l)) continue;
+      const to = sub(p, at);
+      const along = f ? f.poly.map((q) => sub(q, at)) : [sub(dist(l!.a, at) > dist(l!.b, at) ? l!.a : l!.b, at)];
+      // chân trùng điểm sẵn có: chấm và tên điểm đã ở đó nên ô to hơn, và đặt về phía mở rộng nhất trên màn
+      const ways = [...along, ...along.map((v) => scale(v, -1))].filter((v) => norm(cross(to, v)) > 1e-6 * norm(to) * norm(v));
+      const squares = ways.flatMap((v) => square(at, to, v, size * 1.5) ?? []);
+      const boxes = Array.from({ length: squares.length / 3 }, (_, i) => squares.slice(3 * i, 3 * i + 3));
+      put(boxes.reduce<Vec3[] | null>((best, q) => (!best || (see && open(see, at, q) > open(see, at, best)) ? q : best), null));
     } else if (def.t === 'triFoot' && def.what === 'alt') {
       const [p, b, c] = [def.at, def.b, def.c].map(point);
       if (!p || !b || !c) continue;

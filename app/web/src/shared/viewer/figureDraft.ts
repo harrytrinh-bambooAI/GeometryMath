@@ -48,7 +48,7 @@ function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
   // phép dựng theo toạ độ chỉ có ở không gian trống, nơi không lưu nháp: nháp bài học mà có là bị sửa tay
   const t = oneOf<Exclude<Def['t'], OxyzDef['t']>>(
     d.t,
-    ...(['onLine', 'meetLL', 'seg', 'by3', 'extend', 'measure', 'triPoint', 'centroid', 'triFoot', 'foot', 'mirror', 'meetLP', 'commonPerp', 'centerOf', 'lineThrough', 'bisector', 'meetPP', 'planeThrough', 'circleOf', 'sphere', 'sphereOf', 'onSurface', 'generator', 'parallel', 'greatCircle', 'tangentPlane', 'tangentLine', 'touchFrom', 'touchCircle', 'tangentThrough', 'cut'] as const),
+    ...(['onLine', 'meetLL', 'seg', 'by3', 'extend', 'measure', 'triPoint', 'centroid', 'triFoot', 'foot', 'mirror', 'rightAt', 'meetLP', 'commonPerp', 'centerOf', 'lineThrough', 'bisector', 'meetPP', 'planeThrough', 'circleOf', 'sphere', 'sphereOf', 'onSurface', 'generator', 'parallel', 'greatCircle', 'tangentPlane', 'tangentLine', 'touchFrom', 'touchCircle', 'tangentThrough', 'cut'] as const),
   );
   const refs = (x: unknown, max = 64): string[] => {
     need(Array.isArray(x) && x.length <= max);
@@ -92,6 +92,8 @@ function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
       return { t, p: ref(d.p), on: ref(d.on), ...opt('along') };
     case 'mirror':
       return { t, p: ref(d.p), over: ref(d.over) };
+    case 'rightAt':
+      return { t, p: ref(d.p), at: ref(d.at), on: ref(d.on) };
     case 'meetLP':
       return { t, l: ref(d.l), p: ref(d.p) };
     case 'commonPerp':

@@ -142,6 +142,7 @@ function nameOf(doc: Doc, id: Id): string {
   if (d.t === 'seg') return nameOf(doc, d.a) + nameOf(doc, d.b);
   if (d.t === 'by3') return `(${d.p.map((p) => nameOf(doc, p)).join('')})`;
   if (d.t === 'extend') return nameOf(doc, d.of);
+  if (d.t === 'rightAt') return nameOf(doc, d.p) + nameOf(doc, d.at);
   return s.id.replace(':', '');
 }
 function howOf(doc: Doc, s: Step): string {
@@ -166,6 +167,8 @@ function howOf(doc: Doc, s: Step): string {
       return `chân ${{ alt: 'đường cao', med: 'trung tuyến', bis: 'phân giác', bisExt: 'phân giác ngoài' }[d.what]} kẻ từ ${n(d.at)} tới ${n(d.b)}${n(d.c)}`;
     case 'foot':
       return d.along === undefined ? `hình chiếu của ${n(d.p)} lên ${n(d.on)}` : `hình chiếu song song của ${n(d.p)} lên ${n(d.on)} theo ${n(d.along)}`;
+    case 'rightAt':
+      return `góc vuông: hình chiếu của ${n(d.p)} lên ${n(d.on)} là ${n(d.at)}`;
     case 'mirror':
       return `đối xứng của ${n(d.p)} qua ${n(d.over)}`;
     case 'meetLP':
@@ -237,7 +240,7 @@ export const objectRows = (doc: Doc): ObjectRow[] =>
     name: s.def.t === 'measure' ? 'Số đo' : nameOf(doc, s.id),
     how: howOf(doc, s),
     hidden: !!s.hiddenByUser,
-    renamable: s.def.t !== 'measure' && s.def.t !== 'seg' && s.def.t !== 'by3' && s.def.t !== 'extend',
+    renamable: s.def.t !== 'measure' && s.def.t !== 'seg' && s.def.t !== 'by3' && s.def.t !== 'extend' && s.def.t !== 'rightAt',
   }));
 /** Tên điểm hợp lệ: một chữ in hoa, có thể thêm số, chưa dùng. */
 export const validName = (name: string, used: ReadonlySet<string>): boolean => /^[A-Z]\d?$/.test(name) && !used.has(name);

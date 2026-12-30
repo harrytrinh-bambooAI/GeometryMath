@@ -3,8 +3,9 @@ import { test } from 'node:test';
 import { dot, norm, sub, type Vec3 } from './geometry.ts';
 import { labelOffsets } from './labels.ts';
 import { rightMarks } from './marks.ts';
-import { addBuild, addMeasure, allFaces, extendTap, initialState, pointPos, type FigureState, type Outcome } from './model.ts';
+import { addBuild, addMeasure, allFaces, extendTap, initialState, pointPos, withDoc, type FigureState, type Outcome } from './model.ts';
 import type { Def, Id } from './doc.ts';
+import { loadDraft, restoreFigure, saveDraft } from './figureDraft.ts';
 import { buildSolid } from './solids.ts';
 
 const built = buildSolid({ k: 'pyramid', base: { k: 'square', a: 1 }, h: 1, foot: 'center' });
@@ -144,4 +145,19 @@ test('nhãn không đè nhau và không đè lên điểm khác; không chạm t
       const [a, b] = [box(i), box(j)];
       assert.ok(a.x >= b.x + b.w || b.x >= a.x + a.w || a.y >= b.y + b.h || b.y >= a.y + a.h, `${points[i]!.name} đè ${points[j]!.name}`);
     }
+});
+
+test('hạ vuông góc trúng điểm đã có: không thêm điểm, nhớ ô vuông, hình đổi cho chân rời đi thì ô mất', () => {
+  const out = addBuild(open, { t: 'foot', p: id(open, 'point', 'S'), on: face(open, 'ABCD') }, { join: id(open, 'point', 'S') });
+  assert.equal(out.existing, 'O');
+  assert.equal(out.state.userPoints.length, open.userPoints.length);
+  assert.equal(rightMarks(out.state).length, 1);
+  // chân không còn trùng điểm đó (trỏ sang A): tính lại thì ô vuông mất
+  const doc = { ...out.state.doc, steps: out.state.doc.steps.map((x) => (x.def.t === 'rightAt' ? { ...x, def: { ...x.def, at: id(open, 'point', 'A') } } : x)) };
+  assert.equal(rightMarks(withDoc(out.state, doc)).length, 0);
+  // lưu nháp rồi mở lại vẫn còn ô vuông
+  const store = new Map<string, string>();
+  const storage = { length: 0, key: () => null, getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
+  assert.ok(saveDraft('u', 'l', open.given, out.state.doc, storage));
+  assert.equal(rightMarks(restoreFigure(open, loadDraft('u', 'l', open.given, storage)!)).length, 1);
 });

@@ -5,7 +5,7 @@
  * Mã vật của hình gốc: `b:S` (đỉnh), `b:e:SD` (cạnh), `b:f:SAD` (mặt), `b:s:0` (mặt cong), trùng mã của `buildBase`.
  * Vật dựng thêm: `u:<n>`. Đợt 1 có các phép dựng bộ xem đang dùng; đợt sau thêm nhánh vào `Def`, `refsOf`, `evalDef`.
  */
-import { add as plus, enlarge, lerp, lineRelation, planeFrom3, polygonPlane, scale, sub, dist, type Plane, type Vec3 } from './geometry.ts';
+import { add as plus, enlarge, footOnLine, footOnPlane, lerp, lineRelation, planeFrom3, polygonPlane, scale, sub, dist, type Plane, type Vec3 } from './geometry.ts';
 import { buildBase } from './base.ts';
 import { buildSolid, type SolidSpec, type Surface } from './solids.ts';
 import { cutSection } from './cutPlane.ts';
@@ -47,6 +47,8 @@ export type Def =
   /** Hình chiếu lên đường hoặc mặt; có `along`: chiếu song song theo đường đó. */
   | { t: 'foot'; p: Id; on: Id; along?: Id }
   | { t: 'mirror'; p: Id; over: Id }
+  /** Chân đường vuông góc từ `p` xuống `on` trùng điểm `at` đã có: không thêm điểm, chỉ nhớ để vẽ ô vuông. */
+  | { t: 'rightAt'; p: Id; at: Id; on: Id }
   | { t: 'meetLP'; l: Id; p: Id }
   | { t: 'commonPerp'; l1: Id; l2: Id; end: 0 | 1 }
   /** Tâm của mặt, đường tròn hoặc mặt cầu. */
@@ -138,6 +140,8 @@ export function refsOf(def: Def): Id[] {
       return def.along === undefined ? [def.p, def.on] : [def.p, def.on, def.along];
     case 'mirror':
       return [def.p, def.over];
+    case 'rightAt':
+      return [def.p, def.at, def.on];
     case 'meetLP':
       return [def.l, def.p];
     case 'commonPerp':
@@ -359,12 +363,22 @@ function evalDef(self: Id, def: Exclude<Def, Stage4Def | OxyzDef>, done: Readonl
     }
     case 'measure':
       return ok({ kind: 'measure', ref: def.ref });
+    case 'rightAt': {
+      const p = as(0, 'point');
+      const at = as(1, 'point');
+      const on = vals[2]!;
+      if (!p || !at || (on.kind !== 'line' && on.kind !== 'plane')) return fail('parent');
+      const foot = on.kind === 'line' ? footOnLine(p.pos, on.a, sub(on.b, on.a)) : footOnPlane(on.plane, p.pos);
+      // hình đổi làm chân rời khỏi điểm đó, hoặc đoạn suy biến: ô vuông không còn
+      const tol = 1e-6 * Math.max(1, dist(p.pos, at.pos));
+      return dist(foot, at.pos) <= tol && dist(p.pos, at.pos) > tol ? ok({ kind: 'line', a: at.pos, b: p.pos, ext: 'segment' }) : fail('same');
+    }
     default:
       return evalStage2(def, vals, size, self);
   }
 }
 
-type Stage2 = Exclude<Def, Stage4Def | OxyzDef | { t: 'onLine' | 'meetLL' | 'seg' | 'by3' | 'extend' | 'measure' }>;
+type Stage2 = Exclude<Def, Stage4Def | OxyzDef | { t: 'onLine' | 'meetLL' | 'seg' | 'by3' | 'extend' | 'measure' | 'rightAt' }>;
 
 /** Phép dựng đợt 2: phần toán nằm ở `triangle.ts`, `relations.ts`, `meets.ts`, `circles.ts`, `spheres.ts`. */
 function evalStage2(def: Stage2, vals: Val[], size: Size, self: Id): Res {

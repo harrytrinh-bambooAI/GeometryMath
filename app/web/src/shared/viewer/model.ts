@@ -1029,7 +1029,7 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     const same = cur.doc.steps.find((x) => JSON.stringify(x.def) === JSON.stringify(d));
     if (same) return { id: same.id };
     if (refsOf(d).some((r) => !r.startsWith('b:') && !cur.doc.steps.some((x) => x.id === owner(r)))) return { why: 'base-gone' };
-    const made = add(cur.doc, d, d.t === 'seg' ? undefined : newName(cur, d), group);
+    const made = add(cur.doc, d, d.t === 'seg' || d.t === 'rightAt' ? undefined : newName(cur, d), group);
     const r = evaluate(made.doc, cur.given).get(made.id)!;
     if (!r.ok) return { why: r.why };
     if (r.v.kind === 'point') {
@@ -1057,12 +1057,14 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     if ('why' in one) return fail(one.why);
     if (opt.join !== undefined) join(opt.join, one.id);
     if (opt.center) step({ t: 'centerOf', of: one.id });
+    if (def.t === 'foot' && def.along === undefined && existing !== undefined) step({ t: 'rightAt', p: def.p, at: one.id, on: def.on });
   }
   const added = cur.doc.steps.slice(s.doc.steps.length);
   if (!added.length) {
     if (existing === undefined) return { state: s, notice: msg('26') };
     return { state: s, existing, notice: { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` } };
   }
+  const notice: Notice | undefined = existing === undefined ? undefined : { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` };
   // một bước thì không cần nhóm
   if (added.length === 1) {
     const alone = { ...added[0]! };
@@ -1070,7 +1072,9 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     cur = { ...cur, doc: { ...cur.doc, steps: [...s.doc.steps, alone] } };
   }
   const kind = nameGroup(added[0]!.def);
-  return { state: bump(cur), op: kind === 'point' ? 'point' : kind === 'line' || kind === 'other' ? 'line' : 'plane' };
+  const op = kind === 'point' ? 'point' : kind === 'line' || kind === 'other' ? 'line' : 'plane';
+  // chân trùng điểm sẵn có: vẫn nói đó là điểm nào và chọn điểm đó
+  return { state: bump(cur), op, ...(existing !== undefined && def.t === 'foot' ? { existing, notice } : {}) };
 }
 
 /** Đo theo mã vật (góc, nhị diện, bán kính và mọi số đo khác). Không đo được lúc này: giữ nguyên. */
