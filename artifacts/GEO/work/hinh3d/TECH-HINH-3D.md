@@ -1,8 +1,7 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOH3D1 · theo PLAN-HINH-3D v1.01
+Phiên bản: v1.01 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOH3D1, K-GEOH3D9 · theo PLAN-HINH-3D v1.04
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
-
 ## 0. Quyết định chính
 | # | Quyết định | Lí do ngắn |
 |---|---|---|
@@ -12,9 +11,11 @@ Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOH3D1 · theo 
 | Q4 | Khi khoá, quyết định ẩn một số đo dựa trên hình của đề và cách dựng, không dựa trên hình đang kéo. | Nếu dựa trên hình đang kéo, ổ khoá bật lên đúng lúc số chạy tới đáp số, và học sinh đọc được. |
 | Q5 | Giữ SVG cho cả mặt cong. Nét khuất tính bằng nghiệm bậc hai. | Đo được tối đa 9,5 ms mỗi khung ở CPU chậm 6 lần (mục 6.4). |
 | Q6 | Danh sách ẩn do máy chủ suy từ đại lượng đề hỏi, không chờ người soạn hoặc AI ghi tay. | 56/90 đề trong kho đang có danh sách ẩn rỗng (mục 5.1). |
-
+| Q7 | Một bước dựng cho đúng một vật. Lệnh ra nhiều vật (đoạn vuông góc chung) là nhiều bước cùng `group`. | Xoá, đổi tên, tham chiếu từng vật vẫn đơn giản. |
+| Q8 | "Đặt theo đề" coi mỗi dữ kiện là một số đo có giá trị đích, rồi giải số trên `buildSolid`. | Một bộ giải cho mọi khối, không viết công thức từng dạng đề. |
 ## 1. Kiểm lại hiện trạng
-### 1.1 Lỗi đang có, nên sửa trước đợt 1
+### 1.1 Lỗi tìm thấy lúc viết v1.00
+Tình trạng 19:07 ngày 30/12: lỗi 1 đã có mã phía máy chủ (Justin, chưa commit, `make verify` chưa xanh). Lỗi 4 có hàm đúng trong `quadric.ts`, chưa nối. Lỗi 2, 3, 5 chờ H1-08 và H1-06.
 1. **Công cụ đo đang hiện đáp số của một số đề khi bài còn khoá.** `app/server/src/main/resources/geometry/problem-specs.json` có 90 đề; 56 đề có `asked` nhưng `hidden` rỗng. Máy chủ gửi nguyên danh sách đó (`server/content/internal/service/SceneService.java:223`). Trong 56 đề có 15 đại lượng khoảng cách điểm–mặt hoặc đường–đường mà "Đo dài" đo thẳng được (`viewer/model.ts:559`, `:582`). Tôi chạy `model.ts` với trạng thái khoá: 10/15 hiện đáp số, ví dụ HKN-03 ra `d(A, (SBC)) = a√2/2`. Năm đề còn lại chưa thử được (hai đề thiếu điểm O trong toạ độ tôi dựng, ba đề lăng trụ tôi chưa dựng). Tôi chưa bấm thử trên màn thật.
 2. **Danh sách ẩn sai thì bộ xem mở luôn số đo.** Cú pháp lạ bị bỏ qua (`viewer/adapter.ts:109-113`), tên điểm không có cũng bị bỏ qua (`viewer/model.ts:190-193`). Thử `bad:S-D` và `ang:S-X-A`: góc SDA hiện 45°.
 3. **Đặt điểm sát đỉnh thì đọc được đáp số.** M trên AD cách D 0,001: góc SMA hiện đúng "45°", không ẩn. Dung sai ẩn là 1e-4 (`viewer/measures.ts:203`), còn màn hình làm tròn tới 0,1° (`viewer/format.ts:55-58`).
@@ -27,54 +28,28 @@ Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben · thẻ K-GEOH3D1 · theo 
 | 7 loại hình mẫu | Đúng cho danh mục (`V20__e2_solid_templates_self_verify.sql:8-21`), nhưng engine có **12 bộ dựng** (`Builders.java:26-38`), gồm hình của HKG-01. |
 | Hai mặt phẳng cắt nhau: thiếu | Có một phần: mặt phẳng qua ba điểm đã vẽ giao tuyến với các mặt của hình (`model.ts:491-496`). Thiếu giao tuyến của hai mặt mở rộng. |
 | Nón, trụ, cầu chưa cắt được | Nặng hơn: cắt được nhưng ra hình sai (1.1, mục 4). |
-| Chọn công cụ không có câu hướng dẫn | Đúng. Câu "Chạm điểm thứ hai…" đã viết sẵn nhưng không nơi nào dùng (`messages.ts:14`); vài câu khác chỉ hiện sau khi chạm sai. |
-| Không nhìn được từ dưới | Kéo tay thì được tới −89,9° (`camera.ts:27`, `:44`); thiếu nút, và chưa lật úp được. |
 | Bài đang làm không lưu phần vẽ thêm | **Xác nhận.** Chỉ có trong bộ nhớ của trang (`Figure3DViewer.tsx:88`). Ở màn Khám phá còn mất mỗi lần gõ một chữ số vào ô kích thước (`features/e4/Explore.tsx:81-93`). |
 | Tự học đổi hình thẳng (nguyên tắc 2) | Không áp được khi khoá: bài tự học dùng chung màn Làm bài và cũng có trạng thái khoá (`features/e3/useWorkspace.ts:34-38`, `:56`). Bài tự học phải theo chế độ Khám phá như bài giao. Chỉ hình mẫu mới đổi thẳng. |
 
 `SCENE-CONTRACT.md:65` cũng thiếu điểm O của `pyramid`, trong khi engine có gửi (`Builders.java:162-164`).
-
 ## 2. Mô hình vật dựng có phụ thuộc
-### 2.1 Kiểu dữ liệu (`viewer/doc.ts`, mới)
-```ts
-type Id = string;            // 'b:S', 'b:e:SD', 'b:f:SAD', 'b:s:0' = vật của hình gốc; 'u:12' = vật dựng thêm
-interface Doc { base: BaseDef; steps: Step[]; nextId: number }
-interface Step { id: Id; name?: string; hiddenByUser?: boolean; def: Def }
-type BaseDef =
-  | { k: 'given' }                                 // hình của đề, đúng toạ độ máy chủ gửi
-  | { k: 'spec'; spec: SolidSpec }                 // đổi tham số hoặc kiểu đáy (mục 4)
-  | { k: 'moved'; at: Record<string, Vec3> };      // kéo tự do, cạnh và mặt giữ như hình của đề
+### 2.1 Kiểu dữ liệu: mã đã có và phần phải đổi ở H1-06
+Mã `doc.ts` đúng tinh thần v1.00 và gọn hơn; **lấy mã làm chuẩn**, trừ bốn chỗ ở bảng dưới.
+| Chỗ | Mã đang có | Quyết định |
+|---|---|---|
+| Phép dựng | Một union `Def` chung (`doc.ts:21-30`), không chia điểm / đường / mặt | Theo mã |
+| Mã vật gốc | `b:S`, `b:e:SD`, `b:f:SAD`, `b:s:0`; `add` trả `{doc, id}`; trỏ tới vật đứng sau thì ném lỗi | Theo mã |
+| Khối | Thêm `cube`; `params` có `min`, `max`; đỉnh có `controls` gồm tham số và điểm neo (`solids.ts:43-59`) | Theo mã |
+| Lập phương ngoại tiếp cầu | Thân `'solid'` là lập phương, `{surface: 0}` là cầu (`solidMeasure.ts:18`) | Theo mã; vật cầu dựng thêm dùng `Id`, xem `Body` ở 2.5 |
+| Số đo | `ref: MeasureRef` chứa mã điểm ở chỗ ghi tên; mặt phẳng ghi bằng ba điểm (`doc.ts:30`, `:71`) | **Đổi ngay:** dùng `Meas` ở 2.5. Mặt song song, mặt nhập phương trình không có ba điểm để ghi |
+| Giá trị đường | `{a, b}`, không biết là đoạn hay đường thẳng (`doc.ts:46`) | **Đổi ngay:** thêm `ext: 'segment' \| 'line'` |
+| Giá trị mặt phẳng | `by3.poly` chỉ là ba điểm đã chọn (`doc.ts:47`, `:183`) | **Đổi ngay:** thêm `bounded: boolean`. Mặt của khối: `true`, `poly` là đa giác. Còn lại: `false`, `poly` là các điểm phải nằm trong miếng vẽ; miếng vẽ do `section.ts` tính |
+| Bước dựng | `{id, name, hiddenByUser, def}` | **Đổi ngay:** thêm `group?: number` |
 
-type Def = PointDef | LineDef | PlaneDef | CircleDef | MeasureDef;
-type PointDef =
-  | { t: 'onLine'; line: Id; u: number; src: 'mid' | 'ratio' | 'free' }   // chỉ 'free' kéo được
-  | { t: 'meetLL'; l1: Id; l2: Id; within: 'segment' | 'line' }
-  | { t: 'xyz'; at: Vec3 }                                                // đợt 2
-  | { t: 'meetLP'; line: Id; plane: Id } | { t: 'foot'; p: Id; on: Id } | { t: 'centroid'; of: Id[] }
-  | { t: 'onSurface'; s: Id; uv: [number, number] } | { t: 'meetLS'; line: Id; s: Id; pick: 0 | 1 };  // đợt 4
-type LineDef =
-  | { t: 'seg'; a: Id; b: Id } | { t: 'extend'; of: Id; k: number }
-  | { t: 'parallel' | 'perp'; p: Id; to: Id } | { t: 'meetPP'; p1: Id; p2: Id }                       // đợt 2
-  | { t: 'generator'; s: Id; p: Id } | { t: 'tangent'; s: Id; at: Id; dir: number };                  // đợt 4
-type PlaneDef =
-  | { t: 'by3'; p: [Id, Id, Id] } | { t: 'extend'; of: Id; k: number }
-  | { t: 'parallel'; p: Id; to: Id } | { t: 'perpLine'; p: Id; line: Id }                             // đợt 2
-  | { t: 'offset'; of: Id; d: number } | { t: 'tangent'; s: Id; at: Id };                             // đợt 3, 4
-type CircleDef = { t: 'circle'; center: Id; radius: number; plane: Id } | { t: 'section'; plane: Id; s: Id };
-type MeasureDef = { t: 'measure'; ref: MeasureRefV2 };                                                // mục 5.2
-
-type Val = PointVal | LineVal | PlaneVal | CircleVal | MeasureVal;
-type Res = { ok: true; v: Val } | { ok: false; why: Why; root: Id };
-type Why = 'parallel' | 'skew' | 'same' | 'collinear' | 'outside' | 'no-meet' | 'base-gone' | 'parent';
-```
-- Mã `Id` không đổi khi đổi tên. Tên chỉ để hiện, nên đổi tên M thành K không làm gãy vật nào.
-- Mã công khai đang dùng ở `data-testid` và móc kiểm thử (`SD`, `seg:SM`, `(SBD)`, `ext:SD`) sinh từ tên lúc vẽ, giữ nguyên dạng cũ.
-- Đường và mặt phẳng luôn lưu dạng vô hạn kèm phần đang vẽ, nên phép dựng của đợt 2 không cần đổi kiểu.
-- Loại vật của đợt 2–4 đã có chỗ trong `Def`. Đợt sau chỉ thêm nhánh trong `evalDef` và một dòng trong bảng công cụ.
+Bốn chỗ này chưa có dữ liệu lưu nên đổi lúc này không tốn gì; sau H1-13 (lưu nháp) thì phải viết bước chuyển đổi. Mã `Id` không đổi khi đổi tên. Mã công khai ở `data-testid` và móc kiểm thử (`SD`, `seg:SM`, `(SBD)`, `ext:SD`) sinh từ tên lúc vẽ, giữ dạng cũ.
 ### 2.2 Tính lại
 `evaluate(doc, given): Map<Id, Res>` duyệt `steps` một lượt theo thứ tự tạo. Một phép dựng chỉ được trỏ tới vật có trước nên không có vòng lặp. Tính lại toàn bộ mỗi khung, không làm bộ nhớ đệm theo nhánh: 10 thiết diện trên lăng trụ 8 cạnh hết 0,38 ms (trung vị).
 
-`buildRender` nhận kết quả `evaluate` thay vì đọc `FigureState`. Giữ các hàm toán đang có ở `geometry.ts`; `doc.ts` chỉ gọi chúng.
 ### 2.3 Phép dựng mất nghĩa rồi có lại
 - Vật mất nghĩa **vẫn ở trong tài liệu**, không vẽ, không chạm trúng. Danh sách vật hiện dòng mờ kèm lí do, ví dụ "K: hai đường đang song song".
 - Vật phụ thuộc nhận `why: 'parent'` và `root` là vật gây ra. Màn chỉ báo một câu cho vật gốc đó, không báo cho từng vật con.
@@ -83,12 +58,61 @@ type Why = 'parallel' | 'skew' | 'same' | 'collinear' | 'outside' | 'no-meet' | 
 - Phép dựng có hai nghiệm lưu `pick` theo thứ tự dọc đường thẳng, nên hai điểm không đổi chỗ cho nhau khi kéo.
 - Ngưỡng song song theo góc (1e-9 như `geometry.ts:176`). Khi đang kéo, chỉ báo mất nghĩa lúc thả tay để câu báo không nhấp nháy.
 ### 2.4 Xoá, hoàn tác, làm lại
-- Xoá một vật thì xoá cả vật phụ thuộc, làm ngay, rồi báo "Đã xoá M và 3 vật dựng từ M" kèm nút Hoàn tác. Không hỏi trước. Vật của hình gốc không xoá được.
-- Lịch sử là hai ngăn xếp `Doc` bất biến, tối đa 100 bước. Một lần kéo là một bước, ghi khi thả tay; `pointercancel` thì trả về trạng thái trước khi kéo.
-- Hoàn tác được: dựng, xoá, Xoá hết, đổi tên, kéo, đổi kích thước, đổi kiểu đáy, Về hình của đề.
-- Không hoàn tác: góc nhìn, công cụ đang chọn, trạng thái khoá, dấu niêm của số đo (mục 5.3).
-- Số đo không lưu giá trị trong tài liệu. Hoàn tác về lúc bài đang mở vì thế không mang số cũ quay lại.
+- Xoá một vật thì xoá cả vật phụ thuộc và các bước cùng `group`, làm ngay, rồi báo tên kèm nút Hoàn tác. Không hỏi trước. Vật của hình gốc không xoá được.
+- Lịch sử là các `Doc` bất biến, tối đa 100 bước (`history.ts`). Một lần kéo là một bước, ghi khi thả tay; `pointercancel` thì trả về trạng thái trước khi kéo.
+- Không hoàn tác: góc nhìn, công cụ đang chọn, trạng thái khoá, dấu niêm của số đo (mục 5.3). Số đo không lưu giá trị trong tài liệu.
+- Đổi sang loại khối khác (chóp sang nón) thì cất các bước theo loại cũ: `Doc.shelf?: Record<loại, Step[]>` (UX mục 7). Không dựa vào `base-gone`, vì nón cũng có S và O nên vật của chóp sẽ bám nhầm. Đổi kích thước hoặc kiểu đáy thì giữ nguyên các bước.
+### 2.5 Kiểu cho đợt 2, 2b, 3, 4 (chỉ thêm nhánh, không sửa nhánh cũ)
+```ts
+type Def = /* sáu nhánh đang có */
+  // điểm · đợt 2
+  | { t: 'triPoint'; p: [Id, Id, Id]; what: 'centroid' | 'ortho' | 'in' | 'circum' } | { t: 'centroid'; of: Id[] }
+  | { t: 'triFoot'; at: Id; b: Id; c: Id; what: 'alt' | 'med' | 'bis' }        // chân trên BC; đường = seg(at, chân)
+  | { t: 'foot'; p: Id; on: Id; along?: Id }                                   // có along: chiếu song song
+  | { t: 'mirror'; p: Id; over: Id }                                           // qua điểm, đường, mặt
+  | { t: 'meetLP'; l: Id; p: Id } | { t: 'commonPerp'; l1: Id; l2: Id; end: 0 | 1 } | { t: 'centerOf'; of: Id }
+  // đường, mặt, đường tròn · đợt 2
+  | { t: 'lineThrough'; p: Id; rel: 'par' | 'perp'; to: Id; inPlane?: Id }     // perp + mặt: pháp tuyến; + đường: qua chân
+  | { t: 'bisector'; a: Id; b: Id; plane?: Id }                                // có plane: đường trung trực; không: mặt trung trực
+  | { t: 'meetPP'; p1: Id; p2: Id }
+  | { t: 'planeThrough'; p?: Id; l?: Id; rel: 'par' | 'perp'; to: Id[] }       // to có 2 đường: mặt song song cả hai
+  | { t: 'circleOf'; p: Id[]; what: 'in' | 'circum' }
+  // cầu · đợt 2
+  | { t: 'sphere'; c: Id; by: { r: number } | { through: Id } | { tangent: Id } }
+  | { t: 'sphereOf'; of: Id[] | Body; what: 'in' | 'circum' }
+  // toạ độ · đợt 2b
+  | { t: 'xyz'; at: Vec3 } | { t: 'vec'; a: Id; b: Id } | { t: 'vecXyz'; from?: Id; v: Vec3 }
+  | { t: 'vecOp'; u: Id; v: Id; op: { ku: number; kv: number } | 'cross' }
+  | { t: 'lineEq'; at: Vec3; dir: Vec3 } | { t: 'planeEq'; abcd: [number, number, number, number] }
+  // khối và mặt cắt · đợt 3
+  | { t: 'offset'; of: Id; d: number; tilt?: [number, number] } | { t: 'part'; of: Body; plane: Id; side: 0 | 1 }
+  | { t: 'body'; spec: SolidSpec; at: Vec3 } | { t: 'fit'; kind: 'cone' | 'cylinder' | 'prism'; what: 'in' | 'circum'; of: Body }
+  // mặt cong · đợt 4
+  | { t: 'onSurface'; s: Id; uv: [number, number] } | { t: 'meetLS'; l: Id; s: Id; pick: 0 | 1 }
+  | { t: 'generator' | 'greatCircle'; s: Id; p: Id[] } | { t: 'tangent'; s: Id; at: Id; what: 'plane' | 'line'; turn?: number };
+type Body = 'solid' | { of: Id };                          // Id của mặt cong, khối ghép hoặc phần đã cắt
+type Meas =
+  | { kind: 'len'; a: Id; b: Id } | { kind: 'dist'; x: Id; y: Id } | { kind: 'ang3'; a: Id; o: Id; b: Id }
+  | { kind: 'angle'; x: Id; y: Id }                        // đường–đường, đường–mặt, mặt–mặt: 0…90°
+  | { kind: 'dihedral'; p: Id; edge: Id; q: Id }           // [P, d, Q] như SGK: 0…180°
+  | { kind: 'vol'; of: Body } | { kind: 'area'; of: Body | { face: Id }; part?: 'base' | 'lat' | 'tot' }
+  | { kind: 'rad'; of: Id } | { kind: 'xyz' | 'eq'; of: Id } | { kind: 'dot'; u: Id; v: Id };
+```
+- `Val` thêm `circle {center, radius, normal}`, `vector {from, to}`, `body {points, faces, surfaces}`. `Why` thêm `on-line`, `no-meet`, `not-cyclic`, `no-insphere`, `flat`, `inside`. `refsOf` viết tay cho `Meas`: cách đọc mọi khoá hiện nay (`doc.ts:71`) sẽ coi `'lat'` là một mã vật.
+- **Mã dành sẵn:** `b:origin` là gốc toạ độ, `b:solid` là khối gốc. DQ-6 chọn gốc là A với hình của đề, tâm đáy với hình mẫu, còn `solids.ts` luôn đặt A ở (0; 0; 0). Vì vậy số hiện ra = vị trí − `b:origin`; `xyz`, `lineEq`, `planeEq` lưu theo gốc đó.
+- **Một chạm nhiều vật** (cùng `group`): đường cao = chân + đoạn; đoạn vuông góc chung = hai chân + đoạn; hình chiếu của đoạn = hai chân + đoạn; cầu ngoại tiếp = cầu + tâm. Chân trùng điểm đã có thì dùng điểm đó, không tạo điểm thứ hai.
+- **Góc nhị diện:** màn cho chạm cạnh rồi hai mặt; mã đổi mỗi mặt thành một điểm của mặt không nằm trên cạnh. Góc phẳng vẽ tại chân của P trên cạnh.
+- **Cầu nội tiếp** khối: tìm tâm cách đều mọi mặt; không có thì `no-insphere`, câu "Khối này không có mặt cầu chạm mọi mặt". Cầu ngoại tiếp cần mọi đỉnh cách đều, không thì `not-cyclic`.
+- **Cầu dựng thêm không che** cạnh khi hình có mặt phẳng, cùng quy tắc `occludingSurfaces`; ở cảnh trống thì có che.
 
+Số để viết test: tam giác vuông A(0;0) B(4;0) C(0;3): tâm nội tiếp (1; 1), r = 1; tâm ngoại tiếp (2; 1,5), R = 2,5; trực tâm A; chân phân giác từ A (12/7; 12/7); chân đường cao (1,44; 1,92). HKG-01: nhị diện [B, SC, D] = 120° trong khi góc hai mặt (SBC), (SCD) = 60°; [S, BC, A] = 45°; cầu ngoại tiếp tâm (0,5; 0,5; 0,5), R = √3/2; cầu nội tiếp r = 1/(2 + √2) ≈ 0,2929.
+### 2.6 Cảnh Oxyz trống và số lớn (đợt 2b)
+- `BaseDef` thêm `{ k: 'empty' }`: không điểm, không mặt, chỉ có `b:origin`. Hiện `buildBase` với hình rỗng cho bán kính 1e-6 (`model.ts:188`), hình sẽ phóng vô hạn.
+- **Khung nhìn tách khỏi hình gốc:** `frame = {center, radius}` tính từ mọi điểm, tâm cầu ± bán kính, chân của gốc trên mặt phẳng; tối thiểu 3 đơn vị. Đứng yên khi đang kéo; tính lại khi thả tay hoặc bấm "Vừa khung". H1-06 thêm trường này ngay vì kéo đỉnh cũng cần.
+- Vạch trục theo bước 1–2–5 × 10ⁿ, khoảng 5–8 vạch mỗi trục. Mặt phẳng và đường thẳng vô hạn vẽ phần nằm trong 1,2 lần khung.
+- Nhận toạ độ tới ±100.000. Thử 3.000 bộ ngẫu nhiên ở cỡ 1, 800 và 100.000: giao điểm và so mặt phẳng trùng đều 0 sai, nên giữ dung sai hiện có.
+- **Nhập phương trình** (`equation.ts`): mặt phẳng bốn ô A, B, C, D; đường thẳng một điểm và một vectơ chỉ phương; cầu tâm và bán kính, hoặc a, b, c, d của dạng khai triển. Ô dán nhận `2x − y + 2z − 5 = 0`, dạng tham số, dạng chính tắc. Lỗi: "Vectơ pháp tuyến phải khác 0", "Vectơ chỉ phương phải khác 0", "Phương trình này không phải mặt cầu vì R² = −3".
+- **Đọc phương trình:** nhân về hệ số nguyên nhỏ nhất khi được (mẫu ≤ 12), hệ số khác 0 đầu tiên dương. Không được thì hai chữ số thập phân.
 ## 3. Kéo
 ### 3.1 Từ con trỏ 2D sang vị trí 3D
 Phép chiếu là song song (`camera.ts:5`), nên một điểm trên màn ứng với một đường thẳng theo hướng mắt nhìn. Cần thêm một ràng buộc:
@@ -107,7 +131,9 @@ Phép chiếu là song song (`camera.ts:5`), nên một điểm trên màn ứng
 - Chỉ kéo ở công cụ Chọn hoặc Xoay tự do, và chỉ khi đặt tay trong 18 px quanh điểm kéo được (`pick.ts:13`). Đặt tay chỗ khác vẫn là xoay. Điểm kéo được có vòng tròn quanh.
 - Đặt ngón thứ hai xuống giữa lúc kéo: huỷ lần kéo, chuyển sang thu phóng.
 ### 3.2 Giữ tính chất: kéo là đổi tham số
-Mỗi đỉnh khai báo tham số nó điều khiển và điểm neo đứng yên. Ví dụ HKG-01: S đổi `sa`; B, C, D đổi `a` với neo A; A đổi `a` với neo C. Hộp: C đổi `a` và `b`; C′ đổi `c`.
+Mỗi đỉnh khai báo tham số nó điều khiển và điểm neo đứng yên (`controls`, `solids.ts:49-53`). Ví dụ HKG-01: S đổi `h`; B, C, D đổi `a` với neo A; A đổi `a` với neo C.
+
+**Neo không phải A:** `buildSolid` luôn đặt A ở gốc, nên kéo A thì C mới là điểm chạy trong toạ độ. Bù bằng góc nhìn, không sửa tài liệu: mỗi khung hình dời khung một đoạn bằng hiệu hai hình chiếu của điểm neo. Thả tay thì giữ độ dời đó; toạ độ vẫn có A ở gốc.
 
 Tìm tham số sao cho hình chiếu của đỉnh gần con trỏ nhất, bằng bình phương tối thiểu trên màn hình, tối đa 5 vòng lặp, chặn trong [0,1; 1000]. Cách này dùng chung cho mọi loại hình, kể cả nón cho theo đường sinh, nên không phải viết riêng từng cặp hình và đỉnh.
 ### 3.3 Kéo tự do và mặt phải phẳng
@@ -123,7 +149,6 @@ Bậc tự do của một đỉnh = 3 trừ hạng của các pháp tuyến nh�
 - Hình do AI dựng: 2–3 bậc thì kéo trong mặt đó; 1 bậc thì kéo dọc giao tuyến; 0 bậc thì không cho nắm.
 - Đáy phải còn là đa giác lồi và diện tích lớn hơn 1e-3 lần bình phương cỡ hình. Vượt qua thì đỉnh dừng ở vị trí hợp lệ cuối.
 - Thẻ dữ kiện sai sau khi kéo ("SA = a") gạch ngang. Nút "Về hình của đề" luôn hiện khi `base` khác `given`.
-
 ## 4. Đổi kích thước và loại hình
 ### 4.1 Chọn: tính ở trình duyệt
 | | Trình duyệt | Gọi `POST /geometry/templates/{code}/scene` |
@@ -131,27 +156,37 @@ Bậc tự do của một đỉnh = 3 trừ hạng của các pháp tuyến nh�
 | Độ mượt | Dưới 2 ms mỗi khung | Mỗi khung một lượt mạng; hiện mỗi chữ số đã là một lượt |
 | Phủ loại hình | Mọi kiểu đáy | Danh mục có 7 mã, không có `pyramid_square_sa` (mã của HKG-01) nên trả 404 (`SceneService.java:81-82`) |
 | Phần vẽ thêm | Giữ | Cảnh mới làm mất phần vẽ thêm |
-
 **Nguồn đúng duy nhất:** hình của đề luôn là toạ độ máy chủ gửi (`base: 'given'`); mở bài không tính lại ở trình duyệt. Trình duyệt chỉ tính hình sau khi học sinh đổi. Hai bên được giữ khớp bằng:
 1. Kiểm thử máy chủ sinh `app/web/src/shared/viewer/fixtures/templates.golden.json`: 12 bộ dựng, mỗi bộ 3 bộ tham số. Kiểm thử web so toạ độ, sai số 1e-9. Máy chủ đổi mà không sinh lại tệp thì kiểm thử máy chủ đỏ.
 2. Lúc bật Khám phá, trình duyệt dựng thử theo `template` và `params` của cảnh. Lệch toạ độ quá 1e-6 so với cảnh thì bỏ thanh trượt, chỉ cho kéo tự do.
-### 4.2 Mô tả khối (`viewer/solids.ts`, mới)
-```ts
-type BaseShape =
-  | { k: 'triEq'; a } | { k: 'triRight'; ab; ac } | { k: 'triSides'; ab; bc; ca }
-  | { k: 'square'; a } | { k: 'rect'; a; b } | { k: 'rhombus'; a; deg } | { k: 'para'; a; b; deg }
-  | { k: 'trapezoid'; a; b; h; dx } | { k: 'quad'; pts: [P2, P2, P2, P2] } | { k: 'ngon'; n: 3|4|5|6|7|8; a };   // trường không ghi kiểu: number
-type SolidSpec =
-  | { k: 'pyramid'; base: BaseShape; h: number; foot: 'center' | 'A' | P2 }
-  | { k: 'prism'; base: BaseShape; h: number; shift: P2 }        // đợt 1: shift = [0, 0]
-  | { k: 'cone'; r: number; h: number } | { k: 'coneRl'; r: number; l: number }
-  | { k: 'cylinder'; r: number; h: number } | { k: 'sphere'; r: number } | { k: 'sphereCube'; a: number };
-```
+### 4.2 Mô tả khối (`solids.ts`, đã có)
+Kiểu ở `solids.ts:11-62`: 10 kiểu đáy, 8 loại khối. Khác v1.00: có thêm `cube`; tham số của tứ giác thường là `bx, cx, cy, dx, dy`; chiều cao hình thang là `h0`.
 - `buildSolid(spec)` trả điểm, cạnh, mặt, mặt cong, tham số và bảng điều khiển của từng đỉnh. A ở gốc, AB theo trục x như engine. Đa giác đặt tên A…H, đỉnh S, tâm O.
 - Đổi kiểu đáy từ tứ giác sang tam giác làm mất D: vật dựng từ D nhận `why: 'base-gone'` và trở lại khi đổi về. Không cần cơ chế riêng.
-- `ViewerSolid` thêm trường tuỳ chọn `surfaces` và `model`. `fromScene` điền từ `scene.surfaces`, `template`, `params`; hợp đồng cảnh không đổi.
-- Hộp là lăng trụ đáy chữ nhật. Hình cụt và hình ghép (đợt 3) thêm một nhánh `SolidSpec`.
+- `ViewerSolid` thêm trường tuỳ chọn `surfaces` và `model`; `fromScene` **chưa điền** (`adapter.ts:116-142`), làm ở H1-06. `model` lấy từ `specOfTemplate`, so toạ độ lệch quá 1e-6 thì bỏ. Hợp đồng cảnh không đổi.
+- Hộp là lăng trụ đáy chữ nhật. Đợt 3 thêm hai nhánh `SolidSpec`: `frustum {base, h, ratio}` và `coneFrustum {r, r2, h}`; khối ghép là bước dựng `body`.
+- `foot` (và `shift` của lăng trụ) thêm dạng theo tên: `{ k: 'vertex'; i } | { k: 'onEdge'; i; j; u } | { k: 'centroid' | 'circum' | 'ortho' }`. Hiện chân tuỳ ý chỉ ghi bằng hai số, nên đổi cạnh đáy thì chân không còn là trung điểm AB.
+### 4.3 "Đặt theo đề" (đợt 2, `given.ts`)
+```ts
+type Fact = { meas: Meas; value: number; label: string };          // "SA = 2a", "góc (SC, (ABCD)) = 60°"
+function solveGiven(spec: SolidSpec, unknown: string[], facts: Fact[]):
+  | { ok: true; spec: SolidSpec; extra: Fact[] }                   // extra: dữ kiện thừa nhưng khớp
+  | { ok: false; why: 'missing'; free: string[] } | { ok: false; why: 'conflict' | 'impossible'; fact: Fact };
+```
+- Bảng nhập: chọn đáy, chọn chân đường cao (tâm, một đỉnh, trung điểm một cạnh, trọng tâm, trực tâm), rồi thêm dữ kiện: cạnh bên, góc cạnh bên–đáy, góc mặt bên–đáy, góc nhị diện, chiều cao, "mọi cạnh bằng nhau". "Mặt bên đều và vuông góc đáy" = chân ở trung điểm cạnh cộng cạnh bên.
+- Tham số học sinh chưa cho là ẩn (tối đa 3). Bình phương tối thiểu có chặn, bốn điểm xuất phát, dung sai 1e-8. Chưa biết chân đường cao mà biết ba cạnh bên: tìm S từ ba khoảng cách, lấy nghiệm phía trên đáy.
+- Nhiều nghiệm thì lấy nghiệm gần hình đang hiện nhất và nói "Có 2 hình thoả, đang hiện hình 1", có nút đổi.
+- Bản thử trên `solids.ts` (một hoặc hai ẩn): chóp đều mọi cạnh 1 cho h = √2/2; HKG-01 với góc SC–đáy 60° cho h = √6; chóp đều cạnh bên 2, góc mặt bên–đáy 60° cho a = 1,7889, h = 1,5492. Mỗi lần dưới 10 ms.
 
+| Tình huống | Hình | Câu báo |
+|---|---|---|
+| Đủ | Đổi hình, một bước hoàn tác | "Đã đặt hình theo đề: đường cao a√6" |
+| Thiếu | Đổi phần đã biết, phần còn lại giữ như đang hiện | "Còn thiếu 1 dữ kiện. Em cho thêm chiều cao, cạnh bên hoặc một góc." |
+| Thừa mà khớp | Đổi hình | "Dữ kiện cuối đã suy ra được từ các dữ kiện trên." |
+| Mâu thuẫn | **Không đổi** | "Góc SA với đáy = 60° không khớp với SA = a. Em kiểm lại một trong hai." |
+| Không có hình | **Không đổi** | "Cạnh bên phải dài hơn khoảng cách từ A tới chân đường cao." |
+
+"Thiếu" nhận biết bằng hạng của ma trận đạo hàm, không bằng cách đếm: hai ẩn với một góc vẫn ra nghiệm số, nhưng là một trong vô số hình. Khi khoá: dữ kiện trùng đại lượng ẩn bị từ chối ("Đây là đại lượng đề hỏi"), vì nếu nhận thì câu "khớp" hay "không khớp" chính là cách dò đáp số.
 ## 5. Số đo sống và luật ẩn đáp số
 ### 5.1 Nguồn danh sách ẩn
 Máy chủ tính `hiddenMeasures` = danh sách ghi tay **hợp với** danh sách suy từ `asked`, tại chỗ tạo cảnh, nên áp cho cả đề cũ. Bản dựng của bài tự học đã lưu `asked` (`SelfStudyService.java:406-407`).
@@ -165,33 +200,25 @@ Máy chủ tính `hiddenMeasures` = danh sách ghi tay **hợp với** danh sác
 | `sphere_radius`, `sphere_volume`, `sphere_area` | `rad:*`, `vol:*`, `area:tot` |
 
 Mục nào bộ xem không hiểu hoặc trỏ tới điểm không có thì khi khoá **ẩn mọi số đo**. Bản web cũ gặp `vol:` sẽ bỏ qua mục đó; không sao vì bản cũ chưa có công cụ thể tích. Riêng `alp:` cần giữ mục `ang:` ghi tay như hiện nay.
-### 5.2 `MeasureRef` mở rộng
-```ts
-type MeasureRefV2 = MeasureRef                              // len, ang, dpp, dpl, dll, dff giữ nguyên
-  | { kind: 'alp'; line: Id; plane: Id } | { kind: 'aff'; p1: Id; p2: Id } | { kind: 'all'; l1: Id; l2: Id }  // góc, đợt 2
-  | { kind: 'vol'; body: Body } | { kind: 'area'; of: { face: Id } | { lateral: Body } | { total: Body } }
-  | { kind: 'rad'; s: Id } | { kind: 'xyz'; p: Id } | { kind: 'eq'; of: Id };                                  // toạ độ, phương trình: đợt 2
-type Body = 'solid' | { surface: Id } | { part: Id; side: 0 | 1 };                                             // từng phần: đợt 3
-type MeasureClass = 'angle' | 'length' | 'area' | 'volume' | 'coord';
-```
-- Đa diện: thể tích bằng tổng tứ diện có dấu từ một điểm trong; diện tích là tổng diện tích mặt. Mặt cong dùng công thức đóng, không cộng tam giác.
-- Hiển thị: tách π rồi rút căn: `12π cm³`, `24√3 cm³`, `a³/3`, `√3πa³/2`. Không rút được thì hai chữ số thập phân. `formatLength` hiện chỉ biết bậc một (`format.ts:40-53`).
-- Hình cầu ngoại tiếp lập phương có hai khối: `solid` là lập phương, `surface` là cầu. Đề hỏi cầu thì chỉ ẩn phần của cầu.
+### 5.2 Số đo và cách ghi
+- Kiểu `Meas` ở mục 2.5. `measures.ts` giữ dạng hình học để so khớp (`GeoMeasure`) và thêm: `angle` (hai hướng), `dihedral`, `vol`, `area`, `rad`, `xyz`, `eq`. Năm loại so giá trị: góc, độ dài, diện tích, thể tích, toạ độ.
+- Thể tích, diện tích: `measureBody` và `formatMeasure` (`solidMeasure.ts`) đã có, dùng nguyên. Khối AI dựng mà không nhận ra đáy thì chỉ hiện thể tích và toàn phần.
+- **Độ dài dạng căn khi đề cho số** (DQ-4): `formatLength` chỉ ghi căn khi có tham số (`format.ts:42-52`). Mở cho trường hợp còn lại với số dưới căn ≤ 50, ví dụ `2√3 cm`; `√22,25` vẫn là `4,72` như test cũ đòi.
+- **Diện tích thiết diện mặt cong bị đáy cắt** hiện tính theo đa giác: trụ r = 3, h = 4 lệch 0,0103, vượt ngưỡng 0,01 của UX mục 14. Không hiện số này trước khi có công thức đúng (H4-05).
 ### 5.3 Luật ẩn khi khoá
 Một số đo bị ẩn khi **bất kỳ** điều nào đúng. Mọi điều tính trên **hình của đề**, dù hình đang hiện đã đổi:
 - **R1. Cùng vật:** cùng đại lượng hình học với một mục ẩn (`sameMeasure`, `measures.ts:148`).
-- **R2. Cùng giá trị:** cùng loại và trùng giá trị trong dung sai, **hoặc chữ hiện ra giống nhau**. Với góc, so thêm 90° − x và 180° − x.
+- **R2. Cùng giá trị:** cùng loại và trùng giá trị trong dung sai, **hoặc chữ hiện ra giống nhau**. Với góc, so thêm góc phụ 90° − x và góc bù 180° − x (đã chốt 30/12: DSA, SBA của HKG-01 đều ẩn).
 - **R3. Điểm tự do:** nếu cách dựng có điểm tự do, tính thêm ở vị trí 0,31 và 0,77.
   - Trùng ở cả ba vị trí: trùng do cấu trúc, ẩn.
   - Chỉ trùng ở vị trí hiện tại: tình cờ, vẫn hiện.
   - Cho điểm đó chạy tới đầu mút mà số đo thành đại lượng ẩn: ẩn ở mọi vị trí. Điểm chia tỉ lệ chỉ xét điều này khi tham số ngoài [0,05; 0,95].
 - **R4. Cùng nhóm:** thể tích ẩn thì mọi phần của khối cũng ẩn. Diện tích xung quanh và toàn phần ẩn cùng nhau. Với cầu, bán kính, diện tích, thể tích ẩn cùng nhau.
 - **R5. Không xét được:** vật không tồn tại trên hình của đề (ví dụ đỉnh E sau khi đổi sang lục giác) thì ẩn nếu cùng loại với một đại lượng ẩn.
+- **R6. Qua vật trung gian:** ảnh đối xứng, mặt trung trực, tâm và tiếp điểm được quy về đại lượng gốc trước khi so. AA′ với A′ đối xứng A qua (P) là 2·d(A, (P)): ẩn khi d(A, (P)) ẩn. Bội số không do cách dựng thì vẫn hiện (SM = SD/2, test Dev-E3-02).
 
 Kết quả chỉ phụ thuộc cách dựng và vị trí **lúc tạo** của điểm chia tỉ lệ, nên tính một lần khi tạo số đo. Kéo hình không làm ổ khoá bật hay tắt.
-
 **Vì sao kéo gần về hình của đề cũng không lộ:** khi hình tiến về hình của đề, số đo tiến về giá trị của nó trên hình đó. Nếu giá trị ấy là đáp số thì R1 hoặc R2 đã ẩn từ đầu.
-
 **Dấu niêm:** số đo tạo lúc khoá có dấu niêm, mở khoá xong vẫn ẩn cho tới lần đo kế (giữ US-GEO-305-SC6, `model.ts:330-331`). Khoá lại thì số đo nào trúng luật bị đóng niêm. Dấu niêm nằm ngoài lịch sử hoàn tác. Giá trị ẩn không bao giờ vào DOM, móc kiểm thử, nháp lưu máy hay nhật ký.
 ### 5.4 Thể tích, diện tích, toạ độ khi là đại lượng đề hỏi
 | Tình huống | Quyết định |
@@ -205,12 +232,21 @@ Kết quả chỉ phụ thuộc cách dựng và vị trí **lúc tạo** của 
 | Đề hỏi khoảng cách hoặc góc; đọc toạ độ đỉnh | **Chấp nhận** theo D-GEO-154: toạ độ là dữ kiện. |
 | Đề hỏi toạ độ điểm H; dựng H rồi đọc toạ độ | **Chặn** H và mọi điểm trùng H trên hình của đề. Điểm tự nhập toạ độ luôn hiện, vì học sinh tự gõ số đó. |
 | Đề hỏi phương trình mặt phẳng, mặt cầu | **Chặn** phương trình của vật trùng; toạ độ ba điểm vẫn hiện. |
+
+| Vật mới của đợt 2, 2b, 3 | Ẩn khi nào |
+|---|---|
+| Góc đường–đường, đường–mặt, mặt–mặt, nhị diện | R1 theo hướng của đường và pháp tuyến, không theo tên; R2 gồm góc bù nên nhị diện 120° ẩn khi đề hỏi góc hai mặt 60° |
+| Đoạn vuông góc chung | Vẽ được đoạn; độ dài ẩn khi `dll` của hai đường ẩn, kể cả đo bằng hai chân |
+| Bán kính đường tròn, cầu ngoại / nội tiếp | Là độ dài: R1, R2; cầu theo R4. Phương trình mặt cầu có R² nên ẩn cùng bán kính |
+| Tích vô hướng u·v | Ẩn khi góc giữa hai giá ẩn. Độ dài vectơ là độ dài; độ dài tích có hướng là diện tích |
+| "Đặt theo đề" | Tham số suy ra đi qua luật ẩn trước khi hiện trên thanh trượt và câu báo |
+| Phần khối sau khi cắt | V ẩn thì hai phần chỉ hiện phần trăm |
 ### 5.5 Các đường lách và cách chặn
 | # | Đường lách | Chặn bằng |
 |---|---|---|
 | 1 | Đo đại lượng tương đương (điểm–mặt thay mặt–mặt) | R2, đã có (PO-56) |
 | 2 | Công cụ góc mới: đường–mặt, mặt–mặt, đường–đường, góc với pháp tuyến | R1; R2 với 90° − x và 180° − x |
-| 3 | Đo góc phụ: SDA = 60° đang ẩn, đo ASD ra 30° (thử: hiện nay lộ) | R2; cần PO duyệt vì ẩn nhiều hơn PO-42 |
+| 3 | Đo góc phụ: SDA = 60° đang ẩn, đo ASD ra 30° (thử: hiện nay lộ) | R2, đã chốt |
 | 4 | Kéo hình lệch 0,001 rồi đọc đại lượng đề hỏi hoặc đại lượng bằng nó | R1, R2 tính trên hình của đề |
 | 5 | Kéo điểm và nhìn lúc ổ khoá bật để biết số | Quyết định ẩn không đổi khi kéo; R3 bỏ trùng tình cờ |
 | 6 | Đặt điểm sát đỉnh (mục 1.1, lỗi 3) | R3, phần đầu mút |
@@ -219,16 +255,16 @@ Kết quả chỉ phụ thuộc cách dựng và vị trí **lúc tạo** của 
 | 9 | Hoàn tác, làm lại, mở nháp để lấy số cũ | Tài liệu không chứa giá trị; dấu niêm nằm ngoài lịch sử |
 | 10 | Thanh trượt hoặc nhãn hiện tham số chính là đáp số (nón cho r, l mà đề hỏi h) | Thanh trượt chỉ hiện tham số có trong `scene.params`; nhãn vật cong đi qua luật ẩn |
 | 11 | Lớp vẽ của lời giải: cung góc có ghi "45°" (`overlay.tsx:15`) | Chỉ có khi đã mở. Khi hình đã đổi thì ẩn chữ số đo của lớp này vì không còn đúng. |
-| 12 | Danh sách ẩn thiếu, sai cú pháp | Mục 5.1 |
+| 12 | Danh sách ẩn thiếu, sai cú pháp | Mục 5.1; máy chủ gửi `ask:unknown` khi không đọc được đại lượng hỏi, bộ xem ẩn mọi số |
 | 13 | Đọc DOM, `title`, móc kiểm thử | Giá trị ẩn là `null` từ lúc tính; bản thật không có móc (`Figure3DViewer.tsx:142`) |
-| 14 | Mở hình mẫu, gõ cùng kích thước rồi đo | **Không chặn được:** màn đó không biết bài nào đang khoá. Chấp nhận, cần PO xác nhận. |
+| 14 | Mở hình mẫu, gõ cùng kích thước rồi đo | **Không chặn được:** màn đó không biết bài nào đang khoá. Đã chốt chấp nhận. |
 | 15 | Lấy toạ độ từ dữ liệu mạng rồi tự tính | Chấp nhận, D-GEO-154 |
 | 16 | Đo hai nửa SM và MD rồi cộng; nhìn thẳng một mặt rồi đo bằng thước thật | Chấp nhận, cùng mức với PO-56 (SM = SD/2 vẫn hiện) |
+| 17 | Nhập đáp số đoán vào "Đặt theo đề" rồi xem có khớp không | Từ chối dữ kiện trùng đại lượng ẩn (4.3) |
 ### 5.6 Chế độ Khám phá
 - Prop mới `editing: 'fixed' | 'explore' | 'free'`, mặc định `'fixed'`. `fixed`: không đổi hình, nhưng vẫn dựng thêm và kéo điểm tự do. `explore`: có nút "Khám phá". `free`: đổi thẳng (hình mẫu).
 - Khám phá dùng chung một tài liệu: bật lên thì được đổi `base`. Thoát ra hoặc bấm "Về hình của đề" thì `base` về `given`, phần dựng thêm giữ nguyên, và hoàn tác được.
 - Nhãn "Đang khám phá, hình khác đề" cố định khi `base` khác `given`. Chọn một bước lời giải thì đề nghị về hình của đề, vì số trong lời giải chỉ đúng với hình đó.
-
 ## 6. Mặt cong trên SVG
 ### 6.1 Vẽ khối (đợt 1)
 Phép chiếu song song nên đường biên có công thức đóng:
@@ -261,8 +297,7 @@ Mọi cảnh giữ nhịp 16,7 ms mỗi khung (p95 dài nhất 16,8 ms). Cột T
 - **Tiếp diện tại T:** cầu có pháp tuyến OT; trụ có pháp tuyến là phương bán kính tại T; nón chứa đường sinh ST và vuông góc với mặt phẳng (SOT). Tiếp tuyến tại T là đường bất kỳ trong tiếp diện, xoay bằng một góc.
 - **Từ điểm P ngoài cầu:** các tiếp điểm làm thành đường tròn; tâm cách O R²/OP, bán kính R·√(OP² − R²)/OP. Với R = 3, OP = 5: 1,8 và 2,4. Điểm P bên trong cầu cho `no-meet`.
 - **Thiết diện:** cầu cho đường tròn √(R² − d²). Trụ cho elip, nón cho elip, parabol hoặc hypebol: tính theo từng đường sinh rồi cắt ở hai đáy, thêm dây cung đáy. Kết quả là đường gấp khúc 96 điểm kèm tên loại; diện tích dùng công thức đóng khi mặt phẳng không cắt đáy.
-- Trước đợt 4, mặt phẳng qua ba điểm trên nón, trụ, cầu chỉ vẽ mặt phẳng mở rộng, **không** vẽ thiết diện, để hết lỗi 4 ở mục 1.1.
-
+- `sectionOf` đã làm xong phần tính này, nên mặt phẳng qua ba điểm trên nón, trụ, cầu vẽ **đúng thiết diện ngay ở đợt 1**. Đợt 4 thêm chữ tên loại, diện tích và kéo mặt.
 ## 7. Ảnh hưởng
 ### 7.1 Các màn
 | Màn | Hiện tại | `editing` | Việc |
@@ -271,7 +306,7 @@ Mọi cảnh giữ nhịp 16,7 ms mỗi khung (p95 dài nhất 16,8 ms). Cột T
 | `e4/Explore.tsx:113` khám phá hình mẫu | mở | `free` | bỏ lượt gọi máy chủ theo từng chữ số |
 | `e3/FigurePages.tsx:79` hình mẫu | mở | `free` | không |
 | `e3/FigurePages.tsx:45` hình cho giáo viên | mở | `explore` | không |
-| `s2e7/PresentPage.tsx:306` trình chiếu | mở | `explore` | "Che lời giải" chưa che số đo trên hình; hỏi PO |
+| `s2e7/PresentPage.tsx:306` trình chiếu | mở | `explore` | bật "Che lời giải" thì truyền `lock = 'locked'` (đã chốt, H1-13) |
 | `e6/PreviewPage.tsx:100` xem trước | theo khoá | `explore` | sửa mất hình vẽ (lỗi 5) |
 | `e3/SandboxPage.tsx:40` trang thử | mở | `fixed` | không |
 | `e5/ProblemDetailPage.tsx:81`, `s2e5/SolutionReviewPage.tsx:188`, `s2e3/Parts.tsx:105`, `s2e6/DraftDetailPage.tsx:75` | chỉ xem | bỏ qua | chỉ đổi cách vẽ mặt cong |
@@ -290,13 +325,12 @@ Máy chủ nhận mã 1–7 và **từ chối cả lô** nếu có mã khác (`F
 | 11 | Diện tích | 1 | | 16 | Trải hình | 3 |
 | 12 | Toạ độ, phương trình | 2 | | 17 | Tiếp tuyến, tiếp diện | 4 |
 
-Góc đường–mặt, mặt–mặt dùng mã 7. Một lần kéo ghi một sự kiện khi thả tay; thanh trượt ghi sau 800 ms yên. Hoàn tác, xoá, dời khung, lật hình không ghi (như BR-GEO-144). Mã 18–20 để dành. D-GEO-058 cần PO mở rộng, vì số thao tác mỗi bài sẽ tăng và ảnh hưởng chỉ số M-GEO-08.
+Góc đường–mặt, mặt–mặt dùng mã 7. Một lần kéo ghi một sự kiện khi thả tay; thanh trượt ghi sau 800 ms yên. Hoàn tác, xoá, dời khung, lật hình không ghi (như BR-GEO-144). Đường và điểm của tam giác, đường tròn, cầu dựng thêm, điểm đối xứng dùng mã 18; vectơ và vật nhập phương trình dùng mã 12; "Đặt theo đề" dùng mã 9. Mã 19–20 để dành. Máy chủ hiện nhận tới 17, **nâng lên 18 trước đợt 2**.
 ### 7.4 Lưu phần vẽ thêm
 Hiện không lưu ở đâu. Đề xuất đợt 1 lưu trên máy bằng IndexedDB, như bản nháp bài nộp (`features/s5e4/submit/draft.ts:26-34`):
 - Khoá `userId:assignmentId`; nội dung `{schema: 1, sceneKey, steps, savedAt}`, không có giá trị số đo. Ghi sau 1 giây yên. `sceneKey` khác (đề đã sửa) thì bỏ nháp.
 - Mở lại luôn ở hình của đề, có phần dựng thêm. Đăng xuất thì xoá, vì học sinh hay dùng chung máy.
 - Lưu lên máy chủ để giáo viên xem: để sau, cần PO quyết và cần bảng mới.
-
 ## 8. Chia việc đợt 1
 Lệnh kiểm chung (T): `cd app/web && node --test "src/shared/viewer/**/*.test.ts" && npm run typecheck && npm run lint`. Màn: `cd app && make e2e-affected`. Máy chủ: `cd app && make verify`.
 
@@ -304,42 +338,107 @@ Lệnh kiểm chung (T): `cd app/web && node --test "src/shared/viewer/**/*.test
 |---|---|---|---|---|---|
 | **H1-01 BE** Danh sách ẩn suy từ `asked` | 0,5 | – | `DefaultGeometryEngine.java`, `SceneService.java`, `SCENE-CONTRACT.md` | HKN-03 có `dpp:A\|S-B-C`; HKG-03 có `vol:*`; HKG-05 có `area:lat`, `area:tot`; HKG-01 giữ hai mục cũ, thêm `alp:S-D\|A-B-D`; **0/90 đề** có `asked` mà danh sách rỗng | `make verify` |
 | **H1-02 BE** Mã công cụ 8–17 | 0,5 | – | `FigureEventService.java` | lô `[1, 8, 17]` ghi 3; `[1, 18]` và `[0]` bị từ chối | `make verify` |
-| **H1-03 FE** Tài liệu dựng, tính lại, hoàn tác, xoá | 1 | – | `doc.ts`, `history.ts`, `doc.test.ts` (mới) | HKG-01, M trung điểm SD: SA từ 1 lên 2 thì M = (0; 0,5; 1). Đáy thang A(0;0) B(2;0) C(1;1) D(0;1): AD ∩ BC = (0; 2; 0); đổi sang vuông: `parallel`; đổi lại: vẫn mã cũ, (0; 2; 0). Xoá M có 3 vật phụ thuộc: còn 0; hoàn tác: đủ 4 | T |
-| **H1-04 FE** Bộ khối và số mẫu | 1 | – | `solids.ts`, `solids.test.ts`, `fixtures/templates.golden.json` (mới); một test Java sinh tệp mẫu | 12 bộ dựng × 3 bộ tham số lệch ≤ 1e-9. Lục giác a = 2: diện tích đáy 6√3; lăng trụ cao 3: 18√3. Ba cạnh 1, 2, 4: báo mâu thuẫn. Thoi a = 2, 60°: đường chéo 2 và 2√3 | T, `make verify` |
-| **H1-05 FE** Toán mặt cong | 1 | – | `quadric.ts`, `quadric.test.ts` (mới) | Nón 3; 4 góc ngẩng 20°: ±105,84°; 54°: không có đường biên. 1.200 đoạn ngẫu nhiên: 0 điểm lệch. Tia qua tâm cầu R = 3: chạm cách tâm 3 | T |
-| **H1-06 FE** Nối bộ xem vào tài liệu | 1 | 03 | `model.ts`, `render.ts`, `Figure3DViewer.tsx`, `sceneHook.ts` | Toàn bộ `viewer.test.ts`, `viewer.fix2.test.ts` xanh, **không sửa kỳ vọng**. `solid` mới cùng nội dung: phần vẽ thêm còn. Đo p95 mỗi khung trên cảnh lớn ở CPU chậm 6 lần: dưới 16 ms | T, e2e |
-| **H1-07 FE** Thể tích, diện tích, cách ghi số | 0,5 | 04 | `solidMeasure.ts` (mới), `format.ts` | Chóp HKG-01: `a³/3`. HKG-03: `24√3 cm³`. HKG-04: `15π cm²`, `12π cm³`. HKG-05: `112π cm²`. HKG-06: V = 2,7207a³, ghi `√3πa³/2` | T |
+| **H1-06 FE** Nối bộ xem vào tài liệu | 2 | 03–05, 11 | xem mục 8.1 | xem mục 8.1 | T, e2e |
 | **H1-08 FE** Luật ẩn R1–R5 | 1 | 01, 03, 07 | `conceal.ts` (mới), `measures.ts`, `adapter.ts` | Khoá HKG-01: M cách D 0,001 thì góc SMA ẩn; `sa` = 1,001 thì SDA, ASD vẫn ẩn. Ẩn SD: kéo M trên AC, AM đi qua 1,4142 mà không lần nào ẩn. HKG-02, M tự do trên AB: d(M, (A′B′C′D′)) ẩn. Mục `bad:x`: mọi số ẩn. HKG-03: V ẩn, diện tích đáy và AA′ hiện | T |
-| **H1-09 FE** Vẽ và chạm mặt cong | 1 | 05, 06 | `render.ts`, `pick.ts`, `SurfaceLayer.tsx` (mới), `viewer.css` | Nón: SO nét đứt. HKG-06: AB vẫn theo quy tắc cũ dù có cầu. Chạm giữa thân nón: chọn `b:s:0`. (SOM) không còn vẽ tam giác diện tích 6 | T, e2e |
+| **H1-09 FE** Vẽ và chạm mặt cong | 1 | 05, 06 | `render.ts`, `pick.ts`, `SurfaceLayer.tsx` (mới), `viewer.css` | Nón: SO nét đứt. HKG-06: AB vẫn theo quy tắc cũ dù có cầu. Chạm giữa thân nón: chọn `b:s:0`. (SOM) là tam giác diện tích 12, hết lỗi 4 | T, e2e |
 | **H1-10 FE** Kéo | 1 | 04, 06 | `drag.ts` (mới), `Figure3DViewer.tsx` | HKG-01, khung 800 × 600, nhìn trước: kéo S lên 138,56 px thì `sa` = 1,5. Cùng góc nhìn, đáy chỉ kéo được một chiều. Đáy tứ giác kéo tự do 200 vị trí: lệch phẳng ≤ 1e-9. Trụ: kéo M chỉ đổi r. Một lần kéo: 1 bước lịch sử, 1 sự kiện mã 8 | T, e2e |
 | **H1-11 FE** Góc nhìn | 0,5 | – | `camera.ts`, phần góc nhìn của `Figure3DViewer.tsx` | Sáu hướng: `eyeDir` đúng ± từng trục. Lật úp hai lần về như cũ. Dời khung 50 px rồi phóng 2 lần: điểm giữa hai ngón đứng yên ≤ 0,01 px | T |
 | **H1-12 FE** Thanh công cụ, thanh trượt, kiểu đáy, Khám phá, câu hướng dẫn | 1 | 06, 07, 10, bản vẽ của Dom | `Figure3DViewer.tsx`, `ParamPanel.tsx`, `guide.ts` (mới), `messages.ts` | Mỗi công cụ và số vật đã chọn có đúng một câu hướng dẫn. Đề cho r, l: không có thanh trượt h. Về hình của đề: `base` = `given`, phần dựng thêm giữ nguyên | T, e2e |
 | **H1-13 FE** Nối màn, lưu nháp, bộ thử màn | 1 | 08, 09, 12 | các màn ở 7.1, `figureDraft.ts` (mới), `app/e2e/tests/e3/` | Tải lại trang: M còn. Đổi `sceneKey`: nháp bỏ. Đăng xuất: nháp mất. Khoá: DOM và móc không có "45°" sau khi kéo S đi rồi về | e2e, `make verify` |
 
-Tổng 11 ngày công. **Chạy song song:** 01 và 02 (BE); 03, 04, 05 ba người; 11 xen bất kỳ lúc nào trước 06. Các thẻ 06, 09, 10, 12 cùng sửa bộ xem nên làm nối tiếp. Đường dài nhất: 03 → 06 → 10 → 12 → 13, khoảng 5 ngày. **H1-01 nên lên trước mọi thẻ khác** vì sửa lỗi lộ đáp số đang có; riêng mục khoảng cách không cần đổi web.
+Tổng 12 ngày công. **Đã xong:** 03 (b3358f02), 04 (bf916afb), 05 (6f7d9752), 07 (e1d2eff0). **Đang làm:** 01, 02 (Justin), 11 (Sven, cũng sửa `Figure3DViewer.tsx` nên phải commit trước khi 06 bắt đầu). Các thẻ 06, 09, 10, 12 làm nối tiếp. Bốn thẻ đã xong không còn trong bảng trên. H1-08 thêm ca: DSA và SBA ẩn; `ask:unknown` ẩn mọi số.
 
 Mỗi tính năng mới nằm sau một cờ, mặc định tắt. Bật cho người dùng nằm ngoài phạm vi.
+### 8.1 H1-06: brief để giao
+**Mục tiêu:** `Doc` là nguồn duy nhất của phần dựng; người dùng chưa thấy gì khác, trừ thiết diện nón, trụ, cầu nay đúng. **Không làm:** kéo, nút hoàn tác, luật ẩn mới, vẽ thân mặt cong.
 
+**Cách làm:** giữ `FigureState` làm lớp nhìn ra ngoài. Nó giữ `given`, `doc`, `lock`, `sealed`, `frame`, `selection`, `pending`; còn `base`, `userPoints`, `segments`, `planes`, `extensions`, `measures` **tính ra** từ `evaluate`. Nhờ vậy `render`, `pick`, `sceneHook`, `overlay` và test cũ đọc như trước.
+| Thứ tự | Việc | Tệp | Kiểm |
+|---|---|---|---|
+| 1 | Chuyển `buildBase`, `rankNames` và kiểu của chúng sang `base.ts`; `model.ts` xuất lại (`features/e4/useHelp.ts` đang dùng) | `base.ts` (mới), `model.ts`, `doc.ts` | T |
+| 2 | Bốn chỗ đổi kiểu ở mục 2.1; `remove` xoá cả `group` | `doc.ts`, `doc.test.ts` | T |
+| 3 | Tách thiết diện: `planeShape(plane, through, solid)` trả đa giác và giao tuyến. Có mặt phẳng: `sectionPolygon` cũ. Chỉ có mặt cong: `sectionOf`. Cả hai: vẽ cả hai. `none`, `tangent`: miếng chữ nhật quanh ba điểm | `section.ts` (mới) | T |
+| 4 | `derive(state)` và viết lại từng `*Tap` thành thao tác trên `Doc` | `model.ts` | T, commit |
+| 5 | `fromScene` điền `surfaces`, `model`; so `solid` theo nội dung; giữ `History<Doc>` trong bộ xem | `adapter.ts`, `Figure3DViewer.tsx` | T |
+| 6 | Móc thêm `steps`, `base`, `surfaces`, `history` | `sceneHook.ts` | e2e |
+| 7 | Đo p95 mỗi khung trên cảnh lớn ở CPU chậm 6 lần | script tạm | dưới 16 ms |
+
+**Test phải xanh mà không sửa:** `viewer.test.ts`, `viewer.fix2.test.ts`, `camera.test.ts`, `solids.test.ts`, `solidMeasure.test.ts`, `quadric.test.ts`; bộ màn `e2e/tests/e2`, `e3`, `e4`. `doc.test.ts` chỉ sửa ca có số đo, vì đổi `MeasureRef` sang `Meas`.
+**Test mới:** (SOM) nón r = 3, h = 4 diện tích 12; (OMM′) trụ r = 3, h = 4 diện tích 24; `solid` mới cùng nội dung thì phần vẽ còn; đổi `sa` từ 1 lên 2 với mặt (SBD) và giao tuyến: đi theo hình; xoá M thì đoạn SM mất, hoàn tác thì có lại cùng tên; nón từ máy chủ (không có `height`) có `surfaces`.
+
+**Bẫy:**
+1. `by3.poly` chỉ có ba điểm. Vẽ thẳng thì mặt (SBD) của lăng trụ thành tam giác nhỏ; `extend` của `by3` cũng chỉ phóng tam giác đó. Miếng vẽ luôn lấy từ `planeShape`.
+2. `doc.ts` đang nhập `buildBase` từ `model.ts` (`doc.ts:9`). `model.ts` nhập ngược `doc.ts` thì thành vòng; vì thế bước 1 đi đầu.
+3. Độ kéo dài: mã cũ lấy k = max(0,75; 0,9·bán kính / độ dài) (`model.ts:510`), mã mới nhận `k`. Tính k lúc tạo theo công thức cũ, không đặt k = 1. Mặt thì k = 2.
+4. Giao điểm tự sinh của hai đoạn là `within: 'segment'`; giao do chọn hai đường là `'line'`. Lẫn hai loại thì điểm mất khi kéo.
+5. Khối đổi kiểu có thể sinh tên trùng điểm học sinh đã đặt: chân ở A, học sinh đặt điểm tên O, đổi chân về tâm thì có hai O (đã thử). Lúc `setBase`, điểm của học sinh đổi thành O1 và báo một câu.
+6. Dấu niêm: `sealed` là tập mã số đo, không nằm trong `Doc`. Mở khoá không gỡ niêm (Dev-E3-03, SC6).
+7. Thứ tự tên trong nhãn (`SM`, không phải `MS`) dựa vào hạng đỉnh gốc rồi thứ tự tạo (`model.ts:235-241`). Lấy hạng từ `steps`, không từ bảng chữ cái.
+8. `frame` lấy từ hình lúc nạp như hiện nay, không tính lại theo từng lần dựng, nếu không hình nhảy và toạ độ trong bộ thử màn lệch.
+9. Vật có `ok: false` không được vẽ, nhưng vẫn phải còn trong `steps` của móc.
+### 8.2 Các đợt sau
+Ngày công là quy đổi một người làm, gồm test viết trước. Độ chắc là khoảng sai tôi cho là hợp lí, không phải số đo.
+| Thẻ | Ngày | Nội dung |
+|---|---|---|
+| H2-01 | 1 | Điểm, đường đặc biệt của tam giác; tâm mặt |
+| H2-02 | 1 | Song song, vuông góc, hình chiếu (cả chiếu song song), đối xứng, trung trực |
+| H2-03 | 0,5 | Giao đường–mặt, mặt–mặt, đoạn vuông góc chung |
+| H2-04 | 1 | Đường tròn nội / ngoại tiếp: giá trị, vẽ, chạm |
+| H2-05 | 1 | Bốn loại góc và cách vẽ; nhị diện |
+| H2-06 | 1 | Cầu dựng thêm, ngoại / nội tiếp |
+| H2-07 | 1,5 | Bộ giải "Đặt theo đề", chân theo tên |
+| H2-08 | 1 | Bảng "Đặt theo đề" và câu báo |
+| H2-09 | 1 | Luật ẩn cho vật mới; máy chủ nhận mã 18 |
+| H2-10 | 1,5 | Danh mục công cụ theo vật đã chọn, câu hướng dẫn, danh sách vật |
+| H2-11 | 1 | Bộ thử màn, màn 390 |
+| **Đợt 2** | **11,5** | Chắc vừa, ±30 %. Dễ lệch nhất: H2-07, H2-10 |
+| H2b-01 | 1 | Cảnh trống, khung nhìn, vạch trục, số lớn |
+| H2b-02 | 1 | Điểm theo toạ độ, kéo theo trục |
+| H2b-03 | 1 | Nhập mặt phẳng, đường thẳng, mặt cầu |
+| H2b-04 | 1 | Vectơ và phép toán |
+| H2b-05 | 1 | Đọc phương trình, ghi hệ số gọn |
+| H2b-06 | 1 | BE: cảnh trống cho bài được giao, đại lượng hỏi là toạ độ, phương trình |
+| H2b-07 | 1,5 | Màn, luật ẩn, bộ thử màn |
+| **Đợt 2b** | **7,5** | Chắc vừa, ±30 %. H2b-06 chưa khảo sát kĩ phía máy chủ |
+| H3-01 | 1,5 | Kéo và nghiêng mặt cắt, thiết diện theo |
+| H3-02 | 2 | Tách khối đa diện và mặt cong, tô mặt cắt, sắp mặt theo độ sâu |
+| H3-03 | 1 | Thể tích từng phần, tỉ số (mặt cong cắt nghiêng: tích phân số) |
+| H3-04 | 1 | Chóp cụt, nón cụt, hình xiên, tứ diện |
+| H3-05 | 2 | Khối ghép, khối nội / ngoại tiếp nhau |
+| H3-06 | 2,5 | Trải phẳng đa diện, nón, trụ; kẻ đoạn trên hình trải |
+| H3-07 | 2 | Luật ẩn, màn, bộ thử màn |
+| **Đợt 3** | **12** | Chắc thấp, ±50 %. H3-02 và H3-06 cần bản thử trước khi chốt |
+| H4-01 | 1 | Điểm trên mặt cong, kéo |
+| H4-02 | 1 | Đường sinh, đường tròn lớn, độ dài cung |
+| H4-03 | 1 | Tiếp tuyến, tiếp diện tại điểm |
+| H4-04 | 1 | Từ điểm ngoài, qua một đường thẳng |
+| H4-05 | 1 | Diện tích thiết diện đúng khi bị đáy cắt, tên loại |
+| H4-06 | 1,5 | Luật ẩn, màn, bộ thử màn |
+| **Đợt 4** | **6,5** | Chắc vừa, ±35 %; phần toán khó đã có trong `quadric.ts` |
+
+Bốn đợt sau: 37,5 ngày công. Phần toán agent làm nhanh hơn nhiều (H1-05, một ngày công, xong trong 16 phút theo tệp tiến độ); phần nối màn và bộ thử màn chưa có mẫu đo. Đợt 2 và 2b chạy song song được sau H1-12, trừ `model.ts` và danh mục công cụ.
 ## 9. Rủi ro
 | Rủi ro | Mức | Cách giảm |
 |---|---|---|
-| H1-06 thay ruột bộ xem mà 10 tệp màn đang dùng | Cao | Bộ kiểm thử cũ không được sửa kỳ vọng; làm riêng một thẻ, không thêm tính năng |
+| H1-06 thay ruột bộ xem mà 10 tệp màn đang dùng | Cao | Mục 8.1: giữ `FigureState` làm lớp ngoài, test cũ không sửa |
 | Luật ẩn rộng hơn làm học sinh thấy nhiều ổ khoá ở số vô can | Vừa | Đếm trên 90 đề: tỉ lệ số đo thường gặp bị ẩn; vượt 20% thì đưa PO |
 | Hai bộ dựng Java và TypeScript lệch nhau | Vừa | Tệp số mẫu ở H1-04; hình của đề luôn lấy từ máy chủ |
 | Kéo và xoay giành nhau trên màn 390 | Vừa | Chỉ kéo từ điểm có vòng tròn; Tester thử bằng ngón tay ở H1-10 |
-| Đổi nét liền sang nét đứt ở nón, trụ làm lệch ảnh, video hướng dẫn | Thấp | Rà `app/e2e/demo*` ở H1-09 |
+## 10. Điều chưa chắc và điều cần chốt
+**Chưa chắc:**
+1. Độ mượt qua React trên điện thoại thật: mới đo SVG tự dựng trên Chromium giả lập. H1-06 bước 7 trả lời một phần.
+2. Ẩn góc phụ, góc bù: đề hỏi 30° hoặc 60° thì nhiều góc vô can cũng có ổ khoá. H1-08 đếm trên 90 đề.
+3. "Đặt theo đề" với ba ẩn và hình có nhiều nghiệm: mới thử một và hai ẩn.
 
-## 10. Ba điều tôi chưa chắc
-1. **Độ mượt qua React trên điện thoại thật.** Tôi mới đo SVG tự dựng trên Chromium giả lập. H1-06 trả lời.
-2. **Ẩn cả góc phụ và góc bù (R2).** Chặn được đường lách số 3, nhưng đề hỏi 30° thì mọi góc 60° cũng bị ẩn. Đề nghị PO chốt; mặc định tôi để ẩn.
-3. **Kéo đỉnh S nên đi theo chiều nào khi kéo tự do.** Tôi chọn mặt ngang kèm nút "Lên xuống". Cần Dom và một buổi thử với học sinh.
+**Cần Jarvis hoặc PO chốt:**
+1. Lời giải mở thì số đang khoá hiện ngay (UX mục 10) hay chỉ hiện ở lần đo kế (US-GEO-305-SC6, đang có test)? Mặc định tôi giữ SC6.
+2. UX mục 7–8 nói màn Tự học đổi hình thẳng, PLAN v1.04 nói theo luật Khám phá vì có khoá. Tôi theo PLAN; Dom cần sửa UX.
+3. Nón, trụ trong UX có đường kính AB; mã và máy chủ dùng M. Tôi giữ M để khớp hình của đề.
+4. Đợt 2b ra trước cho màn tự do. Bài Oxyz được giao cần H2b-06; chưa có thì bài đó vẫn không có hình.
 
-Cần PO chốt thêm: đường lách 14 (hình mẫu cùng kích thước), "Che lời giải" ở trình chiếu, mở rộng D-GEO-058.
-
-## Cách chạy lại phép thử
-Script tạm ở `/Users/harry/.claude/jobs/74cc88b7/tmp/ben-h3d/`: `leak.ts` (lộ đáp số), `node.ts` (thời gian tính, bậc tự do), `curved.ts` (nét khuất mặt cong), `browser.mjs` (vẽ SVG, chạy sau `node.ts`). Không thuộc mã nguồn dự án.
-
+Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.claude/jobs/74cc88b7/tmp/ben-h3d/`: `leak.ts` (lộ đáp số), `node.ts` (thời gian tính, bậc tự do), `curved.ts` (nét khuất mặt cong), `browser.mjs` (vẽ SVG, chạy sau `node.ts`), `v11.ts` (số của v1.01).
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-30 | Đối chiếu mã H1-03, 04, 05, 07; kiểu vật cho đợt 2, 2b, 3, 4; Oxyz trống; "Đặt theo đề"; luật ẩn cho vật mới; brief H1-06; ngày công các đợt sau | (Tech Lead) Ben |
 | v1.00 | 2026-12-30 | Bản đầu, theo PLAN v1.01 (mặt cong, thể tích, diện tích ở đợt 1; toạ độ ở đợt 2) | (Tech Lead) Ben |
