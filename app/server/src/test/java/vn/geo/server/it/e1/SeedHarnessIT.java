@@ -1,0 +1,22 @@
+package vn.geo.server.it.e1;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/** K-GEOH3D34: nạp seed hỏng giữa chừng không được trả về nhóm một kết nối còn kẹt giao dịch. */
+class SeedHarnessIT extends AbstractE1IT {
+
+  @Test
+  @DisplayName("Câu lệnh seed hỏng: mọi kết nối trong nhóm vẫn dùng được")
+  void failedSeedLeavesPoolClean() {
+    assertThatThrownBy(() -> runSeed("SELECT 1/0;\n")).isInstanceOf(IllegalStateException.class);
+
+    // nhóm cố định 20 kết nối: gọi 60 lần để chạm lại kết nối vừa chạy seed
+    for (int i = 0; i < 60; i++) {
+      assertThat(count("SELECT 1")).isEqualTo(1);
+    }
+  }
+}

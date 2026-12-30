@@ -52,6 +52,11 @@ public abstract class AbstractE1IT extends AbstractIT {
     return UUID.fromString(String.format("00000000-0000-7000-8000-%012d", n));
   }
 
+  /** geo_test vừa bị xóa (ngữ cảnh mới): lần dùng sau nạp lại. */
+  public static void forgetSeed() {
+    seeded = false;
+  }
+
   @BeforeEach
   void seedOnce() throws IOException {
     synchronized (AbstractE1IT.class) {
@@ -71,7 +76,7 @@ public abstract class AbstractE1IT extends AbstractIT {
             .filter(l -> !l.isEmpty() && !l.startsWith("#"))
             .toList();
     t0 = jdbc.sql("SELECT now()").query(java.time.OffsetDateTime.class).single().toInstant();
-    StringBuilder sql = new StringBuilder("BEGIN;\n");
+    StringBuilder sql = new StringBuilder();
     String keepList = String.join("','", keep);
     sql.append(
         "DO $$ DECLARE t text; BEGIN SELECT string_agg(format('%I.%I', schemaname, tablename), ', ') INTO t"
@@ -83,10 +88,23 @@ public abstract class AbstractE1IT extends AbstractIT {
         sql.append(Files.readString(f).replace(":'t0'", "'" + t0 + "'")).append('\n');
       }
     }
-    sql.append("COMMIT;\n");
+    runSeed(sql.toString());
+  }
+
+  /** Chạy cả tệp seed trong một giao dịch. */
+  protected void runSeed(String script) {
+    // giao dịch của JDBC, không BEGIN / COMMIT trong chuỗi: hỏng giữa chừng thì phải rollback, nếu
+    // không kết nối kẹt "transaction is aborted" quay lại nhóm và làm đỏ dây chuyền các lớp sau
     try (var c = dataSource.getConnection();
         var st = c.createStatement()) {
-      st.execute(sql.toString());
+      c.setAutoCommit(false);
+      try {
+        st.execute(script);
+        c.commit();
+      } finally {
+        c.rollback(); // đã commit thì không còn gì để bỏ
+        c.setAutoCommit(true);
+      }
     } catch (java.sql.SQLException e) {
       throw new IllegalStateException("nạp seed vàng thất bại", e);
     }

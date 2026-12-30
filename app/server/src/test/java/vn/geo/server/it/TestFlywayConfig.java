@@ -3,6 +3,7 @@ package vn.geo.server.it;
 import org.springframework.boot.flyway.autoconfigure.FlywayMigrationStrategy;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
+import vn.geo.server.it.e1.AbstractE1IT;
 
 /**
  * Mỗi lần chạy IT: xóa sạch schema rồi migrate lại. Chốt chặn: chỉ chạy trên cơ sở dữ liệu geo_test
@@ -29,6 +30,8 @@ public class TestFlywayConfig {
       }
       flyway.clean();
       flyway.migrate();
+      // ngữ cảnh Spring mới xóa cả dữ liệu vàng mà lớp trước đã nạp: lớp sau phải nạp lại
+      AbstractE1IT.forgetSeed();
     };
   }
 }

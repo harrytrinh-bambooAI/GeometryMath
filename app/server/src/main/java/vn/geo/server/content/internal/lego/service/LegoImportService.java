@@ -110,12 +110,45 @@ public class LegoImportService {
     return run(dataPath());
   }
 
-  /** Nạp các lô đã chốt trong {@code dir} (có items/, final/, tùy chọn solfix/). */
+  /**
+   * Nạp các lô đã chốt trong {@code dir} (có items/, final/, tùy chọn solfix/). Đọc tệp, tính toán
+   * và chạy python xong mới mở giao dịch: giao dịch để không quá 10 giây bị CSDL đóng (ADR-GEO-12),
+   * máy chậm thì riêng phần tính đã vượt. {@code synchronized} giữ cả hai phần: một lượt một lúc.
+   */
   public synchronized Report run(Path dir) {
-    return tx.execute(s -> persist(dir));
+    long start = System.nanoTime();
+    Source source = prepare(dir);
+    long prepared = System.nanoTime();
+    Report report = tx.execute(s -> persist(source));
+    log.info(
+        "kho Lego: chuẩn bị {} ms (ngoài giao dịch), ghi {} ms",
+        (prepared - start) / 1_000_000,
+        (System.nanoTime() - prepared) / 1_000_000);
+    return report;
   }
 
-  private Report persist(Path dir) {
+  /** Mọi thứ đọc và tính được từ tệp, không cần CSDL. */
+  private record Source(
+      String version,
+      String taxonomy,
+      Map<String, String> facetOf,
+      List<Map<String, Object>> nodes,
+      List<Map<String, Object>> forms,
+      List<Map<String, Object>> items,
+      Map<String, List<Map<String, Object>>> parts,
+      int partCount,
+      int noDomain,
+      int solfixApplied,
+      int solfixBadLines,
+      Map<String, String> statements,
+      Map<String, String> newBlocks,
+      LegoStepSolutions.Scan scan,
+      List<Map<String, Object>> solutions,
+      PrintedFile printed,
+      GradeFile grades,
+      String vocab) {}
+
+  private Source prepare(Path dir) {
     String taxonomy = read(find(taxonomyFile));
     JsonNode tax = mapper.readTree(taxonomy);
     String version = tax.path("version").asString();
@@ -166,19 +199,13 @@ public class LegoImportService {
     }
     Map<String, String> statements = new HashMap<>();
 
-    Map<String, String> old = repo.itemHashes();
-    Map<String, String> oldSolutions = repo.solutionHashes();
-    backfillKeys();
     Map<UUID, Map<String, Object>> forms = new LinkedHashMap<>();
     List<Map<String, Object>> itemRows = new ArrayList<>();
-    List<Map<String, Object>> partRows = new ArrayList<>();
-    List<String> dirty = new ArrayList<>();
+    Map<String, List<Map<String, Object>>> partsOf = new HashMap<>();
     List<String> texts = new ArrayList<>();
-    List<String> hashes = new ArrayList<>();
     Map<String, String> newBlocks = new HashMap<>();
     int parts = 0;
     int noDomain = 0;
-    int added = 0;
     int applied = 0;
     for (JsonNode it : items) {
       String code = it.path("id").asString();
@@ -250,30 +277,11 @@ public class LegoImportService {
       if ("nguon".equals(label.path("solution_source").asString()) && solution != null) {
         newBlocks.put(code, solution);
       }
-      String hash = sha256(mapper.writeValueAsString(item));
-      item.put("hash", hash);
-      hashes.add(hash);
-      String was = old.remove(code);
-      if (!Objects.equals(was, hash)) {
-        added += was == null ? 1 : 0;
-        dirty.add(code);
-        itemRows.add(item);
-        partRows.addAll(mine);
-      }
+      item.put("hash", sha256(mapper.writeValueAsString(item)));
+      itemRows.add(item);
+      partsOf.put(code, mine);
     }
-    int changed = dirty.size() - added;
-    List<String> gone = List.copyOf(old.keySet());
 
-    Map<String, List<String>> documentBlocks = new HashMap<>();
-    repo.documentSolutions()
-        .forEach((code, block) ->
-            documentBlocks.computeIfAbsent(code, k -> new ArrayList<>()).add(block));
-    repo.upsertNodes(nodes);
-    repo.deleteOtherNodes(List.copyOf(facetOf.keySet()));
-    repo.insertForms(List.copyOf(forms.values()));
-    repo.upsertItems(itemRows);
-    repo.replaceItemParts(dirty, partRows);
-    repo.deleteItems(gone);
     LegoStepSolutions.Scan scan =
         LegoStepSolutions.scan(dir, allItems, statements.keySet(), mapper);
     Map<String, JsonNode> byCode =
@@ -281,14 +289,9 @@ public class LegoImportService {
     var matched =
         LegoAnswerMatch.apply(
             scan.solutions(), byCode, dataPath().resolve("solutions/check_solutions.py"), mapper);
-    Loaded sol = solutions(scan, matched, oldSolutions, statements);
-    newBlocks.forEach(
-        (code, block) -> documentBlocks.computeIfAbsent(code, k -> new ArrayList<>()).add(block));
-    Carry carried = carry(documentBlocks, statements);
-    repo.carryTextVotes();
-    Printed printed = printedAnswers(dir.resolve("solfix").resolve(PRINTED), allItems, statements);
-    Path gradePath = dir.resolve("grade").resolve(GRADE);
-    Grades graded = grades(gradePath, statements.keySet());
+    PrintedFile printed =
+        printedAnswers(dir.resolve("solfix").resolve(PRINTED), allItems, statements);
+    GradeFile grades = grades(dir.resolve("grade").resolve(GRADE), statements.keySet());
     scan.notInApp().stream()
         .collect(Collectors.groupingBy(lotOf::get, TreeMap::new, Collectors.counting()))
         .forEach((lot, n) ->
@@ -301,30 +304,92 @@ public class LegoImportService {
                 x.line(),
                 x.id(),
                 x.reason()));
+    texts.addAll(names.values());
+    return new Source(
+        version,
+        taxonomy,
+        facetOf,
+        nodes,
+        List.copyOf(forms.values()),
+        itemRows,
+        partsOf,
+        parts,
+        noDomain,
+        applied,
+        fix.badLines(),
+        statements,
+        newBlocks,
+        scan,
+        solutionRows(matched, statements),
+        printed,
+        grades,
+        mapper.writeValueAsString(LegoText.vocab(texts)));
+  }
+
+  /** Phần ghi: một giao dịch, chỉ đọc CSDL, so với bản đã tính và ghi. */
+  private Report persist(Source src) {
+    Map<String, String> old = repo.itemHashes();
+    Map<String, String> oldSolutions = repo.solutionHashes();
+    backfillKeys();
+    List<Map<String, Object>> itemRows = new ArrayList<>();
+    List<Map<String, Object>> partRows = new ArrayList<>();
+    List<String> dirty = new ArrayList<>();
+    int added = 0;
+    for (Map<String, Object> item : src.items()) {
+      String code = (String) item.get("code");
+      String was = old.remove(code);
+      if (!Objects.equals(was, item.get("hash"))) {
+        added += was == null ? 1 : 0;
+        dirty.add(code);
+        itemRows.add(item);
+        partRows.addAll(src.parts().get(code));
+      }
+    }
+    int changed = dirty.size() - added;
+    List<String> gone = List.copyOf(old.keySet());
+
+    Map<String, List<String>> documentBlocks = new HashMap<>();
+    repo.documentSolutions()
+        .forEach((code, block) ->
+            documentBlocks.computeIfAbsent(code, k -> new ArrayList<>()).add(block));
+    repo.upsertNodes(src.nodes());
+    repo.deleteOtherNodes(List.copyOf(src.facetOf().keySet()));
+    repo.insertForms(src.forms());
+    repo.upsertItems(itemRows);
+    repo.replaceItemParts(dirty, partRows);
+    repo.deleteItems(gone);
+    Loaded sol = writeSolutions(src.scan(), src.solutions(), oldSolutions, src.statements());
+    src.newBlocks()
+        .forEach((code, block) ->
+            documentBlocks.computeIfAbsent(code, k -> new ArrayList<>()).add(block));
+    Carry carried = carry(documentBlocks, src.statements());
+    repo.carryTextVotes();
+    writePrinted(src.printed());
+    Grades graded = writeGrades(src.grades(), src.statements().keySet());
     Report r =
         new Report(
-            version,
-            nodes.size(),
-            forms.size(),
-            items.size(),
-            parts,
-            noDomain,
+            src.version(),
+            src.nodes().size(),
+            src.forms().size(),
+            src.items().size(),
+            src.partCount(),
+            src.noDomain(),
             added,
             changed,
-            items.size() - dirty.size(),
+            src.items().size() - dirty.size(),
             gone.size(),
-            applied,
-            fix.badLines(),
+            src.solfixApplied(),
+            src.solfixBadLines(),
             sol.loaded(),
             sol.unchanged(),
             sol.removed(),
-            scan.notInApp().size(),
-            scan.rejected(),
+            src.scan().notInApp().size(),
+            src.scan().rejected(),
             carried.moved(),
             carried.warningOnly(),
             carried.notMoved(),
-            printed.loaded(),
-            printed.rejected(),
+            src.printed().rows().size(),
+            src.printed().rejected(),
             graded.loaded(),
             graded.unchanged(),
             graded.rejected(),
@@ -333,18 +398,19 @@ public class LegoImportService {
     if (r.itemsWithoutGrade() > 0) {
       log.warn("kho Lego: {} bài chưa có lớp (bị loại khi lọc theo lớp)", r.itemsWithoutGrade());
     }
-    texts.addAll(names.values());
     repo.upsertPack(
-        version,
+        src.version(),
         // tag lớp đổi cũng phải làm kho trong bộ nhớ dựng lại (PO-110)
         // nguồn theo bước đổi cũng đổi thứ tự gợi ý (PO-115 điểm 6)
         sha256(
-            taxonomy
-                + String.join(",", hashes)
-                + (Files.exists(gradePath) ? read(gradePath) : "")
+            src.taxonomy()
+                + src.items().stream()
+                    .map(i -> (String) i.get("hash"))
+                    .collect(Collectors.joining(","))
+                + src.grades().content()
                 + new TreeMap<>(repo.stepSources())),
-        taxonomy,
-        mapper.writeValueAsString(LegoText.vocab(texts)),
+        src.taxonomy(),
+        src.vocab(),
         mapper.writeValueAsString(r));
     return r;
   }
@@ -354,17 +420,27 @@ public class LegoImportService {
 
   private record Grades(int loaded, int unchanged, List<LegoStepSolutions.Rejected> rejected) {}
 
+  /** Tệp tag lớp đã đọc; {@code content} rỗng khi tệp vắng. */
+  private record GradeFile(
+      String content,
+      List<Map<String, Object>> rows,
+      Set<String> ids,
+      Set<String> keep,
+      boolean mayRemove,
+      List<LegoStepSolutions.Rejected> rejected) {}
+
   /**
    * PO-110: tag lớp mức bài. Cùng quy tắc giữ / gỡ như đáp án in: dòng lỗi được báo và giữ bản đã
    * nạp; chỉ gỡ bản vắng mặt khi có tệp và mọi dòng đều đọc được mã bài.
    */
-  private Grades grades(Path file, Set<String> items) {
+  private GradeFile grades(Path file, Set<String> items) {
     List<LegoStepSolutions.Rejected> rejected = new ArrayList<>();
     Map<String, Map<String, Object>> rows = new LinkedHashMap<>();
     Set<String> keep = new HashSet<>();
     boolean mayRemove = true;
     int number = 0;
-    for (String line : Files.exists(file) ? read(file).split("\n") : new String[0]) {
+    String content = Files.exists(file) ? read(file) : "";
+    for (String line : content.split("\n")) {
       number++;
       if (line.isBlank()) {
         continue;
@@ -408,12 +484,19 @@ public class LegoImportService {
               null,
               "tệp tag lớp vắng hoặc rỗng trong khi kho có " + items.size() + " bài: giữ lớp cũ"));
     }
-    int written = rows.isEmpty() ? 0 : repo.upsertGrades(List.copyOf(rows.values()));
-    if (!rows.isEmpty()) {
+    return new GradeFile(
+        content, List.copyOf(rows.values()), rows.keySet(), keep, mayRemove, rejected);
+  }
+
+  private Grades writeGrades(GradeFile file, Set<String> items) {
+    List<LegoStepSolutions.Rejected> rejected = new ArrayList<>(file.rejected());
+    int written = file.rows().isEmpty() ? 0 : repo.upsertGrades(file.rows());
+    if (!file.rows().isEmpty()) {
+      Set<String> keep = new HashSet<>(file.keep());
       // CR-S4-22: thiếu dòng không bao giờ gỡ lớp; bài đang có lớp mà tệp không nói tới thì báo
       Set<String> silent = new HashSet<>(repo.gradedItems());
       silent.retainAll(items);
-      silent.removeAll(rows.keySet());
+      silent.removeAll(file.ids());
       silent.removeAll(keep);
       if (!silent.isEmpty()) {
         rejected.add(
@@ -423,7 +506,7 @@ public class LegoImportService {
                 null,
                 silent.size() + " bài của kho không có dòng lớp trong tệp: giữ lớp cũ"));
       }
-      if (mayRemove) {
+      if (file.mayRemove()) {
         // chỉ còn gỡ lớp của bài không còn trong kho
         keep.addAll(items);
         repo.deleteOtherGrades(keep);
@@ -432,7 +515,7 @@ public class LegoImportService {
     rejected.forEach(x ->
         log.warn(
             "kho Lego: từ chối tag lớp {}:{} {} ({})", x.file(), x.line(), x.id(), x.reason()));
-    return new Grades(written, rows.size() - written, rejected);
+    return new Grades(written, file.rows().size() - written, rejected);
   }
 
   /** null: sai kiểu, ngoài {10, 11, 12}, không tăng dần hoặc lặp. */
@@ -452,12 +535,9 @@ public class LegoImportService {
     return out;
   }
 
-  /** Ghi lời giải chia bước đã đổi, gỡ lời giải không còn ở nguồn, cập nhật thẻ gợi ý. */
-  private Loaded solutions(
-      LegoStepSolutions.Scan scan,
-      Map<String, LegoStepSolutions.Solution> solutions,
-      Map<String, String> old,
-      Map<String, String> statements) {
+  /** Dòng lời giải chia bước (kèm băm) của mọi bài có lời giải. */
+  private List<Map<String, Object>> solutionRows(
+      Map<String, LegoStepSolutions.Solution> solutions, Map<String, String> statements) {
     List<Map<String, Object>> rows = new ArrayList<>();
     solutions.forEach((code, s) -> {
       Map<String, Object> row =
@@ -476,12 +556,22 @@ public class LegoImportService {
                   LegoSolutionService.hash(statements.get(code), LegoStepSolutions.join(s.parts())),
               "resultKey", resultKey(s.parts()),
               "carried", noAiResult(s.parts()));
-      String hash = sha256(mapper.writeValueAsString(row));
-      row.put("hash", hash);
-      if (!hash.equals(old.get(code))) {
-        rows.add(row);
-      }
+      row.put("hash", sha256(mapper.writeValueAsString(row)));
+      rows.add(row);
     });
+    return rows;
+  }
+
+  /** Ghi lời giải chia bước đã đổi, gỡ lời giải không còn ở nguồn, cập nhật thẻ gợi ý. */
+  private Loaded writeSolutions(
+      LegoStepSolutions.Scan scan,
+      List<Map<String, Object>> solutions,
+      Map<String, String> old,
+      Map<String, String> statements) {
+    List<Map<String, Object>> rows =
+        solutions.stream()
+            .filter(row -> !row.get("hash").equals(old.get((String) row.get("item"))))
+            .toList();
     // bài đã rời kho thì lời giải đi theo (ON DELETE CASCADE), vẫn tính là gỡ
     List<String> gone =
         old.keySet().stream()
@@ -531,17 +621,22 @@ public class LegoImportService {
 
   private static final String PRINTED = "ANSWER-PRINTED.jsonl";
 
-  private record Printed(int loaded, List<LegoStepSolutions.Rejected> rejected) {}
+  /** Tệp đáp án in đã đọc; {@code remove} false: vắng tệp hoặc có dòng không đọc được mã bài. */
+  private record PrintedFile(
+      List<Map<String, Object>> rows,
+      Set<String> keep,
+      boolean remove,
+      List<LegoStepSolutions.Rejected> rejected) {}
 
   /**
    * PO-107: đáp án in của bài đã đổi đáp án. Dòng lỗi được báo và giữ bản đã nạp; chỉ gỡ bản vắng
    * mặt khi có tệp và mọi dòng đều đọc được mã bài.
    */
-  private Printed printedAnswers(
+  private PrintedFile printedAnswers(
       Path file, Map<String, List<String>> items, Map<String, String> statements) {
     List<LegoStepSolutions.Rejected> rejected = new ArrayList<>();
     if (!Files.exists(file)) {
-      return new Printed(0, rejected);
+      return new PrintedFile(List.of(), Set.of(), false, rejected);
     }
     Map<String, Map<String, Object>> rows = new LinkedHashMap<>();
     Set<String> keep = new HashSet<>();
@@ -590,16 +685,24 @@ public class LegoImportService {
         }
       }
     }
-    repo.upsertPrinted(List.copyOf(rows.values()));
-    if (mayRemove) {
-      keep.addAll(rows.keySet());
-      repo.deleteOtherPrinted(keep);
+    keep.addAll(rows.keySet());
+    return new PrintedFile(List.copyOf(rows.values()), keep, mayRemove, rejected);
+  }
+
+  private void writePrinted(PrintedFile file) {
+    repo.upsertPrinted(file.rows());
+    if (file.remove()) {
+      repo.deleteOtherPrinted(file.keep());
     }
-    rejected.forEach(x ->
-        log.warn(
-            "kho Lego: từ chối đáp án in {}:{} {} ({})", x.file(), x.line(), x.id(), x.reason()));
-    log.info("kho Lego: nạp {} bản ghi đáp án in", rows.size());
-    return new Printed(rows.size(), rejected);
+    file.rejected()
+        .forEach(x ->
+            log.warn(
+                "kho Lego: từ chối đáp án in {}:{} {} ({})",
+                x.file(),
+                x.line(),
+                x.id(),
+                x.reason()));
+    log.info("kho Lego: nạp {} bản ghi đáp án in", file.rows().size());
   }
 
   private record Carry(List<String> moved, List<String> warningOnly, List<String> notMoved) {}
