@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { fromScene } from './adapter.ts';
 import { initialState, type Target } from './model.ts';
 import { objectRows, quantities, sliders, SOLID_CARDS, BASE_SHAPES, validName, kindKey } from './panel.ts';
 import { buildSolid, type SolidSpec } from './solids.ts';
@@ -73,4 +74,14 @@ test('mọi thẻ hình và kiểu đáy dựng được; đổi đáy cùng s�
   assert.equal(validName('M', new Set(['A'])), true);
   assert.equal(validName('A', new Set(['A'])), false);
   assert.equal(validName('mn', new Set()), false);
+});
+
+test('đề theo a không có tham số tên "a" (HKN-36: ab, ac, h) vẫn ghi số theo a: BC = a√2', () => {
+  const scene = {
+    template: 'prism_tri_right', params: { ab: 1, ac: 1, h: 1 }, unit: 'a',
+    points: [['A', 0, 0, 0], ['B', 1, 0, 0], ['C', 0, 1, 0]].map(([name, x, y, z]) => ({ name, x, y, z })),
+    edges: [['B', 'C']], faces: [['A', 'B', 'C']], surfaces: [], chips: [], hiddenMeasures: [],
+  } as unknown as Parameters<typeof fromScene>[0];
+  const s = runAction(initialState(fromScene(scene), 'open'), 'length', [L('BC')]).state;
+  assert.equal(s.measures[0]!.text, 'a√2');
 });

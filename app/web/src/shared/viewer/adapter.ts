@@ -140,7 +140,8 @@ export function fromScene(scene: Scene, problemKey?: string): ViewerSolid {
     edges: scene.edges.map(([x, y]) => [x, y] as [string, string]),
     faces: scene.faces.map((f) => [...f]),
     circles,
-    unit: scene.unit === 'a' && typeof a === 'number' && a > 0 ? { symbol: 'a', value: a } : null,
+    // đề theo a không có tham số tên "a" (ab, ac, r…): máy chủ dựng với a = 1
+    unit: scene.unit === 'a' ? { symbol: 'a', value: typeof a === 'number' && a > 0 ? a : 1 } : null,
     unitSuffix: scene.unit === 'cm' ? 'cm' : '',
     hiddenMeasures: parseHidden(hidden),
     ...(problemKey === undefined ? {} : { problemKey }),

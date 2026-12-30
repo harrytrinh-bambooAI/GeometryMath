@@ -11,10 +11,10 @@ export function formatDecimal(x: number, digits = 2): string {
 /** Hệ số k√m/q (k, q nguyên dương, m không chính phương) của một số dương, hoặc null. */
 export function surd(x: number): { k: number; m: number; q: number } | null {
   if (!(x > 0)) return null;
-  for (let q = 1; q <= 12; q++) {
+  for (let q = 1; q <= 30; q++) {
     const sq = (x * q) ** 2;
     const n = Math.round(sq);
-    if (n < 1 || n > 100_000 || Math.abs(sq - n) > 1e-6 * Math.max(1, n)) continue;
+    if (n < 1 || n > 100_000 || Math.abs(sq - n) > Math.min(1e-9 * n, 1e-6)) continue;
     let k = 1;
     let m = n;
     for (let f = 2; f * f <= m; f++) {
