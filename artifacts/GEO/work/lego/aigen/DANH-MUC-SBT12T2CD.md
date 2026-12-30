@@ -1,5 +1,5 @@
 # Danh mục bài toạ độ SBT Toán 12 tập 2 (Cánh diều) theo mã dạng
-Phiên bản: v1.00 · 2026-12-30 · (QC) Alice · thẻ K-GEOSOL325 · chưa gọi AI
+Phiên bản: v1.01 · 2026-12-30 · (QC) Alice · thẻ K-GEOSOL325 · chưa gọi AI
 
 ## 1. Tóm tắt
 - 103 bài của Chương V (trang in 40-71, lời giải trang in 71-80; số trang PDF trùng số trang in): 75 bài tập (số 1 đến 75, đủ) và 28 ví dụ.
@@ -9,9 +9,9 @@ Phiên bản: v1.00 · 2026-12-30 · (QC) Alice · thẻ K-GEOSOL325 · chưa g�
 
 Chữ đề và lời giải sách ở `materials/input-raw/sgk/BAI-SBT12T2CD.jsonl` (ngoài git). Tệp `DANH-MUC-SBT12T2CD.jsonl` không có chữ của sách.
 
-Mã: `sbt12cd-<số>` bài tập; `sbt12cd-c5s<mục>-vd<n>` ví dụ.
+Mã: `sbt12cd2-<số>` bài tập; `sbt12cd2-c5s<mục>-vd<n>` ví dụ.
 
-**Trùng mã với tập 1:** số bài của tập 2 bắt đầu lại từ 1, nên `sbt12cd-1` đến `sbt12cd-43` có ở cả hai danh mục (`SBT12T1CD` và `SBT12T2CD`) và là hai bài khác nhau. Khi gộp phải dùng cặp (mã sách, mã bài), hoặc đổi tiền tố. Mã ở đây giữ đúng như thẻ giao.
+**Trùng mã với tập 1:** số bài của tập 2 bắt đầu lại từ 1, nên `sbt12cd2-1` đến `sbt12cd2-43` có ở cả hai danh mục (`SBT12T1CD` và `SBT12T2CD`) và là hai bài khác nhau. Khi gộp phải dùng cặp (mã sách, mã bài), hoặc đổi tiền tố. Mã ở đây giữ đúng như thẻ giao.
 
 ## 2. Theo dạng
 Một bài có thể mang nhiều mã, nên tổng cột lớn hơn số bài.
@@ -63,9 +63,9 @@ Không có.
 
 | Bài | Vấn đề |
 |---|---|
-| sbt12cd-63 | Nghi phương trình mặt phẳng in sai: các phương án nhiễu gợi ý mặt phẳng khác; với đề như in thì đáp án A đúng |
-| sbt12cd-48 | Phương án A và C in giống nhau; đáp án D vẫn đúng |
-| sbt12cd-31 | Ý c gọi đường thẳng là d, đề đặt tên khác; đáp số không đổi |
+| sbt12cd2-63 | Nghi phương trình mặt phẳng in sai: các phương án nhiễu gợi ý mặt phẳng khác; với đề như in thì đáp án A đúng |
+| sbt12cd2-48 | Phương án A và C in giống nhau; đáp án D vẫn đúng |
+| sbt12cd2-31 | Ý c gọi đường thẳng là d, đề đặt tên khác; đáp số không đổi |
 
 ## 6. Giới hạn
 - Chép từ ảnh quét bằng mắt, chưa đối chiếu lần hai; lời giải được chép rút gọn, giữ các bước và số.
@@ -76,3 +76,4 @@ Không có.
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Bản đầu | (QC) Alice |
+| v1.01 | 2026-12-30 | Đổi tiền tố mã sang sbt12cd2- vì trùng mã với tập 1 | Jarvis |
