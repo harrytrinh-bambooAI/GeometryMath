@@ -1,8 +1,10 @@
 # Hình không gian: review và kế hoạch mở rộng tương tác
-Phiên bản: v1.00 · 2026-12-30 · (Delivery Lead) Jarvis Main
+Phiên bản: v1.01 · 2026-12-30 · (Delivery Lead) Jarvis Main
 
 ## 1. Mục tiêu (lời Harry, 30/12/2026)
 "Hãy review phần hình học không gian, và giúp tăng khả năng tương tác và thay đổi hình đa dạng nhất có thể, mở rộng hình dễ dàng và UI UX dễ dùng cho học sinh"; "học sinh có thể phóng to, thu nhỏ, di chuyển điểm, đổi điểm, lật hình, mặt phẳng cắt, nối điểm, mở rộng mặt phẳng, mở rộng hình, mở rộng hai mặt phẳng cắt nhau, tìm góc, hình dung đường, vẽ thêm, hình dung đường tiếp tuyến, mặt phẳng tiếp tuyến, song song, vuông góc, trung điểm, giao điểm, vân vân. Gần như là mọi thứ giống như điều khiển trong không gian vậy."
+
+Bổ sung cùng ngày: "hãy lưu ý sẽ tương tác với cả hình nón, hình cầu, hình trụ, hình lăng trụ, đa giác, tứ giác, vân vân, và cả bài toán về thể tích, về không gian và độ điểm." (Jarvis hiểu "độ điểm" là toạ độ điểm và đo đạc giữa các điểm.)
 
 Lời này thắng hai dòng cũ của `STAGES-AFTER-MVP.md`: "Thiết diện động: Sau" và "Dựng hình tự do: Bỏ".
 
@@ -30,15 +32,17 @@ Lời này thắng hai dòng cũ của `STAGES-AFTER-MVP.md`: "Thiết diện đ
 2. **Bài được giao giữ nguyên hình của đề.** Đổi hình chỉ ở chế độ "Khám phá", có nhãn rõ và nút "Về hình của đề". Màn hình mẫu và tự học đổi thẳng.
 3. **Không lộ đáp số.** Đại lượng đề hỏi vẫn ẩn khi lời giải còn khoá, kể cả với công cụ góc mới và khi hình đã bị kéo.
 4. **Chọn vật trước, công cụ hợp với vật hiện ra sau**; mỗi bước có một câu hướng dẫn; mọi thao tác hoàn tác được; làm được bằng ngón tay trên màn 390.
-5. Mở rộng bộ xem đang có, không nhúng phần mềm ngoài: cần khoá đáp số, nhật ký thao tác, hình do AI dựng và đồng bộ lời giải.
+5. **Mọi loại hình dùng chung một bộ thao tác:** chóp, lăng trụ, hộp, nón, trụ, cầu, đáy tam giác, tứ giác (vuông, chữ nhật, thoi, bình hành, thang, thường), đa giác n cạnh. Công cụ không áp dụng được cho một loại hình thì không hiện, không báo lỗi.
+6. **Thể tích, diện tích, toạ độ là số đo sống:** kéo hình thì đổi theo, và chịu luật ẩn đáp số như độ dài, góc.
+7. Mở rộng bộ xem đang có, không nhúng phần mềm ngoài: cần khoá đáp số, nhật ký thao tác, hình do AI dựng và đồng bộ lời giải.
 
 ## 4. Bốn đợt, mỗi đợt dùng được ngay
 | Đợt | Học sinh có thêm |
 |---|---|
-| 1. Nền và kéo hình | hoàn tác / làm lại, xoá từng vật, dời khung, nhìn sáu phía và lật úp, kéo điểm trên cạnh, kéo đỉnh, thanh trượt kích thước, câu hướng dẫn từng bước |
-| 2. Dựng quan hệ | song song, vuông góc, hình chiếu, trọng tâm, giao điểm đường–mặt, giao tuyến hai mặt phẳng mở rộng, góc đường–mặt, mặt–mặt |
-| 3. Mặt cắt và đa dạng hình | kéo mặt phẳng cắt, thiết diện đổi theo, tách hai khối, trải hình; đáy 3–8 cạnh, hình xiên, hình cụt, tứ diện |
-| 4. Mặt cong | nón, trụ, cầu vẽ đúng khối; tiếp tuyến, mặt phẳng tiếp xúc, thiết diện của mặt cong |
+| 1. Nền và kéo hình, cho CẢ khối đa diện lẫn nón, trụ, cầu | nón, trụ, cầu vẽ đúng khối, chạm và chọn được; hoàn tác / làm lại, xoá từng vật, dời khung, nhìn sáu phía và lật úp, kéo điểm trên cạnh, kéo đỉnh, thanh trượt kích thước (bán kính, đường cao, cạnh đáy), chọn kiểu đáy tam giác / tứ giác / đa giác, đọc thể tích và diện tích, câu hướng dẫn từng bước |
+| 2. Dựng quan hệ | song song, vuông góc, hình chiếu, trọng tâm, giao điểm đường–mặt, giao tuyến hai mặt phẳng mở rộng, góc đường–mặt, mặt–mặt; toạ độ điểm trong Oxyz (xem, nhập để đặt điểm, kéo theo trục), vectơ, phương trình mặt phẳng và mặt cầu đang chọn |
+| 3. Mặt cắt và đa dạng hình | kéo mặt phẳng cắt, thiết diện đổi theo, tách hai khối và thể tích từng phần, tỉ số thể tích, trải hình; hình xiên, hình cụt, tứ diện; khối ghép và khối nội tiếp, ngoại tiếp |
+| 4. Dựng trên mặt cong | điểm trên mặt cong, đường sinh, đường tròn lớn; tiếp tuyến, mặt phẳng tiếp xúc, thiết diện của mặt cong |
 
 Xong mỗi đợt khi: kiểm thử đơn vị của phần toán xanh; `make verify` và bộ thử màn của phần bị đụng xanh; Tester làm đủ thao tác trên máy tính và màn 390; không số đo ẩn nào bị lộ.
 
@@ -49,3 +53,4 @@ Bật cho người dùng thật; thực tế ảo; nhiều người cùng dựng
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | 30/12/2026 18:05: review hiện trạng, chia bốn đợt | (Delivery Lead) Jarvis Main |
+| v1.01 | 2026-12-30 | 30/12/2026 18:09: nón, trụ, cầu, đa giác vào đợt 1; thêm thể tích, diện tích, toạ độ | (Delivery Lead) Jarvis Main |
