@@ -3,8 +3,8 @@
 - Nhánh worktree-geo-input-lego, đã đẩy tới a820ad54 (31/12 02:13); commit sau đó CHƯA đẩy. Mọi thứ sau cờ `geo.h3d`, mặc định tắt; Harry duyệt mới bật.
 - XONG 31/12: K-51…K-61, K-63 (trau chuốt, luật khoá theo loại TECH v1.08, thử lách lần 5 và 6 LACH v1.05, soát giao diện SOAT-UX v1.01, lỗi chạm, L1 L2 L3 L7, cờ tắt về như cũ d469432f, Oxyz dựng 2–4 điểm c60e4c48). Viewer 434/434 trên bản sạch 51c4b221.
 - Helen thử trọn lượt 1: CHƯA NÊN xin duyệt (THU-DOT-1.md v1.00: 135 đạt, 21 lỗi, 18 chưa có, 38 chưa thử).
-- ĐANG CHẠY: K-GEOH3D62 Mason (L4 L6 L8 L9, mã 0948adbe, 33e3344b, 024b14c7; đang chạy ca màn, chưa báo cáo; progress/mason-h62.md) · K-GEOH3D64 Hank (Oxyz: phép giữa hai đường, bố cục 390 bị che nút; progress/hank-h64.md).
-- KẾ TIẾP: cả hai nộp → `make web-build`, viewer trên bản xuất HEAD, quét khoá, đẩy nhánh → Helen thử lại (thẻ K-GEOH3D65: L1–L9, 38 ô chưa thử, cờ tắt so với fdef0175, trọn e2 e3 e6 logout Chromium + WebKit + phone.iphone, thử lách lại 5 đề góc hai đường và các phép vuông góc mới) → đạt thì gửi ảnh + thẻ H-36 xin Harry duyệt bật.
+- K-62 Mason XONG 45ce7ebe (L4 L6 L8 L9; TECH v1.10). ĐANG CHẠY: K-GEOH3D65 Helen thử lại (hình khối trước, Oxyz + trọn bộ ca sau khi Hank nộp; progress/helen-h65.md) · K-GEOH3D64 Hank (Oxyz: phép giữa hai đường, bố cục 390 bị che nút; progress/hank-h64.md).
+- KẾ TIẾP: Hank nộp → `make web-build`, viewer trên bản xuất HEAD, quét khoá, đẩy nhánh → Helen chạy nốt (thẻ K-GEOH3D65: L1–L9, 38 ô chưa thử, cờ tắt so với fdef0175, trọn e2 e3 e6 logout Chromium + WebKit + phone.iphone, thử lách lại 5 đề góc hai đường và các phép vuông góc mới) → đạt thì gửi ảnh + thẻ H-36 xin Harry duyệt bật.
 - KHI XIN DUYỆT phải nêu: US-GEO-305-SC2 đổi (đề hỏi góc thì mọi góc khoá, cả màn đang dùng); máy yếu chưa đạt 16 ms (DO-MUOT v1.00); chưa thử điện thoại thật; tách khối và trải hình chưa có.
 - CHỜ HARRY: H-35 đổi khoá API (khoá lọt vào log phiên; CHƯA đổi thì KHÔNG gọi API), H-33 duyệt kế hoạch đề thi, H-34, H-31, H-32, H-27 và các thẻ cũ.
 - Mọi brief phải có câu cấm liệt kê biến môi trường (L-40).
