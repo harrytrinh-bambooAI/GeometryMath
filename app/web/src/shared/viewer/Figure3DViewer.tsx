@@ -5,6 +5,8 @@ import { DEFAULT_VIEW, faceView, panBy, rotateBy, twoFinger, zoomAround, type Vi
 import { ViewControls } from './ViewControls.tsx';
 import { add, dot, norm, scale, sub, unit, type Vec3 } from './geometry.ts';
 import { VIEWER_MSG, VIEWER_TEXT } from './messages.ts';
+import type { Doc } from './doc.ts';
+import { commit as record, startHistory, type History } from './history.ts';
 import {
   addPointOn,
   allFaces,
@@ -12,6 +14,7 @@ import {
   applyTap,
   clearAll,
   initialState,
+  sameSolid,
   setLock,
   toggleAxes,
   type FigureState,
@@ -90,10 +93,16 @@ export function Figure3DViewer({
   const T = useCallback((...parts: Array<string | number>) => tid(testId, ...parts), [testId]);
   const [fig, setFig] = useState<FigureState>(() => initialState(solid, lock));
   const [solidRef, setSolidRef] = useState(solid);
+  // lịch sử tài liệu dựng: chưa có nút hoàn tác (thẻ sau), móc kiểm thử đọc số bước
+  const [past, setPast] = useState<History<Doc>>(() => startHistory(fig.doc));
   if (solidRef !== solid) {
     // đổi đề: dựng lại mô hình (React cho phép đặt state khi render để đồng bộ theo prop)
     setSolidRef(solid);
-    setFig(initialState(solid, lock));
+    if (!sameSolid(solidRef, solid)) {
+      const next = initialState(solid, lock);
+      setFig(next);
+      setPast(startHistory(next.doc));
+    }
   }
   const [view, setView] = useState<ViewState>(DEFAULT_VIEW);
   const [tool, setTool] = useState<ToolId>('free');
@@ -135,9 +144,10 @@ export function Figure3DViewer({
     menu: PointMenu | null;
     shapes: ReturnType<typeof overlayShapes>;
     highlight?: ViewerHighlight;
+    past: History<Doc>;
   }>(null);
   useEffect(() => {
-    hookData.current = { fig: figL, rm, view, tool, opCount, menu, shapes, highlight };
+    hookData.current = { fig: figL, rm, view, tool, opCount, menu, shapes, highlight, past };
   });
   useEffect(() => {
     // Điều kiện viết trực tiếp (không qua hàm) + import động: bản production thay hằng false, Vite bỏ cả nhánh và
@@ -154,6 +164,7 @@ export function Figure3DViewer({
         return snapshot(d.fig, d.rm, d.view, d.tool, { left: r.left, top: r.top }, {
           ready: true,
           opCount: d.opCount,
+          history: { back: d.past.past.length, forward: d.past.future.length },
           pointMenu: d.menu ? { line: d.menu.lineId, t: d.menu.t } : null,
           solution: overlaySnapshot(d.rm, d.shapes, d.highlight, { left: r.left, top: r.top }),
         });
@@ -177,6 +188,7 @@ export function Figure3DViewer({
   const commit = useCallback(
     (o: Outcome) => {
       setFig(o.state);
+      setPast((h) => record(h, o.state.doc));
       notify(o.notice);
       if (o.op) {
         setOpCount((c) => c + 1);
@@ -418,7 +430,9 @@ export function Figure3DViewer({
             main={false}
             T={T}
             onClick={() => {
-              setFig((s) => clearAll(s));
+              const next = clearAll(fig);
+              setFig(next);
+              setPast((h) => record(h, next.doc));
               setMenu(null);
             }}
           />

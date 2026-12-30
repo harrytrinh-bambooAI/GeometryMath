@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import type { Scene } from '../scene/types.ts';
+import { fromScene } from './adapter.ts';
 import { remove } from './doc.ts';
 import { polygonArea, signedDist, planeFrom3 } from './geometry.ts';
-import { applyTap, addPointOn, initialState, pointPos, setFigureBase, setLock, withDoc, type FigureState, type Target } from './model.ts';
+import { applyTap, addPointOn, initialState, pointPos, sameSolid, setFigureBase, setLock, withDoc, type FigureState, type Target } from './model.ts';
 import { buildSolid, setParam, type SolidSpec } from './solids.ts';
 import type { ToolId } from './types.ts';
 
@@ -74,4 +76,31 @@ test('khối hỏng thì giữ nguyên; niêm không mất khi mở khóa rồi 
   const doc = t.doc;
   t = withDoc(withDoc(setLock(t, 'open'), remove(doc, doc.steps[0]!.id).doc), doc);
   assert.equal(t.measures[0]!.text, null);
+});
+
+test('cảnh mới cùng nội dung là cùng một đề; khác toạ độ thì không', () => {
+  assert.ok(sameSolid(solid(HKG01), solid(HKG01)));
+  assert.ok(!sameSolid(solid(HKG01), solid({ ...HKG01, h: 2 })));
+});
+
+test('cảnh nón từ máy chủ (không có height) có mặt cong, mặt (SOM) đúng diện tích 12', () => {
+  const scene = {
+    schemaVersion: 1,
+    figureType: 'solid',
+    coordSource: 'template',
+    template: 'cone',
+    unit: 'cm',
+    params: { r: 3, h: 4 },
+    points: [{ name: 'S', x: 0, y: 0, z: 4 }, { name: 'O', x: 0, y: 0, z: 0 }, { name: 'M', x: 3, y: 0, z: 0 }],
+    edges: [['S', 'O'], ['O', 'M'], ['S', 'M']],
+    faces: [],
+    surfaces: [{ kind: 'cone', center: [0, 0, 0], radius: 3, axis: [0, 0, 1], apex: [0, 0, 4], height: null }],
+    chips: [],
+    hiddenMeasures: [],
+  } as unknown as Scene;
+  const input = fromScene(scene);
+  assert.deepEqual(input.surfaces, [{ kind: 'cone', center: [0, 0, 0], radius: 3, axis: [0, 0, 1], apex: [0, 0, 4] }]);
+  assert.deepEqual(input.model, { k: 'cone', r: 3, h: 4 });
+  const s = taps(initialState(input, 'open'), 'plane', P('S'), P('O'), P('M'));
+  assert.ok(Math.abs(polygonArea(s.planes[0]!.poly) - 12) < 1e-9);
 });

@@ -1,6 +1,7 @@
 import type { Scene } from '../scene/types.ts';
 import { add, dist, scale, sub, unit as unitVec, type Vec3 } from './geometry.ts';
 import { parseMeasure } from './measures.ts';
+import { specOfTemplate } from './solids.ts';
 import type { MeasureRef, ViewerSolid } from './types.ts';
 
 /**
@@ -129,6 +130,7 @@ export function fromScene(scene: Scene): ViewerSolid {
     }
   }
   const a = scene.params.a;
+  const model = scene.template ? specOfTemplate(scene.template, scene.params) : null;
   return {
     points,
     edges: scene.edges.map(([x, y]) => [x, y] as [string, string]),
@@ -138,6 +140,15 @@ export function fromScene(scene: Scene): ViewerSolid {
     unitSuffix: scene.unit === 'cm' ? 'cm' : '',
     hiddenMeasures: parseHidden(scene.hiddenMeasures),
     chips: scene.chips.map((c) => c.text),
+    surfaces: scene.surfaces.map(({ kind, center, radius, axis, apex, height }) => ({
+      kind,
+      center,
+      radius,
+      ...(axis ? { axis } : {}),
+      ...(apex ? { apex } : {}),
+      ...(height == null ? {} : { height }),
+    })),
+    ...(model ? { model } : {}),
   };
 }
 

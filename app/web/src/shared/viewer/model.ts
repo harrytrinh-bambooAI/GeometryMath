@@ -217,6 +217,9 @@ function addDerived(s: FigureState, step: Step, v: Val, shown: ReadonlyMap<Id, T
   }
 }
 
+/** Hai đề vào cùng nội dung (màn dựng lại đối tượng `solid`) thì giữ phần đã vẽ. */
+export const sameSolid = (a: ViewerSolid, b: ViewerSolid): boolean => a === b || JSON.stringify(a) === JSON.stringify(b);
+
 /** Đổi tài liệu (hoàn tác, xoá, kéo): mọi danh sách tính lại, niêm và khung nhìn giữ nguyên. */
 export const withDoc = (s: FigureState, doc: Doc): FigureState => (doc === s.doc ? s : derive({ ...s, doc }));
 

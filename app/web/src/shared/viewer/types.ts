@@ -1,5 +1,6 @@
 import type { LengthUnit } from './format.ts';
 import type { Vec3 } from './geometry.ts';
+import type { SolidSpec, Surface } from './solids.ts';
 
 /**
  * Đầu vào của bộ xem (độc lập với hợp đồng dữ liệu cảnh của máy chủ; lớp chuyển đổi ở `adapter.ts`).
@@ -20,6 +21,10 @@ export interface ViewerSolid {
   hiddenMeasures?: MeasureRef[];
   /** Thẻ ràng buộc ở góc dưới trái (BR-GEO-130), ví dụ "SA = a". */
   chips?: string[];
+  /** Mặt cong (nón, trụ, cầu) để tính thiết diện và số đo. */
+  surfaces?: Surface[];
+  /** Mô tả khối của hình mẫu máy chủ; chưa dùng để vẽ, hình của đề luôn theo `points`. */
+  model?: SolidSpec;
 }
 
 /** Một đại lượng đo được, mô tả bằng tên đối tượng (dùng cho danh sách ẩn và cho kết quả đo). */
