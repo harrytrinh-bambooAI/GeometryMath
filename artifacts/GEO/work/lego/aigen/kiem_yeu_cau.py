@@ -44,8 +44,8 @@ for r in yc:
     g, t, ma = by[r["ma"]], r["yeu_cau"], r["ma"]
     if set(r) != {"ma", "yeu_cau", "giu_nguyen", "kieu_go"} or set(r["giu_nguyen"]) != {"so_lieu", "dieu_hoi", "quan_he"}:
         loi.append(f"{ma}: sai khoá")
-    # mọi số trong số liệu gốc; "77" của D028 là số hình vẽ, không phải dữ kiện
-    thieu = set().union(*map(cac_so, g["so_lieu"] or [""])) - cac_so(t) - ({"77"} if ma == "D028" else set())
+    # mọi số trong số liệu gốc; "77" của D028, "78" của H274 là số hình vẽ, không phải dữ kiện
+    thieu = set().union(*map(cac_so, g["so_lieu"] or [""])) - cac_so(t) - {"D028": {"77"}, "H274": {"78"}}.get(ma, set())
     if thieu:
         loi.append(f"{ma}: thiếu số {sorted(thieu)}")
     a, b = cac_chu(g["de"] + " " + " ".join(y.get("text", "") for y in g["y_chu"])), cac_chu(t)
