@@ -4,18 +4,17 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { remove, rename, setHidden, baseSolid, type Id } from './doc.ts';
-import { formatDecimal } from './format.ts';
-import { concealsAnything, concealsQuantity } from './conceal.ts';
+import { concealsQuantity } from './conceal.ts';
 import { h3dEnabled } from './h3dFlag.ts';
-import { allFaces, allLines, clearAll, select, setFigureBase, toggleAxes, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
+import { allFaces, allLines, clearAll, select, setFigureBase, withDoc, type FigureState, type Outcome, type Target } from './model.ts';
 import { ObjectList } from './ObjectList.tsx';
-import { kindKey, objectRows, quantities, sliders, validName } from './panel.ts';
+import { kindKey, objectRows, quantities, ratioSliders, sliders, validName } from './panel.ts';
 import { ParamPanel } from './ParamPanel.tsx';
 import { pick, stackAt } from './pick.ts';
 import type { RenderModel } from './render.ts';
 import type { SolidSpec } from './solids.ts';
 import { ToolDock } from './ToolDock.tsx';
-import { action, pickTarget, runAction, type ActionId } from './tools.ts';
+import { action, FREE_AT, pickTarget, runAction, type ActionId } from './tools.ts';
 import type { Vec3 } from './geometry.ts';
 import './h3d.css';
 
@@ -49,7 +48,7 @@ export function useH3d(readOnly: boolean, template: boolean) {
   const [armed, setArmed] = useState<ActionId | null>(null);
   // các vật chồng nhau ở chỗ vừa chạm, vật đang chọn đứng đầu ("Chọn vật phía sau")
   const [stack, setStack] = useState<Target[]>([]);
-  const [sheet, setSheet] = useState<'params' | 'objects' | null>(null);
+  const [sheet, setSheet] = useState<'params' | null>(() => (template && window.innerWidth > 600 ? 'params' : null));
   // kéo đỉnh: giữ tính chất (mặc định) hoặc tự do; "Lên xuống" chỉ có nghĩa khi tự do
   const [free, setFree] = useState(false);
   const [vertical, setVertical] = useState(false);
@@ -64,7 +63,7 @@ export function useH3d(readOnly: boolean, template: boolean) {
   /** Chạy công cụ rồi tự chọn vật vừa dựng để nối thao tác được. */
   const run = (h: H3dHost, id: ActionId, targets: Target[]) => {
     if (id === 'ratio' || (id === 'point' && targets[0])) {
-      h.openPointMenu(targets[0]!.id, 0.4);
+      h.openPointMenu(targets[0]!.id, FREE_AT);
       return reset();
     }
     const out = runAction(h.fig, id, targets);
@@ -114,6 +113,8 @@ export function useH3d(readOnly: boolean, template: boolean) {
     if (!next) saved.current = h.fig.doc.base;
     h.commit(setFigureBase(h.fig, next ? (saved.current ?? { k: 'given' }) : { k: 'given' }));
     setExplore(next);
+    // màn rộng có chỗ cho bảng nên mở sẵn khi vào Khám phá; điện thoại thì không che hình
+    if (next && window.innerWidth > 600) setSheet('params');
     reset();
   };
 
@@ -173,15 +174,12 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
     };
 
     const locked = fig.lock === 'locked';
-    // bài còn khóa: thanh trượt chỉ ghi tỉ lệ so với hình của đề, không ghi kích thước thật
-    const relative = !template && locked && concealsAnything(fig.base.conceal);
-    const initial = new Map(fig.given.model ? sliders(fig.given.model).map((s) => [s.key, s.value]) : []);
-    const bars = spec
-      ? sliders(spec, locked && concealsQuantity(fig.base.conceal, 'radius')).map((s) =>
-          relative && s.text !== null ? { ...s, text: `×${formatDecimal(s.value / (initial.get(s.key) ?? s.value))}` } : s,
-        )
-      : [];
-    const setValue = (key: string, value: number) => {
+    // bài còn khóa: thanh trượt chỉ mang tỉ lệ so với hình của đề, cả trong thuộc tính DOM
+    const hideRadius = locked && concealsQuantity(fig.base.conceal, 'radius');
+    const scaled = spec && !template && locked ? ratioSliders(spec, fig.given.model, hideRadius) : null;
+    const bars = scaled ?? (spec ? sliders(spec, hideRadius) : []);
+    const setValue = (key: string, shown: number) => {
+      const value = shown * (scaled?.find((x) => x.key === key)?.ref ?? 1);
       if (!spec || (spec.k !== 'pyramid' && spec.k !== 'prism')) return changeSpec(h, spec, { ...spec!, [key]: value } as SolidSpec, true);
       const base = key === 'h' ? spec.base : ({ ...spec.base, [key === 'h0' ? 'h' : key]: value } as typeof spec.base);
       changeSpec(h, spec, key === 'h' ? { ...spec, h: value } : { ...spec, base }, true);
@@ -203,14 +201,7 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
         <span className="h3d-gap" />
         {button('undo', '↶', 'Hoàn tác', h.undo, { disabled: !h.back })}
         {button('redo', '↷', 'Làm lại', h.redo, { disabled: !h.forward })}
-        {button('axes', 'Oxyz', 'Hiện hệ trục', () => h.preview(toggleAxes(fig)), { pressed: fig.axes })}
         {button('params', 'Hình', 'Bảng Hình', () => setSheet((s) => (s === 'params' ? null : 'params')), { pressed: sheet === 'params' })}
-        {button('objects', <><span className="h3d-long">Vật đã vẽ</span><span className="h3d-short">Vật</span> {rows.length}</>, 'Vật đã vẽ', () => setSheet((s) => (s === 'objects' ? null : 'objects')), { pressed: sheet === 'objects' })}
-        {!template && explore && (
-          <div className="h3d-banner" data-testid={T('explore-banner')}>
-            Em đang khám phá, hình có thể khác đề.
-          </div>
-        )}
       </div>
     );
     if (part === 'dock') return (
@@ -249,37 +240,39 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
     );
     return sheet && (
       <div className="h3d-sheet" data-testid={T('sheet', sheet)}>
-        <button type="button" className="h3d-mini" aria-label="Đóng bảng" data-testid={T('sheet', 'close')} onClick={() => setSheet(null)}>
-          ✕
-        </button>
-        {sheet === 'params' ? (
-          <ParamPanel
-            spec={spec}
-            sliders={bars}
-            quantities={quantities(solid, fig.base.conceal, fig.lock)}
-            editable={editable}
-            onParam={setValue}
-            onCommit={() => h.commit({ state: h.fig })}
-            onSpec={(next) => changeSpec(h, spec, next, false)}
-            T={T}
-          />
-        ) : (
-          <>
-            <ObjectList
-              rows={rows}
-              onSelect={(id) => {
-                const t = targetOf(fig, id);
-                if (!t) return;
-                setPicked([t]);
-                h.commit(select(fig, t));
-              }}
-              onToggle={hide}
-              onDelete={drop}
-              T={T}
-            />
-            {rows.length > 0 && button('clear', 'Xóa hết', 'Xóa hết', () => (h.commit({ state: clearAll(fig) }), reset()))}
-          </>
-        )}
+        <ParamPanel
+          spec={spec}
+          sliders={bars}
+          // dữ kiện đề cho chỉ đúng với hình của đề; hình đã đổi mà còn khóa thì không ghi số nào
+          quantities={quantities(solid, fig.base.conceal, fig.lock, fig.doc.base.k === 'given' ? fig.given.chips : [])}
+          locked={locked}
+          editable={editable}
+          onExplore={template ? undefined : () => toggleExplore(h, true)}
+          given={template ? undefined : { active: fig.doc.base.k === 'given', spec: fig.given.model ?? null, onPick: () => h.commit(setFigureBase(fig, { k: 'given' })) }}
+          objectCount={rows.length}
+          objects={
+            <>
+              <ObjectList
+                rows={rows}
+                onSelect={(id) => {
+                  const t = targetOf(fig, id);
+                  if (!t) return;
+                  setPicked([t]);
+                  h.commit(select(fig, t));
+                }}
+                onToggle={hide}
+                onDelete={drop}
+                T={T}
+              />
+              {rows.length > 0 && button('clear', 'Xóa hết', 'Xóa hết', () => (h.commit({ state: clearAll(fig) }), reset()))}
+            </>
+          }
+          onParam={setValue}
+          onCommit={() => h.commit({ state: h.fig })}
+          onSpec={(next) => changeSpec(h, spec, next, false)}
+          onClose={() => setSheet(null)}
+          T={T}
+        />
       </div>
     );
 }

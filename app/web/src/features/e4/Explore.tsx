@@ -67,6 +67,10 @@ function ShapeExplore({ card }: { card: SolidCard }) {
   return (
     <div className="e3-solo e4-explore" data-testid={tid('e4', 'explore')} data-code={card.code}>
       <header className="e3-head">
+        {/* điện thoại ẩn thanh điều hướng nên màn phải có nút quay lại */}
+        <Link className="h3d-back" to="/hs/tu-hoc" aria-label="Quay lại" data-testid={tid('e4', 'back')}>
+          ‹
+        </Link>
         <h2>Khám phá hình</h2>
       </header>
       <div className="e3-main">{solid ? <Figure3DViewer solid={solid} lock="open" className="e3-viewer" dragVertices="keep" /> : null}</div>

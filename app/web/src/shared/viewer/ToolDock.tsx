@@ -1,5 +1,5 @@
 /** Thanh dưới theo vật đang chọn và câu hướng dẫn từng bước (UX mục 3, 4). Chỉ vẽ: dữ liệu và lệnh qua props. */
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { action, actionsFor, guideFor, type ActionId } from './tools.ts';
 import type { Target } from './model.ts';
 import './h3d.css';
@@ -47,9 +47,26 @@ export function ToolDock(p: ToolDockProps) {
   const [renaming, setRenaming] = useState<string | null>(null);
   const [bad, setBad] = useState(false);
   const idle = !picked.length;
+  // hàng công cụ cuộn ngang: nút › khi còn công cụ khuất; đổi vật thì về đầu hàng, công cụ đang bật tự cuộn vào chỗ thấy
+  const row = useRef<HTMLDivElement | null>(null);
+  const [more, setMore] = useState(false);
+  const check = useCallback(() => {
+    const el = row.current;
+    setMore(!!el && el.scrollWidth - el.clientWidth - el.scrollLeft >= 6);
+  }, []);
+  const key = picked.map((t) => t.id).join();
+  useEffect(() => {
+    if (row.current) row.current.scrollLeft = 0;
+  }, [key]);
+  useEffect(() => {
+    row.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  });
   const ids = actionsFor(armed ? [] : picked);
   return (
-    <div className="h3d-dock" role="toolbar" aria-label="Công cụ hình" data-testid={T('toolbar')}>
+    <div className={`h3d-dock${idle || armed ? '' : ' h3d-has-pick'}`} role="toolbar" aria-label="Công cụ hình" data-testid={T('toolbar')}>
       <div className="h3d-dock-head">
         {p.labels.map((label, i) => (
           <button key={label} type="button" className="h3d-picked" data-testid={T('picked', i)} aria-label={`Bỏ chọn ${label}`} onClick={() => p.onUnpick(i)}>
@@ -61,7 +78,8 @@ export function ToolDock(p: ToolDockProps) {
         </span>
         {armed && <Button id="cancel" label="Thôi" onClick={() => p.onArm(null)} T={T} />}
       </div>
-      <div className="h3d-tools">
+      <div className="h3d-row">
+      <div className="h3d-tools" ref={row} onScroll={check}>
         {ids.map((id) => {
           const a = action(id);
           return (
@@ -84,6 +102,12 @@ export function ToolDock(p: ToolDockProps) {
         {!armed && p.own?.renamable && <Button id="rename" label="Đổi tên" onClick={() => setRenaming('')} T={T} />}
         {!armed && p.own && <Button id="hide" label="Ẩn" onClick={p.onHide} T={T} />}
         {!armed && p.own && <Button id="delete" label="Xóa" onClick={p.onDelete} T={T} />}
+      </div>
+        {more && (
+          <button type="button" className="h3d-more" aria-label="Xem thêm công cụ" data-testid={T('tool-more')} onClick={() => row.current?.scrollBy({ left: row.current.clientWidth * 0.7, behavior: 'smooth' })}>
+            ›
+          </button>
+        )}
       </div>
       {renaming !== null && p.own?.renamable && (
         <form

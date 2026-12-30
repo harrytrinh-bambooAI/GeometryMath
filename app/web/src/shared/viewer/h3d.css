@@ -1,5 +1,6 @@
 /* H1-12: thanh theo vật đang chọn, thanh trên, bảng Hình và danh sách vật đã vẽ. Nút chạm tối thiểu 44 px. */
-.h3d-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.h3d-bar { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+.h3d-bar .h3d-mini { white-space: nowrap; }
 .h3d-bar .h3d-gap { flex: 1; }
 .h3d-short { display: none; }
 @media (max-width: 1100px) {
@@ -7,8 +8,9 @@
   .h3d-short { display: inline; }
 }
 .h3d-dock { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: var(--sh); padding: 8px; }
-.h3d-dock-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 32px; }
-.h3d-guide { color: var(--muted); font-size: var(--fs-sm); }
+.h3d-dock-head { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; height: 44px; overflow: hidden; }
+.h3d-guide { color: var(--muted); font-size: var(--fs-sm); min-width: 0; line-height: 1.3; max-height: 2.6em; overflow: hidden; }
+.h3d-picked { flex: none; white-space: nowrap; }
 .h3d-tools { display: flex; gap: 4px; overflow-x: auto; margin-top: 4px; }
 .h3d-tool {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none;
@@ -28,10 +30,20 @@
 .h3d-rename input { width: 64px; min-height: 44px; font-size: 16px; text-align: center; }
 .gv-viewer.h3d-explore .gv-stage { border: 2px solid var(--pur); }
 .h3d-banner { border: 1px solid var(--pur); border-radius: var(--r-sm); padding: 6px 10px; font-size: var(--fs-sm); color: var(--pur); }
-.h3d-sheet {
-  position: absolute; top: 8px; right: 8px; bottom: 8px; z-index: 6; width: min(300px, calc(100% - 16px)); overflow: auto;
-  padding: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: var(--sh);
-}
+.h3d-sheet { flex: none; overflow: auto; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: var(--sh); }
+.h3d-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; position: sticky; top: -8px; background: var(--panel); z-index: 1; }
+.h3d-tabs { display: none; flex: 1; min-width: 0; }
+.h3d-tabs button { flex: 1; min-height: 44px; min-width: 44px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: 600 var(--fs-sm) var(--font); white-space: nowrap; }
+.h3d-tabs button[aria-selected='true'] { color: var(--pri-t); border-bottom-color: var(--pri); }
+.h3d-section + .h3d-section { border-top: 1px solid var(--line); }
+.h3d-card { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; width: 84px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--panel); color: var(--text); font: 600 12px var(--font); cursor: pointer; }
+.h3d-card[aria-pressed='true'] { border: 2px solid var(--pri); color: var(--pri-t); }
+.h3d-thumb { width: 72px; height: 55px; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; }
+.h3d-thumb .h3d-fill { fill: var(--pri); fill-opacity: 0.08; stroke: none; }
+.h3d-thumb .h3d-dash { stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 1.1; }
+.h3d-row { display: flex; align-items: center; min-width: 0; }
+.h3d-row .h3d-tools { flex: 1; min-width: 0; }
+.h3d-more { flex: none; width: 44px; min-height: 52px; border: 0; background: transparent; color: var(--pri-t); font-size: 28px; cursor: pointer; }
 .h3d-sheet h3 { margin: 10px 0 6px; font-size: var(--fs-sm); }
 .h3d-cards { display: flex; flex-wrap: wrap; gap: 6px; }
 .h3d-slider { display: grid; grid-template-columns: 90px 1fr 48px; gap: 6px; align-items: center; min-height: 44px; font-size: var(--fs-sm); }
@@ -43,8 +55,45 @@
 .h3d-objects li[data-hidden='true'] .h3d-object { opacity: 0.5; }
 .h3d-object { flex: 1; min-height: 44px; text-align: left; border: 0; background: transparent; color: var(--text); cursor: pointer; }
 .h3d-empty { color: var(--muted); font-size: var(--fs-sm); }
+.h3d-foot { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.gv-viewer.h3d-on .h3d-foot .gv-chips { position: static; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; max-width: none; align-items: center; }
+.h3d-foot .gv-chip { flex: none; white-space: nowrap; }
+.h3d-foot > .gv-chip { align-self: flex-start; }
+.h3d-foot .gv-toast { top: auto; bottom: calc(100% - 44px); }
+.h3d-host { grid-area: panel; z-index: 2; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.h3d-host:empty { display: none; }
+.h3d-host .h3d-sheet { flex: 1 1 0; min-height: 0; }
+.h3d-back { display: none; }
+@media (min-width: 601px) {
+  /* không có ô riêng (hình mẫu, màn giáo viên): bảng là cột phải của bộ xem */
+  .gv-viewer.h3d-on:has(> .h3d-sheet) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto minmax(300px, 1fr) auto auto; }
+  .gv-viewer.h3d-on:has(> .h3d-sheet) > * { grid-column: 1; }
+  .gv-viewer.h3d-on > .h3d-sheet { grid-column: 2; grid-row: 1 / -1; min-height: 0; max-height: calc(100vh - 130px); }
+}
+@media (max-width: 720px) {
+  .shell:has(.gv-viewer.h3d-on) > .rail, .shell:has(.gv-viewer.h3d-on) .top { display: none; }
+  .e3-solo:has(.h3d-on) .e3-head { display: flex; align-items: center; gap: 4px; }
+  .h3d-back { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); font-size: 24px; text-decoration: none; }
+}
 @media (max-width: 600px) {
-  .h3d-sheet { top: auto; left: 8px; width: auto; max-height: 62%; }
-  /* thông báo ở đáy khung để không che đỉnh hình */
-  .h3d-on .gv-toast { top: auto; bottom: 8px; }
+  .h3d-tabs { display: flex; }
+  .h3d-sheet-head > b { display: none; }
+  .h3d-section { display: none; }
+  .h3d-section.h3d-current { display: block; }
+  .h3d-section + .h3d-section { border-top: 0; }
+  .gv-viewer.h3d-on { gap: 6px; }
+  .gv-viewer.h3d-on .gv-stage { flex: 1 0 41dvh; min-height: 0; }
+  .gv-viewer.h3d-on .h3d-sheet { flex: 0 1 330px; min-height: 0; }
+  .gv-viewer.h3d-on:has(.h3d-sheet) :is(.h3d-dock, .gv-chips) { display: none; }
+  .gv-viewer.h3d-on:has(.h3d-sheet) .gv-toast { position: fixed; bottom: 8px; top: auto; }
+  .h3d-bar { gap: 4px; }
+  .h3d-bar .h3d-mini { padding: 0 8px; }
+  .h3d-has-pick .h3d-guide { display: none; }
+  .e3-workspace:has(.h3d-on) { display: flex; flex-direction: column; height: calc(100dvh - 16px); overflow: clip; gap: 6px; }
+  .e3-workspace:has(.h3d-on) .e3-main { flex: 1 1 0; height: auto; min-height: 0; }
+  .e3-workspace:has(.h3d-on) .e3-head { display: flex; gap: 4px; align-items: flex-start; }
+  .e3-workspace:has(.h3d-sheet) .e3-statement { max-height: 1.6em; white-space: nowrap; text-overflow: ellipsis; }
+  .e3-workspace:has(.h3d-sheet) .e3-panel { display: none; }
+  .e3-solo:has(.h3d-on) { height: calc(100dvh - 16px); min-height: 0; overflow: clip; gap: 6px; }
+  .e3-solo:has(.h3d-on) .e3-main { height: auto; min-height: 0; }
 }

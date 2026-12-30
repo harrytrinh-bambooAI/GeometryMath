@@ -32,6 +32,8 @@ import './viewer.css';
 import { cancelDrag, dragTo, endDrag, handles, startDrag, type Drag, type DragOptions } from './drag.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { H3dPart, useH3d, type H3dHost } from './useH3d.tsx';
+import { createPortal } from 'react-dom';
+import { fitFigure } from './fitFigure.ts';
 import { loadDraft, restoreFigure, saveDraft } from './figureDraft.ts';
 import { kindKey } from './panel.ts';
 
@@ -79,6 +81,8 @@ export interface Figure3DViewerProps {
   draft?: { userId: string; lessonId: string };
   /** Cho thanh công cụ bên ngoài gọi hoàn tác, làm lại. */
   historyRef?: Ref<ViewerHistory>;
+  /** Công cụ đợt 1: ô của màn để đặt bảng "Hình" (từ 601px); không có thì bảng là cột hoặc khối của bộ xem. */
+  sheetHost?: HTMLElement | null;
 }
 export interface ViewerHistory {
   undo: () => void;
@@ -110,6 +114,7 @@ export function Figure3DViewer({
   className,
   dragVertices,
   historyRef,
+  sheetHost,
   draft,
 }: Figure3DViewerProps) {
   const T = useCallback((...parts: Array<string | number>) => tid(testId, ...parts), [testId]);
@@ -429,6 +434,23 @@ export function Figure3DViewer({
     setFig((s) => ({ ...s, pending: [] }));
     setMenu(null);
   };
+  /** Căn hình vào khung, chừa nhãn đỉnh khỏi mép và nút (công cụ đợt 1). Góc xoay giữ nguyên. */
+  const fit = useCallback(() => {
+    const stage = wrapRef.current?.getBoundingClientRect();
+    if (!stage || !size.w) return;
+    const buttons = [...wrapRef.current!.querySelectorAll('.gv-ctl > button, .gv-ctl > div > button')].map((b) => {
+      const r = b.getBoundingClientRect();
+      return { x: r.left - stage.left, y: r.top - stage.top, w: r.width, h: r.height };
+    });
+    setView((v) => fitFigure(figL, v, size.w, size.h, buttons.filter((r) => r.w > 0)));
+  }, [figL, size]);
+  // gọi khi khung đổi cỡ trên 20px, đổi khối hoặc thanh trượt; đang kéo đỉnh thì không, học sinh tự xoay, phóng cũng không
+  const shape = figL.doc.base.k === 'spec' ? JSON.stringify(figL.doc.base.spec) : figL.doc.base.k;
+  const boxKey = `${Math.round(size.w / 20)}x${Math.round(size.h / 20)}`;
+  useEffect(() => {
+    if (h3d.on && !drag.current) fit();
+  }, [h3d.on, shape, boxKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const resetView = () => setView(DEFAULT_VIEW); // BR-GEO-143: không xóa đối tượng vẽ thêm
   const freeRotate = () => {
     setTool('free');
@@ -450,11 +472,16 @@ export function Figure3DViewer({
   // mặt / mặt phẳng đang chọn: nhìn thẳng vào được
   const face = sel ? allFaces(figL).find((f) => f.id === sel.id) : undefined;
 
+  const chips = <Chips solid={solid} stale={figL.doc.base.k !== 'given'} measures={figL.measures} T={T} />;
+  const note = toast && (
+    <div className="gv-toast" role="status" data-testid={T('toast')} data-code={toast.code ? `MSG-GEO-${toast.code}` : ''}><Icon name="info" />
+      {toast.text}
+    </div>
+  );
   return (
     <div className={`gv-viewer ${className ?? ''}${h3d.on ? ' h3d-on' : ''}${h3d.explore ? ' h3d-explore' : ''}`} data-testid={T()} data-tool={tool}>
       {h3d.on && <H3dPart part="bar" h3d={h3d} host={host()} />}
       <div className="gv-stage" ref={wrapRef}>
-        {h3d.on && <H3dPart part="side" h3d={h3d} host={host()} />}
         <svg
           ref={svgRef}
           className="gv-canvas"
@@ -499,14 +526,12 @@ export function Figure3DViewer({
           onFree={freeRotate}
           onZoom={(factor) => setView((v) => zoomAround(v, factor, size.w / 2, size.h / 2, size.w, size.h))}
           onFace={face ? () => setView((v) => faceView(v, face.poly, fig.base.center)) : undefined}
+          axes={h3d.on ? { on: figL.axes, toggle: () => setFig((s) => toggleAxes(s)) } : undefined}
+          onFit={h3d.on ? fit : undefined}
           T={T}
         />
-        <Chips solid={solid} stale={figL.doc.base.k !== 'given'} measures={figL.measures} T={T} />
-        {toast && (
-          <div className="gv-toast" role="status" data-testid={T('toast')} data-code={toast.code ? `MSG-GEO-${toast.code}` : ''}><Icon name="info" />
-            {toast.text}
-          </div>
-        )}
+        {!h3d.on && chips}
+        {!h3d.on && note}
         {menu && (
           <PointMenuBox
             key={`${menu.lineId}-${menu.t}`}
@@ -523,7 +548,19 @@ export function Figure3DViewer({
           />
         )}
       </div>
-      {h3d.on && <H3dPart part="dock" h3d={h3d} host={host()} />}
+      {h3d.on && (
+        <div className="h3d-foot">
+          {figL.doc.base.k !== 'given' && (
+            <span className="gv-chip" data-testid={T('differs')}>
+              Khác đề
+            </span>
+          )}
+          {chips}
+          <H3dPart part="dock" h3d={h3d} host={host()} />
+          {note}
+        </div>
+      )}
+      {h3d.on && (sheetHost ? createPortal(<H3dPart part="side" h3d={h3d} host={host()} />, sheetHost) : <H3dPart part="side" h3d={h3d} host={host()} />)}
       {!readOnly && !h3d.on && (
         <div className={`gv-toolbar${more ? ' gv-more-open' : ''}`} role="toolbar" aria-label="Công cụ hình" data-testid={T('toolbar')}>
           {TOOLS.map((t) => (

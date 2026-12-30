@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fitView, DEFAULT_VIEW, ZOOM_MIN, type FitLabel, type Rect } from './camera.ts';
+import { fitView, DEFAULT_VIEW, type FitLabel, type Rect } from './camera.ts';
 import { initialState } from './model.ts';
 import { quantities } from './panel.ts';
 import { buildSolid } from './solids.ts';
@@ -32,7 +32,7 @@ test('nhãn đỉnh chạm nút góc phải hoặc mép khung: dời trái, chư
     const labels: FitLabel[] = shape.map((p) => ({ at: p, dx: Math.sign(p.x) * 16, dy: Math.sign(p.y) * 16, w: 30, h: 20 }));
     const buttons: Rect = { x: w - 60, y: 0, w: 60, h: 130 };
     const v = fitView(shape, labels, [buttons], w, h, DEFAULT_VIEW);
-    assert.ok(v.zoom >= ZOOM_MIN);
+    assert.ok(v.zoom > 0);
     for (const l of labels) {
       const r = box(l, v, w, h);
       assert.ok(r.x >= 0 && r.y >= 0 && r.x + r.w <= w && r.y + r.h <= h, `ra ngoài khung ${w}×${h}: ${JSON.stringify(r)}`);

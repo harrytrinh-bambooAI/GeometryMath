@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useParams } from 'react-router';
 import { getMe } from '../e1/e1Session.ts';
 import { tid } from '../../shared/testid.ts';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { Figure3DViewer } from '../../shared/viewer/Figure3DViewer.tsx';
+import { h3dEnabled } from '../../shared/viewer/h3dFlag.ts';
 import { LectureProvider } from '../e4/Lecture.tsx';
 import { e4Slots } from '../e4/slots.tsx';
 import { resolveHighlight, useHelp } from '../e4/useHelp.ts';
@@ -22,6 +23,11 @@ import { MathText } from '../../shared/math/MathText.tsx';
  * `slots`: chỗ cắm nội dung tab; mặc định là nội dung của E4 (Gợi ý, Lời giải đồng bộ hình, Hỏi đáp; features/e4), bước
  *   lời giải đang chọn tô màu và vẽ thêm trên hình qua `highlight`/`overlays` của bộ xem.
  */
+const onResize = (cb: () => void) => {
+  window.addEventListener('resize', cb);
+  return () => window.removeEventListener('resize', cb);
+};
+
 export function WorkspacePage({ slots }: { slots?: PanelSlots }) {
   const { id = '' } = useParams();
   // mỗi bài một trang mới: trạng thái khóa, hình, phần vẽ và số đo của bài trước không đi theo sang bài này
@@ -36,6 +42,10 @@ function Workspace({ id, slots }: { id: string; slots?: PanelSlots }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [hints, setHints] = useState<HintState>({ shown: [] });
   const help = useHelp(id);
+  // công cụ đợt 1: từ 601px bảng "Hình" nằm trên cột Gợi ý / Lời giải của màn
+  const [tools] = useState(h3dEnabled);
+  const [sheetHost, setSheetHost] = useState<HTMLDivElement | null>(null);
+  const wide = useSyncExternalStore(onResize, () => window.innerWidth > 600);
 
   if (error) return <ErrorNotice error={error} testId={tid('e3', 'workspace', 'error')} />;
   if (!data || !lock) return <p className="muted">Đang tải…</p>;
@@ -46,12 +56,19 @@ function Workspace({ id, slots }: { id: string; slots?: PanelSlots }) {
     <LectureProvider>
     <div className="e3-workspace" data-testid={tid('e3', 'workspace')} data-lock={lock} data-kind={data.kind}>
       <header className="e3-head">
+        {tools && (
+          <button type="button" className="h3d-back" aria-label="Quay lại" data-testid={tid('e3', 'back')} onClick={() => window.history.back()}>
+            ‹
+          </button>
+        )}
+        <div>
         <h2>
           <MathText text={data.title} inline /> <span className="muted small">· {data.subtitle}</span>
         </h2>
         <p className="e3-statement" data-testid={tid('e3', 'statement')}>
           <MathText text={data.statement} />
         </p>
+        </div>
       </header>
       <div className="e3-main">
         <Figure3DViewer
@@ -63,8 +80,10 @@ function Workspace({ id, slots }: { id: string; slots?: PanelSlots }) {
           highlight={resolveHighlight(help.highlight, data.solid)}
           overlays={help.overlays}
           className="e3-viewer"
+          sheetHost={wide ? sheetHost : null}
         />
       </div>
+      {tools && <div className="h3d-host" ref={setSheetHost} />}
       <WorkspacePanel
         assignmentId={id}
         lock={lock}

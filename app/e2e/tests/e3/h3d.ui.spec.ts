@@ -32,20 +32,23 @@ test('Bài được giao: chọn vật trước, hoàn tác, vật đã vẽ, Kh
   await page.keyboard.press('ControlOrMeta+Shift+z');
   await expect.poll(async () => (await snap(page)).points.some((p) => p.name === 'M')).toBe(true);
 
-  await page.getByTestId('viewer-bar-objects').click();
+  await page.getByTestId('viewer-bar-params').click();
   await expect(page.getByTestId('viewer-objects').getByRole('listitem')).toHaveCount(2);
   await page.getByTestId('viewer-objects').getByText('trung điểm SB').click();
   await expect(page.getByTestId('viewer-tool-delete')).toBeVisible();
-  await page.getByTestId('viewer-bar-objects').click();
+  await page.getByTestId('viewer-bar-params').click();
 
   // hình của đề: đổi hình bị khoá, đỉnh không có tay nắm
   await expect(page.getByTestId('viewer-handle-S')).toHaveCount(0);
   await page.getByTestId('viewer-bar-params').click();
   await expect(page.locator('input[type=range]')).toHaveCount(0);
-  await expect(page.getByTestId('viewer-quantity-volume')).toBeVisible();
+  // bài còn khóa: không số thể tích, diện tích nào, chỉ ổ khóa và một câu giải thích
+  await expect(page.getByTestId('viewer-quantity-locked')).toBeVisible();
+  await expect(page.locator('[data-testid^="viewer-quantity-"]:not([data-testid="viewer-quantity-locked"])')).toHaveCount(0);
 
   await page.getByTestId('viewer-bar-explore').click();
-  await expect(page.getByTestId('viewer-explore-banner')).toBeVisible();
+  await expect(page.getByTestId('viewer-bar-explore')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('viewer-quantity-volume')).toHaveCount(0);
   await expect(page.getByTestId('viewer-handle-S')).toBeVisible();
   const slider = page.getByTestId('viewer-param-h');
   const before = (await snap(page)).points.find((p) => p.name === 'S')!.pos[2]!;
@@ -56,7 +59,7 @@ test('Bài được giao: chọn vật trước, hoàn tác, vật đã vẽ, Kh
   await expect.poll(async () => (await snap(page)).points.find((p) => p.name === 'S')!.pos[2]!).toBe(before);
   await expect.poll(async () => (await snap(page)).points.some((p) => p.name === 'M'), 'phần vẽ thêm còn nguyên').toBe(true);
 
-  for (const id of ['undo', 'redo', 'params', 'objects', 'given', 'explore']) {
+  for (const id of ['undo', 'redo', 'params', 'given', 'explore']) {
     const box = (await page.getByTestId(`viewer-bar-${id}`).boundingBox())!;
     expect(Math.min(box.width, box.height), id).toBeGreaterThanOrEqual(44);
   }
@@ -67,7 +70,7 @@ test('Hình mẫu: đổi loại khối, kiểu đáy, thanh trượt; không c�
   await page.goto('/hs/hinh-mau/cone?r=2&h=3');
   await waitScene(page);
   await expect(page.getByTestId('viewer-bar-explore')).toHaveCount(0);
-  await page.getByTestId('viewer-bar-params').click();
+  // màn rộng: hình mẫu mở sẵn bảng
   await expect(page.getByTestId('viewer-param-r')).toBeVisible();
   await page.getByTestId('viewer-solid-pyramid').click();
   await page.getByTestId('viewer-base-rect').click();

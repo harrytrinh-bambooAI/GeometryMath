@@ -34,6 +34,22 @@ export function sliders(spec: SolidSpec, hideRadius = false): Slider[] {
   });
 }
 
+/**
+ * Bài còn khóa: thanh trượt chỉ mang tỉ lệ so với mốc (kích thước của hình đề, không có thì của thẻ khối), để không
+ * thuộc tính nào trong DOM chứa kích thước thật. Kích thước thật = `value × ref`.
+ */
+export function ratioSliders(spec: SolidSpec, given: SolidSpec | null | undefined, hideRadius: boolean): Array<Slider & { ref: number }> {
+  const card = SOLID_CARDS.find((c) => c.spec.k === spec.k)?.spec;
+  const of = (s: SolidSpec | undefined) => new Map(s ? sliders(s).map((x) => [x.key, x.value]) : []);
+  const own = of(given?.k === spec.k ? given : undefined);
+  const usual = of(card);
+  return sliders(spec, hideRadius).map((s) => {
+    const ref = own.get(s.key) ?? usual.get(s.key) ?? 1;
+    const value = Math.round((s.value / ref) * 1e9) / 1e9;
+    return { ...s, ref, value, min: Math.min(0.4, value), max: Math.max(2.5, value), step: 0.05, text: s.text === null ? null : `×${formatDecimal(value)}` };
+  });
+}
+
 export interface Quantity {
   key: 'volume' | 'base' | 'lateral' | 'total';
   label: string;

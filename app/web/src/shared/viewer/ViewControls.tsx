@@ -16,6 +16,9 @@ export interface ViewControlsProps {
   onZoom: (factor: number) => void;
   /** Có khi đang chọn một mặt hoặc mặt phẳng. */
   onFace?: () => void;
+  /** Công cụ đợt 1: trục toạ độ nằm trong bảng này; "Vừa khung" căn lại hình. */
+  axes?: { on: boolean; toggle: () => void };
+  onFit?: () => void;
   T: (...p: Array<string | number>) => string;
 }
 
@@ -36,7 +39,7 @@ const Svg = ({ d }: { d: string }) => (
 const PLUS = 'M12 5v14M5 12h14';
 const MINUS = 'M5 12h14';
 
-export function ViewControls({ open, onOpenChange, flipped, free, onView, onHome, onFree, onZoom, onFace, T }: ViewControlsProps) {
+export function ViewControls({ open, onOpenChange, flipped, free, onView, onHome, onFree, onZoom, onFace, axes, onFit, T }: ViewControlsProps) {
   const toggle = useRef<HTMLButtonElement | null>(null);
   const close = () => {
     onOpenChange(false);
@@ -112,6 +115,11 @@ export function ViewControls({ open, onOpenChange, flipped, free, onView, onHome
           >
             Xoay tự do
           </button>
+          {axes && (
+            <button type="button" className="gv-view" data-testid={T('view', 'axes')} aria-pressed={axes.on} onClick={axes.toggle}>
+              Trục Oxyz
+            </button>
+          )}
           {zoomButtons('gv-phone', 'panel-zoom')}
         </div>
       )}
@@ -121,7 +129,7 @@ export function ViewControls({ open, onOpenChange, flipped, free, onView, onHome
         data-testid={T('zoom', 'fit')}
         aria-label="Vừa khung"
         title="Vừa khung"
-        onClick={() => onView((v) => ({ ...v, zoom: 1, panX: 0, panY: 0 }))}
+        onClick={() => (onFit ? onFit() : onView((v) => ({ ...v, zoom: 1, panX: 0, panY: 0 })))}
       >
         <Svg d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
       </button>

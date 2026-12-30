@@ -109,6 +109,7 @@ export interface FitLabel {
   w: number;
   h: number;
 }
+const FIT_MIN = 0.1;
 /**
  * Căn hình vào khung w×h (UX mục 12). `shape` và `at` là px tính từ tâm khung khi zoom = 1, không dời. Hình vừa phần
  * khung trừ lề; nhãn nào chạm mép hoặc nút (`obstacles`) thì dời trái, chưa đủ thì thu nhỏ từng 4 %. Góc xoay giữ nguyên.
@@ -126,7 +127,8 @@ export function fitView(
   const xs = shape.map((p) => p.x);
   const ys = shape.map((p) => p.y);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  let zoom = clampZoom(Math.min((w - 2 * side) / Math.max(x1 - x0, 1), (h - 66) / Math.max(y1 - y0, 1)));
+  // căn tự động được thu nhỏ quá mức người dùng tự thu: khối kéo dài có thể to hơn khung nhiều lần
+  let zoom = Math.min(ZOOM_MAX, Math.max(FIT_MIN, Math.min((w - 2 * side) / Math.max(x1 - x0, 1), (h - 66) / Math.max(y1 - y0, 1))));
   for (;;) {
     const panX = (-zoom * (x0 + x1)) / 2;
     const panY = (32 - 34) / 2 - (zoom * (y0 + y1)) / 2;
@@ -139,8 +141,8 @@ export function fitView(
     const need = Math.max(0, ...over);
     const room = Math.max(0, Math.min(...boxes.map((b) => b.x), w));
     const inside = boxes.every((b) => b.x >= 0 && b.y >= 0 && b.y + b.h <= h);
-    if ((inside && need <= room) || zoom <= ZOOM_MIN) return { ...view, zoom, panX: panX - Math.min(need, room), panY };
-    zoom = Math.max(ZOOM_MIN, zoom * 0.96);
+    if ((inside && need <= room) || zoom <= FIT_MIN) return { ...view, zoom, panX: panX - Math.min(need, room), panY };
+    zoom = Math.max(FIT_MIN, zoom * 0.96);
   }
 }
 

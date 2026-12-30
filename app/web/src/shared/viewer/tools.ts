@@ -92,6 +92,9 @@ const between = (s: FigureState, a: string, b: string) =>
   allLines(s).find((l) => l.kind !== 'extended' && l.ends.includes(a) && l.ends.includes(b));
 
 /** Chạy công cụ trên các vật đã chọn (đủ số). `ratio` và `point` mở bảng chọn ở giao diện, không chạy ở đây. */
+/** Chỗ đặt sẵn của điểm chạy: cố ý không tròn, để không tự ra đúng đáp số (LACH-DAP-SO L4). */
+export const FREE_AT = 0.37;
+
 export function runAction(s: FigureState, id: ActionId, picked: readonly Target[]): Outcome {
   const base = { ...s, pending: [] };
   const taps = (tap: (s: FigureState, t: Target) => Outcome, ts: readonly Target[]) =>
@@ -116,7 +119,7 @@ export function runAction(s: FigureState, id: ActionId, picked: readonly Target[
     }
     case 'mid':
     case 'free': {
-      const mode = id === 'mid' ? ({ kind: 'mid' } as const) : ({ kind: 'free', t: 0.4 } as const);
+      const mode = id === 'mid' ? ({ kind: 'mid' } as const) : ({ kind: 'free', t: FREE_AT } as const);
       if (picked[0]?.kind === 'line') return addPointOn(base, picked[0].id, mode);
       const [a, b] = picked.map((p) => p.id) as [string, string];
       const made = between(base, a, b) ? base : taps(lineTap, picked).state;

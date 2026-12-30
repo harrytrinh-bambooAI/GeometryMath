@@ -18,7 +18,11 @@ for (const [width, height] of [[1366, 768], [390, 844]] as const) {
     await waitScene(page);
     const names = async () => (await snap(page)).points.map((p) => p.name).sort().join('');
     await expect.poll(names).toContain('S');
-    await page.getByTestId('viewer-bar-params').click();
+    // màn rộng mở sẵn bảng "Hình"; điện thoại mở bằng nút rồi sang thẻ "Đổi hình"
+    if (width <= 600) {
+      await page.getByTestId('viewer-bar-params').click();
+      await page.getByTestId('viewer-tab-solid').click();
+    }
     await page.getByTestId('viewer-solid-box').click();
     await expect.poll(async () => (await snap(page)).points.length).toBe(8);
     await page.screenshot({ path: test.info().outputPath(`kham-pha-${width}.png`) });

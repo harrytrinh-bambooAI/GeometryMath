@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fromScene } from './adapter.ts';
 import { initialState, type Target } from './model.ts';
-import { objectRows, quantities, sliders, SOLID_CARDS, BASE_SHAPES, validName, kindKey } from './panel.ts';
+import { objectRows, sliders, SOLID_CARDS, BASE_SHAPES, validName, kindKey } from './panel.ts';
 import { buildSolid, type SolidSpec } from './solids.ts';
 import { ACTIONS, actionsFor, guideFor, pickTarget, runAction } from './tools.ts';
 
