@@ -1,5 +1,5 @@
 # Kế hoạch · AI soạn đề từ đầu theo dạng, đọc đề từ ảnh, lọc theo lớp, 128 bài chờ lời giải
-Phiên bản: v1.19 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
+Phiên bản: v1.20 · 2026-12-30 · (Delivery Lead) Jarvis · phần A đã xong ở giai đoạn 4; mục B9 ĐÃ CHẠY XONG 29/12/2026 14:10 (kết quả ở B9.11 và `aigen/REPORT-AI-GEN.md` v1.01), sau khi ĐƯỢC DUYỆT CHẠY (Harry 29/12 12:2x: "Cho phép, chạy đến hết bài thử thật, tối ưu hoá và finalize prompt"), định nghĩa chấm ở B9.10; các mục B khác và phần C chờ Harry duyệt
 
 Nguồn đã dùng:
 - Lời Harry 28/12 23:5x và 29/12 00:0x – 00:1x (sổ quyết định `.claude/DECISIONS.md`).
@@ -423,6 +423,8 @@ Trần cứng cả đợt 40 USD (sổ 36,4937 → tối đa 76,49). Chia: phầ
 Luật từng dạng như CHANG6.json: từ 11 bài và từ 90 % là đạt.
 
 **Phần ảnh (IMG).** Bài kho có dấu "có hình", ảnh cắt từ trang PDF gốc gồm chữ đề và hình, KHÔNG lẫn đáp án hay lời giải. Ảnh để ngoài git (`input-raw/cat-anh/` ở repo chính).
+- Sửa 30/12/2026 14:18, trước khi đo: phân loại xong 489 bài, chỉ 28 bài thiếu hình thì không giải được (LOAI-HINH.md), 457 bài chữ đề đã đủ. Nên 200 bài = các bài bắt buộc có đáp án đúng + bài hỗ trợ. Bài hỗ trợ chỉ chứng minh AI đọc CHỮ, không tính vào kết quả đọc hình.
+- Thêm phép đo đọc hình riêng: khoảng 80 hình cắt KHÔNG kèm chữ đề. AI ghi tên điểm, khối gì, nét đứt, dấu vuông góc, số đo ghi trên hình; so với bảng do QC ghi từ hình gốc trước khi chạy. Báo riêng từng loại dữ kiện, và số dữ kiện AI bịa thêm.
 - 200 bài: ưu tiên bài mà dữ kiện chỉ có trên hình. Chia 60 bài chỉnh lệnh, 140 bài đo cuối; người viết lệnh không mở 140 bài đo cuối.
 - Mỗi ảnh có bản rõ; một phần có thêm bản làm xấu: thu nhỏ, mờ, nghiêng, bóng đổ, nén mạnh, mất một góc. Mỗi bản ghi mức làm xấu và số đo ảnh.
 - So hai lệnh đọc ảnh trên 60 bài chỉnh: lệnh app đang dùng (chỉ chép chữ) và lệnh mới (chép chữ, tả hình, chỉ ra chỗ không đọc được).
@@ -544,3 +546,4 @@ Cộng khoảng 1.250 lượt soạn, 56–125 USD. Đề nghị trần 140 USD 
 | v1.17 | 2026-12-30 | 30/12/2026 00:42: B10 ghi số bài thật có (323 + 68), ngưỡng theo tỉ lệ, cách xử lý chương trình cũ và ý chứng minh | (Delivery Lead) Jarvis Main |
 | v1.18 | 2026-12-30 | 30/12/2026 00:52: B10 thêm luật xử lý bài có đáp án tài liệu sai, ghi trước khi đo | (Delivery Lead) Jarvis Main |
 | v1.19 | 2026-12-30 | 30/12/2026 14:10: thêm mục B11 (Harry duyệt H-28: 700 bài thật, 200 bài có hình, trần 40 USD) | (Delivery Lead) Jarvis Main |
+| v1.20 | 2026-12-30 | 30/12/2026 14:18: B11 phần ảnh: chỉ 28 bài bắt buộc hình, thêm phép đo đọc hình không kèm chữ | (Delivery Lead) Jarvis Main |
