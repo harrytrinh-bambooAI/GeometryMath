@@ -8,7 +8,7 @@ import { fromScene } from '../../shared/viewer/adapter.ts';
 import { Figure3DViewer } from '../../shared/viewer/Figure3DViewer.tsx';
 import { docPath, presentApi, type Presentation } from './api.ts';
 import { exitPresentFullscreen, fullscreenResult, requestPresentFullscreen } from './fullscreen.ts';
-import { highlightOf, MSG, next, pollMs, prev, START, toggleCover, visible, type StepState } from './logic.ts';
+import { figureLock, highlightOf, MSG, next, pollMs, prev, START, toggleCover, visible, type StepState } from './logic.ts';
 import './s2e7.css';
 import { MathText } from '../../shared/math/MathText.tsx';
 import { AskPanel } from './AskPanel.tsx';
@@ -303,7 +303,7 @@ function Stage({ data, onExit }: { data: Presentation; onExit: () => void }) {
       <div className="s2e7-body">
         <section className="s2e7-figure" data-testid="s2e7-figure">
           {solid ? (
-            <Figure3DViewer solid={solid} lock="open" highlight={highlight} className="s2e7-viewer" />
+            <Figure3DViewer solid={solid} lock={figureLock(steps)} highlight={highlight} className="s2e7-viewer" />
           ) : data.kind === 'plane' ? (
             <div className="s2e7-figure-plain" data-testid="s2e7-figure-plain">
               <Icon name="file" />

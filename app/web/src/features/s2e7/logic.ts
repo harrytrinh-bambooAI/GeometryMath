@@ -39,6 +39,9 @@ export function toggleCover(s: StepState): StepState {
 /** Số bước đang thấy trên màn (0 khi đang che). */
 export const visible = (s: StepState) => (s.covered ? 0 : s.shown);
 
+/** Đang che lời giải thì công cụ đo cũng giấu đại lượng đề hỏi, như bài còn khóa (TECH-HINH-3D mục 7.1). */
+export const figureLock = (s: StepState): 'locked' | 'open' => (s.covered ? 'locked' : 'open');
+
 export interface FigureHighlight {
   edges: string[];
   angles: string[];

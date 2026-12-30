@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { clearToken } from '../../shared/auth/session.ts';
+import { purgeDrafts } from '../../shared/viewer/draftPurge.ts';
 import { tid } from '../../shared/testid.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { CONFIRM_WORD, accountApi, canConfirm, currentUserId, fieldError, messageOf } from './account.ts';
@@ -46,6 +47,7 @@ export function DeleteAccountCard() {
     try {
       await accountApi.deleteAccount(userId, hasPassword ? password : null, confirm.trim(), requestId.current);
       clearToken();
+      purgeDrafts();
       try {
         sessionStorage.removeItem('geo.e1.me');
       } catch {

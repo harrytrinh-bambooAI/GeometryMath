@@ -1,3 +1,4 @@
+import { purgeDrafts } from '../viewer/draftPurge.ts';
 import { markCodeLogin, setToken } from './session.ts';
 
 /**
@@ -18,6 +19,7 @@ const ME_KEY = 'geo.e1.me';
 
 export function saveCodeLogin(s: CodeSession): void {
   setToken(s.token);
+  purgeDrafts(s.userId); // máy dùng chung: nháp phần vẽ của người trước không ở lại
   markCodeLogin(s.role === 'TEACHER' ? 'gv' : 'hs');
   const me = { role: s.role, userId: s.userId, displayName: s.displayName, className: s.className ?? undefined };
   try {

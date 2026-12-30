@@ -1,4 +1,5 @@
 import { clearToken, setToken } from '../../shared/auth/session.ts';
+import { purgeDrafts } from '../../shared/viewer/draftPurge.ts';
 
 /**
  * Người đang đăng nhập (chỉ để hiển thị: "Chào An", tên giáo viên ở góc màn). Quyền luôn do máy chủ kiểm
@@ -19,6 +20,7 @@ const KEY = 'geo.e1.me';
 
 export function saveLogin(r: LoginResponse): void {
   setToken(r.token);
+  purgeDrafts(r.userId); // máy dùng chung: nháp phần vẽ của người trước không ở lại
   const me: Me = { role: r.role, userId: r.userId, displayName: r.displayName, className: r.className };
   try {
     sessionStorage.setItem(KEY, JSON.stringify(me));
@@ -38,6 +40,7 @@ export function getMe(): Me | null {
 
 export function logout(): void {
   clearToken();
+  purgeDrafts();
   try {
     sessionStorage.removeItem(KEY);
   } catch {

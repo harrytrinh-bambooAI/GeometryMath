@@ -86,6 +86,29 @@ test('@TC-S2E7-005 xoay hình, đo, thêm đường phụ thì hình đổi ngay
   expect(body.statement).toContain('hình chóp S.ABCD');
 });
 
+test('H1-13 bật Che lời giải thì số đo đại lượng đề hỏi cũng bị che', async ({ page, request }, info) => {
+  await present(page, request, info, 4);
+  await waitScene(page);
+  const texts = async () => (await snap(page)).measures.map((m) => m.text);
+  const measureSCA = async () => {
+    await tool(page, 'angle');
+    for (const p of ['S', 'C', 'A']) await tapPoint(page, p);
+  };
+  await measureSCA();
+  await expect.poll(async () => (await texts()).at(-1) ?? '').toContain('°');
+  const answer = (await texts()).at(-1)!;
+  await page.getByTestId('s2e7-cover').click();
+  await expect.poll(texts).toEqual([null]);
+  await expect(page.getByTestId('s2e7-figure')).not.toContainText(answer);
+  await measureSCA(); // đo trong lúc che: cũng không ra số, bỏ che vẫn phải đo lại
+  await expect.poll(async () => (await texts()).every((t) => t === null)).toBe(true);
+  await expect(page.getByTestId('s2e7-figure')).not.toContainText(answer);
+  await page.getByTestId('s2e7-cover').click(); // số đo tạo lúc che còn niêm tới lần đo kế (US-GEO-305-SC6)
+  await expect(page.getByTestId('s2e7-figure')).not.toContainText(answer);
+  await measureSCA();
+  await expect.poll(async () => (await texts()).at(-1)).toBe(answer);
+});
+
 test('@TC-S2E7-006 ở bước cuối nút Hiện bước kế khóa', async ({ page, request }, info) => {
   await present(page, request, info, 6);
   for (let i = 0; i < 4; i++) await nextBtn(page).click();

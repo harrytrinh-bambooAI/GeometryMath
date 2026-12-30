@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { highlightOf, next, pollMs, prev, START, toggleCover, visible } from './logic.ts';
+import { highlightOf, next, pollMs, prev, START, toggleCover, figureLock, visible } from './logic.ts';
 
 test('US-S2E7-01-SC2, BV1, BV2 hiện bước kế đúng một bước, khóa ở bước cuối và bước 0', () => {
   let s = START;
@@ -35,4 +35,10 @@ test('US-S2E7-01-SC2 phần hình của bước 1: AC, SC và góc SCA', () => {
 test('US-S2E7-02-BV1 kiểm mạng dày hơn hạn bật lại 5 giây', () => {
   assert.ok(pollMs(5) <= 5000);
   assert.equal(pollMs(5), 1000);
+});
+
+test('H1-13 che lời giải thì hình khóa số đo đại lượng đề hỏi, bỏ che thì mở', () => {
+  assert.equal(figureLock(START), 'open');
+  assert.equal(figureLock(toggleCover(START)), 'locked');
+  assert.equal(figureLock(toggleCover(toggleCover(START))), 'open');
 });

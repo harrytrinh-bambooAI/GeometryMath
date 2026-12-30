@@ -1,0 +1,150 @@
+/**
+ * Nháp phần học sinh vẽ thêm, lưu trên máy (H1-13; TECH-HINH-3D mục 7.4). Một nháp cho mỗi người dùng và bài.
+ * Chỉ ghi các phép dựng theo mã vật, từng trường được kê ra: không có giá trị số đo, không có trạng thái khóa hay niêm,
+ * không có hình đã đổi (mở lại luôn ở hình của đề). Đọc ra thứ gì không đúng dạng thì bỏ cả nháp.
+ */
+import type { Def, Doc, Meas, Step } from './doc.ts';
+import { deviceStorage, draftOwner, type DraftStorage } from './draftPurge.ts';
+import { setLock, withDoc, type FigureState } from './model.ts';
+import type { ViewerSolid } from './types.ts';
+
+export const DRAFT_MAX_AGE_MS = 30 * 24 * 3600 * 1000;
+const MAX_STEPS = 200;
+const MAX_CHARS = 64 * 1024;
+
+const keyOf = (userId: string, lessonId: string) => draftOwner(userId) + encodeURIComponent(lessonId);
+
+/** Dấu của nội dung hình của đề (FNV-1a). Danh sách ẩn và thẻ dữ kiện không phải hình nên không tính. */
+export function sceneKey(s: ViewerSolid): string {
+  const text = JSON.stringify([s.problemKey, s.points, s.edges, s.faces, s.circles, s.surfaces, s.unit, s.unitSuffix]);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return `${text.length}-${(h >>> 0).toString(36)}`;
+}
+
+// ------------------------------------------------------------------ chép đúng các trường được phép
+class Bad extends Error {}
+const need = (ok: boolean) => {
+  if (!ok) throw new Bad('nháp hỏng');
+};
+type Obj = Record<string, unknown>;
+const obj = (x: unknown): Obj => {
+  need(typeof x === 'object' && x !== null && !Array.isArray(x));
+  return x as Obj;
+};
+const num = (x: unknown): number => {
+  need(typeof x === 'number' && Number.isFinite(x));
+  return x as number;
+};
+const oneOf = <T extends string>(x: unknown, ...all: T[]): T => {
+  need(all.includes(x as T));
+  return x as T;
+};
+
+function cleanDef(raw: unknown, ref: (x: unknown) => string): Def {
+  const d = obj(raw);
+  const t = oneOf<Def['t']>(d.t, 'onLine', 'meetLL', 'seg', 'by3', 'extend', 'measure');
+  switch (t) {
+    case 'onLine':
+      return { t, line: ref(d.line), u: num(d.u), src: oneOf(d.src, 'mid', 'ratio', 'free') };
+    case 'meetLL':
+      return { t, l1: ref(d.l1), l2: ref(d.l2), within: oneOf(d.within, 'segment', 'line') };
+    case 'seg':
+      return { t, a: ref(d.a), b: ref(d.b) };
+    case 'by3': {
+      need(Array.isArray(d.p) && d.p.length === 3);
+      const [a, b, c] = d.p as unknown[];
+      return { t, p: [ref(a), ref(b), ref(c)] };
+    }
+    case 'extend':
+      return { t, of: ref(d.of), k: num(d.k) };
+    case 'measure':
+      return { t, ref: cleanMeas(d.ref, ref) };
+  }
+}
+
+function cleanMeas(raw: unknown, ref: (x: unknown) => string): Meas {
+  const m = obj(raw);
+  const kind = oneOf<Meas['kind']>(m.kind, 'len', 'dist', 'ang3');
+  switch (kind) {
+    case 'len':
+      return { kind, a: ref(m.a), b: ref(m.b) };
+    case 'dist':
+      return { kind, x: ref(m.x), y: ref(m.y) };
+    case 'ang3':
+      return { kind, a: ref(m.a), o: ref(m.o), b: ref(m.b) };
+  }
+}
+
+/** Phép dựng chỉ trỏ tới vật của hình gốc hoặc vật đứng trước, như `add` của `doc.ts`. Sai dạng: ném `Bad`. */
+function cleanDoc(steps: unknown, nextId: unknown): Doc {
+  need(Array.isArray(steps) && steps.length <= MAX_STEPS);
+  const next = num(nextId);
+  const seen = new Set<string>();
+  const ref = (x: unknown) => {
+    need(typeof x === 'string' && x.length <= 40 && (x.startsWith('b:') || seen.has(x)));
+    return x as string;
+  };
+  const out = (steps as unknown[]).map((raw): Step => {
+    const s = obj(raw);
+    const id = s.id as string;
+    const n = Number(/^u:(\d+)$/.exec(String(id))?.[1]);
+    need(n < next && !seen.has(id));
+    const step: Step = { id, def: cleanDef(s.def, ref) };
+    seen.add(id);
+    if (s.name !== undefined) {
+      need(typeof s.name === 'string' && /^\p{L}\d{0,2}′?$/u.test(s.name));
+      step.name = s.name as string;
+    }
+    if (s.hiddenByUser !== undefined) step.hiddenByUser = s.hiddenByUser === true;
+    if (s.group !== undefined) step.group = num(s.group);
+    return step;
+  });
+  return { base: { k: 'given' }, steps: out, nextId: next };
+}
+
+// ------------------------------------------------------------------ lưu, đọc
+/** Ghi nháp; hết phần vẽ thì xóa nháp. Trả `false` khi không lưu được (quá lớn, hết chỗ, máy chặn). */
+export function saveDraft(userId: string, lessonId: string, given: ViewerSolid, doc: Doc, storage: DraftStorage | undefined = deviceStorage(), now = Date.now()): boolean {
+  try {
+    if (!storage) return false;
+    const key = keyOf(userId, lessonId);
+    if (!doc.steps.length) {
+      storage.removeItem(key);
+      return true;
+    }
+    const { steps, nextId } = cleanDoc(doc.steps, doc.nextId);
+    const text = JSON.stringify({ schema: 1, sceneKey: sceneKey(given), savedAt: now, nextId, steps });
+    if (text.length > MAX_CHARS) return false;
+    storage.setItem(key, text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Phần vẽ thêm đã lưu của đúng người, đúng bài, đúng hình; không dùng được thì xóa và trả null. */
+export function loadDraft(userId: string, lessonId: string, given: ViewerSolid, storage: DraftStorage | undefined = deviceStorage(), now = Date.now()): Doc | null {
+  const key = keyOf(userId, lessonId);
+  try {
+    const text = storage?.getItem(key);
+    if (!text) return null;
+    try {
+      need(text.length <= MAX_CHARS);
+      const d = obj(JSON.parse(text));
+      need(d.schema === 1 && d.sceneKey === sceneKey(given) && now - num(d.savedAt) <= DRAFT_MAX_AGE_MS);
+      return cleanDoc(d.steps, d.nextId);
+    } catch {
+      storage!.removeItem(key);
+      return null;
+    }
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Đặt phần vẽ đã lưu vào hình vừa nạp. Đang khóa thì số đo trúng luật ẩn bị NIÊM như số đo tạo lúc khóa: nháp không
+ * giữ niêm, nếu chỉ tính lại thì tải trang rồi chờ mở khóa sẽ thấy số mà không cần đo lại (US-GEO-305-SC6).
+ */
+export const restoreFigure = (state: FigureState, doc: Doc): FigureState => setLock(withDoc(setLock(state, 'open'), doc), state.lock);
