@@ -2,6 +2,9 @@
 app/.data/
 Video/
 
+# Tài liệu gốc, sách, ảnh cắt từ đề: có bản quyền, repo công khai
+artifacts/GEO/materials/input-raw/
+
 # Build output / dependencies
 target/
 node_modules/
