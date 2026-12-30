@@ -24,7 +24,10 @@ MỚI NHẤT 30/12/2026 00:51 (đọc dòng này trước). Bản lệnh v1.03 �
   - ẢNH (30/12/2026 15:58): XONG, KET-QUA-ANH.md v1.00, chọn doc_anh.v1.01. Sổ 76,18 / 76,49: KHÔNG gọi API nữa.
   - SÁCH (30/12/2026 16:07): 6 cuốn KNTT xong, 592 bài, 263 có lời giải hoặc đáp số (DANH-MUC-S*.jsonl/.md; chữ sách ngoài git); 9 bài SBT 11 in sai (SOAT-SACH-SBT11.jsonl). Chưa làm: chuyên đề 11 phần hình chiếu.
   - TOANMATH (30/12/2026 16:21): XONG, DANH-MUC-TOANMATH v1.01: 14.360 bài viết, 8.387 liên quan, 1.190 đã đọc trang, 469 có lời giải mà kho chưa có. CHỜ Harry tải tay 10 tệp (H-07), duyệt chặng 7 (H-27). Không agent nào đang chạy.
-  - B12 (30/12/2026 16:37): Harry duyệt tối đa 100 đô; luật khoá ở PLAN v1.22 mục B12, trần làm việc sổ 116,18. Đang: gom bài thật của dạng thiếu, Ben soát prompt, BA viết 210 + 42 yêu cầu.
+  - B12 (30/12/2026 16:47): Harry duyệt tối đa 100 đô; luật khoá ở PLAN v1.22 mục B12, trần làm việc sổ 116,18; sổ hiện 79,52.
+    - Xong: 210 yêu cầu đo YEU-CAU-TS.jsonl (người sửa prompt KHÔNG được xem), 42 tập dượt YEU-CAU-TD.jsonl; 49 bài thật DANH-MUC-TAY.jsonl (chữ ở input-raw/toanmath-tay); KET-QUA-ANH v1.01.
+    - Đang chạy: Ben 320 (soát prompt, build_lenh --bo ts/td/t8, --giau-dang, kiem_ts.py), Jenny 323 (SBT12T1CD), Dillian 324 (SBT11T2CT).
+    - Tiếp: SBT 11 CTST tập 1 chương IV, SBT 12 Cánh diều tập 2 chương V (brief tmp/brief-sach.md); dựng BO-T8.jsonl; chạy TD tối đa 3 vòng; vòng 1 giấu dạng 40 bài; vòng 2 T8; vòng 3 TS 210; QC giải mù + 21 câu cài sai; báo cáo.
     BƯỚC KẾ: (1) lập lại đường ảnh tuyệt đối cho docanh (gốc input-raw/); (2) chạy p0 và v1.00 trên I001–I060 rõ + khoảng 40 ảnh xấu của bộ chỉnh; so_anh.py; sửa thành v1.01 nếu cần (chỉ xem bộ chỉnh); (3) đo cuối 140 ảnh rõ, đi hết luồng mota → soan; khoảng 80 hình không kèm chữ cắt theo HOP-HINH; ảnh xấu khoảng 10 bài x 8 kiểu x 3 mức; (4) QC khác nhìn lại chỗ lệch, giấu bên nào là AI; (5) số đo ảnh nào báo trước lỗi. Tiền ước: chỉnh khoảng 4, cuối khoảng 13, trần sổ 76,49. Ảnh chụp thật của Harry (input-raw/anh-chup/) chưa có.
   - Đã đẩy tới 9ba547f9; commit sau đó chưa đẩy (quét khoá trước). Thẻ kế tiếp: K-GEOSOL310.
 - LUẬT Harry: không AI chấm AI làm thước; không xây máy giải; đáp án và lời giải bắt buộc đúng, không có đáp án thì kết luận là không có. CHỜ HARRY: H-23, H-24. CHỜ GO: SOL-S4.
