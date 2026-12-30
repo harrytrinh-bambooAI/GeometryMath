@@ -1,4 +1,4 @@
-import { add, dot, type Vec3 } from './geometry.ts';
+import { add, dot, scale, sub, type Vec3 } from './geometry.ts';
 import type { Target } from './model.ts';
 import { hitSurface } from './quadric.ts';
 import { inPoly, nearestOnSegment, type RenderModel } from './render.ts';
@@ -70,10 +70,36 @@ export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = {
   return null;
 }
 
+/**
+ * Mọi vật cùng loại đang chồng dưới chỗ chạm (UX mục 3 luật 4, "Chọn vật phía sau"): `first` (vật `pick` đã chọn) đứng
+ * đầu, còn lại từ gần mắt tới xa. Mặt phẳng dựng thêm, mặt của khối, mặt mở rộng và mặt cong tính chung một loại.
+ */
+export function stackAt(rm: RenderModel, x: number, y: number, first: Target): Target[] {
+  let found: Array<{ id: string; depth: number }>;
+  if (first.kind === 'point') {
+    found = rm.points.filter((p) => Math.hypot(p.x - x, p.y - y) <= POINT_RADIUS).map((p) => ({ id: p.name, depth: p.depth }));
+  } else if (first.kind === 'line') {
+    const { eye } = rm.proj;
+    found = rm.lines.flatMap((l) => {
+      const { t, d } = nearestOnSegment(l.a, l.b, x, y);
+      return d > LINE_RADIUS ? [] : [{ id: l.id, depth: dot(add(l.a3, scale(sub(l.b3, l.a3), t)), eye) }];
+    });
+  } else {
+    found = [...rm.faces.filter((f) => inPoly(f.pts, x, y)), ...surfaceHits(rm, x, y).map((h) => ({ id: h.id, depth: h.near }))];
+  }
+  const rest = found.filter((f) => f.id !== first.id).sort((a, b) => b.depth - a.depth);
+  return [first, ...rest.map((f) => ({ kind: first.kind, id: f.id }))];
+}
+
 /** Tia qua điểm chạm: lấy chỗ chạm gần mắt nhất trong các mặt cong; đáy có mã riêng. */
 function pickSurface(rm: RenderModel, x: number, y: number): string | null {
+  const [best] = surfaceHits(rm, x, y).sort((a, b) => b.near - a.near);
+  return best?.id ?? null;
+}
+
+function surfaceHits(rm: RenderModel, x: number, y: number): Array<{ id: string; near: number }> {
   const { project, eye, pxPerUnit } = rm.proj;
-  let best: { id: string; near: number } | null = null;
+  const out: Array<{ id: string; near: number }> = [];
   for (const s of rm.surfaces) {
     const o = s.surface.center;
     const c = project(o);
@@ -85,10 +111,9 @@ function pickSurface(rm: RenderModel, x: number, y: number): string | null {
     }) as [number, number, number];
     const hit = hitSurface(add(o, at), eye, s.surface);
     if (!hit) continue;
-    const near = dot(hit.point, eye);
-    if (!best || near > best.near) best = { id: hit.part === 'lateral' ? s.id : `${s.id}:${hit.part}`, near };
+    out.push({ id: hit.part === 'lateral' ? s.id : `${s.id}:${hit.part}`, near: dot(hit.point, eye) });
   }
-  return best?.id ?? null;
+  return out;
 }
 
 /**

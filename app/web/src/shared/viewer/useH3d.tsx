@@ -11,7 +11,7 @@ import { allFaces, allLines, clearAll, select, setFigureBase, toggleAxes, withDo
 import { ObjectList } from './ObjectList.tsx';
 import { kindKey, objectRows, quantities, sliders, validName } from './panel.ts';
 import { ParamPanel } from './ParamPanel.tsx';
-import { pick } from './pick.ts';
+import { pick, stackAt } from './pick.ts';
 import type { RenderModel } from './render.ts';
 import type { SolidSpec } from './solids.ts';
 import { ToolDock } from './ToolDock.tsx';
@@ -47,6 +47,8 @@ export function useH3d(readOnly: boolean, template: boolean) {
   const [explore, setExplore] = useState(false);
   const [picked, setPicked] = useState<Target[]>([]);
   const [armed, setArmed] = useState<ActionId | null>(null);
+  // các vật chồng nhau ở chỗ vừa chạm, vật đang chọn đứng đầu ("Chọn vật phía sau")
+  const [stack, setStack] = useState<Target[]>([]);
   const [sheet, setSheet] = useState<'params' | 'objects' | null>(null);
   // kéo đỉnh: giữ tính chất (mặc định) hoặc tự do; "Lên xuống" chỉ có nghĩa khi tự do
   const [free, setFree] = useState(false);
@@ -55,6 +57,7 @@ export function useH3d(readOnly: boolean, template: boolean) {
   const stash = useRef(new Map<string, FigureState['doc']['steps']>());
 
   const reset = () => {
+    setStack([]);
     setPicked([]);
     setArmed(null);
   };
@@ -88,6 +91,7 @@ export function useH3d(readOnly: boolean, template: boolean) {
     }
     const next = pickTarget(picked, t);
     setPicked(next);
+    setStack(t && next.some((p) => p.id === t.id && p.kind === t.kind) ? stackAt(rm, x, y, t) : []);
     // vật vừa thêm được chọn trong mô hình (nhãn, tô sáng, sự kiện "Chọn")
     h.commit(select(h.fig, t && next.some((p) => p.id === t.id && p.kind === t.kind) ? t : (next.at(-1) ?? null)));
   };
@@ -113,13 +117,23 @@ export function useH3d(readOnly: boolean, template: boolean) {
     reset();
   };
 
-  return { on, template, explore, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
+  /** Đổi vật vừa chạm thành vật kế phía sau nó; hết thì quay về vật trước. */
+  const behind = (h: H3dHost) => {
+    const [current, next] = stack;
+    if (!current || !next) return;
+    const picks = picked.map((p) => (p.kind === current.kind && p.id === current.id ? next : p));
+    setPicked(picks.filter((p, i) => picks.findIndex((q) => q.kind === p.kind && q.id === p.id) === i));
+    setStack([...stack.slice(1), current]);
+    h.commit(select(h.fig, next));
+  };
+
+  return { on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
 }
 export type H3d = ReturnType<typeof useH3d>;
 
 /** Một phần của lớp công cụ: thanh trên (kèm phím tắt), thanh dưới, hoặc bảng bên trong khung hình. */
 export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side'; h3d: H3d; host: H3dHost }) {
-    const { template, explore, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
+    const { template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
     useEffect(() => {
       if (part !== 'bar') return;
       const key = (e: KeyboardEvent) => {
@@ -213,6 +227,7 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
           h.commit(select(fig, null));
         }}
         onUnpick={(i) => setPicked(live.filter((_, k) => k !== i))}
+        onBehind={stack.length > 1 && live.some((t) => t.kind === stack[0]!.kind && t.id === stack[0]!.id) ? () => behind(h) : undefined}
         onRename={(name) => {
           const used = new Set([...allLines(fig).flatMap((l) => l.ends), ...fig.base.points.map((p) => p.name), ...fig.userPoints.map((p) => p.name)]);
           if (!one || !validName(name, used)) return false;

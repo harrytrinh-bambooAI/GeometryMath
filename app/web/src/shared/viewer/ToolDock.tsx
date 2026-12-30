@@ -17,6 +17,8 @@ export interface ToolDockProps {
   onAction: (id: ActionId) => void;
   onArm: (id: ActionId | null) => void;
   onUnpick: (index: number) => void;
+  /** Chỗ vừa chạm có vật chồng nhau: đổi sang vật khuất phía sau. */
+  onBehind?: () => void;
   onRename: (name: string) => boolean;
   onHide: () => void;
   onDelete: () => void;
@@ -74,6 +76,7 @@ export function ToolDock(p: ToolDockProps) {
             />
           );
         })}
+        {!armed && p.onBehind && <Button id="behind" label="Chọn vật phía sau" onClick={p.onBehind} T={T} />}
         {!armed && p.onFaceView && <Button id="face-view" label="Nhìn thẳng" onClick={p.onFaceView} T={T} />}
         {!armed && p.drag && <Button id="drag-free" label="Kéo tự do" on={p.drag.free} onClick={p.drag.onFree} T={T} />}
         {!armed && p.drag?.free && <Button id="drag-vertical" label="Lên xuống" on={p.drag.vertical} onClick={p.drag.onVertical} T={T} />}
