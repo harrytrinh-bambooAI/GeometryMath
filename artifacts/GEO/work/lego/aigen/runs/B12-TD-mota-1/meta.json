@@ -1,0 +1,12 @@
+{
+ "run_id": "B12-TD-mota-1",
+ "phep_do": "mota",
+ "lenh": "mo_ta_bai.v1.02",
+ "system_file": "prompts/out/mo_ta_bai.v1.02.system.txt",
+ "schema_file": "mo_ta.v1.schema.json",
+ "tap": "all",
+ "nguon_run": null,
+ "system_sha256": "acfb5db68ffeba5ccdfcbd0501f5d351e945117f3be31b621c29dd84b28bfeb8",
+ "bench_key": "8164c91e7a24ac529d486ca4d51761f63ee6a8971c2cc2c402cb87437903ebcf",
+ "bo": "td"
+}

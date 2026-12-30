@@ -1,0 +1,497 @@
+{
+ "run_id": "B12-TD-soan-1",
+ "bai": {
+  "TD01": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [
+    "gần trùng: bài kho l11d4-274",
+    "gần trùng: bài kho l11d4-275",
+    "gần trùng: bài kho l11d4-56",
+    "gần trùng: bài kho l11d4-57",
+    "gần trùng: bài kho l11d4-59",
+    "gần trùng: bài kho t4-on4-tn6"
+   ],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cụm \"không cùng nằm trên một mặt\" được hiểu là không cùng thuộc một mặt của hình lập phương, vì hai đường thẳng song song luôn cùng nằm trong một mặt phẳng (ở đây là mặt chéo $(ACC'A')$)."
+   ],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TD02": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD03": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD04": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD05": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD06": {
+   "dang": "C.KC.DT-SS",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD07": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD08": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD09": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [
+    "đáp án lệch kiem_may: ý _ kc_diem_mp: đáp án 28.2743 khác số AI khai 1.5"
+   ],
+   "kiem_may": "lệch",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "CẦN ĐỌC"
+  },
+  "TD10": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD11": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy cô không nêu đại lượng cần hỏi và độ dài cạnh, nên câu này tự chọn cạnh $2\\sqrt6$ và hỏi thể tích phần khối cầu nằm trong tứ diện."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD12": {
+   "dang": "C.MC.NOI",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD13": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD14": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Cụm \"đường trung bình trong tứ diện\" được hiểu là các đoạn nối trung điểm hai cạnh, gồm cả đường trung bình của các mặt và đoạn nối trung điểm hai cạnh đối (như $MN$)."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD15": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD16": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD17": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Thầy không nói bốn cạnh nào, nên đã chọn bốn cạnh AB, BC, CD, DA; khi đó hai cạnh đối diện không bị cắt là AC và BD."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD18": {
+   "dang": "C.SS.DT-DT",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [
+    "không dựng được tin soạn: ngoài phạm vi: Bài này quy về đồng dạng và tỉ lệ đoạn thẳng trong một mặt phẳng (tam giác tạo bởi hai chân thang), là hình phẳng thuần tuý, không cần quan hệ không gian hay vectơ nên nằm ngoài phạm vi"
+   ],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "ket_qua": "TRƯỢT"
+  },
+  "TD19": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Chữ \"de\" trong lời thầy cô được hiểu là \"dễ\" nên câu được soạn ở mức thông hiểu."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD20": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD21": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD22": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "\"Lực tổng hợp\" được hiểu là độ lớn hợp lực của ba lực kéo và lực nâng, không xét trọng lực, lực đẩy của nước và lực cản."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD23": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD24": {
+   "dang": "C.VEC.LUC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD25": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD26": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD27": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô ghi \"nam diem\", được hiểu là năm điểm; bản mô tả ghi bốn điểm nên đã làm theo lời gốc."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD28": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD29": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [
+    "không dựng được tin soạn: ngoài phạm vi: Yêu cầu là giải thích hiện tượng vật lí bằng trực giác về độ vững chắc của chân ghế, không cần tính toán hay dùng vectơ, nên không thuộc Toán hình học không gian hay Oxyz."
+   ],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "ket_qua": "TRƯỢT"
+  },
+  "TD30": {
+   "dang": "C.VT.THUA-NHAN",
+   "loai_cau": "TLN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD31": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD32": {
+   "dang": "O.MC",
+   "loai_cau": "DS",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Lời thầy cô không cho số liệu, nên câu được soạn thành bài tính cụ thể trong hệ tọa độ Oxyz, các mệnh đề hỏi tâm, bán kính, chu vi thay cho các phát biểu lí thuyết chung."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD33": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD34": {
+   "dang": "O.MC",
+   "loai_cau": "TL",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD35": {
+   "dang": "O.MC",
+   "loai_cau": "TLN",
+   "muc": "NB-TH",
+   "loi": [
+    "AI không soạn (thieu-du-kien): Chưa có phương trình, hoặc tâm và bán kính, của hai mặt cầu nên khoảng cách tâm và số điểm chung không xác định. Chẳng hạn với $R_1=R_2=1$: nếu $I_1(0;0;0)$, $I_2(3;0;0)$ thì $I_1I_2=3>R_1+R_2=2$, không có điểm chung; nếu $I_2(2;0;0)$ thì $I_1I_2=2=R_1+R_2$, có đúng một điểm chung."
+   ],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "ket_qua": "TRƯỢT"
+  },
+  "TD36": {
+   "dang": "O.MC",
+   "loai_cau": "TN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "khớp",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD37": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD38": {
+   "dang": "O.VEC",
+   "loai_cau": "DS",
+   "muc": "NB-TH",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD39": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [
+    "AI không soạn (thieu-du-kien): Chưa cho toạ độ của ba vectơ không đồng phẳng và của vectơ cần biểu diễn nên tổng các hệ số chưa xác định. Chẳng hạn, với ba vectơ $\\vec i,\\vec j,\\vec k$, vectơ $(1;1;1)$ cho tổng hệ số $1+1+1=3$, còn vectơ $(2;1;1)$ cho tổng $2+1+1=4$."
+   ],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "ket_qua": "TRƯỢT"
+  },
+  "TD40": {
+   "dang": "O.VEC",
+   "loai_cau": "TL",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Tôi hiểu lời thầy cô là xét đồng phẳng BẰNG cách giải hệ biểu diễn và không dùng tích có hướng; bản mô tả lại ghi là không dùng cả hai cách.",
+    "Chữ \"vd\" được hiểu là mức vận dụng."
+   ],
+   "ket_qua": "QUA"
+  },
+  "TD41": {
+   "dang": "O.VEC",
+   "loai_cau": "TN",
+   "muc": "VDC",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [],
+   "ket_qua": "QUA"
+  },
+  "TD42": {
+   "dang": "O.VEC",
+   "loai_cau": "TLN",
+   "muc": "VD",
+   "loi": [],
+   "xem": [],
+   "kiem_may": "không tính được",
+   "soan_duoc": true,
+   "chua_chac": [
+    "Chữ \"vd\" trong lời thầy cô được hiểu là \"ví dụ\" (cũng có thể là \"vận dụng\"); câu này ở mức áp dụng công thức tâm tỉ cự với một hệ số âm, chưa phải bài vận dụng nhiều bước."
+   ],
+   "ket_qua": "QUA"
+  }
+ }
+}
