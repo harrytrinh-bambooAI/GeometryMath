@@ -1,5 +1,5 @@
 # Bản mock 1: đề trắc nghiệm từ kho, giao, em làm trên app, máy chấm
-Phiên bản: v1.03 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7 · nguồn: `KE-HOACH.md` v1.01, `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
+Phiên bản: v1.04 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7 · nguồn: `KE-HOACH.md` v1.01, `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
 
 ## 0. Đọc trước
 - **Phạm vi bản 1 theo mục 9.** Mục 2 tả đủ story; chỗ nào khác mục 9 (tiêu chí "Để sau", nút, ô nhập đi kèm) thì mục 9 thắng, Dev không làm ở bản 1.
@@ -409,7 +409,7 @@ Theo chủ đề (TN/ĐS/TLN): đạo hàm 61/12/72 · dãy số 57/0/57 · đ�
 | Tiêu chí để sau | Làm ở | Lý do |
 |---|---|---|
 | A02-SC1 | Bản 2 | Màn duyệt đã hiện đủ chữ, công thức, đáp án; màn "xem như em thấy" chưa cần để chạy vòng. |
-| A02-SC2 | Bản 2 | Bỏ câu rồi chọn câu khác là đủ; nút đổi tự động cho câu thư viện là việc thêm. |
+| A02-SC2 | Bản 2 | Bỏ câu rồi chọn câu khác là đủ; nút đổi tự động cho câu thư viện là việc thêm. Nút "Thay câu" đang có cho ngân hàng (`/api/exams/{id}/replace`) giữ nguyên, ca cũ phải xanh. |
 | A02-FC3 | Bản 2 | Đi cùng nút đổi câu; câu mới thêm tay vốn chưa đánh dấu nên A02-FC2 vẫn chặn. |
 | A02-FC4 | Bản 2 | Bản 1 không cho sửa yêu cầu làm tròn (máy suy từ đề), nên không có ô để kiểm. |
 | B01-SC2 | Bản 2 | Bản 1 không sửa bài đã giao; giao sai thì giao bài mới. |
@@ -446,6 +446,7 @@ Xem `KE-HOACH.md` mục 7 (v1.02): mỗi tiêu chí "Bản 1" nằm ở ít nh�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-31 | Mục 9: nút "Thay câu" của ngân hàng giữ nguyên ở bản 1 | Jarvis |
 | v1.03 | 2026-12-31 | Nhận 12 story; mục 9 cắt phạm vi bản 1 (72 làm, 21 để sau); B04 chuyển sang một cổng khoá chung; quyết Q-BA1–3; mục 10 trỏ về KE-HOACH | (PO) Mia |
 | v1.02 | 2026-12-31 | Sửa A02, B01, B04, D02, F04 theo mục 9; đưa Q1–Q10 vào story và luật (BR-P1–P4, BR-K1–K2); bảng đường AI / lời giải; câu dùng được 2.194; SA-54, SA-55; ma trận việc | (BA) Celine |
 | v1.01 | 2026-12-31 | Thêm mục 9 nghiệm thu PO: nhận 7, trả lại 5 | (PO) Mia |

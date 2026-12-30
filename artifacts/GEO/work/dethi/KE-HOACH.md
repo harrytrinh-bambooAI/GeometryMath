@@ -1,5 +1,5 @@
 # Kế hoạch đợt "tạo đề thi, đọc bài viết tay, chấm điểm"
-Phiên bản: v1.02 · 2026-12-31 · (PO) Mia · thẻ K-GEOEX7 · nguồn: `HIEN-TRANG.md` v1.00, `M1-STORY.md` v1.03, lời anh giao 31/12
+Phiên bản: v1.03 · 2026-12-31 · (PO) Mia · thẻ K-GEOEX7 · nguồn: `HIEN-TRANG.md` v1.00, `M1-STORY.md` v1.03, lời anh giao 31/12
 
 ## 1. Trang cho anh Harry
 **Mục tiêu.** Thầy cô lấy câu trong kho tạo đề, giao lớp; em làm bài; máy chấm trắc nghiệm, gợi ý điểm tự luận; thầy cô quyết điểm cuối. Máy không soạn câu mới.
@@ -18,7 +18,8 @@ Phiên bản: v1.02 · 2026-12-31 · (PO) Mia · thẻ K-GEOEX7 · nguồn: `HIE
 - Câu có hình, tự luận, chụp bài, AI đọc hay chấm, nhiều mã đề.
 - Sửa hay gia hạn bài đã giao, chọn giờ công bố, rút công bố.
 - Thầy cô sửa điểm: câu máy không chắc ghi "tạm tính" và giữ nguyên.
-- Đổi câu tự động, xem thử như em thấy, tỉ lệ đúng từng câu.
+- Nút "Thay câu" cho câu thư viện: thầy cô bỏ câu ra rồi chọn câu khác. Câu của ngân hàng máy sinh vẫn thay bằng một nút như hiện nay.
+- Xem thử như em thấy, tỉ lệ đúng từng câu.
 - Dùng cho lớp thật hay người ngoài đội: chưa có công tắc riêng cho thư viện; khoá không ngăn được AI ngoài app hay tài khoản thứ hai.
 
 **Cần anh** (chưa trả lời thì dùng mặc định, bản 1 và 2 không bị chặn):
@@ -333,6 +334,7 @@ Chỗ còn hở và hạn đóng: `M1-STORY.md` US-DT-B04. Khám phá hình vẫ
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-31 | Trang 1: nói rõ cách đổi câu ở bản 1, giữ nút "Thay câu" đang có của ngân hàng | Jarvis |
 | v1.02 | 2026-12-31 | Nhận 12 story; cắt phạm vi bản 1; một cổng khoá AI; bảng việc chia 23 lát, 16 ngày công chưa được Dev xác nhận; sửa số 2.194, 8 câu, 2.000, 1.419 / 647 / 67 | (PO) Mia |
 | v1.01 | 2026-12-31 | Trả lời Q1–Q10; sửa chỗ vênh V1–V8 ở A01–A03, B01, B02, B04, D02, E01, E02, F04, DT-4; câu thư viện dùng được cho M1: 2.195; trang 1 thêm 4 điểm đổi | (PO) Mia |
 | v1.00 | 2026-12-31 | Bản đầu: 5 bản mock, 6 epic, 32 user story, 7 quyết định tạm, bảng việc M1 | (PO) Mia |
