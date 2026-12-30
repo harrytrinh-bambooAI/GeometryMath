@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Kiểm một câu theo khuôn cau.v1 (cau.v1.schema.json) + luật máy; đổi bài kho sang khuôn để thử độ phủ.
-Phiên bản: v1.04 · 2026-12-30 · (Tech Lead) Ben
+Phiên bản: v1.05 · 2026-12-30 · (Tech Lead) Ben
 Chạy:
   python3 check_cau.py --selftest        tự thử: câu đúng qua, 8 kiểu câu hỏng bị bắt đúng luật
   python3 check_cau.py --bench           đổi 100 bài mốc (BENCH-100.jsonl) sang khuôn rồi kiểm
@@ -14,7 +14,8 @@ Luật máy (ngoài khuôn):
   R04 mỗi ý có ít nhất 1 bước, bước không rỗng, cả bài không quá 40 bước
   R05 mã nhãn có trong taxonomy.json                         R06 mỗi ý có nhãn C hoặc O
   R07 có giá trị kết quả (trừ ý chỉ chứng minh)              R08 phần kiem_may tự khớp (tên điểm, 3 toạ độ)
-Lịch sử: v1.05 · 2026-12-30 · thêm bộ t7 · Ben
+Lịch sử: v1.05 · 2026-12-30 · bộ kiểm khuôn nhận boolean (khuôn đọc ảnh) · Ben
+         v1.05 · 2026-12-30 · thêm bộ t7 · Ben
          v1.04 · 2026-12-30 · thêm bộ t6 · Ben
          v1.03 · 2026-12-30 · ca tự thử: chữ có 1{,}5 hay 1,5 đều đạt, gia_tri kiểu "so" chỉ nhận 1,5 · Justin
          v1.02 · 2026-12-30 · thêm bộ t4c, t4 · Ben
@@ -31,7 +32,7 @@ TAX = json.loads((HERE.parent / 'taxonomy.json').read_text(encoding='utf-8'))
 CODES = {n[0] for f in TAX['facets'] for n in f['nodes']}
 PSQL = ['/opt/homebrew/bin/psql', '-h', '127.0.0.1', '-p', '54329', '-U', 'geo', '-d', 'geo_dev', '-qtA', '-c']
 NUM = re.compile(r'^-?\d+(,\d+)?$')
-TYPES = {'string': str, 'integer': int, 'number': (int, float), 'array': list, 'object': dict, 'null': type(None)}
+TYPES = {'string': str, 'integer': int, 'number': (int, float), 'boolean': bool, 'array': list, 'object': dict, 'null': type(None)}
 
 
 def schema_errors(v, s, path='$'):

@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "doc_anh.v1",
+  "title": "Đọc ảnh đề: chữ, hình, chỗ chưa chắc",
+  "description": "Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben. Thứ tự trường là thứ tự model viết: xem tình trạng ảnh trước, chốt chỗ chưa chắc sau cùng.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "khuon",
+    "la_de_toan",
+    "tinh_trang",
+    "so_cau",
+    "cau",
+    "hinh",
+    "viet_tay",
+    "khong_chac"
+  ],
+  "properties": {
+    "khuon": {
+      "type": "string",
+      "enum": [
+        "doc_anh.v1"
+      ]
+    },
+    "la_de_toan": {
+      "type": "boolean"
+    },
+    "tinh_trang": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "mo",
+          "toi",
+          "loa",
+          "nghieng",
+          "cat-mep",
+          "bi-che"
+        ]
+      },
+      "description": "Rỗng nếu ảnh rõ"
+    },
+    "so_cau": {
+      "type": "integer"
+    },
+    "cau": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "so",
+          "dong"
+        ],
+        "properties": {
+          "so": {
+            "type": "string",
+            "description": "Số câu in trên ảnh, rỗng nếu không có"
+          },
+          "dong": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Nguyên văn từng dòng hay từng ý"
+          }
+        }
+      }
+    },
+    "hinh": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ten",
+          "cau",
+          "loai_khoi",
+          "diem",
+          "net_dut",
+          "vuong_goc",
+          "bang_nhau",
+          "song_song",
+          "so_ghi",
+          "toa_do",
+          "truc",
+          "ky_hieu_khac",
+          "vi_tri",
+          "suy_ra"
+        ],
+        "properties": {
+          "ten": {
+            "type": "string",
+            "description": "Tên hay số hình in trên ảnh, rỗng nếu không có"
+          },
+          "cau": {
+            "type": "string",
+            "description": "Số câu chứa hình, rỗng nếu không rõ"
+          },
+          "loai_khoi": {
+            "type": "string",
+            "description": "Ví dụ: hình chóp tứ giác"
+          },
+          "diem": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Mọi tên điểm ghi trên hình"
+          },
+          "net_dut": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Mỗi đoạn vẽ nét đứt, ví dụ MN"
+          },
+          "vuong_goc": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tai",
+                "canh"
+              ],
+              "properties": {
+                "tai": {
+                  "type": "string",
+                  "description": "Đỉnh của góc"
+                },
+                "canh": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Hai điểm trên hai cạnh"
+                }
+              }
+            }
+          },
+          "bang_nhau": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "doi_tuong"
+              ],
+              "properties": {
+                "doi_tuong": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Các đoạn hay góc mang cùng một dấu"
+                }
+              }
+            }
+          },
+          "song_song": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "doi_tuong"
+              ],
+              "properties": {
+                "doi_tuong": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Các đoạn được vẽ dấu song song"
+                }
+              }
+            }
+          },
+          "so_ghi": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "doi_tuong",
+                "gia_tri"
+              ],
+              "properties": {
+                "doi_tuong": {
+                  "type": "string",
+                  "description": "Đoạn MN, hay góc MNP"
+                },
+                "gia_tri": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "toa_do": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "diem",
+                "toa_do"
+              ],
+              "properties": {
+                "diem": {
+                  "type": "string"
+                },
+                "toa_do": {
+                  "type": "string",
+                  "description": "Ví dụ (1;0;0)"
+                }
+              }
+            }
+          },
+          "truc": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ten",
+                "huong"
+              ],
+              "properties": {
+                "ten": {
+                  "type": "string",
+                  "description": "Ox, Oy, Oz"
+                },
+                "huong": {
+                  "type": "string",
+                  "description": "Chiều dương đi về đâu, qua điểm nào"
+                }
+              }
+            }
+          },
+          "ky_hieu_khac": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Mũi tên, gạch chéo, tô đậm, chú thích khác"
+          },
+          "vi_tri": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Thứ tự điểm, điểm nằm trên đoạn nào, trên hay dưới, trước hay sau"
+          },
+          "suy_ra": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Điều nhìn hình thấy vậy nhưng KHÔNG có ký hiệu hay chữ ghi"
+          }
+        }
+      }
+    },
+    "viet_tay": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Chữ viết tay, phương án bị khoanh hay đánh dấu"
+    },
+    "khong_chac": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "o_dau",
+          "vi_tri",
+          "truoc",
+          "sau",
+          "cach_doc",
+          "anh_huong",
+          "cau_hoi"
+        ],
+        "properties": {
+          "o_dau": {
+            "type": "string",
+            "enum": [
+              "chu",
+              "hinh"
+            ]
+          },
+          "vi_tri": {
+            "type": "string",
+            "description": "Câu nào, dòng nào, hay chỗ nào trên hình"
+          },
+          "truoc": {
+            "type": "string",
+            "description": "Vài chữ đứng ngay trước"
+          },
+          "sau": {
+            "type": "string",
+            "description": "Vài chữ đứng ngay sau"
+          },
+          "cach_doc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Các cách đọc có thể"
+          },
+          "anh_huong": {
+            "type": "string",
+            "enum": [
+              "co",
+              "khong",
+              "chua-ro"
+            ]
+          },
+          "cau_hoi": {
+            "type": "string",
+            "description": "Một câu hỏi ngắn cho thầy cô"
+          }
+        }
+      }
+    }
+  }
+}

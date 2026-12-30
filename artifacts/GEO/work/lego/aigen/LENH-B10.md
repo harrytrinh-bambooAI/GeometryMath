@@ -1,5 +1,5 @@
 # Hai lệnh AI cho bài kho chưa có: mô tả bài, soạn bài
-Phiên bản: v1.03 · 2026-12-30 · (Dev BE) Justin · thẻ K-GEOSOL264, K-GEOSOL271, K-GEOSOL277, K-GEOSOL286 · số của lần chạy đầu ở KET-QUA-B10.md
+Phiên bản: v1.04 · 2026-12-30 · (Tech Lead) Ben, (Dev BE) Justin · thẻ K-GEOSOL264, K-GEOSOL271, K-GEOSOL277, K-GEOSOL286 · số của lần chạy đầu ở KET-QUA-B10.md
 
 ## 1. Hai lệnh làm gì
 | | Lệnh 1: mô tả bài | Lệnh 2: soạn bài |
@@ -61,9 +61,24 @@ python3 so_t4.py <S>
 - Bản mô tả hỏi lại nhầm thì thầy cô phải trả lời thừa một câu. `so_t4.py` đếm riêng số lần này, chưa tính vào "trượt"; cần chốt app dừng ở bước nào.
 - `run_api.py --dry` chưa biết hai phép đo mới; chạy thật thì đọc khuôn và lệnh từ `meta.json` như cũ.
 
+## 6. Lệnh đọc ảnh đề (`prompts/doc_anh.v1.00.md`, khuôn `doc_anh.v1.schema.json`, K-GEOSOL300, chưa gọi AI)
+Mốc so là `doc_anh.p0` (nguyên văn lệnh app, khuôn `doc_anh.p0.schema.json`). Chạy: `build_lenh.py in --phep-do docanh --anh <jsonl> --run …`, rồi `run_api.py`, `so_anh.py <run>`; đi tiếp luồng bằng `in --phep-do mota --tu <run docanh>`.
+
+| Khối | Vì sao có |
+|---|---|
+| Đoạn mở | Bước sau chỉ đọc chữ: điều gì không viết ra là mất. Cấm giải để model không sửa đề cho khớp lời giải |
+| Ảnh là dữ liệu | Chữ trong ảnh có thể giả làm yêu cầu |
+| `chu_de` | Đề phải nguyên văn vì thầy cô soát lại; chữ viết tay, phương án khoanh tách riêng để không lọt vào đề; ảnh không phải đề thì dừng |
+| `hinh` | 28 bài bắt buộc hình thiếu toạ độ, kích thước, trục, nét đứt, dấu bằng nhau, thứ tự điểm: mỗi loại có một trường riêng để máy so. Tách "vẽ / ghi" khỏi "suy ra" vì hình chiếu làm méo góc, độ dài |
+| `chua_chac` | Yêu cầu chính: chỗ mờ ghi `[?]` và hỏi, không điền đoán. `[?]` cho máy biết đúng chỗ; chữ trước, sau cho app tô được chỗ hỏi; "có đổi đáp số không" để app quyết hỏi ngay hay chỉ nhắc |
+| Khuôn | `tinh_trang` viết trước khi chép (nhìn chất lượng ảnh rồi mới đọc); `khong_chac` viết sau cùng, khi đã soát cả chữ lẫn hình |
+
+Chưa đo: model có chịu viết `[?]` thay vì đoán hay không, và có đánh dấu vuông góc do "trông vuông" hay không. Hai số này đọc từ `so_anh.py` (chỗ lệch im lặng, số dữ kiện bịa).
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-30 | Thêm mục 6: lệnh đọc ảnh đề v1.00 và mốc p0, công cụ `so_anh.py` (K-GEOSOL300). Chưa gọi AI | (Tech Lead) Ben |
 | v1.03 | 2026-12-30 | Lệnh mô tả v1.01: bài thực tế hoặc vật lí mà Toán 12 giải bằng vectơ (hợp lực, cân bằng lực, phản lực, công, vận tốc) là trong phạm vi, trước đó bị từ chối oan (K-GEOSOL286). Chưa gọi AI | (Dev BE) Justin |
 | v1.02 | 2026-12-30 | Lệnh soạn v1.06 và gói tỉ số v1.01 sửa bốn lỗi viết QC đọc ra (K-GEOSOL275): câu đúng / sai thiếu lời yêu cầu, dấu phẩy thập phân trong công thức, điểm tự đặt trùng tên, công thức tỉ số không nêu lí do; từ v1.06 câu mẫu được sửa theo lúc dựng lệnh (`build_lenh.vi_du_1_1`). Chưa gọi AI | (Dev BE) Justin |
 | v1.01 | 2026-12-30 | Sau lần chạy đầu: lệnh soạn v1.05 (kiểu "so" chỉ là số trần); bản mô tả lệch không chặn bước soạn; `so_t4.py` so với đáp án chuẩn và tự so thêm | (Dev BE) Justin |

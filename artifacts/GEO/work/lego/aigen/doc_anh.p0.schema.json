@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "doc_anh.p0",
+  "title": "Khuôn đầu ra của lệnh đọc ảnh app đang dùng (mốc so)",
+  "description": "Phiên bản: v1.00 · 2026-12-30 · (Tech Lead) Ben. Theo dòng 'Trả:' của DRAFT_OCR; suspect được bỏ trống đúng như lệnh.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["isProblem", "cells"],
+  "properties": {
+    "isProblem": {"type": "boolean"},
+    "cells": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["text", "confidence"],
+      "properties": {"text": {"type": "string"}, "confidence": {"type": "number"}, "suspect": {"type": "string"}}}}
+  }
+}
