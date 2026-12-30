@@ -117,8 +117,10 @@ test('20-v2-hoc-sinh | Học sinh thao tác hình', async ({ page, demo }) => {
     });
     await d.shot('da-xoay');
     await d.say('s5b', async () => {
+      await d.click(id('viewer-views-toggle'));
       await d.click(id('viewer-view-top'));
       await d.wait(900);
+      await d.click(id('viewer-views-toggle'));
       await d.click(id('viewer-view-front'));
       await d.wait(900);
       await d.click(id('viewer-tool-reset'));

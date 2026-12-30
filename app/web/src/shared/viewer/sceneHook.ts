@@ -26,7 +26,7 @@ export function snapshot(
   return {
     version: 1,
     tool,
-    camera: { yaw: r2(view.yaw), pitch: r2(view.pitch), zoom: r6(view.zoom), panX: r2(view.panX), panY: r2(view.panY) },
+    camera: { yaw: r2(view.yaw), pitch: r2(view.pitch), zoom: r6(view.zoom), panX: r2(view.panX), panY: r2(view.panY), ...(view.roll ? { roll: 180 } : {}) },
     viewport: { left: r2(origin.left), top: r2(origin.top), width: r2(rm.proj.width), height: r2(rm.proj.height) },
     axes: rm.axes.map((a) => ({ axis: a.axis, from: sc(a.from), to: sc(a.to) })),
     points: rm.points.map((p) => ({ name: p.name, pos: p.pos.map(r6), screen: sc(p), user: p.user })),

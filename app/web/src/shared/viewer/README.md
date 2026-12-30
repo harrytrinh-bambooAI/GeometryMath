@@ -27,7 +27,9 @@ const solid = useMemo(() => fromScene(scene), [scene]); // Scene: hợp đồng 
 
 ## Cử chỉ và bố cục
 - Một ngón/chuột kéo: xoay; hai ngón chụm/dang hoặc lăn chuột: thu phóng quanh điểm giữa (giới hạn 0,4…4); trang không cuộn, không phóng.
-- "Nhìn từ trước", "Nhìn từ trên", "Xoay tự do" ở góc phải trên; "Đặt lại" chỉ đưa góc nhìn về ban đầu, giữ phần vẽ thêm; "Xóa hết" xóa phần vẽ thêm, giữ góc nhìn.
+- Hai ngón cùng dời, chuột phải kéo hoặc Shift + kéo: dời khung.
+- Góc phải trên: "Góc nhìn", "Vừa khung", phóng to, thu nhỏ (≤ 600 px: phóng/thu nằm trong bảng). Bảng "Góc nhìn" (`ViewControls.tsx`): sáu hướng, "Nhìn thẳng mặt này" khi đang chọn một mặt, "Lật úp hình", "Góc nhìn ban đầu", "Xoay tự do". Test màn mở bảng bằng `viewer-views-toggle`.
+- "Đặt lại" chỉ đưa góc nhìn về ban đầu, giữ phần vẽ thêm; "Xóa hết" xóa phần vẽ thêm, giữ góc nhìn.
 - ≤ 600 px (điện thoại): sáu nút chính + "Thêm" (BR-GEO-161), nút ≥ 44 × 44. Chỉ đổi bằng CSS nên xoay máy không mất trạng thái.
 
 ## Móc kiểm thử `window.__geoScene` (PO-52)

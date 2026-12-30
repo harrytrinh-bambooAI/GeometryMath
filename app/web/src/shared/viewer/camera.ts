@@ -1,5 +1,5 @@
 import { OrthographicCamera, Vector3 } from 'three';
-import { cross, dot, sub, type Vec3 } from './geometry.ts';
+import { add, cross, dot, norm, scale, sub, unit, type Vec3 } from './geometry.ts';
 
 /**
  * Góc nhìn của bộ xem: chiếu song song (đúng quy ước vẽ hình không gian ở trường; "Nhìn từ trên" cho S trùng A).
@@ -13,14 +13,21 @@ export interface ViewState {
   zoom: number;
   panX: number;
   panY: number;
+  /** Lật úp: hình quay 180° quanh hướng nhìn. Không lật thì KHÔNG có khóa này (góc nhìn cũ giữ nguyên dạng). */
+  roll?: boolean;
 }
 
 /** Góc nhìn lúc mới mở (khung mvp-05: A ở phía sau, SA, AB, AD khuất). */
 export const DEFAULT_VIEW: ViewState = { yaw: 30, pitch: 20, zoom: 1, panX: 0, panY: 0 };
 export const VIEW_PRESETS = {
-  top: { yaw: -90, pitch: 90 },
   front: { yaw: -90, pitch: 0 },
+  back: { yaw: 90, pitch: 0 },
+  left: { yaw: 180, pitch: 0 },
+  right: { yaw: 0, pitch: 0 },
+  top: { yaw: -90, pitch: 90 },
+  bottom: { yaw: -90, pitch: -90 },
 } as const;
+export type ViewPreset = keyof typeof VIEW_PRESETS;
 /** Giới hạn thu phóng (D-GEO-117: nguồn không cho số; chọn để ở hai đầu vẫn thấy hình). */
 export const ZOOM_MIN = 0.4;
 export const ZOOM_MAX = 4;
@@ -34,11 +41,12 @@ export function eyeDir(v: Pick<ViewState, 'yaw' | 'pitch'>): Vec3 {
   const p = rad(v.pitch);
   return [Math.cos(p) * Math.cos(y), Math.cos(p) * Math.sin(y), Math.sin(p)];
 }
-export function rightDir(v: Pick<ViewState, 'yaw'>): Vec3 {
+export function rightDir(v: Pick<ViewState, 'yaw' | 'roll'>): Vec3 {
   const y = rad(v.yaw);
-  return [-Math.sin(y), Math.cos(y), 0];
+  const k = v.roll ? -1 : 1;
+  return [-k * Math.sin(y), k * Math.cos(y), 0];
 }
-export const upDir = (v: Pick<ViewState, 'yaw' | 'pitch'>): Vec3 => cross(eyeDir(v), rightDir(v));
+export const upDir = (v: Pick<ViewState, 'yaw' | 'pitch' | 'roll'>): Vec3 => cross(eyeDir(v), rightDir(v));
 
 export const clampZoom = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
 export const clampPitch = (p: number) => Math.min(PITCH_LIMIT, Math.max(-PITCH_LIMIT, p));
@@ -101,4 +109,54 @@ export function zoomAround(view: ViewState, factor: number, fx: number, fy: numb
   panX = Math.max(-w / 2, Math.min(w / 2, panX));
   panY = Math.max(-h / 2, Math.min(h / 2, panY));
   return { ...view, zoom: z, panX, panY };
+}
+
+function upright(v: ViewState): ViewState {
+  const c = { ...v };
+  delete c.roll;
+  return c;
+}
+
+/** Một trong sáu hướng nhìn: bỏ lật, giữ thu phóng và độ dời. */
+export const presetView = (v: ViewState, k: ViewPreset): ViewState => ({ ...upright(v), ...VIEW_PRESETS[k] });
+
+/** Lật úp / lật lại: cả độ dời cũng đổi dấu nên hình quay đúng 180° quanh giữa khung, lật hai lần về như cũ. */
+export function flipView(v: ViewState): ViewState {
+  const flipped = { ...upright(v), panX: 0 - v.panX, panY: 0 - v.panY };
+  return v.roll ? flipped : { ...flipped, roll: true };
+}
+
+/** Kéo một ngón (dx, dy px): xoay; khi hình đang lật thì đảo chiều để vẫn đi theo ngón tay. */
+export function rotateBy(v: ViewState, dx: number, dy: number): ViewState {
+  const k = v.roll ? -0.4 : 0.4;
+  return { ...v, yaw: wrapYaw(v.yaw - dx * k), pitch: clampPitch(v.pitch + dy * k) };
+}
+
+/** Dời khung; tâm hình luôn còn trong khung. */
+export function panBy(v: ViewState, dx: number, dy: number, w: number, h: number): ViewState {
+  const clamp = (x: number, m: number) => Math.min(m, Math.max(-m, x));
+  return { ...v, panX: clamp(v.panX + dx, w / 2), panY: clamp(v.panY + dy, h / 2) };
+}
+
+/** Hai ngón: điểm giữa đi từ `from` tới `to` (dời khung) và khoảng cách nhân `factor` (thu phóng quanh `to`). */
+export function twoFinger(v: ViewState, from: { x: number; y: number }, to: { x: number; y: number }, factor: number, w: number, h: number): ViewState {
+  return zoomAround(panBy(v, to.x - from.x, to.y - from.y, w, h), factor, to.x, to.y, w, h);
+}
+
+/**
+ * Nhìn thẳng một mặt (đa giác `poly`): hướng nhìn trùng pháp tuyến, đứng ở phía ngoài khối (`center`: tâm hình);
+ * mặt đi qua tâm thì giữ phía đang đứng. Độ dời về 0 để hình nằm giữa khung.
+ */
+export function faceView(v: ViewState, poly: Vec3[], center: Vec3): ViewState {
+  // pháp tuyến Newell: đúng cả với mặt lõm và khi ba đỉnh đầu thẳng hàng
+  let n: Vec3 = [0, 0, 0];
+  for (let i = 0; i < poly.length; i++) n = add(n, cross(sub(poly[i]!, center), sub(poly[(i + 1) % poly.length]!, center)));
+  if (norm(n) < 1e-12) return v;
+  n = unit(n);
+  let side = dot(n, sub(poly[0]!, center));
+  if (Math.abs(side) < 1e-9) side = dot(n, eyeDir(v));
+  if (side < 0) n = scale(n, -1);
+  const flat = Math.hypot(n[0], n[1]);
+  const deg = 180 / Math.PI;
+  return { ...upright(v), yaw: flat < 1e-9 ? -90 : Math.atan2(n[1], n[0]) * deg, pitch: Math.atan2(n[2], flat) * deg, panX: 0, panY: 0 };
 }

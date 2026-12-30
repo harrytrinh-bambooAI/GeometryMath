@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, PointerEvent as RPointerEvent } from 'react';
 import { tid } from '../testid.ts';
-import { clampPitch, DEFAULT_VIEW, VIEW_PRESETS, wrapYaw, zoomAround, type ViewState } from './camera.ts';
+import { DEFAULT_VIEW, faceView, panBy, rotateBy, twoFinger, zoomAround, type ViewState } from './camera.ts';
+import { ViewControls } from './ViewControls.tsx';
 import { add, dot, norm, scale, sub, unit, type Vec3 } from './geometry.ts';
 import { VIEWER_MSG, VIEWER_TEXT } from './messages.ts';
 import {
   addPointOn,
+  allFaces,
   allLines,
   applyTap,
   clearAll,
@@ -26,7 +28,8 @@ import { Icon } from '../../shared/ui/Icon.tsx';
 
 /**
  * BỘ XEM 3D DÙNG CHUNG (E3; E4 dùng lại cho lời giải đồng bộ hình). API: xem README.md cùng thư mục.
- * Một ngón/chuột kéo để xoay, chụm hai ngón/lăn chuột để thu phóng (BR-GEO-141); chạm theo công cụ đang bật.
+ * Một ngón/chuột kéo để xoay, chụm hai ngón/lăn chuột để thu phóng (BR-GEO-141); hai ngón cùng dời hoặc chuột phải /
+ * Shift + kéo để dời khung; chạm theo công cụ đang bật.
  * Bố cục điện thoại (≤ 600px): sáu nút chính + "Thêm" (BR-GEO-161) chỉ đổi bằng CSS để không mất trạng thái khi xoay máy.
  */
 export interface ToolEvent {
@@ -217,12 +220,14 @@ export function Figure3DViewer({
 
   // ---------------------------------------------------------------- cử chỉ: kéo xoay, chụm thu phóng, chạm
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef<{ sx: number; sy: number; moved: boolean; multi: boolean; t0: number; lastDist: number } | null>(null);
+  const gesture = useRef<{ sx: number; sy: number; moved: boolean; multi: boolean; pan: boolean; lastDist: number; lastMid: P2 } | null>(null);
+  const [viewsOpen, setViewsOpen] = useState(false);
   const local = (e: { clientX: number; clientY: number }) => {
     const r = svgRef.current!.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   const onPointerDown = (e: RPointerEvent<SVGSVGElement>) => {
+    setViewsOpen(false);
     const p = local(e);
     ptrs.current.set(e.pointerId, p);
     try {
@@ -230,11 +235,13 @@ export function Figure3DViewer({
     } catch {
       /* sự kiện giả lập không có con trỏ thật */
     }
-    if (ptrs.current.size === 1) gesture.current = { sx: p.x, sy: p.y, moved: false, multi: false, t0: Date.now(), lastDist: 0 };
-    else if (gesture.current) {
+    if (ptrs.current.size === 1) {
+      gesture.current = { sx: p.x, sy: p.y, moved: false, multi: false, pan: e.button === 2 || e.shiftKey, lastDist: 0, lastMid: p };
+    } else if (gesture.current) {
       gesture.current.multi = true;
       const [a, b] = [...ptrs.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
       gesture.current.lastDist = Math.hypot(a.x - b.x, a.y - b.y);
+      gesture.current.lastMid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
     }
   };
   const onPointerMove = (e: RPointerEvent<SVGSVGElement>) => {
@@ -246,11 +253,12 @@ export function Figure3DViewer({
     if (ptrs.current.size >= 2) {
       const [a, b] = [...ptrs.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (g.lastDist > 0 && d > 0) {
-        const f = d / g.lastDist;
-        setView((v) => zoomAround(v, f, (a.x + b.x) / 2, (a.y + b.y) / 2, size.w, size.h));
-      }
+      const from = g.lastMid;
+      const to = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const f = g.lastDist > 0 && d > 0 ? d / g.lastDist : 1;
+      setView((v) => twoFinger(v, from, to, f, size.w, size.h));
       g.lastDist = d;
+      g.lastMid = to;
       g.moved = true;
       return;
     }
@@ -259,14 +267,14 @@ export function Figure3DViewer({
     g.moved = true;
     const dx = p.x - prev.x;
     const dy = p.y - prev.y;
-    setView((v) => ({ ...v, yaw: wrapYaw(v.yaw - dx * 0.4), pitch: clampPitch(v.pitch + dy * 0.4) }));
+    setView((v) => (g.pan ? panBy(v, dx, dy, size.w, size.h) : rotateBy(v, dx, dy)));
   };
   const onPointerUp = (e: RPointerEvent<SVGSVGElement>) => {
     const g = gesture.current;
     const had = ptrs.current.delete(e.pointerId);
     if (ptrs.current.size > 0) return;
     gesture.current = null;
-    if (!had || !g || g.moved || g.multi || e.type === 'pointercancel') return;
+    if (!had || !g || g.moved || g.multi || e.button === 2 || e.type === 'pointercancel') return;
     const p = local(e);
     onTap(p.x, p.y);
   };
@@ -300,7 +308,6 @@ export function Figure3DViewer({
     setMenu(null);
   };
   const resetView = () => setView(DEFAULT_VIEW); // BR-GEO-143: không xóa đối tượng vẽ thêm
-  const preset = (k: 'top' | 'front') => setView((v) => ({ ...v, ...VIEW_PRESETS[k] }));
   const freeRotate = () => {
     setTool('free');
     setMenu(null);
@@ -313,6 +320,8 @@ export function Figure3DViewer({
     [highlight],
   );
   const sel = figL.selection;
+  // mặt / mặt phẳng đang chọn: nhìn thẳng vào được
+  const face = sel ? allFaces(figL).find((f) => f.id === sel.id) : undefined;
 
   return (
     <div className={`gv-viewer ${className ?? ''}`} data-testid={T()} data-tool={tool}>
@@ -329,6 +338,7 @@ export function Figure3DViewer({
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
+          onContextMenu={(e) => e.preventDefault()} // chuột phải kéo là dời khung
         >
           {rm && <Scene rm={rm} fig={figL} sel={sel} hl={hl} T={T} />}
           {rm && shapes.length > 0 && <SolutionOverlay rm={rm} shapes={shapes} T={T} />}
@@ -343,17 +353,18 @@ export function Figure3DViewer({
             {sel.label}
           </div>
         )}
-        <div className="gv-views">
-          <button type="button" className="gv-view" data-testid={T('view', 'front')} onClick={() => preset('front')}>
-            Nhìn từ trước
-          </button>
-          <button type="button" className="gv-view" data-testid={T('view', 'top')} onClick={() => preset('top')}>
-            Nhìn từ trên
-          </button>
-          <button type="button" className="gv-view" data-testid={T('view', 'free')} aria-pressed={tool === 'free'} onClick={freeRotate}>
-            Xoay tự do
-          </button>
-        </div>
+        <ViewControls
+          open={viewsOpen}
+          onOpenChange={setViewsOpen}
+          flipped={!!view.roll}
+          free={tool === 'free'}
+          onView={(next) => setView(next)}
+          onHome={resetView}
+          onFree={freeRotate}
+          onZoom={(factor) => setView((v) => zoomAround(v, factor, size.w / 2, size.h / 2, size.w, size.h))}
+          onFace={face ? () => setView((v) => faceView(v, face.poly, fig.base.center)) : undefined}
+          T={T}
+        />
         <Chips solid={solid} measures={figL.measures} T={T} />
         {toast && (
           <div className="gv-toast" role="status" data-testid={T('toast')} data-code={toast.code ? `MSG-GEO-${toast.code}` : ''}><Icon name="info" />
