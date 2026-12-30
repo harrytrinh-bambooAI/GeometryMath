@@ -1,0 +1,604 @@
+{"ma": "I151", "loai": "de", "doi_tuong": "", "gia_tri": "Một chiếc điện thoại iphone được đặt trên một giá đỡ có ba chân với điểm đặt $S(0;0;20)$ và các điểm chạm mặt đất của ba chân lần lượt là $A(0;-6;0)$, $B(3\\sqrt3;3;0)$, $C(-3\\sqrt3;3;0)$ (đơn vị cm). Cho biết điện thoại có trọng lượng là $2$ N và ba lực tác dụng lên giá đỡ được phân bố như hình vẽ là ba lực $\\vec F_1,\\vec F_2,\\vec F_3$ có độ lớn bằng nhau. Biết tọa độ của lực $\\vec F_1=(a;b;c)$, khi đó $T=2a+5b+6c$ bằng\nA. $5$\nB. $4$\nC. $-5$\nD. $-3$", "can": "bat-buoc"}
+{"ma": "I151", "loai": "khoi", "doi_tuong": "", "gia_tri": "giá đỡ ba chân đặt điện thoại (ảnh chụp) và hình vẽ hệ trục toạ độ Oxyz", "can": "phu"}
+{"ma": "I151", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "net-dut", "doi_tuong": "BC", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "net-dut", "doi_tuong": "CA", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "net-dut", "doi_tuong": "SO", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "", "can": "phu"}
+{"ma": "I151", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "O là gốc toạ độ, tâm đường tròn nét đứt đi qua A, B, C", "can": "phu"}
+{"ma": "I151", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "A nằm trên trục Oy phía âm (bên trái O)", "can": "phu"}
+{"ma": "I151", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "lực F1 đặt tại S, hướng dọc theo SA", "can": "bat-buoc"}
+{"ma": "I151", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "lực F2 đặt tại S, hướng dọc theo SB", "can": "phu"}
+{"ma": "I151", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "lực F3 đặt tại S, hướng dọc theo SC", "can": "phu"}
+{"ma": "I151", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "điện thoại đặt trên đỉnh S", "can": "phu"}
+{"ma": "I152", "loai": "de", "doi_tuong": "", "gia_tri": "Một em nhỏ cân nặng $m=25(kg)$ trượt trên cầu trượt dài $3{,}5(m)$ (như trong hình dưới đây). Biết rằng, cầu trượt có góc nghiêng so với phương nằm ngang là $30^\\circ$. Công $A(J)$ sinh bởi một lực $\\vec F$ có độ dịch chuyển $\\vec d$ được tính bởi công thức $A=|\\vec F|\\cdot|\\vec d|\\cdot\\cos(\\vec F,\\vec d)$ thì công sinh bởi trọng lực $\\vec P$ khi em nhỏ trượt hết chiều dài cầu trượt là.\nA. $428{,}75(J)$.\nB. $422{,}75(J)$.\nC. $425{,}25(J)$.\nD. $430{,}75(J)$.", "can": "bat-buoc"}
+{"ma": "I152", "loai": "khoi", "doi_tuong": "", "gia_tri": "cầu trượt có em nhỏ đang trượt, một em đứng bên cạnh", "can": "phu"}
+{"ma": "I152", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I152", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I152", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I152", "loai": "so-do", "doi_tuong": "góc B", "gia_tri": "30", "can": "phu"}
+{"ma": "I152", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "từ A kẻ nét đứt thẳng đứng xuống mặt đất, từ chân đó kẻ nét đứt nằm ngang tới B", "can": "phu"}
+{"ma": "I152", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "dấu vuông góc ở chân đường thẳng đứng kẻ từ A", "can": "phu"}
+{"ma": "I152", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "vectơ P hướng thẳng đứng xuống, đặt tại em nhỏ trên đoạn AB", "can": "phu"}
+{"ma": "I153", "loai": "de", "doi_tuong": "", "gia_tri": "Một lực tĩnh điện $\\vec F$ tác động lên điện tích điểm $M$ trong điện trường đều làm cho $M$ dịch chuyển theo đường gấp khúc $MPN$ (Hình vẽ). Biết $q=2\\cdot10^{-12}C$, vectơ điện trường có độ lớn $E=1{,}8\\cdot10^5$ N/C và $d=MH=5mm$. Tính công $A$ sinh bởi lực tĩnh điện $\\vec F$.\nA. $1{,}8\\cdot10^{-7}J$.\nB. $1{,}8\\cdot10^{-8}J$.\nC. $1{,}8\\cdot10^{-10}J$.\nD. $1{,}8\\cdot10^{-9}J$.", "can": "bat-buoc"}
+{"ma": "I153", "loai": "khoi", "doi_tuong": "", "gia_tri": "điện tích trong điện trường đều giữa hai bản tích điện", "can": "phu"}
+{"ma": "I153", "loai": "diem", "doi_tuong": "M", "gia_tri": "", "can": "phu"}
+{"ma": "I153", "loai": "diem", "doi_tuong": "P", "gia_tri": "", "can": "phu"}
+{"ma": "I153", "loai": "diem", "doi_tuong": "N", "gia_tri": "", "can": "phu"}
+{"ma": "I153", "loai": "diem", "doi_tuong": "H", "gia_tri": "", "can": "phu"}
+{"ma": "I153", "loai": "net-dut", "doi_tuong": "HN", "gia_tri": "", "can": "phu"}
+{"ma": "I153", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "từ P kẻ nét đứt thẳng đứng xuống đoạn HN", "can": "phu"}
+{"ma": "I153", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "bản dương (+) ở trên, bản âm (-) ở dưới", "can": "phu"}
+{"ma": "I153", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "vectơ E hướng thẳng đứng xuống", "can": "phu"}
+{"ma": "I153", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "vectơ F đặt tại M, hướng xuống dọc MH", "can": "phu"}
+{"ma": "I153", "loai": "so-do", "doi_tuong": "góc HMP", "gia_tri": "α1", "can": "phu"}
+{"ma": "I153", "loai": "so-do", "doi_tuong": "góc tại P giữa PN và nét đứt thẳng đứng", "gia_tri": "α2", "can": "phu"}
+{"ma": "I153", "loai": "so-do", "doi_tuong": "MH", "gia_tri": "d", "can": "phu"}
+{"ma": "I153", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "đường gấp khúc M-P-N và đoạn thẳng MN", "can": "phu"}
+{"ma": "I154", "loai": "de", "doi_tuong": "", "gia_tri": "Một chiếc đèn tròn được treo song song với mặt phẳng nằm ngang bởi ba sợi dây không dãn xuất phát từ điểm $O$ trên trần nhà lần lượt buộc vào ba điểm $A,B,C$ trên đèn tròn sao cho tam giác $ABC$ đều (Hình vẽ bên). Độ dài của ba đoạn dây $OA,OB,OC$ đều bằng $L$. Trọng lượng của chiếc đèn là $24$ N và bán kính của chiếc đèn là $18$ in ($1$ inch $=2{,}54$ cm). Gọi $F$ là độ lớn của các lực căng $\\vec F_1,\\vec F_2,\\vec F_3$ trên mỗi sợi dây. Khi đó $F=F(L)$ là một hàm số với biến số là $L$. Tìm chiều dài tối thiểu của mỗi sợi dây (tính bằng inch), biết rằng mỗi sợi dây đó được thiết kế để chịu được lực căng tối đa là $10$ N.\nA. $30$inch\nB. $28$ inch\nC. $25$ inch\nD. $32$ inch", "can": "bat-buoc"}
+{"ma": "I154", "loai": "khoi", "doi_tuong": "", "gia_tri": "đèn tròn treo bằng ba dây (hình trái) và hình chóp tam giác O.ABC trong hệ trục (hình phải)", "can": "phu"}
+{"ma": "I154", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "diem", "doi_tuong": "I", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "diem", "doi_tuong": "G", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "diem", "doi_tuong": "H", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "net-dut", "doi_tuong": "IC", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "net-dut", "doi_tuong": "OG", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "net-dut", "doi_tuong": "AH", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "net-dut", "doi_tuong": "GB", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "so-do", "doi_tuong": "IC", "gia_tri": "18 in", "can": "phu"}
+{"ma": "I154", "loai": "so-do", "doi_tuong": "OC", "gia_tri": "L", "can": "phu"}
+{"ma": "I154", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "qua A", "can": "phu"}
+{"ma": "I154", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I154", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "qua O", "can": "phu"}
+{"ma": "I154", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "I là tâm đèn, nằm thẳng đứng dưới O", "can": "phu"}
+{"ma": "I154", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "G nằm trên AH, chân đường thẳng đứng từ O", "can": "phu"}
+{"ma": "I154", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "H nằm trên BC", "can": "phu"}
+{"ma": "I154", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "trục Oy (hình phải) xuất phát từ G", "can": "phu"}
+{"ma": "I154", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "F1 dọc OA, F2 dọc OB, F3 dọc OC", "can": "phu"}
+{"ma": "I154", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "vectơ P hướng thẳng đứng xuống từ I", "can": "phu"}
+{"ma": "I154", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "trần nhà là đoạn thẳng nằm ngang qua O", "can": "phu"}
+{"ma": "I155", "loai": "de", "doi_tuong": "", "gia_tri": "Một chiếc đèn trang trí hình tròn được treo song song với mặt phẳng trần nhà nằm ngang bởi ba sợi dây không giãn $OA,OB,OC$ đôi một vuông góc (như hình vẽ dưới đây). Biết lực căng dây tương ứng trên mỗi dây $OA,OB,OC$ lần lượt là $\\vec F_1,\\vec F_2,\\vec F_3$ thỏa mãn $|\\vec F_1|=|\\vec F_2|=|\\vec F_3|=16$ (N). Tính trọng lượng (đơn vị: N) của chiếc đèn đó. (Làm tròn kết quả đến hàng phần chục).\nA. $28{,}25N$\nB. $27{,}7N$\nC. $27{,}5N$\nD. $28{,}5N$", "can": "bat-buoc"}
+{"ma": "I155", "loai": "khoi", "doi_tuong": "", "gia_tri": "đèn hình tròn treo bằng ba dây", "can": "phu"}
+{"ma": "I155", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I155", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I155", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I155", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I155", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "tâm đèn là chấm đỏ không tên; nét đứt từ tâm tới C", "can": "phu"}
+{"ma": "I155", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "nét đứt ngắn từ tâm đèn xuống, nối với vectơ P hướng thẳng đứng xuống", "can": "phu"}
+{"ma": "I155", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "F1 dọc OA, F2 dọc OB, F3 dọc OC", "can": "phu"}
+{"ma": "I155", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "trần nhà là thanh nằm ngang qua O", "can": "phu"}
+{"ma": "I156", "loai": "de", "doi_tuong": "", "gia_tri": "Trong không gian $Oxyz$, (mỗi đơn vị trên trục là mét), một trạm phát sóng của nhà mạng đặt tại $I$. Ranh giới phủ sóng là mặt cầu $(S):(x-10)^2+(y-20)^2+(z-30)^2=5000^2$. (hình vẽ). Một người sử dụng được dịch vụ của mạng này nếu nằm trong hoặc nằm trên ranh giới của vùng phủ sóng.\na) Điểm $I$ có tọa độ là $(10;20;30)$.\nb) Bán kính của vùng phủ sóng bằng $5000^2$.\nc) Một người ở vị trí $M(5;20;0)$ thì sử dụng được điện thoại của dịch vụ này.\nd) Giả sử mặt đất trùng với $(Oxy)$, Một người đứng ở vị trí $A(5000;3000;0)$ cần đi bộ ít nhất 813 mét để bắt đầu có sóng.", "can": "bat-buoc"}
+{"ma": "I156", "loai": "khoi", "doi_tuong": "", "gia_tri": "mặt cầu (vẽ là đường tròn) cắt mặt đất Oxy, cột phát sóng", "can": "phu"}
+{"ma": "I156", "loai": "diem", "doi_tuong": "I", "gia_tri": "", "can": "phu"}
+{"ma": "I156", "loai": "diem", "doi_tuong": "H", "gia_tri": "", "can": "phu"}
+{"ma": "I156", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I156", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "I là tâm mặt cầu, ở đỉnh cột phát sóng", "can": "phu"}
+{"ma": "I156", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "H là chân cột trên mặt Oxy, ngay dưới I", "can": "phu"}
+{"ma": "I156", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "A là vị trí người đứng trên mặt Oxy, ngoài đường tròn phủ sóng", "can": "phu"}
+{"ma": "I156", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "đường elip nét đứt trên mặt Oxy quanh H", "can": "phu"}
+{"ma": "I157", "loai": "de", "doi_tuong": "", "gia_tri": "Công nghệ hỗ trợ trọng tài VAR (Video Assistant Referee) thiết lập một hệ toạ độ $Oxyz$ để theo dõi vị trí của quả bóng $M$. Cho biết $M$ đang nằm trên mặt sân có phương trình $z=0$, đồng thời thuộc mặt cầu (S): $(x-22)^2+(y-4)^2+(z-13)^2=194$ (đơn vị độ dài tính theo mét). Gọi J là hình chiếu tâm I của mặt cầu (S) xuống mặt sân bóng. Khoảng cách từ vị trí $M$ của quả bóng đến điểm $J$ bằng bao nhiêu mét?", "can": "bat-buoc"}
+{"ma": "I157", "loai": "khoi", "doi_tuong": "", "gia_tri": "sân bóng đá nhìn từ trên", "can": "phu"}
+{"ma": "I157", "loai": "diem", "doi_tuong": "J", "gia_tri": "", "can": "phu"}
+{"ma": "I157", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "J ở góc dưới bên phải sân", "can": "phu"}
+{"ma": "I157", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "quả bóng nằm trong sân, nối với J bằng một đoạn thẳng", "can": "phu"}
+{"ma": "I157", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "đường tròn tâm J đi qua quả bóng", "can": "phu"}
+{"ma": "I158", "loai": "de", "doi_tuong": "", "gia_tri": "Trên một cánh đồng điện năng lượng mặt trời, người ta đã thiết lập sẵn một hệ tọa độ $Oxyz$. Hai tấm pin năng lượng lần lượt nằm trong hai mặt phẳng $(P): 2x+2z+1=0$ và $(P'): x+z+7=0$\na) Tính góc giữa $(P)$ và $(P')$.\nb) Tính góc hợp bởi $(P)$ và $(P')$ với mặt đất $(Q)$ có phương trình $z=0$.", "can": "bat-buoc"}
+{"ma": "I158", "loai": "khoi", "doi_tuong": "", "gia_tri": "dãy tấm pin năng lượng mặt trời (ảnh chụp)", "can": "phu"}
+{"ma": "I159", "loai": "de", "doi_tuong": "", "gia_tri": "Trong không gian $Oxyz$, cho hình lập phương $ABCD.A'B'C'D'$ có $A(0;0;0)$, $B(2;0;0)$; $D(0;2;0)$; $A'(0;0;2)$. Khi đó, tọa độ điểm $C'(a;b;c)$, hãy tính: $a+b+c$", "can": "bat-buoc"}
+{"ma": "I159", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình lập phương", "can": "phu"}
+{"ma": "I159", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "net-dut", "doi_tuong": "AA'", "gia_tri": "", "can": "phu"}
+{"ma": "I159", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "qua B", "can": "phu"}
+{"ma": "I159", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "qua D", "can": "phu"}
+{"ma": "I159", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "qua A'", "can": "phu"}
+{"ma": "I160", "loai": "de", "doi_tuong": "", "gia_tri": "Khi gắn hệ trục toạ độ $Oxyz$ (đơn vị trên mỗi trục tính theo kilomét) vào một sân bay, mặt phẳng $(Oxy)$ trùng với mặt sân bay. Một máy bay ở vị trí $A(3;2;-3)$ sẽ hạ cánh tới vị trí $B(8;8;0)$. Góc giữa đường bay (một phần của đường thẳng $AB$) và sân bay (một phần của mặt phẳng $(Oxy)$) bằng bao nhiêu độ (làm tròn kết quả đến hàng đơn vị)?", "can": "bat-buoc"}
+{"ma": "I160", "loai": "khoi", "doi_tuong": "", "gia_tri": "máy bay hạ cánh xuống mặt sân bay", "can": "phu"}
+{"ma": "I160", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I160", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I160", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I160", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "", "can": "phu"}
+{"ma": "I160", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I160", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "", "can": "phu"}
+{"ma": "I160", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "máy bay ở điểm A phía trên mặt sân", "can": "phu"}
+{"ma": "I160", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "B nằm trên mặt sân, cạnh ba vạch đen", "can": "phu"}
+{"ma": "I160", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "đoạn thẳng nối A với B", "can": "phu"}
+{"ma": "I161", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$ (như hình vẽ). Góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$ là\nA. $BAC$.\nB. $SCA$.\nC. $SAB$.\nD. $SBA$.", "can": "bat-buoc"}
+{"ma": "I161", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tam giác", "can": "phu"}
+{"ma": "I161", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I161", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I161", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I161", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I161", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I161", "loai": "vuong-goc", "doi_tuong": "SAB", "gia_tri": "", "can": "phu"}
+{"ma": "I161", "loai": "vuong-goc", "doi_tuong": "SAC", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông, $SA\\perp(ABCD)$ (như hình vẽ). Mệnh đề nào sau đây đúng?\nA. $(SBC)\\perp(ABCD)$.\nB. $(SCD)\\perp(ABCD)$.\nC. $(SCD)\\perp(SAC)$.\nD. $(SCD)\\perp(SAD)$.", "can": "bat-buoc"}
+{"ma": "I162", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác", "can": "phu"}
+{"ma": "I162", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "net-dut", "doi_tuong": "SA", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "vuong-goc", "doi_tuong": "SAB", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "vuong-goc", "doi_tuong": "SAD", "gia_tri": "", "can": "phu"}
+{"ma": "I162", "loai": "vuong-goc", "doi_tuong": "ADC", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông. Mặt bên $SAB$ là tam giác đều có đường cao $SH$ vuông góc với $(ABCD)$. Tham khảo hình vẽ. Gọi $\\alpha$ là góc giữa $BD$ và $(SAD)$. Tính $\\sin\\alpha$.\nA. $\\sin\\alpha=\\frac{\\sqrt{6}}{4}$.\nB. $\\sin\\alpha=\\frac{1}{2}$.\nC. $\\sin\\alpha=\\frac{\\sqrt{3}}{2}$.\nD. $\\sin\\alpha=\\frac{\\sqrt{10}}{4}$.", "can": "bat-buoc"}
+{"ma": "I163", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác", "can": "phu"}
+{"ma": "I163", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "diem", "doi_tuong": "H", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "diem", "doi_tuong": "I", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "net-dut", "doi_tuong": "SH", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "net-dut", "doi_tuong": "SA", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "net-dut", "doi_tuong": "IB", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "net-dut", "doi_tuong": "ID", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "net-dut", "doi_tuong": "BD", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "vuong-goc", "doi_tuong": "SHA", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "bang-nhau", "doi_tuong": "HA HB", "gia_tri": "", "can": "phu"}
+{"ma": "I163", "loai": "so-do", "doi_tuong": "góc BDI", "gia_tri": "α", "can": "phu"}
+{"ma": "I163", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "H nằm giữa A và B", "can": "phu"}
+{"ma": "I163", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "I nằm trên cạnh SA", "can": "phu"}
+{"ma": "I164", "loai": "de", "doi_tuong": "", "gia_tri": "Ông Tư muốn thiết kế một mái che giếng trời hình chóp đều di động để có thể lấy ánh sáng cho ngôi nhà của mình. Biết rằng đáy của hình chóp có độ dài cạnh là $3$m (hình ảnh minh hoạ). Ông An mong muốn góc giữa mặt phẳng $(SBC)$ và mặt phẳng nằm ngang $(ABCD)$ là $\\alpha$ không quá $60^\\circ$, đồng thời khoảng cách từ điểm $A$ đến mặt phẳng $(SBC)$ là lớn nhất. Tính khoảng cách lớn nhất đó (làm tròn kết quả đến hàng phần mười)", "can": "bat-buoc"}
+{"ma": "I164", "loai": "khoi", "doi_tuong": "", "gia_tri": "mái che giếng trời bằng kính dạng hình chóp tứ giác (ảnh chụp)", "can": "phu"}
+{"ma": "I164", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I164", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I164", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I164", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I164", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I164", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "S là đỉnh chóp; đáy: A bên phải, B phía trước, C bên trái, D phía sau", "can": "phu"}
+{"ma": "I165", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa đường thẳng $B'D'$ và $DC$.\nA. $90^\\circ$.\nB. $60^\\circ$.\nC. $30^\\circ$.\nD. $45^\\circ$.", "can": "bat-buoc"}
+{"ma": "I165", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình lập phương", "can": "phu"}
+{"ma": "I165", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "net-dut", "doi_tuong": "BB'", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "net-dut", "doi_tuong": "A'B'", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "net-dut", "doi_tuong": "B'C'", "gia_tri": "", "can": "phu"}
+{"ma": "I165", "loai": "net-dut", "doi_tuong": "B'D'", "gia_tri": "", "can": "phu"}
+{"ma": "I166", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật, $SA\\perp(ABCD)$. Tìm khẳng định đúng.\nA. $(SAC)\\perp(SAD)$.\nB. $(SAC)\\perp(SAB)$.\nC. $(ABCD)\\perp(SAC)$.\nD. $(SAD)\\perp(SAC)$.", "can": "bat-buoc"}
+{"ma": "I166", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác", "can": "phu"}
+{"ma": "I166", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I166", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I166", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I166", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I166", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I166", "loai": "net-dut", "doi_tuong": "SA", "gia_tri": "", "can": "phu"}
+{"ma": "I166", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I166", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ (tham khảo hình vẽ). Mặt phẳng $(ABB'A')$ vuông góc với mặt phẳng nào sau đây?\nA. $(CDD'C')$.\nB. $(ACC'A')$\nC. $(BDD'B')$.\nD. $(ABCD)$.", "can": "bat-buoc"}
+{"ma": "I167", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình hộp chữ nhật", "can": "phu"}
+{"ma": "I167", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "net-dut", "doi_tuong": "AA'", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I167", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I168", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABCD$, có đáy $ABCD$ là hình vuông cạnh bằng $a$ và $SA$ vuông góc với mặt đáy (tham khảo hình vẽ). Biết góc giữa đường thẳng $SB$ và mặt đáy $(ABCD)$ bằng $45^\\circ$. Thể tích khối chóp $S.ABCD$ bằng\nA. $\\frac{a^3}{3}$.\nB. $a^3$.\nC. $\\frac{a^3\\sqrt{3}}{3}$.\nD. $\\frac{a^3\\sqrt{3}}{9}$.", "can": "bat-buoc"}
+{"ma": "I168", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác", "can": "phu"}
+{"ma": "I168", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I168", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I168", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I168", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I168", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I168", "loai": "net-dut", "doi_tuong": "SA", "gia_tri": "", "can": "phu"}
+{"ma": "I168", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I168", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp đều $S.ABCD$, gọi $O$ là tâm của đa giác đáy (tham khảo hình vẽ). Góc giữa đường thẳng $SB$ và mặt phẳng $(ABCD)$ bằng góc nào sau đây?\nA. $SBA$.\nB. $SBO$.\nC. $SOB$.\nD. $SBC$.", "can": "bat-buoc"}
+{"ma": "I169", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác đều", "can": "phu"}
+{"ma": "I169", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "net-dut", "doi_tuong": "SA", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "net-dut", "doi_tuong": "SO", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "net-dut", "doi_tuong": "BD", "gia_tri": "", "can": "phu"}
+{"ma": "I169", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "O là giao điểm của AC và BD", "can": "phu"}
+{"ma": "I170", "loai": "de", "doi_tuong": "", "gia_tri": "Một cái hộp hình lập phương, bên trong nó đựng một mô hình đồ chơi có dạng hình chóp tứ giác đều mà đỉnh của hình chóp đó trùng với tâm của một mặt chiếc hộp, giả sử hình vuông đáy của hình chóp trùng với một mặt của chiếc hộp (mặt này cùng với mặt chứa đỉnh hình chóp là hai mặt đối nhau). Biết cạnh của chiếc hộp bằng $30$cm, hãy tính thể tích phần không gian bên trong chiếc hộp không bị chiếm bởi mô hình đồ chơi dạng hình chóp (mô hình đồ chơi được làm bởi chất liệu nhựa đặc bên trong).", "can": "bat-buoc"}
+{"ma": "I170", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình hộp lập phương chứa mô hình hình chóp tứ giác đều", "can": "phu"}
+{"ma": "I170", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "đỉnh hình chóp ở tâm mặt trên của hộp, đáy chóp trùng mặt dưới", "can": "phu"}
+{"ma": "I170", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "các cạnh hình chóp và ba cạnh khuất của hộp vẽ nét đứt", "can": "phu"}
+{"ma": "I171", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$; tam giác $ABC$ đều cạnh $a$ và $SA=a$ (tham khảo hình vẽ bên). Tìm góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$.\nA. $60^\\circ$.\nB. $45^\\circ$.\nC. $135^\\circ$.\nD. $90^\\circ$.", "can": "bat-buoc"}
+{"ma": "I171", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tam giác", "can": "phu"}
+{"ma": "I171", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I171", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I171", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I171", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I171", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Gọi $M$ là trung điểm cạnh $C'D'$ (tham khảo hình vẽ). Khoảng cách giữa hai đường thẳng $AA'$ và $CM$ bằng\nA. $a\\sqrt{2}$.\nB. $a$.\nC. $\\frac{a\\sqrt{2}}{3}$.\nD. $a\\sqrt{3}$.", "can": "bat-buoc"}
+{"ma": "I172", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình lập phương", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "diem", "doi_tuong": "M", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "net-dut", "doi_tuong": "DD'", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "net-dut", "doi_tuong": "A'D'", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "net-dut", "doi_tuong": "D'C'", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "net-dut", "doi_tuong": "A'C'", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "net-dut", "doi_tuong": "CM", "gia_tri": "", "can": "phu"}
+{"ma": "I172", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "M nằm trên cạnh C'D'", "can": "phu"}
+{"ma": "I173", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$. $SA$ vuông góc với mặt phẳng $(ABCD)$ và $SA=a\\sqrt{6}$ (hình vẽ). Gọi $\\alpha$ là góc giữa đường thẳng $SB$ và mặt phẳng $(SAC)$. Tính $\\sin\\alpha$ ta được kết quả là:\nA. $\\frac{1}{\\sqrt{14}}$.\nB. $\\frac{\\sqrt{2}}{2}$.\nC. $\\frac{\\sqrt{3}}{2}$.\nD. $\\frac{1}{5}$.", "can": "bat-buoc"}
+{"ma": "I173", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác", "can": "phu"}
+{"ma": "I173", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "net-dut", "doi_tuong": "SA", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "net-dut", "doi_tuong": "BD", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "vuong-goc", "doi_tuong": "SAD", "gia_tri": "", "can": "phu"}
+{"ma": "I173", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "O là giao điểm của AC và BD", "can": "phu"}
+{"ma": "I173", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "cung đánh dấu góc BSC tại đỉnh S", "can": "phu"}
+{"ma": "I174", "loai": "de", "doi_tuong": "", "gia_tri": "Một cabin cáp treo xuất phát từ điểm $A(10;3;0)$ và chuyển động đều theo đường cáp có vectơ chỉ phương là $\\vec{u}=(2;-2;1)$ với tốc độ là $4,5$(m/s) (đơn vị trên mỗi trục tọa độ là mét) được mô hình hóa như các hình vẽ sau:\na) Phương trình chính tắc của đường cáp là $\\frac{x-10}{2}=\\frac{y-3}{-2}=\\frac{z}{1}$.\nb) Giả sử sau $t$ giây kể từ lúc xuất phát $(t\\ge 0)$, cabin đến vị trí điểm $M$. Khi đó tọa độ của điểm $M$ là $\\left(3t+10;-3t+3;\\frac{3t}{2}\\right)$.\nc) Cabin dừng ở điểm $B$ có hoành độ $x_B=550$, Quãng đường $AB$ có độ dài bằng $810$ (m) (làm tròn kết quả đến hàng đơn vị của mét).\nd) Đường cáp $AB$ tạo với mặt $(Oxy)$ một góc $22^\\circ$ (làm tròn đến hàng đơn vị của độ).", "can": "bat-buoc"}
+{"ma": "I174", "loai": "khoi", "doi_tuong": "", "gia_tri": "hệ trục Oxyz mô hình đường cáp treo AB", "can": "phu"}
+{"ma": "I174", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I174", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I174", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I174", "loai": "diem", "doi_tuong": "M", "gia_tri": "", "can": "phu"}
+{"ma": "I174", "loai": "toa-do", "doi_tuong": "A", "gia_tri": "(10;3;0)", "can": "phu"}
+{"ma": "I174", "loai": "so-do", "doi_tuong": "xB", "gia_tri": "550", "can": "phu"}
+{"ma": "I174", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "", "can": "phu"}
+{"ma": "I174", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I174", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "", "can": "phu"}
+{"ma": "I174", "loai": "vuong-goc", "doi_tuong": "yOz", "gia_tri": "", "can": "phu"}
+{"ma": "I174", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "M nằm giữa A và B trên đường cáp", "can": "phu"}
+{"ma": "I174", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "vectơ u vẽ từ O, hướng lên về phía trái", "can": "phu"}
+{"ma": "I174", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "điểm xB = 550 nằm trên trục Ox, nối với B", "can": "phu"}
+{"ma": "I174", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "từ A kẻ hai nét đứt tới trục Ox và trục Oy", "can": "phu"}
+{"ma": "I175", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA\\perp(ABCD)$. Đường thẳng nào sau đây vuông góc với mặt phẳng $(SAC)$?\nA. $AC$\nB. $BC$\nC. $DC$\nD. $BD$", "can": "bat-buoc"}
+{"ma": "I175", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác", "can": "phu"}
+{"ma": "I175", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "net-dut", "doi_tuong": "SA", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I175", "loai": "net-dut", "doi_tuong": "BD", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "de", "doi_tuong": "", "gia_tri": "Nhân dịp kỷ niệm 50 năm ngày Giải phóng miền Nam thống nhất đất nước (30/04/1975 - 30/04/2025), một nhóm học sinh thiết kế mô hình đài tưởng niệm các anh hùng liệt sĩ, phần mái của mô hình có dạng hình chóp tứ giác đều $S.ABCD$. Trong không gian với hệ trục tọa độ $Oxyz$ (các trục tọa độ có cùng đơn vị độ dài), hình chóp tứ giác đều $S.ABCD$ có tâm $O$ của hình vuông $ABCD$ trùng với gốc tọa độ $O(0;0;0)$ và các điểm $A(1;1;0), B(-1;1;0), C(-1;-1;0), S(0;0;2)$ (xem hình minh họa).\na) Vectơ $\\overrightarrow{SB}=(-1;1;-2)$.\nb) Vectơ $\\vec n=(0;0;1)$ là một vectơ pháp tuyến của mặt phẳng $(ABCD)$.\nc) Các cạnh bên $SA, SB, SC, SD$ được làm bằng thanh gỗ để tạo khung đỡ cho phần mái mô hình. Đường thẳng $SB$ tạo với mặt phẳng $(ABCD)$ một góc bằng $53^\\circ$. (làm tròn kết quả đến hàng đơn vị)\nd) Từ đỉnh $S$ nhóm học sinh này treo một đèn cầu pha lê tâm $I$, bên trong lưu lại hình ảnh chiến thắng lịch sử tại Dinh Độc Lập. Đồng thời, trên cạnh $SB$ chọn điểm $M$ để treo Huy Hiệu Hình Ngôi Sao thỏa mãn $MA+MC$ đạt giá trị nhỏ nhất. Biết rằng, điểm $I$ cách đều tất cả các đỉnh của hình chóp $S.ABCD$. Khi đó, độ dài đoạn $IM$ bằng $\\dfrac{\\sqrt{33}}{6}$.", "can": "bat-buoc"}
+{"ma": "I176", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác đều trong hệ trục Oxyz", "can": "phu"}
+{"ma": "I176", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "net-dut", "doi_tuong": "SC", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "net-dut", "doi_tuong": "CD", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "net-dut", "doi_tuong": "CB", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I176", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "qua S", "can": "phu"}
+{"ma": "I176", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "O là tâm đáy, gốc toạ độ", "can": "phu"}
+{"ma": "I176", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "trục Ox đi ra phía trước bên trái, giữa D và A; trục Oy đi ra phía trước bên phải, giữa A và B", "can": "phu"}
+{"ma": "I177", "loai": "de", "doi_tuong": "", "gia_tri": "Một kho chứa hàng có hình dạng là khối đa diện $OAFPECBGQH$, trong đó $OABC.EFGH$ là một khối hộp chữ nhật, $EFP$ là tam giác cân tại $P$, tam giác $HGQ$ cân tại $Q$ và bằng tam giác $EFP$. Biết $OA=4m; AB=6m; HC=5m$; độ dốc của mái nhà, tức là số đo góc nhị diện $[Q,FG,H]$ bằng $45^\\circ$. Người ta mô hình hóa nhà kho bằng cách chọn hệ trục tọa độ tương ứng như hình vẽ bên (đơn vị trên mỗi trục là $1m$).\na) Tọa độ của $\\overrightarrow{PQ}$ là $(0;6;0)$.\nb) Tọa độ của điểm $G$ là $(6;4;5)$.\nc) Chiều cao kho hàng tức là khoảng cách từ nóc nhà (điểm cao nhất của nóc nhà) và sàn nhà bằng $7m$.\nd) Người ta muốn lắp camera quan sát trong nhà kho tại vị trí trung điểm của $GQ$ và đầu thu dữ liệu đặt tại vị trí $O$. Người ta thiết kế đường dây cáp nối từ $O$ đến $E$ rồi từ $E$ đến $H$. Độ dài đoạn cáp nối tối thiểu bằng $11+\\sqrt{10}\\,m$.", "can": "bat-buoc"}
+{"ma": "I177", "loai": "khoi", "doi_tuong": "", "gia_tri": "khối đa diện nhà kho: hình hộp chữ nhật OABC.EFGH có mái lăng trụ tam giác", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "E", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "F", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "G", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "H", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "P", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "Q", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "I", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "diem", "doi_tuong": "M", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "net-dut", "doi_tuong": "OC", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "net-dut", "doi_tuong": "CB", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "net-dut", "doi_tuong": "CH", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "net-dut", "doi_tuong": "HG", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "net-dut", "doi_tuong": "HM", "gia_tri": "", "can": "phu"}
+{"ma": "I177", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "qua A", "can": "bat-buoc"}
+{"ma": "I177", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "qua C", "can": "bat-buoc"}
+{"ma": "I177", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "qua E", "can": "bat-buoc"}
+{"ma": "I177", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "I nằm trên EF, đoạn PI thẳng đứng", "can": "phu"}
+{"ma": "I177", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "M nằm trên cạnh QG", "can": "phu"}
+{"ma": "I178", "loai": "de", "doi_tuong": "", "gia_tri": "Trong không gian với hệ trục tọa độ $Oxyz$, giả sử mặt đất trùng với mặt phẳng $(Oxy)$. Một bóng đèn trang trí dạng khối cầu có tâm $I(-1;2;4)$ và bán kính $R$ được treo cố định lên trần nhà (đơn vị trên mỗi trục tọa độ là $m$). Một con kiến bò tùy ý trên bóng đèn và một con kiến khác bò tùy ý trên mặt đất, giả sử vectơ tạo bởi tọa độ vị trí của 2 con kiến luôn cùng phương với vectơ chỉ phương của đường thẳng $\\Delta:\\dfrac x1=\\dfrac{y+1}{2}=\\dfrac{z-2}{2}$ (coi mỗi con kiến là một điểm). Biết lúc 2 con kiến gần nhau nhất có khoảng cách bằng $\\dfrac{57}{10}(m)$ (tham khảo hình vẽ bên). Bán kính $R$ của khối cầu có độ dài bao nhiêu $cm$.", "can": "bat-buoc"}
+{"ma": "I178", "loai": "khoi", "doi_tuong": "", "gia_tri": "bóng đèn khối cầu, hai con kiến và đường thẳng Δ trong hệ trục Oxyz", "can": "phu"}
+{"ma": "I178", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I178", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "", "can": "phu"}
+{"ma": "I178", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I178", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "", "can": "phu"}
+{"ma": "I178", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "một con kiến trên bóng đèn, một con trên mặt đất, nối nhau bằng nét đứt song song với Δ", "can": "phu"}
+{"ma": "I178", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "đường thẳng Δ có một điểm đánh dấu (không tên), phần dưới điểm đó vẽ nét đứt", "can": "phu"}
+{"ma": "I179", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình lập phương $ABCD.A'B'C'D'$ (minh họa như hình bên dưới). Mệnh đề nào sau đây đúng?\nA. $\\overrightarrow{DB'}=\\overrightarrow{DA}+\\overrightarrow{DD'}+\\overrightarrow{DC}$\nB. $\\overrightarrow{DB'}=\\overrightarrow{DA}+\\overrightarrow{DB}+\\overrightarrow{DC}$\nC. $\\overrightarrow{DB'}=\\overrightarrow{DA}+\\overrightarrow{DD'}+\\overrightarrow{DC'}$\nD. $\\overrightarrow{DB'}=\\overrightarrow{DA'}+\\overrightarrow{DD'}+\\overrightarrow{DC}$", "can": "bat-buoc"}
+{"ma": "I179", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình lập phương", "can": "phu"}
+{"ma": "I179", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "net-dut", "doi_tuong": "DA", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "net-dut", "doi_tuong": "DC", "gia_tri": "", "can": "phu"}
+{"ma": "I179", "loai": "net-dut", "doi_tuong": "DD'", "gia_tri": "", "can": "phu"}
+{"ma": "I180", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABC$ có đáy là tam giác $ABC$, $SA$ vuông góc với mặt phẳng đáy (minh hoạ như hình bên dưới). Góc giữa đường thẳng $SC$ và mặt phẳng đáy là góc nào sau đây?\nA. $SCA$\nB. $SCB$\nC. $CSB$\nD. $SBA$", "can": "bat-buoc"}
+{"ma": "I180", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tam giác", "can": "phu"}
+{"ma": "I180", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I180", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I180", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I180", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I180", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "de", "doi_tuong": "", "gia_tri": "Hình vẽ bên minh hoạ hình ảnh một toà nhà trong không gian với hệ toạ độ $Oxyz$ (đơn vị trên mỗi trục toạ độ là mét). Biết $OABC.DEFG$ là hình chóp cụt có hai đáy nằm trên hai mặt phẳng song song, $OABC$ là hình chữ nhật nằm trong mặt phẳng $(Oxy)$, $OA=100$ m, $OC=60$ m và điểm $D(10;10;8)$. Khoảng cách từ $B$ đến mặt phẳng $(OCGD)$ bằng bao nhiêu mét (kết quả làm tròn đến hàng phần chục)?", "can": "bat-buoc"}
+{"ma": "I181", "loai": "khoi", "doi_tuong": "", "gia_tri": "toà nhà dạng hình chóp cụt OABC.DEFG", "can": "phu"}
+{"ma": "I181", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "diem", "doi_tuong": "E", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "diem", "doi_tuong": "F", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "diem", "doi_tuong": "G", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "net-dut", "doi_tuong": "CB", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "net-dut", "doi_tuong": "BA", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "net-dut", "doi_tuong": "BF", "gia_tri": "", "can": "phu"}
+{"ma": "I181", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "qua A", "can": "bat-buoc"}
+{"ma": "I181", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "qua C", "can": "bat-buoc"}
+{"ma": "I181", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "qua O", "can": "phu"}
+{"ma": "I182", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$ và $SA\\perp(ABC)$. Khẳng định nào sau đây đúng?\nA. $AB\\perp(SBC)$\nB. $BC\\perp(SAB)$\nC. $AC\\perp(SBC)$\nD. $BC\\perp(SAC)$", "can": "bat-buoc"}
+{"ma": "I182", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tam giác", "can": "phu"}
+{"ma": "I182", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I182", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I182", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I182", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I182", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I182", "loai": "vuong-goc", "doi_tuong": "SAC", "gia_tri": "", "can": "phu"}
+{"ma": "I182", "loai": "vuong-goc", "doi_tuong": "ABC", "gia_tri": "", "can": "phu"}
+{"ma": "I183", "loai": "de", "doi_tuong": "", "gia_tri": "Một tháp trung tâm kiểm soát không lưu ở sân bay cao $80$ m sử dụng ra đa có phạm vi theo dõi $500$ km được đặt trên đỉnh tháp. Chọn hệ trục toạ độ $Oxyz$ có gốc $O$ trùng với vị trí chân tháp, mặt phẳng $(Oxy)$ trùng với mặt đất sao cho trục $Ox$ hướng về phía Tây, trục $Oy$ hướng về phía Nam, trục $Oz$ hướng thẳng đứng lên phía trên (hình vẽ) (đơn vị độ dài trên mỗi trục là kilômét). Một máy bay đang ở vị trí $A(400;300;10)$, chuyển động theo đường thẳng đến vị trí $D(-450;-250;10)$.\na) Khoảng cách giữa vị trí đầu tiên và vị trí cuối cùng mà máy bay di chuyển trong phạm vi theo dõi của hệ thống quan sát là 997km (làm tròn kết quả đến hàng đơn vị).\nb) Vị trí $A$ không nằm trong phạm vi kiểm soát của ra đa.\nc) Tọa độ của ra đa đặt trên tháp là $R(0;0;0,08)$.\nd) Máy bay chuyển động trên đường thẳng có phương trình là $\\begin{cases}x=400+17t\\\\y=300+11t\\\\z=10\\end{cases}$.", "can": "bat-buoc"}
+{"ma": "I183", "loai": "khoi", "doi_tuong": "", "gia_tri": "tháp kiểm soát không lưu và máy bay (ảnh) trong hệ trục Oxyz", "can": "phu"}
+{"ma": "I183", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I183", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "", "can": "phu"}
+{"ma": "I183", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I183", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "", "can": "phu"}
+{"ma": "I183", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "tháp đặt dọc trục Oz, chân tháp ở O", "can": "phu"}
+{"ma": "I184", "loai": "de", "doi_tuong": "", "gia_tri": "Cho tứ diện $S.ABC$ có các cạnh $SA, SB, SC$ đôi một vuông góc và $SA=SB=SC=1$. Gọi $\\alpha$ là góc phẳng nhị diện $[S,BC,A]$. Tính $\\cos\\alpha$.\nA. $\\dfrac25$\nB. $\\dfrac{\\sqrt3}{3}$\nC. $\\dfrac13$\nD. $\\dfrac{2\\sqrt5}{5}$", "can": "bat-buoc"}
+{"ma": "I184", "loai": "khoi", "doi_tuong": "", "gia_tri": "tứ diện (hình chóp tam giác)", "can": "phu"}
+{"ma": "I184", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I184", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I184", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I184", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I184", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I184", "loai": "net-dut", "doi_tuong": "SC", "gia_tri": "", "can": "phu"}
+{"ma": "I184", "loai": "net-dut", "doi_tuong": "SD", "gia_tri": "", "can": "phu"}
+{"ma": "I184", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "D nằm trên cạnh BC", "can": "phu"}
+{"ma": "I185", "loai": "de", "doi_tuong": "", "gia_tri": "Một chiếc lều hình chóp có đáy là hình vuông, mỗi cạnh dài 200 cm. Đỉnh lều nằm thẳng đứng phía trên tâm của hình vuông, và chiều cao của lều là 206 cm. Người ta dùng 4 cọc bằng nhau nối từ 4 góc của đáy đến đỉnh lều để dựng lều. Chiều dài tối thiểu của mỗi cây cọc là bao nhiêu centimet (làm tròn kết quả đến hàng đơn vị của cm)?", "can": "bat-buoc"}
+{"ma": "I185", "loai": "khoi", "doi_tuong": "", "gia_tri": "lều hình chóp tứ giác có cửa lều", "can": "phu"}
+{"ma": "I185", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "bốn cạnh bên được đánh dấu bằng nhau", "can": "phu"}
+{"ma": "I185", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "hai cạnh đáy phía sau và một cạnh bên phía sau vẽ nét đứt", "can": "phu"}
+{"ma": "I186", "loai": "de", "doi_tuong": "", "gia_tri": "Một cái bể nuôi cá có dạng hình hộp chữ nhật và chứa đầy nước. Bạn Nam vô tình làm rơi viên bi dạng hình cầu vào trong bể nuôi cá. Khi đó, lượng nước trong bể tràn ra ngoài. Để tính lượng nước tràn ra ngoài, bạn Nam làm như sau: Lấy cây thước thẳng, tiến hành di chuyển viên bi vào trong góc, sao cho viên bi tiếp xúc với mặt đáy và hai thành của bể nuôi cá. Bạn Nam tiến lại vị trí đỉnh của hình hộp chữ nhật gần với viên bi nhất và tiến hành đo: Chiều cao của bể là $35cm$. Tại vị trí đứng của Nam, đo từ đỉnh cao nhất của hình hộp chữ nhật đến điểm cao nhất của viên bi so với đáy bể là $33,5cm$. Biết thể tích của viên bi không vượt quá $4cm^3$. (Hình vẽ minh họa bên dưới với $A'E=33,5cm$). Bạn hãy thay Nam, tính thể tích (đơn vị: xăng-ti-mét khối) của lượng nước tràn ra ngoài. (Bán kính viên bi và lượng nước tràn ra ngoài làm tròn đến chữ số hàng phần trăm).", "can": "bat-buoc"}
+{"ma": "I186", "loai": "khoi", "doi_tuong": "", "gia_tri": "bể cá hình hộp chữ nhật có viên bi hình cầu ở góc", "can": "phu"}
+{"ma": "I186", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I186", "loai": "diem", "doi_tuong": "E", "gia_tri": "", "can": "phu"}
+{"ma": "I186", "loai": "net-dut", "doi_tuong": "A'E", "gia_tri": "", "can": "phu"}
+{"ma": "I186", "loai": "so-do", "doi_tuong": "A'E", "gia_tri": "33,5 cm", "can": "phu"}
+{"ma": "I186", "loai": "so-do", "doi_tuong": "cạnh bên qua A'", "gia_tri": "35 cm", "can": "phu"}
+{"ma": "I186", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "E là điểm cao nhất của viên bi", "can": "phu"}
+{"ma": "I186", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "viên bi nằm ở góc trong phía sau bên trái của bể", "can": "phu"}
+{"ma": "I187", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình hộp $ABCD.A'B'C'D'$ (như hình vẽ). Khi đó, $\\vec{BA'}+\\vec{BC}$ bằng\nA. $\\vec{BD}$.\nB. $\\vec{BD'}$.\nC. $\\vec{BC'}$.\nD. $\\vec{BB'}$.", "can": "bat-buoc"}
+{"ma": "I187", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình hộp", "can": "phu"}
+{"ma": "I187", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "net-dut", "doi_tuong": "BA'", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "net-dut", "doi_tuong": "AA'", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I187", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "có mũi tên vectơ BA' và vectơ BC", "can": "phu"}
+{"ma": "I188", "loai": "de", "doi_tuong": "", "gia_tri": "Cho tứ diện $ABCD$. Gọi $G$ là trọng tâm tam giác $BCD$ (tham khảo hình vẽ). Đẳng thức nào sau đây đúng?\nA. $\\vec{AB}+\\vec{AC}+\\vec{AD}=4\\vec{AG}$\nB. $\\vec{AB}+\\vec{AC}+\\vec{AD}=3\\vec{AG}$\nC. $\\vec{AB}+\\vec{AC}+\\vec{AD}=2\\vec{AG}$\nD. $\\vec{AB}+\\vec{AC}+\\vec{AD}=\\vec{AG}$", "can": "bat-buoc"}
+{"ma": "I188", "loai": "khoi", "doi_tuong": "", "gia_tri": "tứ diện", "can": "phu"}
+{"ma": "I188", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I188", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I188", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I188", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I188", "loai": "diem", "doi_tuong": "G", "gia_tri": "", "can": "phu"}
+{"ma": "I188", "loai": "net-dut", "doi_tuong": "BD", "gia_tri": "", "can": "phu"}
+{"ma": "I188", "loai": "net-dut", "doi_tuong": "AG", "gia_tri": "", "can": "phu"}
+{"ma": "I188", "loai": "net-dut", "doi_tuong": "DG", "gia_tri": "", "can": "phu"}
+{"ma": "I188", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "G nằm trên đường nối D với trung điểm BC (trung điểm không ghi tên)", "can": "phu"}
+{"ma": "I189", "loai": "de", "doi_tuong": "", "gia_tri": "Một cabin cáp treo xuất phát từ điểm $A(10;3;0)$ và chuyển động đều theo đường cáp có vectơ chỉ phương $\\vec u=(2;-2;1)$ với tốc độ là $5$ (m/s) (đơn vị trên mỗi trục tọa độ là mét) được mô hình hóa như các hình vẽ sau:\na) Cabin dừng ở điểm $B$ có hoành độ $x_B=550$. Khi đó quãng đường $AB$ có độ dài bằng 810 m.\nb) Đường cáp $AB$ tạo với mặt phẳng $(Oxy)$ một góc $22^\\circ$ (làm tròn đến hàng đơn vị của độ).\nc) Phương trình chính tắc của đường cáp là $\\frac{x-10}{2}=\\frac{y-3}{-2}=\\frac z1$.\nd) Giả sử sau $t$ giây kể từ lúc xuất phát $(t\\ge0)$, cabin đến vị trí điểm $M$. Khi đó tọa độ của điểm $M$ là $\\left(\\frac{10}{3}t+10;\\,-\\frac{10}{3}t+3;\\,\\frac53t\\right)$.", "can": "bat-buoc"}
+{"ma": "I189", "loai": "khoi", "doi_tuong": "", "gia_tri": "cabin cáp treo (ảnh) và hệ trục Oxyz mô hình đường cáp AB", "can": "phu"}
+{"ma": "I189", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I189", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I189", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I189", "loai": "diem", "doi_tuong": "M", "gia_tri": "", "can": "phu"}
+{"ma": "I189", "loai": "toa-do", "doi_tuong": "A", "gia_tri": "(10;3;0)", "can": "phu"}
+{"ma": "I189", "loai": "so-do", "doi_tuong": "xB", "gia_tri": "550", "can": "phu"}
+{"ma": "I189", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "", "can": "phu"}
+{"ma": "I189", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I189", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "", "can": "phu"}
+{"ma": "I189", "loai": "vuong-goc", "doi_tuong": "yOz", "gia_tri": "", "can": "phu"}
+{"ma": "I189", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "M nằm giữa A và B", "can": "phu"}
+{"ma": "I189", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "điểm xB = 550 nằm trên trục Ox, nối với B", "can": "phu"}
+{"ma": "I189", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "vectơ u vẽ từ O, hướng lên về phía trái", "can": "phu"}
+{"ma": "I189", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "từ A kẻ hai nét đứt tới trục Ox và trục Oy", "can": "phu"}
+{"ma": "I189", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "có cung đánh dấu góc tại B giữa BA và đoạn nối B với xB", "can": "phu"}
+{"ma": "I190", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình lập phương $ABCD.A'B'C'D'$ (tham khảo hình vẽ). Góc giữa hai đường thẳng $A'C'$ và $CD$ bằng\nA. $60^\\circ$\nB. $90^\\circ$\nC. $45^\\circ$\nD. $30^\\circ$", "can": "bat-buoc"}
+{"ma": "I190", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình lập phương", "can": "phu"}
+{"ma": "I190", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "net-dut", "doi_tuong": "AA'", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I190", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I191", "loai": "de", "doi_tuong": "", "gia_tri": "Một khối trang trí trong suốt có dạng khối chóp tứ giác đều có tất cả các cạnh đều bằng $20$ cm. Khối chóp đó có phần rỗng bên trong chứa dung dịch màu. Biết rằng phần rỗng đó được tạo thành từ đỉnh, tâm của đáy và trọng tâm bốn mặt bên của khối chóp tứ giác đều ban đầu (như hình vẽ bên). Tính thể tích phần rỗng đó (kết quả được tính theo $\\text{cm}^3$ và làm tròn đến hàng đơn vị).", "can": "bat-buoc"}
+{"ma": "I191", "loai": "khoi", "doi_tuong": "", "gia_tri": "khối chóp tứ giác có phần rỗng bên trong tô xám", "can": "phu"}
+{"ma": "I191", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "phần rỗng tô xám nằm giữa đỉnh chóp, tâm đáy và bốn điểm trên bốn mặt bên", "can": "phu"}
+{"ma": "I191", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "đáy vẽ hai đường chéo nét đứt", "can": "phu"}
+{"ma": "I192", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai vectơ $\\vec{AB}$ và $\\vec{DC'}$ là\nA. $60^\\circ$\nB. $90^\\circ$\nC. $45^\\circ$\nD. $120^\\circ$", "can": "bat-buoc"}
+{"ma": "I192", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình lập phương", "can": "phu"}
+{"ma": "I192", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "net-dut", "doi_tuong": "BB'", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "net-dut", "doi_tuong": "A'B'", "gia_tri": "", "can": "phu"}
+{"ma": "I192", "loai": "net-dut", "doi_tuong": "B'C'", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=BC=a$, $AA'=a\\sqrt2$ (tham khảo hình vẽ bên dưới). Góc giữa đường thẳng $A'C$ và mặt phẳng $(ABCD)$ bằng\nA. $60^\\circ$.\nB. $30^\\circ$.\nC. $45^\\circ$.\nD. $90^\\circ$.", "can": "bat-buoc"}
+{"ma": "I193", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình hộp chữ nhật", "can": "phu"}
+{"ma": "I193", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "net-dut", "doi_tuong": "AA'", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "net-dut", "doi_tuong": "AC", "gia_tri": "", "can": "phu"}
+{"ma": "I193", "loai": "net-dut", "doi_tuong": "A'C", "gia_tri": "", "can": "phu"}
+{"ma": "I194", "loai": "de", "doi_tuong": "", "gia_tri": "Một vật là chiếc đèn chùm treo có khối lượng $m=6$kg được thiết kế với đĩa đèn được giữ bởi bốn đoạn xích $SA,SB,SC,SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều, có $ASC=60^\\circ$. Biết $\\vec P=m.\\vec g$ trong đó $\\vec g$ là vectơ gia tốc rơi tự do có độ lớn $10$ m/s$^2$, $\\vec P$ là trọng lực tác động lên vật có đơn vị là N, m là khối lượng của vật có đơn vị kg. Khi đó:\na) $\\vec{SA}+\\vec{SD}=\\vec{SB}+\\vec{SC}$.\nb) $|\\vec{SA}+\\vec{SB}+\\vec{SC}+\\vec{SD}|=0$.\nc) Độ lớn của trọng lực $\\vec P$ tác động lên chiếc đèn chùm bằng 60 N.\nd) Độ lớn của lực căng cho mỗi sợi xích bằng $10\\sqrt3$ N.", "can": "bat-buoc"}
+{"ma": "I194", "loai": "khoi", "doi_tuong": "", "gia_tri": "đèn chùm đĩa tròn treo bằng bốn đoạn xích", "can": "phu"}
+{"ma": "I194", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I194", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I194", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I194", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I194", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I194", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "S là điểm treo trên cùng; A, B, C, D trên vành đĩa đèn", "can": "phu"}
+{"ma": "I195", "loai": "de", "doi_tuong": "", "gia_tri": "Hai chiếc flycam được điều khiển cùng bay lên tại tại một địa điểm. Sau một thời gian bay, chiếc flycam thứ nhất bay đến vị trí điểm $A$ cách mặt đất $12m$, cách điểm xuất phát $7m$ về phía nam và $3m$ về phía đông. Chiếc flycam thứ hai bay đến điểm $B$ cách mặt đất $10m$, cách điểm xuất phát $5m$ về phía bắc và $2m$ về phía tây. Chọn hệ trục tọa độ $Oxyz$ với gốc $O$ đặt tại điểm xuất phát của hai chiếc flycam, mặt phẳng $(Oxy)$ trùng với mặt đất (coi như phẳng) có trục $Ox$ hướng về phía nam, trục $Oy$ hướng về phía đông và trục $Oz$ hướng thẳng đứng lên trời (đơn vị đo mỗi trục là mét). Khi đó:\na) Tọa độ của điểm $A(7;3;12)$.\nb) Phương trình đường thẳng đi qua vị trí của hai chiếc flycam tại $A$ và $B$ là: $\\begin{cases}x=7+12t\\\\y=3+5t\\\\z=12+2t\\end{cases}$.\nc) Mặt phẳng trung trực của đoạn thẳng $AB$ đi qua $M(2;3;1)$.\nd) Trên mặt đất người ta đặt một thiết bị phá sóng flycam sao cho có thể phá sóng hai chiếc flycam tại hai vị trí $A, B$ cùng một lúc. Tổng khoảng cách ngắn nhất từ thiết bị đó đến hai chiếc flycam tại hai vị trí $A$ và $B$ (làm tròn đến hàng phần trăm) bằng $25,55(m)$.", "can": "bat-buoc"}
+{"ma": "I195", "loai": "khoi", "doi_tuong": "", "gia_tri": "hai flycam trong hệ trục Oxyz", "can": "phu"}
+{"ma": "I195", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I195", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I195", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I195", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "Hướng Nam", "can": "phu"}
+{"ma": "I195", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "Hướng Đông", "can": "phu"}
+{"ma": "I195", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "", "can": "phu"}
+{"ma": "I195", "loai": "so-do", "doi_tuong": "hoành độ hình chiếu của A trên Ox", "gia_tri": "7", "can": "phu"}
+{"ma": "I195", "loai": "so-do", "doi_tuong": "tung độ hình chiếu của A trên Oy", "gia_tri": "3", "can": "phu"}
+{"ma": "I195", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "flycam ở ngay trên điểm A và trên điểm B", "can": "phu"}
+{"ma": "I195", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "từ A và B kẻ nét đứt xuống mặt Oxy, rồi tới các trục Ox, Oy", "can": "phu"}
+{"ma": "I196", "loai": "de", "doi_tuong": "", "gia_tri": "Một khối tròn xoay được tạo thành khi quay hình phẳng $(H)$ (phần màu xám trong hình vẽ) quanh trục $AB$. Miền $(H)$ giới hạn bởi đường tròn đường kính $AB$ và cung tròn tâm $A$. Biết $AB=8$ cm và điểm $K$ trong hình thoả $AK=3$ cm. Thể tích khối tròn xoay đó bằng bao nhiêu cm³ (làm tròn đến hàng đơn vị)?", "can": "bat-buoc"}
+{"ma": "I196", "loai": "khoi", "doi_tuong": "", "gia_tri": "đường tròn đường kính AB và cung tròn (hình phẳng)", "can": "phu"}
+{"ma": "I196", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I196", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I196", "loai": "diem", "doi_tuong": "K", "gia_tri": "", "can": "phu"}
+{"ma": "I196", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "K nằm trên đoạn AB", "can": "phu"}
+{"ma": "I196", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "nét đứt đi qua K, vuông góc AB, nối hai giao điểm của cung tròn với đường tròn", "can": "bat-buoc"}
+{"ma": "I196", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "miền (H) tô màu là phần hình tròn nằm giữa cung tròn tâm A và phần đường tròn phía B", "can": "bat-buoc"}
+{"ma": "I197", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $B$, $AD=2AB=2BC$, đường thẳng $SA$ vuông góc với mặt phẳng đáy (tham khảo hình vẽ bên). Mặt phẳng nào sau đây vuông góc với mặt phẳng $(SCD)$?\nA. $(SAB)$\nB. $(SBD)$\nC. $(SAD)$\nD. $(SAC)$", "can": "bat-buoc"}
+{"ma": "I197", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình chóp tứ giác đáy hình thang", "can": "phu"}
+{"ma": "I197", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "net-dut", "doi_tuong": "SA", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "net-dut", "doi_tuong": "AB", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "net-dut", "doi_tuong": "AD", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "vuong-goc", "doi_tuong": "BAD", "gia_tri": "", "can": "phu"}
+{"ma": "I197", "loai": "vuong-goc", "doi_tuong": "ABC", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "de", "doi_tuong": "", "gia_tri": "Cho hình lập phương $ABCD.A'B'C'D'$. Đường thẳng nào sau đây vuông góc với mặt phẳng $(ABCD)$?\nA. $DC'$\nB. $AD'$\nC. $BB'$\nD. $BD$", "can": "bat-buoc"}
+{"ma": "I198", "loai": "khoi", "doi_tuong": "", "gia_tri": "hình lập phương", "can": "phu"}
+{"ma": "I198", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "diem", "doi_tuong": "A'", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "diem", "doi_tuong": "B'", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "diem", "doi_tuong": "C'", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "diem", "doi_tuong": "D'", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "net-dut", "doi_tuong": "BB'", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "net-dut", "doi_tuong": "A'B'", "gia_tri": "", "can": "phu"}
+{"ma": "I198", "loai": "net-dut", "doi_tuong": "B'C'", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "de", "doi_tuong": "", "gia_tri": "Trong quá trình ông An xây nhà thì phải đổ bê tông cho một mái vát để lợp ngói. Ông tính toán việc ghép cốt pha đi qua điểm $B$ trên một chân tường và điểm $C$ trên cột góc nhà và tận dụng một chiếc cột có sẵn cách đều hai bức tường $1$m và chiều cao $1$m (đỉnh cột là điểm $M$) để chống mặt ghép, đồng thời mặt ghép cốt pha phải đi qua điểm $A$ trên một chân tường còn lại cách điểm $O$ một khoảng $2$m (tham khảo hình vẽ). Biết rằng hai bức tường được xây vuông góc với nhau, mỗi bức tường đều vuông góc với sàn mái nhà. Diện tích nhỏ nhất của khung ghép cốt pha $ABC$ là bao nhiêu mét vuông (kết quả làm tròn đến hàng phần mười)?", "can": "bat-buoc"}
+{"ma": "I199", "loai": "khoi", "doi_tuong": "", "gia_tri": "khung ghép cốt pha ABC ở góc tường", "can": "phu"}
+{"ma": "I199", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "diem", "doi_tuong": "M", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "net-dut", "doi_tuong": "OA", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "net-dut", "doi_tuong": "OB", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "net-dut", "doi_tuong": "OC", "gia_tri": "", "can": "phu"}
+{"ma": "I199", "loai": "so-do", "doi_tuong": "đoạn nét đứt từ M xuống mặt sàn", "gia_tri": "1m", "can": "phu"}
+{"ma": "I199", "loai": "so-do", "doi_tuong": "đoạn nét đứt từ chân cột tới OA", "gia_tri": "1m", "can": "phu"}
+{"ma": "I199", "loai": "so-do", "doi_tuong": "đoạn nét đứt từ chân cột tới OB", "gia_tri": "1m", "can": "phu"}
+{"ma": "I199", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "OA là \"Chân tường 1\", OB là \"Chân tường 2\", OC là \"Cột góc nhà\"", "can": "phu"}
+{"ma": "I199", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "M là đỉnh cột chống, nối với A bằng đoạn liền", "can": "phu"}
+{"ma": "I200", "loai": "de", "doi_tuong": "", "gia_tri": "Tại một nút giao thông của một khu vực đông dân cư với tốc độ tối đa cho phép đối với ô tô là $50$ km/h, người ta gắn một camera phạt nguội tại điểm $S(0;0;14)$ trong không gian $Oxyz$ (đơn vị trên mỗi trục tọa độ là mét), mặt phẳng $Oxy$ song song với mặt đường và chứa vùng nhận diện biển số xe của các phương tiện tham gia giao thông. Biết rằng camera nhận diện tốt nhất biển số xe của các phương tiện tham gia giao thông là khi biển số của chúng nằm trong hình thang cân $ABCD$ với: $SA=SB=27$ m, $OD=OC=5$ m, $AB=14$ m, $CD=9{,}6$ m và tia $Ox$ nằm trên đường trung trực các đoạn thẳng $AB$ và $DC$ (xem hình vẽ minh họa). Già sử tại thời điểm $9h00'$ (được xem là thời điểm xuất phát) một ô tô chuyển động thẳng đều theo phương song song với trục $Ox$, hướng về phía trục $Oy$ và có vị trí của biển số xe là $M(50;-6;0)$.\na) Điểm $D$ có tọa độ $(1{,}4;-4{,}8;0)$.\nb) Đường thẳng $AD$ có phương trình $x=1{,}4-20{,}6t, y=-4{,}8+2{,}2t, z=0$ $(t\\in\\mathbb{R})$.\nc) Nếu ô tô đi với vận tốc $48$ km/h thì sau đúng $2{,}2$ giây kể từ thời điểm xuất phát thì biển số của xe ô tô đã nằm trong vùng nhận diện tốt nhất của camera.\nd) Nếu camera ghi nhận được hình ảnh biển số xe ô tô liên tục trong một khoàng thời gian kéo dài đúng $0{,}6$ giây, và khoảng thời gian $0{,}6$ giây này kết thúc đồng thời với thời điểm xe vừa ra khỏi vùng nhận diện tốt nhất, thì ô tô đã vượt quá tốc độ cho phép.", "can": "bat-buoc"}
+{"ma": "I200", "loai": "khoi", "doi_tuong": "", "gia_tri": "camera phạt nguội trên cột và vùng nhận diện trong hệ trục Oxyz (ảnh chụp hình vẽ)", "can": "phu"}
+{"ma": "I200", "loai": "diem", "doi_tuong": "S", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "diem", "doi_tuong": "O", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "diem", "doi_tuong": "A", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "diem", "doi_tuong": "B", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "diem", "doi_tuong": "C", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "diem", "doi_tuong": "D", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "net-dut", "doi_tuong": "SD", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "net-dut", "doi_tuong": "SC", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "net-dut", "doi_tuong": "SO", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "truc", "doi_tuong": "Ox", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "truc", "doi_tuong": "Oy", "gia_tri": "", "can": "phu"}
+{"ma": "I200", "loai": "truc", "doi_tuong": "Oz", "gia_tri": "qua S", "can": "phu"}
+{"ma": "I200", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "camera gắn tại S trên tay đỡ của cột bên trái", "can": "phu"}
+{"ma": "I200", "loai": "vi-tri", "doi_tuong": "", "gia_tri": "ô tô ở phía trước đoạn AB, bên phía A so với trục Ox", "can": "phu"}
