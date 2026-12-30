@@ -1061,6 +1061,20 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     if ('why' in one) return fail(one.why);
     if (opt.join !== undefined) join(opt.join, one.id);
     if (opt.center) step({ t: 'centerOf', of: one.id });
+    // tiếp tuyến thì phải thấy được: đoạn tới tiếp điểm, bán kính tại đó và dấu vuông góc
+    if (def.t === 'touchFrom') {
+      join(def.p, one.id);
+      const reused = existing;
+      const o = step({ t: 'centerOf', of: def.s });
+      existing = reused; // tâm là điểm sẵn có, không phải điều cần báo
+      if ('id' in o) {
+        join(o.id, one.id);
+        const ends = [o.id, one.id].map((id) => [...cur.ids.point].find(([, v]) => v === id)?.[0]);
+        const radius = allLines(cur).find((l) => l.kind !== 'extended' && ends.every((n) => n !== undefined && l.ends.includes(n)));
+        const on = radius && cur.ids.line.get(radius.id);
+        if (on !== undefined) step({ t: 'rightAt', p: def.p, at: one.id, on });
+      }
+    }
     if (def.t === 'foot' && def.along === undefined && existing !== undefined) step({ t: 'rightAt', p: def.p, at: one.id, on: def.on });
   }
   const added = cur.doc.steps.slice(s.doc.steps.length);
@@ -1068,7 +1082,8 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     if (existing === undefined) return { state: s, notice: msg('26') };
     return { state: s, existing, notice: { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` } };
   }
-  const notice: Notice | undefined = existing === undefined ? undefined : { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` };
+  const told: Notice | undefined = def.t === 'touchFrom' ? { kind: 'toast', text: VIEWER_TEXT.oneTangent } : undefined;
+  const notice: Notice | undefined = existing === undefined ? told : { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` };
   // một bước thì không cần nhóm
   if (added.length === 1) {
     const alone = { ...added[0]! };
@@ -1078,7 +1093,7 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
   const kind = nameGroup(added[0]!.def);
   const op = kind === 'point' ? 'point' : kind === 'line' || kind === 'other' ? 'line' : 'plane';
   // chân trùng điểm sẵn có: vẫn nói đó là điểm nào và chọn điểm đó
-  return { state: bump(cur), op, ...(existing !== undefined && def.t === 'foot' ? { existing, notice } : {}) };
+  return { state: bump(cur), op, ...(existing !== undefined && def.t === 'foot' ? { existing, notice } : told ? { notice } : {}) };
 }
 
 /** Đo theo mã vật (góc, nhị diện, bán kính và mọi số đo khác). Không đo được lúc này: giữ nguyên. */

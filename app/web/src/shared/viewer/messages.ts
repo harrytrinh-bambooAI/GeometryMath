@@ -11,6 +11,7 @@ export type ViewerMsgCode = keyof typeof VIEWER_MSG;
 /** Câu không có mã trong từ điển (hướng dẫn thao tác, không phải lỗi nghiệp vụ). */
 export const VIEWER_TEXT = {
   hardDirection: 'Hướng này khó kéo. Em xoay hình một chút rồi kéo tiếp.',
+  oneTangent: 'Qua điểm ngoài cầu có vô số tiếp tuyến; máy vẽ một đường, chạm cầu ở phía trên cao nhất.',
   /** Cạnh ổ khoá: còn đo được gì. */
   lockedKind: (angle: boolean, length: boolean): string =>
     angle && length
