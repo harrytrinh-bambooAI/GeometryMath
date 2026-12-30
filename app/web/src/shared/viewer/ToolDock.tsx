@@ -22,6 +22,8 @@ export interface ToolDockProps {
   onDelete: () => void;
   onExplore: () => void;
   onFaceView?: () => void;
+  /** Đang chọn đỉnh của khối ở chỗ đổi được hình: chọn cách kéo. */
+  drag: { free: boolean; vertical: boolean; onFree: () => void; onVertical: () => void } | null;
   T: T;
 }
 
@@ -53,7 +55,7 @@ export function ToolDock(p: ToolDockProps) {
           </button>
         ))}
         <span className="h3d-guide" role="status" data-testid={T('guide')}>
-          {guideFor(armed, picked)}
+          {!armed && p.own ? 'Chọn việc cần làm, hoặc chạm thêm vật.' : guideFor(armed, picked)}
         </span>
         {armed && <Button id="cancel" label="Thôi" onClick={() => p.onArm(null)} T={T} />}
       </div>
@@ -73,6 +75,8 @@ export function ToolDock(p: ToolDockProps) {
           );
         })}
         {!armed && p.onFaceView && <Button id="face-view" label="Nhìn thẳng" onClick={p.onFaceView} T={T} />}
+        {!armed && p.drag && <Button id="drag-free" label="Kéo tự do" on={p.drag.free} onClick={p.drag.onFree} T={T} />}
+        {!armed && p.drag?.free && <Button id="drag-vertical" label="Lên xuống" on={p.drag.vertical} onClick={p.drag.onVertical} T={T} />}
         {!armed && p.offerExplore && <Button id="explore-drag" label="Khám phá để kéo" onClick={p.onExplore} T={T} />}
         {!armed && p.own?.renamable && <Button id="rename" label="Đổi tên" onClick={() => setRenaming('')} T={T} />}
         {!armed && p.own && <Button id="hide" label="Ẩn" onClick={p.onHide} T={T} />}

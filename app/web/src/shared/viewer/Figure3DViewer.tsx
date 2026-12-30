@@ -31,6 +31,7 @@ import { TOOL_EVENT_CODE, type LockState, type ToolId, type ViewerSolid } from '
 import './viewer.css';
 import { cancelDrag, dragTo, endDrag, handles, startDrag, type Drag, type DragOptions } from './drag.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
+import { H3dPart, useH3d, type H3dHost } from './useH3d.tsx';
 
 /**
  * BỘ XEM 3D DÙNG CHUNG (E3; E4 dùng lại cho lời giải đồng bộ hình). API: xem README.md cùng thư mục.
@@ -132,10 +133,15 @@ export function Figure3DViewer({
   const toastTimer = useRef<number | undefined>(undefined);
 
   const figL = useMemo(() => setLock(fig, lock), [fig, lock]);
+  // công cụ đợt 1 (H1-12) sau cờ; màn hình mẫu (cho kéo đỉnh) được đổi hình thẳng, bài giao phải vào Khám phá
+  const h3d = useH3d(readOnly, !!dragVertices);
+  const allowed = dragVertices ?? (h3d.explore ? 'keep' : undefined);
+  const vertices = allowed && h3d.free ? 'free' : allowed;
+  const dragOptions = useMemo((): DragOptions => ({ vertices, vertical: h3d.vertical }), [vertices, h3d.vertical]);
   // ---------------------------------------------------------------- kéo (drag.ts): chỉ ở công cụ Chọn và Xoay tự do
   const drag = useRef<Drag | null>(null);
-  const canDrag = !readOnly && (tool === 'free' || tool === 'select');
-  const grips = useMemo(() => (canDrag ? handles(figL, { vertices: dragVertices }) : []), [figL, canDrag, dragVertices]);
+  const canDrag = !readOnly && !h3d.armed && (tool === 'free' || tool === 'select');
+  const grips = useMemo(() => (canDrag ? handles(figL, dragOptions) : []), [figL, canDrag, dragOptions]);
   const rm = useMemo<RenderModel | null>(
     () => (size.w > 0 && size.h > 0 ? buildRender(figL, view, size.w, size.h) : null),
     [figL, view, size],
@@ -230,10 +236,29 @@ export function Figure3DViewer({
   };
   useImperativeHandle(historyRef, () => ({ undo: () => step(undo), redo: () => step(redo) }));
 
+  /** Những gì lớp công cụ đợt 1 cần ở bộ xem. */
+  const host = (): H3dHost => ({
+    fig: figL,
+    commit,
+    preview: setFig,
+    undo: () => step(undo),
+    redo: () => step(redo),
+    back: past.past.length,
+    forward: past.future.length,
+    notify: (text) => notify({ kind: 'toast', text }),
+    openPointMenu: (lineId, t) => {
+      const line = allLines(figL).find((l) => l.id === lineId && l.kind !== 'extended');
+      if (line) setMenu({ lineId, t, label: line.label, ends: line.ends });
+    },
+    lookAt: (poly) => setView((v) => faceView(v, [...poly], fig.base.center)),
+    T,
+  });
+
   // ---------------------------------------------------------------- chạm theo công cụ
-  const onTap = useCallback(
+  const onTap = (
     (x: number, y: number) => {
       if (!rm || readOnly) return;
+      if (h3d.on) return h3d.tap(host(), rm, x, y);
       const cur = setLock(fig, lock);
       if (tool === 'free') return;
       if (tool === 'point') {
@@ -257,8 +282,7 @@ export function Figure3DViewer({
               : { points: true, lines: true, faces: true, surfaces: tool === 'select' };
       const hit = pick(rm, x, y, opts);
       commit(applyTap(cur, tool, hit?.target ?? null));
-    },
-    [rm, readOnly, fig, lock, tool, commit, notify],
+    }
   );
 
   // ---------------------------------------------------------------- cử chỉ: kéo xoay, chụm thu phóng, chạm
@@ -276,7 +300,7 @@ export function Figure3DViewer({
       .map((q) => ({ name: q.name, d: Math.hypot(q.x - p.x, q.y - p.y) }))
       .filter((q) => q.d <= POINT_RADIUS)
       .sort((a, b) => a.d - b.d)[0];
-    return near ? startDrag(figL, near.name, p.x, p.y, { view, width: size.w, height: size.h }, { vertices: dragVertices }) : null;
+    return near ? startDrag(figL, near.name, p.x, p.y, { view, width: size.w, height: size.h }, dragOptions) : null;
   };
   const dropDrag = () => {
     const d = drag.current;
@@ -394,17 +418,24 @@ export function Figure3DViewer({
   };
 
   // ---------------------------------------------------------------- vẽ
-  const hl = useMemo(
-    () => ({ p: new Set(highlight?.points ?? []), e: new Set(highlight?.edges ?? []), f: new Set(highlight?.faces ?? []) }),
-    [highlight],
-  );
-  const sel = figL.selection;
+  const hl = useMemo(() => {
+    const ids = (kind: string) => h3d.picked.filter((t) => t.kind === kind).map((t) => t.id);
+    return {
+      p: new Set([...(highlight?.points ?? []), ...ids('point')]),
+      e: new Set([...(highlight?.edges ?? []), ...ids('line')]),
+      f: new Set([...(highlight?.faces ?? []), ...ids('face')]),
+    };
+  }, [highlight, h3d.picked]);
+  // lớp công cụ đợt 1: chỉ tô vật còn trong nhóm đang chọn (nhãn của nó nằm ở thanh dưới)
+  const sel = !h3d.on || h3d.picked.some((t) => t.id === figL.selection?.id) ? figL.selection : null;
   // mặt / mặt phẳng đang chọn: nhìn thẳng vào được
   const face = sel ? allFaces(figL).find((f) => f.id === sel.id) : undefined;
 
   return (
-    <div className={`gv-viewer ${className ?? ''}`} data-testid={T()} data-tool={tool}>
+    <div className={`gv-viewer ${className ?? ''}${h3d.on ? ' h3d-on' : ''}${h3d.explore ? ' h3d-explore' : ''}`} data-testid={T()} data-tool={tool}>
+      {h3d.on && <H3dPart part="bar" h3d={h3d} host={host()} />}
       <div className="gv-stage" ref={wrapRef}>
+        {h3d.on && <H3dPart part="side" h3d={h3d} host={host()} />}
         <svg
           ref={svgRef}
           className="gv-canvas"
@@ -434,7 +465,7 @@ export function Figure3DViewer({
             {banner}
           </div>
         )}
-        {sel && (
+        {sel && !h3d.on && (
           <div className="gv-selection chip" data-testid={T('selection')} data-kind={sel.kind} data-id={sel.id}>
             {sel.label}
           </div>
@@ -473,7 +504,8 @@ export function Figure3DViewer({
           />
         )}
       </div>
-      {!readOnly && (
+      {h3d.on && <H3dPart part="dock" h3d={h3d} host={host()} />}
+      {!readOnly && !h3d.on && (
         <div className={`gv-toolbar${more ? ' gv-more-open' : ''}`} role="toolbar" aria-label="Công cụ hình" data-testid={T('toolbar')}>
           {TOOLS.map((t) => (
             <ToolButton
