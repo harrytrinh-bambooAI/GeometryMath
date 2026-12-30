@@ -5,7 +5,7 @@
  *  R3 theo cách dựng, không theo vị trí: có MỘT vị trí có ý nghĩa của các điểm trượt cho ra R1 hoặc R2 thì ẩn suốt
  *  (đầu mút; điểm tự do thêm trung điểm, 1/3, 2/3, 1/4, 3/4 và chỗ số đo nhỏ nhất, lớn nhất) ·
  *  R4 cùng nhóm (V; Sxq với Stp; cầu: R, 2R, S, V) · R5 không xét được thì ẩn nếu cùng loại ·
- *  Đại lượng đề đã cho (thẻ dữ kiện) thì hiện, trừ khi chính nó nằm trong danh sách đề hỏi.
+ *  Đại lượng đề đã cho (thẻ dữ kiện) thì hiện, trừ khi chính nó là đại lượng đề hỏi.
  */
 import { formatAngle, formatLength, type LengthUnit } from './format.ts';
 import { centroid, cross, dist, dot, polygonNormal, scale, sub, unit as unitVec, type Vec3 } from './geometry.ts';
@@ -273,7 +273,9 @@ export function givenLengths(chips: readonly string[], pos: Pos): GeoMeasure[] {
 
 /**
  * `samples`: số đo trên hình của đề ở mọi vị trí cần xét (null: có vật không tồn tại ở đó). Một vị trí trúng đại
- * lượng ẩn là đủ; vị trí trúng đúng một đại lượng đã cho thì không tính (trừ khi đề hỏi chính nó). Đọc lần lượt và
+ * lượng ẩn là đủ; vị trí trúng đúng một đại lượng đã cho thì không tính (trừ khi đề hỏi chính nó). Đề hỏi đại lượng
+ * cả khối (thể tích, diện tích, bán kính) thì độ dài trên thẻ dữ kiện không phải đại lượng hỏi, dù máy chủ có ghi tay
+ * nó vào danh sách ẩn. Đọc lần lượt và
  * dừng ở lần trúng đầu, nên nơi gọi nên đưa vào một bộ sinh.
  */
 export function decide(
@@ -288,8 +290,9 @@ export function decide(
   for (const s of samples) {
     if (!s) continue;
     seen = true;
-    if (sameObject(c, s)) return true;
-    if (sameValue(c, s, unit) && !given.some((g) => !!s.geo && sameMeasure(g, s.geo))) return true;
+    const known = given.some((g) => !!s.geo && sameMeasure(g, s.geo));
+    if (sameObject(c, s) && !(known && (c.volume || c.area || c.radius))) return true;
+    if (sameValue(c, s, unit) && !known) return true;
   }
   return !seen && c.values.some((h) => h.cls === cls);
 }

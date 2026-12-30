@@ -480,6 +480,7 @@ export function setLock(s: FigureState, lock: LockState): FigureState {
   // mở khóa: số đo đã niêm chỉ hiện ở LẦN ĐO KẾ TIẾP (US-GEO-305-SC6).
   // khóa lại (soát E3 #8): số đo đã hiện mà trùng đại lượng ẩn bị niêm ngay, giá trị không còn trong trạng thái.
   const next = derive({ ...s, lock });
+  if (next.doc.base.k !== 'given') return next;
   return { ...next, sealed: [...new Set([...s.sealed, ...next.measures.filter((m) => m.hidden).map((m) => m.id)])] };
 }
 
@@ -668,9 +669,9 @@ function byHand(def: Def): boolean {
 const decisions = new WeakMap<Base, Map<string, boolean>>();
 /**
  * Vì sao số đo bị ẩn khi lời giải còn khoá (false: hiện). Ổ khoá KHÔNG được mang tin về con số em đang đoán:
- *  - hình đã đổi, hoặc số đo dựa trên chỗ em tự đặt (`byHand`): mọi số đo cùng loại với đại lượng đề hỏi đều ẩn
- *    ('kind'), không so giá trị;
- *  - còn lại (hình của đề, chỗ xác định): luật `conceal.ts` ('asked'); mặt cắt chưa kéo thì xét thêm mọi độ dời.
+ *  - hình đã đổi, số đo dựa trên chỗ em tự đặt (`byHand`), hoặc dính vật tầng ≥ 2 (vật dựng từ vật đã dựng: lặp phép
+ *    dựng là chọn được gần như mọi vị trí): mọi số đo cùng loại với đại lượng đề hỏi đều ẩn ('kind'), không so giá trị;
+ *  - còn lại (hình của đề, tầng 0 và 1): luật `conceal.ts` ('asked'); mặt cắt chưa kéo thì xét thêm mọi độ dời.
  */
 function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): false | 'asked' | 'kind' {
   const c = s.base.conceal;
@@ -679,7 +680,9 @@ function concealed(s: FigureState, meas: Meas, cls: Measure['kind']): false | 'a
   // các bước mà số đo phụ thuộc, trực tiếp hay gián tiếp
   const used = needed(s, meas);
   const steps = s.doc.steps.filter((x) => used.has(x.id));
-  if (s.doc.base.k !== 'given' || steps.some((x) => byHand(x.def))) return 'kind';
+  // tầng tính từ chính phép dựng: tầng 1 chỉ trỏ tới vật của đề (`b:`), trỏ tới vật đã dựng là tầng ≥ 2
+  const deep = (def: Def) => refsOf(def).some((r) => !r.startsWith('b:'));
+  if (s.doc.base.k !== 'given' || steps.some((x) => byHand(x.def) || deep(x.def))) return 'kind';
   // đang kéo thì mỗi khung hình tính lại: nhớ quyết định theo cách dựng
   const key = JSON.stringify([meas, steps.map((x) => [x.id, x.def])]);
   const known = decisions.get(s.home) ?? decisions.set(s.home, new Map()).get(s.home)!;
@@ -701,7 +704,8 @@ function finishMeasure(s: FigureState, ref: Meas): Outcome {
   const id = `m${s.seq + 1}`;
   const made = build(s, { t: 'measure', ref }, id).state;
   const m = made.measures.find((x) => x.id === id)!;
-  const state = bump({ ...made, sealed: m.hidden ? [...made.sealed, id] : made.sealed });
+  // chỉ niêm số đo ẩn trên hình của đề: đo trong Khám phá thì về hình đề xét lại
+  const state = bump({ ...made, sealed: m.hidden && made.doc.base.k === 'given' ? [...made.sealed, id] : made.sealed });
   const why: Notice = s.base.conceal.all ? { kind: 'toast', code: '24', text: VIEWER_TEXT.unknownAsked } : msg('24');
   const said: Notice = m.note ? { kind: 'toast', code: '24', text: m.note } : why;
   return { state, op: m.kind === 'angle' ? 'angle' : 'length', notice: m.hidden ? said : undefined };

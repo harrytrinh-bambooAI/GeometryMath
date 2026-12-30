@@ -259,9 +259,9 @@ test('N2: đại lượng đề đã cho thì hiện, trừ khi chính nó nằm
   assert.equal(length(asks('HKN-46'), P('O'), P('M')).text, '2a');
   assert.equal(length(asks('HKN-76'), P('O'), P('M')).text, '10 cm');
   assert.equal(length(asks('HKN-77'), P('O'), P('M')).text, '6 cm');
-  // HKN-79: R = a = AB, cạnh đáy đã cho; HKN-74 ghi tay ẩn OM thì vẫn ẩn
+  // HKN-79: R = a = AB, cạnh đáy đã cho; HKN-74 ghi tay ẩn OM nhưng OM có trên thẻ (K-GEOH3D45)
   assert.equal(length(asks('HKN-79'), P('A'), P('B')).text, 'a');
-  assert.ok(hidden(length(asks('HKN-74'), P('O'), P('M'))));
+  assert.equal(length(asks('HKN-74'), P('O'), P('M')).text, '4 cm');
 });
 
 const EPS = [0.001, 0.005, 0.02, 0.1];

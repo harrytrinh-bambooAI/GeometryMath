@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.03 · 2026-12-30 · (Tech Lead) Ben, (Dev FE) Mason · thẻ K-GEOH3D1, K-GEOH3D9, K-GEOH3D28 · theo PLAN-HINH-3D v1.04
+Phiên bản: v1.04 · 2026-12-30 · (Tech Lead) Ben, (Dev FE) Mason · thẻ K-GEOH3D1, K-GEOH3D9, K-GEOH3D28 · theo PLAN-HINH-3D v1.04
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -282,7 +282,10 @@ Chốt 30/12/2026 (Jarvis, K-GEOH3D41, lỗ L5): ổ khoá không được mang 
 |---|---|
 | Hình đã đổi (`base` khác `given`) | Ẩn mọi số đo cùng loại, kể cả dữ kiện đề cho; không so giá trị. |
 | Hình của đề, số đo dựa trên chỗ em tự đặt (điểm chạy, điểm chia, điểm trên mặt cong, mặt cắt đã kéo, tiếp tuyến đã xoay, toạ độ, bán kính tự gõ) | Ẩn mọi số đo cùng loại; không so giá trị. Thay cho R3 với các điểm này. |
-| Hình của đề, số đo giữa đỉnh, trung điểm, chân đường cao, trọng tâm, giao điểm | Luật R1…R5 như cũ; mặt cắt chưa kéo thì xét thêm mọi độ dời. |
+| Hình của đề, số đo dính vật tầng ≥ 2 | Ẩn mọi số đo cùng loại; không so giá trị (lỗ L7). Tầng 0: đỉnh, cạnh, mặt, mặt cong có sẵn của đề. Tầng 1: vật dựng chỉ từ tầng 0. Còn lại: 1 + tầng lớn nhất của vật nó dựa vào. Tính từ chính phép dựng, không lưu vào nháp. |
+| Hình của đề, tầng 0 và 1 | Luật R1…R5 như cũ; mặt cắt chưa kéo thì xét thêm mọi độ dời. |
+| Độ dài có trên thẻ dữ kiện, hình của đề | Luôn hiện, trừ khi chính nó là đại lượng đề hỏi (đề hỏi thể tích, diện tích, bán kính thì độ dài trên thẻ không phải đại lượng hỏi: HKN-74, 75). |
+| Số đo tạo trong Khám phá | Không niêm: về "Hình của đề" thì xét lại theo luật hình đề.
 | Độ nghiêng mặt cắt khi đề hỏi góc | Giấu mọi độ nghiêng khác 0. |
 
 ### 5.6 Chế độ Khám phá
@@ -464,6 +467,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-30 | Mục 5.5b: luật tầng dựng, dữ kiện trên thẻ, số đo trong Khám phá (K-GEOH3D45) | (Dev FE) Mason |
 | v1.03 | 2026-12-30 | Mục 5.5b: chốt luật ổ khoá không mách đáp số (K-GEOH3D41) | (Dev FE) Mason |
 | v1.02 | 2026-12-30 | Mục 2.7: đề nghị đã đồng ý cho `doc.ts`; mục 5.5b: chốt luật ẩn cho đối xứng, bán kính dựng thêm, tỉ lệ qua trọng tâm | (Dev FE) Mason |
 | v1.01 | 2026-12-30 | Đối chiếu mã H1-03, 04, 05, 07; kiểu vật cho đợt 2, 2b, 3, 4; Oxyz trống; "Đặt theo đề"; luật ẩn cho vật mới; brief H1-06; ngày công các đợt sau | (Tech Lead) Ben |
