@@ -1,10 +1,12 @@
 # Hình không gian: review và kế hoạch mở rộng tương tác
-Phiên bản: v1.02 · 2026-12-30 · (Delivery Lead) Jarvis Main
+Phiên bản: v1.03 · 2026-12-30 · (Delivery Lead) Jarvis Main
 
 ## 1. Mục tiêu (lời Harry, 30/12/2026)
 "Hãy review phần hình học không gian, và giúp tăng khả năng tương tác và thay đổi hình đa dạng nhất có thể, mở rộng hình dễ dàng và UI UX dễ dùng cho học sinh"; "học sinh có thể phóng to, thu nhỏ, di chuyển điểm, đổi điểm, lật hình, mặt phẳng cắt, nối điểm, mở rộng mặt phẳng, mở rộng hình, mở rộng hai mặt phẳng cắt nhau, tìm góc, hình dung đường, vẽ thêm, hình dung đường tiếp tuyến, mặt phẳng tiếp tuyến, song song, vuông góc, trung điểm, giao điểm, vân vân. Gần như là mọi thứ giống như điều khiển trong không gian vậy."
 
 Bổ sung cùng ngày: "hãy lưu ý sẽ tương tác với cả hình nón, hình cầu, hình trụ, hình lăng trụ, đa giác, tứ giác, vân vân, và cả bài toán về thể tích, về không gian và độ điểm." (Jarvis hiểu "độ điểm" là toạ độ điểm và đo đạc giữa các điểm.)
+
+Bổ sung lần hai: "hãy rà soát những cái kiến thức trên đề về hình học để không bị bỏ sót, như kiểu là tia phân giác, đường cao, trung tuyến, giao tuyến, trọng tâm, vòng tròn, nội tuyến, vòng tròn, ngoại tuyến, mặt phẳng, phân giác, rồi hình cầu gì đó […] để đảm bảo vẽ đáp ứng được cho các cái chương trình học của học sinh." Bảng rà: `KIEN-THUC-HINH.md` (K-GEOH3D5): mỗi khái niệm trong sách giáo khoa và kho bài phải có công cụ vẽ, hoặc ghi rõ lí do không làm.
 
 Lời này thắng hai dòng cũ của `STAGES-AFTER-MVP.md`: "Thiết diện động: Sau" và "Dựng hình tự do: Bỏ".
 
@@ -40,7 +42,7 @@ Lời này thắng hai dòng cũ của `STAGES-AFTER-MVP.md`: "Thiết diện đ
 | Đợt | Học sinh có thêm |
 |---|---|
 | 1. Nền và kéo hình, cho CẢ khối đa diện lẫn nón, trụ, cầu | nón, trụ, cầu vẽ đúng khối, chạm và chọn được; hoàn tác / làm lại, xoá từng vật, dời khung, nhìn sáu phía và lật úp, kéo điểm trên cạnh, kéo đỉnh, thanh trượt kích thước (bán kính, đường cao, cạnh đáy), chọn kiểu đáy tam giác / tứ giác / đa giác, đọc thể tích và diện tích, câu hướng dẫn từng bước |
-| 2. Dựng quan hệ | song song, vuông góc, hình chiếu, trọng tâm, giao điểm đường–mặt, giao tuyến hai mặt phẳng mở rộng, góc đường–mặt, mặt–mặt; toạ độ điểm trong Oxyz (xem, nhập để đặt điểm, kéo theo trục), vectơ, phương trình mặt phẳng và mặt cầu đang chọn |
+| 2. Dựng quan hệ | trên một mặt hoặc tam giác bất kì: đường cao, trung tuyến, phân giác, trung trực, trọng tâm, trực tâm, đường tròn nội tiếp và ngoại tiếp; song song, vuông góc, hình chiếu, trọng tâm, giao điểm đường–mặt, giao tuyến hai mặt phẳng mở rộng, góc đường–mặt, mặt–mặt; toạ độ điểm trong Oxyz (xem, nhập để đặt điểm, kéo theo trục), vectơ, phương trình mặt phẳng và mặt cầu đang chọn |
 | 3. Mặt cắt và đa dạng hình | kéo mặt phẳng cắt, thiết diện đổi theo, tách hai khối và thể tích từng phần, tỉ số thể tích, trải hình; hình xiên, hình cụt, tứ diện; khối ghép và khối nội tiếp, ngoại tiếp |
 | 4. Dựng trên mặt cong | điểm trên mặt cong, đường sinh, đường tròn lớn; tiếp tuyến, mặt phẳng tiếp xúc, thiết diện của mặt cong |
 
@@ -55,3 +57,4 @@ Bật cho người dùng thật; thực tế ảo; nhiều người cùng dựng
 | v1.00 | 2026-12-30 | 30/12/2026 18:05: review hiện trạng, chia bốn đợt | (Delivery Lead) Jarvis Main |
 | v1.01 | 2026-12-30 | 30/12/2026 18:09: nón, trụ, cầu, đa giác vào đợt 1; thêm thể tích, diện tích, toạ độ | (Delivery Lead) Jarvis Main |
 | v1.02 | 2026-12-30 | 30/12/2026 18:17: sửa theo TECH-HINH-3D v1.00: bài tự học theo luật Khám phá. Đợt 1 = 13 thẻ H1-01…13 ở TECH mục 8 | (Delivery Lead) Jarvis Main |
+| v1.03 | 2026-12-30 | 30/12/2026 18:20: thêm nhóm đường và điểm đặc biệt của tam giác vào đợt 2; thêm bảng rà kiến thức | (Delivery Lead) Jarvis Main |
