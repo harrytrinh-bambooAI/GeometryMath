@@ -116,7 +116,6 @@ export function runAction(s: FigureState, id: ActionId, picked: readonly Target[
     }
     case 'extend': {
       const t = picked[0]!;
-      if (t.kind === 'face' && allFaces(s).find((f) => f.id === t.id)?.kind !== 'face') return { state: base };
       return extendTap(base, t);
     }
     case 'mid':

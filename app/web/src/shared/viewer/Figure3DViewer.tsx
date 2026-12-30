@@ -29,6 +29,8 @@ import { buildRender, type P2, type RenderModel } from './render.ts';
 import { overlayShapes, overlaySnapshot, SolutionOverlay, type ViewerOverlay } from './overlay.tsx';
 import { TOOL_EVENT_CODE, type LockState, type ToolId, type ViewerSolid } from './types.ts';
 import './viewer.css';
+import { labelOffsets } from './labels.ts';
+import { rightMarks } from './marks.ts';
 import { cancelDrag, dragTo, endDrag, handles, startDrag, type Drag, type DragOptions } from './drag.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { H3dPart, useH3d, type H3dHost } from './useH3d.tsx';
@@ -451,6 +453,34 @@ export function Figure3DViewer({
     if (h3d.on && !drag.current) fit();
   }, [h3d.on, shape, boxKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // đường tròn, mặt cầu mới dựng mà tràn khung: khung nhìn tự thu vừa, chạy mượt, không xoay hình
+  const rounds = [...figL.circles, ...figL.spheres].map((c) => c.id).join();
+  useEffect(() => {
+    const stage = wrapRef.current?.getBoundingClientRect();
+    if (!h3d.on || !rounds || !rm || !stage) return;
+    const spill = (x: number, y: number) => x < 4 || y < 4 || x > size.w - 4 || y > size.h - 4;
+    const over =
+      rm.circles.some((c) => c.pts.some((p) => spill(p.x, p.y))) ||
+      rm.surfaces.some((s) => s.ball && (spill(s.ball.x - s.ball.r, s.ball.y - s.ball.r) || spill(s.ball.x + s.ball.r, s.ball.y + s.ball.r)));
+    if (!over) return;
+    const buttons = [...wrapRef.current!.querySelectorAll('.gv-ctl > button, .gv-ctl > div > button')].map((b) => {
+      const r = b.getBoundingClientRect();
+      return { x: r.left - stage.left, y: r.top - stage.top, w: r.width, h: r.height };
+    });
+    const from = view;
+    const to = fitFigure(figL, from, size.w, size.h, buttons.filter((r) => r.w > 0));
+    const start = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+      const k = Math.min(1, Math.max(0, (now - start) / 240));
+      const mix = (a: number, b: number) => a + (b - a) * k;
+      setView((v) => ({ ...v, zoom: mix(from.zoom, to.zoom), panX: mix(from.panX, to.panX), panY: mix(from.panY, to.panY) }));
+      if (k < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [rounds]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const resetView = () => setView(DEFAULT_VIEW); // BR-GEO-143: không xóa đối tượng vẽ thêm
   const freeRotate = () => {
     setTool('free');
@@ -496,7 +526,7 @@ export function Figure3DViewer({
           onPointerCancel={onPointerUp}
           onContextMenu={(e) => e.preventDefault()} // chuột phải kéo là dời khung
         >
-          {rm && <Scene rm={rm} fig={figL} sel={sel} hl={hl} T={T} />}
+          {rm && <Scene rm={rm} fig={figL} sel={sel} hl={hl} T={T} textbook={h3d.on} />}
           {rm &&
             rm.points
               .filter((p) => grips.includes(p.name))
@@ -751,7 +781,10 @@ function Scene({
   sel,
   hl,
   T,
+  textbook,
 }: {
+  /** Nét vẽ kiểu sách giáo khoa (lớp công cụ đợt 1): tia của góc, ô vuông ở chân, mảng liền, nhãn né nhau. */
+  textbook: boolean;
   rm: RenderModel;
   fig: FigureState;
   sel: FigureState['selection'];
@@ -763,6 +796,7 @@ function Scene({
     const q = rm.proj.project(v);
     return { x: q.x, y: q.y };
   };
+  const dodged = textbook ? labelOffsets(rm.points, center) : null;
   return (
     <g>
       {rm.axes.map((a) => (
@@ -778,7 +812,9 @@ function Scene({
         const selected = sel?.id === f.id;
         const cls =
           f.kind === 'face' ? 'gv-face' : f.kind === 'plane' ? 'gv-plane' : 'gv-extface';
-        const fill = f.tris.map(([i, j, k]) => `${path([f.pts[i]!, f.pts[j]!, f.pts[k]!])} Z`).join(' ');
+        // tô theo tam giác thì viền lộ thành nan quạt: mặt phẳng dựng thêm vẽ một đường bao
+        const fill =
+          textbook && f.kind !== 'face' ? `${path(f.pts)} Z` : f.tris.map(([i, j, k]) => `${path([f.pts[i]!, f.pts[j]!, f.pts[k]!])} Z`).join(' ');
         return (
           <path
             key={f.id}
@@ -814,15 +850,18 @@ function Scene({
         </g>
       ))}
       {fig.measures.map((m) => (
-        <MeasureDraw key={m.id} m={m} pr={pr} T={T} />
+        <MeasureDraw key={m.id} m={m} pr={pr} T={T} rays={textbook} />
       ))}
-      {rm.points.map((p) => {
+      {textbook &&
+        rightMarks(fig).map((mark, i) => <path key={i} className="gv-right" data-testid={T('right', i)} d={path([pr(mark[0]!), pr(mark[1]!), pr(mark[2]!)])} />)}
+      {rm.points.map((p, i) => {
         const selected = sel?.kind === 'point' && sel.id === p.name;
         let dx = p.x - center.x;
         let dy = p.y - center.y;
         const l = Math.hypot(dx, dy) || 1;
         dx = (dx / l) * 16;
         dy = (dy / l) * 16;
+        if (dodged) ({ dx, dy } = dodged[i]!);
         return (
           <g
             key={p.name}
@@ -841,7 +880,7 @@ function Scene({
   );
 }
 
-function MeasureDraw({ m, pr, T }: { m: Measure; pr: (v: Vec3) => P2; T: (...p: Array<string | number>) => string }) {
+function MeasureDraw({ m, pr, T, rays }: { m: Measure; pr: (v: Vec3) => P2; T: (...p: Array<string | number>) => string; rays: boolean }) {
   const d = m.draw;
   if (d.kind === 'segment') {
     const a = pr(d.a);
@@ -866,7 +905,14 @@ function MeasureDraw({ m, pr, T }: { m: Measure; pr: (v: Vec3) => P2; T: (...p: 
       const t = (ang * i) / 24;
       pts.push(pr(add(d.o, add(scale(u, r * Math.cos(t)), scale(w, r * Math.sin(t))))));
     }
-    return <path className="gv-arc" data-testid={T('mdraw', m.id)} d={path(pts)} />;
+    const arc = <path className="gv-arc" data-testid={T('mdraw', m.id)} d={path(pts)} />;
+    if (!rays || !d.rays) return arc;
+    return (
+      <>
+        <path className="gv-ray" data-testid={T('rays', m.id)} d={path([pr(d.a), pr(d.o), pr(d.b)])} />
+        {arc}
+      </>
+    );
   }
   return null;
 }

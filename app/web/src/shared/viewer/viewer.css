@@ -149,3 +149,5 @@
 .gv-sol-segment path { stroke-width: 5; stroke-opacity: 0.85; }
 .gv-sol-right path { stroke-width: 2; }
 .gv-sol text { fill: var(--org); font-family: var(--font-math); font-weight: 800; font-size: 14px; pointer-events: none; }
+.gv-ray { fill: none; stroke: var(--grn); stroke-width: 2; stroke-linejoin: round; }
+.gv-right { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linejoin: round; }

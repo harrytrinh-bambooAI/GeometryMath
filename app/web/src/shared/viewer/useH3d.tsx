@@ -161,7 +161,8 @@ export function useH3d(readOnly: boolean, template: boolean) {
     h.commit(out);
     const added = out.state.doc.steps.slice(h.fig.doc.steps.length);
     const made = added.find((x) => x.def.t !== 'seg') ?? added[0];
-    const t = made ? targetOf(out.state, made.id) : null;
+    // ra đúng điểm đã có thì chọn điểm đó
+    const t: Target | null = out.existing !== undefined ? { kind: 'point', id: out.existing } : made ? targetOf(out.state, made.id) : null;
     setAsked(null);
     setStack([]);
     setPicked(t ? [t] : []);
@@ -329,7 +330,16 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
         own={own}
         offerExplore={!editable && live.some((t) => t.kind === 'point' && idOf(fig, t)?.startsWith('b:'))}
         onAction={(id) => run(h, id, live)}
-        extra={entries.map((e) => ({ id: e.id, label: e.label, onClick: () => (e.run ? build(h, e.run) : setAsked(e.id)) }))}
+        extra={[
+          ...entries.map((e) => ({ id: e.id, label: e.label, onClick: () => (e.run ? build(h, e.run) : setAsked(e.id)) })),
+          // điểm vừa dựng (H, A′, E, M) có đường đi tiếp: nối, đo tới vật chạm kế
+          ...(step && items.length === 1 && items[0]!.t === 'point'
+            ? [
+                { id: 'join', label: 'Nối', onClick: () => setArmed('segment') },
+                { id: 'distance', label: 'Đo khoảng cách', onClick: () => setArmed('length') },
+              ]
+            : []),
+        ]}
         asking={pending?.choices && { text: pending.ask!, choices: pending.choices.map((c) => ({ label: c.label, onClick: () => build(h, c.run) })), onCancel: () => setAsked(null) }}
         onArm={(id) => {
           setArmed(id);

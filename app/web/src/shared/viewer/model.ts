@@ -36,6 +36,7 @@ import { cutFrameOf, cutRange, owner } from './stage4.ts';
 import { circleArc } from './surfaceCurves.ts';
 import { arcPoint, dihedralAngle, lineLineAngle, linePlaneAngle, planePlaneAngle, type AngleMark } from './angles.ts';
 import { defaultName, WHY_HINT, type BuildWhy, type NameKind } from './construct.ts';
+import { parallelogramAround } from './marks.ts';
 import { add, baseSolid, clearSteps, emptyDoc, evaluate, refsOf, rename, setBase, setDef, type BaseDef, type Def, type Doc, type Id, type Meas, type Step, type Val, type Why } from './doc.ts';
 import { planeShape } from './section.ts';
 import type { Surface } from './solids.ts';
@@ -70,8 +71,10 @@ export interface Measure {
   draw:
     | { kind: 'segment'; a: Vec3; b: Vec3 }
     /** `aux`: đoạn phụ vẽ nét đứt (chân đường vuông góc, đường song song phụ). */
-    | { kind: 'angle'; a: Vec3; o: Vec3; b: Vec3; aux?: Array<[Vec3, Vec3]> }
-    | { kind: 'perp'; from: Vec3; foot: Vec3 }
+    /** `rays`: vẽ luôn hai tia o→a, o→b để cung nằm giữa đúng hai tia. */
+    | { kind: 'angle'; a: Vec3; o: Vec3; b: Vec3; aux?: Array<[Vec3, Vec3]>; rays?: boolean }
+    /** `side`: một điểm trên vật đích, để đặt ký hiệu góc vuông ở chân. */
+    | { kind: 'perp'; from: Vec3; foot: Vec3; side?: Vec3 }
     | { kind: 'none' };
   /** Câu cạnh ổ khoá khi ẩn không phải vì đây là đại lượng đề hỏi. */
   note?: string;
@@ -131,6 +134,8 @@ export interface Outcome {
   /** Công cụ vừa tạo ra một thao tác trên hình (để ghi sự kiện, D-GEO-058); không có = không ghi. */
   op?: ToolId;
   notice?: Notice;
+  /** Phép dựng ra đúng một điểm đã có trên hình: tên điểm đó. */
+  existing?: string;
 }
 const msg = (code: ViewerMsgCode, kind: Notice['kind'] = 'toast'): Notice => ({ kind, code, text: VIEWER_MSG[code] });
 
@@ -249,7 +254,10 @@ function addDerived(s: FigureState, step: Step, v: Val, shown: ReadonlyMap<Id, T
       // phóng miếng đang vẽ, không phóng các điểm đã chọn của mặt phẳng
       const f = faceById(s, source.id)!;
       const id = `ext:(${shortFace(f)})`;
-      s.extensions.push({ id, kind: 'face', target: f.id, label: `Mặt phẳng (${shortFace(f)})`, poly: enlarge(f.poly, def.k) });
+      // mặt phẳng dựng thêm (không qua ba điểm đã chọn) mở rộng thành hình bình hành quanh thiết diện
+      const built = s.planes.find((p) => p.id === f.id && !p.names.length);
+      const poly = built ? parallelogramAround(built.poly, built.plane.n) : enlarge(f.poly, def.k);
+      s.extensions.push({ id, kind: 'face', target: f.id, label: `Mặt phẳng (${shortFace(f)})`, poly });
       return { kind: 'face', id };
     }
     case 'measure': {
@@ -308,7 +316,9 @@ function drawnPlane(s: FigureState, plane: Plane, through: Vec3[], surfaces?: re
   const mid = footOnPlane(plane, s.base.center);
   const u = unit(cross(plane.n, Math.abs(plane.n[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]));
   const w = cross(plane.n, u);
-  const shape = planeShape(plane, through.length > 1 ? through : [...through, plus(through[0] ?? mid, scale(u, size))], { ...s.base, surfaces });
+  // đa diện: miếng vẽ đúng bằng thiết diện; điểm lấy hướng nằm ngoài khối không được kéo miếng loè ra
+  const keep = s.base.faces.length ? [] : through.length > 1 ? through : [...through, plus(through[0] ?? mid, scale(u, size))];
+  const shape = planeShape(plane, keep, { ...s.base, surfaces });
   if (shape.poly.length >= 3 && norm(polygonNormal(shape.poly)) > 1e-3 * size * size) return shape;
   const corner = (i: number, j: number) => plus(mid, plus(scale(u, (i * size) / 2), scale(w, (j * size) / 2)));
   return { traces: shape.traces, poly: [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)] };
@@ -574,7 +584,8 @@ export function extendTap(s: FigureState, t: Target | null): Outcome {
     return { state: bump(build(s, { t: 'extend', of: s.ids.line.get(l.id)!, k }).state), op: 'extend' };
   }
   const f = faceById(s, t.id);
-  if (!f || f.kind !== 'face') return { state: s };
+  // mặt của khối, hoặc mặt phẳng dựng thêm (mặt qua ba điểm đã chọn thì không)
+  if (!f || (f.kind !== 'face' && !s.planes.some((p) => p.id === f.id && !p.names.length))) return { state: s };
   if (s.extensions.some((e) => e.id === `ext:(${f.id})`)) return { state: s };
   return { state: bump(build(s, { t: 'extend', of: s.ids.face.get(f.id)!, k: 2 }).state), op: 'extend' };
 }
@@ -715,7 +726,7 @@ function measureOf(s: FigureState, meas: Meas, shown: ReadonlyMap<Id, Target>): 
     const po = pointPos(s, o)!;
     const pb = pointPos(s, b)!;
     if (samePoint(pa, po) || samePoint(pb, po)) return null;
-    const draw = { kind: 'angle' as const, a: pa, o: po, b: pb };
+    const draw = { kind: 'angle' as const, a: pa, o: po, b: pb, rays: true };
     return { kind: 'angle', ref: { kind: 'ang', a, o, b }, label: `góc ${a}${o}${b}`, value: angleAt(pa, po, pb), draw, geo: null };
   }
   if (meas.kind === 'angle') {
@@ -727,7 +738,7 @@ function measureOf(s: FigureState, meas: Meas, shown: ReadonlyMap<Id, Target>): 
     if (p?.kind !== 'point' || edge?.kind !== 'line' || q?.kind !== 'point') return null;
     const l = lineById(s, edge.id)!;
     const m = dihedralAngle(pointPos(s, p.id)!, l, pointPos(s, q.id)!);
-    return m.ok ? angleMeasure(s, m.v, `góc [${p.id}, ${lineName(s, l)}, ${q.id}]`) : null;
+    return m.ok ? dihedral(s, m.v, l, `góc [${p.id}, ${lineName(s, l)}, ${q.id}]`) : null;
   }
   if (meas.kind === 'size') {
     const l = s.lines.find((x) => x.step === meas.of);
@@ -760,12 +771,31 @@ function measureOf(s: FigureState, meas: Meas, shown: ReadonlyMap<Id, Target>): 
   return lengthOf(s, x, y);
 }
 
-/** Cung vẽ bằng hai điểm trên hai tia, dài bằng bán kính hình. */
-function angleMeasure(s: FigureState, m: AngleMark, label: string): Measured {
-  const r = s.base.radius;
-  const aux: Array<[Vec3, Vec3]> = [...m.feet.map((f): [Vec3, Vec3] => [f.from, f.foot]), ...(m.helper ? [[m.helper.a, m.helper.b] as [Vec3, Vec3]] : [])];
-  const draw = { kind: 'angle' as const, a: arcPoint(m, 0, r), o: m.vertex, b: arcPoint(m, 1, r), aux };
+/** Hai tia của cung góc: `len` là độ dài vẽ của từng tia. */
+function angleMeasure(s: FigureState, m: AngleMark, label: string, len: [number, number], aux: Array<[Vec3, Vec3]> = []): Measured {
+  const [p, q] = len.map((l) => (l > 1e-6 * s.base.radius ? l : s.base.radius / 2)) as [number, number];
+  const draw = { kind: 'angle' as const, a: arcPoint(m, 0, p), o: m.vertex, b: arcPoint(m, 1, q), aux, rays: true };
   return { kind: 'angle', ref: null, label, value: m.deg, draw, geo: null };
+}
+
+/**
+ * Góc hai mặt có cạnh chung: gốc là trung điểm cạnh đó, mỗi tia vuông góc cạnh và đi vào mặt của nó, dài tới mép mặt.
+ */
+function onSharedEdge(m: AngleMark, f: FaceObj, g: FaceObj): { mark: AngleMark; len: [number, number] } | null {
+  const [a, b] = f.names.filter((n) => g.names.includes(n)).map((n) => f.poly[f.names.indexOf(n)]!);
+  if (!a || !b || f.names.filter((n) => g.names.includes(n)).length !== 2) return null;
+  const vertex = scale(plus(a, b), 0.5);
+  const e = unit(sub(b, a));
+  const into = (h: FaceObj) => {
+    const d = sub(centroid(h.poly), vertex);
+    return unit(sub(d, scale(e, dot(d, e))));
+  };
+  const u = into(f);
+  let v = into(g);
+  if (dot(u, v) < 0) v = scale(v, -1);
+  const axis = norm(cross(u, v)) > 1e-9 ? unit(cross(u, v)) : m.axis;
+  const reach = (h: FaceObj, dir: Vec3) => Math.max(0, ...h.poly.map((p) => dot(sub(p, vertex), dir)));
+  return { mark: { ...m, vertex, u, v, axis }, len: [reach(f, u), reach(g, v)] };
 }
 
 /** Góc đường–đường, đường–mặt, mặt–mặt. Song song, trùng nhau: không có số đo. */
@@ -774,13 +804,32 @@ function angleBetween(s: FigureState, x: Target, y: Target): Measured | null {
   if (x.kind === 'point' || y.kind === 'point') return null;
   const named = (t: Target) => (t.kind === 'line' ? lineName(s, lineById(s, t.id)!) : `(${shortFace(faceById(s, t.id)!)})`);
   const plane = (t: Target) => planeOfFace(faceById(s, t.id)!)!;
-  const m =
-    x.kind === 'face'
-      ? planePlaneAngle(plane(x), plane(y), s.base.center)
-      : y.kind === 'face'
-        ? linePlaneAngle(lineById(s, x.id)!, plane(y))
-        : lineLineAngle(lineById(s, x.id)!, lineById(s, y.id)!);
-  return m.ok ? angleMeasure(s, m.v, `góc (${named(x)}, ${named(y)})`) : null;
+  const label = `góc (${named(x)}, ${named(y)})`;
+  const half = s.base.radius / 2;
+  if (x.kind === 'face') {
+    const m = planePlaneAngle(plane(x), plane(y), s.base.center);
+    if (!m.ok) return null;
+    const on = onSharedEdge(m.v, faceById(s, x.id)!, faceById(s, y.id)!);
+    return angleMeasure(s, on?.mark ?? m.v, label, on?.len ?? [half, half]);
+  }
+  if (y.kind === 'face') {
+    const m = linePlaneAngle(lineById(s, x.id)!, plane(y));
+    if (!m.ok) return null;
+    const { from, foot } = m.v.feet[0]!;
+    return angleMeasure(s, m.v, label, [dist(from, m.v.vertex), dist(foot, m.v.vertex)], [[from, foot]]);
+  }
+  const m = lineLineAngle(lineById(s, x.id)!, lineById(s, y.id)!);
+  return m.ok ? angleMeasure(s, m.v, label, [half, half], m.v.helper ? [[m.v.helper.a, m.v.helper.b]] : []) : null;
+}
+
+/**
+ * Nhị diện [P, d, Q]: hai tia cùng một gốc trên cạnh (chân gần giữa cạnh hơn), dài bằng đoạn vuông góc từ P, Q.
+ */
+function dihedral(s: FigureState, m: AngleMark, edge: LineObj, label: string): Measured {
+  const middle = scale(plus(edge.a, edge.b), 0.5);
+  const [first, second] = m.feet as [AngleMark['feet'][number], AngleMark['feet'][number]];
+  const vertex = dist(second.foot, middle) < dist(first.foot, middle) ? second.foot : first.foot;
+  return angleMeasure(s, { ...m, vertex }, label, [dist(first.from, first.foot), dist(second.from, second.foot)]);
 }
 
 /** Điểm–điểm, điểm–mặt, điểm–đường, đường–đường, mặt–mặt, đường–mặt. `x`, `y` đã xếp theo thứ tự của `lengthTap`. */
@@ -798,14 +847,14 @@ function lengthOf(s: FigureState, x: Target, y: Target): Measured {
     const pl = planeOfFace(f)!;
     const foot = footOnPlane(pl, p);
     const ref: MeasureRef = { kind: 'dpp', p: x.id, plane: faceRefNames(f) };
-    return length(ref, `d(${x.id}, (${shortFace(f)}))`, Math.abs(signedDist(pl, p)), { kind: 'perp', from: p, foot }, { kind: 'dpp', p, plane: pl });
+    return length(ref, `d(${x.id}, (${shortFace(f)}))`, Math.abs(signedDist(pl, p)), { kind: 'perp', from: p, foot, side: dist(centroid(f.poly), foot) > 1e-6 ? centroid(f.poly) : f.poly[0]! }, { kind: 'dpp', p, plane: pl });
   }
   if (x.kind === 'point' && y.kind === 'line') {
     const p = pointPos(s, x.id)!;
     const l = lineById(s, y.id)!;
     const foot = footOnLine(p, l.a, sub(l.b, l.a));
     const le = lineEndsRef(s, l);
-    return length({ kind: 'dpl', p: x.id, line: le }, `d(${x.id}, ${lineName(s, l)})`, dist(p, foot), { kind: 'perp', from: p, foot }, { kind: 'dpl', p, line: asLine(l) });
+    return length({ kind: 'dpl', p: x.id, line: le }, `d(${x.id}, ${lineName(s, l)})`, dist(p, foot), { kind: 'perp', from: p, foot, side: dist(l.a, foot) > dist(l.b, foot) ? l.a : l.b }, { kind: 'dpl', p, line: asLine(l) });
   }
   if (x.kind === 'line' && y.kind === 'line') {
     const l1 = lineById(s, x.id)!;
@@ -956,6 +1005,7 @@ export interface BuildOptions {
  */
 export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outcome {
   let cur = s;
+  let existing: string | undefined;
   const group = s.doc.nextId;
   const fail = (why: Why): Outcome => ({ state: s, notice: { kind: 'toast', text: WHY_HINT[why as BuildWhy] ?? WHY_HINT.impossible } });
   /** Thêm một bước; trả mã vật (vật đã có nếu trùng) hoặc lí do không dựng được. */
@@ -968,7 +1018,10 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     if (!r.ok) return { why: r.why };
     if (r.v.kind === 'point') {
       const at = existingAt(cur, r.v.pos);
-      if (at) return { id: cur.ids.point.get(at.name)! };
+      if (at) {
+        existing = at.name;
+        return { id: cur.ids.point.get(at.name)! };
+      }
     }
     cur = derive({ ...cur, doc: made.doc, pending: [] });
     return { id: made.id };
@@ -990,7 +1043,10 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     if (opt.center) step({ t: 'centerOf', of: one.id });
   }
   const added = cur.doc.steps.slice(s.doc.steps.length);
-  if (!added.length) return { state: s, notice: msg('26') };
+  if (!added.length) {
+    if (existing === undefined) return { state: s, notice: msg('26') };
+    return { state: s, existing, notice: { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${existing}.` } };
+  }
   // một bước thì không cần nhóm
   if (added.length === 1) {
     const alone = { ...added[0]! };
