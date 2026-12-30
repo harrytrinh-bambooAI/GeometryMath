@@ -25,7 +25,7 @@ Bảy dạng đều hợp cả bốn loại câu, nên không dạng nào phải
 - Đã rà tay ý trùng giữa TS và TD rồi đổi câu bên TS. Hai bộ vẫn dùng chung một số hình quen thuộc; câu hỏi trên hình thì khác.
 - Một phần lời viết tắt, thiếu dấu hoặc rất ngắn, giống cách thầy cô gõ.
 - C.MC.NOI: đúng một nửa số lời ghi "chương trình cũ", nửa kia để trống.
-- `python3 -B kiem_ts.py` kiểm: số lượng, phân bố, lời nêu đúng loại câu, không mã dạng, không số đo viết bằng chữ số kèm đơn vị, không cặp nào giống nhau trên 80 % theo chữ (đã bỏ dấu), không 8 chữ liền nào trùng chữ sách. Script không kiểm được trùng về ý; phần đó do người rà.
+- `python3 -B kiem_loi_ts.py` kiểm: số lượng, phân bố, lời nêu đúng loại câu, không mã dạng, không số đo viết bằng chữ số kèm đơn vị, không cặp nào giống nhau trên 80 % theo chữ (đã bỏ dấu), không 8 chữ liền nào trùng chữ sách. Script không kiểm được trùng về ý; phần đó do người rà.
 
 ## 3. Chỗ phân vân (BA đã tự chọn, PO Mia có thể đổi)
 | Chỗ | Đã chọn | Độ tin cậy |

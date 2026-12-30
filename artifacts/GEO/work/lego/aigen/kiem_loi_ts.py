@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""K-GEOSOL321: kiểm bộ yêu cầu TD/TS. Chạy: python3 kiem_ts.py [td|all]. Không in lời yêu cầu TS (chỉ in mã)."""
+"""K-GEOSOL321: kiểm bộ yêu cầu TD/TS. Chạy: python3 kiem_loi_ts.py [td|all]. Không in lời yêu cầu TS (chỉ in mã)."""
 import json,sys,re,glob,os,difflib,collections,unicodedata
 A=os.path.dirname(os.path.abspath(__file__))
 SGK=os.environ.get('GEO_SGK','/Users/harry/IdeaProjects/GeometryMathSupport/artifacts/GEO/materials/input-raw/sgk')
