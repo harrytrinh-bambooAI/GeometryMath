@@ -1,4 +1,5 @@
 import type { ViewState } from './camera.ts';
+import { baseSolid, evaluate } from './doc.ts';
 import type { FigureState } from './model.ts';
 import type { RenderModel } from './render.ts';
 import type { ToolId } from './types.ts';
@@ -13,6 +14,15 @@ export { sceneHookEnabled } from './hookGate.ts';
  */
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const r6 = (n: number) => Math.round(n * 1e6) / 1e6;
+
+/** Mọi bước dựng, kể cả bước đang mất nghĩa (không vẽ nhưng vẫn còn trong tài liệu). */
+function steps(s: FigureState) {
+  const res = evaluate(s.doc, s.given);
+  return s.doc.steps.map(({ id, name, def }) => {
+    const r = res.get(id)!;
+    return { id, name, type: def.t, ok: r.ok, why: r.ok ? undefined : r.why };
+  });
+}
 
 export function snapshot(
   s: FigureState,
@@ -56,6 +66,9 @@ export function snapshot(
     selection: s.selection,
     pending: s.pending,
     lock: s.lock,
+    surfaces: (baseSolid(s.doc.base, s.given).surfaces ?? []).map((f) => ({ kind: f.kind, center: f.center.map(r6), radius: r6(f.radius) })),
+    steps: steps(s),
+    base: s.doc.base,
     ...extra,
   };
 }
