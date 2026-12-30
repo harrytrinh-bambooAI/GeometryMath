@@ -12,11 +12,7 @@ import {
   lerp,
   lineRelation,
   norm,
-  planarHull,
   planeFrom3,
-  planePolygonTrace,
-  planeSegment,
-  pointInPolygon3D,
   polygonPlane,
   samePlane,
   samePoint,
@@ -29,6 +25,7 @@ import {
 } from './geometry.ts';
 import { buildBase, type Base, type FaceKind, type FaceObj, type LineKind, type LineObj, type PointObj } from './base.ts';
 import { resolveMeasure, revealsHidden } from './measures.ts';
+import { planeShape } from './section.ts';
 import { VIEWER_MSG, VIEWER_TEXT, type ViewerMsgCode } from './messages.ts';
 import type { LockState, MeasureRef, ToolId, ViewerSolid } from './types.ts';
 
@@ -297,67 +294,6 @@ export function lineTap(s: FigureState, t: Target | null): Outcome {
   return intersectLines(s, first.id, t.id);
 }
 
-/**
- * Thiết diện của hình với mặt phẳng `pl` (soát E3 #8): nối các đoạn giao tuyến với từng mặt thành một vòng kín, nên đúng
- * cả với thiết diện lõm (lăng trụ đáy chữ L). Không nối được thành đúng một vòng (mặt phẳng chỉ chạm cạnh/đỉnh, hình
- * không kín, nhiều mảnh) hoặc vòng không chứa ba điểm đã chọn thì dùng bao lồi như trước (thiết diện hình lồi là lồi).
- */
-function sectionPolygon(s: FigureState, pl: Plane, through: Vec3[]): Vec3[] {
-  const hull = () => {
-    const cut = [...through];
-    for (const e of s.base.edges) {
-      const x = planeSegment(pl, e.a, e.b);
-      if (x) cut.push(x);
-    }
-    return planarHull(cut, pl.n);
-  };
-  const tol = 1e-7 * Math.max(1, s.base.radius);
-  const segs: Array<[Vec3, Vec3]> = [];
-  for (const f of s.base.faces) {
-    const fp = planeOfFace(f);
-    if (!fp) continue;
-    if (samePlane(fp, pl)) return hull();
-    for (const sg of planePolygonTrace(pl, f.poly)) {
-      if (dist(sg[0], sg[1]) <= tol) continue;
-      // cạnh chung của hai mặt nằm trong mặt phẳng: chỉ lấy một lần
-      if (segs.some((o) => (samePoint(o[0], sg[0], tol) && samePoint(o[1], sg[1], tol)) || (samePoint(o[0], sg[1], tol) && samePoint(o[1], sg[0], tol)))) continue;
-      segs.push(sg);
-    }
-  }
-  const loop = chainLoop(segs, tol);
-  if (!loop || loop.length < 3) return hull();
-  const inLoop = (p: Vec3) =>
-    pointInPolygon3D(p, loop) || loop.some((q, i) => distPointSegment(p, q, loop[(i + 1) % loop.length]!) <= tol * 10);
-  return through.every(inLoop) ? loop : hull();
-}
-/** Nối các đoạn thành một vòng kín duy nhất (mỗi đầu mút dùng đúng hai lần); bỏ đỉnh thẳng hàng. Không được: null. */
-function chainLoop(segs: Array<[Vec3, Vec3]>, tol: number): Vec3[] | null {
-  if (segs.length < 3) return null;
-  const rest = segs.slice(1);
-  const loop: Vec3[] = [segs[0]![0], segs[0]![1]];
-  while (rest.length) {
-    const tail = loop[loop.length - 1]!;
-    const i = rest.findIndex((sg) => samePoint(sg[0], tail, tol) || samePoint(sg[1], tail, tol));
-    if (i < 0) return null;
-    const [sg] = rest.splice(i, 1);
-    loop.push(samePoint(sg![0], tail, tol) ? sg![1] : sg![0]);
-  }
-  if (!samePoint(loop[0]!, loop[loop.length - 1]!, tol)) return null;
-  loop.pop();
-  for (let i = 0; i < loop.length; i++) for (let j = i + 1; j < loop.length; j++) if (samePoint(loop[i]!, loop[j]!, tol)) return null;
-  const out = loop.filter((p, i) => {
-    const prev = loop[(i + loop.length - 1) % loop.length]!;
-    const next = loop[(i + 1) % loop.length]!;
-    return !collinear(prev, p, next);
-  });
-  return out.length >= 3 ? out : null;
-}
-function distPointSegment(p: Vec3, a: Vec3, b: Vec3): number {
-  const d = sub(b, a);
-  const t = Math.max(0, Math.min(1, dot(sub(p, a), d) / Math.max(dot(d, d), 1e-30)));
-  return dist(p, add(a, scale(d, t)));
-}
-
 /** "Mặt phẳng" (BR-GEO-150): ba điểm không thẳng hàng; vẽ thiết diện và giao tuyến với các mặt của hình. */
 export function planeTap(s: FigureState, t: Target | null): Outcome {
   if (!t || t.kind !== 'point') return { state: { ...s, pending: [] } };
@@ -373,13 +309,9 @@ export function planeTap(s: FigureState, t: Target | null): Outcome {
   if (s.planes.some((p) => samePlane(planeFrom3(...(p.names.map((n) => pointPos(s, n)!) as [Vec3, Vec3, Vec3]))!, pl))) {
     return { state: { ...s, pending: [] } };
   }
-  const poly = sectionPolygon(s, pl, [a, b, c]);
-  const traces: Trace[] = [];
-  for (const f of s.base.faces) {
-    const fp = planeOfFace(f);
-    if (!fp || samePlane(fp, pl)) continue;
-    for (const [x, y] of planePolygonTrace(pl, f.poly)) traces.push({ id: `${id}∩${f.id}`, plane: id, face: f.id, a: x, b: y });
-  }
+  const shape = planeShape(pl, [a, b, c], s.base);
+  const poly = shape.poly;
+  const traces: Trace[] = shape.traces.map((t) => ({ id: `${id}∩${t.on}`, plane: id, face: t.on, a: t.a, b: t.b }));
   const plane = { id, label: `Mặt phẳng ${id}`, names, poly, traces };
   return { state: bump({ ...s, planes: [...s.planes, plane], pending: [] }), op: 'plane' };
 }
