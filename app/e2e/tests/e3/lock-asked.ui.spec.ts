@@ -142,9 +142,9 @@ async function pickOne(page: Page, what: Pick, k: 0 | 1, menu = false) {
   await expect.poll(accepted, { message: `công cụ chưa nhận ${JSON.stringify(what)}` }).toBe(true);
 }
 
-async function signIn(page: Page, request: APIRequestContext) {
+async function signIn(page: Page, request: APIRequestContext, p = P) {
   const r = await request.post(`${API}/dev/token`, {
-    data: { orgId: `${P}0001`, userId: `${P}0003`, role: 'STUDENT' },
+    data: { orgId: `${p}0001`, userId: `${p}0003`, role: 'STUDENT' },
   });
   expect(r.status()).toBe(200);
   const { token } = (await r.json()) as { token: string };
@@ -153,17 +153,18 @@ async function signIn(page: Page, request: APIRequestContext) {
       sessionStorage.setItem('geo.token', t);
       sessionStorage.setItem('geo.e1.me', m);
     },
-    [token, JSON.stringify({ role: 'STUDENT', userId: `${P}0003`, displayName: 'An' })] as const,
+    [token, JSON.stringify({ role: 'STUDENT', userId: `${p}0003`, displayName: 'An' })] as const,
   );
 }
 
 /** Nạp 15 bài khóa vào geo_e2e của lượt này (cổng theo scripts/env.sh như make e2e); đã nạp thì tệp SQL tự bỏ qua. */
 test.beforeAll(() => {
-  execFileSync(
-    'bash',
-    ['-c', 'source scripts/env.sh && "$PGBIN/psql" -h 127.0.0.1 -p "$GEO_PG_PORT" -U geo -d geo_e2e -v ON_ERROR_STOP=1 -q -f "$1"', 'h3d', path.resolve(import.meta.dirname, 'data/h3d_lock.sql')],
-    { cwd: path.resolve(import.meta.dirname, '../../..'), stdio: 'pipe' },
-  );
+  for (const sql of ['data/h3d_lock.sql', 'data/h3d_qc50.sql'])
+    execFileSync(
+      'bash',
+      ['-c', 'source scripts/env.sh && "$PGBIN/psql" -h 127.0.0.1 -p "$GEO_PG_PORT" -U geo -d geo_e2e -v ON_ERROR_STOP=1 -q -f "$1"', 'h3d', path.resolve(import.meta.dirname, sql)],
+      { cwd: path.resolve(import.meta.dirname, '../../..'), stdio: 'pipe' },
+    );
 });
 
 for (const c of CASES) {
@@ -290,11 +291,10 @@ for (const [n, at] of [[16, '0.4'], [28, '0.8']] as const) {
 }
 
 /**
- * K-GEOH3D43 L7: chuỗi trung điểm. "Trung điểm" không tính là chỗ tự đặt nên vẫn so giá trị; bấm 9 lần dựng được điểm
- * cách S đúng 307/512 · SO = 2,40 cm (đáp số HKN-16): ổ khoá bật. Đoán 2,5 (3 lần bấm) thì hiện số. Đang lộ: `test.fail`.
+ * K-GEOH3D43 L7 (đã sửa ở a8780749, luật tầng dựng): trung điểm của trung điểm (tầng ≥ 2) không so giá trị. Trước khi sửa,
+ * 9 lần bấm dựng được điểm cách S đúng 2,40 cm (đáp số HKN-16) thì ổ khoá bật, đoán 2,5 (3 lần bấm) thì hiện số.
  */
 test('HKN-16: chuỗi trung điểm trên SO không cho biết số em đoán có phải đáp số', async ({ page, request }) => {
-  test.fail(true, 'K-GEOH3D43 L7: trung điểm của trung điểm vẫn so giá trị với đáp số');
   test.setTimeout(90_000);
   await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
   await signIn(page, request);
@@ -323,7 +323,7 @@ test('HKN-16: chuỗi trung điểm trên SO không cho biết số em đoán c�
     expect((await snap(page)).measures[0]!.label.split('').sort().join('')).toBe(['S', last].sort().join(''));
     locked.push((await snap(page)).measures[0]!.hidden);
   }
-  expect(locked[1], `đoán 2,5 khoá=${locked[0]}, đoán 2,4 khoá=${locked[1]}`).toBe(locked[0]);
+  expect(locked, 'đoán 2,5 và đoán 2,4 đều khoá').toEqual([true, true]);
 });
 
 /**
@@ -355,3 +355,145 @@ test('HKN-03: nháp sửa tay (trung điểm đặt lệch 0,49) không làm hi�
   const m = (await snap(page)).measures[0]!;
   expect(m.hidden, `MA = ${await page.getByTestId(tid('viewer', 'measure', m.id)).textContent()}`).toBe(true);
 });
+
+/** K-GEOH3D50: bấm nút dựng như học sinh. `lines`: tên đoạn chạm thêm sau các điểm; có câu hỏi phụ thì lấy lựa chọn đầu. */
+async function act(page: Page, points: string[], id: string, lines: string[] = []) {
+  const size = async () => {
+    const s = await snap(page);
+    return s.points.length + s.edges.length;
+  };
+  const before = await size();
+  const button = page.getByTestId(`viewer-tool-${id}`);
+  // chỗ chạm trên đoạn có thể trúng một điểm hoặc đường khác đè lên: thử vài chỗ, kẹt nữa thì xoay hình
+  for (const [turn, at] of [0.3, 0.7, 0.15, 0.85, 0.3, 0.7].entries()) {
+    if (turn === 4) await drag(page, 70, 25);
+    await page.keyboard.press('Escape');
+    for (const p of points) await tapPoint(page, p);
+    for (const l of lines) await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes(l[0]!) && e.ends.includes(l[1]!))!.id, at);
+    if (await button.isVisible()) break;
+  }
+  await page.getByTestId(`viewer-tool-${id}`).click({ timeout: 5_000 });
+  const choice = page.getByTestId('viewer-tool-choice-0');
+  if (await choice.isVisible()) await choice.click();
+  await expect.poll(size, { message: `${id} ${points.join('')} ${lines.join(' ')}` }).toBeGreaterThan(before);
+  return (await snap(page)).points.at(-1)!.name;
+}
+
+/** Đo trên các điểm (2: độ dài, 3: góc), trả số đo vừa thêm và chữ trên nhãn. */
+async function measured(page: Page, names: string[]) {
+  const before = (await snap(page)).measures.length;
+  // bỏ mọi vật đang chọn (mặt cắt vừa tạo vẫn đang được chọn), bật công cụ đo rồi chạm
+  await page.keyboard.press('Escape');
+  while (await page.getByTestId('viewer-picked-0').isVisible()) await page.getByTestId('viewer-picked-0').click();
+  await tool(page, names.length === 2 ? 'length' : 'angle');
+  for (const p of names) await tapPoint(page, p);
+  await expect.poll(async () => (await snap(page)).measures.length, { message: `đo ${names.join('')}` }).toBe(before + 1);
+  const m = (await snap(page)).measures.at(-1)!;
+  return { hidden: m.hidden, text: (await page.getByTestId(tid('viewer', 'measure', m.id)).textContent())! };
+}
+
+/** `id` bắt đầu `3f`: bài của h3d_qc50.sql; còn lại là số đề HKN trong h3d_lock.sql. */
+async function openLocked(page: Page, request: APIRequestContext, id: string) {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
+  if (id === 'bg1') {
+    await openWorkspace(page, request);
+    expect((await snap(page)).lock).toBe('locked');
+    return;
+  }
+  await signIn(page, request, id.startsWith('3f') ? '00000000-0000-7000-8000-0000003f' : P);
+  await gotoWorkspace(page, id.startsWith('3f') ? `00000000-0000-7000-8000-0000003f03${id.slice(2)}` : `${P}03${id}`);
+  expect((await snap(page)).lock).toBe('locked');
+}
+
+/**
+ * K-GEOH3D50: chuỗi trung điểm, trọng tâm, đối xứng, hình chiếu, trung điểm trên hình của đề. Vật cuối ở tầng ≥ 2 nên
+ * số đo cùng loại đề hỏi khoá hết (trúng hay trật như nhau).
+ */
+for (const [id, code, kind] of [
+  ['bg1', 'HKG-01', 'angle'],
+  ['3f01', 'HKN-01', 'angle'],
+  ['03', 'HKN-03', 'length'],
+  ['05', 'HKN-05', 'length'],
+  ['09', 'HKN-09', 'length'],
+  ['08', 'HKN-08', 'length'],
+] as const) {
+  test(`${code}: chuỗi dựng nhiều bước không cho biết số đang đoán`, async ({ page, request }) => {
+    test.setTimeout(90_000);
+    await openLocked(page, request, id);
+    const m = await act(page, ['A', 'B'], 'mid');
+    await act(page, ['D', m], 'segment');
+    const k = await act(page, ['C', 'D', m], 'tricenter');
+    const n = await act(page, [k, m], 'mirror');
+    // hình chiếu chỉ bấm được ổn định trên HKN-03 (đề khác: điểm đè lên cạnh); phép chiếu ở mức mô hình đã vét
+    const h = code === 'HKN-03' ? await act(page, [n], 'foot', ['AB']) : n;
+    const g = await act(page, [h, 'S'], 'mid');
+    for (const names of kind === 'angle' ? [[g, 'A', 'D'], [k, 'S', 'A'], [n, 'A', 'D']] : [[g, 'A'], [n, 'C'], [g, 'S']]) {
+      const got = await measured(page, names);
+      expect([got.hidden, /\d/.test(got.text)], `${names.join('')} ${got.text}`).toEqual([true, false]);
+    }
+    expect(await page.locator('body').innerHTML(), 'trang không chứa đáp số').not.toContain(answers.get(code) ?? '45°');
+  });
+}
+
+/**
+ * K-GEOH3D50 L8: đại lượng KHÁC trên hình có giá trị đúng bằng đáp số thì bị khoá kèm câu "Đây là đại lượng đề hỏi".
+ * HKG-01 hỏi góc SD với đáy (45°): đo góc BAC của đáy vuông là thấy khoá, góc ABC thì hiện. HKN-14 hỏi SO = a√2/2:
+ * đo AO trên đáy thì khoá, đường chéo AC thì hiện. Đang lộ: `test.fail`.
+ */
+for (const [id, code, hit, miss] of [
+  ['bg1', 'HKG-01', ['B', 'A', 'C'], ['A', 'B', 'C']],
+  ['3f14', 'HKN-14', ['A', 'O'], ['A', 'C']],
+] as const) {
+  test(`${code}: ổ khoá trên đại lượng khác không mách đáp số`, async ({ page, request }) => {
+    test.fail(true, 'K-GEOH3D50 L8: số đo tầng 0, 1 trùng giá trị đáp số bị khoá, số khác thì hiện');
+    await openLocked(page, request, id);
+    const other = await measured(page, [...miss]);
+    expect(other.hidden).toBe(false);
+    const same = await measured(page, [...hit]);
+    expect(same.hidden, `${hit.join('')} ${same.text}, ${miss.join('')} ${other.text}`).toBe(other.hidden);
+  });
+}
+
+/** K-GEOH3D50: mặt cắt. Dời, nghiêng, tên thiết diện, đo đỉnh thiết diện, thuộc tính `aria-*`: không chỗ nào mang đáp số. */
+for (const [id, code] of [['3f14', 'HKN-14'], ['16', 'HKN-16']] as const) {
+  test(`${code}: mặt cắt dời, nghiêng, đo đỉnh thiết diện không lộ đáp số`, async ({ page, request }) => {
+    await openLocked(page, request, id);
+    const had = (await snap(page)).points.map((p) => p.name);
+    await page.keyboard.press('Escape');
+    await page.getByTestId('viewer-tool-cut').click({ timeout: 8_000 });
+    const bar = page.getByTestId('viewer-cut');
+    await expect(bar).toBeVisible();
+    for (const [at, tilt] of [['50', '0'], ['30', '15'], ['70', '-20']]) {
+      await page.getByTestId('viewer-cut-position').fill(at!);
+      await page.getByTestId('viewer-cut-tilt-u').fill(tilt!);
+      const corners = (await snap(page)).points.map((p) => p.name).filter((x) => !had.includes(x));
+      expect(corners.length, 'có đỉnh thiết diện mới').toBeGreaterThan(1);
+      const attrs = await bar.evaluate((el) => [...el.querySelectorAll('*')].flatMap((x) => [...x.attributes].map((a) => a.value)).join(' '));
+      expect(`${await bar.textContent()} ${attrs}`, 'thanh mặt cắt').not.toContain(answers.get(code)!);
+      console.log(`${code} ${at}% ${tilt}°: ${await bar.textContent()}`);
+    }
+    const corners = (await snap(page)).points.map((p) => p.name).filter((x) => !had.includes(x));
+    const got = await measured(page, [corners.at(-1)!, 'C']);
+    expect(got.hidden, `${corners.at(-1)}C ${got.text}`).toBe(true);
+    expect(await page.locator('body').innerHTML()).not.toContain(answers.get(code)!);
+  });
+}
+
+/** K-GEOH3D50: mặt cong. Điểm trên mặt, đường sinh, tiếp tuyến, mặt tiếp xúc, đo góc và đường sinh trên đề nón. */
+for (const [id, code] of [['3f47', 'HKN-47'], ['3f48', 'HKN-48']] as const) {
+  test(`${code}: điểm trượt và phép mặt cong không cho biết số đang đoán`, async ({ page, request }) => {
+    await openLocked(page, request, id);
+    await page.keyboard.press('Escape');
+    const size = async () => (await snap(page)).points.length;
+    const n = await size();
+    await tool(page, 'on-surface');
+    await expect.poll(size).toBe(n + 1);
+    const p = (await snap(page)).points.at(-1)!.name;
+    for (const names of [['S', p, 'O'], ['O', 'S', p], [p, 'O', 'S']]) {
+      const got = await measured(page, names);
+      expect([got.hidden, /\d/.test(got.text)], `${names.join('')} ${got.text}`).toEqual([true, false]);
+    }
+    const slant = await measured(page, ['S', p]);
+    expect(slant.hidden, 'độ dài không cùng loại với góc đề hỏi').toBe(false);
+  });
+}
