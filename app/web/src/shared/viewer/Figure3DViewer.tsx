@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ReactNode, PointerEvent as RPointerEvent } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import type { ReactNode, PointerEvent as RPointerEvent, Ref } from 'react';
 import { tid } from '../testid.ts';
 import { DEFAULT_VIEW, faceView, panBy, rotateBy, twoFinger, zoomAround, type ViewState } from './camera.ts';
 import { ViewControls } from './ViewControls.tsx';
 import { add, dot, norm, scale, sub, unit, type Vec3 } from './geometry.ts';
 import { VIEWER_MSG, VIEWER_TEXT } from './messages.ts';
 import type { Doc } from './doc.ts';
-import { commit as record, startHistory, type History } from './history.ts';
+import { commit as record, redo, startHistory, undo, type History } from './history.ts';
 import {
   addPointOn,
   allFaces,
@@ -17,17 +17,19 @@ import {
   sameSolid,
   setLock,
   toggleAxes,
+  withDoc,
   type FigureState,
   type Measure,
   type Notice,
   type Outcome,
 } from './model.ts';
-import { pick } from './pick.ts';
+import { pick, POINT_RADIUS } from './pick.ts';
 import { CurveTraces, path, SurfaceBodies, SurfaceEdges } from './SurfaceLayer.tsx';
 import { buildRender, type P2, type RenderModel } from './render.ts';
 import { overlayShapes, overlaySnapshot, SolutionOverlay, type ViewerOverlay } from './overlay.tsx';
 import { TOOL_EVENT_CODE, type LockState, type ToolId, type ViewerSolid } from './types.ts';
 import './viewer.css';
+import { cancelDrag, dragTo, endDrag, handles, startDrag, type Drag, type DragOptions } from './drag.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 
 /**
@@ -65,6 +67,17 @@ export interface Figure3DViewerProps {
   /** Tiền tố data-testid (mặc định 'viewer'). */
   testId?: string;
   className?: string;
+  /**
+   * Cho kéo đỉnh: 'keep' đổi kích thước mà giữ tính chất của hình, 'free' kéo tự do. Mặc định tắt (bài còn khóa chỉ
+   * kéo được điểm tự đặt); màn hình mẫu bật.
+   */
+  dragVertices?: DragOptions['vertices'];
+  /** Cho thanh công cụ bên ngoài gọi hoàn tác, làm lại. */
+  historyRef?: Ref<ViewerHistory>;
+}
+export interface ViewerHistory {
+  undo: () => void;
+  redo: () => void;
 }
 
 const MAIN_PHONE: ReadonlySet<string> = new Set(['select', 'point', 'line', 'plane', 'angle', 'reset']);
@@ -90,6 +103,8 @@ export function Figure3DViewer({
   overlays,
   testId = 'viewer',
   className,
+  dragVertices,
+  historyRef,
 }: Figure3DViewerProps) {
   const T = useCallback((...parts: Array<string | number>) => tid(testId, ...parts), [testId]);
   const [fig, setFig] = useState<FigureState>(() => initialState(solid, lock));
@@ -117,6 +132,10 @@ export function Figure3DViewer({
   const toastTimer = useRef<number | undefined>(undefined);
 
   const figL = useMemo(() => setLock(fig, lock), [fig, lock]);
+  // ---------------------------------------------------------------- kéo (drag.ts): chỉ ở công cụ Chọn và Xoay tự do
+  const drag = useRef<Drag | null>(null);
+  const canDrag = !readOnly && (tool === 'free' || tool === 'select');
+  const grips = useMemo(() => (canDrag ? handles(figL, { vertices: dragVertices }) : []), [figL, canDrag, dragVertices]);
   const rm = useMemo<RenderModel | null>(
     () => (size.w > 0 && size.h > 0 ? buildRender(figL, view, size.w, size.h) : null),
     [figL, view, size],
@@ -146,9 +165,10 @@ export function Figure3DViewer({
     shapes: ReturnType<typeof overlayShapes>;
     highlight?: ViewerHighlight;
     past: History<Doc>;
+    grips: string[];
   }>(null);
   useEffect(() => {
-    hookData.current = { fig: figL, rm, view, tool, opCount, menu, shapes, highlight, past };
+    hookData.current = { fig: figL, rm, view, tool, opCount, menu, shapes, highlight, past, grips };
   });
   useEffect(() => {
     // Điều kiện viết trực tiếp (không qua hàm) + import động: bản production thay hằng false, Vite bỏ cả nhánh và
@@ -166,6 +186,7 @@ export function Figure3DViewer({
           ready: true,
           opCount: d.opCount,
           history: { back: d.past.past.length, forward: d.past.future.length },
+          handles: d.grips,
           pointMenu: d.menu ? { line: d.menu.lineId, t: d.menu.t } : null,
           solution: overlaySnapshot(d.rm, d.shapes, d.highlight, { left: r.left, top: r.top }),
         });
@@ -199,6 +220,15 @@ export function Figure3DViewer({
     },
     [notify, onToolEvent],
   );
+
+  const step = (move: typeof undo) => {
+    const next = move(past);
+    if (next === past) return;
+    setPast(next);
+    setFig((s) => withDoc(s, next.present));
+    setMenu(null);
+  };
+  useImperativeHandle(historyRef, () => ({ undo: () => step(undo), redo: () => step(redo) }));
 
   // ---------------------------------------------------------------- chạm theo công cụ
   const onTap = useCallback(
@@ -239,6 +269,28 @@ export function Figure3DViewer({
     const r = svgRef.current!.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
+  /** Đặt tay đúng vòng tròn (trong bán kính chạm) thì nắm điểm đó; chỗ khác vẫn là xoay. */
+  const grab = (model: RenderModel, p: { x: number; y: number }): Drag | null => {
+    const near = model.points
+      .filter((q) => grips.includes(q.name))
+      .map((q) => ({ name: q.name, d: Math.hypot(q.x - p.x, q.y - p.y) }))
+      .filter((q) => q.d <= POINT_RADIUS)
+      .sort((a, b) => a.d - b.d)[0];
+    return near ? startDrag(figL, near.name, p.x, p.y, { view, width: size.w, height: size.h }, { vertices: dragVertices }) : null;
+  };
+  const dropDrag = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || d.state === d.from) return;
+    setFig(cancelDrag(d));
+    setView(d.ctx.view);
+  };
+  /** Một lần kéo: một bước lịch sử, một sự kiện thao tác. */
+  const finishDrag = (d: Drag) => {
+    const out = endDrag(d);
+    setView({ ...d.ctx.view, panX: d.ctx.view.panX + out.pan.x, panY: d.ctx.view.panY + out.pan.y });
+    commit(out);
+  };
   const onPointerDown = (e: RPointerEvent<SVGSVGElement>) => {
     setViewsOpen(false);
     const p = local(e);
@@ -249,8 +301,10 @@ export function Figure3DViewer({
       /* sự kiện giả lập không có con trỏ thật */
     }
     if (ptrs.current.size === 1) {
+      drag.current = canDrag && rm && e.button === 0 && !e.shiftKey ? grab(rm, p) : null;
       gesture.current = { sx: p.x, sy: p.y, moved: false, multi: false, pan: e.button === 2 || e.shiftKey, lastDist: 0, lastMid: p };
     } else if (gesture.current) {
+      dropDrag(); // ngón thứ hai: trả vật về chỗ cũ, chuyển sang thu phóng
       gesture.current.multi = true;
       const [a, b] = [...ptrs.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
       gesture.current.lastDist = Math.hypot(a.x - b.x, a.y - b.y);
@@ -278,6 +332,15 @@ export function Figure3DViewer({
     if (g.multi) return;
     if (!g.moved && Math.hypot(p.x - g.sx, p.y - g.sy) < 6) return;
     g.moved = true;
+    const d = drag.current;
+    if (d) {
+      const next = dragTo(d, p.x, p.y);
+      if (next.blocked && !d.blocked) notify({ kind: 'toast', text: VIEWER_TEXT.hardDirection });
+      drag.current = next;
+      setFig(next.state);
+      setView({ ...next.ctx.view, panX: next.ctx.view.panX + next.pan.x, panY: next.ctx.view.panY + next.pan.y });
+      return;
+    }
     const dx = p.x - prev.x;
     const dy = p.y - prev.y;
     setView((v) => (g.pan ? panBy(v, dx, dy, size.w, size.h) : rotateBy(v, dx, dy)));
@@ -287,6 +350,9 @@ export function Figure3DViewer({
     const had = ptrs.current.delete(e.pointerId);
     if (ptrs.current.size > 0) return;
     gesture.current = null;
+    if (e.type === 'pointercancel') dropDrag();
+    else if (drag.current && g?.moved) finishDrag(drag.current);
+    drag.current = null;
     if (!had || !g || g.moved || g.multi || e.button === 2 || e.type === 'pointercancel') return;
     const p = local(e);
     onTap(p.x, p.y);
@@ -354,6 +420,13 @@ export function Figure3DViewer({
           onContextMenu={(e) => e.preventDefault()} // chuột phải kéo là dời khung
         >
           {rm && <Scene rm={rm} fig={figL} sel={sel} hl={hl} T={T} />}
+          {rm &&
+            rm.points
+              .filter((p) => grips.includes(p.name))
+              .map((p) => (
+                // vòng tròn quanh điểm kéo được; không chắn chạm
+                <circle key={p.name} cx={p.x} cy={p.y} r={11} fill="none" stroke="var(--pur)" strokeWidth={2} pointerEvents="none" data-testid={T('handle', p.name)} />
+              ))}
           {rm && shapes.length > 0 && <SolutionOverlay rm={rm} shapes={shapes} T={T} />}
         </svg>
         {banner && (
@@ -378,7 +451,7 @@ export function Figure3DViewer({
           onFace={face ? () => setView((v) => faceView(v, face.poly, fig.base.center)) : undefined}
           T={T}
         />
-        <Chips solid={solid} measures={figL.measures} T={T} />
+        <Chips solid={solid} stale={figL.doc.base.k !== 'given'} measures={figL.measures} T={T} />
         {toast && (
           <div className="gv-toast" role="status" data-testid={T('toast')} data-code={toast.code ? `MSG-GEO-${toast.code}` : ''}><Icon name="info" />
             {toast.text}
@@ -483,12 +556,13 @@ function ToolButton(props: {
   );
 }
 
-function Chips({ solid, measures, T }: { solid: ViewerSolid; measures: Measure[]; T: (...p: Array<string | number>) => string }) {
+/** `stale`: hình đã đổi so với đề nên dữ kiện của đề gạch ngang. */
+function Chips({ solid, stale, measures, T }: { solid: ViewerSolid; stale: boolean; measures: Measure[]; T: (...p: Array<string | number>) => string }) {
   if (!solid.chips?.length && !measures.length) return null;
   return (
     <div className="gv-chips" data-testid={T('chips')}>
       {(solid.chips ?? []).map((c) => (
-        <span key={c} className="gv-chip" data-testid={T('chip', c)}>
+        <span key={c} className="gv-chip" data-testid={T('chip', c)} style={stale ? { textDecoration: 'line-through' } : undefined}>
           {c}
         </span>
       ))}

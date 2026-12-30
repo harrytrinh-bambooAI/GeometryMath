@@ -10,6 +10,7 @@ export type ViewerMsgCode = keyof typeof VIEWER_MSG;
 
 /** Câu không có mã trong từ điển (hướng dẫn thao tác, không phải lỗi nghiệp vụ). */
 export const VIEWER_TEXT = {
+  hardDirection: 'Hướng này khó kéo. Em xoay hình một chút rồi kéo tiếp.',
   unknownAsked: 'Chưa xác định được đại lượng đề hỏi nên số đo được giữ kín đến khi lời giải mở.',
   parallel: 'Hai đường thẳng này song song nên không có giao điểm.',
   pickTwoPoints: 'Chạm điểm thứ hai để vẽ đoạn, hoặc chạm hai đường để tìm giao điểm.',

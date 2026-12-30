@@ -76,7 +76,7 @@ export function TemplateFigurePage() {
         <h2>Hình mẫu</h2>
       </header>
       <div className="e3-main">
-        <Figure3DViewer solid={solid} lock="open" className="e3-viewer" />
+        <Figure3DViewer key={code} solid={solid} lock="open" className="e3-viewer" dragVertices="keep" />
       </div>
     </div>
   );
