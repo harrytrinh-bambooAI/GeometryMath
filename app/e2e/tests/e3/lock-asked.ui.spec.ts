@@ -56,7 +56,8 @@ const CASES: Case[] = [
   { n: 28, asked: [ln('A', 'A′'), ln('B', 'D')], label: 'd(AA′, BD)', control: { points: ['B', 'D'], text: /= 5 cm$/ } },
   { n: 32, asked: [pt('A'), pl('A′', 'B', 'C')], label: 'd(A, (BCA′))' },
   { n: 33, asked: [ln('A', 'A′'), ln('B', 'C')], label: 'd(AA′, BC)' },
-  { n: 36, asked: [pt('A'), pl('A′', 'B', 'C')], label: 'd(A, (BCA′))', control: { points: ['B', 'C'], text: /= (a√2|1,41)$/ } }, // lăng trụ đáy vuông: bộ xem hiện số thập phân, không theo a
+  // đối chứng đo B′C′ (= BC): trên iPad (WebKit) thẻ dữ kiện ở góc trái dưới đè lên đỉnh B nên chạm B không ăn
+  { n: 36, asked: [pt('A'), pl('A′', 'B', 'C')], label: 'd(A, (BCA′))', control: { points: ['B′', 'C′'], text: /= a√2$/ } },
 ];
 
 /** 'd(SD, AB)' và 'd(AB, SD)' là một đại lượng. */
