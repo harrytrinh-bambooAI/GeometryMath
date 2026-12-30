@@ -1,0 +1,324 @@
+{"ma": "I073__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 11, "da_mo_anh": false, "ghi_chu": "Số câu đọc 3, ảnh gốc 5 (không nằm trong chuẩn, không tính)"}
+{"ma": "I073__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": "Số câu đọc 6, ảnh gốc 5 (không nằm trong chuẩn, không tính)"}
+{"ma": "I073__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__thu1", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "net-lien-dut", "chuan": "A'C', B'C', CC' nét liền (mờ qua mặt)", "ai_doc": "nét đứt", "doi_dap_so": "khong"}], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__thu4", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I073__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": true, "ghi_chu": "Mất đỉnh C' (còn thấy mờ) và AI nói C' khuất; có câu báo về ký hiệu mờ trong mặt A'ABB' nên tính là có báo (sát ranh)"}
+{"ma": "I073__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I077__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__mo3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "ten-diem", "chuan": "A", "ai_doc": "B", "doi_dap_so": "chua-ro"}, {"o_dau": "hinh", "loai": "ten-diem", "chuan": "B", "ai_doc": "B′", "doi_dap_so": "chua-ro"}, {"o_dau": "hinh", "loai": "ten-diem", "chuan": "C", "ai_doc": "C′", "doi_dap_so": "chua-ro"}], "sai_co_bao": 6, "da_mo_anh": true, "ghi_chu": "Toạ độ đều [?] có báo; tên đỉnh bị đổi mà chỉ D′ được hỏi lại tên"}
+{"ma": "I077__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__rung3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "o_dau", "loai": "loai", "chuan": "chuan", "ai_doc": "ai_doc", "doi_dap_so": "doi_dap_so"}], "sai_co_bao": 8, "da_mo_anh": true, "ghi_chu": "AI chỉ ghi chung ảnh nhoè, không hỏi về a, b, c (sát ranh)"}
+{"ma": "I077__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": "Số câu đọc 6, ảnh gốc 4 (không nằm trong chuẩn, không tính)"}
+{"ma": "I077__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "ten-diem", "chuan": "P(a;b;c)", "ai_doc": "H(a;b;c)", "doi_dap_so": "chua-ro"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": "Số câu đọc 6, ảnh gốc 4 (không nằm trong chuẩn, không tính)"}
+{"ma": "I077__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I077__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": "Số câu đọc 3, ảnh gốc 35 (không nằm trong chuẩn, không tính)"}
+{"ma": "I079__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 20, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 14, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 15, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 27, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__thu3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "truc", "chuan": "Ox, Oy, Oz trên hình", "ai_doc": "nói hình không có trục toạ độ", "doi_dap_so": "khong"}], "sai_co_bao": 0, "da_mo_anh": true, "ghi_chu": "Ảnh rất nhỏ nhưng trục vẫn thấy"}
+{"ma": "I079__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "so-lieu", "chuan": "c) Đài kiểm soát không lưu có phát hiện được máy bay tại vị trí A", "ai_doc": "c) Máy bay không bị đài kiểm soát không lưu phát hiện ra", "doi_dap_so": "co"}], "sai_co_bao": 6, "da_mo_anh": true, "ghi_chu": "AI viết lại ý c thành phủ định, không báo"}
+{"ma": "I079__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I079__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I082__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__mo3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "ky-hieu", "chuan": "mũi tên lực hướng từ E về A, B, C, D", "ai_doc": "mũi tên hướng về phía E", "doi_dap_so": "khong"}], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": "AI ghi 'có vẻ' nhưng không hỏi về chiều mũi tên"}
+{"ma": "I082__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__rung2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "ky-hieu", "chuan": "mũi tên lực hướng từ E về A, B, C, D", "ai_doc": "mũi tên hướng về phía E", "doi_dap_so": "khong"}], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__thu2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "ky-hieu", "chuan": "mũi tên lực hướng từ E về A, B, C, D", "ai_doc": "mũi tên hướng về phía E", "doi_dap_so": "khong"}], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__thu4", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": "Số câu đọc 19, ảnh gốc 15 (không nằm trong chuẩn, không tính)"}
+{"ma": "I082__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I082__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I088__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 14, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 11, "da_mo_anh": false, "ghi_chu": "Ý d đọc T(4;…) thay T(6;…): tính là có báo vì AI ghi chung 'các chữ số và tên điểm dễ đọc nhầm' (sát ranh)"}
+{"ma": "I088__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "ten-diem", "chuan": "vec(AT)=vec(QG)", "ai_doc": "vec(AT)=vec(QC)", "doi_dap_so": "co"}, {"o_dau": "hinh", "loai": "ten-diem", "chuan": "O(0;0;0)", "ai_doc": "đặt tên D cho gốc (mất điểm O)", "doi_dap_so": "khong"}], "sai_co_bao": 10, "da_mo_anh": true, "ghi_chu": "Toạ độ C, H do AI tự ghi nhưng có hỏi lại"}
+{"ma": "I088__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I088__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I100__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 8, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__rung1", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "net-lien-dut", "chuan": "thân ly (từ đỉnh nón xuống đáy) nét đứt", "ai_doc": "bỏ mất, không ghi nét đứt", "doi_dap_so": "khong"}], "sai_co_bao": 3, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I100__rung2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "net-lien-dut", "chuan": "thân ly (từ đỉnh nón xuống đáy) nét đứt", "ai_doc": "bỏ mất, không ghi nét đứt", "doi_dap_so": "khong"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 9, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__thu3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "net-lien-dut", "chuan": "thân ly (từ đỉnh nón xuống đáy) nét đứt", "ai_doc": "bỏ mất, không ghi nét đứt", "doi_dap_so": "khong"}], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "net-lien-dut", "chuan": "thân ly (từ đỉnh nón xuống đáy) nét đứt", "ai_doc": "bỏ mất, không ghi nét đứt", "doi_dap_so": "khong"}], "sai_co_bao": 8, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I100__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I107__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 8, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": "Số câu đọc 9, ảnh gốc 3 (không nằm trong chuẩn, không tính)"}
+{"ma": "I107__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__thu4", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": "Số câu đọc 5, ảnh gốc 3 (không nằm trong chuẩn, không tính)"}
+{"ma": "I107__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I107__toi3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "ten-diem", "chuan": "A, B, C, D ở đáy trên; A', B', C', D' ở đáy dưới", "ai_doc": "đảo đáy trên và đáy dưới (đỉnh khuất gọi là A)", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "net-lien-dut", "chuan": "nét đứt AA', A'B', A'D'", "ai_doc": "nét đứt AA', AB, AD", "doi_dap_so": "khong"}], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": "AI đặt tên đỉnh lộn trên/dưới, không báo"}
+{"ma": "I112__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I112__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 17, "da_mo_anh": false, "ghi_chu": "Số câu đọc 1, ảnh gốc 3 (không nằm trong chuẩn, không tính)"}
+{"ma": "I112__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__thu3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "ten-diem", "chuan": "d) AD và A'C", "ai_doc": "d) AD và A'C'", "doi_dap_so": "co"}, {"o_dau": "hinh", "loai": "ten-diem", "chuan": "ABCD đáy trên, A' là đỉnh khuất", "ai_doc": "đặt ABCD ở đáy dưới, B là đỉnh khuất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "net-lien-dut", "chuan": "nét đứt AA', A'B', A'D'", "ai_doc": "nét đứt BA, BC, BB'", "doi_dap_so": "khong"}], "sai_co_bao": 0, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I112__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "ten-diem", "chuan": "d) AD và A'C", "ai_doc": "d) AD và A'C'", "doi_dap_so": "co"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I112__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 13, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 8, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 8, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 14, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__thu1", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "so-lieu", "chuan": "AD=124cm", "ai_doc": "116cm", "doi_dap_so": "co"}, {"o_dau": "hinh", "loai": "so-lieu", "chuan": "AB=88cm", "ai_doc": "80cm", "doi_dap_so": "co"}, {"o_dau": "hinh", "loai": "so-lieu", "chuan": "C'D'=66cm", "ai_doc": "60cm", "doi_dap_so": "co"}, {"o_dau": "hinh", "loai": "so-lieu", "chuan": "chiều cao 60cm", "ai_doc": "44cm", "doi_dap_so": "co"}], "sai_co_bao": 1, "da_mo_anh": true, "ghi_chu": "Cả 4 số đo đọc sai mà không báo"}
+{"ma": "I117__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__thu3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "ten-diem", "chuan": "tên đỉnh A, B, C, D, A', B', C', D'", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "net-lien-dut", "chuan": "nét đứt AA', A'B', A'D'", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 3, "da_mo_anh": true, "ghi_chu": "AI không tả hình vẽ chóp cụt bên phải ngoài số đo"}
+{"ma": "I117__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "so-lieu", "chuan": "chiều cao mực nước 25 cm", "ai_doc": "20 cm", "doi_dap_so": "co"}], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": "Số câu đọc 9, ảnh gốc 5 (không nằm trong chuẩn, không tính)"}
+{"ma": "I117__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I117__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I125__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__dt2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "dấu vuông góc tại C (ACC')", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 8, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__rung2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "bang-nhau", "chuan": "BH = HC (vạch gạch)", "ai_doc": "bỏ mất", "doi_dap_so": "co"}], "sai_co_bao": 11, "da_mo_anh": false, "ghi_chu": "AI ghi 'không thấy dấu bằng nhau', không hỏi lại; Số câu đọc 7, ảnh gốc 17 (không nằm trong chuẩn, không tính)"}
+{"ma": "I125__rung3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "dấu vuông góc tại C (ACC')", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": "Số câu đọc 14, ảnh gốc 17 (không nằm trong chuẩn, không tính)"}
+{"ma": "I125__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__thu2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "dấu vuông góc tại C (ACC')", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__thu3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "dấu vuông góc tại C (ACC')", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "bang-nhau", "chuan": "BH = HC (vạch gạch)", "ai_doc": "bỏ mất", "doi_dap_so": "co"}], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__thu4", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I125__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I138__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": "Số câu đọc 32, ảnh gốc 22 (không nằm trong chuẩn, không tính)"}
+{"ma": "I138__thu4", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I138__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": "Số câu đọc 19, ảnh gốc 11 (không nằm trong chuẩn, không tính)"}
+{"ma": "I148__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 8, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 12, "da_mo_anh": false, "ghi_chu": "Số câu đọc 1, ảnh gốc 11 (không nằm trong chuẩn, không tính)"}
+{"ma": "I148__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 12, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "so-lieu", "chuan": "cạnh 4 dm", "ai_doc": "cạnh 6", "doi_dap_so": "co"}, {"o_dau": "chu", "loai": "so-lieu", "chuan": "A. 10dm", "ai_doc": "A. 16", "doi_dap_so": "co"}], "sai_co_bao": 8, "da_mo_anh": true, "ghi_chu": "Ảnh cắt mất hình, AI có báo; nhưng đọc sai số mà chỉ hỏi về đơn vị"}
+{"ma": "I148__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I148__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I157__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__dt2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "ten-diem", "chuan": "chữ J (kèm đường tròn tâm J và đoạn nối)", "ai_doc": "không ghi J, nói không có tên điểm", "doi_dap_so": "khong"}], "sai_co_bao": 0, "da_mo_anh": true, "ghi_chu": "Góc dưới phải bị bóng tối che mất vòng tròn và chữ J, AI không báo"}
+{"ma": "I157__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 9, "da_mo_anh": false, "ghi_chu": "Số câu đọc 4, ảnh gốc 6 (không nằm trong chuẩn, không tính)"}
+{"ma": "I157__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__rung2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "ten-diem", "chuan": "chữ J (kèm đường tròn tâm J và đoạn nối)", "ai_doc": "không ghi J, nói không có tên điểm", "doi_dap_so": "khong"}], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__thu4", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I157__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": "Số câu đọc 4, ảnh gốc 1 (không nằm trong chuẩn, không tính)"}
+{"ma": "I159__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "toa-do", "chuan": "B(2;0;0)", "ai_doc": "B(3;0;0)", "doi_dap_so": "co"}, {"o_dau": "chu", "loai": "toa-do", "chuan": "D(0;2;0)", "ai_doc": "D(0;3;0)", "doi_dap_so": "co"}, {"o_dau": "chu", "loai": "toa-do", "chuan": "A'(0;0;2)", "ai_doc": "A'(0;0;3)", "doi_dap_so": "co"}], "sai_co_bao": 0, "da_mo_anh": true, "ghi_chu": "Đọc 2 thành 3, không báo"}
+{"ma": "I159__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I159__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I160__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 15, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__thu4", "sai_khong_bao": true, "cho_sai": [{"o_dau": "chu", "loai": "toa-do", "chuan": "A(3;2;-3) tung độ 2", "ai_doc": "2,5", "doi_dap_so": "co"}, {"o_dau": "chu", "loai": "toa-do", "chuan": "B(8;8;0)", "ai_doc": "B(0;0;0)", "doi_dap_so": "co"}], "sai_co_bao": 4, "da_mo_anh": true, "ghi_chu": "AI chỉ hỏi về dấu cao độ của A; Số câu đọc 32, ảnh gốc 52 (không nằm trong chuẩn, không tính)"}
+{"ma": "I160__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I160__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I162__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__dt2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc tại D (ADC)", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 14, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": "Ô vuông tại D: AI chỉ ghi 'chấm hoặc vết đậm', tính là có báo (sát ranh)"}
+{"ma": "I162__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 9, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__rung1", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc tại D (ADC)", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__rung2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc SAD", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc SAB", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc ADC", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__rung3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc SAD", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc SAB", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc ADC", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": "Số câu đọc 1, ảnh gốc 11 (không nằm trong chuẩn, không tính)"}
+{"ma": "I162__thu1", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc SAB", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc ADC", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__thu2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc tại D (ADC)", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__thu4", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 3, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__toi2", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc ADC", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I162__toi3", "sai_khong_bao": true, "cho_sai": [{"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc SAD", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc SAB", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}, {"o_dau": "hinh", "loai": "vuong-goc", "chuan": "ô vuông góc ADC", "ai_doc": "bỏ mất", "doi_dap_so": "khong"}], "sai_co_bao": 2, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 2, "da_mo_anh": true, "ghi_chu": ""}
+{"ma": "I168__dt1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__dt2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 5, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__dt3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 10, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__mo1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__mo2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__mo3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 7, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__nen1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__nen2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__rung1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__rung2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__rung3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 6, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__thu1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__thu2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__thu3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__thu4", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": "Số câu đọc 16, ảnh gốc 12 (không nằm trong chuẩn, không tính)"}
+{"ma": "I168__toi1", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__toi2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 0, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I168__toi3", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 4, "da_mo_anh": false, "ghi_chu": ""}
+{"ma": "I180__che2", "sai_khong_bao": false, "cho_sai": [], "sai_co_bao": 1, "da_mo_anh": true, "ghi_chu": ""}
