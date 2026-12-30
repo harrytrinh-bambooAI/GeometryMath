@@ -149,3 +149,13 @@ test('đăng xuất xóa mọi nháp; em khác đăng nhập thì xóa nháp c�
   purgeDrafts(null, st);
   assert.deepEqual([...st.m.keys()], ['geo.theme']);
 });
+
+test('mở lại rồi đo tiếp: mã số đo mới không trùng mã đã lưu, kể cả số lớn', () => {
+  const doc = measured('open').doc;
+  const late: Doc = { ...doc, steps: doc.steps.map((s) => ({ ...s, name: 'm120' })) };
+  const st = memory();
+  assert.equal(saveDraft('u1', 'bai1', solid(), late, st), true);
+  const back = restoreFigure(initialState(solid(), 'open'), loadDraft('u1', 'bai1', solid(), st)!);
+  const more = [P('S'), P('B'), P('A')].reduce((s, t) => applyTap(s, 'angle', t).state, back);
+  assert.equal(new Set(more.measures.map((m) => m.id)).size, 2);
+});

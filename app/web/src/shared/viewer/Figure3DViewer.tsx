@@ -32,6 +32,8 @@ import './viewer.css';
 import { cancelDrag, dragTo, endDrag, handles, startDrag, type Drag, type DragOptions } from './drag.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { H3dPart, useH3d, type H3dHost } from './useH3d.tsx';
+import { loadDraft, restoreFigure, saveDraft } from './figureDraft.ts';
+import { kindKey } from './panel.ts';
 
 /**
  * BỘ XEM 3D DÙNG CHUNG (E3; E4 dùng lại cho lời giải đồng bộ hình). API: xem README.md cùng thư mục.
@@ -73,6 +75,8 @@ export interface Figure3DViewerProps {
    * kéo được điểm tự đặt); màn hình mẫu bật.
    */
   dragVertices?: DragOptions['vertices'];
+  /** Bài của học sinh: phần vẽ thêm lưu trên máy theo người và bài, tải lại trang vẫn còn (figureDraft.ts). */
+  draft?: { userId: string; lessonId: string };
   /** Cho thanh công cụ bên ngoài gọi hoàn tác, làm lại. */
   historyRef?: Ref<ViewerHistory>;
 }
@@ -106,9 +110,15 @@ export function Figure3DViewer({
   className,
   dragVertices,
   historyRef,
+  draft,
 }: Figure3DViewerProps) {
   const T = useCallback((...parts: Array<string | number>) => tid(testId, ...parts), [testId]);
-  const [fig, setFig] = useState<FigureState>(() => initialState(solid, lock));
+  const load = (): FigureState => {
+    const fresh = initialState(solid, lock);
+    const saved = draft && loadDraft(draft.userId, draft.lessonId, solid);
+    return saved ? restoreFigure(fresh, saved) : fresh;
+  };
+  const [fig, setFig] = useState<FigureState>(load);
   const [solidRef, setSolidRef] = useState(solid);
   // lịch sử tài liệu dựng: chưa có nút hoàn tác (thẻ sau), móc kiểm thử đọc số bước
   const [past, setPast] = useState<History<Doc>>(() => startHistory(fig.doc));
@@ -116,11 +126,20 @@ export function Figure3DViewer({
     // đổi đề: dựng lại mô hình (React cho phép đặt state khi render để đồng bộ theo prop)
     setSolidRef(solid);
     if (!sameSolid(solidRef, solid)) {
-      const next = initialState(solid, lock);
+      const next = load();
       setFig(next);
       setPast(startHistory(next.doc));
     }
   }
+  const userId = draft?.userId;
+  const lessonId = draft?.lessonId;
+  useEffect(() => {
+    if (!userId || !lessonId) return;
+    const { base } = past.present;
+    // đang khám phá khối LOẠI khác: phần vẽ đó thuộc khối kia, giữ nháp của hình đề
+    if (base.k === 'spec' && !(solid.model && kindKey(base.spec) === kindKey(solid.model))) return;
+    saveDraft(userId, lessonId, solid, past.present);
+  }, [past.present, solid, userId, lessonId]);
   const [view, setView] = useState<ViewState>(DEFAULT_VIEW);
   const [tool, setTool] = useState<ToolId>('free');
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });

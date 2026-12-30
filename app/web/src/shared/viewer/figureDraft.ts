@@ -93,7 +93,7 @@ function cleanDoc(steps: unknown, nextId: unknown): Doc {
     const step: Step = { id, def: cleanDef(s.def, ref) };
     seen.add(id);
     if (s.name !== undefined) {
-      need(typeof s.name === 'string' && /^\p{L}\d{0,2}′?$/u.test(s.name));
+      need(typeof s.name === 'string' && /^\p{L}\d{0,6}′?$/u.test(s.name));
       step.name = s.name as string;
     }
     if (s.hiddenByUser !== undefined) step.hiddenByUser = s.hiddenByUser === true;
@@ -147,4 +147,8 @@ export function loadDraft(userId: string, lessonId: string, given: ViewerSolid, 
  * Đặt phần vẽ đã lưu vào hình vừa nạp. Đang khóa thì số đo trúng luật ẩn bị NIÊM như số đo tạo lúc khóa: nháp không
  * giữ niêm, nếu chỉ tính lại thì tải trang rồi chờ mở khóa sẽ thấy số mà không cần đo lại (US-GEO-305-SC6).
  */
-export const restoreFigure = (state: FigureState, doc: Doc): FigureState => setLock(withDoc(setLock(state, 'open'), doc), state.lock);
+export function restoreFigure(state: FigureState, doc: Doc): FigureState {
+  // mã số đo là `m<seq>`: đếm tiếp sau mã lớn nhất đã lưu
+  const seq = Math.max(state.seq, ...doc.steps.map((s) => Number(/^m(\d+)$/.exec(s.name ?? '')?.[1] ?? 0)));
+  return setLock(withDoc(setLock({ ...state, seq }, 'open'), doc), state.lock);
+}

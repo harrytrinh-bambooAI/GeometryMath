@@ -1,6 +1,6 @@
 # Bộ xem 3D dùng chung (`shared/viewer`)
 
-Phiên bản: v1.0 · 23/11/2026 · chủ sở hữu E3 (US-GEO-301…307). E4 dùng lại cho lời giải đồng bộ hình.
+Phiên bản: v1.02 · 30/12/2026 · chủ sở hữu E3 (US-GEO-301…307). E4 dùng lại cho lời giải đồng bộ hình.
 
 ## Dùng
 
@@ -24,6 +24,7 @@ const solid = useMemo(() => fromScene(scene), [scene]); // Scene: hợp đồng 
 | `overlays` | `ViewerOverlay[]` (`overlay.tsx`) | E4: phần vẽ thêm của lời giải: `segment {a,b}` đường phụ, `right {at,a,b}` ký hiệu góc vuông, `arc {at,a,b,label}` cung góc kèm số đo. Dựng 3D rồi chiếu. Móc kiểm thử thêm khóa `solution: {highlight, shapes}`. |
 | `testId` | `string` | Tiền tố data-testid (mặc định `viewer`). Hai bộ xem trên cùng trang phải khác tiền tố. |
 | `className` | `string` | Lớp CSS cho khung ngoài; khung cần có chiều cao (bộ xem cao 100 %). |
+| `draft` | `{userId, lessonId}` | Bài của học sinh: phần vẽ thêm lưu trên máy (`figureDraft.ts`, `localStorage`), tải lại trang vẫn còn; hình của đề đổi hoặc quá 30 ngày thì bỏ; không chứa số đo. Xóa khi đăng xuất, xóa tài khoản hoặc người khác đăng nhập (`draftPurge.ts`). Chỉ truyền khi đã biết trạng thái khóa thật. |
 
 ## Cử chỉ và bố cục
 - Một ngón/chuột kéo: xoay; hai ngón chụm/dang hoặc lăn chuột: thu phóng quanh điểm giữa (giới hạn 0,4…4); trang không cuộn, không phóng.
@@ -46,3 +47,4 @@ Chỉ đọc, bật ở `vite` dev hoặc bản build có `VITE_GEO_TEST_HOOKS=1
 |---|---|---|---|
 | v1.0 | 23/11/2026 | Bản đầu: API component, cử chỉ, móc kiểm thử | agent E3b |
 | v1.1 | 23/11/2026 | E4: `highlight.angles`, `overlays` (overlay.tsx), khóa `solution` của móc; `rankNames` xuất khẩu để E4 tính id cạnh | agent E4 |
+| v1.02 | 30/12/2026 | H1-13: prop `draft` (lưu nháp phần vẽ thêm) | Will |

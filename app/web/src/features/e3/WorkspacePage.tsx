@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router';
+import { getMe } from '../e1/e1Session.ts';
 import { tid } from '../../shared/testid.ts';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { Figure3DViewer } from '../../shared/viewer/Figure3DViewer.tsx';
@@ -37,7 +38,8 @@ function Workspace({ id, slots }: { id: string; slots?: PanelSlots }) {
   const help = useHelp(id);
 
   if (error) return <ErrorNotice error={error} testId={tid('e3', 'workspace', 'error')} />;
-  if (!data) return <p className="muted">Đang tải…</p>;
+  if (!data || !lock) return <p className="muted">Đang tải…</p>;
+  const me = getMe();
 
   const banner = data.scene.verification.warning?.text; // MSG-GEO-16 cố định trên khung hình (BR-GEO-137)
   return (
@@ -55,6 +57,7 @@ function Workspace({ id, slots }: { id: string; slots?: PanelSlots }) {
         <Figure3DViewer
           solid={data.solid}
           lock={lock}
+          draft={me ? { userId: me.userId, lessonId: id } : undefined}
           onToolEvent={onToolEvent}
           banner={banner}
           highlight={resolveHighlight(help.highlight, data.solid)}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Scene } from '../../shared/scene/types.ts';
 import { fromScene } from '../../shared/viewer/adapter.ts';
 import type { LockState, ViewerSolid } from '../../shared/viewer/types.ts';
@@ -52,9 +52,12 @@ export function useWorkspace(id: string) {
   return { data, error };
 }
 
-/** Trạng thái khóa lời giải, hỏi lại mỗi 5 giây; mặc định 'locked' tới khi máy chủ trả lời (an toàn, BR-GEO-156). */
-export function useLockState(id: string, enabled: boolean): LockState {
-  const [locked, setLocked] = useState(true);
+/**
+ * Trạng thái khóa lời giải, hỏi lại mỗi 5 giây. `null` khi máy chủ chưa trả lời lần đầu: nháp phần vẽ mở lại theo
+ * trạng thái khóa thật, nên màn chờ rồi mới dựng hình. Hỏi hỏng thì coi là khóa (an toàn, BR-GEO-156).
+ */
+export function useLockState(id: string, enabled: boolean): LockState | null {
+  const [locked, setLocked] = useState<boolean | null>(null);
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
@@ -62,7 +65,7 @@ export function useLockState(id: string, enabled: boolean): LockState {
       e3Api
         .lock(id)
         .then((l) => alive && setLocked(l.locked))
-        .catch(() => undefined);
+        .catch(() => alive && setLocked((v) => v ?? true));
     void tick();
     const t = window.setInterval(tick, LOCK_POLL_MS);
     return () => {
@@ -70,5 +73,5 @@ export function useLockState(id: string, enabled: boolean): LockState {
       window.clearInterval(t);
     };
   }, [id, enabled]);
-  return useMemo(() => (locked ? 'locked' : 'open'), [locked]);
+  return locked === null ? null : locked ? 'locked' : 'open';
 }
