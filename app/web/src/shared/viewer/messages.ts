@@ -14,4 +14,5 @@ export const VIEWER_TEXT = {
   pickTwoPoints: 'Chạm điểm thứ hai để vẽ đoạn, hoặc chạm hai đường để tìm giao điểm.',
   pickLine: 'Chạm một cạnh hoặc đoạn để thêm điểm trên đó.',
   angleNeedsPoints: 'Đo góc: chạm lần lượt ba điểm, điểm giữa là đỉnh góc.',
+  renamed: (list: string) => `Đỉnh mới trùng tên điểm bạn đã đặt: đổi ${list}.`,
 } as const;
