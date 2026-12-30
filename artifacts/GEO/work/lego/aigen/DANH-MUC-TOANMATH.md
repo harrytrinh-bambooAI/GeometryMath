@@ -1,5 +1,5 @@
 # Danh mục tài liệu hình học 11, 12 trên toanmath.com
-Phiên bản: v1.00 · 2026-12-30 · (BA) Kane · K-GEOSOL316 · không gọi AI, không tải tệp
+Phiên bản: v1.01 · 2026-12-30 · (BA) Kane · K-GEOSOL316 · không gọi AI, không tải tệp
 
 ## 1. Cách đọc
 - Dữ liệu: `DANH-MUC-TOANMATH.jsonl`, 8387 dòng. Nguồn: sơ đồ trang 14.248 URL bài viết (tải 30/12/2026).
@@ -67,8 +67,8 @@ Thứ tự: theo dạng thiếu nhiều nhất (C.MC.NOI, O.MC, C.VEC.LUC, C.KC.
 | 33 | Các dạng toán khoảng cách trong hình học không gian – Trần Đình Cư | https://toanmath.com/2017/03/cac-dang-toan-khoang-cach-trong-hinh-hoc-khong-gian-tran-dinh-cu.html | C.KC.DT-SS (đoán yếu: tên tài liệu về khoảng cách, trang không nêu riêng hai đường song song); có lời giải, 70 trang |
 | 34 | Sách bài tập Toán 12 (tập 2) (Cánh Diều) | https://toanmath.com/2024/01/sach-bai-tap-toan-12-tap-2-canh-dieu.html | sách Cánh diều lớp 12, trang ghi có lời giải |
 | 35 | Sách bài tập Toán 12 (tập 1) (Cánh Diều) | https://toanmath.com/2024/01/sach-bai-tap-toan-12-tap-1-canh-dieu.html | sách Cánh diều lớp 12, trang ghi có lời giải |
-| 36 | Sách bài tập Toán 11 (tập 2) (Kết Nối Tri Thức Với Cuộc Sống) | https://toanmath.com/2024/01/sach-bai-tap-toan-11-tap-2-ket-noi-tri-thuc-voi-cuoc-song.html | sách Kết nối tri thức lớp 11, trang ghi có lời giải |
-| 37 | Sách bài tập Toán 11 (tập 1) (Kết Nối Tri Thức Với Cuộc Sống) | https://toanmath.com/2024/01/sach-bai-tap-toan-11-tap-1-ket-noi-tri-thuc-voi-cuoc-song.html | sách Kết nối tri thức lớp 11, trang ghi có lời giải |
+| 36 | Sách bài tập Toán 11 (tập 2) (Kết Nối Tri Thức Với Cuộc Sống) | https://toanmath.com/2024/01/sach-bai-tap-toan-11-tap-2-ket-noi-tri-thuc-voi-cuoc-song.html | ĐÃ CÓ, Harry gửi 30/12; sách Kết nối tri thức lớp 11, trang ghi có lời giải |
+| 37 | Sách bài tập Toán 11 (tập 1) (Kết Nối Tri Thức Với Cuộc Sống) | https://toanmath.com/2024/01/sach-bai-tap-toan-11-tap-1-ket-noi-tri-thuc-voi-cuoc-song.html | ĐÃ CÓ, Harry gửi 30/12; sách Kết nối tri thức lớp 11, trang ghi có lời giải |
 | 38 | Sách bài tập Toán 11 (tập 2) (Chân Trời Sáng Tạo) | https://toanmath.com/2023/08/sach-bai-tap-toan-11-tap-2-chan-troi-sang-tao.html | sách Chân trời sáng tạo lớp 11, trang ghi có lời giải |
 | 39 | Bài toán phương trình mặt cầu – Diệp Tuân | https://toanmath.com/2020/05/bai-toan-phuong-trinh-mat-cau-diep-tuan.html | bù thêm: O.MC, O.VEC; có lời giải, 81 trang |
 | 40 | Chuyên đề phương pháp tọa độ trong không gian | https://toanmath.com/2020/05/chuyen-de-phuong-phap-toa-do-trong-khong-gian.html | bù thêm: O.MC, O.VEC; có lời giải, 86 trang |
@@ -77,3 +77,4 @@ Thứ tự: theo dạng thiếu nhiều nhất (C.MC.NOI, O.MC, C.VEC.LUC, C.KC.
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-30 | Lập danh mục và danh sách tải tay | (BA) Kane |
+| v1.01 | 2026-12-30 | Đánh dấu dòng 36, 37 đã có; còn 38 tệp để tải tay | (Delivery Lead) Jarvis Main |
