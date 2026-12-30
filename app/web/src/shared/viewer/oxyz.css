@@ -7,6 +7,8 @@
 }
 .ox-input { grid-area: input; min-width: 0; }
 .ox-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ox-side > * { flex: none; }
+.ox-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ox .gv-viewer { grid-area: stage; height: auto; }
 .ox .gv-stage { height: 52dvh; min-height: 280px; flex: none; }
 @media (min-width: 900px) {
@@ -19,7 +21,8 @@
   }
   .ox .gv-viewer { height: 100%; min-height: 0; }
   .ox .gv-stage { height: 100%; }
-  .ox-side { overflow: auto; }
+  .ox-side { min-height: 0; }
+  .ox-side > .ox-body { flex: 1 1 0; min-height: 0; overflow: auto; }
 }
 .ox button, .ox input, .ox summary { min-height: 44px; }
 .ox button { min-width: 44px; }
@@ -30,8 +33,6 @@
 .ox input:focus-visible { outline: none; box-shadow: var(--focus); }
 .ox-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ox-row .btn, .ox-drags .btn { padding: 0 10px; }
-/* việc làm được dính đầu cột bên: chọn trong danh sách ở dưới vẫn thấy */
-.ox .ox-todo { position: sticky; top: 0; z-index: 1; background: var(--bg, var(--panel)); }
 .ox-answer { margin: 0; font-weight: 700; font-family: var(--font-math); overflow-wrap: anywhere; }
 .ox-line { display: flex; gap: 6px; }
 .ox-line input { flex: 1 1 auto; min-width: 0; width: 100%; }
@@ -46,8 +47,8 @@
 .ox-said { margin: 0; }
 .ox-drags { display: grid; grid-template-columns: auto repeat(6, minmax(44px, 1fr)); align-items: center; gap: 2px; }
 .ox .ox-drags .btn { padding: 0; }
-/* thẻ và danh sách không co lại trong cột bên: cột tự cuộn */
-.ox-side > * { flex: none; }
+/* thẻ và danh sách không co lại trong phần cuộn */
+.ox-body > * { flex: none; }
 .ox .ox-info { padding: 10px 12px; }
 .ox-info h3 { margin: 0 0 6px; }
 .ox-info dl { margin: 6px 0 0; }
@@ -75,11 +76,17 @@
   .ox-examples[open] { flex-basis: 100%; min-width: 0; max-height: none; }
   .ox-examples[open] > .ox-row { flex-wrap: nowrap; overflow-x: auto; }
   .ox-examples[open] > .ox-row > .btn { flex: none; white-space: nowrap; }
-  .ox .gv-viewer { flex: 1 0 42dvh; min-height: 0; }
+  /* khung hình từ 300 px; màn quá thấp (bàn phím mở) thì co theo màn */
+  .ox .gv-viewer { flex: 1 0 max(300px, 40dvh); min-height: 0; }
   .ox .gv-stage { height: 100%; min-height: 0; }
-  .ox-side { flex: 0 1 36dvh; min-height: 0; overflow: auto; }
+  .ox-side { flex: 0 1 36dvh; min-height: 0; overflow: hidden; gap: 6px; }
+  .ox-side > .ox-body { flex: 1 1 0; min-height: 0; overflow: auto; }
   .ox .ox-todo { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
   .ox .ox-todo > .btn { flex: none; white-space: nowrap; }
+}
+
+@media (max-width: 720px) and (max-height: 599px) {
+  .ox .gv-viewer { flex-basis: 42dvh; }
 }
 
 /* lớp hình. Màu mỗi vật: bảng Okabe–Ito, phân biệt được với người mù màu; nhãn pha thêm màu chữ cho đủ tương phản. */

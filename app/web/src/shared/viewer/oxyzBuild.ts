@@ -9,6 +9,7 @@ import { angleAt, centroid, cross, dist, dot, footOnPlane, norm, planeFrom3, sig
 import { meetLinePlane, meetPlanes } from './meets.ts';
 import { freeName, items, kindOf, LOCKED_MESSAGE, ORIGIN, SPACE, type Item, type Kind, type Row, type Sent } from './oxyz.ts';
 import { position, type Obj } from './position.ts';
+import { relationOf } from './construct.ts';
 import { sectionOf } from './quadric.ts';
 import { circumSphere } from './spheres.ts';
 import type { LockState } from './types.ts';
@@ -25,12 +26,12 @@ const lineEquation = (a: Vec3, b: Vec3) => show(lineText(a, sub(b, a)).param);
 const refuse = (message: string, at = 0): { ok: false; message: string; at: number } => ({ ok: false, message, at });
 
 /** Vật đang chọn theo thứ tự loại (điểm, đường, mặt, cầu), giữ thứ tự chạm trong cùng loại. */
-const RANK: Record<Kind, number> = { point: 0, line: 1, plane: 2, sphere: 3, vector: 4 };
+const RANK: Record<Kind, number> = { point: 0, line: 1, plane: 2, sphere: 3, vector: 4, circle: 5 };
 function selection(doc: Doc, ids: readonly Id[]): { list: Item[]; sig: string } {
   const all = items(doc);
   const list = ids.flatMap((id) => all.find((i) => i.id === id && i.val) ?? []);
   list.sort((a, b) => RANK[a.kind] - RANK[b.kind]);
-  const sig = list.map((i) => ({ point: 'p', line: 'l', plane: 'P', sphere: 'S', vector: 'v' })[i.kind]).join('');
+  const sig = list.map((i) => ({ point: 'p', line: 'l', plane: 'P', sphere: 'S', vector: 'v', circle: 'c' })[i.kind]).join('');
   return { list, sig };
 }
 const pos = (it: Item) => (it.val as Extract<Val, { kind: 'point' }>).pos;
@@ -55,7 +56,18 @@ export function actions(doc: Doc, ids: readonly Id[], lock: LockState): Action[]
     case 'pppp':
       return [a('sphere', 'Mặt cầu ngoại tiếp'), a('sides', 'Nối tứ diện')];
     case 'pl':
-      return [...toPoint(), a('perpPlane', `Mặt qua ${x} vuông góc ${y}`)];
+      return [...toPoint(), a('perpPlane', `Mặt qua ${x} vuông góc ${y}`), a('both', `Mặt chứa ${x} và ${y}`)];
+    case 'll':
+      return [
+        a('meet', 'Giao điểm'), a('planeLL', `Mặt chứa ${x} và ${y}`), a('commonPerp', 'Đường vuông góc chung'),
+        a('parA', `Mặt chứa ${x} song song ${y}`), a('parB', `Mặt chứa ${y} song song ${x}`),
+      ];
+    case 'pll':
+      return [a('cross', `Đường qua ${x} cắt ${y}, ${z}`), a('parBoth', `Mặt qua ${x} song song ${y}, ${z}`)];
+    case 'lS':
+      return [a('meet', 'Giao điểm')];
+    case 'SS':
+      return [a('ring', 'Vẽ đường tròn giao')];
     case 'pP':
       return toPoint();
     case 'lP':
@@ -65,13 +77,50 @@ export function actions(doc: Doc, ids: readonly Id[], lock: LockState): Action[]
     case 'pS':
       return [a('tangent', `Mặt tiếp xúc tại ${x}`)];
     case 'PS':
-      return [a('circle', 'Tâm đường tròn giao')];
+      return [a('ring', 'Vẽ đường tròn giao'), a('circle', 'Tâm đường tròn giao')];
     default:
       return [];
   }
 }
 
 // ------------------------------------------------------------------ dựng
+/** Vị trí của hai đường, hai vật làm phép không dựng được: nói bằng lời trước khi dựng. */
+function apart(key: string, list: readonly Item[]): string | null {
+  const [a, b, c] = list.map(objectOf);
+  if (key === 'meet' && a?.t === 'line' && b?.t === 'sphere') {
+    return position(a, b).rel === 'apart' ? `${list[0]!.label} không cắt mặt cầu ${list[1]!.label}: khoảng cách từ tâm lớn hơn bán kính.` : null;
+  }
+  if (key === 'both' && a?.t === 'point' && b?.t === 'line') {
+    return position(a, b).rel === 'contains' ? `${list[0]!.label} nằm trên ${list[1]!.label} nên có vô số mặt phẳng chứa cả hai.` : null;
+  }
+  if ((key === 'cross' || key === 'parBoth') && a?.t === 'point' && b?.t === 'line' && c?.t === 'line') {
+    const [p, d, e] = list.map((i) => i.label);
+    if (position(a, b).rel === 'contains' || position(a, c).rel === 'contains') {
+      return `${p} nằm trên ${d} hoặc ${e} nên có vô số đáp án. Em chọn điểm nằm ngoài hai đường.`;
+    }
+    const kind = relationOf(b.line, c.line).kind;
+    if (key === 'parBoth') return kind === 'parallel' || kind === 'same' ? `${d} và ${e} cùng phương nên có vô số mặt phẳng qua ${p} song song cả hai.` : null;
+    if (kind === 'same') return `${d} và ${e} trùng nhau nên có vô số đường qua ${p} cắt cả hai.`;
+    return null;
+  }
+  if (a?.t !== 'line' || b?.t !== 'line' || !['meet', 'planeLL', 'commonPerp', 'parA', 'parB'].includes(key)) return null;
+  const [d, e] = list.map((i) => i.label);
+  const both = `${d} và ${e}`;
+  const kind = relationOf(a.line, b.line).kind;
+  if (kind === 'same') return `${both} trùng nhau nên ${key === 'meet' ? 'mọi điểm đều chung' : 'có vô số đáp án'}.`;
+  if (kind === 'skew') {
+    if (key === 'meet') return `${both} chéo nhau nên không cắt nhau.`;
+    return key === 'planeLL' ? `${both} chéo nhau nên không có mặt phẳng nào chứa cả hai.` : null;
+  }
+  if (kind === 'parallel') {
+    if (key === 'meet') return `${both} song song nên không cắt nhau.`;
+    if (key === 'commonPerp') return `${both} song song nên có vô số đường vuông góc chung.`;
+    return key === 'planeLL' ? null : `${both} song song nên có vô số mặt phẳng chứa đường này, song song đường kia.`;
+  }
+  if (key === 'commonPerp') return `${both} cắt nhau nên không có đoạn vuông góc chung. Em dựng giao điểm và mặt chứa hai đường.`;
+  return key === 'parA' || key === 'parB' ? `${both} cắt nhau nên không có mặt phẳng chứa đường này mà song song đường kia.` : null;
+}
+
 interface Plan {
   def: Def;
   kind: Kind;
@@ -93,6 +142,8 @@ function because(why: string, key: string, list: readonly Item[]): string {
   const names = list.map((i) => i.label);
   const [x, y] = names as [string, string];
   const joined = names.length > 2 ? `${names.slice(0, -1).join(', ')} và ${names.at(-1)}` : names.join(' và ');
+  if (key === 'cross' && why === 'parallel') return `Qua ${x} không có đường thẳng nào cắt cả ${y} và ${names[2]}.`;
+  if (key === 'cross' && why === 'not-unique') return `${names.join(', ')} cùng nằm trong một mặt phẳng nên có vô số đường qua ${x} cắt hai đường, hoặc không có.`;
   if (why === 'collinear') return `Ba điểm ${names.join(', ')} thẳng hàng nên không xác định được.`;
   if (why === 'flat') return `Bốn điểm ${names.join(', ')} đồng phẳng nên không có mặt cầu ngoại tiếp.`;
   if (key === 'meet' && why === 'parallel') return `${x} và ${y} song song nên không có giao.`;
@@ -129,7 +180,36 @@ export function apply(doc: Doc, ids: readonly Id[], key: string, lock: LockState
   const line = (def: Def): Plan => ({ def, kind: 'line', name });
   const plane = (def: Def, wanted?: string): Plan => ({ def, kind: 'plane', name: name ?? wanted });
 
+  const why = apart(key, list);
+  if (why) return refuse(why);
+
   switch (key) {
+    case 'planeLL':
+      push(plane({ t: 'planeLL', l1: x.id, l2: y.id }));
+      break;
+    case 'parA':
+      push(plane({ t: 'planeThrough', l: x.id, rel: 'par', to: [y.id] }));
+      break;
+    case 'parB':
+      push(plane({ t: 'planeThrough', l: y.id, rel: 'par', to: [x.id] }));
+      break;
+    case 'commonPerp': {
+      const ends = ([0, 1] as const).map((end) => push({ def: { t: 'commonPerp', l1: x.id, l2: y.id, end }, kind: 'point' }, group));
+      push({ def: { t: 'line2', a: ends[0]!, b: ends[1]! }, kind: 'line' }, group);
+      break;
+    }
+    case 'both':
+      push(plane({ t: 'planeLP', l: y.id, p: x.id }));
+      break;
+    case 'cross':
+      push(line({ t: 'lineCross', p: x.id, l1: y.id, l2: list[2]!.id }));
+      break;
+    case 'parBoth':
+      push(plane({ t: 'planeThrough', p: x.id, rel: 'par', to: [y.id, list[2]!.id] }));
+      break;
+    case 'ring':
+      push({ def: { t: 'circleCut', x: x.id, s: y.id }, kind: 'circle', name });
+      break;
     case 'mid':
       push(point({ t: 'centroid', of: [x.id, y.id] }));
       break;
@@ -182,7 +262,13 @@ export function apply(doc: Doc, ids: readonly Id[], key: string, lock: LockState
       push(plane({ t: 'planeThrough', p: x.id, rel: 'perp', to: [y.id] }));
       break;
     case 'meet':
-      if (x.kind === 'plane') push(line({ t: 'meetPP', p1: x.id, p2: y.id }));
+      if (y.kind === 'sphere') {
+        const two = position(objectOf(x)!, objectOf(y)!).rel === 'intersect';
+        const first = push({ def: { t: 'meetLS', l: x.id, s: y.id, end: 0 }, kind: 'point', name }, group);
+        if (two) push({ def: { t: 'meetLS', l: x.id, s: y.id, end: 1 }, kind: 'point' }, group);
+        select = first;
+      } else if (y.kind === 'line') push(point({ t: 'meetLL', l1: x.id, l2: y.id, within: 'line' }));
+      else if (x.kind === 'plane') push(line({ t: 'meetPP', p1: x.id, p2: y.id }));
       else push(point({ t: 'meetLP', l: x.id, p: y.id }));
       break;
     case 'through':
@@ -203,6 +289,7 @@ export function apply(doc: Doc, ids: readonly Id[], key: string, lock: LockState
   }
 
   const res = evaluate(next, SPACE).get(select);
+  if (key === 'ring' && res && !res.ok) return refuse(`${x.label} không cắt ${y.label} theo đường tròn.`);
   if (select && select !== ORIGIN && res && !res.ok) return refuse(because(res.why, key, list));
   // hình chiếu, đối xứng trùng ngay điểm gốc: không thêm một điểm chồng lên
   if (next !== doc && res?.ok && res.v.kind === 'point' && (key === 'foot' || key === 'mirror') && dist(res.v.pos, pos(x)) <= 1e-9 * Math.max(1, norm(pos(x)))) {
@@ -272,6 +359,25 @@ export function readings(doc: Doc, ids: readonly Id[], lock: LockState): Row[] {
         row('Tâm cầu ngoại tiếp', coords(ball.v.center));
         row('Bán kính R', number(ball.v.radius));
       }
+    }
+  } else if (sig === 'll') {
+    const [a, b] = list.map(objectOf);
+    if (a?.t === 'line' && b?.t === 'line' && relationOf(a.line, b.line).kind === 'intersect') {
+      const m = evaluate(addStep(doc, { t: 'meetLL', l1: list[0]!.id, l2: list[1]!.id, within: 'line' }).doc, SPACE).get(`u:${doc.nextId}`);
+      if (m?.ok && m.v.kind === 'point') row('Giao điểm', coords(m.v.pos));
+    }
+  } else if (sig === 'lS') {
+    const made = apply(doc, ids, 'meet', lock);
+    if (made.ok) {
+      const found = items(made.doc).filter((i) => i.def.t === 'meetLS');
+      found.forEach((i, n) => i.val?.kind === 'point' && row(found.length > 1 ? `Giao điểm ${n + 1}` : 'Giao điểm', coords(i.val.pos)));
+    }
+  } else if (sig === 'SS') {
+    const made = apply(doc, ids, 'ring', lock);
+    const ring = made.ok ? items(made.doc).find((i) => i.id === made.select)?.val : null;
+    if (ring?.kind === 'circle') {
+      row('Tâm đường tròn', coords(ring.circle.center));
+      row('Bán kính đường tròn', number(ring.circle.radius));
     }
   } else if (sig === 'PP' || sig === 'lP' || sig === 'PS') {
     const [a, b] = list.map(objectOf);

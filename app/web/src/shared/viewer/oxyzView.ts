@@ -26,6 +26,7 @@ function content(doc: Doc): Array<[Vec3, number]> {
       const d = unit(sub(v.b, v.a));
       out.push([sub(v.a, scale(d, dot(v.a, d))), 0]);
     }
+    if (v.kind === 'circle') out.push([v.circle.center, v.circle.radius]);
     if (v.kind === 'surface') {
       const s = v.surface as { center: Vec3; radius: number };
       out.push([s.center, s.radius]);

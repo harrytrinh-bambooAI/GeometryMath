@@ -37,7 +37,7 @@ const EXAMPLES: Array<[string, string]> = [
 const DRAG_MODES: Array<[DragMode, string]> = [['xy', 'Oxy'], ['xz', 'Oxz'], ['yz', 'Oyz'], ['x', 'x'], ['y', 'y'], ['z', 'z']];
 const OPS: Record<Op, string> = { sum: 'Vẽ tổng', diff: 'Vẽ hiệu', cross: 'Vẽ tích có hướng' };
 
-const KINDS: Record<Kind, string> = { point: 'Điểm', vector: 'Vectơ', line: 'Đường', plane: 'Mặt phẳng', sphere: 'Mặt cầu' };
+const KINDS: Record<Kind, string> = { point: 'Điểm', vector: 'Vectơ', line: 'Đường', plane: 'Mặt phẳng', sphere: 'Mặt cầu', circle: 'Đường tròn' };
 
 interface Press {
   x: number;
@@ -109,12 +109,14 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
     };
   }, []);
 
-  // toàn điểm thì giữ tới bốn (tam giác, tứ diện); có vật khác thì giữ hai vật chạm sau cùng
+  // toàn điểm thì giữ tới bốn (tam giác, tứ diện); một điểm với hai đường giữ ba; còn lại giữ hai vật chạm sau cùng
   const choose = (id: Id) => {
     setAnswer('');
     setPicked((p) => {
       if (p.includes(id)) return p.filter((x) => x !== id);
       const next = [...p, id];
+      const kinds = next.slice(-3).map((x) => all.find((i) => i.id === x)?.kind);
+      if (kinds.length === 3 && kinds.filter((k) => k === 'point').length === 1 && kinds.filter((k) => k === 'line').length === 2) return next.slice(-3);
       return next.slice(next.every((x) => all.find((i) => i.id === x)?.kind === 'point') ? -4 : -2);
     });
   };
@@ -244,6 +246,8 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
   const todo = actions(doc, chosen, lock);
   const facts = single?.rows ?? [...(pair?.rows ?? []), ...readings(doc, chosen, lock)];
   const label = (id: Id) => all.find((i) => i.id === id)?.label ?? '';
+  /** Đúng một vật đang chọn: hàng Đổi tên / Ẩn / Xoá hiện một lần ở thanh đầu cột. */
+  const edit = chosen.length === 1 ? all.find((i) => i.id === chosen[0]) : undefined;
 
   return (
     <div className="ox" data-testid={T()} data-lock={lock} data-radius={frame.radius}>
@@ -326,8 +330,9 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
         </div>
       </div>
 
-      <div className="ox-side" ref={sideRef}>
+      <div className="ox-side">
         <p className={said.startsWith('Đã xoá') ? 'small muted ox-said' : 'sr-only'} role="status">{said}</p>
+        {/* thanh đầu cột đứng ngoài phần cuộn nên không che nút nào */}
         {(todo.length > 0 || (pair && pair.ops.length > 0)) && (
           <div className="ox-row ox-todo" role="group" aria-label="Việc làm được" data-testid={T('todo')}>
             {todo.map((a) => (
@@ -338,105 +343,103 @@ export function OxyzSpace({ lock, userId }: { lock: LockState; userId?: string }
             ))}
           </div>
         )}
-        {answer && chosen.length > 0 && <p className="ox-answer" data-testid={T('answer')}>{answer}</p>}
-        {chosen.length > 0 && (
-          <section className="card ox-info" data-testid={T('info')} aria-live="polite">
-            <h3>{single ? single.title : chosen.map(label).join(' và ')}</h3>
-            {!open ? <p>Đang khoá.</p> : null}
-            <dl>
-              {facts.map((r) => (
-                <div key={r.label}>
-                  <dt>{r.label}</dt>
-                  <dd>{r.text}</dd>
-                </div>
-              ))}
-            </dl>
-            {open && chosen.length === 2 && !pair && todo.length === 0 && <p>Hai vật này không so được. Em chọn hai vectơ, hoặc hai vật không phải vectơ.</p>}
-          </section>
-        )}
-        <div className="ox-row">
-          <button type="button" className="btn ghost" disabled={!canUndo(past)} onClick={() => apply(undo(past))} data-testid={T('undo')}>Hoàn tác</button>
-          <button type="button" className="btn ghost" disabled={!canRedo(past)} onClick={() => apply(redo(past))} data-testid={T('redo')}>Làm lại</button>
-          <button type="button" className="btn ghost" disabled={all.length === 0} data-testid={T('clear')} onClick={() => {
-            record({ ...emptySpace(), nextId: past.present.nextId });
-            setPicked([]);
-            setRenaming(null);
-            setSaid('Đã xoá hết. Bấm Hoàn tác để lấy lại.');
+        {edit && (renaming?.id === edit.id ? (
+          <form className="ox-line" onSubmit={(e) => {
+            e.preventDefault();
+            const next = renameItem(past.present, edit.id, renaming.name.trim());
+            if (typeof next === 'string') setSaid(next);
+            else {
+              record(next);
+              setRenaming(null);
+              setSaid('');
+            }
           }}
           >
-            Xoá hết
-          </button>
+            <input aria-label={`Tên mới của ${edit.label}`} value={renaming.name} autoFocus onChange={(e) => setRenaming({ id: edit.id, name: e.target.value })} data-testid={T('rename', 'input')} />
+            <button type="submit" className="btn" data-testid={T('rename', 'ok')}>Lưu</button>
+            <span className="small ox-error">{said}</span>
+          </form>
+        ) : (
+          <div className="ox-row ox-actions" role="group" aria-label={`Sửa ${edit.label}`}>
+            <button type="button" className="btn ghost" aria-label={`Đổi tên ${edit.label}`} onClick={() => {
+              setSaid('');
+              setRenaming({ id: edit.id, name: edit.label.replace(/[()]/g, '') });
+            }} data-testid={T('rename', edit.id)}
+            >
+              Đổi tên
+            </button>
+            <button type="button" className="btn ghost" aria-label={`${edit.hidden ? 'Hiện' : 'Ẩn'} ${edit.label}`} onClick={() => record(setHidden(past.present, edit.id, !edit.hidden))} data-testid={T('hide', edit.id)}>
+              {edit.hidden ? 'Hiện' : 'Ẩn'}
+            </button>
+            <button type="button" className="btn ghost" aria-label={`Xoá ${edit.label}`} onClick={() => {
+              const gone = remove(past.present, edit.id);
+              record(gone.doc);
+              const more = gone.removed.length - 1;
+              setSaid(`Đã xoá ${edit.label}${more ? ` và ${more} vật dựng từ nó` : ''}. Bấm Hoàn tác để lấy lại.`);
+            }} data-testid={T('delete', edit.id)}
+            >
+              Xoá
+            </button>
+          </div>
+        ))}
+        <div className="ox-body" ref={sideRef}>
+          {answer && chosen.length > 0 && <p className="ox-answer" data-testid={T('answer')}>{answer}</p>}
           {chosen.length > 0 && (
-            <button type="button" className="btn ghost" onClick={() => (setPicked([]), setAnswer(''))} data-testid={T('unpick')}>Bỏ chọn</button>
+            <section className="card ox-info" data-testid={T('info')} aria-live="polite">
+              <h3>{single ? single.title : chosen.map(label).join(' và ')}</h3>
+              {!open ? <p>Đang khoá.</p> : null}
+              <dl>
+                {facts.map((r) => (
+                  <div key={r.label}>
+                    <dt>{r.label}</dt>
+                    <dd>{r.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              {open && chosen.length === 2 && !pair && todo.length === 0 && <p>Hai vật này không so được. Em chọn hai vectơ, hoặc hai vật không phải vectơ.</p>}
+            </section>
+          )}
+          <div className="ox-row">
+            <button type="button" className="btn ghost" disabled={!canUndo(past)} onClick={() => apply(undo(past))} data-testid={T('undo')}>Hoàn tác</button>
+            <button type="button" className="btn ghost" disabled={!canRedo(past)} onClick={() => apply(redo(past))} data-testid={T('redo')}>Làm lại</button>
+            <button type="button" className="btn ghost" disabled={all.length === 0} data-testid={T('clear')} onClick={() => {
+              record({ ...emptySpace(), nextId: past.present.nextId });
+              setPicked([]);
+              setRenaming(null);
+              setSaid('Đã xoá hết. Bấm Hoàn tác để lấy lại.');
+            }}
+            >
+              Xoá hết
+            </button>
+            {chosen.length > 0 && (
+              <button type="button" className="btn ghost" onClick={() => (setPicked([]), setAnswer(''))} data-testid={T('unpick')}>Bỏ chọn</button>
+            )}
+          </div>
+          {onePoint && open && (
+            <div className="ox-drags" role="group" aria-label="Kéo điểm theo" data-testid={T('drags')}>
+              <span className="muted small">Kéo theo</span>
+              {DRAG_MODES.map(([m, name]) => (
+                <button key={m} type="button" className="btn ghost" aria-pressed={mode === m} onClick={() => setMode(m)} data-testid={T('drag', m)}>{name}</button>
+              ))}
+            </div>
+          )}
+          {all.length === 0 ? (
+            <p className="muted" data-testid={T('empty')}>Chưa có vật nào. {open ? 'Em nhập vào ô phía trên.' : ''}</p>
+          ) : (
+            <ul className="ox-list" aria-label="Vật đã vẽ" data-testid={T('list')}>
+              {all.map((it) => (
+                <li key={it.id} className={it.hidden ? 'ox-off' : ''} data-testid={T('item', it.id)}>
+                  <button type="button" className="btn ghost ox-name" aria-pressed={chosen.includes(it.id)} onClick={() => choose(it.id)} data-testid={T('pick', it.id)}>
+                    <span className="ox-swatch" style={colorOf(it.id)} aria-hidden="true" />
+                    <span>{`${it.def.t === 'seg' ? 'Đoạn' : KINDS[it.kind]} ${it.label}`}</span>{' '}
+                    <span className="ox-brief">{it.val ? brief(it, lock) : '(không còn xác định)'}</span>
+                    {it.hidden && <span className="ox-brief">(ẩn)</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
-        {onePoint && open && (
-          <div className="ox-drags" role="group" aria-label="Kéo điểm theo" data-testid={T('drags')}>
-            <span className="muted small">Kéo theo</span>
-            {DRAG_MODES.map(([m, name]) => (
-              <button key={m} type="button" className="btn ghost" aria-pressed={mode === m} onClick={() => setMode(m)} data-testid={T('drag', m)}>{name}</button>
-            ))}
-          </div>
-        )}
-        {all.length === 0 ? (
-          <p className="muted" data-testid={T('empty')}>Chưa có vật nào. {open ? 'Em nhập vào ô phía trên.' : ''}</p>
-        ) : (
-          <ul className="ox-list" aria-label="Vật đã vẽ" data-testid={T('list')}>
-            {all.map((it) => (
-              <li key={it.id} className={it.hidden ? 'ox-off' : ''} data-testid={T('item', it.id)}>
-                {renaming?.id === it.id ? (
-                  <form className="ox-line" onSubmit={(e) => {
-                    e.preventDefault();
-                    const next = renameItem(past.present, it.id, renaming.name.trim());
-                    if (typeof next === 'string') setSaid(next);
-                    else {
-                      record(next);
-                      setRenaming(null);
-                      setSaid('');
-                    }
-                  }}
-                  >
-                    <input aria-label={`Tên mới của ${it.label}`} value={renaming.name} autoFocus onChange={(e) => setRenaming({ id: it.id, name: e.target.value })} data-testid={T('rename', 'input')} />
-                    <button type="submit" className="btn" data-testid={T('rename', 'ok')}>Lưu</button>
-                    <span className="small ox-error">{said}</span>
-                  </form>
-                ) : (
-                  <>
-                    <button type="button" className="btn ghost ox-name" aria-pressed={chosen.includes(it.id)} onClick={() => choose(it.id)} data-testid={T('pick', it.id)}>
-                      <span className="ox-swatch" style={colorOf(it.id)} aria-hidden="true" />
-                      <span>{`${it.def.t === 'seg' ? 'Đoạn' : KINDS[it.kind]} ${it.label}`}</span>{' '}
-                      <span className="ox-brief">{it.val ? brief(it, lock) : '(không còn xác định)'}</span>
-                      {it.hidden && <span className="ox-brief">(ẩn)</span>}
-                    </button>
-                    {chosen.includes(it.id) && (
-                      <div className="ox-row ox-actions">
-                        <button type="button" className="btn ghost" aria-label={`Đổi tên ${it.label}`} onClick={() => {
-                          setSaid('');
-                          setRenaming({ id: it.id, name: it.label.replace(/[()]/g, '') });
-                        }} data-testid={T('rename', it.id)}
-                        >
-                          Đổi tên
-                        </button>
-                        <button type="button" className="btn ghost" aria-label={`${it.hidden ? 'Hiện' : 'Ẩn'} ${it.label}`} onClick={() => record(setHidden(past.present, it.id, !it.hidden))} data-testid={T('hide', it.id)}>
-                          {it.hidden ? 'Hiện' : 'Ẩn'}
-                        </button>
-                        <button type="button" className="btn ghost" aria-label={`Xoá ${it.label}`} onClick={() => {
-                          const gone = remove(past.present, it.id);
-                          record(gone.doc);
-                          const more = gone.removed.length - 1;
-                          setSaid(`Đã xoá ${it.label}${more ? ` và ${more} vật dựng từ nó` : ''}. Bấm Hoàn tác để lấy lại.`);
-                        }} data-testid={T('delete', it.id)}
-                        >
-                          Xoá
-                        </button>
-                      </div>
-                    )}
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
     </div>
   );

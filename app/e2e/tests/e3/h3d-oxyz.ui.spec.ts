@@ -93,7 +93,8 @@ test('điểm xa: khung tự vừa; thêm điểm trong khung thì khung đứng
     expect(b.x + b.width).toBeLessThanOrEqual(stage.x + stage.width);
   }
   await shot(page, `far-${page.viewportSize()!.width}`);
-  await pick(page, 'Điểm B'); // Đổi tên, Ẩn, Xoá chỉ hiện khi chọn vật
+  await page.getByTestId(id('unpick')).click(); // Đổi tên, Ẩn, Xoá chỉ hiện khi chọn đúng một vật
+  await pick(page, 'Điểm B');
   await page.getByRole('button', { name: 'Đổi tên B' }).click();
   await page.getByTestId(id('rename-input')).fill('M');
   await page.getByTestId(id('rename-ok')).click();

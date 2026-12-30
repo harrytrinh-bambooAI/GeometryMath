@@ -110,7 +110,7 @@ export function parseEntry(input: string): Parsed<Entry> {
 }
 
 // ------------------------------------------------------------------ vật trong tài liệu
-export type Kind = 'point' | 'vector' | 'line' | 'plane' | 'sphere';
+export type Kind = 'point' | 'vector' | 'line' | 'plane' | 'sphere' | 'circle';
 export interface Item {
   id: Id;
   /** Tên trong tài liệu. */
@@ -135,13 +135,18 @@ export function kindOf(def: Def): Kind | null {
     case 'seg':
     case 'lineThrough':
     case 'meetPP':
+    case 'lineCross':
       return 'line';
     case 'planeEq':
     case 'by3':
     case 'planeThrough':
     case 'bisector':
     case 'tangentPlane':
+    case 'planeLL':
+    case 'planeLP':
       return 'plane';
+    case 'circleCut':
+      return 'circle';
     case 'sphere':
     case 'sphereOf':
       return 'sphere';
@@ -149,6 +154,9 @@ export function kindOf(def: Def): Kind | null {
     case 'foot':
     case 'mirror':
     case 'meetLP':
+    case 'meetLL':
+    case 'meetLS':
+    case 'commonPerp':
     case 'centerOf':
       return 'point';
     default:
@@ -162,13 +170,13 @@ export function items(doc: Doc): Item[] {
     if (!kind) return [];
     const r = out.get(s.id);
     const name = s.name ?? s.id;
-    const label = kind === 'plane' || kind === 'sphere' ? `(${name})` : name;
+    const label = kind === 'plane' || kind === 'sphere' || kind === 'circle' ? `(${name})` : name;
     return [{ id: s.id, name: label, label, kind, hidden: !!s.hiddenByUser, val: r?.ok ? r.v : null, def: s.def }];
   });
 }
 
 const POINT_NAMES = ['M', 'N', 'P', 'Q', 'E', 'F', 'G', 'H', 'K'];
-const NAMES: Record<Kind, string[]> = { point: POINT_NAMES, vector: ['u', 'v', 'w', 'a', 'b', 'c'], line: ['d', 'Δ'], plane: ['P', 'Q', 'R'], sphere: ['S'] };
+const NAMES: Record<Kind, string[]> = { point: POINT_NAMES, vector: ['u', 'v', 'w', 'a', 'b', 'c'], line: ['d', 'Δ'], plane: ['P', 'Q', 'R'], sphere: ['S'], circle: ['C'] };
 const used = (doc: Doc, kind: Kind) => new Set([...(kind === 'point' ? ['O'] : []), ...doc.steps.flatMap((s) => (s.name && kindOf(s.def) === kind ? [s.name] : []))]);
 export function freeName(doc: Doc, kind: Kind, wanted = NAMES[kind]): string {
   const taken = used(doc, kind);
@@ -265,7 +273,7 @@ export function describe(doc: Doc, id: Id, lock: LockState): { title: string; ro
   const all = items(doc);
   const it = all.find((i) => i.id === id);
   if (!it) return { title: '', rows: [] };
-  const title = `${{ point: 'Điểm', vector: 'Vectơ', line: 'Đường thẳng', plane: 'Mặt phẳng', sphere: 'Mặt cầu' }[it.kind]} ${it.label}`;
+  const title = `${{ point: 'Điểm', vector: 'Vectơ', line: 'Đường thẳng', plane: 'Mặt phẳng', sphere: 'Mặt cầu', circle: 'Đường tròn' }[it.kind]} ${it.label}`;
   const v = it.val;
   // khoá: không một con số nào đi ra
   if (lock !== 'open' || !v) return { title, rows: [] };
@@ -296,6 +304,12 @@ export function describe(doc: Doc, id: Id, lock: LockState): { title: string; ro
     if (t.symmetric) row('Chính tắc', show(t.symmetric));
     row('Vectơ chỉ phương', triple(dir));
   }
+  if (v.kind === 'circle') {
+    const { center, radius, normal } = v.circle;
+    row('Tâm', triple(center));
+    row('Bán kính', number(radius));
+    row('Nằm trên mặt phẳng', show(planeText([normal[0], normal[1], normal[2], -(normal[0] * center[0] + normal[1] * center[1] + normal[2] * center[2])])));
+  }
   if (v.kind === 'surface') {
     const { center, radius } = v.surface as { center: Vec3; radius: number };
     const t = sphereText(center, radius);
@@ -316,6 +330,7 @@ export function brief(it: Item, lock: LockState): string {
   if (v.kind === 'vector') return triple(sub(v.to, v.from));
   if (v.kind === 'plane') return show(planeText(abcdOf(def, v)));
   if (v.kind === 'line') return show(lineText(def.t === 'lineEq' ? def.at : v.a, def.t === 'lineEq' ? def.dir : sub(v.b, v.a)).param);
+  if (v.kind === 'circle') return `tâm ${triple(v.circle.center)}, r = ${number(v.circle.radius)}`;
   if (v.kind !== 'surface') return '';
   const { center, radius } = v.surface as { center: Vec3; radius: number };
   return show(sphereText(center, radius).standard);

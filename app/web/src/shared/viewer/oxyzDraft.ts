@@ -56,6 +56,25 @@ function cleanDef(d: Raw, ref: (x: unknown) => string): Def {
       return { t: d.t, at: vec(d.at), dir: vec(d.dir) };
     case 'planeEq':
       return { t: d.t, abcd: nums(d.abcd, 4) as [number, number, number, number] };
+    case 'planeLL':
+    case 'meetLL': {
+      const pair = { l1: ref(d.l1), l2: ref(d.l2) };
+      if (d.t === 'planeLL') return { t: d.t, ...pair };
+      need(d.within === 'line');
+      return { t: d.t, ...pair, within: 'line' };
+    }
+    case 'commonPerp':
+      need(d.end === 0 || d.end === 1);
+      return { t: d.t, l1: ref(d.l1), l2: ref(d.l2), end: d.end };
+    case 'planeLP':
+      return { t: d.t, l: ref(d.l), p: ref(d.p) };
+    case 'meetLS':
+      need(d.end === 0 || d.end === 1);
+      return { t: d.t, l: ref(d.l), s: ref(d.s), end: d.end };
+    case 'lineCross':
+      return { t: d.t, p: ref(d.p), l1: ref(d.l1), l2: ref(d.l2) };
+    case 'circleCut':
+      return { t: d.t, x: ref(d.x), s: ref(d.s) };
     case 'sphere': {
       const by = d.by as Raw;
       return { t: d.t, c: ref(d.c), by: by.through === undefined ? { r: num(by.r) } : { through: ref(by.through) } };

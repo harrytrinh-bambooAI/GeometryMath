@@ -69,6 +69,13 @@ export function Scene({ proj, frame, items: all, picked, guides }: { proj: Proje
     const ends: [Vec3, Vec3] | null = v.ext === 'segment' ? [v.a, v.b] : clipToSphere(v.a, [v.b[0] - v.a[0], v.b[1] - v.a[1], v.b[2] - v.a[2]], frame);
     return ends ? [{ it, ends }] : [];
   });
+  const rings = shown.flatMap((it) => {
+    const v = it.val!;
+    if (v.kind !== 'circle') return [];
+    // mặt cầu "ảo" tâm và bán kính bằng đường tròn cắt mặt chứa nó cho đúng đường tròn
+    const { center, normal, radius } = v.circle;
+    return [{ it, center, ring: cutCircle({ n: normal, d: normal[0] * center[0] + normal[1] * center[1] + normal[2] * center[2] }, center, radius) }];
+  });
   const vectors = shown.flatMap((it) => (it.val!.kind === 'vector' ? [{ it, from: it.val!.from, to: it.val!.to }] : []));
   const points = shown.flatMap((it) => (it.val!.kind === 'point' ? [{ it, pos: it.val!.pos }] : []));
 
@@ -89,6 +96,7 @@ export function Scene({ proj, frame, items: all, picked, guides }: { proj: Proje
     const r = radius * proj.pxPerUnit * Math.SQRT1_2;
     ask(it.id, { x: c.x + r, y: c.y - r }, it.label, it.id);
   }
+  for (const { it, ring } of rings) ask(it.id, ring.map(at).reduce((a, b) => (b.y > a.y ? b : a)), it.label, it.id);
   for (const a of axes) ask(a.name, at(a.on(a.hi)), a.name, undefined, 'ox-axis-name');
   const origin = at([0, 0, 0]);
   ask('O', origin, 'O');
@@ -148,6 +156,12 @@ export function Scene({ proj, frame, items: all, picked, guides }: { proj: Proje
           return ring.length ? <g key={`${it.id}${b.it.id}`} className="ox-cut" style={colorOf(it.id)} data-testid={T('cut')}>{path(ring, 'ox-cut-edge')}</g> : null;
         }),
       )}
+      {rings.map(({ it, ring }) => (
+        <g key={it.id} {...group(it.id, 'ox-ring')}>
+          {path(ring, 'ox-stroke')}
+          <polyline className="ox-hit" points={pts(ring)} />
+        </g>
+      ))}
       {lines.map(({ it, ends }) => (
         <g key={it.id} {...group(it.id)}>
           {path(ends, 'ox-stroke')}

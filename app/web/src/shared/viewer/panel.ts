@@ -201,6 +201,16 @@ function howOf(doc: Doc, s: Step): string {
       return `đường tròn song song đáy qua ${n(d.p)}`;
     case 'greatCircle':
       return `đường tròn lớn qua ${d.p.map(n).join(', ')}`;
+    case 'planeLL':
+      return `mặt phẳng chứa ${n(d.l1)} và ${n(d.l2)}`;
+    case 'planeLP':
+      return `mặt phẳng chứa ${n(d.p)} và ${n(d.l)}`;
+    case 'meetLS':
+      return `giao điểm của ${n(d.l)} và ${n(d.s)}`;
+    case 'lineCross':
+      return `đường qua ${n(d.p)} cắt ${n(d.l1)} và ${n(d.l2)}`;
+    case 'circleCut':
+      return `đường tròn giao của ${n(d.x)} và ${n(d.s)}`;
     case 'tangentPlane':
       return `mặt phẳng tiếp xúc tại ${n(d.at)}`;
     case 'tangentLine':

@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.10 · 2026-12-31
+Phiên bản: v1.11 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -114,21 +114,25 @@ Số để viết test: tam giác vuông A(0;0) B(4;0) C(0;3): tâm nội tiếp
 - **Nhập phương trình** (`equation.ts`): mặt phẳng bốn ô A, B, C, D; đường thẳng một điểm và một vectơ chỉ phương; cầu tâm và bán kính, hoặc a, b, c, d của dạng khai triển. Ô dán nhận `2x − y + 2z − 5 = 0`, dạng tham số, dạng chính tắc. Lỗi: "Vectơ pháp tuyến phải khác 0", "Vectơ chỉ phương phải khác 0", "Phương trình này không phải mặt cầu vì R² = −3".
 - **Đọc phương trình:** nhân về hệ số nguyên nhỏ nhất khi được (mẫu ≤ 12), hệ số khác 0 đầu tiên dương. Không được thì hai chữ số thập phân.
 #### 2.6b Phép dựng theo vật đang chọn trong Oxyz (K-GEOH3D63, `oxyzBuild.ts`)
-Phép dựng dùng lại nhánh của `doc.ts`; chỉ thêm `{ t: 'line2'; a; b }` (đường thẳng qua hai điểm). Nền trống lấy đoạn lấy hướng dài 10.
+Phép dựng dùng lại nhánh của `doc.ts`; thêm ở `oxyzDefs.ts`: `line2`, và từ K-GEOH3D64 `planeLL`, `planeLP`, `meetLS`, `lineCross`, `circleCut` (đường tròn giao là vật vẽ được, chọn được, đọc tâm và bán kính). Nền trống lấy đoạn lấy hướng dài 10.
 
 | Đang chọn | Dựng (nhánh `Def`) | Số đọc trên thẻ |
 |---|---|---|
 | Hai điểm | trung điểm (`centroid`), đoạn (`seg`), đường thẳng (`line2`), vectơ (`vec`), mặt trung trực (`bisector`), cầu đường kính (`centroid` + `sphere` qua điểm), đối xứng (`mirror`) | khoảng cách, trung điểm, toạ độ vectơ |
 | Ba điểm | mặt phẳng (`by3`), trọng tâm (`centroid`), ba cạnh (`seg`) | diện tích, ba góc, trọng tâm, phương trình |
 | Bốn điểm | cầu ngoại tiếp (`sphereOf`), sáu cạnh | đồng phẳng hay không, thể tích, tâm và R |
-| Điểm + đường | hình chiếu (`foot`), đối xứng, đường song song / vuông góc (`lineThrough`), mặt vuông góc (`planeThrough`) | vị trí, khoảng cách |
+| Điểm + đường | hình chiếu (`foot`), đối xứng, đường song song / vuông góc (`lineThrough`), mặt vuông góc (`planeThrough`), mặt chứa cả hai (`planeLP`) | vị trí, khoảng cách |
 | Điểm + mặt | hình chiếu, đối xứng, mặt song song, đường vuông góc | vị trí, khoảng cách |
 | Đường + mặt | giao điểm (`meetLP`), mặt chứa đường và vuông góc mặt | giao điểm, góc |
 | Hai mặt | giao tuyến (`meetPP`) | giao tuyến (tham số), góc |
 | Điểm + mặt cầu | mặt tiếp xúc (`tangentPlane`) | vị trí |
-| Mặt + mặt cầu | tâm đường tròn giao (`foot`) | tâm và bán kính đường tròn (đường tròn tự vẽ) |
+| Mặt + mặt cầu | đường tròn giao (`circleCut`), tâm đường tròn giao (`foot`) | tâm và bán kính đường tròn |
+| Hai mặt cầu | đường tròn giao (`circleCut`) | tâm và bán kính đường tròn |
+| Hai đường | giao điểm (`meetLL`), mặt chứa hai đường cắt nhau hoặc song song (`planeLL`), đường vuông góc chung và hai chân (`commonPerp` + `line2`), mặt chứa đường này song song đường kia (`planeThrough`) | vị trí, khoảng cách, góc, giao điểm |
+| Đường + mặt cầu | giao điểm, 1 hoặc 2 (`meetLS`) | vị trí, khoảng cách từ tâm, giao điểm |
+| Điểm + hai đường | đường qua điểm cắt cả hai (`lineCross`), mặt qua điểm song song cả hai (`planeThrough`) | tên ba vật |
 
-Gõ tắt: `(ABC)`, `mp(ABC)`, `M là trung điểm AB`, `G là trọng tâm ABC`, `H là hình chiếu của A lên (P)`, `A đối xứng qua (P)`, `d(A, (P))`, `S(ABC)`, `V(ABCD)`. Toàn điểm thì chọn được tới bốn vật, còn lại hai. Khoá: không phép, không số.
+Gõ tắt: `(ABC)`, `mp(ABC)`, `M là trung điểm AB`, `G là trọng tâm ABC`, `H là hình chiếu của A lên (P)`, `A đối xứng qua (P)`, `d(A, (P))`, `S(ABC)`, `V(ABCD)`. Toàn điểm thì chọn được tới bốn vật, một điểm với hai đường được ba, còn lại hai. Trùng, song song, chéo, không cắt: báo bằng lời, không thêm vật. Màn: thanh việc và hàng Đổi tên / Ẩn / Xoá (chỉ khi chọn đúng một vật) đứng ngoài phần cuộn; khung hình từ 300 px khi màn cao từ 600 px. Khoá: không phép, không số.
 
 ### 2.7 Đã đồng ý cho `doc.ts` sau khi có phần toán đợt 2 (chưa sửa mã, làm khi nối màn)
 - `triFoot.what` thêm `'bisExt'` (phân giác ngoài). Tam giác cân tại đỉnh đó thì không có chân (`parallel`).
@@ -502,6 +506,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.11 | 2026-12-31 | Mục 2.6b: hai đường, đường và mặt cầu, điểm và hai đường, đường tròn giao; bố cục thanh việc (K-GEOH3D64) | (Dev FE) Hank |
 | v1.10 | 2026-12-31 | Mục 7.4: lưu nháp theo đúng cách đang chạy (localStorage), thêm nháp ở Khám phá (K-GEOH3D62) | (Dev FE) Mason |
 | v1.09 | 2026-12-31 | Mục 2.6b: bảng phép dựng và gõ tắt trong Oxyz (K-GEOH3D63) | (Dev FE) Hank |
 | v1.08 | 2026-12-31 | Mục 5.5b: đề góc đường–đường khoá mọi phép vuông góc theo loại (L11, L12, K-GEOH3D59), bỏ luật theo cặp cho loại đề này; ghi phần chấp nhận | (Dev FE) Mason |
