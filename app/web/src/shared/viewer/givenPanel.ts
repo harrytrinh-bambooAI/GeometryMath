@@ -1,0 +1,70 @@
+/** Phần không đụng DOM của bảng "Đặt theo đề" (H2-08): đọc số học sinh gõ, đổi vật đang chọn thành số đo, gọi bộ giải. */
+import { GIVEN_HINT, solveGiven, type Fact, type GivenMeas, type GivenOptions } from './given.ts';
+import { buildSolid, type SolidSpec } from './solids.ts';
+
+export type Picked =
+  | { kind: 'point'; id: string }
+  | { kind: 'line'; ends: [string, string] }
+  | { kind: 'face'; names: string[] };
+
+/** "a√3", "2a", "a√2/2", "2,5"; góc "60°" hoặc "60". null: không đọc được. */
+export function parseValue(text: string, angle: boolean): number | null {
+  const m = /^(\d+(?:[.,]\d+)?)?(a)?(?:√(\d+(?:[.,]\d+)?))?(?:\/(\d+(?:[.,]\d+)?))?(°|độ)?$/.exec(text.replace(/\s/g, ''));
+  if (!m) return null;
+  const [, times, a, root, over, unit] = m;
+  if ((!times && !a && !root) || (angle ? a : unit)) return null;
+  const n = (t: string | undefined) => (t ? Number(t.replace(',', '.')) : 1);
+  const v = (n(times) * Math.sqrt(n(root))) / n(over);
+  return Number.isFinite(v) ? v : null;
+}
+
+export function measOf(picked: readonly Picked[]): { meas: GivenMeas; label: string } | null {
+  const [x, y, z] = picked;
+  const name = (p: Picked) => (p.kind === 'point' ? p.id : p.kind === 'line' ? p.ends.join('') : `(${p.names.join('')})`);
+  if (picked.length === 1 && x?.kind === 'line') return { meas: { kind: 'len', a: x.ends[0], b: x.ends[1] }, label: name(x) };
+  if (picked.length === 3 && x?.kind === 'point' && y?.kind === 'point' && z?.kind === 'point')
+    return { meas: { kind: 'ang3', a: x.id, o: y.id, b: z.id }, label: `góc ${x.id}${y.id}${z.id}` };
+  if (picked.length !== 2 || !x || !y) return null;
+  if (x.kind === 'point' && y.kind === 'point') return { meas: { kind: 'len', a: x.id, b: y.id }, label: x.id + y.id };
+  if (x.kind === 'line' && y.kind === 'line') return { meas: { kind: 'dll', l1: x.ends, l2: y.ends }, label: `d(${name(x)}, ${name(y)})` };
+  if (x.kind === 'face' && y.kind === 'face') return { meas: { kind: 'planePlane', p1: x.names, p2: y.names }, label: `góc (${name(x)}, ${name(y)})` };
+  const [other, face] = x.kind === 'face' ? [y, x] : [x, y];
+  if (face.kind !== 'face') return null;
+  if (other.kind === 'line') return { meas: { kind: 'linePlane', line: other.ends, plane: face.names }, label: `góc (${name(other)}, ${name(face)})` };
+  if (other.kind === 'point') return { meas: { kind: 'dpp', p: other.id, plane: face.names }, label: `d(${other.id}, ${name(face)})` };
+  return null;
+}
+
+export interface GivenState {
+  facts: Fact[];
+  message: string;
+  /** Hình cần đổi sang; không có: giữ nguyên. */
+  spec?: SolidSpec;
+  /** Tham số không được hiện số. */
+  hidden: string[];
+  /** Hình khác cũng thoả. */
+  others: SolidSpec[];
+}
+
+const isAngle = (m: GivenMeas) => m.kind !== 'len' && m.kind !== 'dpp' && m.kind !== 'dll';
+
+/** Giải lại với danh sách dữ kiện; mọi tham số của khối đều là ẩn. */
+export function solveFacts(spec: SolidSpec, facts: Fact[], options: GivenOptions): GivenState {
+  const built = buildSolid(spec);
+  const unknown = built.ok ? built.solid.params.map((p) => p.key) : [];
+  if (options.foot?.at === 'free') unknown.push('footX', 'footY');
+  const r = solveGiven(spec, unknown, facts, options);
+  if (r.ok) return { facts, message: GIVEN_HINT[r.code], spec: r.spec, hidden: r.hiddenParams, others: r.others };
+  if (r.why === 'missing') return { facts, message: GIVEN_HINT.missing, spec: r.spec, hidden: r.hiddenParams, others: [] };
+  return { facts, message: GIVEN_HINT[r.why], hidden: [], others: [] };
+}
+
+/** Thêm một dữ kiện. Bị từ chối thì danh sách và hình giữ nguyên. */
+export function addFact(spec: SolidSpec, facts: readonly Fact[], on: { meas: GivenMeas; label: string }, text: string, options: GivenOptions): GivenState {
+  const value = parseValue(text, isAngle(on.meas));
+  const keep = (message: string): GivenState => ({ facts: [...facts], message, hidden: [], others: [] });
+  if (value === null) return keep('Em gõ số như a√3, 2a, 2,5 hoặc 60°.');
+  const out = solveFacts(spec, [...facts, { meas: on.meas, value, label: `${on.label} = ${text.trim()}` }], options);
+  // không có hình để đổi và không phải "còn thiếu": dữ kiện bị từ chối
+  return out.spec ? out : { ...out, facts: [...facts] };
+}

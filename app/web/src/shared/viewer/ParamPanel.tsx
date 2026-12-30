@@ -24,6 +24,8 @@ export interface ParamPanelProps {
   onExplore?: () => void;
   /** Có trong bài được giao: thẻ đầu "Của đề". */
   given?: { active: boolean; spec: SolidSpec | null; onPick: () => void };
+  /** "Đặt theo đề" (đợt 2), nằm dưới các thanh trượt. */
+  setup?: ReactNode;
   objects: ReactNode;
   objectCount: number;
   onParam: (key: string, value: number) => void;
@@ -55,7 +57,7 @@ function Thumb({ spec }: { spec: SolidSpec }) {
 
 type Tab = 'size' | 'solid' | 'measure' | 'objects';
 
-export function ParamPanel({ spec, sliders, quantities, locked, editable, onExplore, given, objects, objectCount, onParam, onCommit, onSpec, onClose, T }: ParamPanelProps) {
+export function ParamPanel({ spec, sliders, quantities, locked, editable, onExplore, given, setup, objects, objectCount, onParam, onCommit, onSpec, onClose, T }: ParamPanelProps) {
   const [tab, setTab] = useState<Tab>('size');
   const based = spec && (spec.k === 'pyramid' || spec.k === 'prism') ? spec : null;
   const tabs: Array<[Tab, string]> = [['size', 'Kích thước'], ['solid', 'Đổi hình'], ['measure', 'Số đo'], ['objects', `Vật ${objectCount}`]];
@@ -109,6 +111,7 @@ export function ParamPanel({ spec, sliders, quantities, locked, editable, onExpl
             )}
           </p>
         )}
+        {setup}
       </section>
 
       <section {...section('solid')}>

@@ -69,6 +69,13 @@
 .h3d-host:empty { display: none; }
 .h3d-host .h3d-sheet { flex: 1 1 0; min-height: 0; }
 .h3d-back { display: none; }
+.h3d-given { border-top: 1px solid var(--line); margin-top: 6px; }
+.h3d-given select, .h3d-given input { min-height: 44px; min-width: 0; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--panel); color: var(--text); font: 16px var(--font-math); }
+.h3d-given .h3d-slider select { grid-column: 2 / -1; }
+.h3d-given-form { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: var(--fs-sm); }
+.h3d-given-form input { width: 96px; }
+.h3d-facts { list-style: none; margin: 0; padding: 0; }
+.h3d-facts li { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: var(--font-math); }
 .h3d-more-text { flex: none; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: transparent; color: var(--pri-t); font: 600 var(--fs-sm) var(--font); white-space: nowrap; cursor: pointer; }
 @media (min-width: 601px) {
   /* không có ô riêng (hình mẫu, màn giáo viên): bảng là cột phải của bộ xem */

@@ -10,6 +10,9 @@ import { allFaces, allLines, clearAll, select, setFigureBase, withDoc, type Figu
 import { ObjectList } from './ObjectList.tsx';
 import { kindKey, objectRows, quantities, ratioSliders, sliders, validName } from './panel.ts';
 import { ParamPanel } from './ParamPanel.tsx';
+import { GivenPanel } from './GivenPanel.tsx';
+import { addFact, measOf, solveFacts, type GivenState, type Picked } from './givenPanel.ts';
+import type { FootRule } from './given.ts';
 import { pick, stackAt } from './pick.ts';
 import type { RenderModel } from './render.ts';
 import type { SolidSpec } from './solids.ts';
@@ -54,6 +57,12 @@ export function useH3d(readOnly: boolean, template: boolean) {
   const [vertical, setVertical] = useState(false);
   const saved = useRef<FigureState['doc']['base'] | null>(null);
   const stash = useRef(new Map<string, FigureState['doc']['steps']>());
+
+  // "Đặt theo đề": dữ kiện gắn với đúng mô tả hình đã giải ra, nên hoàn tác, làm lại đưa danh sách về theo
+  const [solved] = useState(() => new WeakMap<object, GivenState>());
+  const [secret, setSecret] = useState<ReadonlySet<string>>(() => new Set());
+  const [refused, setRefused] = useState<{ base: object; message: string } | null>(null);
+  const [foot, setFoot] = useState('');
 
   const reset = () => {
     setStack([]);
@@ -128,13 +137,24 @@ export function useH3d(readOnly: boolean, template: boolean) {
     h.commit(select(h.fig, next));
   };
 
-  return { on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
+  /** Đổi hình theo kết quả giải (một bước hoàn tác); không có hình mới thì chỉ báo. */
+  const setUp = (h: H3dHost, out: GivenState) => {
+    // đã dính dữ kiện đề hỏi thì giấu tỉ lệ đến hết phiên: kéo thanh khác xong vẫn suy ngược được
+    if (out.hidden.length) setSecret((s) => new Set([...s, ...out.hidden]));
+    if (!out.spec) return setRefused({ base: h.fig.doc.base, message: out.message });
+    const next = setFigureBase(h.fig, { k: 'spec', spec: out.spec });
+    solved.set(next.state.doc.base, out);
+    setRefused(null);
+    h.commit(next);
+  };
+
+  return { solved, secret, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
 }
 export type H3d = ReturnType<typeof useH3d>;
 
 /** Một phần của lớp công cụ: thanh trên (kèm phím tắt), thanh dưới, hoặc bảng bên trong khung hình. */
 export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side'; h3d: H3d; host: H3dHost }) {
-    const { template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
+    const { solved, secret, refused, setRefused, foot, setFoot, setUp, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
     useEffect(() => {
       if (part !== 'bar') return;
       const key = (e: KeyboardEvent) => {
@@ -177,7 +197,71 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
     // bài còn khóa: thanh trượt chỉ mang tỉ lệ so với hình của đề, cả trong thuộc tính DOM
     const hideRadius = locked && concealsQuantity(fig.base.conceal, 'radius');
     const scaled = spec && !template && locked ? ratioSliders(spec, fig.given.model, hideRadius) : null;
-    const bars = scaled ?? (spec ? sliders(spec, hideRadius) : []);
+    // kích thước ứng với đại lượng đề hỏi (biết được khi "Đặt theo đề"): không ghi cả tỉ lệ
+    const bars = (scaled ?? (spec ? sliders(spec, hideRadius) : [])).map((s) => (locked && secret.has(s.key) ? { ...s, value: 1, min: 0.4, max: 2.5, text: null } : s));
+
+    const at = solved.get(fig.doc.base);
+    const facts = at?.facts ?? [];
+    const chosen = live.flatMap((t): Picked[] => {
+      if (t.kind === 'point') return [{ kind: 'point', id: t.id }];
+      if (t.kind === 'line') return allLines(fig).filter((l) => l.id === t.id).map((l) => ({ kind: 'line', ends: l.ends }));
+      return allFaces(fig).filter((f) => f.id === t.id && f.names.length >= 3).map((f) => ({ kind: 'face', names: f.names }));
+    });
+    const on = chosen.length === live.length ? measOf(chosen) : null;
+    const baseNames = solid.faces[0] ?? [];
+    const feet: Array<[string, string]> =
+      spec?.k === 'pyramid'
+        ? [
+            ['', 'Như đang hiện'],
+            ['center', 'Tâm đáy'],
+            ...baseNames.map((v): [string, string] => [`v:${v}`, `Đỉnh ${v}`]),
+            ...baseNames.map((v, i): [string, string] => {
+              const w = baseNames[(i + 1) % baseNames.length]!;
+              return [`m:${v} ${w}`, `Trung điểm ${v}${w}`];
+            }),
+          ]
+        : [];
+    const rule = (value: string): FootRule | undefined => {
+      if (value === 'center') return { at: 'center' };
+      if (value.startsWith('v:')) return { at: 'vertex', v: value.slice(2) };
+      if (value.startsWith('m:')) return { at: 'mid', of: value.slice(2).split(' ') as [string, string] };
+      return undefined;
+    };
+    const options = (value: string) => ({ foot: rule(value), lock: locked && !template ? { locked: true, given: fig.given } : undefined });
+    const setup = editable && spec && (
+      <GivenPanel
+        target={on?.label ?? null}
+        facts={facts.map((f) => f.label)}
+        message={refused?.base === fig.doc.base ? refused.message : (at?.message ?? '')}
+        feet={feet}
+        foot={foot}
+        onFoot={(value) => {
+          setFoot(value);
+          if (value) setUp(h, solveFacts(spec, facts, options(value)));
+        }}
+        onAdd={(text) => {
+          if (!on) return false;
+          const out = addFact(spec, facts, on, text, options(foot));
+          if (out.facts.length === facts.length) {
+            setRefused({ base: fig.doc.base, message: out.message });
+            return false;
+          }
+          setUp(h, out);
+          reset();
+          return true;
+        }}
+        onRemove={(i) => setUp(h, solveFacts(spec, facts.filter((_, k) => k !== i), options(foot)))}
+        onOther={
+          at?.others.length
+            ? () => {
+                const [next, ...rest] = at.others;
+                setUp(h, { ...at, spec: next, others: [...rest, spec] });
+              }
+            : undefined
+        }
+        T={T}
+      />
+    );
     const setValue = (key: string, shown: number) => {
       const value = shown * (scaled?.find((x) => x.key === key)?.ref ?? 1);
       if (!spec || (spec.k !== 'pyramid' && spec.k !== 'prism')) return changeSpec(h, spec, { ...spec!, [key]: value } as SolidSpec, true);
@@ -249,6 +333,7 @@ export function H3dPart({ part, h3d, host: h }: { part: 'bar' | 'dock' | 'side';
           editable={editable}
           onExplore={template ? undefined : () => toggleExplore(h, true)}
           given={template ? undefined : { active: fig.doc.base.k === 'given', spec: fig.given.model ?? null, onPick: () => h.commit(setFigureBase(fig, { k: 'given' })) }}
+          setup={setup || undefined}
           objectCount={rows.length}
           objects={
             <>
