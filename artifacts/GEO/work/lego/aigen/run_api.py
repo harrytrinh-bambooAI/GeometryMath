@@ -11,7 +11,7 @@ Thoát: 0 xong · 1 có bài lỗi gọi API · 2 thiếu khoá / sai cấu hìn
 Một bài tối đa 2 lượt gọi tính cả những lần chạy trước; bài bị từ chối không gọi lại. Không fallback, không temperature.
 Ảnh: in/<mã>.json có thể thêm "anh": [đường dẫn tuyệt đối JPEG/PNG] -> khối image base64 đứng TRƯỚC phần chữ. Gửi nguyên byte;
 ảnh có cạnh quá 2576 px hoặc quá 5 MB bị từ chối (chuẩn bị như app bằng anh.py chuan-bi). Không có "anh": như cũ.
-Lịch sử: v1.01 · 2026-12-30 · gửi ảnh; trần sổ 76,49 · Justin
+Lịch sử: v1.02 · 2026-12-30 · trần sổ 116,18 cho B12 · Jarvis ‖ v1.01 · 2026-12-30 · gửi ảnh; trần sổ 76,49 · Justin
   v1.00 · 2026-12-29 · bản đầu · Justin
 """
 import argparse, base64, json, os, struct, subprocess, sys, tempfile, threading, time, zlib
@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 
 KEY_ENV = 'GEO_AI_API_KEY'
-TRAN_TONG = 76.49  # USD cộng dồn cả sổ API-LEDGER.jsonl. Harry duyệt H-28 (30/12/2026): sổ 36,4937 + 40
+TRAN_TONG = 116.18  # USD cộng dồn cả sổ API-LEDGER.jsonl. Đợt B12: Harry duyệt tối đa 100 (30/12/2026); trần làm việc 40 trên sổ 76,18 (PLAN v1.22)
 # USD / 1 triệu token (bảng giá 10/12/2026): vào, ra, đọc đệm. Ghi đệm 5 phút = 1,25 x giá vào;
 # đọc đệm Haiku = 0,1 x giá vào; Haiku có prompt trên 100K token tính giá x5.
 GIA = {'claude-sonnet-5-6': (2.00, 10.00, 0.10), 'claude-haiku-5-5': (0.10, 0.50, 0.01), 'claude-opus-5-6': (4.00, 20.00, 0.20)}
