@@ -1,5 +1,5 @@
 # Khung màn đề thi bản 1
-Phiên bản: v1.03 · 2026-12-31 · (Designer) Heather · thẻ K-GEOEX11, K-GEOEX22
+Phiên bản: v1.04 · 2026-12-31 · (Designer) Heather, (PO) Mia · thẻ K-GEOEX11, K-GEOEX22, K-GEOEX24
 Nguồn: `M1-STORY.md` v1.05, `KE-HOACH.md` v1.04 mục 5, 7, 8, `UOC-LUONG-M1.md` mục 3, mã `app/web/src` (đọc 31/12/2026). Bản mẫu bấm được: `mock/index.html` (chọn màn và trạng thái ở thanh đen; đường dẫn `#s=<màn>&st=<trạng thái>&clean=1`). Khi mock và tệp này lệch nhau, tệp này thắng. Gồm T2a (mục 2, 3), T2b (mục 4), T3 (mục 5, 6), T1 chọn câu và duyệt đề (mục 7, mock `mock/t1.html`; nguồn thêm: `M1-STORY.md` v1.06, màn `features/s5e2`).
 
 ## 1. Dùng chung cho mọi màn
@@ -243,8 +243,8 @@ Từ 1024 px: cột "Đề đang lập" 320 px, dính trên. Dưới 1024: thanh
 |---|---|
 | không có câu | MSG-DT-25 |
 | loại nào thiếu | MSG-DT-01 với ô = tên loại, mỗi loại một dòng |
-| loại nào thừa | MSG-DT-36 (đề xuất) |
-| thiếu tên / phút sai | MSG-DT-37 (đề xuất) / MSG-DT-32, tại ô |
+| loại nào thừa | MSG-DT-36 |
+| thiếu tên / phút sai | MSG-DT-37 / MSG-DT-32, tại ô |
 | tổng ≠ 10 | **vẫn tạo nháp**, chặn lúc duyệt (A02-FC1); ô tổng ghi "chưa bằng 10" |
 
 Ngân hàng: form ma trận hiện có, không thêm ô; thiếu câu vẫn là lỗi của máy chủ (MSG-DT-01); 1–8 mã giữ nguyên (chọn một mã lúc giao). Đang có câu thư viện đã chọn mà bấm "Ngân hàng": không đổi, hiện MSG-DT-21 (nút `aria-disabled="true"`, vẫn bấm được để đọc lý do). Đề ngân hàng đã lắp không có nút thêm câu thư viện.
@@ -289,11 +289,11 @@ Ngân hàng: form ma trận hiện có, không thêm ô; thiếu câu vẫn là 
 |---|---|---|---|---|---|---|---|
 | Nguồn "Thư viện" | bấm được | kho chưa nạp (kể cả thiếu tệp so đáp án): mờ, ghi "Kho chưa nạp" | mờ, "Đang tải" | ở danh sách | không có | công tắc tắt giữa chừng: 404 → "Tính năng chưa bật", câu đã chọn còn giữ trên máy | tắt: ẩn hàng nguồn |
 | Số loại theo lý do | "2.194 câu dùng được (một đáp án 1.523, đúng / sai 320, trả lời ngắn 351)"; loại: cần hình 497, đáp án lệch hoặc đề mâu thuẫn 68, sai số phương án / ý 0, không có đáp án máy đọc 0 | lý do bằng 0 vẫn ghi | theo danh sách | theo danh sách | không có | nạp lại kho: số đổi theo máy chủ | như trên |
-| Danh sách câu | 20 câu, "Xem thêm 20 câu", "Tìm thấy {n} câu" | "Không có câu nào khớp bộ lọc." (đề xuất MSG-DT-38), giữ bộ lọc, nút "Xoá bộ lọc" | 3 khung xám | `ErrorNotice` + Thử lại, giữ bộ lọc và giỏ | chữ xuống dòng; công thức cuộn trong khung; không cắt đề | câu trong giỏ bị kho loại: khi tạo, máy chủ từ chối; thẻ ghi "Câu này không còn dùng được, bỏ ra rồi chọn câu khác" (MSG-DT-39 đề xuất) | GV khác: chỉ thấy đề của mình |
+| Danh sách câu | 20 câu, "Xem thêm 20 câu", "Tìm thấy {n} câu" | "Không có câu nào khớp bộ lọc." (MSG-DT-38), giữ bộ lọc, nút "Xoá bộ lọc" | 3 khung xám | `ErrorNotice` + Thử lại, giữ bộ lọc và giỏ | chữ xuống dòng; công thức cuộn trong khung; không cắt đề | câu trong giỏ bị kho loại: khi tạo, máy chủ từ chối; thẻ ghi "Câu này không còn dùng được, bỏ ra rồi chọn câu khác" (MSG-DT-39) | GV khác: chỉ thấy đề của mình |
 | Giỏ đề | đủ / thiếu / thừa bằng chữ | "Chưa chọn câu nào." | nút "Đang tạo…" | `ErrorNotice`, giữ nguyên | > 30 câu: danh sách cuộn trong cột | tải lại trang: khôi phục từ `sessionStorage` theo tài khoản; đăng xuất thì xoá | như nguồn |
 | Màn duyệt | đủ đáp án, ô kiểm | đề 0 câu: "Đề không có câu nào." (MSG-DT-25) + "Thêm / bỏ câu"; không câu AI: không có dòng đếm, không ô | khung xám | `ErrorNotice`; duyệt khi máy khác đã duyệt: tải lại, hiện "Đã duyệt" | tên đề 120 ký tự xuống dòng; 50 câu: thanh duyệt vẫn dính | kho sửa câu sau khi chép: đề giữ bản chép (A01-SC2), màn không đổi | đề người khác: "Không tìm thấy bộ đề." |
 
-**Chữ.** Dùng MSG-DT-01, 02, 14, 15, 21, 23, 24, 25, 31, 32. Chữ mới **đề xuất**, PO đặt mã: 36 "Loại "{loại}" thừa {n} câu. Thầy cô bỏ bớt hoặc tăng số câu cần." · 37 "Nhập tên đề." · 38, 39 như bảng trên.
+**Chữ.** Dùng MSG-DT-01, 02, 14, 15, 21, 23, 24, 25, 31, 32. Chữ mới, PO đã đặt mã (`M1-STORY.md` v1.07 mục 1): 36 "Loại "{loại}" thừa {n} câu. Thầy cô bỏ bớt hoặc tăng số câu cần." · 37 "Nhập tên đề." · 38, 39 như bảng trên.
 
 **Việc API màn này cần** (đề xuất cho B2–B4, chưa có trong `API-M1.md`): liệt kê thư viện (lọc, trang, tổng, số loại theo lý do, cờ đáp án AI, không trả đáp án); tạo và **sửa** đề nháp thư viện (tên, phút, câu, điểm); đọc đề kèm đáp án, cờ AI theo câu / ý, tên nguồn; đánh dấu / bỏ dấu đã kiểm (người, giờ).
 
@@ -330,22 +330,23 @@ Ngân hàng: form ma trận hiện có, không thêm ô; thiếu câu vẫn là 
 | TQ10 | Thầy đổi lại được quyết định đã chấm | bấm nhầm phải sửa được; story ghi người, giờ, trước / sau |
 | TQ11 | Chữ mới ở màn giao và kết quả (lỗi ô, trống, không tìm thấy, em không làm) | story chỉ ghi "báo tại ô"; PO sửa được |
 
-## Câu mở cho PO (không chặn việc; đang dùng mặc định)
-| DQ | Màn | Câu hỏi | Mặc định | Ai chốt |
-|---|---|---|---|---|
-| DQ-1 | làm bài | Mất mạng lúc bấm nộp có được sửa tiếp không? | được, tới hạn riêng | (PO) Mia |
-| DQ-2 | làm bài | Câu "Hết giờ còn câu chưa gửi" có nêu mốc + 120 giây cho em không? | có | (PO) Mia |
-| DQ-3 | chọn câu | Bản 1 máy có tự lắp đề từ thư viện theo số câu không? | không, thầy chọn tay | (PO) Mia |
-| DQ-4 | chọn câu | "Số câu cần" lệch số câu chọn thì chặn tạo nháp? | chặn (MSG-DT-01 / 36) | (PO) Mia |
-| DQ-5 | chọn câu, duyệt | Đề nháp thư viện có được sửa (thêm, bỏ câu, điểm) sau khi tạo? Cần thêm API. | được; nếu không, tổng ≠ 10 phải lập lại từ đầu | (PO) Mia, Tech Lead Ben |
-| DQ-6 | duyệt | Công tắc tắt: đề thư viện nháp còn câu AI chưa kiểm không duyệt được (API đánh dấu 404)? | đúng, chờ bật lại | (PO) Mia |
-| DQ-7 | duyệt | Đề nháp có được bỏ dấu "đã kiểm"? | được | (PO) Mia |
+## Câu mở cho PO (đã chốt hết, 31/12)
+| DQ | Màn | Câu hỏi | Mặc định | Ai chốt | Kết luận |
+|---|---|---|---|---|---|
+| DQ-1 | làm bài | Mất mạng lúc bấm nộp có được sửa tiếp không? | được, tới hạn riêng | (PO) Mia | Theo mặc định (PO-88). |
+| DQ-2 | làm bài | Câu "Hết giờ còn câu chưa gửi" có nêu mốc + 120 giây cho em không? | có | (PO) Mia | Theo mặc định (PO-88). |
+| DQ-3 | chọn câu | Bản 1 máy có tự lắp đề từ thư viện theo số câu không? | không, thầy chọn tay | (PO) Mia | **Chốt: không tự lắp** (PO-98). Thầy chọn tay; "máy lắp" chỉ còn ở ngân hàng. |
+| DQ-4 | chọn câu | "Số câu cần" lệch số câu chọn thì chặn tạo nháp? | chặn (MSG-DT-01 / 36) | (PO) Mia | **Chốt: chặn** (PO-98), MSG-DT-01 (thiếu) / 36 (thừa). Web kiểm; "Số câu cần" không gửi, không lưu ở máy chủ; mở lại nháp thì điền bằng số câu đang có. Tổng ≠ 10 vẫn tạo nháp. |
+| DQ-5 | chọn câu, duyệt | Đề nháp thư viện có được sửa (thêm, bỏ câu, điểm) sau khi tạo? Cần thêm API. | được; nếu không, tổng ≠ 10 phải lập lại từ đầu | (PO) Mia, Tech Lead Ben | **Chốt: được sửa** (PO-99): tên, phút, thêm / bỏ câu, điểm; chỉ đề thư viện còn nháp. Câu giữ lại còn dấu đã kiểm; bỏ rồi thêm lại thì kiểm lại. Công thêm: chưa ước (đề nghị Ben ước). |
+| DQ-6 | duyệt | Công tắc tắt: đề thư viện nháp còn câu AI chưa kiểm không duyệt được (API đánh dấu 404)? | đúng, chờ bật lại | (PO) Mia | **Chốt: đúng** (PO-100). Công tắc tắt vẫn không duyệt được, hiện MSG-DT-15, chờ bật lại; "Thay câu" bị từ chối với đề thư viện. |
+| DQ-7 | duyệt | Đề nháp có được bỏ dấu "đã kiểm"? | được | (PO) Mia | **Chốt: được** (PO-100), chỉ khi đề còn nháp; bỏ dấu thì xoá người, giờ đã lưu. |
 
 **Kiểm mock T1 (31/12):** 22 trạng thái ở 390×844 và 1280×800 cùng hộp "Đề đang lập" ở 390 (45 ảnh, Chromium): trang tràn ngang 0, ô chạm dưới 44 px 0, gọi mạng 0, lỗi JS 0; đường bấm chọn câu → tạo nháp → duyệt bị chặn → đánh dấu → duyệt chạy được ở hai cỡ. Chưa thử 768, máy thật, Safari, trình đọc màn hình. Câu trong mock là 5 câu tự đặt. Chưa chạy `check_design_spec.py` (tệp này theo khung riêng, không theo mẫu `design_spec.md`).
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-31 | Chốt DQ-3…DQ-7 (PO-98…PO-100), cột Kết luận; MSG-DT-36…39 thành mã chính thức | (PO) Mia |
 | v1.03 | 2026-12-31 | Thêm T1: chọn câu thư viện / ngân hàng, duyệt đề (mục 7), DQ-3…7, mock `t1.html` | (Designer) Heather |
 | v1.02 | 2026-12-31 | Số phút ô giao 1–300 (PO-92); hết giờ không còn nút "Nộp bài" (PO-96) | (PO) Mia |
 | v1.01 | 2026-12-31 | T2b giao bài, T3 kết quả thầy và em, bản đồ tiêu chí, số kiểm mock | (Designer) Heather |

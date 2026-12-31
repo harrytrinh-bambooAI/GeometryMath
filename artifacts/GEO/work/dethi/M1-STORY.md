@@ -1,5 +1,5 @@
 # Bản mock 1: đề trắc nghiệm từ kho, giao, em làm trên app, máy chấm
-Phiên bản: v1.06 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7, K-GEOEX9, K-GEOEX18 · nguồn: `KE-HOACH.md` v1.04, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
+Phiên bản: v1.07 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7, K-GEOEX9, K-GEOEX18, K-GEOEX24 · nguồn: `KE-HOACH.md` v1.04, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
 
 ## 0. Đọc trước
 - **Phạm vi bản 1 theo mục 9.** Mục 2 tả đủ story; chỗ nào khác mục 9 (tiêu chí "Để sau", nút, ô nhập đi kèm) thì mục 9 thắng, Dev không làm ở bản 1.
@@ -49,6 +49,10 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 | MSG-DT-33 | Ô màn giao: "Chọn bộ đề đã duyệt." · "Chọn lớp." · "Giờ mở phải trước hạn nộp." · "Hạn nộp phải sau bây giờ." (máy chủ: "Hạn nộp phải sau thời điểm hiện tại.") |
 | MSG-DT-34 | Kết quả: "Chưa em nào nộp bài." · "Không tìm thấy bài này." · "Em không làm bài này nên không có điểm." |
 | MSG-DT-35 | Còn {n} câu chưa gửi được. Có mạng trước {hạn riêng + 120 giây} thì câu đó vẫn được tính. (Quá mốc: "{n} câu chọn lúc mất mạng không kịp gửi. Bài tính theo bản máy chủ đã nhận.") |
+| MSG-DT-36 | Loại "{loại}" thừa {n} câu. Thầy cô bỏ bớt hoặc tăng số câu cần. |
+| MSG-DT-37 | Nhập tên đề. |
+| MSG-DT-38 | Không có câu nào khớp bộ lọc. |
+| MSG-DT-39 | Câu này không còn dùng được, bỏ ra rồi chọn câu khác. |
 
 ## 2. Story
 ### US-DT-A01 · Lấy câu từ hai kho vào đề
@@ -65,7 +69,7 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 - **Thêm:** API liệt kê / lọc thư viện cho đề (hiện chỉ tìm qua phiên soạn đề); hàm đổi câu thư viện sang `cau[]` (bỏ tiền tố "A. " trong `choices`, giữ thứ tự A–D; ĐS 4 ý a–d); đáp án chuẩn = đáp án nguồn, thiếu thì `final` của lời giải và gắn "đáp án AI".
 
 ### US-DT-A02 · Lập, xem, đổi câu, duyệt đề
-**Luồng chính:** đặt tên, số câu và điểm mỗi câu từng phần, thời gian (phút; khi giao bài nhận số nguyên 1–300, PO-92) → máy lắp hoặc thầy chọn tay → **Xem trước** (như em thấy) hoặc **Màn duyệt** (từng câu kèm đáp án) → đổi câu (sửa yêu cầu làm tròn: bản 2) → đánh dấu đã kiểm đáp án AI → duyệt.
+**Luồng chính:** đặt tên, số câu và điểm mỗi câu từng phần, thời gian (phút; khi giao bài nhận số nguyên 1–300, PO-92) → máy lắp (ngân hàng) hoặc thầy chọn tay (thư viện, bản 1, PO-98) → **Xem trước** (như em thấy) hoặc **Màn duyệt** (từng câu kèm đáp án) → đổi câu (sửa yêu cầu làm tròn: bản 2) → đánh dấu đã kiểm đáp án AI (đề còn nháp thì bỏ dấu được, PO-100) → duyệt. Đề thư viện còn nháp sửa được tên, phút, câu, điểm (PO-99).
 **Luồng lỗi:** tổng ≠ 10 → MSG-DT-02; thiếu câu → MSG-DT-01, không lấy câu ngoài kho / bộ lọc; đổi câu khi không còn câu thay → MSG-DT-01, giữ câu cũ; còn câu đáp án AI chưa kiểm → MSG-DT-15.
 "Đáp án AI" = đáp án (hoặc ít nhất một ý của câu ĐS) do AI giải vì tài liệu gốc không ghi.
 - **A02-SC1** Given đề nháp Đ-1; When xem trước; Then thấy đúng chữ, công thức, thứ tự phương án như màn em làm; đáp án chỉ hiện khi thầy bật "Xem đáp án".
@@ -472,6 +476,7 @@ Xem `KE-HOACH.md` mục 7 (v1.04): mỗi tiêu chí "Bản 1" nằm ở ít nh�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.07 | 2026-12-31 | Thêm MSG-DT-36…39; A02: thư viện chọn tay, đề nháp thư viện sửa được, bỏ dấu đã kiểm (PO-98…PO-100) | (PO) Mia |
 | v1.06 | 2026-12-31 | Chốt chỗ vênh ca thử C1–C13 (PO-92…PO-96): số phút 1–300; bản 1 thư viện theo công tắc làm đề; A02-SC4 chỉ hiện; đơn vị; khoá AI khi bị gỡ lớp; hết giờ không còn nút Nộp; thêm MSG-DT-22…35; sửa chữ A01-SC3, B04-SC1, FC14, F04-FC1 | (PO) Mia |
 | v1.05 | 2026-12-31 | Theo soát mã của Tech Lead: DT-8 (mỗi đề một kho), DT-9 (D02-SC9), DT-10 (chốt Đúng / Sai từng câu); danh sách bài của em, nộp kèm đáp án, đề ngân hàng không lời giải, lọc thư viện tính lúc nạp kho, bảng `quiz` riêng; 81 tiêu chí bản 1 | (PO) Mia |
 | v1.04 | 2026-12-31 | Mục 9: nút "Thay câu" của ngân hàng giữ nguyên ở bản 1 | Jarvis |
