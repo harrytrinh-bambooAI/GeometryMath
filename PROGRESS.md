@@ -1,4 +1,8 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 31/12/2026 19:3x
+- XONG: K-GEOEX32 Hank F1/F2 dữ liệu giả (b21d2e1f 5ef906c2 38bc5a66; web-build 767/767, e2e thư viện 55/55, đề thi cũ 145/145); K-GEOEX35 Justin Flyway kết nối riêng + B12 chấm Đúng/Sai + V899 (51d402fa 50154df4 2048e17e; mvnw test 704/704, IT liên quan 98/98; API-M1 v1.06). Chưa đẩy (nhánh ở 937254e7).
+- KẾ: K-GEOEX36 Justin B2–B4 + B4b + lọc hình L1; K-GEOEX37 Hank INT F6 + F7 + /hs/thong-bao im 409 + cảnh báo MSG-DT-23/24; K-GEOEX38 Ben soát độc lập diff 937254e7..HEAD; sau đó verify trọn → đẩy.
+
 ## CẬP NHẬT 31/12/2026 18:5x (giờ thật theo `date`; vài mục trước ghi nhầm 19:xx)
 - VERIFY TRỌN XANH bản sạch 937254e7: đơn vị 704/704 (1 bỏ qua), IT 579/579, BUILD SUCCESS (55 phút, máy tải ~100). ĐÃ ĐẨY nhánh tới 937254e7 (ls-remote khớp). Sau đó còn tài liệu + F1/F2 Hank chưa đẩy.
 - XONG thêm: K-GEOEX33/34 (thay EX20/EX19), K-GEOEX26 Celine, 27 Ben (UOC v1.01, RUI-RO-MIGRATION), 28/30 Mia (PO-101…103, PO-135…140), 29 Alice (TC-M1 v1.02, 166 ca), 31 Justin (API-M1 v1.05). Trùng số PO: xem ghi chú đầu PO-DECISIONS, mã mới từ PO-141.
