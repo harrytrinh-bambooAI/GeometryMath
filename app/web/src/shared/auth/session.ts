@@ -35,6 +35,17 @@ export function clearToken(): void {
     }).catch(() => undefined);
   }
   dropToken();
+  dropTrays();
+}
+
+/** K-GEOEX32: giỏ "Đề đang lập" không ở lại sau khi đăng xuất (tiền tố trùng TRAY_PREFIX ở dethi/library). */
+function dropTrays(): void {
+  try {
+    const keys = Array.from({ length: sessionStorage.length ?? 0 }, (_, i) => sessionStorage.key(i));
+    for (const k of keys) if (k?.startsWith('geo.dt.tray:')) sessionStorage.removeItem(k);
+  } catch {
+    /* bỏ qua */
+  }
 }
 
 /** Chỉ xóa ở máy. */

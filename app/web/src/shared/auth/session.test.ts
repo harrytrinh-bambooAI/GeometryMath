@@ -20,6 +20,10 @@ Object.assign(globalThis, {
     getItem: (k: string) => store.get(k) ?? null,
     setItem: (k: string, v: string) => void store.set(k, v),
     removeItem: (k: string) => void store.delete(k),
+    key: (i: number) => [...store.keys()][i] ?? null,
+    get length() {
+      return store.size;
+    },
   },
   window: { location: { assign: () => undefined }, dispatchEvent: () => true },
   fetch: (url: string, init: RequestInit) => {
@@ -64,4 +68,14 @@ test('máy chủ đã trả 401 thì chỉ xóa ở máy, không gọi đăng xu
   signalUnauthenticated();
   assert.equal(getToken(), null);
   assert.equal(calls.length, 0);
+});
+
+test('đăng xuất xoá giỏ đề đang lập; hết phiên (401) thì giữ', () => {
+  store.set('geo.dt.tray:u1:new', '{}');
+  setToken('fake-token');
+  signalUnauthenticated();
+  assert.equal(store.has('geo.dt.tray:u1:new'), true);
+  setToken('fake-token');
+  clearToken();
+  assert.equal(store.has('geo.dt.tray:u1:new'), false);
 });
