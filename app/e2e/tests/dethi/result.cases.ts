@@ -39,9 +39,22 @@ interface Mock {
   result: Record<string, unknown>;
   missing: boolean;
   gradeFails: boolean;
+  /** máy chủ từ chối chấm (409 NOT_GRADABLE) */
+  notGradable?: boolean;
+  /** em đang làm bài: thông báo trả 409 QUIZ_OPEN */
+  locked?: boolean;
+  set?: unknown;
   calls: string[];
   grades: unknown[];
 }
+
+const LOCKED = 'Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được.';
+
+const bankQ = (so: number, loai_cau: string, de_bai = `Câu ${so}`) => ({ so, phan: 'I', o: `I.${so}`, id_cau: `b${so}-${loai_cau}`, chu_de: 'c', dang_tx: 'd', muc_do: 'NB', loai_cau, diem: 1, de_bai, dap_an: 'A', nhan_may: 'da-kiem-chung' });
+const bankSet = (status: string, ...variants: Array<ReturnType<typeof bankQ>[]>) => ({
+  id: 'E1', name: 'Đề giữa kỳ', matrixCode: 'TN764', seed: 1, status, humanLabel: status === 'draft' ? 'Máy lắp' : 'Giáo viên đã duyệt', humanLabelCode: status,
+  approvedAt: null, createdAt: hours(-1), source: 'bank', variants: variants.map((cau, i) => ({ code: String(101 + i), difficulty: 0.5, cau })),
+});
 
 const questionsFor = (patch: Array<Record<string, unknown>>) => Q.map((q, i) => ({ ...q, ...patch[i] }));
 const released = () => ({
@@ -72,13 +85,20 @@ async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
       return json({ id: 'u1', role: state.role, displayName: state.role === 'TEACHER' ? 'GV-1' : 'HS-1', email: null, loginType: 'PASSWORD', consentStatus: 'GRANTED', privacyAccepted: true });
     if (path === '/api/v1/account/features') return json({ gradingEnabled: false, aiGradingEnabled: false, quizEnabled: true });
     if (path === '/api/exams') return json({ items: [] });
+    if (path === '/api/exams/E1' && state.set) return json(state.set);
+    if (path.startsWith('/api/v1/notifications') && state.locked)
+      return json({ code: 'CONFLICT', message: LOCKED, details: [{ field: 'quiz', message: 'QUIZ_OPEN' }] }, 409);
     if (path === '/api/v1/teacher/my-classes') return json({ items: [{ id: 'C1', name: '11A-thử' }] });
     if (path === '/api/v1/teacher/quizzes') return json({ items: [teacherQuiz()] });
+    // sai vai: như máy chủ thật (API-M1 mục 3e, 3g)
+    if (state.role === 'STUDENT' && path.startsWith('/api/v1/teacher/quizzes/G1/'))
+      return json({ code: 'FORBIDDEN', message: 'Bạn không có quyền thực hiện thao tác này.' }, 403);
     if (path === '/api/v1/teacher/quizzes/G1/results') return state.missing ? notFound() : json(teacher());
     const grade = /^\/api\/v1\/teacher\/quizzes\/G1\/students\/(\w+)\/questions\/(\w+)\/grade$/.exec(path);
     if (grade && rq.method() === 'PUT') {
       const correct = (rq.postDataJSON() as { correct: boolean }).correct;
       state.grades.push({ studentId: grade[1], questionId: grade[2], correct });
+      if (state.notGradable) return json({ code: 'CONFLICT', message: 'Câu này không chấm tay được.', details: [{ field: 'questionId', message: 'NOT_GRADABLE' }] }, 409);
       if (state.gradeFails) return json({ code: 'INTERNAL_ERROR', message: 'Đã có lỗi xảy ra, vui lòng thử lại.' }, 500);
       const s = state.students.find((x) => x.studentId === grade[1])!;
       const i = s.answers.findIndex((x) => x.questionId === grade[2]);
@@ -188,8 +208,60 @@ export function resultCases() {
     await expect(page.getByTestId('dt-row-s3')).toContainText('6,00');
   });
 
+  test('D02-FC3, FC4 · máy chủ không cho chấm: giữ hộp, hiện câu máy chủ, điểm không đổi', async ({ page }) => {
+    await mock(page, { notGradable: true });
+    await page.goto('/gv/bai-co-cham/de/G1');
+    await page.getByTestId('dt-cell-s3-5').click();
+    await page.getByTestId('dt-grade-ok').click();
+    await expect(page.getByTestId('dt-grade').getByTestId('dt-error')).toContainText('Câu này không chấm tay được.');
+    await page.getByTestId('dt-grade-close').click();
+    await expect(page.getByTestId('dt-row-s3')).toContainText('6,00');
+  });
+
+  test('D02-FC4 · học sinh mở đường chấm của thầy cô: máy chủ từ chối, không có bảng, không có nút chấm', async ({ page }) => {
+    const server = await mock(page, { role: 'STUDENT' });
+    await page.goto('/gv/bai-co-cham/de/G1');
+    await expect(page.getByTestId('dt-error')).toContainText('Bạn không có quyền');
+    await expect(page.getByTestId('dt-board')).toHaveCount(0);
+    await expect(page.locator('[data-testid^="dt-cell-"], [data-testid^="dt-grade"]')).toHaveCount(0);
+    expect(server.grades).toEqual([]);
+  });
+
+  test('B04 · đang làm bài thì trang thông báo im: không báo lỗi đỏ, không nói "chưa có thông báo"', async ({ page }) => {
+    await mock(page, { role: 'STUDENT', locked: true });
+    await page.goto('/hs/thong-bao');
+    const box = page.getByTestId('s3e4-locked');
+    await expect(box).toContainText(LOCKED);
+    await expect(box.getByRole('link', { name: 'Quay lại bài kiểm tra' })).toHaveAttribute('href', '/hs/bai-kiem-tra');
+    await expect(page.locator('#root [role=alert], #root .alert')).toHaveCount(0);
+    await expect(page.locator('#root')).not.toContainText(/Chưa tải được|Chưa có thông báo/);
+    await noSideScroll(page);
+    await touchTargets(page, '[data-testid=s3e4-notifications]');
+    await shot(page, '15-em-thong-bao-khi-lam-bai');
+  });
+
+  test('MSG-DT-23, 24 · đề có câu tự luận, câu cần hình: cảnh báo kèm số câu; không mã nào giao được thì ẩn "Giao cho lớp"', async ({ page }) => {
+    const bad = [bankQ(1, 'tn4'), bankQ(2, 'tu-luan'), bankQ(3, 'tn4', 'Cho hình vẽ bên.')];
+    const server = await mock(page, { set: bankSet('approved', bad) });
+    await page.goto('/gv/ra-de/E1');
+    const warn = page.getByTestId('dt-paper-warn');
+    await expect(warn).toContainText('Đề có câu tự luận: câu 2.');
+    await expect(warn).toContainText('Bản này chưa phát được hình. Đề có câu cần hình: câu 3.');
+    await expect(page.getByTestId('dt-assign-link')).toHaveCount(0);
+    await noSideScroll(page);
+    await shot(page, '16-thay-de-khong-giao-duoc');
+
+    // mã 102 giao được: nút còn, cảnh báo theo mã đang xem
+    server.set = bankSet('approved', bad, [bankQ(1, 'tn4')]);
+    await page.reload();
+    await expect(warn).toBeVisible();
+    await expect(page.getByTestId('dt-assign-link')).toBeVisible();
+    await page.getByTestId('s5e2-ma-102').click();
+    await expect(warn).toHaveCount(0);
+  });
+
   test('E01 · chưa ai nộp vẫn đủ em; không phải lớp mình thì "Không tìm thấy bài này."', async ({ page }) => {
-    const server = await mock(page, { students: students().map((s) => ({ ...s, state: 'not_started', total: undefined, provisional: false, late: false, answers: [] })) });
+    const server = await mock(page, { students: students().map((s) => ({ ...s, state: 'not_started', total: undefined, provisional: false, late: false, answers: [] })) as unknown as Mock['students'] });
     await page.goto('/gv/bai-co-cham/de/G1');
     await expect(page.getByTestId('dt-tresult')).toContainText('Chưa em nào nộp bài.');
     await expect(page.getByTestId('dt-board').locator('[data-testid^="dt-row-"]')).toHaveCount(5);
