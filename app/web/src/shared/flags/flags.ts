@@ -5,22 +5,29 @@
 export interface Features {
   gradingEnabled: boolean;
   aiGradingEnabled: boolean;
+  quizEnabled: boolean;
   aiMode: 'mock' | 'real';
 }
 
-export type Need = 'grading' | 'aiGrading';
+/** `quiz` = làm đề trắc nghiệm (độc lập với chấm ảnh, F04-SC2); `assign` = màn giao bài, mở khi một trong hai bật. */
+export type Need = 'grading' | 'aiGrading' | 'quiz' | 'assign';
 
-const allows = (f: Features, need: Need) => f.gradingEnabled && (need === 'grading' || f.aiGradingEnabled);
+const ALLOWS: Record<Need, (f: Features) => boolean> = {
+  grading: (f) => f.gradingEnabled,
+  aiGrading: (f) => f.gradingEnabled && f.aiGradingEnabled,
+  quiz: (f) => f.quizEnabled,
+  assign: (f) => f.gradingEnabled || f.quizEnabled,
+};
 
 /** Mục điều hướng cần cờ chỉ hiện khi máy chủ đã xác nhận cờ bật. */
 export function visibleNav<N extends { needs?: Need }>(items: N[], features: Features | null | undefined): N[] {
-  return items.filter((n) => !n.needs || (!!features && allows(features, n.needs)));
+  return items.filter((n) => !n.needs || (!!features && ALLOWS[n.needs](features)));
 }
 
 /** Màn mở thẳng bằng đường dẫn. Không đọc được cờ thì để màn tự xử lý (máy chủ vẫn chặn). */
 export function gateState(features: Features | null | undefined, need: Need): 'loading' | 'off' | 'on' {
   if (features === undefined) return 'loading';
-  return features && !allows(features, need) ? 'off' : 'on';
+  return features && !ALLOWS[need](features) ? 'off' : 'on';
 }
 
 /** Màn có lời do AI sinh hoặc AI đọc ảnh. Thêm màn AI mới thì thêm vào đây. */

@@ -1,6 +1,5 @@
 import { FeatureGate } from '../../shared/flags/useFeatures.tsx';
 import type { FeatureModule } from '../types.ts';
-import { GradedPage } from './assign/GradedPage.tsx';
 import { RubricPage } from './rubric/RubricPage.tsx';
 import { SubmitPage } from './submit/SubmitPage.tsx';
 import { QueuePage } from './queue/QueuePage.tsx';
@@ -11,7 +10,7 @@ import './rubric/s5e4.css';
 /**
  * S5-E4 — Rubric, bài có chấm, nộp bài viết tay, chấm tay, trả bài. Chỗ cắm rỗng do T-261128-51 tạo; chủ: T-261128-57, 59, 60 (cờ geo.s5.grading.enabled) (PLAN_code-s5 §5).
  *   /gv/rubric          C5-02 "Rubric" (US-S5E4-01) — T-261128-57
- *   /gv/bai-co-cham     C5-01 "Bài có chấm" (US-S5E4-02) — T-261128-57
+ *   /gv/bai-co-cham     C5-01 "Bài có chấm" (US-S5E4-02) — route ở features/dethi (chung với giao đề trắc nghiệm)
  *   /hs/nop-bai         C5-03 "Nộp bài" (US-S5E4-03, 09) — T-261128-59
  *   /gv/hang-cho        C5-04 "Hàng chờ chấm" + Trả bài / Thu hồi (US-S5E4-05, 07) — T-261128-60
  *   /gv/cham/:id        C5-05 "Chấm tay" (US-S5E4-06) — T-261128-60
@@ -26,7 +25,6 @@ export const feature: FeatureModule = {
   title: 'Rubric, bài có chấm, nộp bài viết tay, chấm tay, trả bài',
   teacherRoutes: [
     { path: 'rubric', element: <FeatureGate need="grading"><RubricPage /></FeatureGate> },
-    { path: 'bai-co-cham', element: <FeatureGate need="grading"><GradedPage /></FeatureGate> },
     { path: 'hang-cho', element: <FeatureGate need="grading"><QueuePage /></FeatureGate> },
     { path: 'cham/:id', element: <FeatureGate need="grading"><ReviewPage /></FeatureGate> },
   ],
@@ -36,7 +34,7 @@ export const feature: FeatureModule = {
   ],
   teacherNav: [
     { to: 'rubric', label: 'Rubric', testId: 's5e4-nav-rubric', icon: 'check', status: 'trial', needs: 'grading' },
-    { to: 'bai-co-cham', label: 'Bài chấm', testId: 's5e4-nav-bai-co-cham', icon: 'assign', status: 'trial', needs: 'grading' },
+    { to: 'bai-co-cham', label: 'Bài chấm', testId: 's5e4-nav-bai-co-cham', icon: 'assign', status: 'trial', needs: 'assign' },
     { to: 'hang-cho', label: 'Hàng chờ', testId: 's5e4-nav-hang-cho', icon: 'pencil', status: 'trial', needs: 'grading' },
   ],
   studentNav: [

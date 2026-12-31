@@ -1,0 +1,95 @@
+/* Đề thi bản 1. Chỉ dùng token (tokens.css). */
+.dt-page { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1000px; min-width: 0; }
+.dt-narrow { max-width: 520px; margin: 0 auto; }
+.dt-title { font-size: 20px; overflow-wrap: anywhere; }
+.dt-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.dt-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.dt-item h2, .dt-item h3 { font-size: 17px; overflow-wrap: anywhere; }
+.dt-item-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dt-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dt-chip-pri { background: var(--pri-s); color: var(--pri-t); }
+.dt-item .btn, .dt-state .btn, .dt-narrow > .btn, .dt-touch, .dt-prev, .dt-next, .dt-send { min-height: var(--touch); min-width: var(--touch); }
+.dt-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+.dt-facts dd { margin: 0; font-weight: 600; }
+.dt-warn { background: var(--yel-s); color: var(--yel-t); border-radius: var(--r-sm); padding: 8px 12px; }
+.dt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dt-loading { display: flex; flex-direction: column; gap: 12px; }
+.dt-loading > div { height: 72px; border-radius: var(--r); background: var(--soft); }
+.dt-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Công thức dài không đẩy rộng trang (math.css đặt nowrap). */
+.dt-text { min-width: 0; overflow-wrap: anywhere; }
+.dt-text .math { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+
+/* Giao bài */
+.dt-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.dt-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dt-field input, .dt-field select { min-height: var(--touch); width: 100%; min-width: 0; }
+.dt-field-error { color: var(--red); font-size: var(--fs-sm); }
+.dt-wide { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.dt-wide p { margin: 0; }
+.dt-dialog { max-width: min(440px, calc(100vw - 32px)); color: var(--text); }
+.dt-dialog h2 { font-size: 18px; }
+.dt-dialog::backdrop { background: rgb(15 23 42 / 45%); }
+@media (min-width: 721px) {
+  .dt-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-item { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+
+/* Đang làm: ẩn thanh điều hướng và đầu trang; một DOM, đổi bố cục bằng lưới. */
+.shell:has(.dt-take) { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
+.shell:has(.dt-take) > .rail, .shell:has(.dt-take) .top { display: none; }
+.shell:has(.dt-take) .body { padding: 0; }
+.dt-take {
+  flex: 1; display: grid; gap: 0 10px; align-content: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: 'bar bar bar' 'nav nav nav' 'main main main' 'prev send next';
+  min-height: 100dvh;
+}
+.dt-bar { grid-area: bar; position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--line); min-width: 0; }
+.dt-bar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dt-bar h1 { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dt-exit { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--touch); height: var(--touch); font-size: 24px; }
+.dt-nav { grid-area: nav; display: flex; gap: 6px; overflow-x: auto; padding: 6px 12px; min-width: 0; }
+.dt-num { flex: none; min-width: var(--touch); height: var(--touch); padding: 0 6px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--panel); color: var(--text); font-family: var(--font); cursor: pointer; }
+.dt-num[data-mark='done'] { background: var(--pri-s); color: var(--pri-t); }
+.dt-num[data-mark='partial'] { border-style: dashed; }
+.dt-num[aria-current='step'] { border-width: 3px; border-color: var(--pri); font-weight: 800; }
+.dt-main { grid-area: main; justify-self: center; width: 100%; max-width: 720px; min-width: 0; padding: 8px 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.dt-main h2 { font-size: 18px; scroll-margin-top: 72px; }
+.dt-main p { margin: 0; }
+.dt-main > .btn { align-self: flex-start; }
+.dt-prev, .dt-send, .dt-next { position: sticky; bottom: 0; margin: 0 0 8px; }
+.dt-prev { grid-area: prev; margin-left: 8px; background: var(--panel); }
+.dt-send { grid-area: send; }
+.dt-next { grid-area: next; margin-right: 8px; }
+.dt-take:has(.dt-ans:focus) :is(.dt-prev, .dt-send, .dt-next) { position: static; }
+
+.dt-options, .dt-statements { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dt-option { display: flex; align-items: center; gap: 10px; min-height: 52px; min-width: 0; padding: 8px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--panel); cursor: pointer; }
+.dt-option:has(input:checked) { border-color: var(--pri); background: var(--pri-s); }
+.dt-option:has(input:focus-visible) { box-shadow: var(--focus); }
+.dt-option input { flex: none; width: 20px; height: 20px; accent-color: var(--pri); }
+.dt-statement { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.dt-statement-text { min-width: 0; }
+.dt-tf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dt-short { display: flex; flex-direction: column; gap: 8px; scroll-margin-block: 72px; }
+.dt-ans { min-height: var(--touch); width: 100%; min-width: 0; padding: 8px 12px; }
+.dt-keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.dt-keys .btn { min-width: 0; padding: 8px 0; }
+@media (min-width: 768px) {
+  .dt-statement { grid-template-columns: minmax(0, 1fr) 200px; align-items: center; }
+  .dt-prev, .dt-next { justify-self: center; }
+}
+@media (min-width: 1024px) {
+  .dt-take {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 300px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'bar bar bar' 'main main nav' 'prev next send';
+  }
+  .dt-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; overflow: visible; border-left: 1px solid var(--line); }
+  .dt-num { min-width: 0; }
+  .dt-prev { justify-self: end; }
+  .dt-next { justify-self: start; }
+}

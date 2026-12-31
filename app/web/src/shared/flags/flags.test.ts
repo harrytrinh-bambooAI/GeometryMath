@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { MSG } from '../../features/s2e4/logic.ts';
 import { gateState, isAiScreen, visibleNav, type Features } from './flags.ts';
 
-const f = (g: boolean, a: boolean): Features => ({ gradingEnabled: g, aiGradingEnabled: a, aiMode: 'mock' });
+const f = (g: boolean, a: boolean): Features => ({ gradingEnabled: g, aiGradingEnabled: a, quizEnabled: false, aiMode: 'mock' });
 const nav = [{ to: 'kho-de' }, { to: 'rubric', needs: 'grading' as const }, { to: 'x', needs: 'aiGrading' as const }];
 const shown = (x: Features | null | undefined) => visibleNav(nav, x).map((n) => n.to);
 
@@ -22,6 +22,18 @@ describe('cờ tính năng từ máy chủ (K-GEODEMO3 nối tiếp)', () => {
     assert.equal(gateState(f(true, false), 'grading'), 'on');
     assert.equal(gateState(undefined, 'grading'), 'loading');
     assert.equal(gateState(null, 'grading'), 'on');
+  });
+
+  it('F04-SC2 làm đề có cờ riêng: bật quiz tắt chấm ảnh vẫn chạy; màn giao mở khi một trong hai bật', () => {
+    const q = (g: boolean, quizOn: boolean): Features => ({ ...f(g, false), quizEnabled: quizOn });
+    assert.equal(gateState(q(false, true), 'quiz'), 'on');
+    assert.equal(gateState(q(false, true), 'grading'), 'off');
+    assert.equal(gateState(q(true, false), 'quiz'), 'off');
+    assert.equal(gateState(q(false, true), 'assign'), 'on');
+    assert.equal(gateState(q(true, false), 'assign'), 'on');
+    assert.equal(gateState(q(false, false), 'assign'), 'off');
+    assert.deepEqual(visibleNav([{ needs: 'quiz' as const }], q(false, true)).length, 1);
+    assert.deepEqual(visibleNav([{ needs: 'quiz' as const }], q(true, false)).length, 0);
   });
 
   it('màn có AI được nhận ra theo đường dẫn', () => {

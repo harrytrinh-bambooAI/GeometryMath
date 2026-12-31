@@ -1,0 +1,22 @@
+import { FeatureGate } from '../../shared/flags/useFeatures.tsx';
+import type { FeatureModule } from '../types.ts';
+import { AssignHub } from './AssignHub.tsx';
+import { ListPage } from './ListPage.tsx';
+import { QuizPage } from './QuizPage.tsx';
+import './dethi.css';
+
+/**
+ * Đề thi bản 1 (K-GEOEX12), công tắc `geo.dethi.quiz.enabled`.
+ *   /gv/bai-co-cham          giao bài (mục rail do s5e4 khai, cờ `assign`)
+ *   /hs/bai-kiem-tra[/:id]   danh sách bài của em, làm bài
+ */
+export const feature: FeatureModule = {
+  id: 'dethi',
+  title: 'Đề thi trắc nghiệm',
+  teacherRoutes: [{ path: 'bai-co-cham', element: <FeatureGate need="assign"><AssignHub /></FeatureGate> }],
+  studentRoutes: [
+    { path: 'bai-kiem-tra', element: <FeatureGate need="quiz"><ListPage /></FeatureGate> },
+    { path: 'bai-kiem-tra/:id', element: <FeatureGate need="quiz"><QuizPage /></FeatureGate> },
+  ],
+  studentNav: [{ to: 'bai-kiem-tra', label: 'Bài cần làm', testId: 'dt-nav', icon: 'check', status: 'trial', needs: 'quiz' }],
+};

@@ -1,3 +1,4 @@
+import { feature as dethi } from './dethi/index.tsx';
 import { feature as e1 } from './e1/index.tsx';
 import { feature as e2 } from './e2/index.tsx';
 import { feature as e3 } from './e3/index.tsx';
@@ -37,6 +38,7 @@ export const features: FeatureModule[] = [
   s2e1, s2e2, s2e3, s2e4, s2e5, s2e6, s2e7, s2e8, s2e9,
   s3e1, s3e2, s3e3, s3e4, s3e5, s3e6,
   s5e1, s5e2, s5e3, s5e4, s5e5, s5e6,
+  dethi,
 ];
 
 export type { FeatureId, FeatureModule, NavItem } from './types.ts';
