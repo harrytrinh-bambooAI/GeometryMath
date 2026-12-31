@@ -1,5 +1,5 @@
 # API làm đề (bản mock 1): giao đề, em thấy bài, bắt đầu làm
-Phiên bản: v1.07 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX36 · thư viện và đề nháp thư viện (mục 3f), lời giải ở kết quả của em (mục 3h) đã có mã; migration là V900. Trước đó (K-GEOEX35): chấm Đúng / Sai (mục 3g); (K-GEOEX23): kết quả (mục 3e). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
+Phiên bản: v1.08 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX45 · đề nháp thư viện có `version` (409 MSG-DT-48), đọc đề có `cau[].can_hinh`, luật tên đề / tên bài (PO-141, 142, 146). Bản trước: thẻ K-GEOEX36 · thư viện và đề nháp thư viện (mục 3f), lời giải ở kết quả của em (mục 3h) đã có mã; migration là V900. Trước đó (K-GEOEX35): chấm Đúng / Sai (mục 3g); (K-GEOEX23): kết quả (mục 3e). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
 
 ## 1. Chung
 - Công tắc `geo.dethi.quiz.enabled` (biến `GEO_DETHI_QUIZ_ENABLED`), mặc định tắt. Tắt: mọi đường dưới đây trả 404 (riêng ba đường `/api/exams/{id}`, `/approve`, `/replace` ở mục 3f không theo công tắc).
@@ -15,7 +15,9 @@ Phiên bản: v1.07 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX36 · thư 
 | `GET /api/v1/teacher/quizzes?classId=` | `{"items":[bài]}`, `classId` tuỳ chọn; hạn muộn nhất trước, tối đa 200 |
 | `GET /api/v1/teacher/quizzes/{id}` | một bài |
 
-Thân giao: `classId`, `examSetId`, `openAt`, `dueAt` (bắt buộc); `examCode` (bỏ được khi bộ đề chỉ có một mã); `title` (mặc định tên bộ đề, tối đa 120); `durationMinutes` (1–300, mặc định theo đề); `releaseAt` (mặc định và sớm nhất = `dueAt` + 120 giây); `confirmSharedPaper` (true khi thầy bấm "Vẫn giao").
+Thân giao: `classId`, `examSetId`, `openAt`, `dueAt` (bắt buộc); `examCode` (bỏ được khi bộ đề chỉ có một mã); `title` (mặc định tên bộ đề; luật tên ở dưới); `durationMinutes` (1–300, mặc định theo đề); `releaseAt` (mặc định và sớm nhất = `dueAt` + 120 giây); `confirmSharedPaper` (true khi thầy bấm "Vẫn giao").
+
+**Luật tên** (PO-146; tên bài và tên đề thư viện): chuẩn hoá NFC, cắt hai đầu đúng tập khoảng trắng của JS `trim()` (gồm U+00A0, U+3000, U+FEFF), đếm code point, 1–120, lưu và trả bản đã chuẩn hoá. Tên bài rỗng sau khi cắt thì lấy tên bộ đề.
 
 Bài (thầy): `id`, `title`, `classId`, `className`, `examSetId`, `examCode`, `openAt`, `dueAt`, `durationMinutes`, `releaseAt`, `questionCount`, `totalPoints`.
 
@@ -156,7 +158,7 @@ Cả hai `Cache-Control: no-store`, sau công tắc làm đề (tắt: 404). Đ�
 ## 3f. Thư viện và đề nháp thư viện (lát B2, B3, B4, B4b) — ĐÃ CÓ MÃ
 Mục 3f–3i là hợp đồng để FE dựng trước; ví dụ JSON trong đó là **minh hoạ**, chưa chép từ lần chạy nào. Toàn bộ: thầy cô, `Cache-Control: no-store`.
 
-**Thứ tự kiểm lỗi (PO-138, áp cho 3f, 3g):** 401 → công tắc tắt 404 → sai vai 403 → đề không có / không phải của mình 404 → đề đã duyệt 409 → đề ngân hàng 409 → thân gói / câu 400. Học sinh đang có lượt mở thì cổng mục 3c trả 409 `QUIZ_OPEN` thay cho 403.
+**Thứ tự kiểm lỗi (PO-138, áp cho 3f, 3g):** 401 → công tắc tắt 404 → sai vai 403 → đề không có / không phải của mình 404 → đề đã duyệt 409 → đề ngân hàng 409 → lệch `version` 409 (chỉ T3) → thân gói / câu 400. JSON hỏng cú pháp ở T2, T3 vẫn trả 400 trước khi xét vai (chưa đổi). Học sinh đang có lượt mở thì cổng mục 3c trả 409 `QUIZ_OPEN` thay cho 403.
 
 | # | Phương thức, đường | Việc | Tắt công tắc |
 |---|---|---|---|
@@ -194,14 +196,17 @@ Tham số (đều tuỳ chọn): `type` (`tn4` | `dung-sai` | `tra-loi-ngan`), `
 ```
 
 ### T2, T3. Tạo và lưu đề nháp
-Thân (cùng cho cả hai; T3 là thay trọn). Trường lạ (kể cả "Số câu cần") → 400, `field` = tên trường.
+Thân (T3 là thay trọn, thêm `version`). Trường lạ (kể cả "Số câu cần") → 400, `field` = tên trường.
 
 | Trường | Kiểu | Bắt buộc | Luật |
 |---|---|---|---|
-| `name` | chuỗi | có | cắt dấu cách đầu cuối; 1–120 |
+| `name` | chuỗi | có | luật tên ở mục 2 (PO-146) |
 | `minutes` | **số** nguyên | có | 1–300 |
 | `points` | `{"tn4"?,"dung-sai"?,"tra-loi-ngan"?}`, giá trị **số** | có | điểm mỗi câu theo loại; bắt buộc cho loại có câu, loại không có câu thì bỏ qua; > 0, ≤ 10, ≤ 2 chữ số thập phân xét theo giá trị (PO-139) |
 | `questions` | mảng mã câu (`items[].code`) | có | 1–50, không lặp |
+| `version` | **số** | T3 (T2 gửi là trường lạ, 400) | đúng số vừa đọc (PO-141) |
+
+**Khoá phiên bản (PO-141).** Đề mới = 1; mỗi lần T3 lưu được thì +1; T4, T5 không đổi số; duyệt (T7) không gửi số. T3 thiếu, khác hoặc sai kiểu `version` (kể cả không có thân): 409 `CONFLICT`, `details[0]` = `version` / `STALE`, "Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng." (MSG-DT-48), không ghi gì. So và ghi trong cùng khoá dòng. Số xét theo giá trị (`2.0` = 2).
 
 ```json
 {"name":"Đ-TV","minutes":15,"points":{"tn4":1,"dung-sai":4,"tra-loi-ngan":2},
@@ -237,7 +242,7 @@ Không thân. 200: dạng của T6. Gọi lại T4 giữ người và giờ cũ;
 | câu có đáp án của tài liệu | 400, MSG-DT-44 | `code` |
 
 ### T6. Đọc đề (mở rộng phản hồi đang có; chỉ cộng thêm)
-Giữ mọi trường hiện tại (`id`, `name`, `matrixCode`, `status`, `humanLabel`, `approvedBy`, `approvedAt`, `params`, `report`, `variants[]` {`code`, `position`, `difficulty`, `cau[]`, `thoi_gian_phut`, `tong_diem`} …). Thêm cho mọi đề, cả ở `GET /api/exams`: `source` = `bank` | `library`. Đề thư viện: thêm `uncheckedAi` (số câu AI chưa kiểm), `matrixCode` = `THU-VIEN`, một mã `101`, `params` = `{"minutes","points"}`, `report` = `{}`, `difficulty` = 0, `rang_buoc` vắng.
+Giữ mọi trường hiện tại (`id`, `name`, `matrixCode`, `status`, `humanLabel`, `approvedBy`, `approvedAt`, `params`, `report`, `variants[]` {`code`, `position`, `difficulty`, `cau[]`, `thoi_gian_phut`, `tong_diem`} …). Thêm cho mọi đề, cả ở `GET /api/exams`: `source` = `bank` | `library`. Mọi đề, mọi phần tử `cau[]`: `can_hinh` (boolean, PO-142): chữ đề, ý hoặc phương án chỉ vào hình; tính lúc đọc, không lưu; cùng luật với lọc thư viện và `HAS_FIGURE`. Đề thư viện: thêm `version` (số, ở gốc; có ở T2–T7), `uncheckedAi` (số câu AI chưa kiểm), `matrixCode` = `THU-VIEN`, một mã `101`, `params` = `{"minutes","points","version"}` (đề tạo trước v1.08 chưa có `params.version`: `version` = 1), `report` = `{}`, `difficulty` = 0, `rang_buoc` vắng.
 
 `cau[]` đề thư viện:
 
@@ -273,7 +278,7 @@ T3, T4, T5, T7 cùng khoá dòng `exam_set` (`FOR UPDATE`): sau giờ duyệt n�
 ### T8. "Thay câu"
 Đề thư viện nháp: 409 MSG-DT-41 (`source` / `LIBRARY`), công tắc bật hay tắt. Đề đã duyệt: giữ 409 đang có "Bộ đề đã duyệt, không thay câu được.". Đề ngân hàng: không đổi.
 
-Giao đề thư viện: `POST /api/v1/teacher/quizzes` như mục 2. Lọc thư viện (L1) và `HAS_FIGURE` dùng CHUNG một luật (`content.api.FigureMention`: `includegraphics`, `tikzpicture`, `<svg`, `<img`, `![`, "hình vẽ / bên / dưới / trên / sau", "hình minh hoạ sơ đồ"; riêng "hình nào trong các hình sau" không tính), nên câu qua lọc không bị `HAS_FIGURE`.
+Giao đề thư viện: `POST /api/v1/teacher/quizzes` như mục 2. Lọc thư viện (L1) và `HAS_FIGURE` dùng CHUNG một luật (`content.api.FigureMention`: `includegraphics`, `tikzpicture`, `<svg`, `<img`, `![`, "hình vẽ / bên / dưới / trên / sau", "hình (ảnh) minh hoạ / minh họa sơ đồ", "(hình (ảnh) minh hoạ / minh họa)" trong ngoặc; "hình minh hoạ cho …" không tính; riêng "hình nào trong các hình sau" không tính), nên câu qua lọc không bị `HAS_FIGURE`.
 
 Bổ sung khi làm mã: đường dẫn `{code}` không nằm trong đề trả 404 sau khi đã kiểm 409; khoá lạ trong `points` trả 400, `field` = `points.<khoá>`; T7 và T8 khoá dòng bộ đề cho cả đề ngân hàng; xuất DOCX / PDF đề thư viện chạy được (không có tiêu đề "Phần"). Kho hiện tại dùng được **2.193** câu (TN 1.523, ĐS 320, TLN 350), không phải 2.194 như A03-SC1: `ck5-o33` có đáp án là câu văn nên bị loại (PO-90). Theo lý do đầu tiên L1 → L4: hình 499, lệch 66, không đáp án 1.
 
@@ -287,6 +292,7 @@ Chấm được khi: câu trả lời ngắn, em đã nộp (kể cả tự ch�
 | 1–3 | không đăng nhập · công tắc tắt · sai vai | 401 · 404 · 403 | - |
 | 4 | không phải chủ bài; em không trong bảng; câu không trong đề | 404 | - |
 | 5 | không chấm được (D02-FC3) | 409, "Câu này không chấm tay được." | `questionId` / `NOT_GRADABLE` |
+| 6 | thân không phải JSON | 400, "Nội dung gửi lên không đọc được." | - |
 | 6 | thiếu `correct` hoặc không phải boolean | 400, "Chọn Đúng hoặc Sai." | `correct` |
 
 Phản hồi: ô `students[].answers[]` của câu đã chấm thêm `autoMark` (`wrong` | `pending`) và `graded` `{"by": tên, "at": giờ, "correct": boolean}`; `mark` = `correct` / `wrong` theo thầy, `earned` = điểm câu / 0; `total`, `provisional` tính lại.
@@ -538,6 +544,7 @@ Bắt đầu trước giờ mở, trả 409
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.08 | 2026-12-31 | PO-141 `version` (T2–T7, T3 gửi kèm, 409 MSG-DT-48); PO-142 `can_hinh` và luật "minh hoạ"; PO-146 luật tên; chấm (3g): thân hỏng JSON xét vai và chủ bài trước 400. Không thêm migration | (Dev BE) Justin |
 | v1.07 | 2026-12-31 | Mục 3f, 3h đã có mã (B2–B4, B4b); migration thư viện là V900, bản 2 lùi sang V901; một luật hình chung cho lọc thư viện và `HAS_FIGURE` | (Dev BE) Justin |
 | v1.06 | 2026-12-31 | Mục 3g đã có mã (B12, V899); ghi rõ quyết định gắn với đúng chữ đã chấm, phản hồi của em không có `autoMark` / `graded` | (Dev BE) Justin |
 | v1.05 | 2026-12-31 | Mục 3f–3k: hợp đồng thư viện và đề nháp thư viện (B2–B4), chấm Đúng / Sai (B12), trường F6 thiếu, công bố / rút (bản 2), bảng tiêu chí → đường, migration V898–V900 | (Dev BE) Justin |
