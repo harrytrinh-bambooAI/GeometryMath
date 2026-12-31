@@ -1,0 +1,354 @@
+# D02-SC9: 351 câu trả lời ngắn của thư viện dùng được cho bản 1 (M1-STORY mục 6), xuất từ luật của dem_cau_m1.py v1.01.
+# mã câu <tab> nơi lấy đáp án: nguon = items/, loi-giai = solutions/ (source trước, ai sau)
+# <tab> đáp án không phải một số: trị tại a = 1 @ bậc của a, do check_solutions.py tính (để đối chiếu độc lập)
+bs2-2	nguon
+bs2-3	nguon
+bs2-27	nguon
+bs2-42	nguon
+bs2-47	nguon
+bs2-53	nguon
+bs2-62	nguon
+bs2-65	nguon
+bs2-66	nguon
+bs2-70	loi-giai
+bs2-71	loi-giai
+bs2-74	nguon
+bs2-82	nguon
+bs2-83	nguon
+bs2-111	nguon
+ck5-o0	nguon
+ck5-o3	nguon
+ck5-o4	nguon
+ck5-o5	nguon
+ck5-o12	nguon
+ck5-o13	nguon
+ck5-o14	nguon
+ck5-o15	nguon	40@0
+ck5-o16b	nguon
+ck5-o17	nguon
+ck5-o18	nguon
+ck5-o25	nguon
+ck5-o27	nguon
+ck5-o28	nguon
+ck5-o29	nguon
+ck5-o29b	nguon	3@0
+ck5-o30	nguon	khong
+ck5-o31	nguon	khong
+ck5-o32	nguon	khong
+ck5-o33	loi-giai	khong
+ck5-o34	nguon	khong
+ck5-o36	nguon
+ck5-o38	nguon	khong
+ck5-o43	nguon
+ck5-o45	nguon	0.4@0
+ck5-w0	nguon
+ck5-w4	nguon
+ck5-w6	nguon
+ck5-w7	nguon
+ck5-w9	nguon
+ck5-w12b	nguon
+ck5-w19	nguon
+ck5-w34	nguon
+lop11c7-pnl-p163-trlingnc3	nguon	0.75@0
+lop11c7-pnl-p163-trlingnc4	nguon
+lop11c7-pnl-p163-trlingnc8	nguon	1.87082869339@1
+lop11c7-pnl-p164-trlingnc11	nguon	1.04446593573@1
+lop11c7-pnl-p164-trlingnc14	nguon	0.612372435696@1
+lop11c7-pnl-p164-trlingnc15	nguon	0.894427191@1
+lop11c7-pnl-p164-trlingnc18	nguon	0.707106781187@1
+lop11c7-tt-p17-c39	nguon	90@0
+lop11c7-tt-p17-c40	nguon	90@0
+lop11c7-tt-p102-c37	nguon	1.4142135623731@0 1.4@0
+lop11c7-tt-p103-c43	nguon	1.15470053838@1
+lop11c7-tt-p103-c44	nguon	0.866025403784439@0 0.87@0
+lop11c7-tt-p17-c36	nguon	1.73205080756888@0 1.73@0
+lop11c7-tt-p17-c43	nguon	1.58113883008419@0 1.6@0
+lop11c7-tt-p102-c38	nguon	18@0
+l11d4-7	loi-giai
+l11d4-8	loi-giai
+l11d4-10	loi-giai
+l11d4-11	nguon
+l11d4-107	loi-giai
+l11d4-111	loi-giai
+l11d4-112	loi-giai
+l11d4-113	loi-giai
+l11d4-115	loi-giai
+l11d4-266	nguon
+l11d4-267	nguon
+l11d4-268	nguon
+l11d4-277	loi-giai
+l11d4-278	loi-giai
+l11d4-279	loi-giai
+l11d4-280	loi-giai
+l11d4-281	loi-giai
+l11d4-287	nguon
+l11d4-288	nguon
+l11d5-17	nguon	0.333333333333333@0
+l11d5-23	nguon
+l11d5-27	nguon
+l11d5-44	nguon
+l11d5-48	nguon
+l11d5-61	nguon
+l11d5-62	nguon
+l11d5-67	loi-giai
+l11d5-68	loi-giai
+l11d5-70	nguon
+l11d5-72	nguon
+l11d5-83	nguon
+l11d5-89	nguon
+l11d5-103	nguon
+l11d5-107	nguon
+l11d5-116	nguon
+l11d5-121	nguon
+l11d6-140	nguon
+l11d6-143	nguon
+l11d6-144	nguon
+l11d6-145	nguon
+l11d6-146	nguon
+l11d6-149	nguon
+l11d6-150	nguon
+l11d6-162	nguon
+l11d6-163	nguon
+l11d6-164	nguon
+l11d6-165	nguon
+l11d6-166	nguon
+l11d6-167	nguon
+l11d6-169	nguon
+l11d6-170	nguon
+l11d6-172	nguon
+l11d7-3	nguon
+l11d7-4	nguon
+l11d7-30	nguon
+l11d7-32	nguon
+l11d7-39	nguon
+l11d7-40	nguon
+l11d7-43	nguon
+l11d7-51	nguon
+l11d7-59	nguon
+l11d7-61	nguon
+l11d7-65	loi-giai
+l11d7-81	loi-giai
+l11d8-54	nguon
+l11d9-13	nguon
+official-2025-mh25-tln1	nguon
+official-2025-mh25-tln3	nguon
+official-2025-tn25-101-tln4	nguon
+official-2025-tn25-102-tln6	nguon
+official-2026-tn26-0101-tln1	nguon
+official-2026-tn26-0102-tln1	nguon
+official-2026-tn26-0102-tln2	nguon
+oxyz-005	nguon
+oxyz-007	nguon
+oxyz-009	nguon
+oxyz-011	nguon
+oxyz-043	nguon
+oxyz-048	nguon
+oxyz-049	nguon
+oxyz-050	nguon
+oxyz-051	nguon
+oxyz-052	nguon
+oxyz-074	nguon
+oxyz-075	nguon
+oxyz-076	nguon
+oxyz-077	nguon
+oxyz-078	nguon
+oxyz-079	nguon
+oxyz-080	nguon
+oxyz-082	nguon
+oxyz-083	nguon
+oxyz-084	nguon
+oxyz-085	nguon
+oxyz-086	nguon
+oxyz-087	nguon
+oxyz-088	nguon
+oxyz-089	nguon
+oxyz-090	nguon
+oxyz-091	nguon
+oxyz-093	nguon
+oxyz-094	nguon
+oxyz-095	nguon
+oxyz-096	nguon
+oxd5-2	nguon
+oxd5-4	nguon
+oxd5-6	loi-giai
+oxd5-7	loi-giai
+oxd5-16	nguon
+oxd5-17	nguon
+oxd5-18	nguon
+oxd5-19	loi-giai
+oxd5-21	nguon
+oxd5-23	loi-giai
+thithu-2025-hanoi-tln1	nguon
+thithu-2025-hanoi-tln2	nguon
+thithu-2025-lamdong-tln2	nguon
+thithu-2025-lamdong-tln4	nguon
+thithu-2025-namdinh1-tln3	nguon
+thithu-2025-namdinh1-tln4	nguon
+thithu-2025-soctrang-tln2	nguon
+thithu-2025-bacgiang2-tln3	nguon
+thithu-2025-bacgiang2-tln6	nguon
+thithu-2025-haugiang1-tln1	nguon
+thithu-2025-haugiang1-tln2	nguon
+thithu-2025-haugiang1-tln5	nguon
+thithu-2025-ninhbinh2-tln1	nguon
+thithu-2025-ams2-tln1	nguon
+thithu-2025-ams2-tln3	nguon
+thithu-2025-binhphuoc1-tln1	nguon
+thithu-2025-binhphuoc1-tln2	nguon
+thithu-2025-haugiang2-tln4	nguon
+thithu-2025-pbcht-tln2	nguon
+thithu-2025-pbcht-tln4	nguon
+thithu-2025-thaibinh-tln1	nguon
+thithu-2025-thaibinh-tln4	nguon
+thithu-2025-thaibinh-tln5	nguon
+thithu-2025-hungyen-tln5	nguon
+thithu-2025-hungyen-tln6	nguon
+thithu-2025-laichau-tln1	nguon
+thithu-2025-laichau-tln4	nguon
+thithu-2025-hue-tln1	nguon
+thithu-2025-hue-tln3	nguon
+thithu-2025-hatinh-tln2	nguon
+thithu-2025-hatinh-tln3	nguon
+thithu-2025-thainguyen1-tln2	nguon
+thithu-2025-thainguyen1-tln4	nguon
+thithu-2025-haiphong-tln5	nguon
+thithu-2025-haiphong-tln6	nguon
+thithu-2025-vinhphuc1-tln2	nguon
+thithu-2025-vinhphuc1-tln3	nguon
+thithu-2025-vinhphuc1-tln4	nguon
+thithu-2025-namdinhhk2-tln4	nguon
+thithu-2025-namdinhhk2-tln5	nguon
+thithu-phutholan1-p3-phniiic1	nguon
+thithu-vinhphuclan2-p8-phniiic1	nguon
+thithu-thaibinhlan2-p4-phniiic5	nguon
+thithu-daklaklan2-p4-phniiic6	nguon
+thithu-sonlalan2-p4-phniiic4	nguon
+thithu-cantho-p15-phniiic1	nguon
+thithu-kontum-p3-phniiic1	nguon
+thithu-2025-hoabinh2-p4-phaniiicau5	nguon
+thithu-2025-hoabinh2-p4-phaniiicau6	nguon
+thithu-2025-lqdbinhdinh2-p8-phan3cau3	nguon
+thithu-2025-lqdbinhdinh2-p8-phan3cau4	nguon
+thithu-2025-haiduong-p4-phaniiicau4	nguon
+thithu-2025-haiduong-p4-phaniiicau6	nguon
+thithu-2025-phuyen-p3-phaniiicau1	nguon
+thithu-2025-phuyen-p3-phaniiicau3	nguon
+thithu-2025-chuyenhungvuong-p4-phaniiicau5	nguon
+thithu-2025-camau-p3-phaniiicau1	nguon
+thithu-2025-camau-p4-phaniiicau2	nguon
+thithu-2025-laocai-p3-phaniiicau1	nguon
+thithu-2025-laocai-p4-phaniiicau6	nguon
+thithu-2025-bariavungtau-p4-phaniiicau4	nguon
+thithu-2025-bariavungtau-p4-phaniiicau6	nguon
+thithu-2025-nghean3-p3-phaniiicau1	nguon
+thithu-2025-nghean3-p3-phaniiicau3	nguon
+thithu-2025-daklak-p4-phaniiicau1	nguon
+thithu-2025-daklak-p4-phaniiicau4	nguon
+thithu-2025-daklak-p4-phaniiicau5	nguon
+thithu-2025-khanhhoa-p4-phaniiicau4	nguon
+thithu-2025-tiengiang-p4-phaniiicau3	nguon
+thithu-2025-tiengiang-p4-phaniiicau5	nguon
+thithu-2025-tiengiang-p4-phaniiicau6	nguon
+thithu-2025-thainguyen2-p3-phaniiicau2	nguon
+thithu-2025-danang-p4-phaniiicau3	nguon
+thithu-2025-gialai10-p4-phaniiicau1	nguon
+thithu-2025-quangninh-p4-phaniiicau4	nguon
+thithu-2025-quangninh-p4-phaniiicau5	nguon
+thithu-2025-chuyenhalong-p3-phaniiicau1	nguon
+thithu-2025-chuyenhalong-p4-phaniiicau2	nguon
+thithu-2025-chuyenhalong-p4-phaniiicau6	nguon
+thithu-2025-chuyenthaibinh-p5-phaniiicau3	nguon
+thithu-2025-ninhbinh3-p4-phaniiicau2	nguon
+thithu-2025-ninhbinh3-p4-phaniiicau4	nguon
+thithu-2025-dongnai-p3-phaniiicau1	nguon
+thithu-2025-dongnai-p4-phaniiicau4	nguon
+thithu3-4	loi-giai
+thithu3-11	nguon
+thithu3-12	nguon
+thithu3-18	nguon
+thithu3-19	nguon
+thithu3-28	nguon
+thithu3-35	nguon
+thithu3-46	loi-giai
+thithu3-49b	loi-giai
+thithu3-54	loi-giai
+thithu3-61	loi-giai
+thithu3-75	nguon
+thithu3-76	nguon
+thithu3-77	nguon
+thithu3-85	nguon
+thithu3-86	nguon
+thithu3-92	nguon
+thithu3-93	nguon
+thithu3-99	nguon
+thithu3-100	nguon
+thithu3-106	nguon
+thithu3-107	nguon
+thithu3-scan-quang-binh-p3III2	nguon
+t4-cd1-c16	nguon
+t4-cd1-c18	nguon
+t4-cd2-c17	nguon
+t4-cd2-c18	nguon
+t4-cd3-c16	nguon
+t4-cd3-c18	nguon
+t4-cd4-c17	nguon
+t4-cd4-c18	nguon
+t4-cd5-c16	nguon
+t4-cd6-c16	nguon
+t4-cd7-c15	nguon
+t4-cd7-c18	nguon
+t4-cd8-c17	nguon
+t4-cd9-c16	nguon
+t4-cd9-c18	nguon
+t4-cd10-c18	nguon
+t4-ct1-c17	nguon
+t4-ct1-c18	nguon
+t4-ct2-c15	nguon
+t4-ct3-c16	nguon
+t4-ct3-c18	nguon
+t4-ct4-c16	nguon
+t4-ct4-c18	nguon
+t4-ct5-c17	nguon
+t4-kn2-c15	nguon
+t4-kn2-c17	nguon
+t4-kn3-c15	nguon
+t4-kn3-c18	nguon
+t4-kn4-c16	nguon
+t4-kn5-c16	nguon
+t4-kn5-c18	nguon
+t4-td1-tln3	nguon
+t4-td1-tln5	nguon
+t4-td1-tln6	nguon
+t4-td2-tln4	nguon
+t4-td3-tln4	nguon
+t4-td3-tln5	nguon
+t4-td4-tln6	nguon
+t4-td5-tln1	nguon
+t4-td5-tln5	nguon
+t4-td6-tln4	nguon
+t4-td6-tln6	nguon
+t4-td7-tln6	nguon
+t4-bc1001-tln1	nguon
+t4-bc1001-tln2	nguon
+t4-bc1001-tln3	nguon
+t4-bc1001-tln4	nguon
+t4-bc1001-tln6	nguon
+t4-on2-tln3	nguon
+t4-on2-tln4	nguon	0.288675134595@3
+t4-on3-tln3	nguon
+t4-on3-tln4	nguon	0.583333333333@3
+t4-on4-tln3	nguon
+t4-on4-tln4	nguon	0.258198889747@1
+t4-on5-tln3	nguon
+t4-on5-tln4	nguon	2.2360679775@3
+t4-on6-tln3	nguon
+t4-on6-tln4	nguon	3.1304951685@1
+t4-on7-tln3	nguon
+t4-on7-tln4	nguon	0.688247201612@1
+t4-on8-tln3	nguon
+t4-on8-tln4	nguon	2.75680975042@1
+t4-on9-tln3	nguon
+t4-on9-tln4	nguon	6.06217782649@3
+t4-on10-tln4	nguon	0.25@3
+t4-nt1-tln3	nguon
+t4-nt1-tln6	nguon
