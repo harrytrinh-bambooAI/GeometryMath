@@ -1,5 +1,5 @@
 # Bản mock 1: đề trắc nghiệm từ kho, giao, em làm trên app, máy chấm
-Phiên bản: v1.10 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7, K-GEOEX9, K-GEOEX18, K-GEOEX24, K-GEOEX26, K-GEOEX28, K-GEOEX30 · nguồn: `KE-HOACH.md` v1.04, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
+Phiên bản: v1.11 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7, K-GEOEX9, K-GEOEX18, K-GEOEX24, K-GEOEX26, K-GEOEX28, K-GEOEX30, K-GEOEX40 · nguồn: `KE-HOACH.md` v1.04, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
 
 ## 0. Đọc trước
 - **Phạm vi bản 1 theo mục 9.** Mục 2 tả đủ story; chỗ nào khác mục 9 (tiêu chí "Để sau", nút, ô nhập đi kèm) thì mục 9 thắng, Dev không làm ở bản 1.
@@ -61,6 +61,9 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 | MSG-DT-45 | Đề có một câu bị chọn hai lần: {mã}. |
 | MSG-DT-46 | Tên đề tối đa 120 ký tự. |
 | MSG-DT-47 | Đề tối đa 50 câu. Thầy cô bỏ bớt {n} câu. |
+| MSG-DT-48 | Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng. (Máy chủ trả cùng chữ này khi lưu lệch `version`, PO-141.) |
+| MSG-DT-49 | Giỏ trên máy: {n} câu · Bản trên máy chủ: {m} câu |
+| MSG-DT-50 | Hai nút: "Dùng bản trên máy chủ" · "Giữ giỏ trên máy" |
 
 ## 2. Story
 ### US-DT-A01 · Lấy câu từ hai kho vào đề
@@ -528,6 +531,7 @@ Giả định của PO, chủ đầu tư ghi đè được.
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.11 | 2026-12-31 | Thêm MSG-DT-48…50 (giỏ lệch bản máy chủ); lưu đề nháp kiểm `version` (PO-141), cờ `can_hinh` (PO-142), nhận 3 tự quyết của Hank (PO-143). Tiêu chí cho PO-141, PO-142 chưa viết (BA) | (PO) Mia |
 | v1.10 | 2026-12-31 | Chốt V1…V9 của `TC-M1.md` mục 7 (PO-135…PO-140): MSG-DT-46, 47; bổ sung A02-SC8, SC9, FC5, FC7, FC8, FC12 | (PO) Mia |
 | v1.09 | 2026-12-31 | PO nhận 21 tiêu chí v1.08 vào "Bản 1" (mục 9: 123 tiêu chí, 102 bản 1); chốt DQ-8…DQ-11 (PO-101…PO-103, MSG-DT-40…45); bổ sung chữ và mã lỗi vào A02-SC6, SC8, FC5, FC7, FC8, FC10, FC11 | (PO) Mia |
 | v1.08 | 2026-12-31 | Tiêu chí cho API đề nháp thư viện (PO-93, PO-98…PO-100): A01-SC5, SC6, FC3, FC4; A02-SC6…SC12, FC5…FC12; F04-SC7, FC3; mục 12 truy vết, mục 13 câu mở DQ-8…DQ-11 | (BA) Celine |
