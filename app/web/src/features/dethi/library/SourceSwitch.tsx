@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { ApiError } from '../../../shared/api/errors.ts';
 import { libraryApi } from './api.ts';
-import { MSG } from './logic.ts';
+import { libDown, MSG } from './logic.ts';
 import './library.css';
 
 /**
@@ -11,15 +12,27 @@ import './library.css';
 export function SourceSwitch({ current, hasPicks = false }: { current: 'bank' | 'lib'; hasPicks?: boolean }) {
   const nav = useNavigate();
   const [blocked, setBlocked] = useState(false);
-  const [lib, setLib] = useState<'loading' | 'ready' | 'empty'>(current === 'lib' ? 'ready' : 'loading');
+  const [lib, setLib] = useState<'loading' | 'ready' | 'empty' | 'off' | 'error'>(current === 'lib' ? 'ready' : 'loading');
 
+  // kho chưa trả lời được thì không cho vào (SOAT-EX38 mục 2): nút mờ kèm câu báo, lỗi tạm thì "Thử lại"
+  const [why, setWhy] = useState('');
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (current === 'lib') return;
+    let alive = true;
     libraryApi.list({ limit: 1 }).then(
-      (p) => setLib(p.loaded ? 'ready' : 'empty'),
-      () => setLib('ready'), // lỗi tải: để thầy vào màn thư viện, ở đó có câu lỗi và "Thử lại"
+      (p) => alive && setLib(p.loaded ? 'ready' : 'empty'),
+      (e: unknown) => {
+        if (!alive) return;
+        setWhy(e instanceof ApiError ? e.message : 'Đã có lỗi xảy ra, vui lòng thử lại.');
+        setLib(libDown(e));
+      },
     );
-  }, [current]);
+    return () => {
+      alive = false;
+    };
+  }, [current, attempt]);
+  const note = { loading: 'Đang tải', ready: '', empty: 'Kho chưa nạp', off: MSG.off, error: why }[lib];
 
   return (
     <div className="dt-src">
@@ -37,7 +50,20 @@ export function SourceSwitch({ current, hasPicks = false }: { current: 'bank' | 
           disabled={lib !== 'ready'} data-testid="dt-src-lib" onClick={() => current !== 'lib' && nav('/gv/ra-de/thu-vien')}>
           Thư viện
         </button>
-        {lib !== 'ready' && <span className="small muted">{lib === 'loading' ? 'Đang tải' : 'Kho chưa nạp'}</span>}
+        {note && (
+          <span className="small muted" data-testid="dt-src-note">
+            {note}
+          </span>
+        )}
+        {lib === 'error' && (
+          <button type="button" className="btn ghost dt-touch" data-testid="dt-src-retry"
+            onClick={() => {
+              setLib('loading');
+              setAttempt((n) => n + 1);
+            }}>
+            Thử lại
+          </button>
+        )}
       </div>
       {blocked && hasPicks && (
         <p className="dt-warn" role="alert" data-testid="dt-src-why">

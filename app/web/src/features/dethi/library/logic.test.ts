@@ -2,8 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ApiError } from '../../../shared/api/errors.ts';
 import {
-  addPick, aiCount, approveMessages, emptyTray, hasProblems, loadTray, parsePoint, removePick, rowStatus,
-  saveTray, serverProblems, toBody, totalPoints, trayFromSet, trayKey, validateTray, vnCount, type Tray,
+  addPick, aiCount, approveMessages, emptyTray, hasProblems, loadTray, parsePoint, removePick, rowStatus, saveTray, serverProblems, toBody, totalPoints, trayFromSet, trayKey, validateTray, vnCount, type Tray, libDown, openSetTray, setFingerprint,
 } from './logic.ts';
 
 const q = (code: string, type: 'tn4' | 'dung-sai' | 'tra-loi-ngan', aiAnswer = false) => ({ code, type, stem: `Đề ${code}`, aiAnswer });
@@ -137,4 +136,54 @@ test('giỏ đề giữ theo tài khoản và đề; dữ liệu hỏng thì b�
 
 test('số kiểu Việt Nam', () => {
   assert.equal(vnCount(2194), '2.194');
+});
+
+// K-GEOEX39 (SOAT-EX38 mục 2, 3)
+const saved = (codes: string[], minutes = 15, points = { tn4: 1 }) => ({
+  name: 'Đ-TV',
+  params: { minutes, points },
+  variants: [{ cau: codes.map((id_cau) => ({ id_cau, loai_cau: 'tn4', de_bai: `Đề ${id_cau}` })) }],
+});
+
+test('SOAT-EX38/2 · hỏi kho lỗi: 404 là chưa bật, lỗi khác là chưa tải được', () => {
+  assert.equal(libDown(new ApiError({ code: 'NOT_FOUND', status: 404 })), 'off');
+  assert.equal(libDown(new ApiError({ code: 'NETWORK', status: 0 })), 'error');
+  assert.equal(libDown(new Error('x')), 'error');
+});
+
+test('SOAT-EX38/3 · dấu bản đề đổi khi câu, số phút, điểm hoặc tên đổi; không đổi theo thứ tự khoá điểm', () => {
+  const base = setFingerprint(saved(['a', 'b']));
+  assert.equal(setFingerprint(saved(['a', 'b'])), base);
+  assert.notEqual(setFingerprint(saved(['a', 'b', 'c'])), base);
+  assert.notEqual(setFingerprint(saved(['a', 'b'], 20)), base);
+  assert.notEqual(setFingerprint(saved(['a', 'b'], 15, { tn4: 0.5 })), base);
+  assert.notEqual(setFingerprint({ ...saved(['a', 'b']), name: 'Khác' }), base);
+  assert.equal(
+    setFingerprint({ name: 'x', params: { points: { tn4: 1, 'dung-sai': 2 } } }),
+    setFingerprint({ name: 'x', params: { points: { 'dung-sai': 2, tn4: 1 } } }),
+  );
+});
+
+test('SOAT-EX38/3 · mở lại đề: không có giỏ thì lấy máy chủ; giỏ cùng bản thì giữ; đề đã đổi thì hỏi', () => {
+  const v1 = saved(['a', 'b']);
+  const first = openSetTray(null, v1);
+  assert.equal(first.conflict, false);
+  assert.equal(first.tray.base, setFingerprint(v1));
+
+  const mine = removePick(first.tray, 'b');
+  assert.deepEqual(openSetTray(mine, v1), { conflict: false, tray: mine });
+
+  const v2 = saved(['a', 'b', 'c']);
+  const again = openSetTray(mine, v2);
+  assert.equal(again.conflict, true);
+  if (!again.conflict) return;
+  assert.deepEqual(again.local.picks.map((p) => p.code), ['a']);
+  assert.deepEqual(again.tray.picks.map((p) => p.code), ['a', 'b', 'c']);
+});
+
+test('SOAT-EX38/3 · giỏ cũ chưa có dấu bản: trùng máy chủ thì thôi, khác thì hỏi', () => {
+  const v1 = saved(['a']);
+  const old: Tray = { ...openSetTray(null, v1).tray, base: undefined };
+  assert.equal(openSetTray(old, v1).conflict, false);
+  assert.equal(openSetTray({ ...old, minutes: '30' }, v1).conflict, true);
 });

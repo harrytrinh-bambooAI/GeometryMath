@@ -11,8 +11,8 @@ import { libraryApi, type LibItem, type LibPage } from './api.ts';
 import { DraftTray } from './DraftTray.tsx';
 import { LibraryCard } from './LibraryCard.tsx';
 import {
-  addPick, emptyTray, hasProblems, LIB_LABEL, LIB_TYPES, loadTray, MSG, saveTray, serverProblems, toBody, totalPoints,
-  trayFromSet, trayKey, validateTray, vnCount, type Problems, type Tray,
+  addPick, emptyTray, hasProblems, LIB_LABEL, LIB_TYPES, loadTray, MSG, openSetTray, saveTray, serverProblems, toBody,
+  totalPoints, trayKey, validateTray, vnCount, type Problems, type Tray,
 } from './logic.ts';
 import { SourceSwitch } from './SourceSwitch.tsx';
 import { useRailGap } from './useRailGap.ts';
@@ -46,7 +46,11 @@ export function LibraryPage() {
   const wide = useWide();
 
   // giỏ đề: giữ theo tài khoản (và theo đề khi sửa) trong sessionStorage
-  const [draft, setDraft] = useState<{ key: string; tray: Tray } | null>(null);
+  const [held, setDraft] = useState<{ key: string; setId: string | null; tray: Tray } | null>(null);
+  const [clash, setClash] = useState<{ key: string; setId: string | null; local: Tray; tray: Tray } | null>(null);
+  // đổi ?de= thì giỏ của đề trước không được hiện trong lúc đang nạp
+  const draft = held?.setId === setId ? held : null;
+  const conflict = clash?.setId === setId ? clash : null;
   const [draftError, setDraftError] = useState<unknown>(null);
   const [draftTry, setDraftTry] = useState(0);
   useEffect(() => {
@@ -54,16 +58,22 @@ export function LibraryPage() {
     (async () => {
       const me = await api.get<{ id: string }>('/api/v1/account/me');
       const key = trayKey(me.id, setId);
-      let tray = loadTray(storage(), key);
-      if (!tray && setId) {
-        const s = await examApi.get(setId);
-        if (s.status === 'approved' || s.source !== 'library') {
-          nav(`/gv/ra-de/${s.id}`, { replace: true });
-          return;
-        }
-        tray = trayFromSet(s);
+      const kept = loadTray(storage(), key);
+      if (!setId) {
+        if (alive) setDraft({ key, setId, tray: kept ?? emptyTray() });
+        return;
       }
-      if (alive) setDraft({ key, tray: tray ?? emptyTray() });
+      // luôn đọc đề trên máy chủ: giỏ giữ trên máy không được đè bản đã sửa hay đã duyệt nơi khác (SOAT-EX38 mục 3)
+      const s = await examApi.get(setId);
+      if (!alive) return;
+      if (s.status === 'approved' || s.source !== 'library') {
+        saveTray(storage(), key, null);
+        nav(`/gv/ra-de/${s.id}`, { replace: true });
+        return;
+      }
+      const opened = openSetTray(kept, s);
+      if (opened.conflict) setClash({ key, setId, local: opened.local, tray: opened.tray });
+      else setDraft({ key, setId, tray: opened.tray });
     })().catch((e: unknown) => alive && setDraftError(e));
     return () => {
       alive = false;
@@ -132,6 +142,13 @@ export function LibraryPage() {
     setSendError(null);
   }
 
+  function choose(tray: Tray) {
+    if (!conflict) return;
+    saveTray(storage(), conflict.key, tray);
+    setDraft({ key: conflict.key, setId, tray });
+    setClash(null);
+  }
+
   async function submit() {
     if (!draft) return;
     const found = validateTray(draft.tray);
@@ -140,7 +157,20 @@ export function LibraryPage() {
     if (hasProblems(found)) return;
     setBusy(true);
     try {
-      const body = toBody(draft.tray);
+      let tray = draft.tray;
+      if (setId) {
+        // đề có thể đổi trong lúc màn đang mở: đọc lại ngay trước khi lưu thay trọn
+        const fresh = await examApi.get(setId);
+        const opened = openSetTray(tray, fresh);
+        if (fresh.status !== 'approved' && opened.conflict) {
+          setClash({ key: draft.key, setId, local: opened.local, tray: opened.tray });
+          setDraft(null);
+          setBusy(false);
+          return;
+        }
+        tray = opened.conflict ? tray : opened.tray;
+      }
+      const body = toBody(tray);
       const saved = setId ? await libraryApi.save(setId, body) : await libraryApi.create(body);
       saveTray(storage(), draft.key, null);
       nav(`/gv/ra-de/${saved.id}`);
@@ -160,6 +190,9 @@ export function LibraryPage() {
       <div className="card" data-testid="dt-off">
         <h2>{MSG.off}</h2>
         <p className="muted">Câu đã chọn vẫn giữ trên máy này.</p>
+        <Link className="btn ghost dt-touch dt-self" to="/gv/ra-de">
+          ‹ Ra đề
+        </Link>
       </div>
     );
   }
@@ -183,6 +216,23 @@ export function LibraryPage() {
       <p className="dt-sr" role="status" data-testid="dt-said">
         {said}
       </p>
+      {conflict && (
+        <div className="dt-warn" role="alert" data-testid="dt-tray-conflict">
+          <p>{MSG.trayConflict}</p>
+          <p className="small">
+            Giỏ trên máy: {conflict.local.picks.length} câu · Bản trên máy chủ: {conflict.tray.picks.length} câu
+          </p>
+          <div className="dt-row">
+            <button type="button" className="btn dt-touch" data-testid="dt-tray-server" onClick={() => choose(conflict.tray)}>
+              Dùng bản trên máy chủ
+            </button>
+            <button type="button" className="btn ghost dt-touch" data-testid="dt-tray-keep"
+              onClick={() => choose({ ...conflict.local, base: conflict.tray.base })}>
+              Giữ giỏ trên máy
+            </button>
+          </div>
+        </div>
+      )}
       <div className="dt-columns">
         <div className="dt-col">
           {page && !page.loaded && <p className="dt-warn">Kho chưa nạp</p>}
