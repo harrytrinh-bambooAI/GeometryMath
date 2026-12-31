@@ -219,6 +219,15 @@ export function cases() {
     await expect(page.getByRole('tablist')).toHaveCount(0);
   });
 
+  test('F04-SC2 · bật cả hai: có tab, mở sẵn "Bài viết tay" như trước, bấm sang "Trắc nghiệm"', async ({ page }) => {
+    await mock(page, { grading: true });
+    await page.goto('/gv/bai-co-cham');
+    await expect(page.getByTestId('s5e4-graded-page')).toBeVisible();
+    await page.getByRole('tab', { name: 'Trắc nghiệm' }).click();
+    await expect(page.getByTestId('dt-assign-page')).toBeVisible();
+    await touchTargets(page, '[role=tablist]');
+  });
+
   test('F04-FC1 · tắt công tắc: không menu, mở thẳng thì "Tính năng chưa bật"', async ({ page }) => {
     const server = await mock(page, { quiz: false });
     for (const path of ['/hs/bai-kiem-tra', '/hs/bai-kiem-tra/go', '/gv/bai-co-cham']) {

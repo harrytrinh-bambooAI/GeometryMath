@@ -13,7 +13,8 @@ const SHOTS = process.env.GEO_DT_SHOTS;
 
 test.skip(process.env.GEO_DT_REAL !== '1', 'chỉ chạy khi máy chủ bật công tắc làm đề (GEO_DT_REAL=1)');
 
-test('giao bài → em thấy → bắt đầu → chọn ba loại câu → đổi câu, chọn vẫn còn (máy chủ thật)', async ({ browser, request }) => {
+test('giao bài → em thấy → bắt đầu → chọn ba loại câu → đổi câu, chọn vẫn còn (máy chủ thật)', async ({ browser, request }, info) => {
+  test.skip(info.project.name !== 'ui-chromium', 'một vòng trên Chromium');
   test.setTimeout(240_000);
   await importBank(request);
   const lan = await lanToken(request);
@@ -39,6 +40,7 @@ test('giao bài → em thấy → bắt đầu → chọn ba loại câu → đ�
   const teacher = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await teacher.addInitScript((t) => sessionStorage.setItem('geo.token', t), lan);
   await teacher.goto('/gv/bai-co-cham');
+  await teacher.getByTestId('dt-tab-quiz').click(); // hồ sơ dev bật cả chấm ảnh lẫn làm đề
   await teacher.getByTestId('dt-set').selectOption(setId);
   await expect(teacher.getByTestId('dt-minutes')).not.toHaveValue('');
   await teacher.getByTestId('dt-class').selectOption(CLASS_11A1);

@@ -3,10 +3,10 @@ import { useFeatures } from '../../shared/flags/useFeatures.tsx';
 import { GradedPage } from '../s5e4/assign/GradedPage.tsx';
 import { AssignPage } from './AssignPage.tsx';
 
-/** Màn giao bài dùng chung: trắc nghiệm (cờ quiz) và bài viết tay (cờ chấm ảnh). Cả hai bật mới có tab. */
+/** Màn giao bài dùng chung: trắc nghiệm (cờ quiz) và bài viết tay (cờ chấm ảnh). Cả hai bật mới có tab; mở sẵn "Bài viết tay" để màn đang có không đổi (TC-S5E3-26). */
 export function AssignHub() {
   const features = useFeatures();
-  const [tab, setTab] = useState<'quiz' | 'paper'>('quiz');
+  const [tab, setTab] = useState<'quiz' | 'paper'>('paper');
   const quiz = !!features?.quizEnabled;
   const paper = !!features?.gradingEnabled;
   if (quiz && paper) {
