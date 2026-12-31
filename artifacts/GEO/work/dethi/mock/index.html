@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản mẫu đề thi bản 1 · GEO</title>
-<!-- Phiên bản: v1.00 · 2026-12-31 · (Designer) Heather · K-GEOEX11. Một tệp, không tải gì từ mạng. Câu mẫu tự đặt. Thiết kế: ../UX-DE-THI.md -->
+<!-- Phiên bản: v1.01 · 2026-12-31 · (Designer) Heather · K-GEOEX11. Một tệp, không tải gì từ mạng. Câu mẫu tự đặt. Thiết kế: ../UX-DE-THI.md -->
 <style>
 /* token theme C, chép từ app/web/src/styles/tokens.css. App thật chỉ dùng var(--…), không chép khối này. */
 :root{--bg:#fbf8ee;--panel:#fff;--soft:#efeff4;--line:#e0ddd2;--line-strong:#c7c7cc;--text:#1c1c1e;--muted:#4f4f54;--pri:#0a62c9;--pri-s:#e8f0fb;--on-pri:#fff;--grn:#1e7a34;--grn-s:#ddf3e1;--yel-s:#ffefc2;--yel-t:#8a5300;--red:#c4271c;--red-s:#ffe1de;--r:14px;--r-sm:10px;--sh:0 1px 2px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.06);--touch:44px}
@@ -90,6 +90,29 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 .center{max-width:520px;margin:24px auto;padding:0 16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);width:100%}
 .skel{height:56px;border-radius:var(--r-sm);background:var(--soft)}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:700}
+/* T2b, T3 */
+.form{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:768px){.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fld{display:grid;gap:4px;min-width:0;align-content:start;grid-template-columns:minmax(0,1fr)}
+.fld input,.fld select{width:100%;min-width:0;min-height:44px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel);padding:0 10px}
+.fld [aria-invalid=true]{border:2px solid var(--red)}
+.ferr{color:var(--red);font-size:14px;font-weight:600}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:16px;background:var(--soft);color:var(--muted)}
+.mk{display:inline-grid;place-items:center;min-width:44px;min-height:32px;padding:0 6px;border-radius:8px;font-weight:700;border:0;background:var(--soft);white-space:nowrap}
+button.mk{min-height:44px;border:1.5px solid currentColor}
+.mk.grn{background:var(--grn-s);color:var(--grn)}.mk.red{background:var(--red-s);color:var(--red)}.mk.yel{background:var(--yel-s);color:var(--yel-t)}
+.wide{display:none;overflow-x:auto;padding:0}
+.grid-t{border-collapse:collapse;width:100%}
+.grid-t th,.grid-t td{padding:8px 3px;border-bottom:1px solid var(--line);text-align:center;font-size:14px;white-space:nowrap}
+.grid-t tr>:first-child{position:sticky;left:0;background:var(--panel);text-align:left;white-space:normal;min-width:110px;max-width:180px;padding-left:8px!important}
+@media(min-width:768px){.wide{display:block}.narrow{display:none!important}}
+.pair{display:grid;justify-items:center;gap:2px}
+.score{font-size:32px;font-weight:800}.score .chip{vertical-align:middle}
+.qn small{display:block;font-size:11px;line-height:1}
+.tfr{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+.opts{margin:0;padding-left:24px}
+summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:700;color:var(--pri)}
+dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
 </style>
 </head>
 <body>
@@ -220,6 +243,94 @@ app.addEventListener('click',e=>{
 });
 app.addEventListener('input',e=>{if(e.target.classList.contains('ans'))ans[cur]=e.target.value;});
 app.addEventListener('change',e=>{if(e.target.classList.contains('ans'))redraw();});
+/* ───────── T2b: thầy cô giao bài ───────── */
+const GV=[['t','Tổng quan'],['r','Ra đề'],['g','Bài chấm','assign'],['s','Cài đặt']];
+const fld=(label,ctl,err,hint,id)=>`<div class="fld"><label for="${id}">${label}</label>${ctl}${hint?`<span class="small muted">${hint}</span>`:''}${err?`<span class="ferr" id="${id}-e" role="alert">${err}</span>`:''}</div>`;
+screen('assign','Thầy · Giao bài',{co:'Đã chọn đề',trong:'Form trống',khongde:'Chưa có đề duyệt',tai:'Đang tải',loi:'Lỗi tải',loio:'Giờ sai',hailop:'Đề đang giao lớp khác',nhap:'Đề chưa duyệt',xong:'Giao xong',chuagiao:'Chưa giao bài nào'},st=>{
+ let inner='<h1>Bài có chấm</h1><div class="row" role="tablist" aria-label="Loại bài"><button class="btn" role="tab" aria-selected="true">Trắc nghiệm</button><button class="btn ghost" role="tab" aria-selected="false">Bài viết tay</button></div>';
+ if(st==='tai'){app.innerHTML=shell('g',GV,inner+'<div class="stack" role="status" aria-label="Đang tải"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>');return;}
+ if(st==='loi'){app.innerHTML=shell('g',GV,inner+'<div class="note err" role="alert">Đã có lỗi xảy ra, vui lòng thử lại. <button class="btn ghost" data-go="assign:co">Thử lại</button></div>');return;}
+ const blank=st==='trong'||st==='khongde',v=x=>blank?'':x,bad=st==='loio';
+ const inv=id=>bad?`aria-invalid="true" aria-describedby="${id}-e"`:'';
+ inner+=`<section class="card stack" aria-labelledby="gh"><h2 id="gh">Giao đề mới</h2>
+ ${st==='khongde'?'<p class="empty">Chưa có đề nào đã duyệt. <button class="link" data-go="assign:co">Sang Ra đề</button></p>':''}
+ ${st==='nhap'?'<p class="note err" role="alert">Bộ đề chưa duyệt, chưa giao được.</p>':''}
+ ${st==='xong'?'<p class="note ok" role="status">Đã giao cho lớp 11A-thử. Các em thấy bài trong “Bài cần làm”.</p>':''}
+ <div class="form">
+ ${fld('Đề đã duyệt',`<select id="f1">${blank?'<option>Chọn đề</option>':''}<option>Đ-1 · Kiểm tra 15 phút: Khối đa diện</option></select>`,'',v('5 câu · tổng 10 điểm'),'f1')}
+ ${fld('Lớp',`<select id="f2">${blank?'<option>Chọn lớp</option>':''}<option>11A-thử</option><option>11B-thử</option></select>`,'','','f2')}
+ ${fld('Giờ mở',`<input id="f3" type="datetime-local" value="${v(bad?'2026-12-31T09:30':'2026-12-31T08:00')}" ${inv('f3')}>`,bad?'Giờ mở phải trước hạn nộp.':'','','f3')}
+ ${fld('Hạn nộp',`<input id="f4" type="datetime-local" value="${v('2026-12-31T09:00')}">`,'','Giờ Việt Nam','f4')}
+ ${fld('Thời gian làm (phút)',`<input id="f5" type="number" inputmode="numeric" min="5" max="180" value="${v(bad?'200':'15')}" ${inv('f5')}>`,bad?'Nhập số phút từ 5 đến 180.':'',v('Theo đề, sửa được'),'f5')}
+ </div>
+ <p class="note">${blank?'Điểm và lời giải tự công bố sau hạn nộp 2 phút.':'Điểm và lời giải công bố lúc <b>09:02, 31/12/2026</b> (hạn nộp + 2 phút).'}</p>
+ <p class="small muted">Giao rồi thì chưa sửa được đề, giờ và hạn. Em vào lớp bằng tên không mật khẩu thì máy không biết ai đang cầm máy.</p>
+ <div class="row"><button class="btn" id="giao" data-go="assign:xong" ${blank?'disabled':''}>Giao bài</button></div></section>
+ <h2>Đề đã giao</h2>
+ ${st==='chuagiao'||st==='khongde'?'<p class="card muted">Thầy cô chưa giao đề nào.</p>':`<ul class="stack" style="list-style:none;margin:0;padding:0">
+ ${card('Kiểm tra 15 phút: Khối đa diện','11A-thử · mở 08:00 · hạn 09:00 · công bố 09:02, 31/12/2026','<span class="chip pri">Đang mở</span>','1 đã nộp · 1 đang làm · 30 học sinh',['Xem kết quả','ghost'],'tresult:co')}
+ ${card('Kiểm tra 15 phút: Vectơ','11B-thử · hạn 10:00, 30/12/2026','<span class="chip grn">Đã công bố</span>','28 đã nộp · 2 không làm',['Xem kết quả','ghost'],'tresult:cb')}</ul>`}
+ <dialog aria-labelledby="dh"><div class="stack"><h2 id="dh">Đề đang giao cho lớp khác</h2><p>Đề này đang giao cho lớp 11B-thử, hạn 10:00, 31/12/2026. Công bố ở lớp này có thể để lộ đáp án cho lớp kia.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-cancel autofocus>Huỷ</button><button class="btn" data-go="assign:xong">Vẫn giao</button></div></div></dialog>`;
+ app.innerHTML=shell('g',GV,inner);
+ if(st==='hailop')$('dialog').showModal();
+});
+
+/* ───────── T3: kết quả của thầy ───────── */
+const MARK={d:['✓','Đúng','grn'],s:['✗','Sai','red'],p:['◐','Đúng một phần','yel'],c:['?','Chờ thầy cô','yel'],t:['—','Chưa làm','']};
+let graded={};
+const cell=(r,i,open)=>{const k=r.c[i];if(!k)return '<span class="muted">·</span>';const m=MARK[graded[r.id+i]||k];const tln=Q[i].t==='TLN'&&(k==='c'||k==='s');
+ const txt=`${m[0]}${k==='p'?' '+r.part:''}`;return tln&&open?`<button class="mk ${m[2]}" data-grade="${r.id}:${i}" aria-label="${r.name}, câu ${i+1}: ${m[1]}. Mở để chấm">${txt}</button>`:`<span class="mk ${m[2]}" role="img" aria-label="Câu ${i+1}: ${m[1]}">${txt}</span>`;};
+screen('tresult','Thầy · Kết quả',{co:'Đang mở, có câu chờ',cham:'Mở một câu để chấm',dacham:'Vừa chấm Đúng',cb:'Đã công bố',trong:'Chưa ai nộp',tai:'Đang tải',loi:'Lỗi tải',khong:'Không phải lớp của mình'},st=>{
+ const head='<button class="link" data-go="assign:co">‹ Bài có chấm</button><h1 class="tx">Kiểm tra 15 phút: Khối đa diện</h1>';
+ if(st==='tai'){app.innerHTML=shell('g',GV,head+'<div class="stack" role="status" aria-label="Đang tải kết quả"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>');return;}
+ if(st==='loi'){app.innerHTML=shell('g',GV,head+'<div class="note err" role="alert">Đã có lỗi xảy ra, vui lòng thử lại. <button class="btn ghost" data-go="tresult:co">Thử lại</button></div>');return;}
+ if(st==='khong'){app.innerHTML=shell('g',GV,'<button class="link" data-go="assign:co">‹ Bài có chấm</button><p class="card muted">Không tìm thấy bài này.</p>');return;}
+ graded=st==='dacham'?{'HS-34':'d'}:{};
+ const none=st==='trong';
+ const R=[{id:'HS-1',name:'HS-1',s:'Đã nộp',sc:'9,00',c:['d','s','d','d','d']},
+  {id:'HS-2',name:'HS-2',s:'Chưa bắt đầu',sc:'',c:[]},
+  {id:'HS-3',name:'Nguyễn Trần Hoàng Bảo Ngọc Thảo Vy (HS-3)',s:'Đã nộp · nộp muộn',sc:st==='dacham'?'8,00':'6,00',w:st!=='dacham',c:['d','d','d','s','c']},
+  {id:'HS-4',name:'HS-4',s:'Đang làm',sc:'',c:[]},
+  {id:'HS-5',name:'HS-5',s:'Đã nộp (hết giờ)',sc:'4,50',part:'2,5',c:['d','d','p','t','t']}].map(r=>none?{...r,s:r.id==='HS-4'?'Đang làm':'Chưa bắt đầu',sc:'',w:false,c:[]}:r);
+ const total=r=>r.sc?`<b>${r.sc}</b>${r.w?' <span class="chip yel">tạm tính</span>':''}`:'<span class="muted">—</span>';
+ const waiting=!none&&st!=='dacham';
+ let inner=head+`<p class="muted">11A-thử · hạn 09:00 · công bố 09:02, 31/12/2026 ${st==='cb'?'<span class="chip grn">Đã công bố</span>':''}</p>
+ <div class="row"><span class="chip">${none?0:3} đã nộp</span><span class="chip">1 đang làm</span><span class="chip">${none?4:1} chưa bắt đầu</span>${waiting?'<span class="chip yel">1 câu chờ thầy cô</span>':''}<span class="grow"></span><button class="btn ghost" data-go="tresult:${st}">Làm mới</button></div>
+ ${none?'<p class="note" role="status">Chưa em nào nộp bài.</p>':''}
+ ${waiting?`<section class="card stack" aria-labelledby="wh"><h2 id="wh">Chờ thầy cô (1)</h2><div class="row"><span class="grow tx">${R[2].name} · câu 5 · em gõ <b>1;41</b></span><button class="btn ghost" data-grade="HS-3:4">Chấm câu này</button></div></section>`:''}
+ ${st==='dacham'?'<p class="note ok" role="status">Đã chấm Đúng câu 5 của HS-3. Tổng tính lại: 8,00. (GV-1, 09:10)</p>':''}
+ <div class="wide card" role="region" aria-label="Bảng điểm" tabindex="0"><table class="grid-t"><thead><tr><th scope="col">Học sinh</th><th scope="col">Trạng thái</th>${Q.map((_,i)=>`<th scope="col">Câu ${i+1}</th>`).join('')}<th scope="col">Tổng</th></tr></thead><tbody>${R.map(r=>`<tr><th scope="row">${r.name}</th><td style="white-space:normal">${r.s}</td>${Q.map((_,i)=>`<td>${cell(r,i,true)}</td>`).join('')}<td>${total(r)}</td></tr>`).join('')}</tbody></table></div>
+ <ul class="narrow stack" style="list-style:none;margin:0;padding:0">${R.map(r=>`<li class="card stack"><div class="row"><b class="grow tx">${r.name}</b><span>${total(r)}</span></div><span class="small muted">${r.s}</span>${r.c.length?`<div class="row">${Q.map((_,i)=>`<span class="pair"><span class="small muted">${i+1}</span>${cell(r,i,true)}</span>`).join('')}</div>`:''}</li>`).join('')}</ul>
+ <p class="small muted">✓ đúng · ✗ sai · ◐ đúng một phần · ? chờ thầy cô · — chưa làm. Bấm vào ô câu trả lời ngắn sai hoặc chờ để chấm. Thứ tự theo danh sách lớp.</p>
+ <dialog aria-labelledby="ch"><div class="stack"><h2 id="ch">HS-3 · câu 5</h2><div class="tx">${Q[4].stem} ${Q[4].round}</div><dl class="facts"><dt>Em gõ</dt><dd>1;41</dd><dt>Đáp án</dt><dd>1,41</dd><dt>Máy</dt><dd>Chờ thầy cô</dd><dt>Điểm câu</dt><dd>2,0</dd></dl><div class="seg"><button data-go="tresult:dacham">Đúng</button><button data-go="tresult:co">Sai</button></div><button class="btn ghost" data-cancel autofocus>Đóng</button></div></dialog>`;
+ app.innerHTML=shell('g',GV,inner);
+ if(st==='cham')$('dialog').showModal();
+});
+
+/* ───────── T3: kết quả của em ───────── */
+screen('result','Em · Kết quả',{co:'Đã công bố',tam:'Tạm tính, có câu chờ',khongloigiai:'Đề ngân hàng, không lời giải',khonglam:'Em không làm',cho:'Chờ công bố',rut:'Đã rút công bố',tai:'Đang tải',loi:'Lỗi tải'},st=>{
+ const head='<button class="link" data-go="list">‹ Bài cần làm</button><h1 class="tx">Kiểm tra 15 phút: Khối đa diện</h1>';
+ const put=x=>app.innerHTML=shell('q',HS,head+x);
+ if(st==='tai')return void put('<div class="stack" role="status" aria-label="Đang tải kết quả"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>');
+ if(st==='loi')return void put('<div class="note err" role="alert">Đã có lỗi xảy ra, vui lòng thử lại. <button class="btn ghost" data-go="result:co">Thử lại</button></div>');
+ if(st==='cho')return void put('<p class="note ok" role="status">Đã nộp. Điểm hiện lúc 09:02, 31/12/2026.</p>');
+ if(st==='rut')return void put('<p class="note" role="status">Thầy cô chưa công bố điểm.</p>');
+ const no=st==='khonglam',wait=st==='tam';
+ const V=no?['t','t','t','t','t']:wait?['d','s','d','d','c']:['d','s','d','d','d'];
+ const PT=no?null:['1,0 / 1,0','0 / 1,0','4,0 / 4,0','2,0 / 2,0',wait?'':'2,0 / 2,0'];
+ const mine=['A','D',null,'0,5',wait?'1;41':'1,41'],key=['A','A',null,'0,5','1,41'];
+ const tfMine=['Đúng','Đúng','Sai','Đúng'];
+ const sol=[`Trung điểm có toạ độ bằng trung bình cộng: ${M(pt('I',2,1,2))}.`,`${M(mi('V')+mo('=')+fr(mn(1),mn(3))+sup(mi('a'),mn(2))+mo('⋅')+mi('a')+sq(mn(6))+mo('=')+fr(sup(mi('a'),mn(3))+sq(mn(6)),mn(3)))}.`,`${M(mi('AC')+mo('=')+sq(sup(mn(3),mn(2))+mo('+')+sup(mn(4),mn(2)))+mo('=')+mn(5))}; ${M(mi("AC′")+mo('=')+mn(13))}.`,`${M(mi('V')+mo('=')+fr(mn(1),mn(2))+mo('⋅')+mn(1)+mo('=')+mn('0,5'))}.`,`Đường chéo bằng ${M(sq(mn(2))+mo('≈')+mn('1,41'))}.`];
+ const cards=Q.map((q,i)=>{const m=MARK[V[i]];let a;
+  if(q.t==='DS')a=`<ul class="stack" style="list-style:none;padding:0;margin:0">${q.items.map((o,k)=>`<li class="tfr"><div class="tx"><b>${'abcd'[k]})</b> ${o}</div><div class="small">${no?'Chưa làm':'Em chọn <b>'+tfMine[k]+'</b>'} · Đáp án <b>${['Đúng','Đúng','Sai','Đúng'][k]}</b></div></li>`).join('')}</ul>`;
+  else a=`<p>${no?'Chưa làm':'Em '+(q.t==='TN'?'chọn':'trả lời')+' <b>'+mine[i]+'</b>'} · Đáp án <b>${key[i]}</b></p>${q.t==='TN'?`<ol class="opts" type="A">${q.opts.map(o=>`<li class="tx">${o}</li>`).join('')}</ol>`:''}`;
+  return `<li class="card stack" id="c${i+1}"><div class="row"><h2 class="grow">Câu ${i+1}</h2><span class="chip ${m[2]}">${m[0]} ${m[1]}</span>${PT&&PT[i]?`<span class="chip">${PT[i]} điểm</span>`:''}</div><div class="tx">${q.stem} ${q.round||''}</div>${a}${V[i]==='c'?'<p class="note warn">Câu này chờ thầy cô xem.</p>':''}
+  ${st==='khongloigiai'?'<p class="small muted">Câu này chưa có lời giải. Em xem đáp án.</p>':`<details><summary>Lời giải <span class="chip">AI soạn</span></summary><div class="tx">${sol[i]}</div></details>`}</li>`;}).join('');
+ put(`${no?'<p class="card">Em không làm bài này nên không có điểm.</p>':`<section class="card stack" aria-label="Điểm của em"><p class="score">${wait?'7,00':'9,00'} <span class="muted">/ 10</span> ${wait?'<span class="chip yel">tạm tính</span>':''}</p>${wait?'<p class="note warn" role="status">Điểm tạm tính: còn 1 câu chờ thầy cô.</p>':''}</section>`}
+ <nav class="row" aria-label="Tới câu">${V.map((k,i)=>`<button class="qn" data-jump="${i+1}" aria-label="Câu ${i+1}, ${MARK[k][1]}">${i+1}<small>${MARK[k][0]}</small></button>`).join('')}</nav>
+ <ol class="stack" style="list-style:none;margin:0;padding:0">${cards}</ol>`);
+});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.grade)go('tresult','cham');if(b.dataset.jump)document.getElementById('c'+b.dataset.jump).scrollIntoView();});
 /* ── chèn T2b, T3 phía trên dòng này ── */
 render();
 </script>

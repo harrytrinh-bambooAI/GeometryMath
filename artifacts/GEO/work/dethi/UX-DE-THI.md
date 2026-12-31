@@ -1,6 +1,6 @@
 # Khung màn đề thi bản 1
-Phiên bản: v1.00 · 2026-12-31 · (Designer) Heather · thẻ K-GEOEX11
-Nguồn: `M1-STORY.md` v1.05, `KE-HOACH.md` v1.04 mục 5, 7, 8, `UOC-LUONG-M1.md` mục 3, mã `app/web/src` (đọc 31/12/2026). Bản mẫu bấm được: `mock/index.html` (chọn màn và trạng thái ở thanh đen; đường dẫn `#s=<màn>&st=<trạng thái>&clean=1`). Khi mock và tệp này lệch nhau, tệp này thắng. Phần này là **T2a**; giao bài (T2b) và kết quả (T3) thêm ở phiên bản sau.
+Phiên bản: v1.01 · 2026-12-31 · (Designer) Heather · thẻ K-GEOEX11
+Nguồn: `M1-STORY.md` v1.05, `KE-HOACH.md` v1.04 mục 5, 7, 8, `UOC-LUONG-M1.md` mục 3, mã `app/web/src` (đọc 31/12/2026). Bản mẫu bấm được: `mock/index.html` (chọn màn và trạng thái ở thanh đen; đường dẫn `#s=<màn>&st=<trạng thái>&clean=1`). Khi mock và tệp này lệch nhau, tệp này thắng. Gồm T2a (mục 2, 3), T2b (mục 4), T3 (mục 5, 6). T1 (chọn câu, duyệt đề) không nằm trong tệp này.
 
 ## 1. Dùng chung cho mọi màn
 **Đường dẫn và điều hướng.** Em: `/hs/bai-kiem-tra` (danh sách), `/hs/bai-kiem-tra/:id` (một màn, đổi theo trạng thái máy chủ trả). Menu em: "Bài cần làm", biểu tượng `check`, nhãn Thử nghiệm, chỉ hiện khi công tắc `quiz` bật. Mã nên nằm ở `features/dethi/`; `data-testid` bắt đầu `dt-`.
@@ -129,6 +129,91 @@ Mọi màn nhận 409 + MSG-DT-13 hiện đúng chữ đó trong `ErrorNotice` k
 
 **Đăng xuất / máy dùng chung:** nháp khoá theo tài khoản + bài, tính vào câu hỏi `LOGOUT_ASK` và bị xoá khi đăng xuất, như `countDrafts` / `clearAllDrafts` trong `AreaLayout.tsx`.
 
+## 4. Thầy cô giao bài (`assign`, T2b)
+Phủ: B01-SC1, SC4, SC5, FC1; F04-SC2, FC1. Đường dẫn `/gv/bai-co-cham` (đang có).
+
+**Sửa bắt buộc ở route.** `features/s5e4/index.tsx` đang bọc cả trang và mục menu bằng cờ `grading`. F04-SC2 đòi giao được khi `quiz` bật, `grading` tắt: trang hiện khi **một trong hai** cờ bật. Cả hai bật: `tablist` "Loại bài" gồm "Trắc nghiệm", "Bài viết tay" (phần sau là `GradedPage.tsx` giữ nguyên). Một cờ bật: chỉ phần đó, không có tab.
+
+**Bố cục.** Thẻ form, dưới là "Đề đã giao" (cùng kiểu thẻ với mục 2). 390: form một cột. 768 và 1280: hai cột, trang rộng tối đa 960 px như `.s5e4-page`. Không dùng bảng cho danh sách đã giao (khỏi cuộn ngang ở 390).
+
+**Ô nhập** (dùng `label` + `input`/`select` như `.s5e4-field`; tên đọc được = nhãn)
+| Ô | `data-testid` | Mặc định và luật | Lỗi tại ô (`aria-invalid`, `aria-describedby`) |
+|---|---|---|---|
+| Đề đã duyệt | `dt-set` | chỉ đề đã duyệt; dòng phụ "{n} câu · tổng 10 điểm" | gọi API với đề nháp: MSG-DT-03 |
+| Lớp | `dt-class` | lớp của mình, không có lớp lưu trữ | |
+| Giờ mở | `dt-open` | `datetime-local`, giờ Việt Nam | "Giờ mở phải trước hạn nộp." |
+| Hạn nộp | `dt-due` | như trên | "Hạn nộp phải sau bây giờ." |
+| Thời gian làm (phút) | `dt-minutes` | điền theo đề, sửa được, 5–180 | "Nhập số phút từ 5 đến 180." |
+
+Không có ô giờ công bố (bản 1): dòng chỉ đọc "Điểm và lời giải công bố lúc {hạn + 2 phút} (hạn nộp + 2 phút)", đổi theo ô hạn (B01-SC4). Dưới đó ghi: giao rồi chưa sửa được; giới hạn đăng nhập bằng tên (B02).
+Nút "Giao bài" (`dt-assign`) khoá khi thiếu ô hoặc đang gửi.
+
+| Trạng thái × dữ liệu | Màn hiện |
+|---|---|
+| Đang tải / lỗi | khung xám / `ErrorNotice` + Thử lại; lỗi lúc giao thì giữ nguyên chữ đã nhập |
+| Chưa có đề duyệt | "Chưa có đề nào đã duyệt." + "Sang Ra đề" |
+| Chưa có lớp | "Thầy cô chưa có lớp nào. Tạo lớp ở mục Lớp học để bắt đầu." (chữ của `ResultsPage`) |
+| Chưa giao bài nào | "Thầy cô chưa giao đề nào." |
+| Đề đang giao lớp khác | `dialog` MSG-DT-16, nút "Huỷ" (tiêu điểm) và "Vẫn giao" (`dt-assign-anyway`) (B01-SC5) |
+| Giao xong | `role="status"` "Đã giao cho lớp {lớp}…"; bài lên đầu danh sách |
+
+Thẻ bài đã giao: tên đề, lớp, mở, hạn, công bố, "{n} đã nộp · {m} đang làm · {k} học sinh", nhãn Chưa mở / Đang mở / Đã công bố, nút "Xem kết quả" (tên đọc được kèm đề và lớp).
+
+## 5. Kết quả của thầy cô (`tresult`, T3)
+Phủ: E01-SC1, SC3, FC1; D02-SC10, FC1, FC3, FC4 (phần màn). Đường dẫn `/gv/bai-co-cham/de/:id`.
+
+**Bố cục.** Đầu trang: tên, lớp, hạn, công bố; 3 số đếm; nút "Làm mới" như `ResultsPage.tsx`. Rồi khối "Chờ thầy cô ({n})" (chỉ khi có), rồi bảng điểm, chú giải.
+- 390: mỗi em một thẻ (tên, tổng, trạng thái, hàng ô câu đánh số, tự xuống dòng).
+- 768 / 1280: bảng em × câu, cột "Học sinh" dính trái; nhiều câu thì **chỉ khung bảng** cuộn ngang (`role="region"` "Bảng điểm", `tabindex="0"`), trang không cuộn ngang.
+- Thứ tự theo danh sách lớp. Không sắp theo điểm, không hạng (PO-04). Tỉ lệ đúng từng câu (E01-SC2) và nút rút công bố là bản 2.
+
+**Trạng thái em:** Chưa bắt đầu · Đang làm · Đã nộp · Đã nộp (hết giờ) · Đã nộp · nộp muộn · Không làm. Chưa nộp thì cột Tổng là "—", không ghi 0 (E01-SC1).
+
+**Ô câu** (`dt-cell-{em}-{câu}`, tên đọc được "Câu {n}: …"): ✓ đúng · ✗ sai · ◐ kèm điểm (ĐS một phần) · ? chờ thầy cô · — chưa làm · "·" chưa nộp. Chỉ ô **trả lời ngắn sai hoặc chờ** (và ô thầy đã chấm, để đổi lại) là nút, 44 × 44.
+
+**Hộp chấm** (`dialog` "{em} · câu {n}"): đề, chữ em gõ, đáp án, máy kết luận, điểm câu; "Đúng" (`dt-grade-ok`), "Sai" (`dt-grade-no`), "Đóng". Đã chấm trước đó thì ghi "{ai} chấm {kết quả} lúc {giờ}". Lưu xong: đóng, `role="status"` "Đã chấm … Tổng tính lại: {x}", tiêu điểm về ô vừa mở. Lỗi: giữ hộp, `ErrorNotice`. Ô trống không có nút (D02-FC3).
+
+| Trạng thái × dữ liệu | Màn hiện |
+|---|---|
+| Đang tải / lỗi | khung xám / `ErrorNotice` + Thử lại |
+| Chưa ai nộp | bảng vẫn có đủ em, tổng "—", "Chưa em nào nộp bài." |
+| Lớp chưa có học sinh | "Lớp chưa có học sinh nào đang hoạt động." |
+| Không phải lớp mình (NOT_FOUND) | "Không tìm thấy bài này." |
+| Còn câu chờ | tổng kèm nhãn "tạm tính" (D02-FC1); hết chờ thì bỏ |
+| Tên dài | xuống dòng trong cột tối đa 180 px |
+
+## 6. Kết quả của em (`result`, T3)
+Phủ: E02-SC1, SC2, SC5, FC1; A03-SC2; B04-SC2, FC9 (phần màn). Cùng đường dẫn `/hs/bai-kiem-tra/:id` khi đã công bố.
+
+**Bố cục** một cột, rộng tối đa 1000 px, giống nhau ở ba cỡ: thẻ điểm → hàng số câu (bấm để tới câu; dấu ✓ ✗ ◐ ? —) → mỗi câu một thẻ. 390 có thanh điều hướng đáy; 768 / 1280 thanh dọc trái.
+
+**Thẻ câu:** "Câu {n}" (`h2`), nhãn kết quả có dấu **và** chữ, điểm "x / y"; đề (`MathText` trong `.dt-text`); TN: "Em chọn D · Đáp án C" + 4 phương án; ĐS: từng ý "Em chọn … · Đáp án …"; TLN: "Em trả lời … · Đáp án …"; lời giải trong `details` "Lời giải" + nhãn nguồn ("AI soạn" khi do AI).
+
+| Trạng thái × dữ liệu | Màn hiện | Tiêu chí |
+|---|---|---|
+| Chờ công bố | chỉ MSG-DT-08; không dựng khung điểm rỗng | B04-SC2, E02-FC1 |
+| Đã rút công bố (bản 2) | MSG-DT-19 | E02-SC3 |
+| Đã công bố | đủ như trên | E02-SC1 |
+| Tạm tính | tổng + nhãn "tạm tính" + MSG-DT-12; câu chờ: MSG-DT-11, không ghi đúng / sai, không ghi điểm câu | E02-SC2 |
+| Câu không có lời giải | MSG-DT-20, không có khung trống | E02-SC5 |
+| Em không làm | "Em không làm bài này nên không có điểm.", đề + đáp án, "Chưa làm" | E02 |
+| Đang tải / lỗi | khung xám / `ErrorNotice` | |
+
+## Bản đồ tiêu chí cần màn
+| Story | Phủ ở mục | Không có màn / bản sau |
+|---|---|---|
+| B01 | 4 (SC1, SC4, SC5, FC1) | SC2, SC3, FC2–FC4: bản 2 |
+| B02 | 2, 3 (SC1–SC7, FC1) | |
+| B03 | 3 (SC1–SC5, FC1, FC2) | |
+| B04 | 3.1, 3.6, 6 (chữ chờ, chữ khoá) | SC1, SC7, FC1 và cổng khoá là máy chủ |
+| D02 | 3.3 (nhập), 5 (chấm), 6 (tạm tính) | SC1–SC9 là hàm so; SC4, SC5, SC7: bản 2 |
+| E01 | 5 | SC2: bản 2 |
+| E02 | 6 (SC1, SC2, SC5, FC1) | SC3, SC4, FC2: bản 2 |
+| F04 | 1, 4 | SC4–SC6: bản 2 |
+
+## Kiểm bản mẫu (31/12)
+49 trạng thái và 3 câu khác loại, chụp ở 390×844, 390×664, 768×1024, 1280×800 (208 ảnh, Chromium): trang tràn ngang 0, ô chạm dưới 44 px 0, gọi mạng 0, lỗi JS 0. Chưa thử trên máy thật, Safari, trình đọc màn hình, bàn phím ảo. Mock dùng MathML, app dùng KaTeX: Dev FE phải tự kiểm công thức dài ở 390.
+
 ## Tự quyết (chỗ story chưa nói)
 | # | Chọn | Lý do |
 |---|---|---|
@@ -139,6 +224,10 @@ Mọi màn nhận 409 + MSG-DT-13 hiện đúng chữ đó trong `ErrorNotice` k
 | TQ5 | Mất mạng lúc nộp: nói thẳng "Bài chưa nộp", không khoá bài | tránh em tưởng đã nộp |
 | TQ6 | Chữ mới: dòng giải thích trước "Bắt đầu", sát hạn, hết giờ còn câu chưa gửi, đủ câu khi nộp, chưa lưu được | story không có MSG cho các ca này; PO sửa được |
 | TQ7 | Thoát màn làm bài không hỏi lại | đã tự lưu |
+| TQ8 | Hai loại bài thành hai tab trong "Bài chấm" | một chỗ giao bài, không thêm mục menu |
+| TQ9 | Kết quả thầy ở 390 là thẻ, từ 768 là bảng | bảng 20 cột không đọc được trên điện thoại |
+| TQ10 | Thầy đổi lại được quyết định đã chấm | bấm nhầm phải sửa được; story ghi người, giờ, trước / sau |
+| TQ11 | Chữ mới ở màn giao và kết quả (lỗi ô, trống, không tìm thấy, em không làm) | story chỉ ghi "báo tại ô"; PO sửa được |
 
 ## Câu mở cho PO (không chặn việc; đang dùng mặc định)
 | DQ | Màn | Câu hỏi | Mặc định | Ai chốt |
@@ -149,4 +238,5 @@ Mọi màn nhận 409 + MSG-DT-13 hiện đúng chữ đó trong `ErrorNotice` k
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-31 | T2b giao bài, T3 kết quả thầy và em, bản đồ tiêu chí, số kiểm mock | (Designer) Heather |
 | v1.00 | 2026-12-31 | T2a: danh sách bài của em, màn làm bài, chữ khoá | (Designer) Heather |
