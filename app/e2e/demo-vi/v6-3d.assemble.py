@@ -46,7 +46,7 @@ for sc, info in sorted(log.items()):
         fc.append(f"[{v}]scale=1440:1080:force_original_aspect_ratio=decrease,pad=1440:1080:(ow-iw)/2:0:color=0x14241f,pad=1920:1080:0:0:color=0x14241f[p{i}]")
         v = f"p{i}"
         inputs += ["-i", str(voice / f"sub-{code}.png")]
-        fc.append(f"[{v}][{n}:v]overlay=1440:0:enable='between(t,0,{lead + dur[code] + 0.6:.2f})'[q{i}]")
+        fc.append(f"[{v}][{n}:v]overlay=1440:0:enable='between(t,{lead - LEAD:.2f},{lead + dur[code] + 0.6:.2f})'[q{i}]")
         v = f"q{i}"
         n += 1
         for k, (x, y, w, h, scale, on, ox, oy) in enumerate(c.get("zoom", [])):

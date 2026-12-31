@@ -1,5 +1,5 @@
 # Kịch bản video trình bày tính năng hình 3D (K-GEOEX57)
-Phiên bản: v1.01 · 2027-01-01
+Phiên bản: v1.02 · 2027-01-01
 
 Video: `Video/GEO-demo/GEO-demo-4-hinh-3D-day-du-v1.00.mp4` (kèm .srt), không đưa vào git.
 Cách làm (mỗi mục là một cảnh độc lập, chỉ quay lại cảnh lỗi; thư mục `app/e2e/demo-vi/`):
@@ -52,5 +52,6 @@ Mỗi mục mở bằng thẻ tiêu đề; mỗi bước: lời đọc, khung đ
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2027-01-01 | Sửa ở bước ghép theo "Soát bản cuối" (M1–M5, M7, M8), không quay lại: dời lời tới lúc hình hiện, thêm khung đỏ ở N, SO, H; câu nghiêng mặt cắt bỏ "ngang rồi dọc" và dừng hình trước khi thiết diện co lại; ghi đè cùng tên mp4 (bản trước chưa giao) | (Dev FE) Mason |
 | v1.01 | 2027-01-01 | Quay theo từng cảnh, ghép hậu kỳ; sửa theo SOAT-VIDEO-3D v1.00 | (Dev FE) Mason |
 | v1.00 | 2027-01-01 | Bản đầu: kiểm kê và kịch bản | (Dev FE) Mason |
