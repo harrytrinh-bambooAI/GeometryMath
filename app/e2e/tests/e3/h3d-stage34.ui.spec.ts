@@ -1,7 +1,7 @@
 import type { APIRequestContext, Page } from '@playwright/test';
 import { signInPage } from '../e1/e1.ts';
 import { expect, test } from '../../support/fixtures.ts';
-import { snap, waitScene } from './e3.ts';
+import { settled, snap, waitScene } from './e3.ts';
 import { chips, clear, locked, play } from './h3d-play.ts';
 
 /** K-GEOH3D42: nét vẽ kiểu sách giáo khoa; nút bấm mặt cắt (đợt 3) và mặt cong (đợt 4), sau cờ `geo.h3d`. */
@@ -104,6 +104,7 @@ test('mặt cắt: tên thiết diện, kéo dời, kéo nghiêng, kéo nút tr�
   await page.getByTestId('viewer-cut-tilt-u').focus();
   for (let i = 0; i < 8; i += 1) await page.keyboard.press('ArrowRight');
   expect(await corners()).not.toBe(moved);
+  await settled(page);
   const camera = JSON.stringify((await snap(page)).camera);
   const handle = (await page.getByTestId('viewer-cut-handle').boundingBox())!;
   const value = await slider.inputValue();

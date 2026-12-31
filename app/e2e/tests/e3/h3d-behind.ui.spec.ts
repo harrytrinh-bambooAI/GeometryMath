@@ -1,5 +1,5 @@
 import { expect, test } from '../../support/fixtures.ts';
-import { openWorkspace, snap, tapAt, type Snap } from './e3.ts';
+import { openWorkspace, settled, snap, tapAt, type Snap } from './e3.ts';
 
 /** Một chỗ trong mặt khối mà không sát đỉnh hay cạnh nào (chạm ở đó thì trúng mặt, không trúng điểm, đường). */
 function clearSpot(s: Snap): [number, number] {
@@ -25,6 +25,7 @@ for (const [width, height] of [[1366, 768], [390, 844]] as const) {
     await page.setViewportSize({ width, height });
     await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
     await openWorkspace(page, request);
+    await settled(page);
     await tapAt(page, ...clearSpot(await snap(page)));
     const selected = async () => (await snap(page)).selection?.id;
     await expect.poll(selected).toBeTruthy();

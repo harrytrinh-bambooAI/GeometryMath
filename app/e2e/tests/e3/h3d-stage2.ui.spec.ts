@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { signInPage } from '../e1/e1.ts';
 import { expect, test } from '../../support/fixtures.ts';
-import { API, gotoWorkspace, openWorkspace, snap, tapAt, tapEdge, tapPoint, waitScene, type Snap } from './e3.ts';
+import { API, gotoWorkspace, openWorkspace, settled, snap, tapAt, tapEdge, tapPoint, waitScene, type Snap } from './e3.ts';
 
 /** H2-10: phép dựng đợt 2 theo vật đang chọn, sau cờ `geo.h3d`. */
 test.beforeEach(async ({ page }) => {
@@ -21,6 +21,7 @@ function faceId(s: Snap, names: string): string {
 }
 /** Chạm một vật: "A" điểm, "SB" cạnh, "@SBC" mặt. Mặt bị mặt khác che thì bấm "Chọn vật phía sau". */
 async function touch(page: Page, what: string) {
+  await settled(page); // hình còn căn lại thì toạ độ đọc ra sẽ cũ
   if (what.startsWith('@')) {
     const names = what.slice(1);
     const chips = page.locator('.h3d-picked');
@@ -150,6 +151,7 @@ test('đường tròn dựng thêm chạm chọn được, đo bán kính', asyn
   await page.getByTestId('viewer-tool-choice-0').click();
   await expect(page.locator('.h3d-picked')).toContainText('Đường tròn');
   await page.keyboard.press('Escape');
+  await settled(page);
   // điểm trên đường tròn xa mọi điểm và cạnh
   const at = await page.evaluate(() => {
     const path = document.querySelector<SVGPathElement>('[data-circle^="c:"] path')!;

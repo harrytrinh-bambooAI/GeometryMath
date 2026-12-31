@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import type { APIRequestContext, Page } from '@playwright/test';
 import { expect } from '../../support/fixtures.ts';
-import { API, gotoWorkspace, snap, tapAt, tapEdge, tapPoint } from './e3.ts';
+import { API, gotoWorkspace, settled, snap, tapAt, tapEdge, tapPoint } from './e3.ts';
 
 /** Chạm vật và bấm phép bằng nút, dùng chung cho các ca đợt 3, 4 và ca trau chuốt. */
 export const chips = (page: Page) => page.locator('.h3d-picked');
@@ -37,6 +37,7 @@ async function inside(page: Page, poly: number[][]): Promise<Array<[number, numb
 
 /** "A" điểm, "SB" cạnh, "@SBC" mặt, "~" mặt cong, "*" điểm vừa dựng, "**" điểm dựng trước đó, "-" đường vừa dựng. */
 async function touch(page: Page, what: string) {
+  await settled(page); // hình còn căn lại thì toạ độ đọc ra sẽ cũ
   const s = await snap(page);
   if (what === '~') {
     const box = (await page.getByTestId('viewer-surface-b-s-0').boundingBox())!;
@@ -61,27 +62,12 @@ async function touch(page: Page, what: string) {
   else await tapEdge(page, what);
 }
 
-/** Esc đóng bảng "Hình" làm khung rộng ra rồi hình căn lại: đợi hình đứng yên mới lấy toạ độ để chạm. */
-async function still(page: Page) {
-  let last = '';
-  await expect
-    .poll(async () => {
-      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-      const s = await snap(page);
-      const now = JSON.stringify([s.viewport, s.camera, await page.locator('.h3d-sheet').count()]);
-      const same = now === last;
-      last = now;
-      return same;
-    }, { intervals: [120] })
-    .toBe(true);
-}
-
 /** Bước: vật để chạm, ">nút" hoặc ">nút:n" (chọn cách thứ n), "esc". */
 export async function play(page: Page, steps: string[]) {
   for (const step of steps) {
     if (step === 'esc') {
       await clear(page);
-      await still(page);
+      await settled(page); // Esc đóng bảng "Hình" làm khung rộng ra rồi hình căn lại
     }
     else if (step.startsWith('>')) {
       const [tool, choice] = step.slice(1).split(':');

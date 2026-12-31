@@ -151,6 +151,7 @@ export async function tapAt(page: Page, x: number, y: number) {
 }
 
 export async function tapPoint(page: Page, name: string) {
+  await settled(page); // mở bảng, đổi hình, Esc làm hình căn lại: lấy toạ độ khi đã yên
   const p = (await snap(page)).points.find((q) => q.name === name);
   expect(p, `điểm ${name}`).toBeTruthy();
   await tapAt(page, p!.screen[0]!, p!.screen[1]!);
@@ -158,6 +159,7 @@ export async function tapPoint(page: Page, name: string) {
 
 /** Chạm cạnh/đoạn tại tỉ lệ t (mặc định 0,4 để tránh trùng giao điểm/trung điểm). */
 export async function tapEdge(page: Page, id: string, t = 0.4) {
+  await settled(page);
   const e = (await snap(page)).edges.find((q) => q.id === id);
   expect(e, `cạnh ${id}`).toBeTruthy();
   const [a, b] = e!.screen as [number[], number[]];
@@ -166,6 +168,7 @@ export async function tapEdge(page: Page, id: string, t = 0.4) {
 
 /** Chạm vào bên trong mặt: trọng tâm tam giác lớn nhất của mặt (đúng cả với mặt lõm). */
 export async function tapFace(page: Page, id: string) {
+  await settled(page);
   const f = (await snap(page)).faces.find((q) => q.id === id);
   expect(f, `mặt ${id}`).toBeTruthy();
   if (f!.screen.length <= 4) {

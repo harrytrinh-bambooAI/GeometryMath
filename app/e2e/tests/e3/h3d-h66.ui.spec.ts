@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { signInPage } from '../e1/e1.ts';
 import { expect, test } from '../../support/fixtures.ts';
-import { openWorkspace, snap, tapAt, type Snap } from './e3.ts';
+import { openWorkspace, settled, snap, tapAt, type Snap } from './e3.ts';
 
 /** K-GEOH3D66: hai chỗ bố cục 390 và câu báo Oxyz đọc trọn (THU-DOT-1 N3, mục 5). */
 const shots = process.env.GEO_SHOTS;
@@ -33,6 +33,7 @@ const middle = (s: Snap): [number, number] => {
 test('390: đang chọn một mặt có vật phía sau thì "Chọn vật phía sau" trong tầm mắt', async ({ page, request }) => {
   await flagOn(page);
   await openWorkspace(page, request);
+  await settled(page);
   await tapAt(page, ...middle(await snap(page)));
   expect((await snap(page)).selection?.kind).toBe('face');
   const b = (await page.getByTestId('viewer-tool-behind').boundingBox())!;
