@@ -1,5 +1,5 @@
 # Ca thử bản 1: đề trắc nghiệm từ kho, giao, làm, chấm
-Phiên bản: v1.05 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-GEOEX29, K-GEOEX30, K-GEOEX41, K-GEOEX44 · nguồn: `M1-STORY.md` v1.12, `KE-HOACH.md` v1.04, `API-M1.md` v1.07, `SOAT-EX38.md` v1.00, `UX-DE-THI.md` v1.04, PO-DEC/PO-86, PO-88, PO-90, PO-92…PO-103, PO-135…PO-143 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
+Phiên bản: v1.05 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-GEOEX29, K-GEOEX30, K-GEOEX41, K-GEOEX44 · nguồn: `M1-STORY.md` v1.13, `KE-HOACH.md` v1.04, `API-M1.md` v1.07, `SOAT-EX38.md` v1.00, `UX-DE-THI.md` v1.04, PO-DEC/PO-86, PO-88, PO-90, PO-92…PO-103, PO-135…PO-145 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
 
 ## 0. Cách đọc và chuẩn bị chung
 - Kiểm phủ: `python3 artifacts/GEO/work/dethi/tools/phu_tc.py` (thêm `--ghi` để viết lại bảng phủ ở mục 4).
@@ -124,7 +124,7 @@ Tiêu chí của PO-141…143 có từ story v1.12: ca ở mục 1d; TC-DT-242�
 | TC-DT-250 | A03-SC1, F04-SC3 | Cao | CSDL dừng ở V899 có sẵn lớp, đề ngân hàng đã duyệt, bài đã nộp, quyết định chấm của thầy → khởi động bản mới; khởi động lại lần nữa | dựng bằng mã 762f2dff (trước V900) trên cụm riêng, rồi chạy mã mới cùng CSDL | Khởi động được cả hai lần, không báo "migration not applied"; `flyway_schema_history` thêm 900 `success`; `lego_item` có 3 cột `dt_*`; đề, bài, điểm, quyết định chấm y nguyên | `LibraryMigrationIT#upgradesFromV899` (một phần: không dữ liệu) |
 | TC-DT-251 | A03-SC1, A03-SC3 | Cao | Ngay sau nâng cấp của TC-DT-250, chưa nạp lại kho: mở nguồn "Thư viện" và tạo đề ngân hàng; rồi `make lego-import`, mở lại | CSDL đã có 3.650 câu từ trước | Trước khi nạp: API `loaded:false`, 0 câu, nút ghi "Kho chưa nạp", đề ngân hàng vẫn tạo được; sau khi nạp: `loaded:true`, số dùng được bằng CSDL trống nạp mới (xem V10 về 2.193 / 2.194) |  |
 
-### 1d. Khoá phiên bản, giỏ lệch, chặn vai, cờ cần hình (PO-141…143, story v1.12, v1.05)
+### 1d. Khoá phiên bản, giỏ lệch, chặn vai, cờ cần hình (PO-141…143, story v1.13, v1.05)
 Dùng Đ-TV của mục 1b; "máy A", "máy B" là hai trình duyệt cùng GV-1. T2…T7: `API-M1.md` mục 3f. `version`, `can_hinh` chưa có trong `API-M1.md` v1.07: tên trường theo PO-141, PO-142. Từ v1.05, mọi ca cũ gọi T3 (mục 1b, 1c) gửi kèm `version` vừa đọc.
 
 **Khoá phiên bản đề nháp (API)**
@@ -157,7 +157,7 @@ Dùng Đ-TV của mục 1b; "máy A", "máy B" là hai trình duyệt cùng GV-1
 | TC-DT-270 | A02-SC21 | Cao | Máy A giữ giỏ (`version` 1); máy B thêm câu và lưu; A mở lại `?de=<id>`; theo dõi mạng | giỏ 5 câu, máy chủ 6 câu | Hiện MSG-DT-48, "Giỏ trên máy: 5 câu · Bản trên máy chủ: 6 câu", hai nút; 0 yêu cầu `POST` / `PUT`; đề máy chủ không đổi |  |
 | TC-DT-271 | A02-SC21 | TB | Như trên nhưng máy B chỉ đổi một thứ mỗi lượt: tên; phút; điểm một loại; đổi 1 câu giữ nguyên số câu | bốn lượt | Cả bốn đều hỏi (bắt bản sai: chỉ so số câu) |  |
 | TC-DT-272 | A02-SC22 | Cao | Xoá trường `version` trong giỏ `geo.dt.tray:<GV>:<đề>` ở sessionStorage rồi mở lại: (a) giỏ trùng đề máy chủ; (b) giỏ khác tên, phút, điểm hoặc câu (mỗi thứ một lượt) | giỏ kiểu cũ | (a) không hỏi, lưu gửi `version` máy chủ, 200; (b) hỏi MSG-DT-48, 49, 50, chưa ghi gì; không màn trắng hay lỗi vì giỏ thiếu trường |  |
-| TC-DT-273 | A02-SC16, A02-SC20 | TB | DQ-12 (mặc định BA, TẠM): máy A và B sửa giống hệt nhau; B lưu trước; A bấm "Lưu đề nháp"; rồi bấm lần nữa | cùng tên, phút, điểm, câu | Lần 1: không hộp hỏi, web không tự gửi lại, đề không ghi thêm (`version` 2). Lần 2: gửi `version` 2, 200. PO chốt khác DQ-12 thì sửa ca này |  |
+| TC-DT-273 | A02-SC16, A02-SC20 | TB | PO-144 (chốt DQ-12): máy A và B sửa giống hệt nhau; B lưu trước; A bấm "Lưu đề nháp"; theo dõi mạng; sửa thêm tên rồi lưu | cùng tên, phút, điểm, câu | Không hộp hỏi; web lấy `version` = 2, không gửi lại `PUT`, báo đã lưu như khi lưu thành công; đề vẫn `version` 2. Lần lưu sau gửi `version` 2: 200, thành 3 |  |
 | TC-DT-274 | A02-FC17 | Cao | HS-1: bấm liên kết, gõ địa chỉ và tải lại trang ở các đường thầy cô; sau đó mở `/gv/dang-nhap`, `/gv/dang-ky`, `/gv/khoi-phuc` | `/gv/kho-de`, `/gv/lop-hoc`, `/gv/cham/<id>`, `/gv/cai-dat`, `/gv/ra-de?x=1`, `/gv/ra-de/` | Đường cần đăng nhập thầy cô: về `/hs/bai-cua-em` kèm đúng MSG-03. Ba đường đăng nhập / đăng ký / khôi phục: mở được, không câu báo |  |
 | TC-DT-275 | A02-SC23 | Cao | Đăng nhập HS-1, xoá `geo.e1.me` (còn token), mở `/gv/ra-de`; theo dõi mạng. Làm lại với GV-1 | chưa rõ vai | Không bị chuyển sang `/hs/...` vì đoán vai. HS-1: gọi API đề trả 403 MSG-03, không chữ đề, đáp án trên màn và trong phản hồi. GV-1: màn ra đề dùng bình thường |  |
 
@@ -510,12 +510,12 @@ Mã PO nằm ở `PO-DECISIONS.md`; mọi quyết định là giả định, đ�
 | V10 | Story v1.11 (A01-SC5, A03-SC1, mục 6) ghi dùng được 2.194 (TLN 351); `API-M1.md` v1.07 và `LibrarySetIT` ghi 2.193 (TLN 350, loại 566) | TC-DT-015, 017, 061 giữ 2.194 theo story | PO / BA chốt một số rồi QC sửa ba ca | chưa chốt |
 | V11 | "120 ký tự" đếm theo gì: web đếm đơn vị UTF-16, máy chủ thư viện đếm ký tự, giao bài đếm đơn vị UTF-16; chữ Việt dạng tổ hợp (dán từ macOS / iOS) đếm nhiều hơn chữ nhìn thấy | TC-DT-232, 234 đếm theo ký tự | PO chốt đếm theo ký tự sau khi chuẩn hoá NFC, ba chỗ như nhau | chưa chốt |
 | V12 | PO-139 nói điểm xét theo giá trị, chưa nói số phút viết `15.0` | chưa có ca cho số `15.0` | PO chốt: nhận (cùng luật xét theo giá trị, mã đang làm vậy) | chưa chốt |
-| V13 | PO-142 nhận thêm cụm trong ngoặc nên câu kho như `ck5-o57`, `l11d5-83` thành cần hình: số dùng được giảm, còn A03-SC1 (story v1.12) vẫn ghi 2.194 / TLN 351 | TC-DT-015, 017, 061 giữ số theo story; TC-DT-283 so theo phần chênh | PO / BA đếm lại sau khi Dev đổi luật, sửa A03-SC1 rồi QC sửa ba ca (gộp V10) | chưa chốt |
+| V13 | PO-142 nhận thêm cụm trong ngoặc nên câu kho như `ck5-o57`, `l11d5-83` thành cần hình: số dùng được giảm, còn A03-SC1 (story v1.12) vẫn ghi 2.194 / TLN 351 | TC-DT-015, 017, 061 giữ số theo story; TC-DT-283 so theo phần chênh | PO / BA đếm lại sau khi Dev đổi luật, sửa A03-SC1 rồi QC sửa ba ca (gộp V10) | PO-145: chuẩn là số của lần nạp kho mới nhất (M1-STORY v1.13); QC sửa TC-DT-015, 017, 061 ở lượt sau |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
-| v1.05 | 2026-12-31 | Mục 1d (TC-DT-252…283): 22 tiêu chí PO-141…143 và DQ-12; gắn tiêu chí mới cho TC-DT-242…244, 247; TC-DT-244 nhận cả đường 409; V13; bảng phủ sinh lại | (QC) Alice |
+| v1.05 | 2026-12-31 | Mục 1d (TC-DT-252…283): 22 tiêu chí PO-141…143 và DQ-12 (theo PO-144); gắn tiêu chí mới cho TC-DT-242…244, 247; TC-DT-244 nhận cả đường 409; V13; bảng phủ sinh lại | (QC) Alice |
 | v1.04 | 2026-12-31 | Mục 1c (TC-DT-222…251): PO-135…140 còn thiếu, ba phát hiện SOAT-EX38, nâng cấp từ V899; mục 7 thêm V10…V12; bảng phủ sinh lại | (QC) Alice |
 | v1.03 | 2026-12-31 | Mục 7: cột "PO chốt" cho V1…V9 (PO-135…PO-140); chưa sửa ca | (PO) Mia |
 | v1.02 | 2026-12-31 | Mục 1b (TC-DT-061…097), TC-DT-166, 167 cho 21 tiêu chí đề nháp thư viện; sửa TC-DT-001, 015, 035, 054, 124, 143, 161 theo mục 6; mục 7 (V1…V9) | (QC) Alice |
