@@ -1,6 +1,8 @@
 # SOL-ALL · Nhãn nguồn và báo sai từng phần của lời giải (quyết định PO)
 Phiên bản: v1.27 · 2026-12-29 · (PO) Mia · thẻ K-GEOSOL4, K-GEOSOL69, K-GEOSOL89, K-GEOSOL102, K-GEOSOL109, K-GEOSOL117, K-GEOSOL122, K-GEOSOL124, K-GEOSOL128, K-GEOSOL130, K-GEOSOL135, K-GEOSOL139, K-GEOSOL142, K-GEOSOL146, K-GEOSOL152, K-GEOSOL155, K-GEOSOL162, K-GEOSOL166, K-GEOSOL174, K-GEOSOL221, K-GEOSOL230, K-GEOSOL237, K-GEOSOL240, K-GEOSOL244, K-GEOSOL248, K-GEOSOL253 · mọi quyết định của PO là TẠM, trừ phần ghi "Harry quyết"
 
+> **Trùng số (Jarvis 31/12/2026 19:3x):** PO-86…91 và PO-99…103 có ở CẢ `PO-DECISIONS.md` (đề thi, hình 3D, tự học AI: 30–31/12) và `artifacts/GEO/work/lego/SOL-PROVENANCE-PO.md` (lời giải Lego: 28–29/12). Hai nội dung khác nhau, giữ nguyên số. Khi trích các số này ghi kèm sổ: `PO-DEC/PO-99` hoặc `PO-SOL/PO-99`. Mã PO MỚI cho cả hai sổ bắt đầu từ **PO-135** (vượt dải 86–134 của sổ SOL).
+
 Yêu cầu gốc (Harry 28/12 09:43): người dùng nhận ra từng bước và kết quả là từ tài liệu hay do AI, và báo sai được từng phần; áp cho mọi nguồn bài tập.
 
 ## 1. Hiện trạng app

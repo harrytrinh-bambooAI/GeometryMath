@@ -1,5 +1,7 @@
 # Sổ quyết định của PO
 
+
+> **Trùng số (Jarvis 31/12/2026 19:3x):** PO-86…91 và PO-99…103 có ở CẢ `PO-DECISIONS.md` (đề thi, hình 3D, tự học AI: 30–31/12) và `artifacts/GEO/work/lego/SOL-PROVENANCE-PO.md` (lời giải Lego: 28–29/12). Hai nội dung khác nhau, giữ nguyên số. Khi trích các số này ghi kèm sổ: `PO-DEC/PO-99` hoặc `PO-SOL/PO-99`. Mã PO MỚI cho cả hai sổ bắt đầu từ **PO-135** (vượt dải 86–134 của sổ SOL).
 Tài liệu này ghi các quyết định đang có hiệu lực để mọi người và mọi agent làm theo cùng một nguồn. Theo skill po-ba-qc, có hai loại:
 
 - **Final (chủ đầu tư):** chủ đầu tư đã nói rõ. PO không được đổi.
