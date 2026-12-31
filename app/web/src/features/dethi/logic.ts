@@ -57,6 +57,8 @@ export const clockText = (seconds: number): string =>
   seconds > 300 ? `Còn ${Math.ceil(seconds / 60)} phút` : `${two(Math.floor(seconds / 60))}:${two(seconds % 60)}`;
 
 export const vnStamp = (iso: string): string => `${formatVnTime(iso)}, ${formatVnDate(iso)}`;
+/** MSG-DT-06. */
+export const MSG_OFFLINE = 'Đang mất mạng. Bài làm được giữ trên máy này và sẽ gửi lại.';
 /** MSG-DT-04. */
 export const msgOpensAt = (openAt: string): string => `Bài mở lúc ${vnStamp(openAt)}.`;
 

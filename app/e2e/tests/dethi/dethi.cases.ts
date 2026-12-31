@@ -32,10 +32,26 @@ interface Mock {
   answers: Array<{ questionId: string; value: unknown }>;
   posts: Array<{ path: string; body: unknown }>;
   shared: boolean;
+  /** mất mạng: lệnh lưu và nộp bị cắt */
+  down: boolean;
+  /** hạn riêng (ms); mặc định 45 phút nữa */
+  deadline: number;
+  saveSeq: number;
+  submitted: boolean;
+  /** máy chủ từ chối tự lưu bằng 409 với lý do này */
+  refuse: string | null;
 }
 
 async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
-  const state: Mock = { quiz: true, grading: false, answers: [], posts: [], shared: false, ...patch };
+  const state: Mock = {
+    quiz: true, grading: false, answers: [], posts: [], shared: false,
+    down: false, deadline: Date.now() + 45 * 60_000, saveSeq: 0, submitted: false, refuse: null, ...patch,
+  };
+  const quizNow = () => {
+    const times = { ...doing, deadlineAt: new Date(state.deadline).toISOString() };
+    if (state.submitted) return { ...times, status: 'submitted', submittedAt: hours(0), releaseAt: hours(6) };
+    return Date.now() >= state.deadline ? { ...times, status: 'time_up' } : times;
+  };
   let started = state.answers.length > 0;
   const given: unknown[] = [];
   await page.addInitScript(() => sessionStorage.setItem('geo.token', 'gia'));
@@ -46,11 +62,33 @@ async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
     if (rq.method() !== 'GET') state.posts.push({ path, body: rq.postData() ? rq.postDataJSON() : null });
     if (path === '/api/v1/account/features') return json({ gradingEnabled: state.grading, aiGradingEnabled: false, quizEnabled: state.quiz, aiMode: 'mock' });
     if (path === '/api/v1/student/quizzes') return json({ serverTime: hours(0), items: Object.values(QUIZZES) });
-    const m = /^\/api\/v1\/student\/quizzes\/(\w+)(\/start)?$/.exec(path);
+    const m = /^\/api\/v1\/student\/quizzes\/(\w+)(\/start|\/answers|\/submit)?$/.exec(path);
+    if (m && (m[2] === '/answers' || m[2] === '/submit')) {
+      if (state.down) return route.abort('internetdisconnected');
+      const conflict = (reason: string) => json({ code: 'CONFLICT', message: 'x', details: [{ field: 'status', message: reason }] }, 409);
+      if (state.refuse) return conflict(state.refuse);
+      if (state.submitted && m[2] === '/answers') return conflict('submitted');
+      const body = rq.postDataJSON() as { seq: number; answers: Array<{ questionId: string; value: unknown }> };
+      const kept = new Map(m[2] === '/submit' ? [] : state.answers.map((a) => [a.questionId, a.value]));
+      for (const a of body.answers) {
+        if (a.value === null) kept.delete(a.questionId);
+        else kept.set(a.questionId, a.value);
+      }
+      state.answers = [...kept].map(([questionId, value]) => ({ questionId, value }));
+      state.saveSeq = Math.max(state.saveSeq, body.seq);
+      if (m[2] === '/submit') {
+        state.submitted = true;
+        return json({ serverTime: hours(0), status: 'submitted', submittedAt: hours(0), releaseAt: hours(6), message: 'Đã nộp.' });
+      }
+      return json({ serverTime: hours(0), status: quizNow().status, deadlineAt: quizNow().deadlineAt, releaseAt: hours(6), saveSeq: state.saveSeq });
+    }
     if (m) {
       if (m[2]) started = true;
-      const quiz = started && m[1] === 'go' ? doing : QUIZZES[m[1] as keyof typeof QUIZZES];
-      return json({ serverTime: hours(0), quiz, ...(quiz.status === 'in_progress' ? { questions: QUESTIONS, answers: state.answers } : {}) });
+      const quiz = started && m[1] === 'go' ? quizNow() : QUIZZES[m[1] as keyof typeof QUIZZES];
+      return json({
+        serverTime: hours(0), quiz,
+        ...(quiz.status === 'in_progress' ? { questions: QUESTIONS, answers: state.answers, saveSeq: state.saveSeq } : {}),
+      });
     }
     if (path === '/api/exams') return json({ items: [{ id: 'S1', name: 'Đề Đ-1 '.repeat(8), status: 'approved' }, { id: 'S2', name: 'Đề nháp', status: 'draft' }] });
     if (path === '/api/exams/S1') return json({ id: 'S1', variants: [{ code: '101', thoi_gian_phut: 15, cau: QUESTIONS }] });
@@ -158,8 +196,11 @@ export function cases() {
     await expect(page.getByTestId('dt-dialog')).toHaveCount(0);
     await page.getByTestId('dt-submit').click();
     await page.getByTestId('dt-confirm').click();
-    await expect(page.getByTestId('dt-not-sent')).toContainText('Bài chưa nộp.'); // chờ B9
-    expect(server.posts.map((p) => p.path)).toEqual(['/api/v1/student/quizzes/go/start']);
+    await expect(page.getByTestId('dt-state')).toContainText('Đã nộp. Điểm hiện lúc');
+    expect(server.posts.map((p) => p.path).filter((p) => !p.endsWith('/answers'))).toEqual([
+      '/api/v1/student/quizzes/go/start',
+      '/api/v1/student/quizzes/go/submit',
+    ]);
   });
 
   test('B02-SC4 (chờ B9, dữ liệu giả) đáp án máy chủ trả được điền lại, không bấm Bắt đầu lần hai', async ({ page }) => {
@@ -179,6 +220,182 @@ export function cases() {
     await expect(page.getByTestId('dt-state')).toContainText('Bài đã nộp, không sửa được.');
     await expect(page.locator('[data-testid=dt-quiz-page] :is(input, [data-testid=dt-start])')).toHaveCount(0);
     await shot(page, '08-da-nop');
+  });
+
+  const start = async (page: Page) => {
+    await page.goto('/hs/bai-kiem-tra/go');
+    // đã có đáp án trên máy chủ giả = đã bắt đầu từ trước: không có nút
+    await page.getByTestId('dt-start').or(page.getByTestId('dt-take')).first().waitFor();
+    if (await page.getByTestId('dt-start').count()) await page.getByTestId('dt-start').click();
+    await expect(page.getByTestId('dt-take')).toBeVisible();
+  };
+  const saves = (server: Mock) => server.posts.filter((p) => p.path.endsWith('/answers')).map((p) => p.body);
+
+  test('PO-88 · "Nộp bài" chỉ nổi bật ở câu cuối hoặc khi đã làm đủ, còn lại "Câu sau" nổi bật', async ({ page }) => {
+    await mock(page, { answers: ['q2', 'q3', 'q4', 'q5'].map((questionId) => ({ questionId, value: questionId === 'q3' ? { a: true, b: true, c: true, d: true } : questionId === 'q2' ? 'A' : '1' })) });
+    await start(page);
+    const send = page.getByTestId('dt-submit');
+    const next = page.getByTestId('dt-next');
+    await expect(send).toHaveClass(/\bghost\b/); // câu 1, còn câu 1 chưa làm
+    await expect(next).not.toHaveClass(/\bghost\b/);
+    await page.getByTestId('dt-q-5').click(); // câu cuối
+    await expect(send).not.toHaveClass(/\bghost\b/);
+    await page.getByTestId('dt-q-1').click();
+    await page.getByTestId('dt-opt-B').click(); // đã làm đủ
+    await expect(send).not.toHaveClass(/\bghost\b/);
+    await expect(next).toHaveClass(/\bghost\b/);
+  });
+
+  test('B03 · đổi đáp án thì lưu trong 3 giây, chỉ gửi câu vừa đổi, không gửi giờ máy em', async ({ page }) => {
+    const server = await mock(page);
+    await start(page);
+    await page.getByTestId('dt-opt-A').click();
+    await page.getByTestId('dt-opt-B').click();
+    await expect.poll(() => saves(server), { timeout: 3000 }).toEqual([{ seq: 1, answers: [{ questionId: 'q1', value: 'B' }] }]);
+    await expect(page.getByTestId('dt-save')).toContainText('Đã lưu · 4 câu chưa làm');
+  });
+
+  test('B03-SC3 · mất mạng: dải vàng, làm tiếp, đóng mở lại còn nguyên, có mạng tự gửi', async ({ page }) => {
+    const server = await mock(page, { down: true });
+    await start(page);
+    await page.getByTestId('dt-opt-C').click();
+    await page.getByTestId('dt-q-4').click();
+    await page.getByTestId('dt-ans').fill('0,5');
+    await expect(page.getByTestId('dt-net')).toContainText('Đang mất mạng. Bài làm được giữ trên máy này và sẽ gửi lại.');
+    await expect(page.getByTestId('dt-net')).toHaveClass(/dt-warn/);
+    await expect(page.getByTestId('dt-save')).toContainText('Chưa gửi được');
+    await noSideScroll(page);
+    await shot(page, '11-mat-mang');
+    await page.reload();
+    await expect(page.getByTestId('dt-opt-C').locator('input')).toBeChecked();
+    await expect(page.getByTestId('dt-net')).toBeVisible();
+    server.down = false;
+    await expect(page.getByTestId('dt-resent')).toHaveText('Đã có mạng. Đã gửi lại 2 câu.', { timeout: 8000 });
+    await expect(page.getByTestId('dt-net')).toHaveCount(0);
+    expect(server.answers).toEqual([{ questionId: 'q1', value: 'C' }, { questionId: 'q4', value: '0,5' }]);
+    await expect(page.getByTestId('dt-resent')).toHaveCount(0, { timeout: 6000 });
+  });
+
+  test('B03-SC1 · mở lại giữa chừng: đáp án máy chủ giữ còn nguyên, đổi giờ máy không thêm giờ (FC2)', async ({ page }) => {
+    await mock(page, { answers: [{ questionId: 'q1', value: 'C' }], deadline: Date.now() + 7 * 60_000 });
+    await start(page);
+    await expect(page.getByTestId('dt-opt-C').locator('input')).toBeChecked();
+    await expect(page.getByTestId('dt-clock')).toHaveText('Còn 7 phút');
+    await page.evaluate(() => {
+      const real = Date.now.bind(Date);
+      Date.now = () => real() - 3_600_000;
+    });
+    await page.waitForTimeout(1200);
+    await expect(page.getByTestId('dt-clock')).toHaveText('Còn 7 phút');
+  });
+
+  test('B02-SC4 · máy khác vừa lưu: quay lại cửa sổ thì thấy đáp án mới', async ({ page }) => {
+    const server = await mock(page);
+    await start(page);
+    server.answers = [{ questionId: 'q1', value: 'D' }];
+    server.saveSeq = 3;
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(page.getByTestId('dt-opt-D').locator('input')).toBeChecked();
+    await page.getByTestId('dt-opt-A').click();
+    await expect.poll(() => saves(server)).toEqual([{ seq: 4, answers: [{ questionId: 'q1', value: 'A' }] }]);
+  });
+
+  test('B02-SC6, SC7, SC3 · bấm nộp ngay sau khi chọn: lệnh nộp mang trọn đáp án; mở lại không sửa được', async ({ page }) => {
+    const server = await mock(page, { answers: [{ questionId: 'q2', value: 'A' }] });
+    await start(page);
+    await page.getByTestId('dt-opt-B').click();
+    await page.getByTestId('dt-submit').click();
+    await page.getByTestId('dt-confirm').dblclick();
+    await expect(page.getByTestId('dt-state')).toContainText(/Đã nộp\. Điểm hiện lúc \d\d:\d\d/);
+    const sent = server.posts.filter((p) => p.path.endsWith('/submit'));
+    expect(sent).toHaveLength(1);
+    expect((sent[0]?.body as { answers: unknown }).answers).toEqual([{ questionId: 'q1', value: 'B' }, { questionId: 'q2', value: 'A' }]);
+    await page.reload();
+    await expect(page.getByTestId('dt-state')).toContainText('Bài đã nộp, không sửa được.');
+    await expect(page.locator('[data-testid=dt-quiz-page] input')).toHaveCount(0);
+    await expect(page.getByTestId('dt-state')).not.toContainText(/điểm số|đúng|sai/i);
+  });
+
+  test('B02-FC1 · máy khác đã nộp: lần lưu sau bị từ chối, chuyển sang "Đã nộp"', async ({ page }) => {
+    const server = await mock(page);
+    await start(page);
+    server.submitted = true;
+    await page.getByTestId('dt-opt-B').click();
+    await expect(page.getByTestId('dt-state')).toContainText('Bài đã nộp, không sửa được.');
+    await expect(page.locator('input')).toHaveCount(0);
+  });
+
+  test('PO-88 · mất mạng lúc nộp: "Bài chưa nộp", vẫn sửa được, có mạng thì nộp bản mới nhất', async ({ page }) => {
+    const server = await mock(page, { down: true });
+    await start(page);
+    await page.getByTestId('dt-opt-A').click();
+    await page.getByTestId('dt-submit').click();
+    await page.getByTestId('dt-confirm').click();
+    await expect(page.getByTestId('dt-net')).toContainText('Bài chưa nộp. Máy đang chờ mạng để nộp.');
+    await shot(page, '12-chua-nop');
+    await page.getByTestId('dt-opt-D').click();
+    server.down = false;
+    await expect(page.getByTestId('dt-state')).toContainText('Đã nộp.', { timeout: 8000 });
+    expect(server.answers).toEqual([{ questionId: 'q1', value: 'D' }]);
+  });
+
+  test('B03-SC4 · hết giờ: khoá bài ngay, "Đã hết giờ. Bài đã được nộp."', async ({ page }) => {
+    await mock(page, { deadline: Date.now() + 6000, answers: [{ questionId: 'q1', value: 'B' }] });
+    await start(page);
+    await expect(page.getByTestId('dt-hurry')).toHaveText('Sắp hết giờ. Hết giờ máy tự nộp bài.');
+    await expect(page.getByTestId('dt-state')).toContainText('Đã hết giờ. Bài đã được nộp.', { timeout: 10_000 });
+    await expect(page.locator('input')).toHaveCount(0);
+    await shot(page, '13-het-gio');
+  });
+
+  test('PO-96 · hết giờ lúc đang mở hộp hỏi nộp: hộp đóng, không còn "Nộp bài", tự lưu phần còn giữ', async ({ page }) => {
+    const server = await mock(page, { deadline: Date.now() + 8000, down: true });
+    await start(page);
+    await page.getByTestId('dt-opt-B').click();
+    await page.getByTestId('dt-submit').click();
+    await expect(page.getByTestId('dt-dialog')).toBeVisible();
+    server.down = false;
+    await expect(page.getByTestId('dt-state')).toContainText('Đã hết giờ.', { timeout: 12_000 });
+    await expect(page.getByTestId('dt-dialog')).toHaveCount(0);
+    await expect(page.getByTestId('dt-submit')).toHaveCount(0);
+    await expect.poll(() => server.answers).toEqual([{ questionId: 'q1', value: 'B' }]);
+    expect(server.posts.filter((p) => p.path.endsWith('/submit'))).toHaveLength(0);
+  });
+
+  test('B03-SC5 · hết giờ khi còn câu chưa gửi: nêu mốc hạn + 120 giây, có mạng thì gửi nốt', async ({ page }) => {
+    const deadline = Date.now() + 6000;
+    const server = await mock(page, { deadline, down: true });
+    await start(page);
+    await page.getByTestId('dt-opt-B').click();
+    const cutoff = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(deadline + 120_000);
+    await expect(page.getByTestId('dt-unsent')).toContainText(`Còn 1 câu chưa gửi được. Có mạng trước ${cutoff} thì câu đó vẫn được tính.`, { timeout: 12_000 });
+    await shot(page, '14-het-gio-chua-gui');
+    server.down = false;
+    await page.getByTestId('dt-resend').click();
+    await expect(page.getByTestId('dt-unsent')).toHaveCount(0);
+    expect(server.answers).toEqual([{ questionId: 'q1', value: 'B' }]);
+  });
+
+  test('B03-FC1 · quá mốc + 120 giây: báo câu không kịp gửi', async ({ page }) => {
+    const server = await mock(page, { deadline: Date.now() + 6000, down: true });
+    await start(page);
+    await page.getByTestId('dt-opt-B').click();
+    await expect(page.getByTestId('dt-unsent')).toBeVisible({ timeout: 12_000 });
+    server.down = false;
+    server.refuse = 'time_up';
+    await expect(page.getByTestId('dt-unsent')).toContainText('1 câu chọn lúc mất mạng không kịp gửi. Bài tính theo bản máy chủ đã nhận.', { timeout: 8000 });
+  });
+
+  test('công thức dài cuộn được và có dấu hiệu còn phần bị che', async ({ page }) => {
+    await mock(page);
+    await page.setViewportSize({ width: 390, height: 664 });
+    await start(page);
+    const math = page.locator('.dt-stem .math').first();
+    await expect(math).toHaveAttribute('data-more', 'right');
+    expect(await math.evaluate((e) => getComputedStyle(e).maskImage)).toContain('gradient');
+    await math.evaluate((e) => e.scrollTo(e.scrollWidth, 0));
+    await expect(math).toHaveAttribute('data-more', 'left');
+    await noSideScroll(page);
   });
 
   test('B01-SC4, SC5 · giao bài: công bố = hạn + 2 phút, đề đang giao lớp khác phải bấm "Vẫn giao"', async ({ page }) => {

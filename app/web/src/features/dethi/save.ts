@@ -37,6 +37,7 @@ export interface SaverView {
 
 export const SAVE_AFTER_MS = 1000;
 export const RETRY_MS = 3000;
+const RESENT_SHOWN_MS = 4000;
 const MSG_STALE = 'Bài vừa được lưu từ máy khác. Tải lại rồi nộp.';
 
 interface Kept {
@@ -83,7 +84,6 @@ export class Saver {
     this.kept = kept ?? { answers: {}, dirty: {}, seq: 0, packet: '', submit: false };
     if (server.answers) this.adopt(server.answers, server.saveSeq ?? 0);
     this.publish();
-    if (this.pending()) this.schedule(0);
   }
 
   view = (): SaverView => this.snapshot;
@@ -134,6 +134,18 @@ export class Saver {
     this.publish();
   }
 
+  /** Mở lại cửa sổ: đọc bản máy chủ. Không chạy cùng lúc với lần gửi để phản hồi cũ không đè bản vừa gửi. */
+  async refresh(): Promise<QuizDetail | null> {
+    if (this.busy || this.state.closed) return null;
+    this.busy = true;
+    try {
+      return await this.reconcile();
+    } finally {
+      this.busy = false;
+      if (!this.disposed && this.pending() && !this.timer) this.schedule(SAVE_AFTER_MS);
+    }
+  }
+
   /** Gửi ngay những gì còn giữ (hẹn giờ, có mạng lại, ẩn trang, hết giờ). */
   flush = async (): Promise<void> => {
     clearTimeout(this.timer);
@@ -177,6 +189,7 @@ export class Saver {
   private async reconcile() {
     const detail = await this.api.load();
     if (detail.quiz.status === 'in_progress' && detail.answers) this.adopt(detail.answers, detail.saveSeq ?? 0);
+    return detail;
   }
 
   private packet(ids: string[]): SavePacket {
@@ -196,6 +209,7 @@ export class Saver {
       this.state.net = 'ok';
       return;
     }
+    this.state.resent = null;
     const packet = this.packet(ids);
     for (const a of packet.answers) this.kept.dirty[a.questionId]?.push(json(a.value));
     this.persist();
@@ -212,7 +226,13 @@ export class Saver {
       for (const a of packet.answers) {
         if (json(this.kept.answers[a.questionId]) === json(a.value)) delete this.kept.dirty[a.questionId];
       }
-      if (broken) this.state.resent = packet.answers.length;
+      if (broken) {
+        this.state.resent = packet.answers.length;
+        setTimeout(() => {
+          this.state.resent = null;
+          this.publish();
+        }, RESENT_SHOWN_MS);
+      }
     }
     this.persist();
   }

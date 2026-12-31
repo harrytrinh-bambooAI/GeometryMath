@@ -5,7 +5,9 @@ import { startQuiz, studentQuiz } from './api.ts';
 import { msgOpensAt, shortDeadlineNote, vnStamp } from './logic.ts';
 import { Loading } from './Loading.tsx';
 import { TakeView } from './TakeView.tsx';
+import { TimeUp } from './TimeUp.tsx';
 import type { QuizDetail, QuizSummary } from './types.ts';
+import { storeFor } from './useSaver.ts';
 
 interface Loaded {
   detail: QuizDetail;
@@ -23,16 +25,23 @@ function Quiz({ id }: { id: string }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
-  const take = (detail: QuizDetail) => {
+  const take = useCallback((detail: QuizDetail) => {
+    // đã nộp (ở máy này hay máy khác): bỏ bản giữ trên máy
+    if (detail.quiz.status === 'submitted') storeFor(detail.quiz.id, detail.quiz.startedAt).clear();
     setData({ detail, at: performance.now() });
-  };
+  }, []);
   const load = useCallback(() => {
     studentQuiz(id).then((d) => {
       take(d);
       setError(null);
     }, setError);
-  }, [id]);
+  }, [id, take]);
   useEffect(load, [load]);
+  // đồng hồ về 0: khoá ngay, không chờ máy chủ (có thể đang mất mạng)
+  const timeUp = useCallback(() => {
+    setData((d) => d && { ...d, detail: { ...d.detail, quiz: { ...d.detail.quiz, status: 'time_up' } } });
+    load();
+  }, [load]);
 
   async function start() {
     setBusy(true);
@@ -48,12 +57,12 @@ function Quiz({ id }: { id: string }) {
     }
   }
 
-  if (data?.detail.quiz.status === 'in_progress') return <TakeView detail={data.detail} receivedAt={data.at} />;
+  if (data?.detail.quiz.status === 'in_progress') return <TakeView detail={data.detail} receivedAt={data.at} onTimeUp={timeUp} onGone={load} />;
   return (
     <div className="dt-page dt-narrow" data-testid="dt-quiz-page">
-      {error ? <ErrorNotice error={error} onRetry={load} testId="dt-error" /> : null}
+      {error && data?.detail.quiz.status !== 'time_up' ? <ErrorNotice error={error} onRetry={load} testId="dt-error" /> : null}
       {!data && !error ? <Loading label="Đang tải bài" /> : null}
-      {data ? <StateCard quiz={data.detail.quiz} serverTime={data.detail.serverTime} busy={busy} onStart={() => void start()} /> : null}
+      {data ? <StateCard data={data} busy={busy} onStart={() => void start()} onGone={load} /> : null}
       <Link className="btn ghost" to="/hs/bai-kiem-tra" data-testid="dt-back">
         ‹ Bài cần làm
       </Link>
@@ -61,12 +70,17 @@ function Quiz({ id }: { id: string }) {
   );
 }
 
-function StateCard({ quiz, serverTime, busy, onStart }: { quiz: QuizSummary; serverTime: string; busy: boolean; onStart: () => void }) {
+function StateCard({ data, busy, onStart, onGone }: { data: Loaded; busy: boolean; onStart: () => void; onGone: () => void }) {
+  const { quiz, serverTime } = data.detail;
   return (
     <div className="card dt-state" data-testid="dt-state" data-status={quiz.status}>
       <h1 className="dt-title">{quiz.title}</h1>
       <p className="muted">{quiz.className}</p>
-      <StateBody quiz={quiz} serverTime={serverTime} busy={busy} onStart={onStart} />
+      {quiz.status === 'time_up' ? (
+        <TimeUp detail={data.detail} receivedAt={data.at} onGone={onGone} />
+      ) : (
+        <StateBody quiz={quiz} serverTime={serverTime} busy={busy} onStart={onStart} />
+      )}
     </div>
   );
 }
@@ -113,13 +127,8 @@ function StateBody({ quiz, serverTime, busy, onStart }: { quiz: QuizSummary; ser
           <p className="muted">Bài đã nộp, không sửa được.</p>
         </>
       );
-    case 'time_up':
-      return (
-        <>
-          <p>Đã hết giờ. Bài đã được nộp.</p>
-          {quiz.releaseAt ? <p className="muted">Điểm hiện lúc {vnStamp(quiz.releaseAt)}.</p> : null}
-        </>
-      );
+    case 'time_up': // thẻ riêng: TimeUp
+      return null;
     case 'missed':
       return (
         <>

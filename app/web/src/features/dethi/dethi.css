@@ -21,6 +21,11 @@
 .dt-text { min-width: 0; overflow-wrap: anywhere; }
 .dt-text .math { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: 0.3em; }
 
+/* Còn phần công thức bị che thì mờ dần ở mép đó (`useMoreHint`). */
+.dt-text .math[data-more='right'] { mask-image: linear-gradient(to right, black calc(100% - 40px), transparent); }
+.dt-text .math[data-more='left'] { mask-image: linear-gradient(to left, black calc(100% - 40px), transparent); }
+.dt-text .math[data-more='both'] { mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent); }
+
 /* Giao bài */
 .dt-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .dt-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -61,7 +66,8 @@
 .dt-main p { margin: 0; }
 .dt-main > .btn { align-self: flex-start; }
 .dt-prev, .dt-send, .dt-next { position: sticky; bottom: 0; margin: 0 0 8px; }
-.dt-prev { grid-area: prev; margin-left: 8px; background: var(--panel); }
+.dt-prev { grid-area: prev; margin-left: 8px; }
+.dt-prev, .dt-send.ghost, .dt-next.ghost { background: var(--panel); }
 .dt-send { grid-area: send; }
 .dt-next { grid-area: next; margin-right: 8px; }
 .dt-take:has(.dt-ans:focus) :is(.dt-prev, .dt-send, .dt-next) { position: static; }

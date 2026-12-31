@@ -78,8 +78,11 @@ async function tick(ms: number) {
   await settle();
   await settle();
 }
-const open = (api: SaverApi, store: Store, answers: Answers = {}, saveSeq = 0) =>
-  new Saver(api, store, { saveSeq, answers: Object.entries(answers).map(([questionId, value]) => ({ questionId, value })) });
+function open(api: SaverApi, store: Store, answers: Answers = {}, saveSeq = 0) {
+  const saver = new Saver(api, store, { saveSeq, answers: Object.entries(answers).map(([questionId, value]) => ({ questionId, value })) });
+  saver.subscribe(() => undefined);
+  return saver;
+}
 
 describe('đề thi: tự lưu và nộp', () => {
   beforeEach(() => {
@@ -251,6 +254,18 @@ describe('đề thi: tự lưu và nộp', () => {
     await saver.submit();
     assert.ok((s.submits[0]?.seq ?? 0) > 9);
     assert.equal(saver.view().closed, 'submitted');
+  });
+
+  it('B02-SC4 mở lại cửa sổ: lấy đáp án máy khác, câu đang sửa ở máy này giữ nguyên', async () => {
+    const { s, api } = server({ q1: 'A' });
+    const saver = open(api, memory(), { q1: 'A' }, 1);
+    saver.change('q2', 'B');
+    s.answers = { q1: 'D' };
+    s.saveSeq = 3;
+    await saver.refresh();
+    assert.deepEqual(saver.view().answers, { q1: 'D', q2: 'B' });
+    await tick(3000);
+    assert.equal(s.saves.at(-1)?.seq, 4);
   });
 
   it('B02-FC1 máy khác đã nộp (409): ngừng gửi, xoá bản giữ trên máy', async () => {
