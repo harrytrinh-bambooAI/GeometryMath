@@ -50,9 +50,8 @@ class LibraryMigrationIT {
         assertThat(rows.getInt(1)).isEqualTo(3);
       }
     } finally {
-      // ngữ cảnh Spring đang giữ không tự migrate lại: trả lược đồ đúng như profile test (có móc
-      // kiểm
-      // thử, application-test.yml) và bỏ dữ liệu vàng để lớp sau nạp lại
+      // ngữ cảnh đang giữ không tự migrate lại: trả lược đồ như profile test (có móc kiểm thử)
+      // và bỏ dữ liệu vàng để lớp sau nạp lại
       flyway("latest").clean();
       flyway("latest", "classpath:db/testhooks").migrate();
       AbstractE1IT.forgetSeed();
