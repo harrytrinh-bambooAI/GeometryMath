@@ -217,10 +217,22 @@ test('đề cầu còn khóa (HKN-44): cắt khối không ra thể tích', asyn
 
 test('iPad: thẻ dữ kiện ở góc hình không chắn chạm đỉnh nằm dưới nó (HKN-36)', async ({ page, request }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
+  // K-GEOH3D75: thẻ đè trên hình là bố cục màn cũ (đường tắt)
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
   await locked(page, request, 'h3d_lock.sql', 'd', '36');
   const chip = page.getByTestId('viewer-chips').locator('.gv-chip').first();
   const box = (await chip.boundingBox())!;
   // chạm đúng chỗ thẻ dữ kiện: cú chạm xuống tới hình
   const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest('svg.gv-canvas') !== null, [box.x + box.width / 2, box.y + box.height / 2]);
   expect(hit).toBe(true);
+});
+
+test('iPad, màn dựng: thẻ dữ kiện nằm ngoài khung hình, không che đỉnh (HKN-36)', async ({ page, request }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await locked(page, request, 'h3d_lock.sql', 'd', '36');
+  const chip = (await page.getByTestId('viewer-chips').locator('.gv-chip').first().boundingBox())!;
+  const canvas = (await page.locator('svg.gv-canvas').boundingBox())!;
+  const overlapX = Math.min(chip.x + chip.width, canvas.x + canvas.width) - Math.max(chip.x, canvas.x);
+  const overlapY = Math.min(chip.y + chip.height, canvas.y + canvas.height) - Math.max(chip.y, canvas.y);
+  expect(overlapX > 1 && overlapY > 1, 'thẻ đè lên khung hình').toBe(false);
 });

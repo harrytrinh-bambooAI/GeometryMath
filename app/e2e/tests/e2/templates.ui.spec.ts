@@ -95,6 +95,7 @@ test('Sáu hình mẫu đều dựng được @TC-GEO-0211', async ({ page, requ
   const ctx = await iphone(browser);
   try {
     const phone = await ctx.newPage();
+    await phone.addInitScript(() => localStorage.setItem('geo.h3d', '0')); // ngữ cảnh riêng, beforeEach không phủ
     await openSelfStudy(phone, request, testInfo);
     await allSixBuildAndRotate(phone);
     await testInfo.attach('iphone.png', { body: await phone.screenshot(), contentType: 'image/png' });
