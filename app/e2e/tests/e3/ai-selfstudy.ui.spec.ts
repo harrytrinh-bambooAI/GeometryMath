@@ -2,6 +2,7 @@
  * K-GEOH3D78 (PO-89): bài tự học do AI mô tả, máy chủ GIẢ LẬP (mọi `/api/**` trả trong trình duyệt), cảnh là phản hồi
  * thật của lượt thử K-GEOH3D76 đã thêm `ask:unknown` như máy chủ sau khi sửa. Không cần máy chủ Java, không đụng CSDL.
  *  - X1: góc hai mặt, góc SMO không đọc được khi lời giải khoá.
+ *  - K-GEOH3D80 (PO-91): AI khai sai loại, B06 nửa cạnh AA′, trang kết quả tự học; mở lời giải thì số hiện.
  *  - B09: chia tỉ lệ trúng I không báo "đó là I".
  *  - Băng "Hình này do AI dựng…" không đè khung hình ở 390 / 768 / 1280.
  */
@@ -16,18 +17,21 @@ const SCENES = JSON.parse(
 ) as Record<string, { verification: Record<string, unknown> }>;
 const WARNING = { code: 'MSG-GEO-16', text: 'Hình này do AI dựng và chưa qua kiểm tra bằng tính toán. Em hãy đối chiếu với đề.', dismissible: false };
 
-async function open(page: Page, name: string) {
-  const scene = { ...SCENES[name]!, verification: { ...SCENES[name]!.verification, warning: WARNING } };
+async function open(page: Page, name: string, { asked, locked = true }: { asked?: string[]; locked?: boolean } = {}) {
+  const scene = { ...SCENES[name]!, ...(asked ? { hiddenMeasures: asked } : {}), verification: { ...SCENES[name]!.verification, warning: WARNING } };
   await page.addInitScript(() => sessionStorage.setItem('geo.token', 'gia'));
   await page.route((u) => u.pathname.startsWith('/api/'), async (route: Route) => {
     const p = new URL(route.request().url()).pathname;
     const json = (body: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
     if (p === `/api/v1/student/self-study/${name}`) return json({ assignmentId: name, problemVersionId: name, statement: 'Đề thử tự đặt.', scene });
-    if (p === `/api/v1/student/assignments/${name}/lock`) return json({ locked: true });
+    if (p === `/api/v1/student/assignments/${name}/lock`) return json({ locked, kind: 'self' });
     return json({ code: 'NOT_FOUND', message: 'Không tìm thấy dữ liệu yêu cầu.' }, 404);
   });
   await gotoWorkspace(page, name);
 }
+
+// PO-91: danh sách ẩn như máy chủ gửi khi AI khai cạnh bên (không kèm ask:unknown)
+const B06_ASKED = ['len:A-A′', 'len:B-B′', 'len:C-C′', 'vol:x'];
 
 const screenOf = (page: Page) => page.getByTestId('e3-workspace');
 
@@ -60,6 +64,50 @@ test('B09: chia AG theo 3 : 1 trúng I mà không báo tên điểm', async ({ p
   expect(made[0]!.pos).toEqual(s.points.find((p) => p.name === 'I')!.pos);
   await expect(screenOf(page)).not.toContainText('đó là');
 });
+
+async function halfAA(page: Page) {
+  await tapEdge(page, 'AA′');
+  await page.getByTestId('viewer-tool-mid').click();
+  await settled(page);
+  const m = (await snap(page)).points.find((p) => p.user)!.name;
+  await page.getByTestId('viewer-picked-0').click();
+  for (const n of ['A', m]) await tapPoint(page, n);
+  await page.getByTestId('viewer-tool-length').click();
+}
+
+test('B06: trung điểm AA′ rồi đo nửa cạnh không ra 6,5', async ({ page }) => {
+  await open(page, 'B06', { asked: B06_ASKED });
+  await halfAA(page);
+  await expect(toast(page)).toContainText('giữ kín');
+  await expect(screenOf(page)).not.toContainText('6,5');
+});
+
+test('B06 đã mở lời giải: nửa cạnh AA′ hiện 6,5', async ({ page }) => {
+  await open(page, 'B06', { asked: B06_ASKED, locked: false });
+  await halfAA(page);
+  await expect(screenOf(page)).toContainText('6,5');
+});
+
+test('X1, AI khai sai loại đại lượng hỏi: góc SAO vẫn giữ kín', async ({ page }) => {
+  await open(page, 'X1', { asked: ['dpp:O|S-B-C'] });
+  for (const n of ['S', 'A', 'O']) await tapPoint(page, n);
+  await page.getByTestId('viewer-tool-angle').click();
+  await expect(toast(page)).toContainText('giữ kín');
+  await expect(screenOf(page)).not.toContainText('49,7°');
+});
+
+for (const locked of [true, false]) {
+  test(`trang kết quả tự học, ${locked ? 'còn khoá: Đo dài không ra số, thẻ dữ kiện vẫn ghi' : 'đã mở: Đo dài ra số'}`, async ({ page }, info) => {
+    await open(page, 'B06', { asked: B06_ASKED, locked });
+    await page.goto('/hs/tu-hoc/B06');
+    await page.getByTestId('e2-measure-p').selectOption('B');
+    await page.getByTestId('e2-measure-q').selectOption('C');
+    const out = page.getByTestId('e2-measure-result');
+    await expect(out).toHaveText(locked ? 'BC: ẩn tới khi mở lời giải' : 'BC = 13');
+    await expect(page.getByTestId('e2-scene-chips')).toContainText('5');
+    if (process.env.GEO_H78_SHOTS) await page.screenshot({ path: `${process.env.GEO_H78_SHOTS}/${info.project.name}-ketqua-${locked ? 'khoa' : 'mo'}.png`, fullPage: true });
+  });
+}
 
 for (const [width, height] of [[390, 844], [768, 1024], [1280, 850]] as const) {
   test(`băng cảnh báo AI không đè khung hình ở ${width}px`, async ({ page }, info) => {

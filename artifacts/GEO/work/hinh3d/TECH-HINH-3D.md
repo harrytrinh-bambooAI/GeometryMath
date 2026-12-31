@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.16 · 2026-12-31
+Phiên bản: v1.17 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -230,6 +230,8 @@ Máy chủ tính `hiddenMeasures` = danh sách ghi tay **hợp với** danh sác
 | `sphere_radius`, `sphere_volume`, `sphere_area` | `rad:*`, `vol:*`, `area:tot` |
 
 **Bài tự học do AI mô tả (PO-89, K-GEOH3D78).** Bản dựng đã lưu mà `asked` rỗng (AI không khai đề hỏi gì, hoặc AI cho toạ độ) luôn có thêm `ask:unknown`, kể cả khi đã có mục ghi tay (`SceneService.selfStudyHidden`; bản lưu trước đây cũng vậy). Đề kho không đi đường này (đề chứng minh có thể không hỏi số): ca `bankUnchanged` so cả 90 đề với `bank-hidden.json` chụp trước khi sửa.
+
+**PO-91 (K-GEOH3D80), thay phần "không khai thì mới khoá hết" của PO-89.** Bài tự học AI mô tả còn khoá thì khoá mọi số đo và mọi câu "đó là P", không phụ thuộc AI khai đại lượng hỏi là gì. Luật đặt ở web: cảnh mở từ `/student/self-study/{id}` được đánh dấu `aiDescribed`, `fromScene` thêm `ask:unknown` (`viewer/adapter.ts`, `features/e3/useWorkspace.ts`); khung hình trang kết quả tự học giấu mọi độ dài tới khi mở lời giải (`features/e2/SceneFrame.tsx`, `SelfStudyPage.tsx`). Thẻ dữ kiện vẫn ghi số đề cho; mở lời giải thì số đo hiện. Đề kho, bài giao của lớp không đổi. Máy chủ không đổi, nên `hiddenMeasures` trong phản hồi vẫn theo PO-89: đây là khoá ở giao diện, toạ độ vẫn về trình duyệt như mọi bài.
 
 Mục nào bộ xem không hiểu hoặc trỏ tới điểm không có thì khi khoá **ẩn mọi số đo**. Bản web cũ gặp `vol:` sẽ bỏ qua mục đó; không sao vì bản cũ chưa có công cụ thể tích. Riêng `alp:` cần giữ mục `ang:` ghi tay như hiện nay.
 ### 5.2 Số đo và cách ghi
@@ -546,6 +548,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.17 | 2026-12-31 | Mục 5.1: PO-91, bài tự học AI mô tả còn khoá thì giấu mọi số đo, cả khung hình trang kết quả (K-GEOH3D80) | (Dev FE) Mason |
 | v1.16 | 2026-12-31 | Mục 5.1, 5.5b: bài tự học AI mô tả khoá đủ (PO-89): `ask:unknown` khi `asked` rỗng, giấu số đo đi đúng đoạn đang giấu, không báo "đó là P" khi không biết đề hỏi gì, băng cảnh báo ra ngoài khung (K-GEOH3D78) | (Dev FE) Mason |
 | v1.15 | 2026-12-31 | Cờ `geo.h3d` mặc định bật, `0` là đường tắt (K-GEOH3D75) | (Dev FE) Will |
 | v1.14 | 2026-12-31 | Mục 5.5b: nút ghép nhiều bước làm đủ hoặc không làm gì (L14, `atomic`); câu báo dài đọc trọn (N6), thẻ số đo không đè đỉnh ở khổ thấp (N7); bỏ chỗ nói thẳng số đo góc đề hỏi (K-GEOH3D72) | (Dev FE) Mason |
