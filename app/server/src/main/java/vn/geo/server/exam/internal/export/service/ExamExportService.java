@@ -99,7 +99,7 @@ public class ExamExportService {
     JsonNode qs = v.path("cau");
     switch (part) {
       case "de" -> {
-        String phan = null;
+        String phan = ""; // đề thư viện không chia phần
         for (JsonNode q : qs) {
           if (!q.path("phan").asString("").equals(phan)) {
             phan = q.path("phan").asString("");

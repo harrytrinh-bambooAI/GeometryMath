@@ -108,6 +108,43 @@ public class ExamSetRepository {
         .optional();
   }
 
+  /**
+   * Như {@link #findOwned} nhưng khoá dòng tới hết giao dịch: sửa, đánh dấu, duyệt nối tiếp nhau.
+   */
+  public Optional<SetRow> lockOwned(UUID id, UUID teacherId) {
+    return jdbc.sql(
+            "SELECT "
+                + SET_COLS
+                + " FROM exam_set WHERE org_id = :orgId AND id = :id AND teacher_id = :t FOR UPDATE")
+        .param("id", id)
+        .param("t", teacherId)
+        .query(ExamSetRepository::set)
+        .optional();
+  }
+
+  public void updateDraft(UUID setId, String name, String params) {
+    jdbc.sql(
+            """
+            UPDATE exam_set SET name = :name, params = CAST(:params AS jsonb)
+            WHERE org_id = :orgId AND id = :id
+            """)
+        .param("id", setId)
+        .param("name", name)
+        .param("params", params)
+        .update();
+  }
+
+  public String displayName(UUID userId) {
+    return jdbc.sql(
+            """
+            SELECT display_name FROM app_user WHERE org_id = :orgId AND id = :id LIMIT 1
+            -- sqllint:allow=ownership đọc tên chính người gọi (iam) để ghi vào dấu đã kiểm
+            """)
+        .param("id", userId)
+        .query(String.class)
+        .single();
+  }
+
   public Optional<SetRow> find(UUID id) {
     return jdbc.sql("SELECT " + SET_COLS + " FROM exam_set WHERE org_id = :orgId AND id = :id")
         .param("id", id)

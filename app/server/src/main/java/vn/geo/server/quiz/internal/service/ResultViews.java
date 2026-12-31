@@ -38,7 +38,10 @@ public final class ResultViews {
       Object key,
       JsonNode chosen,
       String mark,
-      BigDecimal earned) {}
+      BigDecimal earned,
+      String solution,
+      String solutionSource,
+      Boolean aiAnswer) {}
 
   /** Thầy cô đã chấm tay (US-DT-D02): ai, lúc nào, đúng hay sai. */
   public record Ruled(String by, Instant at, boolean correct) {}

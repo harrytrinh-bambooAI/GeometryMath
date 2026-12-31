@@ -295,7 +295,10 @@ public class QuizResultService {
         k.key(),
         c.value(),
         c.mark(),
-        c.earned());
+        c.earned(),
+        stored.question().solution(),
+        stored.question().solutionSource(),
+        stored.question().aiAnswer());
   }
 
   /** Đáp án em để lại; rỗng khi bỏ trống. */

@@ -48,6 +48,17 @@ public class AppException extends RuntimeException {
         List.of(new ApiError.FieldIssue(field, message)));
   }
 
+  /** VALIDATION_FAILED nhiều ô; thông điệp ngoài là câu của ô đầu. */
+  public static AppException invalidFields(List<ApiError.FieldIssue> issues) {
+    return new AppException(
+        ErrorCode.VALIDATION_FAILED, issues.getFirst().message(), null, null, issues);
+  }
+
+  /** CONFLICT nhiều lý do (details theo thứ tự). */
+  public static AppException conflict(String message, List<ApiError.FieldIssue> issues) {
+    return new AppException(ErrorCode.CONFLICT, message, null, null, issues);
+  }
+
   /** CONFLICT kèm lý do máy đọc được: details[0] = (ô liên quan, mã lý do). */
   public static AppException conflict(String message, String field, String issue) {
     return new AppException(

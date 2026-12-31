@@ -6,7 +6,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
@@ -15,6 +14,7 @@ import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.error.ErrorCode;
 import vn.geo.server.common.security.Role;
 import vn.geo.server.common.security.Roles;
+import vn.geo.server.content.api.FigureMention;
 import vn.geo.server.exam.api.ExamPaperQuery;
 import vn.geo.server.exam.internal.repo.ExamSetRepository;
 import vn.geo.server.exam.internal.repo.ExamSetRepository.SetRow;
@@ -23,12 +23,6 @@ import vn.geo.server.exam.internal.repo.ExamSetRepository.VariantRow;
 /** Đọc một mã đề đã duyệt ra khuôn có kiểu cho module khác (K-GEOEX10). */
 @Service
 public class ExamPaperService implements ExamPaperQuery {
-
-  /** Dấu hiệu câu cần hình: ảnh nhúng hoặc lời đề chỉ vào hình. */
-  private static final Pattern FIGURE =
-      Pattern.compile(
-          "\\\\includegraphics|\\\\begin\\{tikzpicture}|<svg|<img|!\\[|hình (vẽ|bên|dưới|sau|trên)",
-          Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
   private final ExamSetRepository repo;
   private final JsonMapper mapper;
@@ -86,7 +80,8 @@ public class ExamPaperService implements ExamPaperQuery {
         Stream.concat(
                 Stream.concat(Stream.of(stem), options.values().stream()),
                 statements.stream().map(Statement::text))
-            .anyMatch(t -> FIGURE.matcher(t).find());
+            .anyMatch(FigureMention::needsFigure);
+    String solution = q.path("loi_giai").isString() ? q.path("loi_giai").asString() : null;
     return new Question(
         q.path("so").asInt(),
         kind,
@@ -95,7 +90,10 @@ public class ExamPaperService implements ExamPaperQuery {
         options,
         statements,
         answer,
-        figure);
+        figure,
+        solution,
+        solution == null ? null : q.path("loi_giai_ai").asBoolean(false) ? "ai" : "document",
+        q.path("dap_an_ai").asBoolean(false) ? Boolean.TRUE : null);
   }
 
   /** Loại câu lạ là dữ liệu hỏng: dừng ngay, không đoán. */

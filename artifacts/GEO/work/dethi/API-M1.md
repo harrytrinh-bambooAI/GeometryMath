@@ -1,5 +1,5 @@
 # API làm đề (bản mock 1): giao đề, em thấy bài, bắt đầu làm
-Phiên bản: v1.06 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX35 · chấm Đúng / Sai (mục 3g, B12) đã có mã, kèm `autoMark`, `graded` (mục 3h). Trước đó (K-GEOEX31): hợp đồng mục 3f–3k; (K-GEOEX23): kết quả (mục 3e). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
+Phiên bản: v1.07 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX36 · thư viện và đề nháp thư viện (mục 3f), lời giải ở kết quả của em (mục 3h) đã có mã; migration là V900. Trước đó (K-GEOEX35): chấm Đúng / Sai (mục 3g); (K-GEOEX23): kết quả (mục 3e). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
 
 ## 1. Chung
 - Công tắc `geo.dethi.quiz.enabled` (biến `GEO_DETHI_QUIZ_ENABLED`), mặc định tắt. Tắt: mọi đường dưới đây trả 404 (riêng ba đường `/api/exams/{id}`, `/approve`, `/replace` ở mục 3f không theo công tắc).
@@ -153,7 +153,7 @@ Cả hai `Cache-Control: no-store`, sau công tắc làm đề (tắt: 404). Đ�
 
 **Đổi ở bài tự học (PO-97, không thuộc làm đề):** phản hồi tạo và mở lại bài tự học luôn có `ask:unknown` trong `scene.hiddenMeasures`.
 
-## 3f. Thư viện và đề nháp thư viện (lát B2, B3, B4) — CHƯA CÓ MÃ
+## 3f. Thư viện và đề nháp thư viện (lát B2, B3, B4, B4b) — ĐÃ CÓ MÃ
 Mục 3f–3i là hợp đồng để FE dựng trước; ví dụ JSON trong đó là **minh hoạ**, chưa chép từ lần chạy nào. Toàn bộ: thầy cô, `Cache-Control: no-store`.
 
 **Thứ tự kiểm lỗi (PO-138, áp cho 3f, 3g):** 401 → công tắc tắt 404 → sai vai 403 → đề không có / không phải của mình 404 → đề đã duyệt 409 → đề ngân hàng 409 → thân gói / câu 400. Học sinh đang có lượt mở thì cổng mục 3c trả 409 `QUIZ_OPEN` thay cho 403.
@@ -176,7 +176,7 @@ Tham số (đều tuỳ chọn): `type` (`tn4` | `dung-sai` | `tra-loi-ngan`), `
 
 | Trường trả | Kiểu | Ghi chú |
 |---|---|---|
-| `loaded` | boolean | `false`: kho chưa nạp (hoặc chưa nạp lại sau V898). Khi đó `items` rỗng, các số bằng 0; màn mờ nguồn, ghi "Kho chưa nạp" |
+| `loaded` | boolean | `false`: kho chưa nạp (hoặc chưa nạp lại sau V900, hoặc kho nạp khi thiếu tệp lời giải / có dòng lời giải không đọc được). Khi đó `items` rỗng, các số bằng 0; màn mờ nguồn, ghi "Kho chưa nạp" |
 | `total` | số | số câu khớp bộ lọc ("Tìm thấy {n} câu") |
 | `usable` | `{"total","tn4","dung-sai","tra-loi-ngan"}` | cả kho dùng được, không theo bộ lọc |
 | `rejected` | `{"figure","mismatch","structure","noAnswer"}` | L1…L4 của A03 |
@@ -186,8 +186,8 @@ Tham số (đều tuỳ chọn): `type` (`tn4` | `dung-sai` | `tra-loi-ngan`), `
 
 `items[]`: `code` (string), `type`, `topic?` (`{"code","name"}`), `sourceLabel`, `stem`, `options` [{`key` A–D, `text`}] (`tn4`, đã bỏ tiền tố "A. ") hoặc `statements` [{`key` a–d, `text`}] (`dung-sai`), `aiAnswer`, `aiSolution` (boolean). Mức độ: không có trường, màn ghi "mức: chưa gắn". Lọc không ra gì: 200, `total` 0, `items` [] (MSG-DT-38 do web hiện).
 ```json
-{"loaded":true,"total":351,"usable":{"total":2194,"tn4":1523,"dung-sai":320,"tra-loi-ngan":351},
- "rejected":{"figure":497,"mismatch":68,"structure":0,"noAnswer":0},
+{"loaded":true,"total":351,"usable":{"total":2193,"tn4":1523,"dung-sai":320,"tra-loi-ngan":350},
+ "rejected":{"figure":499,"mismatch":66,"structure":0,"noAnswer":1},
  "topics":[{"code":"M1","name":"…"}],
  "items":[{"code":"bs1-32","type":"tra-loi-ngan","topic":{"code":"M1","name":"…"},"sourceLabel":"…","stem":"…","aiAnswer":false,"aiSolution":false}],
  "nextCursor":"bs1-32"}
@@ -273,7 +273,9 @@ T3, T4, T5, T7 cùng khoá dòng `exam_set` (`FOR UPDATE`): sau giờ duyệt n�
 ### T8. "Thay câu"
 Đề thư viện nháp: 409 MSG-DT-41 (`source` / `LIBRARY`), công tắc bật hay tắt. Đề đã duyệt: giữ 409 đang có "Bộ đề đã duyệt, không thay câu được.". Đề ngân hàng: không đổi.
 
-Giao đề thư viện: `POST /api/v1/teacher/quizzes` như mục 2 (vẫn có thể trả `HAS_FIGURE`).
+Giao đề thư viện: `POST /api/v1/teacher/quizzes` như mục 2. Lọc thư viện (L1) và `HAS_FIGURE` dùng CHUNG một luật (`content.api.FigureMention`: `includegraphics`, `tikzpicture`, `<svg`, `<img`, `![`, "hình vẽ / bên / dưới / trên / sau", "hình minh hoạ sơ đồ"; riêng "hình nào trong các hình sau" không tính), nên câu qua lọc không bị `HAS_FIGURE`.
+
+Bổ sung khi làm mã: đường dẫn `{code}` không nằm trong đề trả 404 sau khi đã kiểm 409; khoá lạ trong `points` trả 400, `field` = `points.<khoá>`; T7 và T8 khoá dòng bộ đề cho cả đề ngân hàng; xuất DOCX / PDF đề thư viện chạy được (không có tiêu đề "Phần"). Kho hiện tại dùng được **2.193** câu (TN 1.523, ĐS 320, TLN 350), không phải 2.194 như A03-SC1: `ck5-o33` có đáp án là câu văn nên bị loại (PO-90). Theo lý do đầu tiên L1 → L4: hình 499, lệch 66, không đáp án 1.
 
 ## 3g. Chấm Đúng / Sai từng câu trả lời ngắn (lát B12)
 `PUT /api/v1/teacher/quizzes/{id}/students/{studentId}/questions/{questionId}/grade` · thầy cô chủ bài giao · thân `{"correct": true}` (boolean, bắt buộc, không trường khác). Trả 200 **nguyên** dạng `GET …/{id}/results`, đã tính lại. Chấm được trước và sau giờ công bố; bấm lại thì quyết định sau cùng thắng; gửi lại đúng quyết định đang có: 200, không ghi thêm.
@@ -294,7 +296,7 @@ Phản hồi: ô `students[].answers[]` của câu đã chấm thêm `autoMark` 
 ```
 Quyết định gắn với đúng chữ đã chấm: bản lưu muộn (trong 120 giây sau tự chốt) không đổi chữ của câu thì giữ quyết định của thầy; đổi chữ thì máy chấm lại, `autoMark` / `graded` vắng, quyết định cũ còn trong sổ (em đổi về đúng chữ cũ trong 120 giây thì quyết định đó dùng lại). Phản hồi cho em (`…/student/…/result`) không có `autoMark`, `graded`.
 
-## 3h. Trường F6 còn thiếu (`autoMark`, `graded` đã có mã; ba trường còn lại CHƯA CÓ MÃ)
+## 3h. Trường F6 còn thiếu (`autoMark`, `graded` đã có mã; ba trường còn lại đã có mã)
 | Phản hồi | Trường | Kiểu, khi có |
 |---|---|---|
 | `GET …/student/quizzes/{id}/result`, `questions[]` | `solution` | chuỗi; vắng khi không có (đề ngân hàng luôn vắng → MSG-DT-20). Lát B4 |
@@ -343,19 +345,19 @@ Lời giải là bản chép lúc duyệt (kho sửa sau không đổi). Trướ
 ## 3k. Cơ sở dữ liệu và phần đụng kho Lego
 | Migration | Lát | Nội dung |
 |---|---|---|
-| `V898` (kho) | B2 | `lego_item` thêm `dt_reject` (`figure` \| `mismatch` \| `structure` \| `no_answer`, rỗng = dùng được), `dt_ai_answer` (boolean), `dt_checked_at`; cấp SELECT cho `geo_app`. Chỉ cộng; rỗng `dt_checked_at` = chưa nạp lại → `loaded:false` |
+| `V900` (kho) | B2 | `lego_item` thêm `dt_reject` (`figure` \| `mismatch` \| `structure` \| `no_answer`, rỗng = dùng được), `dt_ai_answer` (boolean), `dt_checked_at`; cấp SELECT cho `geo_app`. Chỉ cộng; rỗng `dt_checked_at` = chưa nạp lại → `loaded:false` |
 | `V899` (quiz) | B12 | bảng `quiz_grade_decision` (chỉ thêm dòng, không cấp UPDATE / DELETE): lượt, câu, đúng / sai, chữ em gõ lúc chấm, kết quả máy, kết quả trước, người, giờ. **Đã có** |
-| `V900` (quiz) | Bản 2 | `quiz_assignment` thêm `withdrawn_at` |
+| `V901` (quiz) | Bản 2 | `quiz_assignment` thêm `withdrawn_at` |
 | không | B4 | đề thư viện nằm trong `exam_set` / `exam_variant` (jsonb), dấu đã kiểm nằm trong `cau[]` |
 
-Số V là số trống lúc viết (cao nhất đang có V897); làn khác lấy trước thì lấy số kế.
+V899 và V900 đã dùng; V901 là số trống lúc viết, làn khác lấy trước thì lấy số kế.
 
-Đụng Lego: `LegoImportService` (tính bốn luật loại lúc nạp, TLN dùng `ShortAnswerCheck.usable`, "đáp án AI" = `lego_item.answer` trống và kết quả bước `origin` = `ai`), `LegoCatalogRepository` (truy vấn liệt kê), một cổng mới ở `content.api` cho module `exam` (liệt kê; chép câu kèm đáp án qua hai hàm `fn_lego_*_teacher` đang có, không cấp quyền đọc đáp án hàng loạt). **Phải nạp lại kho** (`make lego-import`) sau V898 ở mọi môi trường. Ngoài Lego: `exam.api.ExamPaperQuery.Question` thêm lời giải, nguồn lời giải, cờ đáp án AI; `QuizScoring` / `grade()` áp quyết định của thầy khi chấm lại; xuất DOCX / PDF phải chạy được với đề thư viện (thiếu trường ô ma trận) — Dev kiểm ở B4.
+Đụng Lego: `LegoImportService` (tính bốn luật loại lúc nạp, TLN dùng `ShortAnswerCheck.usable`, "đáp án AI" = `lego_item.answer` trống và kết quả bước `origin` = `ai`), `LegoCatalogRepository` (truy vấn liệt kê), một cổng mới ở `content.api` cho module `exam` (liệt kê; chép câu kèm đáp án qua hai hàm `fn_lego_*_teacher` đang có, không cấp quyền đọc đáp án hàng loạt). **Phải nạp lại kho** (`make lego-import`) sau V900 ở mọi môi trường (Flyway không chạy lùi số: V899 đã có nên không dùng V898). Ngoài Lego: `exam.api.ExamPaperQuery.Question` thêm lời giải, nguồn lời giải, cờ đáp án AI; `QuizScoring` / `grade()` áp quyết định của thầy khi chấm lại; xuất DOCX / PDF phải chạy được với đề thư viện (thiếu trường ô ma trận) — Dev kiểm ở B4.
 
 **Dev BE tự chọn, PO / FE sửa được:** đường `/api/exam/library/…`; đề ngân hàng gọi T4, T5 trả MSG-DT-43; câu 409 `NOT_GRADABLE`, câu 400 `correct`; máy chấm đúng thì thầy không lật thành sai (theo DT-10); đổi chữ sau khi chấm thì bỏ quyết định cũ.
 
 ## 4. Chưa có mã
-Mục 3f, 3h trừ `autoMark` / `graded` (thư viện, đề nháp thư viện, lời giải, cờ AI): đã có hợp đồng, chưa gọi được. Bản 2: công bố / rút (3i), tỉ lệ đúng từng câu, sửa / gia hạn bài giao. Đừng gọi.
+Bản 2: công bố / rút (3i), tỉ lệ đúng từng câu, sửa / gia hạn bài giao. Đừng gọi. Ví dụ JSON ở mục 3f vẫn là minh hoạ.
 
 ## 5. Ví dụ chép từ lần chạy (31/12, đề Đ-1 của story)
 `GET /api/v1/account/features`
@@ -536,6 +538,7 @@ Bắt đầu trước giờ mở, trả 409
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.07 | 2026-12-31 | Mục 3f, 3h đã có mã (B2–B4, B4b); migration thư viện là V900, bản 2 lùi sang V901; một luật hình chung cho lọc thư viện và `HAS_FIGURE` | (Dev BE) Justin |
 | v1.06 | 2026-12-31 | Mục 3g đã có mã (B12, V899); ghi rõ quyết định gắn với đúng chữ đã chấm, phản hồi của em không có `autoMark` / `graded` | (Dev BE) Justin |
 | v1.05 | 2026-12-31 | Mục 3f–3k: hợp đồng thư viện và đề nháp thư viện (B2–B4), chấm Đúng / Sai (B12), trường F6 thiếu, công bố / rút (bản 2), bảng tiêu chí → đường, migration V898–V900 | (Dev BE) Justin |
 | v1.04 | 2026-12-31 | Lát B11: kết quả của thầy (`/results`) và em (`/result`); đường kết quả bị khoá khi đang làm; đường cũ đã soát; ghi chú PO-97 | (Dev BE) Justin |

@@ -1,5 +1,6 @@
 package vn.geo.server.exam.internal.service;
 
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -13,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
+import vn.geo.server.common.error.ApiError.FieldIssue;
 import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.error.ErrorCode;
 import vn.geo.server.common.id.Uuid7;
@@ -132,10 +134,12 @@ public class ExamSetService implements ExamSetGuard {
   /** Như trên, có lọc ngân hàng (móc kiểm thử TC-S5E2-18: giả lập ô chỉ còn 1 câu). */
   @Transactional
   public ObjectNode replace(UUID id, String code, int so, Predicate<Item> poolFilter) {
-    Roles.require(Role.TEACHER);
-    SetRow s = owned(id);
+    SetRow s = locked(id);
     if (!"draft".equals(s.status())) {
       throw new AppException(ErrorCode.CONFLICT, "Bộ đề đã duyệt, không thay câu được.");
+    }
+    if (LibraryPaper.MATRIX.equals(s.matrixCode())) {
+      throw AppException.conflict(LibraryPaper.MSG_41, "source", "LIBRARY");
     }
     List<VariantRow> vs = repo.variants(id);
     VariantRow target =
@@ -173,9 +177,12 @@ public class ExamSetService implements ExamSetGuard {
   @Transactional
   public ObjectNode approve(UUID id) {
     AuthPrincipal p = Roles.require(Role.TEACHER);
-    SetRow s = owned(id);
+    SetRow s = locked(id);
     if ("approved".equals(s.status())) {
       return detail(s);
+    }
+    if (LibraryPaper.MATRIX.equals(s.matrixCode())) {
+      requireApprovable(id);
     }
     repo.approve(id, p.userId(), clock.instant());
     return detail(owned(id));
@@ -187,6 +194,30 @@ public class ExamSetService implements ExamSetGuard {
     if (!"approved".equals(s.status())) {
       throw new AppException(ErrorCode.CONFLICT, "Bộ đề chưa duyệt, chưa giao được.");
     }
+  }
+
+  /** A02-FC1, FC2: đề thư viện chỉ duyệt khi tổng đúng 10 và không còn đáp án AI chưa kiểm. */
+  private void requireApprovable(UUID id) {
+    JsonNode cau = mapper.readTree(repo.variants(id).getFirst().body()).path("cau");
+    List<FieldIssue> issues = new ArrayList<>();
+    String message = null;
+    if (LibraryPaper.total(cau).compareTo(BigDecimal.TEN) != 0) {
+      issues.add(new FieldIssue("total", "TOTAL_NOT_10"));
+      message = LibraryPaper.MSG_02;
+    }
+    int unchecked = LibraryPaper.uncheckedAi(cau);
+    if (unchecked > 0) {
+      issues.add(new FieldIssue("checked", "AI_UNCHECKED"));
+      message = message != null ? message : LibraryPaper.MSG_15.formatted(unchecked);
+    }
+    if (!issues.isEmpty()) {
+      throw AppException.conflict(message, issues);
+    }
+  }
+
+  private SetRow locked(UUID id) {
+    AuthPrincipal p = Roles.require(Role.TEACHER);
+    return repo.lockOwned(id, p.userId()).orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
   }
 
   private SetRow owned(UUID id) {
@@ -203,6 +234,7 @@ public class ExamSetService implements ExamSetGuard {
     n.put("id", s.id().toString());
     n.put("name", s.name());
     n.put("matrixCode", s.matrixCode());
+    n.put("source", LibraryPaper.MATRIX.equals(s.matrixCode()) ? "library" : "bank");
     n.put("classId", s.classId() == null ? null : s.classId().toString());
     n.put("seed", s.seed());
     n.put("status", s.status());
@@ -226,7 +258,12 @@ public class ExamSetService implements ExamSetGuard {
       o.put("position", v.position());
       o.put("difficulty", v.difficulty());
       o.set("cau", body.path("cau"));
-      o.set("rang_buoc", body.path("rang_buoc"));
+      if (body.has("rang_buoc")) {
+        o.set("rang_buoc", body.path("rang_buoc"));
+      }
+      if (LibraryPaper.MATRIX.equals(s.matrixCode())) {
+        n.put("uncheckedAi", LibraryPaper.uncheckedAi(body.path("cau")));
+      }
       o.put("thoi_gian_phut", body.path("thoi_gian_phut").doubleValue());
       o.put("tong_diem", body.path("tong_diem").doubleValue());
     }

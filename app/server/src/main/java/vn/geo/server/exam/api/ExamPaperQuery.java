@@ -30,6 +30,9 @@ public interface ExamPaperQuery {
    * @param statements các ý (chỉ {@code DUNG_SAI})
    * @param answer chữ phương án đúng hoặc đáp số (rỗng với đúng / sai và tự luận)
    * @param needsFigure câu nhắc hoặc nhúng hình: bản 1 không phát được
+   * @param solution lời giải chép lúc tạo đề; null khi không có (đề ngân hàng luôn null)
+   * @param solutionSource {@code document} | {@code ai}, đi cùng {@code solution}
+   * @param aiAnswer true khi đáp án của câu do AI giải; còn lại null
    */
   record Question(
       int number,
@@ -39,7 +42,10 @@ public interface ExamPaperQuery {
       Map<String, String> options,
       List<Statement> statements,
       String answer,
-      boolean needsFigure) {}
+      boolean needsFigure,
+      String solution,
+      String solutionSource,
+      Boolean aiAnswer) {}
 
   record Paper(String name, String examCode, int minutes, List<Question> questions) {}
 

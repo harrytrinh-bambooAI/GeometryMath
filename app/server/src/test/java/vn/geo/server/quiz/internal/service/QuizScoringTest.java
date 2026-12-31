@@ -59,7 +59,10 @@ class QuizScoringTest {
             options,
             statements,
             answer,
-            false));
+            false,
+            null,
+            null,
+            null));
   }
 
   private static List<StoredQuestion> d1() {
