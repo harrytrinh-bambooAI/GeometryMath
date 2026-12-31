@@ -1,4 +1,6 @@
 # Demo tương tác: chọn / gõ để ra đề
+
+> **31/12/2026:** các tệp `.mp4` (kèm `.srt`) đã chuyển sang thư mục `Video/lego-demo/` ở gốc dự án (ngoài git, repo công khai). Tên tệp giữ nguyên.
 Phiên bản: v1.05 · 2026-12-26 · (Dev FE) Will · thẻ K-GEOCAT16, K-GEOUX23, K-GEOUX28, K-GEOUX32, K-GEOUX35
 
 Hai demo: (1) trang tĩnh tương tác (dưới đây, K-GEOCAT16); (2) video quay trên app thật ở mục "Video trên app thật" (K-GEOUX23, bản mới hơn).

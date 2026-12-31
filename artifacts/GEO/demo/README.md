@@ -1,4 +1,6 @@
 # Ba video demo "Hình Học Không Gian Cùng AI"
+
+> **31/12/2026:** các tệp `.mp4` (kèm `.srt`) đã chuyển sang thư mục `Video/GEO-demo/` ở gốc dự án (ngoài git, repo công khai). Tên tệp giữ nguyên.
 Phiên bản: v1.00 · 2026-12-26 · (Dev FE) Will · thẻ K-GEODEMO7
 
 Quay trên app thật (profile `dev`, CSDL `geo_e2e` nạp dữ liệu mẫu, AI thật Claude Sonnet). Khung app 1440 × 900 giữ nguyên; phụ đề và nhãn "Bản demo" nằm ở dải 112 px ghép bên dưới (video 1440 × 1012).
