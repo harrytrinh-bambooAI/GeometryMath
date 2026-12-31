@@ -1,5 +1,6 @@
 **Tổng ước: 15,5 – 31,25 ngày công, hợp lý 21,25 (kế hoạch 16).** Lệch +5,25: máy chủ +2,25 (kho không cho đọc đáp án, nộp và lưu tranh nhau, hàm so đáp số không gọi được từ ngoài), màn hình +2 (thiếu màn danh sách bài của em, tự lưu khi mất mạng), kiểm thử +1.
-Phiên bản: v1.00 · 2026-12-31 · (Tech Lead) Ben · thẻ K-GEOEX8 · nguồn: `KE-HOACH.md` v1.03, `M1-STORY.md` v1.04, `HIEN-TRANG.md` v1.00, mã nhánh `worktree-geo-input-lego` ngày 31/12
+**Cập nhật v1.01 (mục 7): thêm PO-98…PO-100, tổng M1 thành 17,25 – 34,75 ngày công, hợp lý 23,75.**
+Phiên bản: v1.01 · 2026-12-31 · (Tech Lead) Ben · thẻ K-GEOEX8, K-GEOEX27 · nguồn: `KE-HOACH.md` v1.03, `M1-STORY.md` v1.04, `HIEN-TRANG.md` v1.00, mã nhánh `worktree-geo-input-lego` ngày 31/12
 
 **Cách đọc.** Đọc mã, không chạy app, không chạy test; ngày công là phán đoán của tôi theo khối lượng thấy trong mã, chưa có số đo. Đơn vị là ngày công người, cùng đơn vị với kế hoạch, không phải giờ agent chạy. Chưa kể sửa lỗi sau khi anh Harry thử (kế hoạch cũng không kể).
 
@@ -123,7 +124,28 @@ Ba phép thử tổng 1 ngày, đã nằm trong ước của B6, B9, B2. Nên l�
 ## 6. Độ tin cậy
 Cao: chỗ có tệp:dòng, số câu, 106 / 812. Vừa: ước B, F. Thấp: F5 và B9 (phụ thuộc kết quả R2), E2E. Giả định: người làm đã quen mã này; Designer xong T2 trước ngày 2; không đổi phạm vi 72 tiêu chí.
 
+## 7. Cập nhật sau PO-98…PO-100 (K-GEOEX27)
+Nguồn: `PO-DECISIONS.md` PO-98…100, `UX-DE-THI.md` v1.04 mục 7, `API-M1.md` v1.04, mã ngày 31/12 (commit e99c4ccd). Đọc mã, không chạy. Thay cho các dòng B2, B3, B4, F1, F2 ở mục 2; mục 1–6 giữ nguyên, không ước lại lát khác.
+
+| Phần | Cũ (thấp / hợp lý / cao) | Mới | Lý do đổi |
+|---|---|---|---|
+| B2 Lọc, liệt kê thư viện | 0,75 / 1,25 / 2 | 1 / 1,5 / 2,25 | UX cần số câu loại theo từng lý do, cờ đáp án AI và trạng thái "Kho chưa nạp" (kể cả thiếu tệp so đáp án). `has_figure` đã có cột (V894); "đáp án lệch" thì chưa: mã nạp không đọc `COMPARE.jsonl`, tệp vẫn chưa vào git |
+| B3 Chép câu vào đề | 0,75 / 1 / 1,5 | 0,75 / 1 / 1,5 | thêm trả MSG-DT-39 kèm mã câu hỏng, nhỏ |
+| B4 Lập, đọc, đánh dấu, duyệt | 0,75 / 1 / 1,5 | 1 / 1,25 / 1,75 | bỏ dấu "đã kiểm" (DQ-7); công tắc tắt thì không duyệt được đề còn câu AI chưa kiểm; "Thay câu" từ chối đề thư viện (PO-100) |
+| B4b Sửa đề nháp (mới, PO-99) | - | 0,5 / 0,75 / 1 | API ghi đè cả đề nháp, cùng thân và luật kiểm như tạo; câu giữ lại còn dấu đã kiểm, câu bỏ rồi thêm lại thì mất; khoá dòng để không đua với "Duyệt"; từ chối đề đã duyệt, đề người khác. Kho đề hiện chỉ sửa từng mã và báo cáo (`updateVariant`, `updateReport`), chưa sửa được tên, phút |
+| F1 Chọn câu | 0,75 / 1 / 1,5 | 1 / 1,5 / 2,25 | "Số câu cần" và báo thiếu / thừa (PO-98, chỉ web); chế độ sửa `?de=`, nạp lại đề, "Lưu đề nháp" (PO-99) |
+| F2 Màn duyệt | 0,5 / 0,75 / 1 | 0,75 / 1 / 1,5 | "Bỏ câu", "Thêm / bỏ câu", bỏ dấu, chữ khi công tắc tắt |
+
+**Còn phải làm cho thư viện:** Dev BE 3,25 / 4,5 / 6,5 (cũ 2,25 / 3,25 / 5); Dev FE 1,75 / 2,5 / 3,75 (cũ 1,25 / 1,75 / 2,5). Thêm QC 0,25 / 0,25 / 0,5 và Tester 0 / 0,25 / 0,25 cho ca sửa đề nháp và công tắc tắt. **Tăng thêm 1,75 / 2,5 / 3,5**, tổng M1 17,25 / 23,75 / 34,75.
+
+- PO-98 không tốn công máy chủ: "Số câu cần" không gửi, không lưu.
+- Phần PO-99 riêng (B4b + phần sửa ở F1, F2) khoảng 1 / 1,5 / 2 ngày công. Muốn cắt thì cắt phần này: thầy phải tạo đề mới khi muốn bỏ một câu.
+- Thứ tự: B2 → B3 → B4 → B4b, một người (cùng tệp `ExamSetService`, `ExamSetRepository`); F1, F2 dựng song song trên dữ liệu tạm.
+- Cần trước B2: quyết định đưa `COMPARE.jsonl` vào git hay tính "đáp án lệch" ngay lúc nạp (tôi đề nghị tính lúc nạp, mục 3 điểm 5).
+- Độ tin cậy vừa. Phần PO-99 thấp hơn vì chưa có hợp đồng API.
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v1.00 | 2026-12-31 | Bản đầu: ước 23 lát, chỗ kế hoạch lệch mã, thứ tự làm, ba rủi ro | (Tech Lead) Ben |
+| v1.01 | 2026-12-31 | Mục 7: ước lại B2–B4, F1, F2 theo PO-98…PO-100, thêm B4b sửa đề nháp | (Tech Lead) Ben |
