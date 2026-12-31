@@ -1,0 +1,94 @@
+# mã	lời đọc (Google TTS; phụ đề tự sinh: chữ cái rời "S A B C D" được ghép lại). Mã a..m = mục; a0 = thẻ tiêu đề.
+a0	Phần mở đầu. Hình học không gian trên Geo: em tự dựng hình, xoay, vẽ thêm, cắt, đo, và kiểm tra lời giải của mình.
+a1	Video gồm mười một mục. Dựng hình và đổi loại hình. Đổi đáy và kích thước. Góc nhìn. Điểm và đường. Vuông góc, song song, hình chiếu.
+a2	Tiếp theo là giao điểm, giao tuyến và mặt phẳng. Cắt khối, thiết diện. Đo độ dài, góc, thể tích. Khối tròn xoay và mặt cầu. Hoàn tác và quản lý hình vẽ. Cuối cùng là không gian Oxyz.
+b0	Mục một. Dựng một hình mới, rồi đổi sang các loại hình khối khác.
+b1	Ở trang Tự học, em không cần đề bài. Chọn thẻ Hình chóp là hình được dựng ngay.
+b2	Đây là hình chóp S A B C D. Cạnh khuất vẽ nét đứt, đúng như trong sách giáo khoa.
+b3	Muốn bắt đầu lại, em bấm Làm lại từ đầu hai lần. Bấm hai lần để không xoá nhầm.
+b4	Bảng Hình ở bên phải có mục Đổi hình. Chọn Tứ diện để thấy khối bốn mặt tam giác.
+b5	Chọn Lăng trụ. Hai đáy song song và bằng nhau, các cạnh bên song song với nhau.
+b6	Chọn Hình hộp. Sáu mặt, ba cặp mặt đối diện song song.
+b7	Đổi đáy của hộp thành hình vuông, rồi bấm Mọi cạnh bằng nhau. Em được hình lập phương.
+b8	Hình nón. Em thấy rõ đỉnh, đáy tròn, đường cao và đường sinh.
+b9	Hình trụ, với hai đáy tròn bằng nhau.
+b10	Và hình cầu. Một khung hình dùng chung cho mọi loại khối, đổi qua đổi lại chỉ cần một lần bấm.
+c0	Mục hai. Đổi kiểu đáy và kích thước, để hình khớp với đề bài.
+c1	Quay lại hình chóp. Đáy có thể là tam giác đều, vuông, chữ nhật, hình thoi, bình hành, hình thang, ngũ giác, lục giác.
+c2	Đổi đáy thành hình thoi. Hình chóp được dựng lại ngay.
+c3	Đổi đáy thành lục giác đều.
+c3b	Trở lại đáy vuông để thử đổi kích thước.
+c4	Kéo thanh Đường cao, đỉnh S đi lên, đi xuống, các cạnh đổi theo. Em thấy đại lượng nào thay đổi, đại lượng nào giữ nguyên.
+c5	Kéo thanh Cạnh đáy để đáy rộng hơn.
+c6	Em cũng kéo thẳng một đỉnh trên hình. Chọn đỉnh S, bấm Kéo tự do, rồi kéo đỉnh.
+c7	Số đo của hình, gồm thể tích và diện tích, được tính lại ngay theo kích thước mới.
+d0	Mục ba. Góc nhìn. Hình không gian chỉ hiểu được khi nhìn từ nhiều phía.
+d1	Kéo chuột trên chỗ trống để xoay. Cạnh bị khuất tự đổi sang nét đứt.
+d2	Phóng to để xem chỗ rối, thu nhỏ để nhìn bao quát, rồi bấm Vừa khung để đưa hình về giữa.
+d3	Mở bảng Góc nhìn. Chọn Nhìn từ trên để thấy hình chiếu của đỉnh xuống đáy.
+d4	Nhìn từ trước. Góc này giúp em kiểm tra chiều cao.
+d5	Nút Góc nhìn ban đầu đưa hình về như lúc mới mở.
+d6	Chọn một mặt rồi bấm Nhìn thẳng. Mặt đó hiện đúng hình dạng thật, không bị méo do phối cảnh.
+d7	Muốn chọn mặt bị che phía sau, em chạm vào mặt trước rồi bấm Chọn vật phía sau.
+e0	Mục bốn. Vẽ thêm điểm và đường, như khi làm bài trên giấy.
+e1	Chạm cạnh S B, bấm Trung điểm. Điểm mới được đặt đúng giữa cạnh.
+e2	Chạm cạnh S C, chia theo tỉ lệ một phần hai. Không phải ước lượng bằng mắt.
+e3	Nối hai điểm vừa dựng. Chọn đoạn thẳng rồi chạm từng điểm.
+e4	Chọn ba điểm S, A, C rồi kẻ trung tuyến từ đỉnh S. Chân trung tuyến là trung điểm A C, cũng chính là tâm O của đáy.
+e5	Đường cao của tam giác S A B kẻ từ đỉnh S. Hình vẽ thêm ô vuông ở chân.
+e6	Vẽ đường tròn ngoại tiếp đáy A B C D, kèm tâm của đường tròn.
+f0	Mục năm. Vuông góc, song song và hình chiếu. Đây là chỗ học sinh hay khó hình dung nhất.
+f1	Chọn điểm A và mặt S B C, rồi bấm Hình chiếu. Chân đường vuông góc và đoạn A H hiện ngay trên mặt phẳng.
+f2	Xoay hình để thấy đoạn A H thật sự vuông góc với mặt S B C, chứ không chỉ trông như vuông góc.
+f3	Chọn một điểm và một cạnh, bấm Song song để kẻ đường thẳng qua điểm đó, song song với cạnh.
+f4	Chọn điểm và mặt phẳng, bấm Mặt song song. Một mặt phẳng song song đáy được dựng qua điểm đó.
+f5	Chọn hai đường chéo nhau S A và B C, bấm Vuông góc chung. Khoảng cách giữa hai đường chính là đoạn này.
+g0	Mục sáu. Kéo dài, giao điểm, giao tuyến và mặt phẳng.
+g1	Ta đổi đáy thành hình thang để thấy hai cạnh bên A D và B C không song song.
+g2	Bấm Mở rộng rồi chạm cạnh A D. Đường thẳng chứa cạnh được kéo dài ra ngoài hình.
+g3	Chọn hai đường A D và B C, bấm Giao điểm. Điểm cắt nằm ngoài đáy vẫn được tìm đúng.
+g4	Chọn hai mặt S A D và S B C, bấm Giao tuyến. Giao tuyến đi qua đỉnh S và giao điểm vừa tìm.
+g5	Xoay hình để thấy giao tuyến nằm trên cả hai mặt phẳng.
+g6	Dựng mặt phẳng qua ba điểm: chọn công cụ Mặt phẳng rồi chạm ba điểm.
+g7	Mở rộng một mặt của khối để thấy cả mặt phẳng chứa mặt đó.
+h0	Mục bảy. Cắt khối và thiết diện.
+h1	Bấm Cắt khối. Thiết diện hiện ngay, có tên đa giác và diện tích.
+h2	Kéo thanh Vị trí để dời mặt cắt. Hình thiết diện và tỉ lệ thể tích hai phần đổi theo.
+h3	Nghiêng mặt cắt theo chiều ngang rồi chiều dọc, hình thiết diện và tỉ lệ hai phần đổi theo.
+h4	Chọn ba điểm trên các cạnh rồi bấm Mặt cắt. Đó chính là bài toán dựng thiết diện qua ba điểm.
+h5	Chọn một mặt rồi bấm Cắt song song, để cắt khối bằng mặt phẳng song song với mặt đó.
+i0	Mục tám. Đo độ dài, khoảng cách, góc và thể tích, để tự kiểm tra đáp số.
+i1	Chọn cạnh S A rồi bấm Đo dài. Độ dài hiện ngay dưới hình.
+i2	Đo khoảng cách từ điểm A đến mặt S B C.
+i3	Đo góc giữa hai mặt S B C và đáy A B C D.
+i4	Đo góc giữa đường thẳng S B và mặt đáy.
+i5	Góc nhị diện theo cạnh đáy B C, cũng chỉ cần chạm hai mặt.
+i6	Bảng Hình, mục Số đo, cho thể tích, diện tích đáy, diện tích xung quanh và toàn phần.
+j0	Mục chín. Khối tròn xoay, mặt cầu, tiếp tuyến và mặt tiếp xúc.
+j1	Trên hình nón, bấm Điểm trên mặt. Một điểm được đặt lên mặt xung quanh.
+j2	Chọn điểm đó, bấm Đường sinh: đoạn từ đỉnh xuống đáy đi qua điểm.
+j3	Đường tròn song song đáy đi qua điểm, chính là thiết diện ngang của nón.
+j4	Trên hình cầu, đặt một điểm rồi bấm Tiếp tuyến tại điểm.
+j5	Bấm Mặt tiếp xúc để thấy mặt phẳng chạm mặt cầu đúng tại một điểm.
+j6	Với hình chóp, nút Cầu của khối dựng mặt cầu ngoại tiếp, kèm tâm của mặt cầu.
+j7	Hoặc mặt cầu nội tiếp, tiếp xúc với mọi mặt của khối.
+k0	Mục mười. Hoàn tác, làm lại và quản lý những gì đã vẽ.
+k1	Vẽ sai cũng không sao. Nút Hoàn tác lùi từng bước.
+k2	Nút Làm lại đưa bước vừa bỏ trở lại.
+k3	Mục Vật đã vẽ liệt kê từng đối tượng, kèm cách dựng. Đây là trình tự dựng hình của em.
+k4	Ẩn bớt đường cho đỡ rối, rồi hiện lại khi cần.
+k5	Đổi tên một điểm cho đúng với đề bài.
+k6	Xóa hết để làm lại với hình sạch, và vẫn hoàn tác được.
+l0	Mục mười một. Không gian toạ độ Oxyz.
+l1	Gõ toạ độ như trong vở. Bốn điểm A, B, C, D hiện ngay trong không gian.
+l2	Chọn ba điểm: Geo cho diện tích tam giác, góc và phương trình mặt phẳng.
+l3	Gõ dấu ngoặc A B C để vẽ mặt phẳng qua ba điểm.
+l4	Gõ d, mở ngoặc, D, mặt phẳng A B C, để tính khoảng cách từ D đến mặt phẳng.
+l5	Viết bằng lời: H là hình chiếu của D lên mặt phẳng A B C. Điểm H hiện ra cùng toạ độ.
+l6	Nhập thêm mặt phẳng và chọn hai mặt phẳng, bấm giao tuyến. Phương trình giao tuyến hiện ra.
+l7	Chọn hai điểm A và B để dựng mặt cầu đường kính A B, có tâm và bán kính.
+l8	Chọn điểm A và mặt cầu, dựng mặt tiếp xúc tại A.
+l9	Xoay và phóng to không gian để nhìn rõ vị trí tương đối của các đối tượng.
+m0	Tổng kết.
+m1	Với Geo, học sinh tự dựng hình thay vì chỉ nhìn hình trong sách. Xoay để hiểu vị trí, vẽ thêm để tìm lời giải, cắt khối để thấy thiết diện.
+m2	Đo đạc và toạ độ để tự kiểm tra đáp số. Hoàn tác để thử nhiều hướng mà không sợ sai. Cảm ơn các bạn đã theo dõi.
