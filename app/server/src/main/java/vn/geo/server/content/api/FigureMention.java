@@ -13,7 +13,8 @@ public final class FigureMention {
       Pattern.compile(
           "\\\\includegraphics|\\\\begin\\{tikzpicture}|<svg|<img|!\\["
               + "|hình (vẽ|bên|dưới|trên)|(?<!hình nào trong các )hình sau"
-              + "|hình minh ho[aạ] sơ đồ",
+              // "minh hoạ sơ đồ" và cụm trong ngoặc; "hình minh hoạ cho …" thì dùng được (PO-142)
+              + "|hình (ảnh )?minh (hoạ|họa) sơ đồ|\\(\\s*hình (ảnh )?minh (hoạ|họa)\\s*\\)",
           Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
   private FigureMention() {}

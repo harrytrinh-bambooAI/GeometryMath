@@ -3,6 +3,7 @@ package vn.geo.server.quiz.internal.web;
 import java.util.UUID;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import tools.jackson.databind.JsonNode;
 import vn.geo.server.common.web.NoStore;
 import vn.geo.server.quiz.internal.service.QuizAssignService;
 import vn.geo.server.quiz.internal.service.QuizAssignService.AssignInput;
@@ -61,12 +61,15 @@ public class QuizTeacherController {
 
   /** Chốt Đúng / Sai một câu trả lời ngắn (US-DT-D02), trả cả bảng đã tính lại. */
   @NoStore
-  @PutMapping("/api/v1/teacher/quizzes/{id}/students/{studentId}/questions/{questionId}/grade")
+  // thân nhận dạng chữ để JSON hỏng cũng qua kiểm vai và chủ bài trước khi trả 400 (SOAT-EX38)
+  @PutMapping(
+      value = "/api/v1/teacher/quizzes/{id}/students/{studentId}/questions/{questionId}/grade",
+      consumes = MediaType.APPLICATION_JSON_VALUE)
   public ResultViews.TeacherResult grade(
       @PathVariable UUID id,
       @PathVariable UUID studentId,
       @PathVariable UUID questionId,
-      @RequestBody(required = false) JsonNode body) {
+      @RequestBody(required = false) String body) {
     return results.grade(id, studentId, questionId, body);
   }
 }

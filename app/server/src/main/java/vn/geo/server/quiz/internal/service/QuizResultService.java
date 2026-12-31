@@ -12,6 +12,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.common.error.AppException;
@@ -75,7 +76,7 @@ public class QuizResultService {
    */
   @Transactional(noRollbackFor = AppException.class)
   public ResultViews.TeacherResult grade(
-      UUID quizId, UUID studentId, UUID questionId, JsonNode body) {
+      UUID quizId, UUID studentId, UUID questionId, String body) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
     QuizRepository.Quiz quiz = taught(me, quizId);
     Instant now = now();
@@ -133,7 +134,13 @@ public class QuizResultService {
   }
 
   /** Thân đúng là {@code {"correct": boolean}}, không trường khác. */
-  private static boolean correct(JsonNode body) {
+  private boolean correct(String raw) {
+    JsonNode body;
+    try {
+      body = raw == null ? null : mapper.readTree(raw);
+    } catch (JacksonException e) {
+      throw new AppException(ErrorCode.VALIDATION_FAILED, "Nội dung gửi lên không đọc được.");
+    }
     if (body == null
         || !body.isObject()
         || body.size() != 1

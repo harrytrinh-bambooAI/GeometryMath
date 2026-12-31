@@ -2,6 +2,7 @@ package vn.geo.server.exam.internal.service;
 
 import java.math.BigDecimal;
 import tools.jackson.databind.JsonNode;
+import vn.geo.server.content.api.FigureMention;
 
 /** Đề thư viện trong {@code exam_set} / {@code exam_variant}: nhận dạng và các số tính từ mã đề. */
 final class LibraryPaper {
@@ -20,6 +21,21 @@ final class LibraryPaper {
   static final String MSG_43 = "Đề ngân hàng không sửa theo cách này. Thầy cô dùng \"Thay câu\".";
 
   private LibraryPaper() {}
+
+  /** Số phiên bản của đề nháp (PO-141), nằm trong {@code params}; đề tạo trước khi có số là 1. */
+  static int version(JsonNode params) {
+    return params.path("version").asInt(1);
+  }
+
+  /** Câu có chữ chỉ vào hình (PO-142): tính lúc đọc, dùng chung cho đọc đề và giao bài. */
+  static boolean needsFigure(JsonNode q) {
+    return FigureMention.needsFigure(q.path("de_bai").asString(""))
+        || q.path("phuong_an").properties().stream()
+            .anyMatch(e -> FigureMention.needsFigure(e.getValue().asString("")))
+        || q.path("y")
+            .valueStream()
+            .anyMatch(y -> FigureMention.needsFigure(y.path("menh_de").asString("")));
+  }
 
   static BigDecimal total(JsonNode cau) {
     BigDecimal sum = BigDecimal.ZERO;

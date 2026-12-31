@@ -336,6 +336,21 @@ class QuizResultIT extends AbstractQuizIT {
     }
   }
 
+  @Test
+  @DisplayName("SOAT-EX38: thân hỏng JSON vẫn xét đăng nhập, vai, chủ bài trước 400")
+  void brokenBodyIsCheckedAfterRole() throws Exception {
+    Paper p = twoStudents();
+    assertThat(grade(null, p, "HS-1", 4, "{").statusCode()).isEqualTo(401);
+    assertThat(grade("HS-1", p, "HS-1", 4, "{").statusCode()).isEqualTo(403);
+    assertThat(grade("GV-2", p, "HS-1", 4, "{").statusCode()).isEqualTo(404);
+    for (String bad : List.of("{", "{\"correct\":true}x")) {
+      var r = grade("GV-1", p, "HS-1", 4, bad);
+      assertThat(r.statusCode()).as(r.body()).isEqualTo(400);
+      assertThat(json(r).path("message").asString()).isEqualTo("Nội dung gửi lên không đọc được.");
+    }
+    assertThat(decisions(p)).isZero();
+  }
+
   private HttpResponse<String> grade(String who, Paper p, String student, int question, String body)
       throws Exception {
     HttpRequest.Builder b =

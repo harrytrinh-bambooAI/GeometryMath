@@ -185,4 +185,34 @@ class QuizAssignIT extends AbstractQuizIT {
     assertThat(json(r).path("questionCount").asInt()).isEqualTo(22);
     assertThat(json(r).path("durationMinutes").asInt()).isEqualTo(90);
   }
+
+  @Test
+  @org.junit.jupiter.api.DisplayName("PO-146: tên bài NFC, cắt như JS trim(), 120 code point")
+  void normalisesTitle() throws Exception {
+    String x = "\uD835\uDC65".repeat(120);
+    for (var c :
+        java.util.List.of(
+            new String[] {x, x},
+            new String[] {"\u00a0\ufeffBa\u0300i 1\u3000", "B\u00e0i 1"},
+            new String[] {"\u00a0\u3000", "Đ-1"})) {
+      var r =
+          assign(
+              "GV-1",
+              assignBody(
+                  examSet("GV-1", "approved"), "11A-thử", now(), minutes(60), "title", c[0]));
+      assertThat(r.statusCode()).as(r.body()).isEqualTo(201);
+      assertThat(json(r).path("title").asString()).isEqualTo(c[1]);
+    }
+    var over =
+        assign(
+            "GV-1",
+            assignBody(
+                examSet("GV-1", "approved"),
+                "11A-thử",
+                now(),
+                minutes(60),
+                "title",
+                x + "\uD835\uDC65"));
+    assertThat(over.statusCode()).as(over.body()).isEqualTo(400);
+  }
 }

@@ -6,7 +6,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.stream.Stream;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -14,7 +13,6 @@ import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.error.ErrorCode;
 import vn.geo.server.common.security.Role;
 import vn.geo.server.common.security.Roles;
-import vn.geo.server.content.api.FigureMention;
 import vn.geo.server.exam.api.ExamPaperQuery;
 import vn.geo.server.exam.internal.repo.ExamSetRepository;
 import vn.geo.server.exam.internal.repo.ExamSetRepository.SetRow;
@@ -76,11 +74,6 @@ public class ExamPaperService implements ExamPaperQuery {
     }
     String answer =
         kind == Kind.TN4 || kind == Kind.TRA_LOI_NGAN ? q.path("dap_an").asString() : "";
-    boolean figure =
-        Stream.concat(
-                Stream.concat(Stream.of(stem), options.values().stream()),
-                statements.stream().map(Statement::text))
-            .anyMatch(FigureMention::needsFigure);
     String solution = q.path("loi_giai").isString() ? q.path("loi_giai").asString() : null;
     return new Question(
         q.path("so").asInt(),
@@ -90,7 +83,7 @@ public class ExamPaperService implements ExamPaperQuery {
         options,
         statements,
         answer,
-        figure,
+        LibraryPaper.needsFigure(q),
         solution,
         solution == null ? null : q.path("loi_giai_ai").asBoolean(false) ? "ai" : "document",
         q.path("dap_an_ai").asBoolean(false) ? Boolean.TRUE : null);

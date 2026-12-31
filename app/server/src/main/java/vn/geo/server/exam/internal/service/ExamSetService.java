@@ -248,7 +248,11 @@ public class ExamSetService implements ExamSetGuard {
 
   private ObjectNode detail(SetRow s) {
     ObjectNode n = header(s);
-    n.set("params", mapper.readTree(s.params()));
+    JsonNode params = mapper.readTree(s.params());
+    n.set("params", params);
+    if (LibraryPaper.MATRIX.equals(s.matrixCode())) {
+      n.put("version", LibraryPaper.version(params));
+    }
     n.set("report", mapper.readTree(s.report()));
     var arr = n.putArray("variants");
     for (VariantRow v : repo.variants(s.id())) {
@@ -257,6 +261,9 @@ public class ExamSetService implements ExamSetGuard {
       o.put("code", v.code());
       o.put("position", v.position());
       o.put("difficulty", v.difficulty());
+      for (JsonNode q : body.path("cau")) {
+        ((ObjectNode) q).put("can_hinh", LibraryPaper.needsFigure(q));
+      }
       o.set("cau", body.path("cau"));
       if (body.has("rang_buoc")) {
         o.set("rang_buoc", body.path("rang_buoc"));

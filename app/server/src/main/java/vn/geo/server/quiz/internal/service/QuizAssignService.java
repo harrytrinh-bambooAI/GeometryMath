@@ -19,6 +19,7 @@ import vn.geo.server.common.id.Uuid7;
 import vn.geo.server.common.security.AuthPrincipal;
 import vn.geo.server.common.security.Role;
 import vn.geo.server.common.security.Roles;
+import vn.geo.server.common.text.Titles;
 import vn.geo.server.exam.api.ExamPaperQuery;
 import vn.geo.server.quiz.internal.repo.QuizRepository;
 import vn.geo.server.quiz.internal.repo.QuizRepository.NewQuiz;
@@ -112,8 +113,11 @@ public class QuizAssignService {
           "releaseAt",
           "Giờ công bố sớm nhất là " + QuizText.time(earliest) + " (hạn nộp + 2 phút).");
     }
-    String title = in.title() == null || in.title().isBlank() ? paper.name() : in.title().strip();
-    if (title.length() > 120) {
+    String title = in.title() == null ? "" : Titles.normalise(in.title());
+    if (title.isEmpty()) {
+      title = Titles.normalise(paper.name());
+    }
+    if (title.codePointCount(0, title.length()) > 120) {
       throw AppException.invalidField("title", "Tên bài từ 1 đến 120 ký tự.");
     }
     if (!Boolean.TRUE.equals(in.confirmSharedPaper())) {

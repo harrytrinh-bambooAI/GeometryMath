@@ -23,6 +23,7 @@ import vn.geo.server.common.id.Uuid7;
 import vn.geo.server.common.security.AuthPrincipal;
 import vn.geo.server.common.security.Role;
 import vn.geo.server.common.security.Roles;
+import vn.geo.server.common.text.Titles;
 import vn.geo.server.content.api.LibraryQuestions;
 import vn.geo.server.content.api.LibraryQuestions.Choice;
 import vn.geo.server.content.api.LibraryQuestions.Copy;
@@ -48,9 +49,13 @@ public class LibrarySetService {
   private static final String MSG_45 = "Đề có một câu bị chọn hai lần: %s.";
   private static final String MSG_46 = "Tên đề tối đa 120 ký tự.";
   private static final String MSG_47 = "Đề tối đa 50 câu. Thầy cô bỏ bớt %d câu.";
+  private static final String MSG_48 =
+      "Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng.";
   private static final String NOT_FOUND = "Không tìm thấy bộ đề.";
 
   private static final Set<String> FIELDS = Set.of("name", "minutes", "points", "questions");
+  private static final Set<String> UPDATE_FIELDS =
+      Set.of("name", "minutes", "points", "questions", "version");
 
   /** Thân tạo / sửa đã qua các kiểm không cần đọc kho. */
   private record Draft(String name, int minutes, JsonNode points, List<String> codes) {}
@@ -99,11 +104,11 @@ public class LibrarySetService {
   @Transactional
   public ObjectNode create(JsonNode body) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
-    Draft draft = draft(body);
+    Draft draft = draft(body, FIELDS);
     ArrayNode cau = questions(draft, Map.of());
     UUID id = Uuid7.next();
     repo.insertSet(
-        id, me.userId(), null, LibraryPaper.MATRIX, draft.name(), 0, params(draft, cau), "{}");
+        id, me.userId(), null, LibraryPaper.MATRIX, draft.name(), 0, params(draft, cau, 1), "{}");
     repo.insertVariant(Uuid7.next(), id, LibraryPaper.CODE, 1, 0, variant(draft, cau));
     return sets.get(id);
   }
@@ -111,15 +116,20 @@ public class LibrarySetService {
   /** Lưu trọn đề nháp (PO-99): câu đang có giữ bản chép và dấu đã kiểm (PO-102, PO-136). */
   @Transactional
   public ObjectNode update(UUID id, JsonNode body) {
-    editable(id);
-    Draft draft = draft(body);
+    // số đọc từ dòng đang khoá, nên so và ghi không chen được (PO-141)
+    int version = LibraryPaper.version(mapper.readTree(editable(id).params()));
+    JsonNode sent = body == null ? mapper.missingNode() : body.path("version");
+    if (!sent.isNumber() || sent.decimalValue().compareTo(BigDecimal.valueOf(version)) != 0) {
+      throw AppException.conflict(MSG_48, "version", "STALE");
+    }
+    Draft draft = draft(body, UPDATE_FIELDS);
     VariantRow variant = repo.variants(id).getFirst();
     Map<String, ObjectNode> kept = new HashMap<>();
     for (JsonNode q : mapper.readTree(variant.body()).path("cau")) {
       kept.put(q.path("id_cau").asString(), (ObjectNode) q);
     }
     ArrayNode cau = questions(draft, kept);
-    repo.updateDraft(id, draft.name(), params(draft, cau));
+    repo.updateDraft(id, draft.name(), params(draft, cau, version + 1));
     repo.updateVariant(variant.id(), 0, variant(draft, cau));
     return sets.get(id);
   }
@@ -158,7 +168,7 @@ public class LibrarySetService {
   }
 
   /** Thứ tự PO-138: không có / của người khác 404, đã duyệt 409, đề ngân hàng 409. */
-  private void editable(UUID id) {
+  private SetRow editable(UUID id) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
     SetRow set =
         repo.lockOwned(id, me.userId())
@@ -169,16 +179,17 @@ public class LibrarySetService {
     if (!LibraryPaper.MATRIX.equals(set.matrixCode())) {
       throw AppException.conflict(LibraryPaper.MSG_43, "source", "BANK");
     }
+    return set;
   }
 
-  private Draft draft(JsonNode body) {
+  private Draft draft(JsonNode body, Set<String> allowed) {
     JsonNode b = body == null ? mapper.createObjectNode() : body;
     for (var field : b.properties()) {
-      if (!FIELDS.contains(field.getKey())) {
+      if (!allowed.contains(field.getKey())) {
         throw AppException.invalidField(field.getKey(), "Trường không dùng được.");
       }
     }
-    String name = b.path("name").isString() ? b.path("name").asString().strip() : "";
+    String name = b.path("name").isString() ? Titles.normalise(b.path("name").asString()) : "";
     if (name.isEmpty()) {
       throw AppException.invalidField("name", MSG_37);
     }
@@ -318,9 +329,10 @@ public class LibrarySetService {
     return q;
   }
 
-  private String params(Draft draft, ArrayNode cau) {
+  private String params(Draft draft, ArrayNode cau, int version) {
     ObjectNode params = mapper.createObjectNode();
     params.put("minutes", draft.minutes());
+    params.put("version", version);
     ObjectNode points = params.putObject("points");
     for (JsonNode q : cau) {
       points.set(q.path("loai_cau").asString(), q.path("diem"));

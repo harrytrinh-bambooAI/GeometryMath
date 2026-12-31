@@ -148,20 +148,21 @@ class LibrarySetIT extends AbstractQuizIT {
   }
 
   @Test
-  @DisplayName("A01-SC5, A03-SC1: tổng 2.193, số loại theo lý do, 20 câu, không đáp án")
+  @DisplayName("A01-SC5, A03-SC1: tổng 2.191, số loại theo lý do, 20 câu, không đáp án")
   void listsUsableQuestions() throws Exception {
     var r = send("GET", LIST, as("GV-1"), null);
     JsonNode list = ok(r, 200);
     assertThat(r.headers().firstValue("Cache-Control").orElse("")).contains("no-store");
     assertThat(list.path("loaded").booleanValue()).isTrue();
-    assertThat(list.path("total").asInt()).isEqualTo(2193);
+    assertThat(list.path("total").asInt()).isEqualTo(2191);
     JsonNode usable = list.path("usable");
-    assertThat(usable.path("total").asInt()).isEqualTo(2193);
+    assertThat(usable.path("total").asInt()).isEqualTo(2191);
     assertThat(usable.path("tn4").asInt()).isEqualTo(1523);
-    assertThat(usable.path("dung-sai").asInt()).isEqualTo(320);
-    assertThat(usable.path("tra-loi-ngan").asInt()).isEqualTo(350);
+    assertThat(usable.path("dung-sai").asInt()).isEqualTo(319);
+    assertThat(usable.path("tra-loi-ngan").asInt()).isEqualTo(349);
     JsonNode rejected = list.path("rejected");
-    assertThat(rejected.path("figure").asInt()).isEqualTo(499);
+    // PO-142 (luật "minh hoạ" trong ngoặc) bớt đúng hai câu: ck5-o57 (ĐS), l11d5-83 (TLN)
+    assertThat(rejected.path("figure").asInt()).isEqualTo(501);
     assertThat(rejected.path("mismatch").asInt()).isEqualTo(66);
     assertThat(rejected.path("structure").asInt()).isZero();
     // TC-DT-022, PO-90: đáp án câu văn thì loại (script mục 6 chưa trừ câu này nên còn ghi 2.194)
@@ -382,7 +383,11 @@ class LibrarySetIT extends AbstractQuizIT {
       draft.put(bad.field(), bad.value());
       for (var call :
           List.of(new String[] {"POST", SETS}, new String[] {"PUT", SETS + "/" + idOf(set)})) {
-        var error = ok(send(call[0], call[1], as("GV-1"), body(draft)), 400);
+        var sent = new LinkedHashMap<>(draft);
+        if ("PUT".equals(call[0])) {
+          sent.put("version", 1); // T3 gửi số đã đọc (PO-141); thân sai không làm số tăng
+        }
+        var error = ok(send(call[0], call[1], as("GV-1"), body(sent)), 400);
         assertThat(error.path("details").path(0).path("field").asString())
             .as(bad.toString())
             .isEqualTo(bad.at());
@@ -426,6 +431,7 @@ class LibrarySetIT extends AbstractQuizIT {
       draft.put("name", "Đ-TV sửa");
       draft.put("minutes", 20);
       draft.put("points", Map.of("tn4", 1, "tra-loi-ngan", new BigDecimal("1.5")));
+      draft.put("version", 1);
       var saved = ok(send("PUT", SETS + "/" + id, as("GV-1"), body(draft)), 200);
       assertThat(idOf(saved)).isEqualTo(id);
       assertThat(saved.path("name").asString()).isEqualTo("Đ-TV sửa");
@@ -436,6 +442,7 @@ class LibrarySetIT extends AbstractQuizIT {
       assertThat(librarySets()).isEqualTo(setsBefore + 1);
 
       var back = draft(List.of(p.tlnRound(), p.tnAi(), p.tn(), p.tln(), p.ds()));
+      back.put("version", 2);
       var readded = ok(send("PUT", SETS + "/" + id, as("GV-1"), body(back)), 200);
       assertThat(cau(readded, p.ds()).has("da_kiem")).isFalse();
       assertThat(readded.path("uncheckedAi").asInt()).isEqualTo(1);
@@ -461,7 +468,7 @@ class LibrarySetIT extends AbstractQuizIT {
     assertThat(both.path("message").asString()).isEqualTo("Tổng điểm phải bằng 10.");
     assertThat(both.path("details").findValuesAsString("message"))
         .containsExactly("TOTAL_NOT_10", "AI_UNCHECKED");
-    ok(send("PUT", SETS + "/" + id, as("GV-1"), body(draft(p.mixed()))), 200);
+    ok(send("PUT", SETS + "/" + id, as("GV-1"), body(versioned(p.mixed(), 1))), 200);
 
     var doc = ok(send("PUT", path(id, p.tn()), as("GV-1"), null), 400);
     assertThat(doc.path("message").asString())
@@ -543,8 +550,9 @@ class LibrarySetIT extends AbstractQuizIT {
     UUID id = idOf(set);
     var draft = draft(p.mixed());
     draft.put("name", "Tên mới");
-    String save = body(draft);
     for (int i = 0; i < 10; i++) {
+      draft.put("version", i + 1);
+      String save = body(draft);
       ok(send("DELETE", path(id, p.tnAi()), as("GV-1"), null), 200);
       var mark = CompletableFuture.supplyAsync(() -> call("PUT", path(id, p.tnAi()), null));
       var store = CompletableFuture.supplyAsync(() -> call("PUT", SETS + "/" + id, save));
@@ -603,6 +611,218 @@ class LibrarySetIT extends AbstractQuizIT {
           .param("s", stem)
           .param("c", p.tnAi())
           .update();
+    }
+  }
+
+  private Map<String, Object> versioned(List<String> questions, Object version) {
+    var m = draft(questions);
+    m.put("version", version);
+    return m;
+  }
+
+  private JsonNode read(UUID id) throws Exception {
+    return ok(send("GET", "/api/exams/" + id, as("GV-1"), null), 200);
+  }
+
+  private void assertStale(HttpResponse<String> r) {
+    var error = ok(r, 409);
+    assertThat(issue(error)).isEqualTo("version/STALE");
+    assertThat(error.path("message").asString()).isEqualTo(MSG_48);
+  }
+
+  private static final String MSG_48 =
+      "Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng.";
+
+  @Test
+  @DisplayName("A02-SC13, SC14, SC15: số phiên bản tăng khi lưu, không tăng khi đánh dấu, duyệt")
+  void versionsDraft() throws Exception {
+    var p = pick();
+    var set = create(p.mixed());
+    UUID id = idOf(set);
+    assertThat(set.path("version").asInt()).isEqualTo(1);
+    var saved = ok(send("PUT", SETS + "/" + id, as("GV-1"), body(versioned(p.mixed(), 1))), 200);
+    assertThat(saved.path("version").asInt()).isEqualTo(2);
+    assertThat(read(id).path("version").asInt()).isEqualTo(2);
+    for (String method : List.of("PUT", "PUT", "DELETE")) {
+      var marked = ok(send(method, path(id, p.tnAi()), as("GV-1"), null), 200);
+      assertThat(marked.path("version").asInt()).isEqualTo(2);
+    }
+    assertThat(read(id).path("version").asInt()).isEqualTo(2);
+    ok(send("PUT", path(id, p.tnAi()), as("GV-1"), null), 200);
+    ok(send("PUT", path(id, p.ds()), as("GV-1"), null), 200);
+    var other = versioned(p.mixed(), 2);
+    other.put("name", "Đ-TV bản B");
+    ok(send("PUT", SETS + "/" + id, as("GV-1"), body(other)), 200);
+    var approved = ok(send("POST", "/api/exams/" + id + "/approve", as("GV-1"), null), 200);
+    assertThat(approved.path("name").asString()).isEqualTo("Đ-TV bản B");
+    var bank = read(examSet("GV-1", "draft"));
+    assertThat(bank.has("version")).isFalse();
+  }
+
+  @Test
+  @DisplayName("A02-FC13, FC14: số thiếu, cũ, sai kiểu thì 409 STALE, không ghi gì")
+  void rejectsStaleVersion() throws Exception {
+    var p = pick();
+    UUID id = idOf(create(p.mixed()));
+    var second = versioned(p.mixed(), 1);
+    second.put("name", "Bản máy B");
+    ok(send("PUT", SETS + "/" + id, as("GV-1"), body(second)), 200);
+    ok(send("PUT", path(id, p.tnAi()), as("GV-1"), null), 200);
+    String before = read(id).toString();
+    var mine = draft(p.mixed());
+    mine.put("name", "Bản máy A");
+    assertStale(send("PUT", SETS + "/" + id, as("GV-1"), body(mine)));
+    assertStale(send("PUT", SETS + "/" + id, as("GV-1"), null));
+    for (String bad :
+        List.of(
+            "null",
+            "\"2\"",
+            "2.5",
+            "1",
+            "3",
+            "-1",
+            "0",
+            "true",
+            "[2]",
+            "{}",
+            "2147483648",
+            "\"abc\"")) {
+      mine.put("version", mapper.readTree(bad));
+      assertStale(send("PUT", SETS + "/" + id, as("GV-1"), body(mine)));
+      assertThat(read(id).toString()).as(bad).isEqualTo(before);
+    }
+    mine.put("version", 2);
+    assertThat(
+            ok(send("PUT", SETS + "/" + id, as("GV-1"), body(mine)), 200).path("version").asInt())
+        .isEqualTo(3);
+  }
+
+  @Test
+  @DisplayName("A02-FC15: 401, 403, 404, 409 MSG-DT-42, 43 trước 48; 48 trước 400")
+  void checksVersionInOrder() throws Exception {
+    var p = pick();
+    UUID id = idOf(create(p.mixed()));
+    var bad = versioned(p.mixed(), 9);
+    bad.put("name", " ");
+    String stale = body(bad);
+    assertThat(send("PUT", SETS + "/" + id, null, stale).statusCode()).isEqualTo(401);
+    assertThat(send("PUT", SETS + "/" + id, as("HS-1"), stale).statusCode()).isEqualTo(403);
+    assertThat(send("PUT", SETS + "/" + id, as("GV-2"), stale).statusCode()).isEqualTo(404);
+    assertStale(send("PUT", SETS + "/" + id, as("GV-1"), stale));
+    assertThat(
+            issue(ok(send("PUT", SETS + "/" + examSet("GV-1", "draft"), as("GV-1"), stale), 409)))
+        .isEqualTo("source/BANK");
+    assertThat(
+            issue(
+                ok(send("PUT", SETS + "/" + examSet("GV-1", "approved"), as("GV-1"), stale), 409)))
+        .isEqualTo("status/APPROVED");
+    bad.put("version", 1);
+    ok(send("PUT", SETS + "/" + id, as("GV-1"), body(bad)), 400);
+    assertThat(read(id).path("version").asInt()).isEqualTo(1);
+  }
+
+  @Test
+  @DisplayName("A02-FC16: hai lệnh cùng số tới đồng thời, đúng một lệnh được")
+  void onlyOneConcurrentSaveWins() throws Exception {
+    var p = pick();
+    for (int i = 0; i < 10; i++) {
+      UUID id = idOf(create(p.mixed()));
+      var a = versioned(p.mixed(), 1);
+      a.put("name", "Gói A");
+      a.put("minutes", 20);
+      var b = versioned(p.mixed(), 1);
+      b.put("name", "Gói B");
+      b.put("minutes", 30);
+      String bodyA = body(a);
+      String bodyB = body(b);
+      var first = CompletableFuture.supplyAsync(() -> call("PUT", SETS + "/" + id, bodyA));
+      var other = CompletableFuture.supplyAsync(() -> call("PUT", SETS + "/" + id, bodyB));
+      assertThat(List.of(first.join(), other.join())).containsExactlyInAnyOrder(200, 409);
+      var now = read(id);
+      assertThat(now.path("version").asInt()).isEqualTo(2);
+      boolean aWon = first.join() == 200;
+      assertThat(now.path("name").asString()).isEqualTo(aWon ? "Gói A" : "Gói B");
+      assertThat(now.path("params").path("minutes").asInt()).isEqualTo(aWon ? 20 : 30);
+    }
+  }
+
+  @Test
+  @DisplayName("A03-SC4, FC3, FC4: cờ can_hinh tính lúc đọc cho đề ngân hàng và đề thư viện")
+  void flagsQuestionsNeedingFigure() throws Exception {
+    String body =
+        d1().replace("Giá trị của $x$ là", "Theo hình minh họa sơ đồ, giá trị của $x$ là")
+            .replace("Mệnh đề c", "Mệnh đề c (hình ảnh minh họa)")
+            .replace("Tính $\\\\dfrac", "Hình minh hoạ cho bài toán thực tế. Tính $\\\\dfrac");
+    UUID bank = examSet("GV-1", "approved", body);
+    var bankCau = read(bank).path("variants").path(0).path("cau");
+    assertThat(bankCau.findValues("can_hinh"))
+        .extracting(JsonNode::booleanValue)
+        .containsExactly(true, false, true, false, false);
+    assertThat(bankCau.path(3).path("de_bai").asString()).startsWith("Hình minh hoạ cho");
+    assertThat(
+            count(
+                "SELECT count(*) FROM exam_variant WHERE set_id = '"
+                    + bank
+                    + "' AND body::text LIKE '%can_hinh%'"))
+        .isZero();
+    var refused = ok(assign("GV-1", assignBody(bank, "11A-thử", now(), minutes(60))), 409);
+    assertThat(refused.path("message").asString()).endsWith("câu 1, câu 3.");
+
+    var p = pick();
+    var library = create(p.mixed());
+    assertThat(library.path("variants").path(0).path("cau").findValues("can_hinh"))
+        .hasSize(5)
+        .allMatch(n -> n.isBoolean() && !n.booleanValue());
+  }
+
+  @Test
+  @DisplayName("A03-FC3, FC4, FC5: câu chỉ vào hình minh hoạ rời danh sách sau khi nạp lại kho")
+  void excludesIllustrationMentions() throws Exception {
+    for (String code : List.of("ck5-o57", "l11d5-83", "t4-ct2-c16")) {
+      assertThat(sql("SELECT dt_reject FROM lego_item WHERE code = '" + code + "'"))
+          .as(code)
+          .isEqualTo("figure");
+      var error = ok(send("POST", SETS, as("GV-1"), body(draft(List.of(code)))), 400);
+      assertThat(error.path("message").asString())
+          .isEqualTo("Câu này không còn dùng được, bỏ ra rồi chọn câu khác.");
+    }
+  }
+
+  @Test
+  @DisplayName("PO-146: tên đề NFC, cắt khoảng trắng như JS trim(), đếm code point, lưu bản chuẩn")
+  void normalisesSetName() throws Exception {
+    var p = pick();
+    String decomposed = "Đề e\u0302\u0301"; // ế dạng tổ hợp
+    for (var good :
+        Map.of(
+                "\u00a0\u3000\ufeff " + decomposed + " \u00a0\u2028",
+                "Đề \u1ebf",
+                "\uD835\uDC65".repeat(120),
+                "\uD835\uDC65".repeat(120),
+                "e\u0302\u0301".repeat(120),
+                "\u1ebf".repeat(120))
+            .entrySet()) {
+      var d = draft(p.mixed());
+      d.put("name", good.getKey());
+      var made = ok(send("POST", SETS, as("GV-1"), body(d)), 201);
+      assertThat(made.path("name").asString()).isEqualTo(good.getValue());
+      d.put("version", 1);
+      var saved = ok(send("PUT", SETS + "/" + idOf(made), as("GV-1"), body(d)), 200);
+      assertThat(saved.path("name").asString()).isEqualTo(good.getValue());
+    }
+    for (var bad :
+        Map.of(
+                "\u00a0\u00a0\u00a0",
+                "Nhập tên đề.",
+                "\u3000\ufeff",
+                "Nhập tên đề.",
+                "\uD835\uDC65".repeat(121),
+                "Tên đề tối đa 120 ký tự.")
+            .entrySet()) {
+      var d = draft(p.mixed());
+      d.put("name", bad.getKey());
+      assertThat(ok(send("POST", SETS, as("GV-1"), body(d)), 400).path("message").asString())
+          .isEqualTo(bad.getValue());
     }
   }
 
