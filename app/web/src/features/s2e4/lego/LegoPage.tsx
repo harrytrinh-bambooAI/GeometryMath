@@ -14,7 +14,7 @@ import { ACCEPT_BUSY, asBusyTurn, chatIssue, layerRequest, MAX_CHAT_CHARS, openS
 import { prepareImage } from './prepareImage.ts';
 import { redrawOnCanvas } from './redrawOnCanvas.ts';
 import { DuplicatePanel, SavePanel } from './SavePanel.tsx';
-import { Start } from './Start.tsx';
+import { OldAddLink, Start } from './Start.tsx';
 import { Suggestions } from './Suggestions.tsx';
 import { legoClient } from './client.ts';
 import type { Draft, ImageRead, LayerRequest, LegoAction, Session } from './types.ts';
@@ -107,7 +107,13 @@ export function LegoPage() {
   const url = image?.url;
   useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url]);
 
-  if (loadError) return <ErrorNotice error={loadError} onRetry={() => load(initial.current)} testId="s2e4-lego-load-error" />;
+  if (loadError)
+    return (
+      <>
+        <ErrorNotice error={loadError} onRetry={() => load(initial.current)} testId="s2e4-lego-load-error" />
+        <OldAddLink />
+      </>
+    );
   if (!session) return <p className="muted" aria-busy="true">Đang tải…</p>;
 
   /** Một việc gọi máy chủ: chỉ nhận kết quả của lượt mới nhất; lỗi thì màn giữ nguyên, thêm dải lỗi (DQ-LEGO-22). */

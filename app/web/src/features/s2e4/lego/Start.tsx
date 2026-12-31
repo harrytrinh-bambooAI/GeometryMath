@@ -13,6 +13,16 @@ const SHAPES: Array<[string, Record<string, string>]> = [
   ['Trụ, nón, cầu', { M: 'M.TRON-XOAY' }],
 ];
 
+/** Đường sang màn cũ (dán chữ / nạp tệp): không còn ở mục rail nên phải còn cả khi "Soạn đề" không mở được. */
+export function OldAddLink() {
+  return (
+    <Link className="lg-link" to="/gv/them-de" data-testid="s2e4-lego-old-add">
+      <Icon name="file" />
+      Dán chữ / nạp tệp
+    </Link>
+  );
+}
+
 /** Mở màn (mock s1): gõ điều kiện, tải ảnh (FE-2), chọn từng tầng. */
 export function Start({
   busy,
@@ -38,10 +48,7 @@ export function Start({
           <Icon name="pencil" />
           Dùng câu ví dụ
         </button>
-        <Link className="lg-link" to="/gv/them-de" data-testid="s2e4-lego-old-add">
-          <Icon name="file" />
-          Dán chữ / nạp tệp
-        </Link>
+        <OldAddLink />
       </section>
       {image}
       <section className="card s2e4-card">
