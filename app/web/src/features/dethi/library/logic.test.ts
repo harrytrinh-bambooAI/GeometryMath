@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ApiError } from '../../../shared/api/errors.ts';
 import {
-  addPick, aiCount, approveMessages, emptyTray, hasProblems, loadTray, parsePoint, removePick, rowStatus, saveTray, serverProblems, toBody, totalPoints, trayFromSet, trayKey, validateTray, vnCount, type Tray, libDown, openSetTray, setFingerprint,
+  addPick, aiCount, approveMessages, emptyTray, hasProblems, loadTray, parsePoint, removePick, rowStatus, saveTray, serverProblems, toBody, totalPoints, trayFromSet, trayKey, validateTray, vnCount, type Tray, libDown, openSetTray, isStale, sameContent, titleLength, MSG,
 } from './logic.ts';
 
 const q = (code: string, type: 'tn4' | 'dung-sai' | 'tra-loi-ngan', aiAnswer = false) => ({ code, type, stem: `Đề ${code}`, aiAnswer });
@@ -151,39 +151,78 @@ test('SOAT-EX38/2 · hỏi kho lỗi: 404 là chưa bật, lỗi khác là chưa
   assert.equal(libDown(new Error('x')), 'error');
 });
 
-test('SOAT-EX38/3 · dấu bản đề đổi khi câu, số phút, điểm hoặc tên đổi; không đổi theo thứ tự khoá điểm', () => {
-  const base = setFingerprint(saved(['a', 'b']));
-  assert.equal(setFingerprint(saved(['a', 'b'])), base);
-  assert.notEqual(setFingerprint(saved(['a', 'b', 'c'])), base);
-  assert.notEqual(setFingerprint(saved(['a', 'b'], 20)), base);
-  assert.notEqual(setFingerprint(saved(['a', 'b'], 15, { tn4: 0.5 })), base);
-  assert.notEqual(setFingerprint({ ...saved(['a', 'b']), name: 'Khác' }), base);
-  assert.equal(
-    setFingerprint({ name: 'x', params: { points: { tn4: 1, 'dung-sai': 2 } } }),
-    setFingerprint({ name: 'x', params: { points: { 'dung-sai': 2, tn4: 1 } } }),
-  );
-});
+const v = (version: number | undefined, codes: string[], minutes = 15, points = { tn4: 1 }) => ({ ...saved(codes, minutes, points), version });
 
-test('SOAT-EX38/3 · mở lại đề: không có giỏ thì lấy máy chủ; giỏ cùng bản thì giữ; đề đã đổi thì hỏi', () => {
-  const v1 = saved(['a', 'b']);
-  const first = openSetTray(null, v1);
+test('PO-141 · mở lại đề: không có giỏ thì lấy máy chủ; giỏ cùng số version thì giữ; số khác, nội dung khác thì hỏi', () => {
+  const first = openSetTray(null, v(1, ['a', 'b']));
   assert.equal(first.conflict, false);
-  assert.equal(first.tray.base, setFingerprint(v1));
+  assert.equal(first.tray.version, 1);
 
   const mine = removePick(first.tray, 'b');
-  assert.deepEqual(openSetTray(mine, v1), { conflict: false, tray: mine });
+  assert.deepEqual(openSetTray(mine, v(1, ['a', 'b'])), { conflict: false, tray: mine });
 
-  const v2 = saved(['a', 'b', 'c']);
-  const again = openSetTray(mine, v2);
+  const again = openSetTray(mine, v(2, ['a', 'b', 'c']));
   assert.equal(again.conflict, true);
   if (!again.conflict) return;
   assert.deepEqual(again.local.picks.map((p) => p.code), ['a']);
   assert.deepEqual(again.tray.picks.map((p) => p.code), ['a', 'b', 'c']);
+  assert.equal(again.tray.version, 2);
 });
 
-test('SOAT-EX38/3 · giỏ cũ chưa có dấu bản: trùng máy chủ thì thôi, khác thì hỏi', () => {
-  const v1 = saved(['a']);
-  const old: Tray = { ...openSetTray(null, v1).tray, base: undefined };
-  assert.equal(openSetTray(old, v1).conflict, false);
-  assert.equal(openSetTray({ ...old, minutes: '30' }, v1).conflict, true);
+test('PO-143 (A02-SC20): số khác nhưng tên, phút, điểm, câu trùng giỏ thì không hỏi, lấy version mới', () => {
+  const mine = openSetTray(null, v(1, ['a', 'b'])).tray;
+  const opened = openSetTray(mine, v(2, ['b', 'a']));
+  assert.equal(opened.conflict, false);
+  assert.equal(opened.tray.version, 2);
+});
+
+test('TC-DT-271 · đổi một trong tên, phút, điểm, câu (cùng số câu) thì hỏi', () => {
+  const mine = openSetTray(null, v(1, ['a', 'b'])).tray;
+  for (const other of [{ ...v(2, ['a', 'b']), name: 'Khác' }, v(2, ['a', 'b'], 20), v(2, ['a', 'b'], 15, { tn4: 0.5 }), v(2, ['a', 'c'])])
+    assert.equal(openSetTray(mine, other).conflict, true);
+});
+
+test('A02-SC22 · giỏ cũ chưa ghi số: trùng máy chủ thì thôi, khác thì hỏi', () => {
+  const old: Tray = { ...openSetTray(null, v(3, ['a'])).tray, version: undefined };
+  const same = openSetTray(old, v(3, ['a']));
+  assert.equal(same.conflict, false);
+  assert.equal(same.tray.version, 3);
+  assert.equal(openSetTray({ ...old, minutes: '30' }, v(3, ['a'])).conflict, true);
+});
+
+test('PO-141 · gói lưu mang version đã đọc; đề mới thì không có', () => {
+  assert.equal(toBody(openSetTray(null, v(4, ['a'])).tray).version, 4);
+  assert.equal('version' in toBody(tray()), false);
+});
+
+test('PO-144 (DQ-12) · đọc lại sau 409 thấy trùng giỏ: không cần hỏi', () => {
+  const mine = { ...openSetTray(null, v(1, ['a'])).tray, name: ' Đ-TV ' };
+  assert.equal(sameContent(mine, v(2, ['a'])), true);
+  assert.equal(sameContent(mine, v(2, ['a', 'b'])), false);
+});
+
+test('PO-141 · chỉ 409 version / STALE mới là giỏ lệch', () => {
+  const err = (status: number, field: string, message: string) => new ApiError({ code: 'CONFLICT', status, details: [{ field, message }] });
+  assert.equal(isStale(err(409, 'version', 'STALE')), true);
+  assert.equal(isStale(err(409, 'total', 'TOTAL_NOT_10')), false);
+  assert.equal(isStale(err(400, 'version', 'STALE')), false);
+  assert.equal(isStale(new Error('x')), false);
+});
+
+test('MSG-DT-48…50 · chữ hỏi khi giỏ lệch', () => {
+  assert.equal(MSG.trayConflict, 'Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng.');
+  assert.equal(MSG.trayCounts(6, 7), 'Giỏ trên máy: 6 câu · Bản trên máy chủ: 7 câu');
+  assert.deepEqual([MSG.useServer, MSG.keepLocal], ['Dùng bản trên máy chủ', 'Giữ giỏ trên máy']);
+});
+
+test('PO-146 · tên đếm code point sau khi NFC và cắt khoảng trắng Unicode', () => {
+  const long = 'Tên đề tối đa 120 ký tự.';
+  const name = (n: string) => validateTray(tray({ name: n })).name;
+  assert.equal(titleLength('𝑥'.repeat(120)), 120);
+  assert.equal(name('𝑥'.repeat(120)), undefined);
+  assert.equal(name('𝑥'.repeat(121)), long);
+  const decomposed = 'ệ'.normalize('NFD').repeat(120);
+  assert.equal(name(decomposed), undefined);
+  assert.equal(toBody(tray({ name: decomposed })).name, 'ệ'.repeat(120));
+  for (const blank of ['\u00a0\u00a0\u00a0', '\u3000\u3000', '\ufeff']) assert.equal(name(blank), 'Nhập tên đề.');
 });

@@ -20,8 +20,11 @@ export const MSG = {
   empty: 'Đề không có câu nào.',
   off: 'Tính năng chưa bật',
   noName: 'Nhập tên đề.',
-  // chưa có mã MSG-DT (đề nghị BA đặt)
+  // MSG-DT-48…50: giỏ trên máy lệch bản máy chủ (PO-141)
   trayConflict: 'Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng.',
+  trayCounts: (local: number, server: number) => `Giỏ trên máy: ${local} câu · Bản trên máy chủ: ${server} câu`,
+  useServer: 'Dùng bản trên máy chủ',
+  keepLocal: 'Giữ giỏ trên máy',
   noMatch: 'Không có câu nào khớp bộ lọc.',
   badPoint: 'Nhập điểm mỗi câu lớn hơn 0, tối đa 10, nhiều nhất 2 chữ số thập phân.',
   longName: 'Tên đề tối đa 120 ký tự.',
@@ -41,14 +44,16 @@ export interface Tray {
   need: Record<LibType, string>;
   points: Record<LibType, string>;
   picks: Picked[];
-  /** Khi sửa đề: dấu của bản đề trên máy chủ mà giỏ này sửa từ đó (`setFingerprint`). */
-  base?: string;
+  /** Khi sửa đề: `version` của đề trên máy chủ mà giỏ này sửa từ đó (PO-141). */
+  version?: number;
 }
 export interface NewSet {
   name: string;
   minutes: number;
   points: Partial<Record<LibType, number>>;
   questions: string[];
+  /** chỉ khi lưu đề đã có (T3) */
+  version?: number;
 }
 export interface Problems {
   general: string[];
@@ -107,14 +112,18 @@ export function validateTray(t: Tray): Problems {
       if (d < 0) p.general.push(`Loại "${LIB_LABEL[type]}" thừa ${-d} câu. Thầy cô bỏ bớt hoặc tăng số câu cần.`);
     }
   if (t.picks.length > MAX_QUESTIONS) p.general.push(`Đề tối đa 50 câu. Thầy cô bỏ bớt ${t.picks.length - MAX_QUESTIONS} câu.`);
-  const name = t.name.trim();
-  if (!name) p.name = MSG.noName;
-  else if (name.length > 120) p.name = MSG.longName;
+  const length = titleLength(t.name);
+  if (!length) p.name = MSG.noName;
+  else if (length > 120) p.name = MSG.longName;
   const minutes = t.minutes.trim();
   if (!/^\d+$/.test(minutes) || Number(minutes) < 1 || Number(minutes) > 300) p.minutes = MSG.minutes;
   for (const type of LIB_TYPES) if (countOf(t, type) && parsePoint(t.points[type]) === null) p.points[type] = MSG.badPoint;
   return p;
 }
+
+/** Tên đề và tên bài (PO-146): NFC, cắt khoảng trắng Unicode hai đầu, đếm code point. */
+const normTitle = (s: string) => s.normalize('NFC').trim();
+export const titleLength = (s: string) => [...normTitle(s)].length;
 
 /** Chỉ gọi khi `validateTray` không báo gì. "Số câu cần" không gửi (PO-98). */
 export function toBody(t: Tray): NewSet {
@@ -123,11 +132,13 @@ export function toBody(t: Tray): NewSet {
     const v = parsePoint(t.points[type]);
     if (countOf(t, type) && v !== null) points[type] = v;
   }
-  return { name: t.name.trim(), minutes: Number(t.minutes), points, questions: t.picks.map((p) => p.code) };
+  const body: NewSet = { name: normTitle(t.name), minutes: Number(t.minutes), points, questions: t.picks.map((p) => p.code) };
+  return t.version === undefined ? body : { ...body, version: t.version };
 }
 
 interface SavedSet {
   name: string;
+  version?: number;
   params?: { minutes?: number; points?: Partial<Record<LibType, number>> };
   variants?: Array<{ cau: Array<{ id_cau: string; loai_cau: string; de_bai: string; dap_an_ai?: boolean }> }>;
 }
@@ -141,40 +152,37 @@ export function trayFromSet(s: SavedSet): Tray {
     const v = s.params?.points?.[type];
     if (v !== undefined) t.points[type] = vn(v);
   }
-  t.base = setFingerprint(s);
+  if (s.version !== undefined) t.version = s.version;
   return t;
-}
-
-/** Máy chủ chưa trả thời điểm sửa đề, nên so nội dung: tên, số phút, điểm, các câu. */
-export function setFingerprint(s: SavedSet): string {
-  return JSON.stringify([
-    s.name,
-    s.params?.minutes ?? null,
-    LIB_TYPES.map((type) => s.params?.points?.[type] ?? null),
-    (s.variants?.[0]?.cau ?? []).map((c) => c.id_cau),
-  ]);
 }
 
 const content = (t: Tray) =>
   JSON.stringify([
-    t.name.trim(),
+    normTitle(t.name),
     Number(t.minutes),
     LIB_TYPES.map((type) => (countOf(t, type) ? parsePoint(t.points[type]) : null)),
     t.picks.map((p) => p.code).sort(),
   ]);
 
+/** Giỏ trùng đề trên máy chủ: tên, số phút, điểm, câu (không kể thứ tự). */
+export const sameContent = (t: Tray, set: SavedSet) => content(t) === content(trayFromSet(set));
+
 export type Opened = { conflict: false; tray: Tray } | { conflict: true; local: Tray; tray: Tray };
 /**
- * Mở đề để sửa khi máy có thể còn giỏ cũ (SOAT-EX38 mục 3): đề trên máy chủ chưa đổi thì giữ giỏ; đã đổi mà
- * khác giỏ thì trả cả hai cho thầy cô chọn (`tray` = bản máy chủ).
+ * Mở đề để sửa khi máy có thể còn giỏ cũ (PO-141, PO-143): cùng `version` thì giữ giỏ; khác (hoặc giỏ cũ chưa ghi số)
+ * mà nội dung trùng thì giữ giỏ với số mới; khác nội dung thì trả cả hai cho thầy cô chọn (`tray` = bản máy chủ).
  */
 export function openSetTray(saved: Tray | null, set: SavedSet): Opened {
   const server = trayFromSet(set);
   if (!saved) return { conflict: false, tray: server };
-  if (saved.base === server.base) return { conflict: false, tray: saved };
-  if (content(saved) === content(server)) return { conflict: false, tray: saved.base ? server : { ...saved, base: server.base } };
+  if (saved.version !== undefined && saved.version === server.version) return { conflict: false, tray: saved };
+  if (sameContent(saved, set)) return { conflict: false, tray: { ...saved, version: server.version } };
   return { conflict: true, local: saved, tray: server };
 }
+
+/** T3 bị từ chối vì đề đã được lưu ở nơi khác (MSG-DT-48). */
+export const isStale = (e: unknown): boolean =>
+  e instanceof ApiError && e.status === 409 && e.details.some((d) => d.field === 'version' && d.message === 'STALE');
 
 /** Hỏi kho lỗi: 404 = máy chủ chưa có / chưa bật; lỗi khác = chưa tải được, cho thử lại. */
 export const libDown = (e: unknown): 'off' | 'error' => (e instanceof ApiError && e.status === 404 ? 'off' : 'error');

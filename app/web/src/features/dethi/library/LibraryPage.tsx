@@ -11,8 +11,8 @@ import { libraryApi, type LibItem, type LibPage } from './api.ts';
 import { DraftTray } from './DraftTray.tsx';
 import { LibraryCard } from './LibraryCard.tsx';
 import {
-  addPick, emptyTray, hasProblems, LIB_LABEL, LIB_TYPES, loadTray, MSG, openSetTray, saveTray, serverProblems, toBody,
-  totalPoints, trayKey, validateTray, vnCount, type Problems, type Tray,
+  addPick, emptyTray, hasProblems, isStale, LIB_LABEL, LIB_TYPES, loadTray, MSG, openSetTray, sameContent, saveTray, serverProblems, toBody,
+  totalPoints, trayFromSet, trayKey, validateTray, vnCount, type Problems, type Tray,
 } from './logic.ts';
 import { SourceSwitch } from './SourceSwitch.tsx';
 import { useRailGap } from './useRailGap.ts';
@@ -156,30 +156,33 @@ export function LibraryPage() {
     setSendError(null);
     if (hasProblems(found)) return;
     setBusy(true);
+    const { key, tray } = draft;
+    const done = (id: string) => {
+      saveTray(storage(), key, null);
+      nav(`/gv/ra-de/${id}`);
+    };
     try {
-      let tray = draft.tray;
-      if (setId) {
-        // đề có thể đổi trong lúc màn đang mở: đọc lại ngay trước khi lưu thay trọn
-        const fresh = await examApi.get(setId);
-        const opened = openSetTray(tray, fresh);
-        if (fresh.status !== 'approved' && opened.conflict) {
-          setClash({ key: draft.key, setId, local: opened.local, tray: opened.tray });
-          setDraft(null);
-          setBusy(false);
-          return;
-        }
-        tray = opened.conflict ? tray : opened.tray;
-      }
-      const body = toBody(tray);
-      const saved = setId ? await libraryApi.save(setId, body) : await libraryApi.create(body);
-      saveTray(storage(), draft.key, null);
-      nav(`/gv/ra-de/${saved.id}`);
+      done((setId ? await libraryApi.save(setId, toBody(tray)) : await libraryApi.create(toBody(tray))).id);
     } catch (e) {
+      if (setId && isStale(e)) return stale(setId, key, tray);
       const server = serverProblems(e);
       setProblems(server);
       if (!hasProblems(server)) {
         if (!setId && isOff(e)) setOff(true);
         else setSendError(e);
+      }
+      setBusy(false);
+    }
+
+    // đề đã được lưu ở nơi khác (PO-141): đọc lại; trùng giỏ thì coi như đã lưu, không gửi lại (PO-144), khác thì hỏi
+    async function stale(id: string, key: string, mine: Tray) {
+      try {
+        const fresh = await examApi.get(id);
+        if (sameContent(mine, fresh)) return done(fresh.id);
+        setClash({ key, setId: id, local: mine, tray: trayFromSet(fresh) });
+        setDraft(null);
+      } catch (e) {
+        setSendError(e);
       }
       setBusy(false);
     }
@@ -220,15 +223,15 @@ export function LibraryPage() {
         <div className="dt-warn" role="alert" data-testid="dt-tray-conflict">
           <p>{MSG.trayConflict}</p>
           <p className="small">
-            Giỏ trên máy: {conflict.local.picks.length} câu · Bản trên máy chủ: {conflict.tray.picks.length} câu
+            {MSG.trayCounts(conflict.local.picks.length, conflict.tray.picks.length)}
           </p>
           <div className="dt-row">
             <button type="button" className="btn dt-touch" data-testid="dt-tray-server" onClick={() => choose(conflict.tray)}>
-              Dùng bản trên máy chủ
+              {MSG.useServer}
             </button>
             <button type="button" className="btn ghost dt-touch" data-testid="dt-tray-keep"
-              onClick={() => choose({ ...conflict.local, base: conflict.tray.base })}>
-              Giữ giỏ trên máy
+              onClick={() => choose({ ...conflict.local, version: conflict.tray.version })}>
+              {MSG.keepLocal}
             </button>
           </div>
         </div>

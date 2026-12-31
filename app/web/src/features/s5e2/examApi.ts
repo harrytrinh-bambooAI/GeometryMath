@@ -67,6 +67,8 @@ export interface QuestionDto {
   loi_giai_ai?: boolean;
   loi_giai?: string;
   ten_nguon?: string;
+  /** Câu cần hình (PO-142), máy chủ tính lúc đọc. */
+  can_hinh?: boolean;
   da_kiem?: { ten: string; luc: string };
   phuong_an?: Record<'A' | 'B' | 'C' | 'D', string>;
   y?: Array<{ nhan: string; menh_de: string; dung?: boolean; ai?: boolean }>;
@@ -89,6 +91,8 @@ export interface ExamSetDto {
   createdAt: string;
   difficultySpread?: number;
   source?: 'bank' | 'library';
+  /** Số bản của đề thư viện (PO-141): T3 gửi lại đúng số đã đọc. */
+  version?: number;
   uncheckedAi?: number;
   params?: { minutes?: number; points?: Partial<Record<'tn4' | 'dung-sai' | 'tra-loi-ngan', number>> };
   variants?: VariantDto[];

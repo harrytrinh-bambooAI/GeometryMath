@@ -1,6 +1,6 @@
 /**
- * Đề thư viện theo `artifacts/GEO/work/dethi/API-M1.md` v1.05 mục 3f. Máy chủ CHƯA CÓ MÃ: màn chạy trên dữ liệu giả
- * (e2e). INT chỉ sửa tệp này nếu máy chủ trả khác hình dạng hợp đồng. Đọc đề và duyệt dùng `examApi.get` / `approve`.
+ * Đề thư viện theo `artifacts/GEO/work/dethi/API-M1.md` v1.05 mục 3f. INT chỉ sửa tệp này nếu máy chủ trả khác hình dạng hợp
+ * đồng; lưu đề nháp kèm `version` (PO-141). Đọc đề và duyệt dùng `examApi.get` / `approve`.
  */
 import { api } from '../../../shared/api/client.ts';
 import type { ExamSetDto } from '../../s5e2/examApi.ts';

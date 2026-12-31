@@ -9,6 +9,7 @@ import { ErrorNotice } from '../../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../../shared/ui/Icon.tsx';
 import { ExamExportPanel } from '../../s5e2/export/ExamExportPanel.tsx';
 import { examApi, TYPE_LABEL, vn, type ExamSetDto, type QuestionDto } from '../../s5e2/examApi.ts';
+import { paperWarnings } from '../paper.ts';
 import { useMoreHint } from '../useMoreHint.ts';
 import { libraryApi } from './api.ts';
 import { Keys } from './Keys.tsx';
@@ -44,6 +45,8 @@ export function LibraryReview({ set, onSet }: { set: ExamSetDto; onSet: (s: Exam
   const editable = draft && quiz;
   const unchecked = set.uncheckedAi ?? 0;
   const total = Math.round(cau.reduce((s, q) => s + q.diem, 0) * 100) / 100;
+  // đề giữ từ trước khi kho đổi luật lọc vẫn có thể còn câu cần hình: duyệt được, giao thì không (A03-SC5, FC5)
+  const warnings = quiz ? paperWarnings(cau) : [];
 
   async function run(what: string, call: () => Promise<ExamSetDto>) {
     setBusy(what);
@@ -70,6 +73,7 @@ export function LibraryReview({ set, onSet }: { set: ExamSetDto; onSet: (s: Exam
         minutes: set.params?.minutes ?? 45,
         points: set.params?.points ?? {},
         questions: cau.filter((x) => x.id_cau !== q.id_cau).map((x) => x.id_cau),
+        version: set.version,
       });
       dropSavedTray(set.id);
       return saved;
@@ -108,6 +112,13 @@ export function LibraryReview({ set, onSet }: { set: ExamSetDto; onSet: (s: Exam
           <button type="button" className="btn ghost dt-touch" data-testid="dt-next-unchecked" onClick={nextUnchecked}>
             Tới câu chưa kiểm
           </button>
+        </div>
+      )}
+      {warnings.length > 0 && (
+        <div className="dt-warn" data-testid="dt-paper-warn">
+          {warnings.map((m) => (
+            <div key={m}>{m}</div>
+          ))}
         </div>
       )}
       {editLink}
@@ -180,7 +191,7 @@ export function LibraryReview({ set, onSet }: { set: ExamSetDto; onSet: (s: Exam
           </button>
         </div>
       )}
-      {!draft && quiz && (
+      {!draft && quiz && warnings.length === 0 && (
         <Link className="btn dt-touch dt-self" to="/gv/bai-co-cham" data-testid="dt-assign-link">
           Giao cho lớp
         </Link>
