@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import type { NavItem } from '../features/index.ts';
-import { logout } from '../features/e1/e1Session.ts';
+import { getMe, logout } from '../features/e1/e1Session.ts';
 import { clearAllDrafts, countDrafts } from '../features/s5e4/submit/draft.ts';
+import { FALLBACK_MESSAGES } from '../shared/api/errors.ts';
+import { teacherGate } from '../shared/auth/guard.ts';
 import { LOGOUT_ASK, loginPath } from '../shared/auth/logout.ts';
 import { getToken, takeCodeLoginArea, UNAUTHENTICATED_EVENT } from '../shared/auth/session.ts';
 import { hasDrafts } from '../shared/viewer/draftPurge.ts';
@@ -30,7 +32,7 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
   }, [navigate, area]);
 
   // T-261126-50: theme theo tài khoản (một lần mỗi thẻ; chạy lại theo điều hướng để bắt kịp lúc vừa đăng nhập)
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const features = useFeatures();
   useEffect(() => {
     void syncAccountTheme();
@@ -66,6 +68,11 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
     // nạp lại cả trang: bỏ mọi dữ liệu đang giữ trong bộ nhớ, và thay mục lịch sử của màn đang mở
     window.location.replace(loginPath(area, byCode));
   };
+
+  // K-GEOEX39: em vào đường của thầy cô thì về trang của em, không vẽ màn con (không gọi API của thầy cô)
+  const elsewhere = area === 'gv' ? teacherGate(pathname, getToken(), getMe()?.role) : null;
+  if (elsewhere) return <Navigate to={elsewhere} replace state={{ denied: true }} />;
+  const denied = (state as { denied?: boolean } | null)?.denied;
 
   return (
     <div className="shell" data-testid={tid(area, 'shell')}>
@@ -110,6 +117,11 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
           ) : null}
         </header>
         <main className="body">
+          {denied ? (
+            <div className="alert" role="alert" data-testid={tid('shell', 'denied')}>
+              {FALLBACK_MESSAGES.FORBIDDEN}
+            </div>
+          ) : null}
           <Outlet />
         </main>
       </div>
