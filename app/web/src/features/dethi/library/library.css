@@ -1,0 +1,39 @@
+/* Chọn câu thư viện và duyệt đề (UX-DE-THI mục 7). Chỉ dùng token (tokens.css). */
+.dt-src { display: flex; flex-direction: column; gap: 8px; }
+.dt-src p { margin: 0; }
+.dt-h2 { font-size: 18px; margin: 0; }
+.dt-library { max-width: 1100px; }
+.dt-library > p { margin: 0; }
+.dt-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.dt-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dt-col > p { margin: 0; }
+.dt-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dt-lib { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dt-lib p { margin: 0; }
+.dt-aside { display: none; }
+.dt-tray { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dt-tray p { margin: 0; }
+.dt-type { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; }
+.dt-pair-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dt-pick { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dt-pick-text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dt-picks { max-height: 40vh; overflow-y: auto; }
+.dt-traybar { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-sm); font-weight: 700; }
+.dt-sheet { width: 100vw; max-width: 560px; height: 100dvh; max-height: 100dvh; padding: 12px 16px; border: none; background: var(--panel); color: var(--text); }
+.dt-sheet > .btn { margin-bottom: 12px; }
+.dt-sheet .dt-picks { max-height: none; }
+.dt-right { color: var(--grn); }
+.dt-review .dt-text .math { max-width: 100%; }
+.dt-check { display: flex; align-items: center; gap: 10px; min-height: var(--touch); cursor: pointer; }
+.dt-check input { width: 22px; height: 22px; accent-color: var(--pri); }
+.dt-approve { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 8px 0; background: var(--panel); }
+.dt-review .dt-touch { min-height: var(--touch); min-width: var(--touch); }
+.dt-library .dt-touch, .dt-src .dt-touch, .dt-sheet .dt-touch { min-height: var(--touch); min-width: var(--touch); }
+/* điện thoại: thanh điều hướng dính đáy (base.css), hai thanh của màn này nằm ngay trên nó */
+@media (max-width: 720px) {
+  .dt-traybar, .dt-approve { bottom: var(--touch); }
+}
+@media (min-width: 1024px) {
+  .dt-columns { grid-template-columns: minmax(0, 1fr) 320px; }
+  .dt-aside { display: block; position: sticky; top: 12px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+}

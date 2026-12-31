@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { Keys } from '../dethi/library/Keys.tsx';
+import { LibraryReview } from '../dethi/library/LibraryReview.tsx';
+import { useFeatures } from '../../shared/flags/useFeatures.tsx';
 import { tid } from '../../shared/testid.ts';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../shared/ui/Icon.tsx';
@@ -15,6 +18,7 @@ import { MathText } from '../../shared/math/MathText.tsx';
  */
 export function ExamSetPage() {
   const { id = '' } = useParams();
+  const quiz = !!useFeatures()?.quizEnabled;
   const [set, setSet] = useState<ExamSetDto | null>(null);
   const [code, setCode] = useState('101');
   const [error, setError] = useState<unknown>(null);
@@ -43,6 +47,7 @@ export function ExamSetPage() {
   }
 
   if (!set) return error ? <ErrorNotice error={error} testId={tid('s5e2', 'error')} /> : <p className="muted">Đang tải…</p>;
+  if (set.source === 'library') return <LibraryReview set={set} onSet={setSet} />;
   const variant = set.variants?.find((v) => v.code === code);
   const draft = set.status === 'draft';
   return (
@@ -71,7 +76,7 @@ export function ExamSetPage() {
       {error ? <ErrorNotice error={error} testId={tid('s5e2', 'error')} /> : null}
       <ol className="s5e2-questions" data-testid={tid('s5e2', 'cau-list')}>
         {variant?.cau.map((q) => (
-          <Question key={`${q.so}-${q.id_cau}`} q={q} draft={draft} busy={busy === q.so} onReplace={() => act(q.so)} />
+          <Question key={`${q.so}-${q.id_cau}`} q={q} draft={draft} showKey={quiz} busy={busy === q.so} onReplace={() => act(q.so)} />
         ))}
       </ol>
       {draft && (
@@ -79,13 +84,18 @@ export function ExamSetPage() {
           <Icon name="check" /> Duyệt bộ đề
         </button>
       )}
+      {!draft && quiz && (
+        <Link className="btn" to="/gv/bai-co-cham" data-testid="dt-assign-link">
+          Giao cho lớp
+        </Link>
+      )}
       {/* US-S5E2-05: xuất DOCX/PDF (T-261128-54) */}
       <ExamExportPanel setId={set.id} codes={(set.variants ?? []).map((v) => v.code)} />
     </section>
   );
 }
 
-function Question({ q, draft, busy, onReplace }: { q: QuestionDto; draft: boolean; busy: boolean; onReplace: () => void }) {
+function Question({ q, draft, showKey, busy, onReplace }: { q: QuestionDto; draft: boolean; showKey: boolean; busy: boolean; onReplace: () => void }) {
   return (
     <li className="s5e2-q" data-testid={tid('s5e2', 'cau', q.so)} data-id-cau={q.id_cau} data-chu-de={q.chu_de} data-dang={q.dang_tx}
       data-muc-do={q.muc_do} data-diem={q.diem}>
@@ -106,24 +116,7 @@ function Question({ q, draft, busy, onReplace }: { q: QuestionDto; draft: boolea
       <p className="s5e2-math" data-math>
         <MathText text={q.de_bai} />
       </p>
-      {q.phuong_an && (
-        <ul className="s5e2-options" data-math>
-          {(['A', 'B', 'C', 'D'] as const).map((k) => (
-            <li key={k}>
-              <strong>{k}.</strong> <MathText text={q.phuong_an?.[k]} />
-            </li>
-          ))}
-        </ul>
-      )}
-      {q.y && (
-        <ul className="s5e2-options" data-math>
-          {q.y.map((y) => (
-            <li key={y.nhan}>
-              {y.nhan}) <MathText text={y.menh_de} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <Keys q={q} show={showKey} />
     </li>
   );
 }

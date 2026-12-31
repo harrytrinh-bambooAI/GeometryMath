@@ -25,7 +25,7 @@ export const MSG = {
   minutes: 'Nhập số phút từ 1 đến 300.',
 };
 
-export interface Pick {
+export interface Picked {
   code: string;
   type: LibType;
   stem: string;
@@ -37,7 +37,7 @@ export interface Tray {
   minutes: string;
   need: Record<LibType, string>;
   points: Record<LibType, string>;
-  picks: Pick[];
+  picks: Picked[];
 }
 export interface NewSet {
   name: string;
@@ -61,7 +61,7 @@ export const emptyTray = (): Tray => ({
   picks: [],
 });
 
-export const addPick = (t: Tray, p: Pick): Tray =>
+export const addPick = (t: Tray, p: Picked): Tray =>
   t.picks.some((x) => x.code === p.code)
     ? t
     : { ...t, picks: [...t.picks, { code: p.code, type: p.type, stem: p.stem, aiAnswer: p.aiAnswer }] };
@@ -162,7 +162,7 @@ export function approveMessages(e: unknown, unchecked: number): string[] {
   );
 }
 
-export const vnCount = (n: number) => n.toLocaleString('vi-VN');
+export const vnCount = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 
 /** Trùng tiền tố với `shared/auth/session.ts` (đăng xuất xoá mọi giỏ). */
 export const TRAY_PREFIX = 'geo.dt.tray:';

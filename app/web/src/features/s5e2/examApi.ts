@@ -60,8 +60,16 @@ export interface QuestionDto {
   diem: number;
   de_bai: string;
   dap_an: unknown;
+  /** Đề thư viện (API-M1 v1.05 mục T6), chỉ cộng thêm. */
+  lam_tron?: boolean;
+  so_chu_so?: number;
+  dap_an_ai?: boolean;
+  loi_giai_ai?: boolean;
+  loi_giai?: string;
+  ten_nguon?: string;
+  da_kiem?: { ten: string; luc: string };
   phuong_an?: Record<'A' | 'B' | 'C' | 'D', string>;
-  y?: Array<{ nhan: string; menh_de: string }>;
+  y?: Array<{ nhan: string; menh_de: string; dung?: boolean; ai?: boolean }>;
   nhan_may: string;
 }
 export interface VariantDto {
@@ -80,6 +88,9 @@ export interface ExamSetDto {
   approvedAt: string | null;
   createdAt: string;
   difficultySpread?: number;
+  source?: 'bank' | 'library';
+  uncheckedAi?: number;
+  params?: { minutes?: number; points?: Partial<Record<'tn4' | 'dung-sai' | 'tra-loi-ngan', number>> };
   variants?: VariantDto[];
 }
 

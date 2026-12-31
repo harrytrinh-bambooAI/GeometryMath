@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { tid } from '../../shared/testid.ts';
+import { SourceSwitch } from '../dethi/library/SourceSwitch.tsx';
+import { useFeatures } from '../../shared/flags/useFeatures.tsx';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { examApi, fieldError, TYPE_LABEL, vn, type ExamSetDto, type Levels, type MatrixDto, type PreviewDto } from './examApi.ts';
@@ -14,6 +16,7 @@ const LEVELS = ['NB', 'TH', 'VD', 'VDC'] as const;
  */
 export function ExamFormPage() {
   const nav = useNavigate();
+  const quiz = !!useFeatures()?.quizEnabled; // tắt thì màn đúng như cũ (F04, PO-93)
   const [items, setItems] = useState<MatrixDto[] | null>(null);
   const [code, setCode] = useState('');
   const [minutes, setMinutes] = useState(0);
@@ -84,6 +87,7 @@ export function ExamFormPage() {
       <h1 className="s5e2-title">
         <Icon name="file" /> Ra đề theo ma trận
       </h1>
+      {quiz && <SourceSwitch current="bank" />}
       <label className="s5e2-field">
         Loại đề
         <select value={code} onChange={(e) => choose(e.target.value)} data-testid={tid('s5e2', 'loai-de')}>
