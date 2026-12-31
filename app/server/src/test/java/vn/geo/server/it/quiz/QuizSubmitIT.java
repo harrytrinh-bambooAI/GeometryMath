@@ -220,6 +220,28 @@ class QuizSubmitIT extends AbstractQuizIT {
   }
 
   @Test
+  @DisplayName("D01-SC1 đề khoá thật, hàm so thật: B, D, đúng cả 4 ý, 1/2 và 1,41 ra đúng 9,00")
+  void workedExampleScoresNine() throws Exception {
+    UUID set =
+        examSet(
+            "GV-1",
+            "approved",
+            d1().replace(SECRET + "-0,5", "0,5").replace(SECRET + "-1,41", "1,41"));
+    var assigned = assign("GV-1", assignBody(set, "11A-thử", minutes(-10), minutes(50)));
+    assertThat(assigned.statusCode()).as(assigned.body()).isEqualTo(201);
+    UUID quiz = UUID.fromString(json(assigned).path("id").asString());
+    List<String> ids = new ArrayList<>();
+    json(start("HS-1", quiz))
+        .path("questions")
+        .forEach(n -> ids.add(n.path("questionId").asString()));
+    Paper p = new Paper(quiz, ids);
+    var r = submit(p, 1, 1, "\"B\"", 2, "\"D\"", 3, ALL_TRUE_FALSE, 4, "\"1/2\"", 5, "\"1,41\"");
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+    assertThat(column(p, "score")).isEqualTo("9.00");
+    assertThat(column(p, "pending_count")).isEqualTo("0");
+  }
+
+  @Test
   @DisplayName("B02-SC3 đã nộp: mở lại chỉ thấy đã nộp, không đề, không đáp án, không lưu được nữa")
   void submittedIsClosed() throws Exception {
     Paper p = started();

@@ -37,7 +37,7 @@ public class QuizSubmitService {
   public record Sheet(Long seq, List<Item> answers) {}
 
   /** BR-P2: bản lưu được nhận khi giờ máy chủ còn trước hạn riêng cộng khoảng này. */
-  private static final long GRACE_SECONDS = 120;
+  static final long GRACE_SECONDS = 120;
 
   /** Số nguyên lớn nhất máy em (JavaScript) đếm đúng. */
   private static final long MAX_SEQ = 9_007_199_254_740_991L;

@@ -79,6 +79,24 @@ public class QuizAttemptRepository {
         .optional();
   }
 
+  /**
+   * Em còn lượt chưa nộp (kể cả đã tự chốt, còn nhận bản muộn) có hạn riêng sau {@code cutoff}. Cố
+   * ý không lọc theo thành viên lớp hay lớp lưu trữ (PO-95): em đã đọc đề.
+   */
+  public boolean hasOpenAttempt(UUID studentId, Instant cutoff) {
+    return jdbc.sql(
+            """
+            SELECT 1 FROM quiz_attempt a WHERE a.org_id = :orgId AND a.student_id = :u
+              AND a.deadline_at > :cutoff
+              AND (a.submitted_at IS NULL OR a.submit_mode = 'timeout') LIMIT 1
+            """)
+        .param("u", studentId)
+        .param("cutoff", Timestamp.from(cutoff))
+        .query(Integer.class)
+        .optional()
+        .isPresent();
+  }
+
   /** Bản chụp đề (CÓ ĐÁP ÁN): chỉ tầng dịch vụ dùng, sau khi đã kiểm quan hệ và lượt làm. */
   public String paper(UUID quizId) {
     return jdbc.sql("SELECT q.paper FROM quiz_assignment q WHERE q.org_id = :orgId AND q.id = :id")

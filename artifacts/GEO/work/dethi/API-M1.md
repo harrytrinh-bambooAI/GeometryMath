@@ -1,5 +1,5 @@
 # API làm đề (bản mock 1): giao đề, em thấy bài, bắt đầu làm
-Phiên bản: v1.02 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX14 · thêm lưu, nộp (mục 3b, lát B9). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
+Phiên bản: v1.03 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX19 · thêm khoá khi đang làm (mục 3c, lát B10, PO-95), bảng mã ↔ MSG (mục 3d). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
 
 ## 1. Chung
 - Công tắc `geo.dethi.quiz.enabled` (biến `GEO_DETHI_QUIZ_ENABLED`), mặc định tắt. Tắt: mọi đường dưới đây trả 404.
@@ -100,8 +100,28 @@ Thân chỉ có `seq`, `answers[].questionId`, `answers[].value`; thêm trườn
 
 **Móc lùi giờ cho test** (chỉ profile `test`, `e2e`; máy chủ e2e phải chạy `--spring.profiles.active=dev,e2e`): `POST /test-hooks/dethi/shift` thân `{"quizId": "…", "seconds": 900}` → `{"ok": true}`. Dời mọi giờ của bài và lượt làm lùi về quá khứ 900 giây (coi như 900 giây đã trôi). Cần thẻ đăng nhập.
 
+## 3c. Khoá khi đang làm (lát B10, US-DT-B04)
+Học sinh có lượt chưa nộp (kể cả đã tự chốt vì hết giờ) và chưa qua hạn riêng + 120 giây thì mọi đường `/api/**` ngoài danh sách dưới đây trả **409** `CONFLICT`, "Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được." (MSG-DT-13), `details[0]` = `quiz` / `QUIZ_OPEN`. Đường thêm sau này mặc định bị chặn.
+- Được gọi: `/api/v1/auth/*`; `/api/v1/student/quizzes…`; `GET /api/v1/account/me`, `/features`, `/privacy`; `POST /api/v1/account/privacy-ack`; `GET /api/v1/me/settings`; `GET /api/v1/student/classes`, `/assignments`, `/assignments/todo`, `/assignment-sets`.
+- Bị chặn gồm cả `GET /api/v1/notifications…`: màn hình im lặng, không báo lỗi đỏ.
+- Bấm "Nộp bài" là mở khoá ngay. Em bị gỡ khỏi lớp hoặc lớp bị lưu trữ vẫn khoá tới mốc (PO-95), dù đường làm đề trả 404.
+- Cổng không theo công tắc `geo.dethi.quiz.enabled`: tắt giữa chừng vẫn khoá tới mốc.
+- Chỉ áp cho vai học sinh đã đăng nhập.
+
+## 3d. Mã lý do và câu chữ (M1-STORY mục 4)
+| `details[0]` | Câu |
+|---|---|
+| `seq` / `STALE` | MSG-DT-22 |
+| `examSetId` / `HAS_ESSAY` | MSG-DT-23 |
+| `examSetId` / `HAS_FIGURE` | MSG-DT-24 |
+| `examSetId` / `EMPTY` | MSG-DT-25 |
+| `status` / `open`, `not_open`, `missed` khi lưu, nộp lúc chưa bắt đầu | MSG-DT-26 |
+| `quiz` / `QUIZ_OPEN` | MSG-DT-13 |
+
+Phản hồi nộp ngoài trạng thái, giờ nộp, giờ công bố còn có `serverTime`, `message`; tự lưu còn có `serverTime`, `deadlineAt`, `saveSeq` (B04-SC1 bản story v1.06 cho phép).
+
 ## 4. Chưa có ở lát này
-Kết quả, công bố, khoá AI khi đang làm, thầy cô chấm câu chờ, sửa / gia hạn bài giao. Đừng gọi.
+Kết quả, công bố, thầy cô chấm câu chờ, sửa / gia hạn bài giao, nguồn câu "Thư viện" (lát B2, B3; khi làm thì theo công tắc làm đề, tắt trả 404, PO-93). Đừng gọi.
 
 ## 5. Ví dụ chép từ lần chạy (31/12, đề Đ-1 của story)
 `GET /api/v1/account/features`
@@ -282,6 +302,7 @@ Bắt đầu trước giờ mở, trả 409
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-31 | Lát B10: cổng khoá khi đang làm (409 MSG-DT-13, `QUIZ_OPEN`, PO-95); bảng mã ↔ MSG (C10), ghi trường thêm của phản hồi (C11) | (Dev BE) Justin |
 | v1.02 | 2026-12-31 | Lát B9: tự lưu, nộp, trạng thái sau nộp, móc lùi giờ; thêm `saveSeq` vào dữ liệu đang làm | (Dev BE) Justin |
 | v1.01 | 2026-12-31 | Theo mã đã viết: lỗi dùng `details[].message` (không phải `issue`), thêm mã `EMPTY`, thứ tự danh sách; thêm ví dụ thật (mục 5) | (Dev BE) Justin |
 | v1.00 | 2026-12-31 | Bản nháp hợp đồng cho lát B1, B7, B8 | (Dev BE) Justin |
