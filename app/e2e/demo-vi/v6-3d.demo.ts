@@ -327,7 +327,7 @@ test('scene-01 | Dựng hình và đổi loại hình', async ({ page, request, 
         await settled(page);
         await d.sheet(false); // bảng mở thì trang cao hơn cửa sổ: hình và thanh công cụ bị khuất đáy
         await d.click('viewer-zoom-fit'); // đổi khối xong hình có thể tràn khung
-        if (id === 'tetra') await d.click('viewer-zoom-out'); // LỖI SẢN PHẨM: Vừa khung vẫn để đỉnh B của tứ diện ngoài khung
+        if (id === 'tetra') await d.click('viewer-zoom-out'); // xoay sau khi Vừa khung thì đỉnh B của tứ diện ra ngoài khung: thu nhỏ một nấc trước
         await settled(page);
         await d.orbit(turn, 0);
       },
