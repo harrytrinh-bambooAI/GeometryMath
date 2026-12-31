@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản mẫu đề thi bản 1 · GEO</title>
+<!-- Phiên bản: v1.00 · 2026-12-31 · (Designer) Heather · K-GEOEX11. Một tệp, không tải gì từ mạng. Câu mẫu tự đặt. Thiết kế: ../UX-DE-THI.md -->
+<style>
+/* token theme C, chép từ app/web/src/styles/tokens.css. App thật chỉ dùng var(--…), không chép khối này. */
+:root{--bg:#fbf8ee;--panel:#fff;--soft:#efeff4;--line:#e0ddd2;--line-strong:#c7c7cc;--text:#1c1c1e;--muted:#4f4f54;--pri:#0a62c9;--pri-s:#e8f0fb;--on-pri:#fff;--grn:#1e7a34;--grn-s:#ddf3e1;--yel-s:#ffefc2;--yel-t:#8a5300;--red:#c4271c;--red-s:#ffe1de;--r:14px;--r-sm:10px;--sh:0 1px 2px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.06);--touch:44px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);background:var(--bg);background-image:linear-gradient(to right,rgba(207,224,238,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(207,224,238,.55) 1px,transparent 1px);background-size:24px 24px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(10,98,201,.45)}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:0}p{margin:0}
+.muted{color:var(--muted)}.small{font-size:14px}
+.btn{min-height:var(--touch);min-width:var(--touch);padding:8px 16px;border-radius:var(--r-sm);border:1.5px solid var(--pri);background:var(--pri);color:var(--on-pri);font-weight:700;font-size:14px}
+.btn.ghost{background:var(--panel);color:var(--pri)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;min-width:0}
+.chip{display:inline-block;padding:3px 10px;border-radius:8px;font-size:14px;font-weight:700;background:var(--soft);color:var(--muted);white-space:nowrap}
+.chip.grn{background:var(--grn-s);color:var(--grn)}.chip.yel{background:var(--yel-s);color:var(--yel-t)}.chip.red{background:var(--red-s);color:var(--red)}.chip.pri{background:var(--pri-s);color:var(--pri)}
+.note{border-radius:var(--r-sm);padding:10px 14px;background:var(--pri-s);font-weight:600}
+.note.warn{background:var(--yel-s);color:var(--yel-t)}.note.err{background:var(--red-s);color:var(--red)}.note.ok{background:var(--grn-s);color:var(--grn)}
+.stack{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.grow{flex:1 1 auto;min-width:0}
+/* công thức dài: cuộn trong khung của nó, không đẩy rộng trang */
+.tx{min-width:0;overflow-wrap:anywhere}
+.tx math{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+math{font-size:1.08em}
+/* thanh chọn trạng thái của bản mẫu (không có trong app) */
+#mockbar{display:flex;gap:8px;padding:4px 8px;background:#1c1c1e;color:#fff;font-size:14px;align-items:center}
+#mockbar select{min-height:44px;background:#fff;color:#000;min-width:0;flex:1 1 0;border-radius:8px}
+body.clean #mockbar{display:none}
+#app{min-height:100%}
+/* khung app */
+.shell{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.rail{background:rgba(239,239,244,.94);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
+.rail a{width:76px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;text-align:center;border-radius:10px}
+.rail a[aria-current]{background:var(--pri-s);color:var(--pri)}
+.body{padding:16px 26px 24px;display:grid;gap:14px;align-content:start;min-width:0;max-width:1000px;grid-template-columns:minmax(0,1fr)}
+@media(max-width:720px){.shell{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}.rail{order:2;flex-direction:row;justify-content:space-around;border:0;border-top:1px solid var(--line);position:sticky;bottom:0;padding:4px}.body{padding:12px 16px 20px}}
+/* danh sách bài */
+.item{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.item .btn{width:100%}
+@media(min-width:768px){.item{grid-template-columns:minmax(0,1fr) auto;align-items:center}.item .btn{width:auto;min-width:140px}}
+/* màn làm bài: toàn màn, ẩn thanh điều hướng */
+.take{height:100vh;height:100dvh;display:flex;flex-direction:column;min-width:0}
+.tbar{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.tbar .title{flex:1 1 auto;min-width:0}
+.tbar .title b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.tbar .title span{display:block;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{font-weight:700;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:10px;background:var(--soft);white-space:nowrap;text-align:center}
+.clock.low{background:var(--yel-s);color:var(--yel-t)}
+.banner{border-radius:0;padding:8px 14px;font-size:14px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto}
+.qn{flex:0 0 auto;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--panel);font-weight:700;position:relative}
+.qn.done{background:var(--pri-s);border-color:var(--pri);color:var(--pri)}
+.qn.done::after{content:'✓';position:absolute;right:3px;bottom:0;font-size:11px}
+.qn.part{border-style:dashed;border-color:var(--pri)}
+.qn.part::after{content:'½';position:absolute;right:3px;bottom:0;font-size:11px}
+.qn[aria-current]{outline:3px solid var(--text);outline-offset:-3px}
+.tmain{flex:1 1 auto;min-height:0;display:flex;min-width:0}
+.qarea{flex:1 1 auto;min-width:0;overflow-y:auto;padding:12px}
+.qwrap{max-width:720px;margin:0 auto}
+.side{display:none}
+.bbar{display:flex;gap:8px;padding:8px 8px max(8px,env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+.bbar .btn{flex:1 1 0;padding-left:6px;padding-right:6px}
+@media(min-width:768px){.qarea{padding:24px}.tbar{padding:8px 20px}.bbar{justify-content:center}.bbar .btn{flex:0 1 180px}}
+@media(min-width:1024px){.strip{display:none}.side{display:grid;gap:12px;align-content:start;width:300px;flex:0 0 300px;border-left:1px solid var(--line);background:var(--panel);padding:16px;overflow-y:auto}.side .grid{display:grid;grid-template-columns:repeat(5,44px);gap:8px}.bbar .submit{display:none}}
+.opt{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;text-align:left;padding:10px 12px;border:1.5px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel)}
+.opt .k{flex:0 0 32px;height:32px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-weight:700}
+.opt[aria-checked=true]{border-color:var(--pri);background:var(--pri-s);box-shadow:inset 0 0 0 1px var(--pri)}
+.opt[aria-checked=true] .k{background:var(--pri);border-color:var(--pri);color:#fff}
+.tf{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;margin:0;min-width:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:44px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--panel);font-weight:700}
+.seg button[aria-checked=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.seg button[aria-checked=true]::before{content:'✓ '}
+@media(min-width:768px){.tf{grid-template-columns:minmax(0,1fr) 200px;align-items:center}}
+.ans{width:100%;min-height:52px;font-size:20px;padding:8px 14px;border:1.5px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel)}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:6px;max-width:420px}
+.keys button{min-height:48px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--soft);font-size:20px;font-weight:600}
+.link{background:none;border:0;color:var(--pri);text-decoration:underline;min-height:44px;padding:0 8px;justify-self:start;font-size:14px}
+dialog{border:0;border-radius:var(--r);padding:20px;width:min(360px,calc(100vw - 32px));box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.center{max-width:520px;margin:24px auto;padding:0 16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);width:100%}
+.skel{height:56px;border-radius:var(--r-sm);background:var(--soft)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:700}
+</style>
+</head>
+<body>
+<div id="mockbar"><label for="ms">Màn</label><select id="ms"></select><label for="mt">Trạng thái</label><select id="mt"></select></div>
+<div id="app"></div>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const SCREENS={};               // id -> {name, states:{key:label}, render(state)}
+function screen(id,name,states,render){SCREENS[id]={name,states,render};}
+function go(s,st){const p=new URLSearchParams(location.hash.slice(1));p.set('s',s);p.set('st',st||Object.keys(SCREENS[s].states)[0]);location.hash=p.toString();}
+function say(t){$('#live').textContent='';setTimeout(()=>$('#live').textContent=t,30);}
+/* MathML gọn */
+const M=(x,label)=>`<math${label?` aria-label="${label}"`:''}><mrow>${x}</mrow></math>`;
+const mi=x=>`<mi>${x}</mi>`,mn=x=>`<mn>${x}</mn>`,mo=x=>`<mo>${x}</mo>`,fr=(a,b)=>`<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`,sq=a=>`<msqrt><mrow>${a}</mrow></msqrt>`,sup=(a,b)=>`<msup><mrow>${a}</mrow><mrow>${b}</mrow></msup>`;
+const pt=(n,a,b,c)=>mi(n)+mo('(')+mn(a)+mo(';')+mn(b)+mo(';')+mn(c)+mo(')');
+function shell(cur,items,inner){return `<div class="shell"><nav class="rail" aria-label="Điều hướng">${items.map(([k,l,s])=>`<a href="#" data-go="${s||''}" ${k===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav><main class="body">${inner}</main></div>`;}
+const HS=[['o','Tổng quan'],['q','Bài cần làm','list'],['s','Cài đặt']];
+
+/* ───────── Câu mẫu tự đặt ───────── */
+const Q=[
+ {t:'TN',p:1,stem:`Trong không gian ${M(mi('Oxyz'))}, cho hai điểm ${M(pt('M',1,2,-1))} và ${M(pt('N',3,0,5))}. Toạ độ trung điểm của đoạn ${M(mi('MN'))} là`,
+  opts:[M(pt('I',2,1,2)),M(pt('I',4,2,4)),M(pt('I',1,-1,3)),M(pt('I',2,1,3))]},
+ {t:'TN',p:1,stem:`Một khối chóp có đáy là hình vuông cạnh ${M(mi('a'))}, chiều cao ${M(mi('h')+mo('=')+mi('a')+sq(mn(6)))}. Biểu thức ${M(mi('S')+mo('=')+fr(mn(1),mn(3))+sup(mi('a'),mn(2))+mi('h')+mo('+')+fr(sup(mi('a'),mn(3))+sq(mn(2)),mn(12))+mo('+')+fr(sup(mi('a'),mn(3))+sq(mn(3)),mn(4))+mo('+')+fr(mn(5)+sup(mi('a'),mn(3)),mn(7))+mo('+')+fr(sup(mi('a'),mn(3))+sq(mn(5)),mn(9))+mo('−')+fr(sup(mi('a'),mn(3)),mn(11)))} được dùng trong bảng tính của một bạn. Thể tích khối chóp bằng`,
+  opts:[`${M(fr(sup(mi('a'),mn(3))+sq(mn(6)),mn(3)))} (bằng một phần ba diện tích đáy nhân với chiều cao của khối chóp đã cho)`,M(sup(mi('a'),mn(3))+sq(mn(6))),M(fr(sup(mi('a'),mn(3))+sq(mn(6)),mn(6))),`Không tính được vì đề chưa cho biết chân đường cao của khối chóp nằm ở đâu trên mặt đáy`]},
+ {t:'DS',p:4,stem:`Cho hình hộp chữ nhật ${M(mi('ABCD')+mo('.')+mi("A′B′C′D′"))} có ${M(mi('AB')+mo('=')+mn(3))}, ${M(mi('AD')+mo('=')+mn(4))}, ${M(mi("AA′")+mo('=')+mn(12))}. Xét các khẳng định sau.`,
+  items:[`${M(mi('AC')+mo('=')+mn(5))}.`,`Thể tích khối hộp bằng ${M(mn(144))}.`,`${M(mi("AC′")+mo('=')+mn(14))}.`,`Diện tích toàn phần của hình hộp bằng ${M(mn(192))}.`]},
+ {t:'TLN',p:2,stem:`Cho khối lăng trụ đứng có đáy là tam giác vuông cân, cạnh góc vuông bằng ${M(mn(1))}, chiều cao bằng ${M(mn(1))}. Tính thể tích khối lăng trụ.`,round:''},
+ {t:'TLN',p:2,stem:`Tính độ dài đường chéo của một hình vuông cạnh ${M(mn(1))}.`,round:'Làm tròn đến 2 chữ số thập phân.'}
+];
+let ans={},cur=0;
+const answered=i=>{const a=ans[i];if(Q[i].t==='DS')return a&&Object.keys(a).length===4;return a!==undefined&&a!=='';};
+const partial=i=>Q[i].t==='DS'&&ans[i]&&Object.keys(ans[i]).length>0&&!answered(i);
+const missing=()=>Q.filter((_,i)=>!answered(i)).length;
+const qBtns=()=>Q.map((_,i)=>`<button class="qn ${answered(i)?'done':partial(i)?'part':''}" data-q="${i}" ${i===cur?'aria-current="step"':''} aria-label="Câu ${i+1}, ${answered(i)?'đã làm':partial(i)?'chưa đủ ý':'chưa làm'}">${i+1}</button>`).join('');
+const KIND={TN:'Chọn một đáp án',DS:'Đúng / sai từng ý',TLN:'Trả lời ngắn'};
+function question(){
+ const q=Q[cur];let body='';
+ if(q.t==='TN')body=`<div class="stack" role="radiogroup" aria-label="Phương án câu ${cur+1}">${q.opts.map((o,k)=>`<button class="opt" role="radio" aria-checked="${ans[cur]===k}" data-opt="${k}"><span class="k">${'ABCD'[k]}</span><span class="tx grow">${o}</span></button>`).join('')}</div>${ans[cur]!==undefined?'<button class="link" data-clear>Bỏ chọn</button>':''}`;
+ if(q.t==='DS')body=q.items.map((o,k)=>`<div class="tf"><div class="tx" id="y${k}"><b>${'abcd'[k]})</b> ${o}</div><div class="seg" role="radiogroup" aria-labelledby="y${k}">${['Đúng','Sai'].map(v=>`<button role="radio" aria-checked="${(ans[cur]||{})[k]===v}" data-tf="${k}:${v}">${v}</button>`).join('')}</div></div>`).join('');
+ if(q.t==='TLN')body=`<label class="stack"><span>Đáp số của em${q.round?` · <b>${q.round}</b>`:''}</span><input class="ans" inputmode="decimal" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" value="${ans[cur]||''}" aria-label="Đáp số câu ${cur+1}"></label><div class="keys" role="group" aria-label="Phím ký hiệu">${[['√','căn bậc hai'],['π','pi'],['a','chữ a'],['/','phân số'],['-','dấu trừ'],[',','dấu phẩy']].map(([k,n])=>`<button data-key="${k}" aria-label="${n}">${k==='-'?'−':k}</button>`).join('')}</div>`;
+ return `<article class="stack qwrap" aria-labelledby="qh"><div class="row"><h2 id="qh" tabindex="-1">Câu ${cur+1}</h2><span class="chip">${KIND[q.t]}</span><span class="chip">${q.p},0 điểm</span></div><div class="tx">${q.stem}</div>${body}</article>`;
+}
+
+/* ───────── T2a: danh sách bài của em ───────── */
+const card=(name,meta,chip,extra,btn,to)=>`<li class="card item"><div class="stack" style="gap:6px"><div class="row"><h2 class="grow tx">${name}</h2>${chip}</div><div class="muted small">${meta}</div>${extra?`<div class="small">${extra}</div>`:''}</div>${btn?`<button class="btn ${btn[1]||''}" data-go="${to}">${btn[0]}</button>`:''}</li>`;
+screen('list','Em · Bài cần làm',{co:'Có bài',trong:'Trống',tai:'Đang tải',loi:'Lỗi tải'},st=>{
+ let inner='<h1>Bài cần làm</h1>';
+ if(st==='tai')inner+='<div class="stack" role="status" aria-label="Đang tải danh sách bài"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+ else if(st==='loi')inner+='<div class="note err" role="alert">Đã có lỗi xảy ra, vui lòng thử lại. <button class="btn ghost" data-go="list:co">Thử lại</button></div>';
+ else if(st==='trong')inner+='<p class="card muted">Em chưa có bài nào được giao.</p>';
+ else inner+=`<ul class="stack" style="list-style:none;margin:0;padding:0">
+ ${card('Kiểm tra 15 phút: Khối đa diện','11A-thử · hạn 09:00, 31/12/2026','<span class="chip pri">Đang làm</span>','Còn 7 phút.',['Làm tiếp'],'take:dang')}
+ ${card('Ôn tập toạ độ trong không gian Oxyz, đề số 2 của tuần này','11A-thử · hạn 21:00, 31/12/2026 · 15 phút · 5 câu','<span class="chip">Chưa làm</span>','',['Mở bài'],'take:truoc')}
+ ${card('Kiểm tra cuối tuần: Khối tròn xoay','11A-thử · hạn 09:00, 02/01/2027','<span class="chip">Chưa mở</span>','Bài mở lúc 08:00, 02/01/2027.',['Xem','ghost'],'take:chuamo')}
+ ${card('Kiểm tra 15 phút: Vectơ','11A-thử · đã nộp lúc 10:12, 30/12/2026','<span class="chip grn">Đã nộp</span>','Đã nộp. Điểm hiện lúc 11:02, 30/12/2026.',['Xem','ghost'],'take:nop')}
+ ${card('Kiểm tra 15 phút: Góc và khoảng cách','11A-thử · hạn 09:00, 29/12/2026','<span class="chip grn">Đã công bố</span>','',['Xem kết quả','ghost'],'take:cb')}
+ ${card('Kiểm tra 15 phút: Mặt cầu','11A-thử · hạn 09:00, 28/12/2026','<span class="chip yel">Không làm</span>','Hết hạn làm bài.',['Xem','ghost'],'take:het')}
+ </ul>`;
+ app.innerHTML=shell('q',HS,inner);
+});
+
+/* ───────── T2a: màn làm bài ───────── */
+const NAME='Kiểm tra 15 phút: Khối đa diện';
+function info(chip,body,btns){app.innerHTML=`<main class="center"><button class="link" data-go="list">‹ Bài cần làm</button><div class="card stack"><div class="row"><h1 class="grow">${NAME}</h1>${chip}</div>${body}${btns||''}</div></main>`;}
+screen('take','Em · Làm bài',{dang:'Đang làm',truoc:'Chưa bắt đầu',chuamo:'Chưa tới giờ',muon:'Chưa bắt đầu, sát hạn',tai:'Đang tải',loi:'Lỗi tải',matmang:'Mất mạng',luulai:'Có mạng, lưu lại được',chualuu:'Máy chủ không lưu được',saphet:'Sắp hết giờ',xacnhan:'Xác nhận nộp',nopmang:'Bấm nộp khi mất mạng',hetgio:'Hết giờ (đã nộp)',hetmang:'Hết giờ, còn câu chưa gửi',nop:'Đã nộp',rut:'Đã nộp, rút công bố',cb:'Đã công bố',het:'Quá hạn, không làm',khoa:'Màn khác bị khoá'},st=>{
+ const facts=(x)=>`<dl class="facts"><dt>Lớp</dt><dd>11A-thử</dd><dt>Mở lúc</dt><dd>08:00, 31/12/2026</dd><dt>Hạn nộp</dt><dd>09:00, 31/12/2026</dd>${x}</dl>`;
+ if(st==='chuamo')return info('<span class="chip">Chưa mở</span>',facts('')+'<p class="note" role="status">Bài mở lúc 08:00, 31/12/2026.</p>');
+ if(st==='truoc'||st==='muon')return info('<span class="chip">Chưa làm</span>',facts('<dt>Thời gian làm</dt><dd>15 phút</dd><dt>Số câu</dt><dd>5</dd>')+(st==='muon'?'<p class="note warn">Hạn nộp là 09:00 nên em chỉ còn khoảng 5 phút.</p>':'')+'<p class="small muted">Bấm Bắt đầu thì đồng hồ chạy, thoát ra đồng hồ vẫn chạy. Trong lúc làm bài, hỏi đáp và lời giải tạm đóng.</p>','<button class="btn" data-go="take:dang">Bắt đầu</button>');
+ if(st==='tai')return void(app.innerHTML='<main class="center" role="status" aria-label="Đang tải bài"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>');
+ if(st==='loi')return info('','<p class="note err" role="alert">Đã có lỗi xảy ra, vui lòng thử lại.</p>','<button class="btn" data-go="take:dang">Thử lại</button>');
+ if(st==='nop')return info('<span class="chip grn">Đã nộp</span>','<p class="note ok" role="status">Đã nộp. Điểm hiện lúc 09:02, 31/12/2026.</p><p class="small muted">Nộp lúc 08:21. Bài đã nộp, không sửa được.</p>','<button class="btn ghost" data-go="list">Về Bài cần làm</button>');
+ if(st==='rut')return info('<span class="chip">Đã nộp</span>','<p class="note" role="status">Thầy cô chưa công bố điểm.</p>','<button class="btn ghost" data-go="list">Về Bài cần làm</button>');
+ if(st==='cb')return info('<span class="chip grn">Đã công bố</span>','<p>Điểm và lời giải đã có.</p>','<button class="btn" data-go="'+(SCREENS.result?'result':'list')+'">Xem kết quả</button>');
+ if(st==='het')return info('<span class="chip yel">Không làm</span>','<p class="note warn" role="status">Hết hạn làm bài.</p><p class="small muted">Đề và đáp án xem được từ 09:02, 31/12/2026.</p>','<button class="btn ghost" data-go="list">Về Bài cần làm</button>');
+ if(st==='hetgio')return info('<span class="chip grn">Đã nộp</span>','<p class="note" role="status">Đã hết giờ. Bài đã được nộp.</p><p class="small muted">Điểm hiện lúc 09:02, 31/12/2026.</p>','<button class="btn ghost" data-go="list">Về Bài cần làm</button>');
+ if(st==='hetmang')return info('<span class="chip yel">Hết giờ</span>','<p class="note" role="status">Đã hết giờ. Bài đã được nộp.</p><p class="note warn" role="alert">Đang mất mạng. Bài làm được giữ trên máy này và sẽ gửi lại.</p><p>Còn <b>1 câu</b> chưa gửi được. Có mạng trước <b>08:27:00</b> thì câu đó vẫn được tính.</p>','<button class="btn" data-go="take:hetgio">Thử gửi lại</button>');
+ if(st==='khoa')return void(app.innerHTML=shell('o',HS,'<h1>Hỏi đáp</h1><div class="card stack"><p class="note warn" role="alert">Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được.</p><button class="btn" data-go="take:dang">Quay lại bài kiểm tra</button></div>'));
+ if(!Object.keys(ans).length){ans={0:3,2:{0:'Đúng',1:'Đúng',2:'Sai'}};}
+ const low=st==='saphet';
+ const off=st==='matmang'||st==='nopmang';
+ const save=off?'Chưa gửi được':st==='chualuu'?'Chưa lưu được':'Đã lưu';
+ const banner=off?`<div class="note warn banner" role="alert">Đang mất mạng. Bài làm được giữ trên máy này và sẽ gửi lại.${st==='nopmang'?' <b>Bài chưa nộp.</b> Máy đang chờ mạng để nộp.':''}</div>`
+  :st==='luulai'?'<div class="note ok banner" role="status">Đã có mạng. Đã gửi lại 2 câu.</div>'
+  :st==='chualuu'?'<div class="note err banner" role="alert">Chưa lưu được. Bài vẫn ở trên máy này, đang thử lại.</div>'
+  :low?'<div class="note warn banner" role="status">Sắp hết giờ. Hết giờ máy tự nộp bài.</div>':'';
+ app.innerHTML=`<div class="take"><header class="tbar"><button class="btn ghost" data-go="list" aria-label="Thoát về Bài cần làm">‹</button><div class="title"><b>${NAME}</b><span aria-live="polite">${save} · ${missing()} câu chưa làm</span></div><div class="clock ${low?'low':''}" role="timer" aria-label="Thời gian còn lại">${low?'0:48':'Còn 7 phút'}</div></header>${banner}
+ <nav class="strip" aria-label="Chọn câu">${qBtns()}</nav>
+ <div class="tmain"><main class="qarea">${question()}</main><aside class="side" aria-label="Danh sách câu"><h2>${Q.length} câu</h2><nav class="grid" aria-label="Chọn câu">${qBtns()}</nav><p class="small muted">✓ đã làm · ½ chưa đủ ý · để trống là chưa làm</p><button class="btn" data-submit>${st==='nopmang'?'Đang chờ mạng…':'Nộp bài'}</button></aside></div>
+ <footer class="bbar"><button class="btn ghost" data-prev ${cur===0?'disabled':''}>‹ Câu trước</button><button class="btn submit" data-submit>${st==='nopmang'?'Chờ mạng…':'Nộp bài'}</button><button class="btn ghost" data-next ${cur===Q.length-1?'disabled':''}>Câu sau ›</button></footer></div>
+ <dialog aria-labelledby="dt"><div class="stack"><h2 id="dt">${missing()?`Em còn ${missing()} câu chưa làm. Nộp bài?`:`Em đã làm đủ ${Q.length} câu. Nộp bài?`}</h2><p class="small muted">Nộp rồi không sửa được.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-cancel autofocus>Huỷ</button><button class="btn" data-go="take:nop">Nộp bài</button></div></div></dialog>`;
+ const c=$('.strip [aria-current]');if(c)c.parentNode.scrollLeft=c.offsetLeft-150;
+ if(st==='xacnhan')$('dialog').showModal();
+});
+
+/* ───────── sự kiện ───────── */
+function render(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ const s=SCREENS[p.get('s')]?p.get('s'):'list';
+ const st=SCREENS[s].states[p.get('st')]?p.get('st'):Object.keys(SCREENS[s].states)[0];
+ document.body.classList.toggle('clean',p.get('clean')==='1');
+ if(p.get('q')!==null)cur=+p.get('q');
+ $('#ms').innerHTML=Object.entries(SCREENS).map(([k,v])=>`<option value="${k}" ${k===s?'selected':''}>${v.name}</option>`).join('');
+ $('#mt').innerHTML=Object.entries(SCREENS[s].states).map(([k,v])=>`<option value="${k}" ${k===st?'selected':''}>${v}</option>`).join('');
+ SCREENS[s].render(st);
+}
+const cr=()=>new URLSearchParams(location.hash.slice(1));
+function redraw(focus){const a=$('.qarea'),y=a?a.scrollTop:0,wy=scrollY;render();if($('.qarea'))$('.qarea').scrollTop=y;scrollTo(0,wy);if(focus){const e=$(focus);if(e)e.focus({preventScroll:true});}}
+function pick(i){cur=i;const p=cr();p.delete('q');history.replaceState(null,'','#'+p);render();say('Câu '+(i+1));$('#qh')?.focus({preventScroll:true});}
+$('#ms').onchange=e=>go(e.target.value);
+$('#mt').onchange=e=>go($('#ms').value,e.target.value);
+addEventListener('hashchange',render);
+app.addEventListener('pointerdown',e=>{if(e.target.closest('[data-key]'))e.preventDefault();});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.go!==undefined){e.preventDefault();if(d.go){const [s,st]=d.go.split(':');go(s,st);}return;}
+ if(d.q!==undefined)return pick(+d.q);
+ if('prev' in d)return pick(cur-1);
+ if('next' in d)return pick(cur+1);
+ if(d.opt!==undefined){ans[cur]=+d.opt;return redraw(`[data-opt="${d.opt}"]`);}
+ if('clear' in d){delete ans[cur];return redraw('[data-opt="0"]');}
+ if(d.tf){const [k,v]=d.tf.split(':');ans[cur]=Object.assign({},ans[cur],{[k]:v});return redraw(`[data-tf="${d.tf}"]`);}
+ if(d.key){const i=$('.ans');if(i.value.length<40)i.setRangeText(d.key,i.selectionStart,i.selectionEnd,'end');ans[cur]=i.value;i.focus();return;}
+ if('submit' in d){const s=cr().get('st');if(s!=='matmang'&&s!=='nopmang')return $('dialog').showModal();return go('take','nopmang');}
+ if('cancel' in d)return $('dialog').close();
+});
+app.addEventListener('input',e=>{if(e.target.classList.contains('ans'))ans[cur]=e.target.value;});
+app.addEventListener('change',e=>{if(e.target.classList.contains('ans'))redraw();});
+/* ── chèn T2b, T3 phía trên dòng này ── */
+render();
+</script>
+</body>
+</html>
