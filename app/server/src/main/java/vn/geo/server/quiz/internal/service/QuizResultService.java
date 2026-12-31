@@ -21,6 +21,8 @@ import vn.geo.server.common.security.Role;
 import vn.geo.server.common.security.Roles;
 import vn.geo.server.exam.api.ExamPaperQuery;
 import vn.geo.server.quiz.internal.repo.QuizAttemptRepository;
+import vn.geo.server.quiz.internal.repo.QuizDecisionRepository;
+import vn.geo.server.quiz.internal.repo.QuizDecisionRepository.Decision;
 import vn.geo.server.quiz.internal.repo.QuizRepository;
 import vn.geo.server.quiz.internal.repo.QuizResultRepository;
 import vn.geo.server.quiz.internal.repo.QuizResultRepository.Graded;
@@ -37,6 +39,7 @@ public class QuizResultService {
   private final QuizRepository quizzes;
   private final QuizAttemptRepository attempts;
   private final QuizResultRepository results;
+  private final QuizDecisionRepository decisions;
   private final QuizGrader grader;
   private final JsonMapper mapper;
   private final Clock clock;
@@ -45,12 +48,14 @@ public class QuizResultService {
       QuizRepository quizzes,
       QuizAttemptRepository attempts,
       QuizResultRepository results,
+      QuizDecisionRepository decisions,
       QuizGrader grader,
       JsonMapper mapper,
       Clock clock) {
     this.quizzes = quizzes;
     this.attempts = attempts;
     this.results = results;
+    this.decisions = decisions;
     this.grader = grader;
     this.mapper = mapper;
     this.clock = clock;
@@ -60,11 +65,92 @@ public class QuizResultService {
   @Transactional
   public ResultViews.TeacherResult ofClass(UUID quizId) {
     AuthPrincipal me = Roles.require(Role.TEACHER);
-    QuizRepository.Quiz quiz =
-        quizzes
-            .ofTeacher(me.userId(), quizId)
-            .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+    return table(taught(me, quizId), quizId, now());
+  }
+
+  /**
+   * Thầy cô chốt Đúng / Sai một câu trả lời ngắn của một em (US-DT-D02, B12) rồi trả cả bảng đã
+   * tính lại. Thân được xét sau cùng: không chấm được thì 409 dù thân sai. Từ chối không huỷ giao
+   * dịch: bài quá hạn vừa chốt vẫn được giữ.
+   */
+  @Transactional(noRollbackFor = AppException.class)
+  public ResultViews.TeacherResult grade(
+      UUID quizId, UUID studentId, UUID questionId, JsonNode body) {
+    AuthPrincipal me = Roles.require(Role.TEACHER);
+    QuizRepository.Quiz quiz = taught(me, quizId);
     Instant now = now();
+    Row row =
+        results.classRows(quizId).stream()
+            .filter(r -> r.studentId().equals(studentId))
+            .findFirst()
+            .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+    StoredQuestion question =
+        grader.paper(quizId).stream()
+            .filter(q -> q.id().equals(questionId))
+            .findFirst()
+            .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+    // khoá lượt làm: bản lưu muộn của em và lần chấm này không chen nhau
+    if (row.attemptId() == null
+        || question.question().kind() != ExamPaperQuery.Kind.TRA_LOI_NGAN
+        || grader.lockAndSettle(quizId, row.attemptId(), now).submittedAt() == null) {
+      throw notGradable();
+    }
+    Graded answer =
+        results.graded(quizId, row.attemptId()).stream()
+            .filter(g -> g.questionId().equals(questionId))
+            .findFirst()
+            .orElseThrow(QuizResultService::notGradable);
+    JsonNode value = value(answer);
+    Decision last =
+        applying(
+            decisions.latest(quizId, row.attemptId()).stream()
+                .filter(d -> d.questionId().equals(questionId))
+                .findFirst()
+                .orElse(null),
+            value);
+    String auto = last == null ? answer.result() : last.autoResult();
+    if (value == null || "dung".equals(auto)) {
+      throw notGradable();
+    }
+    boolean correct = correct(body);
+    if (last == null || last.correct() != correct) {
+      decisions.add(
+          row.attemptId(),
+          questionId,
+          answer.value(),
+          auto,
+          answer.result(),
+          correct,
+          me.userId(),
+          now);
+      grader.grade(quizId, row.attemptId(), now);
+    }
+    return table(quiz, quizId, now);
+  }
+
+  private static AppException notGradable() {
+    return AppException.conflict("Câu này không chấm tay được.", "questionId", "NOT_GRADABLE");
+  }
+
+  /** Thân đúng là {@code {"correct": boolean}}, không trường khác. */
+  private static boolean correct(JsonNode body) {
+    if (body == null
+        || !body.isObject()
+        || body.size() != 1
+        || body.get("correct") == null
+        || !body.get("correct").isBoolean()) {
+      throw AppException.invalidField("correct", "Chọn Đúng hoặc Sai.");
+    }
+    return body.get("correct").booleanValue();
+  }
+
+  private QuizRepository.Quiz taught(AuthPrincipal me, UUID quizId) {
+    return quizzes
+        .ofTeacher(me.userId(), quizId)
+        .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
+  }
+
+  private ResultViews.TeacherResult table(QuizRepository.Quiz quiz, UUID quizId, Instant now) {
     List<Row> rows = results.classRows(quizId);
     List<UUID> overdue =
         rows.stream()
@@ -83,12 +169,24 @@ public class QuizResultService {
             .collect(
                 Collectors.groupingBy(
                     Graded::attemptId, Collectors.toMap(Graded::questionId, g -> g)));
+    Map<UUID, Map<UUID, Decision>> ruled =
+        decisions.latest(quizId, null).stream()
+            .collect(
+                Collectors.groupingBy(
+                    Decision::attemptId, Collectors.toMap(Decision::questionId, d -> d)));
     return new ResultViews.TeacherResult(
         now,
         QuizAssignService.view(quiz),
         paper.stream().map(QuizResultService::keyed).toList(),
         rows.stream()
-            .map(r -> student(r, quiz.dueAt(), now, paper, graded.get(r.attemptId())))
+            .map(r ->
+                student(
+                    r,
+                    quiz.dueAt(),
+                    now,
+                    paper,
+                    graded.get(r.attemptId()),
+                    ruled.getOrDefault(r.attemptId(), Map.of())))
             .toList());
   }
 
@@ -138,7 +236,12 @@ public class QuizResultService {
   }
 
   private ResultViews.Student student(
-      Row r, Instant dueAt, Instant now, List<StoredQuestion> paper, Map<UUID, Graded> graded) {
+      Row r,
+      Instant dueAt,
+      Instant now,
+      List<StoredQuestion> paper,
+      Map<UUID, Graded> graded,
+      Map<UUID, Decision> ruled) {
     boolean done = r.submittedAt() != null;
     String state;
     if (done) {
@@ -155,18 +258,32 @@ public class QuizResultService {
         done && r.late() ? true : null,
         done ? r.score() : null,
         done ? r.pending() > 0 : null,
-        done ? paper.stream().map(s -> cell(s.id(), graded.get(s.id()))).toList() : List.of());
+        done
+            ? paper.stream().map(s -> cell(s.id(), graded.get(s.id()), ruled.get(s.id()))).toList()
+            : List.of());
   }
 
-  private ResultViews.Cell cell(UUID questionId, Graded g) {
+  private ResultViews.Cell cell(UUID questionId, Graded g, Decision decision) {
     JsonNode value = value(g);
     String mark = mark(g, value);
-    return new ResultViews.Cell(questionId, mark, earned(g, mark), value);
+    Decision d = applying(decision, value);
+    return new ResultViews.Cell(
+        questionId,
+        mark,
+        earned(g, mark),
+        value,
+        d == null ? null : "cho".equals(d.autoResult()) ? "pending" : "wrong",
+        d == null ? null : new ResultViews.Ruled(d.by(), d.at(), d.correct()));
+  }
+
+  /** Quyết định còn hiệu lực: chữ em đang lưu vẫn là chữ đã chấm. */
+  private Decision applying(Decision d, JsonNode value) {
+    return d != null && value != null && mapper.readTree(d.value()).equals(value) ? d : null;
   }
 
   private ResultViews.Mine mine(StoredQuestion stored, Graded g) {
     ResultViews.Keyed k = keyed(stored);
-    ResultViews.Cell c = cell(stored.id(), g);
+    ResultViews.Cell c = cell(stored.id(), g, null); // em không thấy ai chấm, máy chấm gì
     return new ResultViews.Mine(
         k.number(),
         k.questionId(),

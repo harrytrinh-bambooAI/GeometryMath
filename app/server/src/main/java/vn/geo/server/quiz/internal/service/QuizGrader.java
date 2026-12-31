@@ -13,6 +13,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.quiz.internal.repo.QuizAttemptRepository;
 import vn.geo.server.quiz.internal.repo.QuizAttemptRepository.Attempt;
+import vn.geo.server.quiz.internal.repo.QuizDecisionRepository;
 
 /**
  * Chốt và chấm một lượt làm. Mọi đường ghi đi qua {@link #lockAndSettle}: khoá dòng lượt làm trước,
@@ -22,11 +23,17 @@ import vn.geo.server.quiz.internal.repo.QuizAttemptRepository.Attempt;
 class QuizGrader {
 
   private final QuizAttemptRepository repo;
+  private final QuizDecisionRepository decisions;
   private final ShortAnswerJudge judge;
   private final JsonMapper mapper;
 
-  QuizGrader(QuizAttemptRepository repo, ShortAnswerJudge judge, JsonMapper mapper) {
+  QuizGrader(
+      QuizAttemptRepository repo,
+      QuizDecisionRepository decisions,
+      ShortAnswerJudge judge,
+      JsonMapper mapper) {
     this.repo = repo;
+    this.decisions = decisions;
     this.judge = judge;
     this.mapper = mapper;
   }
@@ -48,7 +55,13 @@ class QuizGrader {
   void grade(UUID quizId, UUID attemptId, Instant now) {
     Map<UUID, JsonNode> answers = new HashMap<>();
     repo.answers(attemptId).forEach(a -> answers.put(a.questionId(), mapper.readTree(a.value())));
-    QuizScoring.Graded graded = QuizScoring.grade(paper(quizId), answers, judge);
+    Map<UUID, QuizScoring.Ruling> rulings = new HashMap<>();
+    decisions
+        .latest(quizId, attemptId)
+        .forEach(d ->
+            rulings.put(
+                d.questionId(), new QuizScoring.Ruling(mapper.readTree(d.value()), d.correct())));
+    QuizScoring.Graded graded = QuizScoring.grade(paper(quizId), answers, judge, rulings);
     repo.clearGrades(attemptId);
     for (QuizScoring.Line line : graded.lines()) {
       repo.addGrade(

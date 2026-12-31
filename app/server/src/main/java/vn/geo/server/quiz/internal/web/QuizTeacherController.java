@@ -6,10 +6,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.JsonNode;
 import vn.geo.server.common.web.NoStore;
 import vn.geo.server.quiz.internal.service.QuizAssignService;
 import vn.geo.server.quiz.internal.service.QuizAssignService.AssignInput;
@@ -55,5 +57,16 @@ public class QuizTeacherController {
   @GetMapping("/api/v1/teacher/quizzes/{id}/results")
   public ResultViews.TeacherResult results(@PathVariable UUID id) {
     return results.ofClass(id);
+  }
+
+  /** Chốt Đúng / Sai một câu trả lời ngắn (US-DT-D02), trả cả bảng đã tính lại. */
+  @NoStore
+  @PutMapping("/api/v1/teacher/quizzes/{id}/students/{studentId}/questions/{questionId}/grade")
+  public ResultViews.TeacherResult grade(
+      @PathVariable UUID id,
+      @PathVariable UUID studentId,
+      @PathVariable UUID questionId,
+      @RequestBody(required = false) JsonNode body) {
+    return results.grade(id, studentId, questionId, body);
   }
 }

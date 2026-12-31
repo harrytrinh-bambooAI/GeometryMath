@@ -40,9 +40,18 @@ public final class ResultViews {
       String mark,
       BigDecimal earned) {}
 
-  /** Một ô của bảng em × câu. */
+  /** Thầy cô đã chấm tay (US-DT-D02): ai, lúc nào, đúng hay sai. */
+  public record Ruled(String by, Instant at, boolean correct) {}
+
+  /** Một ô của bảng em × câu; {@code autoMark}, {@code graded} chỉ có ở câu thầy cô đã chấm. */
   @JsonInclude(JsonInclude.Include.NON_NULL)
-  public record Cell(UUID questionId, String mark, BigDecimal earned, JsonNode value) {}
+  public record Cell(
+      UUID questionId,
+      String mark,
+      BigDecimal earned,
+      JsonNode value,
+      String autoMark,
+      Ruled graded) {}
 
   /** Một em; chưa nộp thì không có điểm và {@code answers} rỗng. */
   @JsonInclude(JsonInclude.Include.NON_NULL)

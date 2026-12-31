@@ -2,6 +2,9 @@ package vn.geo.server.it.quiz;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Clock;
 import java.time.Instant;
@@ -19,7 +22,10 @@ import org.springframework.test.util.ReflectionTestUtils;
 import tools.jackson.databind.JsonNode;
 import vn.geo.server.quiz.internal.service.QuizResultService;
 
-/** Lát B11 (US-DT-E01, E02, B04): kết quả của thầy và em, chặn trước công bố, cả đường cũ. */
+/**
+ * Lát B11 (US-DT-E01, E02, B04): kết quả của thầy và em, chặn trước công bố, cả đường cũ. Lát B12
+ * (D02-SC10, FC3, FC4): thầy cô chốt Đúng / Sai từng câu trả lời ngắn.
+ */
 class QuizResultIT extends AbstractQuizIT {
 
   private static final String ALL_TRUE_FALSE = "{\"a\":true,\"b\":false,\"c\":true,\"d\":false}";
@@ -328,6 +334,210 @@ class QuizResultIT extends AbstractQuizIT {
       assertThat(r.statusCode()).as(e.getKey() + " " + r.body()).isEqualTo(e.getValue());
       assertNothingLeaks(r);
     }
+  }
+
+  private HttpResponse<String> grade(String who, Paper p, String student, int question, String body)
+      throws Exception {
+    HttpRequest.Builder b =
+        HttpRequest.newBuilder(
+                URI.create(
+                    "http://127.0.0.1:%d%s/%s/students/%s/questions/%s/grade"
+                        .formatted(
+                            port,
+                            TEACHER_URL,
+                            p.quiz(),
+                            personId(student),
+                            p.q().get(question - 1))))
+            .header("Content-Type", "application/json")
+            .PUT(HttpRequest.BodyPublishers.ofString(body));
+    if (who != null) {
+      b.header("Authorization", "Bearer " + as(who));
+    }
+    return HttpClient.newHttpClient().send(b.build(), HttpResponse.BodyHandlers.ofString());
+  }
+
+  private static String correct(boolean value) {
+    return "{\"correct\":" + value + "}";
+  }
+
+  private static JsonNode cell(JsonNode table, int student, int question) {
+    return table.path("students").path(student).path("answers").path(question - 1);
+  }
+
+  private static void assertTotal(JsonNode table, int student, String total, boolean provisional) {
+    JsonNode row = table.path("students").path(student);
+    assertThat(row.path("total").decimalValue()).isEqualByComparingTo(total);
+    assertThat(row.path("provisional").booleanValue()).isEqualTo(provisional);
+  }
+
+  private long decisions(Paper p) {
+    return count(
+        "SELECT count(*) FROM quiz_grade_decision d JOIN quiz_attempt a ON a.id = d.attempt_id"
+            + " WHERE a.assignment_id = '"
+            + p.quiz()
+            + "'");
+  }
+
+  /** HS-1 có câu 4 chờ (7,00 tạm tính); HS-2 có câu 5 bị chấm sai (1,00). */
+  private Paper twoStudents() throws Exception {
+    Paper p = handedIn("\"một nửa\"");
+    start("HS-2", p);
+    submit("HS-2", p, 1, "\"B\"", 5, "\"1,42\"");
+    return p;
+  }
+
+  @Test
+  @DisplayName("D02-SC10 chấm từng em: cộng điểm, hết tạm tính, em kia không đổi, ghi ai / lúc nào")
+  void teacherGradesEachStudent() throws Exception {
+    Paper p = twoStudents();
+    JsonNode first = ok(grade("GV-1", p, "HS-1", 4, correct(true)));
+    JsonNode graded = cell(first, 0, 4);
+    assertThat(graded.path("mark").asString()).isEqualTo("correct");
+    assertThat(graded.path("earned").decimalValue()).isEqualByComparingTo("2");
+    assertThat(graded.path("autoMark").asString()).isEqualTo("pending");
+    assertThat(graded.path("graded").path("by").asString()).isEqualTo("GV-1");
+    assertThat(graded.path("graded").path("correct").booleanValue()).isTrue();
+    assertThat(Instant.parse(graded.path("graded").path("at").asString()))
+        .isBetween(minutes(-2), minutes(2));
+    assertThat(cell(first, 0, 1).has("autoMark")).isFalse();
+    assertThat(cell(first, 0, 1).has("graded")).isFalse();
+    assertTotal(first, 0, "9.00", false);
+    assertTotal(first, 1, "1.00", false);
+    assertThat(cell(first, 1, 5).path("mark").asString()).isEqualTo("wrong");
+
+    JsonNode second = ok(grade("GV-1", p, "HS-2", 5, correct(true)));
+    assertTotal(second, 1, "3.00", false);
+    assertThat(cell(second, 1, 5).path("autoMark").asString()).isEqualTo("wrong");
+    assertTotal(second, 0, "9.00", false);
+
+    JsonNode third = ok(grade("GV-1", p, "HS-2", 5, correct(false)));
+    assertTotal(third, 1, "1.00", false);
+    assertThat(cell(third, 1, 5).path("mark").asString()).isEqualTo("wrong");
+    assertThat(cell(third, 1, 5).path("earned").decimalValue()).isEqualByComparingTo("0");
+    assertThat(cell(third, 1, 5).path("autoMark").asString()).isEqualTo("wrong");
+    assertThat(cell(third, 1, 5).path("graded").path("correct").booleanValue()).isFalse();
+    assertThat(decisions(p)).isEqualTo(3);
+    // bấm lại đúng quyết định đang có: 200, không ghi thêm
+    ok(grade("GV-1", p, "HS-2", 5, correct(false)));
+    assertThat(decisions(p)).isEqualTo(3);
+    assertThat(
+            jdbc.sql(
+                    """
+                    SELECT concat_ws(' ', d.auto_result, d.result_before, d.correct)
+                    FROM quiz_grade_decision d JOIN quiz_attempt a ON a.id = d.attempt_id
+                    WHERE a.assignment_id = :q ORDER BY d.seq
+                    """)
+                .param("q", p.quiz())
+                .query(String.class)
+                .list())
+        .containsExactly("cho cho t", "sai sai t", "sai dung f");
+
+    assertThat(ok(all("GV-1", p.quiz())).path("students")).isEqualTo(third.path("students"));
+    release(p);
+    JsonNode em = ok(mine("HS-1", p.quiz()));
+    assertThat(em.path("total").decimalValue()).isEqualByComparingTo("9.00");
+    assertThat(em.path("provisional").booleanValue()).isFalse();
+    assertThat(em.path("questions").path(3).path("mark").asString()).isEqualTo("correct");
+    // chấm được cả sau giờ công bố
+    assertTotal(ok(grade("GV-1", p, "HS-1", 4, correct(false))), 0, "7.00", false);
+  }
+
+  @Test
+  @DisplayName("D02-FC4, FC2 thầy khác, học sinh, không đăng nhập: bị từ chối, điểm không đổi")
+  void onlyTheOwnerGrades() throws Exception {
+    Paper p = handedIn("\"một nửa\"");
+    assertThat(grade("GV-2", p, "HS-1", 4, correct(true)).statusCode()).isEqualTo(404);
+    assertThat(grade("HS-1", p, "HS-1", 4, correct(true)).statusCode()).isEqualTo(403);
+    assertThat(grade(null, p, "HS-1", 4, correct(true)).statusCode()).isEqualTo(401);
+    // em không trong bảng; câu không trong đề
+    assertThat(grade("GV-1", p, "HS-3", 4, correct(true)).statusCode()).isEqualTo(404);
+    Paper other = new Paper(p.set(), p.quiz(), List.of(UUID.randomUUID().toString()));
+    assertThat(grade("GV-1", other, "HS-1", 1, correct(true)).statusCode()).isEqualTo(404);
+    assertTotal(ok(all("GV-1", p.quiz())), 0, "7.00", true);
+    assertThat(decisions(p)).isZero();
+  }
+
+  @Test
+  @DisplayName("D02-FC3 không chấm tay được: ô trống, câu khác dạng, máy chấm đúng, chưa nộp")
+  void notGradable() throws Exception {
+    Paper p = paper();
+    start("HS-1", p);
+    submit("HS-1", p, 1, "\"A\"", 5, "\"1,41\"");
+    start("HS-2", p);
+    for (var r :
+        List.of(
+            grade("GV-1", p, "HS-1", 4, correct(true)), // trống
+            grade("GV-1", p, "HS-1", 1, correct(true)), // trắc nghiệm
+            grade("GV-1", p, "HS-1", 5, correct(false)), // máy đã chấm đúng
+            grade("GV-1", p, "HS-2", 4, correct(true)), // đang làm
+            grade("GV-1", p, "HS-1", 4, "{}"))) { // xét chấm được trước khi xét thân
+      assertThat(r.statusCode()).as(r.body()).isEqualTo(409);
+      assertThat(issue(json(r))).isEqualTo("questionId/NOT_GRADABLE");
+      assertThat(json(r).path("message").asString()).isEqualTo("Câu này không chấm tay được.");
+    }
+    assertThat(decisions(p)).isZero();
+  }
+
+  @Test
+  @DisplayName("D02 thân sai: thiếu correct, không phải boolean, thừa trường: 400")
+  void bodyMustBeOneBoolean() throws Exception {
+    Paper p = handedIn("\"một nửa\"");
+    for (String body :
+        List.of(
+            "",
+            "{}",
+            "{\"correct\":null}",
+            "{\"correct\":\"true\"}",
+            "[true]",
+            "{\"correct\":true,\"points\":10}")) {
+      var r = grade("GV-1", p, "HS-1", 4, body);
+      assertThat(r.statusCode()).as(body + " " + r.body()).isEqualTo(400);
+      assertThat(json(r).path("details").path(0).path("field").asString()).isEqualTo("correct");
+      assertThat(json(r).path("details").path(0).path("message").asString())
+          .isEqualTo("Chọn Đúng hoặc Sai.");
+    }
+    assertThat(decisions(p)).isZero();
+  }
+
+  @Test
+  @DisplayName("D02-SC10 bản lưu muộn: chữ không đổi thì giữ quyết định, đổi chữ thì máy chấm lại")
+  void lateSaveKeepsDecisionOnlyForTheSameText() throws Exception {
+    Paper p = paper();
+    start("HS-1", p);
+    lateSave(p, 1, "một nửa");
+    pass(p, 15 * 60 + 10);
+    assertTotal(ok(grade("GV-1", p, "HS-1", 4, correct(true))), 0, "2.00", false);
+    // máy chấm lại cả đề vì câu 1 đổi: câu 4 cùng chữ vẫn theo thầy
+    lateSave(p, 2, "một nửa", Map.of("questionId", p.q().get(0), "value", "B"));
+    assertTotal(ok(all("GV-1", p.quiz())), 0, "3.00", false);
+    lateSave(p, 3, "nửa");
+    JsonNode changed = ok(all("GV-1", p.quiz()));
+    assertTotal(changed, 0, "1.00", true);
+    assertThat(cell(changed, 0, 4).path("mark").asString()).isEqualTo("pending");
+    assertThat(cell(changed, 0, 4).has("graded")).isFalse();
+    assertThat(cell(changed, 0, 4).has("autoMark")).isFalse();
+    assertThat(decisions(p)).isEqualTo(1);
+  }
+
+  /** Lưu câu 4 (kèm câu khác nếu có) sau khi hết giờ, trong 120 giây. */
+  @SafeVarargs
+  private void lateSave(Paper p, long seq, String typed, Map<String, String>... more)
+      throws Exception {
+    List<Map<String, String>> answers = new ArrayList<>(List.of(more));
+    answers.add(Map.of("questionId", p.q().get(3), "value", typed));
+    String body = mapper.writeValueAsString(Map.of("seq", seq, "answers", answers));
+    var r =
+        HttpClient.newHttpClient()
+            .send(
+                HttpRequest.newBuilder(
+                        URI.create(
+                            "http://127.0.0.1:" + port + STUDENT_URL + "/" + p.quiz() + "/answers"))
+                    .header("Content-Type", "application/json")
+                    .header("Authorization", "Bearer " + as("HS-1"))
+                    .PUT(HttpRequest.BodyPublishers.ofString(body))
+                    .build(),
+                HttpResponse.BodyHandlers.ofString());
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
   }
 
   private <T> T at(Instant instant, java.util.concurrent.Callable<T> call) throws Exception {

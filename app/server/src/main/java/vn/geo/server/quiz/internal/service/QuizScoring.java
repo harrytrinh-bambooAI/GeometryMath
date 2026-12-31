@@ -36,6 +36,9 @@ final class QuizScoring {
 
   record Graded(List<Line> lines, BigDecimal total, int pending) {}
 
+  /** Thầy cô chốt Đúng / Sai cho đúng chữ {@code value} (US-DT-D02). */
+  record Ruling(JsonNode value, boolean correct) {}
+
   /** BR-S2: hệ số theo số ý đúng 0…4 của câu đúng-sai. */
   private static final List<BigDecimal> SCALE =
       List.of(
@@ -45,18 +48,38 @@ final class QuizScoring {
           new BigDecimal("0.5"),
           BigDecimal.ONE);
 
+  /** Chấm chỉ bằng máy, không có quyết định nào của thầy cô. */
   static Graded grade(
       List<StoredQuestion> paper, Map<UUID, JsonNode> answers, ShortAnswerJudge judge) {
+    return grade(paper, answers, judge, Map.of());
+  }
+
+  static Graded grade(
+      List<StoredQuestion> paper,
+      Map<UUID, JsonNode> answers,
+      ShortAnswerJudge judge,
+      Map<UUID, Ruling> rulings) {
     List<Line> lines = new ArrayList<>();
     BigDecimal sum = BigDecimal.ZERO;
     int pending = 0;
     for (StoredQuestion stored : paper) {
-      Line line = line(stored, answers.get(stored.id()), judge);
+      JsonNode answer = answers.get(stored.id());
+      Line line = ruled(stored, answer, rulings.get(stored.id()));
+      if (line == null) {
+        line = line(stored, answer, judge);
+      }
       lines.add(line);
       sum = sum.add(line.points());
       pending += line.result() == Verdict.CHO ? 1 : 0;
     }
     return new Graded(List.copyOf(lines), sum.setScale(2, RoundingMode.HALF_UP), pending);
+  }
+
+  /** Quyết định của thầy cô nếu chữ em đang lưu vẫn là chữ đã chấm; không thì null. */
+  private static Line ruled(StoredQuestion stored, JsonNode answer, Ruling ruling) {
+    return ruling == null || !ruling.value().equals(answer)
+        ? null
+        : scored(stored.id(), stored.question(), ruling.correct());
   }
 
   private static Line line(StoredQuestion stored, JsonNode answer, ShortAnswerJudge judge) {
