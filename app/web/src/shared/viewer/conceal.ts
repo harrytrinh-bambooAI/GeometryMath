@@ -7,7 +7,7 @@
  *  - khác loại: hiện, trừ đúng vật máy chủ ghi ẩn (số nói thẳng ra đáp số, ví dụ đường sinh khi hỏi Sxq).
  * Diện tích, thể tích: `concealsQuantity`.
  */
-import { add, centroid, cross, dist, dot, norm, samePoint, scale, sub, unit as unitVec, type Vec3 } from './geometry.ts';
+import { add, centroid, cross, dist, dot, footOnPlane, norm, samePoint, scale, signedDist, sub, unit as unitVec, type Vec3 } from './geometry.ts';
 import { resolveMeasure, sameMeasure, type GeoMeasure } from './measures.ts';
 import type { Surface } from './solids.ts';
 import type { HiddenRef } from './types.ts';
@@ -207,6 +207,49 @@ function slant(g: GeoMeasure, surfaces: readonly Surface[], part = false): boole
 }
 
 /**
+ * Đoạn mà một số đo độ dài đi theo, dạng vectơ: chính đoạn đó, hoặc đoạn vuông góc của một khoảng cách. Góc, hai thứ
+ * cắt nhau: null.
+ */
+function span(g: GeoMeasure): Vec3 | null {
+  const across = (w: Vec3, d: Vec3) => sub(w, scale(d, dot(w, d)));
+  const to = (p: Vec3, pl: { n: Vec3; d: number }) => scale(pl.n, signedDist(pl, p));
+  switch (g.kind) {
+    case 'len':
+      return sub(g.b, g.a);
+    case 'dpp':
+      return to(g.p, g.plane);
+    case 'dpl':
+      return across(sub(g.p, g.line.p), g.line.d);
+    case 'dll': {
+      const w = sub(g.l2.p, g.l1.p);
+      const n = cross(g.l1.d, g.l2.d);
+      if (norm(n) < 1e-9) return across(w, g.l1.d);
+      return scale(unitVec(n), dot(w, unitVec(n)));
+    }
+    case 'dff':
+      // hai mặt cắt nhau thì không có khoảng cách
+      return norm(cross(g.f1.n, g.f2.n)) < 1e-9 ? to(footOnPlane(g.f1, [0, 0, 0]), g.f2) : null;
+    case 'ang':
+      return null;
+  }
+}
+
+/**
+ * B06, PO-89: khoảng cách điểm–mặt, mặt–mặt, đường–mặt, đường–đường, hay một đoạn khác, đi ĐÚNG đoạn đang giấu (cùng
+ * độ dài và cùng phương, dời song song) thì là cùng một số. Xét hình học, không so số suông: cạnh khác phương mà tình
+ * cờ bằng nhau vẫn hiện, giấu nó mới là mách (L8).
+ */
+function alongHidden(g: GeoMeasure, hidden: readonly GeoMeasure[]): boolean {
+  const v = span(g);
+  return !!v && hidden.some((h) => {
+    const u = span(h);
+    if (!u || norm(u) < 1e-9) return false;
+    const tol = 1e-6 * Math.max(1, norm(u));
+    return norm(sub(v, u)) < tol || norm(add(v, u)) < tol;
+  });
+}
+
+/**
  * Vì sao một số đo bị ẩn (false: hiện): 'asked' đúng vật máy chủ ghi ẩn, 'kind' cùng loại với đại lượng đề hỏi.
  * `geo`: số đo trên hình đang vẽ; `home`: cùng tên đỉnh trên hình của đề (vẫn giấu khi em đổi hình).
  */
@@ -223,5 +266,6 @@ export function lockReason(
     !!g && c.geo.some((h) => sameMeasure(h, g) || (slant(h, surfaces.home) && slant(g, at, true)));
   if (hit(geo, surfaces.now) || hit(home, surfaces.home)) return 'asked';
   if (onGiven && geo && c.stated.some((s) => sameMeasure(s, geo))) return false;
+  if (cls === 'length' && [geo, home].some((g) => !!g && alongHidden(g, c.geo))) return 'asked';
   return c[cls] && 'kind';
 }

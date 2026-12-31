@@ -710,6 +710,12 @@ function existingAt(s: FigureState, p: Vec3): PointObj | undefined {
   return allPoints(s).find((q) => samePoint(q.pos, p, tol));
 }
 
+/**
+ * PO-89: đang khoá mà không biết đề hỏi gì thì phép dựng rơi trúng điểm có sẵn không được nói "đó là P" và không hút
+ * vào điểm đó (em dò được tỉ số). Đặt điểm mới đúng chỗ, y như khi trượt. Áp cho mọi phép ra điểm.
+ */
+const mute = (s: FigureState): boolean => s.lock === 'locked' && s.base.conceal.all;
+
 // ------------------------------------------------------------------ thao tác
 const bump = (s: FigureState): FigureState => ({ ...s, seq: s.seq + 1 });
 /** Thêm một phép dựng rồi tính lại; chưa tăng `seq`. */
@@ -765,7 +771,11 @@ export function addPointOn(s: FigureState, lineId: string, mode: PointMode): Out
   // sát đầu mút (không phân biệt được trên hình): dùng lại đỉnh, không đặt điểm đè lên
   const end = mode.kind === 'ratio' && (u <= AT_END ? l.a : u >= 1 - AT_END ? l.b : null);
   const there = existingAt(s, end || lerp(l.a, l.b, u));
-  if (there) return { state: s, notice: { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${there.name}.` } };
+  // đang giữ kín: chỉ nhận ra điểm do chính lần đặt trước (trúng hay trượt đều trả lời như nhau)
+  if (!end && mute(s) && s.doc.steps.some((x) => x.def.t === 'onLine' && x.def.line === s.ids.line.get(l.id) && Math.abs(x.def.u - u) < 1e-9)) {
+    return { state: s, notice: msg('26') };
+  }
+  if (there && (end || !mute(s))) return { state: s, notice: { kind: 'toast', code: '26', text: `Điểm này đã có trên hình, đó là ${there.name}.` } };
   const next = build(s, { t: 'onLine', line: s.ids.line.get(l.id)!, u, src: mode.kind }, nextName(s));
   return { state: bump(next.state), op: 'point' };
 }
@@ -865,7 +875,14 @@ function concealed(s: FigureState, m: Measured): false | 'asked' | 'kind' {
   const onGiven = s.doc.base.k === 'given';
   // đổi hình thì vật máy chủ ghi ẩn vẫn nhận ra theo tên đỉnh trên hình của đề
   const home = onGiven ? null : named((n) => s.home.points.find((p) => p.name === n)?.pos);
-  return lockReason(s.base.conceal, m.kind, geo, home, { now: s.base.surfaces, home: s.home.surfaces }, onGiven);
+  const why = (g: GeoMeasure | null, h: GeoMeasure | null) =>
+    lockReason(s.base.conceal, m.kind, g, h, { now: s.base.surfaces, home: s.home.surfaces }, onGiven);
+  const own = why(geo, home);
+  if (own || m.kind !== 'length' || m.ref || m.draw.kind !== 'segment' || geo) return own;
+  // bán kính: đoạn từ tâm ra một điểm có tên trên đường tròn, mặt cầu là chính đại lượng đó
+  const o = m.draw.a;
+  const onIt = allPoints(s).filter((q) => Math.abs(dist(q.pos, o) - m.value) < 1e-6 * Math.max(1, s.base.radius));
+  return onIt.some((q) => why({ kind: 'len', a: o, b: q.pos }, null) === 'asked') && 'asked';
 }
 
 function finishMeasure(s: FigureState, ref: Meas): Outcome {
@@ -1201,7 +1218,7 @@ export function addBuild(s: FigureState, def: Def, opt: BuildOptions = {}): Outc
     }
     const r = res.get(made.id)!;
     if (!r.ok) return { why: r.why };
-    if (r.v.kind === 'point') {
+    if (r.v.kind === 'point' && !mute(cur)) {
       const at = existingAt(cur, r.v.pos);
       if (at) {
         existing = at.name;
