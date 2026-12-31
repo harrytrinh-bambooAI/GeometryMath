@@ -1,5 +1,5 @@
-# Soát UI/UX video "Hình 3D đầy đủ" (bản nháp draft-v0) · K-GEOEX58
-Phiên bản: v1.00 · 2027-01-01
+# Soát UI/UX video "Hình 3D đầy đủ" (draft-v0 · K-GEOEX58; bản cuối v1.00 · K-GEOEX59)
+Phiên bản: v1.01 · 2027-01-01
 
 Người soát: (Designer) Dom. Bản soát: `draft-v0.mp4` + `draft-v0.srt` (15:40, 1440×1192, 25 fps, tiếng −17,9 LUFS).
 Đối chiếu: kịch bản `artifacts/GEO/work/hinh3d/DEMO-3D-KICH-BAN.md` v1.00.
@@ -7,6 +7,74 @@ Người soát: (Designer) Dom. Bản soát: `draft-v0.mp4` + `draft-v0.srt` (15
 - `E/sheet/s01..s12.jpg`: tờ khung 5 giây một ảnh (16 ảnh / tờ, tờ k bắt đầu ở giây 80·(k−1)).
 - `E/ev/tNNN.jpg`: khung đầy đủ ở giây NNN; `E/ev/q1..q4.jpg`: ghép 4 khung; `E/ev/r662.jpg`, `E/ev/r762.jpg`: khung từng giây quanh 11:02 và 12:42.
 - `E/sil.txt`: kết quả dò lặng (`silencedetect n=-35dB d=0.4`), đã đối chiếu với giờ từng câu trong .srt.
+
+## Soát bản cuối (K-GEOEX59)
+
+Bản soát: `Video/GEO-demo/GEO-demo-4-hinh-3D-day-du-v1.00.mp4` + `.srt` (13:59,7 · 1920×1080 · 25 fps · tiếng −17,9 LUFS · 93 câu).
+Ảnh bằng chứng (không vào git): `E2 = /Users/harry/.claude/jobs/74cc88b7/tmp/dom-ex59/`
+- `E2/sheet/s01..s11.jpg`: tờ khung 4 giây một ảnh (20 ảnh / tờ, 4 cột × 5 hàng, tờ k bắt đầu ở giây 80·(k−1)).
+- `E2/ev/rNNN.jpg`: khung từng giây bắt đầu từ giây NNN (r124: 02:04–02:35 · r309: 05:09–05:16 · r362: 06:02–06:25 · r435: 07:15–07:24 · r603: 10:03–10:22 · r668: 11:08–11:23); `E2/ev/q543.jpg`, `E2/ev/f547.jpg`: mặt cắt nghiêng 09:03–09:07; `E2/ev/t376.jpg`: phóng đường cao SH 06:16.
+- `E2/sil.txt`: dò lặng (`silencedetect n=-35dB d=0.4`), đã so với giờ từng câu trong .srt bằng script.
+
+### Kết luận: CHƯA ĐẠT (chỉ còn hậu kỳ, không cần quay lại)
+
+Cả **6 lỗi chặn đã hết**: giao điểm AD, BC hiện ngoài đáy (07:52); nghiêng mặt cắt có lời mới khớp hình (09:00–09:07); góc hai mặt 63,4° (09:56); nhị diện [A, BC, S] = 63,4° giữ 3 s (10:12–10:14); cầu nội tiếp có hình + khung đỏ (11:19–11:21); giao tuyến Oxyz với (P) x = 1 ra đường thẳng d (13:08). Khung 1920×1080, cột chữ bên phải, thẻ mục, đuôi video đều tốt.
+Chưa đạt vì tiêu chí trọng tâm **hình khớp lời** còn sai ở 4 chỗ: câu đọc chạy trước hình 2–7 s, nên lúc nghe "Hình nón…" người xem vẫn thấy hình lập phương (02:07–02:10), lúc nghe "mặt cầu nội tiếp" lại thấy cầu ngoại tiếp (11:12–11:16). Thêm 2 bước (trung tuyến, đường cao) lời nói có kết quả mà hình không chỉ ra. Sửa được ở hậu kỳ (dời câu / giữ khung / thêm khung đỏ), ước ~30 phút. Sửa xong thì gửi Harry được, không cần soát lại toàn bộ, chỉ xem lại 6 chỗ ở bảng dưới.
+
+### Đối chiếu 25 lỗi của draft-v0
+
+| # cũ | Mức cũ | Bản cuối | Ghi chú / bằng chứng |
+|---|---|---|---|
+| 1 Giao điểm | chặn | Hết | Điểm cắt nằm ngoài đáy, khung đỏ "Giao điểm của AD và BC" (07:52, `s06` hàng 5) |
+| 2 Nghiêng mặt cắt | chặn | Hết | Lời đổi thành "hình thiết diện và tỉ lệ hai phần đổi theo", khớp hình; phụ đề tắt khi lời hết. Còn nhỏ: xem M5 |
+| 3 Góc hai mặt | chặn | Hết | "góc ((ABCD), (SBC)) = 63,4°" + khung đỏ (09:56, `s08` hàng 3) |
+| 4 Nhị diện | chặn | Hết | "góc [A, BC, S] = 63,4°" giữ 10:12–10:14 (`r603`) |
+| 5 Cầu nội tiếp | chặn | Hết, nhưng lệch lời | Cầu nội tiếp hiện 11:19–11:21 có khung đỏ; lời thì đọc từ 11:12 trên cầu ngoại tiếp: xem M2 |
+| 6 Giao tuyến Oxyz | chặn | Hết | (P) x = 1 cắt (ABC), hiện đường d (13:08, `s10` hàng 5). Còn nhỏ: xem M7 |
+| 7 Tứ diện mất đỉnh | nên sửa | Hết | Đủ 4 đỉnh, khung "Tứ diện: 4 mặt tam giác" (01:24) |
+| 8 SA dạng căn | nên sửa | Hết | Lời đổi "Độ dài hiện ngay dưới hình", khung đỏ "SA = 2,45" |
+| 9 Đường tròn ngoại tiếp | nên sửa | Hết | Hiện 06:19–06:24 (~5 s) |
+| 10 Vuông góc chung | nên sửa | Hết | Khung "Đoạn vuông góc chung" giữ 07:20–07:24 (`r435`) |
+| 11 Nhìn thẳng | nên sửa | Hết | Khung nút + "Mặt hiện đúng hình dạng thật" 05:14–05:16 (`r309`) |
+| 12 Hoàn tác / Làm lại | nên sửa | Hết | Khung "Hoàn tác: lùi 2 bước", "Làm lại: hiện trở lại" (`s09` hàng 4) |
+| 13 Đổi tên | nên sửa | Hết | "Tên mới: I" (12:00) |
+| 14 Khung 1440×1192 | nên sửa | Hết | 1920×1080 |
+| 15 Đáy app bị che | nên sửa | Hết | Không còn dải phụ đề đè app; thanh công cụ dưới đọc đủ |
+| 16 Kết quả Oxyz nhỏ | nên sửa | Phần lớn hết | Khung đỏ "d(D, (ABC)) = 4", ô phóng to "Mặt cầu (S)"; còn giao tuyến, mặt tiếp xúc không khung: M7 |
+| 17 Bán kính / mặt (SAC) | nên sửa | Hết | Lời bỏ "bán kính"; khung "Mặt cầu ngoại tiếp, có tâm", "Mặt phẳng (SAC)" |
+| 18 Trang cuộn | nhỏ | Hết | |
+| 19 Lục giác | nhỏ | Hết | Nhưng câu "Đổi đáy thành hình thoi" lại chạy trước: M1 |
+| 20 Nhìn từ trước | nhỏ | Hết | |
+| 21 Chia tỉ lệ | nhỏ | Còn | Không khung đỏ vào điểm N chia SC 1:2 (05:39–05:44) |
+| 22 Trung tuyến | nhỏ | Lời đã sửa, hình chưa | Xem M3 |
+| 23 Nhãn demo đè "Đăng xuất" | nhỏ | Còn | Lỗi giao diện chế độ demo, ngoài phạm vi video |
+| 24 Đuôi cụt | nhỏ | Hết | Thẻ tổng kết giữ 4,3 s sau câu cuối |
+| 25 Lặng dài | nhỏ | Hết | Còn 12 khoảng ≥ 7 s (cũ 18), dài nhất 11,8 s lúc gõ toạ độ 12:23: chấp nhận vì đang có thao tác gõ |
+
+### Lỗi còn lại
+
+| # | Thời điểm | Mục | Mức | Mô tả | Cách sửa | Ảnh |
+|---|---|---|---|---|---|---|
+| M1 | 02:07–02:10 · 02:20–02:22 · 02:32–02:36 · 03:03–03:07 | 1, 2 | nên sửa (hình khớp lời) | Câu đọc chạy trước hình: "Hình nón…" đi với hình lập phương 3 s; "Hình trụ…" với hình nón ~2 s; "Và hình cầu…" với hình trụ ~4 s; "Đổi đáy thành hình thoi" với đáy vuông ~3 s. Khi hình mới hiện ra thì câu đã gần hết. | Hậu kỳ: dời 4 câu (12, 13, 14, 17) chậm lại đến lúc hình mới hiện (~+3 s), hoặc cắt bớt đoạn mở bảng chọn hình trước câu. | `E2/ev/r124.jpg` (hàng 1–2: 02:07–02:09 chữ "Hình nón" + lập phương), `E2/sheet/s02.jpg`, `E2/sheet/s03.jpg` (hàng 2) |
+| M2 | 11:12–11:21 | 9 · Cầu nội tiếp | nên sửa (hình khớp lời) | Câu "Hoặc mặt cầu nội tiếp…" đọc 11:12–11:16 trong khi màn hình vẫn là cầu ngoại tiếp, rồi Làm lại; cầu nội tiếp hiện 11:19 khi không còn lời. | Hậu kỳ: dời câu 73 sang ~11:18, hoặc cắt 11:12–11:18 (đoạn Làm lại + chọn) để câu rơi đúng lúc cầu nội tiếp hiện; giữ hình đến thẻ mục 10. | `E2/ev/r668.jpg` |
+| M3 | 05:56–06:06 | 4 · Trung tuyến | nên sửa (hình khớp lời) | Lời nói "chân trung tuyến là trung điểm AC, cũng chính là tâm O" nhưng trung tuyến SO trùng đường cao SO có sẵn nên hình không đổi gì; không có khung đỏ. | Hậu kỳ: khung đỏ + chữ đỏ "Trung tuyến SO, chân là O" ở 06:03–06:06. | `E2/ev/r362.jpg` (hàng 1) |
+| M4 | 06:07–06:16 | 4 · Đường cao SAB | nên sửa (hình khớp lời) | Lời "Hình vẽ thêm ô vuông ở chân" đọc lúc chưa có kết quả; đường cao SH + ô vuông chỉ hiện ~06:16, nhỏ, không khung đỏ, và câu kế đã bắt đầu. | Hậu kỳ: dời câu 37 ~+3 s hoặc giữ khung 06:16 thêm 2 s, khung đỏ vào H và ô vuông. | `E2/ev/r362.jpg` (hàng 2–3), `E2/ev/t376.jpg` |
+| M5 | 09:00–09:07 | 7 · Nghiêng | nhỏ | Nghiêng dọc làm thiết diện MNPQ co thành vệt mỏng sát đỉnh (S ≈ 0,39), khó thấy hình "đổi theo". | Nếu quay lại thì nghiêng ít hơn; không bắt buộc. | `E2/ev/q543.jpg` |
+| M6 | 09:04 | 7 · Nghiêng | nhỏ | App hiện "S = = 0,39" (hai dấu bằng). | Lỗi giao diện, báo Dev FE; ngoài phạm vi video. | `E2/ev/f547.jpg` |
+| M7 | 13:08 · 13:19–13:22 | 11 · Oxyz | nhỏ | Giao tuyến d và mặt tiếp xúc tại A không có khung đỏ / chữ đỏ; phương trình chỉ nằm ở bảng chữ nhỏ bên phải. Khung vẽ Oxyz cắt nửa dưới mặt cầu. | Hậu kỳ: ô phóng to như "Mặt cầu (S)" cho phương trình d. | `E2/sheet/s10.jpg` (hàng 5), `E2/sheet/s11.jpg` |
+| M8 | 05:39–05:44 | 4 · Chia tỉ lệ | nhỏ | Là #21 cũ: không khung đỏ vào điểm N. | Hậu kỳ: chữ đỏ "N chia SC theo 1:2". | `E2/sheet/s05.jpg` (hàng 2) |
+
+Số lỗi: chặn 0 · nên sửa 4 (M1–M4, đều là hình khớp lời) · nhỏ 4 (M5–M8) · ngoài phạm vi video 1 (#23).
+
+### Bị cắt, nhịp, bố cục
+
+- **Tiếng:** 195 đoạn có tiếng, chỉ 1 mẩu 0 s ở cuối tệp nằm ngoài giờ câu; khe ngắn nhất giữa hai câu 0,84 s; không câu nào bị cắt hay chồng. −17,9 LUFS.
+- **Phụ đề / cột chữ:** không tràn mép, tắt khi lời hết (không còn câu cũ đứng 28 s). Không có câu cuối mục nào bị cắt sang thẻ mục kế: mọi câu hết ≥ 1 s trước thẻ.
+- **Chú thích:** khung đỏ nằm trong vùng app, không tràn sang cột chữ (09:07 khung sát mép phải vùng app nhưng chưa tràn).
+- **Nhịp:** thẻ mục giữ ≥ 5 s; kết quả sau thao tác giữ 2–5 s ở mọi bước đã đo (nhị diện 3 s, cầu nội tiếp 3 s, vuông góc chung 4 s, đường tròn 5 s, Số đo 3 s). Chỗ yếu là M1–M4 (lời đi trước hình), không phải thiếu thời gian giữ.
+- **Bố cục 1920×1080:** app ~1370 px bên trái, cột chữ tối ~550 px bên phải, chữ trắng lớn: dễ theo dõi trên máy tính và máy chiếu. Trên điện thoại, chữ trong app (bảng Hình, kết quả Oxyz) vẫn nhỏ; khung đỏ + chữ đỏ đã bù được phần lớn. Khung vẽ có lúc phóng to / thu nhỏ khác nhau giữa các cảnh (cảnh quay ở hai cỡ cửa sổ) nhưng không gây khó theo dõi.
+
+## Soát draft-v0 (v1.00)
 
 ## (a) Kết luận: CHƯA ĐẠT
 
@@ -83,4 +151,5 @@ Tính năng trong bảng kiểm kê của kịch bản nhưng video chưa có: �
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2027-01-01 | +Mục "Soát bản cuối": soát GEO-demo-4-hinh-3D-day-du-v1.00.mp4, 6 lỗi chặn đã hết, còn 4 lỗi hình-lời lệch (hậu kỳ) + 4 nhỏ, kết luận CHƯA ĐẠT | (Designer) Dom |
 | v1.00 | 2027-01-01 | Bản đầu: soát draft-v0, 25 lỗi (6 chặn, 11 nên sửa, 8 nhỏ), kết luận CHƯA ĐẠT | (Designer) Dom |
