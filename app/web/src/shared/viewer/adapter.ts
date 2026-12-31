@@ -116,9 +116,11 @@ export function parseHidden(list: readonly string[] | undefined): HiddenRef[] {
 }
 
 /** Hợp đồng cảnh v1 của E2 (`app/docs/SCENE-CONTRACT.md`) → đầu vào bộ xem. */
-export function fromScene(scene: Scene, problemKey?: string): ViewerSolid {
-  // đề lạ do AI dựng không kèm đại lượng hỏi: không biết phải giấu gì thì giấu hết khi còn khóa
-  const hidden = scene.coordSource === 'ai' && !scene.hiddenMeasures.length ? ['ask:unknown'] : scene.hiddenMeasures;
+export function fromScene(scene: Scene, problemKey?: string, { aiDescribed = false } = {}): ViewerSolid {
+  // PO-91: bài tự học AI mô tả (`aiDescribed`) không tin đại lượng hỏi AI khai, còn khóa thì giấu hết.
+  // Đề lạ do AI dựng không kèm đại lượng hỏi: không biết phải giấu gì thì cũng giấu hết.
+  const all = aiDescribed || (scene.coordSource === 'ai' && !scene.hiddenMeasures.length);
+  const hidden = all ? [...scene.hiddenMeasures, 'ask:unknown'] : scene.hiddenMeasures;
   const points = scene.points.map((p) => ({ name: p.name, pos: [p.x, p.y, p.z] as Vec3 }));
   const circles: NonNullable<ViewerSolid['circles']> = [];
   for (const [i, sf] of scene.surfaces.entries()) {

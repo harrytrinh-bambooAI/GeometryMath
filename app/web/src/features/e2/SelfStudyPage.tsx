@@ -12,6 +12,7 @@ import { LectureProvider } from '../e4/Lecture.tsx';
 import { useHelp } from '../e4/useHelp.ts';
 import { e2Api } from './api.ts';
 import { SceneFrame } from './SceneFrame.tsx';
+import { useLockState } from '../e3/useWorkspace.ts';
 import { MSG_19, parseParam } from './sceneMath.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { h3dEnabled } from '../../shared/viewer/h3dFlag.ts';
@@ -304,6 +305,7 @@ export function SelfStudyResultPage() {
   const [error, setError] = useState<unknown>(null);
   const [tab, setTab] = useState<'hinh' | 'hoi-dap'>('hinh');
   const help = useHelp(id);
+  const locked = useLockState(id, true) !== 'open'; // chưa có trả lời thì coi là khóa
 
   useEffect(() => {
     let alive = true;
@@ -354,7 +356,7 @@ export function SelfStudyResultPage() {
         </Link>
       </p>
       {tab === 'hinh' ? (
-        <SceneFrame scene={data.scene} />
+        <SceneFrame scene={data.scene} locked={locked} />
       ) : (
         <section className="card" data-testid={tid('e2', 'qa')}>
           <LectureProvider>

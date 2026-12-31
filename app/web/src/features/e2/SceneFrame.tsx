@@ -27,7 +27,8 @@ function circle(center: number[], r: number, n = 48): Pt3[] {
   return out;
 }
 
-export function SceneFrame({ scene, testId = tid('e2', 'scene') }: { scene: Scene; testId?: string }) {
+/** `locked` chỉ truyền cho bài tự học AI mô tả (PO-91): còn khóa thì giấu mọi độ dài, mở rồi thì hiện hết. */
+export function SceneFrame({ scene, testId = tid('e2', 'scene'), locked }: { scene: Scene; testId?: string; locked?: boolean }) {
   const [view, setView] = useState({ yaw: 25, pitch: 20 });
   const drag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null);
   const [mp, setMp] = useState('');
@@ -92,7 +93,7 @@ export function SceneFrame({ scene, testId = tid('e2', 'scene') }: { scene: Scen
   const names = scene.points.map((p) => p.name);
   const measured =
     mp && mq && mp !== mq
-      ? lengthHidden(scene, mp, mq)
+      ? (locked ?? lengthHidden(scene, mp, mq))
         ? `${mp}${mq}: ẩn tới khi mở lời giải`
         : `${mp}${mq} = ${fmtNum(lengthOf(scene, mp, mq))}${scene.unit === 'cm' ? ' cm' : ''}`
       : '';
