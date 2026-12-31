@@ -2,10 +2,11 @@
 import { MSG } from './library/logic.ts';
 
 /**
- * Chép luật `ExamPaperService.FIGURE` của máy chủ (đề trả về chưa có cờ). Máy chủ vẫn là cổng chặn lúc giao (409
+ * Chép luật `content.api.FigureMention` của máy chủ (đề trả về chưa có cờ). Máy chủ vẫn là cổng chặn lúc giao (409
  * HAS_FIGURE); đổi luật bên đó thì đổi cả ở đây.
  */
-const FIGURE = /\\includegraphics|\\begin\{tikzpicture\}|<svg|<img|!\[|hình (vẽ|bên|dưới|sau|trên)/iu;
+const FIGURE =
+  /\\includegraphics|\\begin\{tikzpicture\}|<svg|<img|!\[|hình (vẽ|bên|dưới|trên)|(?<!hình nào trong các )hình sau|hình minh ho[aạ] sơ đồ/iu;
 const GIVABLE = ['tn4', 'dung-sai', 'tra-loi-ngan'];
 
 /** Phần của câu trong đề (`QuestionDto`) mà luật này đọc; khai riêng để ca `node --test` không kéo theo lớp gọi mạng. */

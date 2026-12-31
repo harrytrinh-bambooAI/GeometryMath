@@ -26,3 +26,9 @@ test('hình ở phương án, ở ý đúng / sai, ảnh nhúng, chữ hoa: đ�
   ];
   assert.deepEqual(paperWarnings(figure), ['Bản này chưa phát được hình. Đề có câu cần hình: câu 1, câu 2, câu 3, câu 4.']);
 });
+
+test('như máy chủ: "hình nào trong các hình sau" (phương án là tên hình) giao được; "hình minh hoạ sơ đồ" thì không', () => {
+  assert.deepEqual(paperWarnings([q(1, { de_bai: 'Hình nào trong các hình sau là hình chóp?' })]), []);
+  assert.equal(paperWarnings([q(1, { de_bai: 'Hình minh họa sơ đồ sân.' })]).length, 1);
+  assert.equal(paperWarnings([q(1, { de_bai: 'Cho các hình sau.' })]).length, 1);
+});
