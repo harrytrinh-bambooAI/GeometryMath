@@ -1,0 +1,48 @@
+package vn.geo.server.quiz.internal.web;
+
+import java.util.UUID;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import vn.geo.server.common.web.NoStore;
+import vn.geo.server.quiz.internal.service.QuizAssignService;
+import vn.geo.server.quiz.internal.service.QuizAssignService.AssignInput;
+import vn.geo.server.quiz.internal.service.QuizAssignService.TeacherQuiz;
+import vn.geo.server.quiz.internal.service.QuizAssignService.TeacherQuizList;
+
+/** Giáo viên giao đề trắc nghiệm (US-DT-B01). Sau cờ làm đề: tắt thì 404. */
+@RestController
+@ConditionalOnProperty(name = "geo.dethi.quiz.enabled", havingValue = "true")
+public class QuizTeacherController {
+
+  private final QuizAssignService service;
+
+  public QuizTeacherController(QuizAssignService service) {
+    this.service = service;
+  }
+
+  @NoStore
+  @PostMapping("/api/v1/teacher/quizzes")
+  @ResponseStatus(HttpStatus.CREATED)
+  public TeacherQuiz create(@RequestBody(required = false) AssignInput body) {
+    return service.create(body);
+  }
+
+  @NoStore
+  @GetMapping("/api/v1/teacher/quizzes")
+  public TeacherQuizList list(@RequestParam(required = false) UUID classId) {
+    return service.list(classId);
+  }
+
+  @NoStore
+  @GetMapping("/api/v1/teacher/quizzes/{id}")
+  public TeacherQuiz one(@PathVariable UUID id) {
+    return service.get(id);
+  }
+}

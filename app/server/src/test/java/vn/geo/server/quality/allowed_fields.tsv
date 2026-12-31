@@ -2061,3 +2061,27 @@ api	api	solutionOrigin	Lời giải chia bước của kho bài, chỉ giáo vi�
 api	api	solutionParts	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
 api	api	sourcePage	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
 api	api	versionKey	Lời giải chia bước của kho bài, chỉ giáo viên đọc (SOL-S1, K-GEOSOL57)	PO-65
+db	quiz_assignment	id	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	org_id	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	teacher_id	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	class_id	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	exam_set_id	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	exam_code	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	title	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	paper	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	question_count	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	total_points	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	open_at	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	due_at	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	duration_min	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	release_at	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	release_chosen_at	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	first_released_at	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	created_at	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_assignment	updated_at	Bài giao đề trắc nghiệm: lớp, bản chụp đề, giờ mở, hạn, số phút, giờ công bố (US-DT-B01, K-GEOEX10)	PO-86
+api	api	examSetId	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86
+api	api	examCode	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86
+api	api	openAt	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86
+api	api	durationMinutes	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86
+api	api	confirmSharedPaper	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86
+api	api	totalPoints	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86

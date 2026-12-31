@@ -101,6 +101,8 @@ class ArchitectureTest {
               "vn.geo.server.exam..",
               "vn.geo.server.assessment..",
               "vn.geo.server.aigrade..",
+              // --- K-GEOEX10 (đề thi bản 1) ---
+              "vn.geo.server.quiz..",
               // --- T-261128-52 (S5-E2) ---
               // --- T-261128-53 (S5-E1) ---
               // --- T-261128-54 (S5-E1, S5-E2 xuất) ---

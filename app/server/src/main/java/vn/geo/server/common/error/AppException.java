@@ -48,6 +48,12 @@ public class AppException extends RuntimeException {
         List.of(new ApiError.FieldIssue(field, message)));
   }
 
+  /** CONFLICT kèm lý do máy đọc được: details[0] = (ô liên quan, mã lý do). */
+  public static AppException conflict(String message, String field, String issue) {
+    return new AppException(
+        ErrorCode.CONFLICT, message, null, null, List.of(new ApiError.FieldIssue(field, issue)));
+  }
+
   /** 429 kèm Retry-After và câu thông điệp riêng. */
   public static AppException rateLimited(Duration retryAfter, String message) {
     return new AppException(ErrorCode.RATE_LIMITED, message, null, retryAfter);
