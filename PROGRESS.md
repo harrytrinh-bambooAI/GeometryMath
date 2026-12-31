@@ -1,4 +1,9 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 31/12/2026 18:3x
+- XONG thêm: K-GEOEX16 Hank F5 (+PO-96, PO-88), K-GEOH3D82 Mason (PO-97 câu báo), K-GEOEX22 Heather T1 (UX v1.03), K-GEOEX24 Mia (PO-98…100, UX v1.04, M1-STORY v1.07). K-GEOEX19 Justin chờ (xong a,b,e,f 1cac2e8e; PO-93, C13 sang B2/B3; make verify chờ Ben).
+- ĐANG CHẠY: K-GEOEX20 Ben (chuỗi đỏ IT), K-GEOEX23 Justin (B11 + PO-97 máy chủ), K-GEOEX21 Hank (F6, dữ liệu tạm), K-GEOH3D83 Mason (TC-S2E3-008 + chọn mặt che).
+- KẾ: Ben xanh → full.sh trên bản sạch HEAD → đẩy nhánh; B2–B4 + PO-93 + C13 (Justin); F1/F2 (FE); BA/QC/Ben cho sửa nháp (inbox).
+
 ## CẬP NHẬT 31/12/2026 17:2x
 - Verify trọn bản sạch 002f3e2f (16:44): đơn vị 704/704; tích hợp 558 ca, 16 sai + 196 lỗi DÂY CHUYỀN từ LegoImportTimeoutIT (PG cắt kết nối idle-in-transaction 16:43:23) → K-GEOEX20 Ben gỡ (cổng 55449/6509). CHƯA đẩy nhánh.
 - XONG: K-GEOEX17 Alice (TC-M1 127 ca, phủ 81/81), K-GEOEX18 Mia (PO-92…96), K-GEOH3D80 Mason (PO-91 ở web, viewer 483/483, web-build xanh).
