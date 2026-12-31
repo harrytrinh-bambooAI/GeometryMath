@@ -33,6 +33,9 @@ async function open(page: Page, name: string, { asked, locked = true }: { asked?
 // PO-91: danh sách ẩn như máy chủ gửi khi AI khai cạnh bên (không kèm ask:unknown)
 const B06_ASKED = ['len:A-A′', 'len:B-B′', 'len:C-C′', 'vol:x'];
 
+// PO-97: đúng nguyên văn câu PO chốt
+const KEPT = 'Số đo của bài này được giữ kín đến khi lời giải mở. Số đề cho em đọc ở đề bài.';
+
 const screenOf = (page: Page) => page.getByTestId('e3-workspace');
 
 test('X1: trung điểm M của BC rồi đo góc SMO không ra 59°', async ({ page }) => {
@@ -44,7 +47,7 @@ test('X1: trung điểm M của BC rồi đo góc SMO không ra 59°', async ({ 
   await page.getByTestId('viewer-picked-0').click(); // M vừa dựng đang được chọn: bỏ để chọn đúng thứ tự S, M, O
   for (const n of ['S', m, 'O']) await tapPoint(page, n);
   await page.getByTestId('viewer-tool-angle').click();
-  await expect(toast(page)).toContainText('giữ kín');
+  await expect(toast(page)).toContainText(KEPT);
   await expect(screenOf(page)).not.toContainText('59°');
 });
 
@@ -78,7 +81,7 @@ async function halfAA(page: Page) {
 test('B06: trung điểm AA′ rồi đo nửa cạnh không ra 6,5', async ({ page }) => {
   await open(page, 'B06', { asked: B06_ASKED });
   await halfAA(page);
-  await expect(toast(page)).toContainText('giữ kín');
+  await expect(toast(page)).toContainText(KEPT);
   await expect(screenOf(page)).not.toContainText('6,5');
 });
 
@@ -92,7 +95,7 @@ test('X1, AI khai sai loại đại lượng hỏi: góc SAO vẫn giữ kín', 
   await open(page, 'X1', { asked: ['dpp:O|S-B-C'] });
   for (const n of ['S', 'A', 'O']) await tapPoint(page, n);
   await page.getByTestId('viewer-tool-angle').click();
-  await expect(toast(page)).toContainText('giữ kín');
+  await expect(toast(page)).toContainText(KEPT);
   await expect(screenOf(page)).not.toContainText('49,7°');
 });
 

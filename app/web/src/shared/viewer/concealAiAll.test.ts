@@ -71,3 +71,9 @@ test('đề kho (không đánh dấu) giữ luật cũ: đại lượng khác lo
   const m = last(addMeasure(s, { kind: 'angle', x: s.ids.face.get('ABCD')!, y: s.ids.face.get('SBC')! }).state.measures);
   assert.equal(m.text, '59°');
 });
+
+test('PO-97: còn khoá, đo trên bài AI mô tả báo đúng câu PO chốt, kể cả khi AI khai đúng', () => {
+  const s = initialState(fromScene({ ...SCENES.X1!, hiddenMeasures: ['dff:A-B-C-D|S-B-C'] }, undefined, { aiDescribed: true }), 'locked');
+  const said = applyTap(applyTap(s, 'length', P('S')).state, 'length', P('O')).notice?.text;
+  assert.equal(said, 'Số đo của bài này được giữ kín đến khi lời giải mở. Số đề cho em đọc ở đề bài.');
+});

@@ -92,7 +92,7 @@ test('mục không hiểu hoặc trỏ tới điểm không có: khi khóa ẩn 
     const s = locked(HKG01, entry);
     const out = applyTap(taps(s, 'length', P('A')), 'length', P('B'));
     assert.ok(hidden(last(out.state)), entry);
-    assert.match(out.notice!.text, /đại lượng đề hỏi/);
+    assert.match(out.notice!.text, /giữ kín đến khi lời giải mở/); // PO-97 đổi câu
     assert.ok(hidden(angle(s, 'S', 'A', 'D')), entry);
     assert.equal(angle(setLock(s, 'open'), 'S', 'A', 'D').text, '90°');
   }

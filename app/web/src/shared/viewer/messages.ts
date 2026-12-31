@@ -21,7 +21,7 @@ export const VIEWER_TEXT = {
         : length
           ? 'Độ dài đang khoá để em tự tính. Em vẫn đo được góc.'
           : 'Lời giải còn khoá nên số này chưa hiện.',
-  unknownAsked: 'Chưa xác định được đại lượng đề hỏi nên số đo được giữ kín đến khi lời giải mở.',
+  unknownAsked: 'Số đo của bài này được giữ kín đến khi lời giải mở. Số đề cho em đọc ở đề bài.',
   parallel: 'Hai đường thẳng này song song nên không có giao điểm.',
   pickTwoPoints: 'Chạm điểm thứ hai để vẽ đoạn, hoặc chạm hai đường để tìm giao điểm.',
   pickLine: 'Chạm một cạnh hoặc đoạn để thêm điểm trên đó.',
