@@ -1,4 +1,12 @@
-# PROGRESS · GeometryMath (GEO) · cập nhật 30/12/2026 15:11
+# PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## LÀM TIẾP TỪ ĐÂY · 31/12/2026 14:11 (dừng để Harry khởi động lại máy, H-37)
+- Vì sao dừng: bộ nhớ tràn 59/60 GB (coreaudiod 39 GB, fseventsd 35 GB), đĩa có lúc còn 732 MB; kiểm máy chủ quá giờ hàng loạt (L-44). KHOÁ API cũ báo 401: không gọi AI tới khi Harry báo đã đổi (H-35).
+- KIỂM trên 94cc7d19 (bản sạch, phiên chính tự chạy): đơn vị 537/538 (1 bỏ qua), web 724/724 + dựng bản, bộ xem 476/476, tích hợp nhóm đề thi 29/29. Nhóm 2: 57 ca, 10 lỗi quá giờ; nhóm 3: 115 ca, 8 lỗi chưa soát; nhóm Lego, s2, s3, s5 CHƯA chạy. CHƯA đẩy nhánh (đã đẩy tới b0bd9ed4).
+- XONG MÃ, chờ nhận: K-GEOH3D75 Will, K-GEOH3D78 Mason, K-GEOEX10 Justin (B1 B7 B8), K-GEOEX12 Hank (F3 F4), K-GEOEX15 Ben (B6, 77c16125 + d68264f2; phiên chính chưa chạy lại được vì hết đĩa).
+- DỞ: K-GEOEX14 Justin (B5 B9, hợp đồng API-M1 v1.02 da954b9b), K-GEOH3D79 Helen (AI giả lập). Xem .claude/progress/justin-ex14.md, helen-h79.md.
+- BƯỚC KẾ: (1) `sysctl vm.swapusage`, `df -h`; `cd app && make up`; (2) `env -u GEO_AI_API_KEY make verify` một lượt trên bản sạch của HEAD, rồi e2e dethi + s2e3 + s5e3 + h3d; (3) xanh thì đóng thẻ, quét khoá, đẩy nhánh; (4) giao Justin làm nốt B9, Hank theo brief K-GEOEX16 (F5 + nút Nộp bài theo PO-88), QC viết Q1 Q2; (5) có khoá mới: Helen thử AI thật; (6) chặn giao 35 câu ngân hàng sai mũ (H-38).
+- Lỗi đã biết: TC-S2E3-008 đỏ cả khi tắt màn 3D; nút "Nộp bài" tô đậm ở mọi câu; brief nằm ở thư mục tmp của job, chép ở .claude/progress/briefs-3112/.
+
 ## HÌNH 3D, bản gọn · 31/12/2026 02:57 (đọc mục này trước; dòng dài bên dưới là lịch sử)
 - Nhánh worktree-geo-input-lego, đẩy lại 31/12 sau 4ec557fe (xem git ls-remote). Mọi thứ sau cờ `geo.h3d`, mặc định tắt; Harry duyệt mới bật.
 - XONG 31/12: K-51…K-61, K-63 (trau chuốt, luật khoá theo loại TECH v1.08, thử lách lần 5 và 6 LACH v1.05, soát giao diện SOAT-UX v1.01, lỗi chạm, L1 L2 L3 L7, cờ tắt về như cũ d469432f, Oxyz dựng 2–4 điểm c60e4c48). Viewer 434/434 trên bản sạch 51c4b221.
