@@ -1,4 +1,10 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 31/12/2026 23:0x (hết hạn mức, dừng)
+- XONG thêm: EX45 Justin (version, can_hinh, tên NFC; kho 2.191; 67babbf8 6d947d1f), EX46/49 Hank (web PO-141/142/146; INT F1/F2 máy chủ thật bật 28/28 tắt 4/4), EX47/50 Alice (TC-M1 v1.07, 231 ca, 124/124), EX48/51 Mia (PO-148…152).
+- VERIFY TRỌN bản sạch 6d947d1f: đơn vị 726/726, IT 607 có 4 đỏ (AllowedFieldsS3E5IT ×3, ConfigIT ×1) → KHÔNG đẩy; nhánh trên git vẫn 937254e7. Xem inbox 'Việc GẤP'.
+- ĐANG DỞ: EX52 Justin (luật hình PO-151, đếm kho, API-M1 v1.09) có thể bị cắt giữa chừng: kiểm `git status` + .claude/progress/justin-ex52.md.
+- KẾ: sửa 4 ca đỏ → verify trọn lại → quét → đẩy; Alice cập nhật số kho sau EX52; Hank chạy lại e2e thật sau luật hình. H-35 khoá AI: đã hỏi Harry 22:5x, chưa trả lời; không gọi AI.
+
 ## CẬP NHẬT 31/12/2026 21:0x
 - XONG: EX36 Justin B2–B4 + B4b + lời giải ở kết quả, V900 (96a1a3a7 10124e69; đơn vị 716/716; IT chưa có lượt xanh trọn: 8 đỏ = 4 kỳ vọng sai đã sửa + 4 LegoSaveIT quá trần tải, chạy lại 39/39); EX37/39 Hank (INT F6/F7, soát web, chặn vai /gv; web-build 779/779); EX38 Ben soát (đẩy được; bắt V898<V899, L-48); EX40/43 Mia PO-141…147; EX41/44 Alice TC-M1 v1.05 (196+32 ca, 124/124); EX42 Celine M1-STORY v1.12.
 - ĐANG CHẠY: EX45 Justin (version, can_hinh, đếm tên, thứ tự lỗi grade), EX46 Hank (web tương ứng), EX47 Alice (dọn TC theo PO-145…147).
