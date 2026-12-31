@@ -60,6 +60,7 @@ test('@TC-S2E7-004 che lời giải ẩn tất cả, bỏ che hiện lại đún
 });
 
 test('@TC-S2E7-005 xoay hình, đo, thêm đường phụ thì hình đổi ngay', async ({ page, request }, info) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0')); // K-GEOH3D75: ca của màn cũ (đường tắt)
   const s = await present(page, request, info, 5);
   await waitScene(page);
   const yaw0 = (await snap(page)).camera.yaw;

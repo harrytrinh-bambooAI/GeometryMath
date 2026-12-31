@@ -1,6 +1,11 @@
 import { expect, test } from '../../support/fixtures.ts';
 import { drag, e3Lane, pinch, gotoWorkspace, laneProgressE3, signInE3Student, snap, tapEdge, tool } from './e3.ts';
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: h3d.ui.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 /**
  * TC-GEO-0309 (US-GEO-301-FC2; BR-GEO-144) bằng thao tác THẬT trên trình duyệt (soát E3 #4: bản API cũ không xoay gì
  * nên luôn đúng). Làn E3 riêng (k = 5 / 6, chạy lại +6; QF-E3-D01) thay cho Hà ở BG-1 để không lẫn số đếm với

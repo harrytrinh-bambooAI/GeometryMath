@@ -5,6 +5,8 @@ import { expect, test } from '../../support/fixtures.ts';
 for (const [width, height] of [[1366, 768], [390, 844]] as const) {
   test(`hình mẫu ở ${width}: đang tải có câu báo, lỗi mạng có nút thử lại; đầu trang một dòng`, async ({ page, request }) => {
     await page.setViewportSize({ width, height });
+    // K-GEOH3D75: nửa đầu là màn cũ (đường tắt), nửa sau đổi sang '1'
+    await page.addInitScript(() => localStorage.getItem('geo.h3d') ?? localStorage.setItem('geo.h3d', '0'));
     await signInPage(page, request, 'F-GEO-020', '11A1');
     let release!: () => void;
     const held = new Promise<void>((r) => (release = r));

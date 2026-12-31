@@ -15,6 +15,11 @@ async function drawSegment(page: Page, a: string, b: string) {
   await expect.poll(async () => Boolean(await seg(page, a, b))).toBe(true);
 }
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: h3d.ui, h3d-stage2.ui.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 test('Chạm chọn một cạnh @TC-GEO-0310', async ({ page, request }) => {
   await openWorkspace(page, request);
   await tool(page, 'select');

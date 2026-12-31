@@ -150,6 +150,7 @@ test('Vào màn khám phá từ "Tự khám phá" của Bài của em @TC-GEO-04
 });
 
 test('"Mở chế độ tự học" @TC-GEO-0416', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0')); // K-GEOH3D75: ca của màn cũ (đường tắt)
   const an = await student(request);
   await signIn(page, an, 'An');
   await page.goto('/hs/bai-cua-em');
@@ -161,6 +162,7 @@ test('"Mở chế độ tự học" @TC-GEO-0416', async ({ page, request }) => 
 });
 
 test('Màn khám phá không có gợi ý, lời giải, hỏi đáp @TC-GEO-0417', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0')); // K-GEOH3D75: ca của màn cũ (đường tắt)
   const an = await student(request);
   await signIn(page, an, 'An');
   await page.goto('/hs/kham-pha/box');

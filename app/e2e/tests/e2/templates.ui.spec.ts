@@ -13,6 +13,11 @@ async function pickCone(page: Page) {
 const params = async (page: Page) =>
   JSON.parse((await page.getByTestId('e2-scene-params').getAttribute('data-params')) ?? '{}') as Record<string, number>;
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: e2/shapes.ui.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 test('Chọn hình mẫu và thấy hình ngay, không gọi AI @TC-GEO-0208', async ({ page, request }, testInfo) => {
   await openSelfStudy(page, request, testInfo);
   const calls = async () =>

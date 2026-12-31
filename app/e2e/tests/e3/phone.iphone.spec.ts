@@ -15,6 +15,11 @@ const visibleTools = async (page: Page) => {
 };
 const box = async (page: Page, testId: string) => (await page.getByTestId(testId).boundingBox())!;
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: h3d-phone.ui, h3d-layout.ui, drag.iphone.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 test('Bố cục điện thoại @TC-GEO-0341', async ({ page, request }) => {
   await openWorkspace(page, request);
   const canvas = await box(page, 'viewer-canvas');

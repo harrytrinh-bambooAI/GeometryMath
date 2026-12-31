@@ -41,6 +41,11 @@ async function expectHidden(page: Page) {
   await expect(await measureChip(page)).not.toContainText(/\d/); // không có số
 }
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: h3d-soat.ui, lock-asked.ui.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 test('Đo độ dài một yếu tố trung gian khi đang khóa @TC-GEO-0331', async ({ page, request }) => {
   await openWorkspace(page, request);
   expect((await snap(page)).lock).toBe('locked');

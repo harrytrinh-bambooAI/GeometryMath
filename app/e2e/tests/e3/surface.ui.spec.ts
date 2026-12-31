@@ -32,6 +32,7 @@ test('Nón r = 3, h = 4: SO nét đứt, chạm thân chọn mặt xung quanh, (
 const H3D = '00000000-0000-7000-8000-0000003d';
 
 test('HKN-08 đang khóa: chạm được mặt phẳng tự dựng (SAC), d(B, (SAC)) không ra số', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0')); // K-GEOH3D75: ca của màn cũ (đường tắt)
   execFileSync(
     'bash',
     ['-c', 'source scripts/env.sh && "$PGBIN/psql" -h 127.0.0.1 -p "$GEO_PG_PORT" -U geo -d geo_e2e -v ON_ERROR_STOP=1 -q -f "$1"', 'h3d', path.resolve(import.meta.dirname, 'data/h3d_lock.sql')],

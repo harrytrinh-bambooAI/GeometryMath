@@ -237,6 +237,7 @@ test('Từ khóa trong lời giải @TC-GEO-0471', async ({ page, request }) => 
 });
 
 test('Đóng hộp bài giảng: về đúng chỗ, điểm M và tiến độ không đổi @TC-GEO-0472', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0')); // K-GEOH3D75: ca của màn cũ (đường tắt)
   await hint1Workspace(page, request);
   await addMidpointSD(page);
   await tab(page, 'hint');

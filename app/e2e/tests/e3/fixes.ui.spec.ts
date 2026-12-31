@@ -37,6 +37,11 @@ async function evidence(page: Page, testInfo: TestInfo, name: string) {
   await testInfo.attach(name, { body: await page.getByTestId('viewer-canvas').screenshot(), contentType: 'image/png' });
 }
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: h3d-polish.ui, h3d-soat.ui.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 test('Tên mặt không lặp chữ @TC-GEO-0347', async ({ page, request }) => {
   await openWorkspace(page, request);
   await tool(page, 'select');

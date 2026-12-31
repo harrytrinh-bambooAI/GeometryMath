@@ -17,6 +17,11 @@ async function ratioOnSD(page: Page, m: string, n: string) {
   await page.getByTestId('viewer-ratio-ok').click();
 }
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: h3d-h66.ui, h3d-soat.ui.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 test('Thêm trung điểm @TC-GEO-0325', async ({ page, request }) => {
   await openWorkspace(page, request);
   expect(await userPoints(page)).toHaveLength(0);

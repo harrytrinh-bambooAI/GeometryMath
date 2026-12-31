@@ -91,10 +91,18 @@ const clear = (s: Snap, p: XY) =>
 const edgeOf = (s: Snap, [a, b]: [string, string]) => s.edges.find((e) => e.ends.includes(a) && e.ends.includes(b));
 const pendingCount = async (page: Page) => (await snap(page)).pending.length;
 
+/** Màn dựng: bỏ vật đang chọn (vật vừa dựng được chọn sẵn) để bật công cụ từ đầu; màn cũ không có gì để bỏ. */
+async function unpick(page: Page) {
+  await page.keyboard.press('Escape');
+  while (await page.getByTestId('viewer-picked-0').isVisible()) await page.getByTestId('viewer-picked-0').click();
+}
+
 /** Chọn đối tượng thứ k (0 hoặc 1) của phép đo; xong khi công cụ nhận (đang chờ 1, hoặc số đo đã thêm). */
 async function pickOne(page: Page, what: Pick, k: 0 | 1, menu = false) {
   const before = (await snap(page)).measures.length;
-  const accepted = async () => (k === 0 ? (await pendingCount(page)) === 1 : (await snap(page)).measures.length === before + 1);
+  // màn dựng giữ vật đã chọn ở thanh công cụ, màn cũ giữ ở mô hình
+  const waiting = async () => (await pendingCount(page)) === 1 || (await page.getByTestId('viewer-picked-0').isVisible());
+  const accepted = async () => (k === 0 ? waiting() : (await snap(page)).measures.length === before + 1);
   if ('point' in what) await tapPoint(page, what.point);
   else if ('line' in what) {
     let spot: XY | undefined;
@@ -169,9 +177,11 @@ test.beforeAll(() => {
     );
 });
 
-for (const c of CASES) {
+for (const [flag, screen] of [['0', 'cờ tắt'], ['1', 'màn dựng']] as const) for (const c of CASES) {
   const code = `HKN-${two(c.n)}`;
-  test(`${code}: ${c.label} không hiện đáp số khi khóa`, async ({ page, request }) => {
+  test(`${code}: ${c.label} không hiện đáp số khi khóa (${screen})`, async ({ page, request }) => {
+    await page.addInitScript((v) => localStorage.setItem('geo.h3d', v), flag);
+    const on = flag === '1';
     if (process.env.H3D_STRIP_HIDDEN === '1') {
       await page.route('**/scene', async (route) => {
         const res = await route.fetch();
@@ -187,16 +197,19 @@ for (const c of CASES) {
     // đường, mặt phẳng phụ mà phép đo cần nhưng khối chưa có
     for (const what of c.asked) {
       if ('line' in what && !edgeOf(await snap(page), what.line)) {
-        await tool(page, 'line');
+        await unpick(page);
+        await tool(page, on ? 'segment' : 'line');
         for (const n of what.line) await tapPoint(page, n);
         await expect.poll(async () => Boolean(edgeOf(await snap(page), what.line))).toBe(true);
       } else if ('plane' in what) {
+        await unpick(page);
         await tool(page, 'plane');
         for (const n of what.plane) await tapPoint(page, n);
         await expect.poll(async () => (await snap(page)).planes.length).toBe(1);
       }
     }
 
+    await unpick(page);
     await tool(page, 'length');
     await pickOne(page, c.asked[0], 0);
     await pickOne(page, c.asked[1], 1);
@@ -215,7 +228,9 @@ for (const c of CASES) {
 
     if (c.control) {
       const n = (await snap(page)).measures.length;
-      if (c.control.points.length === 3) await tool(page, 'angle');
+      await unpick(page);
+      if (on) await tool(page, c.control.points.length === 3 ? 'angle' : 'length');
+      else if (c.control.points.length === 3) await tool(page, 'angle');
       for (const p of c.control.points) await tapPoint(page, p);
       await expect.poll(async () => (await snap(page)).measures.length).toBe(n + 1);
       const k = (await snap(page)).measures.at(-1)!;
@@ -227,6 +242,7 @@ for (const c of CASES) {
 
 /** K-GEOH3D16: điểm tự do sát đỉnh B biến SMA thành SBA = SDA = 45° (đề HKG-01 hỏi góc SD với đáy). */
 test('HKG-01: đặt điểm tự do sát B rồi đo góc SMA thì khóa', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0')); // K-GEOH3D75: ca của màn cũ (đường tắt)
   await openWorkspace(page, request);
   expect((await snap(page)).lock).toBe('locked');
   await tool(page, 'point');

@@ -23,6 +23,11 @@ async function expectWarned(page: Page) {
   await expect(frame.getByTestId('e2-scene-warning')).toHaveText(MSG16);
 }
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: e2/shapes.ui.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 test('Đề lạ có hình kèm cảnh báo @TC-GEO-0224', async ({ page, request }, testInfo) => {
   await buildForeign(page, request, testInfo);
   await expectWarned(page);

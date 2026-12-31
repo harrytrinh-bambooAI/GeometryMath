@@ -13,6 +13,11 @@ const wheel = async (page: import('@playwright/test').Page, dy: number, times = 
   for (let i = 0; i < times; i++) await page.mouse.wheel(0, dy);
 };
 
+// K-GEOH3D75: ca viết cho màn cũ, giữ kiểm đường tắt `geo.h3d = '0'`. Màn mặc định: angles.ui, h3d-layout.ui, h3d-frame.ui.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
+});
+
 test('Kéo để xoay @TC-GEO-0300', async ({ page, request }) => {
   await openWorkspace(page, request);
   const before = await snap(page);
