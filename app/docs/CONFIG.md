@@ -15,6 +15,9 @@ Ngưỡng hiệu năng giữ nhãn "đề xuất" như ở `06_nfr.md`.
 | `maxLifetime` kết nối | 25 phút | `hikari.max-lifetime: 1500000` | ADR-GEO-04 |
 | Phát hiện rò kết nối | 10 giây, chỉ profile `test` | `application-test.yml` | ADR-GEO-04 |
 | JDBC `connectTimeout` / `socketTimeout` | 3 giây / 30 giây (lưới an toàn dưới `statement_timeout`) | URL JDBC | khung mã |
+| Kết nối của Flyway | riêng, ngoài `geo-pool`; cùng địa chỉ, tài khoản với datasource; `lock_timeout` 5 giây, `statement_timeout` 300 giây mỗi câu (300 là số chọn, chưa đo) | `spring.flyway.url / user / password / init-sqls` | K-GEOEX35, `artifacts/GEO/work/dethi/RUI-RO-MIGRATION.md`; ca `FlywayTimeoutIT` |
+
+Migration hỏng giữa chừng (chờ khóa quá 5 giây, đứt kết nối): PostgreSQL quay lui giao dịch của migration đó, lịch sử không ghi thành công, app không khởi động. Gỡ nguyên nhân rồi khởi động lại là chạy tiếp; các migration xong trước giữ nguyên. Cần quay về cách cũ: bỏ bốn khóa `spring.flyway.url / user / password / init-sqls`. Migration định chạy một câu quá 30 giây phải đặt URL riêng cho Flyway (`socketTimeout`).
 
 Chưa có trong khung (sẽ thêm khi có tác vụ nền thật): nhóm riêng 5 kết nối cho tác vụ nền và `statement_timeout`
 30 giây cho báo cáo nền (ADR-GEO-04, 12).

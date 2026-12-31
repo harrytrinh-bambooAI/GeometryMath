@@ -17,6 +17,14 @@ spring:
       pool-name: geo-pool
   flyway:
     locations: classpath:db/migration
+    # Kết nối RIÊNG ngoài geo-pool: trần 2 s / 10 s của đường nóng không cắt migration (K-GEOEX35, CONFIG.md mục 1).
+    # Dùng lại đúng địa chỉ và tài khoản của datasource; không có khóa riêng.
+    url: ${spring.datasource.url}
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    init-sqls:            # Spring nối các dòng thành một chuỗi: giữ dấu ";" cuối mỗi dòng
+      - SET lock_timeout = '5s';          # chờ khóa ngắn: ALTER đang chờ chặn mọi truy vấn xếp sau
+      - SET statement_timeout = '300s';   # trần một câu migration (socketTimeout=30 trong URL vẫn áp)
   data.redis:
     host: ${GEO_REDIS_HOST:127.0.0.1}
     port: ${GEO_REDIS_PORT:6389}
