@@ -1,5 +1,5 @@
 # API làm đề (bản mock 1): giao đề, em thấy bài, bắt đầu làm
-Phiên bản: v1.01 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX10 · khớp mã lát B1, B7, B8. Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử.
+Phiên bản: v1.02 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX14 · thêm lưu, nộp (mục 3b, lát B9). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
 
 ## 1. Chung
 - Công tắc `geo.dethi.quiz.enabled` (biến `GEO_DETHI_QUIZ_ENABLED`), mặc định tắt. Tắt: mọi đường dưới đây trả 404.
@@ -42,7 +42,7 @@ Bài (thầy): `id`, `title`, `classId`, `className`, `examSetId`, `examCode`, `
 
 `questions` và `answers` chỉ có khi `status` = `in_progress`.
 - Câu: `number`, `questionId` (mã mờ riêng của bài giao), `type` (`tn4` | `dung-sai` | `tra-loi-ngan`), `points`, `stem`; `tn4` có `options` [{`key` A–D, `text`}]; `dung-sai` có `statements` [{`key` a–d, `text`}].
-- Đáp án đã lưu: `answers` [{`questionId`, `value`}]. Lát lưu (B9) chưa làm nên luôn rỗng. Dự kiến `value`: `"B"` · `{"a":true,"b":false}` · `"0,5"`.
+- Đáp án đã lưu: `answers` [{`questionId`, `value`}]; câu chưa chọn hoặc đã bỏ chọn thì không có trong danh sách. Kèm `saveSeq` (mục 3b). Dạng `value` ở mục 3b.
 
 | Khi bắt đầu | Mã | `details[0]` |
 |---|---|---|
@@ -52,8 +52,54 @@ Bài (thầy): `id`, `title`, `classId`, `className`, `examSetId`, `examCode`, `
 | đã qua hạn riêng | 409, "Đã hết giờ. Bài đã được nộp." | `status` / `time_up` |
 | lớp khác, đã rời lớp, lớp lưu trữ, mã lạ | 404 | - |
 
+## 3b. Lưu và nộp (lát B9)
+| Đường | Việc |
+|---|---|
+| `PUT /api/v1/student/quizzes/{id}/answers` | tự lưu (gửi trong ≤ 3 giây sau mỗi lần đổi) |
+| `POST /api/v1/student/quizzes/{id}/submit` | bấm "Nộp bài" |
+
+Cả hai nhận cùng một dạng thân:
+```json
+{"seq": 7, "answers": [
+  {"questionId": "c33bc78e-…", "value": "B"},
+  {"questionId": "0b86ad2a-…", "value": {"a": true, "c": false}},
+  {"questionId": "bed8484d-…", "value": "0,5"}]}
+```
+| Loại câu | `value` | Bỏ chọn / xoá |
+|---|---|---|
+| `tn4` | chữ phương án `"A"`–`"D"` | `null` |
+| `dung-sai` | đối tượng khoá ý → `true` / `false`; chỉ ghi ý em đã bấm; gửi cả câu (đè cả câu) | `null` hoặc `{}` |
+| `tra-loi-ngan` | đúng chuỗi em gõ, tối đa 40 ký tự, không ký tự điều khiển | `null` hoặc `""` |
+
+**Số thứ tự `seq`** (số nguyên ≥ 1, máy em giữ): mỗi lần gửi một bộ mới thì tăng; gửi lại đúng gói cũ thì giữ nguyên số. Khi mở bài, lấy `saveSeq` máy chủ trả rồi đếm tiếp từ đó. Máy chủ giữ số theo từng câu: gói có `seq` không lớn hơn số đã ghi của câu đó thì câu đó không đổi.
+
+**Tự lưu** (`answers` chỉ cần các câu vừa đổi; gửi cả bộ cũng được). Trả 200:
+`{"serverTime","status","deadlineAt","releaseAt","saveSeq"}` — `status` là `in_progress`, hoặc `time_up` khi gói tới sau hạn riêng nhưng chưa đủ 120 giây (vẫn được ghi, bài ghi "nộp muộn"). `saveSeq` = số lớn nhất máy chủ đã ghi; nếu nó ≥ số máy em vừa dùng cho một thay đổi chưa chắc đã ghi (hai máy cùng làm) thì gửi lại thay đổi đó với `saveSeq + 1`.
+
+**Nộp**: `answers` mang **trọn** đáp án đang hiện trên máy (câu không có trong danh sách = bỏ trống). Trả 200:
+`{"serverTime","status","submittedAt","releaseAt","message"}` — `status` = `submitted`, `message` = "Đã nộp. Điểm hiện lúc …". Không có điểm, đáp án, đúng / sai.
+- Gửi lại đúng bộ đó (mạng rớt, bấm hai lần): 200, cùng `submittedAt`.
+- Bài đã tự chốt vì hết giờ: gửi đúng bộ máy chủ đang giữ thì 200 với `status` = `time_up`, `message` = "Đã hết giờ. Bài đã được nộp.".
+- Bấm nộp sau hạn riêng nhưng chưa đủ 120 giây: nhận, chấm, `status` = `submitted`.
+- `seq` không lớn hơn `saveSeq` mà bộ đáp án khác bản đang giữ (máy khác đã lưu sau): 409 `seq` / `STALE`; tải lại bài (GET), rồi nộp với `saveSeq + 1`. Không ghi gì.
+
+| Khi | Mã | `details[0]` |
+|---|---|---|
+| đã bấm nộp, gói tự lưu tới sau; hoặc nộp một bộ khác | 409, "Bài đã nộp, không sửa được." | `status` / `submitted` |
+| từ giây thứ 120 sau hạn riêng: tự lưu; hoặc nộp bộ khác | 409, "Đã hết giờ. Bài đã được nộp." | `status` / `time_up` |
+| chưa bấm "Bắt đầu" | 409, "Em chưa bắt đầu làm bài." | `status` / trạng thái hiện tại (`open`, `not_open`, `missed`) |
+| nộp bằng số cũ | 409, "Bài vừa được lưu từ máy khác. Tải lại rồi nộp." | `seq` / `STALE` |
+| `seq` thiếu hoặc ngoài 1…9007199254740991; câu lạ, lặp; `value` sai dạng | 400 VALIDATION_FAILED | `seq` · `answers` · `answers[i].questionId` · `answers[i].value` |
+| lớp khác, đã rời lớp, lớp lưu trữ, mã lạ | 404 | - |
+
+**Trạng thái sau nộp** (`GET` một bài và danh sách): `submitted` hoặc `time_up`, có `submittedAt` (tự chốt thì = hạn riêng), `releaseAt`, `message`; không có `questions`, `answers`, `saveSeq`. Tự chốt chạy khi có người đọc hoặc ghi sau hạn riêng, không có job.
+
+**Chấm khi nộp** (máy chủ giữ, không gửi em): trắc nghiệm và đúng / sai chấm ngay; trả lời ngắn chưa chắc thì "chờ thầy cô", tổng là "tạm tính". Đọc kết quả là việc của lát B11 / B12.
+
+**Móc lùi giờ cho test** (chỉ profile `test`, `e2e`; máy chủ e2e phải chạy `--spring.profiles.active=dev,e2e`): `POST /test-hooks/dethi/shift` thân `{"quizId": "…", "seconds": 900}` → `{"ok": true}`. Dời mọi giờ của bài và lượt làm lùi về quá khứ 900 giây (coi như 900 giây đã trôi). Cần thẻ đăng nhập.
+
 ## 4. Chưa có ở lát này
-Lưu, nộp, chấm, kết quả, công bố, khoá AI khi đang làm, sửa / gia hạn bài giao. Đừng gọi.
+Kết quả, công bố, khoá AI khi đang làm, thầy cô chấm câu chờ, sửa / gia hạn bài giao. Đừng gọi.
 
 ## 5. Ví dụ chép từ lần chạy (31/12, đề Đ-1 của story)
 `GET /api/v1/account/features`
@@ -234,5 +280,6 @@ Bắt đầu trước giờ mở, trả 409
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-31 | Lát B9: tự lưu, nộp, trạng thái sau nộp, móc lùi giờ; thêm `saveSeq` vào dữ liệu đang làm | (Dev BE) Justin |
 | v1.01 | 2026-12-31 | Theo mã đã viết: lỗi dùng `details[].message` (không phải `issue`), thêm mã `EMPTY`, thứ tự danh sách; thêm ví dụ thật (mục 5) | (Dev BE) Justin |
 | v1.00 | 2026-12-31 | Bản nháp hợp đồng cho lát B1, B7, B8 | (Dev BE) Justin |
