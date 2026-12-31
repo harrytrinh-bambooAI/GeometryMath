@@ -78,7 +78,7 @@ GEO_DB_URL="jdbc:postgresql://127.0.0.1:$GEO_PG_PORT/geo_e2e?ApplicationName=geo
 GEO_REDIS_PREFIX="$GEO_E2E_REDIS_PREFIX" \
 GEO_CONTENT_PACK_ON_START=false \
 GEO_LEGO_CREATE_FLOW="${GEO_LEGO_CREATE_FLOW:-cu}" \
-  java -jar server/target/geo-server-0.1.0-SNAPSHOT.jar --spring.profiles.active=dev \
+  java -jar server/target/geo-server-0.1.0-SNAPSHOT.jar --spring.profiles.active=dev,e2e \
     "--spring.datasource.hikari.connection-init-sql=SET statement_timeout = $E2E_STMT_MS; SET idle_in_transaction_session_timeout = 10000" \
     "--spring.datasource.hikari.connection-timeout=$E2E_CONN_MS" \
     "--spring.data.redis.timeout=${E2E_REDIS_MS}ms" >"$LOGDIR/server.log" 2>&1 &
