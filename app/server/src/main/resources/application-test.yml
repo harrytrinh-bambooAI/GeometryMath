@@ -17,3 +17,5 @@ geo:
   # T-261128-51 (PLAN_code-s5 P5): bật cả hai cờ chặng 5 ở hồ sơ test (IT); mặc định false ở application.yml.
   s5.grading.enabled: true
   s5.ai-grading.enabled: true
+  # K-GEOEX10: làm đề bật ở hồ sơ này; mặc định false ở application.yml.
+  dethi.quiz.enabled: true

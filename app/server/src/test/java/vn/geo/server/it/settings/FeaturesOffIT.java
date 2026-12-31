@@ -13,6 +13,7 @@ import vn.geo.server.it.AbstractIT;
     properties = {
       "geo.s5.grading.enabled=false",
       "geo.s5.ai-grading.enabled=false",
+      "geo.dethi.quiz.enabled=false",
       "spring.flyway.enabled=false"
     })
 class FeaturesOffIT extends AbstractIT {
@@ -23,6 +24,7 @@ class FeaturesOffIT extends AbstractIT {
     var r = get("/api/v1/account/features", t);
     assertThat(r.statusCode()).isEqualTo(200);
     assertThat(r.body())
-        .isEqualTo("{\"gradingEnabled\":false,\"aiGradingEnabled\":false,\"aiMode\":\"mock\"}");
+        .isEqualTo(
+            "{\"gradingEnabled\":false,\"aiGradingEnabled\":false,\"quizEnabled\":false,\"aiMode\":\"mock\"}");
   }
 }

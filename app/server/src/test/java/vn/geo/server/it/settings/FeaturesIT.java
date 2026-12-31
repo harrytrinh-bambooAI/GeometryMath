@@ -19,7 +19,8 @@ class FeaturesIT extends AbstractIT {
       var r = get("/api/v1/account/features", t);
       assertThat(r.statusCode()).as(role.name()).isEqualTo(200);
       assertThat(r.body())
-          .isEqualTo("{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"aiMode\":\"mock\"}");
+          .isEqualTo(
+              "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"quizEnabled\":true,\"aiMode\":\"mock\"}");
     }
   }
 

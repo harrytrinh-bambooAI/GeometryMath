@@ -2016,6 +2016,7 @@ api	api	gradeWarning	Cảnh báo đề AI khác lớp đang lọc, trên bản n
 api	api	figureNotice	Dòng báo đề gốc có hình mà app chưa hiện, trên bài kho và bản nháp (PO-119 điểm 1, K-GEOSOL137)	PO-65
 api	api	gradingEnabled	Cờ nhóm chấm bài cho giao diện (GET /api/v1/account/features, K-GEODEMO4)	PO-64
 api	api	aiGradingEnabled	Cờ AI đề xuất điểm cho giao diện (GET /api/v1/account/features, K-GEODEMO4)	PO-64
+api	api	quizEnabled	Cờ làm đề cho giao diện (GET /api/v1/account/features, US-DT-F04, K-GEOEX10)	PO-86
 api	api	aiMode	Chế độ AI mock/real cho giao diện gắn nhãn giả lập (GET /api/v1/account/features, K-GEODEMO4)	PO-60
 # --- SOL-S1 (K-GEOSOL57: lời giải chia bước) ---
 db	lego_item_solution	item_code	Lời giải chia bước của kho bài (từ tài liệu nguồn hoặc AI soạn), sổ kiểm nội bộ; chỉ giáo viên đọc; không chứa dữ liệu cá nhân	PO-60
