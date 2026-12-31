@@ -19,7 +19,7 @@
 
 /* Công thức dài không đẩy rộng trang (math.css đặt nowrap). */
 .dt-text { min-width: 0; overflow-wrap: anywhere; }
-.dt-text .math { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+.dt-text .math { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-block: 0.3em; }
 
 /* Giao bài */
 .dt-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }

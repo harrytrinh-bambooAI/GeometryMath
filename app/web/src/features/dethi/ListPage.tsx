@@ -8,7 +8,7 @@ import type { QuizStatus, QuizSummary } from './types.ts';
 
 const SUBLINE: Record<QuizStatus, (q: QuizSummary, serverTime: string) => string> = {
   not_open: (q) => msgOpensAt(q.openAt),
-  open: (q) => [`Hạn ${vnStamp(q.dueAt)}`, q.durationMinutes ? `${q.durationMinutes} phút` : '', q.questionCount ? `${q.questionCount} câu` : ''].filter(Boolean).join(' · '),
+  open: (q) => [q.durationMinutes ? `${q.durationMinutes} phút` : '', q.questionCount ? `${q.questionCount} câu` : ''].filter(Boolean).join(' · '),
   in_progress: (q, serverTime) => `Còn ${Math.ceil(secondsLeft(q.deadlineAt ?? q.dueAt, serverTime, 0) / 60)} phút.`,
   time_up: () => 'Đã hết giờ. Bài đã được nộp.',
   submitted: (q) => (q.releaseAt ? `Đã nộp. Điểm hiện lúc ${vnStamp(q.releaseAt)}.` : 'Đã nộp.'),
