@@ -14,7 +14,7 @@ import org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails;
  * Flyway giữ một giao dịch khoá trong lúc chạy migration ở kết nối khác; bị cắt giữa chừng thì
  * schema dở dang và mọi lớp IT chạy sau đỏ theo.
  */
-class TestFlywayConfigIT extends AbstractIT {
+class FlywayTestConfigIT extends AbstractIT {
 
   @Autowired Flyway flyway;
   @Autowired FlywayMigrationStrategy strategy;
