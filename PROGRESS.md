@@ -1,4 +1,9 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 31/12/2026 21:0x
+- XONG: EX36 Justin B2–B4 + B4b + lời giải ở kết quả, V900 (96a1a3a7 10124e69; đơn vị 716/716; IT chưa có lượt xanh trọn: 8 đỏ = 4 kỳ vọng sai đã sửa + 4 LegoSaveIT quá trần tải, chạy lại 39/39); EX37/39 Hank (INT F6/F7, soát web, chặn vai /gv; web-build 779/779); EX38 Ben soát (đẩy được; bắt V898<V899, L-48); EX40/43 Mia PO-141…147; EX41/44 Alice TC-M1 v1.05 (196+32 ca, 124/124); EX42 Celine M1-STORY v1.12.
+- ĐANG CHẠY: EX45 Justin (version, can_hinh, đếm tên, thứ tự lỗi grade), EX46 Hank (web tương ứng), EX47 Alice (dọn TC theo PO-145…147).
+- KẾ: verify trọn bản sạch HEAD sau EX45/46 → quét → đẩy; e2e F1/F2 với máy chủ thật.
+
 ## CẬP NHẬT 31/12/2026 19:3x
 - XONG: K-GEOEX32 Hank F1/F2 dữ liệu giả (b21d2e1f 5ef906c2 38bc5a66; web-build 767/767, e2e thư viện 55/55, đề thi cũ 145/145); K-GEOEX35 Justin Flyway kết nối riêng + B12 chấm Đúng/Sai + V899 (51d402fa 50154df4 2048e17e; mvnw test 704/704, IT liên quan 98/98; API-M1 v1.06). Chưa đẩy (nhánh ở 937254e7).
 - KẾ: K-GEOEX36 Justin B2–B4 + B4b + lọc hình L1; K-GEOEX37 Hank INT F6 + F7 + /hs/thong-bao im 409 + cảnh báo MSG-DT-23/24; K-GEOEX38 Ben soát độc lập diff 937254e7..HEAD; sau đó verify trọn → đẩy.
