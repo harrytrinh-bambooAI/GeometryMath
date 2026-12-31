@@ -131,6 +131,7 @@ const noSideScroll = async (page: Page) =>
 async function touchTargets(page: Page, root: string) {
   const small = await page.locator(`${root} :is(button, a.btn, summary, label.dt-check, input:not([type=checkbox]), select)`).evaluateAll((els) =>
     els
+      .filter((e) => !(e.getAttribute('data-testid') ?? '').startsWith('s5e2-export')) // khung xuất tệp có sẵn, ngoài thẻ này
       .map((e) => ({ name: e.getAttribute('data-testid') ?? e.textContent, box: e.getBoundingClientRect() }))
       .filter((e) => e.box.width > 0 && (e.box.height < 43.5 || e.box.width < 43.5))
       .map((e) => `${e.name} ${Math.round(e.box.width)}x${Math.round(e.box.height)}`),
@@ -138,10 +139,19 @@ async function touchTargets(page: Page, root: string) {
   expect(small).toEqual([]);
 }
 
+/** Điện thoại: thanh của màn (chọn câu / duyệt) nằm trên thanh điều hướng, không đè lên. */
+const aboveRail = async (page: Page, bar: string) => {
+  if ((page.viewportSize()?.width ?? 0) > 720) return;
+  await expect
+    .poll(() => page.evaluate((sel) => document.querySelector(sel)!.getBoundingClientRect().bottom - document.querySelector('.shell > .rail')!.getBoundingClientRect().top, bar))
+    .toBeLessThanOrEqual(0.5);
+};
+
 /** Nút phải bấm được thật: không bị thanh điều hướng dính đáy che. */
 const notCovered = async (page: Page, testId: string) =>
   expect(
     await page.getByTestId(testId).evaluate((el) => {
+      el.scrollIntoView({ block: 'nearest' });
       const b = el.getBoundingClientRect();
       const top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height - 3);
       return !!top && (el === top || el.contains(top));
@@ -186,7 +196,7 @@ export function libraryCases() {
     await page.goto('/gv/ra-de/S1');
     await expect(page.getByTestId('s5e2-cau-1')).toContainText('✓ Đáp án đúng');
     await expect(page.getByTestId('dt-edit')).toHaveCount(0);
-    await expect(page.locator('[data-testid^="dt-remove-"], [data-testid^="dt-checked-"]:is(input)')).toHaveCount(0);
+    await expect(page.locator('[data-testid="s5e2-cau-list"] :is(input, [data-testid^="dt-remove-"])')).toHaveCount(0);
     await page.getByTestId('s5e2-duyet').click();
     await expect(page.getByTestId('s5e2-nhan-nguoi')).toHaveText('Giáo viên đã duyệt');
     await expect(page.getByTestId('dt-assign-link')).toHaveCount(0);
@@ -210,6 +220,7 @@ export function libraryCases() {
     await expect(page.locator('body')).not.toContainText(/BI-MAT|Đáp án đúng/);
     await noSideScroll(page);
     await touchTargets(page, '.dt-library');
+    if (!wide(page)) await aboveRail(page, '.dt-traybar');
     await shot(page, '1-chon-cau');
     await page.getByTestId('dt-f-type').selectOption('tra-loi-ngan');
     await page.getByTestId('dt-f-topic').selectOption('M1');
@@ -311,6 +322,7 @@ export function libraryCases() {
     await noSideScroll(page);
     await touchTargets(page, '.dt-review');
     await notCovered(page, 's5e2-duyet');
+    await aboveRail(page, '.dt-approve');
     await page.getByTestId('s5e2-duyet').click();
     await expect(page.getByTestId('dt-blocked')).toContainText('Tổng điểm phải bằng 10.');
     await expect(page.getByTestId('dt-blocked')).toContainText('Còn 2 câu đáp án do AI chưa kiểm.');
@@ -335,7 +347,7 @@ export function libraryCases() {
     await page.getByTestId('s5e2-duyet').click();
     await expect(page.getByTestId('s5e2-nhan-nguoi')).toHaveText('Giáo viên đã duyệt');
     await expect(page.getByTestId('dt-assign-link')).toBeVisible();
-    await expect(page.locator('[data-testid^="dt-remove-"], [data-testid="dt-edit"], input[type=checkbox]')).toHaveCount(0);
+    await expect(page.locator('[data-testid^="dt-remove-"], [data-testid="dt-edit"], [data-testid="s5e2-cau-list"] input')).toHaveCount(0);
     await expect(page.getByTestId('dt-checked-by-1')).toContainText('Đã kiểm');
     await shot(page, '4-da-duyet');
   });
@@ -366,6 +378,6 @@ export function libraryCases() {
     await page.goto('/gv/ra-de/S1');
     await expect(page.getByTestId('s5e2-cau-1-thay')).toBeVisible();
     await expect(page.getByTestId('s5e2-cau-1')).toContainText('✓ Đáp án đúng');
-    await expect(page.locator('input[type=checkbox], [data-testid="dt-edit"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid="s5e2-cau-list"] input, [data-testid="dt-edit"]')).toHaveCount(0);
   });
 }

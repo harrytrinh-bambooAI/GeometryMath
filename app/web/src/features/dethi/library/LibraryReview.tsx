@@ -13,6 +13,7 @@ import { useMoreHint } from '../useMoreHint.ts';
 import { libraryApi } from './api.ts';
 import { Keys } from './Keys.tsx';
 import { approveMessages, MSG, TRAY_PREFIX } from './logic.ts';
+import { useRailGap } from './useRailGap.ts';
 import './library.css';
 
 /** Giỏ sửa đề giữ trên máy không còn đúng sau khi đề đổi ở màn này. */
@@ -33,6 +34,7 @@ export function LibraryReview({ set, onSet }: { set: ExamSetDto; onSet: (s: Exam
   const alert = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
   useMoreHint(root);
+  useRailGap(root);
   useEffect(() => {
     if (blocked.length) alert.current?.focus();
   }, [blocked]);

@@ -31,7 +31,7 @@
 .dt-library .dt-touch, .dt-src .dt-touch, .dt-sheet .dt-touch { min-height: var(--touch); min-width: var(--touch); }
 /* điện thoại: thanh điều hướng dính đáy (base.css), hai thanh của màn này nằm ngay trên nó */
 @media (max-width: 720px) {
-  .dt-traybar, .dt-approve { bottom: var(--touch); }
+  .dt-traybar, .dt-approve { bottom: var(--dt-rail, 0px); }
 }
 @media (min-width: 1024px) {
   .dt-columns { grid-template-columns: minmax(0, 1fr) 320px; }

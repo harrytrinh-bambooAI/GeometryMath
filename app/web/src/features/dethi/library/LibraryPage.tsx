@@ -15,6 +15,7 @@ import {
   trayFromSet, trayKey, validateTray, vnCount, type Problems, type Tray,
 } from './logic.ts';
 import { SourceSwitch } from './SourceSwitch.tsx';
+import { useRailGap } from './useRailGap.ts';
 import './library.css';
 
 const NONE: Problems = { general: [], points: {}, codes: {} };
@@ -121,6 +122,7 @@ export function LibraryPage() {
   const dialog = useRef<HTMLDialogElement>(null);
   const root = useRef<HTMLElement>(null);
   useMoreHint(root);
+  useRailGap(root);
 
   function change(tray: Tray) {
     if (!draft) return;
