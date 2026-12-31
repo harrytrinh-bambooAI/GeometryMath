@@ -1,4 +1,9 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 01/01/2027 05:0x
+- ĐÃ ĐẨY nhánh tới 1f2c2b2a (verify bản sạch 67ca44ae: đơn vị 752/752, IT 604/607 + chạy lại 24/24). EX53–EX56 đóng.
+- VIDEO: GEO-demo-4-hinh-3D-day-du-v1.00 (14:07, Google TTS) — Mason EX57 (2c6b63c7 3879465b 166a544d), Dom soát EX58/59 (SOAT-VIDEO-3D v1.01): 6 lỗi chặn hết, lệch hình–lời đã sửa hậu kỳ. Bản xoay 3D cũ vào Thùng rác. Cách làm video: L-49 (quay từng cảnh, hậu kỳ).
+- KẾ: Dev FE sửa lỗi 3D từ video (bảng Hình che thanh công cụ, chọn mặt khuất bỏ mặt trước, "S = = 0,39", nhãn demo đè Đăng xuất — inbox); Dev BE làm seed IT bền khi tải cao; chưa có khoá AI mới (H-35).
+
 ## CẬP NHẬT 01/01/2027 02:0x
 - XONG: K-GEOEX53 Justin (27bd0508 67ca44ae): AllowedFieldsS3E5IT + ConfigIT xanh; mvnw test 752/752; verify trọn của Justin IT 590/607, lớp đỏ do tải ~96 chạy lại xanh. EX54 Hank, EX55 Alice đã đóng.
 - ĐANG CHẠY: verify trọn bản sạch 67ca44ae (tmp/jv-1231/full-h5.log, 55439/6499, tải máy ~70).
