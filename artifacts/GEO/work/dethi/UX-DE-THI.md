@@ -1,5 +1,5 @@
 # Khung màn đề thi bản 1
-Phiên bản: v1.01 · 2026-12-31 · (Designer) Heather · thẻ K-GEOEX11
+Phiên bản: v1.02 · 2026-12-31 · (Designer) Heather · thẻ K-GEOEX11
 Nguồn: `M1-STORY.md` v1.05, `KE-HOACH.md` v1.04 mục 5, 7, 8, `UOC-LUONG-M1.md` mục 3, mã `app/web/src` (đọc 31/12/2026). Bản mẫu bấm được: `mock/index.html` (chọn màn và trạng thái ở thanh đen; đường dẫn `#s=<màn>&st=<trạng thái>&clean=1`). Khi mock và tệp này lệch nhau, tệp này thắng. Gồm T2a (mục 2, 3), T2b (mục 4), T3 (mục 5, 6). T1 (chọn câu, duyệt đề) không nằm trong tệp này.
 
 ## 1. Dùng chung cho mọi màn
@@ -111,7 +111,7 @@ Bàn phím điện thoại mở: thanh đáy không dính, ô và hàng phím `s
 | Máy chủ lỗi khi lưu | Chưa lưu được | "Chưa lưu được. Bài vẫn ở trên máy này, đang thử lại." | làm tiếp, tự thử lại | |
 | Công tắc bị tắt giữa chừng (404) | Chưa gửi được | như trên | giữ bản đang gõ, bật lại thì gửi | F04 |
 | Sắp hết giờ (≤ 5 phút) | đồng hồ nền vàng, `mm:ss` | ≤ 1 phút: "Sắp hết giờ. Hết giờ máy tự nộp bài." | tất cả | B03 |
-| Hết giờ | chuyển thẻ 3.1 "Hết giờ" | | khoá nhập ngay | B03-SC4, FC1 |
+| Hết giờ | chuyển thẻ 3.1 "Hết giờ" | | khoá nhập ngay, đóng hộp hỏi nộp, không còn nút "Nộp bài"; máy tự gửi phần còn giữ (PO-96) | B03-SC4, FC1 |
 | Máy khác đã nộp (409) | chuyển thẻ "Đã nộp" | MSG-DT-09 | | B02-FC1 |
 | Máy khác đang làm | tải lại đáp án khi quay lại cửa sổ; bản lưu sau thắng | | | B02-SC4 |
 | Đóng app, mở lại | còn đúng phút, đáp án còn | | | B03-SC1, SC2 |
@@ -143,7 +143,7 @@ Phủ: B01-SC1, SC4, SC5, FC1; F04-SC2, FC1. Đường dẫn `/gv/bai-co-cham` (
 | Lớp | `dt-class` | lớp của mình, không có lớp lưu trữ | |
 | Giờ mở | `dt-open` | `datetime-local`, giờ Việt Nam | "Giờ mở phải trước hạn nộp." |
 | Hạn nộp | `dt-due` | như trên | "Hạn nộp phải sau bây giờ." |
-| Thời gian làm (phút) | `dt-minutes` | điền theo đề, sửa được, 5–180 | "Nhập số phút từ 5 đến 180." |
+| Thời gian làm (phút) | `dt-minutes` | điền theo đề, sửa được, 1–300 (PO-92) | "Nhập số phút từ 1 đến 300." |
 
 Không có ô giờ công bố (bản 1): dòng chỉ đọc "Điểm và lời giải công bố lúc {hạn + 2 phút} (hạn nộp + 2 phút)", đổi theo ô hạn (B01-SC4). Dưới đó ghi: giao rồi chưa sửa được; giới hạn đăng nhập bằng tên (B02).
 Nút "Giao bài" (`dt-assign`) khoá khi thiếu ô hoặc đang gửi.
@@ -238,5 +238,6 @@ Phủ: E02-SC1, SC2, SC5, FC1; A03-SC2; B04-SC2, FC9 (phần màn). Cùng đư�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2026-12-31 | Số phút ô giao 1–300 (PO-92); hết giờ không còn nút "Nộp bài" (PO-96) | (PO) Mia |
 | v1.01 | 2026-12-31 | T2b giao bài, T3 kết quả thầy và em, bản đồ tiêu chí, số kiểm mock | (Designer) Heather |
 | v1.00 | 2026-12-31 | T2a: danh sách bài của em, màn làm bài, chữ khoá | (Designer) Heather |
