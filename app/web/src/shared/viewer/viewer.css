@@ -71,10 +71,8 @@
 .gv-old-views { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
 .gv-old-views .gv-view { min-height: 36px; padding: 6px 12px; }
 .gv-old-views .gv-view[aria-pressed='true'] { color: var(--pri-t); border-color: var(--pri); }
-.gv-stage:has(> .gv-old-views) .gv-banner { right: 160px !important; }
 @media (max-width: 1100px) {
   .gv-toggle span { display: none; } /* nút "Góc nhìn" chỉ còn biểu tượng, tên giữ ở aria-label */
-  .gv-banner { right: 64px !important; }
 }
 .gv-ctl {
   position: absolute; top: 10px; right: 10px; bottom: 10px; z-index: 2;
@@ -97,8 +95,9 @@
 .gv-views .gv-dir { grid-column: span 2; }
 .gv-views .gv-phone { display: none; grid-column: span 3; }
 .gv-selection { position: absolute; top: 10px; left: 10px; background: var(--org-s); color: var(--text); font-weight: 700; }
+/* băng cố định nằm NGOÀI khung hình, không đè đỉnh nào (K-GEOH3D78) */
 .gv-banner {
-  position: absolute; left: 10px; right: 160px; top: 52px; padding: 8px 12px; border-radius: var(--r-sm);
+  flex: none; padding: 8px 12px; border-radius: var(--r-sm);
   background: var(--yel-s); color: var(--text); font-size: var(--fs-sm); border: 1px solid var(--yel);
 }
 .gv-chips { position: absolute; left: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 60%; }
@@ -139,7 +138,6 @@
   .gv-ctl { top: 8px; right: 8px; bottom: 8px; }
   .gv-old-views { top: 8px; right: 8px; }
   .gv-old-views .gv-view { min-height: 44px; padding: 4px 8px; }
-  .gv-stage:has(> .gv-old-views) .gv-banner { right: 10px !important; }
   .gv-ctl > .gv-zoom { display: none; } /* điện thoại: phóng/thu nằm trong bảng "Góc nhìn" */
   .gv-views .gv-phone { display: flex; }
   .gv-toolbar { gap: 2px; padding: 4px; justify-content: space-between; }
@@ -149,7 +147,6 @@
   .gv-tool-more { display: flex; }
   .gv-more-open .gv-extra { display: flex; }
   .gv-chips { max-width: 55%; }
-  .gv-banner { right: 64px; }
 }
 
 /* E4: lớp vẽ của lời giải (overlay.tsx) */

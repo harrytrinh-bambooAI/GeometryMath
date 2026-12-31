@@ -584,6 +584,11 @@ export function Figure3DViewer({
   return (
     <div className={`gv-viewer ${className ?? ''}${h3d.on ? ' h3d-on' : ''}${h3d.explore ? ' h3d-explore' : ''}`} data-testid={T()} data-tool={tool}>
       {h3d.on && <H3dPart part="bar" h3d={h3d} host={host()} />}
+      {banner && (
+        <div className="gv-banner" data-testid={T('banner')}>
+          {banner}
+        </div>
+      )}
       <div className="gv-stage" ref={wrapRef}>
         <svg
           ref={svgRef}
@@ -610,11 +615,6 @@ export function Figure3DViewer({
           {rm && shapes.length > 0 && <SolutionOverlay rm={rm} shapes={shapes} T={T} />}
         </svg>
         {h3d.on && rm && cutPicked && <CutHandle rm={rm} rings={new Set(grips)} fig={figL} id={cutPicked} preview={setFig} done={() => host().commit({ state: figL })} T={T} />}
-        {banner && (
-          <div className="gv-banner" data-testid={T('banner')}>
-            {banner}
-          </div>
-        )}
         {sel && !h3d.on && (
           <div className="gv-selection chip" data-testid={T('selection')} data-kind={sel.kind} data-id={sel.id}>
             {sel.label}

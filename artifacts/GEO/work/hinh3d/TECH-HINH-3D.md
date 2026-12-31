@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.15 · 2026-12-31
+Phiên bản: v1.16 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -229,6 +229,8 @@ Máy chủ tính `hiddenMeasures` = danh sách ghi tay **hợp với** danh sác
 | `prism_lateral`, `pyramid_lateral`, `cone_lateral`, `cyl_lateral`, `cone_total_area`, `cyl_total_area` | `area:lat` và `area:tot` |
 | `sphere_radius`, `sphere_volume`, `sphere_area` | `rad:*`, `vol:*`, `area:tot` |
 
+**Bài tự học do AI mô tả (PO-89, K-GEOH3D78).** Bản dựng đã lưu mà `asked` rỗng (AI không khai đề hỏi gì, hoặc AI cho toạ độ) luôn có thêm `ask:unknown`, kể cả khi đã có mục ghi tay (`SceneService.selfStudyHidden`; bản lưu trước đây cũng vậy). Đề kho không đi đường này (đề chứng minh có thể không hỏi số): ca `bankUnchanged` so cả 90 đề với `bank-hidden.json` chụp trước khi sửa.
+
 Mục nào bộ xem không hiểu hoặc trỏ tới điểm không có thì khi khoá **ẩn mọi số đo**. Bản web cũ gặp `vol:` sẽ bỏ qua mục đó; không sao vì bản cũ chưa có công cụ thể tích. Riêng `alp:` cần giữ mục `ang:` ghi tay như hiện nay.
 ### 5.2 Số đo và cách ghi
 - Kiểu `Meas` ở mục 2.5. `measures.ts` giữ dạng hình học để so khớp (`GeoMeasure`) và thêm: `angle` (hai hướng), `dihedral`, `vol`, `area`, `rad`, `xyz`, `eq`. Năm loại so giá trị: góc, độ dài, diện tích, thể tích, toạ độ.
@@ -307,6 +309,12 @@ Thay các luật ngày 30/12 (đối xứng, bán kính dựng thêm, tỉ lệ 
 | Phép nhận nhiều điểm có hai điểm trùng chỗ | Không dựng được, mã `same`. |
 
 Câu cạnh ổ khoá: đúng vật đề hỏi giữ MSG-GEO-24; vật khác cùng loại nói loại nào chưa đo được và loại nào vẫn đo được. Lời giải đã mở và hình tự do: hiện hết. Luật nằm trong `model.ts` dùng chung nên áp cả khi cờ `geo.h3d` tắt.
+
+**Cùng một đoạn (PO-89, K-GEOH3D78).** Số đo độ dài đi ĐÚNG đoạn của một mục ẩn (cùng độ dài và cùng phương, dời song song) thì ẩn: khoảng cách điểm–đường, điểm–mặt, đường–đường, đường–mặt, mặt–mặt, độ dài đoạn khác, đoạn dựng thêm (`span`, `alongHidden`, `conceal.ts`); bán kính đường tròn, mặt cầu xét theo đoạn từ tâm ra các điểm có tên trên nó (`concealed`, `model.ts`). Xét hình học, không so số suông: đoạn khác phương bằng nhau (BC = 13 = cạnh bên ở B06) vẫn hiện. Độ dài cung không xét.
+
+**Không biết đề hỏi gì (`unknown`, PO-89).** Lúc khoá, phép dựng ra điểm trùng điểm có sẵn không nói "đó là P" và không hút vào điểm đó: đặt điểm mới đúng chỗ (`mute`, `model.ts`), áp cho mọi phép nên loại phép thêm sau cũng kín; đầu mút đoạn vẫn dùng lại đỉnh. Đặt lại đúng cách cũ thì báo "Điểm này đã có trên hình." không tên, trúng hay trượt như nhau.
+
+Băng MSG-GEO-16 nằm ngoài khung hình (trên khung), không đè đỉnh.
 
 **Phép dựng cũng không được mách (K-GEOH3D55, K-GEOH3D59).** Mã: `concealmentOf` (`conceal.ts`), `tellsRight`, `perpendicular` (`model.ts`). Áp cả khi cờ `geo.h3d` tắt.
 
@@ -538,6 +546,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.16 | 2026-12-31 | Mục 5.1, 5.5b: bài tự học AI mô tả khoá đủ (PO-89): `ask:unknown` khi `asked` rỗng, giấu số đo đi đúng đoạn đang giấu, không báo "đó là P" khi không biết đề hỏi gì, băng cảnh báo ra ngoài khung (K-GEOH3D78) | (Dev FE) Mason |
 | v1.15 | 2026-12-31 | Cờ `geo.h3d` mặc định bật, `0` là đường tắt (K-GEOH3D75) | (Dev FE) Will |
 | v1.14 | 2026-12-31 | Mục 5.5b: nút ghép nhiều bước làm đủ hoặc không làm gì (L14, `atomic`); câu báo dài đọc trọn (N6), thẻ số đo không đè đỉnh ở khổ thấp (N7); bỏ chỗ nói thẳng số đo góc đề hỏi (K-GEOH3D72) | (Dev FE) Mason |
 | v1.13 | 2026-12-31 | Mục 5.5b: khai đủ từng loại phép, bảng theo loại; khoá phép tiếp xúc và góc có mặt phẳng ở đề góc đường–đường (L13); căn lại khung khi thả tay (K-GEOH3D69) | (Dev FE) Mason |
