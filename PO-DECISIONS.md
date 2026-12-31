@@ -112,6 +112,7 @@ Khi các nguồn mâu thuẫn, tài liệu này thắng, rồi tới `PRODUCT-MA
 | PO-85 | Final (PO delivery-lead tự quyết, 27/11/2026) | Lớp đã tắt trợ lý AI thì "Cả lớp vướng ở đâu" cũng không gọi bộ gộp: thẻ hiện dữ liệu thô kèm MSG-S3-98, không phát sinh chi phí AI. | Giáo viên tắt AI của lớp thì mong không còn lượt AI nào ở lớp đó; nhất quán BR-S3E5-42. BR-S3E3-41; MSG-S3-98; TC-S3E5-51. |
 | PO-86 | Final (chủ đầu tư, 31/12/2026) | Triển khai đợt đề thi theo `artifacts/GEO/work/dethi/KE-HOACH.md` v1.04: 5 bản mock, bản 1 giữ cả thư viện, đề chỉ lấy câu trong kho, không cho AI soạn câu khi tạo đề. DT-1…DT-10 (mục 5) và Q1–Q10 (mục 8) có hiệu lực như Giả định (PO), chủ đầu tư ghi đè được. Chưa thu ảnh bài làm của học sinh thật (PO-64 giữ nguyên). | Harry 31/12: "Tôi đã duyệt kế hoạch, hãy bắt đầu triển khai". |
 | PO-87 | Final (chủ đầu tư, 31/12/2026) | Màn dựng hình 3D bật mặc định trên nhánh làm việc, giữ cách tắt lại trên từng máy. Chưa lên main hay máy chủ thật. | Harry 31/12: "đồng ý cho bật màn dựng hình 3D". |
+| PO-88 | Giả định (PO, 31/12/2026) | Màn làm bài: mất mạng lúc bấm nộp thì em vẫn sửa được tới hạn riêng (DQ-1); câu báo hết giờ có nêu mốc hạn + 120 giây (DQ-2); nút "Nộp bài" chỉ nổi bật khi đang ở câu cuối hoặc đã làm đủ, còn lại "Câu sau" nổi bật; dải báo lưu lỗi màu vàng, không đỏ. | Mặc định của `dethi/UX-DE-THI.md` v1.01; tránh em bấm nhầm Nộp; không gây hoảng khi bài vẫn còn trên máy. |
 
 Các mã PO-16 đến PO-26 được đặt sau đợt phản biện (`review/RV_findings.md`); cách xử lý từng phát hiện nằm ở `review/RV_triage.md`.
 
