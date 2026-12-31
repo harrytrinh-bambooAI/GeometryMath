@@ -35,7 +35,10 @@ public class QuizLockFilter extends OncePerRequestFilter {
   static final String MSG_13 = "Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được.";
 
   private static final Pattern ALWAYS =
-      Pattern.compile("^/api/v1/(auth/[a-z-]+|student/quizzes(/[0-9a-fA-F-]{36}(/[a-z]+)?)?)$");
+      Pattern.compile(
+          "^/api/v1/(auth/[a-z-]+"
+              // đường kết quả KHÔNG nằm đây: đang làm thì không đọc đáp án bài khác
+              + "|student/quizzes(/[0-9a-fA-F-]{36}(/(start|answers|submit))?)?)$");
 
   private static final Pattern READ =
       Pattern.compile(

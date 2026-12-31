@@ -29,7 +29,25 @@ public final class StudentViews {
       Instant startedAt,
       Instant deadlineAt,
       Instant submittedAt,
-      String message) {}
+      String message) {
+
+    Card withoutMessage() {
+      return new Card(
+          id,
+          title,
+          className,
+          status,
+          openAt,
+          dueAt,
+          durationMinutes,
+          questionCount,
+          releaseAt,
+          startedAt,
+          deadlineAt,
+          submittedAt,
+          null);
+    }
+  }
 
   /** Một phương án hoặc một ý: chữ và khoá, không đúng / sai. */
   public record Choice(String key, String text) {}

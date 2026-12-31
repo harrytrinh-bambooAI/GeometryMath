@@ -1,0 +1,343 @@
+package vn.geo.server.it.quiz;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.net.http.HttpResponse;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.util.AopTestUtils;
+import org.springframework.test.util.ReflectionTestUtils;
+import tools.jackson.databind.JsonNode;
+import vn.geo.server.quiz.internal.service.QuizResultService;
+
+/** Lát B11 (US-DT-E01, E02, B04): kết quả của thầy và em, chặn trước công bố, cả đường cũ. */
+class QuizResultIT extends AbstractQuizIT {
+
+  private static final String ALL_TRUE_FALSE = "{\"a\":true,\"b\":false,\"c\":true,\"d\":false}";
+
+  @Autowired QuizResultService resultService;
+
+  /** Đề Đ-1 của một bài: mã bộ đề, mã bài, mã câu theo số thứ tự 1…5 (đáp án thật). */
+  private record Paper(UUID set, UUID quiz, List<String> q) {}
+
+  private Paper paper() throws Exception {
+    UUID set =
+        examSet(
+            "GV-1",
+            "approved",
+            d1().replace(SECRET + "-0,5", "0,5").replace(SECRET + "-1,41", "1,41"));
+    var r = assign("GV-1", assignBody(set, "11A-thử", minutes(-10), minutes(50)));
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(201);
+    return new Paper(set, UUID.fromString(json(r).path("id").asString()), new ArrayList<>());
+  }
+
+  private void start(String who, Paper p) throws Exception {
+    var r = postJson(STUDENT_URL + "/" + p.quiz() + "/start", as(who), "");
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+    if (p.q().isEmpty()) {
+      json(r).path("questions").forEach(n -> p.q().add(n.path("questionId").asString()));
+    }
+  }
+
+  private void submit(String who, Paper p, Object... pairs) throws Exception {
+    List<Map<String, Object>> answers = new ArrayList<>();
+    for (int i = 0; i < pairs.length; i += 2) {
+      Map<String, Object> a = new LinkedHashMap<>();
+      a.put("questionId", p.q().get((Integer) pairs[i] - 1));
+      a.put("value", mapper.readTree((String) pairs[i + 1]));
+      answers.add(a);
+    }
+    var r =
+        postJson(
+            STUDENT_URL + "/" + p.quiz() + "/submit",
+            as(who),
+            mapper.writeValueAsString(Map.of("seq", 1, "answers", answers)));
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+  }
+
+  /** HS-1 làm đúng mẫu của story: 9,00 nếu câu 4 gõ 1/2. */
+  private Paper handedIn(String question4) throws Exception {
+    Paper p = paper();
+    start("HS-1", p);
+    submit("HS-1", p, 1, "\"B\"", 2, "\"D\"", 3, ALL_TRUE_FALSE, 4, question4, 5, "\"1,41\"");
+    return p;
+  }
+
+  private void pass(Paper p, long seconds) throws Exception {
+    var r =
+        postJson(
+            "/test-hooks/dethi/shift",
+            as("GV-1"),
+            "{\"quizId\":\"" + p.quiz() + "\",\"seconds\":" + seconds + "}");
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+  }
+
+  /** Qua giờ công bố (hạn nộp còn 50 phút + 2 phút). */
+  private void release(Paper p) throws Exception {
+    pass(p, 53 * 60);
+  }
+
+  private HttpResponse<String> mine(String who, UUID quiz) throws Exception {
+    return get(STUDENT_URL + "/" + quiz + "/result", as(who));
+  }
+
+  private HttpResponse<String> all(String who, UUID quiz) throws Exception {
+    return get(TEACHER_URL + "/" + quiz + "/results", as(who));
+  }
+
+  private JsonNode ok(HttpResponse<String> r) throws Exception {
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+    assertThat(r.headers().firstValue("Cache-Control").orElse("")).contains("no-store");
+    return json(r);
+  }
+
+  private static void assertNothingLeaks(HttpResponse<String> r) {
+    assertThat(r.body())
+        .doesNotContain(SECRET)
+        .doesNotContain("\"key\"")
+        .doesNotContain("\"mark\"")
+        .doesNotContain("\"total\"")
+        .doesNotContain("\"earned\"")
+        .doesNotContain("\"questions\"")
+        .doesNotContain("9.00");
+  }
+
+  private static List<String> column(JsonNode items, String field) {
+    List<String> out = new ArrayList<>();
+    items.forEach(n -> out.add(n.path(field).asString()));
+    return out;
+  }
+
+  @Test
+  @DisplayName("E02-SC1 sau công bố: 9,00, câu 2 em chọn D, đáp án C; đủ đáp án từng loại câu")
+  void studentSeesScoreAndKeys() throws Exception {
+    Paper p = handedIn("\"1/2\"");
+    release(p);
+    JsonNode b = ok(mine("HS-1", p.quiz()));
+    assertThat(b.path("attempted").booleanValue()).isTrue();
+    assertThat(b.path("total").decimalValue()).isEqualByComparingTo("9.00");
+    assertThat(b.path("maxTotal").decimalValue()).isEqualByComparingTo("10");
+    assertThat(b.path("provisional").booleanValue()).isFalse();
+    assertThat(b.path("serverTime").asString()).isNotBlank();
+    assertThat(b.path("quiz").path("status").asString()).isEqualTo("submitted");
+    assertThat(b.path("quiz").has("message")).isFalse();
+    JsonNode qs = b.path("questions");
+    assertThat(column(qs, "questionId")).isEqualTo(p.q());
+    assertThat(column(qs, "mark"))
+        .containsExactly("correct", "wrong", "correct", "correct", "correct");
+    assertThat(qs.path(1).path("chosen").asString()).isEqualTo("D");
+    assertThat(qs.path(1).path("key").asString()).isEqualTo("C");
+    assertThat(qs.path(1).path("earned").decimalValue()).isEqualByComparingTo("0");
+    assertThat(qs.path(2).path("key").path("a").booleanValue()).isTrue();
+    assertThat(qs.path(2).path("key").path("b").booleanValue()).isFalse();
+    assertThat(qs.path(2).path("statements").size()).isEqualTo(4);
+    assertThat(qs.path(3).path("key").asString()).isEqualTo("0,5");
+    assertThat(qs.path(0).path("options").size()).isEqualTo(4);
+  }
+
+  @Test
+  @DisplayName("E02-SC2, PO-90 còn câu chờ: tạm tính, câu đó không đúng / sai, không điểm câu")
+  void pendingQuestionIsProvisional() throws Exception {
+    Paper p = handedIn("\"một nửa\"");
+    release(p);
+    JsonNode b = ok(mine("HS-1", p.quiz()));
+    assertThat(b.path("provisional").booleanValue()).isTrue();
+    assertThat(b.path("total").decimalValue()).isEqualByComparingTo("7.00");
+    assertThat(b.path("questions").path(3).path("mark").asString()).isEqualTo("pending");
+    assertThat(b.path("questions").path(3).has("earned")).isFalse();
+    JsonNode row = ok(all("GV-1", p.quiz())).path("students").path(0);
+    assertThat(row.path("provisional").booleanValue()).isTrue();
+    assertThat(row.path("answers").path(3).path("mark").asString()).isEqualTo("pending");
+  }
+
+  @Test
+  @DisplayName("E02-SC1 đúng / sai đúng một phần và câu bỏ trống có nhãn riêng")
+  void partialAndBlankMarks() throws Exception {
+    Paper p = paper();
+    start("HS-1", p);
+    submit("HS-1", p, 3, "{\"a\":true,\"b\":false}");
+    release(p);
+    JsonNode qs = ok(mine("HS-1", p.quiz())).path("questions");
+    assertThat(column(qs, "mark")).containsExactly("blank", "blank", "partial", "blank", "blank");
+    assertThat(qs.path(2).path("earned").decimalValue()).isEqualByComparingTo("1.00");
+    assertThat(qs.path(0).has("chosen")).isFalse();
+  }
+
+  @Test
+  @DisplayName("E02-SC5 đề không có lời giải từng bước: có đáp án, không có trường lời giải")
+  void noEmptySolution() throws Exception {
+    Paper p = handedIn("\"1/2\"");
+    release(p);
+    var r = mine("HS-1", p.quiz());
+    ok(r);
+    assertThat(r.body()).doesNotContain("solution").doesNotContain(SECRET);
+  }
+
+  @Test
+  @DisplayName("E02-SC1 em không làm: sau công bố thấy đề và đáp án, không điểm")
+  void absentStudentSeesKeysWithoutScore() throws Exception {
+    Paper p = paper();
+    release(p);
+    JsonNode b = ok(mine("HS-2", p.quiz()));
+    assertThat(b.path("attempted").booleanValue()).isFalse();
+    assertThat(b.has("total")).isFalse();
+    assertThat(b.path("quiz").path("status").asString()).isEqualTo("missed");
+    assertThat(column(b.path("questions"), "mark")).containsOnly("blank").hasSize(5);
+    assertThat(b.path("questions").path(1).path("key").asString()).isEqualTo("C");
+  }
+
+  @Test
+  @DisplayName("B04-SC3, FC9, E02-FC1 trước công bố: đã nộp, làm dở, không làm đều bị từ chối")
+  void nothingBeforeRelease() throws Exception {
+    Paper p = handedIn("\"1/2\"");
+    start("HS-2", p);
+    var submitted = mine("HS-1", p.quiz());
+    assertThat(submitted.statusCode()).as(submitted.body()).isEqualTo(409);
+    assertThat(issue(json(submitted))).isEqualTo("status/NOT_RELEASED");
+    assertThat(json(submitted).path("message").asString()).startsWith("Đã nộp. Điểm hiện lúc ");
+    assertNothingLeaks(submitted);
+    // HS-2 còn lượt mở: cổng khoá trả lời trước
+    var doing = mine("HS-2", p.quiz());
+    assertThat(issue(json(doing))).isEqualTo("quiz/QUIZ_OPEN");
+    assertNothingLeaks(doing);
+    // 20 phút sau: HS-2 (15 phút làm) hết giờ và qua 120 giây, vẫn chưa tới giờ công bố
+    pass(p, 20 * 60);
+    Instant releaseAt =
+        Instant.parse(
+            json(get(TEACHER_URL + "/" + p.quiz(), as("GV-1"))).path("releaseAt").asString());
+    for (String who : List.of("HS-1", "HS-2")) {
+      var early = at(releaseAt.minusSeconds(1), () -> mine(who, p.quiz()));
+      assertThat(early.statusCode()).as(who + " " + early.body()).isEqualTo(409);
+      assertNothingLeaks(early);
+    }
+    for (String who : List.of("HS-1", "HS-2")) {
+      var due = at(releaseAt, () -> mine(who, p.quiz()));
+      assertThat(due.statusCode()).as(who + " " + due.body()).isEqualTo(200);
+    }
+  }
+
+  @Test
+  @DisplayName("B04-SC2 em không làm gọi trước công bố: bị từ chối, không đề, không đáp án")
+  void absentStudentBeforeRelease() throws Exception {
+    Paper p = paper();
+    var r = mine("HS-2", p.quiz());
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(409);
+    assertThat(json(r).path("message").asString()).isEqualTo("Thầy cô chưa công bố điểm.");
+    assertNothingLeaks(r);
+  }
+
+  @Test
+  @DisplayName("B04 đang làm bài khác (cùng đề ở lớp kia) thì không đọc được kết quả đã công bố")
+  void openAttemptLocksReleasedResult() throws Exception {
+    Paper released = handedIn("\"1/2\"");
+    release(released);
+    Paper open = paper();
+    start("HS-1", open);
+    var r = mine("HS-1", released.quiz());
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(409);
+    assertThat(issue(json(r))).isEqualTo("quiz/QUIZ_OPEN");
+    assertNothingLeaks(r);
+  }
+
+  @Test
+  @DisplayName("E01-SC1, SC3 bảng của thầy: theo danh sách lớp, chưa bắt đầu thì không có điểm 0")
+  void teacherSeesTheClass() throws Exception {
+    Paper p = handedIn("\"1/2\"");
+    JsonNode b = ok(all("GV-1", p.quiz()));
+    assertThat(b.path("serverTime").asString()).isNotBlank();
+    assertThat(b.path("quiz").path("className").asString()).isEqualTo("11A-thử");
+    assertThat(column(b.path("questions"), "questionId")).isEqualTo(p.q());
+    assertThat(b.path("questions").path(1).path("key").asString()).isEqualTo("C");
+    JsonNode students = b.path("students");
+    assertThat(column(students, "name")).containsExactly("HS-1", "HS-2");
+    assertThat(column(students, "state")).containsExactly("submitted", "not_started");
+    assertThat(students.path(0).path("total").decimalValue()).isEqualByComparingTo("9.00");
+    assertThat(students.path(0).path("answers").path(1).path("value").asString()).isEqualTo("D");
+    assertThat(students.path(0).path("answers").path(1).path("mark").asString()).isEqualTo("wrong");
+    assertThat(students.path(1).has("total")).isFalse();
+    assertThat(students.path(1).path("answers").size()).isZero();
+  }
+
+  @Test
+  @DisplayName("E01-SC1 đang làm chưa có điểm; hết giờ thì chốt khi thầy mở; quá hạn là không làm")
+  void teacherStates() throws Exception {
+    Paper p = paper();
+    start("HS-1", p);
+    JsonNode doing = ok(all("GV-1", p.quiz())).path("students");
+    assertThat(column(doing, "state")).containsExactly("in_progress", "not_started");
+    assertThat(doing.path(0).has("total")).isFalse();
+    assertThat(doing.path(0).path("answers").size()).isZero();
+    pass(p, 51 * 60);
+    JsonNode after = ok(all("GV-1", p.quiz())).path("students");
+    assertThat(column(after, "state")).containsExactly("time_up", "missed");
+    assertThat(after.path(0).path("total").decimalValue()).isEqualByComparingTo("0");
+    assertThat(after.path(1).has("total")).isFalse();
+  }
+
+  @Test
+  @DisplayName("E01-FC1, B04 quyền: thầy khác và người ngoài lớp 404; sai vai 403")
+  void onlyOwnersRead() throws Exception {
+    Paper p = handedIn("\"1/2\"");
+    release(p);
+    var other = all("GV-2", p.quiz());
+    assertThat(other.statusCode()).as(other.body()).isEqualTo(404);
+    assertNothingLeaks(other);
+    assertThat(all("HS-1", p.quiz()).statusCode()).isEqualTo(403);
+    assertThat(mine("GV-1", p.quiz()).statusCode()).isEqualTo(403);
+    for (String who : List.of("HS-3", "HS-4", "HS-roi")) {
+      var r = mine(who, p.quiz());
+      assertThat(r.statusCode()).as(who).isEqualTo(404);
+      assertNothingLeaks(r);
+    }
+    assertThat(mine("HS-1", UUID.randomUUID()).statusCode()).isEqualTo(404);
+  }
+
+  @Test
+  @DisplayName("B04-FC1, FC14 đường cũ với mã bài, mã lượt làm, mã bộ đề: không lộ gì")
+  void oldPathsKnowNothingAboutQuizzes() throws Exception {
+    Paper p = handedIn("\"1/2\"");
+    UUID attempt =
+        jdbc.sql("SELECT id FROM quiz_attempt WHERE assignment_id = :q")
+            .param("q", p.quiz())
+            .query(UUID.class)
+            .single();
+    Map<String, Integer> paths = new LinkedHashMap<>();
+    for (UUID id : List.of(p.quiz(), attempt, UUID.fromString(p.q().get(0)))) {
+      paths.put("/api/v1/student/graded-assignments/" + id + "/solution", 404);
+      paths.put("/api/v1/submissions/" + id + "/result", 404);
+      paths.put("/api/v1/student/assignments/" + id + "/solution", 404);
+      paths.put("/api/v1/student/assignments/" + id + "/solution-labels", 404);
+      paths.put("/api/v1/student/assignments/" + id + "/help", 404);
+      paths.put("/api/v1/student/assignment-sets/" + id + "/items/1/solution", 404);
+      paths.put("/api/v1/student/self-study/" + id, 404);
+      paths.put("/api/v1/student/library/" + id + "/solution", 404);
+    }
+    paths.put("/api/exams/" + p.set(), 403);
+    paths.put("/api/exams/" + p.set() + "/preview", 404);
+    for (var e : paths.entrySet()) {
+      var r = get(e.getKey(), as("HS-1"));
+      assertThat(r.statusCode()).as(e.getKey() + " " + r.body()).isEqualTo(e.getValue());
+      assertNothingLeaks(r);
+    }
+  }
+
+  private <T> T at(Instant instant, java.util.concurrent.Callable<T> call) throws Exception {
+    QuizResultService target = AopTestUtils.getUltimateTargetObject(resultService);
+    Object real = ReflectionTestUtils.getField(target, "clock");
+    ReflectionTestUtils.setField(target, "clock", Clock.fixed(instant, ZoneOffset.UTC));
+    try {
+      return call.call();
+    } finally {
+      ReflectionTestUtils.setField(target, "clock", real);
+    }
+  }
+}

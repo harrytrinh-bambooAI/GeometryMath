@@ -9,8 +9,10 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import vn.geo.server.common.web.NoStore;
+import vn.geo.server.quiz.internal.service.QuizResultService;
 import vn.geo.server.quiz.internal.service.QuizStudentService;
 import vn.geo.server.quiz.internal.service.QuizSubmitService;
+import vn.geo.server.quiz.internal.service.ResultViews;
 import vn.geo.server.quiz.internal.service.StudentViews;
 
 /** Học sinh: danh sách bài, bắt đầu, nhận đề (US-DT-B02, B04). Sau cờ làm đề: tắt thì 404. */
@@ -20,10 +22,20 @@ public class QuizStudentController {
 
   private final QuizStudentService service;
   private final QuizSubmitService writes;
+  private final QuizResultService results;
 
-  public QuizStudentController(QuizStudentService service, QuizSubmitService writes) {
+  public QuizStudentController(
+      QuizStudentService service, QuizSubmitService writes, QuizResultService results) {
     this.service = service;
     this.writes = writes;
+    this.results = results;
+  }
+
+  /** Điểm và đáp án, chỉ từ giờ công bố (US-DT-E02). */
+  @NoStore
+  @GetMapping("/api/v1/student/quizzes/{id}/result")
+  public ResultViews.StudentResult result(@PathVariable UUID id) {
+    return results.mine(id);
   }
 
   @NoStore

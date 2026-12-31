@@ -140,7 +140,7 @@ public class QuizStudentService {
     };
   }
 
-  private static StudentViews.Card card(Mine q, Status status) {
+  static StudentViews.Card card(Mine q, Status status) {
     boolean open = status != Status.NOT_OPEN;
     String message =
         status == Status.SUBMITTED
@@ -180,7 +180,7 @@ public class QuizStudentService {
         q.lastSeq());
   }
 
-  private static StudentViews.Question question(StoredQuestion stored) {
+  static StudentViews.Question question(StoredQuestion stored) {
     ExamPaperQuery.Question q = stored.question();
     List<StudentViews.Choice> options = null;
     List<StudentViews.Choice> statements = null;

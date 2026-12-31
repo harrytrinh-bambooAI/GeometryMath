@@ -1,5 +1,5 @@
 # API làm đề (bản mock 1): giao đề, em thấy bài, bắt đầu làm
-Phiên bản: v1.03 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX19 · thêm khoá khi đang làm (mục 3c, lát B10, PO-95), bảng mã ↔ MSG (mục 3d). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
+Phiên bản: v1.04 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX23 · thêm kết quả của thầy và em (mục 3e, lát B11). Trước đó (K-GEOEX19): thêm khoá khi đang làm (mục 3c, lát B10, PO-95), bảng mã ↔ MSG (mục 3d). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
 
 ## 1. Chung
 - Công tắc `geo.dethi.quiz.enabled` (biến `GEO_DETHI_QUIZ_ENABLED`), mặc định tắt. Tắt: mọi đường dưới đây trả 404.
@@ -102,7 +102,7 @@ Thân chỉ có `seq`, `answers[].questionId`, `answers[].value`; thêm trườn
 
 ## 3c. Khoá khi đang làm (lát B10, US-DT-B04)
 Học sinh có lượt chưa nộp (kể cả đã tự chốt vì hết giờ) và chưa qua hạn riêng + 120 giây thì mọi đường `/api/**` ngoài danh sách dưới đây trả **409** `CONFLICT`, "Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được." (MSG-DT-13), `details[0]` = `quiz` / `QUIZ_OPEN`. Đường thêm sau này mặc định bị chặn.
-- Được gọi: `/api/v1/auth/*`; `/api/v1/student/quizzes…`; `GET /api/v1/account/me`, `/features`, `/privacy`; `POST /api/v1/account/privacy-ack`; `GET /api/v1/me/settings`; `GET /api/v1/student/classes`, `/assignments`, `/assignments/todo`, `/assignment-sets`.
+- Được gọi: `/api/v1/auth/*`; `/api/v1/student/quizzes`, `/{id}`, `/{id}/start`, `/answers`, `/submit` (đường `/{id}/result` **bị khoá**: đang làm thì không đọc đáp án bài khác); `GET /api/v1/account/me`, `/features`, `/privacy`; `POST /api/v1/account/privacy-ack`; `GET /api/v1/me/settings`; `GET /api/v1/student/classes`, `/assignments`, `/assignments/todo`, `/assignment-sets`.
 - Bị chặn gồm cả `GET /api/v1/notifications…`: màn hình im lặng, không báo lỗi đỏ.
 - Bấm "Nộp bài" là mở khoá ngay. Em bị gỡ khỏi lớp hoặc lớp bị lưu trữ vẫn khoá tới mốc (PO-95), dù đường làm đề trả 404.
 - Cổng không theo công tắc `geo.dethi.quiz.enabled`: tắt giữa chừng vẫn khoá tới mốc.
@@ -120,8 +120,41 @@ Học sinh có lượt chưa nộp (kể cả đã tự chốt vì hết giờ) 
 
 Phản hồi nộp ngoài trạng thái, giờ nộp, giờ công bố còn có `serverTime`, `message`; tự lưu còn có `serverTime`, `deadlineAt`, `saveSeq` (B04-SC1 bản story v1.06 cho phép).
 
+## 3e. Kết quả (lát B11: US-DT-E01, E02, B04)
+| Đường | Ai | Việc |
+|---|---|---|
+| `GET /api/v1/teacher/quizzes/{id}/results` | thầy cô chủ bài giao | bảng em × câu, có đáp án; đọc được mọi lúc |
+| `GET /api/v1/student/quizzes/{id}/result` | em của lớp | điểm, từng câu, đáp án; **chỉ từ giờ công bố** (giờ máy chủ) |
+
+Hình dạng theo đề nghị của FE (`F6-CAN-B11.md` v1.00); câu mục 5 của tệp đó: đường của em **bị khoá** khi đang làm bài khác. Đường chấm (`PUT …/grade`) là lát B12.
+
+Cả hai `Cache-Control: no-store`, sau công tắc làm đề (tắt: 404). Đọc bài quá hạn riêng chưa nộp thì chốt và chấm trước.
+
+**Thầy** `{"serverTime","quiz": bài (mục 2),"questions":[câu],"students":[em]}`
+- câu: `number`, `questionId`, `type`, `points`, `stem`, `options` / `statements` (như mục 3), `key`: chữ phương án, đáp số dạng chữ, hoặc `{"a":true,…}` với đúng / sai.
+- em, theo thứ tự danh sách lớp (không theo điểm, không hạng): `studentId`, `name`, `state` (`not_started` · `in_progress` · `submitted` · `time_up` · `missed`), `late` (chỉ khi `true`), `total`, `provisional` (chỉ khi đã nộp; chưa nộp thì vắng, không phải 0), `answers` (rỗng khi chưa nộp).
+- Em đang học của lớp; em đã rời lớp chỉ hiện khi có lượt làm.
+- ô trả lời: `questionId`, `mark`, `earned`, `value`.
+
+**Em** `{"serverTime","quiz","attempted","total"?,"maxTotal","provisional"?,"questions":[câu + "chosen"?, "mark", "earned"?]}`
+- `quiz` như mục 3, không có `message`. `attempted:false` (không làm): không có `total`, `provisional`; mọi câu `blank`.
+- `mark`: `correct` · `wrong` · `partial` (đúng / sai được một phần điểm) · `pending` (chờ thầy cô: không có `earned`, tổng `provisional:true`, hiện "tạm tính", MSG-DT-11, MSG-DT-12) · `blank` (bỏ trống: không có `chosen` / `value`).
+- Đề ngân hàng không có lời giải: không có trường `solution`, màn hiện MSG-DT-20. `solution`, `solutionSource`, `graded`, `autoMark` chưa trả (thư viện: lát B2, B3; chấm đè: B12).
+
+| Khi | Mã | `details[0]` |
+|---|---|---|
+| em gọi trước giờ công bố, đã nộp | 409, MSG-DT-08 "Đã nộp. Điểm hiện lúc …" | `status` / `NOT_RELEASED` |
+| em gọi trước giờ công bố, chưa nộp hoặc không làm | 409, MSG-DT-19 "Thầy cô chưa công bố điểm." | `status` / `NOT_RELEASED` |
+| em đang có lượt mở (bài này hay bài khác) | 409, MSG-DT-13 | `quiz` / `QUIZ_OPEN` |
+| lớp khác, đã rời lớp, lớp lưu trữ, mã lạ; thầy cô không phải chủ bài | 404 | - |
+| sai vai | 403 | - |
+
+**Đường cũ đã soát** (`QuizResultIT#oldPathsKnowNothingAboutQuizzes`, gọi bằng mã bài, mã lượt làm, mã câu trước công bố): `student/graded-assignments/{id}/solution`, `submissions/{id}/result`, `student/assignments/{id}/solution`, `…/solution-labels`, `…/help`, `student/assignment-sets/{id}/items/1/solution`, `student/self-study/{id}`, `student/library/{id}/solution` → 404; `/api/exams/{bộ đề}` → 403, `…/preview` → 404. Danh sách và một bài của em (mục 3) trước công bố không có điểm, đáp án (`QuizSubmitIT#responsesCarryNoScore`, `QuizStudentIT`).
+
+**Đổi ở bài tự học (PO-97, không thuộc làm đề):** phản hồi tạo và mở lại bài tự học luôn có `ask:unknown` trong `scene.hiddenMeasures`.
+
 ## 4. Chưa có ở lát này
-Kết quả, công bố, thầy cô chấm câu chờ, sửa / gia hạn bài giao, nguồn câu "Thư viện" (lát B2, B3; khi làm thì theo công tắc làm đề, tắt trả 404, PO-93). Đừng gọi.
+Công bố / rút công bố, thầy cô chấm câu chờ, tỉ lệ đúng từng câu (Bản 2), sửa / gia hạn bài giao, nguồn câu "Thư viện" (lát B2, B3; khi làm thì theo công tắc làm đề, tắt trả 404, PO-93). Đừng gọi.
 
 ## 5. Ví dụ chép từ lần chạy (31/12, đề Đ-1 của story)
 `GET /api/v1/account/features`
@@ -302,6 +335,7 @@ Bắt đầu trước giờ mở, trả 409
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-31 | Lát B11: kết quả của thầy (`/results`) và em (`/result`); đường kết quả bị khoá khi đang làm; đường cũ đã soát; ghi chú PO-97 | (Dev BE) Justin |
 | v1.03 | 2026-12-31 | Lát B10: cổng khoá khi đang làm (409 MSG-DT-13, `QUIZ_OPEN`, PO-95); bảng mã ↔ MSG (C10), ghi trường thêm của phản hồi (C11) | (Dev BE) Justin |
 | v1.02 | 2026-12-31 | Lát B9: tự lưu, nộp, trạng thái sau nộp, móc lùi giờ; thêm `saveSeq` vào dữ liệu đang làm | (Dev BE) Justin |
 | v1.01 | 2026-12-31 | Theo mã đã viết: lỗi dùng `details[].message` (không phải `issue`), thêm mã `EMPTY`, thứ tự danh sách; thêm ví dụ thật (mục 5) | (Dev BE) Justin |

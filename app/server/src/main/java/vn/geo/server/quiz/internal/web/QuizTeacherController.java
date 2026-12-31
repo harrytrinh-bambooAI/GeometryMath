@@ -15,6 +15,8 @@ import vn.geo.server.quiz.internal.service.QuizAssignService;
 import vn.geo.server.quiz.internal.service.QuizAssignService.AssignInput;
 import vn.geo.server.quiz.internal.service.QuizAssignService.TeacherQuiz;
 import vn.geo.server.quiz.internal.service.QuizAssignService.TeacherQuizList;
+import vn.geo.server.quiz.internal.service.QuizResultService;
+import vn.geo.server.quiz.internal.service.ResultViews;
 
 /** Giáo viên giao đề trắc nghiệm (US-DT-B01). Sau cờ làm đề: tắt thì 404. */
 @RestController
@@ -22,9 +24,11 @@ import vn.geo.server.quiz.internal.service.QuizAssignService.TeacherQuizList;
 public class QuizTeacherController {
 
   private final QuizAssignService service;
+  private final QuizResultService results;
 
-  public QuizTeacherController(QuizAssignService service) {
+  public QuizTeacherController(QuizAssignService service, QuizResultService results) {
     this.service = service;
+    this.results = results;
   }
 
   @NoStore
@@ -44,5 +48,12 @@ public class QuizTeacherController {
   @GetMapping("/api/v1/teacher/quizzes/{id}")
   public TeacherQuiz one(@PathVariable UUID id) {
     return service.get(id);
+  }
+
+  /** Bảng em × câu (US-DT-E01). */
+  @NoStore
+  @GetMapping("/api/v1/teacher/quizzes/{id}/results")
+  public ResultViews.TeacherResult results(@PathVariable UUID id) {
+    return results.ofClass(id);
   }
 }

@@ -216,7 +216,7 @@ public class QuizAssignService {
     }
   }
 
-  private static TeacherQuiz view(Quiz q) {
+  static TeacherQuiz view(Quiz q) {
     return new TeacherQuiz(
         q.id(),
         q.title(),
