@@ -15,6 +15,7 @@ const BANK: Array<{ code: string; type: Type; ai?: boolean }> = [
   { code: 'bs1-32', type: 'tra-loi-ngan' },
   { code: 'bs1-33', type: 'tra-loi-ngan' },
 ];
+const STALE = 'Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng.';
 const four = (keys: string[]) => keys.map((key) => ({ key, text: `Lựa chọn ${key}` }));
 // đáp án và lời giải cố tình có trong phản hồi giả: màn chọn câu không được hiện (A01-SC5)
 const item = (q: (typeof BANK)[number]) => ({
@@ -35,6 +36,11 @@ interface Mock {
   approved: boolean;
   calls: Array<{ method: string; path: string; query: string; body: unknown }>;
   rejectSave: string[];
+  /** `version` của đề nháp (PO-141). */
+  version: number;
+  name: string;
+  /** Mã câu máy chủ báo `can_hinh` (PO-142). */
+  figure: string[];
   /** Kho trả lỗi: chưa có API (404) hoặc đứt mạng. */
   libFail?: 'off' | 'network';
 }
@@ -43,7 +49,7 @@ function setOf(s: Mock) {
   const cau = s.codes.map((code, i) => {
     const q = BANK.find((x) => x.code === code)!;
     return {
-      so: i + 1, id_cau: code, loai_cau: q.type, diem: s.points[q.type] ?? 0, de_bai: item(q).stem,
+      so: i + 1, id_cau: code, loai_cau: q.type, diem: s.points[q.type] ?? 0, de_bai: item(q).stem, can_hinh: s.figure.includes(code),
       ...(q.type === 'tn4' ? { phuong_an: { A: 'Một', B: 'Hai', C: 'Ba', D: 'Bốn' }, dap_an: 'C' } : {}),
       ...(q.type === 'dung-sai' ? { y: ['a', 'b', 'c', 'd'].map((nhan) => ({ nhan, menh_de: `Ý ${nhan}`, dung: nhan !== 'b', ai: nhan === 'a' })) } : {}),
       ...(q.type === 'tra-loi-ngan' ? { dap_an: '1,41', lam_tron: true, so_chu_so: 2 } : {}),
@@ -52,7 +58,7 @@ function setOf(s: Mock) {
     };
   });
   return {
-    id: 'S1', name: 'Đ-TV', source: s.source, matrixCode: s.source === 'library' ? 'THU-VIEN' : 'TN', seed: 1,
+    id: 'S1', name: s.name, version: s.version, source: s.source, matrixCode: s.source === 'library' ? 'THU-VIEN' : 'TN', seed: 1,
     status: s.approved ? 'approved' : 'draft', humanLabel: s.approved ? 'Giáo viên đã duyệt' : 'Nháp', humanLabelCode: '',
     approvedAt: s.approved ? '2026-12-31T05:10:00Z' : null, createdAt: '2026-12-31T04:00:00Z',
     uncheckedAi: s.codes.filter((c) => BANK.find((x) => x.code === c)!.ai && !s.checked[c]).length,
@@ -64,7 +70,7 @@ function setOf(s: Mock) {
 async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
   const s: Mock = {
     quiz: true, loaded: true, source: 'library', codes: BANK.map((q) => q.code), points: { tn4: 1, 'dung-sai': 4, 'tra-loi-ngan': 2 },
-    checked: {}, approved: false, calls: [], rejectSave: [], ...patch,
+    checked: {}, approved: false, calls: [], rejectSave: [], version: 1, name: 'Đ-TV', figure: [], ...patch,
   };
   await page.addInitScript(() => sessionStorage.setItem('geo.token', 'gia'));
   await page.route('**/api/**', async (route: Route) => {
@@ -90,7 +96,7 @@ async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
       const from = url.searchParams.get('cursor') ? 3 : 0;
       return json({
         loaded: s.loaded, total: s.loaded ? all.length : 0,
-        usable: { total: 2194, tn4: 1523, 'dung-sai': 320, 'tra-loi-ngan': 351 },
+        usable: { total: 2193, tn4: 1523, 'dung-sai': 320, 'tra-loi-ngan': 350 },
         rejected: { figure: 497, mismatch: 68, structure: 0, noAnswer: 0 },
         topics: [{ code: 'M1', name: 'Oxyz' }],
         items: s.loaded ? all.slice(from, from + 3).map(item) : [],
@@ -98,7 +104,9 @@ async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
       });
     }
     if (path === '/api/exam/library/sets' || path === '/api/exam/library/sets/S1') {
-      const body = rq.postDataJSON() as { questions: string[]; points: Mock['points'] };
+      const body = rq.postDataJSON() as { name: string; questions: string[]; points: Mock['points']; version?: number };
+      if (rq.method() === 'PUT' && body.version !== s.version)
+        return fail(409, STALE, [{ field: 'version', message: 'STALE' }]);
       if (s.rejectSave.length) {
         const m = 'Câu này không còn dùng được, bỏ ra rồi chọn câu khác.';
         return fail(400, m, s.rejectSave.map((field) => ({ field, message: m })));
@@ -106,6 +114,8 @@ async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
       const order: Type[] = ['tn4', 'dung-sai', 'tra-loi-ngan'];
       s.codes = order.flatMap((t) => body.questions.filter((c) => BANK.find((x) => x.code === c)!.type === t));
       s.points = body.points;
+      s.name = body.name;
+      if (rq.method() === 'PUT') s.version += 1;
       return json(setOf(s), rq.method() === 'POST' ? 201 : 200);
     }
     const check = /^\/api\/exam\/library\/sets\/S1\/questions\/([\w-]+)\/check$/.exec(path);
@@ -182,6 +192,8 @@ const add = async (page: Page, codes: string[]) => {
   }
 };
 const writes = (s: Mock) => s.calls.filter((c) => c.method !== 'GET');
+/** Máy khác lưu đề: đổi nội dung và tăng `version`. */
+const otherSaved = (s: Mock, patch: Partial<Pick<Mock, 'codes' | 'name'>>) => Object.assign(s, patch, { version: s.version + 1 });
 
 export function libraryCases() {
   test('F04 · công tắc tắt: màn ra đề như cũ, mở thẳng màn thư viện báo chưa bật, không gọi API thư viện', async ({ page }) => {
@@ -210,7 +222,7 @@ export function libraryCases() {
     const s = await mock(page);
     await page.goto('/gv/ra-de');
     await page.getByTestId('dt-src-lib').click();
-    await expect(page.getByTestId('dt-usable')).toContainText('2.194 câu dùng được (một đáp án 1.523, đúng / sai 320, trả lời ngắn 351)');
+    await expect(page.getByTestId('dt-usable')).toContainText('2.193 câu dùng được (một đáp án 1.523, đúng / sai 320, trả lời ngắn 350)');
     await page.getByTestId('dt-excluded').locator('summary').click();
     await expect(page.getByTestId('dt-excluded')).toContainText('Cần hình: 497');
     await expect(page.getByTestId('dt-excluded')).toContainText('Đáp án lệch hoặc đề mâu thuẫn: 68');
@@ -422,7 +434,7 @@ export function libraryCases() {
   test('SOAT-EX38/3 · đề đã sửa nơi khác: hỏi, chọn bản máy chủ thì bỏ giỏ cũ', async ({ page }) => {
     const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
     await editThenLeave(page);
-    s.codes = ['bs1-6', 'bs1-7', 'bs1-32'];
+    otherSaved(s, { codes: ['bs1-6', 'bs1-7', 'bs1-32'] });
     await page.goto('/gv/ra-de/thu-vien?de=S1');
     await expect(page.getByTestId('dt-tray-conflict')).toContainText('Giỏ trên máy: 2 câu · Bản trên máy chủ: 3 câu');
     await noSideScroll(page);
@@ -432,31 +444,90 @@ export function libraryCases() {
     await expect(page.getByTestId('dt-picks').getByRole('listitem')).toHaveCount(3);
     await expect(page.getByTestId('dt-name')).toHaveValue('Đ-TV');
     expect(writes(s)).toEqual([]);
+    // TC-DT-265: lần lưu sau gửi số của bản vừa chọn
+    await page.getByTestId('dt-create').click();
+    await expect(page).toHaveURL(/\/gv\/ra-de\/S1$/);
+    expect(writes(s).map((c) => c.body)).toEqual([expect.objectContaining({ version: 2 })]);
   });
 
   test('SOAT-EX38/3 · giữ giỏ trên máy là chọn có chủ ý: lưu đúng giỏ đó', async ({ page }) => {
     const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
     await editThenLeave(page);
-    s.codes = ['bs1-6', 'bs1-7', 'bs1-32'];
+    otherSaved(s, { codes: ['bs1-6', 'bs1-7', 'bs1-32'] });
     await page.goto('/gv/ra-de/thu-vien?de=S1');
     await page.getByTestId('dt-tray-keep').click();
     await openTray(page);
     await expect(page.getByTestId('dt-name')).toHaveValue('Sửa ở máy này');
     await page.getByTestId('dt-create').click();
     await expect(page).toHaveURL(/\/gv\/ra-de\/S1$/);
-    expect(writes(s).map((c) => c.body)).toEqual([expect.objectContaining({ name: 'Sửa ở máy này', questions: ['bs1-6', 'bs1-7'] })]);
+    expect(writes(s).map((c) => c.body)).toEqual([expect.objectContaining({ name: 'Sửa ở máy này', questions: ['bs1-6', 'bs1-7'], version: 2 })]);
   });
 
-  test('SOAT-EX38/3 · đề đổi trong lúc màn đang mở: bấm lưu thì hỏi, chưa ghi đè', async ({ page }) => {
+  test('A02-SC16, SC18 · đề đổi trong lúc màn đang mở: 409 thì hỏi, không ghi đè; giữ giỏ rồi lưu; đổi tiếp thì hỏi lại', async ({ page }) => {
     const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
     await page.goto('/gv/ra-de/thu-vien?de=S1');
     await openTray(page);
     await expect(page.getByTestId('dt-name')).toHaveValue('Đ-TV');
-    s.codes = ['bs1-6', 'bs1-7', 'bs1-32'];
+    await page.getByTestId('dt-name').fill('Sửa ở máy này');
+    otherSaved(s, { codes: ['bs1-6', 'bs1-7', 'bs1-32'] });
     await page.getByTestId('dt-create').click();
     // tờ giỏ trên điện thoại đóng theo giỏ, câu hỏi hiện ngay trên màn
-    await expect(page.getByTestId('dt-tray-conflict')).toBeVisible();
-    expect(writes(s)).toEqual([]);
+    const ask = page.getByTestId('dt-tray-conflict');
+    await expect(ask).toContainText('Đề này đã được sửa ở nơi khác');
+    await expect(ask).toContainText('Giỏ trên máy: 2 câu · Bản trên máy chủ: 3 câu');
+    expect(writes(s).map((c) => c.body)).toEqual([expect.objectContaining({ version: 1 })]);
+    expect(s.name).toBe('Đ-TV');
+    await noSideScroll(page);
+    await shot(page, '5-hoi-gio-lech');
+    await page.getByTestId('dt-tray-keep').click();
+    await openTray(page);
+    await expect(page.getByTestId('dt-name')).toHaveValue('Sửa ở máy này');
+    expect(writes(s)).toHaveLength(1);
+    // TC-DT-267: máy khác lưu thêm một lần nữa
+    otherSaved(s, { codes: ['bs1-6'] });
+    await page.getByTestId('dt-create').click();
+    await expect(ask).toContainText('Giỏ trên máy: 2 câu · Bản trên máy chủ: 1 câu');
+    await page.getByTestId('dt-tray-keep').click();
+    await openTray(page);
+    await page.getByTestId('dt-create').click();
+    await expect(page).toHaveURL(/\/gv\/ra-de\/S1$/);
+    expect(writes(s).map((c) => (c.body as { version: number }).version)).toEqual([1, 2, 3]);
+    expect(s.name).toBe('Sửa ở máy này');
+  });
+
+  test('A02-SC16 (PO-144) · lưu bị 409 nhưng nội dung trùng giỏ: không hỏi, không gửi lại, coi như đã lưu', async ({ page }) => {
+    const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
+    await page.goto('/gv/ra-de/thu-vien?de=S1');
+    await openTray(page);
+    await page.getByTestId('dt-name').fill('Giống nhau');
+    otherSaved(s, { name: 'Giống nhau' });
+    await page.getByTestId('dt-create').click();
+    await expect(page).toHaveURL(/\/gv\/ra-de\/S1$/);
+    await expect(page.getByTestId('s5e2-nhan-nguoi')).toBeVisible();
+    expect(writes(s)).toHaveLength(1);
+    expect(s.version).toBe(2);
+    expect(await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('geo.dt.tray:')))).toEqual([]);
+  });
+
+  test('PO-141 · "Bỏ câu" ở màn duyệt gửi version; đề đã đổi nơi khác thì đọc lại, không ghi đè', async ({ page }) => {
+    const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
+    await page.goto('/gv/ra-de/S1');
+    await expect(page.getByTestId('dt-remove-bs1-7')).toBeVisible();
+    otherSaved(s, { codes: ['bs1-6', 'bs1-7', 'bs1-32'] });
+    await page.getByTestId('dt-remove-bs1-7').click();
+    await expect(page.locator('[data-testid="s5e2-cau-list"] > li')).toHaveCount(3);
+    await expect(page.getByTestId('s5e2-error')).toContainText('Đề này đã được sửa ở nơi khác');
+    await page.getByTestId('dt-remove-bs1-7').click();
+    await expect(page.locator('[data-testid="s5e2-cau-list"] > li')).toHaveCount(2);
+    expect(writes(s).map((c) => (c.body as { version: number }).version)).toEqual([1, 2]);
+  });
+
+  test('A03-SC5 (PO-142) · màn duyệt báo câu cần hình theo cờ can_hinh của máy chủ, ẩn "Giao cho lớp"', async ({ page }) => {
+    await mock(page, { figure: ['bs1-7'], approved: true });
+    await page.goto('/gv/ra-de/S1');
+    await expect(page.getByTestId('dt-paper-warn')).toHaveText('Bản này chưa phát được hình. Đề có câu cần hình: câu 2.');
+    await expect(page.getByTestId('dt-assign-link')).toHaveCount(0);
+    await noSideScroll(page);
   });
 
   const asStudent = (page: Page) =>
