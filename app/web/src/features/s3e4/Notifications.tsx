@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { isQuizOpen } from '../../shared/api/errors.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { useLoad } from '../s3e2/api.ts';
 import { notifyApi, type Notification } from './api.ts';
@@ -35,6 +36,21 @@ export function WithBell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Đang làm bài kiểm tra: máy chủ khoá thông báo (MSG-DT-13). Không phải lỗi, nên không báo đỏ (API-M1 mục 3c). */
+function Locked({ message }: { message: string }) {
+  return (
+    <div className="s3e4-page" data-testid="s3e4-notifications">
+      <h1 className="s3e4-title">Thông báo</h1>
+      <div data-testid="s3e4-locked">
+        <p className="muted">{message}</p>
+        <Link className="btn ghost" to="/hs/bai-kiem-tra">
+          Quay lại bài kiểm tra
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Thông báo trong ứng dụng của học sinh (US-S3E4-03): mới nhất trước, 20 dòng mỗi lần tải; bấm một thông báo là
  * đánh dấu Đã đọc rồi mở bộ bài; "Đánh dấu tất cả đã đọc". Nội dung chỉ có tên bộ và giờ (BR-S3E4-25).
@@ -42,10 +58,16 @@ export function WithBell({ children }: { children: ReactNode }) {
 export function NotificationsPage() {
   const nav = useNavigate();
   const [n, setN] = useState(0);
-  const [first, retry] = useLoad<{ items: Notification[]; nextCursor?: string | null }>(`s3e4-notifications-${n}`, (s) => notifyApi.list(null, s));
+  const [first, retry] = useLoad<{ items: Notification[]; nextCursor?: string | null; locked?: string }>(`s3e4-notifications-${n}`, (s) =>
+    notifyApi.list(null, s).catch((e: unknown) => {
+      if (isQuizOpen(e)) return { items: [], locked: e.message };
+      throw e;
+    }),
+  );
   const [unread] = useLoad<{ count: number }>(`s3e4-unread-${n}`, (s) => notifyApi.unread(s));
   const [more, setMore] = useState<{ key: number; items: Notification[]; cursor: string | null | undefined } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [locked, setLocked] = useState('');
   if (first.state === 'loading') return <p className="muted">Đang tải thông báo…</p>;
   if (first.state === 'error')
     return (
@@ -56,6 +78,8 @@ export function NotificationsPage() {
         </button>
       </div>
     );
+  const lockedMessage = locked || first.data.locked;
+  if (lockedMessage) return <Locked message={lockedMessage} />;
   const extra = more && more.key === n ? more : null;
   const items = [...first.data.items, ...(extra?.items ?? [])];
   const cursor = extra ? extra.cursor : first.data.nextCursor;
@@ -66,8 +90,10 @@ export function NotificationsPage() {
       await work();
       if (then) then();
       else setN((x) => x + 1);
-    } catch {
-      setFailed(true);
+    } catch (e) {
+      // bài mở ở tab khác trong lúc trang này đang hiện
+      if (isQuizOpen(e)) setLocked(e.message);
+      else setFailed(true);
     }
   };
   const loadMore = async () => {

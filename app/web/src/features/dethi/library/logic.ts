@@ -16,6 +16,7 @@ export const MSG = {
   unchecked: (n: number) => `Còn ${n} câu đáp án do AI chưa kiểm. Đánh dấu "Tôi đã kiểm đáp án" rồi duyệt.`,
   oneSource: 'Mỗi đề lấy câu từ một kho. Bỏ hết câu đang có rồi mới đổi nguồn.',
   essay: (which: string) => `Bản này chỉ giao được câu một đáp án, đúng / sai, trả lời ngắn. Đề có câu tự luận: ${which}.`,
+  figure: (which: string) => `Bản này chưa phát được hình. Đề có câu cần hình: ${which}.`,
   empty: 'Đề không có câu nào.',
   off: 'Tính năng chưa bật',
   noName: 'Nhập tên đề.',

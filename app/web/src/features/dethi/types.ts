@@ -1,4 +1,4 @@
-/** Đề thi bản 1: kiểu dữ liệu theo `artifacts/GEO/work/dethi/API-M1.md` v1.02. Thêm loại câu / trạng thái thì `tsc` đỏ ở logic.ts. */
+/** Đề thi bản 1: kiểu dữ liệu theo `artifacts/GEO/work/dethi/API-M1.md` v1.06. Thêm loại câu / trạng thái thì `tsc` đỏ ở logic.ts. */
 export type QuizStatus = 'not_open' | 'open' | 'in_progress' | 'time_up' | 'submitted' | 'missed';
 
 export interface QuizSummary {
@@ -93,7 +93,7 @@ export interface NewQuiz {
   confirmSharedPaper?: boolean;
 }
 
-/* Kết quả (K-GEOEX21). API B11 CHƯA có: hình dạng FE đề nghị ở `artifacts/GEO/work/dethi/F6-CAN-B11.md`. */
+/* Kết quả (API-M1 mục 3e, 3g). `solution`, `solutionSource` máy chủ chưa trả (mục 3h): vắng thì hiện MSG-DT-20. */
 export type ResultMark = 'correct' | 'wrong' | 'partial' | 'pending' | 'blank';
 export type StudentState = 'not_started' | 'in_progress' | 'submitted' | 'time_up' | 'missed';
 export type AnswerKey = string | TrueFalseValue;

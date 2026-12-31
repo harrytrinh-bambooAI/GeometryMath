@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Keys } from '../dethi/library/Keys.tsx';
 import { LibraryReview } from '../dethi/library/LibraryReview.tsx';
+import { paperWarnings } from '../dethi/paper.ts';
+import '../dethi/dethi.css';
 import { useFeatures } from '../../shared/flags/useFeatures.tsx';
 import { tid } from '../../shared/testid.ts';
 import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
@@ -50,6 +52,9 @@ export function ExamSetPage() {
   if (set.source === 'library') return <LibraryReview set={set} onSet={setSet} />;
   const variant = set.variants?.find((v) => v.code === code);
   const draft = set.status === 'draft';
+  const warnings = quiz ? paperWarnings(variant?.cau ?? []) : [];
+  // lúc giao chọn một mã: chỉ ẩn nút khi không mã nào giao được
+  const givable = !set.variants?.length || set.variants.some((v) => paperWarnings(v.cau).length === 0);
   return (
     <section className="card s5e2-page" data-testid={tid('s5e2', 'set')}>
       <p className="small">
@@ -65,6 +70,13 @@ export function ExamSetPage() {
           {set.approvedAt ? ` · duyệt lúc ${formatVn(set.approvedAt)}` : ''}
         </span>
       </p>
+      {warnings.length > 0 && (
+        <div className="dt-warn" data-testid="dt-paper-warn">
+          {warnings.map((m) => (
+            <div key={m}>{m}</div>
+          ))}
+        </div>
+      )}
       <div className="s5e2-tabs" role="tablist">
         {set.variants?.map((v) => (
           <button key={v.code} type="button" role="tab" aria-selected={v.code === code} className={v.code === code ? 'btn' : 'btn ghost'}
@@ -84,7 +96,7 @@ export function ExamSetPage() {
           <Icon name="check" /> Duyệt bộ đề
         </button>
       )}
-      {!draft && quiz && (
+      {!draft && quiz && givable && (
         <Link className="btn" to="/gv/bai-co-cham" data-testid="dt-assign-link">
           Giao cho lớp
         </Link>

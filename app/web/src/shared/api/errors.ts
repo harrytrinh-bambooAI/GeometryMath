@@ -92,6 +92,10 @@ export class ApiError extends Error {
   }
 }
 
+/** Máy chủ khoá mọi đường khác khi em đang làm bài (API-M1 mục 3c, MSG-DT-13). */
+export const isQuizOpen = (e: unknown): e is ApiError =>
+  e instanceof ApiError && e.code === 'CONFLICT' && e.details.some((d) => d.field === 'quiz' && d.message === 'QUIZ_OPEN');
+
 const KNOWN = new Set<string>(Object.keys(FALLBACK_MESSAGES));
 
 export function isApiErrorBody(v: unknown): v is ApiErrorBody {
