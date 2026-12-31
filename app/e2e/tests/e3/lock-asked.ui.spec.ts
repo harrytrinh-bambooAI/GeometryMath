@@ -510,8 +510,20 @@ test('HKN-50: hình chiếu B lên SD (cặp đối xứng) không lộ góc đ�
   await expect(toast(page)).not.toContainText('đó là S');
 });
 
-/** K-GEOH3D57 L12, màn cờ TẮT (đang dùng): công cụ "Đo dài" từ B xuống SD vẽ chân trùng S và ghi 6 cm = SB. */
+/** K-GEOH3D75: cùng ca L12 ở màn mặc định (chọn vật trước rồi "Đo dài"). */
+test('HKN-50: chọn B và SD rồi "Đo dài" không lộ góc đề hỏi', async ({ page, request }) => {
+  await openLocked(page, request, '3f50');
+  await tapPoint(page, 'B');
+  await tapEdge(page, (await snap(page)).edges.find((e) => e.ends.includes('S') && e.ends.includes('D'))!.id, 0.4);
+  await page.getByTestId('viewer-tool-length').click();
+  await expect(toast(page)).toContainText('đang khoá');
+  expect((await snap(page)).measures).toHaveLength(0);
+  await expect(page.locator('[data-testid^="viewer-right-"]')).toHaveCount(0);
+});
+
+/** K-GEOH3D57 L12, màn cờ TẮT (đường lui): công cụ "Đo dài" từ B xuống SD vẽ chân trùng S và ghi 6 cm = SB. */
 test('HKN-50 cờ tắt: đo từ B tới SD không lộ góc đề hỏi', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
   await signIn(page, request, '00000000-0000-7000-8000-0000003f');
   await gotoWorkspace(page, '00000000-0000-7000-8000-0000003f0350');
   await tool(page, 'length');
@@ -673,8 +685,8 @@ for (const [w, h] of [[390, 664], [360, 640]] as const) {
   test(`N7 ${w}×${h}, cờ tắt: mở lời giải, thẻ số đo không đè đỉnh`, async ({ page, request }) => {
     await page.setViewportSize({ width: w, height: h });
     await openLocked(page, request, '3f50');
-    await page.evaluate(() => localStorage.removeItem('geo.h3d'));
-    await page.addInitScript(() => localStorage.removeItem('geo.h3d'));
+    await page.evaluate(() => localStorage.setItem('geo.h3d', '0'));
+    await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
     await page.reload();
     await waitScene(page);
     await settled(page);

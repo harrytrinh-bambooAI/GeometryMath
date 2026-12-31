@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.14 · 2026-12-31
+Phiên bản: v1.15 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -446,7 +446,7 @@ Lệnh kiểm chung (T): `cd app/web && node --test "src/shared/viewer/**/*.test
 
 Tổng 12 ngày công. **Đã xong:** 03 (b3358f02), 04 (bf916afb), 05 (6f7d9752), 07 (e1d2eff0). **Đang làm:** 01, 02 (Justin), 11 (Sven, cũng sửa `Figure3DViewer.tsx` nên phải commit trước khi 06 bắt đầu). Các thẻ 06, 09, 10, 12 làm nối tiếp. Bốn thẻ đã xong không còn trong bảng trên. H1-08 thêm ca: DSA và SBA ẩn; `ask:unknown` ẩn mọi số.
 
-Mỗi tính năng mới nằm sau một cờ, mặc định tắt. Bật cho người dùng nằm ngoài phạm vi.
+Mỗi tính năng mới nằm sau một cờ, mặc định tắt trong lúc làm đợt. Màn dựng hình (cờ `geo.h3d`) đã được PO duyệt bật mặc định ngày 31/12 (K-GEOH3D75): chưa đặt gì, đặt `1` hoặc trình duyệt chặn `localStorage` đều là bật; tắt trên từng máy bằng `localStorage.setItem('geo.h3d', '0')` (`viewer/h3dFlag.ts`). Màn chỉ xem (`readOnly`) giữ như trước.
 ### 8.1 H1-06: brief để giao
 **Mục tiêu:** `Doc` là nguồn duy nhất của phần dựng; người dùng chưa thấy gì khác, trừ thiết diện nón, trụ, cầu nay đúng. **Không làm:** kéo, nút hoàn tác, luật ẩn mới, vẽ thân mặt cong.
 
@@ -538,6 +538,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.15 | 2026-12-31 | Cờ `geo.h3d` mặc định bật, `0` là đường tắt (K-GEOH3D75) | (Dev FE) Will |
 | v1.14 | 2026-12-31 | Mục 5.5b: nút ghép nhiều bước làm đủ hoặc không làm gì (L14, `atomic`); câu báo dài đọc trọn (N6), thẻ số đo không đè đỉnh ở khổ thấp (N7); bỏ chỗ nói thẳng số đo góc đề hỏi (K-GEOH3D72) | (Dev FE) Mason |
 | v1.13 | 2026-12-31 | Mục 5.5b: khai đủ từng loại phép, bảng theo loại; khoá phép tiếp xúc và góc có mặt phẳng ở đề góc đường–đường (L13); căn lại khung khi thả tay (K-GEOH3D69) | (Dev FE) Mason |
 | v1.12 | 2026-12-31 | Mục 2.6b: quy ước viết đường và mặt, gõ đối xứng, điểm trùng đỉnh, đáy tứ diện (K-GEOH3D66) | (Dev FE) Hank |

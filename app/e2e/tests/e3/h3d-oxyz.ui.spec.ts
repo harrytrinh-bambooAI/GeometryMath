@@ -8,7 +8,7 @@ const shots = process.env.GEO_SHOTS;
 const id = (s: string) => `e4-oxyz-${s}`;
 
 async function open(page: Page, flag = true) {
-  await page.addInitScript((on) => (on ? localStorage.setItem('geo.h3d', '1') : localStorage.removeItem('geo.h3d')), flag);
+  await page.addInitScript((on) => localStorage.setItem('geo.h3d', on ? '1' : '0'), flag);
   await page.goto('/hs/tu-hoc');
 }
 async function space(page: Page) {

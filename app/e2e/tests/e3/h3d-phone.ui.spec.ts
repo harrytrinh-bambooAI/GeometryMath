@@ -90,6 +90,7 @@ test('390: ba điểm thì "Đo góc", hai điểm thì "Đo dài" (khoảng cá
 });
 
 test('cờ tắt: ba nút góc nhìn cũ, không vòng tím, không kéo đỉnh, mặt cong chỉ vẽ nét', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
   await openWorkspace(page, request);
   for (const k of ['front', 'top', 'free']) await expect(page.getByTestId(`viewer-view-${k}`)).toBeVisible();
   await expect(page.getByTestId('viewer-views-toggle')).toHaveCount(0);

@@ -44,7 +44,7 @@ test('390: đang chọn một mặt có vật phía sau thì "Chọn vật phía
 
 for (const on of [false, true]) {
   test(`390, cờ ${on ? 'bật' : 'tắt'}: nút "Đăng xuất" không đẩy khung tụt che ba tab`, async ({ page, request }) => {
-    if (on) await flagOn(page);
+    await (on ? flagOn(page) : page.addInitScript(() => localStorage.setItem('geo.h3d', '0')));
     await page.setViewportSize({ width: 390, height: 844 });
     await openWorkspace(page, request);
     const top = page.locator('.top');

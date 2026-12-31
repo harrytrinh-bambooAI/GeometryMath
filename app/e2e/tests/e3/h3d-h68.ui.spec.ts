@@ -33,7 +33,7 @@ for (const [w, h] of [[390, 664], [390, 600], [360, 640], [390, 844], [1366, 768
   for (const on of [false, true]) {
     const low = h < 700 && w < 600;
     test(`${w}×${h}, cờ ${on ? 'bật' : 'tắt'}: ba tab trong tầm mắt, hình và công cụ dùng được`, async ({ page, request }) => {
-      if (on) await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
+      await page.addInitScript((v) => localStorage.setItem('geo.h3d', v), on ? '1' : '0');
       await page.setViewportSize({ width: w, height: h });
       await openWorkspace(page, request);
       await settled(page);

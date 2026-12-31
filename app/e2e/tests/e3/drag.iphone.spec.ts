@@ -5,7 +5,7 @@ import { settled, snap, waitScene } from './e3.ts';
 
 /**
  * H1-10: kéo đỉnh bằng một ngón ở bề ngang 390. Playwright không có cử chỉ kéo cảm ứng nên phát sự kiện con trỏ.
- * Kéo đỉnh nằm sau cờ geo.h3d (d469432f): cờ tắt thì một ngón chỉ xoay, hình không đổi.
+ * Kéo đỉnh nằm sau cờ geo.h3d (d469432f): đặt cờ '0' thì một ngón chỉ xoay, hình không đổi.
  */
 async function openCone(page: Page, request: APIRequestContext) {
   await signInPage(page, request, 'F-GEO-020', '11A1');
@@ -38,6 +38,7 @@ test('iPhone: kéo S bằng ngón tay đổi đường cao; ngón thứ hai thì
 });
 
 test('iPhone, cờ geo.h3d tắt: kéo một ngón từ S chỉ xoay hình, đường cao giữ nguyên', async ({ page, request }) => {
+  await page.addInitScript(() => localStorage.setItem('geo.h3d', '0'));
   await openCone(page, request);
 
   const before = await apex(page);

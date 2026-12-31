@@ -2,7 +2,7 @@ import { signInPage } from '../e1/e1.ts';
 import { expect, test } from '../../support/fixtures.ts';
 import { openWorkspace, snap, tapEdge, tapPoint, waitScene } from './e3.ts';
 
-/** H1-12 (HINH-3D): công cụ đợt 1 sau cờ `geo.h3d`. Cờ tắt thì màn như cũ (các spec E3 khác giữ nguyên). */
+/** H1-12 (HINH-3D): công cụ đợt 1, cờ `geo.h3d` (mặc định bật; `0` là màn cũ). */
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('geo.h3d', '1'));
