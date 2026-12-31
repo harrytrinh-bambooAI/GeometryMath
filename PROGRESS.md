@@ -1,4 +1,10 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 31/12/2026 19:1x
+- K-GEOEX20 Ben: gốc chuỗi đỏ = TestFlywayConfig clean+migrate qua nhóm kết nối app, LegoImportTimeoutIT hạ trần → Flyway bị cắt; sửa 94b24d96, đổi tên FlywayTestConfigIT 937254e7. Bản sạch: IT 559/566, 7 đỏ do quá giờ khi tải ~145 (chạy riêng xanh).
+- XONG thêm: K-GEOEX23 Justin (B11 + PO-97, b1c785d6 e6700279; thẻ thay EX25 bỏ), K-GEOEX21 Hank (F6 trên dữ liệu giả, F6-CAN-B11), K-GEOH3D83 Mason (TC-S2E3-008 + Chọn vật phía sau, TECH v1.18).
+- ĐANG CHẠY: verify trọn bản sạch 937254e7 (tmp/jv-1231/full-h3.log, 55439/6499, từ 18:10; máy tải ~120 do phiên khác); K-GEOEX26 Celine (tiêu chí sửa nháp), K-GEOEX27 Ben (ước công + RUI-RO-MIGRATION).
+- KẾ: verify xong → chạy riêng lớp đỏ do quá giờ → đóng K-GEOEX20, EX19 → quét khoá → đẩy nhánh; INT F6 với B11 + B12 + công bố/rút; B2–B4 + PO-93 + C13; F1/F2; trang /hs/thong-bao im khi 409.
+
 ## CẬP NHẬT 31/12/2026 18:3x
 - XONG thêm: K-GEOEX16 Hank F5 (+PO-96, PO-88), K-GEOH3D82 Mason (PO-97 câu báo), K-GEOEX22 Heather T1 (UX v1.03), K-GEOEX24 Mia (PO-98…100, UX v1.04, M1-STORY v1.07). K-GEOEX19 Justin chờ (xong a,b,e,f 1cac2e8e; PO-93, C13 sang B2/B3; make verify chờ Ben).
 - ĐANG CHẠY: K-GEOEX20 Ben (chuỗi đỏ IT), K-GEOEX23 Justin (B11 + PO-97 máy chủ), K-GEOEX21 Hank (F6, dữ liệu tạm), K-GEOH3D83 Mason (TC-S2E3-008 + chọn mặt che).
