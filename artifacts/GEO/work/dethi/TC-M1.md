@@ -1,5 +1,5 @@
 # Ca thử bản 1: đề trắc nghiệm từ kho, giao, làm, chấm
-Phiên bản: v1.02 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17, K-GEOEX29 · nguồn: `M1-STORY.md` v1.09, `KE-HOACH.md` v1.04, `API-M1.md` v1.04, `UX-DE-THI.md` v1.04, PO-DEC/PO-86, PO-88, PO-90, PO-92…PO-103 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
+Phiên bản: v1.03 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-GEOEX29, K-GEOEX30 · nguồn: `M1-STORY.md` v1.09, `KE-HOACH.md` v1.04, `API-M1.md` v1.04, `UX-DE-THI.md` v1.04, PO-DEC/PO-86, PO-88, PO-90, PO-92…PO-103 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
 
 ## 0. Cách đọc và chuẩn bị chung
 - Kiểm phủ: `python3 artifacts/GEO/work/dethi/tools/phu_tc.py` (thêm `--ghi` để viết lại bảng phủ ở mục 4).
@@ -379,22 +379,23 @@ Mã PO nằm ở `PO-DECISIONS.md`; mọi quyết định là giả định, đ�
 | C13 | Chỉ sửa chữ: mỗi câu đếm một lần theo lý do đầu tiên, L1 → L4 | Đã sửa story. Justin (B2) làm theo thứ tự này | TC-DT-015: chỉ so tổng 565 và 2.194 |
 | C14 | Không sửa gì: giữ Đ-1; chạy tay dùng câu kho như mục 0 | - | - |
 
-## 7. Chỗ vênh / chưa nói thấy khi viết ca đề nháp thư viện (v1.02; chưa sửa story)
-| # | Chỗ vênh / chưa nói | Ca đang dùng | Đề xuất cho BA / PO |
-|---|---|---|---|
-| V1 | A02-SC8 "câu mới thêm xếp cuối loại"; DQ-9 "giữ thứ tự danh sách gửi lên trong loại". API gửi câu mới đứng trước câu cũ thì hai câu này ra kết quả khác nhau | TC-DT-070 (web gửi câu mới ở cuối) | BA chốt: máy chủ theo thứ tự danh sách gửi lên |
-| V2 | A02-SC9: bỏ Y rồi thêm lại **trước khi lưu** thì máy chủ không biết: còn dấu hay mất? "Bỏ câu rồi thêm lại thì kiểm lại" (UX 7.3) | TC-DT-073 lưu giữa hai bước | BA ghi "tính theo bản đã lưu" |
-| V3 | MSG-DT-39 không có chỗ ghi mã câu, FC7 đòi "nêu đúng câu đó" | TC-DT-085 đòi mã trong phản hồi (`details`) | BA thêm vào API: `details[].field` mang mã câu |
-| V4 | Gửi câu tự luận của thư viện vào đề: không thuộc L1–L4, cũng không phải mã lạ | TC-DT-087 chỉ đòi từ chối | PO chốt: 400 MSG-DT-39 |
-| V5 | Đề ngân hàng **đã duyệt** gọi API sửa: MSG-DT-42 hay 43 | TC-DT-089 chỉ thử đề nháp | BA ghi thứ tự kiểm |
-| V6 | Công tắc tắt và sai vai / không phải chủ đề trên năm đường mới: 404 hay 403 | TC-DT-097 bật công tắc, TC-DT-167 dùng chủ đề | BA ghi một câu |
-| V7 | Điểm `0,250` hoặc `1.000`: có tính là "quá 2 chữ số thập phân"? API nhận chuỗi `"0,25"` không | TC-DT-081…083 không dùng số 0 đuôi | PO: xét theo giá trị; API chỉ nhận số |
-| V8 | Tên đề không có giới hạn độ dài, đề không có giới hạn số câu | chưa có ca quá dài (màn: UX 7.5 thử 120 ký tự) | Tech Lead đề xuất, PO chốt |
-| V9 | MSG-DT-32 có hai chữ (ô màn và máy chủ); FC5 không nói API trả chữ nào | TC-DT-079 đối theo mã MSG, API dùng chữ "máy chủ" | BA ghi chữ máy chủ vào FC5 |
+## 7. Chỗ vênh / chưa nói thấy khi viết ca đề nháp thư viện (v1.02; PO chốt ở v1.03, story M1 v1.10)
+| # | Chỗ vênh / chưa nói | Ca đang dùng | Đề xuất cho BA / PO | PO chốt |
+|---|---|---|---|---|
+| V1 | A02-SC8 "câu mới thêm xếp cuối loại"; DQ-9 "giữ thứ tự danh sách gửi lên trong loại". API gửi câu mới đứng trước câu cũ thì hai câu này ra kết quả khác nhau | TC-DT-070 (web gửi câu mới ở cuối) | BA chốt: máy chủ theo thứ tự danh sách gửi lên | PO-135: máy chủ theo thứ tự gửi lên trong loại; web gửi câu mới ở cuối. TC-DT-070 giữ nguyên |
+| V2 | A02-SC9: bỏ Y rồi thêm lại **trước khi lưu** thì máy chủ không biết: còn dấu hay mất? "Bỏ câu rồi thêm lại thì kiểm lại" (UX 7.3) | TC-DT-073 lưu giữa hai bước | BA ghi "tính theo bản đã lưu" | PO-136: tính theo bản đã lưu; bỏ rồi thêm lại chưa lưu thì còn dấu. TC-DT-073 giữ nguyên |
+| V3 | MSG-DT-39 không có chỗ ghi mã câu, FC7 đòi "nêu đúng câu đó" | TC-DT-085 đòi mã trong phản hồi (`details`) | BA thêm vào API: `details[].field` mang mã câu | PO-137: `details[].field` = mã câu, liệt kê hết. TC-DT-085 giữ nguyên |
+| V4 | Gửi câu tự luận của thư viện vào đề: không thuộc L1–L4, cũng không phải mã lạ | TC-DT-087 chỉ đòi từ chối | PO chốt: 400 MSG-DT-39 | PO-137: 400 MSG-DT-39. TC-DT-087 đòi mã này |
+| V5 | Đề ngân hàng **đã duyệt** gọi API sửa: MSG-DT-42 hay 43 | TC-DT-089 chỉ thử đề nháp | BA ghi thứ tự kiểm | PO-138: đã duyệt kiểm trước loại đề, nên MSG-DT-42 |
+| V6 | Công tắc tắt và sai vai / không phải chủ đề trên năm đường mới: 404 hay 403 | TC-DT-097 bật công tắc, TC-DT-167 dùng chủ đề | BA ghi một câu | PO-138: tắt công tắc 404 trước; bật thì sai vai 403, không phải chủ 404. TC-DT-097, 167 giữ nguyên |
+| V7 | Điểm `0,250` hoặc `1.000`: có tính là "quá 2 chữ số thập phân"? API nhận chuỗi `"0,25"` không | TC-DT-081…083 không dùng số 0 đuôi | PO: xét theo giá trị; API chỉ nhận số | PO-139: xét theo giá trị; API chỉ nhận số, chuỗi thì 400 tại ô. QC thêm ca |
+| V8 | Tên đề không có giới hạn độ dài, đề không có giới hạn số câu | chưa có ca quá dài (màn: UX 7.5 thử 120 ký tự) | Tech Lead đề xuất, PO chốt | PO-140: tên tối đa 120 ký tự (MSG-DT-46), tối đa 50 câu (MSG-DT-47). QC thêm ca |
+| V9 | MSG-DT-32 có hai chữ (ô màn và máy chủ); FC5 không nói API trả chữ nào | TC-DT-079 đối theo mã MSG, API dùng chữ "máy chủ" | BA ghi chữ máy chủ vào FC5 | API trả chữ "máy chủ" của MSG-DT-32; đã ghi vào A02-FC5 (M1-STORY v1.10) |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-31 | Mục 7: cột "PO chốt" cho V1…V9 (PO-135…PO-140); chưa sửa ca | (PO) Mia |
 | v1.02 | 2026-12-31 | Mục 1b (TC-DT-061…097), TC-DT-166, 167 cho 21 tiêu chí đề nháp thư viện; sửa TC-DT-001, 015, 035, 054, 124, 143, 161 theo mục 6; mục 7 (V1…V9) | (QC) Alice |
 | v1.01 | 2026-12-31 | Thêm mục 6: PO chốt C1–C14 | (PO) Mia |
 | v1.00 | 2026-12-31 | Bản đầu: ca Q1 (A01–A03, B01–B03), Q2 (B04 K01–K20, D01, D02, E01, E02, F04), ca bản 2, bảng phủ, 14 chỗ vênh | (QC) Alice |
