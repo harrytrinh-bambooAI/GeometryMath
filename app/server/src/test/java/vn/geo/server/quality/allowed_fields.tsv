@@ -1,4 +1,4 @@
-# Phiên bản: v1.10 · 2026-12-29 (v1.10: khóa figureNotice, cột lego_item.has_figure K-GEOSOL137; v1.9: khóa gradeWarning K-GEOSOL131; v1.8: khóa gradeNotice K-GEOSOL126; v1.7: 15 cột V889–V891 và khóa SOL-S2 K-GEOSOL101; v1.6: khóa /account/features K-GEODEMO4; v1.5: catalogItems, suggestionNote K-GEOUX39; v1.4: khóa màn "Soạn đề" K-GEOUX33; v1.3: gộp v1.2 của T-261128-52 và T-261128-53; v1.2: bảng exam_* và khóa form ra đề S5-E2 — runner-T-261128-52 / khóa/cột S5-E1 giáo án — runner-T-261128-53; v1.1: thêm api aiOff, PO-85; hasPassword, PO-72 — runner-fix-po27) · US-S3E5-03 danh sách trường dữ liệu được phép thu (BR-S3E5-30).
+# Phiên bản: v1.11 · 2026-12-31 (v1.11: 10 cột quiz_grade_decision V899 và 3 cột lego_item.dt_* V900, K-GEOEX53; v1.10: khóa figureNotice, cột lego_item.has_figure K-GEOSOL137; v1.9: khóa gradeWarning K-GEOSOL131; v1.8: khóa gradeNotice K-GEOSOL126; v1.7: 15 cột V889–V891 và khóa SOL-S2 K-GEOSOL101; v1.6: khóa /account/features K-GEODEMO4; v1.5: catalogItems, suggestionNote K-GEOUX39; v1.4: khóa màn "Soạn đề" K-GEOUX33; v1.3: gộp v1.2 của T-261128-52 và T-261128-53; v1.2: bảng exam_* và khóa form ra đề S5-E2 — runner-T-261128-52 / khóa/cột S5-E1 giáo án — runner-T-261128-53; v1.1: thêm api aiOff, PO-85; hasPassword, PO-72 — runner-fix-po27) · US-S3E5-03 danh sách trường dữ liệu được phép thu (BR-S3E5-30).
 # Mỗi dòng: loại<TAB>thực thể<TAB>trường<TAB>lý do<TAB>mã quyết định. loại db = bảng.cột; api = khóa JSON.
 # Tên khớp mẫu cấm chỉ được có khi lý do bắt đầu bằng "NGOẠI LỆ". Thêm trường mới: thêm dòng ở đây, có lý do và mã PO-nn.
 # Test: quality/AllowedFieldsTest (quét tĩnh API), it/s3e5/AllowedFieldsS3E5IT (cột CSDL, gọi API thật).
@@ -2122,3 +2122,17 @@ api	api	saveSeq	Thân lưu, nộp làm đề và móc lùi giờ của test (US-
 api	api	quizId	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
 api	api	seconds	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
 api	api	ok	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
+# --- V899, V900 (K-GEOEX53; đề thi bản 1 K-GEOEX35, K-GEOEX36): không lưu IP, thiết bị (PO-24) ---
+db	quiz_grade_decision	seq	Số thứ tự dòng quyết định chấm tay, dòng mới nhất là quyết định đang có (US-DT-D02)	PO-86
+db	quiz_grade_decision	org_id	Mã tổ chức để cách ly dữ liệu khi chấm tay (US-DT-D02)	PO-86
+db	quiz_grade_decision	attempt_id	Lượt làm đề được chấm tay; xóa lượt thì xóa theo (US-DT-D02)	PO-86
+db	quiz_grade_decision	question_id	Câu được chấm tay (US-DT-D02)	PO-86
+db	quiz_grade_decision	value	Chữ em trả lời lúc thầy cô chấm, để quyết định chỉ còn hiệu lực khi chữ chưa đổi (US-DT-D02)	PO-86
+db	quiz_grade_decision	auto_result	Kết quả máy chấm trước khi thầy cô chốt (US-DT-D02)	PO-86
+db	quiz_grade_decision	result_before	Kết quả trước quyết định, để truy lại thay đổi điểm (US-DT-D02)	PO-86
+db	quiz_grade_decision	correct	Thầy cô chốt Đúng hay Sai (US-DT-D02)	PO-86
+db	quiz_grade_decision	decided_by	Mã người dùng của thầy cô chốt, không lưu tên (US-DT-D02)	PO-86
+db	quiz_grade_decision	decided_at	Giờ chốt (US-DT-D02)	PO-86
+db	lego_item	dt_reject	Lý do bài kho không dùng được cho đề, tính lúc nạp kho; không chứa dữ liệu cá nhân (US-DT-A03, PO-151)	PO-60
+db	lego_item	dt_ai_answer	Cờ đáp án bài kho do AI soạn, tính lúc nạp kho; không chứa dữ liệu cá nhân (US-DT-A03)	PO-60
+db	lego_item	dt_checked_at	Giờ nạp kho đã tính hai cột trên; không chứa dữ liệu cá nhân (US-DT-A01)	PO-60

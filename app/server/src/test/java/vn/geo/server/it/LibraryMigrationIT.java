@@ -20,10 +20,12 @@ class LibraryMigrationIT {
           + System.getenv().getOrDefault("GEO_PG_PORT", "54329")
           + "/geo_test";
 
-  private Flyway flyway(String target) {
+  private Flyway flyway(String target, String... moreLocations) {
+    var locations = new java.util.ArrayList<>(java.util.List.of("classpath:db/migration"));
+    locations.addAll(java.util.List.of(moreLocations));
     return Flyway.configure()
         .dataSource(url, "geo", "")
-        .locations("classpath:db/migration")
+        .locations(locations.toArray(String[]::new))
         .cleanDisabled(false)
         .target(target)
         .load();
@@ -48,9 +50,11 @@ class LibraryMigrationIT {
         assertThat(rows.getInt(1)).isEqualTo(3);
       }
     } finally {
-      // lược đồ không còn móc kiểm thử và dữ liệu vàng: ngữ cảnh đang giữ phải nạp lại
+      // ngữ cảnh Spring đang giữ không tự migrate lại: trả lược đồ đúng như profile test (có móc
+      // kiểm
+      // thử, application-test.yml) và bỏ dữ liệu vàng để lớp sau nạp lại
       flyway("latest").clean();
-      flyway("latest").migrate();
+      flyway("latest", "classpath:db/testhooks").migrate();
       AbstractE1IT.forgetSeed();
     }
   }

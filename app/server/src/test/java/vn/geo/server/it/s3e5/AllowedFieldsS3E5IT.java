@@ -60,13 +60,20 @@ class AllowedFieldsS3E5IT extends AbstractE1IT {
     return postJson("/api/v1/auth/register", null, body, "X-Forwarded-For", ip);
   }
 
+  /**
+   * Cột của mọi bảng ở schema public (như information_schema: bảng thường và phân vùng). Đọc thẳng
+   * pg_catalog vì ghép hai view information_schema ra kế hoạch bậc hai (hàng trăm nghìn dòng bị
+   * lọc), máy tải cao là vượt trần statement_timeout 2 giây của nhóm (K-GEOEX53).
+   */
+  static final String COLUMNS_FROM =
+      """
+      FROM pg_attribute a JOIN pg_class c ON c.oid = a.attrelid
+      WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r', 'p')
+        AND a.attnum > 0 AND NOT a.attisdropped
+      """;
+
   List<String> columns() {
-    return jdbc.sql(
-            """
-            SELECT c.table_name || '.' || c.column_name FROM information_schema.columns c
-            JOIN information_schema.tables t USING (table_schema, table_name)
-            WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE'
-            """)
+    return jdbc.sql("SELECT c.relname || '.' || a.attname " + COLUMNS_FROM)
         .query(String.class)
         .list();
   }
@@ -215,13 +222,12 @@ class AllowedFieldsS3E5IT extends AbstractE1IT {
   Map<String, Long> valueMatches(String regex) {
     List<String[]> textCols =
         jdbc.sql(
-                """
-                SELECT c.table_name, c.column_name FROM information_schema.columns c
-                JOIN information_schema.tables t USING (table_schema, table_name)
-                WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE'
-                  AND c.data_type IN ('text', 'character varying', 'jsonb', 'json')
-                  AND c.table_name <> 'flyway_schema_history'
-                """)
+                "SELECT c.relname, a.attname "
+                    + COLUMNS_FROM
+                    + """
+                      AND format_type(a.atttypid, NULL) IN ('text', 'character varying', 'jsonb', 'json')
+                      AND c.relname <> 'flyway_schema_history'
+                    """)
             .query((rs, i) -> new String[] {rs.getString(1), rs.getString(2)})
             .list();
     Map<String, Long> hits = new TreeMap<>();
