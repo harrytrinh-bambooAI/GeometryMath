@@ -224,14 +224,14 @@ public class SceneService {
   }
 
   /**
-   * Danh sách ẩn của bản dựng đã lưu (chỉ bài tự học do AI mô tả lưu đủ hình). PO-89: AI không khai
-   * đại lượng đề hỏi thì không biết đề hỏi gì, nên thêm {@code ask:unknown} kể cả khi đã có mục ẩn
-   * khác. Đề kho không đi đường này: đề chứng minh có thể không hỏi số.
+   * Danh sách ẩn của bản dựng đã lưu (chỉ bài tự học do AI mô tả lưu đủ hình). PO-97: luôn thêm
+   * {@code ask:unknown}, kể cả khi AI đã khai đại lượng hỏi, để lệnh khoá do máy chủ phát chứ không
+   * dựa vào lời khai của AI (PO-91). Đề kho không đi đường này: đề chứng minh có thể không hỏi số.
    */
   private static List<String> selfStudyHidden(JsonNode spec) {
     List<GeometryEngine.AskedQuantity> asked = asked(spec.path("asked"));
     List<String> out = new ArrayList<>(GeometryEngine.conceal(strings(spec.path("hidden")), asked));
-    if (asked.isEmpty() && !out.contains("ask:unknown")) {
+    if (!out.contains("ask:unknown")) {
       out.add("ask:unknown");
     }
     return List.copyOf(out);

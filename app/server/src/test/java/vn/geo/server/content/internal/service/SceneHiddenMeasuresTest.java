@@ -150,7 +150,7 @@ class SceneHiddenMeasuresTest {
             hiddenOfSaved(
                 "\"asked\":[{\"name\":\"\",\"kind\":\"dist_point_plane\","
                     + "\"points\":[\"A\",\"S\",\"B\",\"C\"]}],"))
-        .containsExactly("dpp:A|S-B-C");
+        .containsExactly("dpp:A|S-B-C", "ask:unknown");
   }
 
   @Test
