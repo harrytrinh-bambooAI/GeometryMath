@@ -28,6 +28,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
+import vn.geo.server.content.api.ShortAnswerCheck;
 import vn.geo.server.content.internal.lego.repo.LegoCatalogRepository;
 import vn.geo.server.content.internal.lego.repo.LegoContributionRepository;
 
@@ -79,6 +80,7 @@ public class LegoImportService {
 
   private final LegoCatalogRepository repo;
   private final LegoContributionRepository contributions;
+  private final ShortAnswerCheck shortAnswer;
   private final int threshold;
   private final JsonMapper mapper;
   private final TransactionTemplate tx;
@@ -88,6 +90,7 @@ public class LegoImportService {
   public LegoImportService(
       LegoCatalogRepository repo,
       LegoContributionRepository contributions,
+      ShortAnswerCheck shortAnswer,
       @Value("${geo.lego.confirm-threshold:3}") int threshold,
       JsonMapper mapper,
       TransactionTemplate tx,
@@ -95,6 +98,7 @@ public class LegoImportService {
       @Value("${geo.lego.taxonomy:artifacts/GEO/work/lego/taxonomy.json}") String taxonomyFile) {
     this.repo = repo;
     this.contributions = contributions;
+    this.shortAnswer = shortAnswer;
     this.threshold = threshold;
     this.mapper = mapper;
     this.tx = tx;
@@ -277,7 +281,6 @@ public class LegoImportService {
       if ("nguon".equals(label.path("solution_source").asString()) && solution != null) {
         newBlocks.put(code, solution);
       }
-      item.put("hash", sha256(mapper.writeValueAsString(item)));
       itemRows.add(item);
       partsOf.put(code, mine);
     }
@@ -286,9 +289,9 @@ public class LegoImportService {
         LegoStepSolutions.scan(dir, allItems, statements.keySet(), mapper);
     Map<String, JsonNode> byCode =
         items.stream().collect(Collectors.toMap(it -> it.path("id").asString(), it -> it));
-    var matched =
-        LegoAnswerMatch.apply(
-            scan.solutions(), byCode, dataPath().resolve("solutions/check_solutions.py"), mapper);
+    Path checker = dataPath().resolve("solutions/check_solutions.py");
+    var matched = LegoAnswerMatch.apply(scan.solutions(), byCode, checker, mapper);
+    examColumns(itemRows, byCode, scan, matched, checker);
     PrintedFile printed =
         printedAnswers(dir.resolve("solfix").resolve(PRINTED), allItems, statements);
     GradeFile grades = grades(dir.resolve("grade").resolve(GRADE), statements.keySet());
@@ -324,6 +327,39 @@ public class LegoImportService {
         printed,
         grades,
         mapper.writeValueAsString(LegoText.vocab(texts)));
+  }
+
+  /**
+   * US-DT-A03: ba cột lọc thư viện đề thi, tính ở đây vì ứng dụng không đọc được đáp án và cờ lời
+   * giải. Vắng tệp lời giải hoặc có dòng không đọc được: chưa kiểm được, không coi là sạch (thư
+   * viện đóng). Băm của mục tính sau cùng, gồm ba cột: nạp lại sau đổi cơ sở dữ liệu là ghi lại.
+   */
+  private void examColumns(
+      List<Map<String, Object>> itemRows,
+      Map<String, JsonNode> byCode,
+      LegoStepSolutions.Scan scan,
+      Map<String, LegoStepSolutions.Solution> matched,
+      Path checker) {
+    var lech = LegoAnswerMatch.mismatched(scan.lines(), byCode, checker, mapper);
+    for (Map<String, Object> row : itemRows) {
+      String code = (String) row.get("code");
+      JsonNode item = byCode.get(code);
+      var solution = matched.get(code);
+      var key =
+          LegoExamRules.key(
+              item.path("format").asString(),
+              item.path("stem").asString(),
+              str(item, "answer"),
+              solution == null ? List.of() : solution.parts(),
+              shortAnswer);
+      row.put(
+          "dtReject",
+          LegoExamRules.reject(
+              item, scan.lines().getOrDefault(code, List.of()), lech.contains(code), key));
+      row.put("dtAi", key != null && key.anyAi());
+      row.put("dtChecked", scan.mayRemove());
+      row.put("hash", sha256(mapper.writeValueAsString(row)));
+    }
   }
 
   /** Phần ghi: một giao dịch, chỉ đọc CSDL, so với bản đã tính và ghi. */

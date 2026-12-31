@@ -185,6 +185,125 @@ public class LegoCatalogRepository {
         .list();
   }
 
+  // ===== Thư viện đề thi (US-DT-A01, A03): chỉ cột không lộ đáp án =====
+
+  /** Chuyên đề (nhãn Miền) của một bài: cột suy từ labels. */
+  private static final String TOPIC = "labels->>'M'";
+
+  private static final String USABLE =
+      " FROM lego_item WHERE status = 'chot' AND format IN ('TN', 'DS', 'TLN') AND dt_reject IS NULL"
+          + " AND dt_checked_at IS NOT NULL";
+
+  /** Chữ đề, ý và phương án của một bài, để tìm không phân biệt hoa thường. */
+  private static final String SEARCHED =
+      "lower(stem || ' ' || COALESCE((SELECT string_agg(COALESCE(x->>'text', x#>>'{}'), ' ')"
+          + " FROM jsonb_array_elements(parts || COALESCE(choices, '[]'::jsonb)) x), ''))";
+
+  private static final String FILTER =
+      " AND (CAST(:format AS text) IS NULL OR format = :format)"
+          + " AND (CAST(:topic AS text) IS NULL OR "
+          + TOPIC
+          + " = :topic)"
+          + " AND (CAST(:q AS text) IS NULL OR strpos("
+          + SEARCHED
+          + ", lower(:q)) > 0)";
+
+  /** Số câu (không tính tự luận) theo (lý do loại, dạng); lý do null là dùng được. */
+  public record ExamCount(String reject, String format, int count, int unchecked) {}
+
+  public List<ExamCount> examCounts() {
+    return jdbc.sql(
+            "SELECT dt_reject, format, count(*), count(*) FILTER (WHERE dt_checked_at IS NULL)"
+                + " FROM lego_item WHERE status = 'chot' AND format IN ('TN', 'DS', 'TLN')"
+                + " GROUP BY dt_reject, format")
+        .query(
+            (rs, i) -> new ExamCount(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4)))
+        .list();
+  }
+
+  /** Chuyên đề có ít nhất một câu dùng được: mã và tên. */
+  public Map<String, String> examTopics() {
+    Map<String, String> out = new java.util.LinkedHashMap<>();
+    jdbc.sql(
+            "SELECT n.code, n.name FROM lego_node n WHERE n.code IN (SELECT "
+                + TOPIC
+                + USABLE
+                + ") ORDER BY n.code -- sqllint:allow=unbounded vài chuyên đề")
+        .query((rs, i) -> out.put(rs.getString(1), rs.getString(2)))
+        .list();
+    return out;
+  }
+
+  public int examTotal(String format, String topic, String q) {
+    return jdbc.sql("SELECT count(*)" + USABLE + FILTER)
+        .param("format", format)
+        .param("topic", topic)
+        .param("q", q)
+        .query(Integer.class)
+        .single();
+  }
+
+  /** Một bài cho thư viện đề thi (không đáp án, không lời giải). */
+  public record ExamItem(
+      String code,
+      String format,
+      String topic,
+      String sourceLabel,
+      String stem,
+      String parts,
+      String choices,
+      boolean aiAnswer,
+      boolean aiSolution) {}
+
+  private static final String EXAM_ITEM =
+      "SELECT code, format, "
+          + TOPIC
+          + ", source_label, stem, parts::text, choices::text, dt_ai_answer,"
+          + " COALESCE(step_source, solution_source) = 'ai'";
+
+  /** Trang xếp theo mã câu, sau mã {@code cursor}. */
+  public List<ExamItem> examPage(String format, String topic, String q, String cursor, int limit) {
+    return jdbc.sql(
+            EXAM_ITEM
+                + USABLE
+                + FILTER
+                + " AND (CAST(:cursor AS text) IS NULL OR code > :cursor) ORDER BY code LIMIT :limit")
+        .param("format", format)
+        .param("topic", topic)
+        .param("q", q)
+        .param("cursor", cursor)
+        .param("limit", limit)
+        .query(LegoCatalogRepository::examItem)
+        .list();
+  }
+
+  /** Các bài dùng được trong số mã đã cho. */
+  public List<ExamItem> examItems(Collection<String> codes) {
+    if (codes.isEmpty()) {
+      return List.of();
+    }
+    return jdbc.sql(
+            EXAM_ITEM
+                + USABLE
+                + " AND code IN (:codes) -- sqllint:allow=unbounded tối đa 50 mã của một đề")
+        .param("codes", codes)
+        .query(LegoCatalogRepository::examItem)
+        .list();
+  }
+
+  private static ExamItem examItem(java.sql.ResultSet rs, int i) throws SQLException {
+    return new ExamItem(
+        rs.getString(1),
+        rs.getString(2),
+        rs.getString(3),
+        rs.getString(4),
+        rs.getString(5),
+        rs.getString(6),
+        rs.getString(7),
+        rs.getBoolean(8),
+        rs.getBoolean(9));
+  }
+
   public int itemsWithFigure() {
     return jdbc.sql("SELECT count(*) FROM lego_item WHERE has_figure")
         .query(Integer.class)
@@ -522,15 +641,18 @@ public class LegoCatalogRepository {
     batch(
         """
         INSERT INTO lego_item (code, grade, format, stem, parts, choices, figure_file, has_figure, answer, solution,
-                               solution_source, labels, source_label, status, content_hash)
+                               solution_source, labels, source_label, status, content_hash,
+                               dt_reject, dt_ai_answer, dt_checked_at)
         VALUES (:code, :grade, :format, :stem, CAST(:parts AS jsonb), CAST(:choices AS jsonb), :figure, :hasFigure, :answer,
-                :solution, :source, CAST(:labels AS jsonb), :sourceLabel, :status, :hash)
+                :solution, :source, CAST(:labels AS jsonb), :sourceLabel, :status, :hash,
+                :dtReject, :dtAi, CASE WHEN :dtChecked THEN now() END)
         ON CONFLICT (code) DO UPDATE SET grade = EXCLUDED.grade, format = EXCLUDED.format, stem = EXCLUDED.stem,
           parts = EXCLUDED.parts, choices = EXCLUDED.choices, figure_file = EXCLUDED.figure_file,
           has_figure = EXCLUDED.has_figure,
           answer = EXCLUDED.answer, solution = EXCLUDED.solution, solution_source = EXCLUDED.solution_source,
           labels = EXCLUDED.labels, source_label = EXCLUDED.source_label, status = EXCLUDED.status,
-          content_hash = EXCLUDED.content_hash
+          content_hash = EXCLUDED.content_hash, dt_reject = EXCLUDED.dt_reject,
+          dt_ai_answer = EXCLUDED.dt_ai_answer, dt_checked_at = EXCLUDED.dt_checked_at
         """,
         rows);
   }

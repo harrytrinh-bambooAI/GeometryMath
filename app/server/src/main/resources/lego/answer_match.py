@@ -2,6 +2,7 @@
 
 stdin: mỗi dòng {"format", "answer" (đáp án của đề), "values" (kết quả từng ý của lời giải)}
 stdout: mỗi dòng [[answerMatch, đáp án đề của ý], ...] theo thứ tự ý.
+Dòng có "whole": true (lọc thư viện đề thi): so cả final values[0] với đáp án, in chuỗi trạng thái.
 """
 import importlib.util
 import json
@@ -37,7 +38,9 @@ def match_ds(i, value, answer, marks):
 for line in sys.stdin.buffer:
     r = json.loads(line)
     fmt, answer, values = r['format'], r['answer'], r['values']
-    if fmt == 'DS':
+    if r.get('whole'):
+        out = cs.compare(fmt, values[0], answer)[0]
+    elif fmt == 'DS':
         marks = None if answer in (None, '', {}, []) else cs.norm_ds(answer)
         out = [match_ds(i, v, answer, marks) for i, v in enumerate(values)]
     else:

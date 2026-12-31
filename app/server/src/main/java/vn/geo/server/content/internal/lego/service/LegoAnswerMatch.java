@@ -7,9 +7,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -89,6 +91,49 @@ final class LegoAnswerMatch {
       filled.put(codes.get(n), s.withParts(parts));
     }
     return filled;
+  }
+
+  /**
+   * L2 (US-DT-A03): mã bài có ít nhất một dòng lời giải mà {@code final} lệch đáp án của đề, so
+   * trọn như {@code check_solutions.py} ghi COMPARE.jsonl (không cần tệp đó).
+   */
+  static Set<String> mismatched(
+      Map<String, List<JsonNode>> lines,
+      Map<String, JsonNode> items,
+      Path tool,
+      JsonMapper mapper) {
+    List<String> codes = new ArrayList<>();
+    StringBuilder in = new StringBuilder();
+    lines.forEach((code, rows) -> {
+      JsonNode item = items.get(code);
+      if (item == null || "TL".equals(item.path("format").asString())) {
+        return;
+      }
+      for (JsonNode row : rows) {
+        if (!row.has("parts")) {
+          continue;
+        }
+        Map<String, Object> line = new LinkedHashMap<>();
+        line.put("whole", true);
+        line.put("format", item.path("format").asString());
+        line.put("answer", item.get("answer"));
+        line.put("values", Arrays.asList(row.get("final")));
+        in.append(mapper.writeValueAsString(line)).append('\n');
+        codes.add(code);
+      }
+    });
+    List<String> out = codes.isEmpty() ? List.of() : python(tool, in.toString());
+    if (out.size() != codes.size()) {
+      throw new IllegalStateException(
+          "so đáp án: gửi " + codes.size() + " dòng, nhận " + out.size() + " dòng");
+    }
+    Set<String> lech = new HashSet<>();
+    for (int i = 0; i < codes.size(); i++) {
+      if ("lech".equals(mapper.readTree(out.get(i)).asString())) {
+        lech.add(codes.get(i));
+      }
+    }
+    return lech;
   }
 
   private static List<String> python(Path tool, String input) {

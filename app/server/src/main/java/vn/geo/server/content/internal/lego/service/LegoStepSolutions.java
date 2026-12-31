@@ -70,13 +70,15 @@ public final class LegoStepSolutions {
    * @param solutions mã bài -> lời giải đã gộp (chỉ bài có trong app)
    * @param keep mã bài có dòng lỗi: không ghi, không xoá
    * @param mayRemove false khi vắng dữ liệu hoặc có dòng không đọc được JSON
+   * @param lines mã bài -> mọi dòng đọc được của source/ và ai/, kể cả dòng không qua kiểm
    */
   record Scan(
       Map<String, Solution> solutions,
       Set<String> notInApp,
       List<Rejected> rejected,
       Set<String> keep,
-      boolean mayRemove) {}
+      boolean mayRemove,
+      Map<String, List<JsonNode>> lines) {}
 
   /** Chuỗi ghép các bước ({@code solution} của bài và bản nháp); bài nhiều ý ghi "a) " đầu ý. */
   static String join(List<Part> parts) {
@@ -133,6 +135,7 @@ public final class LegoStepSolutions {
     // dòng ai/ lỗi chỉ giữ bài khi không có dòng source/ hợp lệ (source ưu tiên, BR-S1-04)
     Set<String> badAi = new HashSet<>();
     Set<String> notInApp = new HashSet<>();
+    Map<String, List<JsonNode>> all = new HashMap<>();
     int files = 0;
     boolean readable = true;
     for (String origin : List.of("source", "ai")) {
@@ -166,6 +169,9 @@ public final class LegoStepSolutions {
             continue;
           }
           String id = string(n, "id");
+          if (id != null) {
+            all.computeIfAbsent(id, k -> new ArrayList<>()).add(n);
+          }
           if (id != null && !seen.add(id)) {
             rejected.add(new Rejected(name, number, id, "trùng id trong " + origin + "/"));
             continue;
@@ -204,7 +210,7 @@ public final class LegoStepSolutions {
         out.put(id, s);
       }
     }
-    return new Scan(out, notInApp, rejected, keep, files > 0 && readable);
+    return new Scan(out, notInApp, rejected, keep, files > 0 && readable, all);
   }
 
   private static void check(
