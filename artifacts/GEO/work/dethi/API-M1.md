@@ -65,6 +65,8 @@ Cả hai nhận cùng một dạng thân:
   {"questionId": "0b86ad2a-…", "value": {"a": true, "c": false}},
   {"questionId": "bed8484d-…", "value": "0,5"}]}
 ```
+Thân chỉ có `seq`, `answers[].questionId`, `answers[].value`; thêm trường khác (kể cả giờ của máy em) bị từ chối 400.
+
 | Loại câu | `value` | Bỏ chọn / xoá |
 |---|---|---|
 | `tn4` | chữ phương án `"A"`–`"D"` | `null` |

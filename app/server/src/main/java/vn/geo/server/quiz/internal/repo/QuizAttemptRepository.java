@@ -1,8 +1,10 @@
 package vn.geo.server.quiz.internal.repo;
 
+import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.sql.Types;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -31,15 +33,25 @@ public class QuizAttemptRepository {
       UUID attemptId,
       Instant startedAt,
       Instant deadlineAt,
-      Instant submittedAt) {}
+      Instant submittedAt,
+      String submitMode,
+      long lastSeq) {}
 
   public record Answer(UUID questionId, String value) {}
+
+  /** Đáp án đã lưu kèm số thứ tự bản lưu; {@code value} là JSON, "null" = đã bỏ chọn. */
+  public record Stored(UUID questionId, String value, long seq) {}
+
+  /** Dòng lượt làm đã khoá. */
+  public record Attempt(
+      UUID id, Instant deadlineAt, Instant submittedAt, String submitMode, long lastSeq) {}
 
   private static final String MINE =
       """
       -- sqllint:allow=ownership lớp và thành viên lớp (iam) để lọc bài theo quan hệ học sinh (US-DT-B02)
       SELECT q.id, q.title, c.name, q.question_count, q.open_at, q.due_at, q.duration_min, q.release_at,
-             a.id, a.started_at, a.deadline_at, a.submitted_at
+             a.id, a.started_at, a.deadline_at, a.submitted_at,
+             a.submit_mode, a.last_seq
       FROM quiz_assignment q
       JOIN class c ON c.org_id = :orgId AND c.id = q.class_id AND c.archived_at IS NULL
       JOIN class_member m ON m.org_id = :orgId AND m.class_id = q.class_id AND m.user_id = :u AND m.status = 'active'
@@ -102,6 +114,114 @@ public class QuizAttemptRepository {
         .list();
   }
 
+  /** Khoá dòng lượt làm tới hết giao dịch: lưu, nộp, chốt cùng lúc phải xếp hàng. */
+  public Attempt lock(UUID attemptId) {
+    return jdbc.sql(
+            """
+            SELECT a.id, a.deadline_at, a.submitted_at, a.submit_mode, a.last_seq FROM quiz_attempt a
+            WHERE a.org_id = :orgId AND a.id = :a FOR UPDATE
+            """)
+        .param("a", attemptId)
+        .query((rs, i) ->
+            new Attempt(
+                rs.getObject(1, UUID.class),
+                QuizRepository.instant(rs, 2),
+                QuizRepository.instant(rs, 3),
+                rs.getString(4),
+                rs.getLong(5)))
+        .single();
+  }
+
+  public List<Stored> stored(UUID attemptId) {
+    return jdbc.sql(
+            """
+            SELECT w.question_id, w.value, w.save_seq FROM quiz_answer w
+            WHERE w.org_id = :orgId AND w.attempt_id = :a LIMIT 500
+            """)
+        .param("a", attemptId)
+        .query((rs, i) -> new Stored(rs.getObject(1, UUID.class), rs.getString(2), rs.getLong(3)))
+        .list();
+  }
+
+  public void write(UUID attemptId, UUID questionId, String value, long seq, Instant now) {
+    jdbc.sql(
+            """
+            INSERT INTO quiz_answer (org_id, attempt_id, question_id, value, save_seq, saved_at)
+            VALUES (:orgId, :a, :q, CAST(:v AS jsonb), :seq, :now)
+            ON CONFLICT (org_id, attempt_id, question_id)
+            DO UPDATE SET value = excluded.value, save_seq = excluded.save_seq, saved_at = excluded.saved_at
+            """)
+        .param("a", attemptId)
+        .param("q", questionId)
+        .param("v", value)
+        .param("seq", seq)
+        .param("now", Timestamp.from(now))
+        .update();
+  }
+
+  /** Ghi số bản lưu lớn nhất; {@code late} chỉ bật, không tắt. */
+  public void seen(UUID attemptId, long lastSeq, boolean late) {
+    jdbc.sql(
+            """
+            UPDATE quiz_attempt SET last_seq = :seq, late = late OR :late
+            WHERE org_id = :orgId AND id = :a
+            """)
+        .param("seq", lastSeq)
+        .param("late", late)
+        .param("a", attemptId)
+        .update();
+  }
+
+  public void markSubmitted(UUID attemptId, Instant at, String mode, boolean replace) {
+    jdbc.sql(
+            """
+            UPDATE quiz_attempt SET submitted_at = :at, submit_mode = :mode
+            WHERE org_id = :orgId AND id = :a AND (:replace OR submitted_at IS NULL)
+            """)
+        .param("at", Timestamp.from(at))
+        .param("mode", mode)
+        .param("replace", replace)
+        .param("a", attemptId)
+        .update();
+  }
+
+  public void clearGrades(UUID attemptId) {
+    jdbc.sql("DELETE FROM quiz_answer_grade WHERE org_id = :orgId AND attempt_id = :a")
+        .param("a", attemptId)
+        .update();
+  }
+
+  public void addGrade(
+      UUID attemptId, UUID questionId, String result, BigDecimal points, String statements) {
+    jdbc.sql(
+            """
+            INSERT INTO quiz_answer_grade (org_id, attempt_id, question_id, result, points, statements)
+            VALUES (:orgId, :a, :q, :result, :points, CAST(:statements AS jsonb))
+            """)
+        .param("a", attemptId)
+        .param("q", questionId)
+        .param("result", result)
+        .param("points", points)
+        .param("statements", statements, Types.VARCHAR)
+        .update();
+  }
+
+  public void setScore(
+      UUID attemptId, BigDecimal score, int pending, int rulesVersion, Instant now) {
+    jdbc.sql(
+            """
+            UPDATE quiz_attempt SET score = :score, pending_count = :pending,
+                   grading_rules_version = :version, graded_at = :now
+            WHERE org_id = :orgId AND id = :a
+            """)
+        .param("score", score)
+        .param("pending", pending)
+        .param("version", rulesVersion)
+        .param("now", Timestamp.from(now))
+        .param("a", attemptId)
+        .update();
+  }
+
   private static Mine map(ResultSet rs, int i) throws SQLException {
     return new Mine(
         rs.getObject(1, UUID.class),
@@ -115,6 +235,8 @@ public class QuizAttemptRepository {
         rs.getObject(9, UUID.class),
         QuizRepository.instant(rs, 10),
         QuizRepository.instant(rs, 11),
-        QuizRepository.instant(rs, 12));
+        QuizRepository.instant(rs, 12),
+        rs.getString(13),
+        rs.getLong(14));
   }
 }

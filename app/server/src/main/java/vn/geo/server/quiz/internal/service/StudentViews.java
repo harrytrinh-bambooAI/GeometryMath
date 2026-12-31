@@ -51,7 +51,15 @@ public final class StudentViews {
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Detail(
-      Instant serverTime, Card quiz, List<Question> questions, List<Saved> answers) {}
+      Instant serverTime, Card quiz, List<Question> questions, List<Saved> answers, Long saveSeq) {}
+
+  /** Trả cho tự lưu: chỉ trạng thái, giờ, số bản lưu. */
+  public record SaveAck(
+      Instant serverTime, String status, Instant deadlineAt, Instant releaseAt, long saveSeq) {}
+
+  /** Trả cho nộp: chỉ trạng thái, giờ nộp, giờ công bố. */
+  public record SubmitAck(
+      Instant serverTime, String status, Instant submittedAt, Instant releaseAt, String message) {}
 
   private StudentViews() {}
 }

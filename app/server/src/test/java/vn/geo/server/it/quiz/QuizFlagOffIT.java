@@ -30,6 +30,8 @@ class QuizFlagOffIT extends AbstractQuizIT {
     assertThat(get("/api/v1/student/quizzes/" + id, student).statusCode()).isEqualTo(404);
     assertThat(post("/api/v1/student/quizzes/" + id + "/start", student, "").statusCode())
         .isEqualTo(404);
+    assertThat(post("/api/v1/student/quizzes/" + id + "/submit", student, "{}").statusCode())
+        .isEqualTo(404);
   }
 
   @Test

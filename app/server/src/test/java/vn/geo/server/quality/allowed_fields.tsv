@@ -2106,3 +2106,19 @@ api	api	deadlineAt	Khóa JSON của API làm đề phía học sinh, danh sách 
 api	api	number	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
 api	api	questionId	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
 api	api	statements	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
+db	quiz_attempt	submit_mode	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_attempt	late	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_attempt	last_seq	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_attempt	score	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_attempt	pending_count	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_attempt	graded_at	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_answer_grade	org_id	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_answer_grade	attempt_id	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_answer_grade	question_id	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_answer_grade	result	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_answer_grade	points	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+db	quiz_answer_grade	statements	Nộp, tự chốt, điểm từng câu của lượt làm đề (US-DT-B03, D01, K-GEOEX14)	PO-86
+api	api	saveSeq	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
+api	api	quizId	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
+api	api	seconds	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
+api	api	ok	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86

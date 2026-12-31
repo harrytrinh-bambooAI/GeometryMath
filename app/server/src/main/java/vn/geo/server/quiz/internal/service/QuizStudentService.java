@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.error.ErrorCode;
@@ -42,31 +41,43 @@ public class QuizStudentService {
   private final QuizAttemptRepository repo;
   private final JsonMapper mapper;
   private final Clock clock;
+  private final QuizGrader grader;
 
-  public QuizStudentService(QuizAttemptRepository repo, JsonMapper mapper, Clock clock) {
+  public QuizStudentService(
+      QuizAttemptRepository repo, JsonMapper mapper, Clock clock, QuizGrader grader) {
     this.repo = repo;
     this.mapper = mapper;
     this.clock = clock;
+    this.grader = grader;
   }
 
+  @Transactional
   public StudentViews.Listing list() {
     AuthPrincipal me = Roles.require(Role.STUDENT);
     Instant now = now();
+    List<Mine> quizzes = repo.list(me.userId());
+    List<Mine> overdue = quizzes.stream().filter(q -> overdue(q, now)).toList();
+    if (!overdue.isEmpty()) {
+      overdue.forEach(q -> grader.lockAndSettle(q.id(), q.attemptId(), now));
+      quizzes = repo.list(me.userId());
+    }
     return new StudentViews.Listing(
-        now, repo.list(me.userId()).stream().map(q -> card(q, status(q, now))).toList());
+        now, quizzes.stream().map(q -> card(q, status(q, now))).toList());
   }
 
+  @Transactional
   public StudentViews.Detail get(UUID id) {
     AuthPrincipal me = Roles.require(Role.STUDENT);
-    return detail(mine(me, id), now());
+    Instant now = now();
+    return detail(settled(me, id, now), now);
   }
 
   /** Bắt đầu làm; gọi lại khi đang làm trả đúng lượt cũ (máy thứ hai, gửi trùng). */
-  @Transactional
+  @Transactional(noRollbackFor = AppException.class)
   public StudentViews.Detail start(UUID id) {
     AuthPrincipal me = Roles.require(Role.STUDENT);
-    Mine q = mine(me, id);
     Instant now = now();
+    Mine q = settled(me, id, now);
     Status status = status(q, now);
     switch (status) {
       case OPEN -> {
@@ -88,7 +99,24 @@ public class QuizStudentService {
     return repo.one(me.userId(), id).orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND));
   }
 
-  private static Status status(Mine q, Instant now) {
+  /** Đọc bài; quá hạn riêng mà chưa nộp thì chốt trước (không có job). */
+  private Mine settled(AuthPrincipal me, UUID id, Instant now) {
+    Mine q = mine(me, id);
+    if (!overdue(q, now)) {
+      return q;
+    }
+    grader.lockAndSettle(q.id(), q.attemptId(), now);
+    return mine(me, id);
+  }
+
+  private static boolean overdue(Mine q, Instant now) {
+    return q.attemptId() != null && q.submittedAt() == null && !now.isBefore(q.deadlineAt());
+  }
+
+  static Status status(Mine q, Instant now) {
+    if ("timeout".equals(q.submitMode())) {
+      return Status.TIME_UP;
+    }
     if (q.submittedAt() != null) {
       return Status.SUBMITTED;
     }
@@ -138,17 +166,18 @@ public class QuizStudentService {
   private StudentViews.Detail detail(Mine q, Instant now) {
     Status status = status(q, now);
     if (status != Status.IN_PROGRESS) {
-      return new StudentViews.Detail(now, card(q, status), null, null);
+      return new StudentViews.Detail(now, card(q, status), null, null, null);
     }
-    List<StoredQuestion> paper =
-        mapper.readValue(repo.paper(q.id()), new TypeReference<List<StoredQuestion>>() {});
+    List<StoredQuestion> paper = grader.paper(q.id());
     return new StudentViews.Detail(
         now,
         card(q, status),
         paper.stream().map(QuizStudentService::question).toList(),
         repo.answers(q.attemptId()).stream()
             .map(a -> new StudentViews.Saved(a.questionId(), mapper.readTree(a.value())))
-            .toList());
+            .filter(a -> !a.value().isNull())
+            .toList(),
+        q.lastSeq());
   }
 
   private static StudentViews.Question question(StoredQuestion stored) {

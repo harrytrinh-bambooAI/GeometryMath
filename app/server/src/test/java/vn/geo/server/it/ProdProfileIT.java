@@ -56,12 +56,22 @@ class ProdProfileIT {
   @Test
   void devTokenAndTestHooksAreNotExposed() throws Exception {
     for (String path :
-        new String[] {"/dev/token", "/test-hooks/auth-failures/reset", "/test-hooks/ai/reset"}) {
+        new String[] {
+          "/dev/token",
+          "/test-hooks/auth-failures/reset",
+          "/test-hooks/ai/reset",
+          "/test-hooks/dethi/shift"
+        }) {
       assertThat(post(path, null)).as("không thẻ: %s", path).isEqualTo(401);
     }
     String t = tokens.issue(new AuthPrincipal(UUID.randomUUID(), UUID.randomUUID(), Role.TEACHER));
     for (String path :
-        new String[] {"/dev/token", "/test-hooks/auth-failures/reset", "/test-hooks/ai/reset"}) {
+        new String[] {
+          "/dev/token",
+          "/test-hooks/auth-failures/reset",
+          "/test-hooks/ai/reset",
+          "/test-hooks/dethi/shift"
+        }) {
       assertThat(post(path, t)).as("có thẻ: %s", path).isEqualTo(404);
     }
   }

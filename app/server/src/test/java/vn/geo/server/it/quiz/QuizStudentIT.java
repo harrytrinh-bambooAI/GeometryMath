@@ -53,7 +53,8 @@ class QuizStudentIT extends AbstractQuizIT {
           "statements",
           "key",
           "text",
-          "value");
+          "value",
+          "saveSeq");
 
   private HttpResponse<String> list(String student) throws Exception {
     return get(STUDENT_URL, as(student));
