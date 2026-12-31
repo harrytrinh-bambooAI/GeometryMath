@@ -1,5 +1,5 @@
 # Ca thử bản 1: đề trắc nghiệm từ kho, giao, làm, chấm
-Phiên bản: v1.00 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17 · nguồn: `M1-STORY.md` v1.05, `KE-HOACH.md` v1.04, `API-M1.md` v1.02, `UX-DE-THI.md` v1.01, PO-86, PO-88, PO-90 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
+Phiên bản: v1.01 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17 · nguồn: `M1-STORY.md` v1.05, `KE-HOACH.md` v1.04, `API-M1.md` v1.02, `UX-DE-THI.md` v1.01, PO-86, PO-88, PO-90 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
 
 ## 0. Cách đọc và chuẩn bị chung
 - Kiểm phủ: `python3 artifacts/GEO/work/dethi/tools/phu_tc.py` (thêm `--ghi` để viết lại bảng phủ ở mục 4).
@@ -293,7 +293,28 @@ Phiên bản: v1.00 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17 · nguồn: `
 | C13 | A03-SC1 đếm số loại theo lý do: luồng chính nói áp L1→L4 theo thứ tự, bảng mục 6 đếm L1a, L2, rồi L1b, L1c, nên số từng lý do có thể khác (tổng 565 và còn 2.194 không đổi) | TC-DT-015 chỉ đòi tổng và khớp script | BA chốt thứ tự đếm |
 | C14 | Đề mẫu Đ-1 dùng câu tự đặt và `1,41`; chạy tay đường thư viện phải dùng câu kho (mục 0, `1,73`) | ca chấm tự động giữ Đ-1 | Không cần sửa story |
 
+## 6. PO chốt 14 chỗ vênh ((PO) Mia, 31/12/2026, K-GEOEX18)
+Mã PO nằm ở `PO-DECISIONS.md`; mọi quyết định là giả định, đổi được. Chữ story đã sửa ở `M1-STORY.md` v1.06, UX ở v1.02. Ca thử ở mục 1–4 chưa sửa theo bảng này: QC cập nhật ở bản sau.
+
+| # | PO chốt | Ai làm | Ca thử đổi |
+|---|---|---|---|
+| C1 | PO-92: số phút giao bài 1–300 | Đã sửa story, UX. Mã đúng sẵn | TC-DT-035: 1, 4, 181, 300 được nhận; 0, 301 bị từ chối |
+| C2 | PO-93: bản 1 không có công tắc thư viện; thư viện theo công tắc làm đề | Justin (B2, B3, ghi `API-M1.md`): API thư viện 404 khi tắt. Dev FE lát F1: ẩn nguồn khi tắt | TC-DT-001 chỉ bật công tắc làm đề; TC-DT-161 thêm API thư viện |
+| C3 | Chỉ sửa chữ: A02-SC4 bản 1 chỉ hiện | Đã sửa story | TC-DT-010 giữ |
+| C4 | PO-94: đơn vị khác → chờ; đáp án không ghi đơn vị thì không bắt lỗi (PO-90) | Đã sửa BR-C1. Mã đúng sẵn | TC-DT-143: đòi "chờ" |
+| C5 | Chỉ sửa chữ: đưa PO-90 vào BR-C2 | Đã sửa story | TC-DT-139, 141 giữ |
+| C6 | Chỉ sửa chữ: FC14 áp khi không có lượt mở; có lượt mở → 409 | Đã sửa story | TC-DT-114, 115 giữ |
+| C7 | PO-95: vẫn khoá tới hạn riêng + 120 giây | Justin (B10): cổng khoá tính theo lượt làm, không lọc theo thành viên lớp hay lớp lưu trữ | TC-DT-124: đòi còn khoá |
+| C8 | Chỉ sửa chữ: A01-SC3 chọn một mã lúc giao | Đã sửa story | TC-DT-004 giữ |
+| C9 | Chỉ sửa chữ: "Tính năng chưa bật" (MSG-DT-31) | Đã sửa story | TC-DT-164 giữ |
+| C10 | Chỉ sửa chữ: thêm MSG-DT-22…35 theo chữ trong mã và UX | Đã sửa story | TC-DT-036, 042, 052 đối theo mã MSG |
+| C11 | Chỉ sửa chữ: cho phép giờ máy chủ, câu báo (lưu thêm hạn riêng, số bản lưu) | Đã sửa story | TC-DT-101 giữ |
+| C12 | PO-96: hết giờ khoá nhập, không còn nút "Nộp bài", máy tự gửi; API giữ nguyên | Hank (F5) | TC-DT-054: nhánh API giữ; thêm kiểm màn không còn nút nộp |
+| C13 | Chỉ sửa chữ: mỗi câu đếm một lần theo lý do đầu tiên, L1 → L4 | Đã sửa story. Justin (B2) làm theo thứ tự này | TC-DT-015: chỉ so tổng 565 và 2.194 |
+| C14 | Không sửa gì: giữ Đ-1; chạy tay dùng câu kho như mục 0 | - | - |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-31 | Thêm mục 6: PO chốt C1–C14 | (PO) Mia |
 | v1.00 | 2026-12-31 | Bản đầu: ca Q1 (A01–A03, B01–B03), Q2 (B04 K01–K20, D01, D02, E01, E02, F04), ca bản 2, bảng phủ, 14 chỗ vênh | (QC) Alice |
