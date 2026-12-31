@@ -1,5 +1,5 @@
 # API làm đề (bản mock 1): giao đề, em thấy bài, bắt đầu làm
-Phiên bản: v1.05 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX31 · thêm hợp đồng (chưa có mã) cho thư viện, đề nháp thư viện, chấm Đúng / Sai, trường F6 còn thiếu, công bố / rút (mục 3f–3k). Trước đó (K-GEOEX23): kết quả (mục 3e). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
+Phiên bản: v1.06 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX35 · chấm Đúng / Sai (mục 3g, B12) đã có mã, kèm `autoMark`, `graded` (mục 3h). Trước đó (K-GEOEX31): hợp đồng mục 3f–3k; (K-GEOEX23): kết quả (mục 3e). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
 
 ## 1. Chung
 - Công tắc `geo.dethi.quiz.enabled` (biến `GEO_DETHI_QUIZ_ENABLED`), mặc định tắt. Tắt: mọi đường dưới đây trả 404 (riêng ba đường `/api/exams/{id}`, `/approve`, `/replace` ở mục 3f không theo công tắc).
@@ -126,7 +126,7 @@ Phản hồi nộp ngoài trạng thái, giờ nộp, giờ công bố còn có 
 | `GET /api/v1/teacher/quizzes/{id}/results` | thầy cô chủ bài giao | bảng em × câu, có đáp án; đọc được mọi lúc |
 | `GET /api/v1/student/quizzes/{id}/result` | em của lớp | điểm, từng câu, đáp án; **chỉ từ giờ công bố** (giờ máy chủ) |
 
-Hình dạng theo đề nghị của FE (`F6-CAN-B11.md` v1.00); câu mục 5 của tệp đó: đường của em **bị khoá** khi đang làm bài khác. Đường chấm (`PUT …/grade`) là lát B12.
+Hình dạng theo đề nghị của FE (`F6-CAN-B11.md` v1.00); câu mục 5 của tệp đó: đường của em **bị khoá** khi đang làm bài khác. Đường chấm: mục 3g.
 
 Cả hai `Cache-Control: no-store`, sau công tắc làm đề (tắt: 404). Đọc bài quá hạn riêng chưa nộp thì chốt và chấm trước.
 
@@ -139,7 +139,7 @@ Cả hai `Cache-Control: no-store`, sau công tắc làm đề (tắt: 404). Đ�
 **Em** `{"serverTime","quiz","attempted","total"?,"maxTotal","provisional"?,"questions":[câu + "chosen"?, "mark", "earned"?]}`
 - `quiz` như mục 3, không có `message`. `attempted:false` (không làm): không có `total`, `provisional`; mọi câu `blank`.
 - `mark`: `correct` · `wrong` · `partial` (đúng / sai được một phần điểm) · `pending` (chờ thầy cô: không có `earned`, tổng `provisional:true`, hiện "tạm tính", MSG-DT-11, MSG-DT-12) · `blank` (bỏ trống: không có `chosen` / `value`).
-- Đề ngân hàng không có lời giải: không có trường `solution`, màn hiện MSG-DT-20. `solution`, `solutionSource`, `graded`, `autoMark` chưa trả: hợp đồng ở mục 3h.
+- Đề ngân hàng không có lời giải: không có trường `solution`, màn hiện MSG-DT-20. `graded`, `autoMark` (bảng thầy) theo mục 3g; `solution`, `solutionSource` chưa trả (mục 3h).
 
 | Khi | Mã | `details[0]` |
 |---|---|---|
@@ -275,7 +275,7 @@ T3, T4, T5, T7 cùng khoá dòng `exam_set` (`FOR UPDATE`): sau giờ duyệt n�
 
 Giao đề thư viện: `POST /api/v1/teacher/quizzes` như mục 2 (vẫn có thể trả `HAS_FIGURE`).
 
-## 3g. Chấm Đúng / Sai từng câu trả lời ngắn (lát B12) — CHƯA CÓ MÃ
+## 3g. Chấm Đúng / Sai từng câu trả lời ngắn (lát B12)
 `PUT /api/v1/teacher/quizzes/{id}/students/{studentId}/questions/{questionId}/grade` · thầy cô chủ bài giao · thân `{"correct": true}` (boolean, bắt buộc, không trường khác). Trả 200 **nguyên** dạng `GET …/{id}/results`, đã tính lại. Chấm được trước và sau giờ công bố; bấm lại thì quyết định sau cùng thắng; gửi lại đúng quyết định đang có: 200, không ghi thêm.
 
 Chấm được khi: câu trả lời ngắn, em đã nộp (kể cả tự chốt), ô không trống, và **máy không chấm đúng** (`autoMark` = `wrong` | `pending`).
@@ -292,9 +292,9 @@ Phản hồi: ô `students[].answers[]` của câu đã chấm thêm `autoMark` 
 {"questionId":"bed8484d-…","mark":"correct","earned":2,"value":"1;41","autoMark":"pending",
  "graded":{"by":"GV-1","at":"2026-12-31T05:10:00Z","correct":true}}
 ```
-Bản lưu muộn (trong 120 giây sau tự chốt) không đổi chữ của câu thì giữ quyết định của thầy; đổi chữ thì máy chấm lại, quyết định cũ hết hiệu lực (còn trong sổ).
+Quyết định gắn với đúng chữ đã chấm: bản lưu muộn (trong 120 giây sau tự chốt) không đổi chữ của câu thì giữ quyết định của thầy; đổi chữ thì máy chấm lại, `autoMark` / `graded` vắng, quyết định cũ còn trong sổ (em đổi về đúng chữ cũ trong 120 giây thì quyết định đó dùng lại). Phản hồi cho em (`…/student/…/result`) không có `autoMark`, `graded`.
 
-## 3h. Trường F6 còn thiếu — CHƯA CÓ MÃ
+## 3h. Trường F6 còn thiếu (`autoMark`, `graded` đã có mã; ba trường còn lại CHƯA CÓ MÃ)
 | Phản hồi | Trường | Kiểu, khi có |
 |---|---|---|
 | `GET …/student/quizzes/{id}/result`, `questions[]` | `solution` | chuỗi; vắng khi không có (đề ngân hàng luôn vắng → MSG-DT-20). Lát B4 |
@@ -344,7 +344,7 @@ Lời giải là bản chép lúc duyệt (kho sửa sau không đổi). Trướ
 | Migration | Lát | Nội dung |
 |---|---|---|
 | `V898` (kho) | B2 | `lego_item` thêm `dt_reject` (`figure` \| `mismatch` \| `structure` \| `no_answer`, rỗng = dùng được), `dt_ai_answer` (boolean), `dt_checked_at`; cấp SELECT cho `geo_app`. Chỉ cộng; rỗng `dt_checked_at` = chưa nạp lại → `loaded:false` |
-| `V899` (quiz) | B12 | bảng `quiz_grade_decision` (chỉ thêm dòng): lượt, câu, đúng / sai, chữ em gõ lúc chấm, kết quả trước / sau, người, giờ |
+| `V899` (quiz) | B12 | bảng `quiz_grade_decision` (chỉ thêm dòng, không cấp UPDATE / DELETE): lượt, câu, đúng / sai, chữ em gõ lúc chấm, kết quả máy, kết quả trước, người, giờ. **Đã có** |
 | `V900` (quiz) | Bản 2 | `quiz_assignment` thêm `withdrawn_at` |
 | không | B4 | đề thư viện nằm trong `exam_set` / `exam_variant` (jsonb), dấu đã kiểm nằm trong `cau[]` |
 
@@ -355,7 +355,7 @@ Số V là số trống lúc viết (cao nhất đang có V897); làn khác lấ
 **Dev BE tự chọn, PO / FE sửa được:** đường `/api/exam/library/…`; đề ngân hàng gọi T4, T5 trả MSG-DT-43; câu 409 `NOT_GRADABLE`, câu 400 `correct`; máy chấm đúng thì thầy không lật thành sai (theo DT-10); đổi chữ sau khi chấm thì bỏ quyết định cũ.
 
 ## 4. Chưa có mã
-Mục 3f, 3g, 3h (thư viện, đề nháp thư viện, chấm Đúng / Sai, trường thêm): đã có hợp đồng, chưa gọi được. Bản 2: công bố / rút (3i), tỉ lệ đúng từng câu, sửa / gia hạn bài giao. Đừng gọi.
+Mục 3f, 3h trừ `autoMark` / `graded` (thư viện, đề nháp thư viện, lời giải, cờ AI): đã có hợp đồng, chưa gọi được. Bản 2: công bố / rút (3i), tỉ lệ đúng từng câu, sửa / gia hạn bài giao. Đừng gọi.
 
 ## 5. Ví dụ chép từ lần chạy (31/12, đề Đ-1 của story)
 `GET /api/v1/account/features`
@@ -536,6 +536,7 @@ Bắt đầu trước giờ mở, trả 409
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.06 | 2026-12-31 | Mục 3g đã có mã (B12, V899); ghi rõ quyết định gắn với đúng chữ đã chấm, phản hồi của em không có `autoMark` / `graded` | (Dev BE) Justin |
 | v1.05 | 2026-12-31 | Mục 3f–3k: hợp đồng thư viện và đề nháp thư viện (B2–B4), chấm Đúng / Sai (B12), trường F6 thiếu, công bố / rút (bản 2), bảng tiêu chí → đường, migration V898–V900 | (Dev BE) Justin |
 | v1.04 | 2026-12-31 | Lát B11: kết quả của thầy (`/results`) và em (`/result`); đường kết quả bị khoá khi đang làm; đường cũ đã soát; ghi chú PO-97 | (Dev BE) Justin |
 | v1.03 | 2026-12-31 | Lát B10: cổng khoá khi đang làm (409 MSG-DT-13, `QUIZ_OPEN`, PO-95); bảng mã ↔ MSG (C10), ghi trường thêm của phản hồi (C11) | (Dev BE) Justin |
