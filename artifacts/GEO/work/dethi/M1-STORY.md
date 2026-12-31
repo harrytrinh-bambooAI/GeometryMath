@@ -1,5 +1,5 @@
 # Bản mock 1: đề trắc nghiệm từ kho, giao, em làm trên app, máy chấm
-Phiên bản: v1.11 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7, K-GEOEX9, K-GEOEX18, K-GEOEX24, K-GEOEX26, K-GEOEX28, K-GEOEX30, K-GEOEX40 · nguồn: `KE-HOACH.md` v1.04, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
+Phiên bản: v1.12 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7, K-GEOEX9, K-GEOEX18, K-GEOEX24, K-GEOEX26, K-GEOEX28, K-GEOEX30, K-GEOEX40, K-GEOEX42 · nguồn: `KE-HOACH.md` v1.04, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
 
 ## 0. Đọc trước
 - **Phạm vi bản 1 theo mục 9.** Mục 2 tả đủ story; chỗ nào khác mục 9 (tiêu chí "Để sau", nút, ô nhập đi kèm) thì mục 9 thắng, Dev không làm ở bản 1.
@@ -64,6 +64,7 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 | MSG-DT-48 | Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng. (Máy chủ trả cùng chữ này khi lưu lệch `version`, PO-141.) |
 | MSG-DT-49 | Giỏ trên máy: {n} câu · Bản trên máy chủ: {m} câu |
 | MSG-DT-50 | Hai nút: "Dùng bản trên máy chủ" · "Giữ giỏ trên máy" |
+| MSG-03 | Bạn không có quyền thực hiện thao tác này. (đang có, mã chung; khác MSG-DT-03; không đặt mã MSG-DT mới, PO-143) |
 
 ## 2. Story
 ### US-DT-A01 · Lấy câu từ hai kho vào đề
@@ -85,7 +86,7 @@ Mã tiêu chí: `US-DT-<story>` + đuôi, ví dụ `A01-SC1` (luồng đúng), `
 
 ### US-DT-A02 · Lập, xem, đổi câu, duyệt đề
 **Luồng chính:** đặt tên, số câu và điểm mỗi câu từng phần, thời gian (phút; khi giao bài nhận số nguyên 1–300, PO-92) → máy lắp (ngân hàng) hoặc thầy chọn tay (thư viện, bản 1, PO-98) → **Xem trước** (như em thấy) hoặc **Màn duyệt** (từng câu kèm đáp án) → đổi câu (sửa yêu cầu làm tròn: bản 2) → đánh dấu đã kiểm đáp án AI (đề còn nháp thì bỏ dấu được, PO-100) → duyệt. Đề thư viện còn nháp sửa được tên, phút, câu, điểm (PO-99).
-**Luồng lỗi:** tổng ≠ 10 → MSG-DT-02; thiếu câu → MSG-DT-01, không lấy câu ngoài kho / bộ lọc; đổi câu khi không còn câu thay → MSG-DT-01, giữ câu cũ; còn câu đáp án AI chưa kiểm → MSG-DT-15.
+**Luồng lỗi:** tổng ≠ 10 → MSG-DT-02; thiếu câu → MSG-DT-01, không lấy câu ngoài kho / bộ lọc; đổi câu khi không còn câu thay → MSG-DT-01, giữ câu cũ; còn câu đáp án AI chưa kiểm → MSG-DT-15; đề đã được lưu ở nơi khác → MSG-DT-48 (PO-141).
 "Đáp án AI" = đáp án (hoặc ít nhất một ý của câu ĐS) do AI giải vì tài liệu gốc không ghi.
 - **A02-SC1** Given đề nháp Đ-1; When xem trước; Then thấy đúng chữ, công thức, thứ tự phương án như màn em làm; đáp án chỉ hiện khi thầy bật "Xem đáp án".
 - **A02-SC2** Given đề nháp; When đổi câu 2; Then câu 2 thành câu khác cùng loại, điểm giữ nguyên, câu khác không đổi.
@@ -112,18 +113,42 @@ Tiêu chí đề nháp thư viện (PO-98…PO-100). Đề mẫu `Đ-TV`: cùng 
 - **A02-FC10** ("Thay câu" trên đề thư viện) Given đề thư viện (nháp), công tắc bật, rồi lặp lại với công tắc tắt; When gọi `POST /api/exams/{id}/replace`; Then 409 MSG-DT-41 cả hai lần, không câu nào đổi, không câu ngân hàng nào vào đề; màn duyệt không có nút "Thay câu".
 - **A02-FC11** (dấu không được đổi) Given đề đã duyệt; When bỏ dấu hoặc đánh dấu; Then 409 MSG-DT-42, người và giờ đã lưu giữ nguyên. Given câu đáp án của tài liệu; When gọi API đánh dấu; Then 400 MSG-DT-44, không lưu dấu.
 - **A02-FC12** (quyền) Given đề của GV-1; When giáo viên khác đọc, sửa, đánh dấu, bỏ dấu hoặc duyệt (thứ tự kiểm lỗi theo PO-138); Then 404 ("Không tìm thấy bộ đề."). HS-1 gọi các đường đó: 403, không trả đáp án.
-- **Dữ liệu:** như A01; `exam_set` (status, params), `exam_variant`; theo câu: đáp án AI, người / giờ đã kiểm, làm tròn, số chữ số.
+Tiêu chí khoá phiên bản đề nháp thư viện (PO-141) và giỏ giữ trên máy, chặn vai (PO-143). `version` = số phiên bản của đề nháp; "máy A", "máy B" = hai trình duyệt cùng đăng nhập GV-1. "T2…T7" = đường ở `API-M1.md` mục 3f (T2 tạo, T3 lưu, T4 / T5 đánh dấu / bỏ dấu, T6 đọc, T7 duyệt).
+- **A02-SC13** (số phiên bản; PO-141) Given GV-1 vừa tạo `Đ-TV` (T2 trả `version` = 1); When lưu bằng T3 gửi `version` = 1, kể cả khi không đổi gì; Then 200, trả `version` = 2 và đọc đề (T6) cũng thấy 2.
+- **A02-SC14** (đánh dấu không đổi số; PO-141) Given `Đ-TV` nháp có `version` = 2; When đánh dấu rồi bỏ dấu câu X; Then cả hai phản hồi và lần đọc đề sau trả `version` = 2, lưu tiếp với `version` = 2 được 200.
+- **A02-SC15** (duyệt không gửi số; PO-141) Given máy A mở màn duyệt `Đ-TV`, sau đó máy B lưu đổi tên; đề đủ điều kiện duyệt; When máy A bấm "Duyệt" (không gửi `version`); Then duyệt được, đề đã duyệt mang nội dung đang có trên máy chủ (tên của máy B). Câu đáp án AI máy B mới thêm mà chưa kiểm thì vẫn bị MSG-DT-15 (A02-FC2).
+- **A02-FC13** (lệch số; PO-141, MSG-DT-48) Given máy A và máy B cùng đọc `version` = 1, máy B đã lưu (đề thành 2); When máy A lưu bằng API với `version` = 1; Then 409 `CONFLICT`, `details[0]` = `version` / `STALE`, câu MSG-DT-48; không ghi gì: tên, phút, câu, điểm, dấu đã kiểm vẫn là bản của máy B, `version` vẫn 2.
+- **A02-FC14** (thiếu hoặc sai số; PO-141, MSG-DT-48) Given `Đ-TV` nháp có `version` = 2; When T3 không gửi `version`, hoặc gửi `null`, `"2"`, `2.5`, `1`, `3`; Then mỗi trường hợp đều 409 như FC13 (không phải 400), đề không đổi.
+- **A02-FC15** (thứ tự kiểm; PO-141 thêm vào PO-138; MSG-DT-31, 42, 43, 48) Given một lệnh T3 gửi `version` cũ; When đồng thời phạm thêm lỗi khác; Then lỗi trả về theo thứ tự: chưa đăng nhập 401 → công tắc tắt 404 → sai vai 403 → đề không có / của người khác 404 → đề đã duyệt 409 MSG-DT-42 → đề ngân hàng 409 MSG-DT-43 → lệch `version` 409 MSG-DT-48 → thân gói sai (tên trống…) 400. `version` đúng mà thân sai thì 400 và số không tăng.
+- **A02-FC16** (hai lệnh cùng lúc; PO-141, MSG-DT-48) Given đề có `version` = 1; When hai lệnh T3 cùng gửi `version` = 1 tới đồng thời; Then đúng một lệnh 200, lệnh kia 409 MSG-DT-48; `version` = 2 và nội dung đúng bằng gói của lệnh được nhận.
+- **A02-SC16** (web hỏi khi lưu lệch; PO-141; MSG-DT-48, 49, 50) Given máy A đang sửa giỏ của `Đ-TV`, máy B đã lưu nội dung khác; When máy A bấm "Lưu đề nháp"; Then không ghi đè, web đọc lại đề và hiện MSG-DT-48, MSG-DT-49 (số câu giỏ trên máy và số câu bản máy chủ), hai nút MSG-DT-50; giỏ của máy A chưa mất.
+- **A02-SC17** (chọn bản máy chủ; PO-141; MSG-DT-50) Given đang hỏi như SC16; When bấm "Dùng bản trên máy chủ"; Then giỏ thành đúng bản máy chủ và lấy `version` của bản đó.
+- **A02-SC18** (giữ giỏ; PO-141; MSG-DT-50) Given đang hỏi như SC16; When bấm "Giữ giỏ trên máy"; Then giỏ giữ nguyên, lấy `version` mới, web chưa tự gửi gì; When thầy bấm "Lưu đề nháp" lần nữa; Then 200, giỏ đè bản máy chủ. Nếu lúc đó đề lại vừa được lưu nơi khác thì hỏi lại như SC16.
+- **A02-SC19** (mở lại, máy chủ chưa đổi; PO-143) Given máy A sửa giỏ (chưa lưu), giỏ ghi `version` = 1, đề trên máy chủ vẫn 1; When mở lại đề để sửa; Then hiện giỏ đang sửa, không hỏi.
+- **A02-SC20** (số khác, nội dung trùng; PO-143) Given giỏ giữ ghi `version` = 1, đề trên máy chủ đã 2 nhưng tên, phút, điểm, câu trùng giỏ; When mở lại; Then không hỏi, lấy `version` = 2, lưu được.
+- **A02-SC21** (số khác, nội dung khác; PO-141, PO-143; MSG-DT-48, 49, 50) Given giỏ giữ ghi `version` = 1, máy B đã thêm câu và lưu; When máy A mở lại đề; Then hiện MSG-DT-48, 49, 50 như SC16, chưa ghi gì lên máy chủ.
+- **A02-SC22** (giỏ chưa ghi số; PO-143; MSG-DT-48) Given giỏ giữ trên máy từ trước, không ghi `version`; When mở lại đề; Then so nội dung (tên, phút, điểm, câu): trùng thì không hỏi, khác thì hỏi như SC16.
+- **A02-FC17** (học sinh vào đường thầy cô; PO-143; MSG-03) Given HS-1 đã đăng nhập, app biết chắc vai học sinh; When mở `/gv/ra-de` hoặc một đường `/gv/*` cần đăng nhập thầy cô; Then chuyển sang trang của em (`/hs/bai-cua-em`) kèm MSG-03.
+- **A02-SC23** (chưa rõ vai; PO-143; MSG-03) Given đã đăng nhập nhưng app chưa biết vai; When mở `/gv/ra-de`; Then không bị chuyển trang; máy chủ quyết: người không phải thầy cô gọi API vẫn 403 (MSG-03), không thấy dữ liệu đề.
+- **Dữ liệu:** như A01; `exam_set` (status, params), `exam_variant`; theo câu: đáp án AI, người / giờ đã kiểm, làm tròn, số chữ số; theo đề nháp thư viện: `version` (số nguyên, PO-141).
 - **Dùng lại:** `ExamFormService` (ràng buộc), `Replacer`, `/api/exams`, `/preview`, `/{id}/replace`, `/{id}/approve`, `W/s5e2/ExamSetPage.tsx`.
 - **Thêm:** lập đề không ma trận (thư viện; `matrix_code` đặt giá trị riêng, Dev xác nhận); đề làm bài trên app có một mã: không khoá ở API tạo đề (màn `/gv/ra-de` đang cho 1–8 mã, giữ nguyên), chỉ buộc chọn một mã lúc giao; duyệt phải khoá dòng đề để "Thay câu" và "Duyệt" bấm cùng lúc không đổi được đề đã duyệt (ca thử của A02-SC3); loại ma trận `CK2-L11` khỏi M1 (có 2 câu tự luận).
 
 ### US-DT-A03 · Lọc câu không dùng được, ghi nguồn
-**Luồng chính:** kho chỉ trả câu qua bốn luật loại; số loại theo lý do đếm mỗi câu một lần, theo lý do đầu tiên khớp theo thứ tự (cả L1 trước L2; bảng mục 6 tách L1 theo cách đo nên số từng lý do có thể khác, tổng không đổi): (L1) đề cần hình: `has_figure = true` (có hay không có tệp hình), hoặc `has_figure = false` mà chữ đề / ý / phương án có "hình vẽ", "hình bên" hay "hình minh hoạ sơ đồ" (chữ "hình minh hoạ" đơn thuần không tính); (L2) đáp án lệch, đề tự mâu thuẫn hoặc cờ `nghi-dap-an-nguon-sai`, `de-mau-thuan`, `nhieu-dap-an`, `de-thieu-du-kien`, `khong-giai-duoc`, `can-hinh`; (L3) TN ≠ 4 phương án, ĐS ≠ 4 ý; (L4) không có đáp án máy đọc được.
+**Luồng chính:** kho chỉ trả câu qua bốn luật loại; số loại theo lý do đếm mỗi câu một lần, theo lý do đầu tiên khớp theo thứ tự (cả L1 trước L2; bảng mục 6 tách L1 theo cách đo nên số từng lý do có thể khác, tổng không đổi): (L1) đề cần hình: `has_figure = true` (có hay không có tệp hình), hoặc `has_figure = false` mà chữ đề / ý / phương án có "hình vẽ", "hình bên" hay "hình minh hoạ sơ đồ" (chữ "hình minh hoạ" đơn thuần không tính; từ PO-142 nhận cả "minh hoạ" và "minh họa" ở cụm "hình (ảnh) minh hoạ sơ đồ", và cụm trong ngoặc "(hình minh hoạ)", "(hình ảnh minh hoạ)"); (L2) đáp án lệch, đề tự mâu thuẫn hoặc cờ `nghi-dap-an-nguon-sai`, `de-mau-thuan`, `nhieu-dap-an`, `de-thieu-du-kien`, `khong-giai-duoc`, `can-hinh`; (L3) TN ≠ 4 phương án, ĐS ≠ 4 ý; (L4) không có đáp án máy đọc được.
 **Luồng lỗi:** tệp so đáp án / lời giải chưa nạp → không coi là "sạch": nguồn thư viện đóng.
 - **A03-SC1** Given thư viện đã nạp; When mở nguồn "Thư viện"; Then đầu danh sách ghi số câu bị loại theo từng lý do, và số còn dùng được là 2.194 (TN 1.523, ĐS 320, TLN 351), khớp script mục 6.
 - **A03-SC2** Given câu có lời giải hoặc đáp án AI; When duyệt đề hoặc xem lời giải sau công bố; Then có nhãn "AI soạn".
 - **A03-SC3** Given máy sạch, chỉ có tệp trong git; When nạp kho; Then nguồn "Thư viện" mở được và số loại theo lý do khớp A03-SC1.
 - **A03-FC1** Given câu `has_figure = true` (kể cả có `figure_file`); When lọc hoặc tìm theo mã; Then không hiện, không thêm được vào đề.
 - **A03-FC2** Given câu `oxd5-61` (đề ghi "hình vẽ bên", không có hình); When lọc, tìm theo mã hoặc thêm bằng API; Then không hiện, không thêm được.
+Tiêu chí cờ `can_hinh` (PO-142). Một nguồn luật duy nhất ở máy chủ (`FigureMention`), dùng cho lọc thư viện, cờ đọc đề và chặn lúc giao.
+- **A03-SC4** (cờ khi đọc đề; PO-142) Given một đề ngân hàng và một đề thư viện; When GV-1 đọc đề (T6); Then mọi phần tử `cau[]` có `can_hinh` đúng / sai theo chữ đề, ý và phương án của câu; cờ tính lúc đọc, không lưu.
+- **A03-SC5** (web theo cờ máy chủ; PO-142; MSG-DT-24) Given đề đã duyệt có câu 2 `can_hinh` = true; When mở màn duyệt đề; Then cảnh báo MSG-DT-24 nêu đúng câu 2, theo cờ máy chủ trả; web không còn bản chép luật riêng.
+- **A03-SC6** (không chặn oan; PO-142) Given câu có chữ "Hình minh hoạ cho bài toán thực tế." và không có dấu hiệu cần hình nào khác; When nạp kho, đọc đề, giao; Then câu vẫn dùng được, `can_hinh` = false, giao được.
+- **A03-FC3** (hai cách viết; PO-142; MSG-DT-24) Given câu có "hình minh họa sơ đồ", "hình ảnh minh hoạ sơ đồ" hoặc "hình ảnh minh họa sơ đồ"; When nạp kho; Then không vào số dùng được (lý do hình); câu như vậy đã nằm trong đề thì `can_hinh` = true và giao bị từ chối 409 MSG-DT-24.
+- **A03-FC4** (cụm trong ngoặc; PO-142; MSG-DT-24) Given câu có "(hình minh hoạ)", "(hình minh họa)", "(hình ảnh minh hoạ)" hoặc "(hình ảnh minh họa)"; When nạp kho, đọc đề, giao; Then như FC3.
+- **A03-FC5** (đổi luật, nạp lại; PO-142; MSG-DT-24, 39) Given kho đã nạp theo luật cũ, một đề nháp đang giữ câu nay bị coi là cần hình; When nạp lại kho; Then câu đó không còn trong danh sách lọc, thêm mới bị MSG-DT-39, số dùng được và số loại theo lý do khớp lần nạp mới (có thể giảm); đề nháp vẫn giữ câu (PO-102), `can_hinh` = true, giao bị 409 MSG-DT-24.
 - **Dữ liệu:** `has_figure`, `figure_file`, cờ lời giải, `solutions/COMPARE.jsonl` (trạng thái `lech`), `choices`, `parts`.
 - **Dùng lại:** `LegoStepSolutions.blocksAnswer`, `answerMatch` (`LegoAnswerMatch`), nhãn nguồn `origin`, `source_label`.
 - **Thêm:** bộ lọc L1–L4 ở máy chủ (không lọc ở web). Kho không cho app đọc hàng loạt đáp án và cờ lời giải, nên ba cột "dùng được / lý do loại / đáp án do AI" **tính lúc nạp kho**: có đổi cơ sở dữ liệu (V897) và phải nạp lại kho. "Đáp án lệch" cũng tính lúc nạp, không dựa vào `solutions/COMPARE.jsonl` (chưa vào git). L2 cần đủ 6 cờ, `blocksAnswer` hiện chỉ chặn 3. phát tệp hình để M2 (KE-HOACH Q1).
@@ -454,11 +479,13 @@ Theo chủ đề (TN/ĐS/TLN): đạo hàm 61/12/72 · dãy số 57/0/57 · đ�
 
 **123 tiêu chí (tính tới v1.09): 102 "Bản 1", 21 "Để sau" (đều về Bản 2).** v1.09: PO nhận cả 21 tiêu chí của PO-98…PO-100 (BA viết ở v1.08) vào "Bản 1"; bảng dưới đã gồm. v1.05 thêm 9 tiêu chí bản 1: A01-FC2, A03-SC3, B02-SC5, SC6, SC7, D02-SC9, SC10, FC4, E02-SC5.
 
+**v1.12: thêm 22 tiêu chí theo PO-141…143 (A02 16, A03 6), tổng 145: 124 "Bản 1", 21 "Để sau". 22 tiêu chí mới do BA xếp "Bản 1" (TẠM), PO chưa nghiệm thu.**
+
 | Story | Nghiệm thu | Bản 1 | Để sau |
 |---|---|---|---|
 | A01 | Nhận | SC1, SC2, SC3, SC4, FC1, FC2, SC5, SC6, FC3, FC4 | - |
-| A02 | Nhận | SC3, SC4, SC5, FC1, FC2, SC6, SC7, SC8, SC9, SC10, SC11, SC12, FC5, FC6, FC7, FC8, FC9, FC10, FC11, FC12 | SC1, SC2, FC3, FC4 |
-| A03 | Nhận | SC1, SC2, SC3, FC1, FC2 | - |
+| A02 | Nhận | SC3, SC4, SC5, FC1, FC2, SC6, SC7, SC8, SC9, SC10, SC11, SC12, FC5, FC6, FC7, FC8, FC9, FC10, FC11, FC12; v1.12 (chờ PO): SC13…SC23, FC13…FC17 | SC1, SC2, FC3, FC4 |
+| A03 | Nhận | SC1, SC2, SC3, FC1, FC2; v1.12 (chờ PO): SC4, SC5, SC6, FC3, FC4, FC5 | - |
 | B01 | Nhận | SC1, SC4, SC5, FC1 | SC2, SC3, FC2, FC3, FC4 |
 | B02 | Nhận | SC1, SC2, SC3, SC4, SC5, SC6, SC7, FC1 | - |
 | B03 | Nhận | SC1, SC2, SC3, SC4, SC5, FC1, FC2 | - |
@@ -516,8 +543,12 @@ Xem `KE-HOACH.md` mục 7 (v1.04): mỗi tiêu chí "Bản 1" nằm ở ít nh�
 | Đánh dấu / bỏ dấu đã kiểm | PO-100 | A02-SC11, FC11, FC12 |
 | "Thay câu" bị từ chối trên đề thư viện | PO-100 | A02-FC10 (đề ngân hàng giữ nguyên: A02-SC12) |
 | Công tắc tắt: chặn duyệt câu AI chưa kiểm; các đường mới trả 404 | PO-93, PO-100 | A02-FC9, F04-SC7, F04-FC3 |
+| Khoá phiên bản đề nháp: số, thứ tự lỗi, không ghi đè | PO-141 | A02-SC13, SC14, SC15, FC13, FC14, FC15, FC16 |
+| Web hỏi khi giỏ lệch bản máy chủ | PO-141, PO-143 | A02-SC16…SC22 |
+| Chặn vai ở `/gv/*`, câu báo MSG-03 | PO-143 | A02-FC17, SC23 |
+| Cờ `can_hinh`, một nguồn luật hình | PO-142 | A03-SC4, SC5, SC6, FC3, FC4, FC5 |
 
-Đếm mới: A01 4, A02 15, F04 2, tổng 21.
+Đếm mới ở v1.08: A01 4, A02 15, F04 2, tổng 21. Đếm mới ở v1.12: A02 16, A03 6, tổng 22.
 
 ## 13. Câu mở cho PO (v1.08), PO đã chốt (v1.09)
 Giả định của PO, chủ đầu tư ghi đè được.
@@ -527,10 +558,12 @@ Giả định của PO, chủ đầu tư ghi đè được.
 | DQ-9 | Thứ tự câu trong đề thư viện | Theo mặc định: một đáp án → đúng / sai → trả lời ngắn; trong loại theo thứ tự thầy thêm. Máy chủ xếp theo loại, giữ thứ tự danh sách gửi lên trong loại. Không có nút kéo đổi thứ tự ở bản 1. | PO-101 |
 | DQ-10 | Sửa nháp: bản chép cũ hay chép lại | Theo mặc định: giữ bản chép cũ, vẫn lưu được; chỉ câu mới thêm kiểm "dùng được". Muốn lấy bản mới: bỏ câu, lưu, thêm lại (kiểm lại dấu). | PO-102 |
 | DQ-11 | Giới hạn "điểm mỗi câu" | Theo mặc định: > 0, ≤ 10, tối đa 2 chữ số thập phân; sai thì 400 tại ô, MSG-DT-40. Chỉ kiểm loại có câu; web nhận dấu phẩy (`0,25`). | PO-103 |
+| DQ-12 | Lưu bị 409 lệch số nhưng đọc lại thấy nội dung trùng giỏ: có tự gửi lại không | Chưa hỏi PO. Mặc định BA (TẠM): không hỏi (PO-143), lấy `version` mới, không tự gửi; thầy bấm lưu lại | chưa có tiêu chí riêng |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.12 | 2026-12-31 | Tiêu chí cho PO-141…143: A02-SC13…SC23, FC13…FC17 (khoá `version`, giỏ lệch, chặn vai `/gv`); A03-SC4…SC6, FC3…FC5 (cờ `can_hinh`); thêm dòng MSG-03; sửa câu L1 ở A03; bảng phủ 145 tiêu chí; câu mở DQ-12 | (BA) Celine |
 | v1.11 | 2026-12-31 | Thêm MSG-DT-48…50 (giỏ lệch bản máy chủ); lưu đề nháp kiểm `version` (PO-141), cờ `can_hinh` (PO-142), nhận 3 tự quyết của Hank (PO-143). Tiêu chí cho PO-141, PO-142 chưa viết (BA) | (PO) Mia |
 | v1.10 | 2026-12-31 | Chốt V1…V9 của `TC-M1.md` mục 7 (PO-135…PO-140): MSG-DT-46, 47; bổ sung A02-SC8, SC9, FC5, FC7, FC8, FC12 | (PO) Mia |
 | v1.09 | 2026-12-31 | PO nhận 21 tiêu chí v1.08 vào "Bản 1" (mục 9: 123 tiêu chí, 102 bản 1); chốt DQ-8…DQ-11 (PO-101…PO-103, MSG-DT-40…45); bổ sung chữ và mã lỗi vào A02-SC6, SC8, FC5, FC7, FC8, FC10, FC11 | (PO) Mia |
