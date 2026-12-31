@@ -21,7 +21,7 @@ for line in tc.splitlines():
         errors.append(f'{c[0]}: {len(c)} cột, cần 7')
         continue
     ids.append(c[0])
-    ks.update(re.findall(r'\bK\d\d\b', c[4]))
+    ks.update(re.findall(r"\bK\d\d\b", c[3]))
     if not c[5]:
         errors.append(f'{c[0]}: trống cột mong đợi')
     for code in re.split(r',\s*', c[1]):
@@ -59,6 +59,6 @@ if missing:
     print('chưa phủ:', ', '.join(missing))
 now = [k for k in crit if k not in later]
 print(f'tiêu chí: {len(crit)} (bản 1: {len(now)}, để sau: {len(crit) - len(now)}) · ca: {len(ids)} · '
-      f'bản 1 đã phủ: {sum(k in cover for k in now)}/{len(now)}')
+      f'bản 1 đã phủ: {sum(bool(cover.get(k)) for k in now)}/{len(now)}')
 print(f'thiếu: {len(missing)}')
 sys.exit(1 if missing or errors else 0)

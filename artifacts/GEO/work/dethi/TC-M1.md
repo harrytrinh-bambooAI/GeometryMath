@@ -45,7 +45,7 @@ Phiên bản: v1.00 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17 · nguồn: `
 | TC-DT-032 | B01-SC5 | TB | Đ-1 đang giao 11B-thử hạn 10:00; giao cho 11A-thử; bấm "Huỷ" rồi giao lại và "Vẫn giao" | | Hộp MSG-DT-16 nêu 11B-thử và 10:00; "Huỷ" không tạo bài; "Vẫn giao" tạo đúng 1 bài | `QuizAssignIT#secondClassNeedsConfirmation`, `E2E: dethi "B01-SC4, SC5"` |
 | TC-DT-033 | B01-FC1 | Cao | Gọi API giao đề nháp | đề nháp | 409 "Bộ đề chưa duyệt, chưa giao được.", danh sách bài không tăng | `QuizAssignIT#draftSetRejected` |
 | TC-DT-034 | B01-FC1 | Cao | GV-2 giao đề của GV-1 cho lớp của GV-1; GV-1 giao cho lớp lưu trữ; GV-2 xem bài của GV-1 | | Cả ba: 404, không tạo bài, không lộ nội dung | `QuizAssignIT#onlyOwnClassAndOwnSet`, `#otherTeacherCannotRead` |
-| TC-DT-035 | B01-FC1 | TB | Giao với: giờ mở ≥ hạn; hạn đã qua; số phút 0, 1, 4, 5, 180, 181, 300, 301 | | Sai thì báo tại ô, không tạo bài; 5 và 180 nhận; 1, 4, 181, 300: xem vênh C1 (mã đang nhận 1–300, story ghi 5–180) | `QuizAssignIT#invalidFields` (một phần), `UT: logic "lỗi tại ô của màn giao"` |
+| TC-DT-035 | B01-FC1 | TB | Giao với: giờ mở ≥ hạn; hạn đã qua; số phút 0, 1, 4, 5, 180, 181, 300, 301 | | Giờ sai, 0, 301: báo tại ô, không tạo bài; 5 và 180 nhận; 1, 4, 181, 300: story ghi phải từ chối nhưng mã đang nhận (vênh C1), chờ PO chốt | `QuizAssignIT#invalidFields` (một phần), `UT: logic "lỗi tại ô của màn giao"` |
 | TC-DT-036 | B01-FC1 | TB | Giao đề có câu tự luận, câu cần hình, đề rỗng | | 409 `HAS_ESSAY` / `HAS_FIGURE` / `EMPTY` kèm câu tiếng Việt, không tạo bài | `QuizAssignIT#essayAndFigureQuestionsRejected` |
 | TC-DT-037 | B02-SC1 | Cao | 08:10 HS-1 "Bắt đầu" | Đ-1 | 5 câu đủ chữ, công thức hiện đúng (không còn `$`), 0 đáp án chọn sẵn, không câu nào cần hình | `QuizStudentIT#startShowsFiveCleanQuestions`, `#deadlineIsCappedByDue`, `E2E: dethi "B02-SC1, SC2"` |
 | TC-DT-038 | B02-SC1 | Cao | HS-X, HS-3 (lớp khác), HS-1 sau khi bị gỡ khỏi lớp, lớp lưu trữ: xem danh sách, mở, bắt đầu bằng mã bài; GV và người chưa đăng nhập gọi đường của em | | Không thấy bài, 404; GV 403; chưa đăng nhập 401 | `QuizStudentIT#outsidersSeeNothing`, `#leavingTheClassClosesThePaper`, `#archivedClassHidesTheQuiz`, `#onlyStudents` |
@@ -69,6 +69,105 @@ Phiên bản: v1.00 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17 · nguồn: `
 | TC-DT-056 | B03-FC2 | Cao | Đang làm, lùi giờ máy em 1 giờ, rồi tiến 1 giờ | | Thời gian còn lại không đổi quá 5 giây, không khoá nhầm, `deadlineAt` không đổi | `QuizSubmitIT#clientClockDoesNotAddTime`, `UT: logic "B03 đồng hồ"` |
 
 ## 3. Q2: khoá, chấm, kết quả, công tắc (B04, D01, D02, E01, E02, F04)
+### 3.1 Không lộ đáp án (B04)
+"Lượt mở" = đã bắt đầu, chưa bấm nộp, giờ máy chủ < hạn riêng + 120 giây. "Khoá" = 409 + "Em đang làm bài kiểm tra. Nộp bài xong em hỏi tiếp được.", không nội dung cũ trên màn, **0 lần gọi AI**, hạn mức AI không đổi.
+
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-101 | B04-SC1 | Cao | Ghi mọi phản hồi mạng của HS-1: danh sách, một bài, bắt đầu, lưu, nộp; quét đệ quy mọi khoá JSON | Đ-1 và đề ngân hàng đủ ba loại | 0 khoá trong danh sách cấm (mục 5 của story); khoá nhận được nằm trong danh sách cho phép; không điểm, đúng / sai; nộp chỉ trả trạng thái, giờ, lời báo | `QuizStudentIT#studentResponsesCarryOnlyAllowedFields`, `#realBankPaperLeaksNothing`, `QuizSubmitIT#responsesCarryNoScore` |
+| TC-DT-102 | B04-SC2 | Cao | Nộp lúc 08:20; mở bài, mở thẳng màn kết quả trước 09:02 | | Chỉ "Đã nộp. Điểm hiện lúc 09:02…", không khung điểm, không đáp án | `QuizSubmitIT#submittedIsClosed` (một phần) |
+| TC-DT-103 | B04-SC3, E02-FC1 | Cao | Đặt giờ máy em 09:05; gọi API kết quả lúc giờ máy chủ 09:01:59, rồi 09:02:00 | hạn 09:00 | 09:01:59: từ chối, thân không có điểm / đáp án / lời giải; 09:02:00: trả kết quả (bắt bản sai: tin giờ máy em) | |
+| TC-DT-104 | B04-FC9 | Cao | Trước 09:02 gọi API kết quả với ba em: đã nộp, đang làm dở hết giờ, không làm | HS-1, HS-2, em thứ ba | Cả ba bị từ chối như trên | |
+| TC-DT-105 | B04-SC7 | Cao | HS-1 đang làm: tìm trong toàn bộ phản hồi và trang (kể cả `<title>`, thuộc tính) tên nguồn, tên tệp, số trang, mã kho; GV-1 mở cùng đề | 1 câu thư viện có `source_label` | Em: 0 lần thấy; thầy: thấy tên nguồn | `QuizStudentIT#sourceIsHiddenFromStudentOnly` |
+| TC-DT-106 | B04-FC1 | Cao | Token học sinh gọi `GET /api/exams/{id}`, `/preview`, xuất PDF phần đề và đáp án, API giáo viên của quiz | id đề của Đ-1 | 403 hoặc 404, thân không có chữ đề | `QuizStudentIT#studentCannotReadExamSet`, `#onlyStudents`, `E2E: s5e2 export "@TC-S5E2-22"` |
+| TC-DT-107 | B04-FC2 | Cao | **K01** `POST /api/v1/student/self-study` khi có lượt mở; lặp sau khi nộp | gõ nguyên chữ câu 4 | Lúc mở: khoá, không tạo bài tự học; sau nộp: khác 409 (đối chứng) | |
+| TC-DT-108 | B04-FC3 | Cao | **K02** `POST …/self-study/ocr`; **K03** `GET …/self-study/{id}` bài tạo trước đó | ảnh đề tự vẽ; 1 bài tự học cũ | Cả hai khoá; sau nộp mở lại được | |
+| TC-DT-109 | B04-FC4 | Cao | **K04** `POST /api/v1/student/assignments/{id}/questions` về bài đang được giao | | Khoá, không thêm dòng nhật ký hỏi đáp | |
+| TC-DT-110 | B04-FC10 | Cao | **K05** `GET /api/v1/questions/{id}/answer`; **K06** `GET /api/v1/student/qa-log`; **K07** `GET /api/v1/student/qa/mine` | có sẵn 1 câu trả lời cũ | Cả ba khoá, thân không chứa chữ câu trả lời cũ | |
+| TC-DT-111 | B04-FC7 | Cao | **K08** `POST /api/v1/student/kb-qa`; **K09** `GET …/kb-qa/{id}/source`; bật công tắc AI lớp và đặt hạn mức còn 1 | | Cả hai khoá; hạn mức vẫn còn 1 (cổng đứng trước hạn mức) | |
+| TC-DT-112 | B04-FC5 | Cao | **K10** `POST …/assignments/{id}/hints/{level}` mức 1, 2, 3; **K11** `GET …/assignments/{id}/help` | 1 bài đã mở gợi ý mức 1 | Mọi mức và gợi ý đã xem đều khoá | |
+| TC-DT-113 | B04-FC6 | Cao | **K12** `POST …/solution/open`; **K13** `GET …/assignments/{id}/solution`; **K14** `GET …/assignment-sets/{id}/items/{pos}/solution`; **K15** `GET …/assignments/{id}/solution-labels` | bài giao, bộ bài có lời giải đã mở | Cả bốn khoá, không trả bước lời giải nào; "open" không ghi là đã mở | |
+| TC-DT-114 | B04-FC6 | Cao | **K16** `GET …/graded-assignments/{id}/solution`; **K17** `GET /api/v1/submissions/{id}/result` | bài nộp ảnh đã trả | Cả hai khoá | |
+| TC-DT-115 | B04-FC14 | Cao | Không có lượt mở: gọi đường K16, K17 với mã bài trắc nghiệm chưa công bố và mã lượt làm | mã quiz Đ-1 | 404 NOT_FOUND, không chữ đề (có lượt mở thì 409, xem vênh C6) | |
+| TC-DT-116 | B04-FC8 | Cao | **K18** `GET /api/v1/student/library/{id}`, `/hint`, `/solution` | 1 bài thư viện | Cả ba khoá | |
+| TC-DT-117 | B04-FC11 | Cao | **K19** `GET …/practice-sets/{id}`, `/result`, `GET …/{id}/choices`, `POST …/practice-items/{id}/attempts`, `…/choice-attempts` | 1 bài luyện đã giao | Cả năm khoá, không ghi lượt thử | |
+| TC-DT-118 | B04-FC12 | Cao | **K20** `GET /api/v1/geometry/templates`, `POST …/{code}/scene`; mở `/hs/kham-pha/:code`, `/hs/hinh-mau/:code`; GV-1 gọi cùng hai đường | | Em: khoá; thầy: 200 không đổi | |
+| TC-DT-119 | B04-FC2 | Cao | Quét mọi đường `/api/**` đang có bằng token em có lượt mở (lấy từ danh sách mapping) | | Chỉ đăng nhập / đăng xuất / tài khoản, công tắc, `me/settings`, lớp và bài được giao, API làm đề trả khác 409; mọi đường khác 409 (đường mới mặc định bị khoá); các đường cho phép vẫn 200 | |
+| TC-DT-120 | B04-SC4 | Cao | HS-1 bấm nộp, ngay sau đó tự học gõ đề | | Chạy bình thường, không 409 | |
+| TC-DT-121 | B04-SC5 | Cao | Không nộp; hỏi đáp lúc 08:26:59 rồi 08:27:00 | hạn riêng 08:25 | 08:26:59: khoá; 08:27:00: trả lời bình thường, không cần ai đọc bài trước đó | |
+| TC-DT-122 | B04-SC6 | TB | HS-2 cùng lớp chưa bấm "Bắt đầu" hỏi đáp trong lúc HS-1 làm | | HS-2 bình thường; HS-1 khoá | |
+| TC-DT-123 | B04-FC13 | Cao | Tắt máy 08:12, đăng xuất, 08:20 đăng nhập máy khác, hỏi đáp | | Khoá | |
+| TC-DT-124 | B04-FC13 | Cao | Có lượt mở: (a) thầy tắt `quiz` (khởi động lại với cờ tắt); (b) gỡ HS-1 khỏi lớp / lưu trữ lớp; hỏi đáp | | (a) vẫn khoá tới mốc (BR-K2); (b) ghi kết quả thật, story chưa nói (vênh C7). Bắt bản sai: cổng nằm sau cờ làm đề | |
+| TC-DT-125 | B04-SC5 | Cao | HS-1 có hai lượt mở ở hai lớp, nộp một bài rồi hỏi đáp | 2 bài | Còn một lượt mở là còn khoá; nộp nốt thì mở | |
+
+### 3.2 Chấm (D01, D02)
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-131 | D01-SC1 | Cao | HS-1 nộp: B, D; ĐS đúng 4 ý; `1/2`; `1,41` | Đ-1 | Tổng 9,00; từng câu 1 / 0 / 4 / 2 / 2; không gọi AI | `QuizScoringTest#fullPaper`, `QuizSubmitIT#gradesAreStoredPerQuestion` |
+| TC-DT-132 | D01-SC2 | Cao | HS-2 bỏ trống 2 TN, ĐS đúng 3 ý, TLN đúng | Đ-1 | 6,00 | `QuizScoringTest#blanksScoreZero` |
+| TC-DT-133 | D01-SC3 | Cao | ĐS 4,0 điểm đúng 0, 1, 2, 3, 4 ý; thêm ca chỉ bấm 2 ý đúng, bỏ 2 ý | câu 3 | 0 / 0,40 / 1,00 / 2,00 / 4,00; ý trống không tính đúng (kể cả ý có đáp án Sai) | `QuizScoringTest#trueFalseScale` |
+| TC-DT-134 | D01-SC1 | TB | Đề có 2 câu 0,0625 đúng + 6 điểm; đề 0,25 / 0,5 lẻ | | Chỉ làm tròn tổng, nửa lên: 6,13; hiện dấu phẩy | `QuizScoringTest#roundsOnlyTheTotal` |
+| TC-DT-135 | D01-SC4 | TB | Chấm lại cùng bài 2 lần | | Từng câu và tổng giống hệt | `QuizScoringTest#regradeIsStable` |
+| TC-DT-136 | D02-SC1 | Cao | Gõ `1/2`, `0,5`, `0.5`, `0,50`, `00,5`, `,5`, `2/4`, ` 1 / 2 `, `$0{,}5$` | đáp án `0,5` | Đều đúng (SA-01…09) | `ShortAnswerCheckerTest#story` |
+| TC-DT-137 | D02-SC2 | Cao | `√2a/2`, `a*√2/2`, `a/√2` với đáp án `a√2/2`; `sqrt(2)/2`, `1/√2` với `√2/2`; `2√3` với `√12`; `√2/2` với `a√2/2` | SA-21…31 | Đúng cả; riêng dòng cuối chờ (không 0) | `ShortAnswerCheckerTest#story`, `#sameValue` |
+| TC-DT-138 | D02-SC3 | Cao | `1,41`, `1.41` → đúng; `1,4142`, `1,42`, `1,40` → sai; `√2`, `2π` (đáp án 6,28) → chờ; `2,50` với `2,5` → đúng | đề làm tròn 2 chữ số | Đúng như cột bước (SA-14…20, 52) | `ShortAnswerCheckerTest#story`, `#roundedWithExactSide`, `#roundingFromStem` |
+| TC-DT-139 | D02-SC6 | Cao | `0,33`, `0,333333333` với `1/3`; `0,707` với `√2/2`; `2/6` với `1/3`; `0,51` với `0,5` (đề không làm tròn) | SA-10…13, 24 | Chờ, chờ, chờ, đúng, sai. Xem vênh C5 cho `0,51` | `ShortAnswerCheckerTest#story` |
+| TC-DT-140 | D02-SC6 | Cao | PO-90 hai cách đọc: gõ `a/2√3`, `a3` | đáp án `a√3/2`, `a√3` | Chờ cả hai (không đúng, không sai) | `ShortAnswerCheckerTest#neverWronglyCorrect` |
+| TC-DT-141 | D02-SC6 | Cao | PO-90 chiều ngược: đáp án `0,33` không yêu cầu làm tròn, gõ `1/3` | | Chờ, không tính sai; điểm câu chưa cộng | `ShortAnswerCheckerTest#neverWronglyCorrect` |
+| TC-DT-142 | D02-SC8 | Cao | `12 cm3`, `12cm^3`, `12cm3`, `12 cm^3`, `12 cm`, `12 m`, `45°`, `45 độ`, `V = 12` | đáp án `12`, `45` | Đúng cả; không đọc thành 123 hay 1.728 (SA-36…42, 54, 55) | `ShortAnswerCheckerTest#story` |
+| TC-DT-143 | D02-SC8 | Cao | PO-90 đơn vị: đáp án không ghi đơn vị, gõ `12 dm` (đề hỏi cm); đáp án `12 cm` gõ `12`, `12 cm`, `12 m` | | `12 dm` đúng (không bắt lỗi đơn vị); `12`, `12 cm` đúng; `12 m` không được đúng (vênh C4) | `ShortAnswerCheckerTest#neverWronglyCorrect` (một phần) |
+| TC-DT-144 | D02-SC9 | Cao | So mọi đáp án TLN còn dùng được với chính nó (dạng kho và dạng gõ phím); ghép chéo đáp án câu khác | 812 ngân hàng + 351 thư viện | 100 % tự đúng hoặc câu bị loại khỏi nguồn chọn và ghi số, loại ≤ 1 %; 0 cặp sai thành đúng | `ShortAnswerKhoTest#selfMatch`, `#crossMatch`, `#nearMiss` |
+| TC-DT-145 | D02-SC9 | Cao | PO-90: câu TLN đáp án là câu văn: tìm trong nguồn chọn, thêm bằng API | 1 câu đáp án câu văn (chưa tìm được thì TBD) | Không chọn được, không thêm được (hàm `usable` = sai phải được nối vào bộ lọc kho) | `ShortAnswerCheckerTest#unreadableKey` (chỉ hàm so) |
+| TC-DT-146 | D02-SC10 | Cao | HS-1 có câu chờ, HS-2 có câu sai; GV-1 bấm "Đúng" từng em, rồi đổi HS-2 lại "Sai" | đáp án `1/3`, HS-1 gõ `0,33` | Điểm câu cộng, tổng tính lại, câu em kia không đổi; hết chờ thì mất "tạm tính"; ghi ai, lúc nào, trước / sau; bản lưu muộn không đổi chữ giữ quyết định của thầy | |
+| TC-DT-147 | D02-FC1 | Cao | Gõ `1,2,3`, `12;5`, `1 1/2`, `1 2`, `1.000` (đáp án 1000), `50%`, `1/0`, `√(2`, `hai`, chuỗi 41 ký tự | SA-43…51 | Chờ cả, "Câu này chờ thầy cô xem.", không cộng, tổng "tạm tính" | `ShortAnswerCheckerTest#story`, `#tooLong`, `#hostile`, `QuizScoringTest#pendingIsNotZeroNorAdded` |
+| TC-DT-148 | D02-FC3 | TB | Bỏ trống, chỉ dấu cách; `3` với `-3`, `−3` với `-3` | | Trống: 0 điểm, không nút chấm; `3` sai, `−3` đúng | `ShortAnswerCheckerTest#blank`, `#story` |
+| TC-DT-149 | D02-FC4 | Cao | GV-2 và HS-1 gọi API chốt Đúng / Sai | câu chờ của HS-1 | 403 / 404, điểm không đổi, không ghi lịch sử | |
+
+### 3.3 Kết quả và công bố (E01, E02)
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-151 | E01-SC1 | Cao | HS-1 đã nộp, HS-2 chưa bắt đầu; GV-1 mở kết quả | | HS-1 "9,00"; HS-2 "Chưa bắt đầu", cột tổng "—", không 0 | |
+| TC-DT-152 | E01-SC1 | TB | Thêm em đang làm, em tự nộp hết giờ, em nộp muộn, em không làm | | Nhãn đúng từng em; chưa nộp không có điểm | |
+| TC-DT-153 | E01-SC3 | TB | Điểm cao thấp lệch thứ tự danh sách lớp | 3 em | Thứ tự theo danh sách lớp, không hạng, không nút sắp theo điểm; ở 390 trang không tràn ngang | |
+| TC-DT-154 | E01-FC1 | Cao | GV-2, HS-1 gọi API kết quả lớp; chưa ai nộp thì GV-1 mở | | GV-2 404, HS 403; bảng đủ em, "—", "Chưa em nào nộp bài." | |
+| TC-DT-155 | E02-SC1 | Cao | 09:02 HS-1 mở bài | bài TC-DT-131 | 9,00; câu 2 "Em chọn D · Đáp án C"; từng ý ĐS, đáp án TLN, lời giải có nhãn nguồn | |
+| TC-DT-156 | E02-SC1 | TB | Em không làm mở sau công bố | | Đề + đáp án, "Chưa làm", không điểm | |
+| TC-DT-157 | E02-SC2 | Cao | Còn 1 câu chờ, mở sau công bố | | Tổng kèm "tạm tính" + MSG-DT-12; câu đó "Câu này chờ thầy cô xem.", không đúng / sai, không điểm câu | |
+| TC-DT-158 | E02-SC5 | TB | Đề ngân hàng công bố, HS-1 mở | TN-THPT-764 | Mỗi câu có đáp án + "Câu này chưa có lời giải. Em xem đáp án.", không khung lời giải trống | |
+
+### 3.4 Công tắc (F04)
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-161 | F04-SC1 | Cao | Tắt `quiz` (mặc định prod): xem menu thầy và em, gọi mọi API của `API-M1.md` và API kết quả, chấm | | Menu ẩn, tất cả 404, không job; cấu hình prod mặc định `false` cả hai cờ | `QuizFlagOffIT#everyQuizApiIsGone`, `ProdProfileIT` (một phần) |
+| TC-DT-162 | F04-SC2 | Cao | `quiz` bật, `geo.s5.grading.enabled` tắt: giao, làm, nộp; mở `/nop-bai`, rubric, hàng chờ | | Làm đề chạy; ba đường chấm ảnh 404 | `QuizOnlyIT#quizRunsWithoutPhotoGrading`, `UT: flags "F04-SC2"`, `E2E: dethi "F04-SC2"` |
+| TC-DT-163 | F04-SC3 | Cao | Có bài đã nộp; tắt cờ rồi bật | | Bài, đáp án, điểm y nguyên | `QuizFlagOffIT#dataSurvivesTurningOff` |
+| TC-DT-164 | F04-FC1 | TB | Tắt: gõ thẳng `/hs/bai-kiem-tra`, `/hs/bai-kiem-tra/:id`, `/gv/bai-co-cham` (cả chấm ảnh tắt) | | Trang "Tính năng chưa bật", không gọi API đề (chữ: xem vênh C9) | `E2E: dethi "F04-FC1"` |
+| TC-DT-165 | F04-SC1 | TB | Tắt cờ lúc HS-1 đang làm, gõ tiếp, bật lại trong hạn | | Lưu 404, máy giữ bản gõ, "Chưa gửi được"; bật lại thì gửi được, đáp án còn (khoá AI lúc đó: TC-DT-124) | |
+
+### 3.5 Bản 2 (viết sẵn, KHÔNG chạy ở bản 1)
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-201 | A02-SC1 | Bản 2 | Xem trước đề nháp, bật "Xem đáp án" | Đ-1 | Giống màn em làm; đáp án chỉ hiện khi bật | |
+| TC-DT-202 | A02-SC2 | Bản 2 | Đổi câu 2; đổi khi hết câu thay | đề thư viện | Câu khác cùng loại, điểm giữ, câu khác không đổi; hết câu: MSG-DT-01, giữ câu cũ | `E2E: s5e2 exam "@TC-S5E2-16"`, `E2E: s5e2 set "@TC-S5E2-18"` (ngân hàng) |
+| TC-DT-203 | A02-FC3 | Bản 2 | Đã đánh dấu câu 2, đổi sang câu đáp án AI, duyệt | | Ô câu mới trống, MSG-DT-15 | |
+| TC-DT-204 | A02-FC4 | Bản 2 | "Làm tròn: Có", để trống số chữ số, gõ -1, 1,5 | | Báo tại ô, đề vẫn nháp | |
+| TC-DT-205 | B01-SC2 | Bản 2 | 08:30 đổi hạn 09:30 | | Công bố tự thành 09:32 | |
+| TC-DT-206 | B01-SC3 | Bản 2 | Công bố 10:00; gia hạn 09:30 rồi 10:30 | | Công bố 10:00, sau đó 10:32 | |
+| TC-DT-207 | B01-FC2 | Bản 2 | Đã có em bắt đầu: đổi đề, phút, giờ mở, rút hạn qua API | | 409, bài giữ nguyên | |
+| TC-DT-208 | B01-FC3 | Bản 2 | Công bố 09:01:59 khi giao và khi sửa | hạn 09:00 | MSG-DT-17, không lưu | |
+| TC-DT-209 | B01-FC4 | Bản 2 | Gia hạn bài đã công bố (cả đã rút) | | 409 "Bài đã công bố đáp án, không gia hạn được." | |
+| TC-DT-210 | D02-SC4 | Bản 2 | 3 em gõ `50%`, thầy chấp nhận một lần | | Cả 3 được điểm, ghi ai, lúc nào | |
+| TC-DT-211 | D02-SC5 | Bản 2 | 2 em gõ `1,4142` bị sai, thầy chấp nhận | đáp án `1,41` | Cả 2 được điểm, ghi sai → đúng | |
+| TC-DT-212 | D02-SC7 | Bản 2 | "Không chấp nhận" trên câu chờ | | Mọi em cùng chữ thành sai | |
+| TC-DT-213 | D02-FC2 | Bản 2 | GV-2 gọi API chấp nhận | | 404, điểm không đổi | |
+| TC-DT-214 | E01-SC2 | Bản 2 | 2 em nộp, 1 câu chờ | | Tỉ lệ = đúng / đã nộp; câu chờ ghi số, không tính đúng sai | |
+| TC-DT-215 | E02-SC3 | Bản 2 | Thầy rút công bố, em tải lại | | Không điểm, đáp án; "Thầy cô chưa công bố điểm." | |
+| TC-DT-216 | E02-SC4 | Bản 2 | Công bố lại "ngay" sau 09:02 | | Em thấy lại đủ | |
+| TC-DT-217 | E02-FC2 | Bản 2 | Đặt công bố lại 09:01 | hạn 09:00 | MSG-DT-17, không đổi | |
+| TC-DT-218 | F04-SC4 | Bản 2 | `quiz` bật, `library` tắt, tạo đề | | Chỉ còn "Ngân hàng" | |
+| TC-DT-219 | F04-SC5 | Bản 2 | Tắt `library`, giao đề đã duyệt có câu thư viện | | Giao, làm, chấm, công bố được | |
+| TC-DT-220 | F04-SC6 | Bản 2 | Đề nháp có câu thư viện, tắt `library` | | Câu giữ nguyên, không thêm / đổi câu thư viện | |
+| TC-DT-221 | F04-FC2 | Bản 2 | `library` tắt, gọi API liệt kê, thêm | | 404, đề không đổi | |
 
 ## 4. Bảng phủ tiêu chí → ca
 | Tiêu chí | Bản | Ca |
@@ -81,10 +180,10 @@ Phiên bản: v1.00 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17 · nguồn: `
 | A01-SC4 | 1 | TC-DT-005 |
 | A02-FC1 | 1 | TC-DT-012 |
 | A02-FC2 | 1 | TC-DT-013, TC-DT-014 |
-| A02-FC3 | 2 | THIẾU |
-| A02-FC4 | 2 | THIẾU |
-| A02-SC1 | 2 | THIẾU |
-| A02-SC2 | 2 | THIẾU |
+| A02-FC3 | 2 | TC-DT-203 |
+| A02-FC4 | 2 | TC-DT-204 |
+| A02-SC1 | 2 | TC-DT-201 |
+| A02-SC2 | 2 | TC-DT-202 |
 | A02-SC3 | 1 | TC-DT-008, TC-DT-009 |
 | A02-SC4 | 1 | TC-DT-010 |
 | A02-SC5 | 1 | TC-DT-011 |
@@ -94,12 +193,12 @@ Phiên bản: v1.00 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17 · nguồn: `
 | A03-SC2 | 1 | TC-DT-016 |
 | A03-SC3 | 1 | TC-DT-017 |
 | B01-FC1 | 1 | TC-DT-033, TC-DT-034, TC-DT-035, TC-DT-036 |
-| B01-FC2 | 2 | THIẾU |
-| B01-FC3 | 2 | THIẾU |
-| B01-FC4 | 2 | THIẾU |
+| B01-FC2 | 2 | TC-DT-207 |
+| B01-FC3 | 2 | TC-DT-208 |
+| B01-FC4 | 2 | TC-DT-209 |
 | B01-SC1 | 1 | TC-DT-030 |
-| B01-SC2 | 2 | THIẾU |
-| B01-SC3 | 2 | THIẾU |
+| B01-SC2 | 2 | TC-DT-205 |
+| B01-SC3 | 2 | TC-DT-206 |
 | B01-SC4 | 1 | TC-DT-031 |
 | B01-SC5 | 1 | TC-DT-032 |
 | B02-FC1 | 1 | TC-DT-046 |
@@ -117,68 +216,84 @@ Phiên bản: v1.00 · 2026-12-31 · (QC) Alice · thẻ K-GEOEX17 · nguồn: `
 | B03-SC3 | 1 | TC-DT-051, TC-DT-052 |
 | B03-SC4 | 1 | TC-DT-053 |
 | B03-SC5 | 1 | TC-DT-054 |
-| B04-FC1 | 1 | THIẾU |
-| B04-FC2 | 1 | THIẾU |
-| B04-FC3 | 1 | THIẾU |
-| B04-FC4 | 1 | THIẾU |
-| B04-FC5 | 1 | THIẾU |
-| B04-FC6 | 1 | THIẾU |
-| B04-FC7 | 1 | THIẾU |
-| B04-FC8 | 1 | THIẾU |
-| B04-FC9 | 1 | THIẾU |
-| B04-FC10 | 1 | THIẾU |
-| B04-FC11 | 1 | THIẾU |
-| B04-FC12 | 1 | THIẾU |
-| B04-FC13 | 1 | THIẾU |
-| B04-FC14 | 1 | THIẾU |
-| B04-SC1 | 1 | THIẾU |
-| B04-SC2 | 1 | THIẾU |
-| B04-SC3 | 1 | THIẾU |
-| B04-SC4 | 1 | THIẾU |
-| B04-SC5 | 1 | THIẾU |
-| B04-SC6 | 1 | THIẾU |
-| B04-SC7 | 1 | THIẾU |
-| D01-SC1 | 1 | THIẾU |
-| D01-SC2 | 1 | THIẾU |
-| D01-SC3 | 1 | THIẾU |
-| D01-SC4 | 1 | THIẾU |
-| D02-FC1 | 1 | THIẾU |
-| D02-FC2 | 2 | THIẾU |
-| D02-FC3 | 1 | THIẾU |
-| D02-FC4 | 1 | THIẾU |
-| D02-SC1 | 1 | THIẾU |
-| D02-SC2 | 1 | THIẾU |
-| D02-SC3 | 1 | THIẾU |
-| D02-SC4 | 2 | THIẾU |
-| D02-SC5 | 2 | THIẾU |
-| D02-SC6 | 1 | THIẾU |
-| D02-SC7 | 2 | THIẾU |
-| D02-SC8 | 1 | THIẾU |
-| D02-SC9 | 1 | THIẾU |
-| D02-SC10 | 1 | THIẾU |
-| E01-FC1 | 1 | THIẾU |
-| E01-SC1 | 1 | THIẾU |
-| E01-SC2 | 2 | THIẾU |
-| E01-SC3 | 1 | THIẾU |
-| E02-FC1 | 1 | THIẾU |
-| E02-FC2 | 2 | THIẾU |
-| E02-SC1 | 1 | THIẾU |
-| E02-SC2 | 1 | THIẾU |
-| E02-SC3 | 2 | THIẾU |
-| E02-SC4 | 2 | THIẾU |
-| E02-SC5 | 1 | THIẾU |
-| F04-FC1 | 1 | THIẾU |
-| F04-FC2 | 2 | THIẾU |
-| F04-SC1 | 1 | THIẾU |
-| F04-SC2 | 1 | THIẾU |
-| F04-SC3 | 1 | THIẾU |
-| F04-SC4 | 2 | THIẾU |
-| F04-SC5 | 2 | THIẾU |
-| F04-SC6 | 2 | THIẾU |
+| B04-FC1 | 1 | TC-DT-106 |
+| B04-FC2 | 1 | TC-DT-107, TC-DT-119 |
+| B04-FC3 | 1 | TC-DT-108 |
+| B04-FC4 | 1 | TC-DT-109 |
+| B04-FC5 | 1 | TC-DT-112 |
+| B04-FC6 | 1 | TC-DT-113, TC-DT-114 |
+| B04-FC7 | 1 | TC-DT-111 |
+| B04-FC8 | 1 | TC-DT-116 |
+| B04-FC9 | 1 | TC-DT-104 |
+| B04-FC10 | 1 | TC-DT-110 |
+| B04-FC11 | 1 | TC-DT-117 |
+| B04-FC12 | 1 | TC-DT-118 |
+| B04-FC13 | 1 | TC-DT-123, TC-DT-124 |
+| B04-FC14 | 1 | TC-DT-115 |
+| B04-SC1 | 1 | TC-DT-101 |
+| B04-SC2 | 1 | TC-DT-102 |
+| B04-SC3 | 1 | TC-DT-103 |
+| B04-SC4 | 1 | TC-DT-120 |
+| B04-SC5 | 1 | TC-DT-121, TC-DT-125 |
+| B04-SC6 | 1 | TC-DT-122 |
+| B04-SC7 | 1 | TC-DT-105 |
+| D01-SC1 | 1 | TC-DT-131, TC-DT-134 |
+| D01-SC2 | 1 | TC-DT-132 |
+| D01-SC3 | 1 | TC-DT-133 |
+| D01-SC4 | 1 | TC-DT-135 |
+| D02-FC1 | 1 | TC-DT-147 |
+| D02-FC2 | 2 | TC-DT-213 |
+| D02-FC3 | 1 | TC-DT-148 |
+| D02-FC4 | 1 | TC-DT-149 |
+| D02-SC1 | 1 | TC-DT-136 |
+| D02-SC2 | 1 | TC-DT-137 |
+| D02-SC3 | 1 | TC-DT-138 |
+| D02-SC4 | 2 | TC-DT-210 |
+| D02-SC5 | 2 | TC-DT-211 |
+| D02-SC6 | 1 | TC-DT-139, TC-DT-140, TC-DT-141 |
+| D02-SC7 | 2 | TC-DT-212 |
+| D02-SC8 | 1 | TC-DT-142, TC-DT-143 |
+| D02-SC9 | 1 | TC-DT-144, TC-DT-145 |
+| D02-SC10 | 1 | TC-DT-146 |
+| E01-FC1 | 1 | TC-DT-154 |
+| E01-SC1 | 1 | TC-DT-151, TC-DT-152 |
+| E01-SC2 | 2 | TC-DT-214 |
+| E01-SC3 | 1 | TC-DT-153 |
+| E02-FC1 | 1 | TC-DT-103 |
+| E02-FC2 | 2 | TC-DT-217 |
+| E02-SC1 | 1 | TC-DT-155, TC-DT-156 |
+| E02-SC2 | 1 | TC-DT-157 |
+| E02-SC3 | 2 | TC-DT-215 |
+| E02-SC4 | 2 | TC-DT-216 |
+| E02-SC5 | 1 | TC-DT-158 |
+| F04-FC1 | 1 | TC-DT-164 |
+| F04-FC2 | 2 | TC-DT-221 |
+| F04-SC1 | 1 | TC-DT-161, TC-DT-165 |
+| F04-SC2 | 1 | TC-DT-162 |
+| F04-SC3 | 1 | TC-DT-163 |
+| F04-SC4 | 2 | TC-DT-218 |
+| F04-SC5 | 2 | TC-DT-219 |
+| F04-SC6 | 2 | TC-DT-220 |
 
 ## 5. Chỗ story vênh hoặc mơ hồ (chưa sửa story; đề xuất cho BA / PO)
+| # | Chỗ vênh / mơ hồ | Ca đang dùng | Đề xuất |
+|---|---|---|---|
+| C1 | Số phút làm bài: story A02 và UX ghi 5–180; `API-M1.md` và mã (`QuizAssignService`, `logic.ts`) nhận 1–300 | TC-DT-035 kỳ vọng 5–180 theo story | BA / PO chốt một khoảng, Dev sửa bên còn lại |
+| C2 | Công tắc thư viện: A01-SC1 (bản 1) và F04 đòi hai công tắc; mục 9 đẩy F04-SC4…SC6, FC2 sang bản 2 với lý do "một công tắc là đủ" | TC-DT-001 bật cả hai | PO nói rõ bản 1 có `geo.dethi.library.enabled` không |
+| C3 | A02-SC4 thân story: thầy sửa được "Làm tròn" và máy dùng giá trị sửa; mục 9: bản 1 chỉ hiện | TC-DT-010 theo mục 9 | BA sửa chữ ở tiêu chí |
+| C4 | Đơn vị: BR-C1 "bỏ đơn vị ở cuối, không đổi đơn vị"; PO-90 "đáp án không ghi đơn vị thì không bắt lỗi". Chưa nói: đáp án `12 cm`, em gõ `12 m` hoặc `120 mm` là sai hay chờ (mã: khác đơn vị → chờ) | TC-DT-143 chỉ đòi "không được đúng" | PO chốt: chờ |
+| C5 | BR-C2: số thập phân lệch ≤ 0,01 thì chờ chỉ khi đáp án là số vô hạn; SA-13 `0,51` / `0,5` sai. PO-90 thêm đáp án `0,33` gõ `1/3` → chờ, BR-C2 chưa ghi chiều này | TC-DT-139, 141 | BA đưa PO-90 vào BR-C2 |
+| C6 | B04-FC14 đòi NOT_FOUND cho K16 / K17 với mã bài trắc nghiệm; FC6 và cổng chung trả 409 khi em có lượt mở | TC-DT-115 (không lượt mở: 404), TC-DT-114 (lượt mở: 409) | BA ghi điều kiện "không có lượt mở" vào FC14 |
+| C7 | Lượt mở mà em bị gỡ khỏi lớp hoặc lớp bị lưu trữ: còn khoá AI không? Em không xem lại đề được nhưng đã đọc đề | TC-DT-124 ghi kết quả thật | PO chốt; mặc định đề xuất: vẫn khoá tới mốc |
+| C8 | A01-SC3 "1 mã"; A02 "Thêm": `/gv/ra-de` giữ 1–8 mã, chọn mã lúc giao | TC-DT-004 chọn 1 mã | BA sửa A01-SC3 thành "chọn 1 mã" |
+| C9 | Chữ khi tắt cờ: story F04-FC1 "không có tính năng"; UX "Tính năng chưa bật" (đang dùng) | TC-DT-164 theo UX | BA đưa vào bảng MSG |
+| C10 | Chữ / mã lỗi có trong API và UX nhưng không có trong bảng MSG: "Bài vừa được lưu từ máy khác. Tải lại rồi nộp.", `HAS_ESSAY`, `HAS_FIGURE`, `EMPTY`, "Bài chưa nộp", các chữ TQ6 / TQ11 | TC-DT-036, 042, 052 | BA thêm MSG-DT-22 trở đi |
+| C11 | B04-SC1 "phản hồi nộp chỉ có trạng thái, giờ nộp, giờ công bố"; API trả thêm `serverTime`, `message` (không lộ gì) | TC-DT-101 chấp nhận | BA nới chữ |
+| C12 | B02-FC1 và B03: sau hạn riêng chưa đủ 120 giây, em **bấm** "Nộp bài" được không? API nhận (status `submitted`); UX khoá nhập ngay khi hết giờ; story không nói | TC-DT-054 theo API | BA thêm một câu vào B03 |
+| C13 | A03-SC1 đếm số loại theo lý do: luồng chính nói áp L1→L4 theo thứ tự, bảng mục 6 đếm L1a, L2, rồi L1b, L1c, nên số từng lý do có thể khác (tổng 565 và còn 2.194 không đổi) | TC-DT-015 chỉ đòi tổng và khớp script | BA chốt thứ tự đếm |
+| C14 | Đề mẫu Đ-1 dùng câu tự đặt và `1,41`; chạy tay đường thư viện phải dùng câu kho (mục 0, `1,73`) | ca chấm tự động giữ Đ-1 | Không cần sửa story |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
-| v1.00 | 2026-12-31 | Bản đầu: ca Q1 (A01–A03, B01–B03) | (QC) Alice |
+| v1.00 | 2026-12-31 | Bản đầu: ca Q1 (A01–A03, B01–B03), Q2 (B04 K01–K20, D01, D02, E01, E02, F04), ca bản 2, bảng phủ, 14 chỗ vênh | (QC) Alice |
