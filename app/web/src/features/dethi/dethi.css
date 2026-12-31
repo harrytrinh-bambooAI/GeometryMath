@@ -99,3 +99,31 @@
   .dt-prev { justify-self: end; }
   .dt-next { justify-self: start; }
 }
+
+/* Kết quả (thầy và em) */
+.dt-self { align-self: flex-start; }
+/* từ 1024 px màn làm bài cho ô số co lại; ở màn kết quả vẫn giữ 44 px */
+.dt-page .dt-num { min-width: var(--touch); }
+.dt-push { margin-left: auto; }
+.dt-counts { align-items: center; }
+.dt-note { align-self: flex-start; white-space: normal; }
+.dt-name { min-width: 0; overflow-wrap: anywhere; }
+.dt-wait { display: flex; flex-direction: column; gap: 10px; }
+.dt-wait h2, .dt-answer h2 { font-size: 17px; }
+.dt-wait-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+/* Nhiều câu: chỉ khung bảng cuộn ngang, trang không cuộn ngang. */
+.dt-scroll { max-width: 100%; min-width: 0; overflow-x: auto; }
+.dt-grid { border-collapse: collapse; width: 100%; }
+.dt-grid th, .dt-grid td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.dt-grid tr > :first-child { position: sticky; left: 0; background: var(--panel); text-align: left; white-space: normal; min-width: 110px; max-width: 180px; overflow-wrap: anywhere; }
+.dt-mark { justify-content: center; min-width: 32px; font-family: var(--font); }
+button.dt-mark { min-width: var(--touch); min-height: var(--touch); border: 1.5px solid currentcolor; cursor: pointer; }
+.dt-pair { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dt-score-card { display: flex; flex-direction: column; gap: 8px; }
+.dt-score-card p { margin: 0; }
+.dt-score { font-size: 32px; font-weight: 800; }
+.dt-answer { gap: 8px; }
+.dt-answer p { margin: 0; }
+.dt-answer h2 { scroll-margin-top: 72px; }
+.dt-plain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.dt-summary { min-height: var(--touch); display: flex; align-items: center; gap: 8px; cursor: pointer; }

@@ -92,3 +92,53 @@ export interface NewQuiz {
   durationMinutes: number;
   confirmSharedPaper?: boolean;
 }
+
+/* Kết quả (K-GEOEX21). API B11 CHƯA có: hình dạng FE đề nghị ở `artifacts/GEO/work/dethi/F6-CAN-B11.md`. */
+export type ResultMark = 'correct' | 'wrong' | 'partial' | 'pending' | 'blank';
+export type StudentState = 'not_started' | 'in_progress' | 'submitted' | 'time_up' | 'missed';
+export type AnswerKey = string | TrueFalseValue;
+
+export interface AnswerResult {
+  questionId: string;
+  mark: ResultMark;
+  /** vắng khi câu còn chờ */
+  earned?: number;
+  value?: AnswerValue;
+  /** kết luận của máy, chỉ khi thầy cô đã chấm đè */
+  autoMark?: ResultMark;
+  graded?: { by: string; at: string; correct: boolean };
+}
+export interface StudentRow {
+  studentId: string;
+  name: string;
+  state: StudentState;
+  late?: boolean;
+  total?: number;
+  provisional?: boolean;
+  /** rỗng khi chưa nộp */
+  answers: AnswerResult[];
+}
+export type KeyedQuestion = Question & { key: AnswerKey };
+export interface TeacherResult {
+  serverTime: string;
+  quiz: TeacherQuiz;
+  questions: KeyedQuestion[];
+  /** đúng thứ tự danh sách lớp */
+  students: StudentRow[];
+}
+export type ResultQuestion = KeyedQuestion & {
+  chosen?: AnswerValue;
+  mark: ResultMark;
+  earned?: number;
+  solution?: string;
+  solutionSource?: 'ai' | 'document';
+};
+export interface StudentResult {
+  serverTime: string;
+  quiz: QuizSummary;
+  attempted: boolean;
+  total?: number;
+  maxTotal: number;
+  provisional?: boolean;
+  questions: ResultQuestion[];
+}

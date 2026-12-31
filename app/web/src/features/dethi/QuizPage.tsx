@@ -4,6 +4,8 @@ import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import { startQuiz, studentQuiz } from './api.ts';
 import { msgOpensAt, shortDeadlineNote, vnStamp } from './logic.ts';
 import { Loading } from './Loading.tsx';
+import { isReleased } from './result.ts';
+import { StudentResultView } from './StudentResultView.tsx';
 import { TakeView } from './TakeView.tsx';
 import { TimeUp } from './TimeUp.tsx';
 import type { QuizDetail, QuizSummary } from './types.ts';
@@ -58,6 +60,17 @@ function Quiz({ id }: { id: string }) {
   }
 
   if (data?.detail.quiz.status === 'in_progress') return <TakeView detail={data.detail} receivedAt={data.at} onTimeUp={timeUp} onGone={load} />;
+  // đã công bố (theo giờ máy chủ): cùng đường dẫn, màn kết quả
+  const done = data && ['submitted', 'time_up', 'missed'].includes(data.detail.quiz.status);
+  if (done && isReleased(data.detail.quiz.releaseAt, data.detail.serverTime))
+    return (
+      <div className="dt-page" data-testid="dt-result-page">
+        <Link className="btn ghost dt-touch dt-self" to="/hs/bai-kiem-tra" data-testid="dt-back">
+          ‹ Bài cần làm
+        </Link>
+        <StudentResultView id={id} />
+      </div>
+    );
   return (
     <div className="dt-page dt-narrow" data-testid="dt-quiz-page">
       {error && data?.detail.quiz.status !== 'time_up' ? <ErrorNotice error={error} onRetry={load} testId="dt-error" /> : null}

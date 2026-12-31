@@ -221,6 +221,9 @@ export function AssignPage() {
                 Mở {vnStamp(q.openAt)} · Hạn {vnStamp(q.dueAt)} · Công bố {vnStamp(q.releaseAt)}
               </span>
             </div>
+            <Link className="btn ghost" to={`/gv/bai-co-cham/de/${q.id}`} aria-label={`Xem kết quả: ${q.title}, ${q.className}`} data-testid={`dt-result-${q.id}`}>
+              Xem kết quả
+            </Link>
           </li>
         ))}
       </ul>
