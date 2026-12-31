@@ -4,7 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -98,16 +100,37 @@ class SceneHiddenMeasuresTest {
     assertThat(empty).isEmpty();
   }
 
+  @Test
+  @DisplayName("Đề kho: danh sách ẩn của cả 90 đề đúng như trước K-GEOH3D78 (bank-hidden.json)")
+  void bankUnchanged() throws Exception {
+    try (var specs = getClass().getResourceAsStream("/geometry/problem-specs.json");
+        var before = getClass().getResourceAsStream("/geometry-test/bank-hidden.json")) {
+      Map<String, List<String>> now = new TreeMap<>();
+      for (var e : mapper.readTree(specs).properties()) {
+        if (e.getValue().isObject()) {
+          now.put(e.getKey(), hiddenOf(e.getKey()));
+        }
+      }
+      assertThat(now).hasSize(90);
+      assertThat(mapper.writeValueAsString(now))
+          .isEqualTo(mapper.writeValueAsString(mapper.readTree(before)));
+    }
+  }
+
   private static SceneRepository.SceneRow saved(String asked) {
+    return saved("", asked);
+  }
+
+  private static SceneRepository.SceneRow saved(String hand, String asked) {
     return new SceneRepository.SceneRow(
         UUID.randomUUID(),
         "engine",
         """
         {"schema_version":1,"solid":"pyramid","template":"pyramid_square_sa","params":{"a":1,"sa":1},
-         "unit":"a","chips":[],"hidden":[],%s
+         "unit":"a","chips":[],"hidden":[%s],%s
          "topology":{"edges":[["S","A"]],"faces":[],"surfaces":[]}}
         """
-            .formatted(asked),
+            .formatted(hand, asked),
         """
         {"S":[0,0,1],"A":[0,0,0],"B":[1,0,0],"C":[1,1,0]}
         """);
@@ -131,9 +154,27 @@ class SceneHiddenMeasuresTest {
   }
 
   @Test
-  @DisplayName("Bản đã lưu không có asked: giữ nguyên; asked không đọc được: vẫn không để rỗng")
+  @DisplayName("PO-89, X1 và B05: AI dựng theo mẫu mà không khai đại lượng hỏi thì ẩn hết")
+  void aiDidNotDeclare() {
+    assertThat(hiddenOfSaved("\"asked\":[],")).containsExactly("ask:unknown");
+  }
+
+  @Test
+  @DisplayName("PO-89, B11: đã có mục ẩn ghi tay mà không khai đại lượng hỏi thì vẫn ẩn hết")
+  void handListWithoutAsked() {
+    assertThat(
+            service(saved("\"len:O-O′\"", "\"asked\":[],"))
+                .sceneOf(UUID.randomUUID(), UUID.randomUUID(), null, "needs_review")
+                .orElseThrow()
+                .hiddenMeasures())
+        .containsExactly("len:O-O′", "ask:unknown");
+  }
+
+  @Test
+  @DisplayName(
+      "Bản đã lưu không có asked (AI cho toạ độ): ẩn hết; asked không đọc được: không để rỗng")
   void savedEdgeCases() {
-    assertThat(hiddenOfSaved("")).isEmpty();
+    assertThat(hiddenOfSaved("")).containsExactly("ask:unknown");
     assertThat(
             hiddenOfSaved(
                 "\"asked\":[{\"name\":\"\",\"kind\":\"perimeter\",\"points\":[\"A\",\"B\"]},"
