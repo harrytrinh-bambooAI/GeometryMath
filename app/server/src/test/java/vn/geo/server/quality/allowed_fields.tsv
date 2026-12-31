@@ -2085,3 +2085,24 @@ api	api	openAt	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEO
 api	api	durationMinutes	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86
 api	api	confirmSharedPaper	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86
 api	api	totalPoints	Khóa JSON của API giao đề trắc nghiệm (US-DT-B01, K-GEOEX10)	PO-86
+db	quiz_attempt	id	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_attempt	org_id	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_attempt	assignment_id	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_attempt	student_id	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_attempt	started_at	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_attempt	deadline_at	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_attempt	submitted_at	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_attempt	grading_rules_version	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_answer	org_id	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_answer	attempt_id	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_answer	question_id	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_answer	value	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_answer	save_seq	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+db	quiz_answer	saved_at	Lượt làm và đáp án đã lưu của em (US-DT-B02, K-GEOEX10)	PO-86
+api	api	serverTime	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
+api	api	quiz	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
+api	api	startedAt	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
+api	api	deadlineAt	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
+api	api	number	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
+api	api	questionId	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86
+api	api	statements	Khóa JSON của API làm đề phía học sinh, danh sách cho phép mục 5 (US-DT-B02, B04, K-GEOEX10)	PO-86

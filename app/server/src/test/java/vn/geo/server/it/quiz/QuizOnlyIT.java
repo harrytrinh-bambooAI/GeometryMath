@@ -29,6 +29,7 @@ class QuizOnlyIT extends AbstractIT {
     assertThat(f.path("quizEnabled").booleanValue()).isTrue();
     assertThat(f.path("gradingEnabled").booleanValue()).isFalse();
     assertThat(get("/api/v1/teacher/quizzes", teacher).statusCode()).isEqualTo(200);
+    assertThat(get("/api/v1/student/quizzes", student).statusCode()).isEqualTo(200);
     assertThat(get("/api/v1/teacher/rubrics", teacher).statusCode()).isEqualTo(404);
     assertThat(get("/api/v1/teacher/graded-assignments", teacher).statusCode()).isEqualTo(404);
     assertThat(get("/api/v1/student/graded-assignments", student).statusCode()).isEqualTo(404);
