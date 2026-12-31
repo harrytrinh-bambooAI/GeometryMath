@@ -1,5 +1,5 @@
 # Ca thử bản 1: đề trắc nghiệm từ kho, giao, làm, chấm
-Phiên bản: v1.03 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-GEOEX29, K-GEOEX30 · nguồn: `M1-STORY.md` v1.09, `KE-HOACH.md` v1.04, `API-M1.md` v1.04, `UX-DE-THI.md` v1.04, PO-DEC/PO-86, PO-88, PO-90, PO-92…PO-103 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
+Phiên bản: v1.04 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-GEOEX29, K-GEOEX30, K-GEOEX41 · nguồn: `M1-STORY.md` v1.10, `KE-HOACH.md` v1.04, `API-M1.md` v1.07, `SOAT-EX38.md` v1.00, `UX-DE-THI.md` v1.04, PO-DEC/PO-86, PO-88, PO-90, PO-92…PO-103, PO-135…PO-140 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
 
 ## 0. Cách đọc và chuẩn bị chung
 - Kiểm phủ: `python3 artifacts/GEO/work/dethi/tools/phu_tc.py` (thêm `--ghi` để viết lại bảng phủ ở mục 4).
@@ -79,6 +79,50 @@ Phiên bản: v1.03 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-
 | TC-DT-095 | A02-FC11 | TB | Đề nháp: API đánh dấu câu có đáp án của tài liệu | 1 câu tài liệu trong Đ-TV | 400 "Câu này có đáp án của tài liệu, không cần đánh dấu." (MSG-DT-44), không lưu người, giờ |  |
 | TC-DT-096 | A02-FC12 | Cao | GV-2 gọi đọc, sửa, đánh dấu, bỏ dấu, duyệt trên đề của GV-1 | mã đề Đ-TV | Cả năm: 404 "Không tìm thấy bộ đề.", thân không có chữ đề, đáp án; đề không đổi |  |
 | TC-DT-097 | A02-FC12 | Cao | HS-1 gọi tạo, đọc, sửa, đánh dấu, bỏ dấu, duyệt | mã đề Đ-TV | Cả sáu: 403, không đáp án; không sinh đề, đề không đổi |  |
+
+### 1c. Giới hạn của PO-135…140, ba phát hiện SOAT-EX38, nâng cấp từ V899 (v1.04)
+Dùng đề `Đ-TV` của mục 1b. Câu "Đọc mã: đoán …" là dự đoán khi đọc mã, không phải kết quả chạy; Mong đợi mới là chuẩn chấm.
+PO-141 (`version` của đề nháp) và PO-142 (cờ `can_hinh`) vào story v1.11 sau khi soạn mục này, chưa có tiêu chí nên chưa có ca; TC-DT-242…244 dùng chữ MSG-DT-48…50.
+
+**Số 0 đuôi, kiểu số, tên 120 ký tự, 50 câu**
+
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-222 | A02-FC5 | Cao | API tạo, rồi API sửa: lần lượt gửi điểm của từng loại (`tn4`, `dung-sai`, `tra-loi-ngan`) không phải kiểu số | `"0,25"`, `"0.25"`, `"1.50"`, `"1"`, `null`, `true`, `""` | Mỗi lần: 400 MSG-DT-40, `field` = `points.<loại>` đúng ô vừa sửa; không tạo đề; đề đang sửa y nguyên (bắt bản sai: tự đổi chuỗi sang số) | `LibrarySetIT#rejectsBadDrafts` (một phần) |
+| TC-DT-223 | A02-FC5 | Cao | API tạo, rồi API sửa với `minutes` không phải kiểu số | `"15"`, `"15.0"`, `""`, `null`, `true` | Mỗi lần: 400 "Thời gian làm từ 1 đến 300 phút." (MSG-DT-32), `field` = `minutes`; không tạo, không đổi đề | `LibrarySetIT#rejectsBadDrafts` (một phần) |
+| TC-DT-224 | A02-FC5, A02-SC7 | Cao | API tạo với điểm viết có số 0 đuôi (gửi đúng chữ trong thân JSON, không qua thư viện làm tròn số), đọc lại đề | TN `1.50`, ĐS `4.000`, TLN `0.250`; lần 2: `10.00`, `1.000`, `2.0` | 201; đọc lại điểm mỗi câu đúng giá trị 1,5 / 4 / 0,25 rồi 10 / 1 / 2 (bắt bản sai: đếm chữ số thập phân theo cách viết nên từ chối `0.250`) | `LibrarySetIT#rejectsBadDrafts` (một phần: `0.250`) |
+| TC-DT-225 | A02-FC5 | TB | API tạo với điểm có số 0 đuôi nhưng giá trị vẫn sai | `0.1250`, `10.010`, `0.000`, `-1.50` | Cả bốn: 400 MSG-DT-40 tại ô điểm của loại đó; không tự làm tròn, không tạo đề |  |
+| TC-DT-226 | A02-FC5 | TB | Trên màn gõ ô "Điểm mỗi câu" có số 0 đuôi rồi "Tạo đề nháp"; theo dõi thân yêu cầu | `1,50`; `0,250`; `10,00` | Không báo lỗi ô; thân gửi điểm kiểu số 1.5 / 0.25 / 10; màn duyệt hiện cùng giá trị, tổng đúng | UT: library logic "PO-103" (một phần) |
+| TC-DT-227 | A02-SC3, A02-SC7 | Cao | Tạo đề Đ-TV với điểm viết có số 0 đuôi sao cho tổng đúng 10, đánh dấu X, Y, duyệt | TN `1.00`, ĐS `4.00`, TLN `2.00` | Tổng hiện 10, duyệt được, điểm từng câu 1 / 1 / 4 / 2 / 2 |  |
+| TC-DT-228 | A02-SC6, A02-SC8 | Cao | Tạo đề nháp với tên đúng 120 ký tự (tiếng Việt có dấu dựng sẵn); đọc lại; sửa thành tên 120 ký tự khác | `Đề ` lặp đủ 120 ký tự; ký tự cuối là chữ có dấu | 201 rồi 200; tên đọc lại đủ 120 ký tự, không bị cắt, cả ở danh sách đề và màn duyệt 390 / 1280 không tràn ngang |  |
+| TC-DT-229 | A02-FC5 | Cao | API tạo, rồi API sửa với tên 121 ký tự | `x` × 121 | 400 "Tên đề tối đa 120 ký tự." (MSG-DT-46), `field` = `name`; không tạo; tên cũ của đề đang sửa giữ nguyên (bắt bản sai: cắt còn 120 rồi lưu) | `LibrarySetIT#rejectsBadDrafts` (một phần) |
+| TC-DT-230 | A02-FC5 | TB | API tạo với tên 120 ký tự, thêm 2 dấu cách đầu và 2 cuối; làm lại trên màn | tổng 124 ký tự | 201; tên lưu đúng 120 ký tự, không còn dấu cách thừa (đếm sau khi cắt, PO-140) | UT: library logic "A02-FC5" (một phần, chỉ web) |
+| TC-DT-231 | A02-FC5 | Cao | Trên màn: tên 121 ký tự → "Tạo đề nháp", rồi "Lưu đề nháp" trên đề đang sửa; theo dõi mạng; bớt 1 ký tự rồi bấm lại | 121 rồi 120 ký tự | Lần 121: MSG-DT-46 tại ô tên, 0 yêu cầu tạo / sửa, giỏ còn nguyên; lần 120: tạo / lưu được | UT: library logic "A02-FC5" (một phần) |
+| TC-DT-232 | A02-FC5, A02-SC6 | TB | Tên có ký tự chiếm 2 đơn vị UTF-16 (ký hiệu toán, emoji): tạo qua API rồi qua màn | `𝑥` × 120; `𝑥` × 121 | 120: API và màn cùng nhận; 121: cùng từ chối MSG-DT-46 (PO-140: web chặn như máy chủ). Đọc mã ở 9a097d0d: máy chủ đếm ký tự, web đếm đơn vị UTF-16 nên đoán web chặn cả 120 (chưa chạy) |  |
+| TC-DT-233 | A02-FC5 | TB | API tạo với tên chỉ gồm khoảng trắng đặc biệt | U+00A0 × 3; U+3000 × 3 | 400 MSG-DT-37 cả hai, không sinh đề tên rỗng. Đọc mã: máy chủ cắt bằng `strip()` nên đoán U+00A0 lọt (chưa chạy) |  |
+| TC-DT-234 | A01-SC2, A02-SC6 | Cao | Duyệt đề thư viện tên đúng 120 ký tự rồi giao, không nhập tên bài (mặc định lấy tên đề) | (a) 120 chữ tiếng Việt; (b) `𝑥` × 120 | Cả hai giao được (201), em thấy đủ tên. Đọc mã: giao bài đếm đơn vị UTF-16 nên đoán (b) bị 400 ở ô tên bài (chưa chạy) |  |
+| TC-DT-235 | A02-SC6, A02-SC8 | Cao | API tạo đề đúng 50 câu, đọc lại, lưu lại nguyên 50 câu, duyệt, giao, HS-1 làm và nộp | 50 câu TN đáp án tài liệu × 0,2 (tổng 10) | 201, 200; đủ 50 câu đúng thứ tự; duyệt được, tổng 10; màn em có 50 câu, nộp và chấm đủ 50 |  |
+| TC-DT-236 | A02-FC5 | Cao | API tạo với 51 câu | 51 mã TN dùng được | 400 "Đề tối đa 50 câu. Thầy cô bỏ bớt 1 câu." (MSG-DT-47), `field` = `questions`; không tạo đề | `LibrarySetIT#rejectsBadDrafts` (một phần) |
+| TC-DT-237 | A02-FC5, A02-SC8 | Cao | Đề nháp 50 câu: API sửa gửi 51 câu (thêm 1) kèm đổi tên; đọc lại | đề của TC-DT-235, chưa duyệt | 400 MSG-DT-47; đề vẫn 50 câu, tên cũ (bắt bản sai: chỉ kiểm trần lúc tạo, hoặc lưu tên rồi mới kiểm câu) | `LibrarySetIT#rejectsBadDrafts` (một phần) |
+| TC-DT-238 | A02-FC5 | Cao | Trên màn chọn 52 câu → "Tạo đề nháp"; theo dõi mạng; bỏ 2 câu → tạo lại | 52 rồi 50 câu | "Đề tối đa 50 câu. Thầy cô bỏ bớt 2 câu."; 0 yêu cầu gửi; 52 câu còn trong giỏ; sau khi bỏ 2 thì tạo được | UT: library logic "A02-FC5 (PO-140)" (một phần) |
+| TC-DT-239 | A02-FC5 | TB | API tạo một thân sai nhiều nhóm cùng lúc, sửa dần từng ô | tên 121 ký tự + `minutes` "15" + 51 câu có 1 mã lặp | Lần 1 chỉ lỗi `name` (MSG-DT-46); sửa tên: chỉ `minutes`; sửa phút: chỉ `questions` MSG-DT-47; bỏ câu lặp còn 50: tạo được (thứ tự kiểm ở API-M1 mục T2) |  |
+
+**SOAT-EX38 và nâng cấp cơ sở dữ liệu**
+
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-240 | A01-SC1, F04-FC3 | TB | Công tắc làm đề bật, máy chủ chưa có API thư viện (trả 404): mở `/gv/ra-de`; rồi gõ thẳng `/gv/ra-de/thu-vien` | giả lập 404 cho `GET /api/exam/library/questions`; 390 và 1280 | Nút "Thư viện" mờ, bấm không đi đâu, cạnh nút ghi "Tính năng chưa bật"; mở thẳng: trang "Tính năng chưa bật" có "‹ Ra đề" về được màn ma trận | E2E: dethi "SOAT-EX38/2" |
+| TC-DT-241 | A01-SC1 | TB | Hỏi kho bị lỗi tạm rồi bấm "Thử lại" | đứt mạng; rồi máy chủ trả 500, 503 | Nút "Thư viện" mờ kèm câu báo lỗi và "Thử lại" (không ghi "Tính năng chưa bật"); hết lỗi bấm "Thử lại" thì nút mở, câu báo mất; nguồn "Ngân hàng" dùng được suốt | E2E: dethi "SOAT-EX38/2" (một phần: đứt mạng) |
+| TC-DT-242 | A02-SC8 | Cao | Hai máy GV-1: máy A mở `?de=<id>`, đổi giỏ, rời màn; máy B thêm 1 câu và lưu; máy A mở lại, chọn "Dùng bản trên máy chủ" | đề nháp 2 câu → máy B 3 câu | Máy A thấy câu hỏi đề đã sửa nơi khác (số câu giỏ 2, máy chủ 3), chưa gửi yêu cầu ghi nào; chọn xong giỏ đúng 3 câu và tên theo máy chủ; đề trên máy chủ không đổi | E2E: dethi "SOAT-EX38/3" |
+| TC-DT-243 | A02-SC8 | TB | Như TC-DT-242 nhưng chọn "Giữ giỏ trên máy" rồi "Lưu đề nháp" | như trên | Chỉ ghi sau khi thầy chọn và bấm lưu; đề đúng bằng giỏ máy A (2 câu, tên máy A); không hỏi lại lần nữa cho cùng bản máy chủ | E2E: dethi "SOAT-EX38/3" |
+| TC-DT-244 | A02-SC8 | Cao | Máy A đang mở màn chọn câu (chưa rời); máy B lưu thay đổi; máy A bấm "Lưu đề nháp"; lặp với máy B chỉ đổi phút, chỉ đổi điểm, chỉ đổi tên | đề Đ-TV nháp | Cả bốn: máy A hiện câu hỏi, 0 yêu cầu `PUT`, bản của máy B còn nguyên | E2E: dethi "SOAT-EX38/3" (một phần: đổi câu) |
+| TC-DT-245 | A02-FC8 | Cao | Máy A có giỏ chưa lưu của đề; máy B duyệt đề; (a) A mở lại `?de=<id>`; (b) A đang mở sẵn rồi bấm "Lưu đề nháp" | đề Đ-TV tổng 10 | (a) chuyển tới `/gv/ra-de/<id>`, giỏ cũ bị bỏ; (b) báo "Bộ đề đã duyệt, không sửa được." (MSG-DT-42); cả hai: đề đã duyệt không đổi |  |
+| TC-DT-246 | A02-SC8 | TB | Có đề nháp S1, S2: mở `?de=S1` sửa giỏ, không lưu, chuyển sang `?de=S2` (mạng chậm), bấm lưu ngay khi còn đang tải | S1 2 câu, S2 3 câu khác nhau | Trong lúc tải không hiện giỏ S1, không bấm lưu được; S2 hiện đúng câu của S2; S2 trên máy chủ không nhận câu nào của S1 |  |
+| TC-DT-247 | A01-FC4, A02-FC12 | Cao | HS-1 đã đăng nhập, gõ lần lượt các đường của thầy cô; theo dõi mạng | `/gv`, `/gv/ra-de`, `/gv/ra-de/thu-vien`, `/gv/ra-de/<id>`, `/gv/bai-co-cham`; 390 và 1280 | Mỗi đường về `/hs/bai-cua-em` kèm "Bạn không có quyền thực hiện thao tác này."; không chớp màn thầy cô; 0 yêu cầu `/api/exam…`; nút Lùi không kẹt vòng lặp | E2E: dethi "K-GEOEX39" (một phần) |
+| TC-DT-248 | A01-FC4 | TB | Máy dùng chung còn phiên HS-1: mở `/gv/dang-nhap`, đăng nhập GV-1, vào `/gv/ra-de` | phiên HS-1 còn hạn | Màn đăng nhập mở được, không câu báo từ chối; đăng nhập xong vào được màn ra đề, không bị đẩy về trang em | E2E: dethi "K-GEOEX39" (một phần) |
+| TC-DT-249 | A01-FC4, A02-FC12 | Cao | HS-1 sửa vai lưu trên trình duyệt thành giáo viên rồi mở `/gv/ra-de/thu-vien` và `/gv/ra-de/<id>` | `geo.e1.me.role` = `TEACHER`, token vẫn của HS-1 | Máy chủ trả 403 cho mọi gọi; không chữ đề, đáp án nào hiện hay có trong phản hồi (bắt bản sai: chỉ chặn ở web) |  |
+| TC-DT-250 | A03-SC1, F04-SC3 | Cao | CSDL dừng ở V899 có sẵn lớp, đề ngân hàng đã duyệt, bài đã nộp, quyết định chấm của thầy → khởi động bản mới; khởi động lại lần nữa | dựng bằng mã 762f2dff (trước V900) trên cụm riêng, rồi chạy mã mới cùng CSDL | Khởi động được cả hai lần, không báo "migration not applied"; `flyway_schema_history` thêm 900 `success`; `lego_item` có 3 cột `dt_*`; đề, bài, điểm, quyết định chấm y nguyên | `LibraryMigrationIT#upgradesFromV899` (một phần: không dữ liệu) |
+| TC-DT-251 | A03-SC1, A03-SC3 | Cao | Ngay sau nâng cấp của TC-DT-250, chưa nạp lại kho: mở nguồn "Thư viện" và tạo đề ngân hàng; rồi `make lego-import`, mở lại | CSDL đã có 3.650 câu từ trước | Trước khi nạp: API `loaded:false`, 0 câu, nút ghi "Kho chưa nạp", đề ngân hàng vẫn tạo được; sau khi nạp: `loaded:true`, số dùng được bằng CSDL trống nạp mới (xem V10 về 2.193 / 2.194) |  |
 
 ## 2. Q1: giao đề, làm bài, giờ và mất mạng (B01–B03)
 | Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
@@ -220,9 +264,9 @@ Phiên bản: v1.03 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-
 | A01-FC1 | 1 | TC-DT-006 |
 | A01-FC2 | 1 | TC-DT-007 |
 | A01-FC3 | 1 | TC-DT-064 |
-| A01-FC4 | 1 | TC-DT-065 |
-| A01-SC1 | 1 | TC-DT-001, TC-DT-002 |
-| A01-SC2 | 1 | TC-DT-003 |
+| A01-FC4 | 1 | TC-DT-065, TC-DT-247, TC-DT-248, TC-DT-249 |
+| A01-SC1 | 1 | TC-DT-001, TC-DT-002, TC-DT-240, TC-DT-241 |
+| A01-SC2 | 1 | TC-DT-003, TC-DT-234 |
 | A01-SC3 | 1 | TC-DT-004 |
 | A01-SC4 | 1 | TC-DT-005 |
 | A01-SC5 | 1 | TC-DT-061 |
@@ -231,31 +275,31 @@ Phiên bản: v1.03 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-
 | A02-FC2 | 1 | TC-DT-013, TC-DT-014 |
 | A02-FC3 | 2 | TC-DT-203 |
 | A02-FC4 | 2 | TC-DT-204 |
-| A02-FC5 | 1 | TC-DT-079, TC-DT-080, TC-DT-081, TC-DT-082, TC-DT-083 |
+| A02-FC5 | 1 | TC-DT-079, TC-DT-080, TC-DT-081, TC-DT-082, TC-DT-083, TC-DT-222, TC-DT-223, TC-DT-224, TC-DT-225, TC-DT-226, TC-DT-229, TC-DT-230, TC-DT-231, TC-DT-232, TC-DT-233, TC-DT-236, TC-DT-237, TC-DT-238, TC-DT-239 |
 | A02-FC6 | 1 | TC-DT-084 |
 | A02-FC7 | 1 | TC-DT-072, TC-DT-085, TC-DT-086, TC-DT-087 |
-| A02-FC8 | 1 | TC-DT-088, TC-DT-089, TC-DT-090 |
+| A02-FC8 | 1 | TC-DT-088, TC-DT-089, TC-DT-090, TC-DT-245 |
 | A02-FC9 | 1 | TC-DT-091 |
 | A02-FC10 | 1 | TC-DT-092, TC-DT-093 |
 | A02-FC11 | 1 | TC-DT-094, TC-DT-095 |
-| A02-FC12 | 1 | TC-DT-096, TC-DT-097 |
+| A02-FC12 | 1 | TC-DT-096, TC-DT-097, TC-DT-247, TC-DT-249 |
 | A02-SC1 | 2 | TC-DT-201 |
 | A02-SC2 | 2 | TC-DT-202 |
-| A02-SC3 | 1 | TC-DT-008, TC-DT-009 |
+| A02-SC3 | 1 | TC-DT-008, TC-DT-009, TC-DT-227 |
 | A02-SC4 | 1 | TC-DT-010 |
 | A02-SC5 | 1 | TC-DT-011 |
-| A02-SC6 | 1 | TC-DT-066, TC-DT-067 |
-| A02-SC7 | 1 | TC-DT-068, TC-DT-069 |
-| A02-SC8 | 1 | TC-DT-070, TC-DT-071, TC-DT-072 |
+| A02-SC6 | 1 | TC-DT-066, TC-DT-067, TC-DT-228, TC-DT-232, TC-DT-234, TC-DT-235 |
+| A02-SC7 | 1 | TC-DT-068, TC-DT-069, TC-DT-224, TC-DT-227 |
+| A02-SC8 | 1 | TC-DT-070, TC-DT-071, TC-DT-072, TC-DT-228, TC-DT-235, TC-DT-237, TC-DT-242, TC-DT-243, TC-DT-244, TC-DT-246 |
 | A02-SC9 | 1 | TC-DT-073, TC-DT-074 |
 | A02-SC10 | 1 | TC-DT-075 |
 | A02-SC11 | 1 | TC-DT-076, TC-DT-077 |
 | A02-SC12 | 1 | TC-DT-078 |
 | A03-FC1 | 1 | TC-DT-018 |
 | A03-FC2 | 1 | TC-DT-019, TC-DT-020 |
-| A03-SC1 | 1 | TC-DT-015, TC-DT-021, TC-DT-022 |
+| A03-SC1 | 1 | TC-DT-015, TC-DT-021, TC-DT-022, TC-DT-250, TC-DT-251 |
 | A03-SC2 | 1 | TC-DT-016 |
-| A03-SC3 | 1 | TC-DT-017 |
+| A03-SC3 | 1 | TC-DT-017, TC-DT-251 |
 | B01-FC1 | 1 | TC-DT-033, TC-DT-034, TC-DT-035, TC-DT-036 |
 | B01-FC2 | 2 | TC-DT-207 |
 | B01-FC3 | 2 | TC-DT-208 |
@@ -332,10 +376,10 @@ Phiên bản: v1.03 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-
 | E02-SC5 | 1 | TC-DT-158 |
 | F04-FC1 | 1 | TC-DT-164 |
 | F04-FC2 | 2 | TC-DT-221 |
-| F04-FC3 | 1 | TC-DT-167 |
+| F04-FC3 | 1 | TC-DT-240, TC-DT-167 |
 | F04-SC1 | 1 | TC-DT-161, TC-DT-165 |
 | F04-SC2 | 1 | TC-DT-162 |
-| F04-SC3 | 1 | TC-DT-163 |
+| F04-SC3 | 1 | TC-DT-250, TC-DT-163 |
 | F04-SC4 | 2 | TC-DT-218 |
 | F04-SC5 | 2 | TC-DT-219 |
 | F04-SC6 | 2 | TC-DT-220 |
@@ -391,10 +435,14 @@ Mã PO nằm ở `PO-DECISIONS.md`; mọi quyết định là giả định, đ�
 | V7 | Điểm `0,250` hoặc `1.000`: có tính là "quá 2 chữ số thập phân"? API nhận chuỗi `"0,25"` không | TC-DT-081…083 không dùng số 0 đuôi | PO: xét theo giá trị; API chỉ nhận số | PO-139: xét theo giá trị; API chỉ nhận số, chuỗi thì 400 tại ô. QC thêm ca |
 | V8 | Tên đề không có giới hạn độ dài, đề không có giới hạn số câu | chưa có ca quá dài (màn: UX 7.5 thử 120 ký tự) | Tech Lead đề xuất, PO chốt | PO-140: tên tối đa 120 ký tự (MSG-DT-46), tối đa 50 câu (MSG-DT-47). QC thêm ca |
 | V9 | MSG-DT-32 có hai chữ (ô màn và máy chủ); FC5 không nói API trả chữ nào | TC-DT-079 đối theo mã MSG, API dùng chữ "máy chủ" | BA ghi chữ máy chủ vào FC5 | API trả chữ "máy chủ" của MSG-DT-32; đã ghi vào A02-FC5 (M1-STORY v1.10) |
+| V10 | Story v1.11 (A01-SC5, A03-SC1, mục 6) ghi dùng được 2.194 (TLN 351); `API-M1.md` v1.07 và `LibrarySetIT` ghi 2.193 (TLN 350, loại 566) | TC-DT-015, 017, 061 giữ 2.194 theo story | PO / BA chốt một số rồi QC sửa ba ca | chưa chốt |
+| V11 | "120 ký tự" đếm theo gì: web đếm đơn vị UTF-16, máy chủ thư viện đếm ký tự, giao bài đếm đơn vị UTF-16; chữ Việt dạng tổ hợp (dán từ macOS / iOS) đếm nhiều hơn chữ nhìn thấy | TC-DT-232, 234 đếm theo ký tự | PO chốt đếm theo ký tự sau khi chuẩn hoá NFC, ba chỗ như nhau | chưa chốt |
+| V12 | PO-139 nói điểm xét theo giá trị, chưa nói số phút viết `15.0` | chưa có ca cho số `15.0` | PO chốt: nhận (cùng luật xét theo giá trị, mã đang làm vậy) | chưa chốt |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2026-12-31 | Mục 1c (TC-DT-222…251): PO-135…140 còn thiếu, ba phát hiện SOAT-EX38, nâng cấp từ V899; mục 7 thêm V10…V12; bảng phủ sinh lại | (QC) Alice |
 | v1.03 | 2026-12-31 | Mục 7: cột "PO chốt" cho V1…V9 (PO-135…PO-140); chưa sửa ca | (PO) Mia |
 | v1.02 | 2026-12-31 | Mục 1b (TC-DT-061…097), TC-DT-166, 167 cho 21 tiêu chí đề nháp thư viện; sửa TC-DT-001, 015, 035, 054, 124, 143, 161 theo mục 6; mục 7 (V1…V9) | (QC) Alice |
 | v1.01 | 2026-12-31 | Thêm mục 6: PO chốt C1–C14 | (PO) Mia |
