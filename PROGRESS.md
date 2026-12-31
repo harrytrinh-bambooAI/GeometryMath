@@ -1,4 +1,9 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 31/12/2026 23:5x
+- XONG: K-GEOEX52 Justin (509fca9e 663b3e5d): luật hình PO-151; kho dùng được 2.188 (TN 1.520, ĐS 319, TLN 349; loại 571); mvnw test 752 ca 0 lỗi; API-M1 v1.09.
+- ĐANG CHẠY: K-GEOEX53 Justin (4 ca IT đỏ: S3E5 hết giờ truy vấn information_schema, ConfigIT thiếu hàm geo_testhooks_loaded), K-GEOEX54 Hank (e2e 2.191→2.188), K-GEOEX55 Alice (TC-M1 v1.08).
+- KẾ: EX53 xanh → verify trọn bản sạch HEAD → quét → đẩy nhánh.
+
 ## CẬP NHẬT 31/12/2026 23:0x (hết hạn mức, dừng)
 - XONG thêm: EX45 Justin (version, can_hinh, tên NFC; kho 2.191; 67babbf8 6d947d1f), EX46/49 Hank (web PO-141/142/146; INT F1/F2 máy chủ thật bật 28/28 tắt 4/4), EX47/50 Alice (TC-M1 v1.07, 231 ca, 124/124), EX48/51 Mia (PO-148…152).
 - VERIFY TRỌN bản sạch 6d947d1f: đơn vị 726/726, IT 607 có 4 đỏ (AllowedFieldsS3E5IT ×3, ConfigIT ×1) → KHÔNG đẩy; nhánh trên git vẫn 937254e7. Xem inbox 'Việc GẤP'.
