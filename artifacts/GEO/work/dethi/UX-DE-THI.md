@@ -1,6 +1,6 @@
 # Khung màn đề thi bản 1
-Phiên bản: v1.02 · 2026-12-31 · (Designer) Heather · thẻ K-GEOEX11
-Nguồn: `M1-STORY.md` v1.05, `KE-HOACH.md` v1.04 mục 5, 7, 8, `UOC-LUONG-M1.md` mục 3, mã `app/web/src` (đọc 31/12/2026). Bản mẫu bấm được: `mock/index.html` (chọn màn và trạng thái ở thanh đen; đường dẫn `#s=<màn>&st=<trạng thái>&clean=1`). Khi mock và tệp này lệch nhau, tệp này thắng. Gồm T2a (mục 2, 3), T2b (mục 4), T3 (mục 5, 6). T1 (chọn câu, duyệt đề) không nằm trong tệp này.
+Phiên bản: v1.03 · 2026-12-31 · (Designer) Heather · thẻ K-GEOEX11, K-GEOEX22
+Nguồn: `M1-STORY.md` v1.05, `KE-HOACH.md` v1.04 mục 5, 7, 8, `UOC-LUONG-M1.md` mục 3, mã `app/web/src` (đọc 31/12/2026). Bản mẫu bấm được: `mock/index.html` (chọn màn và trạng thái ở thanh đen; đường dẫn `#s=<màn>&st=<trạng thái>&clean=1`). Khi mock và tệp này lệch nhau, tệp này thắng. Gồm T2a (mục 2, 3), T2b (mục 4), T3 (mục 5, 6), T1 chọn câu và duyệt đề (mục 7, mock `mock/t1.html`; nguồn thêm: `M1-STORY.md` v1.06, màn `features/s5e2`).
 
 ## 1. Dùng chung cho mọi màn
 **Đường dẫn và điều hướng.** Em: `/hs/bai-kiem-tra` (danh sách), `/hs/bai-kiem-tra/:id` (một màn, đổi theo trạng thái máy chủ trả). Menu em: "Bài cần làm", biểu tượng `check`, nhãn Thử nghiệm, chỉ hiện khi công tắc `quiz` bật. Mã nên nằm ở `features/dethi/`; `data-testid` bắt đầu `dt-`.
@@ -199,9 +199,110 @@ Phủ: E02-SC1, SC2, SC5, FC1; A03-SC2; B04-SC2, FC9 (phần màn). Cùng đư�
 | Em không làm | "Em không làm bài này nên không có điểm.", đề + đáp án, "Chưa làm" | E02 |
 | Đang tải / lỗi | khung xám / `ErrorNotice` | |
 
+## 7. Thầy cô chọn câu và duyệt đề (T1: F1, F2)
+Phủ: A01-SC1, SC3, FC1, FC2; A02-SC3, SC4, SC5, FC1, FC2; A03-SC1, SC2, FC1, FC2; F04-SC1, FC1. Mock: `mock/t1.html` (`#s=pick|review|menu&st=…&clean=1`).
+
+### 7.1 Đường dẫn, công tắc, luồng
+| Đường | Màn | Công tắc `quiz` bật | Tắt |
+|---|---|---|---|
+| `/gv/ra-de` | chọn nguồn + lập đề | hàng "Nguồn câu": "Ngân hàng (theo ma trận)", "Thư viện" | không có hàng nguồn, màn đúng như hôm nay |
+| `/gv/ra-de/thu-vien` (mới, có `?de={id}` khi sửa đề nháp) | chọn câu thư viện | mở | "Tính năng chưa bật" (MSG-DT-31) |
+| `/gv/ra-de/:id` | duyệt đề | thêm đáp án, ô kiểm, nhãn AI, tên nguồn | đúng như hôm nay; đề thư viện vẫn mở xem được, không có "Thêm / bỏ câu" |
+
+Menu: "Ra đề" luôn có (đã có từ trước); "Bài chấm" hiện khi `grading` hoặc `quiz` bật (mục 4); em thấy "Bài cần làm" khi `quiz` bật (mục 1). Thư viện không thêm mục menu (PO-93: theo công tắc làm đề).
+
+```
+Ra đề ─┬─ Ngân hàng → form ma trận (giữ nguyên) → "Lắp đề" ───────────────┐
+       └─ Thư viện → lọc → "Thêm vào đề" → "Tạo đề nháp" ────────────────┤
+                       ↑ thiếu / thừa câu, lỗi ô → ở lại, giữ câu đã chọn  ↓
+                       └──────── "Thêm / bỏ câu" ◄──── Duyệt đề (nháp) → "Duyệt bộ đề" → Đã duyệt → "Giao cho lớp"
+                                                        lỗi: tổng ≠ 10, còn câu AI chưa kiểm → ở lại, vẫn nháp
+```
+
+### 7.2 Chọn câu thư viện
+```
+390                                  1280
+┌ ‹ Ra đề ─────────────────┐        ┌ ‹ Ra đề · [Ngân hàng][Thư viện] ───────────────┐
+│ [Ngân hàng][Thư viện]    │        │ 2.194 câu dùng được…  ▸ Vì sao bị loại          │
+│ 2.194 câu dùng được      │        │ [Chuyên đề][Loại câu][Tìm trong đề]│ Đề đang lập │
+│ [Chuyên đề] [Loại câu]   │        │ Tìm thấy 351 câu                   │ Tên, phút   │
+│ [Tìm trong đề]           │        │ ┌ câu ──────────── [Thêm vào đề] ┐ │ TN  cần×điểm│
+│ ┌ thẻ câu ─────────────┐ │        │ └────────────────────────────────┘ │ ĐS, TLN     │
+│ │ … [Thêm vào đề]      │ │        │ …                                  │ Tổng x / 10 │
+│ └──────────────────────┘ │        │ [Xem thêm 20 câu]                  │[Tạo đề nháp]│
+│ Đã chọn 3 · 3,5/10 [Xem đề]│      └────────────────────────────────────┴─────────────┘
+└──────────────────────────┘
+```
+Từ 1024 px: cột "Đề đang lập" 320 px, dính trên. Dưới 1024: thanh dính đáy (trên thanh điều hướng), "Xem đề" mở `dialog` cả màn chứa đúng nội dung cột đó.
+
+**Thẻ câu:** mã câu, loại, chuyên đề, "mức: chưa gắn", tên nguồn; chữ đề, 4 phương án A–D (đúng thứ tự kho) hoặc 4 ý a–d. Nhãn "Đáp án AI" (vàng) khi đáp án dựa vào AI; "Lời giải AI soạn" (xám) khi chỉ lời giải do AI. **Không hiện đáp án ở danh sách** (kho không cho đọc hàng loạt); đáp án xem ở màn duyệt.
+
+**Đề đang lập:** "Tên đề", "Thời gian làm (phút)" (1–300, mặc định 45), mỗi loại một hàng: "Số câu cần", "Điểm mỗi câu" (mặc định TN 0,25 · ĐS 1 · TLN 0,5), "đã chọn m" + trạng thái chữ: "Đủ" / "Thiếu {n}" / "Thừa {n}"; danh sách câu đã chọn (nút "Bỏ câu {mã}"); "Tổng điểm x / 10" tính theo câu đã chọn; dòng "{n} câu đáp án AI, phải kiểm trước khi duyệt". "Số câu cần" = 0 và chọn 0 thì hàng ghi "Không dùng".
+
+| Bấm "Tạo đề nháp" khi | Kết quả |
+|---|---|
+| không có câu | MSG-DT-25 |
+| loại nào thiếu | MSG-DT-01 với ô = tên loại, mỗi loại một dòng |
+| loại nào thừa | MSG-DT-36 (đề xuất) |
+| thiếu tên / phút sai | MSG-DT-37 (đề xuất) / MSG-DT-32, tại ô |
+| tổng ≠ 10 | **vẫn tạo nháp**, chặn lúc duyệt (A02-FC1); ô tổng ghi "chưa bằng 10" |
+
+Ngân hàng: form ma trận hiện có, không thêm ô; thiếu câu vẫn là lỗi của máy chủ (MSG-DT-01); 1–8 mã giữ nguyên (chọn một mã lúc giao). Đang có câu thư viện đã chọn mà bấm "Ngân hàng": không đổi, hiện MSG-DT-21 (nút `aria-disabled="true"`, vẫn bấm được để đọc lý do). Đề ngân hàng đã lắp không có nút thêm câu thư viện.
+
+### 7.3 Duyệt đề
+```
+390                                  1280 (nội dung ≤ 960 px)
+┌ ‹ Ra đề ─────────────────┐        ┌ ‹ Ra đề ──────────────────────────────────────┐
+│ Tên đề   [Máy lắp/Nháp]  │        │ Tên đề  [chip]                  [Thêm / bỏ câu]│
+│ 5 câu · 10 / 10 điểm     │        │ 5 câu · 10 / 10 điểm · còn 1 câu AI [Tới câu] │
+│ Còn 1 câu AI [Tới câu]   │        │ ┌ Câu 1 · loại · điểm · nguồn ───────────────┐│
+│ [Mã 101][102]… (ngân hàng)│       │ │ đề, phương án (✓ Đáp án đúng)              ││
+│ ┌ Câu 1 ───────────────┐ │        │ │ ⚠ MSG-DT-14   [ ] Tôi đã kiểm đáp án       ││
+│ │ đề, đáp án, ô kiểm   │ │        │ └────────────────────────────────────────────┘│
+│ └──────────────────────┘ │        │ …                                             │
+│ [Duyệt bộ đề] (dính đáy) │        │ (dính đáy)                      [Duyệt bộ đề] │
+└──────────────────────────┘        └───────────────────────────────────────────────┘
+```
+- Đáp án: TN phương án đúng có "✓ Đáp án đúng" (chữ, không chỉ màu); ĐS mỗi ý "Đáp án: Đúng / Sai"; TLN "Đáp án: …" + hàng chỉ đọc "Làm tròn: Có / Không" và "Số chữ số thập phân: n" (chữ thường, không phải ô nhập khoá).
+- Câu đáp án AI: khối vàng MSG-DT-14 + ô "Tôi đã kiểm đáp án" (không đánh sẵn). Đánh dấu là lưu ngay; lưu xong ghi "Đã kiểm: {tên}, {giờ}". Đề nháp bỏ dấu được. Lưu lỗi: ô trở về như cũ + `ErrorNotice`. Câu có đáp án của tài liệu không có ô (A02-SC5). Với ĐS, ghi rõ ý nào do AI: "(AI giải)".
+- Nút: đề ngân hàng giữ "Thay câu" và các tab mã; đề thư viện ẩn "Thay câu", có "Bỏ câu" và "Thêm / bỏ câu" (về 7.2, giữ tên, điểm, câu đã chọn, dấu đã kiểm của câu còn lại).
+- "Duyệt bộ đề" **không khoá trước**: bấm khi chưa đạt thì hiện `alert` ở đầu trang và đưa tiêu điểm vào đó: MSG-DT-02 (tổng), MSG-DT-15 (n câu AI; kèm "Tới câu chưa kiểm"), cả hai nếu cả hai. Đang gửi: "Đang duyệt…", khoá. 
+- Đã duyệt: chip "Giáo viên đã duyệt" + giờ; ô kiểm thành chữ "Đã kiểm: …"; mất "Thay câu", "Bỏ câu", "Thêm / bỏ câu"; hiện "Giao cho lớp" (→ `/gv/bai-co-cham`, khi `quiz` bật) và khung xuất DOCX / PDF như cũ.
+- Đề có câu tự luận hoặc câu cần hình: trên đầu ghi MSG-DT-23 / MSG-DT-24 (kiểu vàng, kèm số câu), không có "Giao cho lớp"; vẫn duyệt và xuất file như hôm nay.
+
+### 7.4 Component mới (selector)
+| Tên | Vai, tên đọc được | `data-testid` |
+|---|---|---|
+| `SourceSwitch` | `group` "Nguồn câu"; nút `aria-pressed` "Ngân hàng (theo ma trận)", "Thư viện" | `dt-src-bank`, `dt-src-lib` |
+| `LibraryFilters` | `combobox` "Chuyên đề", "Loại câu"; `searchbox` "Tìm trong đề" (gửi sau 400 ms ngừng gõ) | `dt-f-topic`, `dt-f-type`, `dt-f-q` |
+| `ExcludedSummary` | `details` "Vì sao bị loại" | `dt-excluded` |
+| `LibraryQuestionCard` | `article` tên "Câu {mã}"; nút "Thêm vào đề: {mã}" / "Đã có trong đề" (khoá) | `dt-lib-{mã}`, `dt-add-{mã}` |
+| `DraftTray` | `region` "Đề đang lập"; ô "Tên đề", "Thời gian làm (phút)", "Số câu cần: {loại}", "Điểm mỗi câu: {loại}"; "Tạo đề nháp" (đang sửa: "Lưu đề nháp") | `dt-tray`, `dt-name`, `dt-minutes`, `dt-need-{tn,ds,tln}`, `dt-pts-{tn,ds,tln}`, `dt-create` |
+| `TrayBar` (<1024) | nút "Xem đề" mở `dialog` "Đề đang lập" | `dt-tray-open` |
+| `AnswerCheck` | `checkbox` "Tôi đã kiểm đáp án câu {n}" (chữ hiện: "Tôi đã kiểm đáp án"), `aria-describedby` là MSG-DT-14 | `dt-checked-{n}` |
+| `ApproveBar` | nút "Duyệt bộ đề" (giữ `s5e2-duyet`), "Tới câu chưa kiểm" | `s5e2-duyet`, `dt-next-unchecked` |
+
+Ô chạm ≥ 44 px; chữ đề theo luật công thức dài ở mục 1 (`.dt-text`). Thêm / bỏ câu báo qua `role="status"` "Đã thêm câu {mã}. Đề có {n} câu."; tiêu điểm ở nguyên nút.
+
+### 7.5 Ma trận dữ liệu × giao diện
+| Khối | Có | Trống / vắng | Đang tải | Lỗi | Quá dài | Mất sau khi có | Không quyền / tắt |
+|---|---|---|---|---|---|---|---|
+| Nguồn "Thư viện" | bấm được | kho chưa nạp (kể cả thiếu tệp so đáp án): mờ, ghi "Kho chưa nạp" | mờ, "Đang tải" | ở danh sách | không có | công tắc tắt giữa chừng: 404 → "Tính năng chưa bật", câu đã chọn còn giữ trên máy | tắt: ẩn hàng nguồn |
+| Số loại theo lý do | "2.194 câu dùng được (một đáp án 1.523, đúng / sai 320, trả lời ngắn 351)"; loại: cần hình 497, đáp án lệch hoặc đề mâu thuẫn 68, sai số phương án / ý 0, không có đáp án máy đọc 0 | lý do bằng 0 vẫn ghi | theo danh sách | theo danh sách | không có | nạp lại kho: số đổi theo máy chủ | như trên |
+| Danh sách câu | 20 câu, "Xem thêm 20 câu", "Tìm thấy {n} câu" | "Không có câu nào khớp bộ lọc." (đề xuất MSG-DT-38), giữ bộ lọc, nút "Xoá bộ lọc" | 3 khung xám | `ErrorNotice` + Thử lại, giữ bộ lọc và giỏ | chữ xuống dòng; công thức cuộn trong khung; không cắt đề | câu trong giỏ bị kho loại: khi tạo, máy chủ từ chối; thẻ ghi "Câu này không còn dùng được, bỏ ra rồi chọn câu khác" (MSG-DT-39 đề xuất) | GV khác: chỉ thấy đề của mình |
+| Giỏ đề | đủ / thiếu / thừa bằng chữ | "Chưa chọn câu nào." | nút "Đang tạo…" | `ErrorNotice`, giữ nguyên | > 30 câu: danh sách cuộn trong cột | tải lại trang: khôi phục từ `sessionStorage` theo tài khoản; đăng xuất thì xoá | như nguồn |
+| Màn duyệt | đủ đáp án, ô kiểm | đề 0 câu: "Đề không có câu nào." (MSG-DT-25) + "Thêm / bỏ câu"; không câu AI: không có dòng đếm, không ô | khung xám | `ErrorNotice`; duyệt khi máy khác đã duyệt: tải lại, hiện "Đã duyệt" | tên đề 120 ký tự xuống dòng; 50 câu: thanh duyệt vẫn dính | kho sửa câu sau khi chép: đề giữ bản chép (A01-SC2), màn không đổi | đề người khác: "Không tìm thấy bộ đề." |
+
+**Chữ.** Dùng MSG-DT-01, 02, 14, 15, 21, 23, 24, 25, 31, 32. Chữ mới **đề xuất**, PO đặt mã: 36 "Loại "{loại}" thừa {n} câu. Thầy cô bỏ bớt hoặc tăng số câu cần." · 37 "Nhập tên đề." · 38, 39 như bảng trên.
+
+**Việc API màn này cần** (đề xuất cho B2–B4, chưa có trong `API-M1.md`): liệt kê thư viện (lọc, trang, tổng, số loại theo lý do, cờ đáp án AI, không trả đáp án); tạo và **sửa** đề nháp thư viện (tên, phút, câu, điểm); đọc đề kèm đáp án, cờ AI theo câu / ý, tên nguồn; đánh dấu / bỏ dấu đã kiểm (người, giờ).
+
 ## Bản đồ tiêu chí cần màn
 | Story | Phủ ở mục | Không có màn / bản sau |
 |---|---|---|
+| A01 | 7.1, 7.2 (SC1, SC3, FC1, FC2) | SC2, SC4: máy chủ (bản chép, thứ tự A–D) |
+| A02 | 7.3 (SC3, SC4, SC5, FC1, FC2) | SC1, SC2, FC3, FC4: bản 2 |
+| A03 | 7.2 (SC1, FC1, FC2), 7.3 (SC2) | SC3: nạp kho; lọc L1–L4 ở máy chủ |
 | B01 | 4 (SC1, SC4, SC5, FC1) | SC2, SC3, FC2–FC4: bản 2 |
 | B02 | 2, 3 (SC1–SC7, FC1) | |
 | B03 | 3 (SC1–SC5, FC1, FC2) | |
@@ -209,7 +310,7 @@ Phủ: E02-SC1, SC2, SC5, FC1; A03-SC2; B04-SC2, FC9 (phần màn). Cùng đư�
 | D02 | 3.3 (nhập), 5 (chấm), 6 (tạm tính) | SC1–SC9 là hàm so; SC4, SC5, SC7: bản 2 |
 | E01 | 5 | SC2: bản 2 |
 | E02 | 6 (SC1, SC2, SC5, FC1) | SC3, SC4, FC2: bản 2 |
-| F04 | 1, 4 | SC4–SC6: bản 2 |
+| F04 | 1, 4, 7.1 | SC4–SC6, FC2: bản 2 |
 
 ## Kiểm bản mẫu (31/12)
 49 trạng thái và 3 câu khác loại, chụp ở 390×844, 390×664, 768×1024, 1280×800 (208 ảnh, Chromium): trang tràn ngang 0, ô chạm dưới 44 px 0, gọi mạng 0, lỗi JS 0. Chưa thử trên máy thật, Safari, trình đọc màn hình, bàn phím ảo. Mock dùng MathML, app dùng KaTeX: Dev FE phải tự kiểm công thức dài ở 390.
@@ -234,10 +335,18 @@ Phủ: E02-SC1, SC2, SC5, FC1; A03-SC2; B04-SC2, FC9 (phần màn). Cùng đư�
 |---|---|---|---|---|
 | DQ-1 | làm bài | Mất mạng lúc bấm nộp có được sửa tiếp không? | được, tới hạn riêng | (PO) Mia |
 | DQ-2 | làm bài | Câu "Hết giờ còn câu chưa gửi" có nêu mốc + 120 giây cho em không? | có | (PO) Mia |
+| DQ-3 | chọn câu | Bản 1 máy có tự lắp đề từ thư viện theo số câu không? | không, thầy chọn tay | (PO) Mia |
+| DQ-4 | chọn câu | "Số câu cần" lệch số câu chọn thì chặn tạo nháp? | chặn (MSG-DT-01 / 36) | (PO) Mia |
+| DQ-5 | chọn câu, duyệt | Đề nháp thư viện có được sửa (thêm, bỏ câu, điểm) sau khi tạo? Cần thêm API. | được; nếu không, tổng ≠ 10 phải lập lại từ đầu | (PO) Mia, Tech Lead Ben |
+| DQ-6 | duyệt | Công tắc tắt: đề thư viện nháp còn câu AI chưa kiểm không duyệt được (API đánh dấu 404)? | đúng, chờ bật lại | (PO) Mia |
+| DQ-7 | duyệt | Đề nháp có được bỏ dấu "đã kiểm"? | được | (PO) Mia |
+
+**Kiểm mock T1 (31/12):** 22 trạng thái ở 390×844 và 1280×800 cùng hộp "Đề đang lập" ở 390 (45 ảnh, Chromium): trang tràn ngang 0, ô chạm dưới 44 px 0, gọi mạng 0, lỗi JS 0; đường bấm chọn câu → tạo nháp → duyệt bị chặn → đánh dấu → duyệt chạy được ở hai cỡ. Chưa thử 768, máy thật, Safari, trình đọc màn hình. Câu trong mock là 5 câu tự đặt. Chưa chạy `check_design_spec.py` (tệp này theo khung riêng, không theo mẫu `design_spec.md`).
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2026-12-31 | Thêm T1: chọn câu thư viện / ngân hàng, duyệt đề (mục 7), DQ-3…7, mock `t1.html` | (Designer) Heather |
 | v1.02 | 2026-12-31 | Số phút ô giao 1–300 (PO-92); hết giờ không còn nút "Nộp bài" (PO-96) | (PO) Mia |
 | v1.01 | 2026-12-31 | T2b giao bài, T3 kết quả thầy và em, bản đồ tiêu chí, số kiểm mock | (Designer) Heather |
 | v1.00 | 2026-12-31 | T2a: danh sách bài của em, màn làm bài, chữ khoá | (Designer) Heather |
