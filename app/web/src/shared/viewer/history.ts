@@ -15,6 +15,10 @@ export function commit<T>(h: History<T>, next: T): History<T> {
   if (next === h.present) return h;
   return { past: [...h.past, h.present].slice(-HISTORY_LIMIT), present: next, future: [] };
 }
+/** Thay kết quả của thao tác vừa ghi: một lần hoàn tác vẫn về trước thao tác đó. */
+export function amend<T>(h: History<T>, next: T): History<T> {
+  return next === h.present ? h : { ...h, present: next, future: [] };
+}
 export function undo<T>(h: History<T>): History<T> {
   if (!canUndo(h)) return h;
   return { past: h.past.slice(0, -1), present: h.past[h.past.length - 1]!, future: [h.present, ...h.future] };

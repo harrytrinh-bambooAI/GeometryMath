@@ -31,6 +31,8 @@ export interface H3dHost {
   fig: FigureState;
   /** Ghi một thao tác: trạng thái, lịch sử, thông báo, sự kiện. */
   commit: (o: Outcome) => void;
+  /** Thay kết quả của thao tác vừa ghi, không thêm bước hoàn tác. */
+  amend: (o: Outcome) => void;
   /** Đổi hình đang hiện mà chưa ghi lịch sử (đang giữ thanh trượt). */
   preview: (s: FigureState) => void;
   undo: () => void;
@@ -60,6 +62,8 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
   const [armed, setArmed] = useState<ActionId | null>(null);
   // các vật chồng nhau ở chỗ vừa chạm, vật đang chọn đứng đầu ("Chọn vật phía sau")
   const [stack, setStack] = useState<Target[]>([]);
+  // công cụ đã chạy ngay bằng vật gần mắt: nhớ để "Chọn vật phía sau" dựng lại bằng vật kế (`stack[0]` là vật đã dùng)
+  const [again, setAgain] = useState<{ id: ActionId; before: FigureState; doc: FigureState['doc']; picks: Target[] } | null>(null);
   const [sheet, setSheet] = useState<'params' | null>(() => (template && window.innerWidth > 600 ? 'params' : null));
   // kéo đỉnh: giữ tính chất (mặc định) hoặc tự do; "Lên xuống" chỉ có nghĩa khi tự do
   const [free, setFree] = useState(false);
@@ -76,6 +80,7 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
 
   const reset = () => {
     setStack([]);
+    setAgain(null);
     setAsked(null);
     setPicked([]);
     setArmed(null);
@@ -94,6 +99,7 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
     const made = last && !h.fig.doc.steps.some((s) => s.id === last.id) ? targetOf(out.state, last.id) : null;
     setPicked(made ? [made] : []);
     setArmed(null);
+    return out;
   };
 
   const tap = (h: H3dHost, rm: RenderModel, x: number, y: number) => {
@@ -101,6 +107,7 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
     const opt = { points: true, lines: true, faces: armed !== 'point', surfaces: !tool, planes: armed !== 'extend' };
     let hit = pick(rm, x, y, { ...opt, seen: true });
     let t = hit?.target ?? null;
+    setAgain(null);
     if (tool) {
       // công cụ đang chờ đúng loại vật: vật đang thấy không hợp thì lấy vật hợp ở ngay chỗ đó (cạnh khuất, mặt đáy)
       if (t && !tool.accepts(picked, t)) {
@@ -117,8 +124,13 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
       }
       const got = t;
       const next = [...picked.filter((p) => p.id !== got.id || p.kind !== got.kind), got];
+      // công cụ đang chờ cũng đổi được sang vật bị che (UX mục 3 luật 4), chỉ trong các vật công cụ nhận
+      const under = stackAt(rm, x, y, got).filter((s, i) => i === 0 || tool.accepts(picked, s));
+      setStack(under);
       if (next.length < tool.steps.length) return setPicked(next);
-      return run(h, armed!, next);
+      const out = run(h, armed!, next);
+      if (out && under.length > 1) setAgain({ id: armed!, before: h.fig, doc: out.state.doc, picks: next });
+      return;
     }
     setAsked(null);
     const next = pickTarget(picked, t, (group) => {
@@ -167,6 +179,22 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
     h.commit(select(h.fig, next));
   };
 
+  /** Công cụ đã chạy: dựng lại bằng vật kế phía sau, thay kết quả cũ. */
+  const redoBehind = (h: H3dHost) => {
+    const [used, next, ...rest] = stack;
+    if (!again || !used || !next) return;
+    const picks = again.picks.map((p) => (p.kind === used.kind && p.id === used.id ? next : p));
+    const before = { ...again.before, lock: h.fig.lock };
+    const out = runAction(before, again.id, picks);
+    // lần trước không đổi hình (chỉ báo) thì lịch sử chưa có bước nào để thay
+    (again.doc === before.doc ? h.commit : h.amend)(out);
+    const last = out.state.doc.steps.at(-1);
+    const made = last && !before.doc.steps.some((s) => s.id === last.id) ? targetOf(out.state, last.id) : null;
+    setPicked(made ? [made] : []);
+    setStack([next, ...rest, used]);
+    setAgain({ ...again, doc: out.state.doc, picks });
+  };
+
   /** Đổi hình theo kết quả giải (một bước hoàn tác); không có hình mới thì chỉ báo. */
   const setUp = (h: H3dHost, out: GivenState) => {
     if (!out.spec) return setRefused({ base: h.fig.doc.base, message: out.message });
@@ -189,13 +217,13 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
     setPicked(t ? [t] : []);
   };
 
-  return { stash, asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
+  return { stash, asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, on, template, explore, stack, behind, again, redoBehind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, tap, run, changeSpec, toggleExplore };
 }
 export type H3d = ReturnType<typeof useH3d>;
 
 /** Một phần của lớp công cụ: thanh trên (kèm phím tắt), thanh dưới, hoặc bảng bên trong khung hình. */
 export function H3dPart({ part, h3d, host: h, note }: { part: 'bar' | 'dock' | 'side'; h3d: H3d; host: H3dHost; note?: ReactNode }) {
-    const { asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, template, explore, stack, behind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
+    const { asked, setAsked, build, solved, refused, setRefused, foot, setFoot, setUp, template, explore, stack, behind, again, redoBehind, picked, setPicked, armed, setArmed, sheet, setSheet, free, setFree, vertical, setVertical, reset, run, changeSpec, toggleExplore } = h3d;
     useEffect(() => {
       if (part !== 'bar') return;
       const key = (e: KeyboardEvent) => {
@@ -391,7 +419,13 @@ export function H3dPart({ part, h3d, host: h, note }: { part: 'bar' | 'dock' | '
           h.commit(select(fig, null));
         }}
         onUnpick={(i) => setPicked(live.filter((_, k) => k !== i))}
-        onBehind={stack.length > 1 && live.some((t) => t.kind === stack[0]!.kind && t.id === stack[0]!.id) ? () => behind(h) : undefined}
+        onBehind={
+          again && again.doc === fig.doc
+            ? () => redoBehind(h)
+            : stack.length > 1 && live.some((t) => t.kind === stack[0]!.kind && t.id === stack[0]!.id)
+              ? () => behind(h)
+              : undefined
+        }
         onRename={(name) => {
           // ô nhập viết hoa sẵn; tên đường ghi chữ thường
           const next = one ? (renameObject(fig, one, name) ?? renameObject(fig, one, name.toLowerCase())) : null;

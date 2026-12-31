@@ -1,5 +1,5 @@
 # Thiết kế kỹ thuật: hình không gian dựng và đổi được
-Phiên bản: v1.17 · 2026-12-31
+Phiên bản: v1.18 · 2026-12-31
 
 Đường dẫn rút gọn: `viewer/` = `app/web/src/shared/viewer/`, `features/` = `app/web/src/features/`, `server/` = `app/server/src/main/java/vn/geo/server/`. "Hình của đề" là cảnh máy chủ gửi cho bài. "Khoá" là `lock = 'locked'`.
 ## 0. Quyết định chính
@@ -62,6 +62,11 @@ Bốn chỗ này chưa có dữ liệu lưu nên đổi lúc này không tốn g
 - Lịch sử là các `Doc` bất biến, tối đa 100 bước (`history.ts`). Một lần kéo là một bước, ghi khi thả tay; `pointercancel` thì trả về trạng thái trước khi kéo.
 - Không hoàn tác: góc nhìn, công cụ đang chọn, trạng thái khoá, dấu niêm của số đo (mục 5.3). Số đo không lưu giá trị trong tài liệu.
 - Đổi sang loại khối khác (chóp sang nón) thì cất các bước theo loại cũ: `Doc.shelf?: Record<loại, Step[]>` (UX mục 7). Không dựa vào `base-gone`, vì nón cũng có S và O nên vật của chóp sẽ bám nhầm. Đổi kích thước hoặc kiểu đáy thì giữ nguyên các bước.
+**Chọn vật bị che khi công cụ đang chờ** (UX-HINH-3D mục 3 luật 4, K-GEOH3D83). Chạm vẫn lấy vật gần mắt; "Chọn vật phía sau" có cả lúc đó, chỉ đi qua các vật công cụ nhận (`stackAt` lọc theo `accepts`).
+- Công cụ còn chờ thêm vật (`Khoảng cách` sau mặt thứ nhất): đổi vật đang chọn.
+- Công cụ đã chạy ngay (`Mở rộng`, vật cuối của `Khoảng cách`): chạy lại trên trạng thái trước đó với vật kế phía sau và **thay** bước vừa ghi (`amend`, `history.ts`), nên một lần hoàn tác vẫn về trước công cụ. Cùng đường `runAction` nên luật khoá giữ nguyên. Chạm tiếp, Esc hoặc đổi hình thì thôi.
+- Đang có nút này thì thanh công cụ không tự cuộn tới công cụ đang bật (nút đứng đầu hàng, điện thoại khỏi bị đẩy khuất).
+
 ### 2.5 Kiểu cho đợt 2, 2b, 3, 4 (chỉ thêm nhánh, không sửa nhánh cũ)
 ```ts
 type Def = /* sáu nhánh đang có */
@@ -548,6 +553,7 @@ Script thử lại, không thuộc mã nguồn dự án, ở `/Users/harry/.clau
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.18 | 2026-12-31 | Mục 2.4: chọn mặt / vật bị che khi công cụ đang chờ hoặc vừa chạy (`amend`) (K-GEOH3D83) | (Dev FE) Mason |
 | v1.17 | 2026-12-31 | Mục 5.1: PO-91, bài tự học AI mô tả còn khoá thì giấu mọi số đo, cả khung hình trang kết quả (K-GEOH3D80) | (Dev FE) Mason |
 | v1.16 | 2026-12-31 | Mục 5.1, 5.5b: bài tự học AI mô tả khoá đủ (PO-89): `ask:unknown` khi `asked` rỗng, giấu số đo đi đúng đoạn đang giấu, không báo "đó là P" khi không biết đề hỏi gì, băng cảnh báo ra ngoài khung (K-GEOH3D78) | (Dev FE) Mason |
 | v1.15 | 2026-12-31 | Cờ `geo.h3d` mặc định bật, `0` là đường tắt (K-GEOH3D75) | (Dev FE) Will |

@@ -72,7 +72,7 @@ function order(tools: Tool[], picked: readonly Target[], round: boolean): Tool[]
     const lead = idle ? -1 : leadRank(picked, t.id);
     if (lead >= 0) return lead - 10;
     // đang chọn một mặt có vật chồng phía sau: nút đổi vật phải thấy ngay, không phải cuộn (điện thoại)
-    if (t.id === 'behind' && picked.some((x) => x.kind === 'face')) return -5;
+    if (t.id === 'behind' && !picked.some((x) => x.kind !== 'face')) return -5;
     const i = idle ? list.indexOf(t.id) : PICKED.indexOf(t.label);
     return i < 0 ? 100 : i;
   };
@@ -100,7 +100,8 @@ export function ToolDock(p: ToolDockProps) {
     if (row.current) row.current.scrollLeft = 0;
   }, [key]);
   useEffect(() => {
-    row.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // đang có "Chọn vật phía sau" (đứng đầu hàng) thì không kéo hàng về công cụ đang bật: nút đó sẽ bị đẩy khuất
+    if (!p.onBehind) row.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
@@ -146,11 +147,11 @@ export function ToolDock(p: ToolDockProps) {
               onClick: () => (idle || armed ? p.onArm(armed === id ? null : id) : p.onAction(id)),
             };
           }),
+          p.onBehind && { id: 'behind', label: 'Chọn vật phía sau', onClick: p.onBehind },
           ...(armed
             ? []
             : [
                 ...(p.extra ?? []),
-                p.onBehind && { id: 'behind', label: 'Chọn vật phía sau', onClick: p.onBehind },
                 p.onFaceView && { id: 'face-view', label: 'Nhìn thẳng', onClick: p.onFaceView },
                 p.drag && { id: 'drag-free', label: 'Kéo tự do', on: p.drag.free, onClick: p.drag.onFree },
                 p.drag?.free && { id: 'drag-vertical', label: 'Lên xuống', on: p.drag.vertical, onClick: p.drag.onVertical },

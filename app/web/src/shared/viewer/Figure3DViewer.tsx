@@ -8,7 +8,7 @@ import { ViewControls } from './ViewControls.tsx';
 import { add, dot, norm, scale, sub, unit, type Vec3 } from './geometry.ts';
 import { VIEWER_MSG, VIEWER_TEXT } from './messages.ts';
 import type { Doc } from './doc.ts';
-import { commit as record, redo, startHistory, undo, type History } from './history.ts';
+import { amend, commit as record, redo, startHistory, undo, type History } from './history.ts';
 import {
   addPointOn,
   allFaces,
@@ -261,12 +261,12 @@ export function Figure3DViewer({
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
   const commit = useCallback(
-    (made: Outcome) => {
+    (made: Outcome, replace = false) => {
       const o = { ...made, ...keepOffVertex(made.state) };
       setFig(o.state);
-      setPast((h) => record(h, o.state.doc));
+      setPast((h) => (replace ? amend(h, o.state.doc) : record(h, o.state.doc)));
       notify(o.notice);
-      if (o.op) {
+      if (o.op && !replace) {
         setOpCount((c) => c + 1);
         const code = TOOL_EVENT_CODE[o.op];
         if (code && onToolEvent) onToolEvent({ tool: o.op, code });
@@ -288,6 +288,7 @@ export function Figure3DViewer({
   const host = (): H3dHost => ({
     fig: figL,
     commit,
+    amend: (o) => commit(o, true),
     preview: setFig,
     undo: () => step(undo),
     redo: () => step(redo),
