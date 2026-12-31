@@ -35,6 +35,8 @@ interface Mock {
   approved: boolean;
   calls: Array<{ method: string; path: string; query: string; body: unknown }>;
   rejectSave: string[];
+  /** Kho trả lỗi: chưa có API (404) hoặc đứt mạng. */
+  libFail?: 'off' | 'network';
 }
 
 function setOf(s: Mock) {
@@ -79,6 +81,8 @@ async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
     if (path === '/api/exam/catalog') return json({ items: [] });
     if (path === '/api/exams') return json({ items: [] });
     if (path === '/api/exam/library/questions') {
+      if (s.libFail === 'off') return fail(404, 'Không tìm thấy.');
+      if (s.libFail === 'network') return route.abort('failed');
       if (!s.quiz) return fail(404, 'Không tìm thấy.');
       const type = url.searchParams.get('type');
       const q = url.searchParams.get('q');
@@ -379,5 +383,102 @@ export function libraryCases() {
     await expect(page.getByTestId('s5e2-cau-1-thay')).toBeVisible();
     await expect(page.getByTestId('s5e2-cau-1')).toContainText('✓ Đáp án đúng');
     await expect(page.locator('[data-testid="s5e2-cau-list"] input, [data-testid="dt-edit"]')).toHaveCount(0);
+  });
+
+  // K-GEOEX39: SOAT-EX38 mục 2, 3 và chặn vai ở /gv
+  test('SOAT-EX38/2 · kho chưa có API (404): nguồn Thư viện mờ kèm câu báo; mở thẳng thì có lối quay về', async ({ page }) => {
+    await mock(page, { libFail: 'off' });
+    await page.goto('/gv/ra-de');
+    await expect(page.getByTestId('dt-src-note')).toHaveText('Tính năng chưa bật');
+    await expect(page.getByTestId('dt-src-lib')).toBeDisabled();
+    await noSideScroll(page);
+    await page.goto('/gv/ra-de/thu-vien');
+    await page.getByTestId('dt-off').getByRole('link', { name: '‹ Ra đề' }).click();
+    await expect(page.getByTestId('s5e2-form')).toBeVisible();
+  });
+
+  test('SOAT-EX38/2 · đứt mạng lúc hỏi kho: nguồn Thư viện mờ, "Thử lại" được thì mở', async ({ page }) => {
+    const s = await mock(page, { libFail: 'network' });
+    await page.goto('/gv/ra-de');
+    await expect(page.getByTestId('dt-src-note')).toContainText('Không kết nối được máy chủ');
+    await expect(page.getByTestId('dt-src-lib')).toBeDisabled();
+    await noSideScroll(page);
+    await touchTargets(page, '.dt-src');
+    s.libFail = undefined;
+    await page.getByTestId('dt-src-retry').click();
+    await expect(page.getByTestId('dt-src-lib')).toBeEnabled();
+    await expect(page.getByTestId('dt-src-note')).toHaveCount(0);
+  });
+
+  /** Sửa giỏ của đề S1 (chưa lưu), rời màn. */
+  const editThenLeave = async (page: Page) => {
+    await page.goto('/gv/ra-de/thu-vien?de=S1');
+    await openTray(page);
+    await page.getByTestId('dt-name').fill('Sửa ở máy này');
+    await closeTray(page);
+    await page.goto('/gv/ra-de/S1');
+  };
+
+  test('SOAT-EX38/3 · đề đã sửa nơi khác: hỏi, chọn bản máy chủ thì bỏ giỏ cũ', async ({ page }) => {
+    const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
+    await editThenLeave(page);
+    s.codes = ['bs1-6', 'bs1-7', 'bs1-32'];
+    await page.goto('/gv/ra-de/thu-vien?de=S1');
+    await expect(page.getByTestId('dt-tray-conflict')).toContainText('Giỏ trên máy: 2 câu · Bản trên máy chủ: 3 câu');
+    await noSideScroll(page);
+    await touchTargets(page, '[data-testid=dt-tray-conflict]');
+    await page.getByTestId('dt-tray-server').click();
+    await openTray(page);
+    await expect(page.getByTestId('dt-picks').getByRole('listitem')).toHaveCount(3);
+    await expect(page.getByTestId('dt-name')).toHaveValue('Đ-TV');
+    expect(writes(s)).toEqual([]);
+  });
+
+  test('SOAT-EX38/3 · giữ giỏ trên máy là chọn có chủ ý: lưu đúng giỏ đó', async ({ page }) => {
+    const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
+    await editThenLeave(page);
+    s.codes = ['bs1-6', 'bs1-7', 'bs1-32'];
+    await page.goto('/gv/ra-de/thu-vien?de=S1');
+    await page.getByTestId('dt-tray-keep').click();
+    await openTray(page);
+    await expect(page.getByTestId('dt-name')).toHaveValue('Sửa ở máy này');
+    await page.getByTestId('dt-create').click();
+    await expect(page).toHaveURL(/\/gv\/ra-de\/S1$/);
+    expect(writes(s).map((c) => c.body)).toEqual([expect.objectContaining({ name: 'Sửa ở máy này', questions: ['bs1-6', 'bs1-7'] })]);
+  });
+
+  test('SOAT-EX38/3 · đề đổi trong lúc màn đang mở: bấm lưu thì hỏi, chưa ghi đè', async ({ page }) => {
+    const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
+    await page.goto('/gv/ra-de/thu-vien?de=S1');
+    await openTray(page);
+    await expect(page.getByTestId('dt-name')).toHaveValue('Đ-TV');
+    s.codes = ['bs1-6', 'bs1-7', 'bs1-32'];
+    await page.getByTestId('dt-create').click();
+    // tờ giỏ trên điện thoại đóng theo giỏ, câu hỏi hiện ngay trên màn
+    await expect(page.getByTestId('dt-tray-conflict')).toBeVisible();
+    expect(writes(s)).toEqual([]);
+  });
+
+  const asStudent = (page: Page) =>
+    page.addInitScript(() => sessionStorage.setItem('geo.e1.me', JSON.stringify({ role: 'STUDENT', userId: 'u2', displayName: 'An' })));
+
+  test('K-GEOEX39 · học sinh vào đường của thầy cô: về trang của em kèm câu báo, không gọi API đề', async ({ page }) => {
+    const s = await mock(page);
+    await asStudent(page);
+    for (const path of ['/gv/ra-de/thu-vien', '/gv/bai-co-cham']) {
+      await page.goto(path);
+      await expect(page).toHaveURL(/\/hs\/bai-cua-em$/);
+      await expect(page.getByTestId('shell-denied')).toHaveText('Bạn không có quyền thực hiện thao tác này.');
+    }
+    expect(s.calls.filter((c) => c.path.startsWith('/api/exam'))).toEqual([]);
+    await noSideScroll(page);
+  });
+
+  test('K-GEOEX39 · máy dùng chung: còn phiên học sinh vẫn mở được màn đăng nhập của thầy cô', async ({ page }) => {
+    await mock(page);
+    await asStudent(page);
+    await page.goto('/gv/dang-nhap');
+    await expect(page.getByTestId('e1-teacher-login-code')).toBeVisible();
+    await expect(page.getByTestId('shell-denied')).toHaveCount(0);
   });
 }
