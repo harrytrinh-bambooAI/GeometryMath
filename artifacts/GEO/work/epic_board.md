@@ -1,4 +1,4 @@
-Phiên bản: v0.2 · 2026-11-26 (thêm 15 dòng S2-E1…S3-E6, T-261126-08; v0.1 22/11 chưa có dòng phiên bản)
+Phiên bản: v0.3 · 2026-12-31 (thêm 15 dòng S2-E1…S3-E6, T-261126-08; v0.1 22/11 chưa có dòng phiên bản)
 # Epic board — GEO
 
 > Updated at every step and shown in every notification to the user (Q6). **Deferred:** tạo story ngoài MVP (REQ-GEO-51…54); thiết kế gói `architecture/` (ARCH, chạy song song); khung mã Java (`app/`). Stage của PO: "R2 locked" nghĩa là phần của PO (bản đồ story) xong; BA và QC còn lại.
@@ -27,8 +27,10 @@ Phiên bản: v0.2 · 2026-11-26 (thêm 15 dòng S2-E1…S3-E6, T-261126-08; v0.
 | S3-E4 Tổng quan giáo viên và thông báo | R2 locked (PO, chờ R3 gate 16); AC, TC chưa làm | 3 (US-S3E4-01…03) | 0 | 0 | 1 (Q9) | PO-65 | 26-11-2026 |
 | S3-E5 An toàn tối thiểu | R2 locked (PO, chờ R3 gate 16); AC, TC chưa làm | 4 (US-S3E5-01…04) | 0 | 0 | 1 (Q8) | PO-61, 64 | 26-11-2026 |
 | S3-E6 Chữa bài, xuất, lưu trữ (P1) | R2 locked (PO, chờ R3 gate 16); AC, TC chưa làm | 3 (US-S3E6-01…03) | 0 | 0 | 1 (Q2) | PO-65 | 26-11-2026 |
+| ĐỀ THI bản 1 (epic A, B, D, E, F của `dethi/KE-HOACH.md`) | Harry duyệt 31/12; đang viết mã | 12 (US-DT-…) | 81 bản 1 / 102 | 0 | 0 | PO-86; DT-1…10; Q1–Q10 | 31-12-2026 |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
 | v0.2 | 2026-11-26 | Thêm 15 dòng S2-E1…S3-E6 (R2 khóa PO, chờ R3) | runner-T-261126-08 (PO) |
+| v0.3 | 2026-12-31 | Thêm dòng ĐỀ THI bản 1 | Jarvis |
