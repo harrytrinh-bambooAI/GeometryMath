@@ -1,10 +1,49 @@
-# Thử bài tự học do AI mô tả, bằng AI thật (12 bài + 3 bài đối chứng)
-Phiên bản: v1.00 · 2026-12-31 · (Tester) Helen · thẻ K-GEOH3D76
+# Thử bài tự học do AI mô tả (v1.01: thử lại sau bản vá, bằng AI giả lập)
+Phiên bản: v1.01 · 2026-12-31 · (Tester) Helen · thẻ K-GEOH3D79
 
-**Chưa mở phần này cho em được.** Hình thì tốt: 12/12 bài AI dựng được và đúng đề.
-Vướng: có đề đọc thẳng được đáp số khi lời giải còn khoá (X1: góc hai mặt hiện 59°), vì máy chủ gửi danh sách ẩn **rỗng** (cả `ask:unknown` cũng không).
-Thiếu 1 (bắt buộc): đề dựng theo mẫu mà AI không khai được đại lượng hỏi thì phải ẩn hết (`ask:unknown`). Gặp 3/8 lần dựng theo mẫu (B05, B11, X1).
-Thiếu 2 (PO chốt): đề tỉ số đoán trúng được bằng "Chia tỉ lệ" (B09); lăng trụ B06 đọc được chiều cao máy chủ định giấu. Nên sửa thêm: bài toạ độ do AI cho khoá cả số đề cho; băng cảnh báo che đỉnh D′ (B07).
+**Chưa mở phần này cho em.** Lượt này có **0 lượt AI thật** dựng được hình: khoá AI trả HTTP 401 ở cả 5 lần gọi; 0 USD.
+**Đã chứng minh bằng AI giả lập** (mã `94cc7d19`): AI không khai đại lượng hỏi thì khoá hết, nên X1 không còn đọc ra 59°; B06 không còn đọc thẳng chiều cao 13; B09 và đề tỉ số không báo "đó là…".
+**Còn lộ 1 (mới):** B06, lấy trung điểm AA′ rồi đo thì hiện "AM = 6,5" (3 thao tác, nhân đôi ra chiều cao đang giấu).
+**Còn lộ 2:** AI khai **sai loại** đại lượng hỏi (đề hỏi góc mà khai khoảng cách) thì X1 lại hiện "59°". AI thật có khai sai không thì chưa biết.
+**Còn phải thử:** AI thật (đủ 16 lượt, cần khoá còn hạn), WebKit, khổ iPad, băng cảnh báo 390/768/1280, mở lời giải thì số đo hiện lại.
+
+## A. Cách thử lượt này (v1.01)
+- Bản chép `94cc7d19`, cụm dữ liệu riêng (54397/6457/8557/5557), Chromium 1280×850, học sinh thử.
+- **AI giả lập:** một máy chủ nhỏ tại máy đóng vai API AI (đặt qua `GEO_AI_BASE_URL`, khoá giả). Nó trả bản dựng theo hành vi AI thật đã thấy ở v1.00 (mẫu hình, tham số, danh sách ẩn). Máy chủ và web của mình chạy mã thật. Đề tỉ số thể tích: bản dựng do em tự viết.
+- Lượt giả lập cho kết quả cố định, nên mỗi đề dựng một lần. Nó **không** đo được việc AI thật trả khác nhau giữa các lần.
+- Lỗi của em: 5 lượt gọi AI thật (X1 dựng 5 lần, đều 401) chạy liền trong một vòng lặp, **vượt mức "thử lại tối đa 2 lần"** của brief. Sau đó không gọi thêm.
+
+## B. Bảng lượt (AI giả lập) và so trước / sau
+"Trước" là v1.00 (AI thật, mã `5b6d9d82`). "Sau" là lượt này.
+| Bài | Máy chủ gửi (sau) | Đường cũ đã thử lại | Đường mới | Trước → sau | Chặn? |
+|---|---|---|---|---|---|
+| X1 góc hai mặt | `ask:unknown` | chọn (SBC) và đáy, "Góc hai mặt"; góc SMO | "Nhị diện"; đo OM, SO, SM; hình chiếu O lên (SBC) rồi đo OH; thiết diện (SOM); bảng "Hình"; góc SMO ở Khám phá | đọc được 59° (1 thao tác) → kín ở mọi đường đã thử | không |
+| B05 thể tích chóp | `ask:unknown` | đo SO; bảng "Hình" | "Cầu của khối" (mới mở bảng chọn, chưa đo) | SO = 5 hiện → kín | không |
+| B06 lăng trụ | `len:AA′,BB′,CC′`, `vol:*` | khoảng cách A′→(ABC) | A′B′–AB; A′→AB; trung điểm AA′ và BB′ rồi đo nửa đoạn | 13 hiện → kín; **nửa đoạn hiện 6,5** | **có**: 3 thao tác, dưới ngưỡng 5 |
+| B09 tỉ số AI/AG | `ask:unknown` | "Chia tỉ lệ" 3:1 từ A | 1:3 từ G; hai lần "Trung điểm" trên AG; đo AI, AG | báo "đó là I" → không báo, đo kín | không chặn theo PO-89; điểm mới vẫn rơi đè lên I, **nhìn bằng mắt là thấy** (đã chấp nhận "so bằng mắt", PO xem lại) |
+| B11 trụ | `len:OO′`, `ask:unknown` | đo OO′, MM′ | trung điểm OO′ rồi đo nửa trục; bảng "Hình" | kín → kín | không |
+| X2 khoảng cách O→(SBC) | `dpp:O\|SBC` | (v1.00 chưa bấm) | hình chiếu O rồi đo OH; O→(SBC); A→(SBC); O→SM | kín ở cả bốn | không |
+| X3 góc SB và đáy | `alp:`, bốn `ang:` | (v1.00 chưa bấm) | góc SBO; đo SO, OB | góc kín; SO = 5, OB = 4,24 hiện (phải tự tính arctan) | không chặn: độ dài vẫn hiện theo luật PO-56 |
+| T1 tỉ số thể tích (mới, đáp số 1/6) | `ask:unknown` | | đo SP, SC; "Chia tỉ lệ" 1:2; giao điểm SC với (AMN); "Cắt theo mặt này"; bảng "Hình" | mọi số kín, không báo "đó là P"; điểm mới đè lên P, nhìn thấy | như B09 |
+| X1 biến thể: AI khai sai loại | `dpp:O\|SBC` | "Góc hai mặt" | | **hiện 59°** (1 thao tác, 1 lần xoay) | **có**, nếu AI thật khai như vậy |
+
+Ở cả 16 lượt brief đòi: **chưa lượt nào chạy bằng AI thật**. X1 5 lần, B06, B09, B11, B05 mỗi bài 2 lần: chỉ có một lần giả lập mỗi bài.
+
+## C. Chưa chạy
+- WebKit và khổ iPad cho X1, B09.
+- Băng "Hình này do AI dựng" ở 390, 768, 1280: chưa đo. Ảnh Chromium 1280 (B09, T1) thấy băng nằm ngoài khung hình. Ca e2e của Dev có đo ba khổ, em không chạy lại.
+- Mở lời giải rồi số đo hiện lại.
+- B06 khoảng cách hai mặt đáy (không chạm chọn được mặt dưới), B09 "Giao điểm" AG với (MCD) (không chọn được mặt), B05 đo trên đáy.
+
+## D. Lỗi và cách tái hiện (lượt này)
+1. **B06 nửa đoạn đang giấu.** Đề B06, "Làm bài trên hình", chạm cạnh AA′ → "Trung điểm" (M) → "Đo dài" → chạm A, M. Màn hiện "AM = 6,5". BB′ cũng vậy. Ảnh `helen-h79/shots/B06-nua.png`. Gợi ý (Dev FE): đoạn nằm trên đoạn đang giấu thì cũng giấu.
+2. **AI khai sai loại đại lượng hỏi.** Máy chủ tin `asked` của AI. Đề X1 mà `asked` là khoảng cách O→(SBC) thì góc ((SBC),(ABCD)) hiện 59°. Gợi ý (PO): bài tự học AI mô tả thì khoá mọi số đo tới khi mở lời giải, không phụ thuộc AI khai gì.
+
+Ảnh (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen-h79/shots/`. Log khớp `sk-ant-`: 0 dòng.
+
+---
+
+# Phần v1.00 (lượt thử đầu, AI thật, giữ nguyên)
 
 ## 1. Cách thử
 - App tại commit `5b6d9d82`, bản chép riêng, cụm dữ liệu riêng (54392/6452/8552/5552), AI thật `claude-sonnet-5-6`, cờ `geo.h3d` bật, Chromium 1280×850, bản web có móc `__geoScene` (chỉ để biết toạ độ chạm và chữ số đo).
@@ -93,4 +132,5 @@ Mỗi đề chỉ dựng một lần (AI có thể trả khác ở lần sau, k�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-31 | Thử lại sau bản vá bằng AI giả lập (AI thật trả 401); thêm hai đường còn lộ | (Tester) Helen |
 | v1.00 | 2026-12-31 | Lượt thử đầu với AI thật: 12 bài + 3 bài đối chứng | (Tester) Helen |
