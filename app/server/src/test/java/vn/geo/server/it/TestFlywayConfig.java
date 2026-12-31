@@ -1,6 +1,8 @@
 package vn.geo.server.it;
 
+import org.flywaydb.core.Flyway;
 import org.springframework.boot.flyway.autoconfigure.FlywayMigrationStrategy;
+import org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import vn.geo.server.it.e1.AbstractE1IT;
@@ -13,14 +15,9 @@ import vn.geo.server.it.e1.AbstractE1IT;
 public class TestFlywayConfig {
 
   @Bean
-  FlywayMigrationStrategy cleanThenMigrate() {
+  FlywayMigrationStrategy cleanThenMigrate(JdbcConnectionDetails db) {
     return flyway -> {
-      String url;
-      try (var c = flyway.getConfiguration().getDataSource().getConnection()) {
-        url = c.getMetaData().getURL();
-      } catch (java.sql.SQLException e) {
-        throw new IllegalStateException(e);
-      }
+      String url = db.getJdbcUrl();
       // Cổng theo GEO_PG_PORT (mặc định 54329) để nhiều worktree chạy song song, mỗi cái cụm riêng.
       String port = System.getenv().getOrDefault("GEO_PG_PORT", "54329");
       String expected = "jdbc:postgresql://127.0.0.1:" + port + "/geo_test";
@@ -28,8 +25,15 @@ public class TestFlywayConfig {
         throw new IllegalStateException(
             "Từ chối xóa dữ liệu: IT chỉ được chạy trên geo_test@" + port + ", nhận: " + url);
       }
-      flyway.clean();
-      flyway.migrate();
+      // Kết nối riêng, ngoài nhóm của ứng dụng: trần giờ lớp kiểm đặt cho nhóm (vd. để không
+      // 1 giây) sẽ cắt giao dịch khoá của Flyway, để lại schema dở và lớp sau đỏ theo (K-GEOEX20).
+      Flyway own =
+          Flyway.configure()
+              .configuration(flyway.getConfiguration())
+              .dataSource(url, db.getUsername(), db.getPassword())
+              .load();
+      own.clean();
+      own.migrate();
       // ngữ cảnh Spring mới xóa cả dữ liệu vàng mà lớp trước đã nạp: lớp sau phải nạp lại
       AbstractE1IT.forgetSeed();
     };
