@@ -148,21 +148,22 @@ class LibrarySetIT extends AbstractQuizIT {
   }
 
   @Test
-  @DisplayName("A01-SC5, A03-SC1: tổng 2.191, số loại theo lý do, 20 câu, không đáp án")
+  @DisplayName("A01-SC5, A03-SC1: tổng 2.188, số loại theo lý do, 20 câu, không đáp án")
   void listsUsableQuestions() throws Exception {
     var r = send("GET", LIST, as("GV-1"), null);
     JsonNode list = ok(r, 200);
     assertThat(r.headers().firstValue("Cache-Control").orElse("")).contains("no-store");
     assertThat(list.path("loaded").booleanValue()).isTrue();
-    assertThat(list.path("total").asInt()).isEqualTo(2191);
+    assertThat(list.path("total").asInt()).isEqualTo(2188);
     JsonNode usable = list.path("usable");
-    assertThat(usable.path("total").asInt()).isEqualTo(2191);
-    assertThat(usable.path("tn4").asInt()).isEqualTo(1523);
+    assertThat(usable.path("total").asInt()).isEqualTo(2188);
+    assertThat(usable.path("tn4").asInt()).isEqualTo(1520);
     assertThat(usable.path("dung-sai").asInt()).isEqualTo(319);
     assertThat(usable.path("tra-loi-ngan").asInt()).isEqualTo(349);
     JsonNode rejected = list.path("rejected");
-    // PO-142 (luật "minh hoạ" trong ngoặc) bớt đúng hai câu: ck5-o57 (ĐS), l11d5-83 (TLN)
-    assertThat(rejected.path("figure").asInt()).isEqualTo(501);
+    // PO-142 (luật "minh hoạ" trong ngoặc) bớt đúng hai câu: ck5-o57 (ĐS), l11d5-83 (TLN);
+    // PO-151 (chữ trỏ số hình) bớt thêm ba câu TN: oxd5-48, oxd5-58, oxd5-70
+    assertThat(rejected.path("figure").asInt()).isEqualTo(504);
     assertThat(rejected.path("mismatch").asInt()).isEqualTo(66);
     assertThat(rejected.path("structure").asInt()).isZero();
     // TC-DT-022, PO-90: đáp án câu văn thì loại (script mục 6 chưa trừ câu này nên còn ghi 2.194)
@@ -189,7 +190,7 @@ class LibrarySetIT extends AbstractQuizIT {
                     + " AND dt_ai_answer"))
         .isEqualTo(194);
     var tn = ok(send("GET", LIST + "?type=tn4&limit=1", as("GV-1"), null), 200);
-    assertThat(tn.path("total").asInt()).isEqualTo(1523);
+    assertThat(tn.path("total").asInt()).isEqualTo(1520);
     JsonNode options = tn.path("items").path(0).path("options");
     assertThat(options.size()).isEqualTo(4);
     assertThat(options.path(0).path("key").asString()).isEqualTo("A");
@@ -778,7 +779,8 @@ class LibrarySetIT extends AbstractQuizIT {
   @Test
   @DisplayName("A03-FC3, FC4, FC5: câu chỉ vào hình minh hoạ rời danh sách sau khi nạp lại kho")
   void excludesIllustrationMentions() throws Exception {
-    for (String code : List.of("ck5-o57", "l11d5-83", "t4-ct2-c16")) {
+    for (String code :
+        List.of("ck5-o57", "l11d5-83", "t4-ct2-c16", "oxd5-48", "oxd5-58", "oxd5-70")) {
       assertThat(sql("SELECT dt_reject FROM lego_item WHERE code = '" + code + "'"))
           .as(code)
           .isEqualTo("figure");

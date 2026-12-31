@@ -1,5 +1,5 @@
 # API làm đề (bản mock 1): giao đề, em thấy bài, bắt đầu làm
-Phiên bản: v1.08 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX45 · đề nháp thư viện có `version` (409 MSG-DT-48), đọc đề có `cau[].can_hinh`, luật tên đề / tên bài (PO-141, 142, 146). Bản trước: thẻ K-GEOEX36 · thư viện và đề nháp thư viện (mục 3f), lời giải ở kết quả của em (mục 3h) đã có mã; migration là V900. Trước đó (K-GEOEX35): chấm Đúng / Sai (mục 3g); (K-GEOEX23): kết quả (mục 3e). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
+Phiên bản: v1.09 · 2026-12-31 · (Dev BE) Justin · thẻ K-GEOEX52 · luật hình theo PO-151, số kho 2.188 sửa trong ví dụ (V15). Bản trước: thẻ K-GEOEX45 · đề nháp thư viện có `version` (409 MSG-DT-48), đọc đề có `cau[].can_hinh`, luật tên đề / tên bài (PO-141, 142, 146). Bản trước: thẻ K-GEOEX36 · thư viện và đề nháp thư viện (mục 3f), lời giải ở kết quả của em (mục 3h) đã có mã; migration là V900. Trước đó (K-GEOEX35): chấm Đúng / Sai (mục 3g); (K-GEOEX23): kết quả (mục 3e). Ví dụ ở mục 5 chép từ lần chạy thật trên máy chủ thử (lát B8).
 
 ## 1. Chung
 - Công tắc `geo.dethi.quiz.enabled` (biến `GEO_DETHI_QUIZ_ENABLED`), mặc định tắt. Tắt: mọi đường dưới đây trả 404 (riêng ba đường `/api/exams/{id}`, `/approve`, `/replace` ở mục 3f không theo công tắc).
@@ -188,8 +188,8 @@ Tham số (đều tuỳ chọn): `type` (`tn4` | `dung-sai` | `tra-loi-ngan`), `
 
 `items[]`: `code` (string), `type`, `topic?` (`{"code","name"}`), `sourceLabel`, `stem`, `options` [{`key` A–D, `text`}] (`tn4`, đã bỏ tiền tố "A. ") hoặc `statements` [{`key` a–d, `text`}] (`dung-sai`), `aiAnswer`, `aiSolution` (boolean). Mức độ: không có trường, màn ghi "mức: chưa gắn". Lọc không ra gì: 200, `total` 0, `items` [] (MSG-DT-38 do web hiện).
 ```json
-{"loaded":true,"total":351,"usable":{"total":2193,"tn4":1523,"dung-sai":320,"tra-loi-ngan":350},
- "rejected":{"figure":499,"mismatch":66,"structure":0,"noAnswer":1},
+{"loaded":true,"total":349,"usable":{"total":2188,"tn4":1520,"dung-sai":319,"tra-loi-ngan":349},
+ "rejected":{"figure":504,"mismatch":66,"structure":0,"noAnswer":1},
  "topics":[{"code":"M1","name":"…"}],
  "items":[{"code":"bs1-32","type":"tra-loi-ngan","topic":{"code":"M1","name":"…"},"sourceLabel":"…","stem":"…","aiAnswer":false,"aiSolution":false}],
  "nextCursor":"bs1-32"}
@@ -278,9 +278,9 @@ T3, T4, T5, T7 cùng khoá dòng `exam_set` (`FOR UPDATE`): sau giờ duyệt n�
 ### T8. "Thay câu"
 Đề thư viện nháp: 409 MSG-DT-41 (`source` / `LIBRARY`), công tắc bật hay tắt. Đề đã duyệt: giữ 409 đang có "Bộ đề đã duyệt, không thay câu được.". Đề ngân hàng: không đổi.
 
-Giao đề thư viện: `POST /api/v1/teacher/quizzes` như mục 2. Lọc thư viện (L1) và `HAS_FIGURE` dùng CHUNG một luật (`content.api.FigureMention`: `includegraphics`, `tikzpicture`, `<svg`, `<img`, `![`, "hình vẽ / bên / dưới / trên / sau", "hình (ảnh) minh hoạ / minh họa sơ đồ", "(hình (ảnh) minh hoạ / minh họa)" trong ngoặc; "hình minh hoạ cho …" không tính; riêng "hình nào trong các hình sau" không tính), nên câu qua lọc không bị `HAS_FIGURE`.
+Giao đề thư viện: `POST /api/v1/teacher/quizzes` như mục 2. Lọc thư viện (L1) và `HAS_FIGURE` dùng CHUNG một luật (`content.api.FigureMention`: `includegraphics`, `tikzpicture`, `<svg`, `<img`, `![`, "hình vẽ / bên / dưới / trên / sau", "hình (ảnh) minh hoạ / minh họa sơ đồ", "(hình (ảnh) minh hoạ / minh họa)" trong ngoặc; theo PO-151 thêm "(xem hình)" và "(xem hình (ảnh) minh hoạ)" trong ngoặc, "xem / quan sát / như / theo [trong, ở] hình (ảnh) minh hoạ", trỏ số hình ("(Hình 77)", "(xem Hình 2.15)", "xem / quan sát / như / trong / ở / theo [các] Hình 9"), "Hình 2.53 minh hoạ / mô tả / mô phỏng"; "hình minh hoạ cho …" và "(Đề thi minh họa lần 3)" không tính; riêng "hình nào trong các hình sau" không tính), nên câu qua lọc không bị `HAS_FIGURE`.
 
-Bổ sung khi làm mã: đường dẫn `{code}` không nằm trong đề trả 404 sau khi đã kiểm 409; khoá lạ trong `points` trả 400, `field` = `points.<khoá>`; T7 và T8 khoá dòng bộ đề cho cả đề ngân hàng; xuất DOCX / PDF đề thư viện chạy được (không có tiêu đề "Phần"). Kho hiện tại dùng được **2.193** câu (TN 1.523, ĐS 320, TLN 350), không phải 2.194 như A03-SC1: `ck5-o33` có đáp án là câu văn nên bị loại (PO-90). Theo lý do đầu tiên L1 → L4: hình 499, lệch 66, không đáp án 1.
+Bổ sung khi làm mã: đường dẫn `{code}` không nằm trong đề trả 404 sau khi đã kiểm 409; khoá lạ trong `points` trả 400, `field` = `points.<khoá>`; T7 và T8 khoá dòng bộ đề cho cả đề ngân hàng; xuất DOCX / PDF đề thư viện chạy được (không có tiêu đề "Phần"). Kho hiện tại dùng được **2.188** câu (TN 1.520, ĐS 319, TLN 349), không phải 2.194 như A03-SC1: `ck5-o33` có đáp án là câu văn nên bị loại (PO-90). Theo lý do đầu tiên L1 → L4: hình 504, lệch 66, không đáp án 1.
 
 ## 3g. Chấm Đúng / Sai từng câu trả lời ngắn (lát B12)
 `PUT /api/v1/teacher/quizzes/{id}/students/{studentId}/questions/{questionId}/grade` · thầy cô chủ bài giao · thân `{"correct": true}` (boolean, bắt buộc, không trường khác). Trả 200 **nguyên** dạng `GET …/{id}/results`, đã tính lại. Chấm được trước và sau giờ công bố; bấm lại thì quyết định sau cùng thắng; gửi lại đúng quyết định đang có: 200, không ghi thêm.
@@ -544,6 +544,7 @@ Bắt đầu trước giờ mở, trả 409
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.09 | 2026-12-31 | PO-151: luật "câu cần hình" thêm "(xem hình …)", "xem / như … hình minh hoạ", chữ trỏ số hình; kho dùng được 2.188 (TN 1.520, ĐS 319, TLN 349; loại 571, hình 504); sửa ví dụ T1 và đoạn số kho (V15). Không đổi trường API, không thêm migration | (Dev BE) Justin |
 | v1.08 | 2026-12-31 | PO-141 `version` (T2–T7, T3 gửi kèm, 409 MSG-DT-48); PO-142 `can_hinh` và luật "minh hoạ"; PO-146 luật tên; chấm (3g): thân hỏng JSON xét vai và chủ bài trước 400. Không thêm migration | (Dev BE) Justin |
 | v1.07 | 2026-12-31 | Mục 3f, 3h đã có mã (B2–B4, B4b); migration thư viện là V900, bản 2 lùi sang V901; một luật hình chung cho lọc thư viện và `HAS_FIGURE` | (Dev BE) Justin |
 | v1.06 | 2026-12-31 | Mục 3g đã có mã (B12, V899); ghi rõ quyết định gắn với đúng chữ đã chấm, phản hồi của em không có `autoMark` / `graded` | (Dev BE) Justin |
