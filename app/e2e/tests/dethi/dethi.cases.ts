@@ -1,5 +1,5 @@
 /**
- * K-GEOEX12 · đề thi bản 1 với DỮ LIỆU GIẢ đúng API-M1 v1.00 (chặn mọi /api bằng page.route, không cần máy chủ Java).
+ * K-GEOEX12 · đề thi bản 1 với DỮ LIỆU GIẢ đúng API-M1 v1.01 (chặn mọi /api bằng page.route, không cần máy chủ Java).
  * Phần cần lưu / nộp thật (B02 SC3, SC4, FC1) chỉ kiểm màn hình: chờ B9.
  * Cùng bộ ca chạy ở ui-chromium, ui-webkit (take.ui.spec.ts) và ui-iphone (take.iphone.spec.ts).
  */
@@ -59,7 +59,7 @@ async function mock(page: Page, patch: Partial<Mock> = {}): Promise<Mock> {
       if (rq.method() === 'GET') return json({ items: given });
       const body = rq.postDataJSON() as Record<string, unknown>;
       if (state.shared && !body.confirmSharedPaper)
-        return json({ code: 'CONFLICT', message: 'Đề này đang giao cho lớp 11B-thử.', details: [{ field: 'confirmSharedPaper', issue: 'SHARED_PAPER' }] }, 409);
+        return json({ code: 'CONFLICT', message: 'Đề này đang giao cho lớp 11B-thử.', details: [{ field: 'confirmSharedPaper', message: 'SHARED_PAPER' }] }, 409);
       const quiz = { ...body, id: 'G1', title: 'Đề Đ-1', className: '11A-thử', examCode: '101', releaseAt: hours(9), questionCount: 5, totalPoints: 10 };
       given.push(quiz);
       return json(quiz, 201);

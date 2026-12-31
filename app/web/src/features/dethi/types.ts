@@ -1,4 +1,4 @@
-/** Đề thi bản 1: kiểu dữ liệu theo `artifacts/GEO/work/dethi/API-M1.md` v1.00. Thêm loại câu / trạng thái thì `tsc` đỏ ở logic.ts. */
+/** Đề thi bản 1: kiểu dữ liệu theo `artifacts/GEO/work/dethi/API-M1.md` v1.01. Thêm loại câu / trạng thái thì `tsc` đỏ ở logic.ts. */
 export type QuizStatus = 'not_open' | 'open' | 'in_progress' | 'time_up' | 'submitted' | 'missed';
 
 export interface QuizSummary {

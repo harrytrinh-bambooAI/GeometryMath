@@ -97,8 +97,7 @@ export function AssignPage() {
       const field = issue ? FIELD[issue] : undefined;
       if (issue === 'confirmSharedPaper') setShared((e as ApiError).message);
       else if (field && (e as ApiError).status === 400) {
-        const detail = (e as ApiError).details[0] as { issue?: string };
-        setFieldError({ [field]: detail.issue ?? (e as ApiError).message });
+        setFieldError({ [field]: (e as ApiError).details[0]?.message ?? (e as ApiError).message });
       } else setError(e);
     } finally {
       setBusy(false);
