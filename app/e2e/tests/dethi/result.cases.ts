@@ -241,7 +241,7 @@ export function resultCases() {
   });
 
   test('MSG-DT-23, 24 · đề có câu tự luận, câu cần hình: cảnh báo kèm số câu; không mã nào giao được thì ẩn "Giao cho lớp"', async ({ page }) => {
-    const bad = [bankQ(1, 'tn4'), bankQ(2, 'tu-luan'), bankQ(3, 'tn4', 'Cho hình vẽ bên.')];
+    const bad = [bankQ(1, 'tn4'), bankQ(2, 'tu-luan'), { ...bankQ(3, 'tn4', 'Cho hình vẽ bên.'), can_hinh: true }];
     const server = await mock(page, { set: bankSet('approved', bad) });
     await page.goto('/gv/ra-de/E1');
     const warn = page.getByTestId('dt-paper-warn');
