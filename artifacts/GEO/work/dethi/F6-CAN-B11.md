@@ -1,7 +1,9 @@
 # F6 cần gì ở máy chủ (B11): kết quả và chấm câu chờ
-Phiên bản: v1.00 · 2026-12-31 · (Dev FE) Hank · thẻ K-GEOEX21
+Phiên bản: v1.01 · 2026-12-31 · (Dev FE) Hank · thẻ K-GEOEX21
 
 Màn đã dựng (`app/web/src/features/dethi/`) theo hình dạng dưới đây, mới chạy với dữ liệu giả trong ca e2e. Đây là **đề nghị**: tên trường đổi được, báo lại thì FE chỉ sửa `api.ts` và `types.ts`. Theo luật chung API-M1 (mục 1: giờ, dạng lỗi, `value` ở mục 3b).
+
+**v1.01:** B11, B12 đã có mã theo `API-M1.md` v1.06 (mục 3e, 3g) và màn đã nối thật (K-GEOEX37); tệp này từ nay chỉ để tra lịch sử. Máy chủ còn chưa trả `solution`, `solutionSource`, `aiAnswer` (mục 3h).
 
 ## 1. Ba đường
 | Đường | Ai | Việc |
@@ -56,4 +58,5 @@ FE chỉ gọi đường của em khi `GET …/quizzes/{id}` cho `status` = `sub
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 2026-12-31 | Ghi đã nối thật, ba trường còn thiếu | (Dev FE) Hank |
 | v1.00 | 2026-12-31 | Bản đầu: ba đường, trường, mã lỗi | (Dev FE) Hank |
