@@ -1,5 +1,5 @@
 # Bản mock 1: đề trắc nghiệm từ kho, giao, em làm trên app, máy chấm
-Phiên bản: v1.14 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7, K-GEOEX9, K-GEOEX18, K-GEOEX24, K-GEOEX26, K-GEOEX28, K-GEOEX30, K-GEOEX40, K-GEOEX42, K-GEOEX43 · nguồn: `KE-HOACH.md` v1.04, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
+Phiên bản: v1.15 · 2026-12-31 · (BA) Celine, (PO) Mia · thẻ K-GEOEX3, K-GEOEX4, K-GEOEX5, K-GEOEX7, K-GEOEX9, K-GEOEX18, K-GEOEX24, K-GEOEX26, K-GEOEX28, K-GEOEX30, K-GEOEX40, K-GEOEX42, K-GEOEX43 · nguồn: `KE-HOACH.md` v1.04, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), `HIEN-TRANG.md` v1.00, mục 9 (PO Mia), đọc mã (không chạy app) · PO nhận đủ 12 story, phạm vi bản 1 ở mục 9 · chưa được Harry duyệt, chưa viết mã
 
 ## 0. Đọc trước
 - **Phạm vi bản 1 theo mục 9.** Mục 2 tả đủ story; chỗ nào khác mục 9 (tiêu chí "Để sau", nút, ô nhập đi kèm) thì mục 9 thắng, Dev không làm ở bản 1.
@@ -136,7 +136,7 @@ Tiêu chí khoá phiên bản đề nháp thư viện (PO-141) và giỏ giữ t
 - **Thêm:** lập đề không ma trận (thư viện; `matrix_code` đặt giá trị riêng, Dev xác nhận); đề làm bài trên app có một mã: không khoá ở API tạo đề (màn `/gv/ra-de` đang cho 1–8 mã, giữ nguyên), chỉ buộc chọn một mã lúc giao; duyệt phải khoá dòng đề để "Thay câu" và "Duyệt" bấm cùng lúc không đổi được đề đã duyệt (ca thử của A02-SC3); loại ma trận `CK2-L11` khỏi M1 (có 2 câu tự luận).
 
 ### US-DT-A03 · Lọc câu không dùng được, ghi nguồn
-**Luồng chính:** kho chỉ trả câu qua bốn luật loại; số loại theo lý do đếm mỗi câu một lần, theo lý do đầu tiên khớp theo thứ tự (cả L1 trước L2; bảng mục 6 tách L1 theo cách đo nên số từng lý do có thể khác, tổng không đổi): (L1) đề cần hình: `has_figure = true` (có hay không có tệp hình), hoặc `has_figure = false` mà chữ đề / ý / phương án có "hình vẽ", "hình bên" hay "hình minh hoạ sơ đồ" (chữ "hình minh hoạ" đơn thuần không tính; từ PO-142 nhận cả "minh hoạ" và "minh họa" ở cụm "hình (ảnh) minh hoạ sơ đồ", và cụm trong ngoặc "(hình minh hoạ)", "(hình ảnh minh hoạ)"); (L2) đáp án lệch, đề tự mâu thuẫn hoặc cờ `nghi-dap-an-nguon-sai`, `de-mau-thuan`, `nhieu-dap-an`, `de-thieu-du-kien`, `khong-giai-duoc`, `can-hinh`; (L3) TN ≠ 4 phương án, ĐS ≠ 4 ý; (L4) không có đáp án máy đọc được.
+**Luồng chính:** kho chỉ trả câu qua bốn luật loại; số loại theo lý do đếm mỗi câu một lần, theo lý do đầu tiên khớp theo thứ tự (cả L1 trước L2; bảng mục 6 tách L1 theo cách đo nên số từng lý do có thể khác, tổng không đổi): (L1) đề cần hình: `has_figure = true` (có hay không có tệp hình), hoặc `has_figure = false` mà chữ đề / ý / phương án có "hình vẽ", "hình bên" hay "hình minh hoạ sơ đồ" (chữ "hình minh hoạ" đơn thuần không tính; từ PO-142 nhận cả "minh hoạ" và "minh họa" ở cụm "hình (ảnh) minh hoạ sơ đồ", và cụm trong ngoặc "(hình minh hoạ)", "(hình ảnh minh hoạ)"; từ PO-151 thêm "(xem hình …)", "xem / như … hình minh hoạ" và chữ trỏ số hình "(Hình 77)", "trong Hình 9", "Hình 2.53 minh hoạ / mô tả / mô phỏng"); (L2) đáp án lệch, đề tự mâu thuẫn hoặc cờ `nghi-dap-an-nguon-sai`, `de-mau-thuan`, `nhieu-dap-an`, `de-thieu-du-kien`, `khong-giai-duoc`, `can-hinh`; (L3) TN ≠ 4 phương án, ĐS ≠ 4 ý; (L4) không có đáp án máy đọc được.
 **Luồng lỗi:** tệp so đáp án / lời giải chưa nạp → không coi là "sạch": nguồn thư viện đóng.
 - **A03-SC1** Given thư viện đã nạp; When mở nguồn "Thư viện"; Then đầu danh sách ghi số câu bị loại theo từng lý do, và số còn dùng được bằng số của lần nạp kho mới nhất từ tệp trong git (`LibrarySetIT`; hiện 2.193 = TN 1.523, ĐS 320, TLN 350); số dùng được + tổng số bị loại theo lý do = 2.759. Luật lọc đổi (PO-142) thì lấy số mới và nêu mã câu bị bớt / thêm (PO-145). Script mục 6 không phải số để đối chiếu.
 - **A03-SC2** Given câu có lời giải hoặc đáp án AI; When duyệt đề hoặc xem lời giải sau công bố; Then có nhãn "AI soạn".
@@ -150,6 +150,7 @@ Tiêu chí cờ `can_hinh` (PO-142). Một nguồn luật duy nhất ở máy ch
 - **A03-FC3** (hai cách viết; PO-142; MSG-DT-24) Given câu có "hình minh họa sơ đồ", "hình ảnh minh hoạ sơ đồ" hoặc "hình ảnh minh họa sơ đồ"; When nạp kho; Then không vào số dùng được (lý do hình); câu như vậy đã nằm trong đề thì `can_hinh` = true và giao bị từ chối 409 MSG-DT-24.
 - **A03-FC4** (cụm trong ngoặc; PO-142; MSG-DT-24) Given câu có "(hình minh hoạ)", "(hình minh họa)", "(hình ảnh minh hoạ)" hoặc "(hình ảnh minh họa)"; When nạp kho, đọc đề, giao; Then như FC3.
 - **A03-FC5** (đổi luật, nạp lại; PO-142; MSG-DT-24, 39) Given kho đã nạp theo luật cũ, một đề nháp đang giữ câu nay bị coi là cần hình; When nạp lại kho; Then câu đó không còn trong danh sách lọc, thêm mới bị MSG-DT-39, số dùng được và số loại theo lý do khớp lần nạp mới (có thể giảm); đề nháp vẫn giữ câu (PO-102), `can_hinh` = true, giao bị 409 MSG-DT-24.
+- **A03-FC6** (trỏ tới hình; PO-151; MSG-DT-24) Given câu có "(xem hình minh họa)", "(xem hình)", "(Hình 77)", "trong Hình 9" hoặc "Hình 2.53 minh họa …"; When nạp kho, đọc đề, giao; Then như FC3.
 - **Dữ liệu:** `has_figure`, `figure_file`, cờ lời giải, `solutions/COMPARE.jsonl` (trạng thái `lech`), `choices`, `parts`.
 - **Dùng lại:** `LegoStepSolutions.blocksAnswer`, `answerMatch` (`LegoAnswerMatch`), nhãn nguồn `origin`, `source_label`.
 - **Thêm:** bộ lọc L1–L4 ở máy chủ (không lọc ở web). Kho không cho app đọc hàng loạt đáp án và cờ lời giải, nên ba cột "dùng được / lý do loại / đáp án do AI" **tính lúc nạp kho**: có đổi cơ sở dữ liệu (V897) và phải nạp lại kho. "Đáp án lệch" cũng tính lúc nạp, không dựa vào `solutions/COMPARE.jsonl` (chưa vào git). L2 cần đủ 6 cờ, `blocksAnswer` hiện chỉ chặn 3. phát tệp hình để M2 (KE-HOACH Q1).
@@ -549,6 +550,7 @@ Xem `KE-HOACH.md` mục 7 (v1.04): mỗi tiêu chí "Bản 1" nằm ở ít nh�
 | Web hỏi khi giỏ lệch bản máy chủ | PO-141, PO-143 | A02-SC16…SC22 |
 | Chặn vai ở `/gv/*`, câu báo MSG-03 | PO-143 | A02-FC17, SC23 |
 | Cờ `can_hinh`, một nguồn luật hình | PO-142 | A03-SC4, SC5, SC6, FC3, FC4, FC5 |
+| Chữ trỏ tới hình | PO-151 | A03-FC6 |
 
 Đếm mới ở v1.08: A01 4, A02 15, F04 2, tổng 21. Đếm mới ở v1.12: A02 16, A03 6, tổng 22.
 
@@ -565,6 +567,7 @@ Giả định của PO, chủ đầu tư ghi đè được. DQ-12 chốt ở v1.
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.15 | 2026-12-31 | Mở rộng luật câu cần hình (PO-151): thêm vào L1 và tiêu chí A03-FC6 | (PO) Mia |
 | v1.14 | 2026-12-31 | Thêm MSG-DT-51 ("Bỏ câu" bị lệch ở màn duyệt, PO-148); A02-FC5 ghi câu khi tên bài giao quá 120 (PO-149). "Bài có chấm" không áp PO-146 ở bản 1 (PO-150) | (PO) Mia |
 | v1.13 | 2026-12-31 | Nhận 22 tiêu chí PO-141…143 vào Bản 1, chốt DQ-12 (PO-144, A02-SC16); số thư viện theo lần nạp kho (PO-145: A01-SC5, A03-SC1, mục 6); cách đếm tên (PO-146) và phút `15.0` (PO-147) ở A02-FC5 | (PO) Mia |
 | v1.12 | 2026-12-31 | Tiêu chí cho PO-141…143: A02-SC13…SC23, FC13…FC17 (khoá `version`, giỏ lệch, chặn vai `/gv`); A03-SC4…SC6, FC3…FC5 (cờ `can_hinh`); thêm dòng MSG-03; sửa câu L1 ở A03; bảng phủ 145 tiêu chí; câu mở DQ-12 | (BA) Celine |
