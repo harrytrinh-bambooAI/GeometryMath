@@ -1,4 +1,9 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 31/12/2026 17:2x
+- Verify trọn bản sạch 002f3e2f (16:44): đơn vị 704/704; tích hợp 558 ca, 16 sai + 196 lỗi DÂY CHUYỀN từ LegoImportTimeoutIT (PG cắt kết nối idle-in-transaction 16:43:23) → K-GEOEX20 Ben gỡ (cổng 55449/6509). CHƯA đẩy nhánh.
+- XONG: K-GEOEX17 Alice (TC-M1 127 ca, phủ 81/81), K-GEOEX18 Mia (PO-92…96), K-GEOH3D80 Mason (PO-91 ở web, viewer 483/483, web-build xanh).
+- ĐANG CHẠY: K-GEOEX16 Hank (+PO-96), K-GEOEX19 Justin (B9, PO-93/95, C13; cổng 55459/6519), K-GEOEX20 Ben, K-GEOH3D81 Mia (PO-97: API bài AI khi còn khoá).
+
 ## CẬP NHẬT 31/12/2026 16:2x
 - Máy đã khởi động lại (H-37 xong). Đang chạy: trọn verify máy chủ trên bản sạch 002f3e2f (tmp/jv-1231/full.sh, cổng 55439/6499, log full-h2.log); K-GEOH3D80 Mason (PO-91), K-GEOEX16 Hank (F5 + nút PO-88). Kế: verify xong → giao Justin làm nốt B9 + chạy lại 3 lớp IT; e2e dethi/s2e3/s5e3/h3d; xanh thì đóng thẻ, đẩy nhánh. Khoá vẫn 401: không gọi AI.
 - Video demo: chỉ còn bản final ở `Video/` (gốc dự án); worktree h3d-fe đã xoá (nhánh giữ).
