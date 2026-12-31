@@ -1,4 +1,8 @@
 # PROGRESS · GeometryMath (GEO) · cập nhật 31/12/2026 14:11
+## CẬP NHẬT 31/12/2026 16:2x
+- Máy đã khởi động lại (H-37 xong). Đang chạy: trọn verify máy chủ trên bản sạch 002f3e2f (tmp/jv-1231/full.sh, cổng 55439/6499, log full-h2.log); K-GEOH3D80 Mason (PO-91), K-GEOEX16 Hank (F5 + nút PO-88). Kế: verify xong → giao Justin làm nốt B9 + chạy lại 3 lớp IT; e2e dethi/s2e3/s5e3/h3d; xanh thì đóng thẻ, đẩy nhánh. Khoá vẫn 401: không gọi AI.
+- Video demo: chỉ còn bản final ở `Video/` (gốc dự án); worktree h3d-fe đã xoá (nhánh giữ).
+
 ## LÀM TIẾP TỪ ĐÂY · 31/12/2026 14:11 (dừng để Harry khởi động lại máy, H-37)
 - Vì sao dừng: bộ nhớ tràn 59/60 GB (coreaudiod 39 GB, fseventsd 35 GB), đĩa có lúc còn 732 MB; kiểm máy chủ quá giờ hàng loạt (L-44). KHOÁ API cũ báo 401: không gọi AI tới khi Harry báo đã đổi (H-35).
 - KIỂM trên 94cc7d19 (bản sạch, phiên chính tự chạy): đơn vị 537/538 (1 bỏ qua), web 724/724 + dựng bản, bộ xem 476/476, tích hợp nhóm đề thi 29/29. Nhóm 2: 57 ca, 10 lỗi quá giờ; nhóm 3: 115 ca, 8 lỗi chưa soát; nhóm Lego, s2, s3, s5 CHƯA chạy. CHƯA đẩy nhánh (đã đẩy tới b0bd9ed4).
