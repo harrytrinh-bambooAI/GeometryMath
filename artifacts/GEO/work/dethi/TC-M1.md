@@ -1,5 +1,5 @@
 # Ca thử bản 1: đề trắc nghiệm từ kho, giao, làm, chấm
-Phiên bản: v1.04 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-GEOEX29, K-GEOEX30, K-GEOEX41 · nguồn: `M1-STORY.md` v1.10, `KE-HOACH.md` v1.04, `API-M1.md` v1.07, `SOAT-EX38.md` v1.00, `UX-DE-THI.md` v1.04, PO-DEC/PO-86, PO-88, PO-90, PO-92…PO-103, PO-135…PO-140 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
+Phiên bản: v1.05 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-GEOEX29, K-GEOEX30, K-GEOEX41, K-GEOEX44 · nguồn: `M1-STORY.md` v1.12, `KE-HOACH.md` v1.04, `API-M1.md` v1.07, `SOAT-EX38.md` v1.00, `UX-DE-THI.md` v1.04, PO-DEC/PO-86, PO-88, PO-90, PO-92…PO-103, PO-135…PO-143 (PO thắng khi vênh) · chỉ thiết kế, chưa chạy ca nào · chưa được QC lead duyệt
 
 ## 0. Cách đọc và chuẩn bị chung
 - Kiểm phủ: `python3 artifacts/GEO/work/dethi/tools/phu_tc.py` (thêm `--ghi` để viết lại bảng phủ ở mục 4).
@@ -82,7 +82,7 @@ Phiên bản: v1.04 · 2026-12-31 · (QC) Alice, (PO) Mia · thẻ K-GEOEX17, K-
 
 ### 1c. Giới hạn của PO-135…140, ba phát hiện SOAT-EX38, nâng cấp từ V899 (v1.04)
 Dùng đề `Đ-TV` của mục 1b. Câu "Đọc mã: đoán …" là dự đoán khi đọc mã, không phải kết quả chạy; Mong đợi mới là chuẩn chấm.
-PO-141 (`version` của đề nháp) và PO-142 (cờ `can_hinh`) vào story v1.11 sau khi soạn mục này, chưa có tiêu chí nên chưa có ca; TC-DT-242…244 dùng chữ MSG-DT-48…50.
+Tiêu chí của PO-141…143 có từ story v1.12: ca ở mục 1d; TC-DT-242…244, 247 gắn thêm mã tiêu chí mới.
 
 **Số 0 đuôi, kiểu số, tên 120 ký tự, 50 câu**
 
@@ -113,16 +113,66 @@ PO-141 (`version` của đề nháp) và PO-142 (cờ `can_hinh`) vào story v1.
 |---|---|---|---|---|---|---|
 | TC-DT-240 | A01-SC1, F04-FC3 | TB | Công tắc làm đề bật, máy chủ chưa có API thư viện (trả 404): mở `/gv/ra-de`; rồi gõ thẳng `/gv/ra-de/thu-vien` | giả lập 404 cho `GET /api/exam/library/questions`; 390 và 1280 | Nút "Thư viện" mờ, bấm không đi đâu, cạnh nút ghi "Tính năng chưa bật"; mở thẳng: trang "Tính năng chưa bật" có "‹ Ra đề" về được màn ma trận | E2E: dethi "SOAT-EX38/2" |
 | TC-DT-241 | A01-SC1 | TB | Hỏi kho bị lỗi tạm rồi bấm "Thử lại" | đứt mạng; rồi máy chủ trả 500, 503 | Nút "Thư viện" mờ kèm câu báo lỗi và "Thử lại" (không ghi "Tính năng chưa bật"); hết lỗi bấm "Thử lại" thì nút mở, câu báo mất; nguồn "Ngân hàng" dùng được suốt | E2E: dethi "SOAT-EX38/2" (một phần: đứt mạng) |
-| TC-DT-242 | A02-SC8 | Cao | Hai máy GV-1: máy A mở `?de=<id>`, đổi giỏ, rời màn; máy B thêm 1 câu và lưu; máy A mở lại, chọn "Dùng bản trên máy chủ" | đề nháp 2 câu → máy B 3 câu | Máy A thấy câu hỏi đề đã sửa nơi khác (số câu giỏ 2, máy chủ 3), chưa gửi yêu cầu ghi nào; chọn xong giỏ đúng 3 câu và tên theo máy chủ; đề trên máy chủ không đổi | E2E: dethi "SOAT-EX38/3" |
-| TC-DT-243 | A02-SC8 | TB | Như TC-DT-242 nhưng chọn "Giữ giỏ trên máy" rồi "Lưu đề nháp" | như trên | Chỉ ghi sau khi thầy chọn và bấm lưu; đề đúng bằng giỏ máy A (2 câu, tên máy A); không hỏi lại lần nữa cho cùng bản máy chủ | E2E: dethi "SOAT-EX38/3" |
-| TC-DT-244 | A02-SC8 | Cao | Máy A đang mở màn chọn câu (chưa rời); máy B lưu thay đổi; máy A bấm "Lưu đề nháp"; lặp với máy B chỉ đổi phút, chỉ đổi điểm, chỉ đổi tên | đề Đ-TV nháp | Cả bốn: máy A hiện câu hỏi, 0 yêu cầu `PUT`, bản của máy B còn nguyên | E2E: dethi "SOAT-EX38/3" (một phần: đổi câu) |
+| TC-DT-242 | A02-SC8, A02-SC17, A02-SC21 | Cao | Hai máy GV-1: máy A mở `?de=<id>`, đổi giỏ, rời màn; máy B thêm 1 câu và lưu; máy A mở lại, chọn "Dùng bản trên máy chủ" | đề nháp 2 câu → máy B 3 câu | Máy A thấy câu hỏi đề đã sửa nơi khác (số câu giỏ 2, máy chủ 3), chưa gửi yêu cầu ghi nào; chọn xong giỏ đúng 3 câu và tên theo máy chủ; đề trên máy chủ không đổi | E2E: dethi "SOAT-EX38/3" |
+| TC-DT-243 | A02-SC8, A02-SC18 | TB | Như TC-DT-242 nhưng chọn "Giữ giỏ trên máy" rồi "Lưu đề nháp" | như trên | Chỉ ghi sau khi thầy chọn và bấm lưu; đề đúng bằng giỏ máy A (2 câu, tên máy A); không hỏi lại lần nữa cho cùng bản máy chủ | E2E: dethi "SOAT-EX38/3" |
+| TC-DT-244 | A02-SC8, A02-SC16 | Cao | Máy A đang mở màn chọn câu (chưa rời); máy B lưu thay đổi; máy A bấm "Lưu đề nháp"; lặp với máy B chỉ đổi phút, chỉ đổi điểm, chỉ đổi tên | đề Đ-TV nháp | Cả bốn: máy A hiện câu hỏi, không ghi đè (không gửi `PUT`, hoặc gửi và nhận 409 MSG-DT-48), bản của máy B còn nguyên | E2E: dethi "SOAT-EX38/3" (một phần: đổi câu) |
 | TC-DT-245 | A02-FC8 | Cao | Máy A có giỏ chưa lưu của đề; máy B duyệt đề; (a) A mở lại `?de=<id>`; (b) A đang mở sẵn rồi bấm "Lưu đề nháp" | đề Đ-TV tổng 10 | (a) chuyển tới `/gv/ra-de/<id>`, giỏ cũ bị bỏ; (b) báo "Bộ đề đã duyệt, không sửa được." (MSG-DT-42); cả hai: đề đã duyệt không đổi |  |
 | TC-DT-246 | A02-SC8 | TB | Có đề nháp S1, S2: mở `?de=S1` sửa giỏ, không lưu, chuyển sang `?de=S2` (mạng chậm), bấm lưu ngay khi còn đang tải | S1 2 câu, S2 3 câu khác nhau | Trong lúc tải không hiện giỏ S1, không bấm lưu được; S2 hiện đúng câu của S2; S2 trên máy chủ không nhận câu nào của S1 |  |
-| TC-DT-247 | A01-FC4, A02-FC12 | Cao | HS-1 đã đăng nhập, gõ lần lượt các đường của thầy cô; theo dõi mạng | `/gv`, `/gv/ra-de`, `/gv/ra-de/thu-vien`, `/gv/ra-de/<id>`, `/gv/bai-co-cham`; 390 và 1280 | Mỗi đường về `/hs/bai-cua-em` kèm "Bạn không có quyền thực hiện thao tác này."; không chớp màn thầy cô; 0 yêu cầu `/api/exam…`; nút Lùi không kẹt vòng lặp | E2E: dethi "K-GEOEX39" (một phần) |
+| TC-DT-247 | A01-FC4, A02-FC12, A02-FC17 | Cao | HS-1 đã đăng nhập, gõ lần lượt các đường của thầy cô; theo dõi mạng | `/gv`, `/gv/ra-de`, `/gv/ra-de/thu-vien`, `/gv/ra-de/<id>`, `/gv/bai-co-cham`; 390 và 1280 | Mỗi đường về `/hs/bai-cua-em` kèm "Bạn không có quyền thực hiện thao tác này."; không chớp màn thầy cô; 0 yêu cầu `/api/exam…`; nút Lùi không kẹt vòng lặp | E2E: dethi "K-GEOEX39" (một phần) |
 | TC-DT-248 | A01-FC4 | TB | Máy dùng chung còn phiên HS-1: mở `/gv/dang-nhap`, đăng nhập GV-1, vào `/gv/ra-de` | phiên HS-1 còn hạn | Màn đăng nhập mở được, không câu báo từ chối; đăng nhập xong vào được màn ra đề, không bị đẩy về trang em | E2E: dethi "K-GEOEX39" (một phần) |
 | TC-DT-249 | A01-FC4, A02-FC12 | Cao | HS-1 sửa vai lưu trên trình duyệt thành giáo viên rồi mở `/gv/ra-de/thu-vien` và `/gv/ra-de/<id>` | `geo.e1.me.role` = `TEACHER`, token vẫn của HS-1 | Máy chủ trả 403 cho mọi gọi; không chữ đề, đáp án nào hiện hay có trong phản hồi (bắt bản sai: chỉ chặn ở web) |  |
 | TC-DT-250 | A03-SC1, F04-SC3 | Cao | CSDL dừng ở V899 có sẵn lớp, đề ngân hàng đã duyệt, bài đã nộp, quyết định chấm của thầy → khởi động bản mới; khởi động lại lần nữa | dựng bằng mã 762f2dff (trước V900) trên cụm riêng, rồi chạy mã mới cùng CSDL | Khởi động được cả hai lần, không báo "migration not applied"; `flyway_schema_history` thêm 900 `success`; `lego_item` có 3 cột `dt_*`; đề, bài, điểm, quyết định chấm y nguyên | `LibraryMigrationIT#upgradesFromV899` (một phần: không dữ liệu) |
 | TC-DT-251 | A03-SC1, A03-SC3 | Cao | Ngay sau nâng cấp của TC-DT-250, chưa nạp lại kho: mở nguồn "Thư viện" và tạo đề ngân hàng; rồi `make lego-import`, mở lại | CSDL đã có 3.650 câu từ trước | Trước khi nạp: API `loaded:false`, 0 câu, nút ghi "Kho chưa nạp", đề ngân hàng vẫn tạo được; sau khi nạp: `loaded:true`, số dùng được bằng CSDL trống nạp mới (xem V10 về 2.193 / 2.194) |  |
+
+### 1d. Khoá phiên bản, giỏ lệch, chặn vai, cờ cần hình (PO-141…143, story v1.12, v1.05)
+Dùng Đ-TV của mục 1b; "máy A", "máy B" là hai trình duyệt cùng GV-1. T2…T7: `API-M1.md` mục 3f. `version`, `can_hinh` chưa có trong `API-M1.md` v1.07: tên trường theo PO-141, PO-142. Từ v1.05, mọi ca cũ gọi T3 (mục 1b, 1c) gửi kèm `version` vừa đọc.
+
+**Khoá phiên bản đề nháp (API)**
+
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-252 | A02-SC13 | Cao | Tạo Đ-TV bằng T2; lưu bằng T3 gửi `version` = 1 với thân y nguyên; đọc T6; lưu tiếp `version` = 2 có đổi tên; đọc T6 | Đ-TV | T2: `version` = 1. Lưu không đổi gì: 200, `version` = 2, T6 cũng 2. Lưu lần hai: 200, 3 ở cả phản hồi và T6 (bắt bản sai: chỉ tăng khi nội dung đổi) |  |
+| TC-DT-253 | A02-SC14 | Cao | Đề `version` = 2: T4 câu X, đọc T6; T5 câu X, đọc T6; gọi T4 hai lần liền; rồi T3 gửi `version` = 2 | Đ-TV | Mọi phản hồi T4, T5, T6 trả `version` = 2; lưu sau đó 200, trả 3 |  |
+| TC-DT-254 | A02-SC15 | Cao | Máy A mở màn duyệt; máy B lưu đổi tên; máy A bấm "Duyệt"; theo dõi mạng | Đ-TV tổng 10, X, Y đã đánh dấu; tên máy B `Đ-TV bản B` | T7 không gửi `version`, 200; đề đã duyệt mang tên `Đ-TV bản B`; màn A sau duyệt hiện tên đó |  |
+| TC-DT-255 | A02-SC15, A02-FC2 | Cao | Máy A mở màn duyệt; máy B thêm câu Z đáp án AI (không đánh dấu), bỏ 1 câu tài liệu cùng loại, lưu; máy A bấm "Duyệt" | Đ-TV, X, Y đã đánh dấu | 409 MSG-DT-15 với n = 1, đề vẫn nháp; câu trên máy chủ là câu của máy B |  |
+| TC-DT-256 | A02-FC13 | Cao | Máy A và B cùng đọc `version` = 1; B lưu (đổi tên, phút, điểm, bỏ 1 câu, thêm 1 câu); A đánh dấu X trên bản mới; A gọi T3 `version` = 1 với gói cũ; đọc T6 | Đ-TV | 409 `CONFLICT`, `details[0]` = `version` / `STALE`, chữ đúng MSG-DT-48; tên, phút, câu, điểm là của B, dấu X còn nguyên người và giờ, `version` vẫn 2 |  |
+| TC-DT-257 | A02-FC14 | Cao | Đề `version` = 2, gọi T3 lần lượt với `version`: không gửi, `null`, `"2"`, `2.5`, `1`, `3`; đọc T6 sau mỗi lần; cuối cùng gửi số `2` | Đ-TV, gói có đổi tên để thấy nếu bị ghi | Sáu lần đầu: 409 `version` / `STALE` MSG-DT-48 (không 400, không 500), đề trùng nội dung cũ, `version` 2. Lần cuối: 200, `version` 3 |  |
+| TC-DT-258 | A02-FC14 | TB | Gọi T3 với `version` = `-1`, `0`, `true`, `[2]`, `{}`, `2147483648`, `"abc"` | đề `version` = 2 | Cả bảy: 409 như trên, không 400 / 500, đề không đổi (bắt bản sai: lỗi đọc JSON ra 400 trước khi so số) |  |
+| TC-DT-259 | A02-FC15 | Cao | T3 gửi `version` cũ + tên trống, lần lượt ở bốn tình huống: không token; công tắc làm đề tắt; token HS-1 (không có lượt mở); token GV-2 | đề Đ-TV `version` = 2 | Lần lượt 401; 404; 403; 404 "Không tìm thấy bộ đề.". Không lần nào trả MSG-DT-48 hay 37; đề không đổi |  |
+| TC-DT-260 | A02-FC15 | Cao | T3 gửi `version` cũ + tên trống trên: (a) đề thư viện đã duyệt; (b) đề ngân hàng đã duyệt; (c) đề ngân hàng còn nháp; (d) đề thư viện nháp | 4 đề của GV-1 | (a), (b): 409 MSG-DT-42; (c): 409 MSG-DT-43; (d): 409 MSG-DT-48. Không đề nào đổi |  |
+| TC-DT-261 | A02-FC15 | Cao | T3 gửi `version` ĐÚNG kèm lần lượt: tên trống; phút 0; 0 câu; câu `oxd5-61`; điểm 11. Đọc T6 sau mỗi lần; rồi lưu gói đúng với cùng số | đề `version` = 2 | Năm lần 400 đúng mã (MSG-DT-37, 32, 25, 39, 40), `version` vẫn 2 (bắt bản sai: tăng số trước khi kiểm thân); gói đúng: 200, `version` 3 |  |
+| TC-DT-262 | A02-FC16 | Cao | Hai T3 cùng gửi `version` = 1 đồng thời, gói A và gói B khác tên, phút, câu; lặp 50 lần, mỗi lần đề mới; đọc T6 | đề Đ-TV mới | Mỗi lần đúng một 200, một 409 MSG-DT-48; `version` = 2; nội dung trùng trọn vẹn gói được nhận, không trộn hai gói; 0 lần hai cái cùng 200, 0 lỗi 500 |  |
+
+**Giỏ giữ trên máy và chặn vai (web)**
+
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-263 | A02-SC16 | Cao | Máy A sửa giỏ (bỏ 1, thêm 2); máy B thêm 1 câu và lưu; A bấm "Lưu đề nháp"; theo dõi mạng; đọc T6 | Đ-TV 5 câu; giỏ A 6 câu; máy B 6 câu khác; 390 và 1280 | Máy A: hiện MSG-DT-48, "Giỏ trên máy: 6 câu · Bản trên máy chủ: 6 câu", hai nút "Dùng bản trên máy chủ" / "Giữ giỏ trên máy"; giỏ 6 câu còn nguyên; T6 vẫn là bản của B; web không tự gửi thêm `PUT` nào |  |
+| TC-DT-264 | A02-SC16 | Cao | Buộc đường 409 thật: chặn yêu cầu `PUT` của máy A giữa đường, cho máy B lưu xong rồi mới thả | đề Đ-TV (Playwright `route`) | Máy chủ trả 409 MSG-DT-48; web đọc lại đề (T6) rồi hiện hộp hỏi như trên, không chỉ hiện lỗi đỏ; giỏ còn nguyên (bắt bản sai: chỉ so trước khi lưu, không xử lý 409) |  |
+| TC-DT-265 | A02-SC17 | Cao | Đang hỏi: bấm "Dùng bản trên máy chủ"; sửa tên; "Lưu đề nháp" | máy B: 6 câu, tên, phút, điểm khác giỏ A | Giỏ đúng bản máy chủ (tên, phút, điểm, 6 câu); lần lưu gửi `version` của bản đó, 200, không hỏi lại |  |
+| TC-DT-266 | A02-SC18 | Cao | Đang hỏi: bấm "Giữ giỏ trên máy"; chờ 10 giây, theo dõi mạng; rồi "Lưu đề nháp" | như trên | Bấm giữ: giỏ y nguyên, 0 yêu cầu ghi. Bấm lưu: `PUT` gửi `version` mới nhất, 200, đề máy chủ đúng bằng giỏ A |  |
+| TC-DT-267 | A02-SC18 | Cao | Sau "Giữ giỏ trên máy", máy B lưu thêm một lần nữa; A bấm "Lưu đề nháp" | đề Đ-TV | Hỏi lại (MSG-DT-48, 49, 50, số câu theo bản mới), bản lần hai của B không bị đè (bắt bản sai: giữ giỏ = bỏ luôn kiểm số) |  |
+| TC-DT-268 | A02-SC19 | TB | Máy A sửa giỏ chưa lưu, rời sang màn khác rồi mở lại `?de=<id>`; không ai lưu nơi khác | giỏ ghi `version` = 1, máy chủ 1 | Hiện đúng giỏ đang sửa, không hộp hỏi; lưu được, 200 |  |
+| TC-DT-269 | A02-SC20 | TB | Máy A giữ giỏ (`version` 1); máy B lưu gói cho ra tên, phút, điểm, câu trùng giỏ A (thứ tự câu trong loại có thể khác); A mở lại, bấm "Lưu đề nháp" | giỏ 1, máy chủ 2 | Không hộp hỏi; lưu gửi `version` = 2, 200, đề `version` 3 |  |
+| TC-DT-270 | A02-SC21 | Cao | Máy A giữ giỏ (`version` 1); máy B thêm câu và lưu; A mở lại `?de=<id>`; theo dõi mạng | giỏ 5 câu, máy chủ 6 câu | Hiện MSG-DT-48, "Giỏ trên máy: 5 câu · Bản trên máy chủ: 6 câu", hai nút; 0 yêu cầu `POST` / `PUT`; đề máy chủ không đổi |  |
+| TC-DT-271 | A02-SC21 | TB | Như trên nhưng máy B chỉ đổi một thứ mỗi lượt: tên; phút; điểm một loại; đổi 1 câu giữ nguyên số câu | bốn lượt | Cả bốn đều hỏi (bắt bản sai: chỉ so số câu) |  |
+| TC-DT-272 | A02-SC22 | Cao | Xoá trường `version` trong giỏ `geo.dt.tray:<GV>:<đề>` ở sessionStorage rồi mở lại: (a) giỏ trùng đề máy chủ; (b) giỏ khác tên, phút, điểm hoặc câu (mỗi thứ một lượt) | giỏ kiểu cũ | (a) không hỏi, lưu gửi `version` máy chủ, 200; (b) hỏi MSG-DT-48, 49, 50, chưa ghi gì; không màn trắng hay lỗi vì giỏ thiếu trường |  |
+| TC-DT-273 | A02-SC16, A02-SC20 | TB | DQ-12 (mặc định BA, TẠM): máy A và B sửa giống hệt nhau; B lưu trước; A bấm "Lưu đề nháp"; rồi bấm lần nữa | cùng tên, phút, điểm, câu | Lần 1: không hộp hỏi, web không tự gửi lại, đề không ghi thêm (`version` 2). Lần 2: gửi `version` 2, 200. PO chốt khác DQ-12 thì sửa ca này |  |
+| TC-DT-274 | A02-FC17 | Cao | HS-1: bấm liên kết, gõ địa chỉ và tải lại trang ở các đường thầy cô; sau đó mở `/gv/dang-nhap`, `/gv/dang-ky`, `/gv/khoi-phuc` | `/gv/kho-de`, `/gv/lop-hoc`, `/gv/cham/<id>`, `/gv/cai-dat`, `/gv/ra-de?x=1`, `/gv/ra-de/` | Đường cần đăng nhập thầy cô: về `/hs/bai-cua-em` kèm đúng MSG-03. Ba đường đăng nhập / đăng ký / khôi phục: mở được, không câu báo |  |
+| TC-DT-275 | A02-SC23 | Cao | Đăng nhập HS-1, xoá `geo.e1.me` (còn token), mở `/gv/ra-de`; theo dõi mạng. Làm lại với GV-1 | chưa rõ vai | Không bị chuyển sang `/hs/...` vì đoán vai. HS-1: gọi API đề trả 403 MSG-03, không chữ đề, đáp án trên màn và trong phản hồi. GV-1: màn ra đề dùng bình thường |  |
+
+**Cờ cần hình**
+
+| Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
+|---|---|---|---|---|---|---|
+| TC-DT-276 | A03-SC4 | Cao | GV-1 đọc T6 một đề ngân hàng và một đề thư viện; đề thử có câu nhắc hình lần lượt ở chữ đề, ở một ý ĐS, ở một phương án TN; soát bản lưu trong CSDL | kho thử chép riêng | Mọi phần tử `cau[]` có `can_hinh` kiểu boolean; đúng ba câu nhắc hình = true, còn lại false; CSDL không lưu cờ (bắt bản sai: chỉ đọc chữ đề) |  |
+| TC-DT-277 | A03-SC4 | TB | Đề tạo trước bản mới, giữ câu nhắc "hình ảnh minh họa sơ đồ": đọc T6 sau khi lên bản mới, không lưu lại đề | đề cũ | `can_hinh` = true ngay (tính lúc đọc) |  |
+| TC-DT-278 | A03-SC5 | Cao | Mở màn duyệt đề đã duyệt; rồi giả phản hồi T6: câu 2 chữ thường mang `can_hinh` = true, câu 3 chữ "hình vẽ" mang false; `grep -c "hình (vẽ" app/web/src/features/dethi/paper.ts` | Playwright `route` | Cảnh báo "Bản này chưa phát được hình. Đề có câu cần hình: câu 2." (đề thật); với phản hồi giả chỉ nêu câu 2, không nêu câu 3; grep ra 0 |  |
+| TC-DT-279 | A03-SC6 | Cao | Nạp kho có câu chữ "Hình minh hoạ cho bài toán thực tế." (thêm bản "minh họa"); lọc; tạo đề; duyệt; giao; HS-1 làm | kho thử chép riêng, không dấu hiệu hình khác | Câu có trong danh sách lọc, `can_hinh` = false, không cảnh báo, giao 201, em thấy câu |  |
+| TC-DT-280 | A03-FC3 | Cao | Nạp kho có 3 câu viết "hình minh họa sơ đồ", "hình ảnh minh hoạ sơ đồ", "hình ảnh minh họa sơ đồ" (một câu để cụm ở ý, một câu viết hoa đầu câu); lọc, thêm bằng API | kho thử chép riêng | Cả ba không có trong danh sách, thêm: 400 MSG-DT-39; tính vào số loại lý do hình |  |
+| TC-DT-281 | A03-FC3 | Cao | Đề đã duyệt đang giữ từng câu trên: đọc T6, mở màn duyệt, giao | 3 cách viết | `can_hinh` = true; giao 409 MSG-DT-24 nêu đúng câu; không sinh bài giao |  |
+| TC-DT-282 | A03-FC4 | Cao | Nạp kho; lọc và thêm bằng API các câu có cụm trong ngoặc; soát cả bốn cách viết | `ck5-o57` "(Hình minh hoạ)", `l11d5-83` "(Hình minh họa)", `t4-ct2-c16` "(hình ảnh minh hoạ)", kho thử "(hình ảnh minh họa)" | Không câu nào trong danh sách; thêm: 400 MSG-DT-39; đề đang giữ: `can_hinh` = true, giao 409 MSG-DT-24 |  |
+| TC-DT-283 | A03-FC5 | Cao | Kho nạp bằng mã 743195a2 (luật cũ), tạo đề nháp giữ `ck5-o57`, `l11d5-83`; chạy mã mới, `make lego-import`; lọc; tạo đề mới chứa hai câu; mở đề cũ, lưu nguyên, duyệt, giao | cụm riêng | Hai câu biến khỏi danh sách; thêm mới 400 MSG-DT-39; số dùng được giảm đúng bằng số câu mới bị loại và cộng với các số lý do vẫn đủ tổng kho; đề cũ vẫn giữ hai câu, lưu được, `can_hinh` = true, duyệt được, giao 409 MSG-DT-24 |  |
 
 ## 2. Q1: giao đề, làm bài, giờ và mất mạng (B01–B03)
 | Mã | Tiêu chí | Ưu tiên | Bước | Dữ liệu | Mong đợi (đo được) | Ca tự động |
@@ -272,7 +322,7 @@ PO-141 (`version` của đề nháp) và PO-142 (cờ `can_hinh`) vào story v1.
 | A01-SC5 | 1 | TC-DT-061 |
 | A01-SC6 | 1 | TC-DT-062, TC-DT-063 |
 | A02-FC1 | 1 | TC-DT-012 |
-| A02-FC2 | 1 | TC-DT-013, TC-DT-014 |
+| A02-FC2 | 1 | TC-DT-013, TC-DT-014, TC-DT-255 |
 | A02-FC3 | 2 | TC-DT-203 |
 | A02-FC4 | 2 | TC-DT-204 |
 | A02-FC5 | 1 | TC-DT-079, TC-DT-080, TC-DT-081, TC-DT-082, TC-DT-083, TC-DT-222, TC-DT-223, TC-DT-224, TC-DT-225, TC-DT-226, TC-DT-229, TC-DT-230, TC-DT-231, TC-DT-232, TC-DT-233, TC-DT-236, TC-DT-237, TC-DT-238, TC-DT-239 |
@@ -283,6 +333,11 @@ PO-141 (`version` của đề nháp) và PO-142 (cờ `can_hinh`) vào story v1.
 | A02-FC10 | 1 | TC-DT-092, TC-DT-093 |
 | A02-FC11 | 1 | TC-DT-094, TC-DT-095 |
 | A02-FC12 | 1 | TC-DT-096, TC-DT-097, TC-DT-247, TC-DT-249 |
+| A02-FC13 | 1 | TC-DT-256 |
+| A02-FC14 | 1 | TC-DT-257, TC-DT-258 |
+| A02-FC15 | 1 | TC-DT-259, TC-DT-260, TC-DT-261 |
+| A02-FC16 | 1 | TC-DT-262 |
+| A02-FC17 | 1 | TC-DT-247, TC-DT-274 |
 | A02-SC1 | 2 | TC-DT-201 |
 | A02-SC2 | 2 | TC-DT-202 |
 | A02-SC3 | 1 | TC-DT-008, TC-DT-009, TC-DT-227 |
@@ -295,11 +350,28 @@ PO-141 (`version` của đề nháp) và PO-142 (cờ `can_hinh`) vào story v1.
 | A02-SC10 | 1 | TC-DT-075 |
 | A02-SC11 | 1 | TC-DT-076, TC-DT-077 |
 | A02-SC12 | 1 | TC-DT-078 |
+| A02-SC13 | 1 | TC-DT-252 |
+| A02-SC14 | 1 | TC-DT-253 |
+| A02-SC15 | 1 | TC-DT-254, TC-DT-255 |
+| A02-SC16 | 1 | TC-DT-244, TC-DT-263, TC-DT-264, TC-DT-273 |
+| A02-SC17 | 1 | TC-DT-242, TC-DT-265 |
+| A02-SC18 | 1 | TC-DT-243, TC-DT-266, TC-DT-267 |
+| A02-SC19 | 1 | TC-DT-268 |
+| A02-SC20 | 1 | TC-DT-269, TC-DT-273 |
+| A02-SC21 | 1 | TC-DT-242, TC-DT-270, TC-DT-271 |
+| A02-SC22 | 1 | TC-DT-272 |
+| A02-SC23 | 1 | TC-DT-275 |
 | A03-FC1 | 1 | TC-DT-018 |
 | A03-FC2 | 1 | TC-DT-019, TC-DT-020 |
+| A03-FC3 | 1 | TC-DT-280, TC-DT-281 |
+| A03-FC4 | 1 | TC-DT-282 |
+| A03-FC5 | 1 | TC-DT-283 |
 | A03-SC1 | 1 | TC-DT-015, TC-DT-021, TC-DT-022, TC-DT-250, TC-DT-251 |
 | A03-SC2 | 1 | TC-DT-016 |
 | A03-SC3 | 1 | TC-DT-017, TC-DT-251 |
+| A03-SC4 | 1 | TC-DT-276, TC-DT-277 |
+| A03-SC5 | 1 | TC-DT-278 |
+| A03-SC6 | 1 | TC-DT-279 |
 | B01-FC1 | 1 | TC-DT-033, TC-DT-034, TC-DT-035, TC-DT-036 |
 | B01-FC2 | 2 | TC-DT-207 |
 | B01-FC3 | 2 | TC-DT-208 |
@@ -438,10 +510,12 @@ Mã PO nằm ở `PO-DECISIONS.md`; mọi quyết định là giả định, đ�
 | V10 | Story v1.11 (A01-SC5, A03-SC1, mục 6) ghi dùng được 2.194 (TLN 351); `API-M1.md` v1.07 và `LibrarySetIT` ghi 2.193 (TLN 350, loại 566) | TC-DT-015, 017, 061 giữ 2.194 theo story | PO / BA chốt một số rồi QC sửa ba ca | chưa chốt |
 | V11 | "120 ký tự" đếm theo gì: web đếm đơn vị UTF-16, máy chủ thư viện đếm ký tự, giao bài đếm đơn vị UTF-16; chữ Việt dạng tổ hợp (dán từ macOS / iOS) đếm nhiều hơn chữ nhìn thấy | TC-DT-232, 234 đếm theo ký tự | PO chốt đếm theo ký tự sau khi chuẩn hoá NFC, ba chỗ như nhau | chưa chốt |
 | V12 | PO-139 nói điểm xét theo giá trị, chưa nói số phút viết `15.0` | chưa có ca cho số `15.0` | PO chốt: nhận (cùng luật xét theo giá trị, mã đang làm vậy) | chưa chốt |
+| V13 | PO-142 nhận thêm cụm trong ngoặc nên câu kho như `ck5-o57`, `l11d5-83` thành cần hình: số dùng được giảm, còn A03-SC1 (story v1.12) vẫn ghi 2.194 / TLN 351 | TC-DT-015, 017, 061 giữ số theo story; TC-DT-283 so theo phần chênh | PO / BA đếm lại sau khi Dev đổi luật, sửa A03-SC1 rồi QC sửa ba ca (gộp V10) | chưa chốt |
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.05 | 2026-12-31 | Mục 1d (TC-DT-252…283): 22 tiêu chí PO-141…143 và DQ-12; gắn tiêu chí mới cho TC-DT-242…244, 247; TC-DT-244 nhận cả đường 409; V13; bảng phủ sinh lại | (QC) Alice |
 | v1.04 | 2026-12-31 | Mục 1c (TC-DT-222…251): PO-135…140 còn thiếu, ba phát hiện SOAT-EX38, nâng cấp từ V899; mục 7 thêm V10…V12; bảng phủ sinh lại | (QC) Alice |
 | v1.03 | 2026-12-31 | Mục 7: cột "PO chốt" cho V1…V9 (PO-135…PO-140); chưa sửa ca | (PO) Mia |
 | v1.02 | 2026-12-31 | Mục 1b (TC-DT-061…097), TC-DT-166, 167 cho 21 tiêu chí đề nháp thư viện; sửa TC-DT-001, 015, 035, 054, 124, 143, 161 theo mục 6; mục 7 (V1…V9) | (QC) Alice |
