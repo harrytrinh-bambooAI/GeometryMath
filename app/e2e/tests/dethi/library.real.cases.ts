@@ -82,8 +82,9 @@ export function libraryRealOn() {
   test('A01 · liệt kê kho thật: số dùng được, câu bị loại, lọc, xem thêm, không khớp, không lộ đáp án', async ({ page, request }) => {
     const lan = await lanToken(request);
     const all = await listLib(request, lan, {});
-    expect(all.usable.total).toBe(2191);
+    // Số dùng được đổi theo luật lọc câu (PO-151…): lấy từ API, chỉ giữ tổng kho; số cụ thể do LibrarySetIT chốt.
     expect(all.usable.total + Object.values(all.rejected).reduce((a, b) => a + b, 0)).toBe(2759);
+    const usable = all.usable.total.toLocaleString('vi-VN');
     const raw = JSON.stringify(all.items);
     for (const key of ['"answer"', '"solution"', '"dap_an"', '"loi_giai"', '"correct"']) expect(raw).not.toContain(key);
     const student = await devToken(request, 'F-S3-020');
@@ -91,8 +92,8 @@ export function libraryRealOn() {
 
     await signIn(page, lan);
     await page.goto('/gv/ra-de/thu-vien');
-    await expect(page.getByTestId('dt-usable')).toContainText('2.191 câu dùng được');
-    await expect(page.getByTestId('dt-found')).toHaveText('Tìm thấy 2.191 câu');
+    await expect(page.getByTestId('dt-usable')).toContainText(`${usable} câu dùng được`);
+    await expect(page.getByTestId('dt-found')).toHaveText(`Tìm thấy ${usable} câu`);
     await expect(cards(page)).toHaveCount(20);
     await fits(page);
     await snap(page, '01-kho');
