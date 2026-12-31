@@ -155,11 +155,16 @@ public class QuizRepository {
         rs.getString(6),
         rs.getString(7),
         rs.getInt(8),
-        rs.getBigDecimal(9).stripTrailingZeros(),
+        plain(rs.getBigDecimal(9)),
         instant(rs, 10),
         instant(rs, 11),
         rs.getInt(12),
         instant(rs, 13));
+  }
+
+  /** Bỏ số 0 thừa mà không ra dạng mũ (10.000 → 10, không phải 1E+1). */
+  private static BigDecimal plain(BigDecimal v) {
+    return new BigDecimal(v.stripTrailingZeros().toPlainString());
   }
 
   static Instant instant(ResultSet rs, int col) throws SQLException {

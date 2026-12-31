@@ -31,7 +31,7 @@ class QuizAssignIT extends AbstractQuizIT {
     assertThat(q.path("dueAt").asString()).isEqualTo(due.toString());
     assertThat(q.path("durationMinutes").asInt()).isEqualTo(15);
     assertThat(q.path("questionCount").asInt()).isEqualTo(5);
-    assertThat(q.path("totalPoints").asDouble()).isEqualTo(10.0);
+    assertThat(r.body()).contains("\"totalPoints\":10}");
     var list = json(get(TEACHER_URL + "?classId=" + classId("11A-thử"), as("GV-1"))).path("items");
     assertThat(list.size()).isEqualTo(1);
     assertThat(list.path(0).path("id").asString()).isEqualTo(q.path("id").asString());
