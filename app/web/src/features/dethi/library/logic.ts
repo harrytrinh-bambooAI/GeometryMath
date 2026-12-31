@@ -20,6 +20,9 @@ export const MSG = {
   empty: 'Đề không có câu nào.',
   off: 'Tính năng chưa bật',
   noName: 'Nhập tên đề.',
+  // MSG-DT-51: "Bỏ câu" ở màn duyệt bị lệch `version` (PO-148); máy chủ vẫn trả chữ MSG-DT-48
+  removeStale:
+    'Đề này vừa được sửa ở nơi khác nên chưa bỏ được câu. Thầy cô xem lại đề (tải lại trang nếu chưa thấy bản mới) rồi bỏ câu nếu vẫn cần.',
   // MSG-DT-48…50: giỏ trên máy lệch bản máy chủ (PO-141)
   trayConflict: 'Đề này đã được sửa ở nơi khác sau khi giỏ được giữ trên máy. Thầy cô chọn bản muốn dùng.',
   trayCounts: (local: number, server: number) => `Giỏ trên máy: ${local} câu · Bản trên máy chủ: ${server} câu`,

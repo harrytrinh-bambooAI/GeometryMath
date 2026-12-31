@@ -509,14 +509,18 @@ export function libraryCases() {
     expect(await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('geo.dt.tray:')))).toEqual([]);
   });
 
-  test('PO-141 · "Bỏ câu" ở màn duyệt gửi version; đề đã đổi nơi khác thì đọc lại, không ghi đè', async ({ page }) => {
+  test('PO-141, PO-148 · "Bỏ câu" ở màn duyệt gửi version; đề đã đổi nơi khác thì đọc lại, báo MSG-DT-51, không ghi đè', async ({ page }) => {
     const s = await mock(page, { codes: ['bs1-6', 'bs1-7'] });
     await page.goto('/gv/ra-de/S1');
     await expect(page.getByTestId('dt-remove-bs1-7')).toBeVisible();
     otherSaved(s, { codes: ['bs1-6', 'bs1-7', 'bs1-32'] });
     await page.getByTestId('dt-remove-bs1-7').click();
     await expect(page.locator('[data-testid="s5e2-cau-list"] > li')).toHaveCount(3);
-    await expect(page.getByTestId('s5e2-error')).toContainText('Đề này đã được sửa ở nơi khác');
+    await expect(page.getByTestId('dt-blocked')).toHaveText(
+      'Đề này vừa được sửa ở nơi khác nên chưa bỏ được câu. Thầy cô xem lại đề (tải lại trang nếu chưa thấy bản mới) rồi bỏ câu nếu vẫn cần.',
+    );
+    await expect(page.getByTestId('s5e2-error')).toHaveCount(0);
+    expect(writes(s)).toHaveLength(1); // web không tự gửi lại
     await page.getByTestId('dt-remove-bs1-7').click();
     await expect(page.locator('[data-testid="s5e2-cau-list"] > li')).toHaveCount(2);
     expect(writes(s).map((c) => (c.body as { version: number }).version)).toEqual([1, 2]);

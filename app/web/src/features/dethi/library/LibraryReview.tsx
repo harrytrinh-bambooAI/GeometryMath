@@ -13,7 +13,7 @@ import { paperWarnings } from '../paper.ts';
 import { useMoreHint } from '../useMoreHint.ts';
 import { libraryApi } from './api.ts';
 import { Keys } from './Keys.tsx';
-import { approveMessages, MSG, TRAY_PREFIX } from './logic.ts';
+import { approveMessages, isStale, MSG, TRAY_PREFIX } from './logic.ts';
 import { useRailGap } from './useRailGap.ts';
 import './library.css';
 
@@ -58,7 +58,8 @@ export function LibraryReview({ set, onSet }: { set: ExamSetDto; onSet: (s: Exam
       // 409: trạng thái ở máy chủ đã khác (máy khác duyệt, còn câu chưa kiểm): đọc lại rồi mới ghép câu
       const fresh = e instanceof ApiError && e.status === 409 ? await examApi.get(set.id).catch(() => null) : null;
       if (fresh) onSet(fresh);
-      const why = what === 'approve' ? approveMessages(e, (fresh ?? set).uncheckedAi ?? 0) : [];
+      // chỉ "Bỏ câu" gửi `version` ở màn này (PO-148)
+      const why = isStale(e) ? [MSG.removeStale] : what === 'approve' ? approveMessages(e, (fresh ?? set).uncheckedAi ?? 0) : [];
       if (why.length) setBlocked(why);
       else setError(e);
     } finally {
