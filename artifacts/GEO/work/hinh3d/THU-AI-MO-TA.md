@@ -1,5 +1,34 @@
-# Thử bài tự học do AI mô tả (v1.03: đo thẻ số đề cho theo PO-156, AI thật, prompt a3)
-Phiên bản: v1.03 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX92
+# Thử bài tự học do AI mô tả (v1.04: đo lại B04, B11 sau PO-158, AI thật, prompt a4)
+Phiên bản: v1.04 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX97
+
+**Kết luận:** hai lỗi Thấp của v1.03 đã hết trong lượt đo này. **B04 đạt 3/3 lượt** (chỉ còn một thẻ "AB = 4", cùng "SA = 2√3"). **B11 đạt 3/3 lượt** (có "đường chéo = 10" và bán kính 3, không có h = 8). Mới đo 3 lượt mỗi bài, chưa đủ để nói AI sẽ luôn trả như vậy.
+
+## Q0. Cách đo (v1.04)
+- Bản chép `git archive 36953d33`, cụm riêng 55589/6649, máy chủ 8589, web 5589 (đã tắt, bản chép và dữ liệu đã xoá). AI thật `claude-sonnet-5-6`, profile dev, Chromium 1280×850, học sinh thử. Đề: đúng chữ B04, B11 của v1.03.
+- Không dùng trạm chuyển tiếp, không đổi `GEO_AI_BASE_URL`.
+- **Thẻ AI trả trước lọc: không đo** (`ai_call_log` không lưu thân phản hồi, máy chủ không ghi log phản hồi). Vì vậy không biết B04 đạt nhờ AI tự trả một thẻ (câu lệnh mới) hay nhờ máy chủ lọc thẻ lặp.
+- `ai_call_log`: 6 lượt `scene`, **prompt_version = a4**, đều `ok`.
+
+## Q1. Sáu lượt
+"POST = GET" so danh sách thẻ lúc dựng với lúc mở lại; cột "Trên màn" là chữ thẻ đọc từ trang mở lại.
+| Lượt | Thẻ máy chủ trả (POST) | POST = GET | Trên màn | Hình | Tiêu chí PO-158 | Token vào/ra · USD |
+|---|---|---|---|---|---|---|
+| B04-1 | AB = 4, SA = 2√3 | giống | như POST | toạ độ, đúng | Đạt | 2602/411 · 0,0106 |
+| B04-2 | AB = 4, SA = 2√3 | giống | như POST | toạ độ, đúng | Đạt | 2602/386 · 0,0043 |
+| B04-3 | AB = 4, SA = 2√3 | giống | như POST | toạ độ, đúng | Đạt | 2602/373 · 0,0042 |
+| B11-1 | r = 3, đường chéo = 10 | giống | như POST | trụ mẫu r = 3, h = 8 | Đạt | 2588/307 · 0,0035 |
+| B11-2 | bán kính đáy = 3, đường chéo = 10 | giống | như POST | trụ mẫu r = 3, h = 8 | Đạt (xem ghi chú) | 2588/409 · 0,0045 |
+| B11-3 | r = 3, đường chéo = 10 | giống | như POST | trụ mẫu r = 3, h = 8 | Đạt | 2588/380 · 0,0042 |
+
+- Ghi chú B11-2: nhãn là "bán kính đáy = 3" thay cho "r = 3" (chép đúng chữ trong đề). Em tính đạt vì đúng số, đúng đoạn OM. Nhãn của thẻ bán kính chưa ổn định giữa các lượt.
+- Cả 6 phản hồi có `ask:unknown`; không thẻ nào là đáp số hay số suy ra.
+- **Chưa chạy:** 14 bài còn lại với prompt a4 (câu lệnh đổi, chưa biết có làm thiếu thẻ ở bài khác không), ô "Đo dài" và thử lách, WebKit, iPad.
+
+Chi phí: **0,031 USD** (trần 0,2), 6 lượt gọi, token vào/ra 15 570 / 2 266. Dòng khớp khoá AI trong log và phản hồi ghi lại: 0. Ảnh, phản hồi, nhật ký lượt gọi (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen97/` (`shots/<lượt>-get.png`, `<lượt>.json`, `ai_call_log.txt`).
+
+---
+
+# Phần v1.03 (đo thẻ số đề cho theo PO-156, prompt a3, giữ nguyên)
 
 **Kết luận:** thẻ số đề cho đã có ở hình toạ độ (bug v1.02 hết). **27/28 số đề cho hiện đúng, 0 thẻ sai số, 0 thẻ lộ đáp số hay số suy ra, thiếu 1** (B11 đường chéo 10). Hình dựng đúng 16/16. Đúng trọn thẻ 14/16 bài (trượt B04 lặp thẻ, B11 thiếu thẻ). Mỗi đề chỉ dựng **một lần**.
 
@@ -246,6 +275,7 @@ Mỗi đề chỉ dựng một lần (AI có thể trả khác ở lần sau, k�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.04 | 2027-01-01 | Đo lại B04, B11 (PO-158, prompt a4) bằng AI thật trên `36953d33`: mỗi bài 3/3 lượt đạt; 0,031 USD | (Tester) Helen |
 | v1.03 | 2027-01-01 | Đo thẻ số đề cho (PO-156, prompt a3) bằng AI thật trên `cb37e957`: 27/28 số đúng, 0 sai, thiếu 1 (B11), B04 lặp 2 | (Tester) Helen |
 | v1.02 | 2027-01-01 | Thử lại 16 lượt bằng AI thật trên `3105ef08`: 16 Pass (8 Pass*), kết luận mở được | (Tester) Helen |
 | v1.01 | 2026-12-31 | Thử lại sau bản vá bằng AI giả lập (AI thật trả 401); thêm hai đường còn lộ | (Tester) Helen |
