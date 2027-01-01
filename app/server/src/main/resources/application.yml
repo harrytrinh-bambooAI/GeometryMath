@@ -177,6 +177,7 @@ geo:
   # hồ sơ dev/test đặt mặc định bật. Đổi GEO_SELFSTUDY_AI_ENABLED rồi khởi động lại.
   selfstudy.ai-enabled: ${GEO_SELFSTUDY_AI_ENABLED:false}
   selfstudy.daily-limit: ${GEO_SELFSTUDY_DAILY_LIMIT:20}   # lượt dựng hình / học sinh / ngày giờ VN
+  selfstudy.ocr-daily-limit: ${GEO_SELFSTUDY_OCR_DAILY_LIMIT:30}   # PO-157: lượt đọc ảnh đề / học sinh / ngày, đếm riêng
   # ===== Đề thi bản 1 (K-GEOEX10, US-DT-F04): công tắc riêng, không kéo theo geo.s5.* =====
   dethi.quiz.enabled: ${GEO_DETHI_QUIZ_ENABLED:false}   # giao đề trắc nghiệm, em làm trên app; tắt = API 404, menu ẩn
 

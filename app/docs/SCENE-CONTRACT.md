@@ -1,6 +1,6 @@
 # Hợp đồng dữ liệu cảnh (Scene contract) · schemaVersion 1
 
-Phiên bản: v1.02 · 2027-01-01
+Phiên bản: v1.03 · 2027-01-01
 
 Chủ sở hữu: E2 (Hình đúng). Người dùng: E3 (bộ xem 3D, công cụ thao tác), E4 (lời giải đồng bộ hình), E5–E7 (màn có hình).
 Mã nguồn của hợp đồng:
@@ -132,7 +132,11 @@ Công tắc và trần lượt của bài tự học AI mô tả (PO-155, K-GEOE
   tự nhập đang tạm tắt. Em chọn một hình mẫu hoặc làm bài được giao."; không gọi AI, không tính lượt. Đường `GET` bài đã lưu vẫn mở.
 - Đủ trần dựng hình (mặc định 20 lượt / học sinh / ngày giờ VN, `GEO_SELFSTUDY_DAILY_LIMIT`): `POST /self-study` trả
   `429 RATE_LIMITED`, `message` = "Hôm nay em đã dùng hết 20 lượt dựng hình. Lượt mới mở lúc 00:00.", kèm `Retry-After`;
-  không gọi AI. Lượt tính khi yêu cầu tới cổng AI (AI không dựng được vẫn tính); đề trống hoặc quá dài không tính. Đọc ảnh không tính.
+  không gọi AI. Lượt tính khi yêu cầu tới cổng AI (AI không dựng được vẫn tính); đề trống hoặc quá dài không tính. Đọc ảnh không trừ lượt dựng.
+- Đủ trần đọc ảnh đề (PO-157; mặc định 30 lượt / học sinh / ngày giờ VN, `GEO_SELFSTUDY_OCR_DAILY_LIMIT`, đếm riêng với
+  trần dựng): `POST /self-study/ocr` trả `429 RATE_LIMITED`, `message` = "Hôm nay em đã dùng hết 30 lượt đọc ảnh đề. Em vẫn
+  gõ đề được. Lượt đọc ảnh mới mở lúc 00:00.", kèm `Retry-After`; không gọi AI. Lượt tính khi ảnh đã qua kiểm và tới cổng AI
+  (AI không đọc được vẫn tính); ảnh sai dạng, quá 1 MB, công tắc tắt không tính.
 - Giao diện biết công tắc qua `GET /api/v1/account/features`, trường `selfStudyAiEnabled` (boolean).
 
 Không có điểm cuối gợi ý trong E2 (đường `/hints/{level}` thuộc E3, FigureEventController).
@@ -204,3 +208,4 @@ Không có điểm cuối gợi ý trong E2 (đường `/hints/{level}` thuộc 
 - Lịch sử: v1 (22/11/2026, E2) bản đầu. v1 (22/11/2026, E2) sửa tài liệu §4: lỗi tự học ghi câu thông điệp ở `details[0].message` (mô hình lỗi chung `{field, message}`), không đổi DTO. v1 (22/11/2026, E2) thêm giá trị `hiddenMeasures` (`ang:A-S-D` của HKG-01, dạng mới `dll:` cho HKG-02) theo yêu cầu E3; không đổi trường.
 - Lịch sử: v1.01 (30/12/2026, H1-01, Dev BE Justin) `hiddenMeasures` = ghi tay hợp với suy từ `asked`; thêm mục 2.3 (cú pháp `dpp:`, `alp:`, `vol:`, `area:`, `rad:`, `ask:`); không đổi trường, `schemaVersion` giữ 1.
 - Lịch sử: v1.02 (01/01/2027, K-GEOEX81, Dev BE Justin) §4 thêm đường đọc ảnh đề, công tắc `geo.selfstudy.ai-enabled`, trần 20 lượt dựng mỗi ngày, trường `selfStudyAiEnabled` ở `/account/features`; không đổi `Scene`.
+- Lịch sử: v1.03 (01/01/2027, K-GEOEX88, Tech Lead Ben) §4 thêm trần 30 lượt đọc ảnh đề mỗi ngày (PO-157), bộ đếm riêng; câu "Đọc ảnh không tính" đổi thành "Đọc ảnh không trừ lượt dựng".

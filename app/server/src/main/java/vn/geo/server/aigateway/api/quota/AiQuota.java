@@ -80,6 +80,9 @@ public interface AiQuota {
    */
   void takeSelfStudyBuild(UUID orgId, UUID studentId, int limit);
 
+  /** Như {@link #takeSelfStudyBuild} nhưng cho lượt đọc ảnh đề, bộ đếm riêng (PO-157). */
+  void takeSelfStudyOcr(UUID orgId, UUID studentId, int limit);
+
   /** Cộng token thật các lượt gọi AI của {@code userId} từ {@code since} vào trần của lớp. */
   void addTokensSince(UUID orgId, UUID classId, UUID userId, Instant since);
 

@@ -37,5 +37,6 @@ class SelfStudySwitchDefaultTest {
     var resolver = new PropertySourcesPropertyResolver(sources);
     assertThat(resolver.getProperty("geo.selfstudy.ai-enabled")).isEqualTo(expected);
     assertThat(resolver.getProperty("geo.selfstudy.daily-limit")).isEqualTo("20");
+    assertThat(resolver.getProperty("geo.selfstudy.ocr-daily-limit")).isEqualTo("30");
   }
 }

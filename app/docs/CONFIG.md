@@ -1,6 +1,6 @@
 # Bảng cấu hình chung (nguồn duy nhất)
 
-Phiên bản: v1.01 · 2027-01-01
+Phiên bản: v1.02 · 2027-01-01
 
 Bảng này là nguồn duy nhất cho các con số mà khung mã và ARCH cùng dùng (D-GEO-168; RV-GEO-20, 37).
 ARCH, BA và QC dẫn tới đây, không chép số. Đổi một giá trị thì sửa **cùng lúc** tệp này, `application*.yml` và
@@ -143,6 +143,7 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 |---|---|---|
 | `geo.selfstudy.ai-enabled` (`GEO_SELFSTUDY_AI_ENABLED`) | prod `false`; dev, test `true` | tắt = `POST /api/v1/student/self-study` và `/ocr` trả `403`, không gọi AI; bài đã lưu vẫn mở. Đổi rồi khởi động lại |
 | `geo.selfstudy.daily-limit` (`GEO_SELFSTUDY_DAILY_LIMIT`) | 20 | lượt dựng hình mỗi học sinh mỗi ngày giờ VN; lượt kế trả `429` + `Retry-After` tới 00:00; bộ đếm ở `ai_usage_counter` (`selfstudy.build`) |
+| `geo.selfstudy.ocr-daily-limit` (`GEO_SELFSTUDY_OCR_DAILY_LIMIT`) | 30 | lượt đọc ảnh đề mỗi học sinh mỗi ngày giờ VN (PO-157), đếm riêng với trần dựng; lượt kế trả `429` + `Retry-After` tới 00:00; bộ đếm `selfstudy.ocr`. Đổi rồi khởi động lại |
 
 ## 9. Quyền bộ đề (bank) của Kho đề — guard bắt buộc (FIX3)
 - Bộ `main` mọi trường thấy; bộ khác chỉ tổ chức có hàng `catalog_bank_access` thấy (E5, V50). Không thấy = `NOT_FOUND` (BR-GEO-112), không lộ là đề có tồn tại.
@@ -153,5 +154,6 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2027-01-01 | Thêm khóa `geo.selfstudy.ocr-daily-limit` (K-GEOEX88, PO-157) | (Tech Lead) Ben |
 | v1.01 | 2027-01-01 | Thêm khóa `geo.selfstudy.ai-enabled`, `geo.selfstudy.daily-limit` (K-GEOEX81, PO-155) | (Dev BE) Justin |
 | v1.00 | trước 2027-01-01 | Bản đầu, chưa đánh số | nhiều task |

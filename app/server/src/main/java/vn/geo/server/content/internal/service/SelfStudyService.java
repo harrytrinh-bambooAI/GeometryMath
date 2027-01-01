@@ -61,6 +61,7 @@ public class SelfStudyService {
   private final AiQuota quota;
   private final boolean aiEnabled;
   private final int dailyLimit;
+  private final int ocrDailyLimit;
 
   public SelfStudyService(
       SceneRepository repo,
@@ -71,10 +72,12 @@ public class SelfStudyService {
       TransactionTemplate tx,
       AiQuota quota,
       @Value("${geo.selfstudy.ai-enabled:false}") boolean aiEnabled,
-      @Value("${geo.selfstudy.daily-limit:20}") int dailyLimit) {
+      @Value("${geo.selfstudy.daily-limit:20}") int dailyLimit,
+      @Value("${geo.selfstudy.ocr-daily-limit:30}") int ocrDailyLimit) {
     this.quota = quota;
     this.aiEnabled = aiEnabled;
     this.dailyLimit = dailyLimit;
+    this.ocrDailyLimit = ocrDailyLimit;
     this.repo = repo;
     this.scenes = scenes;
     this.engine = engine;
@@ -242,7 +245,7 @@ public class SelfStudyService {
    * được: MSG-GEO-22. Bộ lọc thân yêu cầu cho đường này nới theo cỡ base64 của 1 MB ảnh.
    */
   public OcrResult ocr(String imageBase64) {
-    Roles.require(Role.STUDENT);
+    AuthPrincipal me = Roles.require(Role.STUDENT);
     requireAiEnabled();
     String b64 = imageBase64 == null ? "" : imageBase64.strip();
     int comma = b64.indexOf(',');
@@ -264,6 +267,8 @@ public class SelfStudyService {
     if (!isImage(img)) {
       throw AppException.invalidField("image", MSG_22);
     }
+    // sau kiểm ảnh, trước cổng AI: AI không đọc được cũng tốn tiền nên cũng tính (PO-157)
+    quota.takeSelfStudyOcr(me.orgId(), me.userId(), ocrDailyLimit);
     String text;
     try {
       text =

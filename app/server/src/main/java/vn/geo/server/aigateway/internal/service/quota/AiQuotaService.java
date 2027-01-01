@@ -167,6 +167,17 @@ public class AiQuotaService implements AiQuota {
     }
   }
 
+  /** MSG hết lượt đọc ảnh đề trong ngày (PO-157). */
+  public static final String MSG_SELF_STUDY_OCR =
+      "Hôm nay em đã dùng hết %d lượt đọc ảnh đề. Em vẫn gõ đề được. Lượt đọc ảnh mới mở lúc 00:00.";
+
+  @Override
+  public void takeSelfStudyOcr(UUID orgId, UUID studentId, int limit) {
+    if (!repo.addBelow(orgId, STUDENT, studentId, "selfstudy.ocr", today(), limit)) {
+      throw AppException.rateLimited(untilMidnight(), MSG_SELF_STUDY_OCR.formatted(limit));
+    }
+  }
+
   /** Cộng token thật các lượt gọi AI của {@code userId} từ {@code since} vào trần của lớp. */
   @Override
   public void addTokensSince(UUID orgId, UUID classId, UUID userId, java.time.Instant since) {
