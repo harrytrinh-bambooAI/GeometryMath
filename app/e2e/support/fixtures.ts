@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test as base, expect } from '@playwright/test';
-import type { APIRequestContext, APIResponse, Browser, TestInfo } from '@playwright/test';
+import type { APIRequestContext, APIResponse, Browser, BrowserContext, TestInfo } from '@playwright/test';
 import { redact, redactText } from './redact.ts';
 
 /**
@@ -139,11 +139,51 @@ async function snapshotExchanges(browser: Browser, log: Exchange[], testInfo: Te
   }
 }
 
-export const test = base.extend<{
-  fixture: FixtureIds;
-  t0: Date;
-  tokenFor: (userRef: string) => Promise<string>;
-}>({
+/**
+ * K-GEOEX85: ảnh chụp, video, khung hình trong trace không lộ bí mật. Che NGAY TRÊN TRANG (video không có `mask`):
+ * ô mật khẩu (cả khi bấm "Hiện"), ô gõ mã khôi phục, vùng hiện mã khôi phục / mật khẩu tạm thành khối đen.
+ * Chỉ đổi màu, chữ trong DOM và bố cục giữ nguyên nên test đọc như cũ.
+ */
+const SECRET_AREAS = [
+  'input[type="password"]',
+  'input[name="password"]',
+  'input[data-testid*="password"]',
+  'input[name="recoveryCode"]',
+  '[data-testid$="recovery-code"]:not(button)',
+  '[data-testid$="-temp-password"]',
+];
+const MASK_CSS = `${SECRET_AREAS.join(',')}{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important;background:#000!important}`;
+
+export async function maskSecretAreas(context: BrowserContext): Promise<void> {
+  await context.addInitScript((css) => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  }, MASK_CSS);
+}
+
+export const test = base.extend<
+  {
+    fixture: FixtureIds;
+    t0: Date;
+    tokenFor: (userRef: string) => Promise<string>;
+  },
+  { secretMask: void }
+>({
+  // mọi context (cả của fixture `page` và `browser.newContext` / `newPage` trong spec) đều được che
+  secretMask: [
+    async ({ browser }, use) => {
+      const open = browser.newContext.bind(browser);
+      browser.newContext = async (options) => {
+        const context = await open(options);
+        await maskSecretAreas(context);
+        return context;
+      };
+      await use();
+      browser.newContext = open;
+    },
+    { scope: 'worker', auto: true },
+  ],
   request: async ({ request, browser }, use, testInfo) => {
     const log: Exchange[] = [];
     await use(wrapRequest(request, log));

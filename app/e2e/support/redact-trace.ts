@@ -2,10 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { MASK, redactText } from './redact.ts';
+import { MASK, maskValues, redactErrorText, SECRET_SELECTOR } from './redact.ts';
 
-/** Ô nhập bí mật nhận theo selector (data-testid, nhãn): mật khẩu, mã khôi phục. Mã người dùng, mã lớp không thuộc. */
-const SECRET_SELECTOR = /password|recover(y)?-code|mật khẩu|mã khôi phục/i;
 /** Tham số mang giá trị gõ: fill -> value, type / pressSequentially -> text, press -> key. */
 const TYPED = ['value', 'text', 'key'] as const;
 // giá trị trường bí mật trong JSON (kể cả JSON lồng trong chuỗi), thân yêu cầu nằm ở tệp không đuôi
@@ -14,10 +12,7 @@ const ESCAPED_FIELD_VALUE = /\\"(?:\w*password|recovery_?code)\\"\s*:\s*\\"((?:\
 // ảnh DOM: ô type=password (thuộc tính nằm trong cùng một đối tượng phẳng)
 const PASSWORD_INPUT = /\{[^{}]*"type":"password"[^{}]*\}/g;
 const DOM_VALUE = /"__playwright_value_":"((?:\\.|[^"\\])*)"/;
-/** Ngắn hơn thì không thay khắp trace (sẽ phá trace); vẫn che ở chính hành động gõ. */
-const MIN_GLOBAL = 4;
 
-const quoted = (v: string) => JSON.stringify(v).slice(1, -1);
 const unquoted = (v: string): string => {
   try {
     return JSON.parse(`"${v}"`) as string;
@@ -64,19 +59,23 @@ function collectSecrets(text: string, secrets: Set<string>): void {
 /**
  * Che bí mật trong trace.zip (FIX4a: JWT ở tiêu đề Authorization, /dev/token, localStorage; K-GEOEX77: giá trị gõ vào ô
  * mật khẩu / mã khôi phục). Giải nén vào thư mục tạm, gom giá trị bí mật từ MỌI tệp văn bản (kể cả không đuôi), thay
- * chúng ở mọi nơi (ảnh DOM, tiêu đề bước, mã nguồn spec), nén lại vào target; trace vẫn mở được bằng
- * `playwright show-trace`. Ảnh chụp màn hình (jpeg) không che. Lỗi (thiếu zip/unzip) thì KHÔNG chép trace, trả false.
+ * chúng ở mọi nơi (ảnh DOM, tiêu đề bước, tệp đính kèm), BỎ mã nguồn spec (src/, K-GEOEX85), nén lại vào target; trace
+ * vẫn mở được bằng `playwright show-trace`. Ảnh jpeg không che ở đây: ô bí mật đã che ngay trên trang (fixtures.ts).
+ * `secrets`: giá trị biết trước; được bổ sung giá trị tìm thấy để che nốt error.txt / error-context.md. Lỗi (thiếu zip/unzip) thì KHÔNG chép trace, trả false.
  */
-export function redactTraceZip(src: string, target: string): boolean {
+export function redactTraceZip(src: string, target: string, secrets = new Set<string>()): boolean {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'geo-trace-'));
   try {
     execFileSync('unzip', ['-q', '-o', src, '-d', tmp]);
+    rmSync(path.join(tmp, 'src'), { recursive: true, force: true });
     const walk = (d: string): string[] =>
       readdirSync(d).flatMap((n) => {
         const f = path.join(d, n);
-        return statSync(f).isDirectory() ? walk(f) : [f];
+        if (statSync(f).isDirectory()) return walk(f);
+        if (!n.startsWith('src@')) return [f];
+        rmSync(f);
+        return [];
       });
-    const secrets = new Set<string>();
     const texts = walk(tmp).flatMap((f) => {
       const raw = readFileSync(f);
       const s = raw.toString('utf8');
@@ -84,11 +83,8 @@ export function redactTraceZip(src: string, target: string): boolean {
       collectSecrets(s, secrets);
       return [{ f, s, masked: f.endsWith('.trace') ? maskActions(s, secrets) : s }];
     });
-    // dài trước: giá trị này có thể chứa giá trị kia (gõ nối thêm vào ô)
-    const values = [...secrets].filter((v) => v.length >= MIN_GLOBAL && v !== MASK).sort((a, b) => b.length - a.length);
-    const forms = values.flatMap((v) => [...new Set([quoted(quoted(v)), quoted(v), v])]);
     for (const { f, s, masked } of texts) {
-      const r = redactText(forms.reduce((t, v) => t.replaceAll(v, MASK), masked));
+      const r = redactErrorText(maskValues(masked, secrets), secrets);
       if (r !== s) writeFileSync(f, r);
     }
     rmSync(target, { force: true });

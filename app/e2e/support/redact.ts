@@ -39,3 +39,48 @@ export function redact(v: unknown): unknown {
   }
   return v;
 }
+
+// ----- K-GEOEX85: lời lỗi (error.txt), cây trang (error-context.md) và giá trị đã gõ -----
+
+/** Ô nhập bí mật nhận theo selector (data-testid, nhãn): mật khẩu, mã khôi phục. Mã người dùng, mã lớp không thuộc. */
+export const SECRET_SELECTOR = /password|recover(y)?-code|mật khẩu|mã khôi phục/i;
+/** Ngắn hơn thì không thay khắp tệp (sẽ phá trace / lời lỗi). */
+const MIN_GLOBAL = 4;
+
+/** Thay mọi giá trị bí mật đã biết (cả dạng thoát trong JSON một, hai lớp). */
+export function maskValues(text: string, secrets: Iterable<string>): string {
+  const quoted = (v: string) => JSON.stringify(v).slice(1, -1);
+  // dài trước: giá trị này có thể chứa giá trị kia (gõ nối thêm vào ô)
+  const values = [...secrets].filter((v) => v.length >= MIN_GLOBAL && v !== MASK).sort((a, b) => b.length - a.length);
+  const forms = values.flatMap((v) => [...new Set([quoted(quoted(v)), quoted(v), v])]);
+  return forms.reduce((t, v) => t.replaceAll(v, MASK), text);
+}
+
+type Step = { title: string; steps?: Step[] };
+/** Giá trị gõ vào ô bí mật, đọc từ tiêu đề bước `Fill "…" getByTestId('…-password')` (có cả khi tắt trace). */
+export function secretsFromSteps(steps: readonly Step[], secrets = new Set<string>()): Set<string> {
+  for (const s of steps) {
+    const [, action, value, target] = /^(Fill|Type|Press sequentially|Press) "([\s\S]*)" (.*)$/.exec(s.title) ?? [];
+    if (value && SECRET_SELECTOR.test(target!) && !(action === 'Press' && value.length > 1)) secrets.add(value);
+    secretsFromSteps(s.steps ?? [], secrets);
+  }
+  return secrets;
+}
+
+// cây trang: giá trị của ô bí mật, và dòng ngay sau nhãn "Mật khẩu tạm của …"
+const SNAPSHOT_BOX = /^(\s*- textbox "[^"\n]*(?:mật khẩu|mã khôi phục|password)[^"\n]*"[^:\n]*: )(.+)$/gim;
+const SNAPSHOT_TEMP = /^(.*Mật khẩu tạm của.*\n\s*- [^:\n]*: )(.+)$/gim;
+const OBJECT_FIELD = /(\b(?:\w*password|recovery_?code)\s*:\s*)(['"`])(?:\\.|(?!\2)[^\\\n])*\2/gi;
+const SEEN_VALUE = /((?:Received(?: string)?:|unexpected value)\s*)"[^\n]*"/g;
+
+/** Che một tệp chữ của ca trượt. Bỏ hẳn đoạn mã nguồn spec ("# Test source"): có mật khẩu mẫu, mã đã có trong git. */
+export function redactErrorText(text: string, secrets: Set<string>): string {
+  let s = text.replace(/\n# Test source\n[\s\S]*$/, '\n');
+  const found = new Set(secrets);
+  for (const re of [SNAPSHOT_BOX, SNAPSHOT_TEMP])
+    for (const m of s.matchAll(re)) found.add(m[2]!.replace(/^"|"$/g, ''));
+  s = s.replace(SNAPSHOT_BOX, `$1${MASK}`).replace(SNAPSHOT_TEMP, `$1${MASK}`).replace(OBJECT_FIELD, `$1$2${MASK}$2`);
+  // "Received" chỉ che khi lời lỗi nói về ô bí mật
+  if (/(?:Locator|waiting for).*(?:password|recover(y)?-code|Mật khẩu|Mã khôi phục)/i.test(s)) s = s.replace(SEEN_VALUE, `$1"${MASK}"`);
+  return redactText(maskValues(s, found));
+}

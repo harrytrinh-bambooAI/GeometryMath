@@ -1,7 +1,8 @@
-import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { FullConfig, FullResult, Reporter, Suite, TestCase, TestResult } from '@playwright/test/reporter';
 import { redactTraceZip } from '../support/redact-trace.ts';
+import { redactErrorText, secretsFromSteps } from '../support/redact.ts';
 
 /**
  * Reporter bằng chứng (PO-50). Với MỖI test (đạt hay trượt) chép ảnh chụp, trace, video, http.json, lỗi vào
@@ -107,7 +108,10 @@ export default class EvidenceReporter implements Reporter {
       mkdirSync(dir, { recursive: true });
       const ev: Evidence = { screenshots: [], other: [] };
 
-      result.attachments.forEach((a, i) => {
+      // K-GEOEX85: giá trị gõ vào ô bí mật (từ bước, rồi từ trace) dùng để che error.txt, error-context.md; trace đi trước
+      const secrets = secretsFromSteps(result.steps);
+      const order = [...result.attachments].sort((a, b) => Number(b.name === 'trace') - Number(a.name === 'trace'));
+      order.forEach((a, i) => {
         let name: string;
         if (a.name === 'screenshot' || a.contentType.startsWith('image/')) {
           name = ev.screenshots.length ? `screenshot-${ev.screenshots.length + 1}.png` : 'screenshot.png';
@@ -116,8 +120,14 @@ export default class EvidenceReporter implements Reporter {
         else name = a.name.includes('.') ? a.name : `${a.name || `dinh-kem-${i}`}${extOf(a.contentType)}`;
         const target = path.join(dir, name);
         if (a.path && existsSync(a.path) && name === 'trace.zip') {
-          if (!redactTraceZip(a.path, target)) return;
+          if (!redactTraceZip(a.path, target, secrets)) return;
           copyFileSync(target, a.path); // bản thô trong test-results cũng được che
+        } else if (a.name === 'error-context') {
+          const raw = a.path && existsSync(a.path) ? readFileSync(a.path, 'utf8') : a.body?.toString('utf8');
+          if (raw === undefined) return;
+          const clean = redactErrorText(raw, secrets);
+          writeFileSync(target, clean);
+          if (a.path) writeFileSync(a.path, clean);
         } else if (a.path && existsSync(a.path)) copyFileSync(a.path, target);
         else if (a.body) writeFileSync(target, a.body);
         else return;
@@ -131,7 +141,8 @@ export default class EvidenceReporter implements Reporter {
 
       if (result.errors.length) {
         const target = path.join(dir, 'error.txt');
-        writeFileSync(target, result.errors.map((e) => stripAnsi(e.stack ?? e.message ?? String(e.value))).join('\n\n---\n\n'));
+        const text = result.errors.map((e) => stripAnsi(e.stack ?? e.message ?? String(e.value))).join('\n\n---\n\n');
+        writeFileSync(target, redactErrorText(text, secrets));
         ev.error = path.relative(this.runDir, target);
       }
 
