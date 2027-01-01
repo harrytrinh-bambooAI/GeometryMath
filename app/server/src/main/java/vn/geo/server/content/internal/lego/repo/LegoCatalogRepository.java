@@ -2,12 +2,14 @@ package vn.geo.server.content.internal.lego.repo;
 
 import java.sql.Array;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -482,10 +484,14 @@ public class LegoCatalogRepository {
         .list();
   }
 
-  public void deleteOtherGrades(Set<String> keep) {
-    jdbc.sql("DELETE FROM lego_item_grade WHERE NOT (item_code = ANY(:keep))")
-        .param("keep", keep.toArray(String[]::new))
-        .update();
+  /**
+   * Gỡ tag lớp theo khoá chính, từng bài (K-GEOEX82): {@code NOT = ANY(keep)} ở kế hoạch chung quét
+   * mảng cho từng dòng (3 650 × 3 650), máy tải cao thì vượt trần 2 giây.
+   */
+  public void deleteGrades(List<String> codes) {
+    batch(
+        "DELETE FROM lego_item_grade WHERE item_code = :code",
+        codes.stream().map(c -> Map.<String, Object>of("code", c)).toList());
   }
 
   /** {@code parts} là JSON mảng mã ý đã đổi. */
@@ -596,17 +602,33 @@ public class LegoCatalogRepository {
     }
   }
 
-  /** Thẻ gợi ý: nguon khi mọi bước và kết quả là của tài liệu; chỉ ghi mục đổi. */
+  /**
+   * Thẻ gợi ý: nguon khi mọi bước và kết quả là của tài liệu; chỉ ghi mục đổi. Đọc phẳng hai bảng,
+   * so trong Java rồi ghi từng mục theo khoá chính (K-GEOEX82): trong giao dịch nạp chưa có thống
+   * kê, câu nối hai bảng có thể thành 3 650 × 3 650 và vượt trần 2 giây khi máy tải cao.
+   */
   public void refreshStepSources() {
+    Map<String, String> want = new HashMap<>();
     jdbc.sql(
             """
-            UPDATE lego_item i SET step_source = d.step_source
-            FROM (SELECT c.code, CASE s.origin WHEN 'source' THEN 'nguon' WHEN 'ai' THEN 'ai'
-                                               WHEN 'mixed' THEN 'ai' END AS step_source
-                  FROM lego_item c LEFT JOIN lego_item_solution s ON s.item_code = c.code) d
-            WHERE d.code = i.code AND i.step_source IS DISTINCT FROM d.step_source
+            SELECT item_code, CASE origin WHEN 'source' THEN 'nguon' ELSE 'ai' END
+            FROM lego_item_solution -- sqllint:allow=unbounded ~3 500 mục, chỉ lệnh nạp
             """)
-        .update();
+        .query((rs, n) -> want.put(rs.getString(1), rs.getString(2)))
+        .list();
+    Map<String, String> have = stepSources();
+    Set<String> codes = new HashSet<>(want.keySet());
+    codes.addAll(have.keySet());
+    List<Map<String, Object>> rows = new ArrayList<>();
+    for (String code : codes) {
+      if (!Objects.equals(want.get(code), have.get(code))) {
+        Map<String, Object> row = new HashMap<>();
+        row.put("code", code);
+        row.put("source", want.get(code));
+        rows.add(row);
+      }
+    }
+    batch("UPDATE lego_item SET step_source = CAST(:source AS text) WHERE code = :code", rows);
   }
 
   public void upsertNodes(List<Map<String, Object>> rows) {

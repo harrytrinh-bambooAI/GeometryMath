@@ -530,7 +530,8 @@ public class LegoImportService {
     if (!file.rows().isEmpty()) {
       Set<String> keep = new HashSet<>(file.keep());
       // CR-S4-22: thiếu dòng không bao giờ gỡ lớp; bài đang có lớp mà tệp không nói tới thì báo
-      Set<String> silent = new HashSet<>(repo.gradedItems());
+      List<String> graded = repo.gradedItems();
+      Set<String> silent = new HashSet<>(graded);
       silent.retainAll(items);
       silent.removeAll(file.ids());
       silent.removeAll(keep);
@@ -545,7 +546,7 @@ public class LegoImportService {
       if (file.mayRemove()) {
         // chỉ còn gỡ lớp của bài không còn trong kho
         keep.addAll(items);
-        repo.deleteOtherGrades(keep);
+        repo.deleteGrades(graded.stream().filter(code -> !keep.contains(code)).toList());
       }
     }
     rejected.forEach(x ->
