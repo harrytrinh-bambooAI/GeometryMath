@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fromCoords } from './adapter.ts';
 import type { Vec3 } from './geometry.ts';
-import { formatMeasure, measureBody, type Measures } from './solidMeasure.ts';
+import { areaLabel, formatMeasure, formatSection, measureBody, type Measures } from './solidMeasure.ts';
 import { buildSolid, specOfTemplate, type BaseShape, type BuiltSolid, type NGon, type P2, type SolidSpec } from './solids.ts';
 import type { LengthUnit } from './format.ts';
 
@@ -205,4 +205,9 @@ test('ngẫu nhiên 20.000 số bất kỳ: không số nào bị ghi thành că
     const x = 0.01 + (seed / 2147483647) * 500;
     assert.ok(!/[√π/]/.test(area(x)), `${x} → ${area(x)}`);
   }
+});
+
+test('thẻ thiết diện chỉ có một dấu quan hệ: "S ≈ 0,39", không phải "S = ≈ 0,39" (K-GEOEX70)', () => {
+  assert.equal(areaLabel(formatSection(0.3912, false)), 'S ≈ 0,39');
+  assert.equal(areaLabel(formatSection(2, false)), 'S = 2');
 });

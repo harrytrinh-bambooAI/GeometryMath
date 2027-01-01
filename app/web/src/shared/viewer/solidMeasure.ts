@@ -173,3 +173,6 @@ export function formatSection(value: number, round: boolean, unit?: LengthUnit |
   const root = s.m === 1 ? '' : `√${s.m}`;
   return `${coef}${root}π${symbol}${s.q === 1 ? '' : `/${s.q}`}${tail}`;
 }
+
+/** Chữ diện tích cạnh tên thiết diện: số gần đúng đã mang "≈" thì không thêm "=". */
+export const areaLabel = (text: string): string => (text.startsWith('≈') ? `S ${text}` : `S = ${text}`);

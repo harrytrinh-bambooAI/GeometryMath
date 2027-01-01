@@ -5,6 +5,7 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { cutInfo, setCut, type CutMoveInput, type FigureState } from './model.ts';
 import type { RenderModel } from './render.ts';
+import { areaLabel } from './solidMeasure.ts';
 import { cutOffset } from './surfaceTools.ts';
 import type { Id } from './doc.ts';
 import { labelOffsets } from './labels.ts';
@@ -63,7 +64,7 @@ export function CutBar({ fig, id, preview, done, T }: CutProps) {
       <span className="h3d-cut-name" data-testid={T('cut', 'name')}>
         <span>
           {title}
-          {info.areaText && ` · S = ${info.areaText}`}
+          {info.areaText && ` · ${areaLabel(info.areaText)}`}
         </span>
         {split && <span>{split}</span>}
       </span>

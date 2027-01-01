@@ -221,7 +221,7 @@ test('U-05, U-19: tên thiết diện hai dòng; hình tròn luôn có π ở m�
     await expect(lines).toHaveCount(2);
     for (const v of ['2', '10', '33', '50', '77', '98']) {
       await page.getByTestId('viewer-cut-position').fill(v);
-      await expect(lines.first()).toHaveText(/^Hình tròn · S = (≈ [\d,]+π|\d*√?\d*π(\/\d+)?)/);
+      await expect(lines.first()).toHaveText(/^Hình tròn · S (≈ [\d,]+π|= \d*√?\d*π(\/\d+)?)/);
       await expect(lines.nth(1)).toHaveText(/^Trên [\d]+(,\d)?% · dưới [\d]+(,\d)?%$/);
     }
     await shot(page, `u05-${tpl}`);
