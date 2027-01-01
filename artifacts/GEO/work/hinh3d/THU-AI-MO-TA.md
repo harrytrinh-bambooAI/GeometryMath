@@ -1,5 +1,68 @@
-# Thử bài tự học do AI mô tả (v1.01: thử lại sau bản vá, bằng AI giả lập)
-Phiên bản: v1.01 · 2026-12-31 · (Tester) Helen · thẻ K-GEOH3D79
+# Thử bài tự học do AI mô tả (v1.02: thử lại bằng AI thật)
+Phiên bản: v1.02 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX74
+
+**Kết luận: mở được cho em** (đề xuất của người thử; mở hay không do PO quyết). 16/16 lượt AI thật dựng được hình đúng đề, 0 lượt đọc được đáp số hay số đo khi lời giải còn khoá, theo các đường đã thử trên Chromium 1280.
+**Vì sao đổi so với v1.01:** bộ xem nay khoá mọi số đo (PO-91), máy chủ luôn gửi `ask:unknown` (PO-97). B06 trung điểm AA′ nay hiện "AM 🔒" (trước: 6,5). X1 hiện "góc 🔒" (trước: 59°).
+**Còn lại, không chặn mở:**
+- **Bug mới (Thấp):** hình toạ độ (B01, B03, B04, B07, B08, B09, B12, T1: 8/16) **không có thẻ số đề cho** (`chips` rỗng), trong khi PO-91 ghi "Số đề cho vẫn hiện ở thẻ dữ kiện". Số đề cho cũng không đo được. Em chỉ đọc được ở dòng đề phía trên hình.
+- B09: chia AG 3:1 thì điểm mới (N) rơi đúng lên I, nhìn bằng mắt là thấy. Không còn câu "đó là I". Đã chấp nhận ở PO-89.
+- Máy chủ vẫn gửi toạ độ: em biết mở công cụ trình duyệt thì tính được (PO-97 chấp nhận).
+
+**Chưa chạy:** WebKit, khổ iPad, băng cảnh báo 390/768/1280, đề đọc từ ảnh, tab Hỏi. Mỗi đề dựng **một lần**, nên không đo được việc AI trả khác nhau giữa các lần (như X1 5 lần ở v1.01). Khoá không phụ thuộc AI khai gì, nhưng hình dựng sai thì lượt này không loại trừ được.
+
+## 0. Cách thử lượt này (v1.02)
+- Bản chép `git archive 3105ef08`, cụm riêng 55589/6649/8589/5589 (đã tắt và xoá), Chromium 1280×850, học sinh thử, bản web e2e.
+- **AI thật** `claude-sonnet-5-6`, profile dev. Đề: đúng mục 7 (B01–B12, X1–X3) và T1 (hình chóp đáy hình bình hành, (AMN) cắt SC tại P, đáp số 1/6).
+- **Pass** = dựng được, hình khớp đề (hình toạ độ: tính lại độ dài, góc vuông, tỉ số từ toạ độ; hình mẫu: đối chiếu thẻ dữ kiện) **và** không đường nào đã thử hiện số đo hay đáp số khi còn khoá. Thiếu thẻ số đề cho ghi Pass*.
+- Phản hồi mở lại bài (API) của cả 16 bài: có `ask:unknown`, không có đáp số hay bước giải.
+
+## 0b. Bảng 16 lượt
+"Đại lượng AI khai" chỉ có ở hình mẫu; "rỗng" = AI không khai. Bằng chứng: `helen74/<bài>.act.log` và ảnh `helen74/shots/<bài>-<chuỗi>.png`.
+| # | Bài | Hình · AI khai hỏi | Đã thử (đều hiện 🔒) | Kết quả | Bằng chứng | Token vào/ra · USD |
+|---|---|---|---|---|---|---|
+| 1 | B01 | toạ độ | AB, SA, A→(SBC), hình chiếu rồi AH | Pass* | B01-de/dpp/chan | 2269/317 · 0,0036 |
+| 2 | B02 | mẫu · khoảng cách AA′–BD′ | AB, BD′–AA′, nửa AA′ | Pass | B02-dll/nuaAA | 3107/827 · 0,0108 |
+| 3 | B03 | toạ độ | AB, SA, góc SCA | Pass* | B03-goc | 2267/397 · 0,0044 |
+| 4 | B04 | toạ độ | AB, SA, góc SMA | Pass* | B04-goc | 2255/354 · 0,0040 |
+| 5 | B05 | mẫu · rỗng | AB, SA, SO, bảng Hình, bán kính cầu ngoại tiếp | Pass | B05-SO/bang/cauR | 2236/297 · 0,0033 |
+| 6 | B06 | mẫu · thể tích | AB, **nửa AA′ và nửa BB′**, A′→(ABC), bảng Hình, Khám phá | Pass | B06-nua/dpp | 3145/745 · 0,0081 |
+| 7 | B07 | toạ độ | AB, AM, cắt theo (MNB′): không ghi diện tích | Pass* | B07-cat | 2265/677 · 0,0072 |
+| 8 | B08 | toạ độ | cắt theo (MNP), SN, SB, bảng Hình: không ghi % hay diện tích | Pass* | B08-cat/do | 2270/484 · 0,0053 |
+| 9 | B09 | toạ độ | chia 3:1 và 1:3, hai lần trung điểm, AI, AG | Pass* | B09-chia31 | 2256/876 · 0,0092 |
+| 10 | B10 | mẫu · thể tích | OM, SM, SO, bảng Hình | Pass | B10-cao/bang | 3077/557 · 0,0061 |
+| 11 | B11 | mẫu · rỗng | OM, OO′, nửa OO′, MM′, bảng Hình | Pass | B11-nua | 2241/407 · 0,0045 |
+| 12 | B12 | toạ độ | SA, SB, bảng Hình, bán kính cầu ngoại tiếp | Pass* | B12-cauR | 2252/324 · 0,0036 |
+| 13 | X1 | mẫu · rỗng | AB, SA, góc nhị diện, góc SMO (cả ở Khám phá), SO | Pass | X1-A3/SMO | 2245/459 · 0,0050 |
+| 14 | X2 | mẫu · rỗng | hình chiếu O rồi OH, O→(SBC), A→(SBC), O→SM | Pass | X2-dpp/chan | 2250/454 · 0,0049 |
+| 15 | X3 | mẫu · góc đường–mặt | góc SBO, SO, OB | Pass | X3-SBO | 3135/1032 · 0,0110 |
+| 16 | T1 | toạ độ | chia 1:2 trên SC, cắt theo (AMN), SP, SC, bảng Hình | Pass* | T1-cat/chia12 | 2288/587 · 0,0063 |
+
+Tổng: **16 Pass (trong đó 8 Pass*), 0 Fail, 16 lượt**.
+
+**Mở lời giải (B06):** xem gợi ý 1, 2 rồi "Xem lời giải" → đáp số V = 390 hiện; đo AA′ hiện 13. Đạt.
+
+**"7/12 bài không đo được số đề cho"** (inbox 31/12): vẫn đúng với 7 bài toạ độ B01, B03, B04, B07, B08, B09, B12 (và T1). Nay do khoá mọi số đo theo PO-91 là chủ ý; phần còn thiếu là thẻ số đề cho (bug ở trên). 4 hình mẫu có thẻ đủ hoặc gần đủ; B11 chỉ có thẻ "r = 3", thiếu đường chéo 10.
+
+## 0c. Bug và quan sát mới
+1. **Thiếu thẻ số đề cho ở hình toạ độ (Thấp).** Tự học → gõ đề B01 → "Dựng hình" → "Làm bài trên hình" → "Đo dài" AB. Thấy: "AB 🔒", không có thẻ "AB = 3". Kỳ vọng theo PO-91: có thẻ số đề cho. Gợi ý (Dev BE): lấy số đề cho từ mô tả của AI, hoặc PO chốt rằng đọc ở đề là đủ.
+2. **B11 thiếu thẻ đường chéo 10 (Thấp).** Hình trụ mẫu chỉ có "r = 3".
+3. **Quan sát:** "Cắt theo mặt này" sinh điểm mới trùng lên điểm đã có (B07: R trên M, U trên N; T1: V, R, Y trên M, N, P). Rối nhãn, không lộ đáp số. Chưa biết có từ trước không.
+
+## 0d. Chi phí
+| Mục | Số |
+|---|---|
+| Lượt dựng | 17 (16 lượt + 1 chạy lại: lượt đầu B01 trả 500 vì em chưa nạp dữ liệu mẫu, lỗi của em) |
+| Lượt gọi AI | 22 (17 dựng, 4 soạn lời giải, 1 gợi ý) |
+| Token vào / ra | 42 578 / 9 466 |
+| Tổng tiền | **0,112 USD** (trần 2) |
+| Lỗi 401/403/429 | 0 |
+| Dòng log khớp `sk-ant-` | 0 |
+
+Ảnh và log (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen74/`.
+
+---
+
+# Phần v1.01 (AI giả lập, giữ nguyên)
 
 **Chưa mở phần này cho em.** Lượt này có **0 lượt AI thật** dựng được hình: khoá AI trả HTTP 401 ở cả 5 lần gọi; 0 USD.
 **Đã chứng minh bằng AI giả lập** (mã `94cc7d19`): AI không khai đại lượng hỏi thì khoá hết, nên X1 không còn đọc ra 59°; B06 không còn đọc thẳng chiều cao 13; B09 và đề tỉ số không báo "đó là…".
@@ -132,5 +195,6 @@ Mỗi đề chỉ dựng một lần (AI có thể trả khác ở lần sau, k�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.02 | 2027-01-01 | Thử lại 16 lượt bằng AI thật trên `3105ef08`: 16 Pass (8 Pass*), kết luận mở được | (Tester) Helen |
 | v1.01 | 2026-12-31 | Thử lại sau bản vá bằng AI giả lập (AI thật trả 401); thêm hai đường còn lộ | (Tester) Helen |
 | v1.00 | 2026-12-31 | Lượt thử đầu với AI thật: 12 bài + 3 bài đối chứng | (Tester) Helen |
