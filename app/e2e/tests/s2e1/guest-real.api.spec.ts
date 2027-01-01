@@ -1,7 +1,8 @@
 /**
  * K-GEOEX67 · chế độ khách (PO-153) trên MÁY CHỦ THẬT, qua API, cho cả hai vai. Không mock.
- * Cố ý không dùng fixture `request`: nó ghi mật khẩu / mã khôi phục vào http.json (redact chỉ che thẻ).
- * Ở đây chỉ in phương thức, đường dẫn, mã trạng thái. Không đưa thân phản hồi có bí mật vào expect.
+ * Fixture `request` ghi http.json; redact.ts che thẻ, mật khẩu, mã khôi phục, mã khách (K-GEOEX71). Trace thì tắt
+ * (K-GEOEX72): nó ghi thân yêu cầu thô. Log chỉ in phương thức, đường dẫn, mã trạng thái; không đưa thân phản hồi
+ * có bí mật vào expect.
  */
 import { randomBytes } from 'node:crypto';
 import type { APIRequestContext, TestInfo } from '@playwright/test';
@@ -12,6 +13,8 @@ const CODE = /^guest_[1-9][0-9]{8}$/;
 const PW = `Kh-${randomBytes(9).toString('base64url')}`;
 const DAY = 86_400_000;
 const run = randomBytes(6).toString('hex'); // IP giả khác nhau giữa các lượt chạy (bộ đếm 5 lần/giờ nằm trong bộ nhớ)
+
+test.use({ trace: 'off' });
 
 type Body = Record<string, unknown>;
 async function call(
@@ -107,11 +110,13 @@ for (const [vai, role, ROLE] of [
       expect(new Set(codes).size).toBe(20);
     });
 
-    test(`${vai} ca 5b: cùng một IP thì lần 6 bị 429 (hạn mức PO-63) @TC-KHUNG-67`, async ({ request }, info) => {
+    // PO-154: khách học sinh 60 đăng ký / giờ / mạng; khách giáo viên giữ trần chung 5 (PO-63)
+    const limit = role === 'student' ? 60 : 5;
+    test(`${vai} ca 5b: cùng một IP thì lần ${limit + 1} bị 429 (hạn mức PO-63, PO-154) @TC-KHUNG-67`, async ({ request }, info) => {
       const addr = ip(info);
       const statuses: number[] = [];
-      for (let i = 0; i < 6; i++) statuses.push((await guestReg(request, role, addr)).status);
-      expect(statuses).toEqual([200, 200, 200, 200, 200, 429]);
+      for (let i = 0; i <= limit; i++) statuses.push((await guestReg(request, role, addr)).status);
+      expect(statuses).toEqual([...Array<number>(limit).fill(200), 429]);
     });
 
     test(`${vai} ca 6: đăng ký thường tên bắt đầu guest_ bị từ chối @TC-KHUNG-67`, async ({ request }, info) => {

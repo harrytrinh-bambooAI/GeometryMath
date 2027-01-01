@@ -1,10 +1,11 @@
 /**
  * K-GEOEX67 ca 7 · màn chế độ khách trên MÁY CHỦ THẬT (không page.route). Chữ theo đặc tả PO-153 v1.01.
- * Ảnh chụp (che mã khôi phục) ghi vào GEO_GUEST_SHOTS nếu có đặt.
+ * Bằng chứng không được lộ bí mật (K-GEOEX72): tắt trace, video, ảnh tự động và ảnh trang khi lỗi (chúng ghi giá trị
+ * gõ vào ô, mã trên màn). Chỉ chụp ảnh thủ công, có che, vào GEO_GUEST_SHOTS nếu có đặt.
  */
 import { randomBytes } from 'node:crypto';
 import type { Page } from '@playwright/test';
-import { expect, test } from '../../support/fixtures.ts';
+import { expect, MASK, redactText, test } from '../../support/fixtures.ts';
 import { ipOf, xff } from './s2e1.ts';
 
 const A = 'Không cần tên hay thông tin cá nhân. Nếu 30 ngày liền không dùng, tài khoản và dữ liệu sẽ bị xoá.';
@@ -15,13 +16,30 @@ const B2 =
 const PW = `Kh-${randomBytes(9).toString('base64url')}`;
 const DATE = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric' });
 
+test.use({ trace: 'off', video: 'off', screenshot: 'off' }); // thắng cả GEO_E2E_EVIDENCE=full
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1'; // không chụp cây trang (có mã khôi phục) vào error-context.md
+
+// Ca trượt: lời lỗi của expect kèm cây trang và giá trị thật trên màn / gõ vào ô; xoá và che trước khi ghi ra đĩa.
+test.afterEach(({}, info) => {
+  const clean = (s: string) => redactText(s.replace(/\u001b\[[0-9;]*m/g, '')).replaceAll(PW, MASK);
+  for (const e of info.errors as Array<{ message?: string; stack?: string; value?: string; errorContext?: string }>) {
+    delete e.errorContext;
+    for (const k of ['message', 'stack', 'value'] as const) if (e[k]) e[k] = clean(e[k]);
+  }
+});
+
 async function shot(page: Page, name: string) {
   const dir = process.env.GEO_GUEST_SHOTS;
   if (!dir) return;
   await page.screenshot({
     path: `${dir}/${test.info().project.name}-${name}.png`,
     fullPage: true,
-    mask: [page.getByTestId('s2e1-recovery-code')],
+    mask: [
+      page.getByTestId('s2e1-password'),
+      page.getByTestId('s2e1-user-code'),
+      page.getByTestId('s2e1-recovery-code'),
+      page.getByText(/guest_[1-9][0-9]{8}/),
+    ],
   });
 }
 
