@@ -1,5 +1,7 @@
 # Bảng cấu hình chung (nguồn duy nhất)
 
+Phiên bản: v1.01 · 2027-01-01
+
 Bảng này là nguồn duy nhất cho các con số mà khung mã và ARCH cùng dùng (D-GEO-168; RV-GEO-20, 37).
 ARCH, BA và QC dẫn tới đây, không chép số. Đổi một giá trị thì sửa **cùng lúc** tệp này, `application*.yml` và
 `ConfigIT` (kiểm thử đọc cấu hình đã nạp và so với bảng này).
@@ -137,8 +139,19 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 | `geo.lego.create-limit-ms` (`GEO_LEGO_CREATE_LIMIT_MS`) | 150000 | trần cả lượt bấm; mỗi lượt gọi AI chỉ chờ phần còn lại (không theo `geo.ai.timeout`; cổng AI chặn trên 150 giây một lượt gọi) |
 | `geo.lego.create-redo-ms` (`GEO_LEGO_CREATE_REDO_MS`) | 50000 | còn ít hơn thì không soạn lại. Số đo 60 phiếu thử: soạn trung bình 18,1 s, trung vị 15,8, lâu nhất 61,9; chấm lâu nhất 17,4 |
 
+| Khóa (bài tự học do AI mô tả, PO-155) | Giá trị | Ghi chú |
+|---|---|---|
+| `geo.selfstudy.ai-enabled` (`GEO_SELFSTUDY_AI_ENABLED`) | prod `false`; dev, test `true` | tắt = `POST /api/v1/student/self-study` và `/ocr` trả `403`, không gọi AI; bài đã lưu vẫn mở. Đổi rồi khởi động lại |
+| `geo.selfstudy.daily-limit` (`GEO_SELFSTUDY_DAILY_LIMIT`) | 20 | lượt dựng hình mỗi học sinh mỗi ngày giờ VN; lượt kế trả `429` + `Retry-After` tới 00:00; bộ đếm ở `ai_usage_counter` (`selfstudy.build`) |
+
 ## 9. Quyền bộ đề (bank) của Kho đề — guard bắt buộc (FIX3)
 - Bộ `main` mọi trường thấy; bộ khác chỉ tổ chức có hàng `catalog_bank_access` thấy (E5, V50). Không thấy = `NOT_FOUND` (BR-GEO-112), không lộ là đề có tồn tại.
 - **Mọi đường đọc hoặc giao một version đề kho theo id PHẢI gọi `vn.geo.server.content.api.BankAccess.requireVisible(versionId)` ở tầng dịch vụ trước khi đọc/ghi**: chi tiết đề (`CatalogService.detail`), lời giải giáo viên (`CatalogService.teacherSolution`), trang chi tiết có cảnh (`SceneService.teacherProblem`), tạo bài giao (`AssignmentService.create`), và mọi đường thêm sau này.
 - Lớp SQL cũng kiểm (V59: `fn_catalog_bank_visible` trong `fn_create_assignment`, `fn_get_solution_teacher`; điều kiện bộ trong `CatalogRepository.detail`, `SceneRepository.catalogVersion`). Migration nào định nghĩa lại các hàm này PHẢI giữ điều kiện `fn_catalog_bank_visible`; guard Java vẫn chặn nếu quên.
 - Kiểm thử: `it/e5/BankAccessE5IT` (Dev-E5-01…04: giáo viên ngoài bộ → 404 cho chi tiết, lời giải, cảnh, giao bài).
+
+## Lịch sử
+| Phiên bản | Ngày | Thay đổi | Ai |
+|---|---|---|---|
+| v1.01 | 2027-01-01 | Thêm khóa `geo.selfstudy.ai-enabled`, `geo.selfstudy.daily-limit` (K-GEOEX81, PO-155) | (Dev BE) Justin |
+| v1.00 | trước 2027-01-01 | Bản đầu, chưa đánh số | nhiều task |

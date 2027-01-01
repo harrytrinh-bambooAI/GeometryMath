@@ -74,6 +74,12 @@ public interface AiQuota {
    */
   boolean takeStudentAsk(UUID orgId, UUID classId, UUID studentId);
 
+  /**
+   * Kiểm rồi tính MỘT lượt dựng hình tự học của học sinh trong ngày giờ Việt Nam (PO-155). Đã đủ
+   * {@code limit} lượt: RATE_LIMITED kèm Retry-After tới 00:00, không tính lượt.
+   */
+  void takeSelfStudyBuild(UUID orgId, UUID studentId, int limit);
+
   /** Cộng token thật các lượt gọi AI của {@code userId} từ {@code since} vào trần của lớp. */
   void addTokensSince(UUID orgId, UUID classId, UUID userId, Instant since);
 

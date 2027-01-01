@@ -20,7 +20,7 @@ class FeaturesIT extends AbstractIT {
       assertThat(r.statusCode()).as(role.name()).isEqualTo(200);
       assertThat(r.body())
           .isEqualTo(
-              "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"quizEnabled\":true,\"aiMode\":\"mock\"}");
+              "{\"gradingEnabled\":true,\"aiGradingEnabled\":true,\"quizEnabled\":true,\"selfStudyAiEnabled\":true,\"aiMode\":\"mock\"}");
     }
   }
 

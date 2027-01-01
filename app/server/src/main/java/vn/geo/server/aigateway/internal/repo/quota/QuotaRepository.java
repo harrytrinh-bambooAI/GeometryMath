@@ -187,6 +187,29 @@ public class QuotaRepository {
         .single();
   }
 
+  /**
+   * Cộng 1 nếu bộ đếm còn dưới {@code limit} (một câu lệnh, hai yêu cầu cùng lúc không vượt trần).
+   */
+  public boolean addBelow(
+      UUID orgId, String scope, UUID scopeId, String metric, LocalDate day, long limit) {
+    return limit > 0
+        && jdbc.sql(
+                    """
+                    INSERT INTO ai_usage_counter (org_id, day, scope, scope_id, metric, n)
+                    VALUES (:orgId, :day, :scope, :id, :metric, 1)
+                    ON CONFLICT (org_id, scope, scope_id, metric, day) DO UPDATE SET n = ai_usage_counter.n + 1
+                    WHERE ai_usage_counter.n < :limit
+                    """)
+                .param("orgId", orgId)
+                .param("day", day)
+                .param("scope", scope)
+                .param("id", scopeId)
+                .param("metric", metric)
+                .param("limit", limit)
+                .update()
+            == 1;
+  }
+
   /** Đặt giá trị bộ đếm (móc kiểm thử dựng "đã dùng n lượt hôm nay"). */
   public void set(UUID orgId, String scope, UUID scopeId, String metric, LocalDate day, long n) {
     jdbc.sql(

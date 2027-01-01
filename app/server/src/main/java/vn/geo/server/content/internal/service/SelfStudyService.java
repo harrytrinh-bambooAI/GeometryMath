@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.core.JacksonException;
@@ -14,6 +15,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.aigateway.api.AiGateway;
 import vn.geo.server.aigateway.api.AiRequest;
+import vn.geo.server.aigateway.api.quota.AiQuota;
 import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.error.ErrorCode;
 import vn.geo.server.common.id.Uuid7;
@@ -44,6 +46,9 @@ public class SelfStudyService {
   public static final String MSG_18 =
       "Chưa dựng được hình từ đề này. Em kiểm tra lại đề hoặc chọn một hình mẫu.";
 
+  public static final String MSG_OFF =
+      "Dựng hình từ đề em tự nhập đang tạm tắt. Em chọn một hình mẫu hoặc làm bài được giao.";
+
   /** M-GEO-18 trong một kỳ. */
   public record ForeignRate(long foreign, long total, String percent) {}
 
@@ -53,6 +58,9 @@ public class SelfStudyService {
   private final AiGateway ai;
   private final JsonMapper mapper;
   private final TransactionTemplate tx;
+  private final AiQuota quota;
+  private final boolean aiEnabled;
+  private final int dailyLimit;
 
   public SelfStudyService(
       SceneRepository repo,
@@ -60,7 +68,13 @@ public class SelfStudyService {
       GeometryEngine engine,
       AiGateway ai,
       JsonMapper mapper,
-      TransactionTemplate tx) {
+      TransactionTemplate tx,
+      AiQuota quota,
+      @Value("${geo.selfstudy.ai-enabled:false}") boolean aiEnabled,
+      @Value("${geo.selfstudy.daily-limit:20}") int dailyLimit) {
+    this.quota = quota;
+    this.aiEnabled = aiEnabled;
+    this.dailyLimit = dailyLimit;
     this.repo = repo;
     this.scenes = scenes;
     this.engine = engine;
@@ -89,6 +103,7 @@ public class SelfStudyService {
    */
   public SelfStudyDto create(String statement, String chosenLevel) {
     AuthPrincipal me = Roles.require(Role.STUDENT);
+    requireAiEnabled();
     String st = statement == null ? "" : statement.strip();
     if (st.isEmpty()) {
       throw AppException.invalidField("statement", "Em hãy nhập đề bài.");
@@ -96,6 +111,8 @@ public class SelfStudyService {
     if (st.length() > 8000) {
       throw AppException.invalidField("statement", "Đề bài tối đa 8000 ký tự.");
     }
+    // tính lượt trước khi gọi AI: lượt AI không dựng được cũng tốn tiền nên cũng tính
+    quota.takeSelfStudyBuild(me.orgId(), me.userId(), dailyLimit);
     JsonNode out;
     try {
       out = mapper.readTree(ai.complete(new AiRequest("scene", "Đề bài: " + st)).content());
@@ -226,6 +243,7 @@ public class SelfStudyService {
    */
   public OcrResult ocr(String imageBase64) {
     Roles.require(Role.STUDENT);
+    requireAiEnabled();
     String b64 = imageBase64 == null ? "" : imageBase64.strip();
     int comma = b64.indexOf(',');
     if (b64.startsWith("data:") && comma > 0) {
@@ -261,6 +279,13 @@ public class SelfStudyService {
       throw AppException.invalidField("image", MSG_22);
     }
     return new OcrResult(text);
+  }
+
+  /** Công tắc PO-155: chặn trước khi gọi cổng AI; đường đọc bài đã lưu không qua đây. */
+  private void requireAiEnabled() {
+    if (!aiEnabled) {
+      throw new AppException(ErrorCode.FORBIDDEN, MSG_OFF);
+    }
   }
 
   /** Byte đầu tệp của ảnh nhận đọc: JPEG, PNG, HEIC/HEIF (hộp ftyp), WebP. */

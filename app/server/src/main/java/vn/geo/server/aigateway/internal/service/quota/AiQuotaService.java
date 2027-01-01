@@ -156,6 +156,17 @@ public class AiQuotaService implements AiQuota {
     return true;
   }
 
+  /** MSG hết lượt dựng hình tự học trong ngày (K-GEOEX81). */
+  public static final String MSG_SELF_STUDY =
+      "Hôm nay em đã dùng hết %d lượt dựng hình. Lượt mới mở lúc 00:00.";
+
+  @Override
+  public void takeSelfStudyBuild(UUID orgId, UUID studentId, int limit) {
+    if (!repo.addBelow(orgId, STUDENT, studentId, "selfstudy.build", today(), limit)) {
+      throw AppException.rateLimited(untilMidnight(), MSG_SELF_STUDY.formatted(limit));
+    }
+  }
+
   /** Cộng token thật các lượt gọi AI của {@code userId} từ {@code since} vào trần của lớp. */
   @Override
   public void addTokensSince(UUID orgId, UUID classId, UUID userId, java.time.Instant since) {

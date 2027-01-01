@@ -14,6 +14,7 @@ import vn.geo.server.it.AbstractIT;
       "geo.s5.grading.enabled=false",
       "geo.s5.ai-grading.enabled=false",
       "geo.dethi.quiz.enabled=false",
+      "geo.selfstudy.ai-enabled=false",
       "spring.flyway.enabled=false"
     })
 class FeaturesOffIT extends AbstractIT {
@@ -25,6 +26,6 @@ class FeaturesOffIT extends AbstractIT {
     assertThat(r.statusCode()).isEqualTo(200);
     assertThat(r.body())
         .isEqualTo(
-            "{\"gradingEnabled\":false,\"aiGradingEnabled\":false,\"quizEnabled\":false,\"aiMode\":\"mock\"}");
+            "{\"gradingEnabled\":false,\"aiGradingEnabled\":false,\"quizEnabled\":false,\"selfStudyAiEnabled\":false,\"aiMode\":\"mock\"}");
   }
 }

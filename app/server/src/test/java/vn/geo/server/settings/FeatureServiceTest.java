@@ -14,17 +14,17 @@ class FeatureServiceTest {
   private static FeatureService.Features features(boolean grading, boolean aiGrading, String p) {
     AiGateway ai = mock(AiGateway.class);
     when(ai.provider()).thenReturn(p);
-    return new FeatureService(grading, aiGrading, false, ai).features();
+    return new FeatureService(grading, aiGrading, false, false, ai).features();
   }
 
   @Test
   void flagsPassThrough() {
     assertThat(features(false, false, "mock"))
-        .isEqualTo(new FeatureService.Features(false, false, false, "mock"));
+        .isEqualTo(new FeatureService.Features(false, false, false, false, "mock"));
     assertThat(features(true, false, "mock"))
-        .isEqualTo(new FeatureService.Features(true, false, false, "mock"));
+        .isEqualTo(new FeatureService.Features(true, false, false, false, "mock"));
     assertThat(features(true, true, "mock"))
-        .isEqualTo(new FeatureService.Features(true, true, false, "mock"));
+        .isEqualTo(new FeatureService.Features(true, true, false, false, "mock"));
   }
 
   @Test

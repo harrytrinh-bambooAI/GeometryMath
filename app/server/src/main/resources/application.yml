@@ -172,6 +172,11 @@ geo:
   s5.ai-grading.gate.catch: ${GEO_S5_AI_GATE_CATCH:0.80}             # KPI §4 (d): tỉ lệ bắt bước sai (ước lượng điểm)
   s5.ai-grading.gate.false-alarm: ${GEO_S5_AI_GATE_FALSE_ALARM:0.10} # KPI §4 (d): tỉ lệ báo nhầm tối đa (ước lượng điểm)
   # --- FIX chặng 5 (task FIX T-261128-*) ---
+  # ===== Bài tự học do AI mô tả (K-GEOEX81, PO-155) =====
+  # Công tắc máy chủ: tắt = không dựng bài mới, không đọc ảnh đề, không gọi AI; bài đã lưu vẫn mở. Mặc định TẮT (prod);
+  # hồ sơ dev/test đặt mặc định bật. Đổi GEO_SELFSTUDY_AI_ENABLED rồi khởi động lại.
+  selfstudy.ai-enabled: ${GEO_SELFSTUDY_AI_ENABLED:false}
+  selfstudy.daily-limit: ${GEO_SELFSTUDY_DAILY_LIMIT:20}   # lượt dựng hình / học sinh / ngày giờ VN
   # ===== Đề thi bản 1 (K-GEOEX10, US-DT-F04): công tắc riêng, không kéo theo geo.s5.* =====
   dethi.quiz.enabled: ${GEO_DETHI_QUIZ_ENABLED:false}   # giao đề trắc nghiệm, em làm trên app; tắt = API 404, menu ẩn
 

@@ -12,7 +12,11 @@ import vn.geo.server.aigateway.api.AiGateway;
 public class FeatureService {
 
   public record Features(
-      boolean gradingEnabled, boolean aiGradingEnabled, boolean quizEnabled, String aiMode) {}
+      boolean gradingEnabled,
+      boolean aiGradingEnabled,
+      boolean quizEnabled,
+      boolean selfStudyAiEnabled,
+      String aiMode) {}
 
   private final Features features;
 
@@ -20,10 +24,12 @@ public class FeatureService {
       @Value("${geo.s5.grading.enabled:false}") boolean grading,
       @Value("${geo.s5.ai-grading.enabled:false}") boolean aiGrading,
       @Value("${geo.dethi.quiz.enabled:false}") boolean quiz,
+      @Value("${geo.selfstudy.ai-enabled:false}") boolean selfStudyAi,
       AiGateway ai) {
     // Cờ và nhà cung cấp AI cố định từ lúc khởi động.
     features =
-        new Features(grading, aiGrading, quiz, "mock".equals(ai.provider()) ? "mock" : "real");
+        new Features(
+            grading, aiGrading, quiz, selfStudyAi, "mock".equals(ai.provider()) ? "mock" : "real");
   }
 
   public Features features() {

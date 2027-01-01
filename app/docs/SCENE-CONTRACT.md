@@ -1,6 +1,6 @@
 # Hợp đồng dữ liệu cảnh (Scene contract) · schemaVersion 1
 
-Phiên bản: v1.01 · 2026-12-30
+Phiên bản: v1.02 · 2027-01-01
 
 Chủ sở hữu: E2 (Hình đúng). Người dùng: E3 (bộ xem 3D, công cụ thao tác), E4 (lời giải đồng bộ hình), E5–E7 (màn có hình).
 Mã nguồn của hợp đồng:
@@ -121,10 +121,19 @@ Tọa độ mẫu: A tại gốc, AB theo trục x, AD (hoặc AC) theo trục y
 | `GET /api/v1/geometry/templates` | mọi vai, mọi trường (D-GEO-076) | `{items: SolidTemplate[]}` sắp theo `order` |
 | `POST /api/v1/geometry/templates/{code}/scene` thân `{params: {r: 3, h: 4}}` | mọi vai | `Scene` (engine, **không gọi AI**, không lưu). Tham số ≤ 0 / không phải số ⇒ `VALIDATION_FAILED` (MSG-GEO-19) |
 | `POST /api/v1/student/self-study` thân `{statement}` | học sinh | `SelfStudy` (tạo đề tự nhập + bài tự học). Hình phẳng ⇒ `VALIDATION_FAILED`, `message` = `details[0].message` = câu MSG-GEO-17, `details[0].field = "statement"`; không dựng được ⇒ tương tự với câu MSG-GEO-18; không tạo đề, không tạo bài |
+| `POST /api/v1/student/self-study/ocr` thân `{image}` | học sinh | `{statement}` (chữ đọc từ ảnh đề, không dựng hình) |
 | `GET /api/v1/student/self-study/{assignmentId}` | học sinh chủ bài | `SelfStudy` (tải lại trang vẫn có cảnh và cảnh báo) |
 | `GET /api/v1/student/assignments/{id}/scene` | học sinh của lớp / chủ bài tự học | `Scene` của đề trong bài |
 | `GET /api/v1/teacher/problems/{versionId}` | giáo viên | `{versionId, code, statement, verifyStatus, label, scene}` (trang chi tiết đề) |
 | `PUT /api/v1/problems/{versionId}/verify-status` | không ai | luôn `FORBIDDEN` (MSG-GEO-03): nhãn máy chỉ do engine tính (BR-GEO-135) |
+
+Công tắc và trần lượt của bài tự học AI mô tả (PO-155, K-GEOEX81), áp cho hai đường `POST` ở trên:
+- Công tắc tắt (`geo.selfstudy.ai-enabled`, `GEO_SELFSTUDY_AI_ENABLED`): `403 FORBIDDEN`, `message` = "Dựng hình từ đề em
+  tự nhập đang tạm tắt. Em chọn một hình mẫu hoặc làm bài được giao."; không gọi AI, không tính lượt. Đường `GET` bài đã lưu vẫn mở.
+- Đủ trần dựng hình (mặc định 20 lượt / học sinh / ngày giờ VN, `GEO_SELFSTUDY_DAILY_LIMIT`): `POST /self-study` trả
+  `429 RATE_LIMITED`, `message` = "Hôm nay em đã dùng hết 20 lượt dựng hình. Lượt mới mở lúc 00:00.", kèm `Retry-After`;
+  không gọi AI. Lượt tính khi yêu cầu tới cổng AI (AI không dựng được vẫn tính); đề trống hoặc quá dài không tính. Đọc ảnh không tính.
+- Giao diện biết công tắc qua `GET /api/v1/account/features`, trường `selfStudyAiEnabled` (boolean).
 
 Không có điểm cuối gợi ý trong E2 (đường `/hints/{level}` thuộc E3, FigureEventController).
 
@@ -194,3 +203,4 @@ Không có điểm cuối gợi ý trong E2 (đường `/hints/{level}` thuộc 
   được engine dựng lại theo mã bài khi đọc (hàm thuần, cùng kết quả).
 - Lịch sử: v1 (22/11/2026, E2) bản đầu. v1 (22/11/2026, E2) sửa tài liệu §4: lỗi tự học ghi câu thông điệp ở `details[0].message` (mô hình lỗi chung `{field, message}`), không đổi DTO. v1 (22/11/2026, E2) thêm giá trị `hiddenMeasures` (`ang:A-S-D` của HKG-01, dạng mới `dll:` cho HKG-02) theo yêu cầu E3; không đổi trường.
 - Lịch sử: v1.01 (30/12/2026, H1-01, Dev BE Justin) `hiddenMeasures` = ghi tay hợp với suy từ `asked`; thêm mục 2.3 (cú pháp `dpp:`, `alp:`, `vol:`, `area:`, `rad:`, `ask:`); không đổi trường, `schemaVersion` giữ 1.
+- Lịch sử: v1.02 (01/01/2027, K-GEOEX81, Dev BE Justin) §4 thêm đường đọc ảnh đề, công tắc `geo.selfstudy.ai-enabled`, trần 20 lượt dựng mỗi ngày, trường `selfStudyAiEnabled` ở `/account/features`; không đổi `Scene`.
