@@ -1,5 +1,56 @@
-# Thử bài tự học do AI mô tả (v1.02: thử lại bằng AI thật)
-Phiên bản: v1.02 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX74
+# Thử bài tự học do AI mô tả (v1.03: đo thẻ số đề cho theo PO-156, AI thật, prompt a3)
+Phiên bản: v1.03 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX92
+
+**Kết luận:** thẻ số đề cho đã có ở hình toạ độ (bug v1.02 hết). **27/28 số đề cho hiện đúng, 0 thẻ sai số, 0 thẻ lộ đáp số hay số suy ra, thiếu 1** (B11 đường chéo 10). Hình dựng đúng 16/16. Đúng trọn thẻ 14/16 bài (trượt B04 lặp thẻ, B11 thiếu thẻ). Mỗi đề chỉ dựng **một lần**.
+
+## T0. Cách đo (v1.03)
+- Bản chép `git archive cb37e957`, cụm riêng 55589/6649, máy chủ 8589, web 5589 (đã tắt, bản chép và dữ liệu đã xoá). AI thật `claude-sonnet-5-6`, profile dev, Chromium 1280×850. Đề: mục 7 và T1.
+- "Chips AI trả": lấy từ trạm chuyển tiếp trên máy (`GEO_AI_BASE_URL`) chỉ ghi **thân phản hồi** AI; không ghi header, khoá chỉ đi qua trong bộ nhớ. "Sau lọc": phản hồi POST của máy chủ; đối chiếu với GET mở lại và thẻ thấy trên màn: **16/16 giống nhau**.
+- Số đề cho đếm theo PO-156(a): mỗi số một thẻ, không lặp cho cạnh bằng nhau, không tính quan hệ. Hình đúng: tính lại độ dài, vuông góc, trung điểm, tỉ số từ toạ độ (bằng tay) hoặc tham số hình mẫu.
+- `ai_call_log`: 16 lượt dựng + 4 lượt soạn lời giải, **prompt_version = a3**, đều `ok`.
+
+## T1. Bảng 16 bài
+Cột "Đúng/Sai/Thiếu" tính trên thẻ sau lọc so với đề.
+| Bài | Hình | Dựng | Chips AI trả | Sau lọc máy chủ | Đúng/Sai/Thiếu | USD |
+|---|---|---|---|---|---|---|
+| B01 | toạ độ | đúng | AB=3, BC=4, SA=4 | như AI | 3/0/0 | 0,0099 |
+| B02 | mẫu | đúng | AB=6 | như AI | 1/0/0 | 0,0098 |
+| B03 | toạ độ | đúng | AB=3, AD=4, SA=5√3 | như AI | 3/0/0 | 0,0049 |
+| B04 | toạ độ | đúng | AB=4, BC=4, CA=4, SA=2√3 | như AI | 2/0/0, lặp 2 | 0,0049 |
+| B05 | mẫu | đúng | AB=6, SA=√43 | như AI | 2/0/0 | 0,0034 |
+| B06 | mẫu | đúng | AB=5, AC=12, BC′=13√2 | như AI | 3/0/0 | 0,0098 |
+| B07 | toạ độ | đúng | AB=4 | như AI | 1/0/0 | 0,0061 |
+| B08 | toạ độ | đúng | SN = 2NB | **rỗng** (bỏ đúng: quan hệ, không phải số đo) | 0/0/0 | 0,0064 |
+| B09 | toạ độ | đúng | rỗng | rỗng (đề không cho số) | 0/0/0 | 0,0071 |
+| B10 | mẫu | đúng | bán kính đáy=5, đường sinh=13 | như AI | 2/0/0 | 0,0053 |
+| B11 | mẫu | đúng | r=3; đường chéo thiết diện qua trục=10 | **chỉ r=3** | 1/0/**1** | 0,0039 |
+| B12 | toạ độ | đúng | SA=2, SB=3, SC=6 | như AI | 3/0/0 | 0,0051 |
+| X1 | mẫu | đúng | AB=6, SA=√43 | như AI | 2/0/0 | 0,0041 |
+| X2 | mẫu | đúng | AB=6, SA=√43 | như AI | 2/0/0 | 0,0057 |
+| X3 | mẫu | đúng | AB=6, SB=√43 | như AI | 2/0/0 | 0,0102 |
+| T1 | toạ độ | đúng | rỗng | rỗng (đề không cho số) | 0/0/0 | 0,0084 |
+
+Tổng: AI trả 31 thẻ, máy chủ giữ 29 (27 đúng + 2 lặp), bỏ 2.
+
+## T2. B01, B06, B11 so với tiêu chí PO-156
+| Bài | Tiêu chí | Đo được bằng AI thật | Đạt? |
+|---|---|---|---|
+| B01 | có thẻ AB = 3; POST và GET như nhau | AB = 3, BC = 4, SA = 4; POST = GET = màn | **Đạt** |
+| B06 | không có thẻ "chiều cao = 13" (đề chỉ có 13√2) | AI không trả thẻ đó; còn AB = 5, AC = 12, BC′ = 13√2 | **Đạt** (luật lọc chưa bị AI thật thử tới) |
+| B11 | còn r = 3 và đường chéo = 10, không có h = 8 | AI không trả h = 8; đường chéo bị máy chủ bỏ, chỉ còn r = 3 | **Không đạt** (thiếu 1 thẻ) |
+
+## T3. Còn lại
+1. **B11 thiếu thẻ đường chéo 10 (Thấp).** Tự học → đề B11 → "Dựng hình". AI trả "đường chéo thiết diện qua trục = 10" (`points` rỗng). Đề viết "đường chéo bằng 10", nên cụm nhãn không nằm liền trong đề và bộ lọc bỏ, đúng luật PO-156(d)(3). Kỳ vọng của PO-156: có thẻ đường chéo. Gợi ý (PO chọn, Dev BE làm): câu lệnh buộc nhãn chép nguyên cụm đứng ngay trước số, ví dụ "đường chéo = 10".
+2. **B04 lặp thẻ cạnh bằng nhau (Thấp).** Đề "tam giác đều cạnh 4" hiện AB = 4, BC = 4, CA = 4. PO-156(a) nói không lặp; bộ lọc chưa chặn lặp.
+3. **Quan sát:** B08, AI vẫn trả quan hệ "SN = 2NB" dù câu lệnh chỉ xin số đo; máy chủ bỏ đúng.
+- Thẻ không mở khoá: 16/16 có `ask:unknown`; ô "Đo dài" thử AB (B01), AA′ (B06), MM′ và OO′ (B11) đều "ẩn tới khi mở lời giải".
+- **Chưa chạy:** thử lách bằng công cụ hình (lượt v1.02 đã làm, lượt này không làm lại), đề đọc từ ảnh, bài đã lưu trước bản sửa, WebKit, iPad.
+
+Chi phí: **0,105 USD** (trần 1), 20 lượt gọi, token vào/ra 42 966 / 8 950. Dòng giống khoá AI trong log và phản hồi ghi lại: 0. Ảnh, phản hồi, script (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen92/` (`shots/<bài>-get.png`, `raw/<bài>.jsonl`, `<bài>.json`).
+
+---
+
+# Phần v1.02 (thử lại bằng AI thật, giữ nguyên)
 
 **Kết luận: mở được cho em** (đề xuất của người thử; mở hay không do PO quyết). 16/16 lượt AI thật dựng được hình đúng đề, 0 lượt đọc được đáp số hay số đo khi lời giải còn khoá, theo các đường đã thử trên Chromium 1280.
 **Vì sao đổi so với v1.01:** bộ xem nay khoá mọi số đo (PO-91), máy chủ luôn gửi `ask:unknown` (PO-97). B06 trung điểm AA′ nay hiện "AM 🔒" (trước: 6,5). X1 hiện "góc 🔒" (trước: 59°).
@@ -195,6 +246,7 @@ Mỗi đề chỉ dựng một lần (AI có thể trả khác ở lần sau, k�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.03 | 2027-01-01 | Đo thẻ số đề cho (PO-156, prompt a3) bằng AI thật trên `cb37e957`: 27/28 số đúng, 0 sai, thiếu 1 (B11), B04 lặp 2 | (Tester) Helen |
 | v1.02 | 2027-01-01 | Thử lại 16 lượt bằng AI thật trên `3105ef08`: 16 Pass (8 Pass*), kết luận mở được | (Tester) Helen |
 | v1.01 | 2026-12-31 | Thử lại sau bản vá bằng AI giả lập (AI thật trả 401); thêm hai đường còn lộ | (Tester) Helen |
 | v1.00 | 2026-12-31 | Lượt thử đầu với AI thật: 12 bài + 3 bài đối chứng | (Tester) Helen |
