@@ -2,6 +2,7 @@ package vn.geo.server.content.internal.service;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -9,6 +10,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import vn.geo.server.geometry.api.AnswerMatch;
 import vn.geo.server.geometry.api.GeometryEngine.AskedQuantity;
 import vn.geo.server.geometry.api.SceneDto.SceneChip;
@@ -19,6 +22,12 @@ import vn.geo.server.geometry.api.SceneDto.SceneChip;
  * đề, thừa thẻ có thể lộ đáp số.
  */
 final class GivenChips {
+
+  /**
+   * K-GEOEX99: chỉ ghi mã lý do, chỉ số thẻ (theo danh sách AI gửi) và số điểm. Không ghi chữ đề,
+   * chữ thẻ, giá trị hay đáp số (dữ liệu học sinh).
+   */
+  private static final Logger LOG = LoggerFactory.getLogger(GivenChips.class);
 
   /** Sai số tương đối khi so giá trị với độ dài, góc tính từ toạ độ (a = 1). */
   private static final double REL = 0.001;
@@ -44,14 +53,25 @@ final class GivenChips {
       Map<String, double[]> points,
       List<AskedQuantity> asked) {
     String st = nfc(statement);
-    // thẻ trùng chữ chỉ giữ thẻ đầu
-    Map<String, SceneChip> passed = new LinkedHashMap<>();
-    for (SceneChip c : chips) {
-      if (given(st, c, points, asked)) {
-        passed.putIfAbsent(nfc(c.text()).strip(), c);
+    // thẻ trùng chữ chỉ giữ thẻ đầu (giá trị là chỉ số của thẻ trong danh sách AI gửi)
+    Map<String, Integer> passed = new LinkedHashMap<>();
+    for (int i = 0; i < chips.size(); i++) {
+      SceneChip c = chips.get(i);
+      String reason = rejection(st, c, points, asked);
+      if (reason == null && passed.putIfAbsent(nfc(c.text()).strip(), i) != null) {
+        reason = "duplicate";
+      }
+      if (reason != null) {
+        logDrop(reason, i, c);
       }
     }
-    return dropRepeats(st, List.copyOf(passed.values()));
+    List<SceneChip> out = dropRepeats(st, chips, passed.values());
+    LOG.info("the de cho: giu {} / bo {}", out.size(), chips.size() - out.size());
+    return out;
+  }
+
+  private static void logDrop(String reason, int index, SceneChip chip) {
+    LOG.debug("bo the de cho: ma={} the={} diem={}", reason, index, chip.points().size());
   }
 
   /**
@@ -59,19 +79,24 @@ final class GivenChips {
    * một thẻ). Thẻ có nguyên cụm trong đề giữ trước, còn lại lấy theo thứ tự AI gửi; thứ tự không
    * đổi.
    */
-  private static List<SceneChip> dropRepeats(String statement, List<SceneChip> chips) {
+  private static List<SceneChip> dropRepeats(
+      String statement, List<SceneChip> all, Collection<Integer> indexes) {
     Map<String, Integer> kept = new HashMap<>();
-    for (SceneChip c : chips) {
+    for (int i : indexes) {
+      SceneChip c = all.get(i);
       if (quotes(statement, c)) {
         kept.merge(sameValueKey(c), 1, Integer::sum);
       }
     }
     List<SceneChip> out = new ArrayList<>();
-    for (SceneChip c : chips) {
+    for (int i : indexes) {
+      SceneChip c = all.get(i);
       if (quotes(statement, c)
           || kept.merge(sameValueKey(c), 1, Integer::sum)
               <= number(value(c)).matcher(statement).results().count()) {
         out.add(c);
+      } else {
+        logDrop("repeated", i, c);
       }
     }
     return out;
@@ -97,27 +122,37 @@ final class GivenChips {
     return AnswerMatch.stripUnits(text.substring(text.indexOf('=') + 1).strip());
   }
 
-  private static boolean given(
+  /** Mã lý do bỏ thẻ, null là thẻ qua lọc. */
+  private static String rejection(
       String statement, SceneChip chip, Map<String, double[]> points, List<AskedQuantity> asked) {
     String text = nfc(chip.text());
     int eq = text.indexOf('=');
     if (eq < 0 || eq != text.lastIndexOf('=')) {
-      return false;
+      return "bad_format";
     }
     String label = label(chip);
     String value = value(chip);
     if (label.isEmpty() || value.isEmpty()) {
-      return false;
+      return "bad_format";
     }
     List<String> names = chip.points();
     if (names.isEmpty()) {
-      return quotes(statement, chip);
+      return quotes(statement, chip) ? null : "not_in_text";
     }
-    return (names.size() == 2 || names.size() == 3)
-        && !EXTRA_NUMBER.matcher(label).find()
-        && number(value).matcher(statement).find()
-        && measures(value, names, points)
-        && asked.stream().noneMatch(q -> same(q, names));
+    if (names.size() != 2 && names.size() != 3) {
+      return "points_invalid";
+    }
+    if (EXTRA_NUMBER.matcher(label).find()) {
+      return "extra_number";
+    }
+    if (!number(value).matcher(statement).find()) {
+      return "not_in_text";
+    }
+    String measured = measures(value, names, points);
+    if (measured != null) {
+      return measured;
+    }
+    return asked.stream().anyMatch(q -> same(q, names)) ? "asked" : null;
   }
 
   /** Giá trị đứng trọn trong đề, bỏ qua khoảng trắng (trừ giữa hai chữ số). */
@@ -160,17 +195,20 @@ final class GivenChips {
     return re.toString();
   }
 
-  /** Độ dài (2 điểm) hoặc góc tại điểm giữa (3 điểm, độ) tính từ toạ độ bằng giá trị của thẻ. */
-  private static boolean measures(String value, List<String> names, Map<String, double[]> points) {
+  /**
+   * Độ dài (2 điểm) hoặc góc tại điểm giữa (3 điểm, độ) tính từ toạ độ bằng giá trị của thẻ: null;
+   * không thì mã lý do.
+   */
+  private static String measures(String value, List<String> names, Map<String, double[]> points) {
     List<double[]> p = names.stream().map(points::get).filter(x -> x != null).toList();
     if (p.size() != names.size()) {
-      return false;
+      return "points_invalid";
     }
     double want;
     try {
       want = new AnswerMatch.Quantity("", value, 0).valueAt(1);
     } catch (IllegalArgumentException e) {
-      return false;
+      return "bad_format";
     }
     double got;
     if (p.size() == 2) {
@@ -187,7 +225,7 @@ final class GivenChips {
       got = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, cos))));
     }
     // NaN (điểm trùng) hoặc giá trị không dương: so sánh sai, bỏ thẻ
-    return Math.abs(got - want) <= REL * want;
+    return Math.abs(got - want) <= REL * want ? null : "value_mismatch";
   }
 
   private static double length(double[] a, double[] b) {

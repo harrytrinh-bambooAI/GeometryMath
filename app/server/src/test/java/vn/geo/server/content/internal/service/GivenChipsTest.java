@@ -2,11 +2,20 @@ package vn.geo.server.content.internal.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
+import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.env.YamlPropertySourceLoader;
+import org.springframework.core.io.ClassPathResource;
 import vn.geo.server.geometry.api.GeometryEngine.AskedQuantity;
 import vn.geo.server.geometry.api.SceneDto.SceneChip;
 
@@ -237,6 +246,82 @@ class GivenChipsTest {
         .containsExactly("đường chéo = 10");
     assertThat(texts(B11, Map.of(), List.of(), chip("đường chéo thiết diện qua trục = 10")))
         .isEmpty();
+  }
+
+  @Test
+  @DisplayName("K-GEOEX99: mỗi thẻ bị bỏ một dòng DEBUG (mã, chỉ số, số điểm), một dòng INFO tổng")
+  void dropReasonsLogged() {
+    var pts = points("A", 0, 0, 0, "B", 3, 0, 0, "C", 3, 4, 0, "D", 0, 3, 0);
+    var asked = List.of(new AskedQuantity("", "length", List.of("B", "C")));
+    assertThat(
+            logs(
+                "Đáy ABC có AB = 3, đoạn MN = 7, cạnh BC = 4.",
+                pts,
+                asked,
+                chip("AB = 3", "A", "B"),
+                chip("AB", "A", "B"),
+                chip("đường cao = 9"),
+                chip("AB = 9", "A", "B"),
+                chip("AB = 7", "A", "B"),
+                chip("BC = 4", "B", "C"),
+                chip("AB = 3", "A", "Z"),
+                chip("AB = 3", "A"),
+                chip("AB = 3", "A", "B"),
+                chip("AD = 3", "A", "D"),
+                chip("d 2 AB = 3", "A", "B"),
+                chip("AB = đoạn", "A", "B")))
+        .containsExactly(
+            "DEBUG bo the de cho: ma=bad_format the=1 diem=2",
+            "DEBUG bo the de cho: ma=not_in_text the=2 diem=0",
+            "DEBUG bo the de cho: ma=not_in_text the=3 diem=2",
+            "DEBUG bo the de cho: ma=value_mismatch the=4 diem=2",
+            "DEBUG bo the de cho: ma=asked the=5 diem=2",
+            "DEBUG bo the de cho: ma=points_invalid the=6 diem=2",
+            "DEBUG bo the de cho: ma=points_invalid the=7 diem=1",
+            "DEBUG bo the de cho: ma=duplicate the=8 diem=2",
+            "DEBUG bo the de cho: ma=extra_number the=10 diem=2",
+            "DEBUG bo the de cho: ma=bad_format the=11 diem=2",
+            "DEBUG bo the de cho: ma=repeated the=9 diem=2",
+            "INFO the de cho: giu 1 / bo 11");
+    // AI không gửi thẻ nào vẫn có dòng tổng, phân biệt với máy chủ lọc hết
+    assertThat(logs(B01, B01_PTS, List.of())).containsExactly("INFO the de cho: giu 0 / bo 0");
+  }
+
+  @Test
+  @DisplayName("K-GEOEX99: DEBUG của bộ lọc bật ở dev, test; mặc định và prod không bật")
+  void debugOnlyInDevAndTest() throws IOException {
+    String key = "logging.level." + GivenChips.class.getName();
+    assertThat(yaml("application-dev.yml", key)).isEqualTo("DEBUG");
+    assertThat(yaml("application-test.yml", key)).isEqualTo("DEBUG");
+    assertThat(yaml("application.yml", key)).isNull();
+    assertThat(yaml("application-prod.yml", key)).isNull();
+  }
+
+  private static String yaml(String file, String key) throws IOException {
+    return new YamlPropertySourceLoader()
+        .load(file, new ClassPathResource(file)).stream()
+            .map(source -> source.getProperty(key))
+            .filter(Objects::nonNull)
+            .map(Object::toString)
+            .findFirst()
+            .orElse(null);
+  }
+
+  private static List<String> logs(
+      String statement, Map<String, double[]> pts, List<AskedQuantity> asked, SceneChip... chips) {
+    Logger logger = (Logger) LoggerFactory.getLogger(GivenChips.class);
+    Level before = logger.getLevel();
+    ListAppender<ILoggingEvent> appender = new ListAppender<>();
+    appender.start();
+    logger.addAppender(appender);
+    logger.setLevel(Level.DEBUG);
+    try {
+      texts(statement, pts, asked, chips);
+    } finally {
+      logger.setLevel(before);
+      logger.detachAppender(appender);
+    }
+    return appender.list.stream().map(e -> e.getLevel() + " " + e.getFormattedMessage()).toList();
   }
 
   /** Đáy ABC tam giác đều cạnh 4, SA vuông góc đáy dài sa. */

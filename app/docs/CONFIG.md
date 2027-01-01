@@ -1,6 +1,6 @@
 # Bảng cấu hình chung (nguồn duy nhất)
 
-Phiên bản: v1.04 · 2027-01-01
+Phiên bản: v1.05 · 2027-01-01
 
 Bảng này là nguồn duy nhất cho các con số mà khung mã và ARCH cùng dùng (D-GEO-168; RV-GEO-20, 37).
 ARCH, BA và QC dẫn tới đây, không chép số. Đổi một giá trị thì sửa **cùng lúc** tệp này, `application*.yml` và
@@ -151,9 +151,30 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 - Lớp SQL cũng kiểm (V59: `fn_catalog_bank_visible` trong `fn_create_assignment`, `fn_get_solution_teacher`; điều kiện bộ trong `CatalogRepository.detail`, `SceneRepository.catalogVersion`). Migration nào định nghĩa lại các hàm này PHẢI giữ điều kiện `fn_catalog_bank_visible`; guard Java vẫn chặn nếu quên.
 - Kiểm thử: `it/e5/BankAccessE5IT` (Dev-E5-01…04: giáo viên ngoài bộ → 404 cho chi tiết, lời giải, cảnh, giao bài).
 
+## 10. Log lý do bỏ thẻ số đề cho (K-GEOEX99)
+| Khóa | Giá trị | Ở đâu |
+|---|---|---|
+| `logging.level.vn.geo.server.content.internal.service.GivenChips` | `DEBUG` ở `dev`, `test`; mặc định và `prod` không đặt (mức `INFO`) | `application-dev.yml`, `application-test.yml`; ca `GivenChipsTest.debugOnlyInDevAndTest` |
+
+- `INFO` (mọi profile), một dòng mỗi lần lọc: `the de cho: giu N / bo M`. `giu 0 / bo 0` nghĩa là AI không gửi thẻ nào.
+- `DEBUG`, một dòng mỗi thẻ bị bỏ: `bo the de cho: ma=<mã> the=<chỉ số trong danh sách AI gửi, từ 0> diem=<số điểm>`.
+- Không bao giờ ghi chữ đề, chữ thẻ, giá trị hay đáp số.
+
+| Mã | Lý do |
+|---|---|
+| `bad_format` | thẻ không đúng dạng `nhãn = giá trị`, hoặc giá trị không đọc được thành số |
+| `points_invalid` | số điểm khác 0, 2, 3, hoặc tên điểm không có trong hình |
+| `extra_number` | nhãn của thẻ gắn điểm kèm thêm một số |
+| `not_in_text` | giá trị (thẻ không gắn điểm: cả cụm nhãn + giá trị) không có trong đề |
+| `value_mismatch` | độ dài hoặc góc dựng từ toạ độ khác giá trị |
+| `asked` | trùng đoạn hoặc góc đề đang hỏi |
+| `duplicate` | trùng chữ với thẻ đã giữ |
+| `repeated` | cùng giá trị nhiều thẻ hơn số lần đứng trong đề (PO-158) |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.05 | 2027-01-01 | §10 mới: log lý do bỏ thẻ số đề cho (`logging.level…GivenChips`), bật ở dev và test (K-GEOEX99) | (Tech Lead) Ben |
 | v1.04 | 2027-01-01 | `geo.ai.prompt-version`: prompt lên `a4` (PO-158, K-GEOEX96) | (Tech Lead) Ben |
 | v1.03 | 2027-01-01 | `geo.ai.prompt-version`: prompt lên `a3`; prod bỏ giá trị ghim `a1`, theo `AnthropicPrompts.VERSION` (K-GEOEX91) | (Dev BE) Justin |
 | v1.02 | 2027-01-01 | Thêm khóa `geo.selfstudy.ocr-daily-limit` (K-GEOEX88, PO-157) | (Tech Lead) Ben |
