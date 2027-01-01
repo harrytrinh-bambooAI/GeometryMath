@@ -31,11 +31,12 @@ interface Demo {
   failures: string[];
 }
 
-const OVERLAY = () => {
+export const OVERLAY = () => {
   const install = () => {
     if (document.getElementById('__demo_badge') || !document.body) return;
     const st = document.createElement('style');
-    st.textContent = `#__demo_badge{position:fixed;top:12px;right:16px;z-index:2147483647;font:600 16px system-ui,sans-serif;color:#fff;
+    // right:150px: chừa nút "Đăng xuất" ở góc phải thanh trên (K-GEOEX70)
+    st.textContent = `#__demo_badge{position:fixed;top:12px;right:150px;z-index:2147483647;font:600 16px system-ui,sans-serif;color:#fff;
       background:rgba(23,58,46,.78);padding:6px 12px;border-radius:8px;pointer-events:none}
       #__demo_step{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147483647;font:800 26px system-ui,sans-serif;color:#173a2e;
       background:#c5d82f;padding:10px 26px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none}

@@ -1,5 +1,6 @@
 import type { APIRequestContext, Page } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
+import { OVERLAY } from '../../demo-vi/kit-vi.ts';
 import { signInPage } from '../e1/e1.ts';
 import { settled, snap, tapAt, waitScene, type Snap } from './e3.ts';
 import { chips } from './h3d-play.ts';
@@ -101,3 +102,15 @@ test('B: chạm lại đúng chỗ vừa chọn mặt thì vẫn bỏ chọn', a
   await tapAt(page, ...at);
   await expect(chips(page)).toHaveCount(0);
 });
+
+for (const [width, height] of [[1440, 1200], [1440, 900]] as const) {
+  test(`C: nhãn "Bản demo" của bộ quay không đè nút Đăng xuất (${width}×${height})`, async ({ page, request }) => {
+    await page.addInitScript(OVERLAY);
+    await explore(page, request, width, height);
+    const badge = (await page.locator('#__demo_badge').boundingBox())!;
+    const out = (await page.getByRole('button', { name: 'Đăng xuất' }).boundingBox())!;
+    const apartX = badge.x + badge.width <= out.x || out.x + out.width <= badge.x;
+    const apartY = badge.y + badge.height <= out.y || out.y + out.height <= badge.y;
+    expect(apartX || apartY, `nhãn ${JSON.stringify(badge)} đè nút ${JSON.stringify(out)}`).toBe(true);
+  });
+}
