@@ -8,8 +8,12 @@
  *   đoạn dẫn. Bỏ qua dấu nằm trong công thức ($…$), số thập phân và "Bài 1.", "Câu 2.", "Bước 3."…
  * - GIỮ NGUYÊN chữ của mỗi ý (kể cả dấu "1.", "a)"): không đổi nội dung đề/lời giải (Ngoài phạm vi UAT-07); danh sách
  *   chỉ đổi cách trình bày (list-style: none, thụt lề treo).
+ * - K-GEOEX107: bảng chữ `| a | b |` có dòng `|---|---|` ngay dưới dòng đầu thành khối bảng.
  */
-export type Block = { kind: 'p'; text: string } | { kind: 'list'; ordered: boolean; items: string[] };
+export type Block =
+  | { kind: 'p'; text: string }
+  | { kind: 'list'; ordered: boolean; items: string[] }
+  | { kind: 'table'; head: string[]; rows: string[][] };
 
 const LINE_MARK = /^(?:\d{1,2}[.)]|[a-hA-H][.)]|\(\d{1,2}\)|\([a-h]\)|[-•*–])\s+/;
 const UNORDERED = /^[-•*–]\s+/;
@@ -69,6 +73,58 @@ export function inlineList(t: string): { intro: string; items: string[]; ordered
   return null;
 }
 
+/** Ô của một dòng bảng: cắt ở `|` ngoài công thức; `\|` ngoài công thức là dấu gạch đứng trong ô. */
+function cells(line: string): string[] {
+  const ranges = mathRanges(line);
+  const out = [''];
+  for (let i = 0; i < line.length; i++) {
+    if (line[i] === '\\' && line[i + 1] === '|' && !inside(ranges, i)) {
+      out[out.length - 1]! += '|';
+      i++;
+    } else if (line[i] === '|' && !inside(ranges, i)) out.push('');
+    else out[out.length - 1]! += line[i]!;
+  }
+  const t = out.map((c) => c.trim());
+  if (t[0] === '') t.shift();
+  if (t[t.length - 1] === '' && line.endsWith('|')) t.pop();
+  return t;
+}
+
+/** Bảng bắt đầu ở dòng `i` (dòng đầu + dòng `|---|---|` cùng mở đầu bằng `|`); null nếu không phải bảng. */
+function tableAt(lines: string[], i: number): { table: Extract<Block, { kind: 'table' }>; end: number } | null {
+  const sep = lines[i + 1];
+  if (!lines[i]!.startsWith('|') || !sep?.startsWith('|') || !cells(sep).every((c) => /^:?-+:?$/.test(c))) return null;
+  let end = i + 2;
+  while (end < lines.length && lines[end]!.startsWith('|')) end++;
+  const all = [cells(lines[i]!), ...lines.slice(i + 2, end).map(cells)];
+  const width = Math.max(...all.map((r) => r.length));
+  if (!width) return null;
+  const [head, ...rows] = all.map((r) => [...r, ...Array<string>(width - r.length).fill('')]);
+  return { table: { kind: 'table', head: head!, rows }, end };
+}
+
+const linesOf = (text: string) =>
+  text
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+/** Bản một dòng cho thẻ tóm tắt / title / aria-label: bảng không nhét vừa nên thay bằng nhãn, không hiện `| … |` thô. */
+export function withoutTables(input: string | null | undefined): string {
+  const text = input ?? '';
+  const lines = linesOf(text);
+  const out: string[] = [];
+  let found = false;
+  for (let i = 0; i < lines.length; ) {
+    const t = tableAt(lines, i);
+    found ||= !!t;
+    out.push(t ? '(bảng số liệu)' : lines[i]!);
+    i = t ? t.end : i + 1;
+  }
+  return found ? out.join(' ') : text;
+}
+
 function pushParagraph(out: Block[], line: string) {
   const l = inlineList(line);
   if (!l) {
@@ -81,16 +137,17 @@ function pushParagraph(out: Block[], line: string) {
 
 /** Tách nội dung thành khối đoạn / danh sách. Chuỗi không có ý nào: một khối 'p' (hoặc rỗng). */
 export function toBlocks(input: string | null | undefined): Block[] {
-  const text = (input ?? '').replace(/\r\n?/g, '\n');
-  if (!text.trim()) return [];
-  const lines = text
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean);
+  const lines = linesOf(input ?? '');
   const out: Block[] = [];
   let i = 0;
   while (i < lines.length) {
     const line = lines[i]!;
+    const table = tableAt(lines, i);
+    if (table) {
+      out.push(table.table);
+      i = table.end;
+      continue;
+    }
     if (LINE_MARK.test(line)) {
       // gom các dòng có dấu ý liên tiếp (dòng không dấu nằm giữa hai ý = nối tiếp ý trước)
       const items: string[] = [line];
@@ -100,7 +157,7 @@ export function toBlocks(input: string | null | undefined): Block[] {
         if (LINE_MARK.test(next)) {
           items.push(next);
           j++;
-        } else if (j + 1 < lines.length && LINE_MARK.test(lines[j + 1]!)) {
+        } else if (!tableAt(lines, j) && j + 1 < lines.length && LINE_MARK.test(lines[j + 1]!)) {
           items[items.length - 1] += `\n${next}`;
           j++;
         } else break;
@@ -117,7 +174,7 @@ export function toBlocks(input: string | null | undefined): Block[] {
   return out;
 }
 
-/** Có ít nhất một danh sách hoặc nhiều đoạn (cần trình bày theo khối thay vì một dòng liền). */
+/** Có danh sách, bảng hoặc nhiều đoạn (cần trình bày theo khối thay vì một dòng liền). */
 export function needsBlocks(blocks: Block[]): boolean {
-  return blocks.length > 1 || blocks.some((b) => b.kind === 'list');
+  return blocks.length > 1 || blocks.some((b) => b.kind !== 'p');
 }

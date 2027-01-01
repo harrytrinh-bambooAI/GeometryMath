@@ -7,7 +7,7 @@ import { Icon } from '../../shared/ui/Icon.tsx';
 import { libraryApi, type Card, type KindFilter, type Shelf } from './api.ts';
 import { CardLabels } from './CardLabels.tsx';
 import { ClampText } from '../../shared/ui/ClampText.tsx';
-import { latexToPlain } from '../../shared/math/MathText.tsx';
+import { latexToPlain, withoutTables } from '../../shared/math/MathText.tsx';
 import { cutTitle } from './logic.ts';
 import { KIND_FILTERS, MSG } from './logic.ts';
 import './s2e6.css';
@@ -168,7 +168,7 @@ function Body(props: { view: View; shelf: Shelf; kind: KindFilter; onClear: () =
             className={`s2e6-card-link${cutTitle(c.title, c.preview) ? ' s2e6-cut' : ''}`}
             to={c.shelf === 'mine' ? `de/${c.id}` : `kho-chung/${c.id}`}
             data-testid="s2e6-card-title"
-            title={latexToPlain(c.preview || c.title)}
+            title={latexToPlain(withoutTables(c.preview || c.title))}
           >
             <MathText text={c.title} inline />
           </Link>

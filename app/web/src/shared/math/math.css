@@ -45,3 +45,26 @@
 .katex .rlap > .katex-inner {
   font-family: KaTeX_Main;
 }
+/* K-GEOEX107 · bảng số liệu trong đề: bảng hẹp vừa khung, bảng rộng cuộn ngang (390 px) chứ không đẩy trang. */
+.mt-blocks {
+  min-width: 0;
+  max-width: 100%;
+}
+.mt-table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.4em 0;
+  text-indent: 0;
+}
+.mt-table table {
+  border-collapse: collapse;
+}
+.mt-table th,
+.mt-table td {
+  border: 1px solid var(--line);
+  padding: 0.3em 0.6em;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 400;
+}

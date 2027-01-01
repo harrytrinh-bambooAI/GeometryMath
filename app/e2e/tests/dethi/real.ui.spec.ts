@@ -3,11 +3,15 @@
  * K-GEOEX37 · kết quả (B11), chấm Đúng / Sai (B12), thông báo im khi đang làm, cảnh báo đề không giao được.
  * Cần máy chủ bật công tắc: `GEO_DETHI_QUIZ_ENABLED=true GEO_DT_REAL=1 make e2e ARGS="tests/dethi/real --project=ui-chromium"`.
  */
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '../../support/fixtures.ts';
 import { API, bearer, devToken } from '../e1/e1.ts';
 import { CLASS_11A1, createSet, importBank, lanToken, TN764 } from '../s5e2/s5e2.ts';
 
 const STUDENT = 'F-S3-020';
+// Mỗi ca một em riêng: em vừa làm bài hết giờ còn bị khoá thêm 120 s, ca sau dùng chung em thì đỏ (K-GEOEX107).
+const ROUND_STUDENT = 'F-S3-022';
+const TABLE_STUDENT = 'F-S3-023';
 const local = (ms: number) => new Date(ms + 7 * 3_600_000).toISOString().slice(0, 16); // ô datetime-local, giờ Việt Nam
 const vn = (ms: number) => `${local(ms)}:00+07:00`;
 const SHOTS = process.env.GEO_DT_SHOTS;
@@ -57,7 +61,7 @@ test('giao bài → làm → tự lưu, mở lại, mất mạng → nộp; bài
   await expect(teacher.getByTestId(`dt-given-${quizId}`)).toContainText('Đang mở');
 
   const student = await browser.newPage({ viewport });
-  await student.addInitScript((t) => sessionStorage.setItem('geo.token', t), await devToken(request, STUDENT));
+  await student.addInitScript((t) => sessionStorage.setItem('geo.token', t), await devToken(request, ROUND_STUDENT));
   await student.goto('/hs/bai-kiem-tra');
   await expect(student.getByTestId(`dt-item-${quizId}`)).toContainText('Chưa làm');
   if (SHOTS) await student.screenshot({ path: `${SHOTS}/that-01-danh-sach.png` });
@@ -295,4 +299,56 @@ test('K-GEOEX37 · cảnh báo đề, em làm, thầy chấm Đúng / Sai, công
     await fits(student);
     await snap(student, `25-em-ket-qua-${width}`);
   }
+});
+
+test('K-GEOEX107 · L-01: bảng số liệu TN-764 seed 1 câu 4 hiện thành bảng ở màn duyệt, làm bài, kết quả (390 + 1280)', async ({ browser, request }, info) => {
+  test.skip(!['ui-chromium', 'ui-webkit'].includes(info.project.name), 'Chromium và WebKit');
+  test.setTimeout(240_000);
+  await importBank(request);
+  const lan = await lanToken(request);
+  const post = (path: string, token: string, data?: unknown) => request.post(`${API}${path}`, { headers: bearer(token), data });
+  const created = await createSet(request, lan, { matrixCode: TN764, variantCount: 1, seed: 1, name: `Đề bảng ${info.project.name}` });
+  expect(created.status(), await created.text()).toBe(201);
+  const { id: setId } = (await created.json()) as { id: string };
+  expect((await post(`/api/exams/${setId}/approve`, lan)).status()).toBe(200);
+  const given = await post('/api/v1/teacher/quizzes', lan, { classId: CLASS_11A1, examSetId: setId, title: 'Bài có bảng', openAt: vn(Date.now() - 60_000), dueAt: vn(Date.now() + 3 * 3_600_000), durationMinutes: 15 });
+  expect(given.status(), await given.text()).toBe(201);
+  const quizId = ((await given.json()) as { id: string }).id;
+
+  /** Ở mỗi bề rộng: đúng một bảng, không còn chữ thô `|---|`, trang không tràn ngang (bảng tự cuộn). */
+  const tableShown = async (page: Page, box: Locator, name: string) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(box.locator('table')).toHaveCount(1);
+      await expect(box.locator('table')).toBeVisible();
+      await expect(box.locator('tbody tr')).not.toHaveCount(0);
+      await expect(box).not.toContainText('|---');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `tràn ngang ${width}`).toBeLessThanOrEqual(0);
+      if (SHOTS) {
+        await box.scrollIntoViewIfNeeded();
+        await box.screenshot({ path: `${SHOTS}/${info.project.name}-bang-${name}-${width}.png` });
+      }
+    }
+  };
+
+  const teacher = await browser.newPage();
+  await teacher.addInitScript((t) => sessionStorage.setItem('geo.token', t), lan);
+  await teacher.goto(`/gv/ra-de/${setId}`);
+  await tableShown(teacher, teacher.getByTestId('s5e2-cau-4'), 'duyet');
+
+  const student = await browser.newPage();
+  await student.addInitScript((t) => sessionStorage.setItem('geo.token', t), await devToken(request, TABLE_STUDENT));
+  await student.goto(`/hs/bai-kiem-tra/${quizId}`);
+  await student.getByTestId('dt-start').click();
+  await student.getByTestId('dt-q-4').click();
+  await expect(student.getByTestId('dt-q-title')).toHaveText('Câu 4');
+  await tableShown(student, student.getByTestId('dt-take'), 'lam-bai');
+  await student.getByTestId('dt-submit').click();
+  await student.getByTestId('dt-confirm').click();
+  await expect(student.getByTestId('dt-state')).toContainText('Đã nộp. Điểm hiện lúc');
+
+  const shifted = await post('/test-hooks/dethi/shift', lan, { quizId, seconds: 3 * 3_600 + 600 });
+  expect(shifted.status(), await shifted.text()).toBe(200);
+  await student.goto(`/hs/bai-kiem-tra/${quizId}`);
+  await tableShown(student, student.getByTestId('dt-result-q-4'), 'ket-qua');
 });

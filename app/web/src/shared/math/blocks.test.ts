@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { inlineList, needsBlocks, toBlocks } from './blocks.ts';
+import { inlineList, needsBlocks, toBlocks, withoutTables } from './blocks.ts';
 
 // T-261128-79 · UAT-07 · npm test (node --test).
 const DE =
@@ -44,4 +44,50 @@ test('không tách: số thập phân, công thức, một ý, câu thường', 
   assert.equal(needsBlocks(toBlocks('1. Chỉ một ý')), false);
   assert.equal(needsBlocks(toBlocks('Cho hình chóp $S.ABCD$ có $SA\\perp(ABCD)$.')), false);
   assert.deepEqual(toBlocks(''), []);
+});
+
+// K-GEOEX107 · L-01: bảng số liệu dạng chữ `| a | b |` + dòng `|---|---|` thành khối bảng.
+const BANG = 'Bảng sau thống kê:\n\n| Nhóm | $[10;12)$ | $[12;14)$ |\n|---|---|---|\n| Tần số | $3$ | $7$ |\n Số trung bình là:';
+
+test('bảng 2×n nằm giữa đoạn chữ -> đoạn, bảng, đoạn', () => {
+  const b = toBlocks(BANG);
+  assert.deepEqual(b, [
+    { kind: 'p', text: 'Bảng sau thống kê:' },
+    { kind: 'table', head: ['Nhóm', '$[10;12)$', '$[12;14)$'], rows: [['Tần số', '$3$', '$7$']] },
+    { kind: 'p', text: 'Số trung bình là:' },
+  ]);
+  assert.equal(needsBlocks(b), true);
+});
+
+test('chỉ có bảng (không đoạn chữ) vẫn dựng theo khối', () => {
+  const b = toBlocks('| x | y |\n| :--- | ---: |\n| 1 | 2 |');
+  assert.equal(b.length, 1);
+  assert.equal(needsBlocks(b), true);
+});
+
+test('công thức có dấu | trong ô và \\| không cắt ô', () => {
+  const b = toBlocks('| $|x|$ | a \\| b |\n|---|---|\n| $\\left| y \\right|$ | 2 |');
+  assert.deepEqual(b, [{ kind: 'table', head: ['$|x|$', 'a | b'], rows: [['$\\left| y \\right|$', '2']] }]);
+});
+
+test('dòng lệch số cột: bù ô rỗng, không mất chữ', () => {
+  const b = toBlocks('| a | b |\n|---|---|\n| 1 |\n| 2 | 3 | 4 |');
+  assert.deepEqual(b, [{ kind: 'table', head: ['a', 'b', ''], rows: [['1', '', ''], ['2', '3', '4']] }]);
+});
+
+test('không phải bảng: thiếu dòng |---|, trị tuyệt đối, dấu | giữa câu', () => {
+  for (const s of ['| a | b |\n| 1 | 2 |', '|x| = 2\nTìm x.', 'Tập {x | x > 0}\n---', '| a |\n---']) {
+    assert.equal(toBlocks(s).some((b) => b.kind === 'table'), false, s);
+  }
+});
+
+test('bảng nằm sau danh sách ý: không bị nuốt vào ý', () => {
+  const b = toBlocks('a) Ý một\nb) Ý hai\n| x | y |\n|---|---|\n| 1 | 2 |');
+  assert.deepEqual(b.map((x) => x.kind), ['list', 'table']);
+});
+
+test('dòng tóm tắt một hàng: bảng đổi thành "(bảng số liệu)", chuỗi không bảng giữ nguyên', () => {
+  assert.equal(withoutTables(BANG), 'Bảng sau thống kê: (bảng số liệu) Số trung bình là:');
+  assert.equal(withoutTables('a\n\nb'), 'a\n\nb');
+  assert.equal(withoutTables(null), '');
 });

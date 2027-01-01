@@ -3,7 +3,7 @@ import 'katex/dist/katex.min.css';
 import { createElement, memo } from 'react';
 import type { ReactNode } from 'react';
 import { latexToPlain, splitMath, spaceRows } from './math.ts';
-import { needsBlocks, toBlocks } from './blocks.ts';
+import { needsBlocks, toBlocks, withoutTables } from './blocks.ts';
 import './math.css';
 
 /**
@@ -54,7 +54,7 @@ const BLOCK_OK = new Set(['div', 'li', 'td', 'dd']);
 export const MathText = memo(function MathText({ text, as = 'span', className, inline, ...rest }: Props) {
   const blocks = inline ? null : toBlocks(text);
   if (!blocks || !needsBlocks(blocks)) {
-    return createElement(as, { className, 'data-testid': rest['data-testid'] }, ...mathNodes(text));
+    return createElement(as, { className, 'data-testid': rest['data-testid'] }, ...mathNodes(inline ? withoutTables(text) : text));
   }
   const tag = BLOCK_OK.has(as) ? as : 'div';
   const cls = ['mt-blocks', className].filter(Boolean).join(' ');
@@ -66,6 +66,31 @@ export const MathText = memo(function MathText({ text, as = 'span', className, i
         <span key={i} className="mt-p">
           {mathNodes(b.text)}{' '}
         </span>
+      ) : b.kind === 'table' ? (
+        <div key={i} className="mt-table" role="region" aria-label="Bảng số liệu" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                {b.head.map((c, j) => (
+                  <th key={j} scope="col">
+                    <MathText text={c} inline />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.rows.map((r, j) => (
+                <tr key={j}>
+                  {r.map((c, k) => (
+                    <td key={k}>
+                      <MathText text={c} inline />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : (
         createElement(
           b.ordered ? 'ol' : 'ul',
@@ -81,4 +106,4 @@ export const MathText = memo(function MathText({ text, as = 'span', className, i
   );
 });
 
-export { latexToPlain };
+export { latexToPlain, withoutTables };

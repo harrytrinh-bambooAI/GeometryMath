@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { latexToPlain, MathText } from '../math/MathText.tsx';
+import { latexToPlain, MathText, withoutTables } from '../math/MathText.tsx';
 import './clamp.css';
 
 /**
@@ -24,7 +24,8 @@ export function ClampText({
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const measure = () => setClamped(el.scrollHeight - el.clientHeight > 2 || full.endsWith('…'));
+    // bảng chỉ dựng được trong khung xem nhanh (dòng tóm tắt ghi "(bảng số liệu)")
+    const measure = () => setClamped(el.scrollHeight - el.clientHeight > 2 || full.endsWith('…') || withoutTables(full) !== full);
     measure();
     if (typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(measure);
@@ -32,7 +33,7 @@ export function ClampText({
     return () => ro.disconnect();
   }, [full]);
   if (!full.trim()) return null;
-  const plain = latexToPlain(full);
+  const plain = latexToPlain(withoutTables(full));
   return (
     <span
       className={['clamp', className].filter(Boolean).join(' ')}
