@@ -65,14 +65,15 @@ public class CodeAuthController {
 
   @NoStore
   @PostMapping("/api/v1/auth/code-login")
-  public CodeAuthService.CodeSession login(@RequestBody Login b) {
-    return auth.login(b.userCode(), b.password());
+  public CodeAuthService.CodeSession login(@RequestBody Login b, HttpServletRequest req) {
+    return auth.login(b.userCode(), b.password(), clientIp.of(req));
   }
 
   @NoStore
   @PostMapping("/api/v1/auth/first-password")
-  public CodeAuthService.CodeSession firstPassword(@RequestBody FirstPassword b) {
-    return auth.firstPassword(b.userCode(), b.password(), b.newPassword());
+  public CodeAuthService.CodeSession firstPassword(
+      @RequestBody FirstPassword b, HttpServletRequest req) {
+    return auth.firstPassword(b.userCode(), b.password(), b.newPassword(), clientIp.of(req));
   }
 
   /**

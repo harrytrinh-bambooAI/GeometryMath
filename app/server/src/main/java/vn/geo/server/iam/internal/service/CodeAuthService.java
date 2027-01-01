@@ -14,6 +14,7 @@ import vn.geo.server.common.id.Uuid7;
 import vn.geo.server.common.security.AuthPrincipal;
 import vn.geo.server.common.security.Role;
 import vn.geo.server.common.security.TokenService;
+import vn.geo.server.iam.internal.code.LoginThrottle;
 import vn.geo.server.iam.internal.code.PasswordHasher;
 import vn.geo.server.iam.internal.code.RegistrationLimiter;
 import vn.geo.server.iam.internal.code.UserCodes;
@@ -42,6 +43,11 @@ public class CodeAuthService {
   public static final String MSG_PRIVACY = "Em cần đọc thông báo riêng tư để tiếp tục.";
   public static final String MSG_REG_LIMIT =
       "Mạng này đã tạo quá nhiều tài khoản trong một giờ. Vui lòng thử lại sau.";
+
+  public static final String MSG_LOGIN_LIMIT =
+      "Mạng này đã đăng nhập sai quá nhiều lần. Vui lòng thử lại sau.";
+  public static final String MSG_NAME_GUEST_PREFIX =
+      "Tên hiển thị không được bắt đầu bằng guest_ (dành cho tài khoản khách).";
 
   public static final String MSG_GUEST_NAME = "Tài khoản khách không nhận tên hiển thị.";
   public static final String MSG_RETRY = "Chưa tạo được mã người dùng, vui lòng thử lại.";
@@ -90,6 +96,7 @@ public class CodeAuthService {
   private final TokenService tokens;
   private final PasswordHasher hasher;
   private final RegistrationLimiter limiter;
+  private final LoginThrottle throttle;
   private final SessionRevocations revocations;
   private final TransactionTemplate tx;
   private final Clock clock;
@@ -128,6 +135,32 @@ public class CodeAuthService {
       Clock clock,
       UUID communityOrg,
       java.util.function.Supplier<String> guestCodes) {
+    this(
+        repo,
+        tokens,
+        hasher,
+        limiter,
+        new LoginThrottle(clock, LoginThrottle.DEFAULT_IP_MAX, MAX_FAILS, LOCK),
+        revocations,
+        tx,
+        clock,
+        communityOrg,
+        guestCodes);
+  }
+
+  /** {@code throttle}: chặn dò đăng nhập theo mạng và khoá giả cho mã không có thật (G1, G2). */
+  public CodeAuthService(
+      CodeAccountRepository repo,
+      TokenService tokens,
+      PasswordHasher hasher,
+      RegistrationLimiter limiter,
+      LoginThrottle throttle,
+      SessionRevocations revocations,
+      TransactionTemplate tx,
+      Clock clock,
+      UUID communityOrg,
+      java.util.function.Supplier<String> guestCodes) {
+    this.throttle = throttle;
     this.guestCodes = guestCodes;
     this.repo = repo;
     this.tokens = tokens;
@@ -145,6 +178,10 @@ public class CodeAuthService {
 
   public RegistrationLimiter limiter() {
     return limiter;
+  }
+
+  public LoginThrottle throttle() {
+    return throttle;
   }
 
   // ------------------------------------------------------------------ đăng ký (US-S2E1-01)
@@ -285,7 +322,17 @@ public class CodeAuthService {
     if (looksLikeContact(name)) {
       throw AppException.invalidField("displayName", MSG_NAME_PII);
     }
+    if (looksLikeGuestCode(name)) {
+      throw AppException.invalidField("displayName", MSG_NAME_GUEST_PREFIX);
+    }
     return name;
+  }
+
+  /**
+   * G9 (K-GEOEX64): tên bắt đầu bằng guest_ (không phân biệt hoa thường) dành cho tài khoản khách.
+   */
+  static boolean looksLikeGuestCode(String name) {
+    return name.strip().toLowerCase(Locale.ROOT).matches("guest\\s*_.*");
   }
 
   /** BR-S2E1-16 (luật đầy đủ ở BR-S3E5-35): tên trông như email hoặc số điện thoại bị chặn. TẠM. */
@@ -322,7 +369,12 @@ public class CodeAuthService {
   private record Fail(AppException error) implements Outcome {}
 
   public CodeSession login(String rawCode, String password) {
-    Account a = authenticate(rawCode, password);
+    return login(rawCode, password, null);
+  }
+
+  /** {@code clientIp}: địa chỉ mạng của người gọi (null = gọi nội bộ, không đếm theo mạng). */
+  public CodeSession login(String rawCode, String password, String clientIp) {
+    Account a = authenticate(rawCode, password, clientIp);
     if (a.mustChangePassword()) {
       return new CodeSession(
           null, roleOf(a).name(), a.id(), a.displayName(), null, a.userCode(), true);
@@ -332,8 +384,13 @@ public class CodeAuthService {
 
   /** Đặt mật khẩu mới lần đầu (tài khoản chuyển từ MVP, BR-S2E1-15) rồi vào luôn. */
   public CodeSession firstPassword(String rawCode, String password, String newPassword) {
+    return firstPassword(rawCode, password, newPassword, null);
+  }
+
+  public CodeSession firstPassword(
+      String rawCode, String password, String newPassword, String clientIp) {
     checkPassword("newPassword", newPassword);
-    Account a = authenticate(rawCode, password);
+    Account a = authenticate(rawCode, password, clientIp);
     if (!a.mustChangePassword()) {
       throw new AppException(ErrorCode.VALIDATION_FAILED, MSG_LOGIN);
     }
@@ -342,17 +399,50 @@ public class CodeAuthService {
     return session(a);
   }
 
-  private Account authenticate(String rawCode, String password) {
+  /**
+   * G1/G2 (K-GEOEX64): mạng đã sai quá trần thì chặn ngay (không tra mã, không băm); mọi lần sai
+   * (kể cả đang khoá) đếm vào trần của mạng; mã không có thật bị "khoá" như tài khoản thật.
+   */
+  private Account authenticate(String rawCode, String password, String clientIp) {
+    String ipKey = clientIp == null ? null : hasher.ipKey(clientIp);
+    if (ipKey != null) {
+      throttle
+          .ipBlocked(ipKey)
+          .ifPresent(wait -> {
+            throw AppException.rateLimited(wait, MSG_LOGIN_LIMIT);
+          });
+    }
+    try {
+      return authenticateCode(rawCode, password);
+    } catch (AppException e) {
+      if (ipKey != null && !MSG_TEMP_EXPIRED.equals(e.getMessage())) {
+        throttle.ipFailed(ipKey);
+      }
+      throw e;
+    }
+  }
+
+  private Account authenticateCode(String rawCode, String password) {
     Optional<String> code = UserCodes.normalizeUserCode(rawCode);
     if (code.isEmpty() || password == null || password.isEmpty()) {
       hasher.verify(password == null ? "" : password, null); // cùng thời gian với mã có thật
       throw new AppException(ErrorCode.VALIDATION_FAILED, MSG_LOGIN);
     }
+    String codeKey = hasher.ipKey("login-code:" + code.get());
     Outcome o =
         tx.execute(s -> {
           Optional<Account> found = repo.lockByCode(code.get());
           if (found.isEmpty() || found.get().deactivated()) {
+            // G2: mã không có thật trả y như tài khoản thật (khoá 15 phút sau 10 lần sai)
+            Optional<Duration> locked = throttle.ghostLocked(codeKey);
+            if (locked.isPresent()) {
+              return new Fail(AppException.rateLimited(locked.get(), lockedMessage(locked.get())));
+            }
             hasher.verify(password, null);
+            Optional<Duration> lock = throttle.ghostFailed(codeKey);
+            if (lock.isPresent()) {
+              return new Fail(AppException.rateLimited(lock.get(), lockedMessage(lock.get())));
+            }
             return new Fail(new AppException(ErrorCode.VALIDATION_FAILED, MSG_LOGIN));
           }
           Account a = found.get();

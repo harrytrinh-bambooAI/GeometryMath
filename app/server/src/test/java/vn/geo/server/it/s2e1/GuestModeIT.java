@@ -9,6 +9,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +27,7 @@ import tools.jackson.databind.JsonNode;
 import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.error.ErrorCode;
 import vn.geo.server.common.security.TokenService;
+import vn.geo.server.iam.internal.code.LoginThrottle;
 import vn.geo.server.iam.internal.code.PasswordHasher;
 import vn.geo.server.iam.internal.code.RegistrationLimiter;
 import vn.geo.server.iam.internal.code.UserCodes;
@@ -356,8 +358,10 @@ class GuestModeIT extends AbstractE1IT {
         .param("id", normalId)
         .update();
 
-    int n = purge.purgeInactive(Instant.now());
-    assertThat(n).isEqualTo(2);
+    // G11: chỉ dọn khách do ca này tạo (CSDL dùng chung), khẳng định theo từng mã
+    GuestPurge.Result n = purge.purge(Instant.now(), created::contains);
+    assertThat(n.deleted()).isEqualTo(2);
+    assertThat(n.failed()).isZero();
 
     assertThat(userRow(oldId).get("deleted")).isEqualTo(true);
     assertThat(userRow(oldId).get("user_code")).isNull();
@@ -382,6 +386,351 @@ class GuestModeIT extends AbstractE1IT {
     // phiên đang mở của khách bị dọn không dùng được nữa
     assertThat(get("/api/v1/account/me", oldToken).statusCode()).isEqualTo(401);
     // chạy lại: luỹ đẳng
-    assertThat(purge.purgeInactive(Instant.now())).isZero();
+    assertThat(purge.purge(Instant.now(), created::contains).deleted()).isZero();
+  }
+
+  // ------------------------------------------------------------------ K-GEOEX64 (soát K-GEOEX63)
+
+  private CodeAuthService serviceWith(LoginThrottle throttle) {
+    PasswordHasher cheap = new PasswordHasher(1, pepper.getBytes(StandardCharsets.UTF_8));
+    Clock clock = Clock.systemUTC();
+    return new CodeAuthService(
+        repo,
+        tokenService,
+        cheap,
+        new RegistrationLimiter(clock),
+        throttle,
+        revocations,
+        tx,
+        clock,
+        community,
+        UserCodes::newGuestCode);
+  }
+
+  private static String unusedGuestCode() {
+    return UserCodes.newGuestCode(); // 9×10⁸ mã, trùng mã có thật gần như không thể
+  }
+
+  @Test
+  @DisplayName(
+      "G2: mã khách không có thật và có thật cùng phản hồi: 9 lần 400, lần 10 và 11 cùng 429 khoá"
+          + " 15 phút")
+  void loginLockDoesNotRevealWhichCodeExists() throws Exception {
+    CodeAuthService svc =
+        serviceWith(
+            new LoginThrottle(
+                Clock.systemUTC(), 1000, CodeAuthService.MAX_FAILS, CodeAuthService.LOCK));
+    String real = registerGuest("student").get("userCode").asString();
+    String ghost = unusedGuestCode();
+    for (String code : List.of(real, ghost)) {
+      for (int i = 1; i < CodeAuthService.MAX_FAILS; i++) {
+        assertThatThrownBy(() -> svc.login(code, "sai-mat-khau", "10.64.0.1"))
+            .as("lần %d", i)
+            .isInstanceOfSatisfying(
+                AppException.class,
+                e -> {
+                  assertThat(e.code()).isEqualTo(ErrorCode.VALIDATION_FAILED);
+                  assertThat(e.getMessage()).isEqualTo(CodeAuthService.MSG_LOGIN);
+                });
+      }
+      for (int i = 0; i < 2; i++) {
+        assertThatThrownBy(() -> svc.login(code, "sai-mat-khau", "10.64.0.1"))
+            .isInstanceOfSatisfying(
+                AppException.class,
+                e -> {
+                  assertThat(e.code()).isEqualTo(ErrorCode.RATE_LIMITED);
+                  assertThat(e.getMessage()).isEqualTo("Tài khoản tạm khóa, thử lại sau 15 phút");
+                });
+      }
+    }
+  }
+
+  @Test
+  @DisplayName(
+      "G1: rải mật khẩu qua nhiều mã từ một mạng: chạm trần thì chặn cả mã đúng mật khẩu; mạng"
+          + " khác vẫn vào được")
+  void loginSprayingIsThrottledPerNetwork() throws Exception {
+    CodeAuthService svc =
+        serviceWith(
+            new LoginThrottle(
+                Clock.systemUTC(), 5, CodeAuthService.MAX_FAILS, CodeAuthService.LOCK));
+    String real = registerGuest("student").get("userCode").asString();
+    String attacker = ip();
+    for (int i = 0; i < 5; i++) {
+      String code = unusedGuestCode();
+      assertThatThrownBy(() -> svc.login(code, "12345678", attacker))
+          .isInstanceOfSatisfying(
+              AppException.class, e -> assertThat(e.code()).isEqualTo(ErrorCode.VALIDATION_FAILED));
+    }
+    assertThatThrownBy(() -> svc.login(real, "Khach#2027", attacker))
+        .isInstanceOfSatisfying(
+            AppException.class,
+            e -> {
+              assertThat(e.code()).isEqualTo(ErrorCode.RATE_LIMITED);
+              assertThat(e.getMessage()).isEqualTo(CodeAuthService.MSG_LOGIN_LIMIT);
+            });
+    assertThat(svc.login(real, "Khach#2027", ip()).token()).isNotBlank();
+  }
+
+  @Test
+  @DisplayName("G1: code-login qua HTTP đọc địa chỉ mạng; mạng đã chạm trần → 429 có Retry-After")
+  void codeLoginHttpUsesClientIp() throws Exception {
+    JsonNode g = registerGuest("student");
+    String net = ip();
+    String key = auth.hasher().ipKey(net);
+    try {
+      for (int i = 0; i < auth.throttle().ipMax(); i++) {
+        auth.throttle().ipFailed(key);
+      }
+      String body =
+          mapper.writeValueAsString(
+              Map.of("userCode", g.get("userCode").asString(), "password", "Khach#2027"));
+      HttpResponse<String> r =
+          postJson("/api/v1/auth/code-login", null, body, "X-Forwarded-For", net);
+      assertThat(r.statusCode()).as(r.body()).isEqualTo(429);
+      assertThat(json(r).get("message").asString()).isEqualTo(CodeAuthService.MSG_LOGIN_LIMIT);
+      assertThat(r.headers().firstValue("Retry-After")).isPresent();
+      HttpResponse<String> other =
+          postJson("/api/v1/auth/code-login", null, body, "X-Forwarded-For", ip());
+      assertThat(other.statusCode()).as(other.body()).isEqualTo(200);
+    } finally {
+      auth.throttle().reset(key);
+    }
+  }
+
+  private UUID newClass(String teacherToken, String name) throws Exception {
+    var cls =
+        post(
+            "/api/v1/teacher/my-classes",
+            teacherToken,
+            mapper.writeValueAsString(
+                Map.of("name", name, "grade", 10, "academicYear", "2026–2027")));
+    assertThat(cls.statusCode()).as(cls.body()).isBetween(200, 201);
+    return UUID.fromString(json(cls).get("id").asString());
+  }
+
+  private void addMember(UUID classId, JsonNode student, String status) {
+    jdbc.sql(
+            "INSERT INTO class_member (org_id, class_id, user_id, name_key, status) VALUES (:org, :cls,"
+                + " :id, :k, CAST(:st AS class_member_status))")
+        .param("org", community)
+        .param("cls", classId)
+        .param("id", UUID.fromString(student.get("userId").asString()))
+        .param("k", student.get("userCode").asString())
+        .param("st", status)
+        .update();
+  }
+
+  private String memberStatus(UUID classId, JsonNode student) {
+    return jdbc.sql("SELECT status::text FROM class_member WHERE class_id = :c AND user_id = :u")
+        .param("c", classId)
+        .param("u", UUID.fromString(student.get("userId").asString()))
+        .query(String.class)
+        .single();
+  }
+
+  private Instant archivedAt(UUID classId) {
+    OffsetDateTime t =
+        jdbc.sql("SELECT archived_at FROM class WHERE id = :id")
+            .param("id", classId)
+            .query(OffsetDateTime.class)
+            .single();
+    return t == null ? null : t.toInstant();
+  }
+
+  @Test
+  @DisplayName(
+      "G3: dọn giáo viên khách: lớp Đang dạy lưu trữ, em Chờ duyệt thành Bị từ chối, em Đang học"
+          + " giữ; lớp đã lưu trữ từ trước giữ mốc cũ; bia mộ được giữ ở lượt dọn vật lý")
+  void purgeGuestTeacherRejectsPendingAndKeepsTombstone() throws Exception {
+    JsonNode teacher = registerGuest("teacher");
+    JsonNode pending = registerGuest("student");
+    JsonNode active = registerGuest("student");
+    UUID teacherId = UUID.fromString(teacher.get("userId").asString());
+    String token = teacher.get("token").asString();
+    UUID open = newClass(token, "Lớp khách mở");
+    UUID closed = newClass(token, "Lớp khách cũ");
+    addMember(open, pending, "pending");
+    addMember(open, active, "active");
+    Instant oldArchive = Instant.now().minus(Duration.ofDays(10)).truncatedTo(ChronoUnit.MICROS);
+    jdbc.sql("UPDATE class SET archived_at = :t WHERE id = :id")
+        .param("t", OffsetDateTime.ofInstant(oldArchive, java.time.ZoneOffset.UTC))
+        .param("id", closed)
+        .update();
+    setLastActive(teacherId, Duration.ofDays(31));
+
+    assertThat(purge.purge(Instant.now(), created::contains).deleted()).isEqualTo(1);
+
+    assertThat(userRow(teacherId).get("deleted")).isEqualTo(true);
+    assertThat(archivedAt(open)).isNotNull();
+    assertThat(archivedAt(closed)).isEqualTo(oldArchive);
+    assertThat(memberStatus(open, pending)).isEqualTo("rejected");
+    assertThat(memberStatus(open, active)).isEqualTo("active");
+    // lượt dọn vật lý (fn_account_purge) xoá hàng thì vướng khoá ngoại của lớp: bia mộ ở lại
+    assertThatThrownBy(
+            () -> jdbc.sql("DELETE FROM app_user WHERE id = :id").param("id", teacherId).update())
+        .isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+  }
+
+  private void setLastActiveAt(UUID id, Instant at) {
+    jdbc.sql("UPDATE app_user SET last_active_at = :t WHERE id = :id")
+        .param("t", OffsetDateTime.ofInstant(at, java.time.ZoneOffset.UTC))
+        .param("id", id)
+        .update();
+    activity.forget(id);
+  }
+
+  @Test
+  @DisplayName("G10: ranh 30 ngày: đúng 30 ngày và 30 ngày − 1 giây giữ; 30 ngày + 1 giây bị dọn")
+  void purgeBoundaryIsStrictlyOlderThan30Days() throws Exception {
+    UUID exact = UUID.fromString(registerGuest("student").get("userId").asString());
+    UUID younger = UUID.fromString(registerGuest("student").get("userId").asString());
+    UUID older = UUID.fromString(registerGuest("student").get("userId").asString());
+    Instant now = Instant.now().minusSeconds(120).truncatedTo(ChronoUnit.MICROS);
+    Instant edge = now.minus(Duration.ofDays(30));
+    setLastActiveAt(exact, edge);
+    setLastActiveAt(younger, edge.plusSeconds(1));
+    setLastActiveAt(older, edge.minusSeconds(1));
+
+    assertThat(purge.purge(now, created::contains).deleted()).isEqualTo(1);
+    assertThat(userRow(exact).get("deleted")).isEqualTo(false);
+    assertThat(userRow(younger).get("deleted")).isEqualTo(false);
+    assertThat(userRow(older).get("deleted")).isEqualTo(true);
+  }
+
+  @Test
+  @DisplayName(
+      "G5: hàm dọn tự kẹp mốc về now − 30 ngày: mốc người gọi đưa quá mới không xoá khách mới dùng")
+  void purgeFunctionClampsCutoff() throws Exception {
+    UUID fresh = UUID.fromString(registerGuest("student").get("userId").asString());
+    UUID orgId = community;
+    Boolean deleted =
+        jdbc.sql("SELECT fn_guest_purge_one(:o, :id, now() + interval '1 day', now())")
+            .param("o", orgId)
+            .param("id", fresh)
+            .query(Boolean.class)
+            .single();
+    assertThat(deleted).isFalse();
+    assertThat(userRow(fresh).get("deleted")).isEqualTo(false);
+    assertThatThrownBy(() ->
+            jdbc.sql("SELECT count(*) FROM fn_guest_purge_candidates(now(), NULL, NULL, NULL)")
+                .query(Long.class)
+                .single())
+        .hasMessageContaining("p_limit");
+  }
+
+  @Test
+  @DisplayName("D7: đăng ký khách dùng chung trần 5 lần/giờ/mạng với đăng ký thường → 429")
+  void guestRegistrationSharesNetworkLimit() throws Exception {
+    String net = ip();
+    String key = auth.hasher().ipKey(net);
+    try {
+      for (int i = 0; i < 3; i++) {
+        Map<String, Object> b = guestBody("student");
+        b.remove("guest");
+        b.put("displayName", "Thường " + i);
+        HttpResponse<String> r =
+            postJson(
+                "/api/v1/auth/register",
+                null,
+                mapper.writeValueAsString(b),
+                "X-Forwarded-For",
+                net);
+        assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+        created.add(UUID.fromString(json(r).get("userId").asString()));
+      }
+      for (int i = 0; i < 2; i++) {
+        HttpResponse<String> r =
+            postJson(
+                "/api/v1/auth/register",
+                null,
+                mapper.writeValueAsString(guestBody("teacher")),
+                "X-Forwarded-For",
+                net);
+        assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+        created.add(UUID.fromString(json(r).get("userId").asString()));
+      }
+      long before = count("SELECT count(*) FROM app_user WHERE is_guest");
+      HttpResponse<String> blocked =
+          postJson(
+              "/api/v1/auth/register",
+              null,
+              mapper.writeValueAsString(guestBody("student")),
+              "X-Forwarded-For",
+              net);
+      assertThat(blocked.statusCode()).as(blocked.body()).isEqualTo(429);
+      assertThat(json(blocked).get("message").asString()).isEqualTo(CodeAuthService.MSG_REG_LIMIT);
+      assertThat(blocked.headers().firstValue("Retry-After")).isPresent();
+      assertThat(count("SELECT count(*) FROM app_user WHERE is_guest")).isEqualTo(before);
+    } finally {
+      auth.limiter().reset(key);
+    }
+  }
+
+  @Test
+  @DisplayName("guest:true kèm displayName rỗng hoặc chỉ khoảng trắng → 400, không tạo tài khoản")
+  void guestWithBlankNameRejected() throws Exception {
+    for (String name : List.of("", "   ")) {
+      Map<String, Object> b = guestBody("student");
+      b.put("displayName", name);
+      HttpResponse<String> r = register(b);
+      assertThat(r.statusCode()).as(r.body()).isEqualTo(400);
+      assertThat(json(r).get("code").asString()).isEqualTo("VALIDATION_FAILED");
+    }
+  }
+
+  @Test
+  @DisplayName("G9: đăng ký thường với tên bắt đầu bằng guest_ (mọi kiểu hoa thường) → 400")
+  void normalNameCannotLookLikeGuestCode() throws Exception {
+    for (String name : List.of("guest_123456789", "GUEST_123456789", "Guest _ An")) {
+      Map<String, Object> b = guestBody("student");
+      b.remove("guest");
+      b.put("displayName", name);
+      HttpResponse<String> r = register(b);
+      assertThat(r.statusCode()).as(r.body()).isEqualTo(400);
+      assertThat(json(r).get("message").asString())
+          .isEqualTo(CodeAuthService.MSG_NAME_GUEST_PREFIX);
+    }
+  }
+
+  @Test
+  @DisplayName("Khôi phục mật khẩu bằng mã khôi phục với mã khách gõ dạng 'GUEST_ 123 456 789'")
+  void recoverWithGuestCode() throws Exception {
+    JsonNode g = registerGuest("student");
+    String code = g.get("userCode").asString();
+    String typed =
+        "GUEST_ " + code.substring(6, 9) + " " + code.substring(9, 12) + " " + code.substring(12);
+    var rec =
+        post(
+            "/api/v1/auth/recover",
+            null,
+            mapper.writeValueAsString(
+                Map.of(
+                    "userCode",
+                    typed,
+                    "recoveryCode",
+                    g.get("recoveryCode").asString(),
+                    "newPassword",
+                    "Khach#2028")));
+    assertThat(rec.statusCode()).as(rec.body()).isEqualTo(200);
+    assertThat(json(rec).get("userCode").asString()).isEqualTo(code);
+    assertThat(json(rec).get("recoveryCode").asString())
+        .isNotEqualTo(g.get("recoveryCode").asString());
+    assertThat(auth.login(code, "Khach#2028").token()).isNotBlank();
+  }
+
+  @Test
+  @DisplayName("Đăng nhập khi last_active_at mới 30 phút: câu SQL không ghi lại (không nhờ bộ đệm)")
+  void loginWithin1HourDoesNotRewriteLastActive() throws Exception {
+    JsonNode g = registerGuest("student");
+    UUID id = UUID.fromString(g.get("userId").asString());
+    setLastActive(id, Duration.ofMinutes(30)); // đã quên bộ đệm trong tiến trình
+    Instant half = lastActive(id);
+    auth.login(g.get("userCode").asString(), "Khach#2027");
+    assertThat(lastActive(id)).isEqualTo(half);
+    // ghi trực tiếp bằng câu SQL với mốc 1 giờ: không khớp hàng
+    Instant now = Instant.now();
+    assertThat(repo.touchActivity(community, id, now, now.minus(Duration.ofHours(1)))).isZero();
+    assertThat(lastActive(id)).isEqualTo(half);
   }
 }

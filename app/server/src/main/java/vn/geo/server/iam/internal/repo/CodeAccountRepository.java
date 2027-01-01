@@ -122,16 +122,54 @@ public class CodeAccountRepository {
   }
 
   /**
-   * Dọn khách không dùng từ {@code cutoff} (fn_guest_purge, PO-153 D4b); trả mã nội bộ tài khoản đã
-   * xoá.
+   * G8 (K-GEOEX64): như {@link #touchActivity} nhưng chờ khoá hàng tối đa 200 ms, cả câu tối đa 1
+   * giây (gọi trong giao dịch; hàng đang bị khoá lâu thì bỏ lượt ghi, không giữ yêu cầu API).
    */
-  public java.util.List<UUID> purgeGuests(Instant cutoff, Instant at, int limit) {
-    return jdbc.sql("SELECT user_id FROM fn_guest_purge(:cutoff, :at, :limit)")
+  public int touchActivityQuick(UUID orgId, UUID id, Instant now, Instant before) {
+    jdbc.sql(
+            "SELECT set_config('lock_timeout', '200ms', true), set_config('statement_timeout',"
+                + " '1s', true)")
+        .query()
+        .singleRow();
+    return touchActivity(orgId, id, now, before);
+  }
+
+  /** Khách cần dọn (fn_guest_purge_candidates): một trang theo (last_active_at, id). */
+  public record GuestCandidate(UUID orgId, UUID userId, Instant lastActiveAt) {}
+
+  public java.util.List<GuestCandidate> guestPurgeCandidates(
+      Instant cutoff, Instant afterAt, UUID afterId, int limit) {
+    return jdbc.sql(
+            """
+            SELECT org_id, user_id, last_active_at
+            FROM fn_guest_purge_candidates(:cutoff, :afterAt, :afterId, :limit)
+            """)
         .param("cutoff", ts(cutoff))
-        .param("at", ts(at))
+        .param(
+            "afterAt", afterAt == null ? null : ts(afterAt), java.sql.Types.TIMESTAMP_WITH_TIMEZONE)
+        .param("afterId", afterId, java.sql.Types.OTHER)
         .param("limit", limit)
-        .query(UUID.class)
+        .query((rs, i) ->
+            new GuestCandidate(
+                rs.getObject(1, UUID.class),
+                rs.getObject(2, UUID.class),
+                instant(rs.getObject(3, OffsetDateTime.class))))
         .list();
+  }
+
+  /**
+   * Dọn một khách (fn_guest_purge_one, PO-153 D4b); gọi trong giao dịch riêng. false nếu không còn
+   * đủ điều kiện (vừa dùng lại, đã xoá, đang bận).
+   */
+  public boolean purgeGuest(UUID orgId, UUID id, Instant cutoff, Instant at) {
+    return Boolean.TRUE.equals(
+        jdbc.sql("SELECT fn_guest_purge_one(:orgId, :id, :cutoff, :at)")
+            .param("orgId", orgId)
+            .param("id", id)
+            .param("cutoff", ts(cutoff))
+            .param("at", ts(at))
+            .query(Boolean.class)
+            .single());
   }
 
   /** Tra tài khoản theo mã và khóa hàng cho tới hết giao dịch (đếm sai/khóa không bị đua). */

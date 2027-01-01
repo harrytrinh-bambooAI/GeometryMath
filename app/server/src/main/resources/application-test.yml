@@ -11,6 +11,7 @@ geo:
   redis.key-prefix: "geotest:"
   content.pack.load-on-start: false   # IT nạp gói tường minh (ContentPackMvpIT)
   http.trust-forwarded-for: true
+  s2e1.login-ip-max-fails: 1000   # K-GEOEX64: IT cả bộ chạy từ 127.0.0.1 (một địa chỉ), tránh chạm trần 100 giữa các ca
   ai.api-key: KHOA-THU-KHONG-LO
   # IT cũ của Lego kiểm luồng bốn bước; LegoCauIT, LegoCauClockIT tự bật cau-v1.
   lego.create-flow: cu

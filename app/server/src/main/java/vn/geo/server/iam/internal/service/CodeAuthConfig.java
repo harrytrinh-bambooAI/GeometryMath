@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.geo.server.common.security.TokenService;
+import vn.geo.server.iam.internal.code.LoginThrottle;
 import vn.geo.server.iam.internal.code.PasswordHasher;
 import vn.geo.server.iam.internal.code.RegistrationLimiter;
 import vn.geo.server.iam.internal.repo.CodeAccountRepository;
@@ -32,9 +33,20 @@ public class CodeAuthConfig {
     return new RegistrationLimiter(clock);
   }
 
+  /** G1/G2 (K-GEOEX64): {@code geo.s2e1.login-ip-max-fails} lần đăng nhập sai/giờ/mạng. */
   @Bean
-  GuestActivity guestActivity(Clock clock, CodeAccountRepository repo) {
-    return new GuestActivity(clock, repo::touchActivity);
+  LoginThrottle loginThrottle(
+      Clock clock,
+      @Value("${geo.s2e1.login-ip-max-fails:" + LoginThrottle.DEFAULT_IP_MAX + "}") int ipMax) {
+    return new LoginThrottle(clock, ipMax, CodeAuthService.MAX_FAILS, CodeAuthService.LOCK);
+  }
+
+  /** G8 (K-GEOEX64): câu ghi last_active_at có hạn chờ khoá ngắn, không giữ yêu cầu API. */
+  @Bean
+  GuestActivity guestActivity(Clock clock, CodeAccountRepository repo, TransactionTemplate tx) {
+    return new GuestActivity(
+        clock,
+        (org, id, now, before) -> tx.execute(s -> repo.touchActivityQuick(org, id, now, before)));
   }
 
   @Bean
@@ -43,10 +55,21 @@ public class CodeAuthConfig {
       TokenService tokens,
       PasswordHasher hasher,
       RegistrationLimiter limiter,
+      LoginThrottle throttle,
       SessionRevocations revocations,
       TransactionTemplate tx,
       Clock clock,
       @Value("${geo.s2e1.community-org-id:00000000-0000-7000-8002-000000000100}") UUID community) {
-    return new CodeAuthService(repo, tokens, hasher, limiter, revocations, tx, clock, community);
+    return new CodeAuthService(
+        repo,
+        tokens,
+        hasher,
+        limiter,
+        throttle,
+        revocations,
+        tx,
+        clock,
+        community,
+        vn.geo.server.iam.internal.code.UserCodes::newGuestCode);
   }
 }
