@@ -8,7 +8,7 @@ Phiên bản: v1.02 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX74
 - B09: chia AG 3:1 thì điểm mới (N) rơi đúng lên I, nhìn bằng mắt là thấy. Không còn câu "đó là I". Đã chấp nhận ở PO-89.
 - Máy chủ vẫn gửi toạ độ: em biết mở công cụ trình duyệt thì tính được (PO-97 chấp nhận).
 
-**Chưa chạy:** WebKit, khổ iPad, băng cảnh báo 390/768/1280, đề đọc từ ảnh, tab Hỏi. Mỗi đề dựng **một lần**, nên không đo được việc AI trả khác nhau giữa các lần (như X1 5 lần ở v1.01). Khoá không phụ thuộc AI khai gì, nhưng hình dựng sai thì lượt này không loại trừ được.
+**Chưa chạy:** WebKit, khổ iPad, băng cảnh báo 390/768/1280, đề đọc từ ảnh, tab Hỏi. Mỗi đề dựng **một lần**, nên không đo được việc AI trả khác nhau giữa các lần. Khoá không phụ thuộc AI khai gì, nhưng hình dựng sai thì lượt này không loại trừ được.
 
 ## 0. Cách thử lượt này (v1.02)
 - Bản chép `git archive 3105ef08`, cụm riêng 55589/6649/8589/5589 (đã tắt và xoá), Chromium 1280×850, học sinh thử, bản web e2e.
@@ -18,7 +18,7 @@ Phiên bản: v1.02 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX74
 
 ## 0b. Bảng 16 lượt
 "Đại lượng AI khai" chỉ có ở hình mẫu; "rỗng" = AI không khai. Bằng chứng: `helen74/<bài>.act.log` và ảnh `helen74/shots/<bài>-<chuỗi>.png`.
-| # | Bài | Hình · AI khai hỏi | Đã thử (đều hiện 🔒) | Kết quả | Bằng chứng | Token vào/ra · USD |
+| # | Bài | Hình · AI khai hỏi | Đã thử (không đường nào hiện số) | Kết quả | Bằng chứng | Token vào/ra · USD |
 |---|---|---|---|---|---|---|
 | 1 | B01 | toạ độ | AB, SA, A→(SBC), hình chiếu rồi AH | Pass* | B01-de/dpp/chan | 2269/317 · 0,0036 |
 | 2 | B02 | mẫu · khoảng cách AA′–BD′ | AB, BD′–AA′, nửa AA′ | Pass | B02-dll/nuaAA | 3107/827 · 0,0108 |
