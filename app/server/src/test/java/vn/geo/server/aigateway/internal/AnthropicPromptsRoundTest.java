@@ -35,6 +35,6 @@ class AnthropicPromptsRoundTest {
         }
       }
     }
-    assertThat(AnthropicPrompts.VERSION).isEqualTo("a2");
+    assertThat(AnthropicPrompts.VERSION).isEqualTo("a3");
   }
 }

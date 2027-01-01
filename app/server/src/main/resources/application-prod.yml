@@ -16,4 +16,4 @@ geo:
     provider: ${GEO_AI_PROVIDER:anthropic}
     timeout: ${GEO_AI_TIMEOUT:90s}
     model: ${GEO_AI_MODEL:claude-sonnet-5-6}
-    prompt-version: ${GEO_AI_PROMPT_VERSION:a1}
+    prompt-version: ${GEO_AI_PROMPT_VERSION:p1}  # "p1" = theo AnthropicPrompts.VERSION, không ghim số ở đây

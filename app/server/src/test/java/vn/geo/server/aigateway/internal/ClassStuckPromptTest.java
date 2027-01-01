@@ -22,7 +22,7 @@ class ClassStuckPromptTest {
         .contains("không nêu")
         .contains("DỮ LIỆU ẩn danh");
     assertThat(AnthropicPrompts.expectsJson("class_stuck")).isTrue();
-    assertThat(AnthropicPrompts.VERSION).isEqualTo("a2");
+    assertThat(AnthropicPrompts.VERSION).isEqualTo("a3");
   }
 
   @Test

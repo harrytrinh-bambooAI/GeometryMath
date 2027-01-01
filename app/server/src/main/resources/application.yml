@@ -74,7 +74,7 @@ geo:
     provider: ${GEO_AI_PROVIDER:mock}       # mock (dev/test/CI) | anthropic; prod cấm mock (ProfileGuard, PO-60)
     timeout: ${GEO_AI_TIMEOUT:}             # trần một lượt gọi ở cổng; bỏ trống = 10 giây (giả lập), 90 giây (AI thật). TẠM: chưa có nguồn (D-GEO-072, owner TechLead)
     model: ${GEO_AI_MODEL:gia-lap-1}        # F-GEO-096; provider anthropic + giá trị giả lập này = "claude-sonnet-5-6" (AiProperties)
-    prompt-version: ${GEO_AI_PROMPT_VERSION:p1}   # provider anthropic + "p1" = "a2" (AnthropicPrompts.VERSION)
+    prompt-version: ${GEO_AI_PROMPT_VERSION:p1}   # provider anthropic + "p1" = "a3" (AnthropicPrompts.VERSION)
     cost-per-call: 0.12       # chi phí mô phỏng mỗi lượt của mock (đơn vị chưa xác định, KG-07)
     api-key: ${GEO_AI_API_KEY:}             # chỉ ở máy chủ, không bao giờ xuống trình duyệt/nhật ký (BR-GEO-106)
     anthropic:

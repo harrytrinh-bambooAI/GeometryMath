@@ -229,6 +229,8 @@ class AnthropicAiProviderTest {
     var prod = loader.load("prod", new ClassPathResource("application-prod.yml")).get(0);
     assertThat(base.getProperty("geo.ai.anthropic.effort")).isEqualTo("${GEO_AI_EFFORT:medium}");
     assertThat(prod.getProperty("geo.ai.model")).isEqualTo("${GEO_AI_MODEL:claude-sonnet-5-6}");
+    // "p1" = giá trị giả lập: AI thật đổi thành VERSION; ghim số khác thì prod ghi sai
+    assertThat(prod.getProperty("geo.ai.prompt-version")).isEqualTo("${GEO_AI_PROMPT_VERSION:p1}");
     String price = "geo.ai.pricing.claude-sonnet-5-6.";
     assertThat(base.getProperty(price + "input")).hasToString("2.0");
     assertThat(base.getProperty(price + "output")).hasToString("10.0");

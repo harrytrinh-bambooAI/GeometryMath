@@ -16,7 +16,7 @@ import tools.jackson.databind.json.JsonMapper;
 public final class AnthropicPrompts {
 
   /** Phiên bản prompt của nhà cung cấp anthropic. */
-  public static final String VERSION = "a2";
+  public static final String VERSION = "a3";
 
   private AnthropicPrompts() {}
 
