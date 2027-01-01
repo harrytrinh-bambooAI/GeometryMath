@@ -25,7 +25,7 @@ import vn.geo.server.testing.StatementCountingConfig;
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
-@Import({TestFlywayConfig.class, StatementCountingConfig.class})
+@Import({TestFlywayConfig.class, StatementCountingConfig.class, SeedPause.class})
 public abstract class AbstractIT {
 
   @LocalServerPort protected int port;

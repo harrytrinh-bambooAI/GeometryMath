@@ -11,15 +11,18 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.geo.server.aigrade.internal.proposal.repo.ProposalRepository;
+import vn.geo.server.aigrade.internal.shadow.repo.ShadowRepository;
 import vn.geo.server.common.id.Uuid7;
 
 /**
- * K-GEOEX86 (V903): câu của job nền chỉ đọc hàng chờ {@code ocr_artifact.ai_open}, không duyệt lịch
- * sử. Cờ phải luôn là tập chứa việc chờ. Mọi dữ liệu nằm trong một giao dịch bị quay lui.
+ * K-GEOEX86 (V903), K-GEOEX93 (V904): câu của hai job nền (AI đề xuất, chạy song song) chỉ đọc hàng
+ * chờ {@code ocr_artifact.ai_open}, không duyệt lịch sử. Cờ phải luôn là tập chứa việc chờ. Mọi dữ
+ * liệu nằm trong một giao dịch bị quay lui.
  */
 class ProposalPendingIT extends AbstractIT {
 
   @Autowired ProposalRepository repo;
+  @Autowired ShadowRepository shadow;
   @Autowired JdbcClient jdbc;
   @Autowired PlatformTransactionManager tx;
 
@@ -68,6 +71,46 @@ class ProposalPendingIT extends AbstractIT {
           assertThat(pending()).hasSize(1);
           assertThat(open()).isEqualTo(pending());
         });
+  }
+
+  @Test
+  @DisplayName("hàng chờ chạy song song: cùng cờ, hai job không lấy việc của nhau")
+  void parallelQueueUsesTheSameFlag() {
+    new TransactionTemplate(tx)
+        .executeWithoutResult(status -> {
+          status.setRollbackOnly();
+          UUID parallel = assignment("parallel", "BC-03");
+          UUID manual = assignment("manual", "BC-04");
+          Sub s = submission(parallel, "BN-01");
+          Sub m = submission(manual, "BN-01");
+
+          UUID v1 = ocr(s, 1, "done");
+          ocr(m, 1, "done");
+          assertThat(open()).containsExactly(v1);
+          assertThat(parallelPending()).containsExactly(v1);
+          assertThat(pending()).isEmpty();
+
+          propose(s, v1, 1);
+          assertThat(parallelPending()).isEmpty();
+          update("DELETE FROM ai_grade_proposal WHERE org_id = :org");
+          assertThat(parallelPending()).containsExactly(v1);
+
+          jdbc.sql("ALTER TABLE graded_assignment ENABLE ALWAYS TRIGGER graded_assignment_ai_open")
+              .update();
+          parents(() ->
+              update(
+                  "UPDATE graded_assignment SET grading_mode = 'parallel'"
+                      + " WHERE org_id = :org AND code = 'BC-04'"));
+          assertThat(parallelPending()).hasSize(2);
+          assertThat(open()).containsExactlyInAnyOrderElementsOf(parallelPending());
+        });
+  }
+
+  private List<UUID> parallelPending() {
+    return shadow.pending(50).stream()
+        .filter(c -> c.orgId().equals(org))
+        .map(ProposalRepository.Candidate::ocrId)
+        .toList();
   }
 
   private record Sub(UUID id, UUID version, UUID student) {}

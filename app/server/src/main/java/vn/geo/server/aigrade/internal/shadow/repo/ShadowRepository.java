@@ -104,22 +104,48 @@ public class ShadowRepository {
 
   // ------------------------------------------------------------------ việc chờ chế độ song song
 
-  private static final String CANDIDATES =
+  private static final String COLUMNS =
       """
       SELECT s.org_id, s.id AS submission_id, v.id AS version_id, v.version AS sub_version, v.pages AS page_count,
              o.id AS ocr_id, o.version AS ocr_version, o.pages::text AS ocr_pages,
              g.id AS assignment_id, s.class_id, s.student_id, g.teacher_id, g.problem_version_id,
              g.rubric_version_id, g.scale, s.academic_year
-      FROM submission s
-      JOIN graded_assignment g ON g.org_id = s.org_id AND g.id = s.assignment_id
-      JOIN submission_version v ON v.org_id = s.org_id AND v.submission_id = s.id AND v.version = s.current_version
-      JOIN LATERAL (SELECT oa.id, oa.version, oa.status, oa.pages, oa.created_at FROM ocr_artifact oa
-                    WHERE oa.org_id = s.org_id AND oa.version_id = v.id ORDER BY oa.version DESC LIMIT 1) o ON TRUE
-      WHERE g.grading_mode = 'parallel' AND o.status = 'done'
-        AND NOT EXISTS (SELECT 1 FROM ai_grade_proposal p
-                        WHERE p.org_id = s.org_id AND p.version_id = v.id AND p.ocr_version = o.version)
-      -- sqllint:allow=tenant,ownership read model: bài nộp, bản đọc chữ, bài có chấm (assessment); job nền quét mọi trường
       """;
+
+  private static final String CANDIDATES =
+      COLUMNS
+          + """
+          FROM submission s
+          JOIN graded_assignment g ON g.org_id = s.org_id AND g.id = s.assignment_id
+          JOIN submission_version v ON v.org_id = s.org_id AND v.submission_id = s.id AND v.version = s.current_version
+          JOIN LATERAL (SELECT oa.id, oa.version, oa.status, oa.pages, oa.created_at FROM ocr_artifact oa
+                        WHERE oa.org_id = s.org_id AND oa.version_id = v.id ORDER BY oa.version DESC LIMIT 1) o ON TRUE
+          WHERE g.grading_mode = 'parallel' AND o.status = 'done'
+            AND NOT EXISTS (SELECT 1 FROM ai_grade_proposal p
+                            WHERE p.org_id = s.org_id AND p.version_id = v.id AND p.ocr_version = o.version)
+          -- sqllint:allow=tenant,ownership read model: bài nộp, bản đọc chữ, bài có chấm (assessment); job nền quét mọi trường
+          """;
+
+  /**
+   * Hàng chờ của job nền, như {@code ProposalRepository} (V903, V904): đi từ chỉ số một phần {@code
+   * ai_open} nên việc đọc tỉ lệ với số bài chờ, không với lịch sử. Cờ chỉ lọc trước.
+   */
+  private static final String QUEUE =
+      COLUMNS
+          + """
+          FROM ocr_artifact o
+          JOIN submission_version v ON v.org_id = o.org_id AND v.id = o.version_id
+          JOIN submission s ON s.org_id = v.org_id AND s.id = v.submission_id AND s.current_version = v.version
+          JOIN graded_assignment g ON g.org_id = s.org_id AND g.id = s.assignment_id
+          WHERE o.ai_open AND o.status = 'done' AND g.grading_mode = 'parallel'
+          -- sqllint:allow=tenant,ownership read model: bài nộp, bản đọc chữ, bài có chấm (assessment); job nền quét mọi trường
+            AND NOT EXISTS (SELECT 1 FROM ocr_artifact n
+                            WHERE n.org_id = o.org_id AND n.version_id = o.version_id AND n.version > o.version)
+          -- sqllint:allow=tenant điều kiện nối vào truy vấn read model ở trên (org theo bản đọc chữ)
+            AND NOT EXISTS (SELECT 1 FROM ai_grade_proposal p
+                            WHERE p.org_id = s.org_id AND p.version_id = v.id AND p.ocr_version = o.version)
+          -- sqllint:allow=tenant điều kiện nối vào truy vấn read model ở trên (org theo bài nộp)
+          """;
 
   private static Candidate candidate(ResultSet rs, int i) throws SQLException {
     return new Candidate(
@@ -144,7 +170,7 @@ public class ShadowRepository {
   /** Việc chờ chấm nền của chế độ "Chạy song song" ở mọi trường (job nền), cũ trước. */
   public List<Candidate> pending(int limit) {
     return jdbc.sql(
-            CANDIDATES
+            QUEUE
                 + """
                 ORDER BY o.created_at LIMIT :n
                 -- sqllint:allow=tenant,ownership job nền quét mọi trường; đọc bài nộp, bản đọc chữ (assessment)

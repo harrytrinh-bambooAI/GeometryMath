@@ -17,6 +17,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import vn.geo.server.common.security.AuthPrincipal;
 import vn.geo.server.common.security.Role;
 import vn.geo.server.it.AbstractIT;
+import vn.geo.server.it.SeedPause;
 
 /**
  * Nền cho IT của E1: nạp DỮ LIỆU VÀNG của E2E (app/db/seed/e2e/*.sql, một nguồn duy nhất) vào
@@ -100,6 +101,10 @@ public abstract class AbstractE1IT extends AbstractIT {
 
   /** Chạy cả tệp seed trong một giao dịch. */
   protected void runSeed(String script) {
+    SeedPause.during(() -> runSeedPaused(script));
+  }
+
+  private void runSeedPaused(String script) {
     // giao dịch của JDBC, không BEGIN / COMMIT trong chuỗi: hỏng giữa chừng thì phải rollback, nếu
     // không kết nối kẹt "transaction is aborted" quay lại nhóm và làm đỏ dây chuyền các lớp sau
     try (var c = dataSource.getConnection();
