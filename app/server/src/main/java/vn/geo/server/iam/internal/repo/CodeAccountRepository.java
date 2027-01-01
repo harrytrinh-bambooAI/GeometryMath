@@ -80,6 +80,60 @@ public class CodeAccountRepository {
             .single());
   }
 
+  /**
+   * Thêm tài khoản khách qua fn_register_guest_user (PO-153): tên hiển thị = mã guest_, is_guest,
+   * last_active_at = lúc tạo; false nếu mã đã có hoặc đã nghỉ (người gọi sinh mã khác).
+   */
+  public boolean insertGuest(NewAccount a, String orgName) {
+    return Boolean.TRUE.equals(
+        jdbc.sql(
+                """
+                SELECT fn_register_guest_user(:id, :orgId, :orgName, :teacher, :code, :hash, :rc, :pv, :at)
+                """)
+            .param("id", a.id())
+            .param("orgId", a.orgId())
+            .param("orgName", orgName)
+            .param("teacher", "teacher".equals(a.role()))
+            .param("code", a.userCode())
+            .param("hash", a.passwordHash())
+            .param("rc", a.recoveryHmac())
+            .param("pv", a.privacyVersion())
+            .param("at", ts(a.at()))
+            .query(Boolean.class)
+            .single());
+  }
+
+  /**
+   * Ghi lần dùng gần nhất của tài khoản khách (PO-153 D4) khi mốc cũ hơn {@code before} (tối đa 1
+   * lần/giờ kể cả nhiều máy chủ); tài khoản thường không đổi. Trả số hàng đã ghi.
+   */
+  public int touchActivity(UUID orgId, UUID id, Instant now, Instant before) {
+    return jdbc.sql(
+            """
+            UPDATE app_user SET last_active_at = :now
+            WHERE org_id = :orgId AND id = :id AND is_guest AND deleted_at IS NULL
+              AND (last_active_at IS NULL OR last_active_at < :before)
+            """)
+        .param("now", ts(now))
+        .param("orgId", orgId)
+        .param("id", id)
+        .param("before", ts(before))
+        .update();
+  }
+
+  /**
+   * Dọn khách không dùng từ {@code cutoff} (fn_guest_purge, PO-153 D4b); trả mã nội bộ tài khoản đã
+   * xoá.
+   */
+  public java.util.List<UUID> purgeGuests(Instant cutoff, Instant at, int limit) {
+    return jdbc.sql("SELECT user_id FROM fn_guest_purge(:cutoff, :at, :limit)")
+        .param("cutoff", ts(cutoff))
+        .param("at", ts(at))
+        .param("limit", limit)
+        .query(UUID.class)
+        .list();
+  }
+
   /** Tra tài khoản theo mã và khóa hàng cho tới hết giao dịch (đếm sai/khóa không bị đua). */
   public Optional<Account> lockByCode(String userCode) {
     return jdbc.sql(
@@ -242,13 +296,15 @@ public class CodeAccountRepository {
       String role,
       boolean hasRecoveryCode,
       String privacyVersion,
-      boolean hasPassword) {}
+      boolean hasPassword,
+      boolean guest,
+      Instant lastActiveAt) {}
 
   public Optional<Me> me(UUID orgId, UUID id) {
     return jdbc.sql(
             """
             SELECT user_code, display_name, role::text, recovery_hmac IS NOT NULL, privacy_ack_version,
-                   password_hash IS NOT NULL
+                   password_hash IS NOT NULL, is_guest, last_active_at
             FROM app_user WHERE org_id = :orgId AND id = :id LIMIT 1
             """)
         .param("orgId", orgId)
@@ -260,7 +316,9 @@ public class CodeAccountRepository {
                 rs.getString(3),
                 rs.getBoolean(4),
                 rs.getString(5),
-                rs.getBoolean(6)))
+                rs.getBoolean(6),
+                rs.getBoolean(7),
+                instant(rs.getObject(8, OffsetDateTime.class))))
         .optional();
   }
 

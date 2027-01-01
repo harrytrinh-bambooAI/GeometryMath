@@ -43,6 +43,18 @@ public class CodeAuthService {
   public static final String MSG_REG_LIMIT =
       "Mạng này đã tạo quá nhiều tài khoản trong một giờ. Vui lòng thử lại sau.";
 
+  public static final String MSG_GUEST_NAME = "Tài khoản khách không nhận tên hiển thị.";
+  public static final String MSG_RETRY = "Chưa tạo được mã người dùng, vui lòng thử lại.";
+
+  /** Tài khoản khách bị dọn sau chừng này ngày liền không dùng (PO-153 D4). */
+  public static final int GUEST_INACTIVE_DAYS = 30;
+
+  /** Số lần sinh mã khách tối đa khi trùng (PO-153 D1). */
+  public static final int GUEST_CODE_ATTEMPTS = 5;
+
+  /** Nhịp ghi last_active_at của tài khoản khách (PO-153 D4). */
+  public static final Duration ACTIVITY_EVERY = Duration.ofHours(1);
+
   public static final String MSG_TEMP_EXPIRED = "Mật khẩu tạm đã hết hạn. Nhờ thầy cô đặt lại.";
 
   public static final int MAX_FAILS = 10;
@@ -56,7 +68,9 @@ public class CodeAuthService {
       UUID userId,
       String displayName,
       String userCode,
-      String recoveryCode) {}
+      String recoveryCode,
+      boolean guest,
+      Integer inactiveDeleteDays) {}
 
   /**
    * Phiên sau đăng nhập; {@code mustChangePassword} = true thì chưa có thẻ (phải đặt mật khẩu mới).
@@ -80,6 +94,7 @@ public class CodeAuthService {
   private final TransactionTemplate tx;
   private final Clock clock;
   private final UUID communityOrg;
+  private final java.util.function.Supplier<String> guestCodes;
 
   public CodeAuthService(
       CodeAccountRepository repo,
@@ -90,6 +105,30 @@ public class CodeAuthService {
       TransactionTemplate tx,
       Clock clock,
       UUID communityOrg) {
+    this(
+        repo,
+        tokens,
+        hasher,
+        limiter,
+        revocations,
+        tx,
+        clock,
+        communityOrg,
+        UserCodes::newGuestCode);
+  }
+
+  /** {@code guestCodes}: nguồn mã khách (kiểm thử giả lập mã trùng). */
+  public CodeAuthService(
+      CodeAccountRepository repo,
+      TokenService tokens,
+      PasswordHasher hasher,
+      RegistrationLimiter limiter,
+      SessionRevocations revocations,
+      TransactionTemplate tx,
+      Clock clock,
+      UUID communityOrg,
+      java.util.function.Supplier<String> guestCodes) {
+    this.guestCodes = guestCodes;
     this.repo = repo;
     this.tokens = tokens;
     this.hasher = hasher;
@@ -120,16 +159,8 @@ public class CodeAuthService {
     String name = cleanName(displayName);
     boolean teacher = parseRole(role);
     checkPassword("password", password);
-    String current = repo.currentNotice().map(CodeAccountRepository.Notice::version).orElse("1.0");
-    if (!Boolean.TRUE.equals(privacyAck) || !current.equals(privacyVersion)) {
-      throw AppException.invalidField("privacyAck", MSG_PRIVACY);
-    }
-    String ipKey = hasher.ipKey(clientIp == null ? "" : clientIp);
-    limiter
-        .blocked(ipKey)
-        .ifPresent(wait -> {
-          throw AppException.rateLimited(wait, MSG_REG_LIMIT);
-        });
+    String current = checkPrivacy(privacyAck, privacyVersion);
+    String ipKey = checkLimit(clientIp);
     String hash = hasher.hash(password);
     String recovery = UserCodes.newRecoveryCode();
     Instant now = clock.instant();
@@ -154,10 +185,93 @@ public class CodeAuthService {
         limiter.record(ipKey);
         Role r = teacher ? Role.TEACHER : Role.STUDENT;
         String token = tokens.issue(new AuthPrincipal(communityOrg, id, r));
-        return new Registered(token, r.name(), id, name, code, recovery);
+        return new Registered(token, r.name(), id, name, code, recovery, false, null);
       }
     }
-    throw new AppException(ErrorCode.CONFLICT, "Chưa tạo được mã người dùng, vui lòng thử lại.");
+    throw new AppException(ErrorCode.CONFLICT, MSG_RETRY);
+  }
+
+  /**
+   * Đăng ký từ controller: {@code guest = true} là tài khoản khách (PO-153), khi đó không được gửi
+   * tên hiển thị.
+   */
+  public Registered register(
+      Boolean guest,
+      String displayName,
+      String role,
+      String password,
+      Boolean privacyAck,
+      String privacyVersion,
+      String clientIp) {
+    if (!Boolean.TRUE.equals(guest)) {
+      return register(displayName, role, password, privacyAck, privacyVersion, clientIp);
+    }
+    if (displayName != null) {
+      throw AppException.invalidField("displayName", MSG_GUEST_NAME);
+    }
+    return registerGuest(role, password, privacyAck, privacyVersion, clientIp);
+  }
+
+  /**
+   * Tài khoản khách (PO-153 D1–D3, D7): mã guest_ + 9 chữ số vừa là tên vừa là mã đăng nhập; tự đặt
+   * mật khẩu, nhận mã khôi phục, đọc thông báo riêng tư; dùng chung giới hạn đăng ký theo mạng. Mã
+   * trùng (hoặc đã nghỉ) thì sinh lại, tối đa 5 lần; hết thì lỗi chung, không lộ mã nào đã có.
+   */
+  public Registered registerGuest(
+      String role, String password, Boolean privacyAck, String privacyVersion, String clientIp) {
+    boolean teacher = parseRole(role);
+    checkPassword("password", password);
+    String current = checkPrivacy(privacyAck, privacyVersion);
+    String ipKey = checkLimit(clientIp);
+    String hash = hasher.hash(password);
+    String recovery = UserCodes.newRecoveryCode();
+    Instant now = clock.instant();
+    for (int attempt = 0; attempt < GUEST_CODE_ATTEMPTS; attempt++) {
+      UUID id = Uuid7.next();
+      String code = guestCodes.get();
+      if (!UserCodes.isValidGuestCode(code)) {
+        throw new IllegalStateException("nguồn mã khách trả sai dạng");
+      }
+      boolean ok =
+          repo.insertGuest(
+              new CodeAccountRepository.NewAccount(
+                  id,
+                  communityOrg,
+                  teacher ? "teacher" : "student",
+                  teacher ? "verified" : "light",
+                  code,
+                  code,
+                  hash,
+                  hasher.recoveryHmac(id, recovery),
+                  current,
+                  now),
+              "Cộng đồng");
+      if (ok) {
+        limiter.record(ipKey);
+        Role r = teacher ? Role.TEACHER : Role.STUDENT;
+        String token = tokens.issue(new AuthPrincipal(communityOrg, id, r));
+        return new Registered(token, r.name(), id, code, code, recovery, true, GUEST_INACTIVE_DAYS);
+      }
+    }
+    throw new AppException(ErrorCode.CONFLICT, MSG_RETRY);
+  }
+
+  private String checkPrivacy(Boolean privacyAck, String privacyVersion) {
+    String current = repo.currentNotice().map(CodeAccountRepository.Notice::version).orElse("1.0");
+    if (!Boolean.TRUE.equals(privacyAck) || !current.equals(privacyVersion)) {
+      throw AppException.invalidField("privacyAck", MSG_PRIVACY);
+    }
+    return current;
+  }
+
+  private String checkLimit(String clientIp) {
+    String ipKey = hasher.ipKey(clientIp == null ? "" : clientIp);
+    limiter
+        .blocked(ipKey)
+        .ifPresent(wait -> {
+          throw AppException.rateLimited(wait, MSG_REG_LIMIT);
+        });
+    return ipKey;
   }
 
   static String cleanName(String displayName) {
@@ -283,6 +397,8 @@ public class CodeAuthService {
 
   private CodeSession session(Account a) {
     revocations.awaitCutoff(a.sessionsValidAfter());
+    Instant now = clock.instant();
+    repo.touchActivity(a.orgId(), a.id(), now, now.minus(ACTIVITY_EVERY)); // khách: PO-153 D4
     Role role = roleOf(a);
     String token = tokens.issue(new AuthPrincipal(a.orgId(), a.id(), role));
     String className =
@@ -366,7 +482,10 @@ public class CodeAuthService {
       String privacyVersion,
       java.util.List<Membership> classes,
       // DECISIONS ca6594d (PO-72): false = vào lớp bằng tên, màn xóa tài khoản không hỏi mật khẩu
-      boolean hasPassword) {}
+      boolean hasPassword,
+      // PO-153: tài khoản khách; deleteAfter = last_active_at + 30 ngày (chỉ có với khách)
+      boolean guest,
+      Instant deleteAfter) {}
 
   /** Lớp của người dùng và trạng thái thành viên (pending, active, left, rejected; A6). */
   public record Membership(String className, String status) {}
@@ -393,7 +512,11 @@ public class CodeAuthService {
                 repo.memberships(p.orgId(), p.userId()).stream()
                     .map(x -> new Membership(x.className(), x.status()))
                     .toList(),
-                m.hasPassword()))
+                m.hasPassword(),
+                m.guest(),
+                m.guest() && m.lastActiveAt() != null
+                    ? m.lastActiveAt().plus(Duration.ofDays(GUEST_INACTIVE_DAYS))
+                    : null))
         .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND, "Không tìm thấy tài khoản."));
   }
 

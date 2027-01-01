@@ -30,7 +30,9 @@ public class CodeAuthController {
       String role,
       String password,
       Boolean privacyAck,
-      String privacyVersion) {}
+      String privacyVersion,
+      // PO-153: tài khoản khách (không gửi displayName)
+      Boolean guest) {}
 
   public record Login(String userCode, String password) {}
 
@@ -52,6 +54,7 @@ public class CodeAuthController {
   @PostMapping("/api/v1/auth/register")
   public CodeAuthService.Registered register(@RequestBody Register b, HttpServletRequest req) {
     return auth.register(
+        b.guest(),
         b.displayName(),
         b.role(),
         b.password(),

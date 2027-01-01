@@ -33,6 +33,11 @@ public class CodeAuthConfig {
   }
 
   @Bean
+  GuestActivity guestActivity(Clock clock, CodeAccountRepository repo) {
+    return new GuestActivity(clock, repo::touchActivity);
+  }
+
+  @Bean
   CodeAuthService codeAuthService(
       CodeAccountRepository repo,
       TokenService tokens,

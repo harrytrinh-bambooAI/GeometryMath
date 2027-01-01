@@ -1,4 +1,4 @@
-# Phiên bản: v1.11 · 2026-12-31 (v1.11: 10 cột quiz_grade_decision V899 và 3 cột lego_item.dt_* V900, K-GEOEX53; v1.10: khóa figureNotice, cột lego_item.has_figure K-GEOSOL137; v1.9: khóa gradeWarning K-GEOSOL131; v1.8: khóa gradeNotice K-GEOSOL126; v1.7: 15 cột V889–V891 và khóa SOL-S2 K-GEOSOL101; v1.6: khóa /account/features K-GEODEMO4; v1.5: catalogItems, suggestionNote K-GEOUX39; v1.4: khóa màn "Soạn đề" K-GEOUX33; v1.3: gộp v1.2 của T-261128-52 và T-261128-53; v1.2: bảng exam_* và khóa form ra đề S5-E2 — runner-T-261128-52 / khóa/cột S5-E1 giáo án — runner-T-261128-53; v1.1: thêm api aiOff, PO-85; hasPassword, PO-72 — runner-fix-po27) · US-S3E5-03 danh sách trường dữ liệu được phép thu (BR-S3E5-30).
+# Phiên bản: v1.12 · 2027-01-01 (v1.12: cột app_user.is_guest, last_active_at V901 và khóa guest, inactiveDeleteDays, deleteAfter chế độ khách PO-153, K-GEOEX61; v1.11: 10 cột quiz_grade_decision V899 và 3 cột lego_item.dt_* V900, K-GEOEX53; v1.10: khóa figureNotice, cột lego_item.has_figure K-GEOSOL137; v1.9: khóa gradeWarning K-GEOSOL131; v1.8: khóa gradeNotice K-GEOSOL126; v1.7: 15 cột V889–V891 và khóa SOL-S2 K-GEOSOL101; v1.6: khóa /account/features K-GEODEMO4; v1.5: catalogItems, suggestionNote K-GEOUX39; v1.4: khóa màn "Soạn đề" K-GEOUX33; v1.3: gộp v1.2 của T-261128-52 và T-261128-53; v1.2: bảng exam_* và khóa form ra đề S5-E2 — runner-T-261128-52 / khóa/cột S5-E1 giáo án — runner-T-261128-53; v1.1: thêm api aiOff, PO-85; hasPassword, PO-72 — runner-fix-po27) · US-S3E5-03 danh sách trường dữ liệu được phép thu (BR-S3E5-30).
 # Mỗi dòng: loại<TAB>thực thể<TAB>trường<TAB>lý do<TAB>mã quyết định. loại db = bảng.cột; api = khóa JSON.
 # Tên khớp mẫu cấm chỉ được có khi lý do bắt đầu bằng "NGOẠI LỆ". Thêm trường mới: thêm dòng ở đây, có lý do và mã PO-nn.
 # Test: quality/AllowedFieldsTest (quét tĩnh API), it/s3e5/AllowedFieldsS3E5IT (cột CSDL, gọi API thật).
@@ -45,6 +45,8 @@ db	app_user	recovery_locked_until	Người dùng: tên hiển thị, mã ngườ
 db	app_user	sessions_valid_after	Người dùng: tên hiển thị, mã người dùng, vai, băm mật khẩu/mã khôi phục, cờ thông báo riêng tư, bộ đếm khóa	PO-60
 db	app_user	temp_password_expires_at	Người dùng: tên hiển thị, mã người dùng, vai, băm mật khẩu/mã khôi phục, cờ thông báo riêng tư, bộ đếm khóa	PO-60
 db	app_user	deleted_at	Người dùng: tên hiển thị, mã người dùng, vai, băm mật khẩu/mã khôi phục, cờ thông báo riêng tư, bộ đếm khóa	PO-60
+db	app_user	is_guest	Cờ tài khoản khách (mã guest_, không tên riêng), bị dọn sau 30 ngày không dùng (K-GEOEX61)	PO-153
+db	app_user	last_active_at	Lần dùng gần nhất của tài khoản khách, ghi tối đa 1 lần/giờ, để dọn sau 30 ngày (K-GEOEX61)	PO-153
 db	assignment	id	Bài giao cho lớp (đề, giờ mở lời giải, quyền gợi ý/hỏi)	PO-60
 db	assignment	org_id	Bài giao cho lớp (đề, giờ mở lời giải, quyền gợi ý/hỏi)	PO-60
 db	assignment	kind	Bài giao cho lớp (đề, giờ mở lời giải, quyền gợi ý/hỏi)	PO-60
@@ -2122,6 +2124,9 @@ api	api	saveSeq	Thân lưu, nộp làm đề và móc lùi giờ của test (US-
 api	api	quizId	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
 api	api	seconds	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
 api	api	ok	Thân lưu, nộp làm đề và móc lùi giờ của test (US-DT-B02, B03, K-GEOEX14)	PO-86
+api	api	guest	Cờ tài khoản khách ở đăng ký và /account/me (K-GEOEX61)	PO-153
+api	api	inactiveDeleteDays	Số ngày không dùng thì tài khoản khách bị xoá (30), trả khi đăng ký khách (K-GEOEX61)	PO-153
+api	api	deleteAfter	Hạn xoá tài khoản khách = lần dùng gần nhất + 30 ngày, /account/me (K-GEOEX61)	PO-153
 # --- V899, V900 (K-GEOEX53; đề thi bản 1 K-GEOEX35, K-GEOEX36): không lưu IP, thiết bị (PO-24) ---
 db	quiz_grade_decision	seq	Số thứ tự dòng quyết định chấm tay, dòng mới nhất là quyết định đang có (US-DT-D02)	PO-86
 db	quiz_grade_decision	org_id	Mã tổ chức để cách ly dữ liệu khi chấm tay (US-DT-D02)	PO-86

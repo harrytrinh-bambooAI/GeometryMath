@@ -16,13 +16,15 @@ import vn.geo.server.common.error.ErrorCode;
 import vn.geo.server.common.error.ErrorResponseWriter;
 import vn.geo.server.common.security.AuthPrincipal;
 import vn.geo.server.common.security.RequestContext;
+import vn.geo.server.iam.internal.service.GuestActivity;
 import vn.geo.server.iam.internal.service.RevokedTokens;
 import vn.geo.server.iam.internal.service.SessionRevocations;
 
 /**
  * Chạy NGAY SAU bộ lọc kiểm thẻ của khung: thẻ đã đúng chữ ký nhưng phát trước mốc hủy phiên của
  * người dùng (đổi mật khẩu bằng mã khôi phục, QA-S2E1-01) hoặc thẻ đã đăng xuất (K-GEOH3D49) thì
- * trả UNAUTHENTICATED như thẻ hết hạn.
+ * trả UNAUTHENTICATED như thẻ hết hạn. Thẻ hợp lệ: ghi lần dùng gần nhất của tài khoản khách
+ * (PO-153 D4, {@link GuestActivity}).
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 21)
@@ -32,12 +34,15 @@ public class SessionGuardFilter extends OncePerRequestFilter {
   private final RevokedTokens revokedTokens;
   private final ErrorResponseWriter writer;
   private final JsonMapper mapper;
+  private final GuestActivity activity;
 
   public SessionGuardFilter(
       SessionRevocations revocations,
       RevokedTokens revokedTokens,
       ErrorResponseWriter writer,
-      JsonMapper mapper) {
+      JsonMapper mapper,
+      GuestActivity activity) {
+    this.activity = activity;
     this.revocations = revocations;
     this.revokedTokens = revokedTokens;
     this.writer = writer;
@@ -57,6 +62,7 @@ public class SessionGuardFilter extends OncePerRequestFilter {
         writer.write(response, ErrorCode.UNAUTHENTICATED);
         return;
       }
+      activity.touch(p.orgId(), p.userId()); // PO-153 D4: khách, tối đa 1 lần/giờ
     }
     chain.doFilter(request, response);
   }

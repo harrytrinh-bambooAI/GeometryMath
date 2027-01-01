@@ -23,6 +23,22 @@ public final class UserCodes {
     return (teacher ? "GV-" : "HS-") + group(4) + "-" + group(4);
   }
 
+  /** Tiền tố mã tài khoản khách (PO-153 D1). */
+  public static final String GUEST_PREFIX = "guest_";
+
+  /**
+   * Mã tài khoản khách {@code guest_} + 9 chữ số (100000000–999999999), SecureRandom (PO-153 D1).
+   * Mã vừa là tên hiển thị vừa là mã đăng nhập (D2).
+   */
+  public static String newGuestCode() {
+    return GUEST_PREFIX + (100_000_000 + RANDOM.nextInt(900_000_000));
+  }
+
+  /** Mã khách đúng dạng {@code guest_#########} (chữ số đầu khác 0). */
+  public static boolean isValidGuestCode(String code) {
+    return code != null && code.matches("guest_[1-9][0-9]{8}");
+  }
+
   public static String newRecoveryCode() {
     return "RC-" + group(4) + "-" + group(4) + "-" + group(4);
   }
@@ -47,6 +63,11 @@ public final class UserCodes {
   public static Optional<String> normalizeUserCode(String raw) {
     if (raw == null) {
       return Optional.empty();
+    }
+    // mã khách guest_#########: cắt khoảng trắng, không phân biệt hoa thường (PO-153 D3)
+    String g = raw.replaceAll("\\s", "").toLowerCase(Locale.ROOT);
+    if (g.startsWith(GUEST_PREFIX)) {
+      return isValidGuestCode(g) ? Optional.of(g) : Optional.empty();
     }
     String s = raw.replaceAll("[\\s-]", "").toUpperCase(Locale.ROOT);
     if (!s.matches("(GV|HS)[A-Z0-9]{8}")) {
