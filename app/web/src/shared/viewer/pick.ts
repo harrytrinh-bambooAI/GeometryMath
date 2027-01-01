@@ -65,6 +65,18 @@ function buried(rm: RenderModel, x: number, y: number, lines: boolean): Hit | nu
   return lineAt(rm, x, y, 'seen', Math.hypot(p.x - x, p.y - y) - 1) ? null : hit;
 }
 
+/** Đặt tay đúng điểm khuất mà điểm đang thấy ở xa hơn (vẫn trong vùng chạm) thì ý là điểm khuất. */
+function seenOrBuried(rm: RenderModel, x: number, y: number, lines: boolean): Hit | null {
+  const seen = pointAt(rm, x, y, 'seen', POINT_RADIUS);
+  const under = buried(rm, x, y, lines);
+  if (!seen || !under) return seen ?? under;
+  const far = (h: Hit) => {
+    const p = rm.points.find((q) => q.name === h.target.id)!;
+    return Math.hypot(p.x - x, p.y - y);
+  };
+  return far(under) < far(seen) - 1 ? under : seen;
+}
+
 /** Độ sâu của mặt tại đúng chỗ (x, y): nội suy trong tam giác chứa nó (chiếu song song nên tuyến tính trên màn). */
 function depthAt(f: RFace, x: number, y: number): number {
   for (const [i, j, k] of f.tris) {
@@ -85,7 +97,7 @@ export function pick(rm: RenderModel, x: number, y: number, opt: PickOptions = {
   if (opt.seen) {
     // vật đang thấy trước; vật khuất chỉ khi đặt tay đúng nó mà không có nét thấy nào sát ngay đó
     const hit =
-      (points ? (pointAt(rm, x, y, 'seen', POINT_RADIUS) ?? buried(rm, x, y, lines)) : null) ??
+      (points ? seenOrBuried(rm, x, y, lines) : null) ??
       (lines ? (lineAt(rm, x, y, 'seen', LINE_RADIUS) ?? lineAt(rm, x, y, 'hidden', HIDDEN_LINE)) : null);
     if (hit) return hit;
   } else {

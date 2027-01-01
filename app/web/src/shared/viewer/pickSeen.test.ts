@@ -81,3 +81,13 @@ test('cạnh khuất vẫn chọn được khi chạm thật sát; lệch ra th�
     assert.ok(spots.some(([x, y]) => pick(rm, x, y, { seen: true })?.target.id === l.id), l.id);
   }
 });
+
+test('đặt tay đúng điểm khuất thì không bị điểm đang thấy ở xa hơn giành (K-GEOEX84)', () => {
+  const at = (name: string, x: number, hidden: boolean) => ({ name, x, y: 0, hidden, depth: 0 });
+  const rm = { points: [at('A', 0, true), at('N', 17, false)], lines: [], faces: [], circles: [], surfaces: [] } as unknown as Parameters<typeof pick>[0];
+  const id = (x: number) => pick(rm, x, 0, { seen: true })?.target.id;
+  assert.equal(id(0), 'A');
+  assert.equal(id(7), 'A');
+  assert.equal(id(10), 'N', 'gần điểm đang thấy hơn');
+  assert.equal(id(HIDDEN_POINT), 'N', 'gần N hơn A');
+});
