@@ -113,6 +113,7 @@ class DataE6IT extends AbstractE1IT {
     try (Connection c = dataSource.getConnection()) {
       c.setAutoCommit(false);
       try (Statement st = c.createStatement()) {
+        st.execute(SEED_TIMEOUT);
         st.execute(prune);
         var rs =
             st.executeQuery("SELECT name FROM org WHERE kind IN ('school', 'group') ORDER BY name");

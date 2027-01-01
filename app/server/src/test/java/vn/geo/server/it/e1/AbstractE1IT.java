@@ -41,6 +41,13 @@ public abstract class AbstractE1IT extends AbstractIT {
   public static final UUID HKG01_V = id(100031);
   public static final UUID AUTHOR = UUID.fromString("00000000-0000-7000-8000-0000000000aa");
 
+  /**
+   * K-GEOEX73: trần 2 giây của geo-pool là cho đường nóng, không phải cho nạp seed (TRUNCATE mọi
+   * bảng khi máy tải cao vượt 2 giây). SET LOCAL: hết giao dịch là về trần của nhóm. 25 giây: vẫn
+   * dưới socketTimeout=30 của URL, câu treo thật còn báo lỗi rõ.
+   */
+  protected static final String SEED_TIMEOUT = "SET LOCAL statement_timeout = '25s'";
+
   private static volatile boolean seeded;
   protected static Instant t0;
 
@@ -99,6 +106,7 @@ public abstract class AbstractE1IT extends AbstractIT {
         var st = c.createStatement()) {
       c.setAutoCommit(false);
       try {
+        st.execute(SEED_TIMEOUT);
         st.execute(script);
         c.commit();
       } finally {

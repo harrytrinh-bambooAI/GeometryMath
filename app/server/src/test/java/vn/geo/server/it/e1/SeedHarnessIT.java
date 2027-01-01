@@ -19,4 +19,15 @@ class SeedHarnessIT extends AbstractE1IT {
       assertThat(count("SELECT 1")).isEqualTo(1);
     }
   }
+
+  @Test
+  @DisplayName(
+      "K-GEOEX73: câu seed lâu hơn trần 2 giây của nhóm không bị huỷ; trần của nhóm giữ nguyên")
+  void slowSeedStatementIsNotCancelled() {
+    runSeed("SELECT pg_sleep(3);\n");
+
+    for (int i = 0; i < 60; i++) {
+      assertThat(jdbc.sql("SHOW statement_timeout").query(String.class).single()).isEqualTo("2s");
+    }
+  }
 }
