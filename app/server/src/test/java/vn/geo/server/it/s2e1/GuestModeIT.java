@@ -620,51 +620,60 @@ class GuestModeIT extends AbstractE1IT {
   }
 
   @Test
-  @DisplayName("D7: đăng ký khách dùng chung trần 5 lần/giờ/mạng với đăng ký thường → 429")
+  @DisplayName(
+      "PO-154: khách học sinh 60/giờ/mạng; khách giáo viên + đăng ký tên chung 5; không ăn lẫn nhau")
   void guestRegistrationSharesNetworkLimit() throws Exception {
     String net = ip();
     String key = auth.hasher().ipKey(net);
     try {
+      for (int i = 0; i < 30; i++) {
+        registerFrom(net, guestBody("student"));
+      }
+      // 30 khách học sinh không ăn vào trần 5 chung
       for (int i = 0; i < 3; i++) {
-        Map<String, Object> b = guestBody("student");
-        b.remove("guest");
-        b.put("displayName", "Thường " + i);
-        HttpResponse<String> r =
-            postJson(
-                "/api/v1/auth/register",
-                null,
-                mapper.writeValueAsString(b),
-                "X-Forwarded-For",
-                net);
-        assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
-        created.add(UUID.fromString(json(r).get("userId").asString()));
+        registerFrom(net, namedBody(i == 0 ? "teacher" : "student", "Thường " + i));
       }
       for (int i = 0; i < 2; i++) {
-        HttpResponse<String> r =
-            postJson(
-                "/api/v1/auth/register",
-                null,
-                mapper.writeValueAsString(guestBody("teacher")),
-                "X-Forwarded-For",
-                net);
-        assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
-        created.add(UUID.fromString(json(r).get("userId").asString()));
+        registerFrom(net, guestBody("teacher"));
       }
-      long before = count("SELECT count(*) FROM app_user WHERE is_guest");
-      HttpResponse<String> blocked =
-          postJson(
-              "/api/v1/auth/register",
-              null,
-              mapper.writeValueAsString(guestBody("student")),
-              "X-Forwarded-For",
-              net);
-      assertThat(blocked.statusCode()).as(blocked.body()).isEqualTo(429);
-      assertThat(json(blocked).get("message").asString()).isEqualTo(CodeAuthService.MSG_REG_LIMIT);
-      assertThat(blocked.headers().firstValue("Retry-After")).isPresent();
-      assertThat(count("SELECT count(*) FROM app_user WHERE is_guest")).isEqualTo(before);
+      assertRegistrationBlocked(net, guestBody("teacher"));
+      assertRegistrationBlocked(net, namedBody("teacher", "Thường 6"));
+      assertRegistrationBlocked(net, namedBody("student", "Thường 7"));
+      // trần chung đã đầy không ăn vào trần của khách học sinh
+      for (int i = 30; i < 60; i++) {
+        registerFrom(net, guestBody("student"));
+      }
+      assertRegistrationBlocked(net, guestBody("student"));
     } finally {
       auth.limiter().reset(key);
     }
+  }
+
+  private Map<String, Object> namedBody(String role, String name) {
+    Map<String, Object> b = guestBody(role);
+    b.remove("guest");
+    b.put("displayName", name);
+    return b;
+  }
+
+  private HttpResponse<String> postRegister(String net, Map<String, Object> body) throws Exception {
+    return postJson(
+        "/api/v1/auth/register", null, mapper.writeValueAsString(body), "X-Forwarded-For", net);
+  }
+
+  private void registerFrom(String net, Map<String, Object> body) throws Exception {
+    HttpResponse<String> r = postRegister(net, body);
+    assertThat(r.statusCode()).as(r.body()).isEqualTo(200);
+    created.add(UUID.fromString(json(r).get("userId").asString()));
+  }
+
+  private void assertRegistrationBlocked(String net, Map<String, Object> body) throws Exception {
+    long before = count("SELECT count(*) FROM app_user");
+    HttpResponse<String> blocked = postRegister(net, body);
+    assertThat(blocked.statusCode()).as(blocked.body()).isEqualTo(429);
+    assertThat(json(blocked).get("message").asString()).isEqualTo(CodeAuthService.MSG_REG_LIMIT);
+    assertThat(blocked.headers().firstValue("Retry-After")).isPresent();
+    assertThat(count("SELECT count(*) FROM app_user")).isEqualTo(before);
   }
 
   @Test

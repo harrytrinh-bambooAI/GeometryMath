@@ -197,7 +197,8 @@ public class CodeAuthService {
     boolean teacher = parseRole(role);
     checkPassword("password", password);
     String current = checkPrivacy(privacyAck, privacyVersion);
-    String ipKey = checkLimit(clientIp);
+    String ipKey = hasher.ipKey(clientIp == null ? "" : clientIp);
+    checkLimit(ipKey);
     String hash = hasher.hash(password);
     String recovery = UserCodes.newRecoveryCode();
     Instant now = clock.instant();
@@ -251,15 +252,19 @@ public class CodeAuthService {
 
   /**
    * Tài khoản khách (PO-153 D1–D3, D7): mã guest_ + 9 chữ số vừa là tên vừa là mã đăng nhập; tự đặt
-   * mật khẩu, nhận mã khôi phục, đọc thông báo riêng tư; dùng chung giới hạn đăng ký theo mạng. Mã
-   * trùng (hoặc đã nghỉ) thì sinh lại, tối đa 5 lần; hết thì lỗi chung, không lộ mã nào đã có.
+   * mật khẩu, nhận mã khôi phục, đọc thông báo riêng tư; giới hạn đăng ký theo mạng (D7 sửa bởi
+   * PO-154: học sinh đếm riêng). Mã trùng (hoặc đã nghỉ) thì sinh lại, tối đa 5 lần; hết thì lỗi
+   * chung, không lộ mã nào đã có.
    */
   public Registered registerGuest(
       String role, String password, Boolean privacyAck, String privacyVersion, String clientIp) {
     boolean teacher = parseRole(role);
     checkPassword("password", password);
     String current = checkPrivacy(privacyAck, privacyVersion);
-    String ipKey = checkLimit(clientIp);
+    String ipKey = hasher.ipKey(clientIp == null ? "" : clientIp);
+    // PO-154: khách học sinh đếm riêng, khách giáo viên dùng chung trần với đăng ký bằng tên
+    String limitKey = teacher ? ipKey : RegistrationLimiter.guestStudentKey(ipKey);
+    checkLimit(limitKey);
     String hash = hasher.hash(password);
     String recovery = UserCodes.newRecoveryCode();
     Instant now = clock.instant();
@@ -284,7 +289,7 @@ public class CodeAuthService {
                   now),
               "Cộng đồng");
       if (ok) {
-        limiter.record(ipKey);
+        limiter.record(limitKey);
         Role r = teacher ? Role.TEACHER : Role.STUDENT;
         String token = tokens.issue(new AuthPrincipal(communityOrg, id, r), true);
         return new Registered(token, r.name(), id, code, code, recovery, true, GUEST_INACTIVE_DAYS);
@@ -301,14 +306,12 @@ public class CodeAuthService {
     return current;
   }
 
-  private String checkLimit(String clientIp) {
-    String ipKey = hasher.ipKey(clientIp == null ? "" : clientIp);
+  private void checkLimit(String limitKey) {
     limiter
-        .blocked(ipKey)
+        .blocked(limitKey)
         .ifPresent(wait -> {
           throw AppException.rateLimited(wait, MSG_REG_LIMIT);
         });
-    return ipKey;
   }
 
   static String cleanName(String displayName) {

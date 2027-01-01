@@ -112,6 +112,7 @@ geo:
     community-org-id: 00000000-0000-7000-8002-000000000100  # trường "Cộng đồng" của tài khoản tự đăng ký (PO-61)
     migrate: false            # true: chạy lệnh chuyển tài khoản MVP rồi thoát (make s2e1-migrate, US-S2E1-04)
     login-ip-max-fails: 100   # K-GEOEX64 (G1): lần đăng nhập sai tối đa / giờ / địa chỉ mạng, mọi mã
+    guest-student-per-hour: 60   # PO-154: khách học sinh tạo tối đa / giờ / mạng; đăng ký khác giữ 5 (đặt 5 để lui)
   # --- T-261126-19 (S2-E2) ---
   # --- T-261126-20 (S2-E5) ---
   # --- T-261126-21 (S2-E8) ---

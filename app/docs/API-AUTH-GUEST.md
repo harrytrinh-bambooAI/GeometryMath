@@ -1,5 +1,5 @@
 # API định danh S2-E1 + chế độ khách
-Phiên bản: v1.01 · 2027-01-01 · (Dev BE) Justin · K-GEOEX64
+Phiên bản: v1.02 · 2027-01-01 · (Dev BE) Justin · K-GEOEX69
 
 Nguồn: đặc tả chế độ khách K-GEOEX60-SPEC v1.01 (PO-153 TẠM, D1–D8, D4b). Trước bản này API S2-E1 chỉ được tả một dòng
 trong `app/README.md` (mục "Chặng 2–3"); tài liệu này là bản API riêng đầu tiên cho phần định danh.
@@ -33,7 +33,15 @@ Lỗi:
 - Đăng ký thường với tên bắt đầu bằng `guest_` → 400, trường `displayName`, câu "Tên hiển thị không được bắt đầu bằng guest_
   (dành cho tài khoản khách)." (v1.01, soát G9: giáo viên phân biệt được học sinh khách trong danh sách lớp).
 - Vai, mật khẩu, thông báo riêng tư sai → 400 như đăng ký thường.
-- Quá giới hạn đăng ký theo mạng (dùng chung `RegistrationLimiter`, D7) → 429 `RATE_LIMITED` + `Retry-After`.
+- Quá giới hạn đăng ký theo mạng → 429 `RATE_LIMITED` + `Retry-After`. Hai bộ đếm riêng, cửa sổ trượt 1 giờ, không ăn
+  vào nhau (v1.02, PO-154 thay một phần D7):
+
+  | Bộ đếm | Trần / giờ / mạng |
+  |---|---|
+  | Khách **Học sinh** | 60 (cấu hình `geo.s2e1.guest-student-per-hour`, từ 1 trở lên; đặt 5 để lui) |
+  | Khách **Giáo viên** + đăng ký bằng tên (cả hai vai), tính chung | 5 (PO-63) |
+
+  Khoá là HMAC của địa chỉ mạng, chỉ ở bộ nhớ (PO-71).
 - Mã khách trùng 5 lần liền → 409 `CONFLICT` "Chưa tạo được mã người dùng, vui lòng thử lại." (không nêu mã nào đã có).
 
 Mã khách (D1): `guest_` + 9 chữ số 100000000–999999999, SecureRandom; trùng mã đang có hoặc mã đã nghỉ (tài khoản đã xoá)
@@ -102,6 +110,7 @@ V902 (v1.01): bỏ `fn_guest_purge`, thay bằng `fn_guest_purge_candidates(cuto
 chưa xoá luôn có `last_active_at` (hàng cũ thiếu mốc được điền bằng `created_at` trước khi thêm ràng buộc).
 
 ## Lịch sử
+- v1.02 · 2027-01-01 · PO-154: khách học sinh có bộ đếm đăng ký riêng 60/giờ/mạng, các đăng ký khác giữ 5 · (Dev BE) Justin, K-GEOEX69
 - v1.01 · 2027-01-01 · sửa theo soát K-GEOEX63: chặn đăng nhập sai theo mạng + khoá giả cho mã không có thật (G1, G2),
   dọn từng khách một giao dịch, Chờ duyệt → Bị từ chối, kẹp mốc, khoá hàng, ranh `<` (G3–G7, G10, V902), touch có hạn chờ
   khoá (G8), cấm tên `guest_` (G9) · (Dev BE) Justin, K-GEOEX64

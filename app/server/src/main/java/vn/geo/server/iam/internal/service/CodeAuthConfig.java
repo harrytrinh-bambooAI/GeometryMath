@@ -28,9 +28,16 @@ public class CodeAuthConfig {
     return new PasswordHasher(iterations, pepper.getBytes(StandardCharsets.UTF_8));
   }
 
+  /** PO-154: {@code geo.s2e1.guest-student-per-hour} tài khoản khách học sinh/giờ/mạng. */
   @Bean
-  RegistrationLimiter registrationLimiter(Clock clock) {
-    return new RegistrationLimiter(clock);
+  RegistrationLimiter registrationLimiter(
+      Clock clock,
+      @Value(
+              "${geo.s2e1.guest-student-per-hour:"
+                  + RegistrationLimiter.GUEST_STUDENT_DEFAULT_MAX
+                  + "}")
+          int guestStudentMax) {
+    return new RegistrationLimiter(clock, guestStudentMax);
   }
 
   /** G1/G2 (K-GEOEX64): {@code geo.s2e1.login-ip-max-fails} lần đăng nhập sai/giờ/mạng. */

@@ -12,20 +12,40 @@ import java.util.concurrent.ConcurrentHashMap;
  * Giới hạn tạo tài khoản theo địa chỉ mạng (PO-63, BR-S2E1-06): tối đa 5 lần mỗi giờ (cửa sổ
  * trượt). Bộ đếm chỉ ở bộ nhớ, khóa là HMAC của IP, mục cũ hơn 1 giờ tự dọn — không lưu thành bảng
  * (BR-S3E5-37). MVP một nút; nhiều nút thì chuyển sang Redis có TTL 1 giờ.
+ *
+ * <p>PO-154: khách học sinh đếm riêng (khóa {@link #guestStudentKey}), trần theo cấu hình; khách
+ * giáo viên và đăng ký bằng tên giữ trần chung {@link #MAX}. Hai bộ đếm không ăn vào nhau.
  */
 public final class RegistrationLimiter {
 
   public static final int MAX = 5;
+  public static final int GUEST_STUDENT_DEFAULT_MAX = 60;
   public static final Duration WINDOW = Duration.ofHours(1);
+  private static final String GUEST_STUDENT = "guest-student:";
 
   private final Clock clock;
   private final Map<String, Deque<Long>> hits = new ConcurrentHashMap<>();
 
+  private final int guestStudentMax;
+
   public RegistrationLimiter(Clock clock) {
-    this.clock = clock;
+    this(clock, GUEST_STUDENT_DEFAULT_MAX);
   }
 
-  /** Thời gian phải chờ nếu IP đã đủ 5 lần trong giờ; rỗng nếu còn được đăng ký. */
+  public RegistrationLimiter(Clock clock, int guestStudentMax) {
+    if (guestStudentMax < 1) {
+      throw new IllegalArgumentException("geo.s2e1.guest-student-per-hour phải từ 1 trở lên");
+    }
+    this.clock = clock;
+    this.guestStudentMax = guestStudentMax;
+  }
+
+  /** Khóa bộ đếm riêng của khách học sinh, dẫn từ khóa HMAC của IP. */
+  public static String guestStudentKey(String ipKey) {
+    return GUEST_STUDENT + ipKey;
+  }
+
+  /** Thời gian phải chờ nếu khóa đã đủ trần trong giờ; rỗng nếu còn được đăng ký. */
   public Optional<Duration> blocked(String ipKey) {
     long now = clock.millis();
     Deque<Long> q = hits.get(ipKey);
@@ -34,7 +54,7 @@ public final class RegistrationLimiter {
     }
     synchronized (q) {
       prune(q, now);
-      if (q.size() < MAX) {
+      if (q.size() < (ipKey.startsWith(GUEST_STUDENT) ? guestStudentMax : MAX)) {
         return Optional.empty();
       }
       long waitMs = WINDOW.toMillis() - (now - q.peekFirst());
@@ -57,6 +77,11 @@ public final class RegistrationLimiter {
 
   /** Móc kiểm thử (dev/test): lùi các mốc của một IP để giả lập "đã chờ đủ Retry-After". */
   public void age(String ipKey, Duration by) {
+    ageOne(ipKey, by);
+    ageOne(guestStudentKey(ipKey), by);
+  }
+
+  private void ageOne(String ipKey, Duration by) {
     Deque<Long> q = hits.get(ipKey);
     if (q == null) {
       return;
@@ -73,6 +98,7 @@ public final class RegistrationLimiter {
 
   public void reset(String ipKey) {
     hits.remove(ipKey);
+    hits.remove(guestStudentKey(ipKey));
   }
 
   private static void prune(Deque<Long> q, long now) {

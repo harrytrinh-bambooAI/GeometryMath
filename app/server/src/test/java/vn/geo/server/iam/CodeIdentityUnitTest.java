@@ -1,6 +1,7 @@
 package vn.geo.server.iam;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
@@ -72,6 +73,29 @@ class CodeIdentityUnitTest {
     assertThat(l.blocked("other")).isEmpty();
     l.age("ip", Duration.ofHours(1));
     assertThat(l.blocked("ip")).isEmpty();
+  }
+
+  @Test
+  void guestStudentCounterIsSeparate() {
+    Clock clock = Clock.fixed(Instant.parse("2027-01-01T08:00:00Z"), ZoneOffset.UTC);
+    RegistrationLimiter l = new RegistrationLimiter(clock, 7);
+    String guest = RegistrationLimiter.guestStudentKey("ip");
+    for (int i = 0; i < 7; i++) {
+      assertThat(l.blocked(guest)).isEmpty();
+      l.record(guest);
+    }
+    assertThat(l.blocked(guest)).isPresent();
+    assertThat(l.blocked("ip")).isEmpty();
+    l.age("ip", Duration.ofHours(1));
+    assertThat(l.blocked(guest)).isEmpty();
+    l.record(guest);
+    l.reset("ip");
+    for (int i = 0; i < 7; i++) {
+      assertThat(l.blocked(guest)).isEmpty();
+      l.record(guest);
+    }
+    assertThatThrownBy(() -> new RegistrationLimiter(clock, 0))
+        .isInstanceOf(IllegalArgumentException.class);
   }
 
   @Test
