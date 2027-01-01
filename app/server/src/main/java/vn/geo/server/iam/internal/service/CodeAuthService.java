@@ -286,7 +286,7 @@ public class CodeAuthService {
       if (ok) {
         limiter.record(ipKey);
         Role r = teacher ? Role.TEACHER : Role.STUDENT;
-        String token = tokens.issue(new AuthPrincipal(communityOrg, id, r));
+        String token = tokens.issue(new AuthPrincipal(communityOrg, id, r), true);
         return new Registered(token, r.name(), id, code, code, recovery, true, GUEST_INACTIVE_DAYS);
       }
     }
@@ -490,7 +490,7 @@ public class CodeAuthService {
     Instant now = clock.instant();
     repo.touchActivity(a.orgId(), a.id(), now, now.minus(ACTIVITY_EVERY)); // khách: PO-153 D4
     Role role = roleOf(a);
-    String token = tokens.issue(new AuthPrincipal(a.orgId(), a.id(), role));
+    String token = tokens.issue(new AuthPrincipal(a.orgId(), a.id(), role), a.guest());
     String className =
         role == Role.STUDENT ? repo.activeClassName(a.orgId(), a.id()).orElse(null) : null;
     return new CodeSession(

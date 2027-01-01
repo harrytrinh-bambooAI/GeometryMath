@@ -14,7 +14,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Bộ phát và kiểm thẻ JWT HS256 (chỉ nhận đúng alg=HS256). Claim: sub=userId, org=orgId, role, iat,
- * exp. Đây là khung; luồng đăng nhập thật thuộc module iam.
+ * exp; thẻ tài khoản khách thêm {@code guest=true} (PO-153 D4, K-GEOEX65). Đây là khung; luồng đăng
+ * nhập thật thuộc module iam.
  */
 @Component
 public class TokenService {
@@ -22,6 +23,8 @@ public class TokenService {
   private static final Base64.Encoder B64 = Base64.getUrlEncoder().withoutPadding();
   private static final String HEADER =
       B64.encodeToString("{\"alg\":\"HS256\",\"typ\":\"JWT\"}".getBytes(StandardCharsets.UTF_8));
+
+  private static final String GUEST_CLAIM = "guest";
 
   private final byte[] key;
   private final AuthProperties props;
@@ -36,20 +39,40 @@ public class TokenService {
   }
 
   public String issue(AuthPrincipal p) {
-    return issue(p, props.ttl());
+    return issue(p, props.ttl(), false);
+  }
+
+  /**
+   * {@code guest = true}: thẻ của tài khoản khách (claim guest, để chỉ khách ghi last_active_at).
+   */
+  public String issue(AuthPrincipal p, boolean guest) {
+    return issue(p, props.ttl(), guest);
+  }
+
+  /** Claim của thẻ (đã kiểm chữ ký) có đánh dấu tài khoản khách không. */
+  public static boolean isGuestClaims(Map<?, ?> claims) {
+    return Boolean.TRUE.equals(claims.get(GUEST_CLAIM));
   }
 
   /** Phát thẻ với thời hạn riêng (profile dev/test dùng để tạo thẻ sắp hết hoặc đã hết hạn). */
   public String issue(AuthPrincipal p, java.time.Duration ttl) {
+    return issue(p, ttl, false);
+  }
+
+  private String issue(AuthPrincipal p, java.time.Duration ttl, boolean guest) {
     long now = clock.instant().getEpochSecond();
     Map<String, Object> claims =
-        Map.of(
-            "jti", UUID.randomUUID().toString(), // hai lần đăng nhập cùng giây vẫn là hai thẻ
-            "sub", p.userId().toString(),
-            "org", p.orgId().toString(),
-            "role", p.role().name(),
-            "iat", now,
-            "exp", now + ttl.toSeconds());
+        new java.util.LinkedHashMap<>(
+            Map.of(
+                "jti", UUID.randomUUID().toString(), // hai lần đăng nhập cùng giây vẫn là hai thẻ
+                "sub", p.userId().toString(),
+                "org", p.orgId().toString(),
+                "role", p.role().name(),
+                "iat", now,
+                "exp", now + ttl.toSeconds()));
+    if (guest) {
+      claims.put(GUEST_CLAIM, true);
+    }
     String payload = B64.encodeToString(mapper.writeValueAsBytes(claims));
     String signingInput = HEADER + "." + payload;
     return signingInput + "." + B64.encodeToString(hmac(signingInput));
