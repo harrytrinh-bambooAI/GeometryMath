@@ -1,5 +1,34 @@
-# Thử bài tự học do AI mô tả (v1.06: B02, đọc log lý do bỏ thẻ)
-Phiên bản: v1.06 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX100
+# Thử bài tự học do AI mô tả (v1.07: B02, đọc mã con fmt_*)
+Phiên bản: v1.07 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX102
+
+**Kết luận:** B02 có thẻ "AB = 6" ở **4/5 lượt**. Lượt thiếu (L3) là do **máy chủ lọc, mã `fmt_eq_none`**: AI có gửi 1 thẻ gắn 2 điểm, nhưng chữ thẻ không có dấu `=` (dấu gần giống thì đã mang mã `fmt_eq_like`). Không phải AI không gửi thẻ.
+
+## L0. Cách đo (v1.07)
+- Bản chép `git archive 72474b0f`, cụm riêng 55589/6649, máy chủ 8589, web 5589 (đã tắt). Bản chép và dữ liệu thử **chưa xoá** (bước xoá bị bộ kiểm an toàn chặn, chờ người xoá): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen102/app-src` (443 MB). AI thật `claude-sonnet-5-6`, prompt a4, profile dev, Chromium 1280×850. Đề: B02 (mục 7). Không dùng trạm chuyển tiếp, không đổi `GEO_AI_BASE_URL`.
+- Đã nạp dữ liệu mẫu (`seed-reset.sh`) trước khi gọi: 5/5 lượt dựng trả 200.
+
+## L1. Năm lượt
+| Lượt | Dòng INFO "the de cho" | Dòng DEBUG | Dựng hình | Thẻ "AB = 6" |
+|---|---|---|---|---|
+| L1 | giu 1 / bo 0 | không | 200 | có (phản hồi; thấy trên ảnh) |
+| L2 | giu 1 / bo 0 | không | 200 | có (phản hồi) |
+| L3 | giu 0 / bo 1 | `ma=fmt_eq_none the=0 diem=2` | 200 | **bị lọc** (phản hồi và ảnh đều không có) |
+| L4 | giu 1 / bo 0 | không | 200 | có (phản hồi) |
+| L5 | giu 1 / bo 0 | không | 200 | có (phản hồi) |
+
+Đếm mã con: `fmt_eq_none` 1; các mã `fmt_*` khác 0.
+
+## L2. Ý nghĩa và việc còn lại
+1. Bug B02 mất thẻ (Thấp, v1.06) nay rõ nhánh: thẻ gắn 2 điểm mà chữ thẻ thiếu dấu `=`. Giả thuyết **chưa kiểm**: AI chỉ ghi giá trị (ví dụ "6") và để tên đoạn ở danh sách điểm. Log không ghi chữ thẻ nên không xác nhận được.
+2. Đề xuất cho Dev BE / PO (chưa làm): dặn trong prompt luôn ghi dạng "nhãn = giá trị"; hoặc xem phản hồi thô ở dev trước khi quyết cho máy chủ tự ghép nhãn từ 2 điểm.
+3. Hai lượt `bad_format` ở v1.06 đo trước khi tách mã con và trước khi chuẩn hoá chữ thẻ (K-GEOEX101), nên không biết thuộc mã nào.
+4. Chưa chạy: các bài khác (ngoài phạm vi). Chưa xoá: bản chép nêu ở L0.
+
+Chi phí: **0,058 USD** (trần 0,1), 10 lượt gọi (5 dựng, 5 soạn lời giải), đều `ok`. Log, ảnh, phản hồi (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen102/` (`L<n>.server.log`, `shots/L3-0.png`, `ai_call_log.txt`).
+
+---
+
+# Phần v1.06 (7 lượt trên `c3f6e5e3`, giữ nguyên)
 
 **Kết luận:** lượt mất thẻ "AB = 6" của B02 là do **máy chủ lọc, mã `bad_format`**, không phải AI không gửi. 7 lượt AI thật: AI gửi đúng 1 thẻ ở cả 7 lượt; máy chủ giữ 5, bỏ 2 (`bad_format`, thẻ gắn 2 điểm). Hai lượt dựng thành công (L6, L7) đều hiện "AB = 6" trên màn. **Chưa biết** AI đã viết chuỗi gì ở lượt bị bỏ (log không ghi chữ thẻ).
 
@@ -347,6 +376,7 @@ Mỗi đề chỉ dựng một lần (AI có thể trả khác ở lần sau, k�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.07 | 2027-01-01 | B02 5 lượt AI thật trên `72474b0f`: có thẻ 4/5, lượt thiếu do máy chủ lọc `fmt_eq_none`; 0,058 USD | (Tester) Helen |
 | v1.06 | 2027-01-01 | B02 7 lượt AI thật trên `c3f6e5e3`: thẻ mất do máy chủ lọc `bad_format` (2/7); 0,078 USD | (Tester) Helen |
 | v1.05 | 2027-01-01 | Đo lại đủ 16 bài bằng AI thật (prompt a4) trên `d0ecbb11`: hình 16/16, thẻ đúng trọn 15/16; B02 thêm 2 lượt; 0,129 USD | (Tester) Helen |
 | v1.04 | 2027-01-01 | Đo lại B04, B11 (PO-158, prompt a4) bằng AI thật trên `36953d33`: mỗi bài 3/3 lượt đạt; 0,031 USD | (Tester) Helen |
