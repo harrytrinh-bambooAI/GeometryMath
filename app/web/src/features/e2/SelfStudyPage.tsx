@@ -6,6 +6,8 @@ import { ErrorNotice } from '../../shared/ui/ErrorNotice.tsx';
 import type { Scene, SelfStudy, SolidTemplate } from '../../shared/scene/types.ts';
 import { tid } from '../../shared/testid.ts';
 import { errorText, fieldError } from '../e1/messages.ts';
+import { useFeatures } from '../../shared/flags/useFeatures.tsx';
+import { aiRefusalText, showAiInput } from './selfStudyAi.ts';
 import { e4Api, isAssistantError, M } from '../e4/api.ts';
 import { AskTab } from '../e4/AskTab.tsx';
 import { LectureProvider } from '../e4/Lecture.tsx';
@@ -27,6 +29,7 @@ import { MathText } from '../../shared/math/MathText.tsx';
 export function SelfStudyPage() {
   const navigate = useNavigate();
   const [h3d] = useState(h3dEnabled);
+  const aiInput = showAiInput(useFeatures());
   const [statement, setStatement] = useState('');
   const [busy, setBusy] = useState(false);
   const [buildError, setBuildError] = useState<string | null>(null);
@@ -77,7 +80,7 @@ export function SelfStudyPage() {
       if (isAssistantError(e)) {
         setBuildError(M['14']);
         setRetry('build');
-      } else setBuildError(fieldError(e, 'statement') ?? errorText(e));
+      } else setBuildError(aiRefusalText(e) ?? fieldError(e, 'statement') ?? errorText(e));
     } finally {
       setBusy(false);
     }
@@ -100,7 +103,7 @@ export function SelfStudyPage() {
         setRetry('ocr');
       } else if (e instanceof ApiError && e.code === 'PAYLOAD_TOO_LARGE') setBuildError(M['06']);
       else if (e instanceof ApiError && e.code === 'NETWORK') setBuildError(M['08']);
-      else setBuildError(fieldError(e, 'image') ?? M['22']);
+      else setBuildError(aiRefusalText(e) ?? fieldError(e, 'image') ?? M['22']);
     } finally {
       setOcrBusy(false);
     }
@@ -118,57 +121,59 @@ export function SelfStudyPage() {
   return (
     <div data-testid={tid('e2', 'self-study')}>
       <h2>Tự học</h2>
-      <form className="card e2-input" onSubmit={submit}>
-        <label htmlFor="e2-statement">Đề bài của em</label>
-        <div className="row">
-          <select value={level} onChange={(e) => setLevel(e.target.value as 'thcs' | 'thpt')} data-testid={tid('e4', 'level')}
-            aria-label="Cấp học">
-            <option value="thcs">THCS</option>
-            <option value="thpt">THPT</option>
-          </select>
-          <button type="button" className="btn ghost" disabled={busy || ocrBusy} data-testid={tid('e4', 'photo')}
-            onClick={() => fileRef.current?.click()}><Icon name="camera" />
-            Chụp hoặc dán ảnh đề
+      {aiInput && (
+        <form className="card e2-input" onSubmit={submit}>
+          <label htmlFor="e2-statement">Đề bài của em</label>
+          <div className="row">
+            <select value={level} onChange={(e) => setLevel(e.target.value as 'thcs' | 'thpt')} data-testid={tid('e4', 'level')}
+              aria-label="Cấp học">
+              <option value="thcs">THCS</option>
+              <option value="thpt">THPT</option>
+            </select>
+            <button type="button" className="btn ghost" disabled={busy || ocrBusy} data-testid={tid('e4', 'photo')}
+              onClick={() => fileRef.current?.click()}><Icon name="camera" />
+              Chụp hoặc dán ảnh đề
+            </button>
+            <input ref={fileRef} type="file" accept="image/*" hidden data-testid={tid('e4', 'photo', 'input')}
+              onChange={(e) => {
+                onFile(e.target.files?.[0]);
+                e.target.value = '';
+              }} />
+            <span className="muted small">Ảnh sẽ được đọc thành chữ để em sửa lại</span>
+          </div>
+          <textarea
+            id="e2-statement"
+            rows={4}
+            value={statement}
+            placeholder="Dán hoặc gõ đề hình học không gian…"
+            onChange={(e) => setStatement(e.target.value)}
+            data-testid={tid('e2', 'statement')}
+          />
+          {buildError ? (
+            <p className="e2-field-error" role="alert" data-testid={tid('e2', 'statement', 'error')}>
+              {buildError}
+            </p>
+          ) : null}
+          <button type="submit" className="btn" disabled={busy || ocrBusy} data-testid={tid('e2', 'build')}><Icon name="cube" />
+            Dựng hình
           </button>
-          <input ref={fileRef} type="file" accept="image/*" hidden data-testid={tid('e4', 'photo', 'input')}
-            onChange={(e) => {
-              onFile(e.target.files?.[0]);
-              e.target.value = '';
-            }} />
-          <span className="muted small">Ảnh sẽ được đọc thành chữ để em sửa lại</span>
-        </div>
-        <textarea
-          id="e2-statement"
-          rows={4}
-          value={statement}
-          placeholder="Dán hoặc gõ đề hình học không gian…"
-          onChange={(e) => setStatement(e.target.value)}
-          data-testid={tid('e2', 'statement')}
-        />
-        {buildError ? (
-          <p className="e2-field-error" role="alert" data-testid={tid('e2', 'statement', 'error')}>
-            {buildError}
-          </p>
-        ) : null}
-        <button type="submit" className="btn" disabled={busy || ocrBusy} data-testid={tid('e2', 'build')}><Icon name="cube" />
-          Dựng hình
-        </button>
-        {busy || ocrBusy ? (
-          <span className="muted small" data-testid={tid('e2', 'ai-wait')}>
-            {' '}
-            {M['13']}
-          </span>
-        ) : null}
-        {retry ? (
-          <button type="button" className="btn ghost" data-testid={tid('e4', 'retry')}
-            onClick={() => (retry === 'ocr' && lastImage.current ? void readImage(lastImage.current) : void build())}><Icon name="redo" />
-            Thử lại
-          </button>
-        ) : null}
-      </form>
+          {busy || ocrBusy ? (
+            <span className="muted small" data-testid={tid('e2', 'ai-wait')}>
+              {' '}
+              {M['13']}
+            </span>
+          ) : null}
+          {retry ? (
+            <button type="button" className="btn ghost" data-testid={tid('e4', 'retry')}
+              onClick={() => (retry === 'ocr' && lastImage.current ? void readImage(lastImage.current) : void build())}><Icon name="redo" />
+              Thử lại
+            </button>
+          ) : null}
+        </form>
+      )}
 
       <section className="card">
-        <h3>Hoặc chọn một hình mẫu</h3>
+        <h3>{aiInput ? 'Hoặc chọn một hình mẫu' : 'Chọn một hình mẫu'}</h3>
         {h3d && (
           // ngoài lưới hình mẫu: đây là không gian trống, không phải một loại hình
           <p>

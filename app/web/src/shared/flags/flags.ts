@@ -7,6 +7,8 @@ export interface Features {
   aiGradingEnabled: boolean;
   quizEnabled: boolean;
   aiMode: 'mock' | 'real';
+  /** Công tắc bài tự học do AI mô tả (PO-155); thiếu = bật. */
+  selfStudyAiEnabled?: boolean;
 }
 
 /** `quiz` = làm đề trắc nghiệm (độc lập với chấm ảnh, F04-SC2); `assign` = màn giao bài, mở khi một trong hai bật. */
