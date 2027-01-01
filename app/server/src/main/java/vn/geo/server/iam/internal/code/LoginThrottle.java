@@ -20,7 +20,8 @@ import java.util.concurrent.ConcurrentHashMap;
  *       lần sai, cùng câu và cùng mã 429 như tài khoản thật, nên không dò được mã nào đã có.
  * </ul>
  *
- * Mục không đụng tới quá 1 giờ thì bị dọn. MVP một nút; nhiều nút thì chuyển sang Redis có TTL.
+ * Mục không đụng tới quá 1 giờ thì bị ThrottleSweepJob dọn mỗi phút (PO-71). MVP một nút; nhiều nút
+ * thì chuyển sang Redis có TTL.
  */
 public final class LoginThrottle {
 
@@ -84,11 +85,17 @@ public final class LoginThrottle {
   public void ipFailed(String ipKey) {
     long now = clock.millis();
     sweepIfLarge(now);
-    Deque<Long> q = ipFails.computeIfAbsent(ipKey, k -> new ArrayDeque<>());
-    synchronized (q) {
-      prune(q, now);
-      q.addLast(now);
-    }
+    // ghi trong compute: việc dọn định kỳ không gỡ mất khóa giữa lúc tạo và lúc ghi
+    ipFails.compute(
+        ipKey,
+        (k, old) -> {
+          Deque<Long> q = old == null ? new ArrayDeque<>() : old;
+          synchronized (q) {
+            prune(q, now);
+            q.addLast(now);
+          }
+          return q;
+        });
   }
 
   /** Thời gian "khoá" còn lại của một mã không có thật; rỗng nếu chưa khoá. */
@@ -113,20 +120,26 @@ public final class LoginThrottle {
   public Optional<Duration> ghostFailed(String codeKey) {
     long now = clock.millis();
     sweepIfLarge(now);
-    Ghost g = ghosts.computeIfAbsent(codeKey, k -> new Ghost());
-    synchronized (g) {
-      if (now - g.touched >= WINDOW.toMillis()) {
-        g.fails = 0; // không giữ quá 1 giờ
-      }
-      g.touched = now;
-      g.fails++;
-      if (g.fails >= codeMax) {
-        g.fails = 0;
-        g.lockedUntil = now + codeLock.toMillis();
-        return Optional.of(codeLock);
-      }
-      return Optional.empty();
-    }
+    Duration[] locked = new Duration[1];
+    ghosts.compute(
+        codeKey,
+        (k, old) -> {
+          Ghost g = old == null ? new Ghost() : old;
+          synchronized (g) {
+            if (now - g.touched >= WINDOW.toMillis()) {
+              g.fails = 0; // không giữ quá 1 giờ
+            }
+            g.touched = now;
+            g.fails++;
+            if (g.fails >= codeMax) {
+              g.fails = 0;
+              g.lockedUntil = now + codeLock.toMillis();
+              locked[0] = codeLock;
+            }
+          }
+          return g;
+        });
+    return Optional.ofNullable(locked[0]);
   }
 
   /** Móc kiểm thử: quên một khoá. */
@@ -152,23 +165,25 @@ public final class LoginThrottle {
   }
 
   private void sweep(long now) {
-    ipFails
-        .entrySet()
-        .removeIf(e -> {
-          Deque<Long> q = e.getValue();
-          synchronized (q) {
-            prune(q, now);
-            return q.isEmpty();
-          }
-        });
-    ghosts
-        .entrySet()
-        .removeIf(e -> {
-          Ghost g = e.getValue();
-          synchronized (g) {
-            return now - g.touched >= WINDOW.toMillis() && g.lockedUntil <= now;
-          }
-        });
+    for (String key : ipFails.keySet()) {
+      ipFails.computeIfPresent(
+          key,
+          (k, q) -> {
+            synchronized (q) {
+              prune(q, now);
+              return q.isEmpty() ? null : q;
+            }
+          });
+    }
+    for (String key : ghosts.keySet()) {
+      ghosts.computeIfPresent(
+          key,
+          (k, g) -> {
+            synchronized (g) {
+              return now - g.touched >= WINDOW.toMillis() && g.lockedUntil <= now ? null : g;
+            }
+          });
+    }
   }
 
   private static void prune(Deque<Long> q, long now) {
