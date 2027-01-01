@@ -7,6 +7,7 @@ export type Role = 'teacher' | 'student';
 
 export interface Registered extends CodeSession {
   recoveryCode: string;
+  guest?: boolean;
 }
 
 export interface LoginResult extends Partial<CodeSession> {
@@ -23,7 +24,8 @@ export interface Notice {
 
 export const s2e1Api = {
   notice: () => api.get<Notice>('/api/v1/auth/privacy-notice', { anonymous: true }),
-  register: (b: { displayName: string; role: Role; password: string; privacyAck: boolean; privacyVersion: string }) =>
+  // khách (PO-153): gửi `guest: true`, KHÔNG gửi `displayName`
+  register: (b: ({ displayName: string } | { guest: true }) & { role: Role; password: string; privacyAck: boolean; privacyVersion: string }) =>
     api.post<Registered>('/api/v1/auth/register', b, { anonymous: true }),
   login: (userCode: string, password: string) =>
     api.post<LoginResult>('/api/v1/auth/code-login', { userCode, password }, { anonymous: true }),

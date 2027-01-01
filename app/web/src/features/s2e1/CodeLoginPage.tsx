@@ -70,7 +70,7 @@ export function CodeLoginPage({ area }: { area: 'gv' | 'hs' }) {
             autoComplete="username"
             autoCapitalize="characters"
             spellCheck={false}
-            placeholder="HS-xxxx-xxxx hoặc GV-xxxx-xxxx"
+            placeholder="HS-xxxx-xxxx, GV-… hoặc guest_…"
             value={code}
             aria-invalid={!!fieldErr.code}
             onChange={(e) => setCode(e.target.value)}
@@ -118,6 +118,11 @@ export function CodeLoginPage({ area }: { area: 'gv' | 'hs' }) {
           Chưa có tài khoản?{' '}
           <Link to={`/${area}/dang-ky`} className="s2e1-link" data-testid={tid('s2e1', 'to-register')}>
             Tạo tài khoản bằng tên
+          </Link>
+        </div>
+        <div className="s2e1-foot">
+          <Link to={`/${area}/khach`} className="s2e1-link" data-testid={tid('s2e1', 'to-guest')}>
+            Dùng chế độ khách (không cần tên)
           </Link>
         </div>
       </form>

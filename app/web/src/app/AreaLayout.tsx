@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import type { NavItem } from '../features/index.ts';
 import { getMe, logout } from '../features/e1/e1Session.ts';
+import { GuestBanner } from '../features/s2e1/GuestBanner.tsx';
 import { clearAllDrafts, countDrafts } from '../features/s5e4/submit/draft.ts';
 import { FALLBACK_MESSAGES } from '../shared/api/errors.ts';
 import { teacherGate } from '../shared/auth/guard.ts';
@@ -117,6 +118,7 @@ export function AreaLayout({ area, title, nav }: { area: 'gv' | 'hs'; title: str
           ) : null}
         </header>
         <main className="body">
+          <GuestBanner pathname={pathname} />
           {denied ? (
             <div className="alert" role="alert" data-testid={tid('shell', 'denied')}>
               {FALLBACK_MESSAGES.FORBIDDEN}

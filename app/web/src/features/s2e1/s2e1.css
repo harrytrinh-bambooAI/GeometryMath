@@ -160,6 +160,9 @@
   border: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
+.s2e1-code.big {
+  font-size: 28px;
+}
 .s2e1-notice {
   white-space: pre-line;
   font-size: 14px;
