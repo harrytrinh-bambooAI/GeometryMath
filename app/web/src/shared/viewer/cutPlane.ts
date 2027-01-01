@@ -126,6 +126,9 @@ export function classify(body: Polyhedron, side: ReadonlyMap<string, number>): C
   return on === 0 ? 'no-section' : on === 1 ? 'one-point' : on === 2 ? 'touch-line' : 'on-face';
 }
 
+/** Sai số "cùng một chỗ", theo cỡ khối. */
+const samePlace = (body: Polyhedron): number => 1e-6 * Math.max(...body.points.map((p) => norm(sub(p.pos, body.points[0]!.pos))));
+
 const LETTERS = 'MNPQRTUVXYZKLEFGH';
 /** Tên mới chưa dùng: M, N, P…, hết thì M1, N1… */
 function nextName(taken: Set<string>): string {
@@ -138,15 +141,22 @@ function nextName(taken: Set<string>): string {
 }
 
 /**
- * Đặt tên: đỉnh giữ khoá thì giữ tên; đỉnh vừa trượt qua một góc khối sang cạnh khác nhận tên của đỉnh vừa mất có
- * chung đầu mút; còn lại lấy chữ chưa dùng.
+ * Đặt tên: đỉnh trùng điểm đã có (góc khối, trung điểm đề cho, điểm em dựng) mang tên điểm đó (K-GEOEX76); đỉnh giữ
+ * khoá thì giữ tên; đỉnh vừa trượt qua một góc khối sang cạnh khác nhận tên của đỉnh vừa mất có chung đầu mút; còn lại
+ * lấy chữ chưa dùng. Tên của điểm đã có không được truyền sang chỗ khác.
  */
 function named(found: ReadonlyArray<{ key: string; pos: Vec3 }>, body: Polyhedron, prev?: CutSection): CutVertex[] {
-  const before = prev?.vertices ?? [];
+  const theirs = new Set(body.points.map((p) => p.name));
+  const tol = samePlace(body);
+  const names = new Map<string, string>();
+  for (const v of found) {
+    const at = v.key.includes('|') ? body.points.find((p) => norm(sub(p.pos, v.pos)) <= tol)?.name : v.key;
+    if (at !== undefined) names.set(v.key, at);
+  }
+  const before = (prev?.vertices ?? []).filter((v) => !theirs.has(v.name));
   const keys = new Set(found.map((v) => v.key));
-  const kept = new Map(before.filter((v) => keys.has(v.key)).map((v) => [v.key, v.name]));
+  for (const v of before) if (keys.has(v.key) && !names.has(v.key)) names.set(v.key, v.name);
   const gone = before.filter((v) => !keys.has(v.key));
-  const names = new Map<string, string>(kept);
   for (const v of found) {
     if (names.has(v.key)) continue;
     const ends = v.key.split('|');
@@ -156,7 +166,7 @@ function named(found: ReadonlyArray<{ key: string; pos: Vec3 }>, body: Polyhedro
     });
     if (best >= 0) names.set(v.key, gone.splice(best, 1)[0]!.name);
   }
-  const taken = new Set([...body.points.map((p) => p.name), ...names.values()]);
+  const taken = new Set([...theirs, ...names.values()]);
   return found.map((v) => {
     let name = names.get(v.key);
     if (!name) taken.add((name = nextName(taken)));
@@ -185,7 +195,10 @@ export function cutSection(body: Polyhedron, plane: Plane, prev?: CutSection): C
       }
     });
   }
-  const list = [...found].map(([key, p]) => ({ key, pos: p }));
+  // Một chỗ chỉ một đỉnh: hình AI dựng có mặt đi qua trung điểm thì cạnh bị cắt ra đúng điểm đó lần nữa; giữ điểm đề cho.
+  const tol = samePlace(body);
+  const all = [...found].map(([key, p]) => ({ key, pos: p })).sort((a, b) => Number(a.key.includes('|')) - Number(b.key.includes('|')));
+  const list = all.filter((a, i) => all.findIndex((b) => norm(sub(a.pos, b.pos)) <= tol) === i);
   const c = centroid(list.map((v) => v.pos));
   const u = unit(sub(list[0]!.pos, c));
   const v = cross(plane.n, u);

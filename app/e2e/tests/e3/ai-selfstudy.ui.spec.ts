@@ -4,6 +4,7 @@
  *  - X1: góc hai mặt, góc SMO không đọc được khi lời giải khoá.
  *  - K-GEOH3D80 (PO-91): AI khai sai loại, B06 nửa cạnh AA′, trang kết quả tự học; mở lời giải thì số hiện.
  *  - B09: chia tỉ lệ trúng I không báo "đó là I".
+ *  - K-GEOEX76: B07, T1 "Cắt theo mặt này" dùng lại điểm có sẵn, không chồng điểm mới.
  *  - Băng "Hình này do AI dựng…" không đè khung hình ở 390 / 768 / 1280.
  */
 import { readFileSync } from 'node:fs';
@@ -67,6 +68,24 @@ test('B09: chia AG theo 3 : 1 trúng I mà không báo tên điểm', async ({ p
   expect(made[0]!.pos).toEqual(s.points.find((p) => p.name === 'I')!.pos);
   await expect(screenOf(page)).not.toContainText('đó là');
 });
+
+for (const [name, three, on] of [['B07', ['M', 'N', 'B′'], 'MNB′D′'], ['T1', ['A', 'M', 'N'], 'AMNP']] as const) {
+  test(`${name}: "Cắt theo mặt này" qua ${three.join('')} không sinh điểm chồng lên điểm đã có`, async ({ page }, info) => {
+    await open(page, name);
+    const before = (await snap(page)).points.length;
+    await page.getByTestId('viewer-tool-plane').click();
+    for (const n of three) await tapPoint(page, n);
+    await page.getByTestId('viewer-tool-cut-this').click();
+    await settled(page);
+    const s = await snap(page);
+    const at = s.points.map((p) => p.pos.map((v) => v.toFixed(5)).join());
+    expect(s.points.filter((_, i) => at.indexOf(at[i]!) !== i).map((p) => p.name), 'điểm chồng').toEqual([]);
+    expect(s.points).toHaveLength(before);
+    const title = (await screenOf(page).getByText(/^Thiết diện /).first().innerText()).replace('Thiết diện ', '').trim();
+    expect(title.match(/\p{Lu}′?/gu)!.sort(), title).toEqual(on.match(/\p{Lu}′?/gu)!.sort());
+    if (process.env.GEO_H78_SHOTS) await page.screenshot({ path: `${process.env.GEO_H78_SHOTS}/${info.project.name}-cat-${name}.png` });
+  });
+}
 
 async function halfAA(page: Page) {
   await tapEdge(page, 'AA′');

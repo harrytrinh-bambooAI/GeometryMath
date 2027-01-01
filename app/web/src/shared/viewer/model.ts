@@ -453,19 +453,27 @@ const lockedNotice: Notice = { kind: 'toast', code: '24', text: WHY_HINT.locked 
 
 const isLineKind = (k: Selection['kind']): k is LineKind => k === 'edge' || k === 'segment' || k === 'extended';
 
-/** Đỉnh mới của thiết diện thành điểm chạm được, đo được; giữ tên theo khung trước, không trùng tên đã dùng. */
+/**
+ * Đỉnh mới của thiết diện thành điểm chạm được, đo được; giữ tên theo khung trước, không trùng tên đã dùng. Đỉnh rơi
+ * đúng điểm đã có thì là điểm đó, không thêm điểm chồng lên (K-GEOEX76).
+ */
 function addCorners(s: FigureState, step: Id, plane: Plane, prev: CutSection | undefined, shown: Map<Id, Target>) {
   const first = s.base.points[0]!.pos;
-  const used = [...s.userPoints.map((p) => p.name), ...s.doc.steps.flatMap((x) => (x.name && nameGroup(x.def) === 'point' ? [x.name] : []))];
-  const points = [...s.base.points.map((p) => ({ name: p.name, pos: p.pos })), ...used.map((name) => ({ name, pos: first }))];
+  const real = [...s.base.points, ...s.userPoints].map((p) => ({ name: p.name, pos: p.pos }));
+  const have = new Set(real.map((p) => p.name));
+  // tên của bước dựng sau chỉ để giữ chỗ: đặt ở `first`, điểm thật đứng trước nên không bị nhận nhầm
+  const later = s.doc.steps.flatMap((x) => (x.name && !have.has(x.name) && nameGroup(x.def) === 'point' ? [x.name] : []));
+  const points = [...real, ...later.map((name) => ({ name, pos: first }))];
   const section = cutSection({ points, faces: s.base.faces.map((f) => f.names) }, plane, prev);
   if (!section.ok) return;
   s.sections.set(step, section.v);
   for (const v of section.v.vertices) {
     if (!v.key.includes('|')) continue;
     const id = `${step}/${v.key}`;
-    s.userPoints.push({ name: v.name, pos: v.pos, user: true, origin: 'intersection' });
-    s.ids.point.set(v.name, id);
+    if (!have.has(v.name)) {
+      s.userPoints.push({ name: v.name, pos: v.pos, user: true, origin: 'intersection' });
+      s.ids.point.set(v.name, id);
+    }
     shown.set(id, { kind: 'point', id: v.name });
   }
 }
