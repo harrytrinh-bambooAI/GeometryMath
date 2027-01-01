@@ -90,6 +90,8 @@ export interface CutVertex {
   key: string;
   name: string;
   pos: Vec3;
+  /** Mã cạnh bị cắt ra đúng chỗ này nên không có đỉnh riêng; bước dựng trên mã đó vẫn phải tìm được điểm (K-GEOEX80). */
+  also?: string[];
 }
 export interface CutSection {
   /** Theo thứ tự quanh pháp tuyến của mặt cắt. */
@@ -145,7 +147,7 @@ function nextName(taken: Set<string>): string {
  * khoá thì giữ tên; đỉnh vừa trượt qua một góc khối sang cạnh khác nhận tên của đỉnh vừa mất có chung đầu mút; còn lại
  * lấy chữ chưa dùng. Tên của điểm đã có không được truyền sang chỗ khác.
  */
-function named(found: ReadonlyArray<{ key: string; pos: Vec3 }>, body: Polyhedron, prev?: CutSection): CutVertex[] {
+function named(found: ReadonlyArray<{ key: string; pos: Vec3; also?: string[] }>, body: Polyhedron, prev?: CutSection): CutVertex[] {
   const theirs = new Set(body.points.map((p) => p.name));
   const tol = samePlace(body);
   const names = new Map<string, string>();
@@ -170,7 +172,7 @@ function named(found: ReadonlyArray<{ key: string; pos: Vec3 }>, body: Polyhedro
   return found.map((v) => {
     let name = names.get(v.key);
     if (!name) taken.add((name = nextName(taken)));
-    return { key: v.key, name, pos: v.pos };
+    return { key: v.key, name, pos: v.pos, ...(v.also && { also: v.also }) };
   });
 }
 
@@ -198,7 +200,12 @@ export function cutSection(body: Polyhedron, plane: Plane, prev?: CutSection): C
   // Một chỗ chỉ một đỉnh: hình AI dựng có mặt đi qua trung điểm thì cạnh bị cắt ra đúng điểm đó lần nữa; giữ điểm đề cho.
   const tol = samePlace(body);
   const all = [...found].map(([key, p]) => ({ key, pos: p })).sort((a, b) => Number(a.key.includes('|')) - Number(b.key.includes('|')));
-  const list = all.filter((a, i) => all.findIndex((b) => norm(sub(a.pos, b.pos)) <= tol) === i);
+  const list: Array<{ key: string; pos: Vec3; also?: string[] }> = [];
+  for (const x of all) {
+    const kept = list.find((k) => norm(sub(x.pos, k.pos)) <= tol);
+    if (kept) (kept.also ??= []).push(x.key);
+    else list.push(x);
+  }
   const c = centroid(list.map((v) => v.pos));
   const u = unit(sub(list[0]!.pos, c));
   const v = cross(plane.n, u);

@@ -51,3 +51,19 @@ test('dời mặt cắt ra khỏi điểm có sẵn thì đỉnh lấy tên mớ
   const back = setCut(moved, out.made!, { offset: 0 });
   assert.equal(allPoints(back).length, allPoints(s).length);
 });
+
+test('K-GEOEX80: nối đỉnh mới trên AB, AD với C rồi dời mặt cắt về chỗ cũ, đoạn vẫn còn', () => {
+  const s = open('B07');
+  const out = cut3(s, 'M', 'N', 'B′');
+  for (const edge of ['A|B', 'A|D']) {
+    const moved = setCut(out.state, out.made!, { offset: 0.3 });
+    const at = `${out.made}/${edge}`;
+    assert.ok([...moved.ids.point.values()].includes(at), `có đỉnh mới ${at}`);
+    const joined = addBuild(moved, { t: 'seg', a: at, b: moved.ids.point.get('C')! });
+    assert.equal(joined.state.segments.length, moved.segments.length + 1);
+    const back = setCut(joined.state, out.made!, { offset: 0 });
+    assert.deepEqual(back.broken, [], edge);
+    assert.equal(back.segments.length, joined.state.segments.length, edge);
+    assert.deepEqual(stacked(back), []);
+  }
+});

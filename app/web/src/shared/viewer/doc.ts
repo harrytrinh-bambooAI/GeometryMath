@@ -285,7 +285,7 @@ export function evaluate(doc: Doc, given: ViewerSolid): Map<Id, Res> {
     // đỉnh mới của thiết diện (trên cạnh bị cắt) là điểm, mã theo cạnh nên không đổi khi kéo
     if (s.def.t === 'cut' && r.ok && r.v.kind === 'plane' && solid.faces.length) {
       const section = cutSection(solid, r.v.plane);
-      if (section.ok) for (const v of section.v.vertices) if (v.key.includes('|')) set(`${s.id}/${v.key}`, { kind: 'point', pos: v.pos });
+      if (section.ok) for (const v of section.v.vertices) for (const key of [v.key, ...(v.also ?? [])]) if (key.includes('|')) set(`${s.id}/${key}`, { kind: 'point', pos: v.pos });
     }
   }
   return out;

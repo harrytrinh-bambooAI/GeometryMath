@@ -468,13 +468,11 @@ function addCorners(s: FigureState, step: Id, plane: Plane, prev: CutSection | u
   if (!section.ok) return;
   s.sections.set(step, section.v);
   for (const v of section.v.vertices) {
-    if (!v.key.includes('|')) continue;
-    const id = `${step}/${v.key}`;
-    if (!have.has(v.name)) {
+    if (v.key.includes('|') && !have.has(v.name)) {
       s.userPoints.push({ name: v.name, pos: v.pos, user: true, origin: 'intersection' });
-      s.ids.point.set(v.name, id);
+      s.ids.point.set(v.name, `${step}/${v.key}`);
     }
-    shown.set(id, { kind: 'point', id: v.name });
+    for (const key of [v.key, ...(v.also ?? [])]) if (key.includes('|')) shown.set(`${step}/${key}`, { kind: 'point', id: v.name });
   }
 }
 
