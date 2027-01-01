@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { ReactNode, PointerEvent as RPointerEvent, Ref } from 'react';
-import { tid } from '../testid.ts';
+import { tid, uniqueIds } from '../testid.ts';
 import { h3dEnabled } from './h3dFlag.ts';
 import { homeView } from './homeView.ts';
 import { DEFAULT_VIEW, VIEW_PRESETS, faceView, needsRefit, panBy, rotateBy, twoFinger, zoomAround, type ViewState } from './camera.ts';
@@ -765,8 +765,9 @@ function ToolButton(props: {
 /** `stale`: hình đã đổi so với đề nên dữ kiện của đề gạch ngang. */
 function Chips({ solid, stale, measures, onLocked, T }: { solid: ViewerSolid; stale: boolean; measures: Measure[]; onLocked?: (m: Measure) => void; T: (...p: Array<string | number>) => string }) {
   if (!solid.chips?.length && !measures.length) return null;
-  const data = (solid.chips ?? []).map((c) => (
-    <span key={c} className="gv-chip" data-testid={T('chip', c)} style={stale ? { textDecoration: 'line-through' } : undefined}>
+  const chipIds = uniqueIds((solid.chips ?? []).map((c) => T('chip', c)));
+  const data = (solid.chips ?? []).map((c, i) => (
+    <span key={chipIds[i]} className="gv-chip" data-testid={chipIds[i]} style={stale ? { textDecoration: 'line-through' } : undefined}>
       {c}
     </span>
   ));

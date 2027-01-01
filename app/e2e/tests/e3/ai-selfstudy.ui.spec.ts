@@ -18,8 +18,8 @@ const SCENES = JSON.parse(
 ) as Record<string, { verification: Record<string, unknown> }>;
 const WARNING = { code: 'MSG-GEO-16', text: 'Hình này do AI dựng và chưa qua kiểm tra bằng tính toán. Em hãy đối chiếu với đề.', dismissible: false };
 
-async function open(page: Page, name: string, { asked, locked = true }: { asked?: string[]; locked?: boolean } = {}) {
-  const scene = { ...SCENES[name]!, ...(asked ? { hiddenMeasures: asked } : {}), verification: { ...SCENES[name]!.verification, warning: WARNING } };
+async function open(page: Page, name: string, { asked, locked = true, chips }: { asked?: string[]; locked?: boolean; chips?: Array<{ text: string; points: string[] }> } = {}) {
+  const scene = { ...SCENES[name]!, ...(asked ? { hiddenMeasures: asked } : {}), ...(chips ? { chips } : {}), verification: { ...SCENES[name]!.verification, warning: WARNING } };
   await page.addInitScript(() => sessionStorage.setItem('geo.token', 'gia'));
   await page.route((u) => u.pathname.startsWith('/api/'), async (route: Route) => {
     const p = new URL(route.request().url()).pathname;
@@ -130,6 +130,19 @@ for (const locked of [true, false]) {
     if (process.env.GEO_H78_SHOTS) await page.screenshot({ path: `${process.env.GEO_H78_SHOTS}/${info.project.name}-ketqua-${locked ? 'khoa' : 'mo'}.png`, fullPage: true });
   });
 }
+
+// K-GEOEX90: hai thẻ không gắn điểm, và BC / BC′ (bỏ dấu ′ thì trùng mã) vẫn mỗi thẻ một data-testid
+test('thẻ số đề cho: data-testid không trùng ở trang tự học và bộ xem', async ({ page }) => {
+  const texts = ['BC = 13', 'BC′ = 13', 'đường chéo = 10', 'chu vi = 30'];
+  const points = [['B', 'C'], ['B', 'C′'], [], []];
+  await open(page, 'B06', { asked: B06_ASKED, chips: texts.map((text, i) => ({ text, points: points[i]! })) });
+  for (const [url, css] of [['/hs/lam-bai/B06', '.gv-chips > .gv-chip:not(.gv-measure)'], ['/hs/tu-hoc/B06', '.e2-chips > .chip']] as const) {
+    await page.goto(url);
+    await expect(page.locator(css)).toHaveCount(4);
+    const ids = await page.locator(css).evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+    expect(new Set(ids).size, ids.join(' ')).toBe(4);
+  }
+});
 
 for (const [width, height] of [[390, 844], [768, 1024], [1280, 850]] as const) {
   test(`băng cảnh báo AI không đè khung hình ở ${width}px`, async ({ page }, info) => {

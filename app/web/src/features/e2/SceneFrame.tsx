@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { PointerEvent as RPointerEvent } from 'react';
 import type { Scene, ScenePoint } from '../../shared/scene/types.ts';
-import { tid } from '../../shared/testid.ts';
+import { tid, uniqueIds } from '../../shared/testid.ts';
 import { fmtNum, lengthHidden, lengthOf, project } from './sceneMath.ts';
 import { Icon } from '../../shared/ui/Icon.tsx';
 import { verifyIcon } from '../../shared/ui/icons.ts';
@@ -89,6 +89,8 @@ export function SceneFrame({ scene, testId = tid('e2', 'scene'), locked }: { sce
     drag.current = null;
   };
 
+  // thẻ không gắn điểm (`points: []`, PO-156) lấy mã theo chữ trên thẻ
+  const chipIds = uniqueIds(scene.chips.map((c) => tid('e2', 'scene', 'chip', c.points.join('') || c.text)));
   const warning = scene.verification.warning;
   const names = scene.points.map((p) => p.name);
   const measured =
@@ -170,8 +172,8 @@ export function SceneFrame({ scene, testId = tid('e2', 'scene'), locked }: { sce
       </svg>
       {scene.chips.length ? (
         <div className="e2-chips" data-testid={tid('e2', 'scene', 'chips')}>
-          {scene.chips.map((c) => (
-            <span key={c.text} className="chip" data-testid={tid('e2', 'scene', 'chip', c.points.join(''))}>
+          {scene.chips.map((c, i) => (
+            <span key={chipIds[i]} className="chip" data-testid={chipIds[i]}>
               <MathText text={c.text} />
             </span>
           ))}

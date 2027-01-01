@@ -16,3 +16,14 @@ export function tid(area: string, ...parts: Array<string | number>): string {
       .replace(/^-+|-+$/g, '');
   return [area, ...parts].map(norm).filter(Boolean).join('-');
 }
+
+/** Phần tử lặp có khóa trùng nhau sau khi chuẩn hóa ("BC" và "BC′"): giữ mã đầu, các mã sau thêm -2, -3… */
+export function uniqueIds(ids: readonly string[]): string[] {
+  const used = new Set<string>();
+  return ids.map((id) => {
+    let next = id;
+    for (let n = 2; used.has(next); n++) next = `${id}-${n}`;
+    used.add(next);
+    return next;
+  });
+}
