@@ -1,6 +1,6 @@
 # Bảng cấu hình chung (nguồn duy nhất)
 
-Phiên bản: v1.05 · 2027-01-01
+Phiên bản: v1.06 · 2027-01-01
 
 Bảng này là nguồn duy nhất cho các con số mà khung mã và ARCH cùng dùng (D-GEO-168; RV-GEO-20, 37).
 ARCH, BA và QC dẫn tới đây, không chép số. Đổi một giá trị thì sửa **cùng lúc** tệp này, `application*.yml` và
@@ -160,9 +160,19 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 - `DEBUG`, một dòng mỗi thẻ bị bỏ: `bo the de cho: ma=<mã> the=<chỉ số trong danh sách AI gửi, từ 0> diem=<số điểm>`.
 - Không bao giờ ghi chữ đề, chữ thẻ, giá trị hay đáp số.
 
+Trước khi lọc (K-GEOEX101), chữ thẻ được chuẩn hoá và thẻ giữ lại hiện đúng bản đã chuẩn hoá: NFC; bỏ ký tự không hiện (U+200B–U+200D, U+2060, U+FEFF); mọi khoảng trắng Unicode (gồm không ngắt, xuống dòng) thành một dấu cách, cắt hai đầu; `＝`, `﹦` thành `=`. Không đổi chữ số, đơn vị, chữ; luật giá trị và "có trong đề" (PO-156, PO-158) giữ nguyên.
+
+Giá trị chỉ được đọc thành số sau khi đã khớp đề, nên thẻ gắn điểm có giá trị lạ mà đề không ghi mang mã `not_in_text`.
+
 | Mã | Lý do |
 |---|---|
-| `bad_format` | thẻ không đúng dạng `nhãn = giá trị`, hoặc giá trị không đọc được thành số |
+| `fmt_eq_none` | không có dấu `=` |
+| `fmt_eq_like` | không có dấu `=` mà có dấu gần giống (`:` `≈` `≃` `≅` `∼` `∶` `꞊`) |
+| `fmt_eq_many` | từ hai dấu `=` trở lên (ví dụ chuỗi bằng nhau) |
+| `fmt_label_empty` | trước dấu `=` không có chữ |
+| `fmt_value_empty` | sau dấu `=` không còn gì (đã bỏ đơn vị) |
+| `fmt_value_unit` | giá trị có trong đề nhưng là số kèm chữ hay đơn vị lạ, không đọc được thành số |
+| `fmt_value_nan` | giá trị có trong đề nhưng không đọc được thành số (dạng khác) |
 | `points_invalid` | số điểm khác 0, 2, 3, hoặc tên điểm không có trong hình |
 | `extra_number` | nhãn của thẻ gắn điểm kèm thêm một số |
 | `not_in_text` | giá trị (thẻ không gắn điểm: cả cụm nhãn + giá trị) không có trong đề |
@@ -174,6 +184,7 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.06 | 2027-01-01 | §10: tách `bad_format` thành các mã `fmt_*`; chuẩn hoá cách viết thẻ trước khi lọc (K-GEOEX101) | (Tech Lead) Ben |
 | v1.05 | 2027-01-01 | §10 mới: log lý do bỏ thẻ số đề cho (`logging.level…GivenChips`), bật ở dev và test (K-GEOEX99) | (Tech Lead) Ben |
 | v1.04 | 2027-01-01 | `geo.ai.prompt-version`: prompt lên `a4` (PO-158, K-GEOEX96) | (Tech Lead) Ben |
 | v1.03 | 2027-01-01 | `geo.ai.prompt-version`: prompt lên `a3`; prod bỏ giá trị ghim `a1`, theo `AnthropicPrompts.VERSION` (K-GEOEX91) | (Dev BE) Justin |

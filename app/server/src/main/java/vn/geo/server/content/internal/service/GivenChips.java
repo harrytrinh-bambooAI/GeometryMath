@@ -45,6 +45,17 @@ final class GivenChips {
   private static final String AFTER =
       "(?![0-9])(?![.,][0-9])(?!\\s*[√/^²³π])(?!\\s*a(?!\\p{L}))(?!\\p{Lu})";
 
+  /** Ký tự không hiện (rộng 0): bỏ. */
+  private static final Pattern INVISIBLE = Pattern.compile("[\\u200B-\\u200D\\u2060\\uFEFF]");
+
+  /** Mọi loại khoảng trắng Unicode, kể cả không ngắt và xuống dòng. */
+  private static final Pattern SPACES = Pattern.compile("(?U)\\s+");
+
+  /** Dấu giống dấu bằng nhưng không phải: vẫn bỏ, chỉ ghi mã riêng để biết AI viết kiểu gì. */
+  private static final Pattern EQ_LIKE = Pattern.compile("[:≈≃≅∼꞊∶]");
+
+  private static final Pattern NUMBER_THEN_LETTER = Pattern.compile("^\\d+(?:[.,]\\d+)?\\p{L}{2}");
+
   private GivenChips() {}
 
   static List<SceneChip> filter(
@@ -53,12 +64,13 @@ final class GivenChips {
       Map<String, double[]> points,
       List<AskedQuantity> asked) {
     String st = nfc(statement);
+    chips = chips.stream().map(c -> new SceneChip(normalise(c.text()), c.points())).toList();
     // thẻ trùng chữ chỉ giữ thẻ đầu (giá trị là chỉ số của thẻ trong danh sách AI gửi)
     Map<String, Integer> passed = new LinkedHashMap<>();
     for (int i = 0; i < chips.size(); i++) {
       SceneChip c = chips.get(i);
       String reason = rejection(st, c, points, asked);
-      if (reason == null && passed.putIfAbsent(nfc(c.text()).strip(), i) != null) {
+      if (reason == null && passed.putIfAbsent(c.text(), i) != null) {
         reason = "duplicate";
       }
       if (reason != null) {
@@ -112,28 +124,43 @@ final class GivenChips {
     return value(chip).replace(',', '.');
   }
 
+  /**
+   * K-GEOEX101: chỉ đổi cách viết không đổi nghĩa (NFC, khoảng trắng, dấu bằng Unicode). Không đụng
+   * chữ số, đơn vị hay chữ: luật giá trị và "có trong đề" giữ nguyên.
+   */
+  private static String normalise(String text) {
+    String s = INVISIBLE.matcher(nfc(text)).replaceAll("").replace('＝', '=').replace('﹦', '=');
+    return SPACES.matcher(s).replaceAll(" ").strip();
+  }
+
   private static String label(SceneChip chip) {
-    String text = nfc(chip.text());
+    String text = chip.text();
     return text.substring(0, text.indexOf('=')).strip();
   }
 
   private static String value(SceneChip chip) {
-    String text = nfc(chip.text());
+    String text = chip.text();
     return AnswerMatch.stripUnits(text.substring(text.indexOf('=') + 1).strip());
   }
 
   /** Mã lý do bỏ thẻ, null là thẻ qua lọc. */
   private static String rejection(
       String statement, SceneChip chip, Map<String, double[]> points, List<AskedQuantity> asked) {
-    String text = nfc(chip.text());
+    String text = chip.text();
     int eq = text.indexOf('=');
-    if (eq < 0 || eq != text.lastIndexOf('=')) {
-      return "bad_format";
+    if (eq < 0) {
+      return EQ_LIKE.matcher(text).find() ? "fmt_eq_like" : "fmt_eq_none";
+    }
+    if (eq != text.lastIndexOf('=')) {
+      return "fmt_eq_many";
     }
     String label = label(chip);
     String value = value(chip);
-    if (label.isEmpty() || value.isEmpty()) {
-      return "bad_format";
+    if (label.isEmpty()) {
+      return "fmt_label_empty";
+    }
+    if (value.isEmpty()) {
+      return "fmt_value_empty";
     }
     List<String> names = chip.points();
     if (names.isEmpty()) {
@@ -208,7 +235,8 @@ final class GivenChips {
     try {
       want = new AnswerMatch.Quantity("", value, 0).valueAt(1);
     } catch (IllegalArgumentException e) {
-      return "bad_format";
+      // số đứng trước chữ ("6đơnvị"): đơn vị hoặc chữ thừa mà stripUnits không biết
+      return NUMBER_THEN_LETTER.matcher(value).find() ? "fmt_value_unit" : "fmt_value_nan";
     }
     double got;
     if (p.size() == 2) {

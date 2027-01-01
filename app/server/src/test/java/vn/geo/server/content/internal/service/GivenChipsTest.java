@@ -7,12 +7,16 @@ import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import java.io.IOException;
+import java.text.Normalizer;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.env.YamlPropertySourceLoader;
 import org.springframework.core.io.ClassPathResource;
@@ -271,7 +275,7 @@ class GivenChipsTest {
                 chip("d 2 AB = 3", "A", "B"),
                 chip("AB = đoạn", "A", "B")))
         .containsExactly(
-            "DEBUG bo the de cho: ma=bad_format the=1 diem=2",
+            "DEBUG bo the de cho: ma=fmt_eq_none the=1 diem=2",
             "DEBUG bo the de cho: ma=not_in_text the=2 diem=0",
             "DEBUG bo the de cho: ma=not_in_text the=3 diem=2",
             "DEBUG bo the de cho: ma=value_mismatch the=4 diem=2",
@@ -280,7 +284,7 @@ class GivenChipsTest {
             "DEBUG bo the de cho: ma=points_invalid the=7 diem=1",
             "DEBUG bo the de cho: ma=duplicate the=8 diem=2",
             "DEBUG bo the de cho: ma=extra_number the=10 diem=2",
-            "DEBUG bo the de cho: ma=bad_format the=11 diem=2",
+            "DEBUG bo the de cho: ma=fmt_value_nan the=11 diem=2",
             "DEBUG bo the de cho: ma=repeated the=9 diem=2",
             "INFO the de cho: giu 1 / bo 11");
     // AI không gửi thẻ nào vẫn có dòng tổng, phân biệt với máy chủ lọc hết
@@ -305,6 +309,68 @@ class GivenChipsTest {
             .map(Object::toString)
             .findFirst()
             .orElse(null);
+  }
+
+  /** K-GEOEX101: đề cho AB = 6 (đáy ABC đều cạnh 6), dùng cho các dạng chữ AI hay viết. */
+  private static final String EDGE6 =
+      "Cho hình chóp S.ABC có AB = 6, cạnh AC bằng 6 đơn vị, BC = x.";
+
+  @ParameterizedTest(name = "[{index}] {0}")
+  @ValueSource(
+      strings = {
+        "AB = 6",
+        "AB=6",
+        "AB ＝ 6",
+        "AB ﹦ 6",
+        "AB\u00a0=\u00a06",
+        "AB\u202f= 6",
+        "AB  =\n6",
+        "AB\u200b = 6",
+        "AB = \u200b6",
+        "\ufeffAB = 6"
+      })
+  @DisplayName("K-GEOEX101: khoảng trắng, dấu bằng Unicode, ký tự không hiện: chuẩn hoá rồi giữ")
+  void normalisedForms(String text) {
+    var out = texts(EDGE6, equilateral6(), List.of(), chip(text, "A", "B"));
+    assertThat(out).containsExactly(text.equals("AB=6") ? "AB=6" : "AB = 6");
+  }
+
+  @Test
+  @DisplayName("K-GEOEX101: đơn vị sau số vẫn giữ như cũ; bản NFD trả về dạng NFC")
+  void unitKeptAndNfc() {
+    assertThat(texts(EDGE6, equilateral6(), List.of(), chip("AB = 6 cm", "A", "B")))
+        .containsExactly("AB = 6 cm");
+    String nfd = Normalizer.normalize("cạnh = 6", Normalizer.Form.NFD);
+    assertThat(texts(EDGE6, equilateral6(), List.of(), chip(nfd, "A", "B")))
+        .containsExactly("cạnh = 6");
+  }
+
+  @ParameterizedTest(name = "[{index}] {1}: {0}")
+  @CsvSource(
+      delimiter = '|',
+      value = {
+        "6 | fmt_eq_none",
+        "AB 6 | fmt_eq_none",
+        "AB: 6 | fmt_eq_like",
+        "AB ≈ 6 | fmt_eq_like",
+        "AB = AC = 6 | fmt_eq_many",
+        "AB == 6 | fmt_eq_many",
+        "= 6 | fmt_label_empty",
+        "AB = | fmt_value_empty",
+        "AC = 6 đơn vị | fmt_value_unit",
+        "BC = x | fmt_value_nan",
+        "AB = 6,0 | not_in_text",
+        "AB = ６ | not_in_text",
+      })
+  @DisplayName("K-GEOEX101: dạng vẫn bỏ, log mã con, không ghi chữ thẻ hay giá trị")
+  void rejectedForms(String text, String code) {
+    assertThat(logs(EDGE6, equilateral6(), List.of(), chip(text, "A", "B")))
+        .containsExactly(
+            "DEBUG bo the de cho: ma=" + code + " the=0 diem=2", "INFO the de cho: giu 0 / bo 1");
+  }
+
+  private static Map<String, double[]> equilateral6() {
+    return points("A", 0, 0, 0, "B", 6, 0, 0, "C", 3, 3 * Math.sqrt(3), 0);
   }
 
   private static List<String> logs(
