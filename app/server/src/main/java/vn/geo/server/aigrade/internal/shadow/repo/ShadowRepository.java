@@ -284,20 +284,21 @@ public class ShadowRepository {
 
   /**
    * Bài chế độ song song / AI đề xuất đã có bản duyệt đầu (seq 1) mà số cặp ít hơn số tiêu chí
-   * rubric (job nền, mọi trường).
+   * rubric (job nền, mọi trường). Đi từ chỉ số một phần {@code shadow_due} (V905) nên việc đọc tỉ
+   * lệ với số bài chờ, không với lịch sử. Cờ chỉ lọc trước.
    */
   public List<Orphan> orphans(int limit) {
     return jdbc.sql(
             """
             SELECT s.org_id, s.id AS submission_id
-            FROM submission s
+            FROM approved_grade ag
+            JOIN submission s ON s.org_id = ag.org_id AND s.id = ag.submission_id
             JOIN graded_assignment g ON g.org_id = s.org_id AND g.id = s.assignment_id
-            JOIN approved_grade ag ON ag.org_id = s.org_id AND ag.submission_id = s.id AND ag.seq = 1
-            WHERE g.grading_mode IN ('parallel', 'ai_proposal')
+            WHERE ag.shadow_due IS NOT NULL AND ag.seq = 1 AND g.grading_mode IN ('parallel', 'ai_proposal')
               AND (SELECT count(*) FROM ai_shadow_pair p WHERE p.org_id = s.org_id AND p.submission_id = s.id)
                   < (SELECT count(*) FROM rubric_criterion rc
                      WHERE rc.org_id = s.org_id AND rc.rubric_version_id = g.rubric_version_id)
-            ORDER BY ag.approved_at LIMIT :n
+            ORDER BY ag.shadow_due LIMIT :n
             -- sqllint:allow=tenant,ownership job nền quét mọi trường; đọc bài nộp, bản duyệt đầu, rubric (assessment)
             """)
         .param("n", limit)
@@ -305,6 +306,23 @@ public class ShadowRepository {
             new Orphan(
                 rs.getObject("org_id", UUID.class), rs.getObject("submission_id", UUID.class)))
         .list();
+  }
+
+  /**
+   * Bài không còn gì để ghi thì rời hàng chờ; chưa ghi được thì lùi xuống cuối hàng để không chiếm
+   * chỗ của bài khác.
+   */
+  public void settle(UUID orgId, UUID submissionId, boolean done) {
+    jdbc.sql(
+            """
+            UPDATE approved_grade SET shadow_due = CASE WHEN :done THEN NULL ELSE clock_timestamp() END
+            WHERE org_id = :orgId AND submission_id = :sid AND seq = 1 AND shadow_due IS NOT NULL
+            -- sqllint:allow=ownership cờ hàng chờ ghi bù (V905) trên bản duyệt đầu (assessment)
+            """)
+        .param("done", done)
+        .param("orgId", orgId)
+        .param("sid", submissionId)
+        .update();
   }
 
   /** Điểm giáo viên theo tiêu chí của bản duyệt ĐẦU (seq 1); rỗng nếu chưa có. */

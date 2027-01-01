@@ -181,6 +181,9 @@ public class AiReviewSlot implements AiProposalSlot {
       m.put("comparisonReady", true);
       return m;
     }
+    if (seq == 1) {
+      shadow.neverRecords(orgId, s.id());
+    }
     Optional<Proposal> p =
         proposals
             .latest(orgId, s.id(), s.currentVersion())

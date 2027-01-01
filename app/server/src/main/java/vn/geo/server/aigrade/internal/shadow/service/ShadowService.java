@@ -78,6 +78,11 @@ public class ShadowService {
     }
   }
 
+  /** Lúc Duyệt, bài không thuộc diện so sánh: không bao giờ có cặp, rời hàng chờ ghi bù ngay. */
+  public void neverRecords(UUID orgId, UUID submissionId) {
+    repo.settle(orgId, submissionId, true);
+  }
+
   private static final org.slf4j.Logger log =
       org.slf4j.LoggerFactory.getLogger(ShadowService.class);
 
@@ -160,7 +165,16 @@ public class ShadowService {
     for (ShadowRepository.Orphan x : repo.orphans(limit)) {
       try {
         total += backfillPairs(x.orgId(), x.submissionId());
+        // Còn chờ chỉ khi bài đang không ở trạng thái đã duyệt (vd. nộp lại). Đã ghi xong, hoặc
+        // ngoài mẫu / không còn điểm GV để ghép, thì rời hàng.
+        repo.settle(
+            x.orgId(),
+            x.submissionId(),
+            repo.info(x.orgId(), x.submissionId())
+                .map(s -> s.approved() || !policy.shadow(x.orgId(), s))
+                .orElse(true));
       } catch (RuntimeException e) {
+        repo.settle(x.orgId(), x.submissionId(), false);
         log.warn("Ghi bù cặp lỗi bài {}: {}", x.submissionId(), e.toString());
       }
     }
