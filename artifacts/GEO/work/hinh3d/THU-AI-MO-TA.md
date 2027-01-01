@@ -1,5 +1,33 @@
-# Thử bài tự học do AI mô tả (v1.05: đo lại đủ 16 bài, AI thật, prompt a4)
-Phiên bản: v1.05 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX98
+# Thử bài tự học do AI mô tả (v1.06: B02, đọc log lý do bỏ thẻ)
+Phiên bản: v1.06 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX100
+
+**Kết luận:** lượt mất thẻ "AB = 6" của B02 là do **máy chủ lọc, mã `bad_format`**, không phải AI không gửi. 7 lượt AI thật: AI gửi đúng 1 thẻ ở cả 7 lượt; máy chủ giữ 5, bỏ 2 (`bad_format`, thẻ gắn 2 điểm). Hai lượt dựng thành công (L6, L7) đều hiện "AB = 6" trên màn. **Chưa biết** AI đã viết chuỗi gì ở lượt bị bỏ (log không ghi chữ thẻ).
+
+## K0. Cách đo (v1.06)
+- Bản chép `git archive c3f6e5e3`, cụm riêng 55589/6649, máy chủ 8589, web 5589 (đã tắt; bản chép và dữ liệu đã xoá). AI thật `claude-sonnet-5-6`, prompt a4, profile dev, Chromium 1280×850. Đề: B02 (mục 7). Không dùng trạm chuyển tiếp, không đổi `GEO_AI_BASE_URL`.
+- **Lỗi của người đo:** L1–L5 chạy khi CSDL thử chưa nạp dữ liệu mẫu, nên yêu cầu dựng hình trả **500** (khoá ngoại `problem_org_id_fkey`) sau khi AI đã trả lời và bộ lọc đã chạy. Dòng log lọc vẫn có giá trị; thẻ trên màn thì không đọc được. Đã nạp `seed-reset.sh` rồi chạy thêm L6, L7.
+
+## K1. Bảy lượt
+| Lượt | Dòng INFO "the de cho" | Dòng DEBUG | Dựng hình | Thẻ "AB = 6" |
+|---|---|---|---|---|
+| L1 | giu 0 / bo 1 | `ma=bad_format the=0 diem=2` | 500 | **bị lọc** |
+| L2 | giu 0 / bo 1 | `ma=bad_format the=0 diem=2` | 500 | **bị lọc** |
+| L3 | giu 1 / bo 0 | không | 500 | giữ 1 thẻ, chữ không đọc được |
+| L4 | giu 1 / bo 0 | không | 500 | giữ 1 thẻ, chữ không đọc được |
+| L5 | giu 1 / bo 0 | không | 500 | giữ 1 thẻ, chữ không đọc được |
+| L6 | giu 1 / bo 0 | không | 200 | **có**, thấy trên màn |
+| L7 | giu 1 / bo 0 | không | 200 | **có** |
+
+## K2. Ý nghĩa và việc còn lại
+1. Theo `GivenChips`, thẻ gắn 2 điểm bị `bad_format` khi: không đúng một dấu `=`, nhãn hoặc giá trị rỗng, hoặc giá trị không đọc được thành số. Chưa biết rơi vào trường hợp nào (suy đoán thì không dùng được để sửa).
+2. Bug (Thấp): B02 mất thẻ số đề cho ở một phần số lượt (2/7 lượt này; 1/3 lượt v1.05, khi đó chưa biết lý do). Muốn sửa cần thấy dạng chuỗi AI trả, ví dụ một ca dựng lại ở dev ghi phản hồi thô: xin thẻ riêng cho Dev BE.
+3. Chưa chạy: các bài khác (ngoài phạm vi).
+
+Chi phí: **0,078 USD** (trần 0,1, dừng ở 0,08), 14 lượt gọi (7 dựng, 7 soạn lời giải), đều `ok`. Log, ảnh, phản hồi (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen100/` (`L<n>.server.log`, `shots/L6-0.png`, `ai_call_log.txt`).
+
+---
+
+# Phần v1.05 (đo lại đủ 16 bài, prompt a4, giữ nguyên)
 
 **Kết luận:** với prompt a4, **hình đúng 16/16**, **thẻ số đề cho đúng trọn 15/16 bài** (27/28 số hiện đúng, 0 thẻ sai, 0 thẻ lặp, 0 thẻ lộ đáp số hay số suy ra, thiếu 1). So với a3 (v1.03): **tốt hơn ở B04** (hết lặp) và **B11** (đủ 2 thẻ); **kém hơn ở B02** (lượt chính không có thẻ "AB = 6"). Đo thêm B02 hai lượt thì cả hai có thẻ, tức 2/3 lượt đủ. a3 mới đo B02 một lượt nên chưa kết luận được là do a4.
 
@@ -319,6 +347,7 @@ Mỗi đề chỉ dựng một lần (AI có thể trả khác ở lần sau, k�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.06 | 2027-01-01 | B02 7 lượt AI thật trên `c3f6e5e3`: thẻ mất do máy chủ lọc `bad_format` (2/7); 0,078 USD | (Tester) Helen |
 | v1.05 | 2027-01-01 | Đo lại đủ 16 bài bằng AI thật (prompt a4) trên `d0ecbb11`: hình 16/16, thẻ đúng trọn 15/16; B02 thêm 2 lượt; 0,129 USD | (Tester) Helen |
 | v1.04 | 2027-01-01 | Đo lại B04, B11 (PO-158, prompt a4) bằng AI thật trên `36953d33`: mỗi bài 3/3 lượt đạt; 0,031 USD | (Tester) Helen |
 | v1.03 | 2027-01-01 | Đo thẻ số đề cho (PO-156, prompt a3) bằng AI thật trên `cb37e957`: 27/28 số đúng, 0 sai, thiếu 1 (B11), B04 lặp 2 | (Tester) Helen |
