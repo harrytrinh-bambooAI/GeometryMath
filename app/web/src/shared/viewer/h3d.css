@@ -102,7 +102,8 @@
   /* không có ô riêng (hình mẫu, màn giáo viên): bảng là cột phải của bộ xem */
   .gv-viewer.h3d-on:has(> .h3d-sheet) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto minmax(300px, 1fr) auto auto; }
   .gv-viewer.h3d-on:has(> .h3d-sheet) > * { grid-column: 1; }
-  .gv-viewer.h3d-on > .h3d-sheet { grid-column: 2; grid-row: 1 / -1; min-height: 0; max-height: calc(100vh - 130px); }
+  /* contain: size — bảng dài không được kéo lưới (và cả trang) cao lên: cao bằng bộ xem rồi tự cuộn (K-GEOEX70) */
+  .gv-viewer.h3d-on > .h3d-sheet { grid-column: 2; grid-row: 1 / -1; min-height: 0; contain: size; }
 }
 @media (max-width: 720px) {
   .shell:has(.gv-viewer.h3d-on) > .rail, .shell:has(.gv-viewer.h3d-on) .top { display: none; }
