@@ -1,6 +1,6 @@
 # Bảng cấu hình chung (nguồn duy nhất)
 
-Phiên bản: v1.06 · 2027-01-01
+Phiên bản: v1.07 · 2027-01-01
 
 Bảng này là nguồn duy nhất cho các con số mà khung mã và ARCH cùng dùng (D-GEO-168; RV-GEO-20, 37).
 ARCH, BA và QC dẫn tới đây, không chép số. Đổi một giá trị thì sửa **cùng lúc** tệp này, `application*.yml` và
@@ -158,9 +158,12 @@ Tạo lỗi có `Retry-After` trong mã: `AppException.rateLimited(Duration)`, `
 
 - `INFO` (mọi profile), một dòng mỗi lần lọc: `the de cho: giu N / bo M`. `giu 0 / bo 0` nghĩa là AI không gửi thẻ nào.
 - `DEBUG`, một dòng mỗi thẻ bị bỏ: `bo the de cho: ma=<mã> the=<chỉ số trong danh sách AI gửi, từ 0> diem=<số điểm>`.
+- `DEBUG`, một dòng mỗi lần máy chủ ghép tên đoạn (PO-159): `ghep the de cho: the=<chỉ số> diem=2`. Thẻ đã ghép vẫn qua mọi luật lọc, có thể bị bỏ ở dòng sau.
 - Không bao giờ ghi chữ đề, chữ thẻ, giá trị hay đáp số.
 
 Trước khi lọc (K-GEOEX101), chữ thẻ được chuẩn hoá và thẻ giữ lại hiện đúng bản đã chuẩn hoá: NFC; bỏ ký tự không hiện (U+200B–U+200D, U+2060, U+FEFF); mọi khoảng trắng Unicode (gồm không ngắt, xuống dòng) thành một dấu cách, cắt hai đầu; `＝`, `﹦` thành `=`. Không đổi chữ số, đơn vị, chữ; luật giá trị và "có trong đề" (PO-156, PO-158) giữ nguyên.
+
+Sau chuẩn hoá (PO-159), thẻ đúng 2 điểm mà cả chữ chỉ là một số (kèm đơn vị được, ví dụ `6`, `6 cm`, `2√3`) được ghép thành `<hai tên điểm> = <chữ>` (ví dụ `AB = 6 cm`). Thẻ 0 hoặc 3 điểm, hoặc chữ có thêm chữ (`AB 6`, `cạnh 6`), không ghép và vẫn mang mã `fmt_eq_none` / `fmt_eq_like`.
 
 Giá trị chỉ được đọc thành số sau khi đã khớp đề, nên thẻ gắn điểm có giá trị lạ mà đề không ghi mang mã `not_in_text`.
 
@@ -184,6 +187,7 @@ Giá trị chỉ được đọc thành số sau khi đã khớp đề, nên th�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.07 | 2027-01-01 | §10: ghép tên đoạn cho thẻ 2 điểm chỉ có số, thêm dòng DEBUG `ghep the de cho` (PO-159, K-GEOEX104) | (Tech Lead) Ben |
 | v1.06 | 2027-01-01 | §10: tách `bad_format` thành các mã `fmt_*`; chuẩn hoá cách viết thẻ trước khi lọc (K-GEOEX101) | (Tech Lead) Ben |
 | v1.05 | 2027-01-01 | §10 mới: log lý do bỏ thẻ số đề cho (`logging.level…GivenChips`), bật ở dev và test (K-GEOEX99) | (Tech Lead) Ben |
 | v1.04 | 2027-01-01 | `geo.ai.prompt-version`: prompt lên `a4` (PO-158, K-GEOEX96) | (Tech Lead) Ben |

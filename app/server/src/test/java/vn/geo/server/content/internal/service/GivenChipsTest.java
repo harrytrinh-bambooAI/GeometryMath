@@ -349,7 +349,6 @@ class GivenChipsTest {
   @CsvSource(
       delimiter = '|',
       value = {
-        "6 | fmt_eq_none",
         "AB 6 | fmt_eq_none",
         "AB: 6 | fmt_eq_like",
         "AB ≈ 6 | fmt_eq_like",
@@ -367,6 +366,95 @@ class GivenChipsTest {
     assertThat(logs(EDGE6, equilateral6(), List.of(), chip(text, "A", "B")))
         .containsExactly(
             "DEBUG bo the de cho: ma=" + code + " the=0 diem=2", "INFO the de cho: giu 0 / bo 1");
+  }
+
+  /** PO-159: lập phương cạnh 6, thẻ 2 điểm chỉ có số. */
+  private static final String CUBE = "Cho hình lập phương ABCD.A'B'C'D' có cạnh bằng 6.";
+
+  private static final Map<String, double[]> CUBE_PTS =
+      points("A", 0, 0, 0, "B", 6, 0, 0, "C", 6, 6, 0);
+
+  @ParameterizedTest(name = "[{index}] {0}")
+  @ValueSource(strings = {"6", "6 cm"})
+  @DisplayName("PO-159 T1, T2: thẻ 2 điểm chỉ có số được ghép tên đoạn, giữ đơn vị và points")
+  void bareNumberJoined(String text) {
+    assertThat(GivenChips.filter(CUBE, List.of(chip(text, "A", "B")), CUBE_PTS, List.of()))
+        .containsExactly(chip("AB = " + text, "A", "B"));
+  }
+
+  @Test
+  @DisplayName("PO-159 T3: số có căn được ghép theo thứ tự điểm AI gửi")
+  void bareRootJoined() {
+    var pts = points("S", 0, 0, 2 * Math.sqrt(3), "A", 0, 0, 0);
+    assertThat(texts("Cho hình chóp có SA = 2√3.", pts, List.of(), chip("2√3", "S", "A")))
+        .containsExactly("SA = 2√3");
+  }
+
+  @Test
+  @DisplayName("PO-159 T4, T5, T6: thẻ ghép vẫn qua mọi luật lọc")
+  void joinedChipStillFiltered() {
+    var asked = List.of(new AskedQuantity("", "length", List.of("B", "C")));
+    assertThat(
+            logs(
+                CUBE,
+                CUBE_PTS,
+                asked,
+                chip("13", "A", "B"),
+                chip("6", "A", "C"),
+                chip("6", "B", "C")))
+        .containsExactly(
+            "DEBUG ghep the de cho: the=0 diem=2",
+            "DEBUG ghep the de cho: the=1 diem=2",
+            "DEBUG ghep the de cho: the=2 diem=2",
+            "DEBUG bo the de cho: ma=not_in_text the=0 diem=2",
+            "DEBUG bo the de cho: ma=value_mismatch the=1 diem=2",
+            "DEBUG bo the de cho: ma=asked the=2 diem=2",
+            "INFO the de cho: giu 0 / bo 3");
+  }
+
+  @Test
+  @DisplayName("PO-159 T7: 0 hoặc 3 điểm, chữ có thêm chữ hay dấu gần giống: không ghép")
+  void notJoined() {
+    assertThat(
+            logs(
+                CUBE,
+                CUBE_PTS,
+                List.of(),
+                chip("6"),
+                chip("6", "A", "B", "C"),
+                chip("AB", "A", "B"),
+                chip("AB 6", "A", "B"),
+                chip("cạnh 6", "A", "B"),
+                chip("AB: 6", "A", "B")))
+        .containsExactly(
+            "DEBUG bo the de cho: ma=fmt_eq_none the=0 diem=0",
+            "DEBUG bo the de cho: ma=fmt_eq_none the=1 diem=3",
+            "DEBUG bo the de cho: ma=fmt_eq_none the=2 diem=2",
+            "DEBUG bo the de cho: ma=fmt_eq_none the=3 diem=2",
+            "DEBUG bo the de cho: ma=fmt_eq_none the=4 diem=2",
+            "DEBUG bo the de cho: ma=fmt_eq_like the=5 diem=2",
+            "INFO the de cho: giu 0 / bo 6");
+  }
+
+  @Test
+  @DisplayName("PO-159 T8, T10: thẻ ghép trùng thẻ có sẵn dấu bằng thì một; DEBUG không ghi chữ")
+  void joinedDuplicate() {
+    assertThat(logs(CUBE, CUBE_PTS, List.of(), chip("AB = 6", "A", "B"), chip("6", "A", "B")))
+        .containsExactly(
+            "DEBUG ghep the de cho: the=1 diem=2",
+            "DEBUG bo the de cho: ma=duplicate the=1 diem=2",
+            "INFO the de cho: giu 1 / bo 1");
+  }
+
+  @Test
+  @DisplayName("PO-159 T9: đề chỉ một số 6 thì hai thẻ ghép chỉ còn một")
+  void joinedRepeated() {
+    assertThat(logs(CUBE, CUBE_PTS, List.of(), chip("6", "A", "B"), chip("6", "B", "C")))
+        .containsExactly(
+            "DEBUG ghep the de cho: the=0 diem=2",
+            "DEBUG ghep the de cho: the=1 diem=2",
+            "DEBUG bo the de cho: ma=repeated the=1 diem=2",
+            "INFO the de cho: giu 1 / bo 1");
   }
 
   private static Map<String, double[]> equilateral6() {

@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import vn.geo.server.geometry.api.AnswerMatch;
@@ -64,7 +65,8 @@ final class GivenChips {
       Map<String, double[]> points,
       List<AskedQuantity> asked) {
     String st = nfc(statement);
-    chips = chips.stream().map(c -> new SceneChip(normalise(c.text()), c.points())).toList();
+    List<SceneChip> written = chips;
+    chips = IntStream.range(0, written.size()).mapToObj(i -> prepare(i, written.get(i))).toList();
     // thẻ trùng chữ chỉ giữ thẻ đầu (giá trị là chỉ số của thẻ trong danh sách AI gửi)
     Map<String, Integer> passed = new LinkedHashMap<>();
     for (int i = 0; i < chips.size(); i++) {
@@ -80,6 +82,26 @@ final class GivenChips {
     List<SceneChip> out = dropRepeats(st, chips, passed.values());
     LOG.info("the de cho: giu {} / bo {}", out.size(), chips.size() - out.size());
     return out;
+  }
+
+  /** Chuẩn hoá cách viết, rồi ghép tên đoạn cho thẻ 2 điểm chỉ có số (PO-159). */
+  private static SceneChip prepare(int index, SceneChip chip) {
+    String text = normalise(chip.text());
+    if (chip.points().size() == 2 && isNumber(text)) {
+      LOG.debug("ghep the de cho: the={} diem=2", index);
+      text = String.join("", chip.points()) + " = " + text;
+    }
+    return new SceneChip(text, chip.points());
+  }
+
+  /** Cả chữ là một số, đơn vị kèm được: đọc bằng đúng bộ đọc dùng để so toạ độ. */
+  private static boolean isNumber(String text) {
+    try {
+      new AnswerMatch.Quantity("", AnswerMatch.stripUnits(text), 0).valueAt(1);
+      return true;
+    } catch (IllegalArgumentException e) {
+      return false;
+    }
   }
 
   private static void logDrop(String reason, int index, SceneChip chip) {
