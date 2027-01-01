@@ -52,7 +52,8 @@ public final class AnthropicPrompts {
           "template":…,"params":{…},"unit":…,"chips":[{"text":…,"points":[…]}],\
           "asked":[{"name":…,"kind":…,"points":[…]}],"hidden":[…],"answer":…}
           3) Hình không gian không khớp bộ dựng nào: {"kind":"space","solid":…,"level":…,"unit":…,\
-          "points":{"A":[x,y,z],…},"edges":[["A","B"],…],"faces":[["A","B","C"],…]} \
+          "points":{"A":[x,y,z],…},"edges":[["A","B"],…],"faces":[["A","B","C"],…],\
+          "chips":[{"text":…,"points":[…]}]} \
           (ít nhất 4 đỉnh không đồng phẳng, không trùng nhau).
 
           Bộ dựng (template · params · tên đỉnh CỐ ĐỊNH của bộ dựng · solid):
@@ -74,7 +75,12 @@ public final class AnthropicPrompts {
           "unit": "a" nếu đề cho theo a, ngược lại đơn vị của đề ("cm", "m").
           - Mọi tên điểm trong "chips", "asked", "hidden" dùng tên đỉnh CỦA BỘ DỰNG; đề đặt tên khác \
           (ví dụ S.MNPQ) thì quy về S, A, B, C, D theo đúng vị trí.
-          - "chips": các dữ kiện độ dài của đề, ví dụ {"text":"SA = a","points":["S","A"]}.
+          - "chips": BẮT BUỘC ở dạng 2 và 3; mỗi số đo đề CHO (độ dài, góc, diện tích, thể tích, \
+          chu vi) một mục, giá trị chép đúng như đề viết. Nối hai điểm: \
+          {"text":"SA = a√3","points":["S","A"]}; góc: \
+          {"text":"∠SCA = 60°","points":["S","C","A"]}; không gắn được vào điểm có sẵn: \
+          {"text":"đường chéo = 10","points":[]}, KHÔNG thêm điểm mới. Không ghi đại lượng đề hỏi, \
+          đáp số, hay số em tự tính ra. Đề không cho số nào thì [].
           - "asked": đại lượng đề hỏi. kind và points: angle_line_plane [P,Q,A,B,C] góc giữa PQ và \
           mặt (ABC), độ · dist_lines [A,B,C,D] khoảng cách AB và CD · dist_point_plane [P,A,B,C] · \
           length [P,Q] · angle [P,O,Q] góc tại O, độ · volume_prism [các đỉnh đáy…, một đỉnh mặt trên] · \

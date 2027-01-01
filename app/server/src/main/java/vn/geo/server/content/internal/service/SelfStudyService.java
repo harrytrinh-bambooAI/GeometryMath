@@ -94,7 +94,8 @@ public class SelfStudyService {
       Verification verification,
       String level,
       String solid,
-      String unit) {}
+      String unit,
+      List<SceneDto.SceneChip> chips) {}
 
   public SelfStudyDto create(String statement) {
     return create(statement, null);
@@ -125,7 +126,7 @@ public class SelfStudyService {
     if ("plane".equals(out.path("kind").asString(""))) {
       throw AppException.invalidField("statement", MSG_17);
     }
-    Built b0 = build(out);
+    Built b0 = build(out, st);
     Built b =
         "thcs".equals(chosenLevel) || "thpt".equals(chosenLevel)
             ? new Built(
@@ -135,7 +136,8 @@ public class SelfStudyService {
                 b0.verification(),
                 chosenLevel,
                 b0.solid(),
-                b0.unit())
+                b0.unit(),
+                b0.chips())
             : b0;
     // E4: chữ ký chuẩn (kế thừa khóa, D-GEO-150) + lời giải tự học (chỉ đề dựng bằng hình mẫu,
     // D-GEO-177)
@@ -313,7 +315,7 @@ public class SelfStudyService {
     return new String(b, from, n, java.nio.charset.StandardCharsets.ISO_8859_1);
   }
 
-  private Built build(JsonNode out) {
+  private Built build(JsonNode out, String statement) {
     String level = "thcs".equals(out.path("level").asString("")) ? "thcs" : "thpt";
     String template = out.path("template").asString(null);
     try {
@@ -326,7 +328,16 @@ public class SelfStudyService {
         String answer = out.path("answer").asString("");
         Verification v =
             answer.isBlank() || spec.asked().isEmpty() ? null : engine.verify(spec, answer);
-        return new Built(f, "engine", spec, v, level, f.solidKind(), spec.unit());
+        return new Built(
+            f,
+            "engine",
+            spec,
+            v,
+            level,
+            f.solidKind(),
+            spec.unit(),
+            // PO-156: thẻ số đề cho do máy chủ lọc, không tin lời AI
+            GivenChips.filter(statement, spec.chips(), f.points(), spec.asked()));
       }
       if (out.path("points").isObject()) {
         Map<String, double[]> pts = new LinkedHashMap<>();
@@ -343,7 +354,16 @@ public class SelfStudyService {
           throw AppException.invalidField("statement", MSG_18);
         }
         Figure f = engine.fromAi(pts, lists(out.path("edges")), lists(out.path("faces")));
-        return new Built(f, "ai", null, null, level, solid, out.path("unit").asString(""));
+        return new Built(
+            f,
+            "ai",
+            null,
+            null,
+            level,
+            solid,
+            out.path("unit").asString(""),
+            GivenChips.filter(
+                statement, chips(out.path("chips")), f.points(), asked(out.path("asked"))));
       }
     } catch (AppException e) {
       throw e;
@@ -353,6 +373,31 @@ public class SelfStudyService {
       throw AppException.invalidField("statement", MSG_18);
     }
     throw AppException.invalidField("statement", MSG_18);
+  }
+
+  /** Thẻ AI kèm theo tọa độ: đọc mềm, thẻ sai dạng để bộ lọc bỏ, không làm hỏng việc dựng hình. */
+  private static List<SceneDto.SceneChip> chips(JsonNode arr) {
+    List<SceneDto.SceneChip> out = new ArrayList<>();
+    for (JsonNode c : arr) {
+      out.add(new SceneDto.SceneChip(c.path("text").asString(""), strings(c.path("points"))));
+    }
+    return out;
+  }
+
+  private static List<GeometryEngine.AskedQuantity> asked(JsonNode arr) {
+    List<GeometryEngine.AskedQuantity> out = new ArrayList<>();
+    for (JsonNode q : arr) {
+      out.add(
+          new GeometryEngine.AskedQuantity(
+              q.path("name").asString(""), q.path("kind").asString(""), strings(q.path("points"))));
+    }
+    return out;
+  }
+
+  private static List<String> strings(JsonNode arr) {
+    List<String> out = new ArrayList<>();
+    arr.forEach(x -> out.add(x.asString("")));
+    return out;
   }
 
   /** Danh mục solid_kind (V10) và tên đồng nghĩa AI hay trả. */
@@ -431,8 +476,8 @@ public class SelfStudyService {
     }
     m.put("params", f.params());
     m.put("unit", b.unit());
+    m.put("chips", b.chips());
     if (b.spec() != null) {
-      m.put("chips", b.spec().chips());
       m.put("hidden", b.spec().hidden());
       m.put("asked", b.spec().asked());
     }

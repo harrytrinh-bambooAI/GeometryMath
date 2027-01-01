@@ -1,0 +1,188 @@
+package vn.geo.server.content.internal.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import vn.geo.server.geometry.api.GeometryEngine.AskedQuantity;
+import vn.geo.server.geometry.api.SceneDto.SceneChip;
+
+/** PO-156: máy chủ tự lọc thẻ số đề cho của bài tự học, không tin lời AI. */
+class GivenChipsTest {
+
+  private static final String B01 =
+      "Cho hình chóp S.ABC có đáy ABC là tam giác vuông tại B, AB = 3, BC = 4, SA vuông góc với mặt"
+          + " phẳng (ABC), SA = 4. Tính khoảng cách từ điểm A đến mặt phẳng (SBC).";
+  private static final String B06 =
+      "Cho hình lăng trụ đứng ABC.A'B'C' có đáy ABC là tam giác vuông tại A, AB = 5, AC = 12, BC' ="
+          + " 13√2. Tính thể tích khối lăng trụ.";
+  private static final String B11 =
+      "Cho hình trụ có bán kính đáy bằng 3, thiết diện qua trục là hình chữ nhật có đường chéo bằng"
+          + " 10. Tính diện tích xung quanh của hình trụ.";
+
+  private static final Map<String, double[]> B01_PTS =
+      points("A", 3, 0, 0, "B", 0, 0, 0, "C", 0, 4, 0, "S", 3, 0, 4);
+
+  @Test
+  @DisplayName("B11: còn đúng r = 3 và đường chéo = 10; h = 8 là số tính ra, bỏ")
+  void cylinder() {
+    var pts = points("O", 0, 0, 0, "O′", 0, 0, 8, "M", 3, 0, 0);
+    assertThat(
+            texts(
+                B11,
+                pts,
+                List.of(),
+                chip("r = 3", "O", "M"),
+                chip("đường chéo = 10"),
+                chip("h = 8", "O", "O′"),
+                chip("h = 8")))
+        .containsExactly("r = 3", "đường chéo = 10");
+  }
+
+  @Test
+  @DisplayName(
+      "Giá trị phải có trọn trong đề: 13 không khớp 13√2, 3 không khớp √3, 2 không khớp 2,4")
+  void wholeNumber() {
+    assertThat(texts(B06, Map.of(), List.of(), chip("chiều cao = 13"), chip("d = 2"))).isEmpty();
+    var pts = points("A", 0, 0, 0, "B", 2, 0, 0, "C", 0, 3, 0, "D", 0, 0, 13);
+    assertThat(
+            texts(
+                "AB = 2,4; AC = a√3; BC' = 13√2; SN = 2NB",
+                pts,
+                List.of(),
+                chip("AB = 2", "A", "B"),
+                chip("AC = 3", "A", "C"),
+                chip("AD = 13", "A", "D")))
+        .isEmpty();
+  }
+
+  @Test
+  @DisplayName("Hai điểm: độ dài dựng phải bằng giá trị; B01 giữ AB = 3, bỏ AB = 4")
+  void lengthByCoords() {
+    assertThat(
+            texts(
+                B01,
+                B01_PTS,
+                List.of(),
+                chip("AB = 3", "A", "B"),
+                chip("AB = 4", "A", "B"),
+                chip("BC = 4", "B", "C"),
+                chip("SA = 4", "S", "A")))
+        .containsExactly("AB = 3", "BC = 4", "SA = 4");
+  }
+
+  @Test
+  @DisplayName("Theo a (a = 1), có đơn vị, dấu phẩy thập phân: giữ")
+  void unitsAndParameter() {
+    var pts = points("A", 0, 0, 0, "B", 1, 0, 0, "S", 0, 0, Math.sqrt(3), "C", 0, 2.5, 0);
+    assertThat(
+            texts(
+                "SA = a√3, đáy cạnh a, AC = 2,5 cm.",
+                pts,
+                List.of(),
+                chip("SA = a√3", "S", "A"),
+                chip("AB = a", "A", "B"),
+                chip("AC = 2.5 cm", "A", "C")))
+        .containsExactly("SA = a√3", "AB = a", "AC = 2.5 cm");
+  }
+
+  @Test
+  @DisplayName("Ba điểm: số đo góc tại điểm giữa phải bằng giá trị")
+  void angle() {
+    var pts = points("S", 0, 0, Math.sqrt(3), "C", 1, 0, 0, "A", 0, 0, 0);
+    String st = "Góc giữa SC và đáy bằng 60°, SA = a√3.";
+    assertThat(
+            texts(
+                st,
+                pts,
+                List.of(),
+                chip("∠SCA = 60°", "S", "C", "A"),
+                chip("∠CSA = 60°", "C", "S", "A")))
+        .containsExactly("∠SCA = 60°");
+  }
+
+  @Test
+  @DisplayName("Không gắn điểm: cả cụm nhãn + (bằng | = | là) + giá trị phải liền trong đề")
+  void phraseInStatement() {
+    String st = "Hình nón có đường sinh là 5, thể tích bằng 12π, chu vi đáy 6π. Một số khác là 7.";
+    assertThat(
+            texts(
+                st,
+                Map.of(),
+                List.of(),
+                chip("đường sinh = 5"),
+                chip("Thể tích = 12π"),
+                chip("chu vi đáy = 6π"),
+                chip("đường cao = 7"),
+                chip("sinh = 12π"),
+                chip("= 5")))
+        .containsExactly("đường sinh = 5", "Thể tích = 12π", "chu vi đáy = 6π");
+  }
+
+  @Test
+  @DisplayName("Trùng đoạn hoặc góc đề hỏi thì bỏ, thứ tự hai đầu không quan trọng")
+  void asked() {
+    var asked =
+        List.of(
+            new AskedQuantity("", "length", List.of("B", "A")),
+            new AskedQuantity("", "angle", List.of("C", "B", "A")),
+            new AskedQuantity("R", "sphere_radius", List.of("S", "A")));
+    assertThat(
+            texts(
+                B01 + " Góc 90°.",
+                B01_PTS,
+                asked,
+                chip("AB = 3", "A", "B"),
+                chip("∠ABC = 90°", "A", "B", "C"),
+                chip("SA = 4", "A", "S"),
+                chip("BC = 4", "B", "C")))
+        .containsExactly("BC = 4");
+  }
+
+  @Test
+  @DisplayName("Thẻ sai dạng bỏ im lặng; chữ thẻ không được kèm số thứ hai")
+  void malformed() {
+    assertThat(
+            texts(
+                B01,
+                B01_PTS,
+                List.of(),
+                chip("AB", "A", "B"),
+                chip("AB = ", "A", "B"),
+                chip("AB = ba", "A", "B"),
+                chip("AB = 3", "A"),
+                chip("AB = 3", "A", "Z"),
+                chip("AB = 3", "A", "B", "C", "S"),
+                chip("V = 8; AB = 3", "A", "B"),
+                chip("d 2,4 AB = 3", "A", "B")))
+        .isEmpty();
+  }
+
+  private static List<String> texts(
+      String statement, Map<String, double[]> pts, List<AskedQuantity> asked, SceneChip... chips) {
+    return GivenChips.filter(statement, List.of(chips), pts, asked).stream()
+        .map(SceneChip::text)
+        .toList();
+  }
+
+  private static SceneChip chip(String text, String... points) {
+    return new SceneChip(text, List.of(points));
+  }
+
+  private static Map<String, double[]> points(Object... nameXyz) {
+    Map<String, double[]> out = new LinkedHashMap<>();
+    for (int i = 0; i < nameXyz.length; i += 4) {
+      out.put(
+          (String) nameXyz[i],
+          new double[] {
+            ((Number) nameXyz[i + 1]).doubleValue(),
+            ((Number) nameXyz[i + 2]).doubleValue(),
+            ((Number) nameXyz[i + 3]).doubleValue()
+          });
+    }
+    return out;
+  }
+}

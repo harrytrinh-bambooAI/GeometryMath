@@ -1,0 +1,162 @@
+package vn.geo.server.content.internal.service;
+
+import java.text.Normalizer;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import vn.geo.server.geometry.api.AnswerMatch;
+import vn.geo.server.geometry.api.GeometryEngine.AskedQuantity;
+import vn.geo.server.geometry.api.SceneDto.SceneChip;
+
+/**
+ * Bộ lọc thẻ số đề cho của bài tự học do AI mô tả (PO-156): chỉ giữ số CÓ GHI trong đề, không tin
+ * lời AI. Thẻ trượt lọc bỏ im lặng, không sửa số. Không chắc thì bỏ: thiếu thẻ em còn đọc được ở
+ * đề, thừa thẻ có thể lộ đáp số.
+ */
+final class GivenChips {
+
+  /** Sai số tương đối khi so giá trị với độ dài, góc tính từ toạ độ (a = 1). */
+  private static final double REL = 0.001;
+
+  /**
+   * Số đứng riêng trong nhãn ("d 2,4 AB"): chữ thẻ hiện nguyên văn nên không cho kèm số thứ hai.
+   */
+  private static final Pattern EXTRA_NUMBER = Pattern.compile("(?<![\\p{L}\\d.,])\\d");
+
+  /** Trước giá trị: không phải phần đuôi của số, căn, phân số, luỹ thừa hay bội của a. */
+  private static final String BEFORE =
+      "(?<![\\p{Lu}0-9√/^])(?<![0-9][.,])(?<![√/^]\\s)(?<!(?<!\\p{L})a)(?<!(?<!\\p{L})a\\s)";
+
+  /** Sau giá trị: "13" không khớp "13√2", "2" không khớp "2,4", "2a" hay "2NB". */
+  private static final String AFTER =
+      "(?![0-9])(?![.,][0-9])(?!\\s*[√/^²³π])(?!\\s*a(?!\\p{L}))(?!\\p{Lu})";
+
+  private GivenChips() {}
+
+  static List<SceneChip> filter(
+      String statement,
+      List<SceneChip> chips,
+      Map<String, double[]> points,
+      List<AskedQuantity> asked) {
+    String st = nfc(statement);
+    return chips.stream().filter(c -> given(st, c, points, asked)).toList();
+  }
+
+  private static boolean given(
+      String statement, SceneChip chip, Map<String, double[]> points, List<AskedQuantity> asked) {
+    String text = nfc(chip.text());
+    int eq = text.indexOf('=');
+    if (eq < 0 || eq != text.lastIndexOf('=')) {
+      return false;
+    }
+    String label = text.substring(0, eq).strip();
+    String value = AnswerMatch.stripUnits(text.substring(eq + 1).strip());
+    if (label.isEmpty() || value.isEmpty()) {
+      return false;
+    }
+    List<String> names = chip.points();
+    if (names.isEmpty()) {
+      return phrase(label, value).matcher(statement).find();
+    }
+    return (names.size() == 2 || names.size() == 3)
+        && !EXTRA_NUMBER.matcher(label).find()
+        && number(value).matcher(statement).find()
+        && measures(value, names, points)
+        && asked.stream().noneMatch(q -> same(q, names));
+  }
+
+  /** Giá trị đứng trọn trong đề, bỏ qua khoảng trắng (trừ giữa hai chữ số). */
+  private static Pattern number(String value) {
+    return Pattern.compile(BEFORE + valueRegex(value) + AFTER);
+  }
+
+  /** Nhãn + (bằng | = | là, có thể không có) + giá trị, liền nhau trong đề. */
+  private static Pattern phrase(String label, String value) {
+    String words =
+        Pattern.compile("(?U)\\s+")
+            .splitAsStream(label)
+            .map(Pattern::quote)
+            .collect(Collectors.joining("\\s+"));
+    return Pattern.compile(
+        "(?<!\\p{L})(?iu:"
+            + words
+            + "\\s*(?:(?:bằng|là|=)\\s*)?)"
+            + BEFORE
+            + valueRegex(value)
+            + AFTER);
+  }
+
+  private static String valueRegex(String value) {
+    StringBuilder re = new StringBuilder();
+    // giá trị bắt đầu bằng chữ ("a") không được là đuôi của một từ ("qua")
+    if (Character.isLetter(value.charAt(0))) {
+      re.append("(?<!\\p{L})");
+    }
+    for (int i = 0; i < value.length(); i++) {
+      char c = value.charAt(i);
+      if (i > 0 && !(Character.isDigit(c) && Character.isDigit(value.charAt(i - 1)))) {
+        re.append("\\s*");
+      }
+      re.append(c == '.' || c == ',' ? "[.,]" : Pattern.quote(String.valueOf(c)));
+    }
+    if (Character.isLetter(value.charAt(value.length() - 1))) {
+      re.append("(?![\\p{L}0-9])");
+    }
+    return re.toString();
+  }
+
+  /** Độ dài (2 điểm) hoặc góc tại điểm giữa (3 điểm, độ) tính từ toạ độ bằng giá trị của thẻ. */
+  private static boolean measures(String value, List<String> names, Map<String, double[]> points) {
+    List<double[]> p = names.stream().map(points::get).filter(x -> x != null).toList();
+    if (p.size() != names.size()) {
+      return false;
+    }
+    double want;
+    try {
+      want = new AnswerMatch.Quantity("", value, 0).valueAt(1);
+    } catch (IllegalArgumentException e) {
+      return false;
+    }
+    double got;
+    if (p.size() == 2) {
+      got = length(p.get(0), p.get(1));
+    } else {
+      double[] u = p.get(0);
+      double[] o = p.get(1);
+      double[] v = p.get(2);
+      double dot = 0;
+      for (int i = 0; i < 3; i++) {
+        dot += (u[i] - o[i]) * (v[i] - o[i]);
+      }
+      double cos = dot / (length(u, o) * length(v, o));
+      got = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, cos))));
+    }
+    // NaN (điểm trùng) hoặc giá trị không dương: so sánh sai, bỏ thẻ
+    return Math.abs(got - want) <= REL * want;
+  }
+
+  private static double length(double[] a, double[] b) {
+    return Math.hypot(Math.hypot(a[0] - b[0], a[1] - b[1]), a[2] - b[2]);
+  }
+
+  /** Thẻ trùng đoạn (length, bán kính cầu) hoặc góc (angle) mà đề hỏi. */
+  private static boolean same(AskedQuantity q, List<String> names) {
+    List<String> p = q.points();
+    if (p.size() != names.size()) {
+      return false;
+    }
+    if (p.size() == 2) {
+      return ("length".equals(q.kind()) || "sphere_radius".equals(q.kind()))
+          && Set.copyOf(p).equals(Set.copyOf(names));
+    }
+    return "angle".equals(q.kind())
+        && p.get(1).equals(names.get(1))
+        && Set.of(p.get(0), p.get(2)).equals(Set.of(names.get(0), names.get(2)));
+  }
+
+  private static String nfc(String s) {
+    return Normalizer.normalize(s, Normalizer.Form.NFC);
+  }
+}

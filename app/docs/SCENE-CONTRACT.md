@@ -1,6 +1,6 @@
 # Hợp đồng dữ liệu cảnh (Scene contract) · schemaVersion 1
 
-Phiên bản: v1.03 · 2027-01-01
+Phiên bản: v1.04 · 2027-01-01
 
 Chủ sở hữu: E2 (Hình đúng). Người dùng: E3 (bộ xem 3D, công cụ thao tác), E4 (lời giải đồng bộ hình), E5–E7 (màn có hình).
 Mã nguồn của hợp đồng:
@@ -34,7 +34,7 @@ mặt cong), `epics/E2/stories_ac.md` (BR-GEO-06, 08, 127…140).
 | `edges` | `[[P, Q]]` | có | cạnh nét của hình |
 | `faces` | `[[P, Q, R, …]]` | có | mặt phẳng của khối, đỉnh theo thứ tự vòng, đa giác lồi (chia tam giác kiểu quạt từ đỉnh đầu, FR-3D-1) |
 | `surfaces` | `[SceneSurface]` | có (có thể rỗng) | mặt cong: nón, trụ, cầu (mục 2.1) |
-| `chips` | `[{text, points}]` | có (có thể rỗng) | thẻ ràng buộc độ dài ở **góc dưới trái** khung hình (BR-GEO-130), ví dụ `"SA = a"` |
+| `chips` | `[{text, points}]` | có (có thể rỗng) | thẻ số đề cho ở **góc dưới trái** khung hình (BR-GEO-130), ví dụ `"SA = a"`; `points` có thể rỗng. Bài tự học do AI mô tả: máy chủ lọc (mục 2.4) |
 | `hiddenMeasures` | `[chuỗi]` | có (có thể rỗng) | đại lượng đề hỏi mà công cụ đo phải ẩn giá trị trước giờ mở (D-GEO-024). Máy chủ gửi danh sách ghi tay **hợp với** danh sách suy từ đại lượng đề hỏi (mục 2.3). Chỉ có biểu thức, không có giá trị |
 | `axes` | `{available, origin, up}` | có | hệ trục Oxyz bật được trên mọi hình (US-GEO-205-SC1); gốc tại gốc tọa độ của đề; `up = "z"` |
 | `verification` | `{status, label, warning?}` | có | nhãn máy (mục 2.2) |
@@ -92,6 +92,23 @@ có thì khi khóa ẩn mọi số đo.
 
 Đề lạ dựng bằng tọa độ AI không có `asked` nên danh sách rỗng.
 Đường dựng thử chỉ dành cho giáo viên `POST /api/v1/subjects/{id}/render` vẫn gửi đúng danh sách ghi tay (TC-S2E2-012).
+
+### 2.4 Thẻ số đề cho của bài tự học do AI mô tả (PO-156)
+
+Áp cho cả hình mẫu và hình toạ độ; đề kho, bài giao và bản dựng đã lưu trước không đổi. AI gửi thẻ, máy chủ tự lọc
+(`GivenChips`), thẻ trượt lọc bỏ im lặng; thẻ được lưu vào `scene_build.spec.chips` nên `POST` và `GET` trả như nhau.
+
+`points`: 2 điểm (đoạn), 3 điểm (góc, đỉnh góc ở giữa) hoặc `[]` (số không gắn được vào đỉnh, ví dụ
+`"đường chéo = 10"`). Số điểm khác, hoặc điểm không có trên hình, thì bỏ. Thẻ giữ lại khi đủ mọi điều:
+
+1. `text` có đúng một dấu `=`; phần sau (bỏ khoảng trắng, đơn vị) có trọn trong đề: `13` không khớp `13√2`, `2` không
+   khớp `2,4`.
+2. 2 hoặc 3 điểm: độ dài / góc tính từ toạ độ (a = 1) bằng giá trị, sai số tương đối 0,1 %; phần trước `=` không kèm
+   số đứng riêng.
+3. 0 điểm: cả cụm nhãn + (`bằng`, `=`, `là` hoặc không có) + giá trị nằm liền trong đề.
+4. Không trùng đoạn (`length`, `sphere_radius`) hoặc góc (`angle`) trong `asked` của AI.
+
+Thẻ không mở khoá số đo: `ask:unknown` (mục 2.3) vẫn áp.
 
 ## 3. Bộ dựng của engine (`template`)
 Ràng buộc kiểm theo BR-GEO-127: sai số ≤ 1e-6 + 1e-12 trên hình đã quy cạnh lớn nhất về 1. Tham số phải > 0 (hình suy biến
@@ -209,3 +226,4 @@ Không có điểm cuối gợi ý trong E2 (đường `/hints/{level}` thuộc 
 - Lịch sử: v1.01 (30/12/2026, H1-01, Dev BE Justin) `hiddenMeasures` = ghi tay hợp với suy từ `asked`; thêm mục 2.3 (cú pháp `dpp:`, `alp:`, `vol:`, `area:`, `rad:`, `ask:`); không đổi trường, `schemaVersion` giữ 1.
 - Lịch sử: v1.02 (01/01/2027, K-GEOEX81, Dev BE Justin) §4 thêm đường đọc ảnh đề, công tắc `geo.selfstudy.ai-enabled`, trần 20 lượt dựng mỗi ngày, trường `selfStudyAiEnabled` ở `/account/features`; không đổi `Scene`.
 - Lịch sử: v1.03 (01/01/2027, K-GEOEX88, Tech Lead Ben) §4 thêm trần 30 lượt đọc ảnh đề mỗi ngày (PO-157), bộ đếm riêng; câu "Đọc ảnh không tính" đổi thành "Đọc ảnh không trừ lượt dựng".
+- Lịch sử: v1.04 (01/01/2027, K-GEOEX89, Tech Lead Ben) PO-156: thêm mục 2.4; bài tự học hình toạ độ lưu và trả `chips`; `points` của thẻ có thể rỗng; không đổi trường, `schemaVersion` giữ 1.
