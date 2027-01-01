@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 import vn.geo.server.common.security.AuthPrincipal;
 import vn.geo.server.common.security.Role;
@@ -19,7 +20,8 @@ import vn.geo.server.common.security.TokenService;
 /**
  * Máy chủ chạy profile prod (khóa thật đặt qua biến): không lộ {@code /dev/token} và móc kiểm thử
  * {@code /test-hooks/*} (soát Đợt 0, PO-51). Không thẻ => 401; có thẻ hợp lệ => 404 (không có bộ
- * điều khiển). Flyway tắt: chỉ đọc cấu hình, không đụng schema của IT khác.
+ * điều khiển). Flyway chỉ migrate (keep-schema), không xoá dữ liệu của IT khác; cùng bộ script với
+ * profile test để không lệch lịch sử của CSDL dùng chung.
  */
 @SpringBootTest(
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
@@ -33,9 +35,11 @@ import vn.geo.server.common.security.TokenService;
       "GEO_AI_PROVIDER=anthropic",
       "GEO_AI_API_KEY=khoa-ai-gia-cua-kiem-thu-khong-that",
       "GEO_AI_BASE_URL=http://127.0.0.1:9",
-      "spring.flyway.enabled=false"
+      "geo.test.keep-schema=true",
+      "spring.flyway.locations=classpath:db/migration,classpath:db/testhooks"
     })
 @ActiveProfiles("prod")
+@Import(TestFlywayConfig.class)
 class ProdProfileIT {
 
   @LocalServerPort int port;

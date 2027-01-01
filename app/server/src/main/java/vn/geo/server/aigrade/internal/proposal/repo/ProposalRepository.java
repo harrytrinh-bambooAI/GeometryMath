@@ -47,20 +47,25 @@ public class ProposalRepository {
       BigDecimal scale,
       String academicYear) {}
 
-  private static final String CANDIDATE_SQL =
+  private static final String COLUMNS =
       """
       SELECT s.org_id, s.id AS submission_id, v.id AS version_id, v.version AS sub_version, v.pages AS page_count,
              o.id AS ocr_id, o.version AS ocr_version, o.pages::text AS ocr_pages,
              g.id AS assignment_id, s.class_id, s.student_id, g.teacher_id, g.problem_version_id,
              g.rubric_version_id, g.scale, s.academic_year
-      FROM submission s
-      JOIN graded_assignment g ON g.org_id = s.org_id AND g.id = s.assignment_id
-      JOIN submission_version v ON v.org_id = s.org_id AND v.submission_id = s.id AND v.version = s.current_version
-      JOIN LATERAL (SELECT oa.id, oa.version, oa.status, oa.pages, oa.created_at FROM ocr_artifact oa
-                    WHERE oa.org_id = s.org_id AND oa.version_id = v.id ORDER BY oa.version DESC LIMIT 1) o ON TRUE
-      WHERE g.grading_mode = 'ai_proposal' AND o.status = 'done'
-      -- sqllint:allow=tenant,ownership read model: bài nộp, bản đọc chữ, bài có chấm (assessment); job nền quét mọi trường
       """;
+
+  private static final String CANDIDATE_SQL =
+      COLUMNS
+          + """
+          FROM submission s
+          JOIN graded_assignment g ON g.org_id = s.org_id AND g.id = s.assignment_id
+          JOIN submission_version v ON v.org_id = s.org_id AND v.submission_id = s.id AND v.version = s.current_version
+          JOIN LATERAL (SELECT oa.id, oa.version, oa.status, oa.pages, oa.created_at FROM ocr_artifact oa
+                        WHERE oa.org_id = s.org_id AND oa.version_id = v.id ORDER BY oa.version DESC LIMIT 1) o ON TRUE
+          WHERE g.grading_mode = 'ai_proposal' AND o.status = 'done'
+          -- sqllint:allow=tenant,ownership read model: bài nộp, bản đọc chữ, bài có chấm (assessment); job nền quét mọi trường
+          """;
 
   private static final String NOT_GRADED =
       """
@@ -68,6 +73,24 @@ public class ProposalRepository {
                         WHERE p.org_id = s.org_id AND p.version_id = v.id AND p.ocr_version = o.version)
       -- sqllint:allow=tenant điều kiện nối vào truy vấn read model ở trên (org theo bài nộp)
       """;
+
+  /**
+   * Hàng chờ của job nền: đi từ chỉ số một phần {@code ai_open} (V903) nên việc đọc tỉ lệ với số
+   * bài chờ, không với lịch sử. Cờ chỉ lọc trước; các điều kiện còn lại vẫn kiểm đủ.
+   */
+  private static final String QUEUE_SQL =
+      COLUMNS
+          + """
+          FROM ocr_artifact o
+          JOIN submission_version v ON v.org_id = o.org_id AND v.id = o.version_id
+          JOIN submission s ON s.org_id = v.org_id AND s.id = v.submission_id AND s.current_version = v.version
+          JOIN graded_assignment g ON g.org_id = s.org_id AND g.id = s.assignment_id
+          WHERE o.ai_open AND o.status = 'done' AND g.grading_mode = 'ai_proposal'
+          -- sqllint:allow=tenant,ownership read model: bài nộp, bản đọc chữ, bài có chấm (assessment); job nền quét mọi trường
+            AND NOT EXISTS (SELECT 1 FROM ocr_artifact n
+                            WHERE n.org_id = o.org_id AND n.version_id = o.version_id AND n.version > o.version)
+          -- sqllint:allow=tenant điều kiện nối vào truy vấn read model ở trên (org theo bản đọc chữ)
+          """;
 
   private static Candidate candidate(ResultSet rs, int i) throws SQLException {
     return new Candidate(
@@ -92,7 +115,7 @@ public class ProposalRepository {
   /** Việc chờ của mọi trường (job nền), cũ trước. */
   public List<Candidate> pending(int limit) {
     return jdbc.sql(
-            CANDIDATE_SQL
+            QUEUE_SQL
                 + NOT_GRADED
                 + """
                 ORDER BY o.created_at LIMIT :n

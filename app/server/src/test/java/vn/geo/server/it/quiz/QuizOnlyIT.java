@@ -16,7 +16,7 @@ import vn.geo.server.it.AbstractIT;
     properties = {
       "geo.s5.grading.enabled=false",
       "geo.s5.ai-grading.enabled=false",
-      "spring.flyway.enabled=false"
+      "geo.test.keep-schema=true"
     })
 class QuizOnlyIT extends AbstractIT {
 

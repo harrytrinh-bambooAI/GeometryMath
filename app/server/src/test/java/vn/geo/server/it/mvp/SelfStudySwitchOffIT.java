@@ -13,7 +13,7 @@ import vn.geo.server.it.e1.AbstractE1IT;
  * trường thật) thì không dựng bài mới, không đọc ảnh đề, không gọi AI; đề kho, bài giao giữ nguyên.
  */
 // flyway tắt: ngữ cảnh thứ hai này không được xóa dữ liệu của ngữ cảnh IT dùng chung.
-@TestPropertySource(properties = {"geo.selfstudy.ai-enabled=false", "spring.flyway.enabled=false"})
+@TestPropertySource(properties = {"geo.selfstudy.ai-enabled=false", "geo.test.keep-schema=true"})
 class SelfStudySwitchOffIT extends AbstractE1IT {
 
   static final String MSG =

@@ -16,7 +16,7 @@ import vn.geo.server.common.security.Role;
 
 /** Công tắc làm đề tắt (mặc định môi trường thật), công tắc chấm ảnh vẫn bật. */
 // flyway tắt: ngữ cảnh thứ hai này không được xóa dữ liệu của ngữ cảnh IT dùng chung.
-@TestPropertySource(properties = {"geo.dethi.quiz.enabled=false", "spring.flyway.enabled=false"})
+@TestPropertySource(properties = {"geo.dethi.quiz.enabled=false", "geo.test.keep-schema=true"})
 class QuizFlagOffIT extends AbstractQuizIT {
 
   @Test

@@ -8,6 +8,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.AfterEach;
@@ -53,13 +54,28 @@ class FlywayTimeoutIT {
   @Test
   @DisplayName("câu migration lâu hơn trần của nhóm vẫn chạy xong; nhóm giữ nguyên trần")
   void slowMigrationIsNotCutByPoolTimeouts() {
-    try (var app = start("slow")) {
+    try (var app = startTight("slow")) {
       JdbcClient jdbc = JdbcClient.create(app.getBean(DataSource.class));
       assertThat(history(jdbc)).containsExactly("1");
       assertThat(jdbc.sql("SHOW statement_timeout").query(String.class).single())
           .isEqualTo("300ms");
       assertThat(jdbc.sql("SHOW idle_in_transaction_session_timeout").query(String.class).single())
           .isEqualTo("500ms");
+    }
+  }
+
+  @Test
+  @DisplayName("kết nối của nhóm ứng dụng (đúng application.yml) vẫn bị huỷ câu ở 2 giây")
+  void applicationPoolStillCutsStatementsAtTwoSeconds() {
+    try (var app = start("slow")) {
+      JdbcClient jdbc = JdbcClient.create(app.getBean(DataSource.class));
+
+      long from = System.nanoTime();
+      Throwable failure = catchThrowable(() -> jdbc.sql("SELECT pg_sleep(60)").query().singleRow());
+      Duration took = Duration.ofNanos(System.nanoTime() - from);
+
+      assertThat(sqlStates(failure)).contains("57014"); // query_canceled
+      assertThat(took).isBetween(Duration.ofSeconds(2), Duration.ofSeconds(30));
     }
   }
 
@@ -74,7 +90,7 @@ class FlywayTimeoutIT {
       s.execute("LOCK TABLE " + HELD + ".held IN ACCESS SHARE MODE");
 
       long from = System.nanoTime();
-      Throwable failure = catchThrowable(() -> start("lock").close());
+      Throwable failure = catchThrowable(() -> startTight("lock").close());
       Duration took = Duration.ofNanos(System.nanoTime() - from);
 
       assertThat(failure).isNotNull();
@@ -92,18 +108,29 @@ class FlywayTimeoutIT {
     }
   }
 
-  private ConfigurableApplicationContext start(String scripts) {
+  /** Nhóm của ứng dụng bị thu trần còn 300 ms / 500 ms. */
+  private ConfigurableApplicationContext startTight(String scripts) {
+    return start(
+        scripts,
+        "--spring.datasource.hikari.connection-init-sql=SET statement_timeout = 300;"
+            + " SET idle_in_transaction_session_timeout = 500");
+  }
+
+  /** Không truyền gì thêm: trần của nhóm đúng như application.yml. */
+  private ConfigurableApplicationContext start(String scripts, String... extra) {
+    var args =
+        new ArrayList<>(
+            List.of(
+                "--spring.datasource.url=" + url,
+                "--spring.datasource.hikari.minimum-idle=1",
+                "--spring.datasource.hikari.maximum-pool-size=2",
+                "--spring.flyway.locations=classpath:db/timeouttest/" + scripts,
+                "--spring.flyway.default-schema=" + SCHEMA));
+    args.addAll(List.of(extra));
     return new SpringApplicationBuilder(OnlyDatabase.class)
         .web(WebApplicationType.NONE)
         .profiles("test")
-        .run(
-            "--spring.datasource.url=" + url,
-            "--spring.datasource.hikari.minimum-idle=1",
-            "--spring.datasource.hikari.maximum-pool-size=2",
-            "--spring.datasource.hikari.connection-init-sql=SET statement_timeout = 300;"
-                + " SET idle_in_transaction_session_timeout = 500",
-            "--spring.flyway.locations=classpath:db/timeouttest/" + scripts,
-            "--spring.flyway.default-schema=" + SCHEMA);
+        .run(args.toArray(String[]::new));
   }
 
   private static List<String> history(JdbcClient jdbc) {
@@ -116,7 +143,7 @@ class FlywayTimeoutIT {
   }
 
   private static List<String> sqlStates(Throwable t) {
-    var states = new java.util.ArrayList<String>();
+    var states = new ArrayList<String>();
     for (Throwable c = t; c != null; c = c.getCause()) {
       if (c instanceof SQLException e) {
         states.add(e.getSQLState());
