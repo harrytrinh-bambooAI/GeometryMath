@@ -19,7 +19,7 @@ import { CutBar } from './CutControls.tsx';
 import { moreEntries } from './surfaceTools.ts';
 import { WHY_HINT } from './construct.ts';
 import { addFact, equalEdges, footRule, measOf, solveFacts, staleSetup, type GivenState, type Picked } from './givenPanel.ts';
-import { pick, stackAt } from './pick.ts';
+import { pick, POINT_RADIUS, stackAt } from './pick.ts';
 import type { RenderModel } from './render.ts';
 import type { SolidSpec } from './solids.ts';
 import { ToolDock } from './ToolDock.tsx';
@@ -59,6 +59,8 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
   const [on] = useState(() => !readOnly && h3dEnabled());
   const [explore, setExplore] = useState(false);
   const [picked, setPicked] = useState<Target[]>([]);
+  /** Chỗ chạm đã chọn mặt đang đứng một mình: chạm lại đúng đó mới là bỏ chọn (xem `tap`). */
+  const pickedAt = useRef<{ x: number; y: number } | null>(null);
   const [armed, setArmed] = useState<ActionId | null>(null);
   // các vật chồng nhau ở chỗ vừa chạm, vật đang chọn đứng đầu ("Chọn vật phía sau")
   const [stack, setStack] = useState<Target[]>([]);
@@ -133,6 +135,11 @@ export function useH3d(readOnly: boolean, template: boolean, kept?: ReadonlyMap<
       return;
     }
     setAsked(null);
+    // mặt của khối che nhau: đang chọn một mặt mà chạm chỗ khác vẫn trúng chính nó thì ý là mặt khuất phía sau (K-GEOEX70)
+    const alone = picked.length === 1 && t?.kind === 'face' && picked[0]!.kind === 'face' && picked[0]!.id === t.id;
+    const was = pickedAt.current;
+    if (alone && was && Math.hypot(x - was.x, y - was.y) > POINT_RADIUS) t = stackAt(rm, x, y, t!)[1] ?? t;
+    pickedAt.current = { x, y };
     const next = pickTarget(picked, t, (group) => {
       const items = itemsOf(h.fig, group);
       return entriesFor(h.fig, items).length > 0 || moreEntries(h.fig, items).length > 0;
