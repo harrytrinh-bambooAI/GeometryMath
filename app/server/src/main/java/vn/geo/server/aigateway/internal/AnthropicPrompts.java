@@ -16,7 +16,7 @@ import tools.jackson.databind.json.JsonMapper;
 public final class AnthropicPrompts {
 
   /** Phiên bản prompt của nhà cung cấp anthropic. */
-  public static final String VERSION = "a3";
+  public static final String VERSION = "a4";
 
   private AnthropicPrompts() {}
 
@@ -81,6 +81,9 @@ public final class AnthropicPrompts {
           {"text":"∠SCA = 60°","points":["S","C","A"]}; không gắn được vào điểm có sẵn: \
           {"text":"đường chéo = 10","points":[]}, KHÔNG thêm điểm mới. Không ghi đại lượng đề hỏi, \
           đáp số, hay số em tự tính ra. Đề không cho số nào thì [].
+          Với mục "points":[] thì chữ trước "=" phải CHÉP NGUYÊN cụm đứng ngay trước số trong đề, \
+          không thêm, bớt, diễn giải (đề "có đường chéo bằng 10" → "đường chéo = 10"). Các cạnh bằng \
+          nhau (đều, hình vuông…) mà đề cho một số thì chỉ một mục.
           - "asked": đại lượng đề hỏi. kind và points: angle_line_plane [P,Q,A,B,C] góc giữa PQ và \
           mặt (ABC), độ · dist_lines [A,B,C,D] khoảng cách AB và CD · dist_point_plane [P,A,B,C] · \
           length [P,Q] · angle [P,O,Q] góc tại O, độ · volume_prism [các đỉnh đáy…, một đỉnh mặt trên] · \

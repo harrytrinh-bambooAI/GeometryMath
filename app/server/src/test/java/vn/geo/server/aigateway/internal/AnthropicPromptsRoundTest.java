@@ -35,6 +35,17 @@ class AnthropicPromptsRoundTest {
         }
       }
     }
-    assertThat(AnthropicPrompts.VERSION).isEqualTo("a3");
+    assertThat(AnthropicPrompts.VERSION).isEqualTo("a4");
+  }
+
+  @Test
+  @DisplayName(
+      "PO-158 T6: câu lệnh SCENE bắt chép nguyên cụm đứng trước số, cạnh bằng nhau một mục")
+  void sceneChipRules() {
+    assertThat(AnthropicPrompts.SCENE)
+        .contains("CHÉP NGUYÊN cụm đứng ngay trước số trong đề")
+        .contains("Các cạnh bằng nhau")
+        .contains("chỉ một mục");
+    assertThat(AnthropicPrompts.VERSION).isEqualTo("a4");
   }
 }

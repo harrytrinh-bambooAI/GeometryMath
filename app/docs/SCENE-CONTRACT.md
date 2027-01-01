@@ -1,6 +1,6 @@
 # Hợp đồng dữ liệu cảnh (Scene contract) · schemaVersion 1
 
-Phiên bản: v1.04 · 2027-01-01
+Phiên bản: v1.05 · 2027-01-01
 
 Chủ sở hữu: E2 (Hình đúng). Người dùng: E3 (bộ xem 3D, công cụ thao tác), E4 (lời giải đồng bộ hình), E5–E7 (màn có hình).
 Mã nguồn của hợp đồng:
@@ -107,6 +107,11 @@ có thì khi khóa ẩn mọi số đo.
    số đứng riêng.
 3. 0 điểm: cả cụm nhãn + (`bằng`, `=`, `là` hoặc không có) + giá trị nằm liền trong đề.
 4. Không trùng đoạn (`length`, `sphere_radius`) hoặc góc (`angle`) trong `asked` của AI.
+
+Sau bốn điều trên, lọc thẻ lặp (PO-158): hai thẻ trùng chữ giữ một. "Cùng giá trị" là so sau khi bỏ đơn vị, khoảng
+trắng, dấu phẩy như dấu chấm; giá trị đứng trọn trong đề n lần thì thẻ có nguyên cụm (điều 3) giữ trước, thẻ còn lại
+lấy theo thứ tự AI gửi tới khi đủ n, phần thừa bỏ im lặng. Thứ tự thẻ trả về như AI gửi. Ví dụ "tam giác đều cạnh 4":
+AI gửi AB = 4, BC = 4, CA = 4 thì còn AB = 4.
 
 Thẻ không mở khoá số đo: `ask:unknown` (mục 2.3) vẫn áp.
 
@@ -227,3 +232,4 @@ Không có điểm cuối gợi ý trong E2 (đường `/hints/{level}` thuộc 
 - Lịch sử: v1.02 (01/01/2027, K-GEOEX81, Dev BE Justin) §4 thêm đường đọc ảnh đề, công tắc `geo.selfstudy.ai-enabled`, trần 20 lượt dựng mỗi ngày, trường `selfStudyAiEnabled` ở `/account/features`; không đổi `Scene`.
 - Lịch sử: v1.03 (01/01/2027, K-GEOEX88, Tech Lead Ben) §4 thêm trần 30 lượt đọc ảnh đề mỗi ngày (PO-157), bộ đếm riêng; câu "Đọc ảnh không tính" đổi thành "Đọc ảnh không trừ lượt dựng".
 - Lịch sử: v1.04 (01/01/2027, K-GEOEX89, Tech Lead Ben) PO-156: thêm mục 2.4; bài tự học hình toạ độ lưu và trả `chips`; `points` của thẻ có thể rỗng; không đổi trường, `schemaVersion` giữ 1.
+- Lịch sử: v1.05 (01/01/2027, K-GEOEX96, Tech Lead Ben) PO-158: mục 2.4 thêm luật lọc thẻ lặp; không đổi trường, `schemaVersion` giữ 1.

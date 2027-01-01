@@ -23,6 +23,10 @@ class GivenChipsTest {
       "Cho hình trụ có bán kính đáy bằng 3, thiết diện qua trục là hình chữ nhật có đường chéo bằng"
           + " 10. Tính diện tích xung quanh của hình trụ.";
 
+  private static final String B04 =
+      "Cho hình chóp S.ABC có đáy ABC là tam giác đều cạnh 4, SA vuông góc với mặt đáy, SA = 2√3."
+          + " Tính góc giữa hai mặt phẳng (SBC) và (ABC).";
+
   private static final Map<String, double[]> B01_PTS =
       points("A", 3, 0, 0, "B", 0, 0, 0, "C", 0, 4, 0, "S", 3, 0, 4);
 
@@ -159,6 +163,85 @@ class GivenChipsTest {
                 chip("V = 8; AB = 3", "A", "B"),
                 chip("d 2,4 AB = 3", "A", "B")))
         .isEmpty();
+  }
+
+  @Test
+  @DisplayName("PO-158 T1: B04 đề cho một số 4 thì chỉ một thẻ cạnh, giữ thẻ AI gửi trước")
+  void equalEdgesOneChip() {
+    assertThat(
+            texts(
+                B04,
+                equilateral(2 * Math.sqrt(3)),
+                List.of(),
+                chip("AB = 4", "A", "B"),
+                chip("BC = 4", "B", "C"),
+                chip("CA = 4", "C", "A"),
+                chip("SA = 2√3", "S", "A")))
+        .containsExactly("AB = 4", "SA = 2√3");
+  }
+
+  @Test
+  @DisplayName("PO-158 T2: B01 hai số 4 đề cho khác nhau giữ cả hai")
+  void sameValueGivenTwice() {
+    assertThat(
+            texts(
+                B01,
+                B01_PTS,
+                List.of(),
+                chip("AB = 3", "A", "B"),
+                chip("BC = 4", "B", "C"),
+                chip("SA = 4", "S", "A")))
+        .containsExactly("AB = 3", "BC = 4", "SA = 4");
+  }
+
+  @Test
+  @DisplayName("PO-158 T3: thẻ có nguyên cụm trong đề được giữ trước, thứ tự AI gửi không đổi")
+  void phraseChipFirst() {
+    assertThat(
+            texts(
+                "Cho hình chóp S.ABC có đáy ABC là tam giác đều cạnh 4, SA = 4.",
+                equilateral(4),
+                List.of(),
+                chip("AB = 4", "A", "B"),
+                chip("BC = 4", "B", "C"),
+                chip("SA = 4", "S", "A")))
+        .containsExactly("AB = 4", "SA = 4");
+  }
+
+  @Test
+  @DisplayName("PO-158 T4: thẻ trùng chữ, hoặc trùng giá trị chỉ khác đơn vị và dấu phẩy, giữ một")
+  void duplicateText() {
+    assertThat(
+            texts(
+                B04,
+                equilateral(2 * Math.sqrt(3)),
+                List.of(),
+                chip("AB = 4", "A", "B"),
+                chip("AB = 4", "A", "B")))
+        .containsExactly("AB = 4");
+    var pts = points("A", 0, 0, 0, "B", 2.5, 0, 0, "C", 0, 2.5, 0);
+    assertThat(
+            texts(
+                "Đáy vuông cân, cạnh góc vuông 2,5 cm.",
+                pts,
+                List.of(),
+                chip("AB = 2,5 cm", "A", "B"),
+                chip("AC = 2.5", "A", "C")))
+        .containsExactly("AB = 2,5 cm");
+  }
+
+  @Test
+  @DisplayName("PO-158 T5: B11 nguyên cụm thì giữ, AI diễn giải thêm chữ thì bỏ")
+  void copiedPhraseOnly() {
+    assertThat(texts(B11, Map.of(), List.of(), chip("đường chéo = 10")))
+        .containsExactly("đường chéo = 10");
+    assertThat(texts(B11, Map.of(), List.of(), chip("đường chéo thiết diện qua trục = 10")))
+        .isEmpty();
+  }
+
+  /** Đáy ABC tam giác đều cạnh 4, SA vuông góc đáy dài sa. */
+  private static Map<String, double[]> equilateral(double sa) {
+    return points("A", 0, 0, 0, "B", 4, 0, 0, "C", 2, 2 * Math.sqrt(3), 0, "S", 0, 0, sa);
   }
 
   private static List<String> texts(

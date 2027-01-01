@@ -1,6 +1,9 @@
 package vn.geo.server.content.internal.service;
 
 import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -41,7 +44,57 @@ final class GivenChips {
       Map<String, double[]> points,
       List<AskedQuantity> asked) {
     String st = nfc(statement);
-    return chips.stream().filter(c -> given(st, c, points, asked)).toList();
+    // thẻ trùng chữ chỉ giữ thẻ đầu
+    Map<String, SceneChip> passed = new LinkedHashMap<>();
+    for (SceneChip c : chips) {
+      if (given(st, c, points, asked)) {
+        passed.putIfAbsent(nfc(c.text()).strip(), c);
+      }
+    }
+    return dropRepeats(st, List.copyOf(passed.values()));
+  }
+
+  /**
+   * PO-158: một giá trị đứng n lần trong đề thì tối đa n thẻ cùng giá trị (cạnh suy từ "đều" chỉ
+   * một thẻ). Thẻ có nguyên cụm trong đề giữ trước, còn lại lấy theo thứ tự AI gửi; thứ tự không
+   * đổi.
+   */
+  private static List<SceneChip> dropRepeats(String statement, List<SceneChip> chips) {
+    Map<String, Integer> kept = new HashMap<>();
+    for (SceneChip c : chips) {
+      if (quotes(statement, c)) {
+        kept.merge(sameValueKey(c), 1, Integer::sum);
+      }
+    }
+    List<SceneChip> out = new ArrayList<>();
+    for (SceneChip c : chips) {
+      if (quotes(statement, c)
+          || kept.merge(sameValueKey(c), 1, Integer::sum)
+              <= number(value(c)).matcher(statement).results().count()) {
+        out.add(c);
+      }
+    }
+    return out;
+  }
+
+  /** Cả cụm nhãn + giá trị của thẻ nằm liền trong đề. */
+  private static boolean quotes(String statement, SceneChip chip) {
+    return phrase(label(chip), value(chip)).matcher(statement).find();
+  }
+
+  /** "Cùng giá trị": bỏ đơn vị, khoảng trắng, dấu phẩy như dấu chấm. */
+  private static String sameValueKey(SceneChip chip) {
+    return value(chip).replace(',', '.');
+  }
+
+  private static String label(SceneChip chip) {
+    String text = nfc(chip.text());
+    return text.substring(0, text.indexOf('=')).strip();
+  }
+
+  private static String value(SceneChip chip) {
+    String text = nfc(chip.text());
+    return AnswerMatch.stripUnits(text.substring(text.indexOf('=') + 1).strip());
   }
 
   private static boolean given(
@@ -51,14 +104,14 @@ final class GivenChips {
     if (eq < 0 || eq != text.lastIndexOf('=')) {
       return false;
     }
-    String label = text.substring(0, eq).strip();
-    String value = AnswerMatch.stripUnits(text.substring(eq + 1).strip());
+    String label = label(chip);
+    String value = value(chip);
     if (label.isEmpty() || value.isEmpty()) {
       return false;
     }
     List<String> names = chip.points();
     if (names.isEmpty()) {
-      return phrase(label, value).matcher(statement).find();
+      return quotes(statement, chip);
     }
     return (names.size() == 2 || names.size() == 3)
         && !EXTRA_NUMBER.matcher(label).find()
