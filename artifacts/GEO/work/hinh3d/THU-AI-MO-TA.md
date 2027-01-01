@@ -1,5 +1,49 @@
-# Thử bài tự học do AI mô tả (v1.04: đo lại B04, B11 sau PO-158, AI thật, prompt a4)
-Phiên bản: v1.04 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX97
+# Thử bài tự học do AI mô tả (v1.05: đo lại đủ 16 bài, AI thật, prompt a4)
+Phiên bản: v1.05 · 2027-01-01 · (Tester) Helen · thẻ K-GEOEX98
+
+**Kết luận:** với prompt a4, **hình đúng 16/16**, **thẻ số đề cho đúng trọn 15/16 bài** (27/28 số hiện đúng, 0 thẻ sai, 0 thẻ lặp, 0 thẻ lộ đáp số hay số suy ra, thiếu 1). So với a3 (v1.03): **tốt hơn ở B04** (hết lặp) và **B11** (đủ 2 thẻ); **kém hơn ở B02** (lượt chính không có thẻ "AB = 6"). Đo thêm B02 hai lượt thì cả hai có thẻ, tức 2/3 lượt đủ. a3 mới đo B02 một lượt nên chưa kết luận được là do a4.
+
+## H0. Cách đo (v1.05)
+- Bản chép `git archive d0ecbb11`, cụm riêng 55589/6649, máy chủ 8589, web 5589 (đã tắt, bản chép và dữ liệu đã xoá). AI thật `claude-sonnet-5-6`, profile dev, Chromium 1280×850, học sinh thử. Đề: đúng 16 đề của v1.03 (mục 7 và T1), mỗi bài một lượt.
+- Không dùng trạm chuyển tiếp, không đổi `GEO_AI_BASE_URL`.
+- **Thẻ AI trả trước lọc: không đo** (`ai_call_log` không lưu thân phản hồi, máy chủ không ghi log phản hồi).
+- Hình đúng: B01, B03, B04, B07, B08, B09, B12 tính lại độ dài, vuông góc, trung điểm, tỉ số từ toạ độ bằng script; T1 tính tay (đáy hình bình hành, M, N trung điểm, SP = 1/3 SC); 8 hình mẫu đối chiếu tham số với đề.
+- POST (lúc dựng) = GET (mở lại) về thẻ và toạ độ: 16/16; chữ thẻ đọc trên màn khớp.
+- `ai_call_log`: 24 lượt (18 dựng, 6 soạn lời giải), **prompt_version = a4**, đều `ok`.
+
+## H1. 16 bài, so a3 và a4
+Số "đúng/sai/thiếu" tính trên thẻ học sinh thấy. Số đề cho đếm theo PO-156(a).
+| Bài | Hình | Thẻ a3 (v1.03) | Thẻ a4 (lượt này) | Đúng/Sai/Thiếu a4 | So a3 |
+|---|---|---|---|---|---|
+| B01 | đúng | AB=3, BC=4, SA=4 | như a3 | 3/0/0 | như nhau |
+| B02 | đúng | AB=6 | **không có** | 0/0/**1** | **kém hơn** |
+| B03 | đúng | AB=3, AD=4, SA=5√3 | như a3 | 3/0/0 | như nhau |
+| B04 | đúng | AB=4, BC=4, CA=4, SA=2√3 | AB=4, SA=2√3 | 2/0/0 | **tốt hơn** |
+| B05 | đúng | AB=6, SA=√43 | như a3 | 2/0/0 | như nhau |
+| B06 | đúng | AB=5, AC=12, BC′=13√2 | như a3 | 3/0/0 | như nhau |
+| B07 | đúng | AB=4 | như a3 | 1/0/0 | như nhau |
+| B08 | đúng | rỗng (đề chỉ cho quan hệ) | rỗng | 0/0/0 | như nhau |
+| B09 | đúng | rỗng (đề không cho số) | rỗng | 0/0/0 | như nhau |
+| B10 | đúng | bán kính đáy=5, đường sinh=13 | như a3 | 2/0/0 | như nhau |
+| B11 | đúng | r=3 | bán kính đáy=3, đường chéo=10 | 2/0/0 | **tốt hơn** |
+| B12 | đúng | SA=2, SB=3, SC=6 | như a3 | 3/0/0 | như nhau |
+| X1 | đúng | AB=6, SA=√43 | như a3 | 2/0/0 | như nhau |
+| X2 | đúng | AB=6, SA=√43 | như a3 | 2/0/0 | như nhau |
+| X3 | đúng | AB=6, SB=√43 | như a3 | 2/0/0 | như nhau |
+| T1 | đúng | rỗng (đề không cho số) | rỗng | 0/0/0 | như nhau |
+
+- Khoá đáp số: 16/16 có `ask:unknown`. Thử ô "Đo dài" AB (B01), AA′ (B06), MM′ và OO′ (B11): đều "ẩn tới khi mở lời giải".
+
+## H2. Còn lại
+1. **B02 có lượt mất thẻ số đề cho (Thấp).** Tự học → đề B02 → "Dựng hình". Lượt 1: `chips` rỗng, màn không có "AB = 6". Lượt 2 và 3: có "AB = 6". Kỳ vọng theo PO-156: luôn có thẻ. Không biết AI không trả hay máy chủ lọc bỏ (không đo được). Nếu PO muốn biết: xin thẻ cho Dev BE ghi log lý do lọc thẻ.
+2. **Chưa chạy:** 15 bài còn lại chỉ đo một lượt (chưa biết độ ổn định); thử lách bằng công cụ hình; đề đọc từ ảnh; WebKit; iPad.
+
+Chi phí: **0,129 USD** (trần 0,3): 0,110 cho 16 bài (20 lượt gọi), 0,019 cho hai lượt B02 thêm (4 lượt gọi). Token vào/ra 52 018 / 11 147. Dòng khớp khoá AI trong tệp lượt đo: 0. Ảnh, phản hồi, script (không commit): `/Users/harry/.claude/jobs/74cc88b7/tmp/helen98/` (`shots/<bài>-get.png`, `<bài>.json`, `ai_call_log.txt`).
+
+---
+
+# Phần v1.04 (đo lại B04, B11 sau PO-158, giữ nguyên)
+
 
 **Kết luận:** hai lỗi Thấp của v1.03 đã hết trong lượt đo này. **B04 đạt 3/3 lượt** (chỉ còn một thẻ "AB = 4", cùng "SA = 2√3"). **B11 đạt 3/3 lượt** (có "đường chéo = 10" và bán kính 3, không có h = 8). Mới đo 3 lượt mỗi bài, chưa đủ để nói AI sẽ luôn trả như vậy.
 
@@ -275,6 +319,7 @@ Mỗi đề chỉ dựng một lần (AI có thể trả khác ở lần sau, k�
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.05 | 2027-01-01 | Đo lại đủ 16 bài bằng AI thật (prompt a4) trên `d0ecbb11`: hình 16/16, thẻ đúng trọn 15/16; B02 thêm 2 lượt; 0,129 USD | (Tester) Helen |
 | v1.04 | 2027-01-01 | Đo lại B04, B11 (PO-158, prompt a4) bằng AI thật trên `36953d33`: mỗi bài 3/3 lượt đạt; 0,031 USD | (Tester) Helen |
 | v1.03 | 2027-01-01 | Đo thẻ số đề cho (PO-156, prompt a3) bằng AI thật trên `cb37e957`: 27/28 số đúng, 0 sai, thiếu 1 (B11), B04 lặp 2 | (Tester) Helen |
 | v1.02 | 2027-01-01 | Thử lại 16 lượt bằng AI thật trên `3105ef08`: 16 Pass (8 Pass*), kết luận mở được | (Tester) Helen |
