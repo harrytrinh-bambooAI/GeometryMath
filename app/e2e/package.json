@@ -11,6 +11,7 @@
     "test:smoke": "playwright test --project=api",
     "traceability": "node scripts/traceability.ts",
     "typecheck": "tsc --noEmit",
+    "test:redact": "node --test support/redact.test.ts",
     "install-browsers": "playwright install webkit chromium"
   },
   "devDependencies": {
