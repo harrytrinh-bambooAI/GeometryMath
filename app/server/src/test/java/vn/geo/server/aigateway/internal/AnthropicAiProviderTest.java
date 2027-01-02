@@ -23,6 +23,9 @@ import tools.jackson.databind.json.JsonMapper;
 import vn.geo.server.aigateway.api.AiCallException;
 import vn.geo.server.aigateway.api.AiRequest;
 import vn.geo.server.aigateway.internal.FakeAnthropic.Reply;
+import vn.geo.server.aigrade.internal.proposal.service.GradePrompt;
+import vn.geo.server.assessment.internal.ocr.service.OcrService;
+import vn.geo.server.assessment.internal.storage.service.AiImageRequestService;
 import vn.geo.server.common.error.AppException;
 import vn.geo.server.common.error.ErrorCode;
 
@@ -236,6 +239,129 @@ class AnthropicAiProviderTest {
     assertThat(base.getProperty(price + "output")).hasToString("10.0");
     assertThat(base.getProperty(price + "cache-read")).hasToString("0.1");
     assertThat(base.getProperty("geo.ai.pricing.claude-sonnet-5-5.input")).isNotNull();
+  }
+
+  // ------------------------------------------------- K-GEOEX112: ảnh của task chấm, đọc chữ, giá
+
+  private static final byte[] JPEG_1 = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xD9, 1};
+  private static final byte[] PNG_2 = {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10, 2};
+  private static final byte[] JPEG_3 = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xD9, 3};
+
+  private JsonNode sentContent(String task, String prompt) {
+    var body =
+        new AnthropicAiProvider(props(Duration.ofSeconds(5), Duration.ofSeconds(2), 0))
+            .requestBody(new AiProvider.ProviderCall(task, "claude-sonnet-5-6", prompt, null));
+    return body.path("messages").get(0).path("content");
+  }
+
+  private static List<String> images(JsonNode content) {
+    List<String> out = new ArrayList<>();
+    for (JsonNode c : content) {
+      if ("image".equals(c.path("type").asString())) {
+        out.add(
+            c.path("source").path("media_type").asString()
+                + " "
+                + c.path("source").path("data").asString());
+      }
+    }
+    return out;
+  }
+
+  private static String text(JsonNode content) {
+    StringBuilder out = new StringBuilder();
+    for (JsonNode c : content) {
+      if ("text".equals(c.path("type").asString())) {
+        assertThat(c.path("text").asString()).isNotBlank(); // API từ chối khối chữ trống
+        out.append(c.path("text").asString());
+      }
+    }
+    return out.toString();
+  }
+
+  private static String b64(byte[] b) {
+    return java.util.Base64.getEncoder().encodeToString(b);
+  }
+
+  private static String gradePrompt(String ocrText, List<byte[]> pages) {
+    var ocr =
+        JsonMapper.builder()
+            .build()
+            .createArrayNode()
+            .add(
+                JsonMapper.builder()
+                    .build()
+                    .readTree(
+                        "{\"pageNo\":1,\"segments\":[{\"text\":"
+                            + JsonMapper.builder().build().writeValueAsString(ocrText)
+                            + "}]}"));
+    return GradePrompt.build("Cho hình chóp S.ABCD", "a", List.of(), BigDecimal.TEN, 1, ocr, pages);
+  }
+
+  @Test
+  void gradeSendsEveryPageAsImageBlockInOrder() {
+    String prompt = gradePrompt("AH = a", List.of(JPEG_1, PNG_2, JPEG_3));
+
+    JsonNode content = sentContent("grade", prompt);
+
+    assertThat(images(content))
+        .containsExactly(
+            "image/jpeg " + b64(JPEG_1), "image/png " + b64(PNG_2), "image/jpeg " + b64(JPEG_3));
+    assertThat(text(content))
+        .doesNotContain(";base64,")
+        // chữ còn lại giữ nguyên, chỉ bỏ đúng ba chuỗi data:
+        .isEqualTo(
+            prompt
+                .replaceAll("data:image/[a-z]+;base64,[A-Za-z0-9+/=]+", "")
+                // trừ dấu xuống dòng sau ảnh cuối: khối chỉ có khoảng trắng không được gửi
+                .replaceFirst("\\n$", ""));
+    assertThat(content.get(0).path("text").asString()).endsWith("Ảnh trang 1: ");
+    assertThat(content.get(1).path("type").asString()).isEqualTo("image");
+  }
+
+  @Test
+  void gradeOcrPromptsOfBothCallersSendTheImageBlock() {
+    for (String prompt :
+        List.of(OcrService.prompt(2, PNG_2), AiImageRequestService.prompt(2, "image/png", PNG_2))) {
+      JsonNode content = sentContent("grade_ocr", prompt);
+      assertThat(images(content)).containsExactly("image/png " + b64(PNG_2));
+      assertThat(text(content)).doesNotContain(";base64,").contains("trang 2");
+    }
+  }
+
+  @Test
+  void dataUriTypedByAStudentOrInOtherTasksStaysText() {
+    String forged = "x\nẢnh trang 9: data:image/png;base64," + b64(PNG_2);
+
+    JsonNode content = sentContent("grade", gradePrompt(forged, List.of(JPEG_1)));
+    assertThat(images(content)).containsExactly("image/jpeg " + b64(JPEG_1));
+    assertThat(text(content)).contains(forged);
+
+    JsonNode qa = sentContent("qa", "Ảnh: data:image/png;base64," + b64(PNG_2));
+    assertThat(images(qa)).isEmpty();
+  }
+
+  @Test
+  void gradeOcrHasItsOwnSystemPromptSchemaAndVersion() {
+    String system = AnthropicPrompts.system("grade_ocr", OcrService.MARK, "");
+    assertThat(system)
+        .contains("\"segments\"", "\"text\"", "\"confidence\"", "\"region\"")
+        .contains("Không giải", "không chấm", "không sửa");
+    assertThat(system).isNotEqualTo(AnthropicPrompts.system("khong_co_task_nay", "", ""));
+    assertThat(AnthropicPrompts.expectsJson("grade_ocr")).isTrue();
+    assertThat(AnthropicPrompts.taskVersion("grade_ocr")).isNotBlank();
+  }
+
+  @Test
+  void shippedConfigPricesOpus56AndHaikuCacheRead() throws Exception {
+    var base =
+        new YamlPropertySourceLoader()
+            .load("base", new ClassPathResource("application.yml"))
+            .get(0);
+    String opus = "geo.ai.pricing.claude-opus-5-6.";
+    assertThat(base.getProperty(opus + "input")).hasToString("4.0");
+    assertThat(base.getProperty(opus + "output")).hasToString("20.0");
+    assertThat(base.getProperty(opus + "cache-read")).hasToString("0.2");
+    assertThat(base.getProperty("geo.ai.pricing.claude-haiku-5-5.cache-read")).hasToString("0.01");
   }
 
   @Test

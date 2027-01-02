@@ -13,6 +13,8 @@ import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.List;
+import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.imageio.ImageIO;
@@ -51,6 +53,17 @@ public class AnthropicAiProvider implements AiProvider {
   static final String FALLBACK_BETA = "server-side-fallback-2026-07-01";
   private static final Logger log = LoggerFactory.getLogger(AnthropicAiProvider.class);
   private static final Pattern IMAGE = Pattern.compile("Ảnh đề \\(base64\\): ([A-Za-z0-9+/=\\s]+)");
+
+  /**
+   * Ảnh trong tin của task chấm: {@code data:<mime>;base64,…} (GradePrompt, OcrService,
+   * AiImageRequestService).
+   */
+  private static final Pattern DATA_IMAGE =
+      Pattern.compile("data:image/[a-z0-9.+-]+;base64,([A-Za-z0-9+/=]+)");
+
+  /** Chữ được phép đứng giữa hai ảnh: xuống dòng và nhãn của ảnh sau. */
+  private static final Pattern BETWEEN_IMAGES = Pattern.compile("\\s*(Ảnh trang \\d+: )?");
+
   private static final Duration MAX_RETRY_AFTER = Duration.ofSeconds(30);
 
   private final AiProperties props;
@@ -162,14 +175,10 @@ public class AnthropicAiProvider implements AiProvider {
             ? IMAGE.matcher(prompt)
             : null;
     if (m != null && m.find()) {
-      String b64 = fit(m.group(1).replaceAll("\\s", ""));
-      ObjectNode img = content.addObject();
-      img.put("type", "image");
-      ObjectNode src = img.putObject("source");
-      src.put("type", "base64");
-      src.put("media_type", mediaType(b64));
-      src.put("data", b64);
+      addImage(content, m.group(1).replaceAll("\\s", ""));
       content.addObject().put("type", "text").put("text", "Chép lại đề trong ảnh.");
+    } else if ("grade".equals(call.task()) || "grade_ocr".equals(call.task())) {
+      addTextAndImages(content, prompt);
     } else {
       content.addObject().put("type", "text").put("text", prompt);
     }
@@ -180,6 +189,48 @@ public class AnthropicAiProvider implements AiProvider {
       b.put("fallbacks", cfg.fallbacks());
     }
     return b;
+  }
+
+  /**
+   * Tin của task chấm thành các khối chữ và ảnh đúng thứ tự. Chỉ đổi dãy ảnh nằm liền ở CUỐI tin
+   * (nơi máy chủ gắn ảnh): chuỗi {@code data:} lẫn trong đề hay bản đọc chữ của em vẫn là chữ.
+   */
+  private void addTextAndImages(ArrayNode content, String prompt) {
+    List<MatchResult> found = DATA_IMAGE.matcher(prompt).results().toList();
+    int first = found.size();
+    int next = prompt.length();
+    while (first > 0) {
+      MatchResult m = found.get(first - 1);
+      if (!BETWEEN_IMAGES.matcher(prompt.substring(m.end(), next)).matches()) {
+        break;
+      }
+      next = m.start();
+      first--;
+    }
+    int from = 0;
+    for (MatchResult m : found.subList(first, found.size())) {
+      addText(content, prompt.substring(from, m.start()));
+      addImage(content, m.group(1));
+      from = m.end();
+    }
+    addText(content, prompt.substring(from));
+  }
+
+  /** API từ chối khối chữ trống nên bỏ qua đoạn chỉ có khoảng trắng. */
+  private static void addText(ArrayNode content, String text) {
+    if (!text.isBlank()) {
+      content.addObject().put("type", "text").put("text", text);
+    }
+  }
+
+  private static void addImage(ArrayNode content, String data) {
+    String b64 = fit(data);
+    ObjectNode img = content.addObject();
+    img.put("type", "image");
+    ObjectNode src = img.putObject("source");
+    src.put("type", "base64");
+    src.put("media_type", mediaType(b64));
+    src.put("data", b64);
   }
 
   /**
