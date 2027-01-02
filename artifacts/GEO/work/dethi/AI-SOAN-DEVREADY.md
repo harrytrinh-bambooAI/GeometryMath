@@ -1,5 +1,5 @@
 # Soạn đề có AI: story Dev-Ready và tiêu chí nghiệm thu (S1–S5)
-Phiên bản: v1.00 · 02/01/2027 · (BA) Kane · thẻ K-GEOEX111 · nguồn: `AI-SOAN-STORY.md` v1.00 (PO-160), `KE-HOACH-AI-SOAN-CHAM.md` v1.01, `KE-HOACH.md` v1.05, `M1-STORY.md` v1.15, `API-M1.md` v1.09, đọc mã nhánh `worktree-geo-input-lego` (không chạy app, không gọi AI)
+Phiên bản: v1.01 · 02/01/2027 · (BA) Kane · thẻ K-GEOEX115 (bản đầu K-GEOEX111) · v1.01 chỉ đổi phần S5, thêm nguồn `UX-TU-LUAN.md` v1.00 · nguồn: `AI-SOAN-STORY.md` v1.00 (PO-160), `KE-HOACH-AI-SOAN-CHAM.md` v1.01, `KE-HOACH.md` v1.05, `M1-STORY.md` v1.15, `API-M1.md` v1.09, đọc mã nhánh `worktree-geo-input-lego` (không chạy app, không gọi AI)
 
 ## 0. Đọc trước
 
@@ -39,6 +39,8 @@ Phiên bản: v1.00 · 02/01/2027 · (BA) Kane · thẻ K-GEOEX111 · nguồn: `
 
 Dùng lại: `MSG-DT-02` (tổng 10) · `MSG-DT-14`, `MSG-DT-15` (đáp án AI) · `MSG-DT-23` (đề có tự luận) · `MSG-DT-31` (chưa bật) · `MSG-DT-42` (đã duyệt) · `MSG-DT-48` (sửa ở nơi khác) · `MSG_COMPOSE` ("Hôm nay thầy cô đã dùng hết 30 lượt soạn với AI. Lượt mới mở lúc 00:00.", 429) · tắt khẩn: 403 "Trợ lý AI đang tạm tắt." (câu hiện có nói với học sinh, cần biến thể cho thầy cô, dùng `MSG-DT-64`) · mã chung 403 / 404 / 503 của `ErrorCode`.
 
+S5 dùng lại thêm: `MSG-DT-09` (Bài đã nộp, không sửa được.) · `MSG-DT-23` (đề có tự luận) · `MSG-DT-25` (Đề không có câu nào.) · `MSG-DT-26` (lưu, nộp lúc chưa bắt đầu) · `MSG-DT-43` (đề ngân hàng không sửa được).
+
 Mới:
 
 | Mã | Chữ hiện ra |
@@ -56,6 +58,54 @@ Mới:
 | MSG-DT-62 | Tối đa 10 trang, mỗi trang tối đa 8 MB. |
 | MSG-DT-63 | Còn {n} câu tự luận chưa chấm, chưa công bố được. |
 | MSG-DT-64 | Trợ lý AI đang tạm tắt. Thầy cô vẫn soạn đề được. |
+| MSG-DT-65 | Điểm là bội của 0,25, lớn hơn 0. |
+| MSG-DT-66 | Nhập nội dung tiêu chí. |
+| MSG-DT-67 | Tối đa {k} tiêu chí. |
+| MSG-DT-68 | Mỗi ô tối đa 500 ký tự. |
+| MSG-DT-69 | Tổng {x} / {d} · thiếu {y} |
+| MSG-DT-70 | Tổng {x} / {d} · thừa {y} |
+| MSG-DT-71 | Thay thang đang có bằng thang dựng từ lời giải? |
+| MSG-DT-72 | Câu vừa đổi. Thầy cô xem lại thang rồi duyệt. |
+| MSG-DT-73 | Thang chưa lưu. Rời trang? |
+| MSG-DT-74 | Lời giải không tách được bước. |
+| MSG-DT-75 | Câu này chưa có lời giải. |
+| MSG-DT-76 | Đặt điểm câu trước khi chia thang. |
+| MSG-DT-77 | Còn {n} câu chưa duyệt thang |
+| MSG-DT-78 | Ảnh trang {n} hơi mờ. Em chụp lại trang này nhé. |
+| MSG-DT-79 | Ảnh trang {n} hơi tối. Em chụp lại ở chỗ sáng hơn nhé. |
+| MSG-DT-80 | Trang {các trang} chưa gắn câu nào. |
+| MSG-DT-81 | Nộp rồi không sửa được. |
+| MSG-DT-82 | Mất kết nối. Bài của em đã lưu trên máy và sẽ gửi lại khi có mạng. |
+| MSG-DT-83 | Bài chưa nộp. Còn {n} trang đang gửi. |
+| MSG-DT-84 | {n} trang không kịp gửi. |
+| MSG-DT-85 | Ảnh chỉ em và thầy cô của lớp xem được. Không ghi họ tên, số điện thoại lên bài. |
+| MSG-DT-86 | Không ghi họ tên lên bài. |
+| MSG-DT-87 | Chưa có ảnh bài viết cho câu này. |
+| MSG-DT-88 | Đang xử lý ảnh… |
+| MSG-DT-89 | Chưa gửi được. Ảnh vẫn ở trên máy này. |
+| MSG-DT-90 | Máy không đọc được ảnh này. Em chụp lại nhé. |
+| MSG-DT-91 | Máy em hết chỗ lưu, hãy nộp các trang đã chụp hoặc xoá bớt ảnh. |
+| MSG-DT-92 | Xoá trang {p}? |
+| MSG-DT-93 | Chưa có trang nào. |
+| MSG-DT-94 | Đã nộp. Chờ thầy cô chấm. |
+| MSG-DT-95 | Em không gửi ảnh cho câu này. |
+| MSG-DT-96 | Điểm từ 0 đến {max}, bước 0,25. |
+| MSG-DT-97 | Đã chấm xong câu {n}. |
+| MSG-DT-98 | Cho 0 mọi tiêu chí của câu này? |
+| MSG-DT-99 | Thay đổi chưa lưu. |
+| MSG-DT-100 | Còn {n} câu tự luận chưa chấm. |
+| MSG-DT-101 | Đã chấm xong. Công bố lúc {giờ}. |
+| MSG-DT-102 | Đã công bố. |
+| MSG-DT-103 | Bài đã công bố. Em sẽ thấy điểm mới. |
+| MSG-DT-104 | Chưa em nào nộp bài. |
+| MSG-DT-105 | Em không có ảnh cho câu này. |
+| MSG-DT-106 | Không tải được ảnh trang {p}. |
+| MSG-DT-107 | Em chưa nộp bài. |
+| MSG-DT-108 | Không tìm thấy bài này. |
+| MSG-DT-109 | {ai} chấm lúc {giờ} |
+
+MSG-DT-65…109 là chữ của khung màn S5 (DQ-1). Chỗ dùng: 65: A05 ô điểm · 66: A05 ô tiêu chí · 67: A05 · 68: A05, D03 · 69: A05 dòng tổng · 70: A05 dòng tổng · 71: A05 hộp hỏi · 72: A05 · 73: A05 hộp hỏi · 74: A05 · 75: A05, D03 · 76: A05 · 77: A05 đầu trang · 78: B06 · 79: B06 · 80: B06 hộp nộp · 81: B06 hộp nộp · 82: B06 · 83: B06 · 84: B06 · 85: B06, lần đầu mở "Bài viết" · 86: B06 đầu hộp "Bài viết" · 87: B06 · 88: B06 · 89: B06 · 90: B06 · 91: B06 · 92: B06 hộp hỏi · 93: B06 · 94: B06, D03, phía em · 95: kết quả của em · 96: D03 ô điểm · 97: D03 · 98: D03 hộp hỏi (BA đặt chữ, khung màn chưa có) · 99: D03 hộp "Lưu / Bỏ thay đổi / Ở lại" · 100: D03, chưa tới giờ công bố · 101: D03 · 102: D03 · 103: D03 · 104: D03 · 105: D03 · 106: D03 · 107: D03 · 108: D03, thầy cô khác · 109: D03.
+Nhãn nút, tiêu đề khối và chữ trên chip trạng thái (ví dụ "Thang chưa duyệt", "Chờ mạng", "Đã gửi") không cấp mã, lấy nguyên `UX-TU-LUAN.md`.
 
 ### 1.3 API đề xuất (Dev xác nhận)
 
@@ -239,7 +289,7 @@ High · S4 · sau: A11, A12.
 ## 4. Story S5 (bản 2, giữ mã; nghiệm thu gốc `KE-HOACH.md` mục 3 vẫn giữ)
 
 ### US-DT-A05 (bản 2) · Câu tự luận trong đề, thang điểm theo bước
-Medium · S5 · sau: A01, A07 · rubric có phiên bản ở `S/assessment/internal/rubric/` (hiện một thang cho cả bài, cần thang theo câu).
+Medium · S5 · sau: A01, A07 · khung màn `UX-TU-LUAN.md` mục 1 · thang lưu trong câu của đề (`cau[].thang`). Không dùng `S/assessment/internal/rubric/`: một thang cho cả bài, khoá theo bài có chấm, và module `quiz` không được gọi vào phần trong của `assessment`.
 
 **BR**
 - BR-A05-1: đề thư viện trộn được `tu-luan` với trắc nghiệm.
@@ -256,16 +306,34 @@ Medium · S5 · sau: A01, A07 · rubric có phiên bản ở `S/assessment/inter
 - AC-A05-04: W duyệt đề còn 1 thang chưa duyệt; T 409 `MSG-DT-59`.
 - AC-A05-05: G công tắc chụp bài tắt; W giao đề có tự luận; T 409 `HAS_ESSAY`, `MSG-DT-23`.
 
+**API (Dev xác nhận).** Quyền: thầy cô chủ đề; đề thư viện; đường mới nằm dưới `/api/exam/library/` như T1–T5 (`API-M1.md` mục 3f). Thứ tự kiểm theo PO-138: 401 → công tắc `geo.dethi.quiz.enabled` 404 → 403 → đề không phải của mình 404 → đã duyệt 409 `MSG-DT-42` → đề ngân hàng 409 `MSG-DT-43` → lệch `version` 409 `version` / `STALE` `MSG-DT-48` → thân 400.
+
+| Đường | Vào | Ra và lỗi |
+|---|---|---|
+| có sẵn `GET /api/exam/library/questions?type=tu-luan` | thêm giá trị `tu-luan` | như cũ, không đáp án, không lời giải |
+| có sẵn `POST` / `PUT /api/exam/library/sets[/{id}]` | nhận mã câu tự luận, `points` thêm khoá `tu-luan` | máy chủ tự dựng thang nháp (BR-A05-3) cho câu mới; câu đang có giữ thang; đổi điểm câu → thang `chua-duyet` |
+| mới `PUT /api/exam/library/sets/{id}/questions/{idCau}/rubric` | `{"version":3,"approve":true,"criteria":[{"text":"…","points":0.5}]}` | 200 đề như `GET /api/exams/{id}`, `version` +1. 400: tổng lệch `MSG-DT-60`; điểm sai bội `MSG-DT-65`; rỗng `MSG-DT-66`; số dòng ngoài 1…min(10, điểm / 0,25) `MSG-DT-67`; quá 500 ký tự `MSG-DT-68`; `field` = `criteria[i].text` / `.points` / `criteria`. Câu không phải tự luận: 400 `idCau`; câu không có trong đề: 404. `approve:false` = lưu, duyệt sau |
+| mới `POST …/questions/{idCau}/rubric/rebuild` | `{"version":3}` | 200 đề; thang dựng lại từ lời giải, `chua-duyet` |
+| có sẵn `GET /api/exams/{id}` | | câu tự luận thêm `thang`: `{criteria:[{text,points}], status:"chua-duyet"\|"da-duyet", approvedBy?, approvedAt?}` |
+| có sẵn `POST /api/exams/{id}/approve` | | thêm: còn thang chưa duyệt → 409 `rubric` / `NOT_APPROVED`, `MSG-DT-59` mỗi câu một dòng |
+| có sẵn `POST /api/v1/teacher/quizzes` | | công tắc chụp bài bật thì nhận câu tự luận, chép thang và lời giải vào `quiz_assignment.paper` (bất biến); tắt thì 409 `HAS_ESSAY` |
+
+Đường đổi câu của A07, A09, A10 (mục 1.3) ghi vào câu tự luận cũng phải đưa thang về `chua-duyet` (BR-A05-4).
+
+**Migration:** không. Thang nằm trong jsonb `exam_variant.body.cau[]` và `quiz_assignment.paper`.
+
+**Việc Dev phải thêm (mã hiện chưa có):** thư viện đang chỉ liệt kê `tn4`, `dung-sai`, `tra-loi-ngan` (`S/content/api/LibraryQuestions.java`, `S/content/internal/lego/service/LegoLibraryService.java`, `S/content/internal/lego/repo/LegoCatalogRepository.java` lọc `format IN ('TN','DS','TLN')`). Thêm `TL` ↔ `tu-luan`; luật loại lúc nạp không được loại câu `TL` vì thiếu đáp án; nạp lại kho. `S/quiz/internal/service/QuizAssignService.java` đang coi tự luận là không chấm được.
+
 ### US-DT-B06 (bản 2) · Chụp bài tự luận theo câu
-Medium · S5 · sau: A05 · `W/s5e4/submit/SubmitPage.tsx`, `app/server/src/main/java/vn/geo/server/assessment/internal/submit/service/SubmitRules.java`, `S/assessment/internal/storage/`.
+Medium · S5 · sau: A05 · khung màn `UX-TU-LUAN.md` mục 2 · `W/s5e4/submit/SubmitPage.tsx`, `W/dethi/TakeView.tsx`, `S/assessment/internal/submit/service/SubmitRules.java`, `S/assessment/internal/storage/`.
 
 **BR**
 - BR-B06-1: công tắc riêng (gợi ý `geo.dethi.essay-photo.enabled`), mặc định tắt mọi bản vận hành; chỉ bật ở máy thử, bài do đội tự viết.
-- BR-B06-2: tối đa 10 trang mỗi lượt làm, mỗi trang ≤ 8 MB, JPEG / PNG / HEIC (`MSG-DT-62`). Kéo đổi thứ tự được.
+- BR-B06-2: tối đa 10 trang mỗi lượt làm, mỗi trang ≤ 8 MB (`MSG-DT-62`). Máy chủ nhận JPEG / PNG; ảnh HEIC đổi sang JPEG ở máy em trước khi gửi, không đổi được thì `MSG-DT-90` (đo trên iPhone thật: TBD). Đổi thứ tự bằng nút ↑ ↓; kéo thả là thêm.
 - BR-B06-3: mỗi trang gắn được một hoặc nhiều câu tự luận của đề.
-- BR-B06-4: nộp khi còn câu tự luận chưa có ảnh thì hỏi `MSG-DT-61`, em vẫn nộp được. Màn chụp nhắc không ghi họ tên lên bài.
-- BR-B06-5: ảnh mờ thì nhắc chụp lại, không chặn nộp (ngưỡng mờ: Dev đề xuất, xem DoR).
-- BR-B06-6: sau khi nộp hoặc hết giờ không thêm, bỏ, đổi trang (`MSG-DT-09`). Ảnh lưu mã hoá, chỉ em đó và thầy cô của lớp đọc được.
+- BR-B06-4: nộp khi còn câu tự luận chưa có ảnh thì hỏi `MSG-DT-61`, em vẫn nộp được. Còn trang chưa gắn câu: vẫn nộp được, hộp nộp thêm `MSG-DT-80` (DQ-3). Màn chụp nhắc không ghi họ tên lên bài (`MSG-DT-86`).
+- BR-B06-5: ảnh mờ (`clarityScore` < 0,50) hoặc tối (độ sáng trung bình ảnh xám < 70 / 255 trên bản thu 400 px) thì nhắc chụp lại (`MSG-DT-78`, `MSG-DT-79`), không chặn nộp (DQ-9). Số là mặc định TẠM, Dev đo trên ≥ 30 ảnh tự chụp rồi ghi số chốt.
+- BR-B06-6: em đã bấm nộp thì không thêm, bỏ, đổi trang (`MSG-DT-09`). Hết giờ: màn khoá chụp, xoá, đổi ngay; trang chụp trước giờ hết mà chưa gửi được (mất mạng) máy chủ nhận tới hạn riêng + 120 giây như đáp án trắc nghiệm (DQ-4), sau đó `MSG-DT-09`, máy em hiện `MSG-DT-84`. Ảnh lưu mã hoá, chỉ em đó và thầy cô của lớp đọc được.
 
 **Tiêu chí**
 - AC-B06-01: G bật công tắc, đề có 2 câu tự luận; W em tải 3 trang, gắn trang 1–2 câu A, trang 2–3 câu B, đổi thứ tự, nộp; T máy chủ giữ đúng thứ tự và liên kết.
@@ -274,24 +342,74 @@ Medium · S5 · sau: A05 · `W/s5e4/submit/SubmitPage.tsx`, `app/server/src/main
 - AC-B06-04: G công tắc tắt; T không có nút chụp, API ảnh 404.
 - AC-B06-05: G em khác hoặc giáo viên lớp khác; W đọc ảnh; T 404.
 - AC-B06-06: HEIC trên iPhone thật: **TBD** cho đến khi có máy thử; không ghi đạt.
+- AC-B06-07: G lượt tự chốt vì hết giờ; W gửi trang ở hạn riêng + 60 giây, rồi + 180 giây; T lần đầu 201, lần sau 409 `MSG-DT-09`.
+
+**API (Dev xác nhận).** Gốc `B` = `/api/v1/student/quizzes/{id}`, cạnh đường bài làm bản 1. Quyền: học sinh đang học trong lớp được giao, lượt của chính mình; em khác, lớp khác, mã lạ: 404. Một trong hai công tắc (`geo.dethi.quiz.enabled`, `geo.dethi.essay-photo.enabled`) tắt: 404. `GET /api/v1/account/features` thêm `essayPhotoEnabled`.
+
+| Đường | Vào | Ra và lỗi |
+|---|---|---|
+| có sẵn `GET B` | | câu `type:"tu-luan"` chỉ có `number`, `questionId`, `points`, `stem`; không lời giải, không thang |
+| mới `POST B/uploads` | `{"contentType":"image/jpeg"\|"image/png","sizeBytes":n}` | 201 `{uploadId}`; > 8 MB: 400 `sizeBytes` `MSG-DT-62`; loại khác (PDF): 415 `MSG-DT-62` |
+| mới `PUT B/uploads/{uploadId}?offset=` | `application/octet-stream`, mỗi đoạn ≤ 1 MB (trần thân yêu cầu hiện có) | `{received}`; vượt `sizeBytes`: 400 `offset` |
+| mới `POST B/pages` | `{"pageKey":uuid,"uploadId":…,"questionIds":[…],"replacePageId"?}` | 201 `{pages:[…]}`; `pageKey` trùng: 200, không thêm trang. Trang 11: 409 `pages` / `LIMIT` `MSG-DT-62`. Câu không phải tự luận của đề: 400 `questionIds`. Tệp hỏng, tải chưa đủ: 400 `uploadId` `MSG-DT-90` |
+| mới `PUT B/pages` | `{"pages":[{"pageId":…,"questionIds":[…]}]}` đủ mọi trang, theo thứ tự mới | `{pages}`; thiếu hoặc thừa trang: 409 `pages` / `STALE` |
+| mới `DELETE B/pages/{pageId}` | | `{pages}` |
+| mới `GET B/pages` | | `{serverTime,pages:[{pageId,pageNo,questionIds,bytes,addedAt}]}` |
+| mới `GET B/pages/{pageId}/image` | | byte ảnh, `no-store`, `nosniff`; cần thẻ đăng nhập (web tải bằng fetch) |
+| có sẵn `POST B/submit` | như bản 1 | không đổi thân. Web chỉ gọi khi mọi trang đã tới máy chủ (`MSG-DT-83`) |
+
+Ghi (`uploads`, `pages`) khi đã nộp hoặc quá hạn + 120 giây: 409 `status` / `submitted` \| `time_up`, `MSG-DT-09`; chưa bắt đầu: 409 `MSG-DT-26`. Không đặt trong chính sách riêng tư của s5e4: `MSG-DT-85` hiện ở web lần đầu, không cần đường ghi nhận.
+
+**Khoá lúc đang làm:** `S/quiz/internal/web/QuizLockFilter.java` hiện chỉ cho `start|answers|submit`; phải thêm `uploads`, `pages`, nếu không mọi lần chụp ra 409 `QUIZ_OPEN`. Em có lượt đang mở thì chỉ đọc, ghi được trang của đúng bài đó; bài khác vẫn 409.
+
+**Dùng lại kho ảnh:** cổng `S/assessment/api/ImageStore.java` gắn chặt bài có chấm (bảng `stored_image` có khoá ngoại tới `graded_assignment`), không dùng thẳng được. Thêm cổng nhỏ trong `assessment.api` (gợi ý `SealedImageStore`: gỡ EXIF rồi mã hoá và cất, đọc, xoá) bọc `MetadataStripper` và `EncryptedObjectStore` trong `S/assessment/internal/storage/service/`. Ảnh đọc qua đường có thẻ ở trên, không dùng URL ký (bộ lọc URL ký chỉ bật khi `geo.s5.grading.enabled`). Dev kiểm cấu hình khoá kho ảnh chạy được khi công tắc chặng 5 tắt.
+
+**Migration V906** (lấy số trống kế tiếp nếu làn khác dùng trước), module `quiz`, theo mẫu `V895`–`V899`:
+- `quiz_upload`(id, org_id, attempt_id, content_type `image/jpeg`\|`image/png`, size_bytes 1…8388608, data bytea, created_at) như `submission_upload`.
+- `quiz_page`(id, org_id, attempt_id, page_no 1…10, page_key uuid, object_key, content_type, sha256, bytes, question_ids uuid[], academic_year, created_at); duy nhất (org_id, attempt_id, page_key); khoá ngoại `quiz_attempt` xoá dây chuyền.
+
+**Xoá ảnh:** xoá hàng không xoá tệp trong kho. Job `S/assessment/internal/storage/service/ImagePurgeService.java` chỉ tìm học sinh từ bảng của `assessment`; ảnh `quiz_page` phải vào cùng hai đường xoá (tài khoản đã xoá, hết năm học) qua `S/assessment/api/SubmissionDataEraser.java` (thêm cách kê học sinh của module khác).
+
+**Lưu ý FE (Heather):** `SubmitPage.tsx` chỉ có một ô tệp có `capture`, nên iPhone không chọn được ảnh sẵn có; màn mới cần hai ô tệp ("Chụp trang mới", "Chọn ảnh có sẵn"). Không dùng lại thông báo riêng tư của s5e4 vì nó nói ảnh được AI đọc; S5 dùng `MSG-DT-85`. Nháp ảnh mới phải nối vào đếm và xoá nháp lúc đăng xuất.
 
 ### US-DT-D03 (bản 2) · Chấm tay theo thang từng câu
-Medium · S5 · sau: A05, B06 · `W/s5e4/review/`.
+Medium · S5 · sau: A05, B06 · khung màn `UX-TU-LUAN.md` mục 3 · kiểu ảnh và khung tiêu chí của `W/s5e4/review/`, màn kết quả `W/dethi/TeacherResultPage.tsx`, `W/dethi/StudentResultView.tsx`.
 
 **BR**
 - BR-D03-1: màn chấm hiện ảnh trang đã gắn câu, chữ đề, lời giải mẫu, thang đúng bản đã duyệt cùng đề. Không gợi ý điểm AI, không lượt AI.
 - BR-D03-2: điểm mỗi tiêu chí từ 0 đến điểm tiêu chí, bội 0,25; nhận xét tuỳ chọn theo tiêu chí.
 - BR-D03-3: chấm lần lượt cả lớp theo từng câu; "Em kế" giữ nguyên câu.
-- BR-D03-4: tổng đề = trắc nghiệm máy chấm + tự luận. Còn câu tự luận của em đã nộp chưa chấm thì không công bố được, kể cả tới giờ công bố; em thấy "chờ thầy cô" (`MSG-DT-63` cho thầy cô).
+- BR-D03-4: tổng đề = trắc nghiệm máy chấm + tự luận. Công bố vẫn tự động theo giờ, **không có nút** (DQ-5): tới giờ mà còn câu tự luận của em đã nộp chưa chấm đủ thì cả bài chưa công bố với mọi em (không điểm, đáp án, lời giải); thầy cô thấy `MSG-DT-63`, em thấy `MSG-DT-94`. Chấm xong câu cuối sau giờ công bố thì công bố ngay.
 - BR-D03-5: câu tự luận không có ảnh vẫn chấm được (mặc định không tự cho 0; thầy cô bấm 0).
+- BR-D03-6: sửa điểm sau công bố được, em thấy điểm mới, thầy cô thấy `MSG-DT-103` (DQ-6). Lịch sử điểm để bản sau.
+- BR-D03-7: hai lần lưu chồng nhau thì bản lưu sau thắng, màn hiện người và giờ chấm `MSG-DT-109` (DQ-7).
+- BR-D03-8: em đã nộp rồi rời lớp vẫn nằm trong hàng chấm và vẫn chặn công bố tới khi chấm; em không làm bài không vào hàng chấm, không chặn (DQ-8).
 
 **Tiêu chí**
 - AC-D03-01: G thang 0,50 + 0,50 + 1,00; W chấm 0,50 / 0,25 / 0,75; T điểm câu 1,50, tổng đề cộng đúng.
 - AC-D03-02: W gửi 0,75 cho tiêu chí 0,50, số âm hoặc 0,1; T 400, không ghi.
 - AC-D03-03: G 2 em; W "Em kế"; T sang em 2, cùng câu.
-- AC-D03-04: G còn 1 câu chưa chấm; W công bố; T 409 `MSG-DT-63`; em đọc kết quả không thấy điểm, đáp án, lời giải.
+- AC-D03-04: G đã tới giờ công bố, còn 1 câu chưa chấm; W em đọc kết quả; T 409 `status` / `ESSAY_PENDING` (`MSG-DT-94`), không điểm, đáp án, lời giải; bảng của thầy cô có `MSG-DT-63`. W thầy cô chấm nốt câu đó; T em đọc được ngay. (Đường công bố tay của bản sau, nếu dựng, trả 409 `MSG-DT-63`.)
 - AC-D03-05: G giáo viên khác; W đọc hoặc ghi; T 404.
 - AC-D03-06: T chấm trọn một bài không tăng `ai_call_log`.
+
+**API (Dev xác nhận).** Gốc `G` = `/api/v1/teacher/quizzes/{id}`. Quyền: thầy cô chủ bài giao; người khác: 404 `MSG-DT-108`; học sinh 403; công tắc `geo.dethi.quiz.enabled` tắt 404. Bài đã giao có câu tự luận vẫn chấm được khi công tắc chụp bài tắt sau đó.
+
+| Đường | Vào | Ra và lỗi |
+|---|---|---|
+| có sẵn `GET G/results` | | thêm `essays:[{questionId,number,points,graded,total}]`, `releaseState:"waiting"\|"essay_pending"\|"released"`; điểm từng em thêm `provisional` |
+| mới `GET G/essays/{questionId}?studentId=` | `studentId` rỗng = em đầu chưa chấm | `{stem,solution,criteria:[{text,points}],students:[{studentId,name,state:"none"\|"partial"\|"done"}],current:{studentId,pages:[{pageId,pageNo,linked,unassigned}],marks:[{criterion,points,note}],gradedBy,gradedAt,score,total,provisional},releaseState}`. Câu không phải tự luận: 404. `studentId` chưa nộp: 409 `status` / `NOT_SUBMITTED` `MSG-DT-107` |
+| mới `PUT G/students/{studentId}/questions/{questionId}/rubric-marks` | `{"marks":[{"criterion":1,"points":0.5,"note":""}]}` đủ mọi tiêu chí, `points` null = chưa chấm | 200 như `current` + `releaseState`; điểm âm, quá trần, sai bội: 400 `marks[i].points` `MSG-DT-96`; nhận xét > 500: 400 `MSG-DT-68`; em chưa nộp: 409 `MSG-DT-107`. "Cho 0 cả câu" = web gửi toàn 0 |
+| mới `GET G/students/{studentId}/pages/{pageId}/image` | | byte ảnh, `no-store` |
+| có sẵn `GET …/student/quizzes/{id}/result` | | thêm 409 `ESSAY_PENDING`; câu tự luận: `earned`, `points`, `criteria:[{text,points,earned,note}]`, `pageIds`, `solution`; ảnh qua `GET B/pages/{pageId}/image` (US-DT-B06) |
+
+Đường chấm Đúng / Sai trả lời ngắn (`PUT G/students/{studentId}/questions/{questionId}/grade`) giữ nguyên, câu tự luận gọi vào trả 409 `NOT_GRADABLE`.
+
+**Migration V907** (số trống kế tiếp):
+- `quiz_essay_mark`(org_id, attempt_id, question_id, criterion 1…10, points numeric(5,2) rỗng được, ≥ 0, note ≤ 500, graded_by, graded_at); khoá chính (org_id, attempt_id, question_id, criterion); khoá ngoại `quiz_attempt` xoá dây chuyền; cấp SELECT, INSERT, UPDATE.
+- `quiz_answer_grade.result` thêm giá trị `cham` (tự luận đã chấm đủ; chưa đủ là `cho`, 0 điểm, tính vào `pending_count`).
+
+**Lưu ý Dev:** công bố hiện chỉ so giờ (`S/quiz/internal/service/QuizResultService.java`); mọi chỗ mở điểm, đáp án, lời giải theo giờ công bố phải thêm điều kiện BR-D03-4. Chấm lại bằng máy (`S/quiz/internal/service/QuizGrader.java`) không được xoá điểm tự luận.
 
 ## 5. Dữ liệu mẫu
 
@@ -308,9 +426,9 @@ Dùng lớp `11A-thử`, `GV-1`, `HS-1`, `HS-2` như `M1-STORY.md` mục 0. Đ�
 | A11 | 5 | 4 | đủ | features | Đ-2 | A07, A08, A10 | Đủ. Chưa có khung màn Designer cho nhãn và hộp ứng viên; Dev FE theo `UX-DE-THI.md` mục 7 |
 | A12 | 6 | 7 | không cần | script | kho thư viện | dạng dữ liệu A08, A10 | Đủ |
 | A13 | 4 | 5 | không cần | script | bộ 60 câu | A11, A12; khoá AI | Đủ. Rủi ro: 5 USD có thể không đủ cho 3 lượt × mọi cấu hình (BR-A13-2) |
-| A05 | 5 | 6 | đủ | **chưa đặc tả** | Đ-2 C4 | A01, A07 | **Chưa đủ**: đường API thang theo câu, migration; Dev đề xuất trước khi code |
-| B06 | 6 | 6 | đủ | **chưa đặc tả** | ảnh đội tự viết | A05 | **Chưa đủ**: đường API ảnh, ngưỡng ảnh mờ, máy iPhone, khung màn chụp (Designer) |
-| D03 | 6 | 5 | đủ | **chưa đặc tả** | như B06 | A05, B06 | **Chưa đủ**: đường API chấm, khung màn chấm (Designer); đổi luật công bố tự động (BR-D03-4) |
+| A05 | 5 | 6 | đủ | mục 4 | Đ-2 C4 | A01, A07 | Đủ. Dev làm thêm `TL` trong thư viện rồi nạp lại kho |
+| B06 | 7 | 6 | đủ | mục 4, V906 | ảnh đội tự viết (Dev / QC chụp) | A05 | Đủ để code. TBD: HEIC trên iPhone thật (AC-B06-06); ngưỡng mờ, tối chờ Dev đo (DQ-9) |
+| D03 | 6 | 8 | đủ | mục 4, V907 | như B06 | A05, B06 | Đủ (DQ-5…8 mặc định TẠM) |
 
 ## 7. Truy vết story ↔ AC ↔ BR ↔ lát
 
@@ -324,8 +442,16 @@ Dùng lớp `11A-thử`, `GV-1`, `HS-1`, `HS-2` như `M1-STORY.md` mục 0. Đ�
 | US-DT-A12 | AC-A12-01…06 | BR-A12-1…7 | S3 |
 | US-DT-A13 | AC-A13-01…04 | BR-A13-1…5 | S4 |
 | US-DT-A05 (bản 2) | AC-A05-01…05 | BR-A05-1…6 | S5 |
-| US-DT-B06 (bản 2) | AC-B06-01…06 | BR-B06-1…6 | S5 |
-| US-DT-D03 (bản 2) | AC-D03-01…06 | BR-D03-1…5 | S5 |
+| US-DT-B06 (bản 2) | AC-B06-01…07 | BR-B06-1…6 | S5 |
+| US-DT-D03 (bản 2) | AC-D03-01…06 | BR-D03-1…8 | S5 |
+
+Khung màn S5 (`UX-TU-LUAN.md` v1.00):
+
+| Story | AC → mục khung màn | testid chính |
+|---|---|---|
+| A05 | 01 → 1.2 · 02 → 1.2, 1.3 · 03, 04 → 1.2 · 05 → 1.3 | `dt-rub-{n}`, `dt-rub-text-{n}-{i}`, `dt-rub-pts-{n}-{i}`, `dt-rub-sum-{n}`, `dt-rub-approve-{n}`, `dt-rub-next`, `dt-need-tl`, `dt-pts-tl` |
+| B06 | 01 → 2.1, 2.3 · 02 → 2.4 · 03 → 2.3 · 04 → 0, 2.4 · 05 → 2.5 · 06 → 2.6 · 07 → 2.3 | `dt-photo-q-{n}`, `dt-photo-take`, `dt-photo-pick`, `dt-photo-sheet`, `dt-photo-page-{p}`, `dt-photo-assign-{p}-{n}`, `dt-photo-missing` |
+| D03 | 01 → 3.1, 3.2 · 02, 03 → 3.2 · 04 → 3.3 · 05 → 3.4 · 06 → 3.2 | `dt-essay-open-{n}`, `dt-essay-pts-{i}`, `dt-essay-note-{i}`, `dt-essay-save-next`, `dt-essay-release`, `dt-essay-result-{n}` |
 
 ## 8. Câu hỏi cho PO (mặc định TẠM, Dev làm theo, không chờ)
 
@@ -339,7 +465,22 @@ Dùng lớp `11A-thử`, `GV-1`, `HS-1`, `HS-2` như `M1-STORY.md` mục 0. Đ�
 | Q6 | Học sinh có thấy nhãn "AI soạn" không? | Chỉ sau công bố |
 | Q7 | Ngưỡng tính trên lượt nào trong 3 lượt? | Lượt xấu nhất |
 
+Điểm mở của khung màn S5 (`UX-TU-LUAN.md` mục 4), Jarvis + PO chốt TẠM 02/01/2027:
+
+| # | Chốt | Ghi vào |
+|---|---|---|
+| DQ-1 | Chữ chưa có mã cấp `MSG-DT-65`…`109` | mục 1.2 |
+| DQ-2 | Tiêu chí và nhận xét tối đa 500 ký tự mỗi ô (đếm sau khi cắt hai đầu) | BA, `MSG-DT-68` |
+| DQ-3 | Cho nộp trang không gắn câu, nhắc trong hộp nộp; thầy cô thấy ở mục "Trang không gắn câu này" | BR-B06-4 |
+| DQ-4 | Trang chụp lúc mất mạng nhận tới hạn riêng + 120 giây | BR-B06-6, AC-B06-07 |
+| DQ-5 | Không thêm nút Công bố; đường công bố tay nếu có trả 409 `MSG-DT-63` | BR-D03-4, AC-D03-04 |
+| DQ-6 | Sửa điểm sau công bố được | BR-D03-6 |
+| DQ-7 | Bản lưu sau thắng | BR-D03-7 |
+| DQ-8 | Rời lớp vẫn chấm; không làm thì không vào hàng chấm | BR-D03-8 |
+| DQ-9 | Tối < 70 / 255, mờ < 0,50; Dev đo lại | BR-B06-5 |
+
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 02/01/2027 | S5 đủ DoR (K-GEOEX115): API và migration cho A05, B06, D03; MSG-DT-65…109; gộp DQ-1…9; sửa BR-B06-2, 4, 5, 6, BR-D03-4, AC-D03-04; thêm AC-B06-07, BR-D03-6…8; truy vết khung màn và testid. Story S1–S4 không đổi | (BA) Kane |
 | v1.00 | 02/01/2027 | Tạo: 10 story Dev-Ready, BR, MSG-DT-52…64, API đề xuất, ma trận trạng thái, đặc tả bộ đo, DoR, truy vết, Q1–Q7 | (BA) Kane |
