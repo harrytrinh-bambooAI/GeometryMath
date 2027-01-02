@@ -1,5 +1,7 @@
 # Kế hoạch đợt "tạo đề thi, đọc bài viết tay, chấm điểm"
-Phiên bản: v1.04 · 2026-12-31 · (PO) Mia · thẻ K-GEOEX9 · nguồn: `HIEN-TRANG.md` v1.00, `M1-STORY.md` v1.05, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), lời anh giao 31/12
+Phiên bản: v1.05 · 2027-01-02 · (PO) Mia · thẻ K-GEOEX9 · nguồn: `HIEN-TRANG.md` v1.00, `M1-STORY.md` v1.05, `UOC-LUONG-M1.md` v1.00 (Tech Lead Ben, soát mã), lời anh giao 31/12
+
+**Đổi phạm vi (PO-160, 02/01/2027):** AI được sinh phương án sai và viết câu tương tự cho đề thi, thay câu "máy không soạn câu mới" cho phạm vi S1–S5; story: `AI-SOAN-STORY.md`.
 
 ## 1. Trang cho anh Harry
 **Mục tiêu.** Thầy cô lấy câu có sẵn trong kho tạo đề, giao lớp; em làm bài; máy chấm trắc nghiệm, gợi ý điểm tự luận; thầy cô quyết điểm cuối. Máy không soạn câu mới.
@@ -391,6 +393,7 @@ Chỗ còn hở và hạn đóng: `M1-STORY.md` US-DT-B04. Khám phá hình vẫ
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.05 | 2027-01-02 | Thêm dòng trỏ PO-160 (AI soạn phương án sai, câu tương tự) và `AI-SOAN-STORY.md` | (PO) Mia |
 | v1.04 | 2026-12-31 | Theo soát mã của Tech Lead: DT-8–10; ước mới 16 / 22 / 32,25; 25 lát có story; thứ tự theo mốc bấm thử; phương án cắt thư viện; bảng đối chiếu bảy điểm; viết lại trang 1 | (PO) Mia |
 | v1.03 | 2026-12-31 | Trang 1: nói rõ cách đổi câu ở bản 1, giữ nút "Thay câu" đang có của ngân hàng | Jarvis |
 | v1.02 | 2026-12-31 | Nhận 12 story; cắt phạm vi bản 1; một cổng khoá AI; bảng việc chia 23 lát, 16 ngày công chưa được Dev xác nhận; sửa số 2.194, 8 câu, 2.000, 1.419 / 647 / 67 | (PO) Mia |
