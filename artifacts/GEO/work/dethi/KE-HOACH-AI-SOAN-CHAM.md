@@ -1,5 +1,5 @@
 # Phương án: soạn đề có AI hỗ trợ (trắc nghiệm + tự luận), đo chất lượng AI, chấm đề bằng AI
-Phiên bản: v1.00 · 02/01/2027 · (Delivery Lead) Jarvis Main · trạng thái: CHỜ HARRY DUYỆT (thẻ H-41)
+Phiên bản: v1.01 · 02/01/2027 · (Delivery Lead) Jarvis Main · trạng thái: ĐÃ DUYỆT S0–S5 (H-41, 02/01 13:08; story/AC/TC trước rồi code); S6 chỉ lập kế hoạch (KE-HOACH-AI-CHAM.md); ngân sách AI còn 100 USD
 
 Nguồn: lời Harry 02/01/2027 12:58; `KE-HOACH.md` v1.04 (Harry duyệt H-33, 31/12/2026); mã máy chủ nhánh `worktree-geo-input-lego` tại 974ee96d (02/01/2027).
 
@@ -118,10 +118,11 @@ Ngoài phạm vi: bật AI chấm cho lớp thật; gửi ảnh học sinh thậ
 | S6 | Nối bộ đề vào AI chấm (D05), đo ≥ 30 bài tự viết, chế độ song song | Justin + Helen | 1,5 ngày · ~5 USD |
 
 - Chạy 2 agent cùng lúc (giữ luật hai agent).
-- Tổng khoảng 8–10 ngày agent, AI thật khoảng 10 USD trong trần 176 USD.
+- Tổng khoảng 8–10 ngày agent, AI thật khoảng 10 USD trong 100 USD còn lại (Harry 02/01).
 - Nhờ làm theo lát, anh được bấm thử phần soạn đề (S0–S4) sau khoảng 3 ngày.
 
 ## Lịch sử
 | Phiên bản | Ngày | Thay đổi | Ai |
 |---|---|---|---|
+| v1.01 | 02/01/2027 | Đã duyệt S0–S5 theo H-41; trần còn 100 USD; story ở AI-SOAN-STORY v1.00 (PO-160) | (Delivery Lead) Jarvis Main |
 | v1.00 | 02/01/2027 | Tạo: hiện trạng, luồng soạn đề, đo AI, cách kiểm, luồng chấm AI, lát và ước tính | (Delivery Lead) Jarvis Main |
